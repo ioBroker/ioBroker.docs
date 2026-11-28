@@ -8,6 +8,27 @@
             sizes="any"
         />
         <!--
+            The favicon.ico goes up to 48 px, which is the least Google takes for the results. The
+            PNG gives it, and every browser that wants more, a sharp version. The apple-touch-icon
+            is what iOS puts on the home screen - without it, it took a screenshot of the page.
+            Its background is white and opaque on purpose: iOS fills transparency with black.
+        -->
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="192x192"
+            href="/logo192.png"
+        />
+        <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="/apple-touch-icon.png"
+        />
+        <link
+            rel="manifest"
+            href="/manifest.json"
+        />
+        <!--
             The two faces the first screen is set in. Without this the browser finds them only
             after the stylesheet has loaded and parsed, and the text is drawn twice: once in a
             fallback face, once in ours - which is a part of the layout shift the page was
