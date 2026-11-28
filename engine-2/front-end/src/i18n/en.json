@@ -242,6 +242,18 @@
                 }
             }
         },
+        "templates": {
+            "label": "Templates",
+            "title1": "Visualizations,",
+            "title2": "live to try out.",
+            "lead": "On iobroker.click, ready-made interfaces run on a real ioBroker. See what a dashboard can look like and take a template with you for your own system.",
+            "all": "View all templates",
+            "back": "Previous templates",
+            "forward": "More templates",
+            "open": "View live",
+            "pause": "Pause carousel",
+            "play": "Play carousel"
+        },
         "demo": {
             "label": "WHAT CAN I DO WITH IT?",
             "title1": "From the first click to",
@@ -1027,5 +1039,6 @@
                 "line2": "So locally that nobody can find it."
             }
         ]
-    }
+    },
+    "menu-templates": "Templates"
 }

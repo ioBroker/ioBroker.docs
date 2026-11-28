@@ -5,6 +5,7 @@ import { HeroSection } from './sections/HeroSection/HeroSection';
 import Divider from '../../components/Divider/Divider';
 import { useScrollProgress } from '../../hooks/useScrollProgress';
 import { PlatformSection } from './sections/PlatformSection/PlatformSection';
+import { TemplatesSection } from './sections/TemplatesSection/TemplatesSection';
 import { DemoSection } from './sections/DemoSection/DemoSection';
 import { BenefitsSection } from './sections/BenefitsSection/BenefitsSection';
 import { FaqSection } from './sections/FaqSection/FaqSection';
@@ -29,6 +30,7 @@ export const HomePage: React.FC = () => {
                 sx={{ marginBottom: '26px', marginTop: '0' }}
             />
             <PlatformSection />
+            <TemplatesSection />
             <DemoSection />
             <AdaptersSection />
             <BenefitsSection />

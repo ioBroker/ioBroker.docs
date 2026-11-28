@@ -33,6 +33,12 @@ export default defineConfig({
                     return fs.existsSync(local) && fs.statSync(local).isFile() ? asked : undefined;
                 },
             },
+            // the template list of iobroker.click, which allows only www.iobroker.com by CORS
+            '/api/click': {
+                target: 'https://www.iobroker.click',
+                changeOrigin: true,
+                rewrite: (url: string): string => url.replace(/^\/api\/click/, ''),
+            },
             // the search endpoint of the backend next door (`npm start` in engine-2). The live
             // site answers here too, but out of the index that is deployed there.
             '/api/search': {

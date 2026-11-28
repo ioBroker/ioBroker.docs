@@ -199,3 +199,16 @@ export function getLink(link: string): string {
     }
     return link;
 }
+
+/**
+ * iobroker.click, the live system with the visualisations: the start page shows its templates
+ * as a carousel and the header links to them. The list comes from the `config.json` the demo page
+ * itself is built from, so a new template appears here without a change on this side. The host
+ * allows www.iobroker.com by CORS; the dev server is not on that list and goes through the proxy
+ * in vite.config.ts.
+ */
+export const CLICK_DEMO_PAGE = 'https://www.iobroker.click/demo-page/';
+export const CLICK_TEMPLATES_LINK = `${CLICK_DEMO_PAGE}#vorlagen`;
+export const CLICK_CONFIG_URL = isDev
+    ? '/api/click/demo-page.0/config.json'
+    : 'https://www.iobroker.click/demo-page.0/config.json';

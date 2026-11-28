@@ -14,6 +14,7 @@ import {
     ADAPTERS_LINK,
     BLOG_LATEST_URL,
     BLOG_LINK,
+    CLICK_DEMO_PAGE,
     DOCS_LINK,
     getLink,
     HOME_LINK,
@@ -228,6 +229,17 @@ export const Header = ({ selected, noSearch, onLanguageUpdate, loggedIn, dark }:
                     className={`${classes.link} ${selected === 'installation' ? classes.linkSelected : ''}`}
                 >
                     {tt('menu-installation', 'Install')}
+                </Box>
+
+                {/* to the top of iobroker.click, its hero with the live demo */}
+                <Box
+                    component="a"
+                    href={CLICK_DEMO_PAGE}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={classes.link}
+                >
+                    {tt('menu-templates', 'Templates')}
                 </Box>
 
                 <Tooltip title={I18n.t('tooltip.forum')}>

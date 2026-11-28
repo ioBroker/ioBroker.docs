@@ -8,6 +8,7 @@ import { I18n, type Language } from '../../utils/i18n';
 import {
     ADAPTERS_LINK,
     BLOG_LINK,
+    CLICK_DEMO_PAGE,
     DOCS_LINK,
     HOME_LINK,
     IMPRINT_LINK,
@@ -26,7 +27,7 @@ import DiscordIcon from '../icons/DiscordIcon';
 import InstagramIcon from '../icons/InstagramIcon';
 
 export type MenuItems = 'Adapters' | 'Docs' | 'Blog' | 'Licenses' | 'Profile' | 'Installation';
-export type MenuItemsSmall = 'Forum' | 'Statistik' | 'Impressum' | 'Datenschutz';
+export type MenuItemsSmall = 'Forum' | 'Templates' | 'Statistik' | 'Impressum' | 'Datenschutz';
 
 function Link(props: {
     name: MenuItems | MenuItemsSmall;
@@ -45,6 +46,7 @@ function Link(props: {
         Licenses: 'menu-licenses',
         Installation: 'menu-installation',
         Forum: 'menu-forum',
+        Templates: 'menu-templates',
         Statistik: 'menu-statistics',
         Impressum: 'menu-imprint',
         Datenschutz: 'menu-policy',
@@ -285,6 +287,12 @@ export default function Menu(props: MenuProps): React.JSX.Element {
                                 onClose={props.onClose}
                             />
                             <Link
+                                name="Templates"
+                                selected={props.selected}
+                                url={CLICK_DEMO_PAGE}
+                                onClose={props.onClose}
+                            />
+                            <Link
                                 name="Statistik"
                                 selected={props.selected}
                                 url={STATISTICS_LINK}
@@ -371,6 +379,13 @@ export default function Menu(props: MenuProps): React.JSX.Element {
                                 name="Forum"
                                 selected={props.selected}
                                 url={EXTERNAL_LINKS.FORUM}
+                                onClose={props.onClose}
+                            />
+                            <Link
+                                noDesktop
+                                name="Templates"
+                                selected={props.selected}
+                                url={CLICK_DEMO_PAGE}
                                 onClose={props.onClose}
                             />
                             <Link

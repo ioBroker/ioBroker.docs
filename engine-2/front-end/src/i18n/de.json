@@ -242,6 +242,18 @@
                 }
             }
         },
+        "templates": {
+            "label": "Vorlagen",
+            "title1": "Visualisierungen,",
+            "title2": "live zum Ausprobieren.",
+            "lead": "Auf iobroker.click laufen fertige Oberflächen auf einem echten ioBroker. Sehen Sie sich an, wie ein Dashboard aussehen kann, und nehmen Sie eine Vorlage für Ihr System mit.",
+            "all": "Alle Vorlagen ansehen",
+            "back": "Vorherige Vorlagen",
+            "forward": "Weitere Vorlagen",
+            "open": "Live ansehen",
+            "pause": "Karussell anhalten",
+            "play": "Karussell abspielen"
+        },
         "demo": {
             "label": "WAS KANN ICH DAMIT MACHEN?",
             "title1": "Vom ersten Klick bis zur",
@@ -1027,5 +1039,6 @@
                 "line2": "So lokal, dass sie niemand mehr findet."
             }
         ]
-    }
+    },
+    "menu-templates": "Vorlagen"
 }
