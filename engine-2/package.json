@@ -39,6 +39,7 @@
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "axios": "^1.20.0",
+    "openai": "^7.68.0",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -50,6 +51,7 @@
     "flat=>words.js": "node tasks.mts --flat=>words.js",
     "words.js=>flat": "node tasks.mts --words.js=>flat",
     "translate": "node tasks.mts --translate",
+    "translationMemory": "node tasks.mts --translationMemory",
     "downloadAndSyncOne": "node tasks.mts --downloadAndSyncOne",
     "syncDocsTest": "node tasks.mts --syncDocsTest",
     "downloadAdapterTest": "node tasks.mts --downloadAdapterTest",

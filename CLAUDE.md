@@ -20,7 +20,8 @@ All commands run from `engine-2/` unless noted otherwise.
 npm run buildDocs          # Full 10-step pipeline (clean, blog, adapters, sync, FAQ, docs, copy, build)
 npm run 0.clean            # Remove generated language dirs from frontend
 npm run 2.downloadAdapters # Download adapter READMEs from GitHub
-npm run 5.syncDocs         # Translate docs via Google Cloud Translate (requires GOOGLE_APPLICATION_CREDENTIALS_JSON)
+npm run 5.syncDocs         # Translate docs with a language model on an OpenAI compatible server ("openai": {url, key, model} in /api-key.json, or OPENAI_BASE_URL, OPENAI_API_KEY, TRANSLATION_MODEL)
+npm run translationMemory  # Rebuild the translation memory (engine-2/translation-memory/) from the existing translations - sends nothing
 npm run 8.copyFiles        # Copy processed markdown to front-end/public/<lang>/
 npm run 10.build           # Build frontend only (npm install + vite build in front-end/)
 npm run buildOnly          # Alias for step 10 only
@@ -59,7 +60,9 @@ npm run downloadAdapterTest # Test adapter download
 ESM TypeScript modules, shared by the pipeline steps. `types.mts` holds the common types (`MarkdownHeader`, `MarkdownPart`, `RepoAdapter`, `AdapterContent`, ...):
 - `consts.mts` - paths, languages, adapter types and translated boilerplate texts
 - `utils.mts` - markdown header/body handling, image and badge replacement, file helpers
-- `translation.mts` - Google/Yandex translation and the markdown-aware splitting into translatable parts
+- `translation.mts` - the translation engines (a language model over `/v1/chat/completions` by default, Google with `TRANSLATION_ENGINE=google`) and the older line-based markdown splitting
+- `markdownTranslate.mts` - the current document translation: keeps the markdown tree, sends only the words, checks the shape of the result
+- `translationMemory.mts` - the per-paragraph translation memory: only paragraphs that were never translated go to the engine. Its files are a gitignored cache, rebuilt from the documents for free when missing
 - `documentation.mts` - content.md processing, document translation and copying into the front-end
 - `adapters.mts` - repository download, README preparation and adapters.json
 - `blog.mts`, `faq.mts` - blog posts and FAQ
@@ -96,7 +99,7 @@ The core orchestrator. It and its helpers in `engine-2/build-lib/` are ESM TypeS
 3. Download adapter READMEs from GitHub
 4. Fetch jsonConfig docs
 5. Fetch vis.cordova docs
-6. Sync/translate docs across languages (Google Cloud Translate)
+6. Sync/translate docs across languages (language model on an OpenAI compatible server, with the translation memory)
 7. Process FAQ
 8. Build navigation from `docs/content.md`
 9. Copy files to `front-end/public/<lang>/`

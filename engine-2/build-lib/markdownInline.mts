@@ -145,7 +145,16 @@ export function parseInline(html: string, slots: Slot[], cursor: Cursor = { at: 
         flush();
 
         if (tag.name === 'span' && tag.slot !== undefined) {
-            nodes.push(slots[tag.slot]);
+            const slot = slots[tag.slot];
+            /*
+             * Two pieces of code with nothing between them are one piece of code once written as
+             * markdown: "`AM``PM`" reads back as the code "AM``PM". The source had something between
+             * them; when the translation lost it, a space keeps them apart.
+             */
+            if (slot?.type === 'inlineCode' && nodes[nodes.length - 1]?.type === 'inlineCode') {
+                nodes.push({ type: 'text', value: ' ' } as Node);
+            }
+            nodes.push(slot);
             // its closing tag, if the engine kept one
             const save = cursor.at;
             const close = readTag(html, cursor);

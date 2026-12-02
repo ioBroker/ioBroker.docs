@@ -18,6 +18,7 @@ import * as blog from './build-lib/blog.mts';
 import * as consts from './build-lib/consts.mts';
 import * as utils from './build-lib/utils.mts';
 import * as translation from './build-lib/translation.mts';
+import { ensureTranslationMemory } from './build-lib/translationMemory.mts';
 import { buildSearchIndex } from './build-lib/searchIndex.mts';
 import * as blogSocial from './build-lib/blogSocial.mts';
 import type { BlogContent, LanguageWords, MultiLanguageWords } from './build-lib/types.mts';
@@ -648,13 +649,20 @@ async function main(): Promise<void> {
         languagesFlat2words(`${import.meta.dirname}/front-end/src/`);
     } else if (process.argv.includes('--words.js=>flat')) {
         words2languagesFlat(`${import.meta.dirname}/front-end/src/`);
+    } else if (process.argv.includes('--translationMemory')) {
+        // build the translation memory again out of the documents - costs nothing, drops what is no longer used
+        ensureTranslationMemory(true);
+        console.log('Done');
     } else if (process.argv.includes('--translate')) {
         await translateTask();
+        console.log(translation.translationStats());
         console.log('Done');
     } else if (process.argv.includes('--downloadAndSyncOne')) {
         await downloadAndSyncOne();
     } else if (process.argv.includes('--syncDocsTest')) {
-        documentation.syncDocs('iobroker.shelly');
+        // "-- --adapter=name" translates that adapter instead of shelly - only documents that are out of date are sent
+        const adapter = process.argv.find(arg => arg.startsWith('--adapter='))?.slice('--adapter='.length) || 'shelly';
+        documentation.syncDocs(`iobroker.${adapter}`);
     } else if (process.argv.includes('--downloadAdapterTest')) {
         const content = await adapters.buildAdapterContent('shelly');
         console.log(JSON.stringify(content));

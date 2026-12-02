@@ -4,6 +4,7 @@ import path from 'node:path';
 import * as utils from './utils.mts';
 import * as consts from './consts.mts';
 import * as translation from './translation.mts';
+import { ensureTranslationMemory } from './translationMemory.mts';
 import type { Content, ContentPage, LanguageCode, SyncTask, Translated } from './types.mts';
 
 const IGNORE = ['/adapterref'];
@@ -342,16 +343,40 @@ async function translateFile(
     return true;
 }
 
-/** Translate all documents of one language into another language, one after another */
-function sync2Languages(
+/**
+ * After this many documents in a row failed, the run stops: then it is not one document that
+ * cannot be translated but the engine that does not answer - a wrong key, no credit left.
+ */
+const MAX_FAILURES_IN_A_ROW = 10;
+
+/** Translate one document and copy the media files of its directory along */
+async function syncFile(file: string, fromLang: LanguageCode, toLang: LanguageCode): Promise<void> {
+    console.log(`Sync ${fromLang} => ${toLang} - ${file}`);
+    if (await translateFile(file, fromLang, toLang)) {
+        const parts = file.replace(/\\/g, '/').split('/');
+        parts.pop();
+
+        // Copy media files
+        const fls = utils.getAllFiles(parts.join('/'), false).sort();
+        fls.filter(f => !f.match(/\.md$/) && !f.match(/affiliate\.json$/)).forEach(file =>
+            utils.writeSafe(file.replace(`/${fromLang}/`, `/${toLang}/`), fs.readFileSync(file)),
+        );
+    }
+}
+
+/**
+ * Translate all documents of one language into another language.
+ *
+ * Several at once, as many as the engine copes with. A document that fails is left as it is and
+ * comes again in the next run; it used to stop the whole run.
+ */
+async function sync2Languages(
     fromLang: LanguageCode,
     toLang: LanguageCode,
     testDir: string,
     skipAdapters: boolean,
-    cb?: () => void,
-    files?: string[],
-): void {
-    files ||= utils
+): Promise<void> {
+    let files = utils
         .getAllFiles(consts.SRC_DOC_DIR + fromLang, true)
         .filter(file => !isNeverTranslated(file))
         .filter(file => !skipAdapters || !file.replace(/\\/g, '/').includes('/adapterref/'))
@@ -362,39 +387,27 @@ function sync2Languages(
         files = files.filter(file => file.includes(_testDir));
     }
 
-    if (!files.length) {
-        cb?.();
-        return;
-    }
-
-    const remaining = files;
-    const file = remaining.shift()!;
-    console.log(`Sync ${fromLang} => ${toLang} - ${file}`);
-    void translateFile(file, fromLang, toLang).then(translated => {
-        if (translated) {
-            const parts = file.replace(/\\/g, '/').split('/');
-            parts.pop();
-
-            // Copy media files
-            const fls = utils.getAllFiles(parts.join('/'), false).sort();
-            fls.filter(f => !f.match(/\.md$/) && !f.match(/affiliate\.json$/)).forEach(file =>
-                utils.writeSafe(file.replace(`/${fromLang}/`, `/${toLang}/`), fs.readFileSync(file)),
-            );
+    let next = 0;
+    let failuresInARow = 0;
+    const worker = async (): Promise<void> => {
+        while (next < files.length) {
+            const file = files[next++];
+            try {
+                await syncFile(file, fromLang, toLang);
+                failuresInARow = 0;
+            } catch (error) {
+                console.error(`Cannot translate ${file} from ${fromLang} to ${toLang}: ${String(error)}`);
+                if (++failuresInARow >= MAX_FAILURES_IN_A_ROW) {
+                    // the other workers finish the document they are on, then find nothing left
+                    next = files.length;
+                    throw new Error(`${failuresInARow} documents in a row could not be translated - giving up`, {
+                        cause: error,
+                    });
+                }
+            }
         }
-        setImmediate(() => sync2Languages(fromLang, toLang, testDir, skipAdapters, cb, remaining));
-    });
-}
-
-/** Execute the translation tasks one after another */
-function processTasks(tasks: SyncTask[], testDir: string, skipAdapters: boolean, cb?: () => void): void {
-    if (!tasks?.length) {
-        cb?.();
-    } else {
-        const task = tasks.shift()!;
-        sync2Languages(task.fromLang, task.toLang, testDir, skipAdapters, () =>
-            setTimeout(() => processTasks(tasks, testDir, skipAdapters, cb), 0),
-        );
-    }
+    };
+    await Promise.all(Array.from({ length: translation.parallelDocuments() }, worker));
 }
 
 /**
@@ -420,7 +433,25 @@ export function syncDocs(testDir?: string | (() => void), cb?: () => void, skipA
             tasks.push({ fromLang: lang, toLang: lang2 }),
         ),
     );
-    processTasks(tasks, testDir || '', !!skipAdapters, cb);
+
+    // before anything is sent: what was translated before must be known, or it is paid for again
+    ensureTranslationMemory();
+
+    const run = async (): Promise<void> => {
+        for (const task of tasks) {
+            await sync2Languages(task.fromLang, task.toLang, (testDir as string) || '', !!skipAdapters);
+        }
+    };
+    void run()
+        .then(() => {
+            console.log(translation.translationStats());
+            cb?.();
+        })
+        .catch((error: unknown) => {
+            console.log(translation.translationStats());
+            console.error(error);
+            process.exit(1);
+        });
 }
 
 /** Copy all documents of a directory recursively into the front-end */

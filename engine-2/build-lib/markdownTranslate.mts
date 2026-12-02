@@ -49,8 +49,10 @@ const NO_TRANSLATE_END = /^<!--\s*\/\s*notranslate\s*-->$/i;
 /**
  * How much text goes into one request.
  *
- * Google takes far more than this in one go, but a smaller payload keeps a single failure cheap
- * and makes the answer easier to check: every chunk is verified on its own.
+ * The engine takes far more than this in one go, but a smaller payload keeps a single failure cheap
+ * and makes the answer easier to check: every chunk is verified on its own. It is also
+ * what keeps an answer below the token limit a server sets by default - six thousand characters of
+ * Russian are some three thousand tokens.
  */
 const CHUNK_LIMIT = 6000;
 
@@ -123,7 +125,38 @@ const PROPER_NAMES = new Set(
 );
 
 function isProperName(value: string): boolean {
-    return PROPER_NAMES.has(value.trim().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '').toLowerCase());
+    return PROPER_NAMES.has(
+        value
+            .trim()
+            .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
+            .toLowerCase(),
+    );
+}
+
+/**
+ * What of a value travels: the words without the whitespace at both ends, or null when the value
+ * is not sent at all - blank, nothing but digits and punctuation, or a name that means nothing in
+ * any other language.
+ *
+ * The whitespace at the ends of a block belongs to the document, not to the sentence: the engine
+ * hands the words back without it. Only the core travels, the rest is put back. The core is also
+ * what the translation memory is keyed with, so both have to cut it the same way.
+ */
+function coreOf(value: string): { leading: string; core: string; trailing: string } | null {
+    /*
+     * Asked of the words only. The tags of the payload carry letters of their own - "span",
+     * "translate" - so a table cell holding nothing but two pieces of code used to count as text: it
+     * was sent, cost a request, and its key, the same for every such cell of the site, came back from
+     * the memory with the space between the two placeholders lost, which turned "`ate` `att`" into a
+     * single piece of code.
+     */
+    const words = value.replace(/<[^>]*>/g, '').replace(/&[a-z]+;|&#\d+;/gi, ' ');
+    if (!words.trim() || !isWorthTranslating(words) || isProperName(words)) {
+        return null;
+    }
+    const leading = /^\s*/.exec(value)![0];
+    const trailing = /\s*$/.exec(value)![0];
+    return { leading, core: value.slice(leading.length, value.length - trailing.length), trailing };
 }
 
 function escapeHtml(value: string): string {
@@ -152,38 +185,15 @@ function unescapeHtml(value: string): string {
  */
 export function collectRuns(tree: Root): TextRun[] {
     const runs: TextRun[] = [];
-    let skipping = false;
 
     const add = (value: string, apply: (translated: string) => void): void => {
-        if (skipping || !value.trim() || !isWorthTranslating(value) || isProperName(value)) {
-            return;
+        const cut = coreOf(value);
+        if (cut) {
+            runs.push({ id: runs.length, value: cut.core, apply: text => apply(cut.leading + text + cut.trailing) });
         }
-        /*
-         * The whitespace at the ends of a block belongs to the document, not to the sentence: the
-         * engine hands the words back without it. Only the core travels, the rest is put back.
-         */
-        const leading = /^\s*/.exec(value)![0];
-        const trailing = /\s*$/.exec(value)![0];
-        const core = value.slice(leading.length, value.length - trailing.length);
-        runs.push({ id: runs.length, value: core, apply: text => apply(leading + text + trailing) });
     };
 
-    visit(tree, (node: Node & { value?: string; children?: Node[] }) => {
-        if (node.type === 'html' && typeof node.value === 'string') {
-            const html = node.value.trim();
-            if (NO_TRANSLATE_START.test(html)) {
-                skipping = true;
-            } else if (NO_TRANSLATE_END.test(html)) {
-                skipping = false;
-            }
-            return;
-        }
-
-        // everything whose children are words: paragraphs, headings, table cells
-        if (!BLOCKS.has(node.type) || !node.children) {
-            return;
-        }
-
+    visitBlocks(tree, node => {
         const slots: Slot[] = [];
         const html = renderInline(node.children, slots);
         add(html, translated => (node.children = parseInline(translated, slots)));
@@ -205,12 +215,156 @@ export function collectRuns(tree: Root): TextRun[] {
                 add(escapeHtml(held.title), translated => (held.title = unescapeHtml(translated)));
             }
         }
-
-        // its children have been dealt with as one - do not walk into them again
-        return SKIP;
     });
 
     return runs;
+}
+
+/** A node whose children are words: a paragraph, a heading, a table cell */
+type Block = Node & { children: Node[]; depth?: number };
+
+/**
+ * Calls `onBlock` for every block that is translated, in the order it is read in, and leaves out
+ * what stands between `<!-- notranslate -->` and `<!-- /notranslate -->`.
+ *
+ * `collectRuns` and the translation memory both walk the document this way, so the n-th block of
+ * a document is the same block for both of them.
+ */
+function visitBlocks(tree: Root, onBlock: (node: Block) => void): void {
+    let skipping = false;
+
+    visit(tree, (node: Node & { value?: string; children?: Node[] }) => {
+        if (node.type === 'html' && typeof node.value === 'string') {
+            const html = node.value.trim();
+            if (NO_TRANSLATE_START.test(html)) {
+                skipping = true;
+            } else if (NO_TRANSLATE_END.test(html)) {
+                skipping = false;
+            }
+            return;
+        }
+
+        // everything whose children are words: paragraphs, headings, table cells
+        if (!BLOCKS.has(node.type) || !node.children) {
+            return;
+        }
+
+        if (!skipping) {
+            onBlock(node as Block);
+        }
+
+        // its children are dealt with as one - do not walk into them again
+        return SKIP;
+    });
+}
+
+/**
+ * Everything of a block except its words, in the order it is read in: the bold, italic and struck
+ * through runs, the links, the code, the images.
+ *
+ * The same thing `shapeOf` looks at for the whole document, so a translation whose block has the
+ * same inline shape as the source cannot be what makes the document fail the check at the end.
+ * An image is known by its file name only: `replaceImages` in documentation.mts points the image of
+ * a translated document back into the folder of the source, so the path differs while the picture
+ * is the same.
+ */
+function inlineShapeOf(children: Node[]): string[] {
+    const shape: string[] = [];
+    const walk = (nodes: Node[]): void => {
+        for (const child of nodes) {
+            const node = child as Node & { url?: string; value?: string; children?: Node[] };
+            if (node.type === 'text') {
+                continue;
+            }
+            if (node.type === 'image') {
+                shape.push(`image:${(node.url || '').split('/').pop()}`);
+            } else if (node.type === 'link') {
+                shape.push(`link:${node.url ?? ''}`);
+            } else if (node.children) {
+                shape.push(node.type);
+            } else {
+                shape.push(`${node.type}:${node.value ?? ''}`);
+            }
+            if (node.children) {
+                walk(node.children);
+                shape.push(`/${node.type}`);
+            }
+        }
+    };
+    walk(children);
+    return shape;
+}
+
+/**
+ * The pairs of source and translation a document and its existing translation hold, for the
+ * translation memory - in the form the memory is asked with: the core of a run of the source as
+ * `collectRuns` cuts it, and what the engine would have answered for it.
+ *
+ * This only works because `translateMarkdown` keeps the shape of a document: the n-th paragraph of
+ * the translation is the translation of the n-th paragraph of the source. A translation that does
+ * not have the same blocks of the same kind - one the old engine made, or one of a different version
+ * of the source - gives nothing, rather than pairs that do not belong together.
+ *
+ * A block is only taken when its bold, italic, links and code stand in the translation exactly as
+ * in the source. Google lost a bold word here and there; taken from the memory, such a block would
+ * change the shape of the document, and the whole document would end up with the old engine.
+ *
+ * @param source the source document as it was translated
+ * @param translated its translation
+ */
+export function pairTranslation(source: string, translated: string): [string, string][] {
+    const blocksOf = (markdown: string): Block[] => {
+        const blocks: Block[] = [];
+        visitBlocks(parseForTranslation(processor(), markdown), node => blocks.push(node));
+        return blocks;
+    };
+    const sourceBlocks = blocksOf(source);
+    const translatedBlocks = blocksOf(translated);
+
+    if (
+        sourceBlocks.length !== translatedBlocks.length ||
+        sourceBlocks.some(
+            (block, i) => block.type !== translatedBlocks[i].type || block.depth !== translatedBlocks[i].depth,
+        )
+    ) {
+        return [];
+    }
+
+    const pairs: [string, string][] = [];
+    const keep = (from: string, to: string): void => {
+        const cutFrom = coreOf(from);
+        const cutTo = to.trim();
+        if (cutFrom && cutTo) {
+            pairs.push([cutFrom.core, cutTo]);
+        }
+    };
+
+    sourceBlocks.forEach((block, i) => {
+        if (
+            inlineShapeOf(block.children).join('\u0000') !== inlineShapeOf(translatedBlocks[i].children).join('\u0000')
+        ) {
+            return;
+        }
+
+        // the same shape means the placeholders are numbered the same way in both
+        const sourceSlots: Slot[] = [];
+        const translatedSlots: Slot[] = [];
+        const sourceHtml = renderInline(block.children, sourceSlots);
+        keep(sourceHtml, renderInline(translatedBlocks[i].children, translatedSlots));
+
+        translatedSlots.forEach((slot, j) => {
+            const to = slot as Node & { alt?: string | null; title?: string | null };
+            const from = sourceSlots[j] as Node & { alt?: string | null; title?: string | null };
+            if (typeof from.alt === 'string' && typeof to.alt === 'string') {
+                keep(escapeHtml(from.alt), escapeHtml(to.alt));
+            }
+            if (typeof from.title === 'string' && typeof to.title === 'string') {
+                keep(escapeHtml(from.title), escapeHtml(to.title));
+            }
+        });
+    });
+
+    return pairs;
 }
 
 /**
@@ -276,34 +430,64 @@ export function chunkRuns(runs: TextRun[], limit = CHUNK_LIMIT): TextRun[][] {
  * come back with the paragraph split and a following line of dashes turned into a heading. That
  * changes the document, not just its spelling, and it is not something to discover in production.
  *
+ * Inside a paragraph, a heading or a table cell only counts what it holds, not in which order: a
+ * translation puts the bold word and the code where its own grammar wants them. "Click **Save** in
+ * `Admin`" is "Klicken Sie in `Admin` auf **Speichern**" - the same block, and the strict order
+ * would have thrown it out and sent the whole document to the old engine. A lost link, a lost
+ * piece of code or a paragraph that became two is still caught.
+ *
  * @param tree a parsed document
  */
 function shapeOf(tree: Root): string[] {
     const shape: string[] = [];
 
-    visit(tree, (node: Node & { url?: string; value?: string; depth?: number; lang?: string | null }) => {
+    const signatureOf = (
+        node: Node & { url?: string; value?: string; depth?: number; lang?: string | null },
+    ): string | null => {
         switch (node.type) {
             case 'text':
             case 'yaml':
             case 'toml':
                 // the words are what changes - they are not part of the shape
-                break;
+                return null;
             case 'link':
             case 'image':
-                shape.push(`${node.type}:${node.url ?? ''}`);
-                break;
+                return `${node.type}:${node.url ?? ''}`;
             case 'code':
-                shape.push(`code:${node.lang ?? ''}:${node.value ?? ''}`);
-                break;
+                return `code:${node.lang ?? ''}:${node.value ?? ''}`;
             case 'inlineCode':
             case 'html':
-                shape.push(`${node.type}:${node.value ?? ''}`);
-                break;
+                return `${node.type}:${node.value ?? ''}`;
             case 'heading':
-                shape.push(`heading:${node.depth ?? ''}`);
-                break;
+                return `heading:${node.depth ?? ''}`;
             default:
-                shape.push(node.type);
+                return node.type;
+        }
+    };
+
+    const inlineOf = (children: Node[], into: string[]): void => {
+        for (const child of children) {
+            const signature = signatureOf(child);
+            if (signature !== null) {
+                into.push(signature);
+            }
+            const nested = (child as Node & { children?: Node[] }).children;
+            if (nested) {
+                inlineOf(nested, into);
+            }
+        }
+    };
+
+    visit(tree, (node: Node & { children?: Node[] }) => {
+        const signature = signatureOf(node);
+        if (signature !== null) {
+            shape.push(signature);
+        }
+        if (BLOCKS.has(node.type) && node.children) {
+            const inline: string[] = [];
+            inlineOf(node.children, inline);
+            shape.push(...inline.sort());
+            return SKIP;
         }
     });
 
@@ -352,15 +536,45 @@ function trimRaggedTables(tree: Root): void {
 export type HtmlTranslator = (html: string) => Promise<string>;
 
 /**
+ * Where translations of single runs are kept between two runs of the build - see
+ * translationMemory.mts. Asked with the core of a run, as `collectRuns` cuts it.
+ */
+export interface TranslationCache {
+    get(source: string): string | undefined;
+    set(source: string, translated: string): void;
+}
+
+/** The document as `translateMarkdown` reads it - parsed, and with its tables cut to the width of their header */
+function parseForTranslation(md: ReturnType<typeof processor>, markdown: string): Root {
+    const tree = md.parse(markdown);
+    trimRaggedTables(tree);
+    return tree;
+}
+
+/** Throws if two shapes differ, naming the first place where they do */
+function assertSameShape(before: string[], after: string[], what: string): void {
+    if (before.join('\u0000') !== after.join('\u0000')) {
+        const at = before.findIndex((entry, i) => entry !== after[i]);
+        throw new Error(
+            `${what}: at position ${at} it read ${JSON.stringify(before[at])} and now reads ${JSON.stringify(after[at])}`,
+        );
+    }
+}
+
+/**
  * Translates a markdown document.
  *
  * @param markdown the document, frontmatter included
  * @param translateHtml sends one HTML payload to the translation engine
+ * @param memory the runs translated before - only what is not in there is sent
  */
-export async function translateMarkdown(markdown: string, translateHtml: HtmlTranslator): Promise<string> {
+export async function translateMarkdown(
+    markdown: string,
+    translateHtml: HtmlTranslator,
+    memory?: TranslationCache,
+): Promise<string> {
     const md = processor();
-    const tree = md.parse(markdown);
-    trimRaggedTables(tree);
+    const tree = parseForTranslation(md, markdown);
     const runs = collectRuns(tree);
 
     if (!runs.length) {
@@ -368,23 +582,53 @@ export async function translateMarkdown(markdown: string, translateHtml: HtmlTra
         return markdown;
     }
 
-    for (const chunk of chunkRuns(runs)) {
-        const answer = await translateHtml(buildPayload(chunk));
-        const translated = parsePayload(answer);
+    const before = shapeOf(parseForTranslation(md, markdown));
 
-        const missing = chunk.filter(run => !translated.has(run.id));
-        if (missing.length) {
-            throw new Error(
-                `The translation lost ${missing.length} of ${chunk.length} paragraphs (ids ${missing
-                    .map(run => run.id)
-                    .join(', ')}) - the document is left untranslated rather than half translated`,
-            );
-        }
+    /*
+     * A document whose markdown does not survive being written back fails the check at the end,
+     * whatever the translation did - seven of the eighteen hundred sources are like that. Finding
+     * it out here costs nothing; at the end it has been paid for, and then the old engine pays for
+     * the same document a second time.
+     */
+    assertSameShape(before, shapeOf(md.parse(md.stringify(tree))), 'The document does not survive being written back');
 
-        for (const run of chunk) {
-            run.apply(translated.get(run.id)!);
+    /*
+     * A paragraph that was translated before is taken from the memory. That is what makes a change
+     * to one sentence of a readme cost one sentence: the hash in the header only says that the
+     * document changed, not where.
+     */
+    const pending = runs.filter(run => {
+        const known = memory?.get(run.value);
+        if (known === undefined) {
+            return true;
         }
-    }
+        run.apply(known);
+        return false;
+    });
+
+    // the chunks are independent of each other; how many run at once is the engine's business
+    const fresh: [string, string][] = [];
+    await Promise.all(
+        chunkRuns(pending).map(async chunk => {
+            const answer = await translateHtml(buildPayload(chunk));
+            const translated = parsePayload(answer);
+
+            const missing = chunk.filter(run => !translated.has(run.id));
+            if (missing.length) {
+                throw new Error(
+                    `The translation lost ${missing.length} of ${chunk.length} paragraphs (ids ${missing
+                        .map(run => run.id)
+                        .join(', ')}) - the document is left untranslated rather than half translated`,
+                );
+            }
+
+            for (const run of chunk) {
+                const text = translated.get(run.id)!;
+                run.apply(text);
+                fresh.push([run.value, text]);
+            }
+        }),
+    );
 
     const result = md.stringify(tree);
 
@@ -394,16 +638,14 @@ export async function translateMarkdown(markdown: string, translateHtml: HtmlTra
      * A document that does not survive this is handed back untouched, so the caller can fall back
      * to the older `translateMD` instead of writing something broken.
      */
-    const original = md.parse(markdown);
-    trimRaggedTables(original);
-    const before = shapeOf(original);
-    const after = shapeOf(md.parse(result));
-    if (before.join('\u0000') !== after.join('\u0000')) {
-        const at = before.findIndex((entry, i) => entry !== after[i]);
-        throw new Error(
-            `The document did not survive being written back: at position ${at} it read ` +
-                `${JSON.stringify(before[at])} and now reads ${JSON.stringify(after[at])}`,
-        );
+    assertSameShape(before, shapeOf(md.parse(result)), 'The document did not survive being written back');
+
+    /*
+     * Only now into the memory: a translation that broke the document would break it again the next
+     * time it came out of there, and send the document to the old engine on every run.
+     */
+    for (const [source, translated] of fresh) {
+        memory?.set(source, translated);
     }
 
     return result;
