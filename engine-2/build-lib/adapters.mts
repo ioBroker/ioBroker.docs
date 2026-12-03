@@ -171,7 +171,7 @@ function prepareAdapterReadme(
 
     if (!repo) {
         console.error(
-            `File possibly deleted from repository, but still in docs (${data.editLink}). Run "npm run remove -- --<adapterName>" to remove it`,
+            `File possibly deleted from repository, but still in docs (${data.editLink}). The next "npm run 2.downloadAdapters" removes it, or "npm run remove -- --<adapterName>" now`,
         );
         return undefined;
     }
@@ -888,9 +888,62 @@ function downloadStatistics(): Promise<Statistics> {
 }
 
 /**
+ * Delete the documents of every adapter the repository no longer lists, in all languages.
+ *
+ * Nothing downloads them again, so they stayed for good: with no entry they have no version, no
+ * logo and no place in adapters.json, and step 8 complained about them on every build without
+ * doing anything. Seven had piled up (link, sonus, tileboard, ...) until they were taken out by
+ * hand. The copies in the front-end go with them.
+ *
+ * An answer that lists less than half of what is documented is not believed: an almost empty
+ * repository would otherwise wipe the whole adapter documentation.
+ *
+ * @param repo the latest repository, the one the adapters are downloaded from
+ */
+export function removeVanishedAdapters(repo: Repository): void {
+    const listed = new Set(Object.keys(repo));
+    const documented = new Set<string>();
+    const vanished: { adapter: string; lang: LanguageCode }[] = [];
+
+    consts.LANGUAGES.forEach(lang => {
+        const root = `${consts.SRC_DOC_DIR + lang}/adapterref/`;
+        if (!fs.existsSync(root)) {
+            return;
+        }
+        fs.readdirSync(root, { withFileTypes: true })
+            .filter(entry => entry.isDirectory() && entry.name.startsWith('iobroker.'))
+            .forEach(entry => {
+                const adapter = entry.name.replace('iobroker.', '');
+                documented.add(adapter);
+                if (!listed.has(adapter)) {
+                    vanished.push({ adapter, lang });
+                }
+            });
+    });
+
+    if (listed.size < documented.size / 2) {
+        console.error(
+            `The repository lists only ${listed.size} adapters, ${documented.size} are documented - nothing is removed`,
+        );
+        return;
+    }
+
+    vanished.forEach(({ adapter, lang }) => {
+        fs.rmSync(`${consts.SRC_DOC_DIR + lang}/adapterref/iobroker.${adapter}`, { recursive: true, force: true });
+        fs.rmSync(`${consts.FRONT_END_DIR + lang}/adapterref/iobroker.${adapter}`, { recursive: true, force: true });
+    });
+
+    const names = [...new Set(vanished.map(item => item.adapter))].sort();
+    if (names.length) {
+        console.log(`Removed ${names.length} adapters the repository no longer lists: ${names.join(', ')}`);
+    }
+}
+
+/**
  * Download stable and the latest repositories, apply versions from stable to the latest repo,
  * execute processAdapter for every adapter (it downloads the readme from repo and stores it in docs)
- * and then save adapters.json with the full list of adapters.
+ * and then save adapters.json with the full list of adapters. A full run also deletes the documents
+ * of the adapters that are no longer in the repository.
  *
  * @param adapter only process this adapter
  * @param _noDownload unused, kept for compatibility with the original signature
@@ -898,6 +951,10 @@ function downloadStatistics(): Promise<Statistics> {
 export async function buildAdapterContent(adapter?: string | boolean, _noDownload?: boolean): Promise<AdapterContent> {
     const adapterName: string | undefined = typeof adapter === 'string' ? adapter : undefined;
     const repo = await downloadRepo();
+
+    if (!adapterName) {
+        removeVanishedAdapters(repo);
+    }
 
     const content: AdapterContent = {
         pages: {

@@ -19,7 +19,7 @@ All commands run from `engine-2/` unless noted otherwise.
 ```bash
 npm run buildDocs          # Full 10-step pipeline (clean, blog, adapters, sync, FAQ, docs, copy, build)
 npm run 0.clean            # Remove generated language dirs from frontend
-npm run 2.downloadAdapters # Download adapter READMEs from GitHub
+npm run 2.downloadAdapters # Download adapter READMEs from GitHub, delete the docs of adapters the repository no longer lists
 npm run 5.syncDocs         # Translate docs with a language model on an OpenAI compatible server ("openai": {url, key, model, reasoningEffort} in /api-key.json, or OPENAI_BASE_URL, OPENAI_API_KEY, TRANSLATION_MODEL, TRANSLATION_REASONING_EFFORT)
 npm run translationMemory  # Rebuild the translation memory (engine-2/translation-memory/) from the existing translations - sends nothing
 npm run 8.copyFiles        # Copy processed markdown to front-end/public/<lang>/
