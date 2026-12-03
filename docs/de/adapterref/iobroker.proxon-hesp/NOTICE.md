@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.proxon-hesp/NOTICE.md
 title: Quellen und Danksagungen
-hash: AfA3w94aoXfyWKMzctMTvvHHLFLZhz0EC2w/xe/r1dg=
+hash: CZ7IWygTqruDGZmkvFeapwt/+hRWtAgvyt+XyS+pfJw=
 ---
 # Quellen und Danksagung
 
@@ -35,6 +35,8 @@ Das Wissen über das Protokoll und die Datenpunkte stammt aus folgenden Quellen:
   > Der obige Urheberrechtshinweis und dieser Genehmigungshinweis müssen in allen Kopien oder wesentlichen Teilen der Software enthalten sein.
   >
   > DIE SOFTWARE WIRD OHNE MÄNGELGEWÄHR UND OHNE JEGLICHE AUSDRÜCKLICHE ODER STILLSCHWEIGENDE GEWÄHRLEISTUNG, EINSCHLIESSLICH, ABER NICHT BESCHRÄNKT AUF DIE GEWÄHRLEISTUNG DER MARKTGÄNGIGKEIT, DER EIGNUNG FÜR EINEN BESTIMMTEN ZWECK UND DER NICHTVERLETZUNG VON RECHTEN DRITTER, BEREITGESTELLT. IN KEINEM FALL HAFTEN DIE AUTOREN ODER COPYRIGHT-INHABER FÜR ANSPRÜCHE, SCHÄDEN ODER SONSTIGE HAFTUNG, UNABHÄNGIG DAVON, OB DIESE AUF VERTRAG, UNERLAUBTER HANDLUNG ODER ANDERWEITIG BERUHEN UND IM ZUSAMMENHANG MIT DER SOFTWARE ODER DEREN NUTZUNG ODER ANDEREN UMSTÄNDEN ENTSTEHEN.
+- **Zimmermann – „Modbus Liste FWT2.0 ver2“**, öffentlich geteilt in ioBroker/AdapterRequests#223,
+  <https://github.com/ioBroker/AdapterRequests/issues/223>. Beschreibt das Modbus-Modul, nicht HESP; nur zur Benennung von Parametern genutzt, deren Wert, Einheit und Bereich passen (als vermutlich gekennzeichnet). Aus der Liste wird nichts weitergegeben.
 - Eigene Busmitschnitte und Lese-Anfragen an einer Anlage (FWT 2-R, BDE Comfort) mit Raummodulen (Adressen 10-15) und einem Luftqualitätssensor (Adresse 40, meldet sich als „LQS-CO2RH…“).
 
 Alle Zuordnungen beruhen auf Beobachtungen, nicht auf Herstellerunterlagen.
@@ -73,6 +75,8 @@ Protokoll- und Datenpunktwissen stammt aus folgenden Quellen:
   > Der obige Urheberrechtshinweis und dieser Genehmigungshinweis müssen in allen Kopien oder wesentlichen Teilen der Software enthalten sein.
   >
   > DIE SOFTWARE WIRD OHNE MÄNGELGEWÄHR UND OHNE JEGLICHE AUSDRÜCKLICHE ODER STILLSCHWEIGENDE GEWÄHRLEISTUNG, EINSCHLIESSLICH, ABER NICHT BESCHRÄNKT AUF DIE GEWÄHRLEISTUNG DER MARKTGÄNGIGKEIT, DER EIGNUNG FÜR EINEN BESTIMMTEN ZWECK UND DER NICHTVERLETZUNG VON RECHTEN DRITTER, BEREITGESTELLT. IN KEINEM FALL HAFTEN DIE AUTOREN ODER COPYRIGHT-INHABER FÜR ANSPRÜCHE, SCHÄDEN ODER SONSTIGE HAFTUNG, UNABHÄNGIG DAVON, OB DIESE AUF VERTRAG, UNERLAUBTER HANDLUNG ODER ANDERWEITIG BERUHEN UND IM ZUSAMMENHANG MIT DER SOFTWARE ODER DEREN NUTZUNG ODER ANDEREN UMSTÄNDEN ENTSTEHEN.
+- **Zimmermann – „Modbus Liste FWT2.0 ver2“**, öffentlich geteilt in ioBroker/AdapterRequests#223,
+  <https://github.com/ioBroker/AdapterRequests/issues/223>. Beschreibt das Modbus-Modul, nicht HESP; nur zur Benennung von Parametern genutzt, deren Wert, Einheit und Bereich passen (als vermutlich gekennzeichnet). Aus der Liste wird nichts weitergegeben.
 - Eigene Busmitschnitte und Lese-Anfragen an einer Anlage (FWT 2-R, BDE Comfort) mit Raummodulen (Adressen 10–15) und einem Luftqualitätssensor (Adresse 40, meldet sich als „LQS-CO2RH…“).
 
 Alle Zuordnungen beruhen auf Beobachtungen, nicht auf Herstellerunterlagen.

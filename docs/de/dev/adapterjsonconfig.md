@@ -3,47 +3,52 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/dev/adapterjsonconfig.md
 title: ioBroker JSON-Konfiguration: Ein Leitfaden für Anfänger
-hash: hKksmnszE7XHKUVoqZCbIvdKrfbxyiNMw1NwkshDjuk=
+hash: +q/Ab4D4EFnJW1pxITEm3VegvD17jdAFEyDk+Wrgy4g=
 ---
-# IoBroker JSON-Konfiguration: Ein Leitfaden für Anfänger
-Diese Anleitung erklärt, wie Sie Konfigurationsoptionen für Ihren ioBroker-Adapter mithilfe von JSON definieren. Dieser Ansatz bietet eine benutzerfreundlichere und flexiblere Möglichkeit, die Adaptereinstellungen innerhalb der ioBroker-Administrationsoberfläche zu verwalten.
+# ioBroker-JSON-Konfiguration: Ein Leitfaden für Einsteiger
+
+Dieser Leitfaden erklärt, wie Sie Konfigurationsoptionen für Ihren ioBroker-Adapter mithilfe von JSON definieren. Dieser Ansatz bietet eine benutzerfreundlichere und flexiblere Möglichkeit, Adaptereinstellungen in der ioBroker-Admin-Oberfläche zu verwalten.
 
 ## Was Sie benötigen
+
 - ioBroker Admin Version 6 (oder neuer)
 - Grundlegendes Verständnis der JSON-Syntax
 
 ## Vorteile der JSON-Konfiguration
+
 - Verbesserte Benutzerfreundlichkeit bei der Konfiguration von Adaptern
 - Einfachere Integration komplexer Konfigurationsoptionen
 - Klare Trennung zwischen Adaptercode und Konfiguration
 
 ## Erste Schritte
+
 1. **Konfigurationsdatei definieren:**
 
-- Erstellen Sie eine Datei namens `jsonConfig.json` oder `jsonConfig.json5` im Admin-Verzeichnis Ihres Adapters.
-- JSON5 ist eine Erweiterung von JSON, die Kommentare ermöglicht und dadurch die Lesbarkeit der Konfigurationsdatei verbessert.
+   - Erstellen Sie eine Datei mit dem Namen `jsonConfig.json` oder `jsonConfig.json5` im Admin-Verzeichnis Ihres Adapters.
+   - JSON5 ist eine Obermenge von JSON, die Kommentare erlaubt und die Konfigurationsdatei dadurch besser lesbar macht.
 
 2. **JSON-Konfiguration aktivieren:**
 
-- Fügen Sie in der `io-package.json`-Datei Ihres Adapters die folgende Zeile unter dem Abschnitt `common` hinzu:
+   - Fügen Sie in der Datei `io-package.json` Ihres Adapters unter dem Abschnitt `common` die folgende Zeile hinzu:
 
-```json
-{
-    "common": {
-        "adminUI": {
-            "config": "json"
-        }
-    }
-}
-```
+   ```json
+   {
+       "common": {
+           "adminUI": {
+               "config": "json"
+           }
+       }
+   }
+   ```
 
-3. **Struktur der Konfigurationsdatei:**
+3. **Aufbau der Konfigurationsdatei:**
 
-Die Konfigurationsdatei definiert eine hierarchische Struktur von Registerkarten, Bereichen und Steuerelementen. Jedes Element verfügt über spezifische Attribute, die sein Verhalten und sein Erscheinungsbild in der Admin-Oberfläche bestimmen.
+   Die Konfigurationsdatei definiert eine hierarchische Struktur aus Tabs, Panels und Steuerelementen. \
+   Jedes Element besitzt bestimmte Attribute, die sein Verhalten und sein Erscheinungsbild in der Admin-Oberfläche festlegen.
 
-jsonConfig stellt automatisch sicher, dass die gesammelten Daten als Konfigurationsdaten für den Adapter aufgezeichnet und intern gespeichert werden, sodass sie im Adapter abgerufen und weiterverarbeitet werden können.
+   jsonConfig stellt automatisch sicher, dass die erfassten Daten als Konfigurationsdaten des Adapters gespeichert werden. Sie werden intern abgelegt, sodass sie im Adapter abgerufen und weiterverarbeitet werden können.
 
-Das folgende Beispiel würde das folgende Konfigurationsobjekt erzeugen:
+   Das folgende Beispiel erzeugt das folgende Konfigurationsobjekt:
 
 ```json5
 {
@@ -57,9 +62,10 @@ Das folgende Beispiel würde das folgende Konfigurationsobjekt erzeugen:
 }
 ```
 
-Attributnamen, die mit "\_" beginnen, werden nicht im Objekt gespeichert.
+_Beginnt der Attributname mit "\_", wird er nicht im Objekt gespeichert._
 
 ## Beispiel einer jsonConfig mit mehreren Tabs
+
 ```json5
 {
     "type": "tabs",
@@ -106,11 +112,13 @@ Attributnamen, die mit "\_" beginnen, werden nicht im Objekt gespeichert.
 }
 ```
 
-Weitere Beispiele finden sich in vielen anderen Adaptern auf GitHub im jeweiligen Admin-Verzeichnis.
+Weitere Beispiele finden Sie in vielen anderen Adaptern auf GitHub im jeweiligen Admin-Verzeichnis.
 
-## Unterstützung für die Entwicklung von Tools
+## Unterstützung für Entwicklungswerkzeuge
+
 ### VS Code
-Um die Validierung der jsonConfig in VS Code zu aktivieren, muss der folgende Abschnitt zur Datei ".vscode/settings.json" hinzugefügt werden.
+
+Um die Validierung der jsonConfig in VS Code zu aktivieren, muss der folgende Abschnitt in der Datei ".vscode/settings.json" ergänzt werden.
 
 ```json5
     "json.schemas": [
@@ -121,89 +129,97 @@ Um die Validierung der jsonConfig in VS Code zu aktivieren, muss der folgende Ab
     ]
 ```
 
-## Gemeinsame Steuerelemente
-Eine jsonConfig besteht aus mehreren hierarchisch strukturierten Elementen. Jedes Element kann einem der folgenden Typen angehören. Einige Elemente können weitere untergeordnete Elemente enthalten.
+## Gängige Steuerelemente
 
-Sie können fast alle Komponenten in Aktion sehen, wenn Sie diesen Adapter testen: [jsonconfig-demo](https://github.com/mcm4iob/ioBroker.jsonconfig-demo).\ Sie können ihn über das GitHub-Symbol im Adminbereich installieren, indem Sie `iobroker.jsonconfig-demo` auf der Registerkarte npm eingeben.
+Eine jsonConfig besteht aus mehreren Elementen, die hierarchisch aufgebaut sind. \
+Jedes der Elemente kann von einem der folgenden Typen sein.\
+Manche Elemente können weitere untergeordnete Elemente enthalten.
 
-- [** `accordion`:**](#accordion) Akkordeon-Element für ausklappbare Inhalte (Admin 6.6.0 oder neuer)
-- [** `alive`:**](#alive) Zeigt an, ob eine Instanz ausgeführt wird (schreibgeschützt)
+Fast alle Komponenten sehen Sie in Aktion, wenn Sie diesen Adapter testen: [jsonconfig-demo](https://github.com/mcm4iob/ioBroker.jsonconfig-demo).\
+Sie können ihn über das GitHub-Symbol im Admin installieren, indem Sie `iobroker.jsonconfig-demo` auf dem npm-Tab eingeben.
+
+- [** `accordion`:**](#accordion) Akkordeon-Element für einklappbare Inhalte (Admin 6.6.0 oder neuer)
+- [** `alive`:**](#alive) Zeigt an, ob eine Instanz läuft (nur lesbar)
 - [** `autocomplete`:**](#autocomplete) Eingabefeld mit Autovervollständigungsvorschlägen
-- [** `autocompleteSendTo`:**](#autocompletesendto) Autocomplete-Steuerelement mit Instanzwerten zum Senden von Daten
+- [** `autocompleteSendTo`:**](#autocompletesendto) Autovervollständigungs-Steuerelement mit Instanzwerten zum Senden von Daten
 - [** `certificate`:**](#certificate) Verwaltet Zertifikate für sichere Verbindungen
-- [** `certificateCollection`:**](#certificatecollection) Wählt eine Sammlung für Let's Encrypt-Zertifikate aus
+- [** `certificateCollection`:**](#certificatecollection) Wählt eine Sammlung für Let's-Encrypt-Zertifikate aus
 - [** `certificates`:**](#certificates) Universeller Typ zur Verwaltung verschiedener Zertifikatstypen (ab Admin 6.4.0)
 - [** `checkbox`:**](#checkbox) Kontrollkästchen für boolesche Werte
-- [** `checkDocker`:**](#checkdocker) Spezielle Komponente zur Überprüfung, ob Docker verfügbar ist, und falls ja, kann ein Kontrollkästchen aktiviert werden (ab Admin 7.8.0)
-- [** `checkLicense`:**](#checklicense) Eine spezielle Komponente zur Online-Lizenzprüfung
-- [** `chips`:**](#chips) Der Benutzer kann Wörter eingeben, die einem Array hinzugefügt werden.
+- [** `checkDocker`:**](#checkdocker) Spezielle Komponente, die prüft, ob Docker verfügbar ist, und falls ja, ein Kontrollkästchen aktivieren lässt (ab Admin 7.8.0)
+- [** `checkLicense`:**](#checklicense) Sehr spezielle Komponente zur Online-Prüfung der Lizenz
+- [** `chips`:**](#chips) Benutzer können Wörter eingeben, die einem Array hinzugefügt werden
 - [** `color`:**](#color) Farbauswahl
-- [** `coordinates`:**](#coordinates) Bestimmt den aktuellen Standort und verwendet die Koordinaten aus `system.config`, falls diese nicht im Format `latitude,longitude` verfügbar sind.
-- [** `credential`:**](#credential) Wählt eine Anmeldeinformation aus dem zentralen Anmeldeinformationsspeicher aus (verwaltet in den Administratoreinstellungen)
-- [** `cron`:**](#cron) Konfiguriert Cron-Ausdrücke für die Planung von Aufgaben
-- [** `custom`:**](#custom) Integriert benutzerdefinierte Komponenten für spezifische Funktionalitäten (nur Admin 6) oder Webkomponenten von `@iobroker/web-components`
-- [** `datePicker`:**](#datepicker) Ermöglicht Benutzern die Auswahl eines Datums
-- [** `deviceManager`:**](#devicemanager) Gerätemanager anzeigen
-- [** `diskSelector`:**](#diskselector) Wählt eine Datei oder einen Ordner auf der Festplatte des Hosts aus, auf dem die Instanz ausgeführt wird (nur für Administratoren)
+- [** `coordinates`:**](#coordinates) Ermittelt den aktuellen Standort und verwendet `system.config`-Koordinaten, falls dies im Formular `latitude,longitude` nicht möglich ist
+- [** `credential`:**](#credential) Wählt ein Zugangsdatum aus dem zentralen Zugangsdatenspeicher aus (verwaltet in den Admin-Einstellungen)
+- [** `cron`:**](#cron) Konfiguriert Cron-Ausdrücke zur Planung von Aufgaben
+- [** `custom`:**](#custom) Integriert eigene Komponenten für bestimmte Funktionen (nur Admin 6) oder Web-Komponenten von `@iobroker/web-components`
+- [** `datePicker`:**](#datepicker) Ermöglicht es Benutzern, ein Datum auszuwählen
+- [** `deviceManager`:**](#devicemanager) Zeigt den Geräte-Manager an
+- [** `diskSelector`:**](#diskselector) Wählt eine Datei oder einen Ordner auf dem Datenträger des Hosts aus, auf dem die Instanz läuft (nur Admin)
 - [** `divider`:**](#divider) Erzeugt eine horizontale Trennlinie
-- [** `file`:**](#file) Eingabefeld mit Dateiauswahl und optionaler Upload-/Download-Funktion (nur Admin 6)
-- [** `fileSelector`:**](#fileselector) Ermöglicht Benutzern die Auswahl von Dateien aus dem System (nur Admin6)
-- [** `func`:**](#func) Wählt eine Funktion aus der enum.func-Liste aus (nur Admin 6)
-- [** `header`:**](#header) Erstellt eine Überschrift mit verschiedenen Größen (h1-h5)
-- [** `iframe`:**](#iframe) Zeigt iFrame mit der angegebenen URL an (admin >= 7.7.28)
-- [** `iframeSendTo`:**](#iframe) Zeigt ein iFrame mit URL aus dem Backend an (Admin >= 7.7.28)
+- [** `file`:**](#file) Eingabefeld mit Dateiauswahl und optionalen Upload- und Download-Funktionen (nur Admin 6)
+- [** `fileSelector`:**](#fileselector) Ermöglicht es Benutzern, Dateien aus dem System auszuwählen (nur Admin 6)
+- [** `func`:**](#func) Wählt eine Funktion aus der Liste enum.func aus (nur Admin 6)
+- [** `header`:**](#header) Erzeugt eine Überschrift in verschiedenen Größen (h1 bis h5)
+- [** `iframe`:**](#iframe) Zeigt ein Iframe mit der angegebenen URL an (Admin >= 7.7.28)
+- [** `iframeSendTo`:**](#iframe) Zeigt ein Iframe mit einer URL aus dem Backend an (Admin >= 7.7.28)
 - [** `image`:**](#image) Lädt ein Bild hoch oder zeigt es an
-- [** `imageSendTo`:**](#imagesendto) Zeigt ein vom Backend empfangenes Bild an und sendet Daten basierend auf einem Befehl
-- [** `instance`:**](#instance) Wählt eine Adapterinstanz aus.
-- [** `interface`:**](#interface) Wählt die Schnittstelle des Hosts aus, auf der die Instanz ausgeführt wird.
+- [** `imageSendTo`:**](#imagesendto) Zeigt ein vom Backend empfangenes Bild an und sendet anhand eines Befehls Daten
+- [** `instance`:**](#instance) Wählt eine Adapterinstanz aus
+- [** `interface`:**](#interface) Wählt die Schnittstelle des Hosts aus, auf dem die Instanz läuft
 - [** `ip`:**](#ip) Eingabefeld für IP-Adressen mit erweiterten Optionen
 - [** `jsonEditor`:**](#jsoneditor) JSON-Editor für komplexe Konfigurationsdaten
 - [** `language`:**](#language) Wählt die Sprache der Benutzeroberfläche aus
-- [** `license`:**](#license) zeigt die Lizenzinformationen an, falls diese noch nicht akzeptiert wurden.
-- [** `number`:**](#number) Numerisches Eingabefeld mit Minimal-/Maximalwerten und Schrittweite
-- [** `oauth2`:**](#oauth2) OAuth2-Authentifizierung für den Adapter aktivieren (Admin 7.6.18 oder neuer)
-- [** `objectId`:**](#objectid) Wählt eine Objekt-ID mit Name, Farbe und Symbol aus.
-- [** `panel`:**](#panel) Registerkarte mit Elementen
-- [** `password`:**](#password) Passwort-Eingabefeld
-- [** `pattern`:**](#pattern) Schreibgeschütztes Feld, das ein Muster (z. B. eine URL) anzeigt
-- [** `port`:**](#port) Spezieller Eingang für Ports
+- [** `license`:**](#license) Zeigt die Lizenzinformationen an, sofern sie noch nicht akzeptiert wurden.
+- [** `number`:**](#number) Numerisches Eingabefeld mit Minimal- und Maximalwerten sowie Schrittweite
+- [** `oauth2`:**](#oauth2) Führt die OAuth2-Authentifizierung für den Adapter durch (Admin 7.6.18 oder neuer)
+- [** `objectId`:**](#objectid) Wählt eine Objekt-ID mit Name, Farbe und Symbol aus
+- [** `panel`:**](#panel) Tab mit Elementen
+- [** `password`:**](#password) Passworteingabefeld
+- [** `pattern`:**](#pattern) Schreibgeschütztes Feld, das ein Muster anzeigt (z. B. eine URL)
+- [** `port`:**](#port) Spezielle Eingabe für Ports
 - [** `qrCode`:**](#qrcode) Zeigt Daten als QR-Code an (Admin 7.0.18 oder neuer)
-- [** `qrCodeSendTo`:**](#qrcodesendto) Zeigt einen QR-Code mit den vom Backend empfangenen Daten an.
-- [** `room`:**](#room) Wählt einen Raum aus der Liste `enum.room` aus (nur Admin 6)
+- [** `qrCodeSendTo`:**](#qrcodesendto) Zeigt einen QR-Code mit Daten an, die vom Backend empfangen wurden
+- [** `room`:**](#room) Wählt einen Raum aus der `enum.room`-Liste aus (nur Admin 6)
 - [** `select`:**](#select) Dropdown-Menü mit vordefinierten Optionen
 - [** `selectSendTo`:**](#selectsendto) Dropdown-Menü mit Instanzwerten zum Senden von Daten
 - [** `sendTo`:**](#sendto) Schaltfläche, die eine Anfrage an eine Instanz sendet
-- [** `setState`:**](#setstate) Schaltfläche, die den Zustand einer Instanz festlegt
+- [** `setState`:**](#setstate) Schaltfläche, die den Zustand einer Instanz setzt
 - [** `slider`:**](#slider) Schieberegler zur Auswahl eines Wertes innerhalb eines Bereichs (nur Admin 6)
-- [** `state`:**](#state) Zeigt Steuerungselemente oder Informationen aus dem Status an (admin >= 7.1.0)
+- [** `state`:**](#state) Zeigt eine Steuerung oder Information aus dem Datenpunkt an (Admin >= 7.1.0)
 - [** `staticImage`:**](#staticimage) Zeigt ein statisches Bild an
-- [** `staticInfo`:**](#staticinfo) Zeigt statische Informationen in vorformatierter Form an, z. B. "Titel: Werteinheit" (admin >= 7.3.3)
+- [** `staticInfo`:**](#staticinfo) Zeigt statische Informationen in vorformatierter Form an, etwa "Titel: Wert Einheit" (Admin >= 7.3.3)
 - [** `staticLink`:**](#staticlink) Erstellt einen statischen Link
 - [** `staticText`:**](#statictext) Zeigt statischen Text an (z. B. eine Beschreibung)
 - [** `table`:**](#table) Tabelle mit Zeilen, die hinzugefügt, gelöscht oder neu angeordnet werden können
 - [** `tabs`:**](#tabs) Tabs mit Elementen
-- [** `text`:**](#text) Ein- oder mehrzeiliges Texteingabefeld
-- [** `textSendTo`:**](#textsendto) Zeigt ein schreibgeschütztes Steuerelement mit den angegebenen Instanzwerten an.
-- [** `timePicker`:**](#timepicker) Ermöglicht Benutzern die Auswahl einer Uhrzeit
-- [** `user`:**](#user) Wählt einen Benutzer aus der Liste `system.user` aus
-- [** `uuid`:**](#uuid) iobroker-UUID anzeigen
-- [** `yamlEditor`:**](#yamleditor) YAML-Editor für komplexe Konfigurationsdaten (admin >= 7.7.30)
+- [** `text`:**](#text) Einzeiliges oder mehrzeiliges Texteingabefeld
+- [** `textSendTo`:**](#textsendto) Zeigt eine schreibgeschützte Steuerung mit den vorgegebenen Werten der Instanz an.
+- [** `timePicker`:**](#timepicker) Ermöglicht es Benutzern, eine Uhrzeit auszuwählen
+- [** `user`:**](#user) Wählt einen Benutzer aus der `system.user`-Liste aus
+- [** `uuid`:**](#uuid) Zeigt die UUID von ioBroker an
+- [** `yamlEditor`:**](#yamleditor) YAML-Editor für komplexe Konfigurationsdaten (Admin >= 7.7.30)
 
-Durch die Verwendung von JSON-Konfiguration können Sie eine benutzerfreundliche und anpassungsfähige Konfigurationsumgebung für Ihren ioBroker-Adapter schaffen.
+Mit der JSON-Konfiguration lässt sich eine benutzerfreundliche und \
+anpassbare Konfigurationsoberfläche für Ihren ioBroker-Adapter erstellen.
 
 ## Beispielprojekte
-| Typ | Link |
-|-------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Mehrere Tabs: | [`ioBroker.admin`](https://github.com/ioBroker/ioBroker.admin/blob/master/admin/jsonConfig.json5) |
-| Benutzerdefinierte Komponente: | [`telegram`](https://github.com/iobroker-community-adapters/ioBroker.telegram/tree/master/src-admin) oder in [`pushbullet`](https://github.com/Jens1809/ioBroker.pushbullet/tree/master/src-admin) |
-| Benutzerdefinierte Komponente: | [`telegram`](https://github.com/iobroker-community-adapters/ioBroker.telegram/tree/master/src-admin) oder in [`pushbullet`](https://github.com/Jens1809/ioBroker.pushbullet/tree/master/src-admin) |
-| Validierung: | |
 
-## Trennung der großen Konfigurationen
-## Enthält
-Erfordert Administratorversion 6.17.1 oder neuer.
+| Typ                            | Link                                                                                                                                                                                               |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mehrere Tabs:                  | [`ioBroker.admin`](https://github.com/ioBroker/ioBroker.admin/blob/master/admin/jsonConfig.json5)                                                                                                  |
+| Nur ein Panel:                 | [`ioBroker.dwd`](https://github.com/ioBroker/ioBroker.dwd/blob/master/admin/jsonConfig.json)                                                                                                       |
+| Benutzerdefinierte Komponente: | [`telegram`](https://github.com/iobroker-community-adapters/ioBroker.telegram/tree/master/src-admin) oder in [`pushbullet`](https://github.com/Jens1809/ioBroker.pushbullet/tree/master/src-admin) |
+| Validierung:                   |                                                                                                                                                                                                    |
 
-Um komplexe JSON-Dateien zu erstellen, können Sie andere JSON-Dateien einbinden.
+## Aufteilung großer Konfigurationen
+
+## Includes
+
+Erfordert Admin 6.17.1 oder neuer.
+
+Um komplexe JSON-Dateien zu schreiben, können Sie andere JSON-Dateien einbinden.
 Die eingebundene Datei muss sich im selben Verzeichnis wie die Hauptdatei befinden.
 
 ```json5
@@ -217,10 +233,11 @@ Die eingebundene Datei muss sich im selben Verzeichnis wie die Hauptdatei befind
 }
 ```
 
-## I18n - Internationalisierung
-Es gibt mehrere Möglichkeiten, die Übersetzungen bereitzustellen. Nur die erste ist mit unserem Community-Übersetzungstool Weblate kompatibel und sollte daher den anderen vorgezogen werden!
+## i18n - Internationalisierung
 
-Um die Übersetzungsfunktion zu aktivieren, müssen Sie die i18n-Eigenschaft auf oberster Ebene des JSON-Konfigurationsobjekts bereitstellen und aktivieren.
+Es gibt mehrere Möglichkeiten, die Übersetzungen bereitzustellen. Nur die erste ist mit unserem Community-Übersetzungswerkzeug Weblate kompatibel und sollte daher gegenüber den anderen bevorzugt werden!
+
+Um die Übersetzungsfunktion zu aktivieren, müssen Sie die Eigenschaft i18n auf der obersten Ebene des JSON-Konfigurationsobjekts angeben und aktivieren.
 
 ```json5
 {
@@ -228,8 +245,9 @@ Um die Übersetzungsfunktion zu aktivieren, müssen Sie die i18n-Eigenschaft auf
 }
 ```
 
-### Übersetzung in separaten Dateien: kompatibel mit weblate
-Standardmäßig müssen sich die Dateien in den folgenden Verzeichnissen befinden:
+### Übersetzung in separaten Dateien: kompatibel mit Weblate
+
+Standardmäßig müssen die Dateien in den folgenden Verzeichnissen liegen:
 
 ```text
 admin/i18n/de/translations.json
@@ -243,7 +261,7 @@ admin/i18n/de.json
 admin/i18n/en.json
 ```
 
-Zusätzlich kann der Benutzer den Pfad zu den Dateien `i18n`, `i18n`: `customI18n` angeben und Dateien im Adminbereich bereitstellen:
+Zusätzlich kann der Benutzer den Pfad zu `i18n`-Dateien angeben, `i18n`: `customI18n`, und Dateien in admin bereitstellen:
 
 ```json5
   "i18n": "customI18n",
@@ -261,7 +279,7 @@ admin/customI18n/de.json
 admin/customI18n/en.json
 ```
 
-Die Struktur einer Datei entspricht der folgenden Struktur
+Der Aufbau einer Datei entspricht der folgenden Struktur
 
 **en.json:**
 
@@ -283,10 +301,11 @@ Die Struktur einer Datei entspricht der folgenden Struktur
 }
 ```
 
-Bei der Suche nach einer Übersetzung werden die Informationen im entsprechenden Feld verwendet, um die Datei mit dem gewünschten Text zu finden. Wird die Datei nicht gefunden, bleiben die Informationen aus dem Feld erhalten. Es wird empfohlen, den Text auf Englisch einzugeben.
+Bei der Suche nach einer Übersetzung wird die Information im jeweiligen Feld verwendet, um die Eigenschaft mit dem Text in den Dateien zu finden. Wird die Eigenschaft nicht gefunden, bleibt die Information aus dem Feld erhalten. Es wird empfohlen, den Text auf Englisch einzugeben.
 
-### Übersetzung direkt in den Feldern bereitstellen
-Übersetzungen können in allen Feldern angegeben werden, die Text enthalten können. Beispiele für Felder sind Beschriftung, Titel, Tooltip, Text usw.
+### Übersetzung direkt in den Feldern angeben
+
+Übersetzungen können in allen Feldern angegeben werden, die Text enthalten können. Beispiele für solche Felder sind label, title, tooltip, text usw.
 
 ```json5
    "type": "text",
@@ -297,158 +316,174 @@ Bei der Suche nach einer Übersetzung werden die Informationen im entsprechenden
 }
 ```
 
-### Übersetzung direkt im i18n bereitstellen
-Die Übersetzungen können auch direkt als Objekt im Attribut `i18n` auf der obersten Ebene des Objekts `jsonConfig` bereitgestellt werden.
+### Übersetzung direkt im i18n-Objekt angeben
 
-Bei der Suche nach einer Übersetzung werden die Informationen im entsprechenden Feld verwendet, um die Eigenschaft mit dem Text im i18n-Objekt zu finden.
-Wird die Eigenschaft nicht gefunden, bleiben die Informationen aus dem Feld erhalten.
+Die Übersetzungen können auch direkt als Objekt im Attribut `i18n` auf der obersten Ebene des `jsonConfig`-Objekts angegeben werden.
+
+Bei der Suche nach einer Übersetzung wird die Information im jeweiligen Feld verwendet, um die Eigenschaft mit dem Text im i18n-Objekt zu finden.
+Wird die Eigenschaft nicht gefunden, bleibt die Information aus dem Feld erhalten.
 Es wird empfohlen, den Text auf Englisch einzugeben.
 
 ## Elementtypen
-Jedes Element kann [gemeinsame Merkmale](#common-attributes-of-controls) und die dem jeweiligen Typ zugeordneten speziellen Attribute wie folgt haben:
+
+Jedes Element kann [allgemeine Attribute](#common-attributes-of-controls) sowie die speziellen Attribute des jeweiligen Typs haben, wie folgt
 
 ### `tabs`
-Registerkarten mit Elementen
 
-| Objekt | Beschreibung |
-|-----------------|------------------------------------------------------------------------------------------------|
-| `items` | Objekt mit Paneelen `{"tab1": {}, "tab2": {}...}` |
-| `tabsStyle` | CSS-Stile im React-Format (`marginLeft` und nicht `margin-left`) für die Mui-Tabs-Komponente |
-| `tabsStyle` | CSS-Stile im React-Format (`marginLeft` und nicht `margin-left`) für die Mui-Tabs-Komponente |
+Tabs mit Elementen
+
+| Eigentum       | Beschreibung                                                                                          |
+| -------------- | ----------------------------------------------------------------------------------------------------- |
+| `items`        | Objekt mit Panels `{"tab1": {}, "tab2": {}...}`                                                       |
+| `iconPosition` | `bottom`, `end`, `start` oder `top`. Nur für Panels, die das Attribut `icon` haben. Standard: `start` |
+| `tabsStyle`    | CSS-Styles im React-Format (`marginLeft` und nicht `margin-left`) für die Mui-Tabs-Komponente         |
 
 ### `panel`
-Registerkarte mit Elementen
 
-| Objekt | Beschreibung |
-|---------------|-----------------------------------------------------------------------------------------------------------------------------------------|
-| `icon` | Der Tab kann ein Symbol (base64 wie `data:image/svg+xml;base64,...`) oder `jpg/png` Bilder (endet mit `.png`) haben |
-| `items` | Objekt `{"attr1": {}, "attr2": {}}...` |
-| `collapsable` | nur möglich, da nicht Teil von Tabs[jsonConfig.json](..%2F..%2F..%2F..%2F..%2FioBroker.ring%2Fadmin%2FjsonConfig.json) |
-| `color` | Farbe der ausklappbaren Kopfzeile `primary` oder `secondary` oder nichts |
-| `innerStyle` | CSS-Stile für innere Div-Elemente im React-Format (`marginLeft` und nicht `margin-left`) für die Panel-Komponente. Wird nicht für ausklappbare Panels verwendet. |
-| `innerStyle` | CSS-Stile für innere Div-Elemente im React-Format (`marginLeft` und nicht `margin-left`) für die Panel-Komponente. Wird nicht für ausklappbare Panels verwendet. |
+Tab mit Elementen
+
+| Eigentum      | Beschreibung                                                                                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `icon`        | Tab kann ein Icon (Base64-ähnlich `data:image/svg+xml;base64,...`) oder `jpg/png`-Bilder (endet mit `.png`) haben                                            |
+| `label`       | Beschriftung des Tabs                                                                                                                                        |
+| `items`       | Objekt `{"attr1": {}, "attr2": {}}...`                                                                                                                       |
+| `collapsable` | Nur möglich, wenn nicht Teil von Tabs[jsonConfig.json](..%2F..%2F..%2F..%2F..%2FioBroker.ring%2Fadmin%2FjsonConfig.json)                                     |
+| `color`       | Farbe des einklappbaren Headers `primary` oder `secondary` oder keine                                                                                        |
+| `innerStyle`  | CSS-Styles für das innere div im React-Format (`marginLeft` und nicht `margin-left`) für die Panel-Komponente. Wird nicht für einklappbare Panels verwendet. |
 
 ### `text`
-Textkomponente
 
-| Objekt | Beschreibung |
-|-------------------|--------------------------------------------------------------------------------------------------------|
-| `maxLength` | Maximale Textlänge im Feld |
-| `copyToClipboard` | Schaltfläche „In die Zwischenablage kopieren“ anzeigen, aber nur, wenn deaktiviert oder schreibgeschützt auf „true“ gesetzt ist |
-| `trim` | Standardwert ist „true“. Setzen Sie dieses Attribut auf `false`, wenn das Kürzen nicht gewünscht ist. |
-| `minRows` | Standardwert ist 1. Setzen Sie dieses Attribut auf `2` oder höher, wenn Sie ein Textfeld mit mehr als einer Zeile wünschen. |
-| `maxRows` | Maximale Zeilenanzahl des Textbereichs. Wird nur verwendet, wenn `minRows` > 1. |
-| `noClearButton` | Wenn wahr, wird die Schaltfläche "Löschen" nicht angezeigt (Admin >= 6.17.13) |
-| `validateJson` | Wenn wahr, wird der Text als JSON validiert |
-| `allowEmpty` | Wenn wahr, wird das JSON nur validiert, wenn der Wert nicht leer ist. |
-| `time` | Der Wert ist eine Zeitangabe in Millisekunden oder eine Zeichenkette. Wird nur mit dem Flag "readOnly" verwendet. |
-| `translate` | Der Wert ist ein i18n-Schlüssel, siehe unten |
-| `translate` | Der Wert ist ein i18n-Schlüssel, siehe unten |
+Text-Komponente
 
-Bei `translate: true` handelt es sich bei dem Wert um einen Schlüssel aus den i18n-Dateien des Adapters:
+| Eigentum          | Beschreibung                                                                                                           |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `maxLength`       | Maximale Länge des Textes im Feld                                                                                      |
+| `readOnly`        | Schreibgeschütztes Feld                                                                                                |
+| `copyToClipboard` | Schaltfläche zum Kopieren in die Zwischenablage anzeigen, aber nur, wenn disabled oder readOnly auf true gesetzt ist   |
+| `trim`            | Standard ist true. Setzen Sie dieses Attribut auf `false`, wenn kein Trimmen gewünscht ist.                            |
+| `minRows`         | Standard ist 1. Setzen Sie dieses Attribut auf `2` oder höher, wenn Sie ein Textarea mit mehr als einer Zeile möchten. |
+| `maxRows`         | Maximale Zeilenanzahl des Textarea. Wird nur verwendet, wenn `minRows` > 1 ist.                                        |
+| `noClearButton`   | Wenn true, wird die Schaltfläche zum Leeren nicht angezeigt (Admin >= 6.17.13)                                         |
+| `validateJson`    | Wenn true, wird der Text als JSON validiert                                                                            |
+| `allowEmpty`      | Wenn true, wird das JSON nur validiert, wenn der Wert nicht leer ist                                                   |
+| `time`            | Der Wert ist Zeit in ms oder ein String. Wird nur mit dem Flag readOnly verwendet                                      |
+| `translate`       | Der Wert ist ein i18n-Schlüssel, siehe unten                                                                           |
 
-- Mit `readOnly: true` wird der Schlüssel gespeichert und in der Sprache des Benutzers übersetzt angezeigt (ähnlich wie `staticText`, aber ebenfalls in einer Tabelle).
-Ohne `readOnly` wird der Schlüssel in `default` nur einmal, beim Eintragen des Standardwerts in die Konfiguration, in die Sprache des Benutzers übersetzt. Danach ist es normaler Text, den der Benutzer bearbeiten kann und der nicht mehr übersetzt wird. In einer Tabelle gilt dies für den Standardwert der Spalte (neue Zeilen) und für die Zeilen im Standardwert der Tabelle. Der Standardwert wird nur verwendet, wenn das Attribut nicht in `native` der `io-package.json` definiert ist; daher sollte es dort nicht definiert werden.
+Mit `translate: true` ist der Wert ein Schlüssel aus den i18n-Dateien des Adapters:
+
+- Mit `readOnly: true` wird der Schlüssel gespeichert und in der Sprache des Benutzers übersetzt angezeigt (wie `staticText`, aber auch in einer Tabelle)
+- Ohne `readOnly` wird der Schlüssel in `default` einmalig übersetzt, wenn der Standardwert in die Konfiguration geschrieben wird, und zwar in die Sprache des Benutzers. Danach ist er ein normaler Text, den der Benutzer bearbeiten kann, und er wird nicht mehr übersetzt. In einer `table` betrifft dies den `default` der Spalte (neue Zeilen) und die Zeilen in `default` der Tabelle. Der Standard wird nur verwendet, wenn das Attribut nicht in `native` von `io-package.json` vorhanden ist, daher sollte es dort nicht definiert werden.
 
 ### `number`
-| Objekt | Beschreibung | Bemerkung |
-|----------|---------------|----------------|
-| `min` | Minimalwert | |
-| `step` | Schritt | |
-| `unit` | Einheit | Admin >= 7.4.9 |
-| `unit` | unit | admin >= 7.4.9 |
+
+| Eigentum | Beschreibung | Bemerkung      |
+| -------- | ------------ | -------------- |
+| `min`    | Minimalwert  |                |
+| `max`    | Maximalwert  |                |
+| `step`   | Schrittweite |                |
+| `unit`   | Einheit      | Admin >= 7.4.9 |
 
 ### `color`
+
 Farbauswahl
 
-| Objekt | Beschreibung |
-|-----------------|----------------------------------------------------------------|
-| `noClearButton` | Wenn wahr, wird die Schaltfläche "Löschen" nicht angezeigt (Admin >= 6.17.13) |
+| Eigentum        | Beschreibung                                                                   |
+| --------------- | ------------------------------------------------------------------------------ |
+| `noClearButton` | Wenn true, wird die Schaltfläche zum Leeren nicht angezeigt (Admin >= 6.17.13) |
 
 ### `checkbox`
-Kontrollkästchen anzeigen
+
+Checkbox anzeigen
 
 ### `slider`
+
 Schieberegler anzeigen (nur Admin6)
 
-| Objekt | Beschreibung |
-|----------|-------------------------------|
-| `min` | (Standardwert 0) |
-| `step` | (Standard `(max - min) / 100`) |
-| `unit` | Einheit des Schiebereglers |
-| `unit` | Einheit des Schiebereglers |
+| Eigentum | Beschreibung                   |
+| -------- | ------------------------------ |
+| `min`    | (Standard 0)                   |
+| `max`    | (Standard 100)                 |
+| `step`   | (Standard `(max - min) / 100`) |
+| `unit`   | Einheit des Schiebereglers     |
 
 ### `qrCode`
+
 Daten in einem QR-Code anzeigen (Admin >= 7.0.18)
 
-| Objekt | Beschreibung |
-|-----------|---------------------------------------|
-| `data` | die im QR-Code zu kodierenden Daten |
-| `fgColor` | Vordergrundfarbe |
-| `bgColor` | Hintergrundfarbe |
-| `level` | QR-Code-Ebene (`L` `M` `Q` `H`) |
-| `level` | QR-Code-Level (`L` `M` `Q` `H`) |
+| Eigentum  | Beschreibung                             |
+| --------- | ---------------------------------------- |
+| `data`    | Die Daten, die im QR-Code kodiert werden |
+| `size`    | Größe des QR-Codes                       |
+| `fgColor` | Vordergrundfarbe                         |
+| `bgColor` | Hintergrundfarbe                         |
+| `level`   | QR-Code-Level (`L` `M` `Q` `H`)          |
 
 ### `ip`
-Bindungsadresse
 
-| Objekt | Beschreibung |
-|--------------------|-----------------------------------|
-| `listenOnAllPorts` | Füge 0.0.0.0 zur Option hinzu |
-| `onlyIp6` | Nur IP6-Adressen anzeigen |
-| `noInternal` | Interne IP-Adressen nicht anzeigen |
-| `noInternal` | Interne IP-Adressen nicht anzeigen |
+Bind-Adresse
+
+| Eigentum           | Beschreibung                       |
+| ------------------ | ---------------------------------- |
+| `listenOnAllPorts` | 0.0.0.0 zur Auswahl hinzufügen     |
+| `onlyIp4`          | Nur IPv4-Adressen anzeigen         |
+| `onlyIp6`          | Nur IPv6-Adressen anzeigen         |
+| `noInternal`       | Interne IP-Adressen nicht anzeigen |
 
 ### `user`
-Wählen Sie einen Benutzer aus der Systembenutzerliste aus. (Mit Farbe und Symbol)
 
-| Objekt | Beschreibung |
-|----------|-----------------|
-| `short` | kein Systembenutzer. |
+Benutzer aus system.user auswählen (mit Farbe und Icon)
+
+| Eigentum | Beschreibung      |
+| -------- | ----------------- |
+| `short`  | Kein system.user. |
 
 ### `room`
-Raum aus `enum.room` auswählen (mit Farbe und Symbol) - (nur Admin6)
 
-| Objekt | Beschreibung |
-|-------------------|--------------------------|
-| `short` | kein `enum.rooms.` |
-| `allowDeactivate` | Zimmer leer lassen |
+Raum aus `enum.room` auswählen (mit Farbe und Icon) - (nur Admin6)
+
+| Eigentum          | Beschreibung         |
+| ----------------- | -------------------- |
+| `short`           | Kein `enum.rooms.`   |
+| `allowDeactivate` | Leeren Raum zulassen |
 
 ### `func`
-Funktion aus `enum.func` auswählen (mit Farbe und Symbol) - (nur Admin6)
 
-| Objekt | Beschreibung |
-|-------------------|-----------------------------------|
-| `short` | kein `enum.func.` |
-| `allowDeactivate` | Funktionalität in den Leerlauf versetzen |
+Funktion aus `enum.func` auswählen (mit Farbe und Icon) - (nur Admin6)
+
+| Eigentum          | Beschreibung                  |
+| ----------------- | ----------------------------- |
+| `short`           | Keine `enum.func.`            |
+| `allowDeactivate` | Leere Funktionalität zulassen |
 
 ### `select`
-| Objekt | Beschreibung |
-|-----------------|----------------------------------------------------------------------------------------------------------------|
-| `options` | Objekt mit Beschriftungen, optionalen Übersetzungen, optionaler Gruppierung und Werten |
-| `showAllValues` | Element auch dann anzeigen, wenn keine Bezeichnung dafür gefunden wurde (bei mehreren Elementen), Standardwert=`true` |
-| `format` | Darstellungsformat: `"dropdown"` (Standard) oder `"radio"`, um Optionen als Optionsfelder anstelle eines Dropdown-Menüs anzuzeigen |
-| `horizontal` | Wenn `true`, werden Optionsfelder horizontal angezeigt (gilt nur, wenn `format` gleich `"radio"` ist) (ab Version 8.3.3) |
-| `horizontal` | Wenn `true`, werden Optionsfelder horizontal angezeigt (gilt nur, wenn `format` auf `"radio"` gesetzt ist) (ab Version 8.3.3) |
 
-Jede Option in `options` kann Folgendes enthalten:
+| Eigentum        | Beschreibung                                                                                                            |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `options`       | Objekt mit Beschriftungen, optionalen Übersetzungen, optionaler Gruppierung und Werten                                  |
+| `multiple`      | Mehrfachauswahl (ab 7.6.5)                                                                                              |
+| `showAllValues` | Element auch dann anzeigen, wenn dafür keine Beschriftung gefunden wurde (bei Mehrfachauswahl), Standard=`true`         |
+| `format`        | Darstellungsformat: `"dropdown"` (Standard) oder `"radio"`, um Optionen als Radio-Buttons statt als Dropdown anzuzeigen |
+| `horizontal`    | Wenn `true`, werden Radio-Buttons horizontal angezeigt (gilt nur, wenn `format` auf `"radio"` gesetzt ist) (ab v8.3.3)  |
 
-| Objekt | Beschreibung |
-|---------------|-----------------------------------------------------------------------|
-| `label` | Bezeichnung der Option (kann eine Zeichenkette oder ein übersetzbares Objekt sein) |
-| `color` | Farbe des Optionstextes |
-| `hidden` | Formel oder boolescher Wert zum Ein- oder Ausblenden der Option |
-| `os` | Diese Option soll nur auf diesen Betriebssystemen des Hosts angezeigt werden |
-| `notOs` | Diese Option soll auf folgenden Betriebssystemen des Hosts nicht angezeigt werden |
-| `docker` | Die Option nur anzeigen, wenn der ioBroker in Docker ausgeführt wird (`true`) oder nicht (`false`) |
-| `hiddenByAdapters` | Diese Option ausblenden, wenn mindestens einer dieser Adapter installiert ist: `["zigbee"]` |
-| `showByAdapters` | Diese Option nur anzeigen, wenn mindestens einer dieser Adapter installiert ist: `["zigbee"]` |
-| `description` | Beschreibung unterhalb der Optionsbezeichnung (kann übersetzbar sein) |
-| `icon` | Symbol-URL oder Base64-Zeichenkette, die neben der Option angezeigt werden soll (ab Version 8.3.3) |
-| `noTranslation` | Die Bezeichnung dieser Option nicht übersetzen |
-| `noTranslation` | Die Bezeichnung dieser Option nicht übersetzen |
+Jede Option in `options` kann Folgendes haben:
+
+| Eigentum           | Beschreibung                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------------ |
+| `label`            | Beschriftung der Option (kann ein String oder ein übersetzbares Objekt sein)               |
+| `value`            | Wert der Option                                                                            |
+| `color`            | Farbe des Optionstextes                                                                    |
+| `hidden`           | Formel oder boolescher Wert, um die Option ein- oder auszublenden                          |
+| `os`               | Option nur auf diesen Betriebssystemen des Hosts anzeigen                                  |
+| `notOs`            | Option auf diesen Betriebssystemen des Hosts nicht anzeigen                                |
+| `docker`           | Option nur anzeigen, wenn ioBroker in Docker läuft (`true`) oder nicht (`false`)           |
+| `hiddenByAdapters` | Option ausblenden, wenn mindestens einer dieser Adapter installiert ist: `["zigbee"]`      |
+| `showByAdapters`   | Option nur anzeigen, wenn mindestens einer dieser Adapter installiert ist: `["zigbee"]`    |
+| `description`      | Beschreibung, die unter der Beschriftung der Option angezeigt wird (kann übersetzbar sein) |
+| `icon`             | Icon-URL oder Base64-String, der neben der Option angezeigt wird (ab v8.3.3)               |
+| `noTranslation`    | Beschriftung dieser Option nicht übersetzen                                                |
 
 #### Beispiel für `select options`
+
 ```json5
 [
   {"label": {"en": "option 1"}, "value": 1}, //...
@@ -478,28 +513,31 @@ oder
 ```
 
 ### `autocomplete`
-| Objekt | Beschreibung |
-|------------|----------------------------------------------------------------------------------------------------------------------------------|
-| `options` | `["value1", "value2", ...]` oder `[{"value": "value", "label": "Value1"}, "value2", ...]` (Schlüssel und Namen (Werte) müssen eindeutig sein) |
-| `freeSolo` | Setzen Sie `freeSolo` auf `true`, damit das Textfeld einen beliebigen Wert enthalten kann. |
 
-Jede Option in `options` kann `label`, `value`, `color`, `hidden`, `icon` und `noTranslation` enthalten (die Bezeichnung dieser Option wird nicht übersetzt). Ein als Freitext eingegebener Wert wird niemals übersetzt.
+| Eigentum   | Beschreibung                                                                                                                                  |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `options`  | `["value1", "value2", ...]` oder `[{"value": "value", "label": "Value1"}, "value2", ...]` (Schlüssel und Namen (Werte) müssen eindeutig sein) |
+| `freeSolo` | Setzen Sie `freeSolo` auf `true`, damit das Textfeld einen beliebigen Wert enthalten kann.                                                    |
+
+Jede Option in `options` kann `label`, `value`, `color`, `hidden`, `icon` und `noTranslation` haben (Bezeichnung dieser Option nicht übersetzen). Ein als Freitext eingegebener Wert wird niemals übersetzt.
 
 ### `image`
+
 Speichert das Bild als Datei des `adapter.X`-Objekts oder als Base64 im Attribut
 
-| Objekt | Beschreibung |
-|--------------|----------------------------------------------------------------------------------------------------------------------------------------|
-| `filename` | Der Dateiname ist der Strukturname. Im folgenden Beispiel ist `login-bg.png` der Dateiname für `writeFile("myAdapter.INSTANCE", "login-bg.png")` |
-| `maxSize` | Maximale Größe der hochzuladenden Datei |
-| `base64` | Wenn wahr, wird das Bild als Daten-URL im Attribut gespeichert, andernfalls als Binärdatei im Dateispeicher. |
-| `crop` | Wenn wahr, dem Benutzer das Zuschneiden des Bildes erlauben |
-| `!maxWidth` | |
-| `!maxHeight` | |
-| `!square` | Die Breite muss gleich der Höhe sein, oder der Zuschnitt darf nur quadratische Formen zulassen |
-| `!square` | Die Breite muss gleich der Höhe sein, oder der Zuschnitt darf nur quadratische Formen zulassen. |
+| Eigentum     | Beschreibung                                                                                                                                     |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `filename`   | Der Dateiname ist der Strukturname. Im folgenden Beispiel ist `login-bg.png` der Dateiname für `writeFile("myAdapter.INSTANCE", "login-bg.png")` |
+| `accept`     | HTML-Attribut accept, z. B. `{ 'image/**': [], 'application/pdf': ['.pdf'] }`, Standard `{ 'image/*': [] }`                                      |
+| `maxSize`    | Maximale Größe der hochzuladenden Datei                                                                                                          |
+| `base64`     | Wenn wahr, wird das Bild als Data-URL im Attribut gespeichert, andernfalls als Binärdaten im Dateispeicher                                       |
+| `crop`       | Wenn wahr, kann der Benutzer das Bild zuschneiden                                                                                                |
+| `!maxWidth`  |                                                                                                                                                  |
+| `!maxHeight` |                                                                                                                                                  |
+| `!square`    | Die Breite muss gleich der Höhe sein, oder das Zuschneiden muss nur Quadrate als Form zulassen                                                   |
 
 #### Beispiel für `image`
+
 ```json
   "login-bg.png": {
        "type": "image",
@@ -522,22 +560,24 @@ Speichert das Bild als Datei des `adapter.X`-Objekts oder als Base64 im Attribut
 ```
 
 ### `oauth2`
-(admin >= 17.06.2018)
 
-Zeigt die Schaltfläche „OAuth2-Authentifizierung“ an, um die Aktualisierungs- und Zugriffstoken für den Adapter zu erhalten.
+(admin >= 6.17.18)
 
-Um dies nutzen zu können, müssen Sie zunächst die OAuth2-Daten (Client-ID, Geheimnis usw.) an das ioBroker-Wartungsteam übermitteln, damit dieses sie in die Cloud einbinden kann.
+Zeigt die Schaltfläche OAuth2-Authentifizierung an, um die Refresh- und Access-Tokens für den Adapter zu erhalten.
 
-| Objekt | Beschreibung |
-|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `identifier` | OAuth2-Kennung, wie z. B. `spotify`, `google`, `dropbox`, `microsoft` |
-| `scope` | Optionale Bereiche, durch Leerzeichen getrennt, z. B. `user-read-private user-read-email` |
-| `refreshLabel` | Optionale Schaltflächenbeschriftung zum Aktualisieren des Tokens |
-| `ownClientId` | Optionaler Attributname, unter dem die OAuth-Client-ID des Benutzers gespeichert wird. Falls gesetzt, wird ein Eingabefeld für die Client-ID angezeigt. |
-| `ownClientSecret` | Optionaler Attributname, unter dem das OAuth-Client-Geheimnis des Benutzers gespeichert wird. Falls festgelegt, wird ein Eingabefeld für das Client-Geheimnis angezeigt. |
-| `ownClientSecret` | Optionaler Attributname, unter dem das OAuth-Clientgeheimnis des Benutzers gespeichert wird. Falls festgelegt, wird ein Eingabefeld für das Clientgeheimnis angezeigt. |
+Um dies zu nutzen, müssen Sie zunächst die OAuth2-Daten (Client-ID, Secret usw.) an das ioBroker-Wartungsteam übermitteln, damit diese in die Cloud aufgenommen werden können.
+
+| Eigentum          | Beschreibung                                                                                                                                                              |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `identifier`      | OAuth2-Kennung, z. B. `spotify`, `google`, `dropbox`, `microsoft`                                                                                                         |
+| `saveTokenIn`     | Optionaler Datenpunktname, unter dem das Token gespeichert wird. Standard ist `oauth2Tokens`. Der Pfad ist relativ zur Adapterinstanz, z. B. `adapterName.X.oauth2Tokens` |
+| `scope`           | Optionale Scopes, durch Leerzeichen getrennt, z. B. `user-read-private user-read-email`                                                                                   |
+| `refreshLabel`    | Optionale Beschriftung der Schaltfläche zum Aktualisieren des Tokens                                                                                                      |
+| `ownClientId`     | Optionaler Attributname, unter dem die eigene OAuth-Client-ID des Benutzers gespeichert wird. Wenn gesetzt, wird ein Eingabefeld für die Client-ID angezeigt              |
+| `ownClientSecret` | Optionaler Attributname, unter dem das eigene OAuth-Client-Secret des Benutzers gespeichert wird. Wenn gesetzt, wird ein Eingabefeld für das Client-Secret angezeigt      |
 
 #### Beispiel für `oauth2`
+
 ```json
   "_oauth2": {
        "type": "oauth2",
@@ -548,203 +588,228 @@ Um dies nutzen zu können, müssen Sie zunächst die OAuth2-Daten (Client-ID, Ge
   }
 ```
 
-Siehe auch [OAUTH2.md](OAUTH2.md) für weitere Informationen.
+Weitere Informationen finden Sie in [OAUTH2.md](OAUTH2.md).
 
 ### `objectId`
-Objekt-ID: Anzeige mit Name, Farbe und Symbol
 
-| Objekt | Beschreibung |
-|----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `types` | Gewünschter Typ: `channel`, `device`, ... (standardmäßig nur `state`). Es handelt sich um einen Plural, da `type` bereits belegt ist. |
-| `customFilter` | [optional] Kann nicht zusammen mit den `types`-Einstellungen verwendet werden. Es handelt sich um ein Objekt und nicht um eine JSON-Zeichenfolge. |
-| `filterFunc` | [optional] Kann nicht zusammen mit den Einstellungen `types` verwendet werden. Es handelt sich um eine Funktion, die für jedes Objekt aufgerufen wird und true oder false zurückgeben muss. Beispiel: `obj.common.type === 'number'` |
-| `fillOnSelect` | [optional] Füllt weitere Konfigurationsfelder, wenn eine Objekt-ID ausgewählt wird. Format: `pathInObject1=>attr1,pathInObject2=>attr2(X)`. Hängen Sie `(X)` an, um nicht leere Felder zu überschreiben. Beispiel: `common.name=>name,common.color=>color(X)` füllt das Feld `name` mit dem Namen des Objekts und überschreibt `color` mit der Farbe des Objekts. |
-| `fillOnSelect` | [optional] Füllt andere Konfigurationsfelder, wenn eine Objekt-ID ausgewählt wird. Format: `pathInObject1=>attr1,pathInObject2=>attr2(X)`. Hängen Sie `(X)` an, um nicht leere Felder zu überschreiben. Beispiel: `common.name=>name,common.color=>color(X)` füllt das Feld `name` mit dem Namen des Objekts und überschreibt `color` mit der Farbe des Objekts. |
+Objekt-ID: anzeigen mit Name, Farbe und Symbol
+
+| Eigentum       | Beschreibung                                                                                                                                                                                                                                                                                                                                                          |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `types`        | Gewünschter Typ: `channel`, `device`, ... (standardmäßig nur `state`). Die Pluralform wird verwendet, weil `type` bereits belegt ist.                                                                                                                                                                                                                                 |
+| `root`         | \[optional] Nur dieses Wurzelobjekt und seine untergeordneten Objekte anzeigen                                                                                                                                                                                                                                                                                        |
+| `customFilter` | \[optional] Kann nicht zusammen mit den Einstellungen `types` verwendet werden. Es ist ein Objekt und keine JSON-Zeichenkette.                                                                                                                                                                                                                                        |
+| `filterFunc`   | \[optional] Kann nicht zusammen mit den Einstellungen `types` verwendet werden. Es ist eine Funktion, die für jedes Objekt aufgerufen wird und true oder false zurückgeben muss. Beispiel: `obj.common.type === 'number'`                                                                                                                                             |
+| `fillOnSelect` | \[optional] Füllt weitere Konfigurationsfelder aus, wenn eine Objekt-ID ausgewählt wird. Format: `pathInObject1=>attr1,pathInObject2=>attr2(X)`. Ein Anhängen von `(X)` überschreibt nicht leere Felder. Beispiel: `common.name=>name,common.color=>color(X)` füllt das Feld `name` mit dem Namen des Objekts aus und überschreibt `color` mit der Farbe des Objekts. |
 
 #### Beispiele für `customFilter`
+
 ##### Nur Objekte mit bestimmten benutzerdefinierten Einstellungen anzeigen
+
 `{common: {custom: true}}`
 
-##### Nur Objekte mit benutzerdefinierten SQL.0-Einstellungen anzeigen (nur die jeweilige Instanz)
+##### Nur Objekte mit benutzerdefinierten Einstellungen von sql.0 anzeigen (nur der spezifischen Instanz)
+
 `{common: {custom: 'sql.0'}}`
 
 ##### Nur Objekte der Adapter `influxdb` oder `sql` oder `history` anzeigen
+
 `{common: {custom: '_dataSources'}}`
 
 ##### Nur Objekte mit benutzerdefinierten Einstellungen für einen bestimmten Adapter anzeigen (alle Instanzen)
+
 `{common: {custom: 'adapterName.'}}`
 
 ##### Nur Kanäle anzeigen
+
 `{type: 'channel'}`
 
 ##### Nur Kanäle und Geräte anzeigen
+
 `{type: ['channel', 'device']}`
 
-##### Nur Zustände vom Typ 'Zahl' anzeigen
+##### Nur Datenpunkte vom Typ „number“ anzeigen
+
 `{common: {type: 'number'}`
 
-##### Nur Zustände vom Typ 'Zahl' und 'Zeichenkette' anzeigen
+##### Nur Datenpunkte vom Typ „number“ und „string“ anzeigen
+
 `{common: {type: ['number', 'string']}`
 
-##### Nur Zustände mit Rollen anzeigen, die mit „switch“ beginnen
+##### Nur Datenpunkte mit Rollen anzeigen, die mit switch beginnen
+
 `{common: {role: 'switch'}`
 
-##### Nur Zustände mit Rollen anzeigen, die mit `switch` und `button` beginnen
+##### Nur Datenpunkte mit Rollen anzeigen, die mit `switch` und `button` beginnen
+
 `{common: {role: ['switch', 'button']}`
 
 ### `password`
-Dieser Feldtyp wirkt sich nur auf die Benutzeroberfläche aus.
-Passwörter und andere sensible Daten müssen verschlüsselt gespeichert werden! Dazu muss der Schlüssel in der io-package.json unter [nativeEncrypted](https://github.com/ioBroker/ioBroker.js-controller#automatically-encryptdecrypt-configuration-fields) hinterlegt werden.
-Zusätzlich können Sie verhindern, dass diese Eigenschaft an andere Adapter als `admin` und `cloud` ausgeliefert wird, indem Sie sie in der Datei `io-package.json` unter `protectedNative` hinzufügen.
 
-| Objekt | Beschreibung |
-|-------------|---------------------------------------------------------------------------------------------------------|
-| `repeat` | Das Wiederholungspasswort muss mit dem Passwort verglichen werden |
-| `readOnly` | Das Schreibschutzflag. Sichtbar ist automatisch wahr, wenn Schreibschutz wahr ist. |
-| `maxLength` | Maximale Textlänge im Feld |
-| `maxLength` | Maximale Textlänge im Feld |
+Dieser Feldtyp wirkt sich nur auf die Benutzeroberfläche aus.
+Passwörter und andere sensible Daten sollten verschlüsselt gespeichert werden.
+Dafür muss der Schlüssel in der io-package.json unter [nativeEncrypted](https://github.com/ioBroker/ioBroker.js-controller#automatically-encryptdecrypt-configuration-fields) angegeben werden.
+Außerdem können Sie diese Eigenschaft davor schützen, an andere Adapter ausgeliefert zu werden, außer an `admin` und `cloud`, indem Sie sie in der Datei `protectedNative` unter `io-package.json` hinzufügen.
+
+| Eigentum    | Beschreibung                                                                                                                 |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `repeat`    | Das Wiederholungspasswort muss mit dem Passwort verglichen werden                                                            |
+| `visible`   | True, wenn das Anzeigen des Passworts über die Ansicht-Schaltfläche erlaubt ist (nur für ein neues Passwort bei der Eingabe) |
+| `readOnly`  | Das Nur-Lesen-Flag. Sichtbar wird automatisch auf true gesetzt, wenn readOnly true ist                                       |
+| `maxLength` | Maximale Länge des Textes im Feld                                                                                            |
 
 ### `instance`
-| Objekt | Beschreibung |
-|-------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `adapter` | Name des Adapters. Mit dem speziellen Namen `_dataSources` erhalten Sie alle Adapter mit dem Flag `common.getHistory`. |
-| `allowDeactivate` | falls wahr. Die zusätzliche Option "Deaktivieren" wird angezeigt. |
-| `onlyEnabled` | falls wahr. Nur aktivierte Instanzen werden angezeigt. |
-| `long` | Der Wert sieht aus wie `system.adapter.ADAPTER.0` und nicht wie `ADAPTER.0` |
-| `short` | Der Wert sieht aus wie `0` und nicht wie `ADAPTER.0` |
-| `all` | Füge der Option "all" den Wert `*` hinzu |
-| `all` | Füge der Optionsliste die Option "all" mit dem Wert `*` hinzu. |
+
+| Eigentum          | Beschreibung                                                                                                                                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `adapter`         | Name des Adapters. Mit dem speziellen Namen `_dataSources` erhalten Sie alle Adapter mit dem Flag `common.getHistory`.                                                                                  |
+| `adapters`        | Optionale Liste von Adaptern als Array von Zeichenketten, die angezeigt werden sollen. Wenn nicht definiert, werden alle Adapter angezeigt. Nur aktiv, wenn das Attribut `adapter` nicht definiert ist. |
+| `allowDeactivate` | Wenn wahr, wird die zusätzliche Option „deactivate“ angezeigt                                                                                                                                           |
+| `onlyEnabled`     | Wenn wahr, werden nur aktivierte Instanzen angezeigt                                                                                                                                                    |
+| `long`            | Der Wert sieht aus wie `system.adapter.ADAPTER.0` und nicht wie `ADAPTER.0`                                                                                                                             |
+| `short`           | Der Wert sieht aus wie `0` und nicht wie `ADAPTER.0`                                                                                                                                                    |
+| `all`             | Fügt den Optionen die Option „all“ mit dem Wert `*` hinzu                                                                                                                                               |
 
 ### `chips`
-Der Benutzer kann das Wort eingeben, und es wird hinzugefügt (siehe Cloud => Dienste => Whitelist). Die Ausgabe ist ein Array, falls kein `delimiter` definiert ist.
 
-| Objekt | Beschreibung |
-|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `delimiter` | Wenn diese Option definiert ist, wird sie als Zeichenkette mit Trennzeichen anstelle eines Arrays gespeichert. Beispiel: Aus `delimiter=;` wird `a;b;c` anstelle von `['a', 'b', 'c']` |
+Benutzer können das Wort eingeben, und es wird hinzugefügt (siehe Cloud => Dienste => Whitelist). Die Ausgabe ist ein Array, wenn kein `delimiter` definiert ist.
+
+| Eigentum    | Beschreibung                                                                                                                                                                 |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `delimiter` | Wenn definiert, wird die Option als Zeichenkette mit Trennzeichen statt als Array gespeichert. Z. B. erhalten Sie durch `delimiter=;` `a;b;c` anstelle von `['a', 'b', 'c']` |
 
 ### `alive`
-Dient lediglich als Indikator dafür, ob die Instanz aktiv ist, und kann im "ausgeblendeten" und "deaktivierten" Zustand verwendet werden (wird nicht in der Konfiguration gespeichert).
 
-Einfacher Text mit einer Status-LED davor: Instanz läuft, Instanz läuft nicht. Die LED blinkt beim Starten der Instanz und vibriert beim Stoppen.
+Nur ein Hinweis, ob die Instanz aktiv ist. Er kann in „hidden“ und „disabled“ verwendet werden (wird nicht in der Konfiguration gespeichert)
 
-| Objekt | Beschreibung |
-|----------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| `instance` | Prüfen, ob die Instanz aktiv ist. Falls nicht definiert, wird die aktuelle Instanz verwendet. Sie können das Muster `${data.number}` im Text verwenden. |
-| `textNotAlive` | Der Standardtext ist `Instance %s is not alive`, wobei %s durch `ADAPTER.0` ersetzt wird. Die Übersetzung muss in den i18n-Dateien vorhanden sein. |
-| `textNotAlive` | Der Standardtext lautet `Instanz %s ist nicht aktiv`, wobei %s durch `ADAPTER.0` ersetzt wird. Die Übersetzung muss in den i18n-Dateien vorhanden sein. |
+Nur Text mit einer Status-LED davor: Instanz läuft, Instanz läuft nicht. Die LED leuchtet auf, wenn die Instanz startet, und wackelt, wenn sie stoppt.
+
+| Eigentum       | Beschreibung                                                                                                                                          |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `instance`     | Prüft, ob die Instanz aktiv ist. Wenn nicht definiert, wird die aktuelle Instanz verwendet. Sie können das `${data.number}`-Muster im Text verwenden. |
+| `textAlive`    | Der Standardtext ist `Instance %s is alive`, wobei %s durch `ADAPTER.0` ersetzt wird. Die Übersetzung muss in den i18n-Dateien vorhanden sein.        |
+| `textNotAlive` | Der Standardtext ist `Instance %s is not alive`, wobei %s durch `ADAPTER.0` ersetzt wird. Die Übersetzung muss in den i18n-Dateien vorhanden sein.    |
 
 ### `pattern`
-Das schreibgeschützte Feld mit einem Muster wie 'https://${data.ip}:${data.port}' (wird nicht in der Konfiguration gespeichert) Texteingabe mit dem schreibgeschützten Flag, das ein Muster anzeigt.
 
-| Objekt | Beschreibung |
-|-------------------|-----------------------|
-| `copyToClipboard` | wenn wahr - Schaltfläche anzeigen |
-| `Muster` | mein Muster |
+Das schreibgeschützte Feld mit einem Muster wie 'https\://${data.ip}:${data.port}' (wird nicht in der Konfiguration gespeichert). Textfeld mit dem Schreibschutz-Flag, das ein Muster anzeigt.
+
+| Eigentum          | Beschreibung                       |
+| ----------------- | ---------------------------------- |
+| `copyToClipboard` | Wenn true - Schaltfläche anzeigen. |
+| `pattern`         | Mein Muster                        |
 
 ### `sendTo`
+
 Schaltfläche, die eine Anfrage an die aktuelle Instanz sendet (<https://github.com/iobroker-community-adapters/ioBroker.email/blob/master/admin/index_m.html#L128>)
 
-| Objekt | Beschreibung |
-|-----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `command` | (Standard `send`) |
-| `data` | Objekt - `{"subject1": 1, "data": "static"}`. Sie können entweder jsonData oder data angeben, aber nicht beides. |
-| `result` | `{result1: {en: 'A'}, result2: {en: 'B'}}` |
-| `error` | `{error1: {en: 'E'}, error2: {en: 'E2'}}` |
-| `variant` | `contained`, `outlined` oder nichts. Variante der Schaltfläche. |
-| `openUrl` | Wenn wahr - URL in neuem Tab öffnen, falls die Antwort das Attribut `openUrl` enthält, wie z. B. `{"openUrl": "http://1.2.3.4:80/aaa", "window": "_blank", "saveConfig": true}`. Wenn `saveConfig` wahr ist, wird der Benutzer aufgefordert, die Konfiguration zu speichern. |
-| `reloadBrowser` | Wenn wahr - lade das aktuelle Browserfenster neu, falls die Antwort das Attribut `reloadBrowser` enthält, z. B. `{"reloadBrowser": true}`. |
-| `window` | Wenn `openUrl` wahr ist, ist dies der Name des neuen Fensters. Kann überschrieben werden, wenn die Antwort das Attribut `window` enthält. `this.props.socket.sendTo(adapterName.instance, command \|\| 'send', data, result => {});` |
-| `icon` | Falls ein Symbol angezeigt werden soll: `auth`, `send`, `web`, `warning`, `error`, `info`, `search`. Sie können Symbole der Kategorie `base64` (wie `data:image/svg+xml;base64,...`) oder Bilder der Kategorie `jpg/png` (endet mit `.png`) verwenden. (Bitte melden Sie weitere Symbole über ein Issue an.) |
-| `useNative` | Wenn der Adapter ein Ergebnis mit dem Attribut `native` zurückgibt, wird dieses für die Konfiguration verwendet. Wenn `saveConfig` auf „true“ gesetzt ist, wird der Benutzer aufgefordert, die Konfiguration zu speichern. |
-| `showProcess` | Ladekreis anzeigen, solange die Anfrage bearbeitet wird |
-| `timeout` | Timeout für die Anfrage in ms: Nach Ablauf dieser Zeit meldet die Schaltfläche einen Fehler, und die Antwort der nachfolgenden Instanz wird verworfen. Standard: keiner - die Schaltfläche wartet auf die Antwort, maximal so lange wie die Verbindung der GUI (`callbackTimeout` des Sockets, 30 Sekunden im WS-Client von ioBroker, 10 Minuten in der Administrationsoberfläche seit Version 8.3.14). |
-| `onLoaded` | Die Schaltflächenlogik einmalig initial ausführen |
-| `controlStyle` | Stile für die Schaltfläche. |
-| `instance` | Instanz, an die die Anfrage gesendet werden soll (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Falls nicht definiert, wird die Anfrage an die aktuelle Adapterinstanz gesendet. Sie können das Muster `${data.number}` im Text verwenden. |
-| `instance` | Instanz, an die die Anfrage gesendet werden soll (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Falls nicht definiert, wird die Anfrage an die aktuelle Adapterinstanz gesendet. Sie können das Muster `${data.number}` im Text verwenden. |
+| Eigentum        | Beschreibung                                                                                                                                                                                                                                                                                                                                                     |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `command`       | (Standard `send`)                                                                                                                                                                                                                                                                                                                                                |
+| `jsonData`      | Zeichenkette - `"{\"subject1\": \"${data.subject}\", \"options1\": {\"host\": \"${data.host}\"}}"`. Sie können die speziellen Variablen `data._origin` und `data._originIp` verwenden, um die Aufrufer-URL an die Instanz zu senden, z. B. `http://127.0.0.1:8081/admin`.                                                                                        |
+| `data`          | Objekt - `{"subject1": 1, "data": "static"}`. Sie können jsonData oder data angeben, aber nicht beides.                                                                                                                                                                                                                                                          |
+| `result`        | `{result1: {en: 'A'}, result2: {en: 'B'}}`. Wenn die Instanz `{result: 'result1'}` antwortet, wird der Text von `result1` angezeigt. Ein Text kann ein Schlüssel der i18n-Dateien des Adapters sein. Jedes andere Ergebnis wird unverändert angezeigt, übersetzt, falls es ein Schlüssel von i18n ist.                                                           |
+| `error`         | `{error1: {en: 'E'}, error2: {en: 'E2'}}`. Dasselbe wie `result` für die Antwort `{error: 'error1'}`.                                                                                                                                                                                                                                                            |
+| `variant`       | `contained`, `outlined` oder nichts. Variante der Schaltfläche.                                                                                                                                                                                                                                                                                                  |
+| `openUrl`       | Wenn true - URL in einem neuen Tab öffnen, wenn die Antwort das Attribut `openUrl` enthält, z. B. `{"openUrl": "http://1.2.3.4:80/aaa", "window": "_blank", "saveConfig": true}`. Wenn `saveConfig` true ist, wird der Benutzer aufgefordert, die Konfiguration zu speichern.                                                                                    |
+| `reloadBrowser` | Wenn true - das aktuelle Browserfenster neu laden, wenn die Antwort das Attribut `reloadBrowser` enthält, z. B. `{"reloadBrowser": true}`.                                                                                                                                                                                                                       |
+| `window`        | Wenn `openUrl` true ist, ist dies ein Name des neuen Fensters. Kann überschrieben werden, wenn die Antwort das Attribut `window` enthält. `this.props.socket.sendTo(adapterName.instance, command \|\| 'send', data, result => {});`                                                                                                                             |
+| `icon`          | Falls ein Symbol angezeigt werden soll: `auth`, `send`, `web`, `warning`, `error`, `info`, `search`. Sie können `base64`-Symbole verwenden (z. B. `data:image/svg+xml;base64,...`) oder `jpg/png`-Bilder (endet mit `.png`). (Wenn Sie weitere Symbole benötigen, stellen Sie bitte ein Issue.)                                                                  |
+| `useNative`     | Wenn der Adapter ein Ergebnis mit dem Attribut `native` zurückgibt, wird es für die Konfiguration verwendet. Wenn `saveConfig` true ist, wird der Benutzer aufgefordert, die Konfiguration zu speichern.                                                                                                                                                         |
+| `showProcess`   | Spinner anzeigen, während die Anfrage läuft.                                                                                                                                                                                                                                                                                                                     |
+| `timeout`       | Timeout für die Anfrage in ms: danach meldet die Schaltfläche einen Fehler, und eine später eintreffende Antwort der Instanz wird verworfen. Standard: keiner - die Schaltfläche wartet auf die Antwort, höchstens so lange, wie die Verbindung der GUI wartet (`callbackTimeout` des Sockets, 30 s im ws-Client von ioBroker, seit 8.3.14 10 Minuten in admin). |
+| `onLoaded`      | Die Schaltflächenlogik einmalig initial ausführen.                                                                                                                                                                                                                                                                                                               |
+| `controlStyle`  | Stile für die Schaltfläche.                                                                                                                                                                                                                                                                                                                                      |
+| `instance`      | Instanz, an die die Anfrage gesendet wird (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Wenn nicht definiert, wird die Anfrage an die aktuelle Adapterinstanz gesendet. Sie können das `${data.number}`-Muster im Text verwenden.                                                                                                                       |
 
-Die Schaltfläche bestätigt kurzzeitig die Antwort der Instanz: Bei Erfolg erscheint ein Häkchen, bei einem Fehler ein Kreuz. Ein Erfolg ohne `result`, `openUrl` oder `copyDialog` wird nicht mehr mit einer „OK“-Meldung bestätigt.
+Die Schaltfläche bestätigt die Antwort der Instanz kurz: Bei Erfolg zeichnet sich ein Häkchen, bei einem Fehler ein Kreuz. Ein Erfolg ohne `result`, `openUrl` oder `copyDialog` wird nicht mehr mit einer "Ok"-Meldung bestätigt.
 
-Die benannten Symbole `delete`, `refresh`, `upload` und `play` sind animiert: `refresh` dreht sich, der Upload-Pfeil bewegt sich nach oben und ein Ring dreht sich um `play`, während die Anfrage läuft; der Deckel von `delete` öffnet sich beim Überfahren mit der Maus und bleibt geöffnet, solange der Bestätigungsdialog angezeigt wird.
+Wenn die Antwort `audio` enthält - die URL oder eine Data-URL einer Audiodatei, z. B. `{"audio": "data:audio/mpeg;base64,...", "result": "Generated in 2 s"}` - wird der Ton unter der Schaltfläche mit dem Player des Browsers abgespielt (Pause, erneut abspielen, Position, Lautstärke), und `result` wird unter dem Player statt in einer Meldung angezeigt. `openUrl` wird dann nicht geöffnet, daher kann ein Adapter es auch für ältere Admin-Versionen senden, die `audio` ignorieren. Der Player schließt sich mit seiner Schaltfläche oder mit dem nächsten Klick auf die Schaltfläche.
+Die benannten Symbole `delete`, `refresh`, `upload` und `play` sind animiert: `refresh` dreht sich, der Upload-Pfeil bewegt sich nach oben und ein Ring dreht sich um `play`, solange die Anfrage läuft; der Deckel von `delete` öffnet sich beim Überfahren und bleibt offen, während der Bestätigungsdialog angezeigt wird.
 
 ### `setState`
-Schaltfläche zum Festlegen des Instanzstatus
 
-| Objekt | Beschreibung |
-|-----------|-----------------------------------------------------------------------------------------------------------------------------------|
-| `id` | `system.adapter.myAdapter.%INSTANCE%.test`, Sie können den Platzhalter `%INSTANCE%` verwenden, um ihn durch den aktuellen Instanznamen zu ersetzen |
-| `val` | `${data.myText}\_test` oder Zahl. Der Typ wird automatisch anhand des Zustandstyps erkannt und die Konvertierung ebenfalls durchgeführt. |
-| `okText` | Warnmeldung, die durch Drücken der Schaltfläche angezeigt wird |
-| `variant` | `contained`, `outlined`, '' |
-| `Variante` | `enthalten`, `umrandet`, '' |
+Schaltfläche, die den Datenpunkt der Instanz setzt.
 
-Der Button zeigt kurz nach dem Schreiben des Zustands (auch ohne `okText`) ein Häkchen und bei einem Fehler ein Kreuz an.
+| Eigentum  | Beschreibung                                                                                                                                             |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`      | `system.adapter.myAdapter.%INSTANCE%.test`. Sie können den Platzhalter `%INSTANCE%` verwenden, um ihn durch den Namen der aktuellen Instanz zu ersetzen. |
+| `ack`     | false (Standard false)                                                                                                                                   |
+| `val`     | `${data.myText}\_test` oder Zahl. Der Typ wird automatisch anhand des Datenpunkttyps erkannt und die Umwandlung ebenfalls automatisch durchgeführt.      |
+| `okText`  | Meldung, die beim Drücken der Schaltfläche angezeigt wird.                                                                                               |
+| `variant` | `contained`, `outlined`, ''                                                                                                                              |
+
+Die Schaltfläche zeigt nach dem Schreiben des Zustands kurz ein Häkchen an (auch ohne `okText`), bei einem Fehler ein Kreuz.
 
 ### `staticText`
+
 Statischer Text wie Beschreibung
 
-| Objekt | Beschreibung |
-|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `label` | mehrsprachiger Text |
-| `format` | `text` (Standard), `html`, `json` (ab Admin-Version 7.8.4) |
-| `href` | Link. Der Link könnte dynamisch sein, wie z. B. `#tab-objects/customs/${data.parentId}` |
-| `target` | `_blank` oder `_self` oder Fenstername. Bei relativen Links ist der Standardwert `_self` und bei absoluten `_blank` |
-| `close` | Wenn wahr, wird die GUI geschlossen (wird nicht für JsonConfig im Adminbereich verwendet, sondern nur für die dynamische GUI, und zwar nur, wenn das Ziel `_self` ist) |
-| `button` | Link als Schaltfläche anzeigen |
-| `variant` | Typ der Schaltfläche (`outlined`, `contained`, `text`) |
-| `color` | Farbe der Schaltfläche (z. B. `primary`) |
-| `icon` | wenn Symbol angezeigt werden soll: `auth`, `send`, `web`, `warning`, `error`, `info`, `search`, `book`, `help`, `upload`. Sie können die Icons `base64` (beginnt mit `data:image/svg+xml;base64,...`) oder die Bilder `jpg/png` (endet mit `.png`) verwenden. (Bitte fordern Sie weitere Icons über ein Issue an.) |
-| `controlStyle` | CSS-Stile im React-Format für den Button oder das Steuerelement selbst |
-| `controlStyle` | CSS-Stile im React-Format für den Button oder das Steuerelement selbst |
+| Eigentum       | Beschreibung                                                                                                                                                                                                                                                                                                                       |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`        | mehrsprachiger Text                                                                                                                                                                                                                                                                                                                |
+| `text`         | wie Bezeichnung                                                                                                                                                                                                                                                                                                                    |
+| `format`       | `text` (Standard), `html`, `json` (ab Admin-Version 7.8.4)                                                                                                                                                                                                                                                                         |
+| `href`         | Link. Der Link kann dynamisch sein, z. B. `#tab-objects/customs/${data.parentId}`                                                                                                                                                                                                                                                  |
+| `target`       | `_blank` oder `_self` oder Fenstername. Bei relativen Links ist der Standard `_self`, bei absoluten `_blank`                                                                                                                                                                                                                       |
+| `close`        | Wenn wahr, wird die GUI geschlossen (wird nicht für JsonConfig im Admin verwendet, sondern nur für dynamische GUI, und nur, wenn das Ziel `_self` ist)                                                                                                                                                                             |
+| `button`       | Link als Schaltfläche anzeigen                                                                                                                                                                                                                                                                                                     |
+| `variant`      | Art der Schaltfläche (`outlined`, `contained`, `text`)                                                                                                                                                                                                                                                                             |
+| `color`        | Farbe der Schaltfläche (z. B. `primary`)                                                                                                                                                                                                                                                                                           |
+| `icon`         | Ob ein Symbol angezeigt werden soll: `auth`, `send`, `web`, `warning`, `error`, `info`, `search`, `book`, `help`, `upload`. Sie können `base64` Symbole verwenden (beginnend mit `data:image/svg+xml;base64,...`) oder `jpg/png`-Bilder (endend mit `.png`). (Wenn Sie weitere Symbole benötigen, reichen Sie bitte ein Issue ein) |
+| `controlStyle` | CSS-Stile im React-Format für die Schaltfläche oder das Steuerelement selbst                                                                                                                                                                                                                                                       |
 
-Es muss genau eines von `label` oder `text` angegeben werden - nicht beide.
+Genau eines von `label` oder `text` muss angegeben werden - nicht beide
 
 ### `staticLink`
-| Objekt | Beschreibung |
-|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `label` | mehrsprachiger Text |
-| `target` | `_blank` oder `_self` oder Fenstername. Bei relativen Links ist der Standardwert `_self` und bei absoluten `_blank` |
-| `close` | Wenn wahr, wird die GUI geschlossen (wird nicht für JsonConfig im Adminbereich verwendet, sondern nur für die dynamische GUI, und zwar nur, wenn das Ziel `_self` ist) |
-| `button` | Link als Schaltfläche anzeigen |
-| `variant` | Typ der Schaltfläche (`outlined`, `contained`, `text`) |
-| `color` | Farbe der Schaltfläche (z. B. `primary`) |
-| `icon` | wenn Symbol angezeigt werden soll: `auth`, `send`, `web`, `warning`, `error`, `info`, `search`, `book`, `help`, `upload`. Sie können die Icons `base64` (beginnt mit `data:image/svg+xml;base64,...`) oder die Bilder `jpg/png` (endet mit `.png`) verwenden. (Bitte fordern Sie weitere Icons über ein Issue an.) |
-| `controlStyle` | CSS-Stile im React-Format für den Button oder das Steuerelement selbst |
-| `format` | `text` (Standard), `html`, `json` |
-| `format` | `text` (Standard), `html`, `json` |
+
+| Eigentum       | Beschreibung                                                                                                                                                                                                                                                                                                                       |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `label`        | mehrsprachiger Text                                                                                                                                                                                                                                                                                                                |
+| `href`         | Link. Der Link kann dynamisch sein, z. B. `#tab-objects/customs/${data.parentId}`                                                                                                                                                                                                                                                  |
+| `target`       | `_blank` oder `_self` oder Fenstername. Bei relativen Links ist der Standard `_self`, bei absoluten `_blank`                                                                                                                                                                                                                       |
+| `close`        | Wenn wahr, wird die GUI geschlossen (wird nicht für JsonConfig im Admin verwendet, sondern nur für dynamische GUI, und nur, wenn das Ziel `_self` ist)                                                                                                                                                                             |
+| `button`       | Link als Schaltfläche anzeigen                                                                                                                                                                                                                                                                                                     |
+| `variant`      | Art der Schaltfläche (`outlined`, `contained`, `text`)                                                                                                                                                                                                                                                                             |
+| `color`        | Farbe der Schaltfläche (z. B. `primary`)                                                                                                                                                                                                                                                                                           |
+| `icon`         | Ob ein Symbol angezeigt werden soll: `auth`, `send`, `web`, `warning`, `error`, `info`, `search`, `book`, `help`, `upload`. Sie können `base64` Symbole verwenden (beginnend mit `data:image/svg+xml;base64,...`) oder `jpg/png`-Bilder (endend mit `.png`). (Wenn Sie weitere Symbole benötigen, reichen Sie bitte ein Issue ein) |
+| `controlStyle` | CSS-Stile im React-Format für die Schaltfläche oder das Steuerelement selbst                                                                                                                                                                                                                                                       |
+| `format`       | `text` (Standard), `html`, `json`                                                                                                                                                                                                                                                                                                  |
 
 ### `staticImage`
-| Objekt | Beschreibung |
-|----------------------------|----------------------------------------------------------------------------------------------|
-| `href` | optionaler HTTP-Link |
-| `showInDialog` | Wenn wahr, wird eine kleine Miniaturansicht angezeigt; durch Klicken darauf öffnet sich ein Dialog mit dem Bild in voller Größe. |
-| `showInDialogButtonLabel` | falls `showInDialog`, eine optionale Beschriftung für eine Schaltfläche, die auch den Dialog öffnet |
-| `showInDialogSmallSize` | falls `showInDialog`, die Höhe des kleinen Vorschaubildes in Pixeln (Standardwert 100) |
-| `showInDialogSmallSize` | falls `showInDialog`, die Höhe des kleinen Vorschaubildes in Pixeln (Standardwert 100) |
+
+| Eigentum                  | Beschreibung                                                                                                              |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `href`                    | optionaler HTTP-Link                                                                                                      |
+| `src`                     | Name des Bildes (aus dem Admin-Verzeichnis)                                                                               |
+| `showInDialog`            | Wenn wahr, wird ein kleines Vorschaubild angezeigt, und ein Klick darauf öffnet einen Dialog mit dem Bild in voller Größe |
+| `showInDialogButtonLabel` | Wenn `showInDialog`, eine optionale Beschriftung für eine Schaltfläche, die ebenfalls den Dialog öffnet                   |
+| `showInDialogSmallSize`   | Wenn `showInDialog`, die Höhe des kleinen Vorschaubilds in Pixeln (Standard 100)                                          |
 
 ### `table`
-Tabelle mit Elementen, die gelöscht, hinzugefügt, nach oben oder nach unten verschoben werden können.
 
-| Objekt | Beschreibung |
-|-----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
-| `items` | `[{"type": see above, "width": px or %, "title": {"en": "header"}, "attr": "name", "filter": false, "sort": true, "default": ""}]` |
-| `allowReorder` | [optional] - Wenn `noDelete` wahr ist, werden die Schaltflächen zum Verschieben nach oben/unten weiterhin angezeigt, sodass die Zeilen neu angeordnet, aber nicht hinzugefügt oder gelöscht werden können. |
-| `objKeyName` | (Veraltete Einstellung, nicht verwenden!) - Name des Schlüssels in `{"192.168.1.1": {delay: 1000, enabled: true}, "192.168.1.2": {delay: 2000, enabled: false}}` |
-| `objValueName` | (Veraltete Einstellung, nicht verwenden!) - Name des Werts in `{"192.168.1.1": "value1", "192.168.1.2": "value2"}` |
-| `allowAddByFilter` | Hinzufügen erlaubt, auch wenn ein Filter gesetzt ist |
-| `showSecondAddAt` | Anzahl der Zeilen, ab denen die zweite Schaltfläche „Hinzufügen“ am unteren Rand der Tabelle angezeigt wird. Standardwert: 5 |
-| `showFirstAddOnTop` | Erste Plus-Schaltfläche oben in der ersten Spalte und nicht links anzeigen. |
-| `clone` | [optional] - Gibt an, ob die Schaltfläche „Klonen“ angezeigt werden soll. Ist dies der Fall, wird die Schaltfläche „Klonen“ angezeigt. Falls es sich um einen Attributnamen handelt, muss dieser eindeutig sein. |
-| `export` | [optional] - falls die Export-Schaltfläche angezeigt werden soll. Als CSV-Datei exportieren. |
-| `import` | [optional] - falls die Import-Schaltfläche angezeigt werden soll. Import aus einer CSV-Datei. |
-| `uniqueColumns` | [optional] - Geben Sie ein Array von Spalten an, die eindeutige Einträge enthalten müssen |
-| `encryptedAttributes` | [optional] - Geben Sie ein Array von Spalten an, die verschlüsselt werden sollen |
-| `useCardFor` | [optional] - Haltepunkt, der als Karten gerendert wird: ["xs", "sm", "md", "lg", "xl"] |
-| `titleAttribute` | [optional] - Definiert den Namen des Attributs des Elements, das im Kartenmodus als Titel des Elements angezeigt werden soll. |
-| `compact` | [optional] - Falls wahr, wird die Tabelle im Kompaktmodus angezeigt |
-| `compact` | [optional] - Wenn true, wird die Tabelle im Kompaktmodus angezeigt |
+Tabelle mit Einträgen, die gelöscht, hinzugefügt, nach oben oder nach unten verschoben werden können
 
-Die Zellen einer Spalte `text` mit `translate: true` sind i18n-Schlüssel: Sie werden mit `readOnly` übersetzt, ansonsten werden die Schlüssel in `default` einmalig in Texte übersetzt. Siehe [`text`](#text).
+| Eigentum              | Beschreibung                                                                                                                                                                                              |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `items`               | `[{"type": see above, "width": px or %, "title": {"en": "header"}, "attr": "name", "filter": false, "sort": true, "default": ""}]`                                                                        |
+| `noDelete`            | Boolescher Wert, ob Löschen oder Hinzufügen deaktiviert ist. Wenn `noDelete` falsch ist, sollten Hinzufügen, Löschen und Nach-oben/unten-Verschieben funktionieren                                        |
+| `allowReorder`        | \[optional] - Wenn `noDelete` wahr ist, werden die Schaltflächen zum Nach-oben/unten-Verschieben trotzdem angezeigt, sodass die Zeilen neu angeordnet, aber nicht hinzugefügt oder gelöscht werden können |
+| `objKeyName`          | (veraltete Einstellung, nicht mehr verwenden!) - Name des Schlüssels in `{"192.168.1.1": {delay: 1000, enabled: true}, "192.168.1.2": {delay: 2000, enabled: false}}`                                     |
+| `objValueName`        | (veraltete Einstellung, nicht mehr verwenden!) - Name des Werts in `{"192.168.1.1": "value1", "192.168.1.2": "value2"}`                                                                                   |
+| `allowAddByFilter`    | Ob Hinzufügen auch dann erlaubt ist, wenn ein Filter gesetzt ist                                                                                                                                          |
+| `showSecondAddAt`     | Anzahl der Zeilen, ab der am Tabellenende eine zweite Hinzufügen-Schaltfläche angezeigt wird. Standard 5                                                                                                  |
+| `showFirstAddOnTop`   | Erste Plus-Schaltfläche oben über der ersten Spalte statt links anzeigen.                                                                                                                                 |
+| `clone`               | \[optional] - Ob die Klonen-Schaltfläche angezeigt werden soll. Bei wahr wird die Klonen-Schaltfläche angezeigt. Bei einem Attributnamen muss dieser Name eindeutig sein.                                 |
+| `export`              | \[optional] - Ob die Exportieren-Schaltfläche angezeigt werden soll. Exportiert als CSV-Datei.                                                                                                            |
+| `import`              | \[optional] - Ob die Importieren-Schaltfläche angezeigt werden soll. Importiert aus einer CSV-Datei.                                                                                                      |
+| `uniqueColumns`       | \[optional] - Liste der Spalten angeben, deren Einträge eindeutig sein müssen                                                                                                                             |
+| `encryptedAttributes` | \[optional] - Liste der Spalten angeben, die verschlüsselt werden sollen                                                                                                                                  |
+| `useCardFor`          | \[optional] - Breakpoint, ab dem die Tabelle als Karten dargestellt wird: \["xs", "sm", "md", "lg", "xl"]                                                                                                 |
+| `titleAttribute`      | \[optional] - Name des Attributs des Eintrags, der im Kartenmodus als Titel angezeigt werden soll.                                                                                                        |
+| `compact`             | \[optional] - Bei wahr wird die Tabelle in einer kompakten Darstellung angezeigt                                                                                                                          |
+
+Die Zellen einer `text`-Spalte mit `translate: true` sind i18n-Schlüssel: Sie werden mit `readOnly` übersetzt angezeigt, andernfalls werden die Schlüssel in `default` einmalig in Texte übersetzt. Siehe [`text`](#text).
 
 ```json
 {
@@ -764,7 +829,7 @@ Die Zellen einer Spalte `text` mit `translate: true` sind i18n-Schlüssel: Sie w
 }
 ```
 
-Die Spaltennamen `label`, `help`, `tooltip` und `placeholder` sind in jeder Zeile identisch, es sei denn, sie bilden ein Muster: In einer Zelle entspricht `data` der Zeile (die gesamte Konfiguration lautet `globalData`). Das Ergebnis des Musters wird übersetzt, um aus dem Wert der Zeile einen i18n-Schlüssel zu erstellen. Fügen Sie keine Hilfetexte in die Zeilen selbst ein: Die Zeilen werden in der Konfiguration gespeichert, nicht mit dem Adapter aktualisiert und erhalten keine Hilfetexte für neue Zeilen.
+`label`, `help`, `tooltip` und `placeholder` einer Spalte sind in jeder Zeile gleich, es sei denn, sie sind ein Muster: In einer Zelle ist `data` die Zeile (die gesamte Konfiguration ist `globalData`). Das Ergebnis des Musters wird übersetzt, sodass daraus aus einem Wert der Zeile ein i18n-Schlüssel erstellt werden kann. Schreiben Sie keine Hilfetexte in die Zeilen selbst: Die Zeilen werden in der Konfiguration gespeichert, werden nicht mit dem Adapter aktualisiert, und neue Zeilen erhalten sie nicht.
 
 ```json5
 {
@@ -779,55 +844,61 @@ Die Spaltennamen `label`, `help`, `tooltip` und `placeholder` sind in jeder Zeil
 ```
 
 ### `accordion`
-Akkordeonmenü mit Elementen, die gelöscht, hinzugefügt, nach oben oder nach unten verschoben werden können (Admin 6.6.0 und neuer)
 
-| Objekt | Beschreibung |
-|-------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| `items` | `[{"type": see above, "attr": "name", "default": ""}]` Elemente können wie auf einem `panel` (xs, sm, md, lg und newLine) platziert werden |
-| `noDelete` | Boolescher Wert, der angibt, ob das Löschen oder Hinzufügen deaktiviert ist. Wenn `noDelete` auf „false“ gesetzt ist, sollten Hinzufügen, Löschen und Verschieben nach oben/unten funktionieren. |
-| `clone` | [optional] - Gibt an, ob die Schaltfläche „Klonen“ angezeigt werden soll. Ist dies der Fall, wird die Schaltfläche „Klonen“ angezeigt. Falls es sich um einen Attributnamen handelt, muss dieser eindeutig sein. |
-| `clone` | [optional] - Gibt an, ob die Schaltfläche „Klonen“ angezeigt werden soll. Ist dies der Fall, wird die Schaltfläche „Klonen“ angezeigt. Falls es sich um einen Attributnamen handelt, muss dieser eindeutig sein. |
+Akkordeon mit Elementen, die gelöscht, hinzugefügt, nach oben verschoben und nach unten verschoben werden können (Admin 6.6.0 und neuer)
+
+| Eigentum        | Beschreibung                                                                                                                                                                                                                                                                                                                         |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `items`         | `[{"type": see above, "attr": "name", "default": ""}]`-Elemente können wie auf einem `panel` platziert werden (xs, sm, md, lg und newLine)                                                                                                                                                                                           |
+| `titleAttr`     | Schlüssel der Elementliste, der als Name verwendet werden soll                                                                                                                                                                                                                                                                       |
+| `titleCheckbox` | \[optional] - `attr` eines `checkbox`-Elements von `items` (z. B. `enabled`): Es wird als Kontrollkästchen im Kopf jedes Abschnitts statt im Abschnitt selbst angezeigt, und seine `label` ist der Tooltip. Ein Klick darauf klappt den Abschnitt nicht auf. Ein älterer Admin zeigt das Kontrollkästchen wie bisher im Abschnitt an |
+| `noDelete`      | Boolescher Wert, ob Löschen oder Hinzufügen deaktiviert ist. Wenn `noDelete` auf false gesetzt ist, sollten Hinzufügen, Löschen und Nach-oben/Nach-unten-Verschieben funktionieren                                                                                                                                                   |
+| `clone`         | \[optional] - ob die Schaltfläche zum Klonen angezeigt werden soll. Bei true wird die Klonen-Schaltfläche angezeigt. Wenn ein Attributname angegeben wird, wird dieser Name eindeutig sein.                                                                                                                                          |
 
 ### `jsonEditor`
-Schaltfläche zum Öffnen eines JSON(5)-Editors. JSON5 wird ab Admin-Version 5.7.3 unterstützt.
 
-Der Editordialog verfügt über eine Schaltfläche „JSON formatieren“, die den Text um 2 Leerzeichen einrückt (nur wenn der Text gültiges JSON / JSON5 ist).
+Schaltfläche zum Öffnen eines JSON(5)-Editors. JSON5 wird ab Admin-Version 5.7.3 unterstützt
 
-| Objekt | Beschreibung |
-|------------------------|-----------------------------------------------------------------------------------------|
-| `validateJson` | Wenn false, wird der Text nicht als JSON validiert |
-| `json5` | falls JSON5-Format zulässig ist (ab Version 7.5.3) |
-| `doNotApplyWithError` | Speichern des Werts bei Fehlern in JSON oder JSON5 nicht zulassen (ab Version 7.5.3) |
-| `readOnly` | Editor im Nur-Lese-Modus öffnen - Editor kann geöffnet, aber Inhalt kann nicht geändert werden |
-| `readOnly` | Öffnet den Editor im Nur-Lese-Modus - der Editor kann geöffnet, aber der Inhalt nicht geändert werden |
+Der Editor-Dialog enthält eine Schaltfläche "JSON formatieren", die den Text mit 2 Leerzeichen neu einrückt (nur, wenn der Text gültiges JSON / JSON5 ist).
 
-Der Editor selbst gehört nicht zu dieser Bibliothek: Er wird vom Host zusammen mit der Eigenschaft `AceEditor` von `JsonConfig` / `JsonConfigComponent` bereitgestellt. `react-ace` bringt die gesamte Eigenschaft `ace-builds` mit sich und würde andernfalls in jedem Bundle landen, das diese Bibliothek verwendet, einschließlich benutzerdefinierter Komponenten und Adapter, obwohl nur drei der sechzig Steuerelemente jemals einen Editor anzeigen. Ohne diesen wird das Feld als einfacher Textbereich dargestellt, der weiterhin gelesen und beschrieben werden kann.
+| Eigentum              | Beschreibung                                                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------------ |
+| `validateJson`        | Bei false wird der Text nicht als JSON validiert                                                       |
+| `allowEmpty`          | Bei true wird das JSON nur dann validiert, wenn der Wert nicht leer ist                                |
+| `json5`               | Ob das JSON5-Format erlaubt ist (ab 7.5.3)                                                             |
+| `doNotApplyWithError` | Speichern des Wertes nicht erlauben, wenn ein Fehler im JSON oder JSON5 vorliegt (ab 7.5.3)            |
+| `readOnly`            | Den Editor im Nur-Lese-Modus öffnen - der Editor kann geöffnet, aber der Inhalt nicht verändert werden |
+
+Der Editor selbst gehört nicht zu dieser Bibliothek: Der Host übergibt ihn mit der Eigenschaft `AceEditor` von `JsonConfig` / `JsonConfigComponent`. `react-ace` bringt damit das gesamte `ace-builds` mit, das andernfalls in jedem Bundle landen würde, das diese Bibliothek verwendet, einschließlich benutzerdefinierter Komponenten von Adaptern, obwohl nur drei der sechzig Steuerelemente überhaupt einen Editor anzeigen. Ohne ihn greift das Feld auf ein einfaches Textfeld zurück, das weiterhin gelesen und beschrieben werden kann.
 
 ### `yamlEditor`
+
 Schaltfläche zum Öffnen eines YAML-Editors mit Syntaxprüfung. (Ab Admin-Version 7.7.30)
 
-| Objekt | Beschreibung |
-|------------------------|-----------------------------------------------------------------------------------------|
-| `validateYaml` | Wenn false, wird der Text nicht als YAML validiert |
-| `doNotApplyWithError` | Speichern des Werts bei Fehlern in YAML nicht zulassen |
-| `readOnly` | Editor im Nur-Lese-Modus öffnen - Editor kann geöffnet, aber Inhalt kann nicht geändert werden |
-| `readOnly` | Öffnet den Editor im Nur-Lese-Modus - der Editor kann geöffnet, aber der Inhalt nicht geändert werden |
+| Eigentum              | Beschreibung                                                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------------ |
+| `validateYaml`        | Bei false wird der Text nicht als YAML validiert                                                       |
+| `allowEmpty`          | Bei true wird das YAML nur dann validiert, wenn der Wert nicht leer ist                                |
+| `doNotApplyWithError` | Speichern des Wertes nicht erlauben, wenn ein Fehler im YAML vorliegt                                  |
+| `readOnly`            | Den Editor im Nur-Lese-Modus öffnen - der Editor kann geöffnet, aber der Inhalt nicht verändert werden |
 
 ### `language`
+
 Sprache auswählen
 
-| Objekt | Beschreibung |
-|----------|----------------------------------------------------------------------------------------------------------------------|
-| `system` | Erlaubt die Verwendung der Systemsprache aus `system.config` als Standard (hat einen leeren String-Wert, wenn ausgewählt) |
+| Eigentum | Beschreibung                                                                                                                       |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `system` | Die Verwendung der Systemsprache aus `system.config` als Standard erlauben (ist bei Auswahl leer, also ein leerer String als Wert) |
 
 ### `certificate`
-| Objekt | Beschreibung |
-|------------|----------------------------------------------------------------------------------------|
-| `certType` | einer von: `public`, `private`, `chained`. Ab Version 6.4.0 kann jedoch der Typ `certificates` verwendet werden. |
+
+| Eigentum   | Beschreibung                                                                                            |
+| ---------- | ------------------------------------------------------------------------------------------------------- |
+| `certType` | Eines von: `public`, `private`, `chained`. Ab 6.4.0 können Sie jedoch den Typ `certificates` verwenden. |
 
 ### `certificates`
-Es handelt sich um einen universellen Typ, der die Attribute `certPublic`, `certPrivate`, `certChained` und `leCollection` für Sie verwaltet.
 
+Dies ist ein universeller Typ, der die Attribute `certPublic`, `certPrivate`, `certChained` und `leCollection` für Sie verwaltet.
 Beispiel:
 
 ```json
@@ -842,22 +913,23 @@ Beispiel:
 ```
 
 ### `certCollection`
-Wählen Sie eine Zertifikatssammlung aus, verwenden Sie einfach alle Sammlungen oder verzichten Sie ganz auf Let's Encrypt.
 
-| Objekt | Beschreibung |
-|--------------------|------------------------------------|
+Wählen Sie eine Zertifikatssammlung aus oder verwenden Sie einfach alle Sammlungen oder verwenden Sie Let's Encrypt gar nicht.
+
+| Eigentum           | Beschreibung                 |
+| ------------------ | ---------------------------- |
 | `leCollectionName` | Name der Zertifikatssammlung |
 
 ### `credential`
-Wählen Sie eine Anmeldeinformation aus dem zentralen Anmeldeinformationsspeicher aus. Die Anmeldeinformationen können in den Administratoreinstellungen (Einstellungen → Anmeldeinformationen) verwaltet werden, und die Adapterkonfiguration speichert lediglich die ID der ausgewählten Anmeldeinformation (z. B. `system.credentials.anthropic`) im entsprechenden Attribut.
 
-Sofern `disableCreation` nicht festgelegt ist, wird neben dem Auswahlfeld eine Schaltfläche **➕** angezeigt, die direkt ein kleines Dialogfeld zum Hinzufügen von Anmeldeinformationen öffnet - ähnlich dem Admin-Dialog. Es bietet Vorlagen (mit Symbolen), gefiltert nach `credentialType` (z. B. Anthropic / ChatGPT / Google Gemini für `ai` sowie die Standardvorlagen „Anmelden & Passwort“ und „Schlüssel“).
-Die gewählte Vorlage definiert das Formular, einen vorgeschlagenen Namen und das Symbol; die geheimen Felder werden beim Speichern mit dem Systemschlüssel verschlüsselt. Die neu erstellten Anmeldeinformationen werden als `system.credentials.<name>` gespeichert und sofort ausgewählt.
+Wählen Sie ein Credential aus dem zentralen Credential-Speicher aus. Die Credentials können in den Admin-Einstellungen verwaltet werden (Einstellungen → Credentials), und die Adapterkonfiguration speichert nur die ID des ausgewählten Credentials (z. B. `system.credentials.anthropic`) im jeweiligen Attribut.
 
-| Objekt | Beschreibung |
-|-------------------|----------------------------------------------------------------------------------------------------------------------|
-| `credentialType` | Zeigt nur Anmeldeinformationen dieses Typs an: `email`, `cloud`, `ai` oder `custom`. Falls nicht definiert, werden alle Anmeldeinformationen aufgelistet. |
-| `disableCreation` | Wenn `true`, wird die Schaltfläche ➕ ausgeblendet, sodass der Benutzer nur eine vorhandene Anmeldeinformation auswählen kann (keine Erstellung an dieser Stelle). |
+Sofern `disableCreation` nicht gesetzt ist, wird neben der Auswahl eine **➕-Schaltfläche** angezeigt, die direkt dort einen kleinen Dialog "Credential hinzufügen" öffnet - ähnlich wie im Admin-Dialog. Er bietet Vorlagen (mit Symbolen), gefiltert nach `credentialType` (z. B. Anthropic / ChatGPT / Google Gemini für `ai`, plus die allgemeinen Vorlagen "Login & Passwort" und "Schlüssel"). Die gewählte Vorlage definiert das Formular, einen vorgeschlagenen Namen und das Symbol; die geheimen Felder werden beim Speichern mit dem Systemgeheimnis verschlüsselt. Das neu erstellte Credential wird als `system.credentials.<name>` gespeichert und sofort ausgewählt.
+
+| Eigentum          | Beschreibung                                                                                                                                         |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `credentialType`  | Nur Credentials dieses Typs anzeigen: `email`, `cloud`, `ai` oder `custom`. Wenn nicht definiert, werden alle Credentials aufgelistet                |
+| `disableCreation` | Bei `true` wird die ➕-Schaltfläche ausgeblendet, sodass der Benutzer nur ein vorhandenes Credential auswählen kann (hier ist kein Erstellen möglich) |
 
 Beispiel:
 
@@ -873,7 +945,7 @@ Beispiel:
 }
 ```
 
-Jede Anmeldeinformation hat eine von zwei Formen: `login` (ein `login`- und ein `password`-Feld) oder `key` (ein einzelnes `key`-Feld, z. B. ein API-Schlüssel). Im Adapter werden die Anmeldeinformationen mit `@iobroker/adapter-core` gelesen und entschlüsselt.
+Jedes Credential hat eine von zwei Formen: `login` (ein Feld `login` und ein Feld `password`) oder `key` (ein einzelnes Feld `key`, z. B. ein API-Schlüssel). Im Adapter lesen und entschlüsseln Sie das Credential mit `@iobroker/adapter-core`:
 
 ```typescript
 import { Credentials } from '@iobroker/adapter-core';
@@ -884,121 +956,132 @@ const cred = await Credentials.getCredentials<Credentials.LoginPasswordCredentia
 ```
 
 ### `custom`
+
 nur Admin6
 
-| Objekt | Beschreibung |
-|---------------|--------------------------------------------------------------------------------------------------------------------------------|
-| `name` | Komponentenname, der über Props bereitgestellt wird, z. B. `ComponentInstancesEditor` |
-| `i18n` | wahr, wenn sich die `i18n/xx.json`-Dateien im selben Verzeichnis wie die Komponente oder das Übersetzungsobjekt `{"text1": {"en": Text1"}}` befinden |
-| `bundlerType` | Wenn das Modul mit TypeScript geschrieben wurde, setzen Sie es auf `module`. Ab Admin 7.5.x |
-| `bundlerType` | Wenn das Modul mit TypeScript geschrieben wurde, setzen Sie es auf `module`. Ab Admin 7.5.x |
+| Eigentum      | Beschreibung                                                                                                                               |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `name`        | Komponentenname, der über Props übergeben wird, z. B. `ComponentInstancesEditor`                                                           |
+| `url`         | Speicherort der Komponente                                                                                                                 |
+| `i18n`        | true, wenn `i18n/xx.json`-Dateien im selben Verzeichnis wie die Komponente liegen, oder ein Übersetzungsobjekt `{"text1": {"en": Text1"}}` |
+| `bundlerType` | Wenn das Modul in TypeScript geschrieben ist, setzen Sie es auf `module`. Ab Admin 7.5.x                                                   |
 
-Oder eine Webkomponente vom Typ [`@iobroker/web-components`](https://github.com/ioBroker/web-components) - dann werden `name`, `url`, `i18n` und `guiApi` nicht verwendet, siehe [Webkomponente](#web-component):
+Oder eine Web-Komponente von [`@iobroker/web-components`](https://github.com/ioBroker/web-components) - dann werden `name`, `url`, `i18n` und `guiApi` nicht verwendet, siehe [Web-Komponente](#web-component):
 
-| Objekt | Beschreibung |
-|----------------|------------------------------------------------------------------------------------------------------------------------|
-| `webComponent` | Die Manifestdatei der Komponente, wie `webcomponents/my-editor.json`. Aufgelöst wie `url` |
-| `height` | optional: Höhe des Elements, eine Zahl in Pixeln oder eine CSS-Länge. `size.height` des Manifests, falls nicht gesetzt, sonst 200 Pixel |
-| `height` | optional: Höhe des Elements, eine Zahl in Pixeln oder eine CSS-Länge. Die `size.height`-Eigenschaft des Manifests, falls nicht festgelegt, ansonsten 200 Pixel. |
+| Eigentum       | Beschreibung                                                                                                                     |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `webComponent` | Die Manifest-Datei der Komponente, wie `webcomponents/my-editor.json`. Wird aufgelöst wie `url`                                  |
+| `settings`     | optional: die Werte der Einstellungen ihres Manifests, wie `{ "oid": "${data.stateId}", "decimals": 1 }`                         |
+| `height`       | optional: Höhe des Elements, eine Zahl in px oder eine CSS-Länge. `size.height` des Manifests, falls nicht gesetzt, sonst 200 px |
 
-#### Beispiel für eine URL
-- `custom/customComponents.js`: In diesem Fall werden die Dateien von `/adapter/ADAPTER_NAME/custom/customComponents.js` geladen.
-- `https://URL/myComponent`: direkt von der URL
-- `./adapter/ADAPTER_NAME/custom/customComponent.js`: In diesem Fall werden die Dateien von `/adapter/ADAPTER_NAME/custom/customComponents.js` geladen.
+#### Beispiel für URL
+
+- `custom/customComponents.js`: In diesem Fall werden die Dateien von `/adapter/ADAPTER_NAME/custom/customComponents.js` geladen
+- `https://URL/myComponent`: direkt von URL
+- `./adapter/ADAPTER_NAME/custom/customComponent.js`: In diesem Fall werden die Dateien von `/adapter/ADAPTER_NAME/custom/customComponents.js` geladen
 
 ### `datePicker`
-Dem Benutzer ermöglichen, ein Datum auszuwählen; das UI-Format stammt aus der konfigurierten Konfiguration.
+
+Ermöglicht dem Benutzer die Auswahl eines Datums. Das UI-Format stammt aus der konfigurierten
 
 ### `timePicker`
-Dem Benutzer die Auswahl eines Datums ermöglichen; die zurückgegebene Zeichenkette ist eine auswertbare Datumszeichenkette oder hat das Format `HH:mm:ss`
 
-| Objekt | Beschreibung |
-|----------------|------------------------------------------------------------------------------------------------------|
-| `format` | Das an den Datumswähler übergebene Format ist standardmäßig `HH:mm:ss` |
-| `timeSteps` | Stellt die verfügbaren Zeitschritte für jede Ansicht dar. Standardwert ist `{ hours: 1, minutes: 5, seconds: 5 }` |
-| `returnFormat` | `fullDate` oder `HH:mm:ss`. Standardmäßig wird aus Gründen der Abwärtskompatibilität das vollständige Datum verwendet. |
-| `returnFormat` | `fullDate` oder `HH:mm:ss`. Standardmäßig wird aus Gründen der Abwärtskompatibilität das vollständige Datum verwendet. |
+Ermöglicht dem Benutzer die Auswahl eines Datums. Der zurückgegebene String ist ein parsebarer Datumsstring oder hat das Format `HH:mm:ss`
+
+| Eigentum       | Beschreibung                                                                                                          |
+| -------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `format`       | Das an die Datumsauswahl übergebene Format ist standardmäßig `HH:mm:ss`                                               |
+| `views`        | Konfiguriert, welche Ansichten den Benutzern angezeigt werden sollen. Standardmäßig `['hours', 'minutes', 'seconds']` |
+| `timeSteps`    | Stellt die verfügbaren Zeitschritte für jede Ansicht dar. Standardmäßig `{ hours: 1, minutes: 5, seconds: 5 }`        |
+| `returnFormat` | `fullDate` oder `HH:mm:ss`. Standardmäßig vollständiges Datum aus Gründen der Abwärtskompatibilität.                  |
 
 ### `divider`
-horizontale Linie
 
-| Objekt | Beschreibung |
-|----------|-------------------------------------------------------------------|
-| `height` | optionale Höhe: eine Zahl in Pixeln oder eine beliebige CSS-Länge, wie z. B. `1px` |
-| `color` | optionale Trennlinienfarbe: beliebige CSS-Farbe oder `primary`, `secondary` |
+Horizontale Linie
+
+| Eigentum | Beschreibung                                                                 |
+| -------- | ---------------------------------------------------------------------------- |
+| `height` | optionale Höhe: eine Zahl in Pixeln oder eine beliebige CSS-Länge, wie `1px` |
+| `color`  | optionale Trennerfarbe: eine beliebige CSS-Farbe oder `primary`, `secondary` |
 
 ### `header`
-| Objekt | Beschreibung |
-|----------|--------------|
-| `text` | |
-| `size` | 1-5 => h1-h5 |
+
+| Eigentum | Beschreibung |
+| -------- | ------------ |
+| `text`   |              |
+| `size`   | 1-5 => h1-h5 |
 
 ### `cron`
-Zeigt die CRON-Einstellungen an. Sie haben 3 Optionen:
 
-- `simple` - zeigt einfache CRON-Einstellungen an
-- `complex` - zeigt CRON mit "Minuten", "Sekunden" usw. an
-- Weder „einfach“ noch „komplex“ - Der Benutzer kann im Dialog zwischen einfach und komplex wechseln.
+Zeigt CRON-Einstellungen an. Sie haben 3 Optionen:
 
-| Objekt | Beschreibung |
-|-----------|-----------------------------------------------|
-| `complex` | CRON mit "Minuten", "Sekunden" usw. anzeigen |
-| `simple` | einfache CRON-Einstellungen anzeigen |
+- `simple` - zeigt einfache CRON-Einstellungen
+- `complex` - zeigt CRON mit "Minuten", "Sekunden" und so weiter
+- Keines von `simple` oder `complex` - Der Benutzer kann im Dialog zwischen einfach und komplex wechseln
+
+| Eigentum  | Beschreibung                                          |
+| --------- | ----------------------------------------------------- |
+| `complex` | CRON mit "Minuten", "Sekunden" und so weiter anzeigen |
+| `simple`  | einfache CRON-Einstellungen anzeigen                  |
 
 ### `fileSelector`
-Wählen Sie eine Datei aus einem Ordner über ein Dropdown-Menü aus. Und wenn Sie möchten, können Sie eine neue Datei in diesen Ordner hochladen.
 
-nur Admin6
+Wählen Sie eine Datei aus einem Ordner als Dropdown-Menü aus. Bei Bedarf können Sie in diesen Ordner auch eine neue Datei hochladen.
 
-| Objekt | Beschreibung |
-|--------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `pattern` | Dateierweiterungsmuster. Zulässig sind `**/*.ext`, um auch alle Dateien aus Unterordnern anzuzeigen, `*.ext`, um alle Dateien aus dem Stammverzeichnis anzuzeigen, oder `folderName/*.ext`, um alle Dateien im Unterordner `folderName` anzuzeigen. Standardwert: `**/*.*`. |
-| `objectID` | Objekt-ID vom Typ `meta`. Sie können den speziellen Platzhalter `%INSTANCE%` verwenden: wie `myAdapter.%INSTANCE%.files` |
-| `upload` | Pfad, unter dem die hochgeladenen Dateien gespeichert werden. Ähnlich wie `folderName`. Wenn nicht definiert, wird kein Upload-Feld angezeigt. Um im Stammverzeichnis hochzuladen, setzen Sie dieses Feld auf `/`. |
-| `refresh` | Aktualisierungsschaltfläche neben dem Auswahlfeld anzeigen. |
-| `maxSize` | Maximale Dateigröße (Standard 2 MB) |
-| `withFolder` | Ordnernamen auch dann anzeigen, wenn sich alle Dateien im selben Ordner befinden |
-| `delete` | Löschen von Dateien zulassen |
-| `noNone` | Option `none` nicht anzeigen |
-| `noSize` | Dateigröße nicht anzeigen |
-| `noSize` | Dateigröße nicht anzeigen |
+Nur Admin6
+
+| Eigentum         | Beschreibung                                                                                                                                                                                                                                                                                                                                                   |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pattern`        | Muster für Dateierweiterungen. Erlaubt sind `**/*.ext`, um alle Dateien auch aus Unterordnern anzuzeigen, `*.ext`, um nur aus dem Root-Ordner anzuzeigen, oder `folderName/*.ext`, um alle Dateien in einem Unterordner `folderName` anzuzeigen. Standard ist `**/*.*`. Mehrere Muster werden durch `\|` getrennt, z. B. `ttsVoices/*.onnx\|ttsVoices/*.json`. |
+| `multipleUpload` | \[optional] Erlaubt das gleichzeitige Hochladen mehrerer Dateien. Der ausgewählte Wert bleibt eine Datei; nach dem Hochladen wird die erste hochgeladene Datei ausgewählt, die dem ersten Muster entspricht.                                                                                                                                                   |
+| `fileTypes`      | \[optional] Dateityp: `audio`, `image`, `text`                                                                                                                                                                                                                                                                                                                 |
+| `objectID`       | Objekt-ID vom Typ `meta`. Sie können den speziellen Platzhalter `%INSTANCE%` verwenden, z. B. `myAdapter.%INSTANCE%.files`                                                                                                                                                                                                                                     |
+| `upload`         | Pfad, in dem die hochgeladenen Dateien gespeichert werden, z. B. `folderName`. Ist nichts definiert, wird kein Upload-Feld angezeigt. Um im Root-Verzeichnis hochzuladen, setzen Sie dieses Feld auf `/`.                                                                                                                                                      |
+| `refresh`        | Zeigt eine Schaltfläche zum Aktualisieren neben der Auswahl an.                                                                                                                                                                                                                                                                                                |
+| `maxSize`        | maximale Dateigröße (Standard 2 MB)                                                                                                                                                                                                                                                                                                                            |
+| `withFolder`     | Ordnernamen auch dann anzeigen, wenn alle Dateien im selben Ordner liegen                                                                                                                                                                                                                                                                                      |
+| `delete`         | Löschen von Dateien erlauben                                                                                                                                                                                                                                                                                                                                   |
+| `noNone`         | Option `none` nicht anzeigen                                                                                                                                                                                                                                                                                                                                   |
+| `noSize`         | Dateigrößen nicht anzeigen                                                                                                                                                                                                                                                                                                                                     |
 
 ### `file`
-Eingabefeld mit Dateiauswahl. Es wird als Textfeld mit einer Schaltfläche zum Öffnen des Dialogs angezeigt.
+
+Eingabefeld mit Dateiauswahl. Es wird als Textfeld mit einer Schaltfläche daneben angezeigt, die den Dialog öffnet.
 Nur Admin6.
 
-| Objekt | Beschreibung |
-|---------------------|------------------------------------------------------------------------------------------|
-| `disableEdit` | wenn der Benutzer den Dateinamen manuell eingeben kann und nicht nur über einen Auswahldialog |
-| `filterFiles` | wie `['png', 'svg', 'bmp', 'jpg', 'jpeg', 'gif']` |
-| `allowUpload` | Zulässiges Hochladen von Dateien |
-| `allowDownload` | Dateidownload erlaubt (Standard: true) |
-| `allowCreateFolder` | Erstellung von Ordnern erlaubt |
-| `allowView` | Kachelansicht erlaubt (Standard: true) |
-| `showToolbar` | Symbolleiste anzeigen (Standard: aktiviert) |
-| `selectOnlyFolders` | Der Benutzer kann nur Ordner auswählen (z. B. für den Upload-Pfad) |
-| `trim` | Dateinamen kürzen |
-| `trim` | Dateinamen kürzen |
+| Eigentum            | Beschreibung                                                                                   |
+| ------------------- | ---------------------------------------------------------------------------------------------- |
+| `disableEdit`       | ob der Benutzer den Dateinamen manuell eingeben kann und nicht nur über den Auswahldialog      |
+| `limitPath`         | Auswahl auf ein bestimmtes Objekt vom Typ `meta` und den folgenden Pfad beschränken (optional) |
+| `filterFiles`       | wie `['png', 'svg', 'bmp', 'jpg', 'jpeg', 'gif']`                                              |
+| `allowUpload`       | Hochladen von Dateien erlaubt                                                                  |
+| `allowDownload`     | Herunterladen von Dateien erlaubt (Standard true)                                              |
+| `allowCreateFolder` | Erstellen von Ordnern erlaubt                                                                  |
+| `allowView`         | Kachelansicht erlaubt (Standard true)                                                          |
+| `showToolbar`       | Werkzeugleiste anzeigen (Standard true)                                                        |
+| `selectOnlyFolders` | Benutzer kann nur Ordner auswählen (z. B. für den Upload-Pfad)                                 |
+| `trim`              | Dateinamen kürzen                                                                              |
 
 ### `diskSelector`
-Wählt eine Datei oder einen Ordner auf der Festplatte des Hosts aus, auf dem die Instanz ausgeführt wird, und speichert dessen absoluten Pfad, z. B. `/opt/iobroker/iobroker-data/myAdapter.0/certs/key.pem`.
+
+Wählt eine Datei oder einen Ordner auf der Festplatte des Hosts aus, auf dem die Instanz läuft, und speichert dessen absoluten Pfad, z. B. `/opt/iobroker/iobroker-data/myAdapter.0/certs/key.pem`.
 Es wird als Textfeld mit einer Schaltfläche daneben angezeigt, die einen Dialog zum Durchsuchen der Ordner öffnet.
 
-`fileSelector` und `file` wählen Dateien des ioBroker-Dateispeichers aus; `diskSelector` wählt reale Dateien auf der Festplatte aus, z. B. Zertifikate, eine serielle Gerätekonfiguration oder einen Ordner für Backups.
+`fileSelector` und `file` wählen Dateien aus dem ioBroker-Dateispeicher aus; `diskSelector` wählt echte Dateien auf der Festplatte aus, z. B. Zertifikate, eine Konfiguration für ein serielles Gerät oder einen Ordner für Backups.
 
-- Der Host listet die Ordner mit den Rechten des Benutzers auf, unter dem ioBroker ausgeführt wird (normalerweise `iobroker`): Was dieser Benutzer nicht lesen darf, wird nicht angezeigt, und Ordner, auf die er nicht zugreifen darf, auch nicht.
-- Es handelt sich immer um die Festplatte des Hosts der Instanz, auch wenn der Administrator auf einem anderen Host ausgeführt wird.
-- Erfordert einen JavaScript-Controller mit der Funktion `CONTROLLER_READ_DISK_DIR` auf dem Host sowie einen Benutzer mit der Berechtigung `cmdExec` (Administratoren). Andernfalls wird im Dialogfeld der Grund angezeigt, und der Pfad kann weiterhin eingegeben werden (sofern `disableEdit` nicht aktiviert ist).
-Mit `root` kann kein übergeordneter Ordner ausgewählt werden, weder über `..` noch über einen symbolischen Link. Der Adapter muss den ermittelten Pfad weiterhin überprüfen, da die Konfiguration auch auf andere Weise geändert werden kann.
+- Der Host listet die Ordner mit den Rechten des Benutzers auf, unter dem ioBroker läuft (normalerweise `iobroker`): Was dieser Benutzer nicht lesen darf, wird nicht angezeigt, ebenso wenig Ordner, die er nicht betreten darf.
+- Es ist immer die Festplatte des Hosts der Instanz, auch wenn Admin auf einem anderen Host läuft.
+- Erfordert einen js-controller mit dem Feature `CONTROLLER_READ_DISK_DIR` auf diesem Host sowie einen Benutzer mit der Berechtigung für `cmdExec` (Administratoren). Andernfalls zeigt der Dialog an, warum, und der Pfad kann trotzdem manuell eingegeben werden (sofern nicht `disableEdit`).
+- Mit `root` kann oberhalb dieses Ordners nichts ausgewählt werden, auch nicht über `..` oder einen symbolischen Link. Der Adapter muss den erhaltenen Pfad dennoch prüfen, da die Konfiguration auch auf anderen Wegen geändert werden kann.
 
-| Objekt | Beschreibung |
-|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `mode` | `file` (Standard) oder `folder` |
-| `pattern` | Muster der anzuzeigenden Dateien, z. B. `*.pem` oder `*.pem;*.crt` (Groß-/Kleinschreibung wird nicht beachtet). Nur im Modus `file` |
-| `showHidden` | Zeigt die Dateien und Ordner an, deren Namen mit einem Punkt beginnen |
-| `disableEdit` | Der Pfad kann nur im Dialogfeld ausgewählt, nicht eingegeben werden. Standard: `true`, wenn `root` festgelegt ist, andernfalls `false` |
-| `placeholder` | Platzhalter für das Textfeld |
-| `placeholder` | Platzhalter für das Textfeld |
+| Eigentum      | Beschreibung                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `mode`        | `file` (Standard) oder `folder`                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `root`        | Ordner oberhalb dessen nichts ausgewählt werden kann: ein absoluter Pfad auf dem Host. Er kann mit `%DATA_DIR%` (`iobroker-data`), `%INSTANCE_DATA_DIR%` (`iobroker-data/<adapter>.<instance>`), `%IOBROKER_DIR%` (z. B. `/opt/iobroker`) oder `%HOME%` (Home-Verzeichnis des Benutzers, unter dem ioBroker läuft) beginnen. `%INSTANCE%` wird durch die Nummer der Instanz ersetzt. Standard: die gesamte Festplatte (unter Windows beginnend mit den Laufwerken) |
+| `pattern`     | Muster der anzuzeigenden Dateien, z. B. `*.pem` oder `*.pem;*.crt` (Groß-/Kleinschreibung wird nicht beachtet). Nur im Modus `file`                                                                                                                                                                                                                                                                                                                                |
+| `showHidden`  | Dateien und Ordner anzeigen, deren Namen mit einem Punkt beginnen                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `disableEdit` | Der Pfad kann nur im Dialog ausgewählt, nicht eingetippt werden. Standard: `true`, wenn `root` gesetzt ist, sonst `false`                                                                                                                                                                                                                                                                                                                                          |
+| `placeholder` | Platzhalter des Textfelds                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 
 ```json
 {
@@ -1016,22 +1099,24 @@ Mit `root` kann kein übergeordneter Ordner ausgewählt werden, weder über `..`
 }
 ```
 
-Im Dialogfeld wählt ein Klick einen Eintrag aus, ein Doppelklick öffnet einen Ordner oder eine Datei; der Pfeil neben einem Ordner öffnet diesen mit einem Klick.
+Im Dialog wählt ein Klick einen Eintrag aus, ein Doppelklick öffnet einen Ordner oder übernimmt eine Datei. Der Pfeil bei einem Ordner öffnet ihn mit einem Klick.
 
 ### `imageSendTo`
-zeigt das vom Backend empfangene Bild als Base64-Zeichenkette an.
 
-| Objekt | Beschreibung |
-|--------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `width` | Breite des QR-Codes in Pixeln |
-| `command` | sendTo-Befehl |
-| `jsonData` | Zeichenkette - `{"subject1": "${data.subject}", "options1": {"host": "${data.host}"}}`. Diese Daten werden an das Backend gesendet |
-| `data` | Objekt - `{"subject1": 1, "data": "static"}`. Sie können entweder jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist. |
-| `sendFirstByClick` | Bild zuerst anzeigen, wenn angeklickt wird. `true` - Standardtext (Zum Anzeigen klicken) oder spezifischer Text |
-| `instance` | Instanz, an die die Anfrage gesendet werden soll (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Falls nicht definiert, wird die Anfrage an die aktuelle Adapterinstanz gesendet. Sie können das Muster `${data.number}` im Text verwenden. |
-| `instance` | Instanz, an die die Anfrage gesendet werden soll (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Falls nicht definiert, wird die Anfrage an die aktuelle Adapterinstanz gesendet. Sie können das Muster `${data.number}` im Text verwenden. |
+zeigt das vom Backend empfangene Bild als Base64-String an
 
-#### Beispielcode im Backend für `imageSendTo`
+| Eigentum           | Beschreibung                                                                                                                                                                                                                                   |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `width`            | Breite des QR-Codes in px                                                                                                                                                                                                                      |
+| `height`           | Höhe des QR-Codes in px                                                                                                                                                                                                                        |
+| `command`          | sendTo-Befehl                                                                                                                                                                                                                                  |
+| `jsonData`         | String - `{"subject1": "${data.subject}", "options1": {"host": "${data.host}"}}`. Diese Daten werden an das Backend gesendet                                                                                                                   |
+| `data`             | Objekt - `{"subject1": 1, "data": "static"}`. Sie können jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist.                                                         |
+| `sendFirstByClick` | Bild wird beim Klicken zuerst angezeigt. `true` - Standardtext (Zum Anzeigen klicken) oder spezifischer Text                                                                                                                                   |
+| `instance`         | Instanz, an die die Anfrage gesendet wird (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Ist sie nicht definiert, wird die Anfrage an die aktuelle Adapter-Instanz gesendet. Im Text können Sie das Muster `${data.number}` verwenden. |
+
+#### Beispiel für Code im Backend für `imageSendTo`
+
 ```js
 adapter.on("message", (obj) => {
   if (obj.command === "send") {
@@ -1046,23 +1131,24 @@ adapter.on("message", (obj) => {
 ```
 
 ### `qrCodeSendTo`
-Sendet einen Befehl an die Adapterinstanz und zeigt die Antwortzeichenfolge als QR-Code an.
-Das Backend muss eine einfache Zeichenkette (die zu kodierenden Daten) zurückgeben.
 
-| Objekt | Beschreibung |
-|--------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `command` | sendTo-Befehl (Standard: `"send"`) |
-| `jsonData` | Zeichenkette - `{"subject1": "${data.subject}", "options1": {"host": "${data.host}"}}`. Diese Daten werden an das Backend gesendet |
-| `data` | Objekt - `{"subject1": 1, "data": "static"}`. Sie können entweder jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist. |
-| `sendFirstByClick` | QR-Code erst nach einem Klick laden. `true` - Standardtext („Zum Anzeigen klicken“) oder ein benutzerdefiniertes Zeichenketten-/Übersetzungsobjekt, das als Schaltflächenbeschriftung verwendet wird |
-| `size` | Größe des QR-Codes in Pixeln |
-| `fgColor` | Vordergrundfarbe (Standard: `"#000000"`) |
-| `bgColor` | Hintergrundfarbe (Standard: `"#ffffff"`) |
-| `level` | Fehlerkorrekturstufe: `L`, `M`, `Q` oder `H` (Standard: `L`) |
-| `instance` | Instanz, an die die Anfrage gesendet werden soll (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Falls nicht definiert, wird die Anfrage an die aktuelle Adapterinstanz gesendet. Sie können das Muster `${data.number}` im Text verwenden. |
-| `instance` | Instanz, an die die Anfrage gesendet werden soll (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Falls nicht definiert, wird die Anfrage an die aktuelle Adapterinstanz gesendet. Sie können das Muster `${data.number}` im Text verwenden. |
+Sendet einen Befehl an die Adapter-Instanz und zeigt die zurückgegebene Zeichenkette als QR-Code an. Das Backend muss eine einfache Zeichenkette zurückgeben (die zu kodierenden Daten).
 
-#### Beispielcode im Backend für `qrCodeSendTo`
+| Eigentum           | Beschreibung                                                                                                                                                                                                                                   |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `command`          | sendTo-Befehl (Standard: `"send"`)                                                                                                                                                                                                             |
+| `alsoDependsOn`    | Array von Attributnamen - der QR-Code wird aktualisiert, sobald sich eines dieser Attribute ändert                                                                                                                                             |
+| `jsonData`         | String - `{"subject1": "${data.subject}", "options1": {"host": "${data.host}"}}`. Diese Daten werden an das Backend gesendet                                                                                                                   |
+| `data`             | Objekt - `{"subject1": 1, "data": "static"}`. Sie können jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist.                                                         |
+| `sendFirstByClick` | QR-Code erst nach einem Klick laden. `true` - Standardtext ("Zum Anzeigen klicken") oder ein eigener String bzw. Übersetzungsobjekt als Schaltflächenbeschriftung                                                                              |
+| `size`             | Größe des QR-Codes in px                                                                                                                                                                                                                       |
+| `fgColor`          | Vordergrundfarbe (Standard: `"#000000"`)                                                                                                                                                                                                       |
+| `bgColor`          | Hintergrundfarbe (Standard: `"#ffffff"`)                                                                                                                                                                                                       |
+| `level`            | Fehlerkorrekturstufe: `L`, `M`, `Q` oder `H` (Standard: `L`)                                                                                                                                                                                   |
+| `instance`         | Instanz, an die die Anfrage gesendet wird (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Ist sie nicht definiert, wird die Anfrage an die aktuelle Adapter-Instanz gesendet. Im Text können Sie das Muster `${data.number}` verwenden. |
+
+#### Beispiel für Code im Backend für `qrCodeSendTo`
+
 ```js
 adapter.on("message", (obj) => {
     if (obj.command === "send") {
@@ -1073,18 +1159,20 @@ adapter.on("message", (obj) => {
 ```
 
 ### `iframe`
-Zeigt einen iFrame mit der angegebenen URL an. (aus Admin 7.7.28)
 
-| Objekt | Beschreibung |
-|-------------------|------------------------------------------------------------------------------------------|
-| `url` | URL, die im iFrame angezeigt werden soll. Falls definiert, handelt es sich um ein statisches Element. |
-| `sandbox` | Sandbox-Attribute für Sicherheitsbeschränkungen (z. B. `"allow-same-origin allow-scripts"`) |
-| `loading` | Lazy Loading: `lazy` oder `eager` (Standard: `lazy`) |
-| `frameBorder` | Rahmenbreite (Standard: `0`) |
-| `reloadOnShow` | iFrame neu laden, sobald er im Viewport sichtbar wird |
-| `reloadOnShow` | iFrame neu laden, sobald er im Viewport sichtbar wird |
+Zeigt ein iframe mit der angegebenen URL an. (ab Admin 7.7.28)
+
+| Eigentum          | Beschreibung                                                                                 |
+| ----------------- | -------------------------------------------------------------------------------------------- |
+| `url`             | URL, die im iframe angezeigt wird. Wenn definiert, wird es ein statisches Element            |
+| `allowFullscreen` | Vollbildmodus erlauben (Standard: `false`)                                                   |
+| `sandbox`         | Sandbox-Attribute für Sicherheitseinschränkungen (z. B. `"allow-same-origin allow-scripts"`) |
+| `loading`         | Lazy Loading: `lazy` oder `eager` (Standard: `lazy`)                                         |
+| `frameBorder`     | Breite des Rahmens des iframes (Standard: `0`)                                               |
+| `reloadOnShow`    | iframe neu laden, sobald es im sichtbaren Bereich erscheint                                  |
 
 #### Beispiel für `iframe`
+
 ```json
 {
   "type": "iframe",
@@ -1097,18 +1185,20 @@ Zeigt einen iFrame mit der angegebenen URL an. (aus Admin 7.7.28)
 ```
 
 ### `iframeSendTo`
-Zeigt einen iFrame mit einer vom Backend empfangenen URL an. (aus Admin 7.7.28)
 
-| Objekt | Beschreibung |
-|------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `command` | sendTo-Befehl |
-| `data` | Objekt - `{"subject1": 1, "data": "static"}`. Sie können entweder jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist. |
-| `instance` | Instanz, an die die Anfrage gesendet werden soll (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Falls nicht definiert, wird die Anfrage an die aktuelle Adapterinstanz gesendet. Sie können das Muster `${data.number}` im Text verwenden. |
-| `instance` | Instanz, an die die Anfrage gesendet werden soll (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Falls nicht definiert, wird die Anfrage an die aktuelle Adapterinstanz gesendet. Sie können das Muster `${data.number}` im Text verwenden. |
+Zeigt ein iframe mit einer vom Backend empfangenen URL an. (ab Admin 7.7.28)
 
-Das Backend muss eine URL als Zeichenkette zurückgeben.
+| Eigentum   | Beschreibung                                                                                                                                                                                                                                   |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `command`  | sendTo-Befehl                                                                                                                                                                                                                                  |
+| `jsonData` | String - `{"subject1": "${data.subject}", "options1": {"host": "${data.host}"}}`. Diese Daten werden an das Backend gesendet                                                                                                                   |
+| `data`     | Objekt - `{"subject1": 1, "data": "static"}`. Sie können jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist.                                                         |
+| `instance` | Instanz, an die die Anfrage gesendet wird (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Ist sie nicht definiert, wird die Anfrage an die aktuelle Adapter-Instanz gesendet. Im Text können Sie das Muster `${data.number}` verwenden. |
+
+Das Backend muss eine URL als String zurückgeben.
 
 #### Beispiel für `iframeSendTo`
+
 ```json
 {
   "type": "iframeSendTo",
@@ -1118,7 +1208,8 @@ Das Backend muss eine URL als Zeichenkette zurückgeben.
 }
 ```
 
-#### Beispielcode im Backend für `iframeSendTo`
+#### Beispiel für Code im Backend für `iframeSendTo`
+
 ```js
 adapter.on("message", (obj) => {
   if (obj.command === "getUrl") {
@@ -1129,26 +1220,28 @@ adapter.on("message", (obj) => {
 ```
 
 ### `selectSendTo`
-Zeigt das Dropdown-Menü mit den angegebenen Instanzwerten an.
 
-| Objekt | Beschreibung |
-|-----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `command` | sendTo-Befehl |
-| `data` | Objekt - `{"subject1": 1, "data": "static"}`. Sie können entweder jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist. |
-| `manual` | Manuelle Bearbeitung zulassen. Ohne Dropdown-Menü (wenn die Instanz offline ist). Standard `true`. |
-| `multiple` | Mehrfachauswahl |
-| `showAllValues` | Element auch dann anzeigen, wenn keine Bezeichnung dafür gefunden wurde (bei mehreren Elementen), Standardwert=`true` |
-| `noTranslation` | Die Beschriftung der Auswahllisten wird nicht übersetzt. Um diese Option zu verwenden, muss Ihr Adapter einen Nachrichtenhandler implementieren. Das Ergebnis des Befehls muss ein Array im Format `[{"value": 1, "label": "one"}, ...]` | sein. |
-| `alsoDependsOn` | Durch welche Änderung der Attribute muss der Befehl erneut gesendet werden? |
-| `instance` | Instanz, an die die Anfrage gesendet werden soll (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Falls nicht definiert, wird die Anfrage an die aktuelle Adapterinstanz gesendet. Sie können das Muster `${data.number}` im Text verwenden. |
-| `instance` | Instanz, an die die Anfrage gesendet werden soll (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Falls nicht definiert, wird die Anfrage an die aktuelle Adapterinstanz gesendet. Sie können das Muster `${data.number}` im Text verwenden. |
+Zeigt das Dropdown-Menü mit den von der Instanz übergebenen Werten an.
 
-Wenn die Instanz nicht aktiv ist oder keine Antwort in Form einer Liste liefert, zeigt das Steuerelement ein Textfeld (mit `manual: true`, dem Standardwert) an, sodass der Wert bearbeitbar bleibt.
+| Eigentum        | Beschreibung                                                                                                                                                                                                                                   |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `command`       | sendTo-Befehl                                                                                                                                                                                                                                  |
+| `jsonData`      | String - `{"subject1": "${data.subject}", "options1": {"host": "${data.host}"}}`. Diese Daten werden an das Backend gesendet                                                                                                                   |
+| `data`          | Objekt - `{"subject1": 1, "data": "static"}`. Sie können jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist.                                                         |
+| `manual`        | Manuelle Bearbeitung erlauben. Ohne Dropdown-Menü (wenn die Instanz offline ist). Standard `true`.                                                                                                                                             |
+| `multiple`      | Mehrfachauswahl                                                                                                                                                                                                                                |
+| `showAllValues` | Eintrag auch dann anzeigen, wenn für ihn keine Beschriftung gefunden wurde (bei Mehrfachauswahl), Standard=`true`                                                                                                                              |
+| `noTranslation` | Beschriftungen der Auswahlfelder nicht übersetzen. Um diese Option zu verwenden, muss Ihr Adapter einen Nachrichten-Handler implementieren. Das Ergebnis des Befehls muss ein Array der Form `[{"value": 1, "label": "one"}, ...]` sein        |
+| `alsoDependsOn` | Bei Änderung welcher Attribute der Befehl erneut gesendet werden muss                                                                                                                                                                          |
+| `instance`      | Instanz, an die die Anfrage gesendet wird (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Ist sie nicht definiert, wird die Anfrage an die aktuelle Adapter-Instanz gesendet. Im Text können Sie das Muster `${data.number}` verwenden. |
 
-Der Backend-Handler kann Elemente mit einem optionalen Feld `description` zurückgeben: `[{"value": 1, "label": "one", "description": "Some hint"}, ...]`. Die Beschreibung wird unterhalb der Bezeichnung im Dropdown-Menü angezeigt.
-Ein Element mit `"noTranslation": true` wird unverändert angezeigt, auch wenn `noTranslation` des Steuerelements nicht gesetzt ist: `[{"value": "abc", "label": "My device", "noTranslation": true}, ...]`.
+Wenn die Instanz nicht aktiv ist oder keine Antwort liefert, die eine Liste ist, zeigt das Steuerelement ein Textfeld (mit `manual: true`, dem Standard), sodass der Wert bearbeitbar bleibt.
 
-#### Beispielcode im Backend für `selectSendTo`
+Der Backend-Handler kann Einträge mit einem optionalen `description`-Feld zurückgeben: `[{"value": 1, "label": "one", "description": "Some hint"}, ...]`. Die Beschreibung wird im Dropdown unterhalb der Bezeichnung angezeigt.
+Ein Eintrag mit `"noTranslation": true` wird unverändert angezeigt, auch wenn `noTranslation` des Steuerelements nicht gesetzt ist: `[{"value": "abc", "label": "My device", "noTranslation": true}, ...]`.
+
+#### Beispiel für Code im Backend für `selectSendTo`
+
 ```js
 adapter.on("message", (obj) => {
   if (obj) {
@@ -1202,40 +1295,41 @@ adapter.on("message", (obj) => {
 ```
 
 ### `autocompleteSendTo`
-Zeigt ein Autovervollständigungssteuerelement mit den angegebenen Instanzwerten an.
 
-| Objekt | Beschreibung |
-|-----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `command` | sendTo-Befehl |
-| `data` | Objekt - `{"subject1": 1, "data": "static"}`. Sie können entweder jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist. |
-| `freeSolo` | Setze `freeSolo` auf `true`, damit das Textfeld einen beliebigen Wert enthalten kann. |
-| `options` | Optionen, die zusätzlich zum Ergebnis des Befehls immer angezeigt werden: `["value1", {"value": "value2", "label": "Value2"}, ...]` |
-| `noTranslation` | Die Bezeichnungen der Optionen werden nicht übersetzt |
-| `alsoDependsOn` | Durch welche Änderung der Attribute muss der Befehl erneut gesendet werden? |
-| `maxLength` | Maximale Textlänge im Feld |
-| `instance` | Instanz, an die die Anfrage gesendet werden soll (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Falls nicht definiert, wird die Anfrage an die aktuelle Adapterinstanz gesendet. Sie können das Muster `${data.number}` im Text verwenden. |
-| `instance` | Instanz, an die die Anfrage gesendet werden soll (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Falls nicht definiert, wird die Anfrage an die aktuelle Adapterinstanz gesendet. Sie können das Muster `${data.number}` im Text verwenden. |
+Zeigt ein Autocomplete-Steuerelement mit den angegebenen Werten aus den Instanzwerten an.
 
-Um diese Option nutzen zu können, muss Ihr Adapter einen Nachrichtenhandler implementieren:
+| Eigentum        | Beschreibung                                                                                                                                                                                                                                |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `command`       | sendTo-Befehl                                                                                                                                                                                                                               |
+| `jsonData`      | string - `{"subject1": "${data.subject}", "options1": {"host": "${data.host}"}}`. Diese Daten werden an das Backend gesendet                                                                                                                |
+| `data`          | object - `{"subject1": 1, "data": "static"}`. Sie können jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist.                                                      |
+| `freeSolo`      | Setzen Sie `freeSolo` auf `true`, damit das Textfeld einen beliebigen Wert enthalten kann.                                                                                                                                                  |
+| `options`       | Optionen, die immer angezeigt werden, zusätzlich zum Ergebnis des Befehls: `["value1", {"value": "value2", "label": "Value2"}, ...]`                                                                                                        |
+| `noTranslation` | die Bezeichnungen der Optionen nicht übersetzen                                                                                                                                                                                             |
+| `alsoDependsOn` | Bei Änderung welcher Attribute der Befehl erneut gesendet werden muss                                                                                                                                                                       |
+| `maxLength`     | maximale Länge des Textes im Feld                                                                                                                                                                                                           |
+| `instance`      | Instanz, an die die Anfrage gesendet wird (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Wenn nicht definiert, wird die Anfrage an die aktuelle Adapter-Instanz gesendet. Sie können im Text das Muster `${data.number}` verwenden. |
 
-Das Ergebnis des Befehls muss ein Array der Form `["value1", {"value": "value2", "label": "Value2"}, ...]` sein (Schlüssel und Namen (Werte) müssen eindeutig sein).
-Ein Element mit `"noTranslation": true` wird unverändert angezeigt: `{"value": "abc", "label": "My device", "noTranslation": true}`. Die Optionen ab `options` können auch `noTranslation` enthalten. Ein als Freitext eingegebener Wert wird nicht übersetzt.
-Siehe `selectSendTo` für ein Handler-Beispiel.
+Um diese Option zu verwenden, muss Ihr Adapter einen Message-Handler implementieren:
+
+Das Ergebnis des Befehls muss ein Array in der Form `["value1", {"value": "value2", "label": "Value2"}, ...]` sein (Schlüssel und Namen (Werte) müssen eindeutig sein). Ein Eintrag mit `"noTranslation": true` wird unverändert angezeigt: `{"value": "abc", "label": "My device", "noTranslation": true}`. Die Optionen aus `options` können ebenfalls `noTranslation` haben. Ein als Freitext eingegebener Wert wird niemals übersetzt. Siehe `selectSendTo` für ein Beispiel des Handlers.
 
 ### `textSendTo`
-Zeigt ein schreibgeschütztes Steuerelement mit den angegebenen Instanzwerten.
 
-| Objekt | Beschreibung |
-|-------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `container` | `div`, `text`, `html` |
-| `alsoDependsOn` | Durch welche Änderung der Attribute muss der Befehl erneut gesendet werden? |
-| `command` | sendTo-Befehl |
-| `jsonData` | Zeichenkette - `{"subject1": "${data.subject}", "options1": {"host": "${data.host}"}}`. Diese Daten werden an das Backend gesendet |
-| `data` | Objekt - `{"subject1": 1, "data": "static"}`. Sie können entweder jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist. |
-| `instance` | Instanz, an die die Anfrage gesendet werden soll (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Falls nicht definiert, wird die Anfrage an die aktuelle Adapterinstanz gesendet. Sie können das Muster `${data.number}` im Text verwenden. |
-| `instance` | Instanz, an die die Anfrage gesendet werden soll (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Falls nicht definiert, wird die Anfrage an die aktuelle Adapterinstanz gesendet. Sie können das Muster `${data.number}` im Text verwenden. |
+Zeigt ein schreibgeschütztes Steuerelement mit den angegebenen Werten aus den Instanzwerten an.
 
-Um diese Option zu nutzen, muss Ihr Adapter einen Nachrichtenhandler implementieren: Das Ergebnis des Befehls muss eine Zeichenkette oder ein Objekt mit den folgenden Parametern sein:
+| Eigentum          | Beschreibung                                                                                                                                                                                                                                |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `container`       | `div`, `text`, `html`                                                                                                                                                                                                                       |
+| `copyToClipboard` | bei true - Schaltfläche anzeigen                                                                                                                                                                                                            |
+| `alsoDependsOn`   | Bei Änderung welcher Attribute der Befehl erneut gesendet werden muss                                                                                                                                                                       |
+| `command`         | sendTo-Befehl                                                                                                                                                                                                                               |
+| `jsonData`        | string - `{"subject1": "${data.subject}", "options1": {"host": "${data.host}"}}`. Diese Daten werden an das Backend gesendet                                                                                                                |
+| `data`            | object - `{"subject1": 1, "data": "static"}`. Sie können jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist.                                                      |
+| `instance`        | Instanz, an die die Anfrage gesendet wird (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Wenn nicht definiert, wird die Anfrage an die aktuelle Adapter-Instanz gesendet. Sie können im Text das Muster `${data.number}` verwenden. |
+
+Um diese Option zu verwenden, muss Ihr Adapter einen Message-Handler implementieren:
+Das Ergebnis des Befehls muss ein String oder Objekt mit den folgenden Parametern sein:
 
 ```json5
 {
@@ -1248,6 +1342,7 @@ Um diese Option zu nutzen, muss Ihr Adapter einen Nachrichtenhandler implementie
 ```
 
 #### Beispiel für `textSendTo`
+
 ```js
 adapter.on("message", (obj) => {
   if (obj) {
@@ -1288,23 +1383,23 @@ adapter.on("message", (obj) => {
 ```
 
 ### `coordinates`
-Ermittelt den aktuellen Standort und verwendet die Koordinaten `system.config`, falls dies nicht in der Form `latitude,longitude` möglich ist.
 
-| Objekt | Beschreibung |
-|-----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `divider` | Trennzeichen zwischen Breitengrad und Längengrad. Standardwert: "," (Wird verwendet, wenn longitudeName und latitudeName nicht definiert sind) |
-| `longitudeName` | Falls definiert, wird der Längengrad in diesem Attribut gespeichert, das Trennzeichen wird ignoriert. |
-| `latitudeName` | Falls definiert, wird der Breitengrad in diesem Attribut gespeichert, das Trennzeichen wird ignoriert. |
-| `useSystemName` | Falls definiert, wird das Kontrollkästchen mit der Aufschrift "Systemeinstellungen verwenden" angezeigt und Breitengrad und Längengrad werden aus `system.config` gelesen, ein boolescher Wert wird unter dem angegebenen Namen gespeichert |
-| `map` | Zeigt die Position auf einer OpenStreetMap-Karte unter den Feldern an. Ein Klick auf die Karte oder das Ziehen der Markierung legt die Position fest (Ab 10.1.16) |
-| `mapHeight` | Höhe der Karte in Pixeln. Standardwert 300 (ab Version 10.1.16) |
-| `mapZoom` | Zoomstufe der Karte: 1 - die ganze Welt, 18 - ein Haus. Standardwert 13 (ab Version 10.1.16) |
-| `mapStyle` | Farben der Karte: `standard` - wie auf openstreetmap.org (Standard), `dark` - abgedunkelt, `grey` - Grautöne, `auto` - nur im dunklen Design abgedunkelt (ab 10.1.17) |
-| `readOnly` | Nur die Position anzeigen: Die Felder können nicht bearbeitet werden, die Schaltflächen sind ausgeblendet und die Karte ändert ihre Position nicht. Zeigt die Daten im aktuellen Zustand an (ab 10.1.16) |
-| `readOnly` | Zeigt nur die Position an: Die Felder können nicht bearbeitet werden, die Schaltflächen sind ausgeblendet und die Kartenposition ändert sich nicht. Zeigt die Daten im aktuellen Zustand an (ab Version 10.1.16). |
+Ermittelt den aktuellen Standort und verwendet die `system.config`-Koordinaten, falls dies nicht möglich ist, im Format `latitude,longitude`
 
-Die Karte gehört nicht zu dieser Bibliothek: Der Host übergibt sie mit der Eigenschaft `OsmMap` von `JsonConfig` / `JsonConfigComponent`, am besten als `React.lazy(() => import('./OsmMap'))`, sodass `leaflet` nur geladen wird, wenn tatsächlich eine Karte angezeigt wird. Sie erhält die Eigenschaften `OsmMapProps` (`position`, `center`, `zoom`, `onChange`, `mapStyle`, `themeType`, `style`); Ohne `onChange` ist die Seite schreibgeschützt. `test-gui/src/OsmMap.tsx` ist eine Implementierung mit `leaflet`.
-Ohne eine Karte vom Host wird lediglich ein Link zur Position auf openstreetmap.org angezeigt.
+| Eigentum        | Beschreibung                                                                                                                                                                                               |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `divider`       | Trennzeichen zwischen Breiten- und Längengrad. Standard "," (wird verwendet, wenn longitudeName und latitudeName nicht definiert sind)                                                                     |
+| `autoInit`      | Feld mit den aktuellen Koordinaten initialisieren, falls leer                                                                                                                                              |
+| `longitudeName` | falls definiert, wird der Längengrad in diesem Attribut gespeichert, das Trennzeichen wird ignoriert                                                                                                       |
+| `latitudeName`  | falls definiert, wird der Breitengrad in diesem Attribut gespeichert, das Trennzeichen wird ignoriert                                                                                                      |
+| `useSystemName` | falls definiert, wird das Kontrollkästchen mit "Use system settings" angezeigt, und Breiten- und Längengrad werden aus `system.config` gelesen, ein Boolean wird unter dem angegebenen Namen gespeichert   |
+| `map`           | zeigt die Position unterhalb der Felder auf einer OpenStreetMap an. Ein Klick auf die Karte oder das Ziehen der Markierung setzt die Position (ab 10.1.16)                                                 |
+| `mapHeight`     | Höhe der Karte in Pixeln. Standard 300 (ab 10.1.16)                                                                                                                                                        |
+| `mapZoom`       | Zoomstufe, mit der die Karte startet: 1 - die ganze Welt, 18 - ein Haus. Standard 13 (ab 10.1.16)                                                                                                          |
+| `mapStyle`      | Farben der Karte: `standard` - wie auf openstreetmap.org (Standard), `dark` - abgedunkelt, `grey` - Graustufen, `auto` - nur im dunklen Design abgedunkelt (ab 10.1.17)                                    |
+| `readOnly`      | nur Anzeige der Position: Die Felder können nicht bearbeitet werden, die Schaltflächen sind ausgeblendet und die Karte ändert die Position nicht. Zeigt die Daten so an, wie sie aktuell sind (ab 10.1.16) |
+
+Die Karte gehört nicht zu dieser Bibliothek: Der Host übergibt sie über die Eigenschaft `OsmMap` von `JsonConfig` / `JsonConfigComponent`, am besten als `React.lazy(() => import('./OsmMap'))`, damit `leaflet` nur dann geladen wird, wenn tatsächlich eine Karte angezeigt wird. Sie erhält die Props `OsmMapProps` (`position`, `center`, `zoom`, `onChange`, `mapStyle`, `themeType`, `style`); ohne `onChange` ist sie schreibgeschützt. `test-gui/src/OsmMap.tsx` ist eine Implementierung mit `leaflet`. Ohne eine Karte vom Host wird nur ein Link zur Position auf openstreetmap.org angezeigt.
 
 ```json
 "position": {
@@ -1317,31 +1412,34 @@ Ohne eine Karte vom Host wird lediglich ein Link zur Position auf openstreetmap.
 ```
 
 ### `interface`
-Wählen Sie die Schnittstelle des Hosts aus, auf dem die Instanz ausgeführt wird.
 
-| Objekt | Beschreibung |
-|------------------|----------------------------------------------------------------|
-| `ignoreLoopback` | Loopback-Schnittstelle (127.0.0.1) nicht anzeigen |
-| `ignoreInternal` | Interne Schnittstellen nicht anzeigen (normalerweise auch 127.0.0.1) |
+Wählen Sie die Schnittstelle des Hosts aus, auf dem die Instanz läuft
 
-## Gemeinsame Eigenschaften von Steuerelementen
-### Layoutoptionen `xl`, `lg`, `md`, `sm`, `xs`
-Mithilfe dieser Optionen lässt sich die Breite von Elementen auf verschiedenen Bildschirmgrößen festlegen, um ein responsives und anpassungsfähiges Layout auf verschiedenen Geräten zu gewährleisten.
+| Eigentum         | Beschreibung                                                                       |
+| ---------------- | ---------------------------------------------------------------------------------- |
+| `ignoreLoopback` | Loopback-Schnittstelle (127.0.0.1) nicht anzeigen                                  |
+| `ignoreInternal` | interne Schnittstellen nicht anzeigen (normalerweise ist dies ebenfalls 127.0.0.1) |
+
+## Gemeinsame Attribute von Steuerelementen
+
+### Layout-Optionen `xl`, `lg`, `md`, `sm`, `xs`
+
+Diese Optionen dienen dazu, die Breite von Elementen auf verschiedenen Bildschirmgrößen festzulegen und so ein responsives und anpassbares Layout auf unterschiedlichen Geräten sicherzustellen.
 
 Gültige Zahlen sind 1 bis 12.
 
-Wenn Sie eine Zahl angeben, beispielsweise 6, beträgt die Breite des Elements 6/12 (50 %) der Bildschirmbreite. Geben Sie beispielsweise 3 an, beträgt die Breite des Elements 3/12 (25 %) der Bildschirmbreite.
-Weisen Sie den verschiedenen Layoutoptionen Zahlen zu, um die Breite des Elements für die unterschiedlichen Bildschirmgrößen festzulegen.
+Wenn Sie eine Zahl angeben, zum Beispiel 6, dann beträgt die Breite des Elements 6/12 (50 %) der Bildschirmbreite, oder zum Beispiel 3, dann beträgt die Breite des Elements 3/12 (25 %) der Bildschirmbreite.
+Weisen Sie den verschiedenen Layout-Optionen Zahlen zu, die die Breite des Elements für die unterschiedlichen Bildschirmgrößen festlegen.
 
-| Option | Beschreibung |
-|--------|------------------------------------------|
-| `xl` | extra große Bildschirme (1536px >= Breite) |
-| `md` | mittlere Bildschirme (900px <= Breite < 1200px) |
-| `sm` | kleiner Bildschirm (600px <= Breite < 900px) |
-| `xs` | winzige Bildschirme (Breite < 600px) |
-| `xs` | winzige Bildschirme (Breite < 600px) |
+| Option | Beschreibung                                    |
+| ------ | ----------------------------------------------- |
+| `xl`   | Extra große Bildschirme (1536px >= Breite)      |
+| `lg`   | Große Bildschirme (1200px <= Breite < 1536px)   |
+| `md`   | Mittlere Bildschirme (900px <= Breite < 1200px) |
+| `sm`   | Kleine Bildschirme (600px <= Breite < 900px)    |
+| `xs`   | Winzige Bildschirme (Breite < 600px)            |
 
-Die folgenden Optionen sind die empfohlenen Voreinstellungen, die für die meisten Fälle geeignet sind.
+Die folgenden Optionen sind die empfohlenen Voreinstellungen, die für die meisten Fälle passen.
 
 ```json
 "xs": 12,
@@ -1351,55 +1449,58 @@ Die folgenden Optionen sind die empfohlenen Voreinstellungen, die für die meist
 "xl": 4,
 ```
 
-#### Es wird empfohlen, das Layout zu überprüfen.
-Das jeweilige Layout sollte für jeden Adapter überprüft werden, um festzustellen, ob das Layout in allen Auflösungen angezeigt und verwendet werden kann.
+#### Empfehlung zur Überprüfung des Layouts
 
-Dies lässt sich beispielsweise mit den Web Developer Tools testen, die in jeden Chromium-basierten Browser integriert sind.
+Das jeweilige Layout sollte für jeden Adapter überprüft werden, um sicherzustellen, dass es in allen Auflösungen angezeigt und verwendet werden kann.
 
-Schritt 1: Öffnen Sie die Webentwicklertools mit F12
+Dies lässt sich zum Beispiel mit den Web-Entwicklertools testen, die in jedem Chromium-basierten Browser integriert sind.
 
-Schritt 2: Öffnen Sie die Geräte-Symbolleiste (1)
+Schritt 1: Öffnen Sie die Web-Entwicklertools mit F12.
 
-Schritt 3: Verschiedene Geräte auswählen (2)
+Schritt 2: Öffnen Sie die Geräte-Symbolleiste (1).
+
+Schritt 3: Wählen Sie verschiedene Geräte aus (2).
 
 ![Bild](../../en/dev/img/webdevtools.png)
 
-In den Einstellungen der Webentwicklertools können Sie bei Bedarf eigene Geräte mit exakten Breiten erstellen.
+In den Einstellungen der Web-Entwicklertools können Sie bei Bedarf eigene Geräte mit den exakten Breiten anlegen.
 
 ### Weitere Optionen
-| Option | Beschreibung |
-|--------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `type` | Wenn ein Element kein Attribut `type` besitzt, wird der Standardtyp „Panel“ angenommen. Typ eines Elements. Die aktuell verfügbaren Optionen finden Sie unter [Gemeinsame Steuerelemente:](#common-control-elements) |
-| `label` | Zeichenkette oder Objekt wie {en: 'Name', ru: 'Имя'} |
-| `hidden` | JS-Funktion, die `native.attribute` zur Berechnung verwenden könnte |
-| `hideOnlyControl` | Wenn der Ort ausgeblendet ist, wird er angezeigt, aber es gibt keine Steuerungsmöglichkeiten. |
-| `os` | Dieses Element soll nur auf den folgenden Betriebssystemen des Hosts angezeigt werden, auf denen die Instanz ausgeführt wird: `"win32"` oder `["linux", "darwin"]` |
-| `notOs` | Dieses Element soll auf folgenden Betriebssystemen des Hosts, auf dem die Instanz ausgeführt wird, nicht angezeigt werden: `"win32"` oder `["linux", "darwin"]` |
-| `docker` | Dieses Element nur anzeigen, wenn der ioBroker in einem Docker-Container ausgeführt wird (`true`) oder nicht ausgeführt wird (`false`) |
-| `hiddenByAdapters` | Dieses Element ausblenden, wenn mindestens einer dieser Adapter installiert ist: `["zigbee", "deconz"]`. Siehe [Elemente abhängig von den installierten Adaptern anzeigen]](#show-elements-depending-on-installed-adapters) |
-| `showByAdapters` | Dieses Element nur anzeigen, wenn mindestens einer dieser Adapter installiert ist: `["zigbee", "deconz"]`. Siehe [Elemente abhängig von den installierten Adaptern anzeigen]](#show-elements-depending-on-installed-adapters) |
-| `disabled` | JS-Funktion, die `native.attribute` zur Berechnung verwenden könnte |
-| `dependsOnStates` | ioBroker-Zustände, von denen dieses Element abhängt: `{"running": ".info.browsing"}`. Siehe [Elemente je nach ioBroker-Zustand ein- oder ausblenden.](#show-or-disable-elements-depending-on-iobroker-states) |
-| `help` | Hilfetext (mehrsprachig) |
-| `helpLink` | href to help (could be used only together with `help`) |
-| `style` | CSS-Stil in ReactJS-Notation: `radiusBorder` und nicht `radius-border`. |
-| `darkStyle` | CSS-Stil für den Dunkelmodus |
-| `validator` | JS-Funktion: true - kein Fehler, false - Fehler |
-| `validatorErrorText` | Text, der angezeigt wird, wenn die Validierung fehlschlägt. Er wird anstelle des Hilfetextes unterhalb des Elements angezeigt, auch in den Zellen einer Tabelle. |
-| `validatorNoSaveOnError` | Speichern-Schaltfläche bei Fehler deaktivieren |
-| `tooltip` | optionaler Tooltip |
-| `default` | Standardwert |
-| `defaultFunc` | JS-Funktion zur Berechnung des Standardwerts |
-| `placeholder` | Platzhalter (für Textsteuerung) |
-| `noTranslation` | Auswahllisten und andere Optionen nicht übersetzen (nicht für Hilfe, Beschriftung oder Platzhalter) |
-| `onChange` | Struktur in Form `{"alsoDependsOn": ["attr1", "attr2"], "calculateFunc": "data.attr1 + data.attr2", "ignoreOwnChanges": true}` |
-| `doNotSave` | Dieses Attribut nicht speichern, da es nur für interne Berechnungen verwendet wird |
-| `noMultiEdit` | Wenn dieses Flag auf „true“ gesetzt ist, wird dieses Feld nicht angezeigt, wenn der Benutzer mehr als ein Objekt zur Bearbeitung ausgewählt hat. |
-| `expertMode` | Wenn dieses Flag auf „true“ gesetzt ist, wird dieses Feld nur angezeigt, wenn der Expertenmodus aktiviert ist (ab Admin 7.4.3) |
-| `expertMode` | Wenn dieses Flag auf „true“ gesetzt ist, wird dieses Feld nur angezeigt, wenn der Expertenmodus aktiviert ist (ab Admin 7.4.3) |
+
+| Option                   | Beschreibung                                                                                                                                                                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`                   | Hat ein Element kein Attribut `type`, wird angenommen, dass es den Standardtyp 'panel' hat. Typ eines Elements. Die derzeit verfügbaren Optionen finden Sie unter [Gemeinsame Steuerelemente:](#common-control-elements)        |
+| `newLine`                | Soll in einer neuen Zeile angezeigt werden                                                                                                                                                                                      |
+| `label`                  | Zeichenkette oder Objekt wie {en: 'Name', ru: 'Имя'}                                                                                                                                                                            |
+| `hidden`                 | JS-Funktion, die `native.attribute` für Berechnungen verwenden kann                                                                                                                                                             |
+| `hideOnlyControl`        | Wenn ausgeblendet, wird der Platz angezeigt, aber kein Steuerelement                                                                                                                                                            |
+| `os`                     | Dieses Element nur auf diesen Betriebssystemen des Hosts anzeigen, auf dem die Instanz läuft: `"win32"` oder `["linux", "darwin"]`                                                                                              |
+| `notOs`                  | Dieses Element auf diesen Betriebssystemen des Hosts, auf dem die Instanz läuft, nicht anzeigen: `"win32"` oder `["linux", "darwin"]`                                                                                           |
+| `docker`                 | Dieses Element nur anzeigen, wenn ioBroker in einem Docker-Container läuft (`true`) oder nicht läuft (`false`)                                                                                                                  |
+| `hiddenByAdapters`       | Dieses Element ausblenden, wenn mindestens einer dieser Adapter installiert ist: `["zigbee", "deconz"]`. Siehe [Elemente abhängig von installierten Adaptern anzeigen](#show-elements-depending-on-installed-adapters)          |
+| `showByAdapters`         | Dieses Element nur anzeigen, wenn mindestens einer dieser Adapter installiert ist: `["zigbee", "deconz"]`. Siehe [Elemente abhängig von installierten Adaptern anzeigen](#show-elements-depending-on-installed-adapters)        |
+| `disabled`               | JS-Funktion, die `native.attribute` für Berechnungen verwenden kann                                                                                                                                                             |
+| `dependsOnStates`        | ioBroker-Datenpunkte, von denen dieses Element abhängt: `{"running": ".info.browsing"}`. Siehe [Elemente abhängig von ioBroker-Datenpunkten anzeigen oder deaktivieren](#show-or-disable-elements-depending-on-iobroker-states) |
+| `help`                   | Hilfetext (mehrsprachig)                                                                                                                                                                                                        |
+| `helpLink`               | Link zur Hilfe (kann nur zusammen mit `help` verwendet werden)                                                                                                                                                                  |
+| `style`                  | CSS-Stil in ReactJS-Notation: `radiusBorder` und nicht `radius-border`.                                                                                                                                                         |
+| `darkStyle`              | CSS-Stil für den Dunkelmodus                                                                                                                                                                                                    |
+| `validator`              | JS-Funktion: true = kein Fehler, false = Fehler                                                                                                                                                                                 |
+| `validatorErrorText`     | Text, der angezeigt wird, wenn der Validator fehlschlägt. Er wird anstelle des Hilfetextes unterhalb des Elements angezeigt, auch in den Zellen einer Tabelle.                                                                  |
+| `validatorNoSaveOnError` | Speichern-Schaltfläche deaktivieren, wenn ein Fehler vorliegt                                                                                                                                                                   |
+| `tooltip`                | Optionaler Tooltip                                                                                                                                                                                                              |
+| `default`                | Standardwert                                                                                                                                                                                                                    |
+| `defaultFunc`            | JS-Funktion zur Berechnung des Standardwerts                                                                                                                                                                                    |
+| `placeholder`            | Platzhalter (für Textsteuerelemente)                                                                                                                                                                                            |
+| `noTranslation`          | Auswahllisten oder andere Optionen nicht übersetzen (nicht für Hilfe, Beschriftung oder Platzhalter)                                                                                                                            |
+| `onChange`               | Struktur in Form `{"alsoDependsOn": ["attr1", "attr2"], "calculateFunc": "data.attr1 + data.attr2", "ignoreOwnChanges": true}`                                                                                                  |
+| `doNotSave`              | Dieses Attribut nicht speichern, da es nur für interne Berechnungen verwendet wird                                                                                                                                              |
+| `noMultiEdit`            | Wenn dieses Flag auf true gesetzt ist, wird dieses Feld nicht angezeigt, wenn der Benutzer mehr als ein Objekt zum Bearbeiten ausgewählt hat.                                                                                   |
+| `expertMode`             | Wenn dieses Flag auf true gesetzt ist, wird dieses Feld nur angezeigt, wenn der Expertenmodus aktiv ist (ab Admin 7.4.3).                                                                                                       |
 
 ### Elemente abhängig vom Betriebssystem anzeigen
-Jedes Element (einschließlich `panel`, `tabs`, Tabellenspalten und einzelne `select`-Optionen) kann auf das Betriebssystem des ioBroker-Hosts beschränkt werden, **auf dem die konfigurierte Instanz ausgeführt wird**. Es ist nicht das Betriebssystem des Browsers.
+
+Jedes Element (auch `panel`, `tabs`, Tabellenspalten und einzelne `select`-Optionen) kann auf das Betriebssystem des ioBroker-Hosts beschränkt werden, **auf dem die konfigurierte Instanz läuft**. Es handelt sich nicht um das Betriebssystem des Browsers.
 
 ```json5
 {
@@ -1409,19 +1510,15 @@ Jedes Element (einschließlich `panel`, `tabs`, Tabellenspalten und einzelne `se
 }
 ```
 
-Zulässige Werte sind die Werte von node.js `process.platform` (wie in `common.os` oder `io-package.json`): `aix`, `android`, `cygwin`, `darwin`, `freebsd`, `haiku`, `linux`, `netbsd`, `openbsd`, `sunos`, `win32`.
+Erlaubte Werte sind die Werte von `process.platform` aus Node.js (wie in `common.os` von `io-package.json`):
+`aix`, `android`, `cygwin`, `darwin`, `freebsd`, `haiku`, `linux`, `netbsd`, `openbsd`, `sunos`, `win32`.
 
-- Wenn `os` definiert ist, wird das Element **nur** auf den angegebenen Betriebssystemen angezeigt.
-- Wenn `notOs` definiert ist, wird das Element auf allen Betriebssystemen **außer** den angegebenen angezeigt.
-- Wenn das Betriebssystem des Hosts nicht erkannt werden kann (z. B. wenn das Hostobjekt nicht lesbar ist), das Element
+- Ist `os` definiert, wird das Element **nur** auf den angegebenen Betriebssystemen angezeigt.
+- Ist `notOs` definiert, wird das Element auf allen Betriebssystemen angezeigt, **außer** auf den angegebenen.
+- Lässt sich das Betriebssystem des Hosts nicht erkennen (z. B. weil das Host-Objekt nicht lesbar ist), wird das Element angezeigt. Es ist besser, ein Element zu viel anzuzeigen, als ein benötigtes auszublenden.
+- Ein nicht angezeigtes Element wird nicht gelöscht: Der Wert bleibt in der Konfiguration unverändert, genau wie bei `hidden`. Der `default`-Wert eines solchen Elements wird jedoch nicht in die Konfiguration geschrieben.
 
-wird angezeigt. Es ist besser, ein Element zu viel anzuzeigen, als ein notwendiges zu verbergen.
-
-- Ein nicht angezeigtes Element wird nicht gelöscht: Der Wert bleibt in der Konfiguration unverändert, genau wie bei `hidden`.
-
-Der Wert `default` eines solchen Elements wird jedoch nicht in die Konfiguration geschrieben.
-
-Für komplexere Bedingungen können die Variablen `_os`, `_arch` und `_host` in jeder JS-Funktion (`hidden`, `disabled`, `validator`, `defaultFunc`, `onChange.calculateFunc`, `confirm.condition`) und in den Textmustern `label`, `help` usw. verwendet werden:
+Für komplexere Bedingungen können die Variablen `_os`, `_arch` und `_host` in jeder JS-Funktion (`hidden`, `disabled`, `validator`, `defaultFunc`, `onChange.calculateFunc`, `confirm.condition`) sowie in den Textmustern von `label`, `help` und so weiter verwendet werden:
 
 ```json5
 {
@@ -1433,8 +1530,9 @@ Für komplexere Bedingungen können die Variablen `_os`, `_arch` und `_host` in 
 }
 ```
 
-### Elemente je nach ioBroker-Zustand ein- oder ausblenden.
-Mit `dependsOnStates` kann ein Element auf die Werte von ioBroker-Zuständen reagieren. Die Zustände werden abonniert, sodass das Element bei einer Zustandsänderung sofort aktualisiert wird - ein Neuladen des Konfigurationsdialogs ist nicht erforderlich.
+### Elemente abhängig von ioBroker-Datenpunkten anzeigen oder deaktivieren
+
+Mit `dependsOnStates` kann ein Element auf die Werte von ioBroker-Datenpunkten reagieren. Die Datenpunkte werden abonniert, daher wird das Element sofort aktualisiert, sobald sich ein Datenpunkt ändert - ein Neuladen des Konfigurationsdialogs ist nicht erforderlich.
 
 ```json5
 {
@@ -1448,38 +1546,21 @@ Mit `dependsOnStates` kann ein Element auf die Werte von ioBroker-Zuständen rea
 }
 ```
 
-- `dependsOnStates` wird als `{"<alias>": "<state ID>"}` geschrieben. Die Werte sind in **allen** JS-Funktionen verfügbar.
+- `dependsOnStates` wird als `{"<alias>": "<state ID>"}` geschrieben. Die Werte sind in **allen** JS-Funktionen verfügbar (`hidden`, `disabled`, `validator`, `defaultFunc`, `onChange.calculateFunc`, `confirm.condition`) sowie in den Textmustern von `label`, `help`, `tooltip` und so weiter als `_states.<alias>`.
+- `_states.<alias>` enthält das **gesamte Datenpunktobjekt**, daher können `_states.running?.val`, `_states.running?.ts`, `_states.running?.ack` verwendet werden. Es ist `null`, wenn der Datenpunkt nicht existiert. Verwenden Sie daher immer `?.`.
+- Eine Datenpunkt-ID, die mit einem Punkt beginnt, verweist auf die eigene Instanz: `.info.browsing` => `myAdapter.0.info.browsing`. Jede andere ID wird unverändert verwendet, sodass auch Datenpunkte anderer Adapter überwacht werden können.
+- Die ID kann `${data.xxx}`-Muster enthalten, z. B. `"device": "${data.deviceInstance}.info.connection"`. Sie wird bei einer Änderung der Konfiguration neu aufgelöst. Platzhalter (`*`) sind **nicht** erlaubt.
+- Wenn sich einer der Datenpunkte ändert, werden `hidden`, `disabled`, `label`, `help`, `validator` und `defaultFunc` dieses Elements neu berechnet. Jeder Datenpunkt wird nur einmal abonniert, unabhängig davon, wie viele Elemente (oder Tabellenzeilen) ihn verwenden.
+- Die Kurzform `"dependsOnStates": ["admin.0.info.connection"]` verwendet die ID selbst als Alias: `_states['admin.0.info.connection']`.
+- Das Attribut kann bei jedem Element verwendet werden, auch bei `panel`, `tabs` und Tabellenspalten.
 
-(`hidden`, `disabled`, `validator`, `defaultFunc`, `onChange.calculateFunc`, `confirm.condition`) und in den Textmustern von `label`, `help`, `tooltip` und so weiter bis `_states.<alias>`.
+**Hinweis:** Ältere Admin-Versionen kennen `_states` nicht und würden bei der Auswertung einer solchen Funktion einen Fehler werfen. Das Element bliebe dann sichtbar und aktiviert.
 
-- `_states.<alias>` enthält das **gesamte Zustandsobjekt**, also `_states.running?.val`, `_states.running?.ts`,
-
-`_states.running?.ack` kann verwendet werden. Existiert der Zustand nicht, ist es `null`, daher sollte immer `?.` verwendet werden.
-
-- Eine Status-ID, die mit einem Punkt beginnt, adressiert die eigene Instanz: `.info.browsing` => `myAdapter.0.info.browsing`.
-
-Jede zweite ID wird unverändert verwendet, sodass auch die Zustände anderer Adapter überwacht werden können.
-
-- Die ID kann Muster wie `${data.xxx}` enthalten, z. B. `"device": "${data.deviceInstance}.info.connection"`.
-
-Bei einer Konfigurationsänderung wird das Problem erneut gelöst. Platzhalter (`*`) sind **nicht** zulässig.
-
-- Wenn sich einer der Zustände ändert, werden `hidden`, `disabled`, `label`, `help`, `validator` und `defaultFunc` dieser Funktion aktualisiert.
-
-Das Element wird neu berechnet. Jeder Zustand wird nur einmal abonniert, unabhängig davon, wie viele Elemente (oder Tabellenzeilen) ihn verwenden.
-
-- Die Kurzform `"dependsOnStates": ["admin.0.info.connection"]` verwendet die ID selbst als Alias:
-
-`_states['admin.0.info.connection']`.
-
-- Das Attribut kann für jedes Element verwendet werden, auch für `panel`, `tabs` und Tabellenspalten.
-
-**Hinweis:** Ältere Admin-Versionen kennen `_states` nicht und würden bei der Auswertung einer solchen Funktion einen Fehler auslösen, sodass das Element sichtbar und aktiviert bleibt.
-
-**Hinweis:** Ältere Admin-Versionen kennen `_os` nicht und würden `"hidden": "_os !== 'linux'"` zu `true` auswerten, wodurch das Element überall ausgeblendet würde. Daher sollten `os`/`notOs` bevorzugt werden, da diese von älteren Admin-Versionen einfach ignoriert werden (das Element wird angezeigt). Falls eine JavaScript-Funktion verwendet werden muss, sollte diese defensiv implementiert werden: `"hidden": "!!_os && _os !== 'linux'"`.
+**Hinweis:** Ältere Admin-Versionen kennen `_os` nicht und würden `"hidden": "_os !== 'linux'"` zu `true` auswerten und das Element damit überall ausblenden. Daher sollten `os`/`notOs` bevorzugt werden, da sie von älteren Admin-Versionen einfach ignoriert werden (das Element wird dann angezeigt). Falls zwingend eine JS-Funktion verwendet werden muss, schreiben Sie sie defensiv: `"hidden": "!!_os && _os !== 'linux'"`.
 
 #### Docker
-Wenn ein Element davon abhängt, ob der ioBroker selbst in einem Docker-Container läuft, kann das Attribut `docker` verwendet werden:
+
+Wenn ein Element davon abhängt, ob ioBroker selbst in einem Docker-Container läuft, kann das Attribut `docker` verwendet werden:
 
 ```json5
 {
@@ -1488,24 +1569,17 @@ Wenn ein Element davon abhängt, ob der ioBroker selbst in einem Docker-Containe
 }
 ```
 
-- `"docker": true` - Das Element wird nur angezeigt, wenn der ioBroker in einem Docker-Container ausgeführt wird.
-- `"docker": false` - Das Element wird nur angezeigt, wenn der ioBroker nicht in einem Docker-Container ausgeführt wird.
-Der Docker-Status kann nicht aus den Objekten gelesen werden, er muss von einem **laufenden** Host angefordert werden.
+- `"docker": true` - das Element wird nur angezeigt, wenn ioBroker in einem Docker-Container läuft.
+- `"docker": false` - das Element wird nur angezeigt, wenn ioBroker nicht in einem Docker-Container läuft.
+- Der Docker-Status kann nicht aus den Objekten gelesen werden, er muss von einem **laufenden** Host abgefragt werden. Antwortet der Host nicht, bleibt der Status unbekannt und das Element wird angezeigt.
+- Die Abfrage wird nur gesendet, wenn die Konfiguration tatsächlich `docker` oder `_host.docker` verwendet. Alle anderen Konfigurationen verursachen also keinen zusätzlichen Datenverkehr.
+- In den JS-Funktionen steht der Status als `_host.docker` zur Verfügung (`true`, `false` oder `undefined`, falls unbekannt), und die Version des offiziellen ioBroker-Docker-Images als `_host.dockerVersion`.
 
-Wenn keine Antwort erfolgt, bleibt der Status unbekannt und das Element wird angezeigt.
-
-Die Anfrage wird nur gesendet, wenn die Konfiguration tatsächlich `docker` oder `_host.docker` verwendet; alle anderen Anfragen werden ignoriert.
-
-Die Konfigurationen verursachen keinen zusätzlichen Datenverkehr.
-
-- In den JS-Funktionen ist der Status als `_host.docker` verfügbar (`true`, `false` oder `undefined`, falls unbekannt) und
-
-die Version des offiziellen ioBroker Docker-Images als `_host.dockerVersion`.
-
-Verwechseln Sie dies nicht mit der [`checkDocker`](#checkdocker)-Kontrolle: Diese prüft, ob **auf dem Host** eine Docker-Installation zur Steuerung von Containern verfügbar ist, und nicht, ob der ioBroker selbst in Docker läuft.
+Verwechseln Sie dies nicht mit der Steuerung [`checkDocker`](#checkdocker): Diese prüft, ob auf dem **Host** eine Docker-Installation zur Steuerung von Containern verfügbar ist, nicht ob ioBroker selbst in Docker läuft.
 
 ### Elemente abhängig von installierten Adaptern anzeigen
-Jedes Element (auch `panel`, `tabs`, Tabellenspalten und einzelne `select` Optionen oder Optionsgruppen) kann je nachdem, ob andere Adapter im ioBroker-System installiert sind, ein- oder ausgeblendet werden:
+
+Jedes Element (auch `panel`, `tabs`, Tabellenspalten sowie einzelne `select`-Optionen oder Optionsgruppen) kann je nach Installation anderer Adapter im ioBroker-System ein- oder ausgeblendet werden:
 
 ```json5
 {
@@ -1514,46 +1588,42 @@ Jedes Element (auch `panel`, `tabs`, Tabellenspalten und einzelne `select` Optio
 }
 ```
 
-- `showByAdapters` - Das Element wird **nur** angezeigt, wenn mindestens einer der angegebenen Adapter installiert ist.
-- `hiddenByAdapters` - Das Element wird ausgeblendet, wenn mindestens einer der angegebenen Adapter installiert ist.
-- Die Namen sind Adapternamen ohne `system.adapter.` und ohne Instanznummer: `zigbee`, nicht `zigbee.0`.
+- `showByAdapters` - das Element wird **nur** angezeigt, wenn mindestens einer der angegebenen Adapter installiert ist.
+- `hiddenByAdapters` - das Element wird ausgeblendet, wenn mindestens einer der angegebenen Adapter installiert ist.
+- Die Namen sind Adapternamen ohne `system.adapter.` und ohne Instanznummer: `zigbee`, nicht `zigbee.0`. Geprüft wird, ob der Adapter installiert ist, nicht, ob eine Instanz existiert oder läuft.
+- Die installierten Adapter werden einmal beim Öffnen des Konfigurationsdialogs eingelesen, und zwar nur dann, wenn die Konfiguration eines dieser Attribute verwendet. Können sie nicht gelesen werden, wird das Element angezeigt.
+- Ein nicht angezeigtes Element wird nicht gelöscht: Der Wert bleibt in der Konfiguration unverändert, genau wie bei `hidden`. Der `default`-Wert eines solchen Elements wird jedoch nicht in die Konfiguration geschrieben.
 
-Geprüft wird, ob der Adapter installiert ist, nicht ob eine Instanz existiert oder ausgeführt wird.
-
-Die installierten Adapter werden einmalig beim Öffnen des Konfigurationsdialogs eingelesen, und zwar nur dann, wenn die Konfiguration
-
-verwendet eines dieser Attribute. Wenn diese nicht gelesen werden können, wird das Element angezeigt.
-
-- Ein nicht angezeigtes Element wird nicht gelöscht: Der Wert bleibt in der Konfiguration unverändert, genau wie bei `hidden`.
-
-Der Wert `default` eines solchen Elements wird jedoch nicht in die Konfiguration geschrieben.
-
-Unter anderen Bedingungen, z. B. bei einer bestehenden Instanz, kann `getObject` in `hidden`: `"hidden": "!getObject('system.adapter.zigbee.0')"` verwendet werden. Wird eine Objekteigenschaft benötigt, verwenden Sie Klammern, da `await` eine schwächere Bindung als `?.`: `"hidden": "!(await getObject('system.adapter.zigbee.0'))?.common?.enabled"` herstellt.
+Für andere Bedingungen, z. B. eine bestehende Instanz, kann `getObject` in `hidden` verwendet werden:
+`"hidden": "!getObject('system.adapter.zigbee.0')"`. Wenn eine Eigenschaft des Objekts benötigt wird, verwenden Sie eckige Klammern, da `await` schwächer bindet als `?.`: `"hidden": "!(await getObject('system.adapter.zigbee.0'))?.common?.enabled"`.
 
 ### Optionen mit detaillierter Konfiguration
+
 #### `defaultSendTo`
-Befehl zum Anfordern eines Anfangswerts von der laufenden Instanz, Beispiel: `"myInstance": {"type": "text", "defaultSendTo": "fill"}`
+
+Befehl zum Anfordern des Anfangswerts von einer laufenden Instanz, Beispiel: `"myInstance": {"type": "text", "defaultSendTo": "fill"}`
 
 - `data` - statische Daten
 - `jsonData` - statische Daten
-- Falls weder `data` noch `jsonData` definiert sind, werden die folgenden Informationen gesendet: `{"attr": "<Attributname>", "value": "<aktueller Wert>"}`
-- `button` - Schaltflächenbeschriftung zum erneuten Auslösen der Anfrage von der Instanz
-- `buttonTooltip` - Tooltip für Schaltflächen (Standard: `Daten pro Instanz anfordern`)
-- `buttonTooltipNoTranslation` - Schaltflächen-Tooltip nicht übersetzen
-- `allowSaveWithError` - Ermöglicht das Speichern der Konfiguration auch dann, wenn die Instanz offline ist.
+- Wenn kein `data` und `jsonData` definiert sind, werden folgende Informationen gesendet `{"attr": "<attribute name>", "value": "<current value>"}`
+- `button` - Beschriftung der Schaltfläche, um die Anforderung von der Instanz erneut auszulösen
+- `buttonTooltip` - Tooltip der Schaltfläche (Standard: `Request data by instance`)
+- `buttonTooltipNoTranslation` - Tooltip der Schaltfläche nicht übersetzen
+- `allowSaveWithError` - Speichern der Konfiguration erlauben, auch wenn die Instanz offline ist
 
 #### `confirm`
-- `Bedingung` - JS-Funktion: true Bestätigungsdialog anzeigen
+
+- `condition` - JS-Funktion: true zeigt einen Bestätigungsdialog an
 - `text` - Text des Bestätigungsdialogs
 - `title` - Titel des Bestätigungsdialogs
 - `ok` - Text für die OK-Schaltfläche
-- `cancel` - Text für die Schaltfläche "Abbrechen"
-- `type` - Einer der folgenden Werte: `info`, `warning`, `error`, `none`
-- `alsoDependsOn` - Array mit Attributen, um die Bedingung auch anhand dieser Attribute zu prüfen.
+- `cancel` - Text für die Abbrechen-Schaltfläche
+- `type` - Eines von: `info`, `warning`, `error`, `none`
+- `alsoDependsOn` - Array mit Attributen, um die Bedingung auch anhand dieser Attribute zu prüfen
 
 ## Autovervollständigung
-`Number`, `text`, `checkbox` und `select` unterstützen die automatische Vervollständigung, um die Auswahl von Optionen zu ermöglichen, wenn diese als benutzerdefinierte Einstellungen verwendet werden.
-In diesem Fall wird der Wert als Array aller möglichen Werte bereitgestellt.
+
+`Number`, `text`, `checkbox`, `select` unterstützen Autovervollständigung, um die Auswahl von Optionen zu ermöglichen, wenn sie als benutzerdefinierte Einstellungen verwendet werden. In diesem Fall wird der Wert als Array aller möglichen Werte bereitgestellt.
 
 Beispiel:
 
@@ -1570,14 +1640,13 @@ Beispiel:
 }
 ```
 
-In diesem Fall muss die Eingabe als Text erfolgen, wie in `__different__` dargestellt. Die Autovervollständigung bietet drei mögliche Werte.
-Benutzer können aus den Dropdown-Menüs 1000, 2000 oder 3000 auswählen oder einen eigenen Wert eingeben, z. B. 500.
+In diesem Fall muss die Eingabe ein Textfeld sein, in dem `__different__` angezeigt wird, mit der Autovervollständigungsoption der drei möglichen Werte. Benutzer können aus der Dropdown-Liste 1000, 2000 oder 3000 auswählen oder einen eigenen neuen Wert eingeben, z. B. 500.
 
-Boolesche Werte müssen den Status „unbestimmt“ unterstützen, wenn ein Wert [false, true] ist.
+Boolean muss Indeterminate unterstützen, wenn ein Wert \[false, true] ist.
 
-Für nicht geänderte `__different__` muss der abweichende Wert zurückgegeben werden:
+Für nicht geänderte `__different__` muss ein anderer Wert zurückgegeben werden:
 
-Eingang:
+Eingabe:
 
 ```json
 "data": {
@@ -1585,7 +1654,7 @@ Eingang:
 }
 ```
 
-Ausgabe, wenn das Timeout nicht geändert wurde:
+Ausgabe, wenn der Timeout nicht geändert wurde:
 
 ```json
 "newData": {
@@ -1595,7 +1664,7 @@ Ausgabe, wenn das Timeout nicht geändert wurde:
 
 Der Wert `__different__` ist reserviert und darf von keinem Texteingabefeld vom Benutzer akzeptiert werden.
 
-Die Komponente muss wie folgt aussehen
+Die Komponente muss so aussehen:
 
 ```jsx
 <SchemaEditor
@@ -1609,21 +1678,23 @@ Die Komponente muss wie folgt aussehen
 />
 ```
 
-Wird kein Schema angegeben, muss das Schema automatisch aus den Daten erstellt werden.
+Wenn kein Schema angegeben ist, muss das Schema automatisch aus den Daten erstellt werden.
 
-- `boolean` => Kontrollkästchen
+- `boolean` => Checkbox
 - `text` => Texteingabe
-- `number` => number
-- name `bind` => ip
-- Name `Port` => Nummer, min=1, max=0xFFFF
-- name `timeout` => number, help="ms"
+- `number` => Zahl
+- Name `bind` => IP
+- Name `port` => Zahl, min=1, max=0xFFFF
+- Name `timeout` => Zahl, help="ms"
 
 ## Todo
-Die folgenden Kapitel stammen aus der Originaldatei SCHEMA.MD.
-Ich habe den Inhalt nicht im Detail verstanden und er musste von Bluefox überarbeitet werden.
+
+Die folgenden Kapitel stammen aus der ursprünglichen SCHEMA.MD. Ich habe sie nicht im Detail verstanden und sie mussten von bluefox verbessert werden.
 
 ## JS-Funktionen
+
 ### Konfigurationsdialog
+
 Die JS-Funktion lautet:
 
 ```js
@@ -1652,24 +1723,25 @@ const func = new Function(
 const isValid = func(data, systemConfig.common, instanceAlive, adapter.common, this.props.socket);
 ```
 
-Ändert sich der Status `alive`, müssen alle Felder erneut aktualisiert, validiert, deaktiviert oder ausgeblendet werden.
+Wenn sich der Status von `alive` ändert, müssen alle Felder erneut aktualisiert, validiert, deaktiviert und ausgeblendet werden.
 
-Folgende Variablen stehen in der JS-Funktion in den Adaptereinstellungen zur Verfügung:
+Die folgenden Variablen stehen in der JS-Funktion in den Adaptereinstellungen zur Verfügung:
 
 - `data` - native Einstellungen für diese Instanz oder die aktuelle Zeile in der Tabelle (um auf alle Einstellungen zuzugreifen, verwenden Sie globalData)
 - `_system` - Systemkonfiguration
-- `_alive` - bedeutet, dass die Instanz lebt
-- `_common` - Allgemeine Einstellungen für diese Instanz
+- `_alive` - gibt an, ob die Instanz aktiv ist
+- `_common` - allgemeine Einstellungen für diese Instanz
 - `_socket` - Socket
 - `_instance` - Instanznummer
-- `arrayIndex` - wird nur in Tabellen verwendet und repräsentiert die aktuelle Zeile in einem Array
-- `globalData` - wird nur in der Tabelle für alle Einstellungen verwendet und nicht nur in einer einzelnen Tabellenzeile
-- `_os` - Betriebssystem des Hosts, auf dem die Instanz ausgeführt wird (`process.platform`), z. B. `linux`, `win32`, `darwin`. Leerer String, falls unbekannt.
-- `_arch` - Architektur des Hosts, auf dem die Instanz ausgeführt wird, z. B. `x64`, `arm64`
-- `_host` - Informationen über den Host: `{id, os, osType, arch, release, nodeVersion, controllerVersion, docker, dockerVersion}`. `docker` ist `undefined`, wenn der Docker-Status nicht angefordert wurde oder der Host nicht geantwortet hat.
-- `_states` - Werte der Zustände aus [`dependsOnStates`](#show-or-disable-elements-depending-on-iobroker-states): `{<alias>: <Zustandsobjekt>}`. `null`, falls der Zustand nicht existiert
+- `arrayIndex` - wird nur in Tabellen verwendet und stellt die aktuelle Zeile in einem Array dar
+- `globalData` - wird nur in Tabellen für alle Einstellungen und nicht nur für eine Tabellenzeile verwendet
+- `_os` - Betriebssystem des Hosts, auf dem die Instanz läuft (`process.platform`), z. B. `linux`, `win32`, `darwin`. Leerer String, wenn unbekannt
+- `_arch` - Architektur des Hosts, auf dem die Instanz läuft, z. B. `x64`, `arm64`
+- `_host` - Informationen über den Host: `{id, os, osType, arch, release, nodeVersion, controllerVersion, docker, dockerVersion}`. `docker` ist `undefined`, wenn der Docker-Status nicht angefordert wurde oder der Host nicht geantwortet hat
+- `_states` - Werte der Datenpunkte aus [`dependsOnStates`](#show-or-disable-elements-depending-on-iobroker-states): `{<alias>: <state object>}`. `null`, wenn der Datenpunkt nicht existiert
 
 ### Dialog für benutzerdefinierte Einstellungen
+
 Die JS-Funktion lautet:
 
 ```js
@@ -1701,20 +1773,20 @@ const isValid = func(
 );
 ```
 
-Folgende Variablen stehen in der JS-Funktion in den benutzerdefinierten Einstellungen zur Verfügung:
+Die folgenden Variablen stehen in der JS-Funktion in den benutzerdefinierten Einstellungen zur Verfügung:
 
 - `data` - aktuelle benutzerdefinierte Einstellungen oder aktuelle Zeile in der Tabelle (um auf alle Einstellungen zuzugreifen, verwenden Sie globalData)
-- `originalData` - Unveränderte Daten
+- `originalData` - unveränderte Daten
 - `_system` - Systemkonfiguration
-- `instanceObj` - Adapterinstanzobjekt
-- `customObj` - das aktuelle Objekt selbst
+- `instanceObj` - Objekt der Adapterinstanz
+- `customObj` - aktuelles Objekt selbst
 - `_socket` - Socket
-- `arrayIndex` - wird nur in Tabellen verwendet und repräsentiert die aktuelle Zeile in einem Array
-- `globalData` - wird nur in der Tabelle für alle Einstellungen verwendet und nicht nur in einer einzelnen Tabellenzeile
-- `_os` - Betriebssystem des Hosts, auf dem die Instanz ausgeführt wird (`process.platform`), z. B. `linux`, `win32`, `darwin`. Leerer String, falls unbekannt.
-- `_arch` - Architektur des Hosts, auf dem die Instanz ausgeführt wird, z. B. `x64`, `arm64`
-- `_host` - Informationen über den Host: `{id, os, osType, arch, release, nodeVersion, controllerVersion, docker, dockerVersion}`. `docker` ist `undefined`, wenn der Docker-Status nicht angefordert wurde oder der Host nicht geantwortet hat.
-- `_states` - Werte der Zustände aus [`dependsOnStates`](#show-or-disable-elements-depending-on-iobroker-states): `{<alias>: <Zustandsobjekt>}`. `null`, falls der Zustand nicht existiert
+- `arrayIndex` - wird nur in Tabellen verwendet und stellt die aktuelle Zeile in einem Array dar
+- `globalData` - wird nur in Tabellen für alle Einstellungen und nicht nur für eine Tabellenzeile verwendet
+- `_os` - Betriebssystem des Hosts, auf dem die Instanz läuft (`process.platform`), z. B. `linux`, `win32`, `darwin`. Leerer String, wenn unbekannt
+- `_arch` - Architektur des Hosts, auf dem die Instanz läuft, z. B. `x64`, `arm64`
+- `_host` - Informationen über den Host: `{id, os, osType, arch, release, nodeVersion, controllerVersion, docker, dockerVersion}`. `docker` ist `undefined`, wenn der Docker-Status nicht angefordert wurde oder der Host nicht geantwortet hat
+- `_states` - Werte der Zustände aus [`dependsOnStates`](#show-or-disable-elements-depending-on-iobroker-states): `{<alias>: <state object>}`. `null`, wenn der Zustand nicht existiert
 
 ```json5
 {
@@ -1726,7 +1798,7 @@ Folgende Variablen stehen in der JS-Funktion in den benutzerdefinierten Einstell
 }
 ```
 
-Sie können die Anwendung der benutzerdefinierten Einstellungen auf bestimmte Zustände beschränken, indem Sie `statesFilter` im Stammelement (`panel` oder `tabs`) der benutzerdefinierten Einstellungen definieren:
+Sie können die Anwendung der benutzerdefinierten Einstellungen auf bestimmte Zustände beschränken, indem Sie das `statesFilter` am Wurzelelement (`panel` oder `tabs`) der benutzerdefinierten Einstellungen definieren:
 
 `jsonCustom.json`:
 
@@ -1742,6 +1814,7 @@ Sie können die Anwendung der benutzerdefinierten Einstellungen auf bestimmte Zu
 ```
 
 ## Benutzerdefinierte Komponente
+
 ```jsx
 <CustomInstancesEditor
     common={common.data}
@@ -1757,10 +1830,11 @@ Sie können die Anwendung der benutzerdefinierten Einstellungen auf bestimmte Zu
 />
 ```
 
-Beispiele finden Sie im [`telegram`](https://github.com/iobroker-community-adapters/ioBroker.telegram/tree/master/src-admin) oder in [`pushbullet`](https://github.com/Jens1809/ioBroker.pushbullet/tree/master/src-admin)-Adapter.
+Beispiele finden Sie in [`telegram`](https://github.com/iobroker-community-adapters/ioBroker.telegram/tree/master/src-admin) oder im Adapter [`pushbullet`](https://github.com/Jens1809/ioBroker.pushbullet/tree/master/src-admin).
 
 ## Webkomponente
-Ein Element vom Typ `custom` mit `webComponent` zeigt ein benutzerdefiniertes Element vom Typ [`@iobroker/web-components`](https://github.com/ioBroker/web-components) an - dieselbe Komponente, die auch von vis-2, devices und aura angezeigt wird. Da es nicht auf React und MUI der Admin-Oberfläche basiert, benötigt es kein `guiApi` und funktioniert auch nach dem Update der Admin-Oberfläche auf die nächste Generation.
+
+Ein `custom`-Element mit `webComponent` zeigt ein benutzerdefiniertes Element von [`@iobroker/web-components`](https://github.com/ioBroker/web-components) - dieselbe Komponente, die vis-2, Devices und Aura anzeigen. Sie wird nicht gegen React und MUI von Admin gebaut und benötigt daher kein `guiApi` und funktioniert auch dann weiter, wenn Admin zur nächsten Generation wechselt.
 
 ```json
 "schedule": {
@@ -1775,19 +1849,19 @@ Ein Element vom Typ `custom` mit `webComponent` zeigt ein benutzerdefiniertes El
 }
 ```
 
-JSON-Config liest das Manifest, importiert sein Modul einmalig für alle Elemente, die es anzeigen, und gibt dem Element das, was jeder Host liefert:
+JSON-Config liest das Manifest, importiert dessen Modul einmal für alle Elemente, die es anzeigen, und übergibt dem Element das, was jeder Host ihm übergibt:
 
-| Eigenschaft | In JSON-Config |
-|------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `socket` | die Verbindung des Administrators |
-| `theme` | die Farben und die Schriftart von admin (`getWebComponentTheme()`) |
-| `dialogs` | MUI-Dialoge des Administrators: Ein Formular wird von JSON-Config selbst gerendert, ein Element wird umrahmt |
-| `value` | der Wert des Attributs des Elements, siehe unten |
-| `value` | der Wert des Attributs des Elements, siehe unten |
+| Eigentum   | In JSON-Config                                                                                                                                                                                                                    |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `socket`   | die Verbindung zu Admin                                                                                                                                                                                                           |
+| `settings` | die Standardwerte aus dem Manifest, danach `settings` des Elements, typisiert so, wie das Manifest sie deklariert; ein String mit `${data.xxx}` übernimmt den Wert aus der Konfiguration. Ein neues Objekt nur bei einer Änderung |
+| `theme`    | die Farben und die Schriftart von Admin (`getWebComponentTheme()`)                                                                                                                                                                |
+| `dialogs`  | MUI-Dialoge von Admin: Ein Formular wird von JSON-Config selbst gerendert, ein Element wird eingerahmt                                                                                                                            |
+| `value`    | der Wert des Attributs des Elements, siehe unten                                                                                                                                                                                  |
 
-`editMode` ist nicht gesetzt. `label`, `help`, `hidden`, `disabled`, `validator` und die Größenangaben funktionieren wie für jedes Element; ein deaktiviertes Element ist `inert` und wird ausgegraut dargestellt. JSON-Config hat keine Ansichten, daher wird `iob-navigate` ignoriert.
+`editMode` ist nicht gesetzt. `label`, `help`, `hidden`, `disabled`, `validator` und die Größen funktionieren wie bei jedem Element; ein deaktiviertes Element ist `inert` und ausgegraut. JSON-Config hat keine Ansichten und ignoriert daher `iob-navigate`.
 
-Das Element bearbeitet den Wert des Attributs des Artikels, wie in [Werte](https://github.com/ioBroker/web-components#values) des Vertrags beschrieben: Es erhält ihn als Eigenschaft `value` und ändert ihn mit dem Ereignis `iob-change` (`CHANGE_EVENT`), dessen `detail` den neuen Wert - im JSON-Format - darstellt, sodass er gespeichert werden kann. JSON-Config speichert ihn wie den Wert jedes anderen Artikels - mit `confirm`, `onChange` und dem Validator - und ruft `preventDefault()` auf, sodass `changeValue()` der Basisklasse `true` zurückgibt. Solange der Artikel deaktiviert ist, ignoriert er das Ereignis. `value` wird erneut gesetzt, wenn der gespeicherte Wert vom Wert des Elements abweicht: entweder weil er von einem anderen Element geändert wurde oder weil der Benutzer die Bestätigung abgelehnt hat.
+Das Element bearbeitet den Wert des Attributs des Elements, wie die [Werte](https://github.com/ioBroker/web-components#values) des Vertrags es beschreiben: Es erhält ihn als Eigenschaft `value` und ändert ihn mit dem Ereignis `iob-change` (`CHANGE_EVENT`), dessen `detail` der neue Wert ist - JSON, damit er gespeichert werden kann. JSON-Config speichert ihn wie den Wert jedes anderen Elements - mit `confirm`, `onChange` und dem Validator - und ruft `preventDefault()` auf, sodass `changeValue()` der Basisklasse `true` zurückgibt. Während das Element deaktiviert ist, ignoriert es das Ereignis. `value` wird erneut gesetzt, wenn der gespeicherte Wert vom Wert des Elements abweicht: durch ein anderes Element geändert oder nicht gespeichert, weil der Benutzer die Bestätigung abgelehnt hat.
 
 ```js
 class MySchedule extends IobWebComponent {
@@ -1802,12 +1876,13 @@ class MySchedule extends IobWebComponent {
 }
 ```
 
-Das Element füllt einen Bereich von `height` (oder `size.height` des Manifests) und der Breite des Elements aus; bei `size.noResize` wird zusätzlich `size.width` hinzugefügt. Das Element bleibt auch dann erhalten, wenn das Element ein- und ausgeblendet wird.
+Das Element füllt einen Kasten von `height` (oder `size.height` aus dem Manifest) und die Breite des Elements; mit `size.noResize` erhält es außerdem `size.width`. Dasselbe Element bleibt erhalten, während das Element ausgeblendet ist, und wird wieder angezeigt, sobald es eingeblendet wird.
 
-## JSON-Registerkarte im Adminbereich
-Ab der Admin-Version 7.6.x können Sie die Registerkarte (z. B. `backitup` oder `matter`) über die JSON-Konfiguration definieren.
+## JSON-Tab in Admin
 
-Dazu müssen Sie in `io-package.json` im folgenden Teil von `common` definieren:
+Ab Admin-Version 7.6.x können Sie den Tab (wie `backitup` oder `matter`) über die JSON-Konfiguration definieren.
+
+Dafür müssen Sie in `io-package.json` in `common` folgenden Teil definieren:
 
 ```json5
 {
@@ -1817,24 +1892,24 @@ Dazu müssen Sie in `io-package.json` im folgenden Teil von `common` definieren:
          "link": "jsonTab.json", // the name could be any, but only ends with `.json` or `.json5`
          // all following parameters are optional
          "icon": "AABBCC", // base64 icon. If not provided, the adapter icon will be taken
-         "name": "TabName", // String or multi-language object for menu label
-         "singleton": true, // Tab will not have an instance number, and for all instances will exist only one menu item.
-         "order": 10, // Order in the admin tab (0 is disabled, 1 - first after static menu items, 200 is last)
+         "name": "TabName", // String or multi-language object for menu label 
+         "singleton": true, // Tab will not have an instance number, and for all instances will exist only one menu item. 
+         "order": 10, // Order in the admin tab (0 is disabled, 1 - first after static menu items, 200 is last) 
       },
       // ....
    }
 }
 ```
 
-Die Datei `jsonTab.json5` könnte beispielsweise so aussehen:
+Die Datei `jsonTab.json5` könnte so aussehen:
 
-```json5 
+```json5
 {
    "i18n": "tabI18n", // folder name in admin, where the translations are stored (relative to "admin" folder)
    "command": "tab", // If defined, the tab will send a message by initializing to backend with command "tab" (string contained in "sendTo")
    "items": {
       "memHeapTotal": {
-         // This will show "system.adapter.admin.0.memHeapTotal" value
+         // This will show "system.adapter.admin.0.memHeapTotal" value 
          "type": "state",
          "label": "Memory",
          "sm": 12,
@@ -1870,9 +1945,7 @@ Die Datei `jsonTab.json5` könnte beispielsweise so aussehen:
 }
 ```
 
-Wird `sendTo` angegeben, empfängt die Instanz eine Nachricht (`common.messagebox` muss in `io-package.json` wahr sein) mit dem Befehl `tab` oder, falls es sich um einen String handelt, mit einem in `sendTo` gespeicherten Wert.
-
-Die Instanz muss mit folgender Struktur antworten:
+Wenn `sendTo` angegeben ist, erhält die Instanz eine Nachricht (`common.messagebox` muss in `io-package.json` true sein) mit dem Befehl `tab` oder mit einem Wert, der in `sendTo` gespeichert ist, sofern es ein String ist. Die Instanz muss mit einer Struktur antworten wie:
 
 ```typescript
 onMessage = (obj: ioBroker.Message): void => {
@@ -1884,19 +1957,34 @@ onMessage = (obj: ioBroker.Message): void => {
 ```
 
 ## Schemafehler melden
-Erstellen Sie hier ein Problem: https://github.com/ioBroker/ioBroker.admin/issues
 
-## Für den Maintainer
-Um den Speicherort des JsonConfig-Schemas zu aktualisieren, erstellen Sie einen Pull Request für diese Datei: https://github.com/ioBroker/ioBroker.admin/blob/master/packages/jsonConfig/schemas/jsonConfig.json
+Erstellen Sie ein Issue hier: <https://github.com/ioBroker/ioBroker.admin/issues>
+
+## Für Maintainer
+
+Um den Speicherort des JsonConfig-Schemas zu aktualisieren, erstellen Sie einen Pull Request für diese Datei: <https://github.com/ioBroker/ioBroker.admin/blob/master/packages/jsonConfig/schemas/jsonConfig.json>
 
 ## Für Entwickler
-Das Schema wird hier verwendet: https://github.com/SchemaStore/schemastore/blob/6da29cd9d7cc240fb4980625f0de6cf7bd8dfd06/src/api/json/catalog.json#L3214
 
-<!-- Platzhalter für die nächste Version (am Anfang der Zeile):
+Das Schema wird hier verwendet: <https://github.com/SchemaStore/schemastore/blob/6da29cd9d7cc240fb4980625f0de6cf7bd8dfd06/src/api/json/catalog.json#L3214>
 
-### **IN BEARBEITUNG** -->
+<!--
+	Placeholder for the next version (at the beginning of the line):
+	### **WORK IN PROGRESS**
+-->
 
 ## Changelog
+### 10.1.27 (2026-11-28)
+- (@GermanBluefox) `accordion`: the new option `titleCheckbox` shows a checkbox item (e.g. "enabled") in the header of every section, so it can be switched without opening the section
+
+### 10.1.26 (2026-11-28)
+- (@GermanBluefox) `sendTo`: an answer with `audio` (URL or data URL of a sound) plays the sound under the button with a player and shows `result` under it, instead of opening a new window, e.g. for the test of a text-to-speech engine
+- (@GermanBluefox) `fileSelector`: `pattern` accepts several patterns separated by `|` and the new option `multipleUpload` allows uploading several files at once (#209)
+- (@GermanBluefox) Fixed: `sendTo` showed the key of a result listed in `result` in a second alert; a result that is not listed is translated like an error (ioBroker.admin#3766)
+
+### 10.1.25 (2026-11-24)
+- (@GermanBluefox) Updated `@iobroker/gui-components` to 10.4.9: the folder buttons of the object browser do not open or close on hover anymore
+
 ### 10.1.24 (2026-11-17)
 - (@GermanBluefox) Fixed: `sendTo` showed a success when the answer of the instance did not arrive in time or the connection was lost; an answer after the `timeout` of the schema is dropped (ioBroker.admin#3737)
 

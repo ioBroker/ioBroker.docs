@@ -26652,8 +26652,7 @@
           "weekDownloads": 43,
           "stars": 27,
           "issues": 10,
-          "score": 1,
-          "icon": "adapterref/iobroker.device-reminder/icon.png"
+          "score": 1
         },
         "javascript": {
           "title": {
@@ -42960,6 +42959,7 @@
             "ru": "accuweather"
           },
           "content": "adapterref/iobroker.accuweather/README.md",
+          "icon": "adapterref/iobroker.accuweather/accuweather.png",
           "keywords": "Weather, AccuWeather, Forecast",
           "authors": "algar42 <igor.aleschenkov@gmail.com>, iobroker-community-adapters <iobroker-community-adapters@gmx.de>",
           "license": "MIT",
@@ -43001,8 +43001,7 @@
           "weekDownloads": 137,
           "stars": 5,
           "issues": 2,
-          "score": 1,
-          "icon": "adapterref/iobroker.accuweather/accuweather.png"
+          "score": 1
         },
         "air-q": {
           "title": {

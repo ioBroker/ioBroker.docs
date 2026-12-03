@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.miele-local/README_de.md
 title: ioBroker.miele-local
-hash: Nb8q7gCev01Zxt49V7ReCIExWc5tAk+MpD71zMahhsA=
+hash: A4K3nRH6X2e/NDWUQYM9gfkZBc5M+SO1VEmxxwN5JgA=
 ---
 ![Логотип](../../../en/adapterref/iobroker.miele-local/admin/miele-local.png)
 
@@ -41,6 +41,8 @@ Die letzte Adresse benutzt das `miele://` -Схема Handy-App. Браузер,
 3. **Адрес копии.** Im Netzwerk-Reiter ganz nach unten zur letzten (meist rot markierten) Zeile Scrollen; здесь началось с `redirect?redirect_uri=miele…` Одер `miele://oauth2-code/…`. Rechtsklick → **URL-адрес скопирован** , и вы **можете добавить его в поле:://-Redirect-URL** и нажать **GroupKey** .
 
 GroupID и GroupKey должны быть добавлены в мгновенную конфигурацию, чтобы изменить шлюз. Diese Prozedur braucht man nie Wieder.
+
+**Аккаунты в США.** При входе выберите страну `us`; REST-хоста для США не существует, поэтому адаптер получает GroupKey из региона **EU**. После этого всё работает как обычно, локально.
 
 **Anmeldung scheitert mit `invalid_request … unknown contextId` ?** Mieles Anmeldedienst wechselt beim Login zwischen zwei Domains und verliert die Sitzung, wenn ein Werbeblocker или ein Strenger Schutz vor Drittanbieter-Cookies dazwischenfunkt. Die Login-Seite dann in einem Privaten Fenster ohne Erweiterungen öffnen.
 
@@ -83,7 +85,12 @@ Ist «Datenpunkt-Namen auf Deutsch» aus, bleiben Namen und Beschreibungen mit A
 
 ### `info` – was das Gerät ist
 
-`connected`, `techType`, `fabNumber`, `matNumber`, `deviceType`, `xkmType`, `xkmVersion`, `protocolVersion`, `operatingHours`, dazu die Abfragezähler `pollTotal`, `pollErrors`, `pollRetries`, `pollErrorRate`. В `lastError` пожалуйста, желайте, чтобы вы были в безопасности.
+`connected`, `techType`, `fabNumber`, `matNumber`, `deviceType`, `xkmType`, `xkmVersion`,
+`localControl`, `protocolVersion`, `operatingHours`, а также счетчики запросов `pollTotal`,
+`pollErrors`, `pollRetries`, `pollErrorRate`. В `lastError` указано, на чем завершился последний запрос.
+
+`localControl` вычисляется из `xkmType` и сразу показывает, можно ли управлять устройством локально:
+`no` для класса только для чтения EK057 (каждая команда записи DOP2 отвечает кодом 404), `yes` для класса EK057S (DOP2 и команды принимаются), `unknown` для других или отсутствующих типов модулей.
 
 ### `eco` – Энергия и Вода
 
@@ -220,6 +227,16 @@ Die Übersetzungen von Status, Phasen und Programmnamen в `lib/werte_ha.js` (д
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.7.0 (2026-12-03)
+- (SmarthomeElektroniker) Steuerung: Bei **HTTP 404** steht im Kommentarfeld `c` eines abgelehnten Befehls jetzt klar, dass das Modul keine lokale DOP2-Steuerung anbietet (read-only, EK057-Klasse) – statt der irreführenden Rückfrage „is MobileStart enabled?“. Bei anderen HTTP-Fehlern bleibt der MobileStart-Hinweis. Danke an gr2m für den ausführlichen Field-Report (Issue #25)
+- (SmarthomeElektroniker) Neuer Datenpunkt `info.localControl`, abgeleitet aus `xkmType`: `no` für die read-only-Klasse EK057, `yes` für die Klasse EK057S (DOP2 und Befehle werden angenommen), sonst `unknown` – so sieht man sofort, ob das Gerät lokal steuerbar ist
+- (SmarthomeElektroniker) **Datenschutz-Korrektur** im anonymisierten Leaf-Scan (`scanJsonAnonym`): Die BSSID des Access Points in Leaf `14/1568` (Feld 14) wird jetzt zuverlässig maskiert – auch eine rein numerische BSSID, die die MAC-Erkennung nicht sieht. Die Funkdiagnose (Frequenz, Kanal, RSSI) bleibt sichtbar (Issue #25)
+- (SmarthomeElektroniker) Leaf-Scan hängt nicht mehr: Startete ein Scan, während ein EK057S-Gerät aus war, antwortete der Wach-Check dauerhaft mit 500, und der Scan zählte nie wieder. Ein Statuswechsel lässt die Wach-Frage jetzt neu zu. Status 12 (Service / leerer Wassertank, z. B. DGC 7880 X) wird gescannt, statt den Scan zu blockieren (Issue #25)
+- (SmarthomeElektroniker) `DishWasherProgramId` 217 ist „Normal“ (G7766, Issue #25)
+- (SmarthomeElektroniker) **Datenschutz-Korrektur** im Debug-Log: Manche Geräte (z. B. der Trockner TE100CWP) hängen an `TechType` die volle Seriennummer an; die kurze Gerätekennung in Protokollzeilen (Modell + letzte vier Stellen) schrieb sie dadurch doch aus. Der Modellname wird jetzt vor der Nummer abgeschnitten. Danke an Merlin123 für den Feldbericht
+- (SmarthomeElektroniker) Mehr Diagnose auf Log-Stufe debug: die rohe `/State`-Antwort (ohne `ExtendedState`) bei jeder Änderung, der HTTP-Status des DOP2-Leafs `2/256` (Rest-/Laufzeit live) bei jeder Änderung und der Grund, sobald der Leaf-Scan zu warten beginnt (im Programm fragt er erst nach 10 Minuten ohne Statuswechsel, dann höchstens einmal je Minute). Das hilft herauszufinden, warum Restzeit und Fortschritt bei manchen Geräten stehen bleiben (Forenbericht von Merlin123)
+- (SmarthomeElektroniker) README: Hinweis für US-Konten (Login mit Land `us`, GroupKey aus Region EU, kein US-REST-Host) und eine Tabelle bekannter Geräte nach XKM-Typ (EK057 read-only vs. EK057S volle DOP2-Steuerung)
+
 ### 0.6.1 (2026-11-24)
 - (SmarthomeElektroniker) `state.mobileStart` las das falsche Element von `RemoteEnable`. Das Gerät meldet `[Fernsteuerung, SmartGrid, MobileStart]` in derselben Reihenfolge wie die Miele-Cloud (`fullRemoteControl`, `smartGrid`, `mobileStart`); bisher erschien das zweite Element (SmartGrid) als MobileStart, MobileStart blieb also `false`, und Waschmaschinen mit eingeschaltetem SmartGrid zeigten `true`. Neue Datenpunkte `state.fullRemoteControl` (alle Geräte) und `state.smartGrid` (Waschmaschinen, Trockner, Waschtrockner). Danke an Reinfelderjung für den genauen Bericht mit Rohwerten
 - (SmarthomeElektroniker) Deutsch: Waschprogramm 50 (`dark_garments`) heißt jetzt „Dunkles“ (bisher „Dunkles/Jeans“, das ist Programm 10048 `dark_jeans`), wie am WCR860 angezeigt. **Sichtbare Änderung:** der deutsche `state.programText` ändert sich entsprechend

@@ -45,6 +45,9 @@ Knowledge about the protocol and the data points comes from the following source
   > LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
   > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   > SOFTWARE.
+- **Zimmermann – "Modbus Liste FWT2.0 ver2"**, shared publicly in ioBroker/AdapterRequests#223,
+  https://github.com/ioBroker/AdapterRequests/issues/223. Describes the Modbus module, not HESP; only used to name
+  parameters whose value, unit and range match (marked as presumably). Nothing from the list is redistributed.
 - Own bus captures and read queries on one installation (FWT 2-R, BDE Comfort) with room modules (addresses 10–15) and an air quality sensor (address 40, reports itself as "LQS-CO2RH…").
 
 All mappings are based on observations, not on manufacturer documentation.
@@ -96,6 +99,10 @@ Protokoll- und Datenpunktwissen stammt aus folgenden Quellen:
   > LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
   > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   > SOFTWARE.
+- **Zimmermann – „Modbus Liste FWT2.0 ver2“**, öffentlich geteilt in ioBroker/AdapterRequests#223,
+  https://github.com/ioBroker/AdapterRequests/issues/223. Beschreibt das Modbus-Modul, nicht HESP; nur zur Benennung
+  von Parametern genutzt, deren Wert, Einheit und Bereich passen (als vermutlich gekennzeichnet). Aus der Liste wird
+  nichts weitergegeben.
 - Eigene Busmitschnitte und Lese-Anfragen an einer Anlage (FWT 2-R, BDE Comfort) mit Raummodulen (Adressen 10–15) und einem Luftqualitätssensor (Adresse 40, meldet sich als „LQS-CO2RH…“).
 
 Alle Zuordnungen beruhen auf Beobachtungen, nicht auf Herstellerunterlagen.

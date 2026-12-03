@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.smartvis/README.md
 title: ioBroker.smartvis
-hash: IF7Fa9KHfrUMX2XtmUrknaG2PC8DGh9KhmDtJv1a9b8=
+hash: eGPGU8KkuuXLSgYZXSc0UIYaiSVXCxkpDELbwgFpCyo=
 ---
 ![Logo](../../../en/adapterref/iobroker.smartvis/admin/smartvis.svg)
 
@@ -34,7 +34,7 @@ SmartVis erkennt Geräte und Räume automatisch und zeigt sie als installierbare
 - **Klima**: Klimaanlagen von `toshiba-ac`; Ventilatoren aus der Funktion "ventilation"
 - **Beschattung** über [shuttercontrol](https://github.com/simatec/ioBroker.shuttercontrol): alle Rollläden, Bereiche, Automatik, Sonnenschutz, Urlaub
 - **Wetter**: lokale Wetterstation (HmIP-SWO-\*, HM-WDS100, HmIP-SLO-Lichtsensoren) oder `openweathermap`, `weatherunderground`, `daswetter`; amtliche Warnungen von `dwd`
-- **Sicherheit**: Sicherheitsmodus aller Stationen, Alarm, Rauch-/Wasser-/CO-Melder, Fenster & Türen, Bewegungsmelder; eufy-Kameras über [`eufy-next`](https://github.com/Exc3pt10n/ioBroker.eufy-next) (empfohlen) oder `eusec` mit Ereignisbild, Erkennung (Person, Bewegung, Haustier, Geräusch, Weinen, Fahrzeug, Türklingel), **Livestream mit Ton** (go2rtc), Licht, Schwenken/Neigen und Kameraeinstellungen; Frigate-Kameras (`frigate`) mit dem aktuellen und dem Live-Bild (Web-Erweiterung von frigate ≥ 3.4.0) oder dem letzten Ereignisbild sowie Erkennung; die Alarmanlage des Adapters `alarm`
+- **Sicherheit**: Sicherheitsmodus aller Stationen, Alarm, Rauch-/Wasser-/CO-Melder, Fenster & Türen, Bewegungsmelder; eufy-Kameras über [`eufy-next`](https://github.com/Exc3pt10n/ioBroker.eufy-next) (empfohlen) oder `eusec` mit Ereignisbild, Erkennung (Person, Bewegung, Haustier, Geräusch, Weinen, Fahrzeug, Türklingel), **Livestream mit Ton** (go2rtc), Licht, Schwenken/Neigen, Signalstärke der Akku-Kameras und Kameraeinstellungen; Frigate-Kameras (`frigate`) mit dem aktuellen und dem Live-Bild (Web-Erweiterung von Frigate ≥ 3.4.0) oder dem letzten Ereignisbild sowie Erkennung; das Alarmsystem des Adapters `alarm`
 - **Mehr**: ioBroker-Status (Hosts mit CPU, Speicher, Festplatte; Adapterinstanzen mit Problemen zuerst), Batterieübersicht mit Batterietyp aus dem Gerätemodell (z. B. "2× AAA", "CR2450"; Tabelle aus der Bibliothek [Battery Notes](https://github.com/andrew-codechimp/HA-Battery-Notes), MIT), Diagnose der Erkennung mit anonymem Bericht
 - **Weitere Geräteadapter** mit korrigierten Rollen und lesbaren Namen: `shelly`, `sonoff` (Tasmota), `tuya`, `fritzdect`, `zigbee`, `zigbee2mqtt`, `deconz`, `alexa2`, `hue`, `hue-v2`, `philips-hue` (Licht, Räume, Zonen, Szenen, Smart Scenes und Bewegungsmelder)
 - **Bearbeitungsmodus** (✎): umbenennen, in einen anderen oder neuen Raum verschieben, ausblenden, als Favorit markieren, Kacheln, Räume und Abschnitte per Drag & Drop anordnen; Anpassungen **pro Endgerät** (Telefon und Tablet können unterschiedlich aussehen), gespeichert im Dateispeicher von ioBroker (`smartvis.0/overrides.json`, Teil der Backups); kann in den Instanzeinstellungen deaktiviert werden
@@ -78,6 +78,12 @@ Siehe [DEVELOPMENT.md](/#/docs/adapterref/iobroker.smartvis/DEVELOPMENT.md).
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.20.1 (2026-12-03)
+
+- (Exc3pt10n) eufy-next ≥ 0.7.0: the camera light is switched with `light.spotlightEnabled` again (`light.isOn` became read-only, so the light switch had disappeared); older versions keep using `light.isOn`
+- (Exc3pt10n) eufy-next ≥ 0.7.0: battery cameras show their signal strength (`link.rssi`, dBm with "strong/medium/weak") next to the battery level in the camera view, where the camera reports it
+- (Exc3pt10n) Updated the dependencies `cross-spawn` and `node-forge` (npm audit)
 
 ### 0.20.0 (2026-11-28)
 

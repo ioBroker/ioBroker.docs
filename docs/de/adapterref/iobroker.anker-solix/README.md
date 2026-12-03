@@ -4,91 +4,93 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.anker-solix/README.md
 title: ioBroker.anker-solix
-hash: 4wyV4kzopHajyroIy43jm6D7Y1nWQUylVRbtO3c9WhY=
+hash: NZpy+D7t5/D3111nLLQ6FEkAq+9NPh2Y66Y/IefrkcU=
 ---
-# IoBroker.anker-solix
+# ioBroker.anker-solix
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.anker-solix.svg)
 
-ioBroker-Adapter für **Anker Solix**-Stromversorgungssysteme (Solarbank, Smart Meter, PPS, EV-Ladegerät u. v. m.). Er basiert auf der Home Assistant-Integration [thomluther/ha-anker-solix](https://github.com/thomluther/ha-anker-solix) und verwendet dieselbe inoffizielle **solixapi**-Python-Bibliothek.
+ioBroker-Adapter für **Anker Solix**-Energiesysteme (Solarbank, Smart Meter, PPS, EV-Ladegerät und mehr). Er basiert auf der Home-Assistant-Integration [thomluther/ha-anker-solix](https://github.com/thomluther/ha-anker-solix) und verwendet dieselbe inoffizielle **solixapi**-Python-Bibliothek.
 
-> **Unterstützte Betriebssysteme** > > | OS | Status |
+> **Unterstützte Betriebssysteme**
+>
+> | Betriebssystem | Status                                                                                        |
+> | -------------- | --------------------------------------------------------------------------------------------- |
+> | **Linux**      | Primäres Produktionsziel - **CI-getestet** (Docker, NAS, Raspberry Pi, …)                     |
+> | **Windows**    | **Unterstützt und getestet** unter ioBroker für Windows (Python 3.12+)                        |
+> | **macOS**      | **Nicht unterstützt** - die automatische Installation von Python/venv wurde nicht verifiziert |
+>
+> Installation über npm / `package.json`-Katalog: ** `linux` ** und ** `win32` ** ausschließlich. Details: [Unterstützte Plattformen](#supported-platforms).
 
-> |----|--------|
-
-> | **Linux** | Primäres Produktionsziel - **CI-getestet** (Docker, NAS, Raspberry Pi, …)
-
-> | **Windows** | **Unterstützt und getestet** auf ioBroker für Windows (Python 3.12+)
-
-
-> | **macOS** | **Nicht unterstützt** - automatische Python/venv-Installation wurde nicht verifiziert |
-
-> > npm / `package.json` Kataloginstallation: ** `linux` ** und ** `win32` ** nur. Details: [Unterstützte Plattformen](#supported-platforms).
-
-Eine kleine **Python-Bridge** (ein persistenter Daemon, ähnlich wie Home Assistant) fragt die Anker-Cloud und optional MQTT ab und stellt die Werte als ioBroker-Zustände bereit. Optionale Entitätsgruppen (seit Version 0.9.0) spiegeln den Umfang von Home Assistant wider: Standardmäßig ist nur **Core** aktiviert, um die API-Last zu begrenzen.
+Eine kleine **Python-Bridge** (persistenter Daemon, wie bei HA) fragt die Anker-Cloud und optional MQTT ab und stellt die Werte als ioBroker-Datenpunkte bereit. Optionale Entitätsgruppen (seit v0.9.0) spiegeln den Umfang von HA wider: Standardmäßig ist nur **Core** aktiviert, um die API-Last zu begrenzen.
 
 ## Inhaltsverzeichnis
-1. [Haftungsausschluss & Nutzungsbedingungen](#disclaimer--usage-terms)
+
+1. [Haftungsausschluss und Nutzungsbedingungen](#disclaimer--usage-terms)
 2. [Unterstützte Plattformen](#supported-platforms)
 3. [So funktioniert dieser Adapter in ioBroker](#how-this-adapter-works-in-iobroker)
-4. [Anforderungen & Installation](#requirements--installation)
+4. [Voraussetzungen und Installation](#requirements--installation)
 5. [Konfiguration](#configuration)
-6. [Anker-Konto & Anmeldecache](#anker-account--login-cache)
-7. [Einschränkungen](#Einschränkungen)
+6. [Anker-Konto und Login-Cache](#anker-account--login-cache)
+7. [Einschränkungen](#limitations)
 8. [Unterstützte Geräte](#supported-devices)
-9. [Zustandsstruktur & Entitätsgruppen](#state-structure--entity-groups)
+9. [Datenpunktstruktur und Entitätsgruppen](#state-structure--entity-groups)
 10. [MQTT](#mqtt-managed-devices)
-11. [Besondere Gerätehinweise](#special-device-notes)
-12. [Fehlerbehebung bei Anmeldung/Abfrage](#troubleshooting-login--poll)
-13. [Dienste](#dienste)
-14. [Credits & weiterführende Literatur](#credits--further-reading)
+11. [Hinweise zu speziellen Geräten](#special-device-notes)
+12. [Fehlerbehebung bei Login und Abfrage](#troubleshooting-login--poll)
+13. [Dienste](#services)
+14. [Danksagungen und weiterführende Literatur](#credits--further-reading)
 15. [Änderungsprotokoll](#changelog)
 16. [Veröffentlichung](#publishing-npm--iobroker-catalog)
 
 ---
 
 ## Haftungsausschluss und Nutzungsbedingungen
-Dieser Adapter steht **in keiner** Verbindung zu Anker. Marken und Produktnamen gehören ihren jeweiligen Inhabern.
 
-Der Adapter verwendet eine **inoffizielle** Python-Bibliothek zur Kommunikation mit der Anker Power **Cloud-API** (dieselbe wie die mobile App). Diese API kann sich jederzeit ändern oder fehlerhaft funktionieren. Falsche Einstellungen können Geräte beeinträchtigen; der Benutzer akzeptiert diese Risiken beim Aktivieren der Instanz (Registerkarte „Konto“). Zukünftige Adapter-Updates können die Überwachungs- und Steuerungsfunktionen erweitern.
+Dieser Adapter ist **nicht** mit Anker verbunden. Marken und Produktnamen gehören ihren jeweiligen Eigentümern.
+
+Der Adapter verwendet eine **inoffizielle** Python-Bibliothek, um mit der **Cloud-API** von Anker Power zu kommunizieren (wie die mobile App). Diese API kann sich jederzeit ändern oder funktionsunfähig werden. Unsachgemäße Einstellungen können Geräte beeinträchtigen. Mit dem Aktivieren der Instanz (Registerkarte **Account**) akzeptieren Sie diese Risiken. Zukünftige Adapter-Updates können die Überwachung oder Steuerungsfunktionen erweitern.
 
 ---
 
 ## Unterstützte Plattformen
-| Plattform | Status | Hinweise |
-|----------|--------|-------|
-| **Linux** (Debian, Ubuntu, Docker, Proxmox, NAS, RPi) | **Primär / CI-getestet** | Empfohlen für den Produktiveinsatz; Python 3.12+ venv (`python3-venv`, `python3-pip`) |
-| **macOS** | **Nicht unterstützt** | Theoretisch gleicher Unix-Codepfad wie Linux, aber automatisches Python/venv-Bootstrap wurde **nicht getestet** - keine npm-Katalogunterstützung (`package.json` hat kein `darwin`) |
-| **macOS** | **Nicht unterstützt** | Theoretisch gleicher Unix-Codepfad wie Linux, aber automatisches Python/venv-Bootstrap wurde **nicht getestet** - keine npm-Katalogunterstützung (`package.json` enthält kein `darwin`) |
 
-**Linux** bleibt das Hauptziel für ioBroker-Implementierungen. **Windows** wird vollständig im Code unterstützt und manuell verifiziert; GitHub Actions führt Adaptertests auf ** `ubuntu-latest` ** und ** `windows-latest` ** durch. **macOS** wird bis zum Test der Python-Installation nicht unterstützt.
+| Plattform                                             | Status                       | Anmerkungen                                                                                                                                                                                                                                     |
+| ----------------------------------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Linux** (Debian, Ubuntu, Docker, Proxmox, NAS, RPi) | **Primär / CI-getestet**     | Für den Produktionseinsatz empfohlen; Python-3.12+-venv (`python3-venv`, `python3-pip`)                                                                                                                                                         |
+| **Windows** (ioBroker für Windows)                    | **Unterstützt und getestet** | Auf einem realen ioBroker-Windows-Host verifiziert; das Installationsprogramm versucht `py -3.13`, `py -3.12` und danach die Pfade unter Program Files; bei Bedarf **pythonPath** im Admin setzen; installiert ** `tzdata` ** für `Europe/Berlin` |
+| **macOS**                                             | **Nicht unterstützt**        | Theoretisch derselbe Unix-Codepfad wie unter Linux, die automatische Python/venv-Bereitstellung wurde jedoch **nicht getestet** - keine Unterstützung über den npm-Katalog (`package.json` hat kein `darwin`)                                   |
+
+**Linux** bleibt das Hauptziel für ioBroker-Installationen. **Windows** wird im Code vollständig unterstützt und manuell verifiziert; GitHub Actions führt die Adapter-Tests auf ** `ubuntu-latest` ** und ** `windows-latest` ** aus. **macOS** wird bis zum Test der Python-Installation nicht in die Unterstützungsaussagen aufgenommen.
 
 ---
 
 ## So funktioniert dieser Adapter in ioBroker
-| Ebene | Rolle |
-|-------|------|
-| **Node.js-Adapter** | Instanzkonfiguration, Zeitplanung, ioBroker-Zustände, Steuerung der Warteschlange |
-| **Python-Bridge** (`python/bridge.py`) | Langlebige Sitzung: API + optionales MQTT (HA-Stil) |
-| **Auth-Cache** | `iobroker-data/<instance>/authcache/<email>.json` - wird nach erfolgreicher API-Anmeldung wiederverwendet |
-| **Auth-Cache** | `iobroker-data/<instance>/authcache/<email>.json` - wird nach erfolgreicher API-Anmeldung wiederverwendet |
 
-Das Abfrageintervall sollte **60-180 s** betragen (gleiche Empfehlung wie bei HA). Die Standortliste wird in jedem Zyklus aktualisiert; Geräte-/Standortdetails und Energiedaten werden in einem langsameren Intervall abgerufen (`deviceDetailMultiplier`, standardmäßig bei jeder 10. Abfrage).
+| Schicht                                | Rolle                                                                                                 |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Node.js-Adapter**                    | Instanzkonfiguration, Zeitplanung, ioBroker-Datenpunkte, Steuerungswarteschlange                      |
+| **Python-Bridge** (`python/bridge.py`) | Langlebige Sitzung: API + optional MQTT (wie bei HA)                                                  |
+| **solixapi**                           | Cloud-Login, Standorte/Geräte, Energiestatistiken, MQTT-Zuordnung                                     |
+| **authcache**                          | `iobroker-data/<instance>/authcache/<email>.json` - wird nach erfolgreichem API-Login wiederverwendet |
 
-**Wichtig:** Für Cloud-Geräte ist die Anker-API **obligatorisch** (MQTT allein reicht für vollständige Systemdaten nicht aus). Ausnahme: Der **Modbus-only**-Modus verwendet lokales TCP und benötigt keine Cloud-Zugangsdaten. Dieser Adapter ersetzt **keine** lokalen BLE-Integrationen - siehe [Zusätzliche Ressourcen](#credits--further-reading).
+Das Abfrageintervall sollte **60-180 s** betragen (dieselbe Empfehlung wie bei HA). Die Standortliste wird in jedem Zyklus aktualisiert; Geräte- und Standortdetails sowie Energiedaten werden in einem langsameren Intervall abgefragt (`deviceDetailMultiplier`, standardmäßig bei jeder 10. Abfrage).
+
+> **Wichtig:** Bei Cloud-Geräten ist die Anker-API **zwingend erforderlich** (MQTT allein reicht für vollständige Systemdaten nicht aus). Ausnahme: Der Modus **nur Modbus** verwendet lokale TCP-Verbindungen und benötigt keine Cloud-Zugangsdaten. Dieser Adapter ersetzt **keine** lokalen BLE-Integrationen - siehe [Zusätzliche Ressourcen](#credits--further-reading).
 
 ---
 
-## Anforderungen & Installation
+## Voraussetzungen und Installation
+
 - ioBroker **js-controller >= 6**, **admin >= 7.6**
 - **Node.js >= 22**
-- **Python 3.12+** auf dem ioBroker-Host (empfohlen / Upstream-Anforderung):
-- **Linux:** `python3-venv` + `python3-pip` (Debian/Ubuntu) - primäres Produktionsziel
-- **Windows:** Python 3.12+ von python.org oder `py -3.12`; der Adapter-Installer kümmert sich um venv und ** `tzdata` **
-- **macOS:** **nicht unterstützt** (automatische Python-Installation nicht verifiziert)
-**Ausnahme (nach bestem Bemühen):** Linux-Docker-Container basierend auf **Debian 12 Bookworm** (z. B. `buanet/iobroker:latest-v11`) verwenden möglicherweise System-Python 3.11, wenn 3.12 nicht über apt verfügbar ist. Bare-Metal-Bookworm, andere Distributionen und Nicht-Bookworm-Container benötigen weiterhin **3.12+**. Installieren Sie Python 3.12+ nach Möglichkeit in einem permanenten Pfad und setzen Sie **pythonPath** entsprechend.
+- **Python 3.12+** auf dem ioBroker-Host (empfohlen bzw. Anforderung des Upstream-Projekts):
+  - **Linux:** `python3-venv` + `python3-pip` (Debian/Ubuntu) - primäres Produktionsziel
+  - **Windows:** Python 3.12+ von python.org oder `py -3.12`; das Installationsprogramm des Adapters übernimmt venv und ** `tzdata` **
+  - **macOS:** **nicht unterstützt** (automatische Python-Installation nicht verifiziert)
+  - **Ausnahme (nach bestem Bemühen):** Linux-**Docker-Container** auf Basis von **Debian 12 Bookworm** (z. B. `buanet/iobroker:latest-v11`) dürfen die System-**Python 3.11** verwenden, wenn Python 3.12 nicht über apt verfügbar ist. Bare-Metal-Installationen von Bookworm, andere Distributionen sowie Container, die nicht auf Bookworm basieren, benötigen weiterhin **3.12+**. Möglichst sollten Sie Python 3.12+ in einem dauerhaften Pfad installieren und **pythonPath** entsprechend setzen.
 
-Python-Abhängigkeiten werden im Adapterordner (`python/.venv` oder `python/site-packages`) installiert. Seit Version 0.2.0: automatisch beim Start (**Optionen** → `autoInstallPython`) oder über die Schaltfläche **Python-Abhängigkeiten installieren**.
+Die Python-Abhängigkeiten werden im Adapterordner installiert (`python/.venv` oder `python/site-packages`). Seit v0.2.0: automatisch beim Start (**Optionen** → `autoInstallPython`) oder über die Schaltfläche **Python-Abhängigkeiten installieren**.
 
 Installation über ioBroker (empfohlen):
 
@@ -96,15 +98,15 @@ Installation über ioBroker (empfohlen):
 iobroker install anker-solix
 ```
 
-Nachdem die Adapterdateien lokal geändert wurden, laden Sie die Instanz hoch:
+Nach lokalen Änderungen an den Adapterdateien die Instanz hochladen:
 
 ```bash
 iobroker upload anker-solix
 ```
 
-**Multihost:** Verwenden Sie `--host "PC(SmartHome)"` in Anführungszeichen, wenn der Name Sonderzeichen enthält.
+**Multihost:** `--host "PC(SmartHome)"` mit Anführungszeichen verwenden, wenn der Name Sonderzeichen enthält.
 
-Entfernen Sie gegebenenfalls vorhandene, veraltete symbolische Verknüpfungen: `rm -f /opt/iobroker/node_modules/iobroker.AnkerSolix`
+Vorhandenen alten symbolischen Link entfernen: `rm -f /opt/iobroker/node_modules/iobroker.AnkerSolix`
 
 Manuelle Python-Einrichtung (falls erforderlich):
 
@@ -114,15 +116,16 @@ python3 -m venv python/.venv && python/.venv/bin/pip install -r python/requireme
 ```
 
 ### Home Assistant (ioBroker-Add-on)
-Die offizielle **ioBroker**-App für Home Assistant OS enthält oft `python3`, aber **keine `pip` ** und **keine `python3-venv` **. Installieren oder aktualisieren Sie den Adapter über den ioBroker-Katalog/npm (`iobroker install anker-solix`). Ab **Version 0.10.72** erkennt das Installationsprogramm dieses Profil und versucht Folgendes:
 
-1. virtualenv in `python/.venv` (oder `--without-pip` + pip innerhalb von venv)
-2. `get-pip.py` mit `--break-system-packages`, wenn das System-Python PEP 668 ist
+Die offizielle **ioBroker**-App auf Home Assistant OS hat oft `python3`, aber **kein `pip` ** und **kein `python3-venv` **. Installieren oder aktualisieren Sie den Adapter über den ioBroker-Katalog bzw. npm (`iobroker install anker-solix`). Ab **0.10.72** erkennt der Installer dieses Profil und versucht Folgendes:
+
+1. virtualenv in `python/.venv` (oder `--without-pip` + pip innerhalb des venv)
+2. `get-pip.py` mit `--break-system-packages`, wenn das System-Python PEP 668 verwendet
 3. `pip install --target python/site-packages` als Fallback
 
-In der Instanzverwaltung: **Optionen** → **Python-Abhängigkeiten installieren** oder die Instanz mit aktiviertem **autoInstallPython** neu starten.
+In der Instanz-Administration: **Optionen** → **Python-Abhängigkeiten installieren**, oder starten Sie die Instanz neu, nachdem **autoInstallPython** aktiviert wurde.
 
-Falls in den Protokollen weiterhin `No module named pip` angezeigt wird, öffnen Sie das ioBroker/SSH-Terminal auf dem Host und führen Sie folgenden Befehl aus:
+Falls in den Logs weiterhin `No module named pip` erscheint, öffnen Sie das ioBroker- bzw. SSH-Terminal auf dem Host und führen Sie aus:
 
 ```bash
 cd /data/iobroker/node_modules/iobroker.anker-solix
@@ -130,250 +133,288 @@ node tools/install-python.js
 iobroker restart anker-solix.0
 ```
 
-Kopieren Sie ** `authcache/<email>.json` ** aus einer funktionierenden Anker-Installation (z. B. ha-anker-solix) nach `iobroker-data/anker-solix.0/authcache/`, um das Captcha beim ersten Login zu vermeiden.
+Kopieren Sie ** `authcache/<email>.json` ** aus einer funktionierenden Anker-Installation (z. B. ha-anker-solix) nach `iobroker-data/anker-solix.0/authcache/`, um beim ersten Login ein Captcha zu vermeiden.
 
-### Lokaler Modbus (optional)
-Neuere Anker-Geräte (Solarbank 4 / Max AC / Max, Smart Meter Gen 2, Smart Plug Gen 2, **SOLIX X1 HES**, **V1 Smart EV Charger**) können **lokal über Modbus TCP** (Port 502) abgefragt werden. Die Registerzuordnungen folgen [Die offiziellen Modbus-Protokolle von Anker](https://support.ankersolix.com/) und die von der Community verifizierten X1-Mappings ([anker-x1-ha](https://github.com/afewyards/anker-x1-ha)).
+### Lokales Modbus (optional)
 
-1. Aktivieren Sie **Modbus TCP** in der Anker-App (Solarbank: System / Dreiparteiensteuerung; **X1**: Professional-App → Kommunikationseinstellungen; **V1 EV Charger**: Einstellungen → Integrationen).
-2. Adapter Admin → **Modbus (lokal)** → Kanal aktivieren, IP-Adressen der einzelnen Geräte hinzufügen.
-3. Optional: Aktivieren Sie **Nur Modbus (ohne Cloud)**, wenn Sie sich nicht über die Anker-Cloud anmelden möchten. In diesem Fall sind weder Python noch Anmeldeinformationen oder Nutzungsbedingungen erforderlich; die Instanz ist **grün**, sobald mindestens ein Modbus-Gerät angeschlossen ist (ansonsten gelb).
+Neuere Anker-Geräte (Solarbank 4 / Max AC / Max, Smart Meter Gen 2, Smart Plug Gen 2, **SOLIX X1 HES**, **V1 Smart EV Charger**) können **lokal über Modbus TCP** (Port 502) abgefragt werden. Die Registerzuordnungen folgen den [offiziellen Modbus-Protokollen von Anker](https://support.ankersolix.com/) sowie den von der Community verifizierten X1-Zuordnungen ([anker-x1-ha](https://github.com/afewyards/anker-x1-ha)).
+
+1. Aktivieren Sie **Modbus TCP** in der Anker-App (Solarbank: System / Three-Party Control; **X1**: Professional-App → Kommunikationseinstellungen; **V1 EV Charger**: Einstellungen → Integrationen).
+2. Adapter-Administration → **Modbus (lokal)** → Kanal aktivieren und die IP-Adresse jedes Geräts hinzufügen.
+3. Optional: Aktivieren Sie **nur Modbus (keine Cloud)**, wenn Sie keine Anmeldung bei der Anker-Cloud wünschen. Dann sind Python, Zugangsdaten und Nutzungsbedingungen nicht erforderlich; die Instanz ist **grün**, sobald mindestens ein Modbus-Gerät verbunden ist (andernfalls gelb).
 4. Sensoren: `anker-solix.0.modbus.<name>.sensors.*` (SOC, PV, Netz, Batterie, SN, …).
-5. Steuerung: `anker-solix.0.modbus.<name>.control.*`
-- Solarbank: `operating_mode`, SOC-Grenzwerte, `backup_soc_enable`, `battery_power_direction` + `battery_power_setpoint` (Sollwert nur in **third_party_control**; Richtung zuerst festlegen; Ladung wird als negative Wattzahl geschrieben).
-- Smart Plug Gen 2: `power_switch`.
-- Smart Meter Gen 2: Nur-Lese-Funktion.
+5. Steuerungen: `anker-solix.0.modbus.<name>.control.*`
+   - Solarbank: `operating_mode`, SOC-Grenzwerte, `backup_soc_enable`, `battery_power_direction` + `battery_power_setpoint` (Sollwert nur im Modus **third\_party\_control**; setzen Sie zuerst die Richtung; Laden wird als negative Watt geschrieben).
+   - Smart Plug Gen 2: `power_switch`.
+   - Smart Meter Gen 2: nur lesend.
 
-Ohne **nur Modbus** wird für ältere Geräte und MQTT weiterhin die Cloud-Anmeldung verwendet. Solarbank 3 ist **nicht** in Ankers offizieller Modbus-Liste enthalten. Wenn ein anderer Modbus-Client das Gerät gerade abgefragt hat, kann die erste Abfrage mit **Verbindung abgelehnt** werden, bis die Wartezeit dieses Clients abgelaufen ist; beim nächsten Abfrageintervall wird ein erneuter Versuch unternommen.
+Ohne **Nur Modbus** wird die Cloud-Anmeldung weiterhin für ältere Geräte und MQTT genutzt. Die Solarbank 3 ist **nicht** in den offiziellen Modbus-Zuordnungen von Anker enthalten. Hat ein anderer Modbus-Client das Gerät gerade abgefragt, erhält die erste Abfrage unter Umständen **connection refused**, bis die Sperrzeit dieses Clients abgelaufen ist; das nächste Abfrageintervall versucht es erneut.
 
 ### Docker (`buanet/iobroker`)
-Das offizielle Image enthält **Python 3.11**. Ab Version **0.10.87** akzeptiert der Adapter dies auf Debian 12 Bookworm-Containern nach dem **besten Willen** - ein benutzerdefiniertes Image ist nicht erforderlich. **3.12+** wird weiterhin empfohlen (Upstream) und ist auf Bare-Metal-Systemen und Nicht-Bookworm-Hosts weiterhin erforderlich. Anleitung: **[docs/docker-buanet.md](/#/docs/adapterref/iobroker.anker-solix/docs/docker-buanet.md)** (optionale Dateien 3.12 unter [`docs/docker/`](https://github.com/MatthiasUlrich1/ioBroker.anker-solix/blob/main/docs/docker/), PDF: [docs/Anker-Solix-buanet-Docker-Anleitung.pdf](https://github.com/MatthiasUlrich1/ioBroker.anker-solix/blob/main/docs/Anker-Solix-buanet-Docker-Anleitung.pdf)).
+
+Das offizielle Image enthält **Python 3.11**. Ab **0.10.87** akzeptiert der Adapter dies auf Debian-12-Bookworm-Containern als **Best Effort** - ein eigenes Image ist nicht erforderlich. **3.12 oder neuer** wird weiterhin empfohlen (upstream) und ist auf Bare-Metal-Systemen sowie auf Hosts ohne Bookworm weiterhin erforderlich. Anleitung: **[docs/docker-buanet.md](/#/docs/adapterref/iobroker.anker-solix/docs/docker-buanet.md)** (optionale Dateien für Python 3.12 unter [`docs/docker/`](https://github.com/MatthiasUlrich1/ioBroker.anker-solix/blob/main/docs/docker/), PDF: [docs/Anker-Solix-buanet-Docker-Anleitung.pdf](https://github.com/MatthiasUlrich1/ioBroker.anker-solix/blob/main/docs/Anker-Solix-buanet-Docker-Anleitung.pdf)).
 
 ---
 
 ## Konfiguration
-1. Instanz erstellen: `iobroker add anker-solix`
-2. **Konto:** Anker-E-Mail-Adresse, Passwort, Ländervorwahl (z. B. „DE“) - **Nach Eingabe des Passworts speichern**
-3. **Konto:** Nutzung der inoffiziellen API akzeptieren (Kontrollkästchen unten im Tab)
-4. **Optionen:** Abfrageintervall 60-180 s, **MQTT** falls erforderlich, `deviceDetailMultiplier` (HA-Standard: 10)
-5. **Geräte:** **Geräte laden**, optionaler Filter für Standort-ID/Geräte-SN.
-6. **Objekte** (v0.9.0+): Optionale Gruppen aktivieren; standardmäßig nur **Core** aktiviert → **Adapter nach Änderungen neu starten**.
 
-Verwenden Sie die Funktion „Anker-Anmeldecache leeren“ **nur**, wenn Sie sich absichtlich neu anmelden müssen (falsches Konto, beschädigte Datei). Das Leeren des Caches erzwingt eine erneute Anmeldung in der Cloud und löst häufig ein Captcha auf den Servern aus - siehe [Fehlerbehebung](#troubleshooting-login--poll).
+1. Instanz erstellen: `iobroker add anker-solix`
+2. **Konto:** Anker-E-Mail-Adresse, Passwort, Ländercode (z. B. `DE`) - **nach der Passworteingabe speichern**
+3. **Konto:** Nutzung der inoffiziellen API akzeptieren (Kontrollkästchen am Ende des Tabs)
+4. **Optionen:** Abfrageintervall 60-180 s, **MQTT** bei Bedarf, `deviceDetailMultiplier` (HA-Standard: 10)
+5. **Geräte:** **Geräte laden**, optionaler Filter nach Standort-ID / Geräte-SN
+6. **Objekte** (v0.9.0+): optionale Gruppen aktivieren; standardmäßig ist nur **Core** aktiv → nach Änderungen den **Adapter neu starten**
+
+Verwenden Sie **nicht** die Schaltfläche **Anker-Login-Cache leeren**, es sei denn, Sie benötigen eine bewusste erneute Anmeldung (falsches Konto, beschädigte Datei). Das Leeren erzwingt eine neue Cloud-Anmeldung und löst auf Server-Hosts häufig ein Captcha aus - siehe [Fehlerbehebung](#troubleshooting-login--poll).
 
 ---
 
-## Anker-Konto- und Anmeldecache
-Nach der **ersten erfolgreichen API-Anmeldung** speichert der Adapter die Tokens in:
+## Anker-Konto und Login-Cache
+
+Nach der **ersten erfolgreichen API-Anmeldung** speichert der Adapter die Tokens unter:
 
 `iobroker-data/anker-solix.0/authcache/<your-email>.json`
 
-(Der Dateiname muss exakt mit der E-Mail-Adresse im **Konto** übereinstimmen.)
+(Der Dateiname muss exakt der E-Mail-Adresse unter **Konto** entsprechen.)
 
-Seit der Anker-App **3.10** (Mitte 2025) kann ein Konto häufig parallel auf **mehreren Clients** verwendet werden (App + ioBroker + HA). Ältere Dokumente, die von „nur einem Token“ sprechen, sind heute weniger relevant, aber ein **fehlgeschlagener erneuter Login** von ioBroker kann die Datei weiterhin nicht aktualisieren, wenn Anker ein Captcha zurückgibt.
+Seit Anker-App **3.10** (Mitte 2025) kann ein Konto häufig auf **mehreren Clients parallel** genutzt werden (App + ioBroker + HA). Ältere Dokumentation zu „nur ein Token“ ist heute weniger relevant, doch eine **fehlgeschlagene erneute Anmeldung** von ioBroker aus kann die Datei weiterhin nicht aktualisieren, wenn Anker ein Captcha zurückgibt.
 
-**Gemeinsame Konten / Mitgliedskonten:** Ein familiengemeinsames Konto sieht möglicherweise weniger API-Details als das Konto des Eigentümers (dasselbe gilt für HA).
+**Geteilte bzw. Mitgliederkonten:** Ein familiengeteiltes Konto sieht unter Umständen weniger API-Details als das Konto des Eigentümers (wie bei HA).
 
-Weitere Kontonotizen: [HA INFO.md - Konten](https://github.com/thomluther/ha-anker-solix/blob/main/INFO.md).
+Weitere Hinweise zu Konten: [HA INFO.md - Konten](https://github.com/thomluther/ha-anker-solix/blob/main/INFO.md).
 
 ---
 
 ## Einschränkungen
-- **Inoffizielle API** - keine Dokumentation; Endpunkte können sich jederzeit ändern.
-- **EU vs. COM Cloud** - falsches **Land** in der Konfiguration → Anmeldung funktioniert, aber **keine Systeme/Geräte**. Wechseln Sie das Land nicht nach dem Koppeln der Geräte.
-- **Veraltete Cloud-Daten**, wenn die WLAN-Verbindung des Geräts offline ist; verwenden Sie die Cloud-/MQTT-Verbindungsindikatoren, wenn diese aktiviert sind.
-- **MQTT**-Aktualisierungen hängen vom Veröffentlichungszyklus des Geräts ab; einige Werte nur mit **Echtzeit-Trigger** (hohes Datenaufkommen bei 24/7).
-- **Einzelgeräte** (PPS, Ladegerät, Kühler, die nicht in ein Stromnetz eingebunden sind) verfügen **über geringe oder keine API-Energiedaten** - MQTT kann erforderlich sein ([HA-Einschränkungen](https://github.com/thomluther/ha-anker-solix#limitations)).
-- **Dynamischer Tarif** außerhalb von Nordpool: Prognose-/Preisdaten können fehlerhaft oder nur lesbar sein.
-- **Captcha (100032)** bei direkter API-Anmeldung von VPS/VPN/Rechenzentrum - siehe [Fehlerbehebung](#troubleshooting-login--poll). Kopieren Sie `authcache` aus HA oder einer anderen funktionierenden Umgebung, falls ioBroker sich nicht anmelden kann.
 
-Um das Hinzufügen von Geräten zu erleichtern: Exportieren Sie anonymisierte Daten über HA [export systems](https://github.com/thomluther/ha-anker-solix/blob/main/INFO.md#export-systems-action) oder [anker-solix-api export_system.py](https://github.com/thomluther/anker-solix-api#export_systempy).
+- **Inoffizielle API** - keine Dokumentation; Endpunkte können sich jederzeit ändern.
+- **EU- vs. COM-Cloud** - falsches **Land** in der Konfiguration führt dazu, dass die Anmeldung zwar gelingt, aber **keine Systeme/Geräte** angezeigt werden. Wechseln Sie das Land nicht nach der Kopplung der Geräte.
+- **Veraltete Cloud-Daten**, wenn das WLAN des Geräts offline ist; nutzen Sie die Verbindungsanzeigen für Cloud/MQTT, sofern aktiviert.
+- **MQTT**-Aktualisierungen hängen vom Veröffentlichungszyklus des Geräts ab; manche Werte gibt es nur bei einem **Echtzeit-Trigger** (hohe Last bei Dauerbetrieb).
+- **Eigenständige Geräte** (PPS, Ladegerät, Kühlbox, die nicht in einem Energiesystem eingebunden sind) liefern **wenig oder keine API-Energiedaten** - MQTT kann erforderlich sein ([HA-Einschränkungen](https://github.com/thomluther/ha-anker-solix#limitations)).
+- **Dynamischer Tarif** über Nordpool hinaus: Prognose- bzw. Preisentitäten können falsch oder nur lesbar sein.
+- **Captcha (100032)** bei direkter API-Anmeldung von VPS/VPN/Rechenzentren aus - siehe [Fehlerbehebung](#troubleshooting-login--poll). Kopieren Sie `authcache` aus HA oder einer anderen funktionierenden Installation, wenn ioBroker sich einmal nicht anmelden kann.
+
+Zum Hinzufügen von Geräten können Sie anonymisierte Daten über den HA-[Export der Systeme](https://github.com/thomluther/ha-anker-solix/blob/main/INFO.md#export-systems-action) oder [anker-solix-api export\_system.py](https://github.com/thomluther/anker-solix-api#export_systempy) exportieren.
 
 ---
 
 ## Unterstützte Geräte
-Hersteller: [Anker SOLIX](https://www.anker.com/anker-solix) ([Support / Downloads](https://support.ankersolix.com/)). Die Wolkenabdeckung entspricht [ha-anker-solix](https://github.com/thomluther/ha-anker-solix#supported-sensors-and-devices) (via solixapi). In ioBroker werden die Daten unter Status-IDs nach Gerätetyp angezeigt (`solarbank`, `smartmeter`, `combiner_box`, `system`, `modbus`, …).
 
-| Gerätetyp | Beispiele | Cloud / MQTT | Lokaler Modbus |
-|-------------|----------|--------------|--------------|
-| **System / Site** | Stromversorgungssystem von der Anker App (= API „Site“) | ja | - |
-| **Solarbank** | E1600 (Gen1), SB2 Pro/Plus/AC, SB3 E2700, **SB4 E5000 Pro**, **Solarbank Max / Max AC** (XE) | API + MQTT | **SB4, Max, Max AC** (Port 502) |
-| **combiner_box** | Power Dock (Multisystem) - zusammengeführte Steuerelemente, falls zutreffend | ja | - |
-| **Smartmeter** | Anker 3-Phasen-US-Zähler, Shelly 3EM / 3EM Pro, **Smart Meter Gen 2** (AE1X0) | ja | **Gen 2** (nur lesbar) |
-| **Wechselrichter** | MI80 Standalone (virtueller Standort in der API) | ja | - |
-| **Smartplug** | Smartplug 2500 W, **Smartplug Gen 2** | ja | **Gen 2** (`power_switch`) |
-| **pps** / **solarbank_pps** | Tragbare Stromstationen | hauptsächlich MQTT | - |
-| **EV-Ladegerät** | Intelligentes V1-Ladegerät | hauptsächlich MQTT | **Modbus TCP** (lokal) |
-| **Fahrzeug** | Virtuelle Elektrofahrzeuge für Ladekonten | leseorientiert | - |
-| **Powerpanel** / **HES** | US Power Panel, X1 HES | eingeschränkte API | **X1 Modbus TCP** (lokal) |
-| **Ladegerät** | Prime / Ladestationen | MQTT | - |
-| **Heimsicherung** | E10, AX170 | sehr eingeschränkte API | - |
+Hersteller: [Anker SOLIX](https://www.anker.com/anker-solix) ([Support / Downloads](https://support.ankersolix.com/)). Die Cloud-Abdeckung entspricht [ha-anker-solix](https://github.com/thomluther/ha-anker-solix#supported-sensors-and-devices) (über solixapi). In ioBroker erscheinen die Daten unter Datenpunkt-IDs nach Gerätetyp (`solarbank`, `smartmeter`, `combiner_box`, `system`, `modbus`, …).
 
-**Solarbank 3** verfügt über Cloud/MQTT in diesem Adapter, ist aber **nicht** in den offiziellen Modbus-Registerkarten von Anker enthalten.
+| Gerätetyp                    | Beispiele                                                                                    | Cloud / MQTT            | Lokales Modbus                  |
+| ---------------------------- | -------------------------------------------------------------------------------------------- | ----------------------- | ------------------------------- |
+| **System / Standort**        | Energiesystem aus der Anker-App (= API-„Standort")                                           | Ja                      | —                               |
+| **Solarbank**                | E1600 (Gen1), SB2 Pro/Plus/AC, SB3 E2700, **SB4 E5000 Pro**, **Solarbank Max / Max AC** (XE) | API + MQTT              | **SB4, Max, Max AC** (Port 502) |
+| **combiner\_box**            | Power Dock (Multisystem) - zusammengeführte Steuerungen, sofern zutreffend                   | Ja                      | —                               |
+| **smartmeter**               | Anker Dreiphasen, US-Zähler, Shelly 3EM / 3EM Pro, **Smart Meter Gen 2** (AE1X0)             | Ja                      | **Gen 2** (nur lesend)          |
+| **inverter**                 | MI80 eigenständig (virtueller Standort in der API)                                           | Ja                      | —                               |
+| **smartplug**                | Smart Plug 2500 W, **Smart Plug Gen 2**                                                      | Ja                      | **Gen 2** (`power_switch`)      |
+| **pps** / **solarbank\_pps** | Mobile Stromspeicher, z. B. C300/C300X (A1722/A1723), **S2000** (AS220)                      | größtenteils MQTT       | —                               |
+| **ev\_charger**              | V1 Smart EV Charger                                                                          | größtenteils MQTT       | **Modbus TCP** (lokal)          |
+| **vehicle**                  | Virtuelle Elektrofahrzeuge für Ladegerät-Konten                                              | überwiegend lesend      | —                               |
+| **powerpanel** / **hes**     | US Power Panel, X1 HES                                                                       | eingeschränkte API      | **X1 Modbus TCP** (lokal)       |
+| **charger**                  | Prime / Ladestationen                                                                        | MQTT                    | —                               |
+| **home\_backup**             | E10, AX170                                                                                   | sehr eingeschränkte API | —                               |
 
-Gerätehierarchie (wie HA Entitäten strukturiert): [Diskussion #239](https://github.com/thomluther/ha-anker-solix/discussions/239). Lokale Modbus-Einrichtung: [Lokaler Modbus (optional)]](#local-modbus-optional).
+**Solarbank 3** hat in diesem Adapter Cloud/MQTT, ist aber **nicht** in Ankers offiziellen Modbus-Registertabellen enthalten.
+
+Geräte-Hierarchie (wie HA die Entitäten strukturiert): [Diskussion #239](https://github.com/thomluther/ha-anker-solix/discussions/239). Einrichtung des lokalen Modbus: [Lokales Modbus (optional)](#local-modbus-optional).
 
 ---
 
-## Staatsstruktur und Entitätsgruppen
+## Datenpunktstruktur und Entitätsgruppen
+
 Typische Pfade (Instanz `anker-solix.0`):
 
 - `anker-solix.0.solarbank.<deviceId>.sensors.*` - Leistung, SOC usw.
-- `anker-solix.0.solarbank.<deviceId>.control.*` - beschreibbare Steuerelemente, sofern unterstützt
-- `anker-solix.0.<device>.<id>.statistics.*` - täglicher kWh-Verbrauch (aktivieren Sie **Objekte** → Energiestatistik)
-- `…statistics.week.*` / `statistics.month.*` / `statistics.year.*` - Kalenderwochen-, Monats- und Jahressummen in kWh (separate Entitätsgruppen; Abfrage bei Detailaktualisierung, nicht in jedem Zyklus)
-- **Combiner-Site:** Statistiken nur unter `combiner_box.<id>.statistics.*` (nicht dupliziert auf `system.*` oder jeder `solarbank.*`). **Ohne Combiner:** pro `solarbank.*` (und `smartmeter.*` für Netzmetriken). API-Abfragen bleiben **einmal pro Site**.
+- `anker-solix.0.solarbank.<deviceId>.control.*` - beschreibbare Steuerungen, sofern unterstützt
+- `anker-solix.0.<device>.<id>.statistics.*` - Tageswerte in kWh (Aktivierung unter **Objekte** → Energiestatistiken)
+- `…statistics.week.*` / `statistics.month.*` / `statistics.year.*` - Summen für Kalenderwoche, Monat und Jahr in kWh (getrennte Entitätsgruppen; werden bei der Detailaktualisierung abgefragt, nicht in jedem Zyklus)
+- **Standort mit Combiner:** Statistiken nur unter `combiner_box.<id>.statistics.*` (nicht doppelt auf `system.*` oder jedem `solarbank.*`). **Ohne Combiner:** je `solarbank.*` (und `smartmeter.*` für Netzwerte). API-Abfragen erfolgen weiterhin **einmal pro Standort**.
 - `anker-solix.0.smartmeter.<deviceId>.sensors.*`
-- `anker-solix.0.services.*` - Exportieren, Planen, Aktualisieren (Schaltflächenzustände)
+- `anker-solix.0.services.*` - Export, Zeitplan, Aktualisierung (Schaltflächen-Datenpunkte)
 - `anker-solix.0.info.connection`, `anker-solix.0.info.pythonReady`
 
-**Entitätsgruppen** (Admin → **Objekte**): Zuordnung zu HA-Funktionssätzen - Stromflüsse, Diagnose, PPS, EV-Ladegerät, HES, Standortpreis, Kontoinformationen usw. Deaktivierte Gruppen werden von API-Abfragen ausgeschlossen, um die Last zu reduzieren.
+**Entitätsgruppen** (Admin → **Objekte**): ordnen sich den HA-Funktionssätzen zu - Leistungsflüsse, Diagnose, PPS, EV-Ladegerät, HES, Standortpreis, Kontoinformationen usw. Deaktivierte Gruppen werden von API-Abfragen ausgeschlossen, um die Last zu reduzieren.
 
 ---
 
-## MQTT-verwaltete Geräte
-Aktivieren Sie **MQTT** in den **Optionen**, wenn Sie Live-Daten oder Steuerelemente benötigen, die die Cloud-API nicht bereitstellt (viele PPS/EV/Ladegerätefunktionen).
+## Über MQTT verwaltete Geräte
 
-- Zusätzliche Sensoren/Steuerungen stammen aus MQTT-Maps in solixapi (von der Community pro Modell dekodiert).
-- **Echtzeit-Trigger** und **Statusabfrage** verhalten sich wie HA-Tasten - deren Automatisierung rund um die Uhr erhöht den Datenverkehr und hält die Geräte aktiv ([HA MQTT-Abschnitt](https://github.com/thomluther/ha-anker-solix#mqtt-managed-devices)).
-- **Hybridsteuerungen** (Stations-SOC-Reserve, AC-Grenzwerte, Netzexport bei Mehrsystem) benötigen MQTT + API wie HA.
-- Geräte im **MQTT-Lokalmodus** (z. B. E10 hinter Power Dock) werden über das Hub-Gerät als Proxy verwendet - siehe [HA INFO - MQTT-Lokalmodus](https://github.com/thomluther/ha-anker-solix/blob/main/INFO.md#devices-in-mqtt-local-mode).
+Aktivieren Sie **MQTT** unter **Optionen**, wenn Sie Live-Daten oder Steuerungen benötigen, die die Cloud-API nicht bereitstellt (viele PPS-/EV-/Ladegerätefunktionen).
 
-Neue Modelle dekodieren: [MQTT-Richtlinien](https://github.com/thomluther/anker-solix-api/discussions/222), Tool `mqtt_monitor.py` in [anker-solix-api](https://github.com/thomluther/anker-solix-api).
+- Zusätzliche Sensoren und Steuerungen stammen aus MQTT-Zuordnungen in solixapi (von der Community je Modell dekodiert).
+- **Echtzeit-Auslöser** und **Statusabfrage** verhalten sich wie HA-Schaltflächen - eine dauerhafte Automatisierung rund um die Uhr erhöht den Datenverkehr und hält die Geräte wach ([Abschnitt HA MQTT](https://github.com/thomluther/ha-anker-solix#mqtt-managed-devices)).
+- **Hybride Steuerungen** (SOC-Reserve der Station, AC-Grenzwerte, Netzeinspeisung bei Multisystem) benötigen MQTT und API, wie auch in HA.
+- Geräte im **MQTT-Lokalmodus** (z. B. E10 hinter einem Power Dock) werden über das Hub-Gerät weitergeleitet - siehe [HA INFO - MQTT-Lokalmodus](https://github.com/thomluther/ha-anker-solix/blob/main/INFO.md#devices-in-mqtt-local-mode).
+
+Dekodierung neuer Modelle: [MQTT-Richtlinien](https://github.com/thomluther/anker-solix-api/discussions/222), Werkzeug `mqtt_monitor.py` in [anker-solix-api](https://github.com/thomluther/anker-solix-api).
 
 ---
 
-## Besondere Hinweise zu Geräten
-Zusammenfassung aus [HA-Integrations-README](https://github.com/thomluther/ha-anker-solix); das Verhalten von Cloud/MQTT ist über solixapi identisch. Lokale Modbus-Hinweise sind adapterspezifisch.
+## Hinweise zu Sondergeräten
+
+Zusammengefasst aus dem [README der HA-Integration](https://github.com/thomluther/ha-anker-solix); das Verhalten bei Cloud/MQTT ist über solixapi dasselbe. Hinweise zum lokalen Modbus sind adapterspezifisch.
 
 ### Solarbank 4 E5000 Pro / Solarbank Max / Max AC
-Cloud: Gleicher Abfragepfad wie bei anderen Solarbanken (API + optionales MQTT). **Tägliche kWh** (`statistics.daily_*`) werden bei **detaillierten Abfragen** (alle `deviceDetailMultiplier` Zyklen, Standard ~10) abgerufen, nicht minütlich - siehe Protokoll für `Daily kWh statistics updated`. **Mit Power Dock/Combiner:** Werte befinden sich nur unter `combiner_box.<SN>.statistics.*`, nicht unter jedem `solarbank.*`. Starten Sie den Adapter neu, nachdem Sie **Objekte → Tagesstatistiken** aktiviert haben. Wochen-/Monats-/Jahressummen werden abends berechnet (23:00 / 23:15 / 23:30 Uhr MEZ/Berlin).
 
-**Lokales Modbus TCP** (offizielle Zuordnungen): Aktivieren Sie Modbus in der Anker App (System / Drittanbietersteuerung) und anschließend Admin → **Modbus (lokal)**. Typische Modellcodes sind beispielsweise AE103 (SB4). Zustände: `anker-solix.0.modbus.<name>.sensors.*` und `.control.*` (Betriebsmodus, SOC-Grenzwerte, Batterie-Sollwert in **Drittanbietersteuerung**). **Nur Modbus** umgeht Cloud/Python; die Instanz-LED leuchtet grün, sobald mindestens ein Modbus-Gerät angeschlossen ist.
+Cloud: derselbe Abfragepfad wie bei anderen Solarbanks (API + optional MQTT). Die **Tageswerte in kWh** (`statistics.daily_*`) werden bei **Detailabfragen** abgerufen (alle `deviceDetailMultiplier` Zyklen, Standard etwa 10), nicht in jeder Minute - prüfen Sie das Protokoll auf `Daily kWh statistics updated`. **Mit Power Dock/Combiner:** Werte gibt es nur unter `combiner_box.<SN>.statistics.*`, nicht unter jedem `solarbank.*`. Starten Sie den Adapter neu, nachdem Sie **Objekte → Tagesstatistiken** aktiviert haben. Wochen-, Monats- und Jahressummen laufen nach dem Abendzeitplan (23:00 / 23:15 / 23:30 Europe/Berlin).
 
-Wenn ein anderer Modbus-Client das Gerät gerade abgefragt hat, kann die erste Abfrage mit **Verbindung abgelehnt** werden, bis die Abklingzeit dieses Clients abgelaufen ist - beim nächsten Abfrageintervall wird ein erneuter Versuch unternommen.
+**Lokales Modbus TCP** (offizielle Tabellen): Aktivieren Sie Modbus in der Anker-App (System / Three-Party Control) und öffnen Sie anschließend Admin → **Modbus (lokal)**. Typische Modellcodes sind AE103 (SB4). Datenpunkte: `anker-solix.0.modbus.<name>.sensors.*` und `.control.*` (Betriebsmodus, SOC-Grenzen, Batterie-Sollwert in **third\_party\_control**). **Nur Modbus** überspringt Cloud/Python; die Instanz-LED leuchtet grün, sobald mindestens ein Modbus-Gerät verbunden ist.
 
-### Intelligenter Zähler Gen 2 / Intelligente Steckdose Gen 2
-Cloud-Entitäten wie bei anderen Zählern/Steckdosen. **Lokaler Modbus:** Der Gen 2-Zähler ist **nur lesbar** (Leistung/Spannung/Strom pro Phase). Smart Plug Gen 2 stellt `power_switch` bereit. Jedes Gerät benötigt eine eigene IP-Adresse (Port 502).
+Hat ein anderer Modbus-Client das Gerät gerade abgefragt, kann die erste Abfrage **Verbindung abgelehnt** melden, bis die Sperrzeit dieses Clients abgelaufen ist - beim nächsten Abfrageintervall wird erneut versucht.
 
-### Standalone-Wechselrichter (MI80)
-Es handelt sich nicht um eine vollständige App für das Stromversorgungssystem, aber die Cloud erfasst die Erträge. Die API erstellt einen **virtuellen Standort**. Der WLAN-Status des Wechselrichters in der API ist oft fehlerhaft; der Cloud-Verbindungsstatus ist zuverlässiger. **Ändern Sie die** Wechselrichtergrenzen nicht dauerhaft (Hardware-Schreibzyklen).
+### Smart Meter Gen 2 / Smart Plug Gen 2
+
+Cloud-Entitäten wie bei anderen Zählern/Steckdosen. **Lokales Modbus:** Der Gen-2-Zähler ist **nur lesbar** (Leistung/Spannung/Strom je Phase). Der Smart Plug Gen 2 stellt `power_switch` bereit. Jedes Gerät benötigt eine eigene IP-Adresse (Port 502).
+
+### Eigenständige Wechselrichter (MI80)
+
+Keine vollständige „Energiesystem"-Einheit der App, aber die Cloud erfasst die Erträge. Die API legt einen **virtuellen Standort** an. Der WLAN-Status des Wechselrichters in der API ist häufig falsch; der Cloud-Verbindungsstatus ist zuverlässiger. Ändern Sie die Wechselrichter-Grenzwerte **nicht** dauerhaft (Schreibzyklen der Hardware).
 
 ### Solarbank 1 (E1600)
-Cloud-Aktualisierungen erfolgen während der Produktion/Entladung etwa alle **60 Sekunden**; im Standby-Modus etwa stündlich. **Planungsfehler:** Ein einzelner ganztägiger API-Slot kann die Exportleistung auf **0 W** setzen - verwenden Sie in der App mindestens 2 Slots, wenn Sie eine voreingestellte Ausgabeleistung nutzen. Die tägliche Entladestatistik seit Mitte 2024 beinhaltet umgangene PV-Anlagen (auch in der App fehlerhaft). MQTT-Überwachung/-Steuerung ab HA v3.4+/3.5+.
+
+Die Cloud aktualisiert sich etwa alle **60 s** während des Ladens/Entladens; im Standby etwa stündlich. **Fehler im Zeitplan:** Ein einzelner ganztägiger API-Slot kann die Einspeisung auf **0 W** setzen - verwenden Sie in der App mindestens 2 Slots, wenn das Ausgabe-Preset genutzt wird. Die tägliche Entladestatistik seit Mitte 2024 enthält umgangenen PV-Strom (ebenfalls falsch in der App). MQTT-Überwachung und -Steuerung ab HA v3.4+/3.5+.
 
 ### Solarbank 2 + intelligente Zähler
-Das Cloud-Intervall beträgt üblicherweise **~5 Minuten**; Änderungen an der Steuerung können bis zu **~6 Minuten** dauern, bis sie in den Sensoren sichtbar sind. In der Vergangenheit gab es bei gemeinsam genutzten Konten Probleme mit nicht verfügbaren Entitäten (Anker-seitige Behebung). Einige API-Pfade mit **Ausgabelimit** sind noch unbekannt.
+
+Das Cloud-Intervall beträgt oft **\~5 Minuten**; Steueränderungen können bis zu **\~6 Minuten** benötigen, bis sie in den Sensoren erscheinen. Bei gemeinsam genutzten Konten waren Entitäten in der Vergangenheit nicht verfügbar (Korrektur auf Seiten von Anker). Einige API-Pfade für das **Ausgangslimit** sind noch unbekannt.
 
 ### Solarbank 2 AC
-Zeitabhängige Tarife werden über Steuerungsmöglichkeiten bereitgestellt, sofern dies unterstützt wird; Cloud-Updates können nach intensiver App-Nutzung ins Stocken geraten ([HA #211](https://github.com/thomluther/ha-anker-solix/issues/211)).
 
-### Kombiniertes SB2 + kaskadiertes SB1
-Die Gesamtwerte/Statistiken in der Anker-Cloud beziehen sich **nur auf SB2**; SB1 ist teilweise intransparent. Bei manueller Steuerung von SB2 wird für SB1 ein minimaler Zeitplan erzwungen - einige ioBroker/HA-Steuerelemente werden absichtlich als **nicht verfügbar** angezeigt. Für die korrekte Lade-/Entladeenergie addieren Sie die Akkuleistung **pro Gerät**, nicht nur die System-Nettoleistung ([HA-Details](https://github.com/thomluther/ha-anker-solix#combined-solarbank-2-systems-containing-cascaded-solarbank-1-devices)).
+Zeitabhängige Tarife über Steuerelemente, sofern unterstützt; Cloud-Aktualisierungen können nach intensiver App-Nutzung stocken ([HA #211](https://github.com/thomluther/ha-anker-solix/issues/211)).
+
+### Kombiniert SB2 + kaskadierte SB1
+
+Summen und Statistiken in der Anker-Cloud spiegeln nur die **SB2** wider; die SB1 ist teilweise eine „Blackbox". Erzwungener Mindestzeitplan auf der SB1, wenn die SB2 manuell betrieben wird - einige ioBroker/HA-Steuerelemente zeigen daher absichtlich **nicht verfügbar** an. Für korrekte Lade- und Entladeenergie summieren Sie die Batterieleistung **pro Gerät**, nicht nur die NETTO-Leistung des Systems ([HA-Details](https://github.com/thomluther/ha-anker-solix#combined-solarbank-2-systems-containing-cascaded-solarbank-1-devices)).
 
 ### Solarbank 3
-Smart-Modus, dynamische Preise, Zeitfenstermodi - oft **nur** per API aktivierbar (vorher in der App konfigurieren). Dynamische Preise, Mehrwertsteuer/Gebühren sind möglicherweise **nur im Cache** anpassbar. Nordpool-Vorhersagen sind am zuverlässigsten.
+
+Smart-Modus, dynamischer Preis, Zeitfenster-Modi - oft nur über die API **umschaltbar** (zuerst in der App konfigurieren). MwSt. und Gebühren beim dynamischen Preis können nur **im Cache** angepasste Werte sein. Die Nordpool-Prognose ist am zuverlässigsten.
 
 ### Multisystem mit Power Dock
-Bis zu 4 SB3-Einheiten; gemeinsame Stationseinstellungen (Nutzungsmodus, SOC-Reserve, Netzexport). Die Steuerung ist in der Integrationslogik auf dem **Combiner/Power Dock** konsolidiert. Cloud-Daten können in der Anfangsphase verzögert sein. Die **AC-Ausgangsgrenze** mehrerer Systeme ist möglicherweise nicht über die API änderbar.
 
-### Stationssteuerungen
-SOC-Reserve, PV/AC-Grenzwerte und Netzeinspeisung erfordern häufig **API + MQTT** (Hybrid). PV-/EV-fähige Schalter von Drittanbietern werden üblicherweise einmalig per App eingerichtet und sind nicht für die Automatisierung geeignet.
+Bis zu 4 SB3-Geräte; gemeinsame Stationseinstellungen (Nutzungsmodus, SOC-Reserve, Netzeinspeisung). Steuerelemente werden in der Integrationslogik auf dem **Combiner / Power Dock** zusammengefasst. Cloud-Daten können bei frühen Installationen verzögert sein. Das **AC-Ausgangslimit** des Multisystems lässt sich möglicherweise nicht über die API ändern.
+
+### Stationssteuerung
+
+SOC-Reserve, PV-/AC-Limits und Netzeinspeisung erfordern oft **API + MQTT** (hybrid). PV-Fremdanlagen und EV-Freigabeschalter werden meist einmalig in der App eingerichtet und sind nicht für die Automatisierung verfügbar.
 
 ### PPS / Solarbank PPS (F3000 + US-Zähler)
-Hausautomatisierungssystem mit Notstromversorgung in den USA; Steuerung hauptsächlich über MQTT.
 
-### Ladegerät für Elektrofahrzeuge (V1)
-Die meisten Metriken/Steuerungen erfolgen über MQTT; Mitgliedskonten werden unterstützt. Betriebsmodi entsprechen einer HA-ähnlichen Zustandsmaschine - in ioBroker sollten Sie die verfügbaren Steuerungsoptionen vor der Skriptausführung prüfen. Sitzungsverlaufsstatistiken sind nicht implementiert (verwenden Sie den Zustandsverlauf).
+Automatisierungsorientierte Heimnotstromversorgung in den USA; Steuerung hauptsächlich über MQTT.
+
+### SOLIX C300X (A1723) / C300 (A1722) / S2000 (AS220)
+
+Aktivieren Sie **MQTT** für Live-Telemetrie und Steuerung - die Cloud-API stellt bei diesen tragbaren Powerstationen nur den SOC bereit. Über MQTT stehen folgende Funktionen zur Verfügung: Schalter für AC-/DC-Ausgang, Licht- und Anzeigemodus, Timeouts für Anzeige und Gerät, AC-(Wieder-)Ladegrenze, Schalter zum Speichern des Ports sowie Sensoren für Temperatur, verbleibende Laufzeit, Leistung pro USB-C- und USB-A-Port und Ladestatus.
+
+### EV-Ladegerät (V1)
+
+Die meisten Messwerte und Steuerungen laufen über MQTT; Mitgliedskonten werden unterstützt. Die Betriebsmodi sind auf eine Zustandsmaschine im Stil von HA abgebildet - prüfen Sie in ioBroker vor dem Skripten die verfügbaren Steuerungsoptionen. Statistiken zum Ladeverlauf sind nicht implementiert (verwenden Sie stattdessen den Datenpunktverlauf).
 
 ### Fahrzeuge
-Virtuelle Geräte pro Konto EV; keine Erstellung über Adapter - erkannt beim Aktualisieren.
 
-### Stromverteiler und HES (X1)
-Begrenzte API-Leistung; als Workaround werden **~5-Minuten-Durchschnittswerte** aus den Energiestatistiken verwendet (**~80 MB/Tag** zusätzlicher Datenverkehr pro System, falls aktiviert). Deaktivieren Sie bei Bedarf ressourcenintensive Kategorien in den **Objekten**.
+Virtuelle Geräte pro Konto-EV; Anlage über den Adapter nicht möglich - sie werden beim Aktualisieren erkannt.
 
-**Lokales Modbus (X1):** Aktivieren Sie Modbus TCP in der **Anker Solix Professional**-App und wählen Sie dann Admin → **Modbus (lokal)** → Profil **SOLIX X1 HES** (oder automatische Erkennung). Die Einstellungen finden Sie unter `modbus.<name>.sensors.*`. Dort können Sie den Betriebsmodus und den Batteriesollwert (VPP-/Drittanbietermodus) festlegen. Der X1 akzeptiert **jeweils nur einen Modbus-TCP-Client**.
+### Power Panel & HES (X1)
 
-### V1 Smart EV Charger (lokaler Modbus)
-Cloud-/MQTT-Entitäten bleiben bei Verwendung des Anker-Kontos verfügbar. Für die **lokale** Steuerung aktivieren Sie Modbus TCP unter **Integrationen** in der Anker-App und fügen Sie das Profil **V1 Smart EV Charger** hinzu. Steuerung: Ladevorgang starten/stoppen, maximaler Strom (6-32 A). Das Ladegerät unterstützt bis zu **zwei** simultane Modbus-Clients.
+Begrenzte API-Leistung; die Umgehungslösung verwendet **\~5-Minuten-Mittelwerte** aus Energiestatistiken (**\~80 MB pro Tag** zusätzlicher Datenverkehr pro System, wenn aktiviert). Deaktivieren Sie bei Bedarf speicherintensive Kategorien unter **Objekte**.
 
-### Heim-Backup (E10, AX170)
-Nahezu keine Cloud-API für Systemenergie; E10 oft im lokalen MQTT-Modus über Dockingstation.
+**Lokales Modbus (X1):** Aktivieren Sie Modbus TCP in der App **Anker Solix Professional**, dann Admin → **Modbus (lokal)** → Profil **SOLIX X1 HES** (oder automatische Erkennung). Zustände unter `modbus.<name>.sensors.*` sowie Steuerungen für den Arbeitsmodus und den Batterie-Sollwert (VPP-/Drittanbieter-Modus). Der X1 akzeptiert jeweils nur **einen Modbus-TCP-Client**.
 
-### Andere / eigenständige Geräte
-Nur in einem **Stromversorgungssystem** für die vollständige API; andernfalls ist MQTT + Community-Dekodierung erforderlich.
+### V1 Smart EV Charger (lokales Modbus)
+
+Cloud-/MQTT-Entitäten bleiben bei Nutzung des Anker-Kontos verfügbar. Für **rein lokale** Steuerung aktivieren Sie Modbus TCP unter **Integrationen** in der Anker-App und fügen das Profil **V1 Smart EV Charger** hinzu. Steuerungen: Laden starten/stoppen, maximaler Strom (6-32 A). Das Ladegerät unterstützt bis zu **zwei** gleichzeitige Modbus-Clients.
+
+### Home Backup (E10, AX170)
+
+Nahezu **keine** Cloud-API für die Systemenergie; die E10 läuft häufig im **lokalen MQTT-Modus** über die Dockingstation.
+
+### Sonstige / eigenständige Geräte
+
+Vollständige API nur innerhalb eines **Energiesystems**; andernfalls sind MQTT und Dekodierung durch die Community erforderlich.
 
 ---
 
-## Fehlerbehebung bei Anmeldung / Umfrage
+## Fehlerbehebung bei Anmeldung / Abfrage
+
 ### Keine `authcache/<email>.json`
-Die Datei wird erst nach einer **erfolgreichen** API-Anmeldung erstellt. Falls bei jeder Anmeldung ein Captcha ausgegeben wird, kopieren Sie eine funktionierende Datei aus [ha-anker-solix](https://github.com/thomluther/ha-anker-solix) (`custom_components/anker_solix/solixapi/authcache/`) nach `iobroker-data/anker-solix.0/authcache/`. Der Dateiname muss dem im **Konto** entsprechen.
+
+Die Datei wird erst nach einer **erfolgreichen** API-Anmeldung erstellt. Wenn jede Anmeldung ein Captcha verlangt, kopieren Sie eine funktionierende Datei aus [ha-anker-solix](https://github.com/thomluther/ha-anker-solix) (`custom_components/anker_solix/solixapi/authcache/`) nach `iobroker-data/anker-solix.0/authcache/`, mit demselben Dateinamen wie unter **Konto**.
 
 ### `(100032) Captcha id empty`
-Anker blockiert einige Server-/VPN-API-Anmeldungen. Die Bibliothek kann Captchas nicht lösen.
 
-1. Bestätigen Sie, dass sich die App im selben LAN befindet; das **Land** muss korrekt sein; auf dem ioBroker-Host darf kein VPN verwendet werden.
-2. **Löschen Sie den Anmeldecache nicht, um das Captcha zu „reparieren“.**
-3. Kopieren Sie `authcache` aus HA oder melden Sie sich erneut an, sobald die Cloud dies zulässt.
-4. Warten Sie nach mehreren erfolglosen Versuchen 15-30 Minuten.
-5. Verwenden Sie einen Adapter **≥ 0.9.3**, damit ein gültiger Cache beim Neustart nicht verworfen wird.
+Anker blockiert bestimmte Anmeldungen über **Server/VPN** an der API. Die Bibliothek kann Captchas nicht lösen.
 
-Das Protokoll zeigt den genauen Cache-Pfad ab **0.9.4+**.
+1. Bestätigen Sie die Anmeldung in der App im selben LAN; wählen Sie das richtige **Land**; auf dem ioBroker-Host darf kein VPN aktiv sein.
+2. **Löschen Sie den Anmeldecache nicht**, um Captchas zu umgehen.
+3. Kopieren Sie `authcache` von HA oder melden Sie sich erneut an, sobald die Cloud verfügbar ist.
+4. Warten Sie nach vielen fehlgeschlagenen Versuchen 15-30 Minuten.
+5. Verwenden Sie Adapter **≥ 0.9.3\*, damit ein gültiger Cache beim Neustart nicht verworfen wird.**
 
-### Ratenbegrenzungen (26161 / 429)
-Das Abfrageintervall erhöhen; die Anzahl der aktivierten **Objektgruppen** reduzieren; der Adapter wiederholt die Abfragen und kann kurzzeitig auf die Einmalbrücke zurückgreifen.
+Ab **0.9.4+** zeigt das Protokoll den genauen Pfad des Caches an.
+
+### Ratenbegrenzung (26161 / 429)
+
+Erhöhen Sie das Abfrageintervall und reduzieren Sie die aktivierten Gruppen unter **Objekte**; der Adapter wiederholt Anfragen und kann kurzzeitig auf eine Einzelbrücke zurückfallen.
 
 ---
 
 ## Dienstleistungen
-Staaten gemäß `anker-solix.0.services.*` (auf `true` gesetzt, um die Auslösung zu bewirken):
+
+Zustände unter `anker-solix.0.services.*` (zum Auslösen auf `true` setzen):
 
 - `get_schedule`, `clear_schedule`, `export_systems`, `get_system_info`, `refresh_devices`
 
-Verwendet `selectedDeviceId` / `selectedSiteId` aus der Konfiguration. Siehe Registerkarte **Objekte** im Adminbereich (Hinweis zu Diensten).
+Verwendet `selectedDeviceId` / `selectedSiteId` aus der Konfiguration. Siehe Registerkarte **Objekte** im Admin (Hinweis zu Diensten).
 
 ---
 
-## Quellenangaben & weiterführende Literatur
-| Ressource | Inhalt |
-|----------|---------|
-| [thomluther/ha-anker-solix](https://github.com/thomluther/ha-anker-solix) | Vollständige README, **INFO.md** (Konfiguration, MQTT, Export, Tarife) |
-| [HA-Diskussionen](https://github.com/thomluther/ha-anker-solix/discussions) | Energie-Dashboard, Null-Export, Effizienz |
-| [SolixBLE](https://github.com/flip-dots/SolixBLE) | Lokales BLE (nicht Cloud) |
-| [ha-anker-solix-official](https://github.com/anker-charging/ha-anker-solix-official) | Offizieller Modbus (lokale Geräte) |
-| [ioBroker.pvforecast](https://www.iobroker.net/#en/adapters/adapterref/iobroker.pvforecast/README.md) | PV-Prognose (optionale Eingabe zur Vermeidung von Abregelung) |
-| [ioBroker.pvforecast](https://www.iobroker.net/#en/adapters/adapterref/iobroker.pvforecast/README.md) | PV-Prognose (optionale Eingabe zur Vermeidung von Abregelung) |
+## Danksagungen und weiterführende Literatur
 
-Die in [HA README](https://github.com/thomluther/ha-anker-solix#additional-resources) verlinkten deutschen Anleitungen/Videos beziehen sich konzeptionell auf Daten und Grenzwerte; die Verkabelung erfolgt über ioBroker-Zustände anstelle von HA-Entitäten.
+| Ressource                                                                                             | Inhalt                                                                      |
+| ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [thomluther/ha-anker-solix](https://github.com/thomluther/ha-anker-solix)                             | Vollständige README, **INFO.md** (Konfiguration, MQTT, Einspeisung, Tarife) |
+| [thomluther/anker-solix-api](https://github.com/thomluther/anker-solix-api)                           | Python-API, Einspeisung, mqtt\_monitor                                      |
+| [HA-Diskussionen](https://github.com/thomluther/ha-anker-solix/discussions)                           | Energie-Dashboard, Nulleinspeisung, Effizienz                               |
+| [SolixBLE](https://github.com/flip-dots/SolixBLE)                                                     | Lokales BLE (nicht Cloud)                                                   |
+| [ha-anker-solix-official](https://github.com/anker-charging/ha-anker-solix-official)                  | Offizielles Modbus (lokale Geräte)                                          |
+| [ioBroker.pvforecast](https://www.iobroker.net/#en/adapters/adapterref/iobroker.pvforecast/README.md) | PV-Prognose (optionale Eingabe zur Vermeidung von Abregelung)               |
+
+Deutsche Anleitungen und Videos, die aus der [HA-README](https://github.com/thomluther/ha-anker-solix#additional-resources) verlinkt sind, gelten sinngemäß auch für Daten und Grenzwerte; die Anbindung erfolgt über ioBroker-Datenpunkte statt über HA-Entitäten.
 
 ---
 
-## Vermeidung von Einschränkungen (optional)
-Registerkarte **Abregelungsvermeidung** / **Abschaltvermeidung**: Erfordert [ioBroker.pvforecast](https://www.iobroker.net/#en/adapters/adapterref/iobroker.pvforecast/README.md)-Adapter. (Bisher basierend auf [ioBroker.solarprognose](https://www.iobroker.net/#en/adapters/adapterref/iobroker.pvforecast/README.md))](https://www.iobroker.net/#en/adapters/adapterref/iobroker.solarprognose/README.md) / solarprognose.de - deaktiviert, da **solarprognose.de eingestellt wird** und diese Datenquelle nicht mehr verfügbar ist.) Legen Sie den **Anlagenpfad** fest (z. B. `pvforecast.0.plants.pv`); die Leistungswerte werden von `{path}.power.hoursToday.*` gelesen. Die **Prognoseauflösung** (60 / 30 / 15 Minuten, Standard **60**) muss dem in pvforecast konfigurierten Intervall entsprechen. **Steuert nur:** **Manueller** Modus + ** `ac_output_limit` ** (AC-Ausgang / -Export). **Ändert nicht** die Basiseinstellungen der Station (Netzexportbegrenzung, `allow_grid_export`, Voreinstellung für die Eigenlast, AC-Ladebegrenzung). **Vorher:** `ac_output_limit` = Live-PV. **Aktiv:** `missing_charge_wh`, `max_charge_w` = `missing_charge_wh` ÷ `remaining_hours`, `export_w` = `live_pv_w` − `max_charge_w`, `ac_output_limit` = `export_w`. **Nachher:** Ausgewählten Modus wiederherstellen. Zustände: `curtailment.live_pv_w`, `missing_charge_wh`, `max_charge_w`, `export_w`, `remaining_hours`.
+## Vermeidung von Abregelung (optional)
 
-**Admin:** Kontrollkästchen *Kombinator vorhanden* - ohne Kombinator: Geräte-ID + Solarbanktyp + Batteriekapazität (Wh); mit Kombinator: Kombinator-ID + bis zu **4** Solarbank-Steckplätze (jeder Steckplatz kann *kein* sein). **Kombinator:** Gesamt-AC-Grenzwert = **Summe** der Grenzwerte pro Einheit (SB2 **1000** W, SB3 Pro **1200** W, SB4 Pro **2500** W). **Standalone:** immer **800** W.
+Tab **Abregelungsvermeidung** / **Curtailment avoidance**: erfordert den Adapter [ioBroker.pvforecast](https://www.iobroker.net/#en/adapters/adapterref/iobroker.pvforecast/README.md). (Früher basierend auf [ioBroker.solarprognose](https://www.iobroker.net/#en/adapters/adapterref/iobroker.solarprognose/README.md) / solarprognose.de - umgestellt, da **solarprognose.de eingestellt wird** und diese Datenquelle nicht mehr tragfähig ist.) Setzen Sie den **Anlagenpfad** (z. B. `pvforecast.0.plants.pv`); Leistungswerte werden aus `{path}.power.hoursToday.*` gelesen. **Prognoseauflösung** (60 / 30 / 15 Minuten, Standard **60**) muss mit dem in pvforecast konfigurierten Intervall übereinstimmen. **Nur Steuerung:** Modus **manuell** + ** `ac_output_limit` ** (AC-Ausgang / Einspeisung). **Ändert nicht** die Grundeinstellungen der Station (Einspeisegrenze, `allow_grid_export`, Voreinstellung Hauslast, AC-Ladegrenze). **Vorher:** `ac_output_limit` = Live-PV. **Aktiv:** `missing_charge_wh`, `max_charge_w` = `missing_charge_wh` ÷ `remaining_hours`, `export_w` = `live_pv_w` − `max_charge_w`, `ac_output_limit` = `export_w`. **Nachher:** ausgewählten Modus wiederherstellen. Zustände: `curtailment.live_pv_w`, `missing_charge_wh`, `max_charge_w`, `export_w`, `remaining_hours`.
+
+**Admin:** Kontrollkästchen _Combiner-Box vorhanden_ - ohne Combiner: Geräte-ID + Solarbank-Typ + Batterie in Wh; mit Combiner: Combiner-ID + bis zu **4** Solarbank-Steckplätze (jeder Steckplatz kann _keine_ sein). **Combiner:** Gesamte AC-Grenze = **Summe** der Grenzen je Einheit (SB2 **1000** W, SB3 Pro **1200** W, SB4 Pro **2500** W). **Eigenständig:** immer **800** W.
 
 ---
 
 ## VIS / VIS-2 Dashboard (Energy Home)
+
 Widget-Set **anker-solix** im VIS/VIS-2-Editor:
 
-| Widget | Zweck |
-|--------|---------|
-| **Energiehaus** | Fotorealistischer Haushintergrund, Live-PV / Haus / Netz / Batterie / Elektrofahrzeug (manuelle Zustandsbindungen) |
-| **HTML-Dashboard** | Beliebiger `dashboard.sites.*.html`-Status (Live, Energie, Einstellungen, …) |
-| **Übersicht über mehrere Standorte** | An `anker-solix.0.dashboard.overview.html` binden |
-| **Übersicht für mehrere Standorte** | An `anker-solix.0.dashboard.overview.html` binden |
+| Widget                      | Zweck                                                                                                      |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Energy Home**             | Fotorealistischer Haus-Hintergrund, Live-PV / Haus / Netz / Batterie / E-Auto (manuelle Zustandsbindungen) |
+| **HTML Dashboard**          | Beliebiger `dashboard.sites.*.html`-Zustand (live, Energie, Einstellungen, …)                              |
+| **Site Dashboard (Tablet)** | Wie HTML Dashboard, für ca. 900×700 px ausgelegt                                                           |
+| **Multi-Site-Übersicht**    | Binden an `anker-solix.0.dashboard.overview.html`                                                          |
 
-**Wichtig:** Widgets werden nur mit **GitHub main / 0.10.100+** ausgeliefert. npm **0.10.90** enthält sie **nicht**.
+**Wichtig:** Widgets sind nur ab **GitHub main / 0.10.100+** enthalten. npm **0.10.90** enthält sie **nicht**.
 
-Ab **0.10.104** kopiert der Adapter beim Start `widgets/` in den VIS/VIS-2-Dateispeicher und löst einen VIS-2-Neubau aus. Nach der Installation oder Aktualisierung:
+Ab **0.10.104** kopiert der Adapter `widgets/` beim Start in den Dateispeicher von VIS/VIS-2 und löst einen VIS-2-Neuaufbau aus. Nach Installation oder Aktualisierung:
 
-1. Starten Sie die **anker-solix**-Instanz neu (oder warten Sie auf die automatische Synchronisierungsprotokollzeile).
+1. Starten Sie die Instanz **anker-solix** neu (oder warten Sie auf die automatische Synchronisierungsmeldung im Log).
 2. Laden Sie den VIS/VIS-2-Editor neu (**F5**).
-3. Öffnen Sie im Widget-Picker das Set **anker-solix**.
+3. Öffnen Sie im Widget-Auswahldialog das Set **anker-solix**.
 
-Falls die Widgets immer noch fehlen, führen Sie den Befehl auf dem ioBroker-Host aus:
+Fehlen weiterhin Widgets, führen Sie auf dem ioBroker-Host folgenden Befehl aus:
 
 ```bash
 iobroker upload vis widgets
@@ -382,53 +423,102 @@ iobroker restart vis
 iobroker restart vis-2
 ```
 
-Laden Sie anschließend den Editor neu. Weisen Sie für **Energy Home** in den Widget-Einstellungen folgende Zustände zu: **Zustandsbindungen**, **Grid-Flows**, **Batterie**.
+Laden Sie den Editor danach erneut. Weisen Sie bei **Energy Home** die Datenpunkte in den Widget-Einstellungen zu: **Zustandsbindungen**, **Netzflüsse**, **Batterie**.
 
-Optionaler VIS-2-Ansichtsimport: `widgets/anker-solix/views/energy-home.vis2.json`.
+Optionaler Import der VIS-2-Ansicht: `widgets/anker-solix/views/energy-home.vis2.json`.
 
-Aktivieren Sie **Leistungsflüsse** und **Energiestatistiken** in Adapter-**Objekten** für Fußzeilenwerte (Eigenverbrauch, heutige PV).
+Aktivieren Sie **Leistungsflüsse** und **Energiestatistiken** unter **Objekte** des Adapters, um Werte für die Fußzeile (Eigenverbrauch, heutige PV) zu erhalten.
 
 ---
 
-## HTML-Dashboards (Solix4-Stil)
+## HTML-Dashboards (im Stil von solix4)
+
 Inspiriert von **[ioBroker.solix4](https://github.com/michihorn64/ioBroker.solix4)** von **Michael Horn ([@michihorn64](https://github.com/michihorn64))** - vielen Dank für das ursprüngliche Dashboard-Konzept! Details: [CREDITS.md](/#/docs/adapterref/iobroker.anker-solix/CREDITS.md).
 
-Nach jeder erfolgreichen Abfrage schreibt der Adapter **in sich geschlossenes HTML** (dunkles Design, Live-Energiefluss, Einstellungen, täglicher kWh-Wert, Diagnose, Geräteliste) in Zeichenkettenzustände mit der Rolle `html`:
+Nach jeder erfolgreichen Abfrage schreibt der Adapter **eigenständiges HTML** (dunkles Design, Live-Energiefluss, Einstellungen, Tageswerte in kWh, Diagnose, Geräteliste) in Zeichenkettenzustände mit der Rolle `html`:
 
-| Status | Inhalt |
-|-------|---------|
-| `anker-solix.0.dashboard.sites.<siteKey>.live.html` | Live-Stromfluss (Solar → Haus ↔ Netz, Batterie) |
-| `…energy.html` | Tägliche kWh-Kacheln + Autarkie / Eigenverbrauch |
-| `…settings.html` | Grenzwerte & Modi (schreibgeschützt) |
-| `…diagnosis.html` | Warnungen, MQTT, Gerätestatus |
-| `…devices.html` | Geräteinventar |
-| `anker-solix.0.dashboard.overview.html` | Vergleich mehrerer Standorte |
-| `anker-solix.0.dashboard.overview.html` | Vergleich mehrerer Standorte |
+| Zustand                                             | Inhalt                                              |
+| --------------------------------------------------- | --------------------------------------------------- |
+| `anker-solix.0.dashboard.sites.<siteKey>.live.html` | Live-Leistungsfluss (Solar → Haus ↔ Netz, Batterie) |
+| `…dashboard.html`                                   | Live und Einstellungen kombiniert (Tablet-Layout)   |
+| `…energy.html`                                      | Tageskacheln in kWh + Autarkie / Eigenverbrauch     |
+| `…settings.html`                                    | Grenzwerte und Modi (nur lesend)                    |
+| `…diagnosis.html`                                   | Warnungen, MQTT, Gerätezustand                      |
+| `…devices.html`                                     | Geräteinventar                                      |
+| `anker-solix.0.dashboard.overview.html`             | Vergleich mehrerer Anlagen                          |
 
-`<siteKey>` sind die ersten 8 Zeichen der Anker-Site-ID (dasselbe Prinzip wie bei solix4).
+`<siteKey>` sind die ersten 8 Zeichen der Anker-Anlagen-ID (wie bei solix4).
 
-**VIS / VIS-2:** Fügen Sie das Widget **HTML Dashboard** hinzu (setzen Sie **anker-solix** ein) und binden Sie es z. B. an `anker-solix.0.dashboard.sites.<siteKey>.dashboard.html` oder verwenden Sie das generische VIS-Widget **HTML**. Passen Sie die Größe an Tablet-Größe (~900×700 px) an. Der HTML-Code wird bei jeder Adapterabfrage aktualisiert.
+**VIS / VIS-2:** Fügen Sie das Widget **HTML Dashboard** (Set **anker-solix**) hinzu und binden Sie es z. B. an `anker-solix.0.dashboard.sites.<siteKey>.dashboard.html`, oder verwenden Sie das allgemeine VIS-**HTML**-Widget. Auf Tablet-Größe (ca. 900×700 px) skalieren. Das HTML wird bei jeder Abfrage des Adapters aktualisiert.
 
-**Objekte → Tagesstatistiken** für kWh-Kacheln aktivieren; Aktivieren Sie **Leistungsflüsse** für Live-Leistungswerte.
+Aktivieren Sie **Objekte → Tagesstatistiken** für die kWh-Kacheln und **Leistungsflüsse** für die Live-Leistungswerte.
 
 ---
 
-## Veröffentlichung (npm- und ioBroker-Katalog)
-**npm:** Veröffentlichung über Git-Tag (`v*`) und CI-Deployment nach [Der Adaptercheck (https://adaptercheck.iobroker.in/) ist erfolgreich. Die Veröffentlichung erfolgt über **npm Trusted Publishing** (OIDC von GitHub Actions - kein langlebiges npm-Token). Klassische Automatisierungstoken werden von npm ab **Januar 2027** nicht mehr unterstützt; dieser Adapter verwendet bereits Trusted Publishing. Registrieren Sie sich in [ioBroker.repositories].](https://github.com/ioBroker/ioBroker.repositories), sobald das Paket auf npm verfügbar ist.
+## Veröffentlichung (npm & ioBroker-Katalog)
 
-**Vor jeder Veröffentlichung** (erzwungen durch `npm run test:package` → `test/io-package-policy.js`; lokal über `npm run verify:ci` vor jedem Push ausführen):
+**npm:** Veröffentlichung über einen Git-Tag (`v*`) und CI-Deployment, sobald [adapter check](https://adaptercheck.iobroker.in/) erfolgreich ist. Die Veröffentlichung nutzt **npm Trusted Publishing** (OIDC aus GitHub Actions - ohne langlebiges npm-Token). Klassische Automatisierungstoken werden von npm ab **Januar 2027** als veraltet eingestuft; dieser Adapter nutzt bereits Trusted Publishing. Registrieren Sie das Paket in [ioBroker.repositories](https://github.com/ioBroker/ioBroker.repositories), sobald es auf npm verfügbar ist.
 
-1. Erhöhen Sie die Versionsangabe in `package.json` und `io-package.json` (muss übereinstimmen).
-2. Fügen Sie diesem README-Changelog einen Abschnitt `### x.y.z` hinzu (E6006).
-3. Fügen Sie **einen** neuen Eintrag in `common.news` für die Version hinzu, die Sie taggen/veröffentlichen möchten. Behalten Sie **maximal 7** News-Schlüssel bei - die über npm veröffentlichten Versionen plus die jeweilige Release-Version (E1036/E2004). Nur auf GitHub verfügbare Zwischenversionen dürfen **nicht** in `common.news` erscheinen. Verschieben Sie entfernten Text in die Datei CHANGELOG_OLD.md. Dokumentieren Sie alle Versionen im Änderungsprotokoll dieser README-Datei.
-4. Admin `jsonConfig.json`: Die Überschrift `size` muss **≤ 5** sein (verwenden Sie `5` für die kleinste Überschrift).
-5. Fügen Sie keine Root-Dateien zu npm `files` hinzu, es sei denn, dies ist erforderlich (`CHANGELOG_OLD.md` bleibt außerhalb des Pakets).
-6. Die Angabe `os` in `package.json` muss mit der Betriebssystemmatrix in `test-and-release.yml` übereinstimmen (E3027). Halten Sie die administrativen Dateien `i18n/*.json` mit `en.json` synchron (W5604/W5605).
-7. Fügen Sie **keinen** `prepare`-Skript hinzu (E0094). Führen Sie nach dem Klonen einmalig `npm run setup:githooks` aus, damit der Pre-Push-Hook `verify:ci` ausführt.
+**Vor jeder Veröffentlichung** (erzwungen durch `npm run test:package` → `test/io-package-policy.js`; lokal auszuführen über `npm run verify:ci` vor jedem Push):
+
+1. Erhöhen Sie `version` in `package.json` und `io-package.json` (muss übereinstimmen).
+2. Fügen Sie dem Changelog dieser README einen Abschnitt `### x.y.z` hinzu (E6006).
+3. Fügen Sie **einen** neuen `common.news`-Eintrag für die Version hinzu, die Sie gerade taggen oder veröffentlichen; behalten Sie **höchstens 7** News-Schlüssel - npm-veröffentlichte Versionen plus diese Releaseversion (E1036/E2004). Nur auf GitHub veröffentlichte Zwischenversionen dürfen **nicht** in `common.news` erscheinen. Verschieben Sie entfernten Text nach CHANGELOG\_OLD.md. Dokumentieren Sie alle Versionen im Changelog dieser README.
+4. Admin `jsonConfig.json`: Die Überschrift `size` muss **≤ 5** sein (verwenden Sie `5` für die kleinste Überschriftsebene).
+5. Fügen Sie dem npm-Paket `files` keine Dateien im Wurzelverzeichnis hinzu, sofern nicht nötig (`CHANGELOG_OLD.md` bleibt außerhalb des Pakets).
+6. `package.json` `os` muss mit der OS-Matrix in `test-and-release.yml` (E3027) übereinstimmen. Halten Sie die Admin-`i18n/*.json` synchron mit `en.json` (W5604/W5605).
+7. Fügen Sie **kein** `prepare`-Skript hinzu (E0094). Führen Sie nach dem Klonen einmal `npm run setup:githooks` aus, damit der Pre-Push-Hook `verify:ci` ausführt.
 
 ---
 
 ## Changelog
+
+### 0.10.115
+
+- **Fix (#27):** Repo checker **E1144** — translate `common.news` locales for 0.10.114 (and ship localized 0.10.115 news)
+
+### 0.10.114
+
+- **Fix (#24):** AS220 **SOLIX S2000** — MQTT `ac_charge_limit` / `ac_input_limit` minimum **100 W** (was 200 W); entity metadata max **2400 W** (device variant still clamps via `ac_input_limit_max`)
+- Includes **0.10.113** (never published separately): MQTT push telemetry between polls (#26)
+
+### 0.10.113
+
+- **Feature (#26):** Push MQTT telemetry into ioBroker states between polls (~1.5s debounce) so PPS/live sensors update faster than `scanInterval` (still min 30s for cloud HTTP). Shipped in npm **0.10.114**.
+
+### 0.10.112
+
+- **Feature (#24):** PPS **SOLIX S2000** (AS220) — MQTT map `_A1783_0421`: remaining runtime, AC output fields; sensors `pps_ac_output_power`, `pps_remaining_time_hours`; writable `pps_min_soc` / `pps_max_soc` via MQTT `soc_limits` (`python/solixapi/mqttmap.py`, `python/bridge.py`, `python/extended_entities.py`)
+
+### 0.10.111
+
+- **Fix (#24):** MQTT `realtime_trigger` refresh — PPS **SOLIX S2000** (AS220) and similar devices receive live telemetry over MQTT without keeping the Anker mobile app connected (`python/ha_api_client.py`)
+
+### 0.10.110
+
+- **Feature (#22):** Main battery SOC — `device_soc` sensor under Diagnostics (`value.battery`, %)
+- **Repo checker (#14):** `@iobroker/testing` 6.3.2 (E0036); macOS (`darwin`) added to `package.json` `os` and CI matrix; `testing-action-check@v2` (S3044)
+- **Workflows:** Dependabot automerge PR #21 closed — changes already covered by #14
+
+### 0.10.109
+
+- **Feature (#24):** PPS **SOLIX S2000** (AS220) — native MQTT device classification and telemetry map (reuses C2000 Gen 2 path where applicable)
+- **Feature (#25):** PPS **SOLIX C300X** (A1723) — expanded MQTT telemetry; writable AC/DC limits, light, and display controls
+
+### 0.10.108
+
+- **Feature (#20):** Solarbank 3 / A17C5 — expansion battery states (`expansion_packs`, `exp_1…5_soc` / `soh` / `temperature`) under Diagnostics; live PV power per input (`pv_1…4_power`, cloud fallback `solar_power_1…4`) plus `pv_1…4_name` from `pv_name` under Power flows (thanks [@hwiedermann](https://github.com/hwiedermann))
+
+### 0.10.107
+
+- **Install / native builds:** npm `overrides` force `node-gyp` `^10.2.0` so optional native peers (e.g. `diskusage` / `unix-dgram` from the js-controller stack) build on Python 3.12+ and Node 24 without `ModuleNotFoundError: No module named 'distutils'`
+- **Compatibility:** adapter `engines` stay `>= 22` (CI 22/24/26); override uses node-gyp 10.x (supports Node 18+) so older host toolchains are not restricted by node-gyp 12/13 engines
+
+### 0.10.106
+
+- **Fix (#15):** Solarbank 3 / A17C5 station SOC limits — writable `charge_upper_limit` / `discharge_lower_limit` (param type 18); legacy `min_soc` no longer the active Gen3 control; missing detail-poll values no longer reset to 0 (thanks [@TMHEINE](https://github.com/TMHEINE))
+- **Repo checker (#14):** `@iobroker/testing` ≥ 6.2.1 (E0036)
+- **Workflows (#18):** Dependabot automerge uses `pull_request` instead of `pull_request_target` (GitHub Nov 2026 policy)
 
 ### 0.10.105
 

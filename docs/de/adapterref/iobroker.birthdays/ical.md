@@ -19,6 +19,8 @@ Deine Termine
 
 Es ist NICHT zwingend erforderlich die iCal-Option zu nutzen. Du kannst auch andere Quellen für Geburtstage nutzen. _Falls Du mehrere Optionen nutzt, werden die Informationen zusammengeführt._
 
+Falls das Jahr in der Beschreibung mit einem `?` endet, wird dieser Termin als *unsicher* vermerkt. Beispiel: `1986?`.
+
 ### Google-Kalender
 
 Gehe zum [Google Kalender](http://calendar.google.com/) und erstelle einen neuen Kalender. In diesen trägst Du dann neue Termine ein, welche den Kriterien (siehe oben) entsprechen. Danach kann die private Kalender-URL im Adapter verwendet werden um die Termine zu nutzen.

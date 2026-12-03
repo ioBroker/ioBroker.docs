@@ -69,6 +69,10 @@ Please use state `system.adapter.octoprint.0.alive` to stop/start the instance.
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+* (@klein0r) Fixed invalid state roles
+
 ### 7.1.0 (2026-12-01)
 
 * (@klein0r) Fixed invalid state roles

@@ -90,15 +90,16 @@ Treffer, nach zehn Antworten und beim Beenden.
 
 ### Die Bereiche und ihre Reihenfolge
 
-`lib/leafscan.js`, Konstante `BEREICHE` — 882 Adressen, in dieser Reihenfolge:
+`lib/leafscan.js`, Konstante `BEREICHE` — 923 Adressen, in dieser Reihenfolge:
 
 1. `2/6100–6300` — die Umgebung des EcoFeedback
 2. `2/1500–1700` — die Umgebung der Benutzeranfrage
 3. `2/1–400` — Zustand und Zeiten
 4. `1/1–40` und `3/1–40` — Gerätedaten, Konfiguration
+5. `14/1560–1600` — Programmlisten der Kochgeräte
 
 **Die Reihenfolge ist die Aussicht auf Erfolg, nicht die Nummer.** Bis September 2026 stand
-Unit 1 vorn, und der Scan kam nie darüber hinaus: Nach vier Wochen standen 20 von 882 Adressen
+Unit 1 vorn, und der Scan kam nie darüber hinaus: Nach vier Wochen standen 20 von 923 Adressen
 als geprüft, alle aus Unit 1, alle ohne Antwort. Ein Durchgang umfasst 40 Adressen und läuft
 nur, wenn die Maschine wach ist — wer die ersten achtzig davon auf einen Bereich verwendet, der
 nachweislich schweigt, kommt nie an die Stelle, an der etwas zu holen wäre.
@@ -119,7 +120,7 @@ stundenlang nichts anderes zu tun hat.
 **Weder am ausgeschalteten Gerät noch während eines Programms darf gescannt werden**, und der
 Adapter verhindert seit 0.3.29 beides selbst — gescannt wird nur im Leerlauf (Status 7): Ein ausgeschaltetes Modul beantwortet **jede** Adresse mit 500, und diese
 500er sind von einem echten „gibt es nicht" nicht zu unterscheiden. Ein Scan, der so
-durchläuft, meldet danach „882 von 882 geprüft" und hat in Wahrheit nichts gefragt.
+durchläuft, meldet danach „923 von 923 geprüft" und hat in Wahrheit nichts gefragt.
 
 Der Scan wartet jetzt, statt Fehlurteile zu sammeln.
 
@@ -167,7 +168,7 @@ las sich danach als „läuft" und tat nichts, ohne eine Zeile im Log:
 | Was | Symptom | seit |
 |---|---|---|
 | Feinaufzeichnung | zeichnete stumm nicht mehr auf | 0.3.26 behoben |
-| Leaf-Scan-Dauerlauf | Scan stand bei 4 von 882 Adressen | 0.3.27 behoben |
+| Leaf-Scan-Dauerlauf | Scan stand bei 4 von 923 Adressen | 0.3.27 behoben |
 | Zählerstand bei Programmstart | `history.gemessenLetzter` blieb 0 | 0.3.27 behoben |
 
 Ausgelöst wurden alle drei durch etwas völlig Harmloses: **eine Konfigurationsänderung startet

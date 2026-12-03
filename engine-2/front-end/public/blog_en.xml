@@ -3,12 +3,32 @@
         <title><![CDATA[ ioBroker Blog ]]></title>
         <description><![CDATA[News, announcements and ideas about ioBroker]]></description>
         <link>https://www.iobroker.com/blog</link>
-        <lastBuildDate>Wed, 04 Nov 2026 06:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 02 Dec 2026 06:00:00 GMT</lastBuildDate>
         <ttl>1440</ttl>
+        <item>
+            <title><![CDATA[Voice assistant with ioBroker: the complete guide]]></title>
+            <description><![CDATA[
+                <p>“ioBroker, turn off the light in the living room.” Since November this works not only in the lab,\nbut with off-the-shelf speakers, with the browser and, if you like, completely without the cloud.\nIn our [post about AI in ioBroker](https://www.iobroker.com/blog/2026_10_26) we introduced the\nSmart Assistant. This post is about the practice: what the assistant can do, which hardware you\nneed, how to set it up step by step and when local processing or the cloud makes sense.</p>
+            ]]></description>
+            <link>https://www.iobroker.com/blog/2026_12_02</link>
+            <guid isPermaLink="true">https://www.iobroker.com/blog/2026_12_02</guid>
+            <dc:creator><![CDATA[ ioBroker ]]></dc:creator>
+            <pubDate>Wed, 02 Dec 2026 06:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[ioBroker Monthly Review November 2026]]></title>
+            <description><![CDATA[
+                <p>In November, the latest repository grew from 835 to 891 adapters, and the stable repository now\nholds 710. We introduce 62 new adapters in this issue, more than in almost any month before, plus\n14 familiar ones that have made the jump to stable.</p>
+            ]]></description>
+            <link>https://www.iobroker.com/blog/2026_11_30</link>
+            <guid isPermaLink="true">https://www.iobroker.com/blog/2026_11_30</guid>
+            <dc:creator><![CDATA[ ioBroker ]]></dc:creator>
+            <pubDate>Mon, 30 Nov 2026 06:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[ioBroker Monthly Review October 2026]]></title>
             <description><![CDATA[
-                <p>In October, the latest repository grew from 812 to 835 adapters, and the stable repository now contains 693. We'll introduce you to 39 of these adapters in this issue, along with eleven familiar ones that have made the jump to the stable repository. However, the real story of the month is something else entirely: Rarely have so many adapters been updated to the stable repository at once as in October.</p>
+                <p>In October the latest repository grew from 812 to 835 adapters, and stable now holds 693. We\nintroduce 39 adapters in this issue, plus eleven familiar ones that have made the jump to stable.\nBut the real story of the month is a different one: rarely have so many adapters been updated in\nstable at once as in this October.</p>
             ]]></description>
             <link>https://www.iobroker.com/blog/2026_11_04</link>
             <guid isPermaLink="true">https://www.iobroker.com/blog/2026_11_04</guid>
@@ -16,9 +36,9 @@
             <pubDate>Wed, 04 Nov 2026 06:00:00 GMT</pubDate>
         </item>
         <item>
-            <title><![CDATA[To participate: Say "ioBroker" for a local activation word.]]></title>
+            <title><![CDATA[Join in: Say “ioBroker” for a local wake word]]></title>
             <description><![CDATA[
-                <p>"Alexa, turn off the lights." It should be just as easy with ioBroker: You say "ioBroker," and your smart home listens. And it does so completely locally, on a Raspberry Pi or a small ESP32 speaker, without your voice ever leaving the house.</p>
+                <p>“Alexa, turn off the light.” It should be just as natural with ioBroker: you say “ioBroker”, and\nyour smart home listens. Completely locally, on a Raspberry Pi or a small ESP32 speaker, without\nyour voice ever leaving the house.</p>
             ]]></description>
             <link>https://www.iobroker.com/blog/2026_10_28</link>
             <guid isPermaLink="true">https://www.iobroker.com/blog/2026_10_28</guid>
@@ -26,9 +46,9 @@
             <pubDate>Wed, 28 Oct 2026 06:00:00 GMT</pubDate>
         </item>
         <item>
-            <title><![CDATA[AI in ioBroker: From helper in the admin to your own smart assistant]]></title>
+            <title><![CDATA[AI in ioBroker: From a helper in the Admin to your own Smart Assistant]]></title>
             <description><![CDATA[
-                <p>Artificial intelligence is increasingly finding its way into ioBroker. It's no longer just about using AI in developing adapters or writing code. Now, AI can directly assist with daily work using ioBroker: it can analyze problems, write and optimize scripts, create visualizations, and even control the entire smart home system using natural language.</p>
+                <p>Artificial intelligence is finding its way into ioBroker more and more. This is no longer just about using AI to develop adapters or write code. AI can now also help directly with everyday work in ioBroker: it can analyze problems, write and optimize scripts, create visualizations and even operate the entire smart home in natural language.</p>
             ]]></description>
             <link>https://www.iobroker.com/blog/2026_10_26</link>
             <guid isPermaLink="true">https://www.iobroker.com/blog/2026_10_26</guid>
@@ -38,7 +58,7 @@
         <item>
             <title><![CDATA[ioBroker Monthly Review September 2026]]></title>
             <description><![CDATA[
-                <p>In September, that's `latest` -Repository grew from 798 to **812 adapters** , in `stable` There are now 667. **In this issue, we present 20 adapters** , plus 17 familiar ones that have made the leap to `stable` have succeeded.</p>
+                <p>In September the `latest` repository grew from 798 to **812 adapters**, and `stable` now holds\n667. **We introduce 20 adapters in this issue**, plus 17 familiar ones that have made the jump to\n`stable`.</p>
             ]]></description>
             <link>https://www.iobroker.com/blog/2026_10_08</link>
             <guid isPermaLink="true">https://www.iobroker.com/blog/2026_10_08</guid>
@@ -48,7 +68,7 @@
         <item>
             <title><![CDATA[The new iobroker.com and what it can do]]></title>
             <description><![CDATA[
-                <p>The website has moved and been rebuilt. It's now called **iobroker.com** , and anyone who's already visited it will have noticed the difference in appearance. But there's a lot hidden beneath the surface that you won't find unless someone points it out. That's precisely what this is about.</p>
+                <p>The site has moved and been rebuilt. It is now called **iobroker.com**, and if you have already\nvisited it, you mainly noticed that it looks different. But underneath there is quite a lot that\nyou won't find unless someone shows it to you. That is what this post is about.</p>
             ]]></description>
             <link>https://www.iobroker.com/blog/2026_10_06</link>
             <guid isPermaLink="true">https://www.iobroker.com/blog/2026_10_06</guid>
@@ -56,9 +76,9 @@
             <pubDate>Tue, 06 Oct 2026 06:00:00 GMT</pubDate>
         </item>
         <item>
-            <title><![CDATA[Rooms and functions in one pass, the assistant in Admin 8]]></title>
+            <title><![CDATA[Rooms and functions in one go, the assistant in Admin 8]]></title>
             <description><![CDATA[
-                <p>A mature ioBroker installation quickly accumulates several hundred objects. Most of these have a name assigned by the adapter, and nothing else. Whether a particular data point controls a light or is located in the kitchen is nowhere to be found. These two pieces of information represent rooms and functions, and they are the reason why an installation either appears tidy or, after a year, no one remembers what it is. `alias.0.Etage2.Sw3` actually does.</p>
+                <p>A grown ioBroker installation quickly has a few hundred objects. Most of them carry a name the\nadapter gave them, and nothing else. Whether this state switches a light and whether that light is\nin the kitchen is written nowhere. These two pieces of information are rooms and functions, and\nthey decide whether an installation feels tidy or whether, after a year, nobody knows what\n`alias.0.Etage2.Sw3` actually does.</p>
             ]]></description>
             <link>https://www.iobroker.com/blog/2026_09_26</link>
             <guid isPermaLink="true">https://www.iobroker.com/blog/2026_09_26</guid>
@@ -66,9 +86,9 @@
             <pubDate>Sat, 26 Sep 2026 06:00:00 GMT</pubDate>
         </item>
         <item>
-            <title><![CDATA[Manage access data centrally instead of in every script.]]></title>
+            <title><![CDATA[Manage credentials in one place instead of in every script]]></title>
             <description><![CDATA[
-                <p>Anyone who accesses a camera, uses an AI key, or sends emails knows this: the same password is stored in three places. If it changes, you only find the third one when something stops working.</p>
+                <p>Anyone who queries a camera, uses an AI key or sends emails knows the problem: the same password\nis stored in three places. When it changes, you only find the third one once something stops\nworking.</p>
             ]]></description>
             <link>https://www.iobroker.com/blog/2026_09_20</link>
             <guid isPermaLink="true">https://www.iobroker.com/blog/2026_09_20</guid>

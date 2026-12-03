@@ -136,6 +136,13 @@ Quellen und Danksagung: siehe [NOTICE.md](/#/docs/adapterref/iobroker.proxon-hes
 
 ## Changelog
 
+### **WORK IN PROGRESS**
+
+- Fühlernamen T1 (Zuluft) und T10 (Kondensator) getauscht: Element 0 von Register 951 (0x022D) ist sehr wahrscheinlich der Kondensator, Element 8 (0x0194) die Zuluft (Hinweis aus dem HESP-Dokumentationsprojekt markusmauch/proxon-hesp). Bestehende Standard-Zuordnungen werden einmalig getauscht; die vor dem Update aufgezeichnete Historie bleibt unter den bisherigen IDs
+- `fans.levelActual` wird jetzt aus den Bits 3–6 von 0x0208 gelesen statt über eine Liste vollständiger Statuswörter. Bisher blieb der Wert während der Abtauung und bei einer vom zentralen Bedienelement angeforderten Absenkung leer (an drei Anlagen bestätigt)
+- Neue Standard-Datenpunkte (bei bestehenden Installationen einmalig ergänzt, siehe `migration-0.7.0.json` im Datenverzeichnis der Instanz): `operation.defrostActive` (0x0208 Bit 28), `operation.preheaterActive` (0x006C Bit 8), `fans.levelRaisedByController` (0x0208 Bit 25, Stufe wegen der Kondensatortemperatur angehoben), `fans.reductionLowHumidity` und `fans.boostCo2` (0x01F8 Bit 10 und 9, vom zentralen Bedienelement geschrieben). Alle werden aus Telegrammen am Bus gelesen, gesendet wird nichts
+- Parameternamen aus der offiziellen Modbus-Liste (FWT2.0): 0x0104 max. Temperatur Kompressor T13, 0x015F Bypass minimale Frischlufttemperatur, 0x0126/0x0127 Vorwärmung ein/Aus-Differenz (jeweils als vermutlich gekennzeichnet)
+
 ### 0.6.2 (2026-11-23)
 
 - Objekte mit eigenen Einstellungen (z. B. History-Aufzeichnung) werden beim Abschalten einer Option nicht mehr gelöscht, sondern schreibgeschützt behalten; im Log erscheint eine Warnung

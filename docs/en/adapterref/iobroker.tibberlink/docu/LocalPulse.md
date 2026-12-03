@@ -25,6 +25,27 @@ The adapter tries the new paths first and falls back to the legacy ones on HTTP 
 
 Firmware ≥1794 also **restructured** the metrics JSON: the former `node_status` / `hub_attachments` objects were replaced by `node`, `ir` and `hub`, and `node_uptime_ms` was renamed to `node_uptime` (still in milliseconds). The adapter handles the renamed uptime and writes the states under the new tree. The old `PulseInfo.node_status.*` / `PulseInfo.hub_attachments.*` states become orphans; the adapter prunes any PulseInfo state that has not been updated for more than 14 days (and removes the empty folders) automatically on startup, so no manual cleanup is required.
 
+The Pulse only reports new metrics every 5 minutes, so the adapter polls the metrics endpoint (and writes `PulseInfo`) on start and then every 5 minutes, instead of every minute. Raw meter data is still written at the configured poll interval (default 2 seconds).
+
+The adapter also reads `/status.json` and `/nodes.json` on start and every 5 minutes. These paths have no legacy names. If a Bridge firmware does not provide them (HTTP 404), the adapter remembers that, does not request them again, and does not warn. Other errors (for example when the Bridge is unreachable) are only logged at debug level; the data and metrics polls already report outages.
+
+## Bridge info and node ID check
+
+The answers of `/status.json` and `/nodes.json` are written under `LocalPulse.<n>.BridgeInfo`:
+
+| State | Role | Content |
+| --- | --- | --- |
+| `firmware_esp`, `firmware_efr` | `info.firmware` | Bridge firmware (Wi-Fi / radio part) |
+| `wifi_rssi` | `value.rssi` (dBm) | Wi-Fi signal of the Bridge |
+| `cloud_connected` | `indicator.reachable` | Bridge connected to the Tibber cloud (needed for the live feed and the Tibber app) |
+| `uptime_ms` | `value.interval` (ms) | Time since the last Bridge restart |
+| `ota_update_running` | `indicator.working` | Bridge firmware update running |
+| `node_available` | `indicator.reachable` | Configured Pulse is paired with the Bridge and currently reachable |
+
+These states are created when the Bridge returns the corresponding data. They make it easier to tell a local problem from a cloud problem, for example when local meter data is fine but the live feed is missing because the Bridge lost its cloud connection.
+
+If the node ID in the instance settings is not in the Bridge's node list, the adapter logs a clear warning once and lists the paired node IDs. When the node is found again, an info message is logged. A wrong node ID is a common setup problem and otherwise only shows up as missing data.
+
 ## Supported meter modes
 
 The Tibber Bridge reports a `meter_mode` for the attached grid meter. The adapter supports both telegram

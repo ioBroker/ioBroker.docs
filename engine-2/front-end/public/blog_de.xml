@@ -3,8 +3,28 @@
         <title><![CDATA[ ioBroker Blog ]]></title>
         <description><![CDATA[Neuigkeiten, Ankündigungen und Ideen zu ioBroker]]></description>
         <link>https://www.iobroker.com/blog</link>
-        <lastBuildDate>Wed, 04 Nov 2026 06:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 02 Dec 2026 06:00:00 GMT</lastBuildDate>
         <ttl>1440</ttl>
+        <item>
+            <title><![CDATA[Sprachassistent mit ioBroker: die Komplett-Anleitung]]></title>
+            <description><![CDATA[
+                <p>„ioBroker, mach das Licht im Wohnzimmer aus.“ Seit November klappt das nicht nur im Labor, sondern mit fertigen Lautsprechern, mit dem Browser und auf Wunsch komplett ohne Cloud. In unserem [Beitrag über KI in ioBroker](https://www.iobroker.com/blog/2026_10_26) haben wir den Smart Assistant vorgestellt. Hier geht es jetzt um die Praxis: was der Assistent kann, welche Hardware ihr braucht, wie ihr ihn Schritt für Schritt einrichtet und wann sich lokale Verarbeitung oder die Cloud lohnt.</p>
+            ]]></description>
+            <link>https://www.iobroker.com/blog/2026_12_02</link>
+            <guid isPermaLink="true">https://www.iobroker.com/blog/2026_12_02</guid>
+            <dc:creator><![CDATA[ ioBroker ]]></dc:creator>
+            <pubDate>Wed, 02 Dec 2026 06:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[ioBroker Monatsrückblick November 2026]]></title>
+            <description><![CDATA[
+                <p>Im November ist das latest-Repository von 835 auf 891 Adapter gewachsen, im stable stehen jetzt\n710. 62 neue Adapter stellen wir euch in dieser Ausgabe vor, so viele wie selten in einem Monat,\ndazu 14 alte Bekannte, die den Sprung nach stable geschafft haben.</p>
+            ]]></description>
+            <link>https://www.iobroker.com/blog/2026_11_30</link>
+            <guid isPermaLink="true">https://www.iobroker.com/blog/2026_11_30</guid>
+            <dc:creator><![CDATA[ ioBroker ]]></dc:creator>
+            <pubDate>Mon, 30 Nov 2026 06:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[ioBroker Monatsrückblick Oktober 2026]]></title>
             <description><![CDATA[

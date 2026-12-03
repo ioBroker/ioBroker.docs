@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.zendure-solarflow/README.md
 title: ioBroker.zendure-solarflow
-hash: DtJpV3VgTyGUvIfZ5JYIUTp0cRCEUpFS8hSwdV6ORbM=
+hash: M4lDEqdUyADUwlbw6O/AyYqPbK0065qH+mRkVZqvSRo=
 ---
 ![Logo](../../../en/adapterref/iobroker.zendure-solarflow/admin/zendure-solarflow.png)
 
@@ -12,7 +12,7 @@ hash: DtJpV3VgTyGUvIfZ5JYIUTp0cRCEUpFS8hSwdV6ORbM=
 ![Anzahl der Installationen](https://iobroker.live/badges/zendure-solarflow-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/zendure-solarflow-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.zendure-solarflow.png?downloads=true)
-![Test und Freigabe](https://github.com/nograx/ioBroker.zendure-solarflow/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/nograx/ioBroker.zendure-solarflow/workflows/Test%20and%20Release/badge.svg)
 ![Spenden](https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)
 
 # ioBroker.zendure-solarflow
@@ -87,7 +87,7 @@ Beide Tools erzwingen den Standard-MQTT-Port (1883 oder 8883 mit SSL) und erford
 
 ## Wichtig
 
-Um das Laden/Einspeisen per Skript oder Blockly zu steuern, verwenden Sie di&#x65;** `setDeviceAutomationInOutLimit` ** Steuerparameter – er steuert das Gerät, ohne in den Flash-Speicher zu schreiben. Negative Werte lösen das Laden über das Stromnetz aus.
+Um das Laden bzw. Einspeisen per Skript oder Blockly zu steuern, verwenden Sie den Steuerparameter ** `setDeviceAutomationInOutLimit` ** - er steuert das Gerät, ohne in den Flash-Speicher zu schreiben. Negative Werte lösen das Laden aus dem Netz aus.
 
 ## Adapterautomatisierung (Null-Einspeisungssteuerung)
 
@@ -107,52 +107,53 @@ Der Adapter verfügt über einen integrierten Nulleinspeiseregler. Er liest Ihre
 
 Global (`zendure-solarflow.X.adapterAutomation.*`):
 
-| Zustand                           | Standard | Beschreibung                                                                                                                                                                                                                                                     |
-| --------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `automationEnabled`               | `false`  | Globaler Ein-/Ausschalter für die Automatisierung.                                                                                                                                                                                                               |
-| `setPoint`                        | `10`     | Ziel-Netzleistung in W. Ein kleiner positiver Wert (geringe Importmenge) vermeidet die Einspeisung ins Netz.                                                                                                                                                     |
+| Zustand                           | Standard | Beschreibung                                                                                                                                                                                                                                                      |
+| --------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `automationEnabled`               | `false`  | Globaler Ein-/Ausschalter für die Automatisierung.                                                                                                                                                                                                                |
+| `setPoint`                        | `10`     | Ziel-Netzleistung in W. Ein kleiner positiver Wert (geringe Importmenge) vermeidet die Einspeisung ins Netz.                                                                                                                                                      |
 | `setPointNearlyFull`              | `-100`   | Zielnetzleistung in W, verwendet anstelle von `setPoint` Wenn alle Batterien mindestens 90 % geladen sind und Solarstrom eingespeist wird. Negative Werte ermöglichen die Einspeisung ins Stromnetz.                                                              |
 | `acOnlyPenalty`                   | `50`     | Punktevorsprung in Prozent, dass nur AC-Geräte (und Geräte mit `acChargingAllowed`) muss gegenüber den anderen Geräten zum führenden Gerät werden, sobald der durchschnittliche Ladezustand (SOC) der anderen Geräte über 35 % liegt. `0` deaktiviert die Strafe. |
 | `surplusChargeTrigger`            | `100`    | Netzexport in Watt über den Sollwert hinaus, ab dem im Leerlauf befindliche, nur netzbetriebene Geräte mit Überschussenergie zu laden beginnen. Minimum `30` Die                                                                                                  |
 | `minIdleBeforeCharge`             | `60`     | Zeit in Sekunden, die ein Gerät im Leerlauf sein muss (weder lädt es noch Strom empfängt), bevor der Ladevorgang beginnen kann. Minimum `5` Die                                                                                                                   |
 | `ignoreSuggestedInverseMaxPower`  | `false`  | Wenn `true`, das Gerät `inverseMaxPower` wird als Maximalwert anstelle des empfohlenen Werts verwendet (siehe unten).                                                                                                                                             |
-| `suggestedInverseMaxPowerPerPack` | `false`  | Wenn `true` Die festgelegten Leistungsstufen der empfohlenen maximalen Ausgangsleistung (60-500 W) gelten pro Akku und werden mit der Leistung des Geräts multipliziert. `packNum` Die                                                                             |
-| `deviceOrder`                     |          | Schreibgeschützt. Aktuelle Gerätereihenfolge, das erste Gerät ist das führende Gerät.                                                                                                                                                                            |
+| `suggestedInverseMaxPowerPerPack` | `false`  | Wenn `true` Die festgelegten Leistungsstufen der empfohlenen maximalen Ausgangsleistung (60-500 W) gelten pro Akku und werden mit der Leistung des Geräts multipliziert. `packNum` Die                                                                            |
+| `deviceOrder`                     |          | Schreibgeschützt. Aktuelle Gerätereihenfolge, das erste Gerät ist das führende Gerät.                                                                                                                                                                             |
 
 Pro Gerät (`<productKey>.<deviceKey>.adapterAutomation.*`):
 
-| Zustand                        | Beschreibung                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `automationEnabled`            | Dieses Gerät in die Automatisierung einbeziehen (Standardeinstellung) `false`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Zustand                        | Beschreibung                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `automationEnabled`            | Dieses Gerät in die Automatisierung einbeziehen (Standardeinstellung) `false`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `forceAcCharging`              | Laden Sie dieses Gerät vollständig über das Stromnetz auf. `chargeMaxLimit` bis es voll ist, unabhängig von der aktuellen Nachfrage (Standardeinstellung) `false`).                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `acChargingAllowed`            | Nur für Geräte, die über Netzstrom geladen werden können, aber nicht ausschließlich für Netzstrom ausgelegt sind (z. B. SF 800/2400 Pro, Hyper 2000): Laden Sie dieses Gerät mit überschüssigem Netzstrom wie ein reines Netzstromgerät (Standardeinstellung). `false`).                                                                                                                                                                                                                                                                                                                                         |
-| `disableAcCharging`            | Nur für Geräte, die ausschließlich mit Netzstrom betrieben werden (z. B. SF 2400 AC, SF 1600 AC+, SF 3000/4000 Mix AC+): Die Hausautomation lädt dieses Gerät niemals aus dem Netz – weder aus Überschuss noch durch …`forceAcCharging` Ein Gerät, das gerade geladen wird, stoppt sofort bei 0 W (Standardeinstellung). `false`).                                                                                                                                                                                                                                                                               |
+| `acChargingAllowed`            | Nur für Geräte, die über Netzstrom geladen werden können, aber nicht ausschließlich für Netzstrom ausgelegt sind (z. B. SF 800/2400 Pro, Hyper 2000): Laden Sie dieses Gerät mit überschüssigem Netzstrom wie ein reines Netzstromgerät (Standardeinstellung). `false`).                                                                                                                                                                                                                                                                                                                                          |
+| `disableAcCharging`            | Nur für Geräte, die ausschließlich mit Netzstrom betrieben werden (z. B. SF 2400 AC, SF 1600 AC+, SF 3000/4000 Mix AC+): Die Hausautomation lädt dieses Gerät niemals aus dem Netz – weder aus Überschuss noch durch …`forceAcCharging` Ein Gerät, das gerade geladen wird, stoppt sofort bei 0 W (Standardeinstellung). `false`).                                                                                                                                                                                                                                                                                |
 | `feedInSolarOnly`              | Nicht für Geräte mit reinem Netzbetrieb: Die Solarstromzufuhr sollte maximal der aktuellen Eingangsleistung entsprechen, damit der Akku nicht entladen wird. **Hinweis:** Dies gilt nur bei einer Solarstromzufuhr von über 50 W. Bei einer Eingangsleistung von 50 W oder darunter (z. B. nachts) kann das Gerät wie gewohnt Strom aus dem Akku beziehen (Standardeinstellung). `false` Der Adapter schaltet ihn nie von selbst um – Sie können dies über ein eigenes Skript einstellen, z. B. während eines Niedrigpreisfensters eines dynamischen Stromtarifs, um die Batterie für teurere Stunden zu schonen. |
-| `suggestedInverseMaxPower`     | Nur lesbar. Die maximale Ausgangsleistung, die die Automatisierung für dieses Gerät verwendet, wird aus dem Ladezustand (SOC) und der niedrigsten Zellspannung berechnet, um die Batterie zu schützen.                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `suggestedInverseMaxPowerInfo` | Schreibgeschützt. Grund für den aktuell vorgeschlagenen Wert.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `status`                       | Schreibgeschützt. Statuscode der aktuellen Anweisung der Automatisierung an dieses Gerät (siehe Tabelle unten).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `lastCalibration`              | Schreibgeschützt. Zeitstempel des letzten Zeitpunkts, an dem das Gerät 100 % SOC erreicht hat (der SOC wird dann kalibriert).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `timeSinceLastCalibration`     | Schreibgeschützt. Tage und Stunden seit `lastCalibration` z.B. `3d 5h` (wird jede Minute aktualisiert).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `disableDischarge`             | Die Batterie wird niemals zur Einspeisung entladen: Wie bei `feedInSolarOnly` wird bei einer Solareingangsleistung über 50 W eingespeist, bei 50 W oder weniger (z. B. nachts) speist das Gerät jedoch überhaupt nicht ein. Reine AC-Geräte (ohne Solareingang) speisen überhaupt nicht ein. Laden (Überschuss oder `forceAcCharging`) ist weiterhin möglich. Dies hat Vorrang vor `feedInSolarOnly` (Standard `false`). Der Adapter schaltet dies nicht selbstständig um.                                                                                                                                        |
+| `suggestedInverseMaxPower`     | Nur lesbar. Die maximale Ausgangsleistung, die die Automatisierung für dieses Gerät verwendet, wird aus dem Ladezustand (SOC) und der niedrigsten Zellspannung berechnet, um die Batterie zu schützen.                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `suggestedInverseMaxPowerInfo` | Schreibgeschützt. Grund für den aktuell vorgeschlagenen Wert.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `status`                       | Schreibgeschützt. Statuscode der aktuellen Anweisung der Automatisierung an dieses Gerät (siehe Tabelle unten).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `lastCalibration`              | Schreibgeschützt. Zeitstempel des letzten Zeitpunkts, an dem das Gerät 100 % SOC erreicht hat (der SOC wird dann kalibriert).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `timeSinceLastCalibration`     | Schreibgeschützt. Tage und Stunden seit `lastCalibration` z.B. `3d 5h` (wird jede Minute aktualisiert).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
 Statuscodes von `<device>.adapterAutomation.status` Die Etiketten (`common.states`) sind in der ioBroker-Systemsprache (Deutsch oder Englisch) angegeben. Die Variante des führenden Geräts einer Aufgabe ist ihr Code + 1 (`code % 10 === 1`).
 
-| Code         | Status                                                                                              |
-| ------------ | --------------------------------------------------------------------------------------------------- |
-| `0`          | Automatisierung global deaktiviert                                                                  |
-| `1`          | Automatisierung für dieses Gerät deaktiviert                                                        |
-| `2`          | Warten auf eine Änderung des Automatisierungsauslöserstatus                                         |
-| `10` /`11`   | Fütterung                                                                                           |
-| `20` /`21`   | Stehen zu                                                                                           |
-| `30` /`31`   | Aufladen aus Überschuss                                                                             |
-| `40` /`41`   | Aufrechterhaltung der Ladung                                                                        |
-| `50` /`51`   | Zwangsladung                                                                                        |
-| `60` /`61`   | Warten Sie, bevor der Ladevorgang beginnen kann (siehe `minIdleBeforeCharge`)                       |
-| `70` /`71`   | Warten auf Überschussladung                                                                         |
-| `80` /`81`   | Vollständig geladen, im Leerlauf                                                                    |
-| `90` /`91`   | Leerlauf                                                                                            |
-| `100` /`101` | Leerlauf, Batterie mit minimalem Ladezustand (`minSoc`)                                            |
-| `110` /`111` | Leerlauf, keine Ausgangsleistung verfügbar (`suggestedInverseMaxPower` oder `inverseMaxPower` ist 0) |
-| `120` /`121` | Leerlauf, SOC-Kalibrierung läuft (`socStatus` ist 1)                                                |
+| Code        | Status                                                                                               |
+| ----------- | ---------------------------------------------------------------------------------------------------- |
+| `0`         | Automatisierung global deaktiviert                                                                   |
+| `1`         | Automatisierung für dieses Gerät deaktiviert                                                         |
+| `2`         | Warten auf eine Änderung des Automatisierungsauslöserstatus                                          |
+| `10`/`11`   | Fütterung                                                                                            |
+| `20`/`21`   | Stehen zu                                                                                            |
+| `30`/`31`   | Aufladen aus Überschuss                                                                              |
+| `40`/`41`   | Aufrechterhaltung der Ladung                                                                         |
+| `50`/`51`   | Zwangsladung                                                                                         |
+| `60`/`61`   | Warten Sie, bevor der Ladevorgang beginnen kann (siehe `minIdleBeforeCharge`)                        |
+| `70`/`71`   | Warten auf Überschussladung                                                                          |
+| `80`/`81`   | Vollständig geladen, im Leerlauf                                                                     |
+| `90`/`91`   | Leerlauf                                                                                             |
+| `100`/`101` | Leerlauf, Batterie mit minimalem Ladezustand (`minSoc`)                                              |
+| `110`/`111` | Leerlauf, keine Ausgangsleistung verfügbar (`suggestedInverseMaxPower` oder `inverseMaxPower` ist 0) |
+| `120`/`121` | Leerlauf, SOC-Kalibrierung läuft (`socStatus` ist 1)                                                 |
 
 ### So funktioniert es
 
@@ -181,6 +182,14 @@ Weitere Details und Informationen zur Deaktivierung der Fehlerberichterstattung 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 6.5.0 (2026-12-03)
+
+- Adapter automation: New per-device state `disableDischarge` to block feeding in from the battery entirely - like `feedInSolarOnly`, but also at or below 50 W solar input (e.g. at night); charging is still possible
+
+### 6.4.2 (2026-11-22)
+
+- zenSDK: Disable HTTP keep-alive for local requests to avoid reusing connections closed by the device. Requests can still time out if a device is unavailable or responds too slowly.
+
 ### 6.4.1 (2026-11-11)
 
 - Adapter automation: Improved AC surplus charge control - grid import while charging (> 100 W) now cuts the charge budget right away, a lasting grid export during charging is corrected, and the lead device no longer feeds battery power into the grid at its standby while other devices charge from surplus
@@ -195,17 +204,6 @@ Weitere Details und Informationen zur Deaktivierung der Fehlerberichterstattung 
 
 - Adapter automation: Fixed energy being moved from one battery into another - battery feed-in of a device was counted as surplus, so AC-only devices charged from it
 - Adapter automation: A charge keep-alive alone no longer keeps surplus charging running without a confirmed surplus, so it is released after 3 minutes as intended
-
-### 6.3.1 (2026-11-09)
-
-- Smart Meter 3CT announced via mDNS as `smartMeter3CT-S` is now auto-created
-- Solarflow 3000 Mix AC+, 4000 Mix AC+ and 4000 Mix Pro: `acMode` is no longer reset to 0 by the device automation (standby via zenSDK, and HEMS initialization)
-- zenSDK devices: New control state `control.chargeMaxLimit` to set the highest acceptable charge power (100 W up to the device's maximum input power)
-
-### 6.3.0 (2026-11-05)
-
-- Adapter automation: A device running its SOC calibration (`socStatus` is 1) is removed from feed-in (new status code `120`)
-- Adapter automation: New per-device states `lastCalibration` (set when the device reaches 100% SOC) and `timeSinceLastCalibration` (days and hours since then)
 
 For older changes see CHANGELOG_OLD.md.
 

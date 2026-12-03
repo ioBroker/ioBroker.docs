@@ -19,6 +19,8 @@ Your events
 
 It is NOT required to use the iCal option. You can also define other birthday sources in the settings. _When you use multiple options, the information will be merged._
 
+If the year in the description ends with a `?`, this date is marked as *unsure*. Example: `1986?`.
+
 ### Google Calendar
 
 Go to [Google Calendar](http://calendar.google.com/) and create a new calendar. Add new birthday events to that calendar, which match the required criteria (see above). After that, you have to copy the private calendar url to use this calendar in the adapter.

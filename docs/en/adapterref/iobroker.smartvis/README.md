@@ -29,7 +29,7 @@ SmartVis detects devices and rooms automatically and shows them as an installabl
 - **Climate**: `toshiba-ac` air conditioners; fans from the function "ventilation"
 - **Shading** via [shuttercontrol](https://github.com/simatec/ioBroker.shuttercontrol): all blinds, areas, automation, sun protection, holiday
 - **Weather**: local weather station (HmIP-SWO-*, HM-WDS100, HmIP-SLO light sensors) or `openweathermap`, `weatherunderground`, `daswetter`; official warnings from `dwd`
-- **Security**: security mode of all stations, alarm, smoke/water/CO detectors, windows & doors, motion sensors; eufy cameras via [`eufy-next`](https://github.com/Exc3pt10n/ioBroker.eufy-next) (recommended) or `eusec` with event picture, detection (person, motion, pet, sound, crying, vehicle, doorbell), **livestream with sound** (go2rtc), light, pan/tilt and camera settings; Frigate cameras (`frigate`) with the current and the live picture (web extension of frigate ≥ 3.4.0) or the last event picture, and detection; the alarm system of the adapter `alarm`
+- **Security**: security mode of all stations, alarm, smoke/water/CO detectors, windows & doors, motion sensors; eufy cameras via [`eufy-next`](https://github.com/Exc3pt10n/ioBroker.eufy-next) (recommended) or `eusec` with event picture, detection (person, motion, pet, sound, crying, vehicle, doorbell), **livestream with sound** (go2rtc), light, pan/tilt, signal strength of battery cameras and camera settings; Frigate cameras (`frigate`) with the current and the live picture (web extension of frigate ≥ 3.4.0) or the last event picture, and detection; the alarm system of the adapter `alarm`
 - **More**: ioBroker status (hosts with CPU, memory, disk; adapter instances with problems first), battery overview with battery type from the device model (e.g. "2× AAA", "CR2450"; table from the [Battery Notes](https://github.com/andrew-codechimp/HA-Battery-Notes) library, MIT), detection diagnosis with anonymous report
 - **Further device adapters** with corrected roles and readable names: `shelly`, `sonoff` (Tasmota), `tuya`, `fritzdect`, `zigbee`, `zigbee2mqtt`, `deconz`, `alexa2`, `hue`, `hue-v2`, `philips-hue` (lights, rooms, zones, scenes, smart scenes and motion sensors)
 - **Edit mode** (✎): rename, move to another or a new room, hide, mark as favourite, arrange tiles, rooms and sections by drag & drop; customisations **per end device** (phone and tablet can look different), stored in the ioBroker file storage (`smartvis.0/overrides.json`, part of backups); can be disabled in the instance settings
@@ -73,6 +73,12 @@ See [DEVELOPMENT.md](/#/docs/adapterref/iobroker.smartvis/DEVELOPMENT.md).
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.20.1 (2026-12-03)
+
+- (Exc3pt10n) eufy-next ≥ 0.7.0: the camera light is switched with `light.spotlightEnabled` again (`light.isOn` became read-only, so the light switch had disappeared); older versions keep using `light.isOn`
+- (Exc3pt10n) eufy-next ≥ 0.7.0: battery cameras show their signal strength (`link.rssi`, dBm with "strong/medium/weak") next to the battery level in the camera view, where the camera reports it
+- (Exc3pt10n) Updated the dependencies `cross-spawn` and `node-forge` (npm audit)
 
 ### 0.20.0 (2026-11-28)
 

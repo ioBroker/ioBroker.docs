@@ -4,9 +4,19 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.mill-local/README_de.md
 title: ioBroker.mill-local - Kurzbeschreibung auf Deutsch
-hash: zqF67+b29/bCUGLGIJfC6iVrZJ8fBr8MQ5bM/1d2dSQ=
+hash: Yayh0govQfbiLhYMISAVH7yIW8FUsvvjG+20lXaxvYw=
 ---
 ![Логотип](../../../en/adapterref/iobroker.mill-local/admin/mill-local.png)
+
+> \[!IMPORTANT]
+> **Этот адаптер больше не разрабатывается - пожалуйста, перейдите на [ioBroker.millheater](https://github.com/webbummler/ioBroker.millheater).**
+>
+> Моя цель - хорошие адаптеры для ioBroker. Два адаптера для одних и тех же устройств Mill никому не помогают, поэтому теперь я работаю вместе с webbummler над его адаптером **millheater** и переношу туда функции из mill-local. Пожалуйста, перейдите на millheater. Существующие установки mill-local продолжат работать, но обновления для них больше не выходят.
+>
+> Большое спасибо Андре (webbummler) за открытое сотрудничество и всем, кто тестировал mill-local!
+>
+> - Адаптер: <https://github.com/webbummler/ioBroker.millheater>
+> - Форум: <https://forum.iobroker.net/topic/85777>
 
 # ioBroker.mill-local – Kurzbeschreibung auf Deutsch
 
@@ -16,7 +26,11 @@ hash: zqF67+b29/bCUGLGIJfC6iVrZJ8fBr8MQ5bM/1d2dSQ=
 
 - **Джеден Верт всегда был в восторге.** `control.*` (Solltemperatur, Betriebsart, Ein/Aus) и `settings.*` (все Einstellungen, die die API ändern kann) Zeigen Den Gerätewert und Sind Direct Beschreibbar.
 - **Steuerung ist ab Werk ein** ; ausgeschaltet sind `control.*` унд `settings.*` нур лесбар (с Нур-Лезе-Роллен), `control.restart` entfällt.
-- **Ein/Aus wie beim Thermostat:** `control.power` EIN kehrt in die letzte Thermostat-Betriebsart zurück (sonst `Control individually`), AUS setzt die Betriebsart `Off` – wie der Umschalter auf der Gerätekarte и так, wie Material, Alexa или Lovelace ihn neben der Solltemperatur verstehen. **Dauerheizen без термостата в Betriebsart `Switch` ** : dort schließt/öffnet `control.power` дас Реле. Ob das Relais gerade zu ist, zeigt `status.heating` (бис 0.3.x war das der Lesewert von `control.power`, и EIN schaltete auf Dauerheizen).
+- **Вкл/выкл как у термостата:** `control.power` ВКЛ возвращает к последнему режиму термостата
+  (иначе `Control individually`), ВЫКЛ устанавливает режим `Off` - так же, как переключатель на карточке устройства,
+  и так, как его понимают Material, Alexa или Lovelace рядом с заданной температурой. **Постоянный нагрев без термостата только в режиме
+  `Switch` **: там `control.power` замыкает или размыкает реле. Замкнуто ли сейчас реле, показывает
+  `status.heating` (до версии 0.3.x это было значением, которое читалось из `control.power`, и ВКЛ переключал на постоянный нагрев).
 - **Neu в версии 0.4.0:** `status.activeTargetTemperature` (активный Sollwert, z. B. aus dem Wochenprogramm; leer statt 0, solange aus), `status.lockActive` (активный Сперре), `status.heating`.
 - **Verbindung und Abfrage:** Erreichbar heißt, das Gerät Hat die Letzte Abfrage gültig beantwortet. Eine fehlgeschlagene Abfrage (keine/ungültige/leere Antwort, Zeitüberschreitung, HTTP-Fehler) ändert keinen Wert; nach drei Fehlschlägen в Folge ist das Gerät офлайн (`<mac>.info.online`). `info.connection` ист `true`, solange **mindestens ein** Gerät erreichbar ist. Befehle warten hinter einer laufenden Abfrage; beim Beenden wird die laufende Anfrage abgebrochen und Wartendes nicht mehr gesendet. Непревзойденный интервал в настройке был связан с предупреждением об исправлении журнала.
 - **PV-Überschuss:** Ölradiatoren über `settings.oilHeaterPower` (40/60/100 %), Panelheizungen über `settings.limitedHeatingPower` (10–100 %), alle Geräte über `control.power` bzw. die Betriebsart `Switch`. Nur bei Änderung schreiben.

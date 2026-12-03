@@ -408,6 +408,21 @@ requests, late answers, total failure and connection loss.
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.7.1 (2026-12-03)
+
+- **Bugfix – SG string inverters no longer poll hybrid registers:** a detected SG string inverter (e.g. the
+  SG8.0RT of forum thread 85867) does not have the hybrid registers (43000 ff. / FC4 13028–13046) and answered
+  them with *illegal data address* (Modbus exception 2), which left the live and energy groups without data. The
+  poll now follows the detected device: registers the device does not have are skipped, the stored register
+  tables are not changed, and nothing is skipped while the device is not yet detected. Registers an SG inverter
+  really has (incl. the four below) stay polled.
+- **More SG string-inverter registers (read only):** four registers from a field report of an SG8.0RT
+  (WiNet-S, forum thread 85867) – total running time (5006), detailed work state 2 (5081), daily running
+  time (5113) and the DC bus voltage (5147). They are offered to the SG string-inverter families
+  (SG-RS/RT and SG-CX/KTL) because they belong to the SG protocol, not just to the SG8.0RT; unticked by
+  default (opt-in). The remaining values from the report (daily/total yield, temperature, MPPT, phase
+  voltages, reactive power, power factor, grid frequency) are already covered by existing rows.
+
 ### 0.7.0 (2026-11-29)
 
 - **Device detection:** the device type code (register 5000) names model and family (SH-T, SH-RT, SH-RS, MG-RL,

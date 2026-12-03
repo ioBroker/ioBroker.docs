@@ -4,12 +4,22 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.mill-local/README.md
 title: ioBroker.mill-local
-hash: 4ZhYWm0o7F7FQHwUAGI6sSeJ1SE3iAKT7QX+ghKSHs0=
+hash: oX1ZII+rtLAxslCZJ+odoMIDFcx/p8CNr42O8Lw7EKg=
 ---
 ![Logo](../../../en/adapterref/iobroker.mill-local/admin/mill-local.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.mill-local.svg)
-![Test und Freigabe](https://github.com/SmarthomeElektroniker/ioBroker.mill-local/actions/workflows/test-and-release.yml/badge.svg)
+![Testen und Release](https://github.com/SmarthomeElektroniker/ioBroker.mill-local/actions/workflows/test-and-release.yml/badge.svg)
+
+> \[!IMPORTANT]
+> **Dieser Adapter wird nicht mehr gepflegt - bitte wechseln Sie zu [ioBroker.millheater](https://github.com/webbummler/ioBroker.millheater).**
+>
+> Mein Ziel sind gute Adapter für ioBroker. Zwei Adapter für dieselben Mill-Geräte nützen niemandem. Deshalb arbeite ich ab jetzt gemeinsam mit webbummler an dessen Adapter **millheater** und bringe die Funktionen von mill-local dort ein. Bitte wechseln Sie zu millheater. Bestehende Installationen von mill-local laufen weiter, erhalten aber keine weiteren Updates.
+>
+> Vielen Dank an André (webbummler) für die offene Zusammenarbeit und an alle, die mill-local getestet haben!
+>
+> - Adapter: <https://github.com/webbummler/ioBroker.millheater>
+> - Forum: <https://forum.iobroker.net/topic/85777>
 
 # ioBroker.mill-local
 
@@ -17,19 +27,19 @@ _Lesen Sie dies in einer anderen Sprache: [Deutsche Kurzbeschreibung](/#/docs/ad
 
 Verbinden Sie **Mill-Geräte der 3. Generation** ( [Mill International AS](https://millnorway.com/) ) über deren **lokale REST-API** mit ioBroker – ohne Cloud, ohne Mill-Konto, ohne App. Funktioniert für jedes Gerät der 3. Generation mit der lokalen API:
 
-| Gerätetyp                | Erkannt von                                                     | Zusätzliche Werte                          |
-| ------------------------ | --------------------------------------------------------------- | ------------------------------------------ |
+| Gerätetyp                | Erkannt von                                                    | Zusätzliche Werte                          |
+| ------------------------ | -------------------------------------------------------------- | ------------------------------------------ |
 | Wi-Fi-Steckdose Gen 3    | Modellname (`Mill HeaterGen3Socket`) /`additional-socket-mode` | Feuchtigkeit, zusätzlicher Steckdosenmodus |
-| Paneelheizung Gen 3      | Modellname /`limited-heating-power`, `pid-parameters`           | Leistungsbegrenzung                        |
-| Konvektionsheizung Gen 3 | Modellname                                                      | –                                          |
-| Ölheizung Generation 3   | Modellname /`oil-heater-power`                                  | Leistungsstufe 40/60/100 %                 |
+| Paneelheizung Gen 3      | Modellname /`limited-heating-power`, `pid-parameters`          | Leistungsbegrenzung                        |
+| Konvektionsheizung Gen 3 | Modellname                                                     | –                                          |
+| Ölheizung Generation 3   | Modellname /`oil-heater-power`                                 | Leistungsstufe 40/60/100 %                 |
 
 Der Adapter erkennt den Typ anhand des vom Programm gemeldeten Modellnamens. `GET /status` Zusätzlich werden optionale Endpunkte geprüft, sodass auch unbekannte Modellnamen verarbeitet werden können. Mehrere Geräte pro Instanz werden unterstützt. Geräte der Generationen 1 und 2 verfügen über keine lokale API und werden daher nicht unterstützt (verwenden Sie hierfür Cloud-basierte Lösungen).
 
 ## Merkmale
 
 - **Jeder Wert existiert genau einmal.** Schreibbare Werte enthalten den Gerätewert (ack=true) und dienen gleichzeitig als Anzeige und Aktor – es gibt keine separate, schreibgeschützte Kopie.
-- `control.*`: Zieltemperatur (Normalbetrieb), Betriebsmodus (die vier Mühlenmodi plu&#x73;** `Switch` ** ), Ein-/Ausschalten des Thermostats, Neustart
+- `control.*`: Zieltemperatur (Normal), Betriebsmodus (die vier Mill-Modi plus ** `Switch` **), Ein/Aus des Thermostats, Neustart
 - **Ein-/Ausschalten wie bei einem Thermostat** (siehe unten): EIN kehrt zum letzten Thermostatmodus zurück, AUS schaltet immer aus; Dauerheizung ohne Thermostat nur im Betriebsmodus `Switch`
 - `settings.*` (beschreibbar): Kalibrierungs-Offset, Kindersicherung, Gewerbesperre, Anzeigeeinheit, vorausschauende Heizung, Cloud-Kommunikation (nach einem Neustart des Geräts), Hysterese über/unter dem Zielwert, Komfort-/Schlaf-/Abwesenheitstemperaturen, Erkennung offener Fenster und ihre fünf Parameter, Ölheizungsleistungsstufe, Leistungsgrenze des Heizpaneels, zusätzlicher Steckdosenmodus, Zeitzonen-Offset, Reglertyp (PID nur für Heizpaneele), Grenzen der Gewerbesperre, PID-Parameter (Heizpaneele), **Wochenprogramm, einmalige Timer und Urlaub** (lesbares JSON, siehe unten); `info.customName` benennt das Gerät um
 - Nur lesbar: Raumtemperatur (kalibriert und Rohdaten), Luftfeuchtigkeit (Steckdosen), **aktive Zieltemperatur** (der aktuell vom Gerät geregelte Wert, z. B. des laufenden Wochenprogramms), Heizleistung, Steuersignal, Heizbetrieb (Relais), **aktive Verriegelung** , offenes Fenster erkannt, Cloud-Verbindung
@@ -54,7 +64,7 @@ Jedes Gerät wird erstellt als `mill-local.0.<mac>` (12 Hexadezimalstellen) mit 
 - **Erreichbar** bedeutet: Das Gerät hat die letzte Umfrage mit gültigen Daten beantwortet. Eine Umfrage ist `GET /control-status` Und `GET /set-temperature` (Normalbetrieb); die Einstellungen werden in jedem _Einstellungsintervall_ ebenfalls ausgelesen. Anfragen an ein Gerät werden **nacheinander** gesendet (das Gerät bearbeitet jeweils nur eine Anfrage); mehrere Geräte werden unabhängig voneinander und zeitversetzt abgefragt.
 - Eine Anfrage schlägt fehl bei: keiner Verbindung, keiner Antwort innerhalb des Zeitlimits (auch wenn ein Gerät die Verbindung annimmt, aber nie antwortet oder nur sporadisch Daten sendet), HTTP-Fehler, einer Antwort, die nicht im JSON-Format vorliegt oder leer ist, einer Antwort mit einem `status` außer `ok` oder ein `control-status` Betriebsmodus und Temperatur werden nicht berücksichtigt. Eine fehlgeschlagene Abfrage **ändert keinen Wert** – alle Zustände behalten ihren letzten gültigen Wert (mit Bestätigung) und Zeitstempel.
 - Nach **drei fehlgeschlagenen Abfragen in Folge** wird das Gerät als offline gezählt: `<mac>.info.online = false` Es wird eine Warnung im Protokoll protokolliert (einmalig mit Angabe des Grundes) und, falls aktiviert, wird die MAC-Adresse des Geräts im Netzwerk gesucht (maximal alle 30 Minuten). Die erste gültige Antwort stellt die Verbindung wieder her (Informationen dazu werden im Protokoll protokolliert).
-- ** `info.connection` ** Ist `true` solange mindestens ein konfiguriertes Gerät erreichbar ist, `false` Wenn keines verfügbar ist (oder kein Gerät konfiguriert ist), wird angezeigt, welches Gerät offline ist. `<mac>.info.online` (auch auf der Gerätekarte).
+- ** `info.connection` ** ist `true`, solange mindestens ein konfiguriertes Gerät erreichbar ist, `false`, wenn keines erreichbar ist (oder kein Gerät konfiguriert ist). Welches Gerät offline ist, zeigt `<mac>.info.online` (auch auf der Gerätekarte).
 - **Befehle** werden hinter einer laufenden Abfrage in eine Warteschlange gestellt und direkt im Anschluss gesendet. Messwerte, die vor einem Befehl begonnen haben, überschreiben dessen Ergebnis nicht; das Gerät wird unmittelbar danach erneut ausgelesen. Wenn die Instanz stoppt, wird die laufende Anfrage abgebrochen und die in der Warteschlange befindlichen Befehle werden **nicht** gesendet.
 - Die Geräte können keine Änderungen übertragen: Eine Änderung auf dem Gerät (Tasten, App) wird erst bei der nächsten Abfrage sichtbar.
 
@@ -80,12 +90,12 @@ Es gibt bewusst **keine Konfigurationsoptionen** für die Karten (keine Suche, H
 - In `Independent device` ein einmaliger Timer der Art `Off` /`AlwaysHeating` meldet die gleichen Werte wie `Switch` bei geöffnetem / geschlossenem Relais (`set_temperature` 0 / 99). Der Adapter unterscheidet sie anhand der ausgelesenen Timer (der zuletzt abgelaufene Timer); ein am Gerät eingestellter Timer wird bei der nächsten Abfrage der Einstellungen angezeigt. Abgeleitet aus der API-Beschreibung, noch nicht auf einem realen Gerät getestet.
 - Im Modus `Independent device` Eine neue Zieltemperatur tritt nur in Kraft, wenn `set-temperature-in-independent-mode-now` Der Adapter sendet es automatisch.
 - `POST /open-window` Und `POST /hysteresis-parameters` Der vollständige Parametersatz wird benötigt; der Adapter liest zuerst die aktuellen Werte und ändert nur den zuletzt geschriebenen Wert.
-- **Ein/Aus:** `control.power` (Rolle `switch.power`) ist der Ein-/Ausschalter des **Thermostats** , wie er von Visualisierungen (Material, Alexa, Lovelace usw.) neben der Zieltemperatur erwartet wird, und entspricht dem Schalter auf der Gerätekarte. **EIN** stellt den letzten Thermostatmodus wieder her (`Control individually`, `Weekly program` oder`Independent
-  device `; Standard` Control individually `) – Im Thermostatmodus werden keine Daten gesendet. **OFF** schaltet den Betriebsmodus ein.` Off `. Lesen:` true ` = eingeschaltet (dasselbe wie` status.switchedOn ` Ob das Relais momentan geschlossen ist, ist` status.heating` Die
-- **Dauerheizung ohne Thermostat nur im Betriebsmodus `Switch` ** (ein Adaptermodus): geschrieben an `control.operationMode` Es beginnt mit geöffnetem Relais; in diesem Modus `control.power` Schaltet (EIN) und öffnet (AUS) das Relais unabhängig vom Wochenprogramm und der Zieltemperatur. `Switch` =`Independent device` mit dem Relais erzwungen über `set-temperature-in-independent-mode-now` 99 (ein) / 0 (aus) – verifiziert an einer Wi-Fi Socket Gen 3. Um wieder über den Thermostat zu heizen, wählen Sie einen Thermostatmodus. `current_power` Die Leistungsaufnahme beträgt 0 W, wenn nichts an eine Steckdose angeschlossen ist, und `switched_on` blieb `false` während das Relais geschlossen war; der Adapter nutzte daher das Steuersignal.
+- **Ein/Aus:** `control.power` (Rolle `switch.power`) ist das Ein/Aus des **Thermostats**, so wie Visualisierungen (Material, Alexa, Lovelace ...) es neben der Zieltemperatur erwarten, und entspricht dem Schalter auf der Gerätekarte. **ON** kehrt zum letzten Thermostat-Modus zurück (`Control individually`, `Weekly program` oder `Independent
+  device `; Standard ` Control individually `) - in einem Thermostat-Modus wird nichts gesendet. **OFF** setzt den Betriebsmodus auf ` Off `. Lesen: ` true ` = eingeschaltet (entspricht ` status.switchedOn `). Ob das Relais gerade geschlossen ist, zeigt ` status.heating`.
+- **Dauerheizen ohne Thermostat nur im Betriebsmodus `Switch` ** (ein Adaptermodus): Wird `control.operationMode` geschrieben, startet es mit geöffnetem Relais. In diesem Modus schließt `control.power` das Relais (ON) und öffnet es (OFF), unabhängig vom Wochenprogramm und der Zieltemperatur. `Switch` = `Independent device`, wobei das Relais über `set-temperature-in-independent-mode-now` 99 (ein) / 0 (aus) erzwungen wird - verifiziert an einer Wi-Fi Socket Gen 3. Um wieder per Thermostat zu heizen, wählen Sie einen Thermostatmodus. `current_power` beträgt 0 W, wenn nichts in eine Steckdose eingesteckt ist, und `switched_on` blieb `false`, solange das Relais geschlossen war; daher verwendet der Adapter das Steuersignal.
 - **Bis Version 0.3.x** `control.power = true` umgeschaltet auf `Switch` bei geschlossenem Relais (Dauerheizung) und dem gelesenen Wert des Relais. Skripte, die verwendet wurden `control.power` als "Heizen jetzt" gelesen `status.heating` stattdessen.
 - **Typdetektor:** das Gerät (und seine `control` Kanal) wird als ein Thermostat erkannt: Sollwert `control.targetTemperature` tatsächliche Temperatur `sensor.temperature` Luftfeuchtigkeit, Ein/Aus `control.power` Die voreingestellten Temperaturen von `settings.*` Die Rohtemperatur und das aktive Ziel nutzen daher die Rollen `level` /`value` (mit der Einheit °C).
-- **Zeit, Wochenprogramm, Timer, Urlaub:** Das Gerät verfügt über keine batteriegepufferte Uhr und keine API zum Einstellen der Zeit. Nach jedem Start fragt es:** `pool.ntp.org` ** via NTP (im DNS-Log sichtbar; bei deaktivierter Cloud-Kommunikation werden keine weiteren Anfragen gestellt). **Zuvor prüft es die Internetverbindung mit einem ICMP-Ping an `4.2.2.1` ** (Eingebaut; beobachtet an einem Wi-Fi Socket Gen 3): Ohne Standardgateway wird xxx1 angenommen, und ohne Ping-Antwort wird nie die Uhrzeit abgefragt. DHCP-Option 42 (NTP-Server) wird nicht verwendet. Vollständige lokale Konfiguration, die funktioniert: Gateway via DHCP, Firewall lässt nur ICMP-Echo vom Gerät zu `4.2.2.1` (alles andere im Internet ist blockiert), und `pool.ntp.org` verweist auf einen lokalen NTP-Server, z. B. mit einer DNS-Umschreibung nur für die IoT-Clients (AdGuard: `||pool.ntp.org^$dnsrewrite=NOERROR;A;<ntp-server>,client=<iot-net>` Das Gerät wiederholt die DNS-Abfrage dann etwa alle 2 Minuten. Überprüfung: Ein wöchentlicher Programmeintrag wird zur erwarteten Minute aktiviert. Die Zeitzone ist eine separate Einstellung (`timezone-offset`, 1440 = nicht festgelegt); bei der _Option "Zeitzone des Geräts an ioBroker anpassen_ " (Standard) übernimmt der Adapter die Zeitzone vom ioBroker-Host, auch bei Änderungen der Sommerzeit.
+- **Zeit, Wochenprogramm, Timer, Urlaub:** Das Gerät hat keine batteriegepufferte Uhr und keine API, um die Zeit zu setzen. Nach jedem Start fragt es ** `pool.ntp.org` ** per NTP ab (beobachtet im DNS-Log; bei deaktivierter Cloud-Kommunikation fragt es sonst nichts ab). **Zuvor prüft es die Internetverbindung mit einem ICMP-Ping an `4.2.2.1` ** (eingebaut; beobachtet an einer Wi-Fi Socket Gen 3): Ohne Standardgateway nimmt es x.x.x.1 an, und ohne Ping-Antwort fragt es nie nach der Zeit. DHCP-Option 42 (NTP-Server) wird nicht verwendet. Eine vollständig lokale Einrichtung, die funktioniert: Gateway per DHCP, Firewall erlaubt nur ICMP-Echo vom Gerät zu `4.2.2.1` (alles andere ins Internet ist blockiert), und `pool.ntp.org` verweist auf einen lokalen NTP-Server, z. B. mit einem DNS-Rewrite nur für die IoT-Clients (AdGuard: `||pool.ntp.org^$dnsrewrite=NOERROR;A;<ntp-server>,client=<iot-net>`). Das Gerät wiederholt die DNS-Abfrage dann etwa alle 2 Minuten. Prüfung: Ein Wochenprogramm-Eintrag schaltet zur erwarteten Minute. Die Zeitzone ist eine eigene Einstellung (`timezone-offset`, 1440 = nicht gesetzt); mit _Zeitzone des Geräts mit ioBroker synchron halten_ (Standard) setzt der Adapter sie vom ioBroker-Host aus, auch über Sommer- und Winterzeitwechsel hinweg.
   - `settings.weeklyProgram`: `[{"day":"Mon","time":"06:30","type":"Comfort"}, …]` – Heizmodi: Komfort, Schlaf, Abwesenheit, Normal, Aus, ImmerHeizung; gespeichert in Minuten seit Montag 00:00 Uhr; aktiv im Modus `Weekly program` Die
   - `settings.timers`: `[{"time":"2026-10-19T06:30","type":"Normal"}, …]` (Ortszeit) – Typen Normal, Aus, ImmerHeizen; aktiv im Modus `Independent device` Die
   - `settings.vacation`: `{"start":"2026-12-24T08:00","end":"2027-01-02T18:00"}`, `{}` = keine. Alle drei werden im Gerät gespeichert und ausgeführt; der Adapter liest und schreibt sie lediglich.
@@ -112,29 +122,29 @@ Mühlenheizungen sind eine einfache Last für die Überschussregelung (z. B. mit
 2. Speichern und anschließend **die Millheater-Instanz(en) stoppen** : Ein Mill-Gerät beantwortet jeweils nur eine Anfrage; zwei Adapter, die dasselbe Gerät abfragen, führen zu Timeouts.
 3. Verweisen Sie Skripte, Visualisierungen und Aliase auf die neuen IDs (`<mac>` (MAC-Adresse, 12 Hexadezimalstellen):
 
-| Mühlenofen (`millheater.<n>.`)              | Mühlenlokal (`mill-local.<n>.<mac>.`)                    | Notiz                                                         |
-| -------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------- |
-| `control-status.ambient_temperature`         | `sensor.temperature`                                      |                                                               |
-| `control-status.raw_ambient_temperature`     | `sensor.temperatureRaw`                                   |                                                               |
-| `control-status.set_temperature` (schreiben) | `control.targetTemperature`                               | Normale Temperatur, auch im ausgeschalteten Zustand ablesbar. |
-| `control-status.set_temperature` (lesen)     | `status.activeTargetTemperature`                          | leer (nicht 0), wenn ausgeschaltet                            |
-| `control-status.operation_mode`              | `control.operationMode`                                   | `Off` anstatt `OFF`, plus `Switch`                            |
-| `control-status.current_power`               | `status.power`                                            |                                                               |
-| `control-status.control_signal`              | `status.controlSignal`                                    |                                                               |
-| `control-status.switched_on`                 | `status.heating`                                          | Relais geschlossen (durch das Steuersignal)                   |
-| `control-status.lock_active`                 | `status.lockActive`                                       |                                                               |
-| `control-status.open_window_active_now`      | `status.openWindowActive` +`settings.openWindowDetection` | zwei boolesche Werte anstelle eines Textes                    |
-| `control-status.connected_to_cloud`          | `status.cloudConnected`                                   |                                                               |
-| `settings.temperature_calibration_offset`    | `settings.calibrationOffset`                              |                                                               |
-| `settings.heating_level_percentage`          | `settings.oilHeaterPower`                                 | Ölheizungen                                                   |
-| `settings.limited_heating_power`             | `settings.limitedHeatingPower`                            | Paneelheizkörper                                              |
-| `settings.additional_mode`                   | `settings.additionalSocketMode`                           | WLAN-Anschluss                                                |
-| `status.name`                                | `info.model`                                              |                                                               |
-| `status.custom_name`                         | `info.customName`                                         | beschreibbar                                                  |
-| `status.version`                             | `info.firmware`                                           |                                                               |
-| `status.mac_address`                         | `info.mac`                                                |                                                               |
-| `status.operation_key`                       | `info.operationKey`                                       |                                                               |
-| `info.connection`                            | `info.connection` /`<mac>.info.online`                    | pro Instanz / pro Gerät                                       |
+| Mühlenofen (`millheater.<n>.`)               | Mühlenlokal (`mill-local.<n>.<mac>.`)                      | Notiz                                                         |
+| -------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------- |
+| `control-status.ambient_temperature`         | `sensor.temperature`                                       |                                                               |
+| `control-status.raw_ambient_temperature`     | `sensor.temperatureRaw`                                    |                                                               |
+| `control-status.set_temperature` (schreiben) | `control.targetTemperature`                                | Normale Temperatur, auch im ausgeschalteten Zustand ablesbar. |
+| `control-status.set_temperature` (lesen)     | `status.activeTargetTemperature`                           | leer (nicht 0), wenn ausgeschaltet                            |
+| `control-status.operation_mode`              | `control.operationMode`                                    | `Off` anstatt `OFF`, plus `Switch`                            |
+| `control-status.current_power`               | `status.power`                                             |                                                               |
+| `control-status.control_signal`              | `status.controlSignal`                                     |                                                               |
+| `control-status.switched_on`                 | `status.heating`                                           | Relais geschlossen (durch das Steuersignal)                   |
+| `control-status.lock_active`                 | `status.lockActive`                                        |                                                               |
+| `control-status.open_window_active_now`      | `status.openWindowActive` + `settings.openWindowDetection` | zwei boolesche Werte anstelle eines Textes                    |
+| `control-status.connected_to_cloud`          | `status.cloudConnected`                                    |                                                               |
+| `settings.temperature_calibration_offset`    | `settings.calibrationOffset`                               |                                                               |
+| `settings.heating_level_percentage`          | `settings.oilHeaterPower`                                  | Ölheizungen                                                   |
+| `settings.limited_heating_power`             | `settings.limitedHeatingPower`                             | Paneelheizkörper                                              |
+| `settings.additional_mode`                   | `settings.additionalSocketMode`                            | WLAN-Anschluss                                                |
+| `status.name`                                | `info.model`                                               |                                                               |
+| `status.custom_name`                         | `info.customName`                                          | beschreibbar                                                  |
+| `status.version`                             | `info.firmware`                                            |                                                               |
+| `status.mac_address`                         | `info.mac`                                                 |                                                               |
+| `status.operation_key`                       | `info.operationKey`                                        |                                                               |
+| `info.connection`                            | `info.connection` / `<mac>.info.online`                    | pro Instanz / pro Gerät                                       |
 
 Die Geschichte der alten Staaten wird nicht übertragen.
 

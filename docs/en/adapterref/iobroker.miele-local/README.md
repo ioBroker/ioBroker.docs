@@ -50,6 +50,9 @@ so the page stops at a spinning wheel and you read the address out of the browse
 GroupID and GroupKey are then stored in the instance configuration, the key encrypted. You never
 need this procedure again.
 
+**US accounts.** Log in with country `us`; there is no US REST host, so the adapter reads the
+GroupKey from region **EU**. After that everything runs locally as usual.
+
 **Login fails with `invalid_request … unknown contextId`?** Miele's login service switches between
 two domains during sign-in and loses its session when an ad blocker or strict third-party cookie
 protection interferes. Open the login page in a private window without extensions.
@@ -118,8 +121,12 @@ their buttons with them, VIS can do the same.
 ### `info` — what the appliance is
 
 `connected`, `techType`, `fabNumber`, `matNumber`, `deviceType`, `xkmType`, `xkmVersion`,
-`protocolVersion`, `operatingHours`, and the poll counters `pollTotal`, `pollErrors`,
-`pollRetries`, `pollErrorRate`. `lastError` holds the reason the last request failed.
+`localControl`, `protocolVersion`, `operatingHours`, and the poll counters `pollTotal`,
+`pollErrors`, `pollRetries`, `pollErrorRate`. `lastError` holds the reason the last request failed.
+
+`localControl` is derived from `xkmType` and tells you at a glance whether the appliance can be
+controlled locally: `no` for the read-only EK057 class (every DOP2 write answers 404), `yes` for
+the EK057S class (DOP2 and commands accepted), `unknown` for other or missing module types.
 
 ### `eco` — energy and water
 
@@ -360,6 +367,16 @@ engineering work of the projects `MieleRESTServer` (akappner),
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.7.0 (2026-12-03)
+- (SmarthomeElektroniker) Control: on **HTTP 404** the comment `c` of a rejected command now states clearly that the module offers no local DOP2 control (read-only, EK057 class) instead of the misleading „is MobileStart enabled?“ question. Other HTTP errors keep the MobileStart hint. Thanks to gr2m for the detailed field report (Issue #25)
+- (SmarthomeElektroniker) New state `info.localControl`, derived from `xkmType`: `no` for the read-only EK057 class, `yes` for the EK057S class (DOP2 and commands accepted), `unknown` otherwise — so you can see at a glance whether your appliance is locally controllable
+- (SmarthomeElektroniker) **Privacy fix** in the anonymised leaf scan (`scanJsonAnonym`): the BSSID of the access point in leaf `14/1568` (field 14) is now masked reliably — even a purely numeric BSSID that the MAC detection does not recognise. The radio diagnostics (frequency, channel, RSSI) stay visible (Issue #25)
+- (SmarthomeElektroniker) Leaf scan no longer hangs: if a scan started while an EK057S appliance was off, the wake check answered 500 repeatedly and the scan stopped counting forever. A status change now re-enables the wake check. Status 12 (service / empty water tank, e.g. DGC 7880 X) is scanned instead of blocking the scan (Issue #25)
+- (SmarthomeElektroniker) `DishWasherProgramId` 217 is „Normal“ (G7766, Issue #25)
+- (SmarthomeElektroniker) **Privacy fix** in the debug log: some appliances (e.g. the tumble dryer TE100CWP) append the full serial number to `TechType`; the short appliance label in log lines (model + last four digits) printed it anyway. The model name is now cut off before the number. Thanks to Merlin123 for the field report
+- (SmarthomeElektroniker) More diagnostics at log level debug: the raw `/State` answer (without `ExtendedState`) whenever it changes, the HTTP status of DOP2 leaf `2/256` (live remaining/elapsed time) whenever it changes, and the reason whenever the leaf scan starts waiting (during a programme it only asks after 10 minutes without a status change, then at most once a minute). This helps to find out why remaining time and progress stand still on some appliances (forum report by Merlin123)
+- (SmarthomeElektroniker) README: note for US accounts (log in with country `us`, GroupKey read from region EU, no US REST host) and a table of known appliances by XKM type (EK057 read-only vs. EK057S full DOP2 control)
+
 ### 0.6.1 (2026-11-24)
 - (SmarthomeElektroniker) `state.mobileStart` read the wrong element of `RemoteEnable`. The appliance reports `[remote control, SmartGrid, MobileStart]` in the same order as the Miele cloud (`fullRemoteControl`, `smartGrid`, `mobileStart`); until now the second element (SmartGrid) was shown as MobileStart, so MobileStart stayed `false` and washing machines with SmartGrid enabled showed it as `true`. New states `state.fullRemoteControl` (all appliances) and `state.smartGrid` (washing machines, dryers, washer-dryers). Thanks to Reinfelderjung for the precise report with raw values
 - (SmarthomeElektroniker) German: washing machine programme 50 (`dark_garments`) is now „Dunkles“ (was „Dunkles/Jeans“, which is programme 10048 `dark_jeans`), as shown on a WCR860. **Visible change:** the German `state.programText` changes accordingly

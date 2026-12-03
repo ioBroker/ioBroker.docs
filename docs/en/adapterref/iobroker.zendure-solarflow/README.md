@@ -125,6 +125,7 @@ Per device (`<productKey>.<deviceKey>.adapterAutomation.*`):
 | `acChargingAllowed`            | Only for devices that can charge by AC but are not AC-only (e.g. SF 800 / 2400 Pro, Hyper 2000): charge this device from grid surplus like an AC-only device (default `false`).                                                                                                                                                                                                                                                                                 |
 | `disableAcCharging`            | Only for AC-only devices (e.g. SF 2400 AC, SF 1600 AC+, SF 3000/4000 Mix AC+): the automation never charges this device from the grid - neither from surplus nor by `forceAcCharging`. A device that is charging stops at 0 W right away (default `false`).                                                                                                                                                                                                     |
 | `feedInSolarOnly`              | Not for AC-only devices: feed in at most the current solar input, so the battery is not discharged. **Note:** this only applies while the solar input is above 50 W - at or below 50 W (e.g. at night) the device may feed in from its battery as usual (default `false`). The adapter never switches it by itself - set it from your own script, e.g. during a low-price window of a dynamic electricity tariff, to save the battery for more expensive hours. |
+| `disableDischarge`             | Never discharge the battery for feed-in: like `feedInSolarOnly` while the solar input is above 50 W, but at or below 50 W (e.g. at night) the device doesn't feed in at all. AC-only devices (no solar input) don't feed in at all. Charging (surplus or `forceAcCharging`) is still possible. Takes precedence over `feedInSolarOnly` (default `false`). The adapter never switches it by itself.                                                           |
 | `suggestedInverseMaxPower`     | Read-only. Maximum output power the automation uses for this device, calculated from SOC and the lowest cell voltage to protect the battery.                                                                                                                                                                                                                                                                                                                    |
 | `suggestedInverseMaxPowerInfo` | Read-only. Reason for the current suggested value.                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `status`                       | Read-only. Status code of what the automation currently wants this device to do, see table below.                                                                                                                                                                                                                                                                                                                                                               |
@@ -178,6 +179,10 @@ For more details and for information on how to disable error reporting, see the 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 6.5.0 (2026-12-03)
+
+- Adapter automation: New per-device state `disableDischarge` to block feeding in from the battery entirely - like `feedInSolarOnly`, but also at or below 50 W solar input (e.g. at night); charging is still possible
+
 ### 6.4.2 (2026-11-22)
 
 - zenSDK: Disable HTTP keep-alive for local requests to avoid reusing connections closed by the device. Requests can still time out if a device is unavailable or responds too slowly.
@@ -196,12 +201,6 @@ For more details and for information on how to disable error reporting, see the 
 
 - Adapter automation: Fixed energy being moved from one battery into another - battery feed-in of a device was counted as surplus, so AC-only devices charged from it
 - Adapter automation: A charge keep-alive alone no longer keeps surplus charging running without a confirmed surplus, so it is released after 3 minutes as intended
-
-### 6.3.1 (2026-11-09)
-
-- Smart Meter 3CT announced via mDNS as `smartMeter3CT-S` is now auto-created
-- Solarflow 3000 Mix AC+, 4000 Mix AC+ and 4000 Mix Pro: `acMode` is no longer reset to 0 by the device automation (standby via zenSDK, and HEMS initialization)
-- zenSDK devices: New control state `control.chargeMaxLimit` to set the highest acceptable charge power (100 W up to the device's maximum input power)
 
 For older changes see CHANGELOG_OLD.md.
 

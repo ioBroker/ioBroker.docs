@@ -319,6 +319,8 @@ on('onvif.0.192_168_178_100_80.events.RuleEngine/CellMotionDetector/Motion', (ob
 - (GermanBluefox) Added ignore list for camera IPs (#391)
 - (GermanBluefox) Fixed warning about missing connection object (#391)
 - (GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
+- (GermanBluefox) Fixed a crash on a remote command when the camera is not connected
+- (GermanBluefox) Translated the remaining labels in the settings and updated the CI check action
 - (GermanBluefox) Fixed: writing `remote.refresh` (as the README called it) now reads the infos again like `remote.Refresh`
 - (GermanBluefox) Added the option `base64: true` to the message "getSnapshot": the picture comes as a base64 string instead of a serialized Buffer
 

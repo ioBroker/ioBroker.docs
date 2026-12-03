@@ -3,8 +3,28 @@
         <title><![CDATA[ ioBroker Blog ]]></title>
         <description><![CDATA[Новости, объявления и идеи о ioBroker]]></description>
         <link>https://www.iobroker.com/blog</link>
-        <lastBuildDate>Wed, 04 Nov 2026 06:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 02 Dec 2026 06:00:00 GMT</lastBuildDate>
         <ttl>1440</ttl>
+        <item>
+            <title><![CDATA[Голосовой ассистент с ioBroker: полное руководство]]></title>
+            <description><![CDATA[
+                <p>«ioBroker, выключи свет в гостиной.» С ноября это работает не только в лаборатории, но и с готовыми колонками, через браузер и, если хотите, полностью без облака. В нашей [статье о ИИ в ioBroker](https://www.iobroker.com/blog/2026_10_26) мы представили Smart Assistant. Теперь речь о практике: что умеет ассистент, какое оборудование нужно, как настроить его шаг за шагом и когда имеет смысл локальная обработка, а когда облако.</p>
+            ]]></description>
+            <link>https://www.iobroker.com/blog/2026_12_02</link>
+            <guid isPermaLink="true">https://www.iobroker.com/blog/2026_12_02</guid>
+            <dc:creator><![CDATA[ ioBroker ]]></dc:creator>
+            <pubDate>Wed, 02 Dec 2026 06:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Ежемесячный обзор ioBroker за ноябрь 2026]]></title>
+            <description><![CDATA[
+                <p>В ноябре latest-репозиторий вырос с 835 до 891 адаптера, а в stable сейчас 710. 62 новых адаптера мы представляем в этом выпуске, так много за один месяц бывает нечасто, плюс 14 старых знакомых, которым удалось перейти в stable.</p>
+            ]]></description>
+            <link>https://www.iobroker.com/blog/2026_11_30</link>
+            <guid isPermaLink="true">https://www.iobroker.com/blog/2026_11_30</guid>
+            <dc:creator><![CDATA[ ioBroker ]]></dc:creator>
+            <pubDate>Mon, 30 Nov 2026 06:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[Ежемесячный обзор ioBroker за октябрь 2026 года]]></title>
             <description><![CDATA[

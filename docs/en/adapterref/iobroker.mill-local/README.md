@@ -3,6 +3,19 @@ chapters: {"pages":{"en/adapterref/iobroker.mill-local/README.md":{"title":{"en"
 ---
 ![Logo](admin/mill-local.png)
 
+> [!IMPORTANT]
+> **This adapter is no longer maintained – please switch to [ioBroker.millheater](https://github.com/webbummler/ioBroker.millheater).**
+>
+> My goal is good adapters for ioBroker. Two adapters for the same Mill devices help nobody, so from now on I am
+> working together with webbummler on his adapter **millheater** and bringing the features of mill-local into it.
+> Please switch to millheater. Existing installations of mill-local keep running, but they will not receive any
+> further updates.
+>
+> Many thanks to André (webbummler) for the open collaboration and to everyone who tested mill-local!
+>
+> - Adapter: https://github.com/webbummler/ioBroker.millheater
+> - Forum: https://forum.iobroker.net/topic/85777
+
 # ioBroker.mill-local
 
 [![NPM version](https://img.shields.io/npm/v/iobroker.mill-local.svg)](https://www.npmjs.com/package/iobroker.mill-local)

@@ -106,6 +106,37 @@ _This project is not affiliated with Alpha Innotec, Novelan, ait-deutschland Gmb
 //### **WORK IN PROGRESS**
 
 ## Changelog
+### 2.0.1 (2026-12-03)
+
+- Hardened ZIP shutoff handling and timer safety in `src/zipManager.ts`: prevented state-change feedback loops on failed stops by always acknowledging `Activate_Zip` (`ack: true`), keeping unconfirmed stops visible via `Virtual_ZIP_Status = true`, and scheduling bounded backoff retries (max. 3 attempts: 5 s / 10 s / 15 s); guaranteed automatic shutoff timers independently of database/display state writes (`Virtual_ZIP_Remaining_Time`) and replaced existing timers only after scheduling the new timer
+- Fixed concurrent PV evaluations and Compact-Mode instance isolation in `src/pvManager.ts`, `src/actionHandlers.ts`, `src/logger.ts`, and `src/main.ts`: concurrent `evaluatePvBoost()` and `deactivateBoost()` calls now await the actual pending hardware operation and propagate its result or error; moved all PV runtime state, timers, and sensor caches into per-instance `WeakMap` storage (`isPvBoostActive(adapter)`, `isPvWaitingForCycleEnd(adapter)`) and refactored `logger.ts` with per-instance `WeakMap` + `AsyncLocalStorage` contexts (`runWithLoggerContext`, `unregisterLogger`)
+- Unified custom datapoint validation in `src/objectManager.ts`, `src/virtualStates.ts`, and `src/main.ts`: introduced shared `getValidatedCustomStates()` across object creation, cleanup, polling (`updateCustomStates`), and write handling so colliding custom names (e.g. `WW Vorlauf` vs. `WW_Vorlauf`) can no longer overwrite the accepted value during polling
+- Added temporal event debouncing (300 ms window, 1000 ms max wait) for rapid foreign heating circuit sensor updates in `src/heatingCircuitManager.ts` with `dispose()` timer cleanup in `onUnload()`, while keeping `init()` and `onHeatpumpPoll()` immediate
+- Expanded the Mocha regression test suite in `src/main.test.ts` (and enabled `"mocha"` types in `tsconfig.json`) to cover ZIP feedback-loop protection, DB-error-resilient shutoff timers, parallel PV evaluation promises, custom collision protection during polling, two-instance Compact-Mode isolation (PV & logger), and heating circuit debouncing
+
+### 2.0.0 (2026-12-02)
+
+- Added running heating cycle extension (`CycleOpt-Extend`) in `src/main.ts`: when an active heating cycle approaches its shutoff threshold (`return >= target + hysteresis - 0.5 K`) while a DHW lock time is ending within 25 minutes and DHW demand exists, the adapter gently extends the cycle via `heating_temperature` (wear-free via SHI Holding 23 / `10002` in Modbus Hybrid mode, capped at a 35-minute safety limit) until DHW seamlessly takes over without a compressor stop
+- Added virtual status datapoints `Information.08_OperatingState.cycle_optimization_active` (boolean) and `Information.08_OperatingState.adapter_override_state` (descriptive override state for cycle extension, pre-heat, after-DHW heating, DHW coupling, forced heating, and PV boost) for Grafana overlays and timeline visualizations
+- Updated `src/historyConfigurator.ts` to automatically include `cycle_optimization_active` and `adapter_override_state` in the `hist_log_pv_boost` logging group
+- Updated `<luxtronik-cycle-timeline>` (`admin/webcomponents/luxtronik-cycle-timeline.js` / `.json`) to use `adapter_override_state` as default Track 3, subscribe live to custom Track 3 states, automatically detect the adapter's configured `history_instance`, and color-code cycle coupling, DHW coupling, and PV boost phases
+
+### 1.7.1 (2026-12-02)
+
+- rework
+
+### 1.7.0 (2026-12-02)
+
+- Hardened hardware write safety across `rawFunctions.ts`, `modbusManager.ts`, and `main.ts`: added central input validation (rejecting `NaN`, `Infinity`, invalid parameter IDs, and Int32/Int16 overflows instead of serializing `0`), explicit error propagation for firmware-protected (`V1.90`/`V2.90`) and failed Modbus/TCP writes, serialized TCP read/write queuing, and proper buffering for fragmented TCP write responses
+- Hardened circulation pump (ZIP) control in `zipManager.ts` and `main.ts`: serialized concurrent ZIP operations to prevent corrupting `originalZipConfig`, enforced persistent crash-recovery storage (`hidden.zip_original_config`) before any controller modification with automatic startup recovery, added rollback for partial deaeration writes, isolated per-relay shutdown error handling (keeping `Virtual_ZIP_Status = true` on unconfirmed stops), prioritized ZIP shutdown during `onUnload()`, and fixed overnight schedule windows (`22:00–06:00`) including previous-day overhang
+- Fixed telemetry and control reliability in `main.ts` and `actionHandlers.ts`: separated `CMD 3003` parameter and `CMD 3004` live-telemetry checks (skipping control/COP on missing live data and flagging `info.connection = false` after repeated partial failures), deduplicated offline notifications, validated `config.interval` against `NaN`, guarded forced hot water and forced heating against missing/implausible sensors (clamping hot water targets to `30–70 °C`), applied `sync_hotwater_temperature_hysteresis` in `setIdleDefaults()`, and removed the false-positive `initValues[6]` cooling visibility trigger
+- Fixed strict time and date conversion in `convert.ts` and `main.ts`: rejected invalid timer strings (`99:99`, trailing text) and impossible calendar dates, separated clock times from durations, and added `dateStringToUnixSeconds()` for writable `role: 'date'` parameters (e.g. vacation dates)
+- Fixed external heating circuit sensor routing and startup cleanup in `main.ts`, `objectManager.ts`, and `heatingCircuitManager.ts`: routed foreign sensor updates to `HeatingCircuitManager` (including in read-only mode), protected `Information.18_HeatingCircuits.*` during startup cleanup, preserved `is_stable_heating` during mid-cycle sensor updates, coalesced concurrent recalculations, shared a single cached object tree on startup, and added naming-collision detection for `Custom.*` datapoints
+- Hardened COP/JAZ and energy meter calculations in `copManager.ts` and `virtualStates.ts`: prevented missing meter readings (`null`) from resetting references to `0`, added full atomic rollback for buckets and meter references on database errors, validated and auto-repaired malformed `history_7d` JSON, replaced the rigid monotonic freeze with debounced reset detection, added optional ZWE backup heater energy (`P1059` / `include_zwe_in_heating_energy`) support, and built timer JSON tables directly from the in-memory `rawParams` snapshot with diff caching
+- Improved PV surplus management in `pvManager.ts`: fixed midnight-spanning night lock and night emergency stop, added a 100 W real net surplus start guard against heat pump self-triggering, batched initial sensor loading, switched minimum-runtime checks to actual compressor runtime (`Time_WPein_akt` / `VD1out`), updated boost/reset flags only after confirmed hardware writes, and added sensor freshness validation with a periodic watchdog
+- Improved firmware update checks and automated DTA backups in `updateManager.ts`, `backupManager.ts`, `admin/jsonConfig.json`, and `io-package.json`: switched update notifications to version-based tracking (`hidden.update_manager.last_notified_version`), enabled TLS certificate verification with HTTP status and size limits, protected DTA backups against concurrent runs, HTML error pages, and oversized downloads (20 MB limit), and added optional timestamp-sorted retention (`autoBackupMaxFiles`, `autoBackupRetentionDays`)
+- Replaced the placeholder test in `src/main.test.ts` with an isolated Mocha regression test suite covering hardware write validation, TCP fragmentation, ZIP serialization/recovery, COP atomic rollbacks, heating circuit stability, PV guards, and backup retention
+
 ### 1.6.0 (2026-12-02)
 
 - Added missing cooling configuration parameters (`cooling_release_temperature` `P0110`, `cooling_start_after_hours` `P0850`, `cooling_stop_after_hours` `P0851`) under `Settings.12_Cooling`
@@ -115,32 +146,6 @@ _This project is not affiliated with Alpha Innotec, Novelan, ait-deutschland Gmb
 - Added Cooling efficiency tracking (**EER / SEER**) under `Information.16_Efficiency.Cooling.*` (_Today_, _Last 7 Days_, _Current Month_, _Current Year_) in `copManager.ts` and `<luxtronik-cop-cockpit>`, cleanly separating cooling cycles (`WP_BZ_akt = 7`) from the heating/DHW `Total` COP/JAZ bucket so summer cooling power does not skew annual heating efficiency
 - Fixed PV sunset cutoff (`src/pvManager.ts`) across midnight by calculating both local sunrise and sunset (blocking new PV boost starts from `sunset - buffer` through `sunrise` instead of unlocking at `00:00`) and added an astronomical night fail-safe to automatically deactivate lingering boosts after sunset
 - Added optional separate datapoints for grid import (`pv_grid_import_dp`) and battery discharge (`pv_battery_discharge_dp`) in the PV surplus configuration so unidirectional export/charge meters can be balanced accurately alongside heat pump power compensation, plus detailed `(Grid / Bat / WP)` surplus breakdown logging
-
-### 1.5.1 (2026-12-01)
-
-- Fixed false short-circuit warnings in `HeatingCircuitManager` during heat pump idle/standstill by gating hydraulic evaluations behind a valid snapshot or active stable heating cycle (added `waiting_cycle` status) and requiring a positive return temperature deviation above average instead of triggering on low spread alone
-- Updated `<luxtronik-heating-circuits>` to display a neutral `Warte auf Takt` badge for `waiting_cycle` and exclude waiting circuits from the issues-only filter
-
-### 1.5.0 (2026-12-01)
-
-- Added optional **Heating Circuits & Balancing Assistant** (`Information.18_HeatingCircuits.*`) supporting external return and room temperature sensors (MQTT, Zigbee, ESPHome, 1-Wire, etc.) with per-sensor calibration offsets
-- Added multi-manifold support (e.g. Ground Floor / Upper Floor) with dedicated manifold supply sensors, supply temperature drop calculation vs. heat pump, and optional per-manifold flow sensors
-- Added hydraulic pipe calculations based on standard pipe cross-sections (14×2, 16×2, 17×2, 20×2 mm), circuit lengths, and flow rates: automatic total flow sum (`l/min` & `l/h`), circuit water volume, flow velocity (`m/s`), estimated loop transit time, and expected thermal front arrival timestamps
-- Added automatic stable heating cycle snapshots (`WP_BZ_akt = 0` & `VD1out = true`) with dynamic stabilization time extended automatically for long loop transit times, combined thermal-first balancing recommendations, and snapshot persistence across restarts
-- Added new `@iobroker/web-components` widget `<luxtronik-heating-circuits>` for Aura, VIS-2, and WebUI featuring manifold grouping, Snapshot/Live toggle, issues-only filter, return deviation bars, room badges, thermal front arrival indicators, and flow velocity hints
-- Redesigned Admin UI (`admin/jsonConfig.json` & `generateConfig.ts`) from 14+ tabs into 6 clearly grouped main tabs (`Connection`, `Control & Pumps`, `Automation & PV`, `Analytics & Circuits`, `Data & History`, `System & Maintenance`) using collapsible panels and a heating circuit accordion (100% backwards-compatible with existing configurations)
-
-### 1.4.1 (2026-11-30)
-
-- Added **History & Charts (InfluxDB / SQL)** configuration tab (`src/historyConfigurator.ts`, `admin/jsonConfig.json`) with a master toggle for full telemetry recording and granular group checkboxes (timeline states, core & source temperatures, pumps/valves, power, inverter frequency, COP/JAZ, energy meters, and counters) while preserving existing retention and interval settings
-- Added `@iobroker/web-components` widget `<luxtronik-cycle-timeline>` for Aura, VIS-2, and WebUI displaying a 3-track live timeline (Compressor 1, Operating Mode, and Adapter/PV Override) with selectable timeframes (`1h`–`24h`), duration tooltips, color legend, and automatic history instance detection
-- Fixed monotonic counter guard in `updateData()` (`src/main.ts`) to apply only to read-only `kWh` energy counters so live power consumption (`current_power_consumption`) and power limit settings properly follow decreasing values
-- Updated `@iobroker/testing` to `6.3.4` for CI workflow compatibility
-
-### 1.4.0 (2026-11-30)
-
-- Added **History & Charts (InfluxDB / SQL)** configuration tab (`src/historyConfigurator.ts`, `admin/jsonConfig.json`) to automatically enable or disable history logging for timeline and chart datapoints while preserving existing retention and interval settings
-- Added `@iobroker/web-components` widget `<luxtronik-cycle-timeline>` for Aura, VIS-2, and WebUI displaying a 3-track live timeline (Compressor 1, Operating Mode, and Adapter/PV Override) with configurable timeframes (`1h`–`24h`), duration tooltips, and color legend
 
 ## License
 

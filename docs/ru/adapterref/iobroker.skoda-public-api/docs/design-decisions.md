@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.skoda-public-api/docs/design-decisions.md
 title: Entwurfsentscheidungen - ioBroker.skoda-public-api
-hash: awDVfZsnj/wUed/ou8r1NiqqIz6uLeGLvH5uPF1FUAQ=
+hash: zbOYITM5qc76UqmWFgiFLBqwUMAp1CIb9vohzqL8ibM=
 ---
 # Entwurfsentscheidungen — ioBroker.skoda-public-api
 
@@ -17,14 +17,14 @@ Quelle: <https://public.api.connect.skoda-auto.cz/docs> , проверьте с�
 | Eigenschaft               | Верт                                                                           |
 | ------------------------- | ------------------------------------------------------------------------------ |
 | Аутентификация            | статишер `X-API-Key`, добавление в приложение MyŠkoda (ab v8.16)               |
-| Key-Gültigkeit            | begrenzt, Ablauf nur через заголовок `X-API-Key-Expires-At` sichtbar            |
+| Key-Gültigkeit            | begrenzt, Ablauf nur через заголовок `X-API-Key-Expires-At` sichtbar           |
 | Key-Bindung               | an die bei der Erstellung ausgewählten VIN-коды                                |
 | Базовый URL               | `https://public.api.connect.skoda-auto.cz/api/v1`                              |
-| Lese-Endpunkte            | genau einer: `GET /vehicles/{vin}` (необязательный `?include=`)                 |
+| Lese-Endpunkte            | genau einer: `GET /vehicles/{vin}` (необязательный `?include=`)                |
 | Schreib-Endpunkte         | 8 POST для запуска/остановки плюс 3 PUT для Ladelimit, Lademodus и Ladeprofile |
 | Ограничение скорости      | **20 запросов/Stunde pro VIN**                                                 |
 | Quota-Verbrauch           | все ответы **далее** 401, 403, 429                                             |
-| Rückmeldung auf Befehle   | `202 Accepted`, **ключ Операция-Статус-Конечная точка**                       |
+| Rückmeldung auf Befehle   | `202 Accepted`, **ключ Операция-Статус-Конечная точка**                        |
 | Список автомобилей        | **существует нет** — VIN должен быть вручную настроен                          |
 | Push-уведомления/веб-хуки | кеине                                                                          |
 
@@ -60,7 +60,22 @@ Der beobachtete Bestätigungsstatus steht getrennt unter `info.commandConfirmati
 
 ### E6 — Интерфейс Befehls: первый раз, кнопки секунд
 
-`<vin>.charging.enabled` (`role: switch`) trägt den **Soll-Zustand** ; `<vin>.charging.start` /`.stop` (`role: button`) erzwingen einen Aufruf. Логическое определение: `true` генау бей `charging.status.state === 'CHARGING'`. `CONNECT_CABLE`, `READY_FOR_CHARGING`, `CONSERVING` синд `false`. Das gilt ebenfalls für die bekannten inaktiven Werte `DISCHARGING` унд `CHARGING_INTERRUPTED`. Fehlende und unbekannte Werte bleiben unbekannt: Der Schalter behält den letzten Wert mit schlechter Qualität; Очередь может быть изменена или отключена. Die optionen Steckerzustände `plugConnectionState` унд `plugLockState` мы работаем отдельно и пользуемся услугами, находящимися вдали от Fahrzeug lädt. Включите, объедините и отключите дизельное топливо, чтобы включить и выключить его. **Begründung:** Coalescing auf einem Soll-Zustand — это тривиальный Vergleich; Кнопки представляют собой эвристический метод. `ack=true` bedeutet **"an die API übergeben"** , nicht "das Auto Hat es Getan" — mehr weiß der Adaptor wegen `202` ohne Status-Endpunkt nicht.
+`<vin>.charging.enabled` (`role: switch`) задаёт **целевое состояние**;
+`<vin>.charging.start` / `.stop` (`role: button`) принудительно вызывают команду.
+Булево отображение: `true` точно при `charging.status.state === 'CHARGING'`.
+`CONNECT_CABLE`, `READY_FOR_CHARGING`, `CONSERVING` - это `false`.
+То же относится к `DISCHARGING`, `CHARGING_INTERRUPTED` и `CHARGING_ERROR`.
+При наличии данных об автомобиле причина ошибки указана в `charging.status.chargingErrorReason`.
+Отсутствующие и неизвестные значения остаются неизвестными. Переключатель
+сохраняет последнее значение с низким качеством; поэтому очередь не должна
+отбрасывать или подтверждать команду остановки как уже выполненную. Необязательные
+состояния разъёма `plugConnectionState` и `plugLockState` читаются отдельно
+и не позволяют сделать вывод о том, заряжается ли автомобиль. Отображение, объединение
+и подтверждение используют одно и то же сопоставление известных активных и неактивных значений.
+**Обоснование:** объединение по целевому состоянию - это тривиальное сравнение;
+для кнопок это была бы эвристика.
+`ack=true` означает **"передано в API"**, а не "автомобиль выполнил это" -
+без эндпоинта статуса адаптер из-за `202` больше ничего не знает.
 
 ### E7 — Объект: 1:1 — Шпигель API
 
@@ -100,7 +115,13 @@ Der Writer übernimmt vorhandene States und Qualitätsflags beim ersten Poll nac
 
 ### E15 — Повторные попытки дифференциала по типу сообщения
 
-См. Таблицу в `implementation-plan.md`, Abschnitt "Fehlerbehandlung". Кернрегель: ** `5xx` verbraucht Quota** → höchstens **ein** Wiederholungsversuch, mit Jitter и nur oberhalb der Befehlsreserve. Бейде `429` sind gratis → dort geduldig sein. Iст. `Retry-After` länger als die Rest-TTL, Befehl sofort als `EXPIRED` верверфен. **Befehls-States entstehen aus derselben Fähigkeitserkennung wie die Lese-States:** Fehlt `auxiliaryHeating` in der Antwort, wird kein `auxiliaryHeating.start` angelegt.
+См. таблицу в `implementation-plan.md`, раздел "Обработка ошибок".
+Основное правило: ** `5xx` расходует квоту** → не более **одной** повторной попытки
+со случайной задержкой (jitter) и только сверх резерва на команды. Оба `429` бесплатны → там
+можно ждать терпеливо. Если `Retry-After` длится дольше оставшегося TTL, команду сразу
+отбрасывают как `EXPIRED`.
+**Состояния команд возникают из того же распознавания возможностей, что и состояния чтения:**
+если `auxiliaryHeating` отсутствует в ответе, состояние `auxiliaryHeating.start` не создаётся.
 
 ### E16 — Прослушивание: ID-база профиля, JSON-подсказка
 
@@ -119,8 +140,9 @@ Entwürfe behalten ausgangsversion. Änderungen aus späteren Опросы, бл
 ## Bekannte Restrisiken
 
 1. **Bang-Bang bleibt ein Kompromiss.** Die Wirksamkeit des Überschussladens entscheidet sich an der App-Einstellung `REDUCED`, nicht am Adapter.
-2. ** `429 vehicle-not-accepting-requests` kommt vom Auto** , nicht von der Quota. Канн Schaltvorgänge blockieren, obwohl Budget da ist. Von außen nicht vorhersehbar.
-3. **API список `v0` ** , Ограничение скорости laut Doku ausdrücklich nicht endgültig — в Beide Richtungen.
+2. ** `429 vehicle-not-accepting-requests` исходит от автомобиля**, а не от квоты.
+   Может блокировать переключения, даже если бюджет есть. Извне это не предсказуемо.
+3. **API - `v0` **; ограничение частоты (rate limit), как прямо указано в документации, не является окончательным - в обе стороны.
 4. **Нур дер Эньяк — это тестовая полоса.** Все Verbrenner-, Hybrid- и Standheizungsspezifische доступны в Spec plus Mock.
 5. **Die Spec hat Fehler.** `Charging` унд `ChargingProfile` enthalten je ein Feld `tings`, das rekursiv auf den eigenen Typ zeigt — offensichtlich ein abgeschnittenes `settings` Генератор от Шкодас. Der Codegen braucht dafür eine Ausnahme, sonst entsteht eine unendliche Typrekursion.
 6. **Entwicklung läuft auf Node 26, Produktion auf Node 22.** Bewusst so entschieden (kein Versionsmanager auf dem Mac). Консеквенц: Merkwürdigkeiten im `dev-server` Прежде всего, если версия узла будет изменена, возможно, вы обнаружите ошибку. `js-controller` 7.2.2 declariert `>=18`, не будет получен узел 26, который не будет проверен.

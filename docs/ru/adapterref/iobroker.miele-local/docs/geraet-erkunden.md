@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.miele-local/docs/geraet-erkunden.md
 title: Ein unbekanntes Miele-Gerät erkunden
-hash: R4TkORKfjrXb8FS17OVS61YIw6y6uAgfYA2c9+HtOjM=
+hash: IsdeWiCMuAQ/lQZVoOIM0FM5u3SVgpPKQPrj5mC/83Q=
 ---
 # Ein unbekanntes Miele-Gerät erkunden
 
@@ -51,14 +51,15 @@ Der Fortschritt steht in `collection.scanState`, die Ergebnisse in `collection.s
 
 ### Die Bereiche und ihre Reihenfolge
 
-`lib/leafscan.js`, Константин `BEREICHE` - Адрес 882, в dieser Reihenfolge:
+`lib/leafscan.js`, константа `BEREICHE` - 923 адреса, в таком порядке:
 
 1. `2/6100–6300` — Die Umgebung des EcoFeedback
 2. `2/1500–1700` — die Umgebung der Benutzeranfrage
 3. `2/1–400` — Zustand und Zeiten
 4. `1/1–40` унд `3/1–40` — Gerätedaten, Конфигурация
+5. `14/1560–1600` - списки программ варочных приборов
 
-**Die Reihenfolge ist die Aussicht auf Erfolg, nicht die Nummer.** До сентября 2026 г. был отправлен Unit 1, а сканирование не было сделано: Nach vier Wochen Standen 20 von 882 Adressen als geprüft, alle aus Unit 1, alle ohne Antwort. Ein Durchgang umfasst 40 Adressen und läuft nur, wenn die Maschine wach ist — wer die ersten achtzig davon auf einen Bereich verwendet, der nachweislich schweigt, kommt nie an die Stelle, and der etwas zu holen wäre.
+**Порядок определяет шансы на успех, а не номер.** До сентября 2026 года Unit 1 стоял первым, и сканирование так и не выходило за его пределы: через четыре недели были проверены 20 из 923 адресов, все из Unit 1, и все без ответа. Один проход охватывает 40 адресов и выполняется только тогда, когда машина бодрствует. Если первые восемьдесят из них направить на диапазон, который заведомо молчит, до места, где что-то можно получить, дело так и не дойдёт.
 
 ### Wann gescannt wird
 
@@ -72,7 +73,7 @@ Der Fortschritt steht in `collection.scanState`, die Ergebnisse in `collection.s
 
 Лучший момент - это прямой путь к вашей программе, поэтому вы можете сделать это ночью и поразить других других людей.
 
-**Weder am ausgeschalteten Gerät noch während eines Programms darf gescannt werden** und der Adaptor verhindert seit 0.3.29 beides selbst — gescannt wird nur im Leerlauf (Status 7): Ein ausgeschaltetes Modul beantwortet **jede** Adresse mit 500, und diese 500er sind von einem echten „gibt es nicht" nicht zu unterscheiden. Ein Scan, der so durchläuft, meldet danach «882 von 882 geprüft» и шляпа в Wahrheit nichts gefragt.
+**Сканировать нельзя ни на выключенном устройстве, ни во время выполнения программы**, и адаптер с версии 0.3.29 сам предотвращает оба варианта: сканирование выполняется только в режиме простоя (статус 7). Выключенный модуль отвечает **на каждый** адрес кодом 500, и эти 500 невозможно отличить от настоящего «такого нет». Скан, который так проходит, затем сообщает «проверено 923 из 923», но на самом деле ничего не запросил.
 
 Der Scan wartet jetzt, statt Fehlurteile zu sammeln.
 
@@ -92,11 +93,11 @@ Die Lehre позолочена в Beide Richtungen: Ein Ergebnis aus lauter 500e
 
 Drei Dinge Liefen als Schleife или Merkposten im Speicher, Während ihr Schalter auf der Platte стенд. Ein Adaptneustart nahm Jeweils das eine mit und Liß das andere stehen; der Zustand las sich danach als „läuft" und tat nichts, ohne eine Zeile im Log:
 
-| Был                           | Симптом                                          | сейт           |
-| ----------------------------- | ------------------------------------------------ | -------------- |
-| Feinaufzeichnung              | zeichnete stumm nicht mehr auf                   | 0.3.26 behoben |
-| Leaf-Scan-Dauerlauf           | Стойка для сканирования на 4 шт. от 882 Adressen | 0.3.27 behoben |
-| Zählerstand bei Programmstart | `history.gemessenLetzter` блиб 0                 | 0.3.27 behoben |
+| Был                           | Симптом                                | сейт           |
+| ----------------------------- | -------------------------------------- | -------------- |
+| Feinaufzeichnung              | zeichnete stumm nicht mehr auf         | 0.3.26 behoben |
+| Leaf-Scan-Dauerlauf           | Сканирование дошло до 4 из 923 адресов | 0.3.27 behoben |
+| Zählerstand bei Programmstart | `history.gemessenLetzter` блиб 0       | 0.3.27 behoben |
 
 Ausgelöst wurden alle drei durch etwas völlig Harmloses: **eine Konfigurationsänderung startet die Instantz neu.** Если вы используете Energiezähler einträgt, вы можете выполнить сканирование, а затем выполнить сканирование. Beim Bau eines langlaufenden Vorgangs gehört deshalb immer beides dazu — der Zustand in einem Datenpunkt _und_ eine Fortsetzung beim Adaptstart.
 

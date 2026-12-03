@@ -86,6 +86,7 @@ We welcome contributions and collaboration from the community to continue enhanc
 
 ### **WORK IN PROGRESS**
 - (crunchip77) Document that trigger names can use dots as group folders in zones (addresses #22)
+- (crunchip77) Optional recheck of trigger and zone conditions after zone on-delay (addresses #4)
 
 ### 2.1.0 (2026-11-29)
 - (crunchip77) Accept valid 5-field cron triggers like `0 15 * * 1-5` again (fixes #281)

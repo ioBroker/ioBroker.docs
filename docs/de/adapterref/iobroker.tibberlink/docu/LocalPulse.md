@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.tibberlink/docu/LocalPulse.md
 title: Direkte lokale Umfrage zu Pulse-Daten
-hash: NcnxUD+dbX+iSpw4vdZmbmx/YSsZ9jhMfloSYtrkQmc=
+hash: ofCjH1TgG/ySAjEsqdGOZtHx1ekqdtu/rRSDrp9JH0g=
 ---
 # Direkte lokale Umfrage zu Pulse-Daten
 
@@ -28,6 +28,27 @@ Tibber Bridge Firmware ungefähr `1794-…` Die lokalen HTTP-JSON-Pfade wurden u
 Der Adapter versucht zunächst die neuen Pfade und greift bei HTTP 404 auf die alten zurück, sodass beide Firmware-Generationen weiterhin funktionieren. Siehe auch [ha-tibber-pulse-local#129](https://github.com/marq24/ha-tibber-pulse-local/discussions/129) und Issue #947.
 
 Firmware ≥1794 hat auch die Metrik-JSON-Datei **umstrukturiert** : die ehemalige `node_status` /`hub_attachments` Objekte wurden ersetzt durch `node`, `ir` Und `hub`, Und `node_uptime_ms` wurde umbenannt in `node_uptime` (immer noch in Millisekunden). Der Adapter verarbeitet die umbenannte Betriebszeit und schreibt die Zustände unter den neuen Baum. Der alte `PulseInfo.node_status.*` /`PulseInfo.hub_attachments.*` Zustände werden zu Waisen; der Adapter entfernt beim Start automatisch alle PulseInfo-Zustände, die seit mehr als 14 Tagen nicht aktualisiert wurden (und löscht die leeren Ordner), sodass keine manuelle Bereinigung erforderlich ist.
+
+Der Pulse meldet neue Messwerte nur alle 5 Minuten, daher fragt der Adapter den Metrik-Endpunkt beim Start und danach alle 5 Minuten ab (und schreibt `PulseInfo`), anstatt jede Minute. Die rohen Zählerdaten werden weiterhin im konfigurierten Abfrageintervall geschrieben (Standard: 2 Sekunden).
+
+Der Adapter liest außerdem `/status.json` und `/nodes.json` beim Start und alle 5 Minuten. Für diese Pfade gibt es keine alten Namen. Wenn eine Bridge-Firmware diese nicht bereitstellt (HTTP 404), merkt sich der Adapter dies, fordert sie nicht erneut an und gibt keine Warnung aus. Andere Fehler (zum Beispiel wenn die Bridge nicht erreichbar ist) werden nur auf Debug-Ebene protokolliert, da die Abfragen der Daten und Metriken Ausfälle bereits melden.
+
+## Bridge-Informationen und Prüfung der Node-ID
+
+Die Antworten von `/status.json` und `/nodes.json` werden unter `LocalPulse.<n>.BridgeInfo` geschrieben:
+
+| Zustand                        | Rolle                 | Inhalt                                                                                    |
+| ------------------------------ | --------------------- | ----------------------------------------------------------------------------------------- |
+| `firmware_esp`, `firmware_efr` | `info.firmware`       | Bridge-Firmware (Wi-Fi- / Funkteil)                                                       |
+| `wifi_rssi`                    | `value.rssi` (dBm)    | Wi-Fi-Signalstärke der Bridge                                                             |
+| `cloud_connected`              | `indicator.reachable` | Bridge mit der Tibber-Cloud verbunden (erforderlich für den Live-Feed und die Tibber-App) |
+| `uptime_ms`                    | `value.interval` (ms) | Zeit seit dem letzten Neustart der Bridge                                                 |
+| `ota_update_running`           | `indicator.working`   | Firmware-Update der Bridge läuft                                                          |
+| `node_available`               | `indicator.reachable` | Konfigurierter Pulse ist mit der Bridge gekoppelt und aktuell erreichbar                  |
+
+Diese Datenpunkte werden angelegt, sobald die Bridge die entsprechenden Daten liefert. Sie erleichtern es, ein lokales Problem von einem Cloud-Problem zu unterscheiden, etwa wenn die lokalen Zählerdaten in Ordnung sind, der Live-Feed aber fehlt, weil die Bridge die Verbindung zur Cloud verloren hat.
+
+Wenn die Node-ID in den Instanzeinstellungen nicht in der Node-Liste der Bridge enthalten ist, protokolliert der Adapter einmalig eine deutlich erkennbare Warnung und listet die gekoppelten Node-IDs auf. Wird der Node wieder gefunden, wird eine Info-Meldung protokolliert. Eine falsche Node-ID ist ein häufiges Einrichtungsproblem und fällt sonst nur durch fehlende Daten auf.
 
 ## Unterstützte Messmodi
 
