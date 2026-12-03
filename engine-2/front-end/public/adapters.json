@@ -26652,7 +26652,8 @@
           "weekDownloads": 43,
           "stars": 27,
           "issues": 10,
-          "score": 1
+          "score": 1,
+          "icon": "adapterref/iobroker.device-reminder/icon.png"
         },
         "javascript": {
           "title": {
