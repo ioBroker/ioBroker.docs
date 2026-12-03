@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.telegrammenu2/README.md
 title: ioBroker.telegrammenu2
-hash: sL99ASDTHeXSyL4sdbufrjhWP2YFeiFyoqvvtnCGrBM=
+hash: zmqJrYzY0CesXCmqfeNiofUjU3yx4DU1bcOjAEq6bjE=
 ---
 ![Logo](../../../en/adapterref/iobroker.telegrammenu2/admin/telegrammenu2.png)
 
@@ -51,17 +51,17 @@ Einen Telegram-Bot für Ihr Smart Home zu erstellen, bedeutet in der Regel, eine
 
 ## Globale Einstellungen
 
-Einige wenige Einstellungen gelten adapterweit und werden als einfache Felder angezeigt.** `main` ** Menü (das mit `menuKey: "main"`) - Diese können Sie im Editor über den Abschnitt „Globale Einstellungen“ des jeweiligen Knotens festlegen:
+Einige wenige Einstellungen gelten adapterweit und liegen als einfache Felder im Menü ** `main` ** (dem mit `menuKey: "main"`). Setzen Sie diese über den Abschnitt "Global settings" an diesem Knoten im Editor:
 
-| Feld                            | Standard                         | Wirkung                                                                                                                          |
-| ------------------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `buttonsPerRow`                 | `2`                              | Wie viele Tasten pro Reihe bei automatisch umbrechenden Tastaturen (normale Menüs und automatische Menüs wie die Benutzerliste)? |
-| `groupingEnabled`               | `true`                           | Ob schnell aufeinanderfolgende Benachrichtigungen desselben Typs zu einer einzigen Nachricht zusammengefasst werden              |
-| `groupableExcludeTypes`         | `['warn', 'error']`              | Benachrichtigungstypen, die immer sofort gesendet werden, niemals gebündelt                                                      |
-| `boolTranslateEnabled`          | `true`                           | Ob `true` /`false` Werte aufgelöst über `{{datapoint.id}}` übersetzt werden                                                        |
-| `boolTrueText` /`boolFalseText` | `✅ an` /`⛔ aus`                  | Der übersetzte Text für `true` / `false`                                                                                          |
-| `dateTranslateEnabled`          | `true`                           | Ob ISO-Datums-/Zeitwerte aufgelöst werden über `{{datapoint.id}}` neu formatieren                                                 |
-| `dateFormat` /`dateTimeFormat`  | `DD.MM.YYYY` /`DD.MM.YYYY HH:mm` | Das Ausgabeformat für reine Datumswerte im Vergleich zu Datum+Uhrzeit-Werten                                                     |
+| Feld                             | Standard                          | Wirkung                                                                                                                          |
+| -------------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `buttonsPerRow`                  | `2`                               | Wie viele Tasten pro Reihe bei automatisch umbrechenden Tastaturen (normale Menüs und automatische Menüs wie die Benutzerliste)? |
+| `groupingEnabled`                | `true`                            | Ob schnell aufeinanderfolgende Benachrichtigungen desselben Typs zu einer einzigen Nachricht zusammengefasst werden              |
+| `groupableExcludeTypes`          | `['warn', 'error']`               | Benachrichtigungstypen, die immer sofort gesendet werden, niemals gebündelt                                                      |
+| `boolTranslateEnabled`           | `true`                            | Ob `true` /`false` Werte aufgelöst über `{{datapoint.id}}` übersetzt werden                                                      |
+| `boolTrueText` / `boolFalseText` | `✅ an` / `⛔ aus`                  | Der übersetzte Text für `true` / `false`                                                                                         |
+| `dateTranslateEnabled`           | `true`                            | Ob ISO-Datums-/Zeitwerte aufgelöst werden über `{{datapoint.id}}` neu formatieren                                                |
+| `dateFormat` / `dateTimeFormat`  | `DD.MM.YYYY` / `DD.MM.YYYY HH:mm` | Das Ausgabeformat für reine Datumswerte im Vergleich zu Datum+Uhrzeit-Werten                                                     |
 
 ## Benutzer und Berechtigungen
 
@@ -70,6 +70,8 @@ Jeder Telegram-Nutzer, der den Bot kontaktiert, wird bei der ersten Kontaktaufna
 ```javascript
 { text: '🔥 Heating', cmd: 'TG:NAV:HEATING', nextMenu: 'heating_main', perm: 'heating' }
 ```
+
+**Erster Admin:** Niemand kann den allerersten Benutzer freigeben, daher muss der erste Admin einmalig manuell festgelegt werden. Senden Sie eine beliebige Nachricht an den Bot und setzen Sie anschließend in den ioBroker-Objekten `telegrammenu2.0.users.<key>.role` auf `admin`. Admins gelten automatisch als freigegeben. Danach werden neue Benutzer über die Inline-Schaltfläche im Admin-Chat freigegeben.
 
 Berechtigungs- und Bereichsnamen können beliebige Zeichen enthalten (z. B. Umlaute); die Objekt-IDs verwenden eine ASCII-Version (`Wäsche` →`users.<key>.permissions.Waesche`).
 

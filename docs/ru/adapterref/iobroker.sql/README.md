@@ -3,32 +3,39 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.sql/README.md
 title: ioBroker.sql
-hash: HTpr9DeUgRL4L8POtLRQ2jZzatIKmJevUFO+E1zypyg=
+hash: 1eyyNyXs/LjHdZhc90bPxTEPPEMnkvYohQqqDHgjsbs=
 ---
 ![Логотип](../../../en/adapterref/iobroker.sql/admin/sql.png)
 
 ![Количество установок](https://iobroker.live/badges/sql-stable.svg)
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.sql.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.sql.svg)
-![Тесты](https://travis-ci.org/ioBroker/ioBroker.sql.svg?branch=master)
-![НПМ](https://nodei.co/npm/iobroker.sql.png?downloads=true)
+![Тестирование и выпуск](https://github.com/ioBroker/ioBroker.sql/actions/workflows/test-and-release.yml/badge.svg)
 
 # ioBroker.sql
 
-Этот адаптер сохраняет историю состояний в базу данных SQL.
+Этот адаптер хранит историю датапоинтов ioBroker в SQL-базе данных, поэтому её можно показывать на графиках и использовать в скриптах. Поддерживаются SQLite, MySQL/MariaDB, PostgreSQL и Microsoft SQL Server.
 
-Поддерживает PostgreSQL, MySQL, Microsoft SQL Server и SQLite. При желании можно оставить порт 0.
+**Этот адаптер использует библиотеки Sentry для автоматической отправки исключений и ошибок кода разработчикам.** Подробности и информацию о том, как отключить отправку ошибок, см. в [документации по плагину Sentry](https://github.com/ioBroker/plugin-sentry#plugin-sentry)!
 
-**Этот адаптер использует библиотеки Sentry для автоматического сообщения разработчикам об исключениях и ошибках в коде.** Более подробную информацию, а также инструкции по отключению отправки сообщений об ошибках, см. [в документации Sentry-Plugin](https://github.com/ioBroker/plugin-sentry#plugin-sentry) ! Система отчетности Sentry используется начиная с js-controller 3.0.
+## Начиная
 
-## Настройки
+1. **Выберите базу данных** на вкладке _DB settings_ экземпляра:
+   - **SQLite**: ничего устанавливать не нужно, история хранится в одном файле на компьютере с ioBroker. Подходит для нескольких десятков датапоинтов.
+   - **MySQL в Docker**: если Docker работает на компьютере с ioBroker, включите _Use self-hosted MySQL in Docker_. Адаптер сам создаст контейнер и заполнит параметры подключения.
+   - **Собственный сервер базы данных** (MySQL/MariaDB, PostgreSQL, MS SQL, а также сервер у вашего веб-хостинга): создайте пользователя для ioBroker (см. [советы по установке базы данных](#database-installation-tips)) и введите хост, имя пользователя и пароль.
+2. Нажмите **Test connection**, затем сохраните настройки. Адаптер сам создаст базу данных и её таблицы.
+3. **Включите запись для датапоинта**: в админке перейдите на вкладку _Objects_, нажмите значок шестерёнки в конце строки датапоинта, откройте раздел _sql.0_, включите _Enabled_ и сохраните. Настройки на вкладке _Default settings_ экземпляра там уже заполнены.
+4. **Просмотр данных**: по тому же значку шестерёнки отображаются сохранённые значения в виде таблицы и графика, вкладка _Data browser_ экземпляра показывает их все, а графики в vis (например, с адаптером Flot или eCharts) читают данные отсюда.
+
+Каждая настройка сопровождается коротким пояснением под полем. В разделах ниже они описаны подробнее.
 
 ## Настройки подключения
 
 - **Тип базы данных** : Тип SQL-базы данных: MySQL, PostgreSQL, MS-SQL или SQLite3
-- **Хост** : IP-адрес или имя хоста в SQL Server.
+- **Host**: IP-адрес или имя хоста сервера SQL. MS SQL также принимает порт здесь (`192.168.1.5:1433`); IPv6-адрес с портом указывается в квадратных скобках (`[2001:db8::1]:1433`)
 - **Unix-сокет** (только для MySQL): путь к локальному Unix-сокету, например. `/var/run/mysqld/mysqld.sock` При установке этого параметра адаптер подключается через данный сокет и игнорирует параметры Host и Port, которые скрыты. Это полезно, когда сервер работает на той же машине — это быстрее, чем TCP — и это единственный способ получить доступ к базе данных на хосте Docker из контейнера в сети macvlan.
-- **Порт** : Порт сервера SQL Server (оставьте поле пустым, если не уверены).
+- **Port**: порт сервера SQL. Оставьте поле пустым или укажите 0, чтобы использовать стандартный порт базы данных.
 - **Имя базы данных** : Имя базы данных. Брокер io по умолчанию
 - **Пользователь** : Имя пользователя для SQL. Должен существовать в базе данных.
 - **Пароль** : Пароль для SQL. Он хранится в зашифрованном виде в ioBroker.
@@ -63,17 +70,23 @@ hash: HTpr9DeUgRL4L8POtLRQ2jZzatIKmJevUFO+E1zypyg=
 
 Использовать `localhost\instance` Проверьте хост и убедитесь, что TCP/IP-соединения включены. <https://msdn.microsoft.com/en-us/library/bb909712(v=vs.90).aspx>
 
-### SQLite:
+Требуется SQL Server 2012 или новее.
 
-Это "файловая" база данных, и она не может обрабатывать слишком много событий. Если у вас большой объем данных, используйте настоящую базу данных, например, PostgreSQL и подобные ей.
+Таблицы, которые адаптер создаёт теперь, хранят любые символы (например, кириллицу или эмодзи, которые раньше превращались в `?`) и различают ID, отличающиеся только регистром букв. Уже существующие таблицы автоматически не изменяются и продолжают работать как прежде.
 
-Базу данных SQLite устанавливать отдельно не нужно. Это всего лишь файл на диске, но для его установки вам потребуются инструменты сборки в вашей системе. Для Linux достаточно написать:
+Чтобы преобразовать существующие таблицы: остановите экземпляр SQL и сделайте резервную копию базы данных. Датапоинты, ID которых содержит `?` вместо специального символа (ищите `?` в столбце `name` таблицы `datapoints`), после преобразования получили бы новую, пустую историю; сначала переименуйте их, указав правильный ID, например `UPDATE [iobroker].dbo.datapoints SET name = N'alias.0.Кухня' WHERE id = 12;`. Затем выполните эти команды (вместо `iobroker` подставьте имя вашей базы данных) и снова запустите экземпляр. Последняя команда перезаписывает всю таблицу `ts_string`, что на большой базе данных занимает время. Символы в значениях, уже сохранённых как `?`, восстановить нельзя.
 
-```bash
-sudo apt-get install build-essential
+```sql
+ALTER TABLE [iobroker].dbo.datapoints ALTER COLUMN name nvarchar(255) COLLATE Latin1_General_100_CS_AS_SC;
+ALTER TABLE [iobroker].dbo.sources ALTER COLUMN name nvarchar(255) COLLATE Latin1_General_100_CS_AS_SC;
+ALTER TABLE [iobroker].dbo.ts_string ALTER COLUMN val nvarchar(max);
 ```
 
-Для Windows установите Node.js с опцией "Автоматически установить необходимые инструменты...", а затем пересоберите собственный модуль SQLite, например:
+### SQLite:
+
+Ничего устанавливать не нужно: база данных - это один файл (настройка _File for sqlite_, по умолчанию `iobroker-data/sqlite/sqlite.db` в папке ioBroker). Включите этот файл в резервную копию. SQLite выполняет запросы последовательно, поэтому он рассчитан на несколько десятков датапоинтов. Для большого количества датапоинтов или длинной истории используйте MySQL/MariaDB или PostgreSQL.
+
+Если экземпляр пишет в журнале, что модуль `sqlite3` не загружается (например, после обновления Node.js), пересоберите его на компьютере с ioBroker:
 
 ```bash
 iobroker stop sql
@@ -100,10 +113,6 @@ FLUSH PRIVILEGES;
 **Внимание** : пользователь iobroker является администратором. При необходимости предоставьте пользователю iobroker ограниченные права.
 
 В операционной системе Windows его можно легко установить с помощью установщика: <https://dev.mysql.com/downloads/installer/> .
-
-Обратите внимание на метод аутентификации. Новый алгоритм шифрования в MySQL 8.0 пока не поддерживается. `node.js` и вам необходимо выбрать устаревший метод аутентификации.
-
-![Windows](../../../en/adapterref/iobroker.sql/img/WindowsMySQLinstaller.png)
 
 #### Эмодзи и регистр букв в существующей базе данных
 
@@ -177,14 +186,14 @@ _Примечание:_ MS-SQL использует varchar(255), а други�
 
 Структура:
 
-| Поле          | Тип                  | Описание                                                                                                                |
-| ------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| идентификатор | ЦЕЛОЕ                | Идентификатор штата из таблицы "Точки данных".                                                                          |
-| тс            | BigInt / Целое число | Время в миллисекундах до начала эпохи. Может быть преобразовано во время с помощью функции "new Date(ts)".              |
-| вал           | НАСТОЯЩИЙ            | Ценить                                                                                                                  |
-| ack           | БИТ/БУЛЕВОЕ          | Подтверждено: 0 - не подтверждено, 1 - подтверждено.                                                                    |
-| \_от          | ЦЕЛОЕ                | Идентификатор источника из таблицы "Источники".                                                                         |
-| q             | ЦЕЛОЕ                | Качество в цифрах. Описание можно найти [здесь.](https://github.com/ioBroker/ioBroker/blob/master/doc/SCHEMA.md#states) |
+| Поле          | Тип                 | Описание                                                                                                                 |
+| ------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| идентификатор | ЦЕЛОЕ               | Идентификатор штата из таблицы "Точки данных".                                                                           |
+| тс            | БОЛЬШОЕ ЦЕЛОЕ ЧИСЛО | Время в миллисекундах до начала эпохи. Может быть преобразовано во время с помощью функции "new Date(ts)".               |
+| вал           | НАСТОЯЩИЙ           | Значение                                                                                                                 |
+| ack           | БИТ/БУЛЕВОЕ         | Подтверждено: 0 - не подтверждено, 1 - подтверждено.                                                                     |
+| \_от          | ЦЕЛОЕ               | Идентификатор источника из таблицы "Источники".                                                                          |
+| q             | ЦЕЛОЕ               | Качество как число. Описание можно найти [здесь.](https://github.com/ioBroker/ioBroker/blob/master/doc/SCHEMA.md#states) |
 
 _Примечание:_ MS-SQL использует тип данных BIT, а другие — BOOLEAN. SQLite использует тип данных INTEGER для всех типов данных, а все остальные — BIGINT.
 
@@ -203,13 +212,13 @@ _Примечание:_ MS-SQL использует тип данных BIT, а 
 | ------------- | ------------------- | ---------------------------------------------------------------------------------------------------------- |
 | идентификатор | ЦЕЛОЕ               | Идентификатор штата из таблицы "Точки данных".                                                             |
 | тс            | БОЛЬШОЕ ЦЕЛОЕ ЧИСЛО | Время в миллисекундах до начала эпохи. Может быть преобразовано во время с помощью функции "new Date(ts)". |
-| вал           | НАСТОЯЩИЙ           | Ценить                                                                                                     |
+| вал           | НАСТОЯЩИЙ           | Значение                                                                                                   |
 
 В этой таблице хранятся значения, когда счетчик был заменен, и значение не увеличилось, но не достигло нуля или стало меньше.
 
 ### Строки
 
-Значения для штатов с типом `string`.
+Значения для состояний с типом `string`.
 
 | ДБ         | Имя в запросе           |
 | ---------- | ----------------------- |
@@ -220,14 +229,14 @@ _Примечание:_ MS-SQL использует тип данных BIT, а 
 
 Структура:
 
-| Поле          | Тип         | Описание                                                                                                                |
-| ------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------- |
-| идентификатор | ЦЕЛОЕ       | Идентификатор штата из таблицы "Точки данных".                                                                          |
-| тс            | БИГИНТ      | Время в миллисекундах до начала эпохи. Может быть преобразовано во время с помощью функции "new Date(ts)".              |
-| вал           | ТЕКСТ       | Ценить                                                                                                                  |
-| ack           | БИТ/БУЛЕВОЕ | Подтверждено: 0 - не подтверждено, 1 - подтверждено.                                                                    |
-| \_от          | ЦЕЛОЕ       | Идентификатор источника из таблицы "Источники".                                                                         |
-| q             | ЦЕЛОЕ       | Качество в цифрах. Описание можно найти [здесь.](https://github.com/ioBroker/ioBroker/blob/master/doc/SCHEMA.md#states) |
+| Поле          | Тип         | Описание                                                                                                                 |
+| ------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------ |
+| идентификатор | ЦЕЛОЕ       | Идентификатор штата из таблицы "Точки данных".                                                                           |
+| тс            | БИГИНТ      | Время в миллисекундах до начала эпохи. Может быть преобразовано во время с помощью функции "new Date(ts)".               |
+| вал           | ТЕКСТ       | Значение                                                                                                                 |
+| ack           | БИТ/БУЛЕВОЕ | Подтверждено: 0 - не подтверждено, 1 - подтверждено.                                                                     |
+| \_от          | ЦЕЛОЕ       | Идентификатор источника из таблицы "Источники".                                                                          |
+| q             | ЦЕЛОЕ       | Качество как число. Описание можно найти [здесь.](https://github.com/ioBroker/ioBroker/blob/master/doc/SCHEMA.md#states) |
 
 _Примечание:_ MS-SQL использует тип данных BIT, а другие — BOOLEAN. SQLite использует тип данных INTEGER для всех типов данных, а все остальные — BIGINT.
 
@@ -248,7 +257,7 @@ _Примечание:_ MS-SQL использует тип данных BIT, а 
 | ------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------ |
 | идентификатор | ЦЕЛОЕ       | Идентификатор штата из таблицы "Точки данных".                                                                           |
 | тс            | БИГИНТ      | Время в миллисекундах до начала эпохи. Может быть преобразовано во время с помощью функции "new Date(ts)".               |
-| вал           | БИТ/БУЛЕВОЕ | Ценить                                                                                                                   |
+| вал           | БИТ/БУЛЕВОЕ | Значение                                                                                                                 |
 | ack           | БИТ/БУЛЕВОЕ | Подтверждено: 0 - не подтверждено, 1 - подтверждено.                                                                     |
 | \_от          | ЦЕЛОЕ       | Идентификатор источника из таблицы "Источники".                                                                          |
 | q             | ЦЕЛОЕ       | Качество как число. Описание можно найти [здесь.](https://github.com/ioBroker/ioBroker/blob/master/doc/SCHEMA.md#states) |
@@ -258,6 +267,11 @@ _Примечание:_ MS-SQL использует тип данных BIT, а 
 ## Сообщения для скриптов и агентов искусственного интеллекта.
 
 `sendTo('sql.0', 'help', {})` ответы `{help, commands}`: описание всех сообщений и таблиц для агентов ИИ (например, ioBroker.pi-agent) и авторов скриптов, а также список всех команд с `write: true` для тех, кто что-то меняет.
+
+`getHistory`, `aggregate` и `lastChange` - стандартные команды общего каталога команд sendTo (семейство `history`, отмечено знаком `standard` в ответе `help`), одинаковые в history, sql, influxdb и recorder:
+
+- `aggregate {id, start, end?, fn, value?}` возвращает одно число за период, `{value, ts?, unit?, count}`. `fn`: `min`, `max`, `avg`, `sum`, `count` (с `value`: сколько раз состояние принимало это значение), `delta` (насколько выросло значение счётчика, с учётом сбросов), `first`, `last`, `integral` (значение × часы, для W получается Wh), `duration` (с `value`: сколько секунд состояние имело это значение).
+- `lastChange {id, value?, before?}` возвращает время последнего изменения состояния (на `value`): `{ts, val}`.
 
 ## Доступ к значениям из JavaScript-адаптера
 
@@ -419,14 +433,6 @@ sendTo('sql.0', 'storeState', { id: 'javascript.0.temperatureCopy', state: value
 В отличие от `getRawEntries` Оба формата содержат `ack` и значения логической точки данных в качестве `true` /`false` в каждой базе данных, так что `storeState` снова создает логическую точку данных.
 
 Экспорт считывает диапазон значений во временных окнах, каждое из которых содержит несколько тысяч значений, каждое из которых представляет собой запрос диапазона. `(id, ts)` индекс. Таким образом, даже для точки данных, содержащей миллионы значений, базе данных никогда не приходится пропускать миллионы строк. `OFFSET` Экспорт очень большого файла по-прежнему занимает некоторое время и требует памяти браузера для его хранения.
-
-Данный компонент представляет собой JSON-конфигурацию. `custom` компонент. Его исходные коды находятся в `src-admin` встроенный пакет в `admin/custom` привержен:
-
-```bash
-npm run npm:admin      # install the dependencies of the component (only once)
-npm run build:admin    # clean, build and copy into admin/custom
-cd src-admin && npm start   # development server on http://localhost:4173
-```
 
 Список точек данных берется из сообщения **getDatapoints** , которое также можно использовать в скриптах:
 
@@ -668,6 +674,16 @@ sendTo('sql.0', 'getEnabledDPs', {}, function (result) {
 });
 ```
 
+## Для разработчиков
+
+Data browser - компонент JSON-Config `custom`. Его исходники находятся в `src-admin`, собранный бандл в `admin/custom` закоммичен в репозиторий:
+
+```bash
+npm run npm:admin      # install the dependencies of the component (only once)
+npm run build:admin    # clean, build and copy into admin/custom
+cd src-admin && npm start   # development server on http://localhost:4173
+```
+
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
@@ -675,7 +691,21 @@ sendTo('sql.0', 'getEnabledDPs', {}, function (result) {
 
 ## Changelog
 ### **WORK IN PROGRESS**
+* (@Schimi1983) Settings: every setting has a short explanation below its field; the README starts with a short guide for beginners. Port limit 65535, a `getHistory` for a datapoint that was never logged no longer logs a warning (#587)
+
+### 4.8.1 (2026-11-28)
+* (@Schimi1983) While the database is not reachable, the values are kept for the next write without trying a new connection for every value, and without an error line per value; writes waiting for a connection no longer stay in memory until the database is back. The regular flush of the buffers and the stop use at most 10 connections at once instead of up to 100 (#587)
+* (@Schimi1983) Fewer lost values in special setups: PostgreSQL restarts (`57P01`, `57P03`, ...) and aborted connections count as connection errors, so the values are kept for the next write; SQLite waits up to 5 s instead of 1 s for a file that another program has locked; the PostgreSQL database name keeps its upper case letters and may contain `-`; an MS SQL server given as IPv6 address works, with a port in brackets: `[2001:db8::1]:1433` (#587)
+* (@GermanBluefox) PostgreSQL: a connection whose session the server ended (e.g. terminated by an administrator, server restart) is no longer put back into the pool, so the next statement no longer fails once with "Connection terminated unexpectedly"
+
+### 4.8.0 (2026-11-28)
+* (@DutchmanNL) PostgreSQL: an aggregated `getHistory` of one datapoint reads the rows in batches of 2000 (pg-cursor) and aggregates them batch by batch, instead of holding the whole range in memory first. The answer stays the same; without pg-cursor, with pg-native, and for `integralTotal` the values are read as before (#516)
+* (@Schimi1983) MS SQL: new tables store names and string values as Unicode (`nvarchar`, `N'...'`), so Cyrillic letters or emojis no longer become `?`, and the names compare case-sensitively. The database name is put in brackets, so a name like `io-broker` works. Existing tables are not changed; the README explains how to convert them (#588)
+* (@Schimi1983) Faster start with many datapoints: the first value of each datapoint no longer waits 50 ms in the type lookup, and debug texts with the value are only built when debug logging is on (#587)
+
+### 4.7.0 (2026-11-23)
 * (@GermanBluefox) Fixed: getHistory checks the range of `percentile` (0-100) and `quantile` (0-1) only for these aggregates (misplaced parentheses in the check)
+* (@GermanBluefox) Added the standard commands of the shared catalog: history.aggregate (one number for a period: min, max, avg, sum, count, delta, first, last, integral, duration) and history.lastChange; getHistory is marked as history.getHistory
 
 ### 4.6.0 (2026-11-19)
 * (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
@@ -683,31 +713,6 @@ sendTo('sql.0', 'getEnabledDPs', {}, function (result) {
 ### 4.5.1 (2026-11-17)
 * (@Schimi1983) "Clean up" no longer deletes the history of datapoints that are logged under an alias name, and stops with an error instead of deleting everything when the object database cannot be read (#587)
 * (@Schimi1983) MySQL/MariaDB: new tables use `utf8mb4`, so values, IDs and sources with emojis are stored instead of failing, and the names compare case-sensitively (`utf8mb4_bin`), also in a database created by a hoster. Existing tables are not changed; the README explains how to convert them (#588)
-
-### 4.5.0 (2026-11-10)
-* (@Schimi1983) The database password is stored encrypted (`encryptedNative`). A password saved with an older version is encrypted once on the first start, the instance then restarts by itself. Note: after going back to 4.4.1 or older, enter the password in the instance settings again (#587)
-* (@DutchmanNL) PostgreSQL: new opt-in setting "Relax PostgreSQL commit durability" runs the adapter's connections with `synchronous_commit=off`, so commits no longer wait for the disk flush. This strongly reduces disk I/O and wear. A crash of the PostgreSQL server can lose the values of the last few hundred milliseconds; the database cannot be corrupted (#516)
-
-### 4.4.1 (2026-11-08)
-* (@GermanBluefox) `getDpOverview` with an empty `datapoints` table answers again and returns its connection. Before, the request never got an answer and the connection stayed borrowed, which with SQLite (one connection) blocked every further request (#587)
-* (@GermanBluefox) "Round real to" of a datapoint now applies to `getHistory`. Before, the field was shown but had no effect, only the setting of the instance counted. As with the instance setting, the values are rounded when read, the stored values stay as they are (#587)
-* (@GermanBluefox) phpMyAdmin container: new instances listen on `127.0.0.1` by default instead of on all network interfaces. Existing instances keep their setting; to reach phpMyAdmin from another machine, choose the IP in the instance settings (#587)
-* (@Schimi1983) PostgreSQL: text values, datapoint IDs and sources are written as escape string literals (`E'...'`), so a backslash can no longer end a value early when `standard_conforming_strings` is off for the database or the user (#587)
-
-### 4.4.0 (2026-11-05)
-* (@Schimi1983) Booleans are stored the same in all databases: `on`/`yes`/`true`/`1` as true, `off`/`no`/`false`/`0` and an empty text as false, any other text as NULL. Before, PostgreSQL failed the whole batch on such a text or a number, SQLite and MS SQL stored `off` as true. `storeState` says "values are kept, do not send them again" also when its values were written together with others of the same datapoint (#587)
-* (@Schimi1983) Messages are checked before they reach the database: `update`, `delete`, `deleteRange`, `deleteAll`, `storeState`, `getHistory` and `getCounter` refuse an entry without an ID, with a timestamp that is not a point in time, or with a value that does not fit the stored type, and report it in the answer instead of writing it into the SQL. Before, a `deleteRange` with an unparsable `start` deleted the whole history of the datapoint, a `delete` without an ID the history of the first datapoint of the table, a `start` given as a numeric string became `NaN`, and a value with a quote or a quote in a datapoint ID broke the statement (PostgreSQL, SQLite, MSSQL: quotes are now stored as they are instead of being removed, `Infinity` is stored as NULL). `storeState` with a value that is not a number for a numeric datapoint is answered again instead of waiting forever; a list of entries is answered after the last entry was written, with the errors of the entries that failed; a message with an unexpected shape no longer stops the adapter; "Maximum concurrent connections" of 0 no longer blocks every write (#587)
-* (@Schimi1983) MySQL: if the server's `sql_mode` contains `NO_BACKSLASH_ESCAPES`, the adapter removes it for its own connections and says so in the log - with that mode, values with `'` or `\` cannot be stored safely. The server's setting and other clients are not changed. Booleans: `on`/`yes`/`true`/`1` are stored as true, `off`/`no`/`false`/`0` and an empty text as false, any other text as NULL instead of true; a number is true unless it is 0 (#587)
-* (@Schimi1983) Stopping with many datapoints no longer loses values: the buffers of all datapoints are written at once instead of 50 per second, which did not finish within the 10 s stop timeout beyond about 450 datapoints. SQLite: buffered values of more than 100 datapoints no longer hit the task limit ("Cannot queue new requests"), a datapoint has one queued insert that takes further values (#587)
-* (@Schimi1983) MySQL: values, datapoint IDs and sources are passed as bound parameters instead of being inlined. Text values keep their single quotes (`it's` was stored as `its`), a value ending with a backslash no longer makes the whole batch fail, and the `delete`/`update`/`storeState` messages cannot inject SQL any more. `NaN`/`Infinity` are stored as NULL instead of failing the batch (#587)
-* (copilot) Adapter requires node.js >= 22.19.0 now
-* (@GermanBluefox) Fixed: values stored without `from` were missing in `getHistory` with `from: true`, e.g. in the history data of admin
-* (@Schimi1983) A failed write is no longer silently dropped: the error is passed on, so `storeState` reports it instead of `success: true`. If the database was not reachable, the values are kept and written with the next write of the datapoint (at most 2000 per datapoint, the oldest are dropped first, with a warning). Pooled connections that were idle for more than 60 s are closed and replaced, so a server-side `wait_timeout` no longer resets them; the warning "SQL connection lost" every few minutes on hosted databases is gone (#587)
-* (@GermanBluefox) The values kept while the database is not reachable are also limited to 200000 for all datapoints together (about 70 MB), so a long outage with many datapoints can no longer exhaust the memory. The warning about them is one line per minute for all datapoints instead of one per datapoint, and the error of `storeState` says when the values were kept, so they are not sent twice (#587)
-* (@GermanBluefox) Data browser: the values of a datapoint can be exported as CSV (e.g. for Excel) or as JSON (the format of `storeState`) for the selected time range. `getRawEntries` returns up to 5000 entries per call and accepts `noTotal` to skip the count
-* (@GermanBluefox) Data browser: PostgreSQL and MS SQL showed the time of a value as a bare number, because `getRawEntries` returned `ts` as string there
-* (@GermanBluefox) MySQL/MariaDB and MS SQL: datapoints whose IDs differ only in case (e.g. `alias.0.Licht` and `alias.0.licht`) or by trailing spaces no longer write into one series with the type of the first one. The second one gets its own row from now on; values that were already mixed stay where they are (#588)
-* (@GermanBluefox) MS SQL: `@azure/msal-node`, a dependency of the driver, was updated to 7.2.0 because of CVE-2026-109461 (GHSA-xcx6-jx8p-x3h5). It concerns the Azure authorization code flow, which the adapter does not use
 
 ## License
 

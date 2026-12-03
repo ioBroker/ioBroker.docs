@@ -285,13 +285,18 @@ This adapter is available at: [https://github.com/TA2k/ioBroker.bmw](https://git
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+
 ### **WORK IN PROGRESS**
 
-- (hombach) retry vehicle discovery and always schedule periodic telematic updates when the vehicle lookup fails at startup (e.g. DNS not ready after a host reboot); network errors without a server response no longer count against the daily API quota
+- (HombachC) add unit tests for token refresh, reverse-geocode debounce, telematic container fallback and charging history paging
+- (HombachC) retry vehicle discovery and always schedule periodic telematic updates when the vehicle lookup fails at startup (e.g. DNS not ready after a host reboot); network errors without a server response no longer count against the daily API quota
+- (HombachC) updated @iobroker/testing to 6.3.4
+- (HombachC) updated dependencies
+- (HombachC) add @iobroker/types as a direct devDependency
 
 ### 5.0.6 (2026-11-18)
 
-- (hombach) report MQTT as connected only after a successful subscription acknowledgement
+- (HombachC) report MQTT as connected only after a successful subscription acknowledgement
 - (TA2k) add optional ABRP live telemetry using per-vehicle Generic tokens
 - (TA2k) send charging state, DC charging state, and estimated electric range alongside SoC
 - (TA2k) enforce the ABRP limit of two requests per second and API key across all vehicles and retries
@@ -299,8 +304,8 @@ This adapter is available at: [https://github.com/TA2k/ioBroker.bmw](https://git
 - (TA2k) create ABRP diagnostics independently of BMW REST quota and log ABRP response errors without credentials
 - (TA2k) stop further BMW CarData REST calls temporarily after the server reports quota error `CU-429` and preserve that cooldown across adapter restarts
 - (TA2k) prevent BMW OAuth refresh tokens from appearing in debug logs
-- (hombach) updated iobroker/testing
-- (hombach) updated dependencies
+- (HombachC) updated iobroker/testing
+- (HombachC) updated dependencies
 
 ### 5.0.5 (2026-10-26)
 
@@ -312,9 +317,9 @@ This adapter is available at: [https://github.com/TA2k/ioBroker.bmw](https://git
 - (TA2k) fixed unnecessary container cleanup that used up the daily API request limit
 - (TA2k) fixed telematic data fetching (CU-400): the container now uses only the data keys BMW accepts
 - (TA2k) existing installations update to the new container automatically
-- (hombach) fixed repochecker error
-- (hombach) fixed translations
-- (hombach) updated dependencies
+- (HombachC) fixed repochecker error
+- (HombachC) fixed translations
+- (HombachC) updated dependencies
 
 ### 5.0.2 (2026-08-11)
 
@@ -330,11 +335,11 @@ This adapter is available at: [https://github.com/TA2k/ioBroker.bmw](https://git
 - (TA2k) fixed container cleanup deleting with an undefined containerId (CU-121)
 - (TA2k) removed the CarData Streaming Username setting - the gcid is now taken automatically from the token
 - (TA2k) added an option to create a reduced telematic container (workaround for CU-403 on container creation)
-- (hombach) updated adapter-core
-- (hombach) fixed adapterchecker errors: downgraded @types/node to ^22, added Sentry notice to README, added @iobroker/adapter-dev
-- (hombach) replaced native setInterval/setTimeout with adapter-managed equivalents in main.js
-- (hombach) moved all jsonConfig.json inline translations to i18n files
-- (hombach) updated dependencies
+- (HombachC) updated adapter-core
+- (HombachC) fixed adapterchecker errors: downgraded @types/node to ^22, added Sentry notice to README, added @iobroker/adapter-dev
+- (HombachC) replaced native setInterval/setTimeout with adapter-managed equivalents in main.js
+- (HombachC) moved all jsonConfig.json inline translations to i18n files
+- (HombachC) updated dependencies
 
 ### Old Changes see CHANGELOG OLD
 

@@ -86,20 +86,31 @@ Es ist ratsam das log anzuschauen, sofern nicht aussagekräftig oder zu wenig In
 
 ### **WORK IN PROGRESS**
 
-- (copilot) Adapter requires node.js >= 22 now
-
-### 2.6.4 (WIP)
-
 - new IKEA lamp commands issue #625
-- object corrections
-- thermostat temp tist max 40°C
 
 ### 2.6.3 (npm)
 
-- update to comply with repo checker
+- (reloxx13) Existing FRITZ!Box passwords are moved to encrypted storage at the first enabled startup. The instance restarts once. If you set a new password in Admin before the first startup, that password takes precedence. When downgrading to a version without encrypted password support, re-enter the password in the older version's configuration.
+- (foxthefox, reloxx13) update to comply with repo checker
+- (reloxx13) Adapter requires node.js >= 22 now
+- (reloxx13) Ignore stale switch status after a command
+- (reloxx13) Expose FRITZ lamp brightness as a dimmer
+- (reloxx13) Accept zero in lamp color commands
+- (reloxx13) Migrate the legacy energy timestamp limit in place
+- (reloxx13) Preserve individual outlet names when merging multi-unit devices
+- (reloxx13) Calculate year-to-date and month-to-date energy correctly
+- (reloxx13) Isolate compact instances and harden polling
+- (reloxx13) Normalize legacy thermostat target values
+- (reloxx13) Resolve missing English and German admin labels
+- (reloxx13) Fix thermostat state roles for device detection
+
+### 2.6.2
+
+- Fixed single-device detection, multi-unit device handling, ID state creation and statistics without a timestamp.
+- Requires Node.js 20 or later.
 
 ## License
 
-The MIT License (MIT)
+[MIT License](LICENSE)
 
 Copyright (c) 2018-2026 foxthefox <foxthefox@wysiwis.net>

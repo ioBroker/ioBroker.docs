@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.roborock/README.md
 title: ioBroker.roborock
-hash: HZ9dtE55PRvygwjQM92lQqvg0B3kqiNIljmmOb9fEW0=
+hash: 1tFQvotULXcbMcFG0kekHDtJ0zUKnBrpf7NXQ+X0mh8=
 ---
 ![Logo](../../../en/adapterref/iobroker.roborock/admin/roborock.png)
 
@@ -12,7 +12,7 @@ hash: HZ9dtE55PRvygwjQM92lQqvg0B3kqiNIljmmOb9fEW0=
 ![Anzahl der Installationen](https://iobroker.live/badges/roborock-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/roborock-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.roborock.png?downloads=true)
-![Test und Freigabe](https://github.com/copystring/ioBroker.roborock/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/copystring/ioBroker.roborock/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/roborock/svg-badge.svg)
 
 # ioBroker.roborock
@@ -44,9 +44,37 @@ Mit diesem Adapter können Sie einen in der Roborock-App eingerichteten Roborock
 - **Qrevo:** Qrevo Slim, Qrevo S, Qrevo Curve, Qrevo Curv Series, Qrevo Edge, Qrevo Edge Series, Qrevo L, Qrevo Master, Qrevo MaxV
 - **Saros:** Saros 10, Saros 10R, Saros 20 / Saros 20X, Saros Z70
 
+## Einstellungen der Waschmaschine Zeo One
+
+Für `roborock.wm.a102` sind beschreibbare Einstellungen unter `Devices.<DUID>.commands` verfügbar:
+
+| Zustand                             | Werte                                                                                   |
+| ----------------------------------- | --------------------------------------------------------------------------------------- |
+| `sound`                             | `0` aus, `1` ein                                                                        |
+| `child_lock`                        | `0` aus, `1` ein                                                                        |
+| `cache_washing_preference`          | `0` aus, `1` ein                                                                        |
+| `detergent_level`, `softener_level` | `0` aus, `1` niedrig, `2` mittel, `3` hoch                                              |
+| `save_program`                      | JSON-Konfiguration für die App-Programmverknüpfung des Geräts; startet keinen Waschgang |
+
+Schreiben Sie mit `ack: false`. Die numerischen Einstellungen spiegeln die Gerätemeldungen wider. Änderungen der Dosierung erfordern ein inaktives, ausgeschaltetes oder abgeschlossenes Gerät; das Speichern eines Programms erfordert den Standby-Modus. Gerätemeldungen bestätigen Schreibvorgänge innerhalb einer Frist von 10 Sekunden. Eine Bestätigung durch den Broker allein bestätigt eine Einstellung nicht.
+
+Beispiel für `save_program` (Quick, Waschen und Trocknen, 40 °C, eine Spülung, 1400 U/min, mittlere Trocknung):
+
+```json
+{"mode":2,"program":2,"temperatureLevel":3,"rinse":1,"spinLevel":7,"dryingLevel":2}
+```
+
+Modi: `1` waschen, `2` waschen und trocknen, `3` trocknen. Temperaturstufen: `1` kalt, `2` 30 °C, `3` 40 °C, `4` 60 °C, `5` 90 °C, `6` 20 °C. Schleuderstufen: `1` aus, `2` 400, `3` 600, `4` 800, `5` 1000, `6` 1200, `7` 1400 U/min. Trocknungsstufen: `1` niedrig, `2` mittel, `3` hoch.
+
+Es werden nur Kombinationen aus den ursprünglichen regionalen AppPlugin-Tabellen akzeptiert. Nicht angegebene Optionen verwenden die Standardwerte der Tabelle. `deviceStatus.program_options` listet die Optionen nach dem GeneralInfo-Bericht des Geräts auf. Bestehende numerische Status-IDs und benannte schreibgeschützte Aliase bleiben erhalten.
+
+Rohe Datenpunkt-Zustände, benannte Aliase und dekodierte App-Programm-Felder enthalten nun die verfügbaren Anzeigenamen und Enum-Bezeichnungen aus dem AppPlugin. Die Namen übernehmen die Übersetzungen des Plugins; Enum-Bezeichnungen folgen der Systemsprache von ioBroker. Fehlende Übersetzungen verwenden dieselbe Englisch/Chinesisch-Ausweichlösung wie die App. Numerische IDs, Rohwerte und vorhandene Alias-Werte bleiben unverändert. Unbekannte Werte und Bitfelder erhalten keine erfundenen Enum-Bezeichnungen.
+
+Diese Steuerelemente wurden aus dem ursprünglichen AppPlugin und der APK rekonstruiert; das Schreibverhalten muss noch an einer echten Zeo One bestätigt werden.
+
 ## Zonenreinigung
 
-Diese Funktion ist nur verfügbar, wenn die Kartenerstellung in den Adapteroptionen aktiviert ist. Öffnen Sie die Karte über die Registerkarte „Web-UI“ des Adapters in der ioBroker-Administrationsoberfläche; eine manuelle URL ist nicht erforderlich.
+Diese Funktion funktioniert nur, wenn die Kartenerstellung in den Adapter-Optionen aktiviert ist. Öffnen Sie die Karte über den Tab „Roborock" in ioBroker Admin; für diesen Tab ist keine Web-Adapter-Instanz erforderlich. Die Karte ist über ioBroker Admin verfügbar.
 
 ### Die Kartenerstellung funktioniert nicht auf dem Raspberry Pi.
 

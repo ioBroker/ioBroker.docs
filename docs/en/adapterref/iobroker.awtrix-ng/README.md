@@ -23,7 +23,7 @@ chapters: {"pages":{"en/adapterref/iobroker.awtrix-ng/README.md":{"title":{"en":
 - nodejs 22 (or later)
 - js-controller 6.0.11 (or later)
 - Admin Adapter 7.8.23 (or later)
-- _Awtrix NG_ device with firmware _1.2.3_ (or later) - e.g. Ulanzi TC001, Ulanzi TC002
+- _Awtrix NG_ device with firmware _1.3.0_ (or later) - e.g. Ulanzi TC001, Ulanzi TC002
 
 - Buy TC001: [Aliexpress.com](https://haus-auto.com/p/ali/UlanziTC001), [Amazon.de](https://haus-auto.com/p/amz/UlanziTC001) or [ulanzi.de](https://haus-auto.com/p/ula/UlanziTC001) *(Affiliate-Links)*
 - Buy TC002: [Amazon.de](https://haus-auto.com/p/amz/UlanziTC002) or [ulanzi.de](https://haus-auto.com/p/ula/UlanziTC002) *(Affiliate-Links)*
@@ -141,6 +141,10 @@ sendTo('awtrix-ng.0', 'audio', { rtttl: 'beep:d=4,o=5,b=120:c,e,g' }, (res) => {
 });
 ```
 
+### Help for scripts and AI agents
+
+`sendTo('awtrix-ng.0', 'help', {})` answers `{ help, commands }`: a description of all messages and states for AI agents (e.g. pi-agent) and script authors, and the list of all commands with `write` (`true` if the command has an effect on the device). This also works while the device is offline.
+
 ## Radio
 
 Devices with internet radio (e.g. Ulanzi TC002) get the channel `audio.radio`. The feature is detected automatically (capabilities of the device) - on devices without radio (e.g. TC001), these objects are not created.
@@ -238,6 +242,11 @@ See [documentation](https://blueforcer.github.io/awtrix-ng/reference/payload/) f
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.7.0 (2026-12-02)
+
+* (@klein0r) Added the message "help": a description of all messages and states for AI agents (e.g. pi-agent) and script authors, and common.supportedMessages.help
+* (@klein0r) Updated recommended Awtrix NG firmware version to 1.3.0
+
 ### 0.6.0 (2026-11-26)
 
 * (@Voodoo2man) Added states to check for and install Awtrix NG firmware updates.
@@ -265,31 +274,6 @@ See [documentation](https://blueforcer.github.io/awtrix-ng/reference/payload/) f
 * (@klein0r) Added playback of MP3 files (`audio.mp3.*`) for devices which support it (e.g. TC002)
 * (@klein0r) Added playback of melodies (`audio.melody.*`)
 * (@klein0r) Screen content (`display.content`) is a much smaller SVG now (about 95 % less data) and just written when it has changed
-
-### 0.2.0 (2026-09-30)
-
-* (@klein0r) Port of the device is configurable now (default: 80)
-* (@klein0r) Apps are transferred again when a reboot of the device has been detected
-* (@klein0r) App order (enabled / slot) is transferred to the device on connect
-* (@klein0r) Custom apps are transferred even if disabled (visibility is controlled by the device)
-* (@klein0r) Fixed custom apps with invalid object ID being transferred as background-only apps
-* (@klein0r) History apps keep refreshing after errors and retry if the history instance was unavailable
-* (@klein0r) Custom and expert apps get a lifetime if "Delete apps when instance is stopped" is enabled (removed from device if the adapter is not running anymore)
-* (@klein0r) App names may contain digits, `_` and `-` now
-* (@klein0r) Added states `apps.<name>.present` and `apps.<name>.lastError`
-* (@klein0r) Failed steps when transferring data to the device (settings, apps, indicators, ...) are retried with the next refresh
-* (@klein0r) Apps which have been removed from the device (e.g. scripts) are cleaned up properly
-* (@klein0r) Apps are removed in parallel when the instance is stopped (and not at all if the device is not reachable)
-* (@klein0r) Changing `apps.<name>.slot` moves the app to the new position (other apps are shifted) - order and enabled state are managed by ioBroker
-* (@klein0r) Added internet radio (`audio.radio.*`) for devices which support it (e.g. TC002)
-* (@klein0r) Fixed display duration of custom and history apps (setting was ignored)
-* (@klein0r) Scroll speed of custom apps is a percentage of the default speed now (up to 500 %) and does not force scrolling of short texts anymore
-* (@klein0r) Improved instance configuration (dependencies between fields, validation, labels and help texts)
-* (@klein0r) Migrated all HTTP requests to the new library [awtrix-ng-api](https://www.npmjs.com/package/awtrix-ng-api)
-* (@klein0r) Fixed screen content download (`display.content`)
-* (@klein0r) Added additional meta information (soc and board type)
-* (@klein0r) Recommended Awtrix NG version is now 1.1.2
-* (ioBroker-Bot) Adapter requires admin >= 7.8.23 now.
 
 ## License
 

@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.kecontact/README.md
 title: ioBroker.kecontact
-hash: fZvtu3plm/iSHzRC9PJg9jJQopy22i/fWf76eESRQO4=
+hash: Jxbkda10FalD1rg/F+2bvVENxpgf1TIWa7BFqeftkcA=
 ---
 ![Logo](../../../en/adapterref/iobroker.kecontact/admin/kecontact.png)
 
@@ -14,7 +14,7 @@ hash: fZvtu3plm/iSHzRC9PJg9jJQopy22i/fWf76eESRQO4=
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/kecontact-stable.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/kecontact/svg-badge.svg)
 ![NPM](https://nodei.co/npm/iobroker.kecontact.png?downloads=true)
-![Test und Freigabe](https://github.com/Sneak-L8/ioBroker.kecontact/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/Sneak-L8/ioBroker.kecontact/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.kecontact
 
@@ -90,6 +90,8 @@ Wenn Sie einen Batteriespeicher besitzen, füllen Sie bitte die Optionen hier au
 
 Aufgrund der deutschen EnWG §14a besteht die Möglichkeit, die Ladestation auf maximal 6A fest oder dynamisch auf den Netzverbrauch von 3x6A (4.140 Watt) zu begrenzen.
 
+Außerdem gibt es eine Option, um den Failsafe-Modus der Wallbox zu aktivieren. Ist sie aktiviert, konfiguriert der Adapter die Wallbox so, dass sie den Ladevorgang stoppt (0 mA), wenn sie 60 Sekunden lang keinen Befehl erhält, und speichert diese Einstellung dauerhaft in der Wallbox (sie bleibt auch nach einem Neustart oder Stromausfall erhalten). Damit die Wallbox nicht in den Failsafe-Modus fällt, sendet der Adapter alle 30 Sekunden den Freigabestatus der Wallbox als Heartbeat. Ist die Wallbox in den Failsafe-Modus gefallen (z. B. weil die Verbindung unterbrochen wurde), aktiviert der Adapter sie wieder, sobald die Verbindung wiederhergestellt ist, sofern sie nicht über Eingang X1 deaktiviert wurde. Das Deaktivieren der Option schaltet den Failsafe-Modus der Wallbox wieder aus.
+
 ### Leistungsbegrenzung
 
 Sie können die maximale Leistung Ihrer Wallbox begrenzen, um den Stromverbrauch zu reduzieren. Dies ist beispielsweise beim Betrieb von Nachtspeicherheizungen wichtig. Wenn Sie einen Wert eingeben, wird Ihre Wallbox kontinuierlich begrenzt, um die festgelegte Leistungsgrenze nicht zu überschreiten. Bis zu drei Zustände von Energiezählern können für die Begrenzung angegeben werden. Alle Werte werden addiert, um den aktuellen Verbrauch zu berechnen. Über ein zusätzliches Kontrollkästchen legen Sie fest, ob die Leistung der Wallbox berücksichtigt werden soll (in diesem Fall wird die Leistung der Wallbox von den Zustandswerten abgezogen).
@@ -128,6 +130,22 @@ KeConnect ist eine eingetragene Marke der KEBA AG.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+* (FernetMenta) new option to activate the failsafe mode of the wallbox for §14a EnWG
+* (Sneak-L8) fix host name issue [[#642](https://github.com/iobroker-community-adapters/ioBroker.kecontact/issues/642)]
+* (Sneak-L8) use build-in ioBroker messageBox to communicate between adapter instances instead of state internal.message (state can be deleted after update)
+* (GermanBluefox) respect automatic.1p3pCharging also when photovoltaics automatic is inactive (#643)
+
+### 3.9.0 (2026-11-03)
+* (copilot) Adapter requires node.js >= 22.19.0 now
+* (FernetMenta) skip the regulation loop when PV automatics is active but no vehicle is plugged, so the wallbox is no longer repeatedly stopped/disabled while nothing is connected
+* (GermanBluefox) timestamp of phase switch is now also stored when switching via state, so minimum time between phase switches is respected [[#588](https://github.com/iobroker-community-adapters/ioBroker.kecontact/issues/588)]
+* (Sneak-L8) fix 1p/3p switch can deadlock in state 5 [[#591](https://github.com/iobroker-community-adapters/ioBroker.kecontact/issues/591)]
+* (FernetMenta) fix endless interrupted/charging loop when PV automatics is enabled during an active charging session without surplus [[#628](https://github.com/iobroker-community-adapters/ioBroker.kecontact/issues/591)]
+* (Sneak-L8) push test script from 6.1.2 to 6.2.1, fix error [S0064]
+* (Sneak-L8) add email address to license information, fix [S4050] and [S4051]
+
 ### 3.8.0 (2026-07-22)
 * (Sneak-L8) possibility to regulate max grid power not only in settings but also dynamically by seperate state
 * (Sneak-L8) fix missing Tests for addPower setting due to label change
@@ -148,14 +166,6 @@ KeConnect ist eine eingetragene Marke der KEBA AG.
 * (copilot) Adapter requires admin >= 7.7.22 now
 * (Sneak-L8) checking of firmware version is back
 * (Sneak-L8) updated dependencies
-
-### 3.4.0 (2026-01-17)
-* (Sneak-L8) new options to charge vehicle up to a specified SoC
-* (Sneak-L8) new option to stop charging at a certain SoC
-* (Sneak-L8) raise adapter-dev version from 1.4 to 1.5
-* (Sneak-L8) drop dependencies to chai, sinon and mocha
-
-[Older changelogs can be found there](https://github.com/iobroker-community-adapters/ioBroker.kecontact/blob/master/CHANGELOG_OLD.md)
 
 ## License
 
@@ -349,7 +359,7 @@ Copyright (c) 2026 iobroker-community-adapters <iobroker-community-adapters@gmx.
       same "printed page" as the copyright notice for easier
       identification within third-party archives.
 
-   Copyright 2021-2025 UncleSamSwiss, Sneak-L8
+   Copyright 2021-2025 UncleSamSwiss, Sneak-L8 (git@sengler.de)
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.

@@ -3,22 +3,22 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.radar2/README.md
 title: radar2-Netzwerk- und Bluetooth-Verfügbarkeit
-hash: xQ0fMnwrMY7ivi+/NmGLWvGOpVt7AcjnXmXXsBW7KmQ=
+hash: Am19GdoZaO9iAb3acU9HmTzB2g5jCyVQoma3VdmVc3U=
 ---
 ![Logo](../../../en/adapterref/iobroker.radar2/admin/radar2.png)
 
 ![GitHub-Lizenz](https://img.shields.io/github/license/iobroker-community-adapters/ioBroker.radar2)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.radar2.svg)
-![GitHub-Repository-Größe](https://img.shields.io/github/repo-size/iobroker-community-adapters/ioBroker.radar2)
+![GitHub-Repo-Größe](https://img.shields.io/github/repo-size/iobroker-community-adapters/ioBroker.radar2)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/radar2/svg-badge.svg)
 ![GitHub-Commit-Aktivität](https://img.shields.io/github/commit-activity/m/iobroker-community-adapters/ioBroker.radar2)
-![GitHub-Commits seit der letzten Veröffentlichung (nach Datum)](https://img.shields.io/github/commits-since/iobroker-community-adapters/ioBroker.radar2/latest)
-![Letzter Commit auf GitHub](https://img.shields.io/github/last-commit/iobroker-community-adapters/ioBroker.radar2)
-![GitHub-Probleme](https://img.shields.io/github/issues/iobroker-community-adapters/ioBroker.radar2)
-![NPM-Version](http://img.shields.io/npm/v/iobroker.radar2.svg)
+![GitHub-Commits seit dem letzten Release (nach Datum)](https://img.shields.io/github/commits-since/iobroker-community-adapters/ioBroker.radar2/latest)
+![GitHub letzter Commit](https://img.shields.io/github/last-commit/iobroker-community-adapters/ioBroker.radar2)
+![GitHub-Issues](https://img.shields.io/github/issues/iobroker-community-adapters/ioBroker.radar2)
+![NPM-Version](https://img.shields.io/npm/v/iobroker.radar2.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/radar2-stable.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/radar2-installed.svg)
-![Test und Freigabe](https://github.com/iobroker-community-adapters/ioBroker.radar2/actions/workflows/test-and-release.yml/badge.svg)
+![Testen und Release](https://github.com/iobroker-community-adapters/ioBroker.radar2/actions/workflows/test-and-release.yml/badge.svg)
 ![CodeQL](https://github.com/iobroker-community-adapters/ioBroker.radar2/actions/workflows/codeql.yml/badge.svg)
 
 # radar2-Netzwerk- und Bluetooth-Verfügbarkeit
@@ -71,6 +71,8 @@ Jedes BT-Gerät kann nur eine der beiden Methoden gleichzeitig verwenden.
 Noble und BT Scan sind Module, die bei der Adapterinstallation mit npm kompiliert werden und unter Linux sowie den meisten Windows-Systemen funktionieren sollten. Hcitool und l2ping werden zusammen mit den Bluetooth-Tools im Installationsskript installiert und sind nur für Linux verfügbar.
 
 In der Adapterkonfiguration sollten BT-LE-MAC-Adressen mit einem Ausrufezeichen („!“) vor der MAC-Adresse gekennzeichnet werden, um zu verhindern, dass sie von normalen Bluetooth-Scannern wie l2ping erfasst werden. Noble ist in der Regel etwas besser als hcitool lescan bei der Geräteerkennung, erzeugt aber auch mehr Fehler und lässt sich möglicherweise nicht auf allen Systemen installieren. Ebenso ist l2ping besser geeignet, normale Bluetooth-Geräte zu finden, ist aber nur unter Linux verfügbar. Daher können Sie die Verwendung separat in der Adapterkonfiguration festlegen.
+
+Alternativ können BT-LE-Geräte über den Adapter [ble-gateway](https://github.com/ioBroker/ioBroker.ble-gateway) empfangen werden: Dieser besitzt den Bluetooth-Stick und teilt ihn mit anderen Adaptern (z. B. ble, wattcycle), sodass radar2 keinen eigenen Stick benötigt. Geben Sie dessen Instanz (z. B. `ble-gateway.0`) als _BLE-Gateway-Instanz_ ein; Noble und hcitool werden dann nicht verwendet. Normale BT-Geräte werden weiterhin mit l2ping gefunden.
 
 Wenn Sie mehrere Bluetooth-Geräte verwenden, können Sie die Gerätenummer in der Konfiguration festlegen. Der Standardwert ist „-1“, wodurch das erste verfügbare Gerät verwendet wird. Eine Liste aller verfügbaren Geräte kann unter Linux mit folgendem Befehl angezeigt werden: `lescan dev` Mit demselben Adapter kann nur ein Gerät verwendet werden. Wenn Sie mehrere Geräte scannen möchten, benötigen Sie einen oder mehrere andere Adapter bzw. Instanzen.
 
@@ -146,8 +148,9 @@ Neu ist auch, dass Intervalle für HP-Drucker-, ECB-, UWZ- und normale Scans sep
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-
-### **WORK IN PROGRESS**
+### 2.5.0 (2026-11-23)
+- (GermanBluefox) BT-LE devices can be received through the ble-gateway adapter, which shares one Bluetooth stick with other adapters
+- (copilot) Adapter requires node.js >= 22.19.0 now
 - (copilot) Adapter requires node.js >= 22 now
 - (copilot) Adapter requires admin >= 7.7.22 now
 
@@ -169,53 +172,6 @@ Neu ist auch, dass Intervalle für HP-Drucker-, ECB-, UWZ- und normale Scans sep
 ### 2.2.0 (2024-04-13)
 * (mcm1957) Adapter requires node.js 18 and js-controller >= 5 now
 * (mcm1957) Dependencies have been updated
-
-### 2.1.0 (2023-10-29)
-* (mcm1957) Adapter has been moved to iobroker-community-adapters area
-* (mcm1957) Adapter requires nodejs 16 now
-* (mcm1957) Dependencies have been updated
-
-### 2.0.8
-* (ta2k) fix arp-scan detection for debian 12
-
-### 2.0.7 (2023-01-05)
-* (Apollon77) Upgrade noble
-
-### 2.0.5 (2022-12-31)
-* (Apollon77) Downgrade noble again
-
-### 2.0.4 (2022-12-22)
-* Update noble
-
-### 1.2.5
-
-* Updated to use the adapter for js-controller 3.0 
-* Updated HP printer routine to understand some newer inkjet printers
-
-### 1.2.0
-
-* You may use now hcitool as only BT scanner instead of noble on linux (standatd)
-* _LastHere will not be change on restart
-* Standard scan cycle set to 20 seconds
-* Removed the 'remove-end' field and replaced it with a debug flag
-
-### 1.0.7
-
-* check on linux the availability of BT-devices and if no devices are found do not run any BT scans to avoid SIGSEGV
-
-### 1.0.3
-
-* Added possibility to add more than one BT mac address for a device
-
-### 1.0.2
-
-* Corrected version which works with _lastHere and all new devices
-
-### 1.0.0
-
-* First public realease
-
-[Older changelogs can be found there](https://github.com/iobroker-community-adapters/ioBroker.radar2/blob/master/CHANGELOG_OLD.md)
 
 ## License
 

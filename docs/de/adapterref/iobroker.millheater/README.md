@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.millheater/README.md
 title: ioBroker.millheater
-hash: U5XLjGZGXd3SoIlA5Cb/rArKZcji+eLaoDehnSCP6HE=
+hash: BF75Q2xDxn8M9Dmufl+/uLYza3Zt67b5LW44/KPqBrY=
 ---
 ![Logo](../../../en/adapterref/iobroker.millheater/admin/millheater.png)
 
@@ -11,7 +11,7 @@ hash: U5XLjGZGXd3SoIlA5Cb/rArKZcji+eLaoDehnSCP6HE=
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/millheater-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.millheater.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.millheater.svg)
-![Test und Freigabe](https://github.com/webbummler/ioBroker.millheater/actions/workflows/test-and-release.yml/badge.svg)
+![Testen und Release](https://github.com/webbummler/ioBroker.millheater/actions/workflows/test-and-release.yml/badge.svg)
 
 # ioBroker.millheater
 
@@ -21,7 +21,7 @@ Der `millheater` Der Adapter integriert Mill-Heizgeräte in ioBroker mithilfe de
 
 Der Adapter ist für die intelligente Heizungsautomatisierung konzipiert. Er liefert die Werte und Steuerfunktionen, die zum Betrieb von Mill-Geräten von ioBroker benötigt werden, beispielsweise um überschüssigen Photovoltaikstrom (PV) zum Heizen zu nutzen.
 
-Wählen Sie dazu Folgendes aus:** `Control individually` ** als Betriebsmodus des Heizgeräts. In diesem Modus folgt das Heizgerät der von ioBroker festgelegten Zieltemperatur anstelle seines Wochenprogramms oder der Timer. Je nach Heizgerättyp kann ioBroker auch die verfügbare Heizleistung anpassen. Dadurch ist es beispielsweise möglich, überschüssigen PV-Strom zum Heizen zu nutzen, indem die Heizleistung automatisch an den verfügbaren Überschuss angepasst wird.
+Wählen Sie dafür ** `Control individually` ** als Betriebsmodus am Heizgerät aus. In diesem Modus folgt das Heizgerät der von ioBroker eingestellten Zieltemperatur anstelle seines Wochenprogramms oder seiner Timer. Je nach Heizgerätetyp kann ioBroker außerdem die verfügbare Heizleistung anpassen. Dadurch lässt sich beispielsweise überschüssiger PV-Strom zum Heizen nutzen, indem die Heizstufe automatisch an den verfügbaren Überschuss angepasst wird.
 
 Der Adapter kommuniziert direkt über das lokale Netzwerk mit dem Heizgerät. Für die Kommunikation zwischen ioBroker und dem Heizgerät ist keine Cloud-Verbindung erforderlich.
 
@@ -125,7 +125,7 @@ Der `control-status.operation_mode` Der Status unterstützt folgende Werte:
 | `Independent device`   | Unabhängiger Betrieb der Heizung                                                                     |
 | `Control individually` | Die Heizung hält die individuelle Zieltemperatur ohne Verwendung von Timern oder dem Wochenprogramm. |
 
-Zur Steuerung durch ioBroker, insbesondere für die Automatisierung von PV-Überschussstrom, verwenden Si&#x65;** `Control individually` ** Dadurch kann ioBroker die Zieltemperatur und die gerätespezifische Heizleistung anpassen, ohne dass das Wochenprogramm oder die Timer des Heizgeräts stören.
+Für die Steuerung durch ioBroker, insbesondere für die PV-Überschussautomatisierung, verwenden Sie ** `Control individually` **. Damit kann ioBroker die Zieltemperatur und die gerätespezifische Heizleistung anpassen, ohne dass das Wochenprogramm oder die Timer des Heizgeräts eingreifen.
 
 Eine PV-Überschussregelung kann beispielsweise die verfügbare Überschussleistung nutzen, um ein geeignetes Heizniveau auszuwählen:
 
@@ -190,7 +190,7 @@ millheater.0
 | Zustand         | Beschreibung                                                        | Lesen | Schreiben |
 | --------------- | ------------------------------------------------------------------- | :---: | :-------: |
 | `name`          | Vom API gemeldeter Gerätename oder Gerätemodell                     |   ✓   |           |
-| `custom_name`   | Benutzerdefinierter Gerätename                                      |   ✓   |           |
+| `custom_name`   | Benutzerdefinierter Gerätename                                      |   ✓   |     ✓     |
 | `version`       | API- oder Firmware-Versionsinformationen                            |   ✓   |           |
 | `operation_key` | Betriebs- oder Fehlerinformationen, die von der API gemeldet werden |   ✓   |           |
 | `mac_address`   | MAC-Adresse des Geräts                                              |   ✓   |           |
@@ -286,6 +286,26 @@ Der Adapter folgt diesen Prinzipien:
 
 ## Changelog
 
+### 0.2.4
+
+- Device custom names can now be changed directly via ioBroker. Input validation ensures names contain 1–32 characters.
+
+### 0.2.3
+
+- Strengthen security and reliability through safer log handling, improved API response handling and protection against excessive resource usage.
+- Improve device identification and replacement handling, including after adapter restarts.
+- Improve management of historical device data while protecting active devices and their existing values.
+- Ensure consistent handling of the operating mode reported by the Mill API.
+- Extend integration tests for security, reliability and device management.
+
+### 0.2.2
+
+- Improved API security and reliability: external response data is sanitized before logging, response sizes and total request durations are limited, and pending state changes are capped at 10 per device.
+
+### 0.2.1
+
+- Dependencies have been updated.
+
 ### 0.2.0
 
 - BREAKING: The adapter now supports multiple Mill devices within a single instance. The configuration and device
@@ -296,11 +316,6 @@ Der Adapter folgt diesen Prinzipien:
 - Add the `pollWhenOff` option to control polling while a heater is switched off.
 - Improve device-specific state handling and write operations.
 - Improve configuration validation and polling behaviour.
-
-### 0.1.15
-
-- Use `setStateChanged()` for regular state updates to avoid unnecessary database writes and state change events.
-- Keep `setState()` for explicit state reset operations.
 
 ## License
 

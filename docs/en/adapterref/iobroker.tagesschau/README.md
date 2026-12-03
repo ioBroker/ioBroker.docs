@@ -37,6 +37,18 @@ Please note:
 -->
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22 now
+- (ticaki) Admin >= 7.6.20 required, dependencies updated
+- (ticaki) The scroll position is kept when the news are updated
+- (ticaki) Fixed: auto scroll did not work and scrollForward scrolled backward
+- (ticaki) Fixed: scroll settings were lost on every adapter start
+- (ticaki) Fixed: scroll buttons stayed pressed and inputs were not always confirmed
+- (ticaki) Fixed: news contained keywords, texts or other values of a previous news item
+- (ticaki) Fixed: with more than 100 entries the first entries were overwritten
+- (ticaki) Fixed: user-defined keywords without * were ignored, those with * had no effect directly after the first start
+- (ticaki) Fixed: breaking news belonging to several topics were listed more than once
+- (ticaki) Fixed: video length could be 0, the livestream is always the first video
+- (ticaki) Fixed: very large update intervals did not work, the maximum is now 35791 minutes
+- (ticaki) Fixed: connection errors directly after the start were not logged
 
 ### 0.6.0 (2025-09-18)
 - (ticaki) Breaking News are now also retrieved from the Tagesschau homepage API and polled every 5 minutes

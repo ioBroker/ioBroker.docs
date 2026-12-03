@@ -420,6 +420,16 @@ setState('iot.0.app.message', JSON.stringify({
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### 7.1.11 (2026-12-02)
+- (@GermanBluefox) A license that has ended is not reported as "about to expire" anymore, but as expired
+
+### 7.1.10 (2026-12-02)
+- (@GermanBluefox) Removed unused blood sugar settings from the configuration (#759)
+- (@GermanBluefox) Custom skill: the intent queryIntentFillWords does not add "Fill Words" to the recognized words anymore (#675)
+- (@GermanBluefox) [GHOME] Scenes (and reboot and camera stream) are not included in the state report anymore, so Google does not reject the whole report with INVALID_ARGUMENT (#1308)
+- (@GermanBluefox) Admin 7.6.17 or newer is required, and `process.env` is not used anymore (repository checker E1090, E5049)
+- (@GermanBluefox) [GHOME] A scene can be deactivated, and a command for several scenes acts on all of them in the same way
+
 ### 7.1.9 (2026-11-21)
 - (@GermanBluefox) Alexa V3: discovery size limit is now checked against the compressed size, so large installations are no longer truncated (#1294)
 - (@GermanBluefox) [GHOME] Ignored devices (smartName = false) are logged as debug instead of warn, message clarified (#450)
@@ -442,19 +452,6 @@ setState('iot.0.app.message', JSON.stringify({
 - (@GermanBluefox) Custom skill: "Starte Dialog" is not said twice anymore, and answers in SSML (`<speak>...`) are spoken
 - (@GermanBluefox) Google Home: own attributes of a trait are kept, and a thermostat with its own mode state reports this mode
 - (@GermanBluefox) The request of the Alexa V3 devices by the GUI is logged on debug level
-
-### 7.1.6 (2026-10-19)
-- (@jtolksdo) Alexa V3: blinds are announced as RangeController "Blind.Lift" and understand "open/close". "Down/up" without an amount closes/opens the blind fully. A new device discovery in Alexa is required. **Breaking:** existing Alexa routines with blinds stop working and must be edited once (remove the blind from the routine, add it again and save). The discovery of a blind is about 600 characters bigger
-- (@jtolksdo) Alexa V3: "down" without an amount lowers a slider instead of raising it
-- (@jtolksdo) Alexa V3: all names of a comma-separated smart name get the new value of a state
-- (@GermanBluefox) Alexa V3: several RangeControllers in one device (e.g. a blind and a slider) are discovered and controlled separately
-
-### 7.1.5 (2026-10-14)
-- (@GermanBluefox) Alexa V3: a request that fails with an exception is answered with INTERNAL_ERROR instead of "Service is disabled", and the error is logged
-- (@Gehli23) Fixed detection of thermostats in Alexa V3 with type-detector 6 (`requiredOneOf` states)
-- (@GermanBluefox) Alexa V3: removed, renamed and new devices are reported to Alexa without a new discovery, but it is not yet active in the cloud
-- (@GermanBluefox) Alexa V3: error answers carry the correlation token and endpoint of the request, and a device that is gone is reported as NO_SUCH_ENDPOINT
-- (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
 
 ## License
 

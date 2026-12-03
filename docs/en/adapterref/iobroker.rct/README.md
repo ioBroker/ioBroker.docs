@@ -74,6 +74,9 @@ None
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 1.3.1 (2026-12-02)
+- (Andreas Ruttkamp) [#379] process.exit() corrected
+
 ### 1.3.0 (2026-11-01)
 - (Andreas Ruttkamp) Admin rebuilt with jsonConfig: parameters are selected per section (battery, dc_conv, g_sync, ...) in selection lists
 - (Andreas Ruttkamp) existing parameter list is migrated automatically to the new selection lists
@@ -94,12 +97,6 @@ None
 ### 1.2.28 (2026-06-18)
 Improve Logging Consistency and Debug Handling
 #320
-
-### 1.2.27 (2026-05-19)
-- (copilot) Adapter requires node.js >= 22 now
-- (Andreas Ruttkamp) dependencies updated
-- (Andreas Ruttkamp) minimum version for admin now 7.6.20
-
 
 ## License
 MIT License

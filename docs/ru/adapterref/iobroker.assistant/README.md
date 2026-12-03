@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.assistant/README.md
 title: ioBroker.assistant
-hash: 2e1xP5xYhicsKkfkHwjXtLp6KlUoH9dcN+miU29ZTmQ=
+hash: zBvfaD3eKntsdNEqTMidOz5tpqfnnaElT6hyChQwKL4=
 ---
 <img src="admin/assistant.svg" alt="ioBroker.assistant" width="200"/>
 
@@ -32,8 +32,8 @@ hash: 2e1xP5xYhicsKkfkHwjXtLp6KlUoH9dcN+miU29ZTmQ=
 
 | Параметр                        | Значение                                                       |
 | ------------------------------- | -------------------------------------------------------------- |
-| Поставщик                       | `openai` или `anthropic`                                        |
-| Модель                          | например `gpt-4o-mini`, `gpt-4o`, `claude-sonnet-4-6`           |
+| Поставщик                       | `openai` или `anthropic`                                       |
+| Модель                          | например `gpt-4o-mini`, `gpt-4o`, `claude-sonnet-4-6`          |
 | ключ API                        | ключ API вашего поставщика                                     |
 | Базовый URL                     | необязательное переопределение конечной точки (например, Groq) |
 | Разрешить управляющие состояния | Если функция отключена, помощник доступен только для чтения.   |
@@ -72,7 +72,7 @@ mosquitto_pub -h <broker-ip> -t hannah/server -r -m '{"host":"<iobroker-ip>","po
   --mic 0 --speaker 0 --sample-rate 16000 --tts-rate 48000
 ```
 
-Успех выглядит так: `Registrierung bestätigt (ACK empfangen)` в журнале спутниковых наблюдений и `Satellite registered: wohnzimmer` в журнале адаптера. Затем произнесите кодовое слово → произнесите → ответ будет произнесен в ответ.
+Успешным результатом считается ситуация, когда спутник записывает в журнал, что его регистрация подтверждена (ACK), и `Satellite registered: wohnzimmer` в журнале адаптера. Затем скажите wake word → произнесите фразу → ответ будет озвучен обратно.
 
 ### Без брокера MQTT
 
@@ -134,12 +134,12 @@ npx @iobroker/assistant-satellite config.json
 
 Ключевое слово всегда распознается **спутником** , поэтому формат модели зависит от типа спутника. Существует два семейства моделей, и обе могут поставляться в различных вариантах. `.tflite` — Они **не взаимозаменяемы** : модель, обученная для одного типа спутников, не будет работать на другом. Чтобы использовать одну и ту же фразу на обоих типах спутников, обучите модель дважды.
 
-| Спутник                                                                         | Двигатель                                                  | Пользовательская модель                                              | Куда это денется                                                                                |
-| ------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| ESPHome (спикер ThirdReality)                                                   | [microWakeWord](https://github.com/kahrendt/microWakeWord) | `.tflite`, опционально с его `.json`                                 | Этот адаптер: вкладка **«Спутники»** → ⚙ → _Загрузить собственное кодовое слово для активации._ |
-| Родной спутник (`assistant-satellite` адаптер, `@iobroker/assistant-satellite`) | [openWakeWord](https://github.com/dscripka/openWakeWord)   | один самодостаточный `.onnx`                                          | Настройки спутника: загрузить, затем выбрать его. `wakewordModel` (или URL/путь)                 |
+| Спутник                                                                         | Двигатель                                                  | Пользовательская модель                                               | Куда это денется                                                                                |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| ESPHome (спикер ThirdReality)                                                   | [microWakeWord](https://github.com/kahrendt/microWakeWord) | `.tflite`, опционально с его `.json`                                  | Этот адаптер: вкладка **«Спутники»** → ⚙ → _Загрузить собственное кодовое слово для активации._ |
+| Родной спутник (`assistant-satellite` адаптер, `@iobroker/assistant-satellite`) | [openWakeWord](https://github.com/dscripka/openWakeWord)   | один самодостаточный `.onnx`                                          | Настройки спутника: загрузить, затем выбрать его. `wakewordModel` (или URL/путь)                |
 | Спутник Ханна Пи (UDP)                                                          | openWakeWord                                               | `.onnx` (`.tflite` только с `inference_framework: tflite` (на armv7l) | `--wakeword-model <path>`                                                                       |
-| клиенты из Вайоминга                                                            | что бы ни запускал клиент                                  | —                                                                    | На стороне клиента; не управляется этим адаптером.                                              |
+| клиенты из Вайоминга                                                            | что бы ни запускал клиент                                  | —                                                                     | На стороне клиента; не управляется этим адаптером.                                              |
 
 **microWakeWord (ESPHome)**
 
@@ -185,32 +185,24 @@ npx @iobroker/assistant-satellite config.json
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
-* (@GermanBluefox) 3D plan: "zeig Unterdeck", "show the galley", "покажи кухню", "zeig das ganze Haus" make every open 3D view of home3d fly there (writes `home3d.N.show`); only names the plan knows (`home3d.N.places`) are taken, everything else goes on as before
+### 1.16.2 (2026-12-02)
+* (@GermanBluefox) Tab "Satellites": room on the right, so that the floating assistant button of Admin no longer covers the settings button of the last satellite
 
-### 1.13.0 (2026-11-20)
-* (@GermanBluefox) Music from Spotify: "play Bohemian Rhapsody by Queen", "spiel das Album … in der Küche", "spiel meine Playlist …" find the song, album, artist or playlist and play it on a Spotify Connect device (table "Spotify players" on the Services tab, needs spotify-premium 3.3.0 or newer); LLM tools `play_music` and `music_player`, message `playMusic`
-* (@GermanBluefox) Music clips on the TV: "spiel den Clip Bohemian Rhapsody von Queen", "play the music video … by …", "включи клип …" search the clip on YouTube and play it on the YouTube player; so does a song for a TV
+### 1.16.1 (2026-11-29)
+* (@GermanBluefox) Gender of the voice: the cloud LLM and pi-agent also get a line right after the question in the language of the answer ("speak of yourself in the feminine form"); the hint in the instructions alone did not hold, and a female Russian voice still said «включил»
 
-### 1.12.1 (2026-11-19)
-* (@GermanBluefox) Voice per answer language: the language is a drop-down now. A language picked from the suggestions was saved as its label (e.g. "de – Deutsch") and the row was never used; such rows get the language code on the first start
-* (@GermanBluefox) Spoken requests: the speech recognition no longer waits for the device names it gets as hints (up to 3 s on large installations each time a minute had passed since the last request); the last list is used while a new one is built
-* (@GermanBluefox) Request details: the speech recognition step shows the language it really got (that of the wake word) and the ioBroker.voice instance instead of the unrelated Vosk model; the speech synthesis step shows the voice, model and language that really spoke (a row of "voice per answer language" or the reserve) instead of the main voice of the settings
+### 1.16.0 (2026-11-29)
+* (@GermanBluefox) Gender of the voice: the table "Voice per answer language" has a column "Voice gender", and the assistant speaks of itself in the form of its voice (a female Russian voice says «я сделала», not «я сделал») — in the instructions of the cloud LLM and pi-agent and in the fixed Russian answers
+* (@GermanBluefox) "Automatic" takes the gender from the voice list of Azure and AWS, or from the name of a known voice (OpenAI, Piper, Gemini, ElevenLabs, HeyGen and Kokoro on OpenRouter); the log tells at the start what was found
 
-### 1.12.0 (2026-11-19)
-* (@GermanBluefox) Device commands can be understood by the adapter smart-text2command instead of the built-in rules (tab Commands, "Device commands understood by"): it runs only the actions approved there and asks back when the room or the device is unclear; the next utterance of the same satellite or chat answers. What it does not understand goes on to the local and the cloud model; timers, alarms, time, weather and volume stay with the built-in rules
-* (@GermanBluefox) New first tab "Flow": the way of a request as a diagram (sources → speech recognition → local decision → local LLM → cloud LLM / pi-agent → speech output), each step can be set up with a click
+### 1.15.2 (2026-11-28)
+* (@sadam6752-tech) Measurement and window questions are answered by the rules only when they ask nothing more: "how much does the temperature vary in deserts?" or a place that is no room of the house goes to the LLM instead of getting the values of every room. Common room words find a room named in another language (the Russian word for kitchen finds the room named in German), in their own forms only
+* (@sadam6752-tech) A Russian answer with German device names is spoken by the Russian voice, an English sentence with a Russian name by the English one
+* (@GermanBluefox) Announcements: `tts.text` and `satellites.<id>.tts` are acknowledged (`ack: true`) once a satellite got the text; an announcement nobody received stays unacknowledged
+* MCP tools (`@iobroker/mcp-server` 1.10.1): `set_object` no longer deletes the protected settings of an instance (e.g. the login and password of cloud and iot) and stores a new password (`encryptedNative`) encrypted
 
-### 1.11.0 (2026-11-18)
-* (@sadam6752-tech) ESPHome satellites: a language per wake word (tab Satellites, "Language per wake word", e.g. Alisa → Russian, Hey Bro → German): speech recognition, the reply voice and the follow-ups of that conversation use it, and pi-agent asks its yes/no questions in it
-* (@sadam6752-tech) ESPHome satellites on an ESP32: two wake words can be active at once (the firmware reports a limit of one, but runs every wake word it is sent)
-* (@sadam6752-tech) ioBroker.voice gets the language of the speech (its model Canary 1B v2 uses it, Parakeet ignores it) and only the hints in the alphabet of the language
-* (@sadam6752-tech) Whisper (OpenAI and compatible servers) gets only the device and room names in Latin letters as hints for a language written in them: Russian names pulled German speech towards Cyrillic letters
-
-### 1.10.0 (2026-11-17)
-* (@GermanBluefox) ESPHome satellites: the adapter ships microWakeWord models ("ioBroker", "Hey Bro", "Alisa"); one click in the satellite settings puts one on the device and switches it on, replacing an older version of the same word
-* (@GermanBluefox) Wake words from a training run get a short name with their date, e.g. `261103_iobroker` instead of "20261103 085427 9b0f Microwakeword Iobroker"
-* (@GermanBluefox) A wake word selected right after it was uploaded is no longer dropped as unknown
+### 1.15.1 (2026-11-26)
+* Added detection of volume commands
 
 ## License
 

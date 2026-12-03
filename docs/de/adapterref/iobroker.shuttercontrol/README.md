@@ -37,7 +37,7 @@ BADGE-: https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=Gi
 
 ## Grundlegendes
 
->:grey_exclamation: Die Anleitung ist gültig ab Version stable 1.6.2 :grey_exclamation:
+>:grey_exclamation: Die Anleitung ist gültig ab Version 3.0.1 :grey_exclamation:
 
 Shuttercontrol ist ein Adapter für eine sehr umfangreiche Steuerung von Rollläden,
 Jalousien oder Markisen und umfasst sowohl die automatische Beschattung als auch
@@ -67,6 +67,25 @@ von 0 bis 100 respektive 0-255 steuern. Das jeweilige Rollladen- oder Jalousieti
 Aktor übernommen werden. Jalousie Aktoren, welche je ein Objekt für "Höhe" und "Lamellenwinkel"
 anbieten, können unter Verwendung von zwei Rollladenobjekten mit gleicher Parametrierung verwendet 
 werden.
+
+
+---
+
+
+## Schnellstart
+
+In vier Schritten zum ersten automatischen Rollladen:
+
+1. **Installieren:** shuttercontrol im Admin unter "Adapter" installieren und eine Instanz anlegen (siehe [Installation](#installation)).
+2. **Zeiten:** im Reiter [ZEIT-EINSTELLUNGEN](#zeit-einstellungen) festlegen, wann die Rollläden hoch und runter fahren, z.B. zu festen Zeiten oder nach Sonnenauf- und Sonnenuntergang. Wohn-, Schlaf- und Kinderbereich sind nur Gruppen mit eigenen Zeiten und können für beliebige Räume genutzt werden.
+3. **Rollläden hinzufügen:** in den HAUPTEINSTELLUNGEN den *shutter example* löschen, auf **Rollladen hinzufügen** klicken und den Positions-Datenpunkt (z.B. LEVEL) des Rollladens auswählen (siehe [Rollladeneinstellungen](#rollladeneinstellungen)).
+4. **Rollladen einstellen:** über den Bleistift beim Rollladen den Bereich für hoch und runter wählen. Fensterkontakt und Sonnenschutz sind optional. Speichern.
+
+Fertig, die Rollläden fahren jetzt automatisch. Im Admin-Tab Rollläden sieht man den Status aller Rollläden und kann die Automatik je Rollladen ein- und ausschalten.
+
+Alles Weitere (Sonnenschutz, Helligkeitssensor, Feiertage, Alarme, Weihnachtsmodus, ...) ist in den folgenden Kapiteln beschrieben.
+
+
 
 
 ---
@@ -233,6 +252,8 @@ Er folgt dem eingestellten Zeitraum, kann aber auch manuell oder per Skript gesc
 **Objekt-ID für das setzen des Urlaubs:**  *Diese Objekt-ID setzt den internen Zustand "Holiday".*  
 Hier kann z.Bsp. ein Datenpunkt aus dem iCal-Adapter verwenden werden, der im Urlaubsfall den Wert ```true``` liefert und damit die Rollläden zu den Wochenendzeiten fahren lässt.
 
+>:point_right: Es muss die vollständige Objekt-ID des Datenpunkts angegeben werden (z.B. ```0_userdata.0.Urlaub```). Eine unvollständige ID wird nicht erkannt.
+
 
 
 
@@ -252,6 +273,9 @@ beim Punkt **Art der Steuerung für schließen (bzw. öffnen) des Rollladens**, 
 **Helligkeitswert für das öffnen mit Helligkeitssensor** *Helligkeitswert, ab dem die Rolläden geöffnet werden sollen*
 
 **Objekt-ID des Helligkeitssensors** *Der Verweis auf den Helligkeitssensor, z.B. von einer Wetterstation oder von einem Bewegungsmelder im Außenbereich oder separaten Helligkeitssensor*
+
+> :point_right: Der Helligkeitssensor öffnet nur Rollläden, die für die Nacht geschlossen sind (von der Automatik geschlossen oder morgens noch zu).
+> Tagsüber fährt er den Rollladen nicht erneut. Sonnenschutz, Hitzeschutz und von Hand eingestellte Positionen bleiben erhalten.
 
 
 
@@ -284,6 +308,8 @@ Mit setzen des Hakens erscheint die Einstellung **Zeitpunkt, zu dem die dafür k
 
 > Diese Funktion muss für jeden Rollladen bei den  Rollladen-Einstellungen mit dem Haken
 bei **Rollladen spät schließen** separat aktiviert bzw. falls nicht gewünscht deaktiviert werden.
+
+>:point_right: Auch beim späten Schließen wird der Fenster-/Türkontakt berücksichtigt: Ist das Fenster oder die Tür noch offen, fährt der Rollladen nur, wenn der [Aussperrschutz](#haupteinstellungen-rollladen) das Herunterfahren erlaubt. Mit **Fahren, nachdem Fenster geschlossen wurde** wird die Fahrt nachgeholt, sobald das Fenster geschlossen ist.
 
 **Alle Rollläden in der Zwischenpostition vollständig schließen** *Zeit, wann alle Rollläden abends vollständig geschlossen werden (z.Bsp. 22:00Uhr)*
 
@@ -351,6 +377,12 @@ Beim deaktivieren der einzelnen Alarme wird aber auf folgende Priorität geachte
 
 Der Frost Alarm wirkt sich nur dann direkt aus, wenn die aktivierten Rollos bereits geschlossen sind (Gefahr von Festfrieren des Rollos). Wenn der Frostalarm bei noch offenem Rollladen ausgelöst wird, fährt der Rollladen beim Schliessen automatisch nur auf die für Frostalarm eingestelle Höhe. 
 
+>:point_right: **Rückkehr nach dem Alarm:**  
+> Beim Auslösen eines Alarms merkt sich Shuttercontrol die Position, auf der der Rollladen ohne Alarm stehen würde. Endet der Alarm und ist kein anderer Alarm aktiv, fährt der Rollladen auf diese Position zurück.  
+> * Ein Alarm wird nur ausgewertet, wenn sich der Wert des Alarm-Datenpunkts **tatsächlich ändert**. Wird der Datenpunkt nur mit dem gleichen Wert aktualisiert (z.B. erneut ```false``` geschrieben), passiert nichts.  
+> * Wurde vor dem Alarm keine Position gemerkt (z.B. weil der Rollladen während eines aktiven Alarms hinzugefügt wurde), bleibt der Rollladen am Alarmende stehen.  
+> * Die Position der abendlichen Fahrt wird nur gemerkt, wenn der Rollladen wirklich herunterfährt oder nur wegen eines aktiven Alarms nicht fährt. Wird die Fahrt ausgelassen (z.B. durch ```Rollladen im Sommer nicht schließen``` oder ausgeschaltetes automatisches Schließen), wird keine neue Position gemerkt. Der Rollladen schließt dann nach dem Alarm nicht.
+
 
 
 
@@ -361,9 +393,9 @@ Der Frost Alarm wirkt sich nur dann direkt aus, wenn die aktivierten Rollos bere
 
 ![main1](img/main1.png)
 
->:point_right: Der Beispiel Aktor *shutter example* wird automatisch angelegt, diesen bitte über den Abfalleimer (5) löschen.
+>:point_right: Der Beispiel Aktor *shutter example* wird automatisch angelegt, diesen bitte über den Abfalleimer (6) löschen.
 
-Durch Anklicken des (+) (1) nun die eigenen Rollladen Aktoren hinzufügen. Es öffnet sich die ID Auswahl und 
+Über den Button **Rollladen hinzufügen** (1) nun die eigenen Rollladen Aktoren hinzufügen. Es öffnet sich die ID Auswahl und 
 hier den Datenpunkt LEVEL, der die Position des gewünschten Rollladens wiedergibt, auswählen. 
 
 ![ID_Selector_DP_Levelg](img/ID_Selector_DP_Level.png)
@@ -371,27 +403,24 @@ hier den Datenpunkt LEVEL, der die Position des gewünschten Rollladens wiedergi
 
 Aufbau der Tabelle:
 
-![tab](img/main1.png)
+* **Nr.:**  *fortlaufende Nummer der gelisteten Rollläden*
 
-
-* **Nr:**  *fortlaufende Nummer der gelisteten Rollläden*
-
-* **Aktiv:** *Checkbox zur Aktivierung/Deaktivierung der Steuerung des entsprechenden Rollladens*
+* **aktiv:** *Checkbox zur Aktivierung/Deaktivierung der Steuerung des entsprechenden Rollladens*
 
 * **Name:** *Name des Aktors wird bei der Auswahl der ID automatisch aus den Objekten eingelesen
 und kann danach nach eigenen Wünschen abgeändert werden.*
 
-* **Objekt-ID Rollladen:** *Eindeutige ID des zu steuernden Datenpunkts in den Objekten*
+* **Objekt-ID Rollladen:** *Eindeutige ID des zu steuernden Datenpunkts in den Objekten. Über das Listen-Symbol (2) wird die ID Auswahl geöffnet, um einen anderen Datenpunkt zu wählen.*
 
-* **(+)** *Ändern eine ausgewählten Rollladen Aktors*
+* **Art der Steuerung für öffnen / schließen des Rollladens:** *Zeigt die in den [Haupteinstellungen Rollladen](#haupteinstellungen-rollladen) gewählte Steuerung an.*
 
-* **Bleistift** *individuelle Konfiguration des jeweiligen Rollladens öffnen*
+* **Bleistift (3):** *individuelle Konfiguration des jeweiligen Rollladens öffnen*
 
-* **Doppelblatt:** *Rollladen kopieren* 
+* **Doppelblatt (4):** *Rollladen kopieren* 
 
-* **Pfeile:** *Festlegung der Reihenfolge in der die Rollläden mit gleichen Einstellungen fahren.*
+* **Pfeile (5):** *Festlegung der Reihenfolge in der die Rollläden mit gleichen Einstellungen fahren.*
 
-* **Mülleimer:** *Löschen des Rollladen Aktors mit allen konfigurierten Daten*  
+* **Mülleimer (6):** *Löschen des Rollladen Aktors mit allen konfigurierten Daten (nach einer Sicherheitsabfrage)*  
 
 
 
@@ -419,7 +448,7 @@ Auswahlmöglichkeiten:
 ```Objekt-ID zum aktivieren/deaktivieren des Auto-Wohnbereichs``` geachtet. Steht
 dieser auf false wird der Rollladen **nicht** automatisch gefahren.*
 
-* **Schlafbereich:**  *Der Rollladen fährt zu den Zeiten wie in *Einstellungen für den Schlafbereich* konfiguriert.`*
+* **Schlafbereich:**  *Der Rollladen fährt zu den Zeiten wie in *Einstellungen für den Schlafbereich* konfiguriert.*
 
 * **Schlafbereich (Automatik):** *Der Rollladen fährt zu den Zeiten wie in *Einstellungen für den Schlafbereich* konfiguriert
 **und** zusätzlich wird auf den unter Extra-Einstellungen festgelegten Trigger
@@ -440,7 +469,7 @@ Steht dieser auf false wird der Rollladen **nicht** automatisch gefahren.*
 * **Golden Hour:** *Der Rollläden fährt zur Golden Hour, die je nach Breitengrad und Jahreszeit ca. 1 Stunde
 vor Sonnenuntergang bzw. nach Sonnenaufgang ist.*
 
-* **Helligkeitssensor:** *Der Rollladen fährt auschließlich nach dem Helligkeitssensor, der unter [Einstellungen Helligkeitssensor](#einstellungen-helligkeitssensor) eingestellt wird.*
+* **Helligkeitssensor:** *Der Rollladen fährt ausschließlich nach dem Helligkeitssensor, der unter [Einstellungen Helligkeitssensor](#einstellungen-helligkeitssensor) eingestellt wird.*
 
 * **nur manueller Betrieb:** *Der Rollladen kann nur manuell in die ausgewählte Richtung bewegt werden.
 :point_right: Über die Buttons unter ```shuttercontrol.0.control``` ist keine Bewegung möglich.  
@@ -624,7 +653,7 @@ _[Zurück zum Anfang](#dokumentation-und-anleitung-für-shuttercontrol)_
 **Rollladen spät schliessen**  
 Mit dieser Option wird der Rollladen zu einer definierten Zeit (einstellbar in den 
 [Sonderzeiten](#sonderzeiten)) zusätzlich heruntergefahren.
-> :exclamation: Der Aussperrschutz wird hierbei nicht berücksichtigt und der Rollladen trotz offenem Fenster runter gefahren! (Aussperr Gefahr!!) :exclamation:
+> :point_right: Der Fenster-/Türkontakt und der Aussperrschutz werden dabei wie bei den anderen Fahrten berücksichtigt: Bei offenem Fenster fährt der Rollladen nur, wenn der Aussperrschutz das Herunterfahren erlaubt, und mit **Fahren, nachdem Fenster geschlossen wurde** wird die Fahrt nach dem Schließen nachgeholt.
 
 **Rollladen im Sommer nicht schliessen**  
 Manche Rollläden sollen im Sommer nicht geschlossen werden. Der Zeitraum Sommer wird 
@@ -667,9 +696,15 @@ Damit wird verhindert, dass der Rollladen mehrfach pro Tag hoch und runter fähr
 Sehr praktisch im Jalousie-Betrieb, wenn die Höhe unten gehalten wird (Option angehakt),
 und lediglich die Lamellen auf und zu fahren.
 
-**Verzögerung für die Unterschreitung der Helligkeit bis die Beschattung beendet wird (Minuten)**
-Hier wird die Zeit eingestellt, wo bei einer Verdunkelung und Unterschreitung der eingestellten Hellingkeit, eine Verzögerung stattfinden soll.
-Der Standardwert ist 0 und kann bei Bedarf angepasst werden. Diese Option funktioniert nur in Verbindung mit einem Helligkeitssensor
+**Verzögerung für die Unterschreitung der Helligkeit bis die Beschattung beendet wird (Minuten)**  
+Hier wird die Zeit eingestellt, wo bei einer Verdunkelung und Unterschreitung der eingestellten Helligkeit, eine Verzögerung stattfinden soll.
+Der Standardwert ist 0 und kann bei Bedarf angepasst werden. Diese Option funktioniert nur in Verbindung mit einem Helligkeitssensor.
+
+Die Verzögerung startet, sobald der Wert des Lichtsensors unter den unteren Schwellwert (Sollwert abzüglich Hysterese) fällt. 
+Wird es wieder heller (Wert über dem Sollwert), bevor der Sonnenschutz beendet wurde, wird die Verzögerung abgebrochen - auch wenn sie bereits abgelaufen war. 
+Beim nächsten Unterschreiten startet die Verzögerung dann neu.
+
+>:point_right: Nach Ablauf der Verzögerung fährt der Rollladen beim nächsten Prüflauf des Sonnenschutzes hoch. Dieser wird durch einen geänderten Wert eines der Sensoren des Rollladens oder durch die Berechnung des Sonnenstands (alle 5 Minuten) ausgelöst. Das Hochfahren kann sich deshalb um bis zu ca. 5 Minuten gegenüber der eingestellten Verzögerung verschieben.
 
 **Wärmeschutz**  
 Diese Option ermöglicht das vollständige Schließen des Rollladen bei Hitze.
@@ -698,6 +733,35 @@ Hier werden die über [Alarm-Einstellungen](#alarm-einstellungen) vordefinierten
 
 _[Zurück zum Anfang](#dokumentation-und-anleitung-für-shuttercontrol)_
 
+
+---
+
+## Admin-Tab Rollläden
+
+Zusätzlich zur Konfiguration stellt der Adapter in der Admin-Oberfläche den Tab **Rollläden** bereit. 
+Dort kann Shuttercontrol im laufenden Betrieb bedient und überwacht werden. Der Tab hat zwei Reiter:
+
+**Steuerung und Informationen**
+* **Informations- und Rollladenzeiten:** Kacheln mit Azimut und Elevation, Sonnenauf- und -untergang, Beginn und Ende der Golden Hour sowie den Öffnungs- und Schließzeiten von Wohn-, Schlaf- und Kinderbereich.
+* **Rollläden steuern:** Buttons zum Öffnen, Schließen und für den Sonnenschutz aller Rollläden oder eines Bereichs sowie zum Einschalten des Automatikmodus für alle Rollläden. Läuft die Instanz nicht, wird dies hier angezeigt.
+* **Einstellungen der Rollladensteuerung:** Schalter für die Automatik von Wohn-, Schlaf- und Kinderbereich sowie für Urlaub und Schulferien.
+
+![tabControl](img/tabControl.png)
+
+**Rollladensteuerung**  
+Liste aller Rollläden mit dem aktuellen Status (übersetzt und farbig hervorgehoben, z.B. Geöffnet, Geschlossen, Sonnenschutz, Regenalarm), 
+den Schaltern für automatisches Öffnen, automatisches Schließen und automatischen Sonnenschutz sowie einem Schieberegler für die Rollladenhöhe. 
+Auf schmalen Bildschirmen (z.B. Smartphone) wird für jeden Rollladen eine eigene Karte statt einer Tabelle angezeigt.
+
+![tabShutters](img/tabShutters.png)
+
+<img src="img/tabMobile.png" alt="tabMobile" width="390">
+
+Über das Fragezeichen und das Menü oben rechts können diese Dokumentation und die Adapter-Konfiguration geöffnet werden.
+
+>:point_right: Die Buttons und Schalter setzen die Datenpunkte unter [shuttercontrol.0.control](#shuttercontrol0control) und [shuttercontrol.0.shutters](#shuttercontrol0shutters).
+
+_[Zurück zum Anfang](#dokumentation-und-anleitung-für-shuttercontrol)_
 
 ---
 
@@ -776,7 +840,7 @@ mit ```true``` ein- und mit ```false```ausgeschaltet.*
 *Button um **alle** Rollläden im Kinderbereich zu öffnen*
 
 * openLiving  
-Button um **alle** Rollläden im Wohnbereich zu öffnen
+*Button um **alle** Rollläden im Wohnbereich zu öffnen*
 
 * openSleep  
 *Button um **alle** Rollläden  im Schlafbereich zu öffnen*
@@ -803,7 +867,12 @@ Beginn bzw. Ende des Zeitraums erhalten - auch über einen Neustart des Adapters
 * sunProtectSleep  
 *Button um die Rollläden im Schlafbereich in die Sonnenschutzposition zu fahren*
 
+> :point_right: Die Bereichs-Buttons wählen die Rollläden anhand der [Haupteinstellungen Rollladen](#haupteinstellungen-rollladen) aus: 
+```close...``` und ```sunProtect...``` verwenden den Bereich für das **Schließen**, ```open...``` den Bereich für das **Öffnen**. 
+Rollläden mit dem Bereich "(Automatik)", z.B. **Wohnbereich (Automatik)**, werden dabei ebenfalls berücksichtigt.
 
+
+_[Zurück zum Anfang](#dokumentation-und-anleitung-für-shuttercontrol)_
 
 
 ---
@@ -820,6 +889,7 @@ Zeiten:
 Zeitraum aktiv ist (nur lesbar). Kann z.B. für die Steuerung der Weihnachtsbeleuchtung verwendet werden.*
 
 
+_[Zurück zum Anfang](#dokumentation-und-anleitung-für-shuttercontrol)_
 
 
 ---
@@ -847,9 +917,24 @@ bzw. mit ```true```aktiviert werden.*
 bzw. mit ```true```aktiviert werden.*
 
 
+_[Zurück zum Anfang](#dokumentation-und-anleitung-für-shuttercontrol)_
 
 ## Changelog
+<!-- ### __WORK IN PROGRESS__ -->
 ### __WORK IN PROGRESS__
+* (simatec) Removed the unused message handler of the old admin tab (`sendTo` command `tab`); the React tab reads the shutters directly from the instance object
+* (Schimi1983) Sun protection reads a temperature or light sensor that several shutters use only once per run (and again after each drive) instead of once per shutter
+* (Schimi1983) Fix the delays between the areas: the sleep and children areas (and the complete down drive) get the delays calculated for the times of the current day (before they got the values of the previous calculation, after a start always 0); the living area recognises a shutter that is already up when the window is open; removed a position check that only ran until the first drive after the start
+* (Schimi1983) Documentation: quick start for beginners (4 steps to the first automatic shutter)
+* (Schimi1983) State roles according to the ioBroker role list: switches for auto up/down/sun use `switch.enable`, the auto level uses `value.blind`, the auto state uses `text` (some old installations still had `indicator`), the time states in `info` use `text`, elevation and azimuth show the unit °, `shutters.currentStates` is read-only (only the adapter writes it). IDs stay the same, existing objects are updated on start
+* (Schimi1983) The runtime states of the shutters are also saved when the adapter stops (a restart right after a drive no longer loses the last automatic action), written once on start instead of every 2 s per shutter and at most once per second while shutters are moving
+* (simatec) Fix late down: an open window / door contact is now respected like in the other down drives - the shutter is not closed (or only after the window was closed), unless the lockout protection allows the drive (#796)
+* (Schimi1983) The brightness sensor only opens shutters that are closed for the night; during the day it no longer overwrites sun protection, heat protection or manual positions (#794)
+* (Schimi1983) Sun protection is faster and lighter: a changed temperature or light sensor only checks the shutters that use it, and the drive delay is only waited after a shutter was really driven. After the end delay, the shutter can move up to about 5 minutes later (next sensor change or sun position check) (#959)
+* (Schimi1983) The position to return to after an alarm is only stored when the shutter is really driven down (or held by an alarm), no longer when "in summer not down" or autoDown off skip the drive, and no longer every 5 minutes for shutters of type elevation (#851)
+* (simatec) Fix heat protection: when the heat limit was exceeded while the shutter was not driven (e.g. cloudy), the sun protection was lost and the shutter stayed at the sun protection height until the evening (#794)
+* (Schimi1983) Errors in background tasks (alarms, sun protection, buttons, astro drives) are logged instead of terminating the adapter (#955)
+* (Schimi1983) The object ID for the holiday state (HolidayDP) must match the state ID exactly, a partial ID is no longer recognised (#955)
 * (Schimi1983) Fix the close and sun protect buttons of an area: shutters with the "-auto" area are selected by their down area (#954)
 * (Schimi1983) Fix the sun protection end delay: an expired delay is reset when it gets bright again, so the next darker phase starts a new delay instead of ending the sun protection at once (#953)
 * (simatec) New state info.Xmas: true while the configured christmas period is active (#827)
@@ -857,6 +942,8 @@ bzw. mit ```true```aktiviert werden.*
 * (simatec) Fix christmas/summer period check: an end day 31 was shifted in shorter months (e.g. 24.12.-31.12. was active in February)
 
 ### 3.0.1 (2026-11-24)
+* (Schimi1983) Alarms are only handled when the value of the alarm state really changes; a refresh with the same value no longer drives the shutters back (#939)
+* (Schimi1983) If no position was saved before an alarm, the shutter stays where it is when the alarm ends; invalid target levels are never sent to a shutter (#939)
 * (simatec) Responsive design of the configuration according to the ioBroker responsive design initiative (cards instead of the table on narrow screens)
 * (simatec) New admin tab in React (replaces jsonTab)
 * (simatec) Fix reading of latitude/longitude from the system settings (js-controller 7)
@@ -907,6 +994,8 @@ bzw. mit ```true```aktiviert werden.*
 * (simatec) Code Cleaning
 * (Eistee82) Add the ventilation height to the down automatics with an open window
 * (simatec) Update dependabot
+
+[Older changelogs can be found there](CHANGELOG_OLD.md)
 
 ## License
 MIT License

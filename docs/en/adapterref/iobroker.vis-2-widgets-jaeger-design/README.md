@@ -152,6 +152,9 @@ A media player card: title, artist, cover, play/pause, previous/next, shuffle, m
     ### **WORK IN PROGRESS**
 -->
 ## Changelog
+### 1.5.10 (2026-12-01)
+* (bluefox) "Show info" of floors and pages works again when the info is switched off on the home page: https://github.com/ioBroker/ioBroker.vis-2-widgets-jaeger-design/issues/150
+
 ### 1.5.9 (2026-11-11)
 * (bluefox) Info entries can show a symbol in front of the name or instead of it
 
@@ -168,12 +171,6 @@ A media player card: title, artist, cover, play/pause, previous/next, shuffle, m
 
 ### 1.5.6 (2026-11-03)
 * (bluefox) Scene widgets placed in a page no longer get a too big font and save button on mobile phones
-
-### 1.5.5 (2026-11-03)
-* (bluefox) Dimmer: the popup shows the value in percent on the bar (can be hidden in the widget settings)
-* (bluefox) Pages with "Include scenes" or "Include actions" show only the scenes and actions of the current floor, the same as with "Exclude"
-* (bluefox) Menu settings: "Include scenes/actions" offers only the items assigned to floors and shows which ones are visible on every floor
-* (bluefox) Updated packages
 
 Older changes can be found in CHANGELOG_OLD.md
 

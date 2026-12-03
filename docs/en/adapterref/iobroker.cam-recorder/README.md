@@ -566,6 +566,10 @@ adapter.
     ### **WORK IN PROGRESS**
 -->
 
+### **WORK IN PROGRESS**
+
+- (sadam6752-tech) Development: @iobroker/testing 6.3.4 for the tests with js-controller 8
+
 ### 0.8.6 (2026-11-23)
 
 - (sadam6752-tech) Pre-recording: while the buffer restarts, a clip still takes the seconds before the event from the

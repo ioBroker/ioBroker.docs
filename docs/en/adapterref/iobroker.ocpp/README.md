@@ -90,6 +90,9 @@ This adapter would not have been possible without the great work of @foxriver76 
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (meistermopper) update @iobroker/testing to 6.3.4 (#132)
+
 ### 1.1.0 (2026-11-22)
 
 * (meistermopper) add native TLS (wss://) certificate support (#58)

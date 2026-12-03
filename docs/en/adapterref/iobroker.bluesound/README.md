@@ -102,6 +102,7 @@ The contents of the current playlist is available in the object _'info.playlist'
 
 ### **WORK IN PROGRESS**
 
+- (Uwe Nagel) Update @iobroker/testing to 6.3.4
 - (Uwe Nagel) Fix issues detected by repository checker
 - (dependabot) Bump node-forge to 1.4.3
 - (Uwe Nagel) Update package-lock.json via npm ci

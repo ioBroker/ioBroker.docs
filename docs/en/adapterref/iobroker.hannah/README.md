@@ -132,6 +132,9 @@ The adapter expects `HannahService.AgentConnect` to be available on the configur
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.10.1 (2026-11-29)
+- Fixed: the NVS dialog and the flash dialog of the Satellite Manager showed the encrypted values for the WiFi password, the MQTT password and the OTA, asset and NVS tokens instead of the plain text. Writing them as they were put the encrypted string on the satellite: it did not join the WiFi and the asset server answered 401. The Satellite Manager now decrypts the Satellite Defaults like the settings page does. Values that were entered before the fields were encrypted still work.
+
 ### 1.10.0 (2026-11-21)
 - Added: the WiFi password fields of the flash dialog, the NVS dialog and the Satellite Defaults tab have a show/hide button, and they warn when the password starts or ends with a space or another whitespace character, a typical leftover of copy and paste from a router page. The value is not changed and writing is not blocked, a WiFi password may contain spaces. Before, a stray space was invisible and the satellite just never joined the WiFi.
 - Added: a "Reflash" button on every satellite in the Satellite Manager, next to "Configure" and "NVS". It writes the firmware from the Firmware Source URL onto the satellite over the USB cable (WebSerial) and leaves the settings alone: WiFi, MQTT, OTA and asset settings, the name and the room stay as they are, there is no new pairing seed and the satellite stays registered as it was. Use it when OTA cannot help, for example a satellite that crashes before an update arrives. Before, only "Flash new satellite" could put firmware on a satellite, and it needed all settings again.

@@ -88,6 +88,9 @@ Adapter zur lokalen Einbindung und Steuerung von OCPP 1.6-J kompatiblen Wallboxe
 	### 1.1.0 (2026-11-22)
 -->
 
+### **WORK IN PROGRESS**
+* (meistermopper) @iobroker/testing auf 6.3.4 aktualisiert (#132)
+
 ### 1.1.0 (2026-11-22)
 
 * (meistermopper) Native TLS-Unterstützung (wss://) mit ioBroker-Zertifikaten ergänzt (#58)
@@ -155,6 +158,9 @@ SOFTWARE.
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (meistermopper) update @iobroker/testing to 6.3.4 (#132)
+
 ### 1.1.0 (2026-11-22)
 
 * (meistermopper) add native TLS (wss://) certificate support (#58)

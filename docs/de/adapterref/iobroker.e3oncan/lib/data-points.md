@@ -4,162 +4,196 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.e3oncan/lib/data-points.md
 title: ioBroker.e3oncan
-hash: rDmpY6+7yF+1U7Jdb/C6kWGszy7VCs9WOq7TD/cigXw=
+hash: u0QcBpayislxNg1hwgqzqsofXlBnT1SB/6+J15WjZAA=
 ---
 ![Logo](../../../../en/adapterref/iobroker.e3oncan/lib/admin/e3oncan_small.png)
 
-# IoBroker.e3oncan
+# ioBroker.e3oncan
+
 ## Umgang mit Datenpunkten
+
 ### Inhaltsverzeichnis
+
 - [Was ist ein Datenpunkt?](#what-is-a-data-point)
-- [Generische und varianten Datenpunkte](#generic-and-variant-data-points)
+- [Generische und Varianten-Datenpunkte](#generic-and-variant-data-points)
 - [Metadaten](#metadata)
 - [Datenformate für Temperatur, Datum und Uhrzeit](#data-formats-for-temperature-date-and-time)
 - [Schreibbarkeit von Datenpunkten](#writability-of-data-points)
-- [Was passiert beim Start des Adapters und nach Aktualisierungen?](#what-happens-on-adapter-start-and-after-updates)
-- [Durchführen eines Datenpunktscans](#running-a-data-point-scan)
+- [Was passiert beim Start des Adapters und nach Updates](#what-happens-on-adapter-start-and-after-updates)
+- [Ausführen eines Datenpunkt-Scans](#running-a-data-point-scan)
+- [Topologie und Anlagenprofil](#topology-and-plant-profile)
 - [Benutzerdefinierte Datenpunktstrukturen in udsDidsSpecific](#user-defined-data-point-structures-in-udsdidsspecific)
-- [Änderungsprotokoll der Datenpunktdefinitionen](#changelog-of-data-point-definitions)
+- [Changelog der Datenpunktdefinitionen](#changelog-of-data-point-definitions)
 
 ---
 
 ### Was ist ein Datenpunkt?
-Bei Geräten der E3-Serie sind alle Informationen in Datenpunkten organisiert. Jeder Datenpunkt enthält:
 
-- eine numerische Kennung (z. B. `256`)
-- ein Name (z. B. `BusIdentification`)
-- eine Länge in Bytes
-- eine interne Struktur, die von einem Codec beschrieben wird
+Bei Geräten der E3-Serie ist sämtliche Information in Datenpunkten organisiert. Jeder Datenpunkt besitzt:
 
-Beim Lesen und Schreiben werden stets Rohbytes über den CAN-Bus übertragen. Der Codec übersetzt diese Bytes in lesbare Werte. Ist die Struktur eines Datenpunkts noch nicht bekannt, wird das `RawCodec` verwendet, das den unveränderten Bytestrom durchläuft.
+- eine numerische ID (z. B. `256`)
+- einen Namen (z. B. `BusIdentification`)
+- eine Länge in Byte
+- eine interne Struktur, die durch einen Codec beschrieben wird
 
-Die Datenbank bekannter Datenpunkte wird im Projekt [open3e](https://github.com/open3e)-Projekt. Dieser Adapter und der [E3onCAN](https://github.com/MyHomeMyData/E3onCAN) gepflegt und basiert auf derselben Datenbank wie open3e. Aktualisierungen werden regelmäßig eingearbeitet. Benutzer sind herzlich eingeladen, über das open3e-Diskussionsforum, Issues oder Pull Requests beizutragen.
+Lesen und Schreiben überträgt immer rohe Bytes über den CAN-Bus. Der Codec übersetzt zwischen diesen Bytes und für Menschen lesbaren Werten. Ist die Struktur eines Datenpunkts noch nicht bekannt, wird der `RawCodec` verwendet, der den unveränderten Byte-Strom durchreicht.
+
+Die Datenbank bekannter Datenpunkte wird im Projekt [open3e](https://github.com/open3e) gepflegt. Dieser Adapter und das Projekt [E3onCAN](https://github.com/MyHomeMyData/E3onCAN) nutzen dieselbe, von open3e abgeleitete Datenbank. Aktualisierungen fließen regelmäßig ein. Beiträge sind willkommen über das open3e-Diskussionsforum, Issues oder Pull Requests.
 
 ---
 
-### Generische und varianten Datenpunkte
-Manche Datenpunkte weisen auf verschiedenen Geräten unterschiedliche Längen und Strukturen auf. Um dies zu berücksichtigen, werden die Datenpunkte in zwei Kategorien unterteilt:
+### Generische und Varianten-Datenpunkte
 
-- **Generische Datenpunkte** - eine einheitliche Definition, die für die meisten Geräte geeignet ist.
-- **Variantendatenpunkte** - alternative Definitionen für Geräte, auf die die generische Definition nicht zutrifft.
+Manche Datenpunkte haben auf verschiedenen Geräten unterschiedliche Längen und Strukturen. Um damit umzugehen, werden Datenpunkte in zwei Kategorien eingeteilt:
 
-Der Adapter wählt während des Datenpunkt-Scans automatisch die richtige Variante für jedes Gerät aus.
+- **Generische Datenpunkte** - eine einzige Definition, die auf die meisten Geräte passt.
+- **Varianten-Datenpunkte** - alternative Definitionen für Geräte, auf die die generische Definition nicht zutrifft.
 
-Eine Übersicht aller bekannten Datenpunkte einschließlich ihrer Varianten ist in [open3e-Projekt](https://github.com/open3e/open3e/blob/develop/src/open3e/Open3Edatapoints.md) verfügbar.
+Der Adapter wählt während des Datenpunkt-Scans automatisch die passende Variante für jedes Gerät aus.
+
+Eine Variante mit der Länge **0** kennzeichnet einen Datenpunkt, dessen Länge durch die Antwort vorgegeben wird. Manche Geräte senden einen Text, z. B. den Namen eines Heizkreises (DIDs 627-634), mit der Länge des Textes plus einem abschließenden Nullzeichen, statt ihn auf eine feste Länge aufzufüllen. Die Länge ändert sich dann, wenn der Text geändert wird. Solche Datenpunkte werden mit der tatsächlichen Länge dekodiert, höchstens bis zur Länge der generischen Definition, und als Text plus abschließendes Nullzeichen geschrieben. Geräte, die die feste Länge verwenden, behalten die generische Definition.
+
+Eine Übersicht aller bekannten Datenpunkte einschließlich ihrer Varianten finden Sie im [open3e-Projekt](https://github.com/open3e/open3e/blob/develop/src/open3e/Open3Edatapoints.md).
 
 ---
 
 ### Metadaten
-Ab open3e Version 0.6.1 und Adapter Version 0.11.0 enthalten viele Datenpunkte zusätzliche Metadaten:
 
-| Metadatenfeld | Beschreibung |
-|---|---|
-| Beschreibung | Kurze, für Menschen verständliche Erklärung des Datenpunkts |
-| Physikalische Einheit | z. B. °C, kWh, W (falls zutreffend) |
-| Hinweise / Link | Weiterführende Informationen oder Referenzen |
-| Zugriff | Ob der Datenpunkt schreibgeschützt oder les- und schreibbar ist |
+Ab open3e-Version 0.6.1 und Adapter-Version 0.11.0 enthalten viele Datenpunkte zusätzliche Metadaten:
 
-Metadaten werden Datenpunktobjekten während des Datenpunktscans hinzugefügt. Bei Datenpunkten, die beim Start des Adapters neu erstellt werden (z. B. nach einer Strukturänderung in einer Definition), werden Metadaten automatisch angewendet. Bei allen anderen vorhandenen Datenpunkten werden Metadaten nur durch einen erneuten Datenpunktscan aktualisiert.
+| Metadatenfeld         | Beschreibung                                              |
+| --------------------- | --------------------------------------------------------- |
+| Beschreibung          | Kurze, für Menschen lesbare Erläuterung des Datenpunkts   |
+| Physikalische Einheit | z. B. °C, kWh, W (falls zutreffend)                       |
+| Hinweise / Link       | Weiterführende Informationen oder Referenz                |
+| Zugang                | Ob der Datenpunkt nur lesbar oder les- und schreibbar ist |
+
+Metadaten werden während des Datenpunkt-Scans zu den Datenpunkt-Objekten hinzugefügt. Für Datenpunkte, die beim Start des Adapters neu angelegt werden (z. B. nach einer strukturellen Änderung einer Definition), werden Metadaten automatisch angewendet. Für alle anderen bestehenden Datenpunkte werden Metadaten nur durch Ausführen eines neuen Datenpunkt-Scans aktualisiert.
 
 ---
 
 ### Datenformate für Temperatur, Datum und Uhrzeit
-Der Datenpunkt `382` enthält die Datenformatkonfiguration des Geräts, einschließlich:
+
+Der Datenpunkt `382` enthält die Konfiguration der Datenformate des Geräts, darunter:
 
 - **Physikalisches Format:** Metrisch (°C) oder Imperial (°F)
-- **Datumsformat:** TagMonatJahr, MonatTagJahr, JahrMonatTag
-- **Zeitformat:** 24 Stunden oder 12 Stunden
+- **Datumsformat:** DayMonthYear, MonthDayYear, YearMonthDay
+- **Uhrzeitformat:** TwentyFourHours oder TwelveHours
 
 Die Standardkonfiguration lautet: `Metric / DayMonthYear / TwentyFourHours`.
 
-Ab Adapterversion 0.11.0 werden diese Informationen während des Gerätescans ausgelesen und pro Gerät gespeichert. Die gespeicherte Konfiguration wird dann wie folgt angewendet:
+Ab Adapter-Version 0.11.0 werden diese Informationen während des Geräte-Scans gelesen und pro Gerät gespeichert. Die gespeicherte Konfiguration wird anschließend wie folgt angewendet:
 
-- **Während eines Datenpunktscans:** Die Temperatureinheitenbezeichnungen werden auf °C (metrisch) oder °F (imperial) eingestellt. Es findet keine Umrechnung der numerischen Werte statt.
-**Beim Lesen und Schreiben gilt:** Datums- und Zeitwerte werden gemäß dem gespeicherten Format interpretiert. Beispielsweise wird im Format MonatTagJahr ein Datum als Monat-Tag-Jahr erwartet und gespeichert, nicht als Tag-Monat-Jahr.
+- **Während eines Datenpunkt-Scans:** Die Einheitenbezeichnungen für Temperaturen werden auf °C (metrisch) bzw. °F (Imperial) gesetzt. Eine Umrechnung der Zahlenwerte findet nicht statt.
+- **Beim Lesen und Schreiben:** Datums- und Uhrzeitwerte werden gemäß dem gespeicherten Format interpretiert. Im Format MonthDayYear wird beispielsweise ein Datum erwartet und als Monat-Tag-Jahr gespeichert statt als Tag-Monat-Jahr.
 
-**Hinweis:** Die Verarbeitung von Datums-/Zeitformaten, die nicht den Standardeinstellungen entsprechen, ist experimentell. Bitte überprüfen Sie die Ergebnisse sorgfältig, falls Ihr Gerät nicht mit den Standardeinstellungen konfiguriert ist.
+> **Hinweis:** Die Verarbeitung nicht standardmäßiger Datums- und Uhrzeitformate ist experimentell. Bitte überprüfen Sie die Ergebnisse sorgfältig, wenn Ihr Gerät nicht mit der Standardkonfiguration betrieben wird.
 
-Ist der Datenpunkt `382` für ein Gerät nicht vorhanden, wird die Konfiguration des Mastergeräts (CAN-Adresse `0x680`) als Ausweichkonfiguration verwendet. Steht überhaupt keine Konfiguration zur Verfügung, verhält sich der Adapter wie in Versionen vor 0.11.0.
+Ist der Datenpunkt `382` für ein Gerät nicht vorhanden, wird die Konfiguration des Master-Geräts (CAN-Adresse `0x680`) als Ersatz verwendet. Steht überhaupt keine Konfiguration zur Verfügung, verhält sich der Adapter wie in Versionen vor 0.11.0.
 
 ---
 
 ### Schreibbarkeit von Datenpunkten
-Ein Datenpunkt wird als beschreibbar behandelt, wenn eine der folgenden Bedingungen zutrifft:
+
+Ein Datenpunkt gilt als schreibbar, wenn eine der folgenden Bedingungen zutrifft:
 
 - Seine ID ist in der Whitelist `e3oncan.0.<DEVICE>.info.udsDidsWritable` enthalten.
-- Es ist in seinen Metadaten als les- und schreibbar gekennzeichnet (verfügbar ab Adapterversion 0.11.0).
+- Er ist in seinen Metadaten als les- und schreibbar gekennzeichnet (verfügbar ab Adapter-Version 0.11.0).
 
-Beide Bedingungen werden geprüft; die Whitelist funktioniert weiterhin wie bisher.
-
----
-
-### Was passiert beim Start des Adapters und nach Updates?
-Bei jedem Start des Adapters werden die Versionen der vorhandenen Datenpunktdefinitionen mit den im aktuellen Adapter enthaltenen Versionen verglichen. Sind neuere Definitionen verfügbar (z. B. nach einem Adapter-Update), werden die betroffenen Datenpunkte automatisch aktualisiert. Dieser Vorgang wird detailliert protokolliert.
-
-**Was Sie bei einem Update erwartet:**
-
-Ändert sich die Struktur eines Datenpunkts, wird das gesamte Unterobjekt `tree` für diesen Datenpunkt gelöscht und mit der neuen Struktur neu erstellt. Dies ist für die korrekte Funktion des Adapters erforderlich, hat aber Nebenwirkungen:
-- **Archivierte Daten** für Elemente des betroffenen `tree`-Unterobjekts können verloren gehen.
-- **Verweise** auf diese Elemente in Skripten, Visualisierungen oder anderen Adaptern müssen möglicherweise aktualisiert werden.
-- Falls ein gerätespezifischer Datenpunkt vom Benutzer geändert wurde, wird vor der Anwendung des Updates eine Sicherungskopie der ursprünglichen Struktur erstellt.
-
-> **Empfehlung für alle, die am ioBroker-Beta-Repository arbeiten:** Sichern Sie vor dem ersten Start des Adapters nach einem Update alle Objekte der Adapterinstanz (z. B. `e3oncan.0`) oder zumindest die Objekte der einzelnen Geräte.
+Beide Bedingungen werden ausgewertet; die Whitelist funktioniert wie bisher.
 
 ---
 
-### Ausführen eines Datenpunktscans
-Ein Datenpunktscan ermittelt alle verfügbaren Datenpunkte auf jedem Gerät und erstellt oder aktualisiert die entsprechenden Objekte in ioBroker.
+### Was passiert beim Start des Adapters und nach Updates
+
+Bei jedem Start des Adapters werden die Versionen der vorhandenen Datenpunktdefinitionen mit den Versionen verglichen, die im aktuellen Adapter enthalten sind. Sind neuere Definitionen verfügbar (z. B. nach einem Adapter-Update), werden die betroffenen Datenpunkte automatisch aktualisiert. Dieser Vorgang wird ausführlich protokolliert.
+
+**Was Sie während eines Updates erwarten können:**
+
+- Ändert sich die Struktur eines Datenpunkts, wird das gesamte Unterobjekt `tree` für diesen Datenpunkt gelöscht und mit der neuen Struktur neu angelegt. Dies ist notwendig, damit der Adapter korrekt funktioniert, hat aber Nebenwirkungen:
+  - **Archivierte Daten** für Elemente des betroffenen Unterobjekts `tree` können verloren gehen.
+  - **Referenzen** auf diese Elemente in Skripten, Visualisierungen oder anderen Adaptern müssen unter Umständen aktualisiert werden.
+- Wurde ein gerätespezifischer Datenpunkt vom Anwender geändert, wird vor Anwendung des Updates eine Sicherung der ursprünglichen Struktur erstellt.
+
+> **Empfehlung bei Arbeiten am ioBroker-Beta-Repository:** Sichern Sie vor dem ersten Start des Adapters nach einer Aktualisierung alle Objekte der Adapter-Instanz (z. B. `e3oncan.0`) oder zumindest die Objekte einzelner Geräte.
+
+---
+
+### Durchführen eines Datenpunkt-Scans
+
+Ein Datenpunkt-Scan erkennt alle verfügbaren Datenpunkte auf jedem Gerät und legt die entsprechenden Objekte in ioBroker an oder aktualisiert sie.
 
 **Was ein Scan bewirkt:**
 
 - Erkennt alle verfügbaren Datenpunkte auf jedem konfigurierten Gerät.
-- Fügt Metadaten (Beschreibung, Einheit, Zugriffsinformationen) für jeden vorhandenen Datenpunkt hinzu oder aktualisiert diese - Einzelheiten finden Sie in der Speicheroption weiter unten.
-- Legt die Temperatureinheitenbezeichnungen basierend auf der Geräteformatkonfiguration fest (Datenpunkt `382`).
-- Schreibt optional die während des Scans gelesenen Werte in den Objektbaum (siehe unten).
+- Ergänzt oder aktualisiert die Metadaten (Beschreibung, Einheit, Zugriffsinformationen) für jeden vorhandenen Datenpunkt - Details siehe Option zum Speichern unten.
+- Setzt die Bezeichnungen der Temperatureinheiten anhand der Geräteformat-Konfiguration (Datenpunkt `382`).
+- Schreibt optional die beim Scan gelesenen Werte in den Objektbaum (siehe unten).
 
 **Option: Alle Datenpunktwerte während des Scans speichern**
 
 Der Scan-Dialog bietet ein Kontrollkästchen **Alle Datenpunktwerte während des Scans im Objektbaum speichern**:
 
-- **Aktiviert (Standard):** Alle während des Scans gelesenen Werte werden in den Objektbaum geschrieben. Fehlende Datenpunktobjekte werden erstellt.
-- **Nicht aktiviert:** Werte und Metadaten werden für *vorhandene* Datenpunktobjekte geschrieben. Datenpunktobjekte, die noch nicht existieren, werden *nicht* erstellt. Verwenden Sie diese Option, um Metadaten zu aktualisieren, ohne die Objektstruktur zu erweitern - beispielsweise nach einer Migration von einer älteren Adapterversion.
+- **Aktiviert (Standard):** Alle beim Scan gelesenen Werte werden in den Objektbaum geschrieben. Fehlende Datenpunkt-Objekte werden angelegt.
+- **Deaktiviert:** Werte und Metadaten werden nur für _vorhandene_ Datenpunkt-Objekte geschrieben. Datenpunkt-Objekte, die noch nicht existieren, werden _nicht_ angelegt. Verwenden Sie diese Option, um Metadaten zu aktualisieren, ohne den Objektbaum zu erweitern, zum Beispiel nach einer Migration von einer älteren Adapter-Version.
 
-**Wann sollte ein Scan durchgeführt werden?**
+**Wann ein Scan durchgeführt werden sollte:**
 
-- Während der Ersteinrichtung (dringend empfohlen, für das Schreiben erforderlich).
-- Nach einem Adapter-Update, das neue Datenpunktdefinitionen einführt.
+- Während der Erstkonfiguration (dringend empfohlen, für Schreibzugriffe erforderlich).
+- Nach einer Adapter-Aktualisierung, die neue Datenpunkt-Definitionen einführt.
 - Nach einem Software-Update von Viessmann-Geräten.
 
-> **Empfehlung:** Führen Sie zuerst einen Gerätescan durch (gehen Sie zur Registerkarte **Liste der UDS-Geräte**, klicken Sie auf **Scan starten…**).
+> **Empfehlung:** Führen Sie zuerst einen Geräte-Scan durch (wechseln Sie zum Reiter **Liste der UDS-Geräte** und klicken Sie auf **Scan starten …**).
 
 **So starten Sie einen Scan:**
 
-Öffnen Sie den Konfigurationsdialog des Adapters, wechseln Sie zum Tab **Liste der Datenpunkte**, klicken Sie auf **Scan starten…** und bestätigen Sie mit **OK**. Der Scan kann bis zu 5 Minuten dauern. Der Fortschritt wird im Adapterprotokoll angezeigt (öffnen Sie dazu einen zweiten Browsertab).
+Öffnen Sie den Konfigurationsdialog des Adapters, wechseln Sie zum Reiter **Liste der Datenpunkte**, klicken Sie auf **Scan starten …** und bestätigen Sie mit **OK**. Der Scan läuft im Hintergrund und kann bis zu 5 Minuten dauern. Fortschritt und Ergebnis werden in der Statuszeile unterhalb der Schaltfläche angezeigt; weitere Details finden Sie im Adapter-Log.
+
+---
+
+### Topologie und Anlagenprofil
+
+Während des Scans sammelt der Adapter die Daten, die zur Beschreibung von Bus und Anlage benötigt werden. Am Ende eines Scans schreibt er drei Datenpunkte in den Kanal `info`:
+
+| Zustand             | Inhalt                                                                                                                                                                                                                                                                                                       |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `info.topology`     | Bus-Topologie als JSON: die über UDS erreichbaren Geräte (aus dem Datenpunkt `256` BusIdentification) und alle in den Topologie-Matrizen aufgeführten Geräte (Datenpunkte `954` und `1286`-`1289`), einschließlich Geräten, die nicht über UDS erreichbar sind, z. B. am internen CAN-Bus oder am ServiceBus |
+| `info.plantProfile` | Anlagenprofil als JSON: Wärmeerzeuger, Rolle jedes Steuergeräts, Kältekreislauf oder Heizkessel, Sensoren, Warmwasser, Pufferspeicher, Elektroheizstab, Energiespeichersystem, Heizkreise sowie die Aktoren und Sensoren, die im Datenpunkt `1238` aufgeführt sind                                           |
+| `info.topologyHtml` | Beide liegen als HTML vor. Sie werden über die Schaltfläche **Topologie** auf der Datenpunkt-Seite angezeigt.                                                                                                                                                                                                |
+
+**So wird das Anlagenprofil abgeleitet:**
+
+- **Rolle der Steuergeräte** aus dem Datenpunkt `256`: z. B. ist `HPMUMASTER` die Inneneinheit einer Wärmepumpe, `HMUMASTER` die eines Heizkessels; die Außeneinheit ist das Gerät, das den Verdichter meldet (Datenpunkt `2346`), `EHCU` ist der Elektroheizstab und `EMCU` das Energiespeichersystem. Gateways, Raumregelung und HMI erhalten keine Rolle, da sie für jeden Datenpunkt der Datenbank antworten.
+- **Was der Scan nicht findet, ist nicht vorhanden:** Ein Gerät antwortet auf Datenpunkte von Teilen, die es nicht besitzt, mit einer negativen Antwort.
+- **Was antwortet, ist nicht zwingend verbaut:** Nicht genutzte Sensoranschlüsse antworten mit `SensorStatus` `not_available`, verbaute mit `no_error`. Weitere Datenpunkte geben Aufschluss über die Konfiguration, z. B. `933`-`936` (Art des Heizkreises), `1415`-`1418` (Betriebszustand) und `2574` (Leistung des Elektroheizstabs).
+
+Die Werte sind eine Momentaufnahme während des Scans. Sie werden unabhängig davon erfasst, ob die Option _Alle Datenpunktwerte während des Scans im Objektbaum speichern_ aktiviert ist. Ein auf ausgewählte Datenpunkte beschränkter Scan kann nicht erkennen, welche Teile fehlen, daher bleibt das bisherige Profil erhalten. Die Erkennungsregeln folgen der Anlagenansicht von [open3e-esp32](https://github.com/boonkerz/open3e-esp32) von boonkerz.
 
 ---
 
 ### Benutzerdefinierte Datenpunktstrukturen in udsDidsSpecific
-Der Zustand `e3oncan.0.<DEVICE>.info.udsDidsSpecific` speichert die gerätespezifischen Datenpunktdefinitionen, die sich von den generischen Definitionen in `didsE3.json` unterscheiden. Dies umfasst:
 
-- **Variantendatenpunkte** - Definitionen, die während eines Datenpunktscans automatisch ausgewählt wurden, weil das Gerät eine Länge zurückgegeben hat, die mit einem Eintrag in `didsE3var.json` übereinstimmt.
-- **Benutzerdefinierte Strukturen** - Definitionen, die vom Benutzer manuell erstellt oder geändert werden.
+Der Datenpunkt `e3oncan.0.<DEVICE>.info.udsDidsSpecific` speichert die gerätespezifischen Datenpunkt-Definitionen, die von den generischen Definitionen in `didsE3.json` abweichen. Dazu gehören:
 
-Jeder Eintrag in `udsDidsSpecific` ist ein JSON-Objekt, dessen Schlüssel die numerische Datenpunkt-ID ist. Der Adapter verfolgt den Ursprung jedes Eintrags über das Feld `source`:
+- **Varianten-Datenpunkte** - Definitionen, die während eines Datenpunkt-Scans automatisch ausgewählt werden, weil das Gerät eine Länge zurückgibt, die einem Eintrag in `didsE3var.json` entspricht, oder eine Länge, die von der generischen Definition eines Datenpunkts mit Variante der Länge 0 (variable Länge) abweicht.
+- **Benutzerdefinierte Strukturen** - Definitionen, die manuell vom Benutzer angelegt oder geändert wurden.
 
-| `source` Wert | Bedeutung |
-|---|---|
-| `"didsE3var_YYYYMMDD"` | Automatisch vom Adapter festgelegt; Version von `didsE3var.json` zum Zeitpunkt der letzten Aktualisierung |
-| `"didsE3var_YYYYMMDD"` | Wird automatisch vom Adapter gesetzt; Version von `didsE3var.json` zum Zeitpunkt der letzten Aktualisierung |
+Jeder Eintrag in `udsDidsSpecific` ist ein JSON-Objekt, das über die numerische Datenpunkt-ID adressiert wird. Der Adapter verfolgt die Herkunft jedes Eintrags über das Feld `source`:
 
-**Verhalten beim Start des Adapters und beim Scannen der Datenpunkte:**
+| Wert von `source`      | Bedeutung                                                                                                                     |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| nicht vorhanden        | Vom Benutzer angelegte Definition oder automatisch angelegt, bevor die Versionsverfolgung eingeführt wurde (Adapter < 0.11.0) |
+| `"didsE3var_YYYYMMDD"` | Automatisch vom Adapter gesetzt; Version von `didsE3var.json` zum Zeitpunkt der letzten Aktualisierung                        |
 
-- Einträge mit `source: "didsE3var_..."` werden auf die neueste Version aus `didsE3var.json` aktualisiert, falls sich die Struktur geändert hat.
-- Einträge ohne ein `source`-Feld, die `RawCodec` verwenden (automatisch durch alte Scans platziert), werden ebenfalls aktualisiert.
-- Eine Sicherungskopie der überschriebenen Einträge wird im Unterabschnitt `Backup` von `udsDidsSpecific` gespeichert.
+**Verhalten beim Adapter-Start und beim Datenpunkt-Scan:**
 
-**Schutz einer benutzerdefinierten Struktur vor Überschreiben (Adapter ≥ 1.0.3):**
+- Einträge mit `source: "didsE3var_..."` werden auf die neueste Version aus `didsE3var.json` aktualisiert, wenn sich die Struktur geändert hat.
+- Einträge ohne ein `source`-Feld, die `RawCodec` verwenden (durch alte Scans automatisch angelegt), werden ebenfalls aktualisiert.
+- Eine Sicherung überschriebener Einträge wird im Unterabschnitt `Backup` von `udsDidsSpecific` gespeichert.
 
-Wenn Sie die Struktur eines Variantendatenpunkts manuell definiert oder überprüft haben und verhindern möchten, dass der Adapter diese überschreibt, fügen Sie dem Eintrag in `udsDidsSpecific` ein Feld `"protected": true` hinzu. Optional können Sie ein Feld `"reason"` mit einer Freitextbeschreibung hinzufügen; dieser Text wird in das Adapterprotokoll aufgenommen, sobald der Schutz angewendet wird.
+**Schutz einer benutzerdefinierten Struktur vor dem Überschreiben (Adapter ≥ 1.0.3):**
+
+Wenn Sie die Struktur eines Varianten-Datenpunkts manuell definiert oder überprüft haben und verhindern möchten, dass der Adapter sie überschreibt, fügen Sie dem Eintrag in `udsDidsSpecific` ein `"protected": true`-Feld hinzu. Optional können Sie ein `"reason"`-Feld mit einer Freitextbeschreibung hinzufügen; dieser Text wird im Adapter-Log aufgenommen, sobald der Schutz angewendet wird.
 
 Beispieleintrag für DID 2086:
 
@@ -175,83 +209,117 @@ Beispieleintrag für DID 2086:
 }
 ```
 
-Der Adapter protokolliert `Variant datapoint ... is protected by user. Update skipped. Reason: "..."` und lässt die Definition sowohl beim Start des Adapters als auch während eines Datenpunktscans unverändert.
+Der Adapter protokolliert `Variant datapoint ... is protected by user. Update skipped. Reason: "..."` und lässt die Definition unverändert, sowohl beim Start des Adapters als auch während eines Datenpunkt-Scans.
 
-**Hinweis:** Der Schutz gilt nur für **Variantendatenpunkte** (die in `didsE3var.json` vorhanden sind). Definitionen für gemeinsame Datenpunkte (aus `didsE3.json`) sind in `udsDidsCommon` gespeichert und werden von diesem Mechanismus nicht beeinflusst.
+> **Hinweis:** Der Schutz gilt nur für **Varianten**-Datenpunkte (solche, die in `didsE3var.json` vorhanden sind). Definitionen für gemeinsame Datenpunkte (aus `didsE3.json`) werden in `udsDidsCommon` gespeichert und von diesem Mechanismus nicht berührt.
 
 ---
 
 ## Änderungsprotokoll der Datenpunktdefinitionen
-### V1.3.0 (17.11.2026)
-* **Neue Geräte** wurden zu den Enum-Werten hinzugefügt.
-* **ZigBee-Geräte**: Die Dekodierung von `Hardware-Version` (zuvor roh, in **40 `ZigBee*DeviceProperty`-DIDs**) und Geräte-`ConnectionState` (zuvor roh, in **80 `ZigBee*DeviceCurrentValues`-Definitionen**, sowohl 57- als auch 68-Byte-Varianten) erfolgt mit dem neuen Enum `ZigBeeConnectionStates`, siehe PR #402
-* ** `OpStates` **: Korrektur gemäß Problem Nr. 145 - die vorherige Dekodierung (aus einer älteren viGuide-App-Version) erwies sich im Feldversuch als falsch; die neuen Werte wurden anhand zweier unabhängiger Berichte (Philip-Wieges systematische Tests an einem Vitocal 250-A, Wangnicks Beobachtung des Wertes 255 bei ungenutzten Heizkreisen) und der Daten der aktuellen viGuide-App überprüft.
-* ** `Fehler` **: Die Liste wurde basierend auf dem Fehlerkatalog der aktuellen viGuide-App von 1098 auf 1351 Einträge erweitert. Zwei Einträge, die sich fälschlicherweise an Position 1095/1096 befanden („WallboxGeneralError“/`EebusConfigurationIncorrect“), wurden korrigiert und befinden sich nun an ihren korrekten Positionen 65533/65534 zusammen mit den beiden Sonderwerten („ViewedErrorList“/` ErrorHasBeenConfirmed“), die zuvor dort angezeigt wurden.
-* Fehlende Enumerationswerte wurden durch Vergleich mit der aktuellen viGuide-App hinzugefügt: ** `GasTypes` ** (+1: `BioGas`), ** `BusTypes` ** (+2: `PWM`, `IP`), ** `RemoteControls` ** (+5), ** `DigitalInputConfigurations` ** (+6), ** `PowerStates` ** (+1)
-* **DID 1718 `ElectricalEnergySystemConfiguration` **: Die zuvor als Rohbytes dekodierten Werte wurden als `InverterType` und `SystemType` dekodiert. Basierend auf der Strukturzuordnung der aktuellen viGuide-App wurden die neuen Enumerationen `ElectricalEnergySystemInverterTypes` und `EnergyManagementControlUnitTypes` erstellt.
-* Neue **DID 3369 `ElectricalActivePowerConsumptionLimitationSettings` ** (§14a EnWG Lastbegrenzungsmodus-Selektor, neue Aufzählung `FourteenAConfigurationModes`) und **DID 3370 `ElectricalActivePowerConsumptionLimitationSettingsConfiguration` ** (rohe 4-Byte-Support-Flags-Bitmaske für die fünf Modi von DID 3369) hinzugefügt, die in der aktuellen viGuide-App zu finden sind.
-* **Vitoair FS 300 (VCU)**: 6-Byte-Varianten für **DIDs 1006/1007 `TargetQuickMode`/`CurrentQuickMode` ** und **DID 2605 `QuickModeRuntime` ** hinzugefügt, siehe PR #398
-* **Vitoair FS 300 (VCU)**: Die zuvor unformatierten **DIDs 2489 `FrostProtectionStatus`, 2493 `VentilationBypassPosition`, 2608 `FilterSettings`, 2759 `EnergyRecoveredCrossHeatExchanger`, 2946 `EnergyConsumptionElectricalPreHeater` ** wurden dekodiert und die neuen **DIDs 2846 `VentilationBypassDynamicVentilationLevel`, 3206 `FilterPercentageBlocked` ** hinzugefügt (siehe PR #399).
 
-### V1.2.0 (15.10.2026)
+### IN ARBEIT
+
+**Gemeinsame Datenpunkte (didsE3.json, v20261128)**
+
+- **DIDs 631-634 `CentralHeating…CircuitName` **: generische Länge von 12 auf 40 Byte geändert, wie bei 627-630.
+- **DIDs 627-634 `CentralHeating…CircuitName` **: Zugriff geändert auf `rw`.
+- **DIDs 873 `LegionellaProtectionActivation`, 875 `LegionellaProtectionStartTime`, 876 `LegionellaProtectionWeekday` **: Zugriff geändert auf `rw` (Hygieneprogramm der ViCare-App). Siehe open3e PR #418.
+
+**Varianten-Datenpunkte (didsE3var.json, v20261127)**
+
+- **DIDs 627-634 `CentralHeating…CircuitName` **: Die 12-Byte-Varianten von 627-630 werden durch je eine Variante mit **variabler Länge** (Länge 0) für jede der DIDs 627-634 ersetzt. Einige Geräte (z. B. Vitodens) senden den Namen des Heizkreises in der Länge des Namens plus einem abschließenden Null-Byte, und die Länge ändert sich, wenn der Name in ViCare geändert wird. Diese Namen wurden bisher als rohe `DeviceSpecific`-Datenpunkte gespeichert. Beim Start des Adapters werden bestehende Definitionen auf die neue Variante umgestellt, die `DeviceSpecific`-Zustände werden durch die benannten Zustände ersetzt. Definitionen, die mit genau der gemeinsamen Länge (40 Byte, Geräte mit fester Länge) gespeichert sind, werden stattdessen auf die gemeinsame Definition umgestellt, sodass Werte beim Schreiben aufgefüllt werden. Datenpunkte mit variabler Länge werden nicht über Service 0x77 geschrieben. Zugriff `rw`. Siehe open3e-Diskussion #415 und PR #417.
+
+### v1.4.0 (2026-11-25)
+
+**Gemeinsame Datenpunkte (didsE3.json, v20261124)**
+
+- **DID 1238 `AvailableActorSensorComponents` **: jetzt dekodiert (zuvor roh) als Liste der am Gerät verbauten Aktoren und Sensoren, angegeben durch ihre Datenpunktnummern, z. B. 381 (Zentralheizungspumpe), 1842 (Umschaltventil), 491 (Zirkulationspumpe). Die Dekodierung wurde von boonkerz in open3e-esp32 gefunden.
+- Neue **DID 3737 `AllengraSensorOutdoorUnit` ** hinzugefügt: Durchflussmenge im Heizwasserkreis, gemessen an der Außeneinheit. Einige Geräte liefern bei DID 1043 `AllengraSensor` den Wert 0 und stellen die Durchflussmenge stattdessen hier bereit; die Beschreibung von DID 1043 weist nun darauf hin.
+- Zuvor roh gelieferte **DID 2808 `InverterInternalPowerModuleTemperature` ** (Temperatursensor mit Ist-, Minimal-, Maximal-, Mittelwert und Sensorstatus) und **DID 3119 `RefrigerantCircuitFourWayValveStatistical` ** (`Count` und `Duration` in s) werden nun dekodiert, basierend auf Erkenntnissen an einer Vitocal 200-A.
+- **Einheiten:** Die Drucksensoren **318 `WaterPressureSensor`, 322 `CompressorInletPressureSensor` und 325 `CompressorOutletPressureSensor` ** zeigen nun `bar` statt `hPa` an; die Werte lagen schon immer in bar. Die Temperatursensoren **3015, 3017, 3018 und 3019** erhielten die Einheit `°C`, **2626 `MaximumPowerElectricalHeater` ** und **3384 `ElectricalActivePowerConsumptionLimitationDefaultValue` ** die Einheit `W`, das Feld `Actual` von **381 `CentralHeatingPump` ** die Einheit `%`.
+- **Schreibbarkeit:** Die Heizkennlinien der Mischerkreise 1 bis 4 (**880-883 `Mixer…CircuitCentralHeatingCurve` **) wurden von schreibgeschützt auf schreibbar geändert; eine Vitocal 250-A akzeptiert das Schreiben. Die neuen Kennzeichen werden mit dem nächsten Datenpunkt-Scan wirksam.
+
+**Aufzählungen (enums.js, v20261116)**
+
+- Neues Gerät `DCIOU` (73) in der Liste der Gerätetypen.
+
+### v1.3.0 (2026-11-17)
+
+- **Neue Geräte** zu den Aufzählungswerten hinzugefügt
+- **ZigBee-Geräte**: dekodiert `Hardware-Version` (zuvor roh, in **40 `ZigBee*DeviceProperty` DIDs**) und Gerät `ConnectionState` (zuvor roh, in **80 `ZigBee*DeviceCurrentValues` Definitionen**, sowohl 57- als auch 68-Byte-Varianten) mit neuer Aufzählung `ZigBeeConnectionStates`, siehe PR #402
+- ** `OpStates` **: korrigiert gemäß Issue #145 - die bisherige Dekodierung (aus einer älteren viGuide-App-Version übernommen) war im Feldtest nachweislich falsch; die neuen Werte wurden anhand zweier unabhängiger Berichte (systematische Tests von Philip-Wiege an einer Vitocal 250-A, Beobachtung des Werts 255 an ungenutzten Heizkreisen durch wangnick) und anhand der Daten der aktuellen viGuide-App gegengeprüft
+- ** `Errors` **: von 1098 auf 1351 Einträge erweitert, basierend auf dem aktuellen Fehlerkatalog der viGuide-App; zwei an den Positionen 1095/1096 falsch eingeordnete Einträge (`WallboxGeneralError`/`EebusConfigurationIncorrect`) korrigiert, die nun an ihren tatsächlichen Positionen 65533/65534 stehen, zusammen mit den zwei Sonderwerten (`ViewedErrorList`/`ErrorHasBeenConfirmed`), die dort zuvor angezeigt wurden
+- Fehlende Enum-Werte ergänzt, die beim Abgleich mit der aktuellen viGuide-App gefunden wurden: ** `GasTypes` ** (+1: `BioGas`), ** `BusTypes` ** (+2: `PWM`, `IP`), ** `RemoteControls` ** (+5), ** `DigitalInputConfigurations` ** (+6), ** `PowerStates` ** (+1)
+- **DID 1718 `ElectricalEnergySystemConfiguration` **: Beide zuvor als Rohbytes vorliegenden Werte werden nun als `InverterType` und `SystemType` dekodiert, mit neuen Enums `ElectricalEnergySystemInverterTypes` und `EnergyManagementControlUnitTypes`, basierend auf der Strukturzuordnung der aktuellen viGuide-App
+- Neue **DID 3369 `ElectricalActivePowerConsumptionLimitationSettings` ** (Auswahl des Lastbegrenzungsmodus nach §14a EnWG, neues Enum `FourteenAConfigurationModes`) und **DID 3370 `ElectricalActivePowerConsumptionLimitationSettingsConfiguration` ** (Roh-4-Byte-Bitmaske mit Unterstützungs-Flags für die fünf Modi der DID 3369) hinzugefügt, gefunden in der aktuellen viGuide-App
+- **Vitoair FS 300 (VCU)**: 6-Byte-Varianten für **DIDs 1006/1007 `TargetQuickMode`/`CurrentQuickMode` ** und **DID 2605 `QuickModeRuntime` ** ergänzt, siehe PR #398
+- **Vitoair FS 300 (VCU)**: Zuvor als Rohdaten vorliegende **DIDs 2489 `FrostProtectionStatus`, 2493 `VentilationBypassPosition`, 2608 `FilterSettings`, 2759 `EnergyRecoveredCrossHeatExchanger`, 2946 `EnergyConsumptionElectricalPreHeater` ** werden nun dekodiert, und neue **DIDs 2846 `VentilationBypassDynamicVentilationLevel`, 3206 `FilterPercentageBlocked` ** ergänzt, siehe PR #399
+
+### v1.2.0 (2026-10-15)
+
 **Gemeinsame Datenpunkte (didsE3.json, v20261014)**
 
-* Dekodierung für **DID 1593 `BufferHysteresis` ** hinzufügen
-* **Einheiten in Unterfeldern:** Die Unterfelder von 250 zusammengesetzten Datenpunkten enthalten nun ihre Einheiten, z. B. zeigen die Temperatursensoren „°C“ an, wo die Einheit zuvor leer war. 13 weitere Datenpunkte haben eine Einheit erhalten, z. B. „MainPowerSupplyValue“ („V“).
-* **Strukturierte Dekodierung:** 171 Datenpunkte, die zuvor als Rohbytes dekodiert wurden, besitzen nun eine Struktur: 147 als Listen (`O3EList`), 23 als zusammengesetzte Strukturen (`O3EComplexType`), z. B. `DaylightSavingTimeActive` (912), und 1 als Byte-Wert (`O3EByteVal`). Ihr Objektbaum ändert sich und wird beim nächsten Start des Adapters neu aufgebaut.
-* **Schreibbarkeit:** 18 Datenpunkte wurden von schreibgeschützt auf beschreibbar umgestellt, darunter `DaylightSavingTimeActive` (912), `DomesticHotWaterHysteresis` (1085), `CentralHeatingPumpPerformance` (1432), `IntervalStrategyProperties` (1606), `WaterPressureConfiguration` (1721) sowie die Einstellungen für Raumklima und Frostschutz der vier Mischkreisläufe (2426-2429, 2855-2858). Ein Datenpunkt, `TargetDemandHeatProducer` (2353), wurde von beschreibbar auf schreibgeschützt umgestellt. Die neuen Flags werden mit dem nächsten Datenpunkt-Scan wirksam.
-* **Korrekturen:** Die Skala von `OutsideTemperatureDampingFactor` (919) wurde von 10 auf 1 korrigiert, und `GatewayRemoteSignalStrength` (900) wurde um eine Beschreibung ergänzt.
+- Dekodierung für **DID 1593 `BufferHysteresis` ** ergänzt
+- **Einheiten bei Unterfeldern:** Die Unterfelder von 250 zusammengesetzten Datenpunkten tragen nun ihre Einheiten, z. B. zeigen die Temperatursensoren `°C`, wo zuvor die Einheit leer war. 13 weitere Datenpunkte haben eine Einheit erhalten, z. B. `MainPowerSupplyValue` (`V`).
+- **Strukturierte Dekodierung:** 171 Datenpunkte, die zuvor als Rohbytes dekodiert wurden, haben nun eine Struktur: 147 als Listen (`O3EList`), 23 als zusammengesetzte Strukturen (`O3EComplexType`), z. B. `DaylightSavingTimeActive` (912), und 1 als Byte-Wert (`O3EByteVal`). Ihr Objektbaum ändert sich und wird beim nächsten Start des Adapters neu aufgebaut.
+- **Schreibbarkeit:** 18 Datenpunkte wurden von schreibgeschützt auf les- und schreibbar umgestellt, darunter `DaylightSavingTimeActive` (912), `DomesticHotWaterHysteresis` (1085), `CentralHeatingPumpPerformance` (1432), `IntervalStrategyProperties` (1606), `WaterPressureConfiguration` (1721) sowie die Raum-Eco- und Frostschutz-Einstellungen der vier Mischerkreise (2426-2429, 2855-2858). Ein Datenpunkt, `TargetDemandHeatProducer` (2353), wurde von les- und schreibbar auf schreibgeschützt umgestellt. Die neuen Flags wirken mit dem nächsten Datenpunkt-Scan.
+- **Korrekturen:** Der Skalierungsfaktor von `OutsideTemperatureDampingFactor` (919) wurde von 10 auf 1 korrigiert, und `GatewayRemoteSignalStrength` (900) hat eine Beschreibung erhalten.
 
 **Variantendatenpunkte (didsE3var.json, v20260727)**
 
-* Zwei Varianten hinzugefügt: `DomesticHotWaterSetpointMetaData` (504, Länge 10) und `LegionellaProtectionTargetTemperatureSetpoint` (874, Länge 2).
+- Zwei Varianten ergänzt: `DomesticHotWaterSetpointMetaData` (504, Länge 10) und `LegionellaProtectionTargetTemperatureSetpoint` (874, Länge 2).
 
 **Enumerationen (enums.js, v20260727)**
 
-* Neue Aufzählung `RoomSetpoints` (2 Reduziert, 3 Normal, 4 Komfort).
+- Neue Enumeration `RoomSetpoints` (2 Reduziert, 3 Normal, 4 Komfort).
 
-### V1.1.1 (2026-07-06)
+### v1.1.1 (2026-07-06)
+
 **Gemeinsame Datenpunkte (didsE3.json, v20260705)**
 
-* **ZigBee-Stromwerte DIDs 2086-2143 und 2262** (57 Byte): Umstrukturiert um einen neuen `ViCareDevice` O3ESwitch-Diskriminator, der die dekodierten Felder nach Gerätetyp auswählt. Details siehe unten (v1.1.0).
+- **ZigBee-Istwerte-DIDs 2086-2143 und 2262** (57 Byte): Neu strukturiert um einen neuen Diskriminator `ViCareDevice` O3ESwitch, der die dekodierten Felder nach Gerätetyp auswählt. Details siehe unten (v1.1.0).
 
-### V1.1.0 (05.07.2026)
+### v1.1.0 (2026-07-05)
+
 **Variantendatenpunkte (didsE3var.json, v20260630)**
 
-* **ZigBee-Stromwerte-DIDs 2086-2143 und 2262** (68-Byte-Variante): Umstrukturiert um einen neuen `ViCareDevice` O3ESwitch-Diskriminator, der die dekodierten Felder nach Gerätetyp auswählt:
-- Typ 0 - leerer Slot (roh)
-- Typ 1 - Klimasensor: `Aktuelle Temperatur` (°C), `Luftfeuchtigkeit` (%)
-- Typ 2 - TRV: `Isttemperatur` (°C), `Ventilöffnung` (%), `Gerätedisplay eingeschaltet`, `Geräte-Kindersicherung aktiv`, `Geräte-Sollwerttemperatur` (°C)
-  - Typ 3 - Bodenthermostat / Verteiler: „FlowTemperature“ (°C, int16 LE), „OperatingMode“.
-- Typ 4/5 - Stellantrieb NC/NO: `Anforderung` (%), `Ventilzustand`
-- `SignalLevel` (%) und `BatteryRssi` (dBm, vorzeichenbehaftet) wurden allen Typen hinzugefügt
-* **Raum-Eigenschafts-DIDs 1884-1943** (85-Byte-Variante): Verknüpfte ZigBee-Geräteindexfelder hinzugefügt; Beschreibung von `ChildLockActive` aktualisiert; Enumeration von `WindowDetection` korrigiert.
-* **DID 1603** (PointOfCommonCouplingPower): kleinere Aktualisierung der Beschreibung.
+- **ZigBee-Istwerte-DIDs 2086-2143 und 2262** (68-Byte-Variante): Neu strukturiert um einen neuen Diskriminator `ViCareDevice` O3ESwitch, der die dekodierten Felder nach Gerätetyp auswählt:
+  - Typ 0 - leerer Steckplatz (roh)
+  - Typ 1 - Klimasensor: `ActualTemperature` (°C), `Humidity` (%)
+  - Typ 2 - Heizkörperregler (TRV): `ActualTemperature` (°C), `ValveOpening` (%), `DeviceDisplayTurned`, `DeviceChildLockActive`, `DeviceTemperatureSetpoint` (°C)
+  - Typ 3 - Fußbodenthermostat / Verteiler: `FlowTemperature` (°C, int16 LE), `OperatingMode`
+  - Typ 4/5 - Aktor NC/NO: `Demand` (%), `ValveState`
+  - `SignalLevel` (%) und `BatteryRssi` (dBm, vorzeichenbehaftet) für alle Typen ergänzt
+- **Raumeigenschafts-DIDs 1884-1943** (85-Byte-Variante): Verknüpfte ZigBee-Geräteindex-Felder ergänzt; Beschreibung von `ChildLockActive` aktualisiert; Enum von `WindowDetection` korrigiert.
+- **DID 1603** (PointOfCommonCouplingPower): kleinere Aktualisierung der Beschreibung.
 
 **Gemeinsame Datenpunkte (didsE3.json, v20260701)**
 
-* **3 neue DIDs** mit `O3EFloat32`:
-- 2990 `ElektrischesEnergiesystemBatteriekapazitätDelta`
-- 2991 `Batteriekapazität des elektrischen Energiesystems`
-- 2992 `ElectricalEnergySystemStateOfChargeUseable`
-* **Einheitenkorrekturen**: DID 279 und 281 Feld `Actual`: Einheit auf °C korrigiert (war leer); DID 321 Feld `Average`: Einheit auf °C korrigiert (war hPa); DID 322 Feld `Average`: Einheit auf hPa korrigiert (war °C).
-* Das Feld `decimals` wurde allen numerischen Unterfeldern hinzugefügt, um die Konsistenz mit der aktualisierten Codec-Definition zu gewährleisten (Wert `0` - keine Änderung der dekodierten Werte).
+- **3 neue DIDs** mit `O3EFloat32`:
+  - 2990 `ElectricalEnergySystemBatteryCapacityDelta`
+  - 2991 `ElectricalEnergySystemBatteryCapacity`
+  - 2992 `ElectricalEnergySystemStateOfChargeUseable`
+- **Einheitenkorrekturen**: DID 279 und 281 Feld `Actual`: Einheit auf °C korrigiert (war leer); DID 321 Feld `Average`: Einheit auf °C korrigiert (war hPa); DID 322 Feld `Average`: Einheit auf hPa korrigiert (war °C).
+- `decimals`-Feld zu allen numerischen Unterfeldern hinzugefügt, um die Konsistenz mit der aktualisierten Codec-Definition herzustellen (Wert `0` - keine Änderung der decodierten Werte).
 
-### V1.0.3 (31.05.2026)
-* **ZigBee-DIDs 2084-2319 strukturiert**: ZigBeeDeviceProperty (inkl. Artikelnummer), ZigBeeDeviceCurrentValues in 57-Byte- (Gasheizung) und 68-Byte-Varianten (Wärmepumpe) mit den Feldern WorkingMode, Setpoint, Display und ChildLock
-* **Raum-DIDs 1884-1943 strukturiert**: Raumeigenschaften (Name, Typ, Temperaturregelung, Fenstererkennung) und aktuelle Raumwerte (Temperatur, Luftfeuchtigkeit min./max.) in 84/85-Byte-Varianten
-* **Neue, von ViGuide abgeleitete DID-Strukturen**: Brennstoffzellenmetriken (1349-1362), Energieabdeckungsmatrizen (1354-1373), Bedarfsdeckung (1383), Batterie-/Wechselrichter-Abonnement-DIDs (257-266, 2214 ff.)
-* **Aktualisierte Aufzählungsnummern**: `ViCareDeviceTypes` (TRV, Sensor, Repeater, UFH-Aktor), `CurrentWorkingModeLevels` (Kühlung=100)
-* Codec-Konvention: `Unbekannte*`-Felder verwenden nun einheitlich `RawCodec`
+### v1.0.3 (2026-05-31)
 
-### V0.11.0 (14.04.2026)
-Aktualisierte Struktur der folgenden Datenpunkte: 268, 269, 271, 274, 279, 282, 284, 285, 286, 287, 288, 289, 290, 291, 318, 320, 321, 324, 531, 1659, 1684, 1768, 1769, 1770, 1771, 1772, 2084, 2085, 2087, 2088, 2090, 2091, 2093, 2094, 2096, 2097, 2099, 2100, 2102, 2103, 2105, 2106, 2108, 2109, 2111, 2112, 2114, 2115, 2117, 2118, 2120, 2121, 2123, 2124, 2126, 2127, 2129, 2130, 2132, 2133, 2135, 2136, 2138, 2139, 2141, 2142, 2240, 2260, 2261, 2263, 2264, 2266, 2267, 2269, 2270, 2272, 2273, 2275, 2276, 2278, 2279, 2281, 2282, 2284, 2285, 2287, 2288, 2290, 2291, 2293, 2294, 2296, 2297, 2299, 2300, 2302, 2303, 2305, 2306, 2308, 2309, 2311, 2312, 2314, 2315, 2317, 2318, 2320, 2333, 2334, 2351, 2352, 2593, 2735, 2806, 3014, 3015, 3016, 3017, 3018, 3032, 3034, 3035, 3036
+- **ZigBee-DIDs 2084-2319 strukturiert**: ZigBeeDeviceProperty (inkl. ArticleNumber), ZigBeeDeviceCurrentValues in den Varianten mit 57 Byte (Gasheizung) und 68 Byte (Wärmepumpe) mit den Feldern WorkingMode, Setpoint, Display, ChildLock
+- **Room-DIDs 1884-1943 strukturiert**: RoomProperty (Name, Typ, Temperaturregelung, Fenstererkennung) und RoomCurrentValues (Temperatur, Luftfeuchtigkeit Min/Max) in den Varianten mit 84 und 85 Byte
+- **Neue, aus ViGuide abgeleitete DID-Strukturen**: Brennstoffzellen-Kennzahlen (1349-1362), Energiedeckungsmatrizen (1354-1373), Bedarfsdeckung (1383), Batterie-/Wechselrichter-Subscription-DIDs (257-266, 2214 ff.)
+- **Enums aktualisiert**: `ViCareDeviceTypes` (TRV, Sensor, Repeater, Stellantrieb der Fußbodenheizung), `CurrentWorkingModeLevels` (Cooling=100)
+- Codec-Konvention: Felder `Unknown*` verwenden nun einheitlich `RawCodec`
 
-**Anmerkungen:**
+### v0.11.0 (2026-04-14)
 
-Bei allen Sensordatenpunkten wurde der letzte Eintrag „Unbekannt“ in „Sensorstatus“ umbenannt. Dies erklärt die große Anzahl geänderter Datenpunkte.
-- Für die häufig verwendeten Datenpunkte 531, 2351, 2532 und 2735 wurde der numerische Wert in eine Unterzustands-`ID` verschoben:
-- `0531_DomesticHotWaterOperationState.ID`
-- `2351_HeatPumpCompressor.PowerState.ID`
-- `2352_AdditionalElectricHeater.PowerState.ID`
-- `2735_FourThreeWayValveValveCurrentPosition.ID`
+Struktur der folgenden Datenpunkte aktualisiert:
+268, 269, 271, 274, 279, 282, 284, 285, 286, 287, 288, 289, 290, 291, 318, 320, 321, 324, 531, 1659, 1684, 1768, 1769, 1770, 1771, 1772, 2084, 2085, 2087, 2088, 2090, 2091, 2093, 2094, 2096, 2097, 2099, 2100, 2102, 2103, 2105, 2106, 2108, 2109, 2111, 2112, 2114, 2115, 2117, 2118, 2120, 2121, 2123, 2124, 2126, 2127, 2129, 2130, 2132, 2133, 2135, 2136, 2138, 2139, 2141, 2142, 2240, 2260, 2261, 2263, 2264, 2266, 2267, 2269, 2270, 2272, 2273, 2275, 2276, 2278, 2279, 2281, 2282, 2284, 2285, 2287, 2288, 2290, 2291, 2293, 2294, 2296, 2297, 2299, 2300, 2302, 2303, 2305, 2306, 2308, 2309, 2311, 2312, 2314, 2315, 2317, 2318, 2320, 2333, 2334, 2351, 2352, 2593, 2735, 2806, 3014, 3015, 3016, 3017, 3018, 3032, 3034, 3035, 3036
+
+**Hinweise:**
+
+- Bei allen Sensor-Datenpunkten wurde der letzte Eintrag `Unknown` in `SensorStatus` umbenannt. Dies ist der Grund für die große Anzahl geänderter Datenpunkte.
+- Bei den häufig verwendeten Datenpunkten 531, 2351, 2532 und 2735 wurde der numerische Wert in einen Unterzustand `ID` verschoben:
+  - `0531_DomesticHotWaterOperationState.ID`
+  - `2351_HeatPumpCompressor.PowerState.ID`
+  - `2352_AdditionalElectricHeater.PowerState.ID`
+  - `2735_FourThreeWayValveValveCurrentPosition.ID`

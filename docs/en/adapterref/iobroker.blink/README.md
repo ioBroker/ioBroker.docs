@@ -245,6 +245,74 @@ Archive settings are configured in the adapter admin UI:
 
 When the archive is enabled, the adapter also backfills existing local MP4 files from the current video state and video history into the archive. The camera grid shows archived clips under the `Archive` navigation button, sorted by clip timestamp and deduplicated by clip ID.
 
+### Archive calendar (v0.0.44)
+
+The optional Blink web grid provides a calendar for browsing archived
+recordings. Open the **Archive** view of a camera to access its recordings.
+
+- Navigate between months to find recordings.
+- Days containing archived videos are highlighted.
+- Select a day to display its recordings.
+- Browse recordings using the video navigation controls.
+- Move between pages when a day contains many recordings.
+- Return to the calendar or to the current camera view.
+
+The calendar can browse the complete available archive. The setting
+`Maximum archive clips per camera in grid` continues to limit the
+recordings initially included in the camera overview; it does not
+restrict the calendar to that number of recordings.
+
+Archived MP4 files use shorter names for newly stored recordings.
+An example is:
+
+`2026-11-28_20-36-35+0100_2091871_e0dca3cb_7713308626263669000.mp4`
+
+The filename contains the local recording timestamp with UTC offset,
+camera ID, abbreviated SHA-256 hash and video ID.
+
+The adapter uses the full content hash internally for duplicate checks.
+Existing long archive filenames remain supported and do not need to
+be renamed.
+
+Archive writes use exclusive file creation and reservation markers
+to avoid overwriting existing videos or exposing incomplete copies.
+If a write fails, an incomplete file and its reservation marker may
+remain for diagnosis. Such files must not be deleted blindly.
+
+The archive directory can be located on mounted network storage,
+provided the ioBroker process has the necessary permissions.
+
+### Automatic grid updates (v0.0.45)
+
+The Blink adapter automatically checks the installed video grid
+script when the adapter starts.
+
+- Unmodified grid scripts supplied with adapter versions 0.0.42,
+  0.0.43 and 0.0.44 can be updated automatically.
+- The adapter verifies the script source using SHA-256 before
+  replacing an existing script.
+- Manually modified scripts are preserved and are not overwritten.
+- Scripts without a version marker are not overwritten.
+- The script's enabled state and existing settings are preserved.
+- Newly installed or updated scripts receive a source SHA-256
+  marker to protect future customizations.
+
+The grid script is managed through ioBroker's object database
+under `script.js.common.blink-video-url-server`.
+
+If automatic updating is skipped, check the Blink adapter log
+before replacing the script manually.
+
+**Important: Personal grid settings**
+
+If you manually replace or reinstall the video grid script,
+personal configuration values entered directly in its JavaScript
+source may need to be entered again afterwards. Back up your
+individual settings before manually replacing the script.
+
+Automatic updates preserve manually modified scripts by skipping
+their replacement. Existing adapter configuration is not reset.
+
 The following archive status states are created under `blink.0.archive`:
 
 | State | Type | Description |
@@ -384,6 +452,57 @@ Older entries are available in CHANGELOG_OLD.md.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.0.45 (2026-11-29)
+
+- Fixed automatic updates of the Blink video grid when the
+  adapter starts.
+- Added SHA-256 verification before replacing existing scripts.
+- Added compatibility checks for original grid scripts from
+  versions 0.0.42, 0.0.43 and 0.0.44.
+- Preserved manually modified scripts and existing settings.
+- Added regression tests for safe grid installation and updates.
+
+### 0.0.44 (2026-11-29)
+
+- Added an archive calendar with month and day navigation.
+- Added paginated browsing of archived recordings, including
+  archives containing more than 50 videos.
+- Introduced shorter archive filenames containing the local
+  timestamp, UTC offset, camera ID, SHA-256 prefix and video ID.
+- Improved duplicate handling and filename collision protection.
+- Added reservation markers and safeguards against incomplete
+  archive files and concurrent writes.
+- Preserved compatibility with existing archived recordings.
+- Added regression tests for calendar navigation, archive
+  storage, filename parsing, duplicate detection and file safety.
+
+### 0.0.43 (2026-11-28)
+
+- Improved video archiving with local timestamps and UTC offsets,
+  including daylight-saving transitions.
+- Added SHA-256 duplicate detection and collision-safe filenames.
+- Improved archive download security and temporary-file cleanup.
+- Fixed counting of newly archived videos.
+
+### 0.0.42 (2026-11-27)
+
+- Fixed outdated Blink cloud video history and latest-video
+  retrieval by switching to the v4 media API (issue #65).
+- Updated cloud video retrieval for history synchronization
+  and `fetch_video`.
+- Preserved large pagination keys without JavaScript number
+  precision loss and improved selection of the newest clips
+  across API pages.
+- Preserved additional cloud video metadata without assuming
+  unsupported Smart Detection classifications.
+- Restricted authenticated media downloads to trusted Blink
+  HTTPS hosts and validated redirects.
+- Retained local USB/microSD history fallback when cloud
+  recordings are unavailable or cloud requests fail.
+- Added regression tests for v4 responses, pagination,
+  latest-video selection, download diagnostics and
+  local-storage fallback.
+
 ### 0.0.41 (2026-11-26)
 
 - Fixed video history updates when Blink returns HTTP 400/code 723

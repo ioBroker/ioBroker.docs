@@ -47,7 +47,7 @@ The adapter generates a self-contained, animated weather wallpaper per location 
 - Reachable directly as a URL per web instance (`current.wallpaper_url_<instance>`) — no VIS binding required
 
 ### Widgets (web components) for AURA, vis-2, devices and other visualisations
-The weather widget and the screensaver are also available as web components (`@iobroker/web-components`). AURA (0.106.0+, 0.112.0+ recommended), vis-2 (2.20.7+), the devices adapter (4.3.0+) and every other visualisation that supports web components list them in their widget palette — no HTML binding needed.
+The weather widget and the screensaver are also available as web components (`@iobroker/web-components`). AURA (0.106.0+, 0.112.0+ recommended), vis-2 (2.20.7+), the devices adapter (4.3.0+) and every other visualisation that supports web components list them in their widget palette — no HTML binding needed. Location and widget are chosen from a list of the adapter (AURA 0.113.2+, vis-2 2.20.10+); older versions and other visualisations show a text field for the object ID instead. Widgets set up before keep working unchanged.
 - **Open-Meteo weather** — either a widget from the adapter settings, or set up right in the visualization: location, variant (simple/detailed/chart), days, icon set, colors, sizes and chart options
 - optionally takes the text color of the visualization's theme
 - shrinks to fit its tile instead of scrolling
@@ -313,6 +313,9 @@ This adapter is an independent community project and is not affiliated with or e
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.7.0 (2026-12-02)
+* (ipod86) feat: web components – location and widget are chosen from a list (selectSendTo; AURA 0.113.2+, vis-2 2.20.10+), widgets set up before keep working
+
 ### 0.6.1 (2026-11-18)
 * (ipod86) feat: messengers sent to directly in their own format: in addition Gotify, SMS (gsmsms, seven.io), Discord, MAX, ioBroker Visu app and Synology Chat; only supported and installed messengers can be chosen, each with its own fields
 * (ipod86) change: no more generic notification format and free instance input – other messengers via the notification manager
@@ -336,9 +339,6 @@ This adapter is an independent community project and is not affiliated with or e
 * (ipod86) fix: a widget never draws more days than the forecast has (empty second row)
 * (ipod86) fix: WMO symbols light on dark backgrounds with an own text color
 * (ipod86) fix: wind chart showed NaN where a view has no gust values
-
-### 0.4.1 (2026-10-22)
-* (ipod86) feat: short-range forecast in all widgets (text line, precipitation strip, "15 min" chart view) and as `minutely.text` – widget size unchanged
 
 Older changelogs are available in CHANGELOG_OLD.md.
 

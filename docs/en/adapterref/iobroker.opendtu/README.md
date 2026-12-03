@@ -37,6 +37,12 @@ This adapter brings the values of your OpenDTU into ioBroker, live and without d
 
 That's it. Protocol (HTTP) and port (80) only have to be changed in rare cases – they are visible in the expert mode of the admin.
 
+### Let ioBroker find your OpenDTU
+
+The **Discovery** adapter of ioBroker can find your OpenDTU and create the instance with the address already filled in. For this, switch on mDNS in OpenDTU once: *Settings → Network Settings → mDNS Settings → Enable mDNS*, then save.
+
+This only works when ioBroker and OpenDTU are in the same network. If your OpenDTU is in a separate network (e.g. a guest or IoT network), simply set up the instance by hand as described above.
+
 ### Options
 
 | Option | What it does |
@@ -164,6 +170,7 @@ Please use [GitHub issues](https://github.com/iobroker-community-adapters/ioBrok
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (Schimi1983) README: how to let the Discovery adapter find the OpenDTU (mDNS) [#422]
 - (Schimi1983) Translations of the settings page moved to the short file format, obsolete workflow file removed (repository checker #413)
 
 ### 4.1.1 (2026-11-04)

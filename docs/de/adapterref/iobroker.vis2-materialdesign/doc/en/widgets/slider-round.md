@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/slider-round.md
 title: Schieber rund
-hash: SzYNrt4cf3iotWUiE11Tl371AFuYT1/R11t6XsD2ENg=
+hash: kvR+WN72eSAgJNYga+/+2dR1GB0zSiqymQZY+9COtcU=
 ---
 # Schieber rund
 
@@ -29,7 +29,7 @@ Der Screenshot zeigt die erweiterten Gruppen **„Allgemein“** und **„Beschr
 - **Die Dicke des Schiebereglers** (standardmäßig 3) und **die Größe des Drehknopfs** (standardmäßig 6) werden in Prozent der Widget-Kante und nicht in Pixeln angegeben – die Zeichnung befindet sich in einem 100×100-Raster.
 - **Knaufgrößenfaktor** – multipliziert die Knaufgröße dauerhaft, standardmäßig 1,5.
 - **Schieben Sie den Schieber von rechts nach links** – dadurch wird die Richtung umgekehrt.
-- **Schreibgeschützt** – zeigt den Wert an, ohne Eingaben zu akzeptieren.
+- **Nur lesen** - zeigt den Wert an, ohne Eingaben anzunehmen. Solange "Nur lesen" aktiv ist oder der Arbeitszustand meldet, dass das Gerät beschäftigt ist, werden die Leiste und der Regler abgeblendet. Der Wert bleibt vollständig sichtbar.
 
 **Beschriftung**
 
@@ -44,9 +44,11 @@ Die **Farbgruppe** ( **Hintergrund** , **Farbe vor Regler** , **Farbe des Regler
 
 **Der Schreibschutz** kann an einen Zustand gebunden werden: Durch das daneben stehende Kontrollkästchen und das Bindungssymbol von vis-2 wird das Feld in eine Bindung umgewandelt. `{0_userdata.0.automatik}` blockiert das Widget, solange der Zustand aktiviert ist; `{a:0_userdata.0.automatik;!a}` Kehrt das um und blockiert es, solange der Zustand deaktiviert ist. Eine gebundene Zeichenkette `true` oder `1` Zählt als aktiviert. Nur die Bindung ist neu; der runde Schieberegler zeigt im schreibgeschützten Zustand kein Schlosssymbol an. Der Schreibschutz hat immer Vorrang vor dem Schloss: Ein schreibgeschütztes Widget reagiert auf nichts und öffnet kein PIN-Pad. Die Autofill-Funktion aktiviert das Kontrollkästchen nur für nicht beschreibbare Objekte und überschreibt niemals eine Bindung.
 
-**Sperren** (Gruppe unter **„Erweiterte Optionen anzeigen** “): **Sperren aktivieren** , **automatisches Sperren nach \[s]** (1 s bis 24 h, Standard 10), **PIN** , **Symbol** und **Symbolfarbe** . Neu für den runden Schieberegler: Ein Tippen entsperrt den Regler, ohne ihn zu bewegen. Ein laufender Drag-Vorgang wird nicht blockiert; das Widget sperrt sich automatisch nach Beendigung.
+**Sperren** (Gruppe unter **erweiterte Optionen anzeigen**): **Sperren aktivieren**, **automatisch sperren nach \[s]** (1 s bis 24 h, Standard 10), **PIN**, **Symbol** und **Symbolfarbe**. Ein Tippen entsperrt, ohne den Regler zu bewegen. Eine laufende Ziehbewegung wird nie unter Ihren Fingern gesperrt. Das Widget wird erst nach deren Ende gesperrt.
 
 **PIN** (alle Widgets mit Schloss): 1 bis 12 Ziffern, leer bedeutet keine PIN. Mit einer PIN öffnet ein Tippen auf das gesperrte Widget ein Eingabefeld mit den Tasten 1 bis 9, Abbrechen, 0 und Entf. Sobald die PIN vollständig eingegeben ist, wird sie überprüft; bei falscher PIN schüttelt das Eingabefeld und wird gelöscht. Eine Hardware-Tastatur funktioniert ebenfalls (Ziffern, Rücktaste, Escape). Die richtige PIN entsperrt alle Widgets mit derselben PIN in diesem Browser, bis die Sperrzeit abläuft; ein Neuladen sperrt alles wieder. Die PIN kann einem Status zugeordnet werden, um eine zentrale PIN zu verwenden. Ist die PIN nicht 1 bis 12 Ziffern lang oder ist eine zugeordnete PIN leer, bleibt das Widget gesperrt und das Eingabefeld zeigt „PIN nicht eingerichtet“ an. Der Editor markiert eine ungültige PIN bereits rot; korrigieren oder löschen Sie sie dort. Bei einem numerischen Status gehen führende Nullen verloren (0123 wird zu 123); verwenden Sie für solche PINs einen String-Status. Im Editor öffnet sich das Eingabefeld nicht.
+
+<img src="../../media/vis2_pin_pad.png" width="230" alt="PIN pad with two of four digits entered">
 
 **Es handelt sich nicht um eine Sicherheitsfunktion:** Die PIN ist im Projekt und im Status unverschlüsselt gespeichert, und jeder, der Status ändern kann, umgeht jede Sperre. Sie schützt vor versehentlichem Tippen und Kindern, nicht aber vor Angreifern.
 

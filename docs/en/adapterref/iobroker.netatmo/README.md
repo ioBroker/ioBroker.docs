@@ -6,169 +6,140 @@
 [![Downloads](https://img.shields.io/npm/dm/iobroker.netatmo.svg)](https://www.npmjs.com/package/iobroker.netatmo)
 ![Number of Installations](https://iobroker.live/badges/netatmo-installed.svg)
 ![Current version in stable repository](https://iobroker.live/badges/netatmo-stable.svg)
-[![Translation status](https://weblate.iobroker.net/widgets/adapters/-/netatmo/svg-badge.svg)](https://weblate.iobroker.net/engage/adapters/?utm_source=widget)
 
 [![NPM](https://nodei.co/npm/iobroker.netatmo.png?downloads=true)](https://nodei.co/npm/iobroker.netatmo/)
 
-**Tests:** ![Test and Release](https://github.com/PArns/ioBroker.netatmo/workflows/Test%20and%20Release/badge.svg)
+**Tests:** [![Test and Release](https://github.com/PArns/ioBroker.netatmo/actions/workflows/test-and-release.yml/badge.svg?branch=master)](https://github.com/PArns/ioBroker.netatmo/actions/workflows/test-and-release.yml?query=branch%3Amaster)
 
-**This adapter uses Sentry libraries to automatically report exceptions and code errors to the developers.** For more details and for information how to disable the error reporting see [Sentry-Plugin Documentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)! Sentry reporting is used starting with js-controller 3.0.
+**This adapter uses Sentry libraries to automatically report exceptions and code errors to the developers.** For more details and for information how to disable the error reporting see [Sentry-Plugin Documentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)!
 
-## Netatmo adapter for ioBroker
+## What does this adapter do?
 
-Connects ioBroker with the Netatmo cloud (Netatmo Connect API). Supported products:
+The adapter brings your Netatmo devices into ioBroker. You see their values (e.g. temperature, rain, doorbell ring) as states and can use them in scripts and visualizations. Some devices can also be controlled (e.g. camera on/off, roller shutters).
 
-| Product | Data | Own app required |
+| Product | What you get | Own access data needed? |
 |---|---|---|
-| Weather station (incl. outdoor, rain, wind and additional indoor modules) | measurements, min/max, trends, battery, radio/WiFi status | no |
+| Weather station with its modules (outdoor, rain, wind, indoor) | measurements, min/max, trends, battery | no |
 | Healthy Home Coach | air quality, CO2, humidity, noise | no |
-| Cameras (Welcome, Presence, Smart Door and Window Sensors) | status, events, persons, monitoring on/off | recommended (live stream and full control only with own app) |
-| iDiamant / Bubendorff roller shutters | position, control | no |
-| Smart Video Doorbell | status, ring, calls, events | yes |
-| Smart Smoke Alarm | status, alarms | yes |
-| Smart Carbon Monoxide Alarm | status, alarms | yes |
+| Cameras (Welcome, Presence) and door/window sensors | status, events, persons at home, camera on/off, live stream | recommended (live stream only with) |
+| iDiamant / Bubendorff roller shutters | position, open/close/stop | no |
+| Smart Video Doorbell | ring, calls, events | yes |
+| Smart Smoke Alarm, Smart Carbon Monoxide Alarm | status, alarms | yes |
 
-Thermostats and valves (Netatmo Energy) are not supported by this adapter.
+Thermostats and valves (Netatmo Energy) are not part of this adapter.
 
-## Requirements
+## What you need
 
-* js-controller >= 6.0.0, admin >= 7.6.19
-* A Netatmo account with the devices
-* For realtime events (cameras, doorbell, smoke and CO alarm): an [iot instance](https://github.com/ioBroker/ioBroker.iot) (>= 1.14.0) connected to an ioBroker Pro account with an Assistant or Remote license. Without it, all data is only updated by polling.
-* Recommended: an own Netatmo app (client ID and client secret), see below
+* A Netatmo account with your devices.
+* Recommended: **own access data** for the Netatmo interface (free, takes about 2 minutes, see step 2 below). Netatmo calls this an "app", but it is not the Netatmo app on your phone or tablet. Without own access data, the adapter uses access data shared by all ioBroker users: cameras and roller shutters are then updated only every 20 minutes; doorbell, smoke and CO alarms and the camera live stream need own access data.
+* Only for instant messages from cameras, doorbell, smoke and CO alarm: the ioBroker [iot adapter](https://github.com/ioBroker/ioBroker.iot) with an ioBroker Pro account (Assistant or Remote license). Without it, these devices are still updated, just every few minutes instead of immediately.
 
-## Configuration
+## Setup in 3 steps
 
-### Tab "Devices & login"
+Open the settings of the adapter instance.
 
-1. Select the Netatmo products you want to use.
-2. Optional, but recommended: create an own app at [dev.netatmo.com](https://dev.netatmo.com/apps/createanapp) and enter its client ID and client secret.
-   An own app is required for doorbell, smoke and CO alarm and the full camera functions, and it allows update intervals below 10 minutes. Without it, a shared ioBroker app is used, whose API quota is shared by all users.
-3. Click "Log in with Netatmo". A new window opens with the Netatmo login. After logging in and granting access, the adapter stores the tokens and restarts.
+1. **Choose your products** in the tab "Devices & login".
+2. **Own access data** (recommended):
+   * Click "Create Netatmo app" and log in with your Netatmo account. This creates free access data on the Netatmo developer site https://dev.netatmo.com, nothing is installed on your phone.
+   * Fill in the form (e.g. name "ioBroker" and a short description) and save.
+   * Copy the "client ID" and "client secret" of the new app into the two fields of the adapter settings.
+3. **Log in**: click "Log in with Netatmo", log in and allow access. The adapter saves the login and restarts. If no window opens, allow popups for the ioBroker admin page.
 
-Log in again whenever you change the selected products or the client ID/secret, otherwise data may be missing. If no window opens, check the popup blocker of your browser.
+Repeat step 3 whenever you change the products or the access data, otherwise some data may be missing.
 
-### Tab "Realtime events"
+If you use cameras, doorbell or alarms and have the iot adapter: select your iot instance in the tab "Realtime events".
 
-Only shown if cameras, doorbell, smoke or CO alarm are selected.
+In the tab "Advanced" you see how many requests the adapter sent to Netatmo in the last hour and how often it currently updates your devices, see [How often is data updated?](#how-often-is-data-updated). The elevation for the dew point calculation is taken from Netatmo and shown there; tick "Enter elevation manually" only if it is wrong.
 
-* **iot instance**: instance used to receive the webhook events from Netatmo. Leave empty to disable realtime events.
-* **Remove events older than** (hours), **Cleanup interval** (minutes), **Remove unknown persons last seen more than** (hours, cameras only)
+## Using the data
 
-### Tab "Advanced"
+You find all data in the objects tab under `netatmo.0`, sorted by home and device.
 
-* **Update interval** (minutes): at least 10 minutes with the shared app, at least 1 minute with an own app. Netatmo updates weather data about every 10 minutes, so shorter intervals do not provide more weather data. Cameras, doorbell and alarms are polled at twice this interval.
-* **Elevation** (meters above sea level): used for the dew point calculation.
+* `netatmo.0.info.connection` shows whether the connection to Netatmo works.
+* Each device shows its status in the folder `info`, see [Device status](#device-status).
+* **Doorbell:** `ring` becomes `true` when somebody rings (also when nobody answers) and goes back to `false` after 60 seconds. `incoming_call`, `missed_call` and `accepted_call` show time and snapshot picture of the last call. Netatmo sends these messages with a delay of a few seconds up to about 2 minutes, and it does not always report an answered call.
+* **Cameras:** each known person has `atHome` (`true` when at home) and `last_seen`; when a camera sees a known person, `atHome` changes immediately (with the iot adapter). The last event of each camera is in `LastEventData.<camera>`: `type` 1 = human, 2 = animal, 3 = vehicle, 4 = big movement and 5 = small movement of a door/window sensor, 6 = door/window opened, 7 = siren.
+* **Picture links:** the links in `snapshot_url` and `vignette_url` (doorbell and cameras) are only valid for a few hours, Netatmo sets this time. Afterwards the link no longer opens. Use them right away, for example to send the picture by Telegram when somebody rings; they are not suited as a permanent picture in a visualization.
+* **Smoke and CO alarm:** the latest alarms are also taken over with every update, so they show up without the iot adapter too, just a few minutes later.
+* **Roller shutters:** set `targetPosition` (0–100 %, `-1` = stop, `-2` = jalousie mode for shutters with tiltable slats) or use the buttons `open`, `close` and `stop`. Netatmo does not report position changes made with the remote or the Netatmo app immediately; they show up with the next update.
 
-Please respect the [Netatmo rate limits](https://dev.netatmo.com/guideline#rate-limits).
+### How often is data updated?
 
-## Usage
+From March 1, 2027, Netatmo allows only 100 requests per user and hour (before: 500). The adapter therefore plans the updates itself, there is nothing to set:
 
-The adapter creates states for all devices of the selected products. Devices that support events additionally get event states, which are filled by the realtime events (see requirements).
+| Devices | How often |
+|---|---|
+| Weather station, Home Coach | every 10 minutes, right after the device has sent new values to Netatmo (it does so about every 10 minutes, more frequent requests would not return newer values) |
+| Cameras, doorbell, smoke/CO alarms, shutters | as often as the remaining requests allow: at most every 5 minutes with own access data; without own access data cameras and shutters every 20 minutes |
 
-Some devices (e.g. cameras) are initialized with the latest event per type. For other devices (e.g. smoke/CO alarm) the event states are filled with the next event.
+The adapter counts every request, including switching (e.g. shutters, camera monitoring), logins and restarts, and uses at most 85 of the 100 requests per hour. When you switch a lot, it automatically updates less often (at the latest every 30 or 60 minutes) and faster again afterwards. If Netatmo still reports the limit (e.g. because other programs use the same Netatmo account), the adapter uses fewer requests for the next 24 hours.
 
-### Doorbell
+Doorbell rings, persons and alarms are not affected when you use the iot adapter: they arrive immediately as realtime events.
 
-* `ring` is set to `true` when somebody rings (`incoming_call`). It is reset automatically after 60 seconds, immediately on `missed_call`/`accepted_call`, and on adapter start. Netatmo does not reliably send `accepted_call` when a call is answered in the app.
-* `incoming_call`, `accepted_call` and `missed_call` contain time, event ID and snapshot URL of the last event of this type.
-* Netatmo delivers the webhook events with a delay of a few seconds up to about 2 minutes.
-
-### iDiamant/Bubendorff roller shutters
+The current values are in the states `info.requests.lastHour` (requests in the last hour), `info.requests.limit` (at most used by the adapter) and `info.requests.plan` (current update intervals).
 
 ### Device status
 
-For every device the adapter writes the status values Netatmo delivers. Values a device type does not provide are not created.
+Each device has a folder `info` with the values Netatmo provides for this device type:
 
-| State | Devices | Meaning |
-|---|---|---|
-| `info.connection` (instance) | all | `true` while the Netatmo cloud is reachable and the login is valid |
-| `<device>.info.reachable` | cameras, doorbell, smoke/CO alarm, shutters | `false` if the device is offline (e.g. no WiFi) |
-| `<device>.info.error` | cameras, doorbell, smoke/CO alarm, shutters | Netatmo error of the device, e.g. `device_unreachable`, empty if ok |
-| `<device>.info.wifi_strength`, `rf_strength` | depending on device | signal strength, lower is better |
-| `<device>.info.battery_state`, `battery_level` | battery devices | battery state and voltage (mV) |
-| `<device>.info.firmware` | depending on device | firmware version |
-| `Reachable`, `Firmware` (weather station modules), `reachable` (Healthy Home Coach) | weather station, coach | reachability and firmware |
+| State | Meaning |
+|---|---|
+| `info.reachable` | `false` when the device cannot be reached, e.g. without WiFi or radio connection |
+| `info.error` | error reported by Netatmo (cameras, doorbell, alarms, shutters), empty if ok |
+| `info.wifi_strength`, `info.rf_strength` | signal strength (lower is better) |
+| `info.wifi_status`, `info.rf_status` | signal as text: `good`, `average` or `bad` (weather station, Home Coach) |
+| `info.battery`, `info.battery_level`, `info.battery_state` | battery in %, voltage in mV, battery state |
+| `info.firmware` | firmware version |
 
-A device going offline is logged once as warning, coming back as info. Doorbell and cameras also update `info.reachable` immediately from the `connection`/`disconnection` realtime events, if Netatmo sends them.
+A device going offline or coming back is also written to the log.
 
-The Netatmo API does not provide realtime data for roller shutters, so the values are polled with the update interval. They are not accurate in realtime when the shutters are controlled directly or via the Netatmo app.
+### Mark persons as away or home (cameras)
 
-When the shutters are controlled via the adapter, the values are updated 2 s and 17 s after the command.
-
-Depending on the device the target position can be set to any value between 0 % and 100 %, or only to 0 % or 100 % (-1 = stop, -2 = jalousie mode for shutters with tiltable slats). The buttons open, close and stop can be used as well.
-
-## sendTo commands
-
-### setAway
-
-Sets all persons as away (e.g. when used as alarm system):
+For example for an alarm system, in a script:
 
 ```javascript
-sendTo('netatmo.0', 'setAway', { homeId: '1234567890abcdefg' });
-```
-
-or for all homes:
-
-```javascript
+// all persons of all homes away
 sendTo('netatmo.0', 'setAway');
-```
-
-Only specific persons:
-
-```javascript
+// all persons of one home away
+sendTo('netatmo.0', 'setAway', { homeId: '1234567890abcdefg' });
+// only certain persons away
 sendTo('netatmo.0', 'setAway', { homeId: '1234567890abcdefg', personsId: ['123123123123123'] });
+// same parameters to mark persons as home
+sendTo('netatmo.0', 'setHome', { homeId: '1234567890abcdefg' });
 ```
 
-`homeId` is the ID shown as top level folder of the home in the objects tab (optional if there is only one home), `personsId` the ID of a person in the "Known" persons folder.
-
-### setHome
-
-Same parameters as `setAway`, sets persons or complete homes as "home".
-
-## Older versions
-
-* **3.0.0**: Realtime events are received via the iot instance. The former Heroku service was shut down on 28.11.2022.
-* **2.0.0**: New object structure based on the unique device IDs instead of names. Netatmo disabled the login with username and password in October 2022, authentication is done via the "Log in with Netatmo" button.
+The `homeId` is the name of the top folder of your home in the objects tab, the person IDs are in the folder of the known persons.
 
 ## Changelog
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 3.2.0 (2026-11-04)
-* (@Schimi1983) Fixed adapter crash when changing a state (e.g. camera monitoring) while the access token had expired
-* (@Schimi1983) Token refresh: an invalid refresh token is now reported (re-authentication required) instead of silently starting without data; no endless refresh loop; only one refresh at a time (Netatmo rotates refresh tokens)
-* (@Schimi1983) Access and refresh tokens and the client secret are no longer written to the log
-* (@Schimi1983) Update intervals are validated also with own client ID (empty value led to polling every millisecond)
-* (@Schimi1983) A failing event request no longer discards the home and device status of the update cycle
-* (@Schimi1983) Device status for all devices: reachable, error, signal strength, battery and firmware; offline/online is logged; new state info.connection
-* (@Schimi1983) Temporary Netatmo outages (5xx, timeouts, "Service temporarily unavailable") are logged as warning and only as error after 3 failed requests in a row; recovery is logged; no more duplicate log entries per error
-* (@Schimi1983) Realtime events keep working after re-authentication
-* (@Schimi1983) Doorbell: "ring" is reset automatically 60 seconds after the call (Netatmo does not reliably send accepted_call), immediately on accepted_call/missed_call, and on adapter start
-* (@Schimi1983) README reworked according to the ioBroker guidelines, older changelog entries moved to CHANGELOG_OLD.md
-* (@Schimi1983) Reworked configuration page: tabs, responsive layout, info boxes, units and input validation, translations for all languages; requires admin >= 7.6.19
-* (@Schimi1983) Help text for event retention corrected (hours instead of minutes); default update interval 10 minutes
-* (@Schimi1983) State roles corrected according to the ioBroker state roles (e.g. `date` instead of the non-existing `value.date`, `text` for texts instead of the generic `state`, `level`/`value.blind` for roller shutters); only roles changed, IDs, types and values stay the same
-* (@Apollon77) Removed the usage of a deprecated API from Netatmo which was used to enrich person data
-* (@Apollon77) Added product type NACamDoorTag
-* (@Apollon77) Allows value -2 for target position of Bubendorff roller shutters to put a Bubendorff shutter with jalousieable slats in jalousie mode
+### **WORK IN PROGRESS**
+* (@Schimi1983) README: test badge shows the master branch, translation badge removed (the adapter is not translated on Weblate)
+* (@Schimi1983) README: picture links of doorbell and cameras are only valid for a few hours
 
-### 3.1.0 (2023-01-06)
-* (Apollon77) Add support for Bubendorff roller shutters
-* (Apollon77) Fix Monitoring State for Welcomes
-* (Apollon77) Allow to just use CO2/Smoke sensors
-* (Apollon77) Optimize Shutdown procedure
+### 4.4.0 (2026-12-02)
+* (@Schimi1983) Weather station and Home Coach: the update is timed about one minute after the device has sent new values to Netatmo. Before, the values could be up to 10 minutes old when they were fetched; the number of requests stays the same
+* (@Schimi1983) `info.requests.limit` was shown with the quality "initial value" (orange in the objects tab) when the limit equals the default of 85
 
-### 3.0.0 (2022-12-14)
-* (Apollon77/bluefox) BREAKING CHANGE: Restructure Realtime events to be received via iot instance (iot >= 1.14.0 required)
+### 4.3.1 (2026-12-02)
+* (@Schimi1983) Netatmo library uses only the timers of the adapter; README links the older changelog
 
-### 2.1.2 (2022-11-17)
-* (bluefox) Added missing objects for `Welcome` devices
+### 4.3.0 (2026-12-02)
+* (@Schimi1983) The client secret is stored encrypted; an existing secret is encrypted automatically at the first start. Username and password of the old login (switched off by Netatmo in 2022) are removed from the configuration
+* (@Schimi1983) Requests to Netatmo use the fetch built into Node.js instead of the deprecated package `request`, with a timeout of 60 seconds
+* (@Schimi1983) Timers via the adapter (cleared automatically when the adapter stops)
+* (@Schimi1983) Maintenance: package-lock.json committed, translations in the short format (`admin/i18n/<lang>.json`), tsconfig.json, VS Code settings, `@types/node`, release-script plugin manual-review, Dependabot with random schedule; macOS tests only with Node.js 24 (GitHub often cancels macOS jobs, which skipped the deploy)
 
-### 2.1.1 (2022-09-30)
-* (Apollon77) Make sure device types that require custom credentials are not selectable in UI without entering them
-* (Apollon77) Fix a potential crash case
+### 4.2.1 (2026-12-02)
+* (@Schimi1983) README and configuration: "access data" used consistently, cameras (persons at home, event types) described
+
+### 4.2.0 (2026-12-02)
+* (@Schimi1983) Configuration and README: which devices need own access data is described correctly (doorbell, smoke and CO alarm, camera live stream)
+* (@Schimi1983) chai and mocha removed from devDependencies (included in `@iobroker/testing`)
+
+Older changes: CHANGELOG_OLD.md
 
 ## License
 

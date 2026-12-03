@@ -237,9 +237,10 @@ on({ id: 'harvia-fenix.0.info.heatingAnomaly', change: 'ne', val: true }, functi
 
 ## Changelog
 ### **WORK IN PROGRESS**
+* (meistermopper) Update dependency overrides for Dependabot security alerts
 * (meistermopper) Update node-forge override to ^1.4.3 (Dependabot alerts)
 * (meistermopper) Add Weblate translation badge to README and sync German i18n
-* (meistermopper) Update @iobroker/testing to 6.3.2 (W0037)
+* (meistermopper) Update @iobroker/testing to 6.3.4 (#102)
 
 ### 1.2.1 (2026-11-05)
 * (meistermopper) Remove obsolete pollInterval setting from instance configuration

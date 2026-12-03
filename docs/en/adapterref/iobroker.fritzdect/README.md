@@ -93,69 +93,69 @@ The datapoints are created on the basis of the returned values of the Fritz AHA 
 
 ### devices or groups
 
-| Object                     | Value   |        settable        | Description                                   | DECT2x0 | DECT3x0 | DECT400 | DECT440 | DECT500 | Blinds | Contact |
-| -------------------------- | ------- | :--------------------: | --------------------------------------------- | ------- | ------- | ------- | ------- | ------- | ------ | ------- |
-| id                         | text    |           -            | internal id of device                         | DECT2x0 | DECT3x0 | DECT400 | DECT440 | DECT500 | Blinds | Contact |
-| name                       | text    |           -            | name of device                                | DECT2x0 | DECT3x0 | DECT400 | DECT440 | DECT500 | Blinds | Contact |
-| productname                | text    |           -            | product name                                  | DECT2x0 | DECT3x0 | DECT400 | DECT440 | DECT500 | Blinds | Contact |
-| manufacturer               | text    |           -            | product manufacturer                          | DECT2x0 | DECT3x0 | DECT400 | DECT440 | DECT500 | Blinds | Contact |
-| fwversion                  | text    |           -            | product FW version                            | DECT2x0 | DECT3x0 | DECT400 | DECT440 | DECT500 | Blinds | Contact |
-| mode                       | text    |           -            | mode, manuell or auto                         | DECT2x0 | DECT3x0 |         |         |         |        |         |
-| present                    | boolean |           -            | true/false -> connected/not available         | DECT2x0 | DECT3x0 | DECT400 | DECT440 | DECT500 | Blinds | Contact |
-| _txbusy_                   | boolean |           -            | true/false -> cmd sending active/not active   | DECT2x0 | DECT3x0 | DECT400 | DECT440 | DECT500 | Blinds | Contact |
-| _batterylow_               | boolean |           -            | battery status                                |         | DECT3x0 | DECT400 | DECT440 |         |        | Contact |
-| _battery_                  | number  |           -            | actual capacity in %                          |         | DECT3x0 | DECT400 | DECT440 |         |        | Contact |
-| state                      | boolean |          -/x           | true/false                                    | DECT2x0 |         |         |         | DECT500 | Blinds | Contact |
-| power                      | number  |           -            | actual power in W                             | DECT2x0 |         |         |         |         |        |         |
-| energy                     | number  |           -            | actual energy consumption in Wh               | DECT2x0 |         |         |         |         |        |         |
-| _voltage_                  | number  |           -            | actual voltage in V                           | DECT2x0 |         |         |         |         |        |         |
-| lock                       | boolean |           -            | UI/API lock                                   | DECT2x0 | DECT3x0 |         |         |         |        |         |
-| devicelock                 | boolean |           -            | Button lock                                   | DECT2x0 | DECT3x0 |         |         |         |        |         |
-| _celsius_                  | number  |           -            | actual temperature in °C                      | DECT2x0 | DECT3x0 |         | DECT440 |         |        |         |
-| _offset_                   | number  |           -            | offset temperature in °C                      | DECT2x0 | DECT3x0 |         | DECT440 |         |        |         |
-| _rel_humidity_             | number  |           -            | relative humidity %                           |         |         |         | DECT440 |         |        |         |
-| tist                       | number  |           -            | actual temperature in °C                      |         | DECT3x0 |         |         |         |        |         |
-| tsoll                      | number  |           x            | target temperature in °C                      |         | DECT3x0 |         |         |         |        |         |
-| komfort                    | number  |           -            | comfort temperature in °C                     |         | DECT3x0 |         |         |         |        |         |
-| absenk                     | number  |           -            | night temperature in °C                       |         | DECT3x0 |         |         |         |        |         |
-| **hkrmode**                | array   |           x            | 0=AUTO/1=OFF/2=ON state of thermostat         |         | DECT3x0 |         |         |         |        |         |
-| **lasttarget**             | number  |           -            | last target temperature in °C                 |         | DECT3x0 |         |         |         |        |         |
-| errorcode                  | number  |           -            | errorcode                                     |         | DECT3x0 |         |         |         |        |         |
-| **operationList**          | number  |           -            | list of possible modes                        |         | DECT3x0 |         |         |         |        |         |
-| **operationMode**          | number  |           -            | actual mode                                   |         | DECT3x0 |         |         |         |        |         |
-| _windowopenendtime_        | time    |           -            | time when open window status ends             |         | DECT3x0 |         |         |         |        |         |
-| _windowopenactiv_          | boolean |           x            | status and cmd of window open detection       |         | DECT3x0 |         |         |         |        |         |
-| **windowopenactivtime**    | number  |           x            | time (minutes) when activation of window open |         | DECT3x0 |         |         |         |        |         |
-| _boostactive_              | boolean |           x            | boost mode active status and cmd              |         | DECT3x0 |         |         |         |        |         |
-| _boostactiveendtime_       | time    |           -            | time when boost status ends                   |         | DECT3x0 |         |         |         |        |         |
-| **boostactivtime**         | number  |           x            | time (minutes) when activation of boost       |         | DECT3x0 |         |         |         |        |         |
-| **adaptiveHeatingRunning** | boolean |           -            | adaptive heating status                       |         | DECT3x0 |         |         |         |        |         |
-| **adaptiveHeatingActive**  | boolean |           x            | adaptive heating cmd                          |         | DECT3x0 |         |         |         |        |         |
-| **setmodeauto**            | number  |           x            | set Auto                                      |         | DECT3x0 |         |         |         |        |         |
-| **setmodeon**              | number  |           x            | set On                                        |         | DECT3x0 |         |         |         |        |         |
-| **setmodeoff**             | number  |           x            | set Off                                       |         | DECT3x0 |         |         |         |        |         |
-| _summeractive_             | boolean |           -            | summer program status                         |         | DECT3x0 |         |         |         |        |         |
-| _holidayactive_            | boolean |           -            | holiday program status                        |         | DECT3x0 |         |         |         |        |         |
-| _tchange_                  | number  |           -            | temp with next change in °C                   |         | DECT3x0 |         |         |         |        |         |
-| _endperiod_                | time    |           -            | time when next change is active               |         | DECT3x0 |         |         |         |        |         |
-| supported_modes            | number  |           -            | supported colormodes                          |         |         |         |         | DECT500 |        |         |
-| _fullcolorsupport_         | boolean |           -            | fullcolorsupport                              |         |         |         |         | DECT500 |        |         |
-| _mapped_                   | boolean |           -            | indication mapped                             |         |         |         |         | DECT500 |        |         |
-| _unmapped_hue_             | number  |           -            | unmapped hue value                            |         |         |         |         | DECT500 |        |         |
-| _unmapped_saturation_      | number  |           -            | unmapped saturation value                     |         |         |         |         | DECT500 |        |         |
-| current_mode               | number  |           -            | actual colormode                              |         |         |         |         | DECT500 |        |         |
-| level                      | number  |           x            | level 0-255                                   |         |         |         |         | DECT500 | Blinds |         |
-| levelpercentage            | number  |           x            | level 0-100 %                                 |         |         |         |         | DECT500 | Blinds |         |
-| hue                        | number  |           x            | color 0-359                                   |         |         |         |         | DECT500 |        |         |
-| saturation                 | number  |           x            | saturation 0-100                              |         |         |         |         | DECT500 |        |         |
-| temperature                | number  |           x            | color temperature (white mode)                |         |         |         |         | DECT500 |        |         |
-| lastpressedtimestamp       | time    |           -            | timestamp                                     |         |         | DECT400 | DECT440 |         |        | Contact |
-| **blindsopen**             | booelan |           x            | target open                                   |         |         |         |         |         | Blinds |         |
-| **blindsclose**            | boolean |           x            | target close                                  |         |         |         |         |         | Blinds |         |
-| **blindsstop**             | boolean |           x            | target stop                                   |         |         |         |         |         | Blinds |         |
-| lastalertchgtimestamp      | time    |           -            | timestamp                                     |         |         |         |         |         | Blinds |         |
-| _enpositionsset_           | boolean |           -            | status configuration                          |         |         |         |         |         | Blinds |         |
-| _mode_                     | text    |           -            | modus                                         |         |         |         |         |         | Blinds |         |
+| Object                     | Value   | settable | Description                                   | DECT2x0 | DECT3x0 | DECT400 | DECT440 | DECT500 | Blinds | Contact |
+| -------------------------- | ------- | :------: | --------------------------------------------- | ------- | ------- | ------- | ------- | ------- | ------ | ------- |
+| id                         | text    |    -     | internal id of device                         | DECT2x0 | DECT3x0 | DECT400 | DECT440 | DECT500 | Blinds | Contact |
+| name                       | text    |    -     | name of device                                | DECT2x0 | DECT3x0 | DECT400 | DECT440 | DECT500 | Blinds | Contact |
+| productname                | text    |    -     | product name                                  | DECT2x0 | DECT3x0 | DECT400 | DECT440 | DECT500 | Blinds | Contact |
+| manufacturer               | text    |    -     | product manufacturer                          | DECT2x0 | DECT3x0 | DECT400 | DECT440 | DECT500 | Blinds | Contact |
+| fwversion                  | text    |    -     | product FW version                            | DECT2x0 | DECT3x0 | DECT400 | DECT440 | DECT500 | Blinds | Contact |
+| mode                       | text    |    -     | mode, manuell or auto                         | DECT2x0 | DECT3x0 |         |         |         |        |         |
+| present                    | boolean |    -     | true/false -> connected/not available         | DECT2x0 | DECT3x0 | DECT400 | DECT440 | DECT500 | Blinds | Contact |
+| _txbusy_                   | boolean |    -     | true/false -> cmd sending active/not active   | DECT2x0 | DECT3x0 | DECT400 | DECT440 | DECT500 | Blinds | Contact |
+| _batterylow_               | boolean |    -     | battery status                                |         | DECT3x0 | DECT400 | DECT440 |         |        | Contact |
+| _battery_                  | number  |    -     | actual capacity in %                          |         | DECT3x0 | DECT400 | DECT440 |         |        | Contact |
+| state                      | boolean |   -/x    | true/false                                    | DECT2x0 |         |         |         | DECT500 | Blinds | Contact |
+| power                      | number  |    -     | actual power in W                             | DECT2x0 |         |         |         |         |        |         |
+| energy                     | number  |    -     | actual energy consumption in Wh               | DECT2x0 |         |         |         |         |        |         |
+| _voltage_                  | number  |    -     | actual voltage in V                           | DECT2x0 |         |         |         |         |        |         |
+| lock                       | boolean |    -     | UI/API lock                                   | DECT2x0 | DECT3x0 |         |         |         |        |         |
+| devicelock                 | boolean |    -     | Button lock                                   | DECT2x0 | DECT3x0 |         |         |         |        |         |
+| _celsius_                  | number  |    -     | actual temperature in °C                      | DECT2x0 | DECT3x0 |         | DECT440 |         |        |         |
+| _offset_                   | number  |    -     | offset temperature in °C                      | DECT2x0 | DECT3x0 |         | DECT440 |         |        |         |
+| _rel_humidity_             | number  |    -     | relative humidity %                           |         |         |         | DECT440 |         |        |         |
+| tist                       | number  |    -     | actual temperature in °C                      |         | DECT3x0 |         |         |         |        |         |
+| tsoll                      | number  |    x     | target temperature in °C                      |         | DECT3x0 |         |         |         |        |         |
+| komfort                    | number  |    -     | comfort temperature in °C                     |         | DECT3x0 |         |         |         |        |         |
+| absenk                     | number  |    -     | night temperature in °C                       |         | DECT3x0 |         |         |         |        |         |
+| **hkrmode**                | array   |    x     | 0=AUTO/1=OFF/2=ON state of thermostat         |         | DECT3x0 |         |         |         |        |         |
+| **lasttarget**             | number  |    -     | last target temperature in °C                 |         | DECT3x0 |         |         |         |        |         |
+| errorcode                  | number  |    -     | errorcode                                     |         | DECT3x0 |         |         |         |        |         |
+| **operationList**          | number  |    -     | list of possible modes                        |         | DECT3x0 |         |         |         |        |         |
+| **operationMode**          | number  |    -     | actual mode                                   |         | DECT3x0 |         |         |         |        |         |
+| _windowopenendtime_        | time    |    -     | time when open window status ends             |         | DECT3x0 |         |         |         |        |         |
+| _windowopenactiv_          | boolean |    x     | status and cmd of window open detection       |         | DECT3x0 |         |         |         |        |         |
+| **windowopenactivtime**    | number  |    x     | time (minutes) when activation of window open |         | DECT3x0 |         |         |         |        |         |
+| _boostactive_              | boolean |    x     | boost mode active status and cmd              |         | DECT3x0 |         |         |         |        |         |
+| _boostactiveendtime_       | time    |    -     | time when boost status ends                   |         | DECT3x0 |         |         |         |        |         |
+| **boostactivtime**         | number  |    x     | time (minutes) when activation of boost       |         | DECT3x0 |         |         |         |        |         |
+| **adaptiveHeatingRunning** | boolean |    -     | adaptive heating status                       |         | DECT3x0 |         |         |         |        |         |
+| **adaptiveHeatingActive**  | boolean |    x     | adaptive heating cmd                          |         | DECT3x0 |         |         |         |        |         |
+| **setmodeauto**            | number  |    x     | set Auto                                      |         | DECT3x0 |         |         |         |        |         |
+| **setmodeon**              | number  |    x     | set On                                        |         | DECT3x0 |         |         |         |        |         |
+| **setmodeoff**             | number  |    x     | set Off                                       |         | DECT3x0 |         |         |         |        |         |
+| _summeractive_             | boolean |    -     | summer program status                         |         | DECT3x0 |         |         |         |        |         |
+| _holidayactive_            | boolean |    -     | holiday program status                        |         | DECT3x0 |         |         |         |        |         |
+| _tchange_                  | number  |    -     | temp with next change in °C                   |         | DECT3x0 |         |         |         |        |         |
+| _endperiod_                | time    |    -     | time when next change is active               |         | DECT3x0 |         |         |         |        |         |
+| supported_modes            | number  |    -     | supported colormodes                          |         |         |         |         | DECT500 |        |         |
+| _fullcolorsupport_         | boolean |    -     | fullcolorsupport                              |         |         |         |         | DECT500 |        |         |
+| _mapped_                   | boolean |    -     | indication mapped                             |         |         |         |         | DECT500 |        |         |
+| _unmapped_hue_             | number  |    -     | unmapped hue value                            |         |         |         |         | DECT500 |        |         |
+| _unmapped_saturation_      | number  |    -     | unmapped saturation value                     |         |         |         |         | DECT500 |        |         |
+| current_mode               | number  |    -     | actual colormode                              |         |         |         |         | DECT500 |        |         |
+| level                      | number  |    x     | level 0-255                                   |         |         |         |         | DECT500 | Blinds |         |
+| levelpercentage            | number  |    x     | level 0-100 %                                 |         |         |         |         | DECT500 | Blinds |         |
+| hue                        | number  |    x     | color 0-359                                   |         |         |         |         | DECT500 |        |         |
+| saturation                 | number  |    x     | saturation 0-100                              |         |         |         |         | DECT500 |        |         |
+| temperature                | number  |    x     | color temperature (white mode)                |         |         |         |         | DECT500 |        |         |
+| lastpressedtimestamp       | time    |    -     | timestamp                                     |         |         | DECT400 | DECT440 |         |        | Contact |
+| **blindsopen**             | booelan |    x     | target open                                   |         |         |         |         |         | Blinds |         |
+| **blindsclose**            | boolean |    x     | target close                                  |         |         |         |         |         | Blinds |         |
+| **blindsstop**             | boolean |    x     | target stop                                   |         |         |         |         |         | Blinds |         |
+| lastalertchgtimestamp      | time    |    -     | timestamp                                     |         |         |         |         |         | Blinds |         |
+| _enpositionsset_           | boolean |    -     | status configuration                          |         |         |         |         |         | Blinds |         |
+| _mode_                     | text    |    -     | modus                                         |         |         |         |         |         | Blinds |         |
 
 ### stats (part of device)
 
@@ -253,20 +253,31 @@ These devices are split into a device and an unit (the function itself). The dev
 
 ### **WORK IN PROGRESS**
 
-- (copilot) Adapter requires node.js >= 22 now
-
-### 2.6.4 (WIP)
-
 - new IKEA lamp commands issue #625
-- object corrections
-- thermostat temp tist max 40°C
 
 ### 2.6.3 (npm)
 
-- update to comply with repo checker
+- (reloxx13) Existing FRITZ!Box passwords are moved to encrypted storage at the first enabled startup. The instance restarts once. If you set a new password in Admin before the first startup, that password takes precedence. When downgrading to a version without encrypted password support, re-enter the password in the older version's configuration.
+- (foxthefox, reloxx13) update to comply with repo checker
+- (reloxx13) Adapter requires node.js >= 22 now
+- (reloxx13) Ignore stale switch status after a command
+- (reloxx13) Expose FRITZ lamp brightness as a dimmer
+- (reloxx13) Accept zero in lamp color commands
+- (reloxx13) Migrate the legacy energy timestamp limit in place
+- (reloxx13) Preserve individual outlet names when merging multi-unit devices
+- (reloxx13) Calculate year-to-date and month-to-date energy correctly
+- (reloxx13) Isolate compact instances and harden polling
+- (reloxx13) Normalize legacy thermostat target values
+- (reloxx13) Resolve missing English and German admin labels
+- (reloxx13) Fix thermostat state roles for device detection
+
+### 2.6.2
+
+- Fixed single-device detection, multi-unit device handling, ID state creation and statistics without a timestamp.
+- Requires Node.js 20 or later.
 
 ## License
 
-The MIT License (MIT)
+[MIT License](https://github.com/foxthefox/ioBroker.fritzdect/blob/master/LICENSE)
 
 Copyright (c) 2018-2026 foxthefox <foxthefox@wysiwis.net>

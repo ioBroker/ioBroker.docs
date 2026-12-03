@@ -4,19 +4,19 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.anthbot-genie/README.md
 title: ioBroker.anthbot-genie
-hash: RnG7fW1SEzqzYEoEIl8FoNwXY2AJVA34n8IRmNFPjFE=
+hash: rKT2gXhRpRe+SnNgL2zHnoGdhbK5kpQqRSDChGjQ7vY=
 ---
 # ioBroker.anthbot-genie
 
 ![Тестирование и выпуск](https://github.com/reloxx13/ioBroker.anthbot-genie/actions/workflows/test-and-release.yml/badge.svg?branch=main)
-![Версия на GitHub](https://img.shields.io/github/v/release/reloxx13/ioBroker.anthbot-genie)
+![Версия GitHub](https://img.shields.io/github/v/release/reloxx13/ioBroker.anthbot-genie)
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.anthbot-genie.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.anthbot-genie.svg)
-![ioBroker устанавливает](https://iobroker.live/badges/anthbot-genie-installed.svg)
+![Установка ioBroker](https://iobroker.live/badges/anthbot-genie-installed.svg)
 ![Лицензия](https://img.shields.io/github/license/reloxx13/ioBroker.anthbot-genie)
-![фаза ioBroker](https://img.shields.io/badge/ioBroker%20phase-latest--repo-green)
-![форум ioBroker](https://img.shields.io/badge/ioBroker-forum-blue)
-![НПМ](https://nodei.co/npm/iobroker.anthbot-genie.png?downloads=true)
+![Фаза ioBroker](https://img.shields.io/badge/ioBroker%20phase-latest--repo-green)
+![Форум ioBroker](https://img.shields.io/badge/ioBroker-forum-blue)
+![NPM](https://nodei.co/npm/iobroker.anthbot-genie.png?downloads=true)
 
 <img src="admin/anthbot-genie.png" alt="Logo" width="80" /> 
 
@@ -120,7 +120,7 @@ iobroker add anthbot-genie@0.1.13
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------- |
 | Имя пользователя аккаунта Anthbot                       | Имя пользователя или адрес электронной почты учетной записи Anthbot                               | пустой            |
 | пароль от аккаунта Anthbot                              | Пароль от учетной записи Anthbot хранится в зашифрованном виде на сервере ioBroker.               | пустой            |
-| код города                                              | Например, телефонный или банковский код города. `49` для Германии                                  | `49`              |
+| код города                                              | Например, телефонный или банковский код города. `49` для Германии                                 | `49`              |
 | хост API                                                | Хост API облака Anthbot                                                                           | `api.anthbot.com` |
 | Интервал опроса в секундах                              | Интервал опроса данных о работе газонокосилки. Адаптер устанавливает интервал не менее 10 секунд. | `60`              |
 | Загрузка карты (высокая загрузка ЦП)                    | Загрузите и визуализируйте исходную карту, RTK-маску и историческую траекторию скашивания.        | `false`           |
@@ -141,17 +141,17 @@ anthbot-genie.<instance>.<serial>.*
 
 ### Информация
 
-| Состояние                          | Тип        | Описание                                               |
-| ---------------------------------- | ---------- | ------------------------------------------------------ |
-| `info.connection`                  | логический | Состояние глобального облачного подключения адаптера   |
-| `<serial>.info.alias`              | нить       | Псевдоним газонокосилки от Anthbot                     |
-| `<serial>.info.model`              | нить       | Модель/категория газонокосилки                         |
-| `<serial>.info.region`             | нить       | Регион Anthbot/AWS IoT                                 |
-| `<serial>.info.endpoint`           | нить       | IoT-терминал используется для теневого доступа         |
-| `<serial>.info.online`             | логический | Состояние газонокосилки, отображаемое в режиме онлайн. |
-| `<serial>.info.charging`           | логический | Заряжается ли газонокосилка в данный момент            |
-| `<serial>.info.lastServiceCommand` | нить       | Последнее зарегистрированное служебное командование    |
-| `<serial>.info.lastPoll`           | нить       | ISO-метка времени последнего успешного опроса          |
+| Состояние                          | Тип        | Описание                                                                             |
+| ---------------------------------- | ---------- | ------------------------------------------------------------------------------------ |
+| `info.connection`                  | логический | Состояние глобального облачного подключения адаптера                                 |
+| `<serial>.info.alias`              | нить       | Псевдоним газонокосилки от Anthbot                                                   |
+| `<serial>.info.model`              | нить       | Модель/категория газонокосилки                                                       |
+| `<serial>.info.region`             | нить       | Регион Anthbot/AWS IoT                                                               |
+| `<serial>.info.endpoint`           | нить       | IoT-терминал используется для теневого доступа                                       |
+| `<serial>.info.online`             | логический | Состояние online, передаваемое газонокосилкой, при этом выключение считается offline |
+| `<serial>.info.charging`           | логический | Заряжается ли газонокосилка в данный момент                                          |
+| `<serial>.info.lastServiceCommand` | нить       | Последнее зарегистрированное служебное командование                                  |
+| `<serial>.info.lastPoll`           | нить       | ISO-метка времени последнего успешного опроса                                        |
 
 ### Метрики
 
@@ -160,7 +160,7 @@ anthbot-genie.<instance>.<serial>.*
 | `<serial>.metrics.batteryLevel`             | число      | `%`     | Уровень заряда батареи                                                                              |
 | `<serial>.metrics.status.mower`             | нить       |         | Нормализованное состояние газонокосилки                                                             |
 | `<serial>.metrics.status.robotRaw`          | нить       |         | Необработанное состояние робота                                                                     |
-| `<serial>.metrics.status.modeRaw`           | нить       |         | Сырой `mode.value` статус, сообщаемый моделями M5/M9                                                 |
+| `<serial>.metrics.status.modeRaw`           | нить       |         | Сырой `mode.value` статус, сообщаемый моделями M5/M9                                                |
 | `<serial>.metrics.mowing.time`              | число      | `s`     | Указанное время кошения                                                                             |
 | `<serial>.metrics.mowing.area`              | число      | `m2`    | Сообщенная площадь скашивания                                                                       |
 | `<serial>.metrics.mowing.totalTime`         | число      | `s`     | Общее время кошения, указанное моделями M5/M9                                                       |
@@ -187,9 +187,9 @@ anthbot-genie.<instance>.<serial>.*
 | Состояние                         | Тип  | Описание                                                                                                 |
 | --------------------------------- | ---- | -------------------------------------------------------------------------------------------------------- |
 | `<serial>.map.image`              | нить | Карта навигации в исходном виде в формате PNG (URI данных)                                               |
-| `<serial>.map.imageWithRtkMask`   | нить | Встроенная навигационная карта с использованием Anthbot `rtk_mask_map` в виде URI данных PNG              |
+| `<serial>.map.imageWithRtkMask`   | нить | Встроенная навигационная карта с использованием Anthbot `rtk_mask_map` в виде URI данных PNG             |
 | `<serial>.map.imageWithMowedPath` | нить | Карта навигации с загруженными историческими данными о траектории скашивания в формате PNG (URI данных). |
-| `<serial>.map.mowedPath`          | нить | JSON-массив с точными историческими точками пути, использованными для `map.imageWithMowedPath`            |
+| `<serial>.map.mowedPath`          | нить | JSON-массив с точными историческими точками пути, использованными для `map.imageWithMowedPath`           |
 
 Три состояния изображения доступны только для чтения и используют `media.image` роль. `map.mowedPath` Состояние доступно только для чтения и использует `json` роль. Адаптер загружает Anthbot. `multi_maps` файл карты, выдержки `maps/remote_map_navi.map` и отображает исходный растр с использованием совместимой с приложением палитры освещения. `map.image` содержит только карту; `map.imageWithRtkMask` добавляет полный `maps/rtk_mask_map` Растровое изображение скошенной площади; `map.imageWithMowedPath` запросы `req_history_mapping_path`, загрузки `path_<SN>.txt`, отображает исторический маршрут синим цветом и добавляет текущую позу газонокосилки в виде желтой иконки робота, а также встроенный маркер зарядного устройства под ней. `map.mowedPath` Содержит те же точки пути JSON, что и этот PNG-файл. `x` и `y` Значения используют исходные сантиметровые координаты исторического маршрута; разделите их на `100` для преобразования их в локальные метры карты, используемые для состояний положения. Встроенные ресурсы приложения ориентированы таким образом, что передняя часть газонокосилки направлена вниз, и поворачиваются с помощью `location.pose.yaw - 90°` (например, реальное отклонение примерно на 100 градусов) `-16°` указывает на переднюю правую сторону); сгенерированный резервный вариант использует ту же ориентацию. Маркер зарядного устройства и только для чтения. `location.charger.x` /`location.charger.y` Штаты считываются из `charger_point` в `maps/remote_map.json` Координаты штата указаны в метрах. Оба наложенных изображения отображают настроенные запрещенные зоны красным цветом. Историческое изображение никогда не возвращается к короткоживущему режиму. `curpath` Состояния изображений и пути обновляются при изменении идентификатора карты, метки времени, истории пути, положения газонокосилки или точки зарядки. Отсутствие или некорректность данных карты приводит к тому, что состояния остаются пустыми, пока адаптер продолжает опрос.
 
@@ -285,19 +285,19 @@ icon.style.transform = `translate(-50%, -50%) rotate(${iconRotationDeg}deg)`;
 | Состояние                                                      | Тип        | Диапазон             | Описание                                                                                            |
 | -------------------------------------------------------------- | ---------- | -------------------- | --------------------------------------------------------------------------------------------------- |
 | `<serial>.controls.fullMapMowing.mowHeight`                    | число      | `30..70 mm` шаг 5 мм | Установить высоту среза по всей карте                                                               |
-| `<serial>.controls.fullMapMowing.includeEdgeTrimming`          | логический | `true` /`false`      | Включите обрезку краев в процесс кошения по всей карте.                                             |
+| `<serial>.controls.fullMapMowing.includeEdgeTrimming`          | логический | `true`/`false`       | Включите обрезку краев в процесс кошения по всей карте.                                             |
 | `<serial>.controls.fullMapMowing.customMowingDirection`        | число      | `0..180 deg`         | Задайте пользовательское направление скашивания на всей карте                                       |
-| `<serial>.controls.fullMapMowing.customMowingDirectionEnabled` | логический | `true` /`false`      | Включить или отключить возможность настройки направления скашивания на всей карте                   |
+| `<serial>.controls.fullMapMowing.customMowingDirectionEnabled` | логический | `true`/`false`       | Включить или отключить возможность настройки направления скашивания на всей карте                   |
 | `<serial>.controls.zoneMowing.mowHeight`                       | число      | `30..70 mm` шаг 5 мм | Установите высоту скашивания в зоне скашивания.                                                     |
 | `<serial>.controls.zoneMowing.mowCount`                        | число      | `1..3`               | Заданные проходы для скашивания в заданной зоне                                                     |
 | `<serial>.controls.zoneMowing.customMowingDirection`           | число      | `0..180 deg`         | Установить направление скашивания в зоне                                                            |
-| `<serial>.controls.zoneMowing.customMowingDirectionEnabled`    | логический | `true` /`false`      | Включить или отключить направление скашивания в зоне                                                |
-| `<serial>.controls.zoneMowing.obstacleAvoidanceEnabled`        | логический | `true` /`false`      | Включить или отключить предотвращение столкновений в зоне                                           |
+| `<serial>.controls.zoneMowing.customMowingDirectionEnabled`    | логический | `true`/`false`       | Включить или отключить направление скашивания в зоне                                                |
+| `<serial>.controls.zoneMowing.obstacleAvoidanceEnabled`        | логический | `true`/`false`       | Включить или отключить предотвращение столкновений в зоне                                           |
 | `<serial>.controls.zoneMowing.obstacleAvoidanceLevel`          | число      | `0..2`               | Установить уровень обхода препятствий в зоне                                                        |
 | `<serial>.controls.voiceVolume`                                | число      | `0..100 %`           | Установить громкость голоса                                                                         |
-| `<serial>.controls.rain.perceptionEnabled`                     | логический | `true` /`false`      | Включить или отключить отображение дождя                                                            |
+| `<serial>.controls.rain.perceptionEnabled`                     | логический | `true`/`false`       | Включить или отключить отображение дождя                                                            |
 | `<serial>.controls.rain.continueTimeHours`                     | число      | `0..8 h`             | Продолжительность дождя в часах                                                                     |
-| `<serial>.controls.nearChargerMowing.enabled`                  | логический | `true` /`false`      | Включить или отключить кошение травы рядом с зарядной станцией.                                     |
+| `<serial>.controls.nearChargerMowing.enabled`                  | логический | `true`/`false`       | Включить или отключить кошение травы рядом с зарядной станцией.                                     |
 | `<serial>.controls.nearChargerMowing.mowHeight`                | число      | `30..70 mm` шаг 5 мм | Установите высоту скашивания для кошения рядом с накопительной площадкой.                           |
 | `<serial>.controls.nearChargerMowing.mowCount`                 | число      | `1..3`               | Расположите косильные полосы рядом с зарядной площадкой.                                            |
 | `<serial>.controls.nearChargerMowing.obstacleAvoidanceEnabled` | логический | `true`/`false`       | Включить или отключить функцию предотвращения столкновений с препятствиями вблизи зарядной станции. |
@@ -319,7 +319,7 @@ icon.style.transform = `translate(-50%, -50%) rotate(${iconRotationDeg}deg)`;
 | `<serial>.commands.mowing.startFullMap`              | логический | Начать кошение по всей карте                                            |
 | `<serial>.commands.mowing.startZone`                 | нить       | Начните косить одну или несколько зон вручную.                          |
 | `<serial>.commands.mowing.startAutoZone`             | нить       | Начать покос одной или нескольких автоматических зон                    |
-| `<serial>.commands.mowing.startPoint`                | нить       | Начните кошение с точки `x,y` или `{"x":123,"y":456}`                    |
+| `<serial>.commands.mowing.startPoint`                | нить       | Начните кошение с точки `x,y` или `{"x":123,"y":456}`                   |
 | `<serial>.commands.mowing.startEdge`                 | логический | Начните косить по краям.                                                |
 | `<serial>.commands.mowing.startNearCharger`          | логический | Начинайте косить рядом с зарядной площадкой.                            |
 | `<serial>.commands.mowing.pause`                     | логический | Приостановить кошение                                                   |
@@ -334,18 +334,18 @@ icon.style.transform = `translate(-50%, -50%) rotate(${iconRotationDeg}deg)`;
 
 | Состояние                         | Тип         | Описание                                                         |
 | --------------------------------- | ----------- | ---------------------------------------------------------------- |
-| `<serial>.zones.manual.list`      | строка JSON | Известные ручные/пользовательские зоны                           |
-| `<serial>.zones.manual.activeIds` | строка JSON | В настоящее время активны идентификаторы зон, созданные вручную. |
-| `<serial>.zones.autoList`         | строка JSON | Известные автоматические/региональные зоны                       |
+| `<serial>.zones.manual.list`      | Строка JSON | Известные ручные/пользовательские зоны                           |
+| `<serial>.zones.manual.activeIds` | Строка JSON | В настоящее время активны идентификаторы зон, созданные вручную. |
+| `<serial>.zones.autoList`         | Строка JSON | Известные автоматические/региональные зоны                       |
 
 ### Исходные данные
 
 | Состояние                        | Тип         | Описание                                                                                                  |
 | -------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------- |
-| `<serial>.raw.shadow.property`   | строка JSON | Исходные свойства теневой полезной нагрузки                                                               |
-| `<serial>.raw.shadow.service`    | строка JSON | Необработанная теневая полезная нагрузка сервиса                                                          |
-| `<serial>.raw.shadow.event-code` | строка JSON | Кэшированная полезная нагрузка для преобразования кода события Anthbot, используемая для описания ошибок. |
-| `<serial>.raw.areaDefinition`    | строка JSON | Полезная нагрузка с определением исходной области                                                         |
+| `<serial>.raw.shadow.property`   | Строка JSON | Исходные свойства теневой полезной нагрузки                                                               |
+| `<serial>.raw.shadow.service`    | Строка JSON | Необработанная теневая полезная нагрузка сервиса                                                          |
+| `<serial>.raw.shadow.event-code` | Строка JSON | Кэшированная полезная нагрузка для преобразования кода события Anthbot, используемая для описания ошибок. |
+| `<serial>.raw.areaDefinition`    | Строка JSON | Полезная нагрузка с определением исходной области                                                         |
 
 ## Зональная стрижка газонов
 
@@ -430,6 +430,9 @@ icon.style.transform = `translate(-50%, -50%) rotate(${iconRotationDeg}deg)`;
   ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+
+- Treat a reported shutdown as offline even if the cloud online flag remains set.
+- Read M-series network and online states and treat explicitly disconnected WLAN and cellular as offline.
 
 - Add separate read-only PNG map image states for the native map, RTK mowed-area mask, and downloaded historical mowing path.
 - Add an opt-in Admin checkbox for map downloads and rendering because map generation can use significant CPU.

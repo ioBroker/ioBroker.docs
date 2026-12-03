@@ -27,6 +27,9 @@ the ioBroker system language, so the screenshots are German.
 - **invert value** – fills the bar to the remaining percentage; the label keeps
   showing the reached one.
 - **change value by tap and drag** – turns the bar into a slider with the same look: a tap or a drag on the bar sets the value, written once on release, in steps of **steps** (default 1) between minimum and maximum. Reverse, invert value and the rotated bar are taken into account: the arrow keys move the fill the way they point, Page Up/Down, Home and End work too. In the editor, with an indeterminate bar or without object id the bar stays read-only.
+- **read only** (only with change value by tap and drag) – shows the value but never writes; it can be bound to a state, as on the [Slider](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/slider.md#read-only-locking-and-pin). Read only always wins over the lock.
+
+**Locking** (group under **show advanced options**, only with change value by tap and drag) works as on the [Slider](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/slider.md#read-only-locking-and-pin), PIN included: a tap on the locked bar unlocks it without setting a value, a drag in progress is never locked under your fingers, and the arrow keys do nothing while it is locked. The lock is not a security feature.
 - **Accessible name** – the name a screen reader announces for the bar, for example "Battery". Without an entry it is announced as "Progress". Picking the object id fills it with the object name.
 
 **layout**

@@ -17,7 +17,7 @@ translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.awtrix-ng/README.md
 title: ioBroker.awtrix-ng
-hash: ShFDe1IWQk/Q3IKXBG3YaUHP150sMGcetGtyy6egEho=
+hash: pYH0zfwD5nCwuEbLfIY7ct6XFmunEHPlWWLYmLKWUJY=
 ---
 ![логотип](../../../de/admin/awtrix-ng.png)
 
@@ -29,9 +29,9 @@ hash: ShFDe1IWQk/Q3IKXBG3YaUHP150sMGcetGtyy6egEho=
 
 - js-controller 6.0.11 (или более новая версия)
 
-- Административный адаптер 7.6.20 (или более новая версия)
+- Admin Adapter 7.8.23 (или новее)
 
-- Устройство _Awtrix NG_ с версией прошивки _1.2.3_ (или новее) — например, Ulanzi TC001, Ulanzi TC002.
+- Устройство _Awtrix NG_ с версией прошивки _1.3.0_ (или новее) - например, Ulanzi TC001, Ulanzi TC002
 
 - Купить TC001: [Aliexpress.com](https://haus-auto.com/p/ali/UlanziTC001) , [Amazon.de](https://haus-auto.com/p/amz/UlanziTC001) или [ulanzi.de](https://haus-auto.com/p/ula/UlanziTC001) _(партнерские ссылки)_
 
@@ -43,23 +43,17 @@ hash: ShFDe1IWQk/Q3IKXBG3YaUHP150sMGcetGtyy6egEho=
 2. Установите адаптер awtrix-ng в ioBroker (и создайте новый экземпляр).
 3. Откройте конфигурацию экземпляра и введите IP-адрес устройства в локальной сети (и порт, если он был изменен на устройстве — по умолчанию 80).
 
+При запуске адаптера автоматически выполняется поиск обновлений прошивки. Ручную проверку можно запустить с помощью `device.firmware.checkUpdate`. Результат отображается в `device.firmware.available`, а последняя версия - в `device.firmware.latestVersion`. `device.firmware.status` показывает статус проверки или установки, а также возможные ошибки. С помощью `device.firmware.install` доступное обновление загружается, проверяется и устанавливается на устройство. После этого устройство перезагружается.
+
 ## Часто задаваемые вопросы (FAQ)
-
-**Можно ли использовать адаптер для отключения приложений по умолчанию (например, для отображения уровня заряда батареи или данных с датчиков)?**
-
-Нет, эта функция была удалена из прошивки awtrix-ng. Используйте меню на самом устройстве, чтобы навсегда скрыть эти приложения.
 
 **Можно ли заменить логические значения (истина/ложь) другим текстом?**
 
 Просто создайте псевдоним в `alias.0` типа `string` (строка) и преобразуйте логическое значение в любое другое значение, используя функцию чтения (например) `val ? 'offen' : 'geschlossen'` _Это стандартная функция ioBroker и не имеет прямого отношения к данному адаптеру._
 
-**Устройство сильно нагревается во время зарядки.**
-
-К сожалению, конструкция устройства не оптимальна. Рекомендуется использовать максимально слабый блок питания, способный выдавать максимум 1 А.
-
 **Можно ли указать другой формат чисел?**
 
-Все состояния типа number (common.type) `number` Данные форматируются в соответствии с конфигурацией в ioBroker. Формат системы по умолчанию можно изменить с помощью экспертных настроек (начиная с версии адаптера 0.7.1). Числа могут отображаться в следующих форматах:
+Все состояния типа «число» (common.type `number`) в пользовательских приложениях форматируются так, как это настроено в ioBroker. Стандартный формат системы можно переопределить в настройках экземпляра (вкладка Apps). Числа могут отображаться в следующих форматах:
 
 - Системный стандарт
 - `xx.xxx,xx`
@@ -69,13 +63,13 @@ hash: ShFDe1IWQk/Q3IKXBG3YaUHP150sMGcetGtyy6egEho=
 
 **Можно ли ограничить доступ к веб-интерфейсу awtrix-ng?**
 
-Да, начиная с версии прошивки 0.82, доступ можно защитить с помощью имени пользователя и пароля. Начиная с версии адаптера 0.8.0, эти пользовательские данные также можно хранить в настройках экземпляра.
+Да, доступ к устройству можно защитить именем пользователя и паролем. В таком случае эти учетные данные также необходимо указать в настройках экземпляра.
 
 **Как работает функция удержания уведомлений?**
 
 Если уведомление содержит опцию `hold: true` После отправки текст остается на экране до тех пор, пока уведомление не будет подтверждено. Это можно сделать либо с помощью средней кнопки на устройстве, либо изменив статус. `notification.dismiss` на `true` установлено.
 
-**Некоторые изменения состояния отображаются не сразу.**
+**Некоторые изменения состояний отображаются не сразу.**
 
 Если состояние изменяется очень часто (например, каждую секунду), некоторые изменения игнорируются и не передаются, чтобы минимизировать нагрузку на устройство. Для этой цели каждое приложение использует собственное «время блокировки», которое можно настроить глобально в параметрах экземпляра. Время по умолчанию составляет 3 секунды. Установка значения меньше 3 не рекомендуется.
 
@@ -89,7 +83,7 @@ hash: ShFDe1IWQk/Q3IKXBG3YaUHP150sMGcetGtyy6egEho=
 2. Создайте еще один экземпляр для второго устройства (`awtrix-ng.1`)
 3. Выбирать `awtrix-ng.0` в настройках экземпляра `awtrix-ng.1` чтобы отобразить те же приложения на втором устройстве
 
-Начиная с версии 0.15.0 (и более поздних версий), видимость пользовательских приложений и всего содержимого экспертных приложений также передается на другие устройства, которые копируют настройки приложения. В приведенном выше примере, например, копируются приложения экземпляра. `awtrix-ng.1` Также скрывается, когда видимость приложения снижается в основном экземпляре. `awtrix-ng.0` Это будет изменено. То же самое относится ко всему контенту в приложениях для экспертов.
+Видимость пользовательских приложений и все содержимое экспертных приложений также передается на другие устройства, которые копируют настройки приложений. Например, в примере выше приложения экземпляра `awtrix-ng.1` также будут скрыты, как только видимость приложения в главном экземпляре `awtrix-ng.0` будет изменена. То же самое относится ко всему содержимому экспертных приложений.
 
 ## Blockly и JavaScript
 
@@ -156,6 +150,10 @@ sendTo('awtrix-ng.0', 'audio', { rtttl: 'beep:d=4,o=5,b=120:c,e,g' }, (res) => {
 });
 ```
 
+### Справка для скриптов и ИИ-агентов
+
+`sendTo('awtrix-ng.0', 'help', {})` отвечает `{ help, commands }`: описание всех сообщений и состояний для ИИ-агентов (например, pi-agent) и авторов скриптов, а также список всех команд с `write` (`true`, если команда что-то изменяет на устройстве). Это работает и тогда, когда устройство не в сети.
+
 ## радио
 
 Устройства с интернет-радио (например, Ulanzi TC002) принимают этот канал. `audio.radio` Функция определяется автоматически (в соответствии с возможностями устройства) — на устройствах без радиомодуля (например, TC001) эти объекты не создаются.
@@ -221,9 +219,8 @@ sendTo('awtrix-ng.0', 'audio', { rtttl: 'beep:d=4,o=5,b=120:c,e,g' }, (res) => {
 
 Следующие комбинации приведут к появлению предупреждения в журнале:
 
-- В пользовательском приложении с выбранным идентификатором объекта отсутствует заполнитель. `%s` в тексте
+- Пользовательское приложение с выбранным ID объекта не содержит плейсхолдер `%s` в тексте (в этом случае изменения состояний игнорируются)
 - Создается пользовательское приложение с выбранным идентификатором объекта без указания модуля. `common.unit` создан, но `%u` содержится в тексте
-- Идентификатор объекта не выбран, но `%s` используется в тексте
 
 ### Исторические приложения / Графики
 
@@ -233,7 +230,7 @@ sendTo('awtrix-ng.0', 'audio', { rtttl: 'beep:d=4,o=5,b=120:c,e,g' }, (res) => {
 
 ### Экспертные приложения
 
-Экспертные приложения доступны начиная с версии адаптера 0.10.0. Эти приложения позволяют вручную устанавливать все значения через состояния и управлять ими с помощью собственной логики. Чтобы создать новое экспертное приложение:
+Экспертные приложения позволяют задавать все значения вручную через состояния и управлять ими с помощью собственной логики. Чтобы создать новое экспертное приложение:
 
 - Откройте вкладку «Экспертные параметры» в настройках экземпляра.
 - Создайте новое приложение для экспертов с именем на ваш выбор (например, `test`)
@@ -254,8 +251,14 @@ sendTo('awtrix-ng.0', 'audio', { rtttl: 'beep:d=4,o=5,b=120:c,e,g' }, (res) => {
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.7.0 (2026-12-02)
 
+* (@klein0r) Added the message "help": a description of all messages and states for AI agents (e.g. pi-agent) and script authors, and common.supportedMessages.help
+* (@klein0r) Updated recommended Awtrix NG firmware version to 1.3.0
+
+### 0.6.0 (2026-11-26)
+
+* (@Voodoo2man) Added states to check for and install Awtrix NG firmware updates.
 * (@klein0r) Added state `display.overlay` to set a global weather overlay for all apps
 * (@klein0r) Updated recommended Awtrix NG firmware version to 1.2.3
 
@@ -280,36 +283,6 @@ sendTo('awtrix-ng.0', 'audio', { rtttl: 'beep:d=4,o=5,b=120:c,e,g' }, (res) => {
 * (@klein0r) Added playback of MP3 files (`audio.mp3.*`) for devices which support it (e.g. TC002)
 * (@klein0r) Added playback of melodies (`audio.melody.*`)
 * (@klein0r) Screen content (`display.content`) is a much smaller SVG now (about 95 % less data) and just written when it has changed
-
-### 0.2.0 (2026-09-30)
-
-* (@klein0r) Port of the device is configurable now (default: 80)
-* (@klein0r) Apps are transferred again when a reboot of the device has been detected
-* (@klein0r) App order (enabled / slot) is transferred to the device on connect
-* (@klein0r) Custom apps are transferred even if disabled (visibility is controlled by the device)
-* (@klein0r) Fixed custom apps with invalid object ID being transferred as background-only apps
-* (@klein0r) History apps keep refreshing after errors and retry if the history instance was unavailable
-* (@klein0r) Custom and expert apps get a lifetime if "Delete apps when instance is stopped" is enabled (removed from device if the adapter is not running anymore)
-* (@klein0r) App names may contain digits, `_` and `-` now
-* (@klein0r) Added states `apps.<name>.present` and `apps.<name>.lastError`
-* (@klein0r) Failed steps when transferring data to the device (settings, apps, indicators, ...) are retried with the next refresh
-* (@klein0r) Apps which have been removed from the device (e.g. scripts) are cleaned up properly
-* (@klein0r) Apps are removed in parallel when the instance is stopped (and not at all if the device is not reachable)
-* (@klein0r) Changing `apps.<name>.slot` moves the app to the new position (other apps are shifted) - order and enabled state are managed by ioBroker
-* (@klein0r) Added internet radio (`audio.radio.*`) for devices which support it (e.g. TC002)
-* (@klein0r) Fixed display duration of custom and history apps (setting was ignored)
-* (@klein0r) Scroll speed of custom apps is a percentage of the default speed now (up to 500 %) and does not force scrolling of short texts anymore
-* (@klein0r) Improved instance configuration (dependencies between fields, validation, labels and help texts)
-* (@klein0r) Migrated all HTTP requests to the new library [awtrix-ng-api](https://www.npmjs.com/package/awtrix-ng-api)
-* (@klein0r) Fixed screen content download (`display.content`)
-* (@klein0r) Added additional meta information (soc and board type)
-* (@klein0r) Recommended Awtrix NG version is now 1.1.2
-* (ioBroker-Bot) Adapter requires admin >= 7.8.23 now.
-
-### 0.1.0 (2026-08-11)
-
-* (@klein0r) Used new audio API endpoint for all types of sounds (file, mp3, rtttl)
-* (@klein0r) Recommended Awtrix NG version is now 1.1.0
 
 ## License
 

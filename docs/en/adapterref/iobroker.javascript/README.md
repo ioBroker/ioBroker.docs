@@ -163,8 +163,19 @@ If the API endpoint is unreachable or returns an error, user-friendly messages a
 A **Retry** button is shown when model loading fails, allowing you to retry without closing the dialog.
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 10.6.2 (2026-11-30)
+* (@GermanBluefox) Fixed: the editor asked "Some blocks were updated. Reload admin?" whenever an instance was started or stopped (#2469)
+* (@GermanBluefox) FBD: PID starts at YMIN and its integral part does not run beyond YMIN/YMAX (#2470)
+* (@GermanBluefox) FBD: PID has the outputs QMIN and QMAX, true while Y is at YMIN or YMAX, e.g. to switch on a second stage. At a limit it puts out the limit itself instead of a value a rounding error off it (#2470)
+* (@GermanBluefox) Fixed multiple script restarts when a mirrored file is saved (#2467)
+* (@GermanBluefox) Fixed: a mirrored file saved by an editor through a temporary file no longer deletes its script
+* (@GermanBluefox) Fixed the translations of the AI credential settings: the names Anthropic and Gemini were translated (e.g. "anthropological qualification", "twins"), and "Manual" became "handbook" in Russian, Polish and Ukrainian
+
+### 10.6.1 (2026-11-28)
+* (@GermanBluefox) Fixed `setStateChanged()` writing a real change with `lc` from the time of the call and `ts` from the time of the write, which differed by up to seconds under load, so e.g. influxdb with `changesOnly` did not store the value. Now `lc` = `ts` on a real change, as with `setState()` (#2503)
 * (@GermanBluefox) Version 10.6.0 was not published on npm, this release contains its changes
+* (@GermanBluefox) Editor: recipes, ready-made automations from the catalog ioBroker.recipes: apply one with your own devices, update it to a new version with a comparison and a warning about local changes, detach it, or export a Blockly script as a recipe ([docs](docs/en/recipes.md))
+* (@GermanBluefox) Fixed: a variable in the time field of the Blockly blocks "pause", "timeout" and "interval" became `NaN` since 10.1.0. The adapter warns about scripts saved that way (#2471)
 
 ### 10.6.0 (2026-11-19)
 * (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
@@ -174,13 +185,6 @@ A **Retry** button is shown when model loading fails, allowing you to retry with
 
 ### 10.5.4 (2026-11-15)
 * (@GermanBluefox) Function block diagrams: a STATE_OUT is no longer shown as deviating when the state holds the value with float precision only (#2461)
-
-### 10.5.3 (2026-11-11)
-* (@GermanBluefox) Fixed: the cursor of the script editor jumped to the start of the script after the first typed character (when nothing else had updated the editor since the script was opened) and after saving
-
-### 10.5.2 (2026-11-11)
-* (@GermanBluefox) Added: function block diagrams - the online view marks a `STATE_OUT` block whose state somebody else changed (VIS, another script, by hand) and shows the value the state holds; the new option "Write the value back" of `STATE_OUT` writes the value of the diagram back then, at most once a second (#2442)
-* (@Voodoo2man) Added: Blockly category selection for member IDs and change/ack filters to the enum trigger (#1960)
 
 ## License
 The MIT License (MIT)

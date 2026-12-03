@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.lovelace/docs/en/entities.md
 title: Entitäten
-hash: Ks3vX8i0X5tpPiKR8Nztv2eGb0HNdDlwnaGuyOggpk4=
+hash: I8QAsU9djKvEFb5q3OXybfpu0e2pdKQvf4JFhjb8z34=
 ---
 ![Logo](../../../../../en/adapterref/iobroker.lovelace/admin/lovelace.png)
 
@@ -51,17 +51,24 @@ Bei den **mehrstufigen** Typen wählen Sie die ioBroker-Zustände pro Rolle im b
 
 `SET` Es handelt sich immer um den **Zielwert** (ein Sollwert, ein Deckungsgrad), nicht um den Zustand des Objekts. Der Zustand des Objekts (der Hauptwert, der auf der Karte angezeigt wird) pro Typ:
 
-| Domain                     | Kommissioniererrollen                                                                                                                                                                                            | Entitätszustand                                               |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `light`                    | `ON` (ein/aus), `ON_ACTUAL`, `DIMMER` (Helligkeit), `TEMPERATURE` (Farbtemperatur), `RGB`, `HUE`, `SATURATION`, `EFFECT`                                                                                            | `on` / `off`                                                  |
-| `cover`                    | `SET` (Ebene), `ACTUAL`, `OPEN` /`CLOSE` /`STOP`, `TILT_SET` /`TILT_ACTUAL`                                                                                                                                       | `open` /`closed` /`opening` /`closing`                        |
-| `climate`                  | `SET`(Zieltemperatur), `ACTUAL` (aktuelle Temperatur), `MODE` (HVAC-Modus), `POWER` (ein/aus), `HUMIDITY`, `SPEED`, `SWING`, `BOOST`, `PARTY` Die Option „ _Heizen/Kühlen“_ erscheint, wenn keine `MODE` ist kartiert | der HVAC-Modus: `heat` /`cool` / `off`                         |
-| `lock`                     | `SET` (Sperren/Entsperren), `ACTUAL`, `OPEN` (verriegeln)                                                                                                                                                         | `locked` / `unlocked`                                         |
-| `media_player`             | `STATE`, `POWER`, `PLAY` /`PAUSE` /`STOP` /`NEXT` /`PREV`, `VOLUME` /`VOLUME_ACTUAL` /`MUTE`, `SEEK` /`REPEAT` /`SHUFFLE`, `TITLE` /`ARTIST` /`COVER` /`DURATION` /`ELAPSED`                                     | `playing` /`paused` / `idle`                                  |
-| `vacuum`                   | `STATE` (Status), `POWER` (Start/Stopp), `PAUSE`, `BATTERY`, `WORK_MODE` (Lüftergeschwindigkeit)                                                                                                                   | `cleaning` /`docked` /`paused` /`returning` /`idle` / `error` |
-| `humidifier`               | `POWER` (ein/aus), `SET` (Ziel-Luftfeuchtigkeit), `ACTUAL` (aktuelle Luftfeuchtigkeit), `MODE`                                                                                                                      | `on` / `off`                                                  |
-| `water_heater`             | `SET` (Zieltemperatur), `ACTUAL` (aktuelle Temperatur), `POWER` (ein/aus), `MODE` (Betrieb)                                                                                                                         | der Betriebsmodus                                             |
-| `device_tracker` /`person` | Anwesenheit, GPS (`"lat;lon"` oder separate Breiten-/Längengradangaben), GPS-Genauigkeit, Akku, Bild (URL oder Status), Quelltyp                                                                                 | `home` /`not_home` / ein Zonenname                            |
+| Domain                      | Kommissioniererrollen                                                                                                                                                                                                            | Entitätszustand                                                   |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `light`                     | `ON` (ein/aus), `ON_ACTUAL`, `DIMMER` (Helligkeit), `TEMPERATURE` (Farbtemperatur), `RGB`, `HUE`, `SATURATION`, `EFFECT`                                                                                                         | `on` / `off`                                                      |
+| `cover`                     | `SET` (Ebene), `ACTUAL`, `OPEN` /`CLOSE` /`STOP`, `TILT_SET` /`TILT_ACTUAL`                                                                                                                                                      | `open` / `closed` / `opening` / `closing`                         |
+| `climate`                   | `SET` (Zieltemperatur), `ACTUAL` (aktuelle Temperatur), `MODE` (HVAC-Modus), `POWER` (ein/aus), `HUMIDITY`, `SPEED`, `SWING`, `BOOST`, `PARTY`, `ECO`; eine Auswahl _Heating/cooling_ erscheint, wenn kein `MODE` zugeordnet ist | der HVAC-Modus: `heat` /`cool` / `off`                            |
+| `lock`                      | `SET` (Sperren/Entsperren), `ACTUAL`, `OPEN` (verriegeln)                                                                                                                                                                        | `locked` / `unlocked`                                             |
+| `media_player`              | `STATE`, `POWER`, `PLAY`/`PAUSE`/`STOP`/`NEXT`/`PREV`, `VOLUME`/`VOLUME_ACTUAL`/`MUTE`, `SEEK`/`REPEAT`/`SHUFFLE`, `TITLE`/`ARTIST`/`COVER`/`DURATION`/`ELAPSED`                                                                 | `playing` / `paused` / `idle`                                     |
+| `vacuum`                    | `STATE` (Status), `POWER` (Start/Stopp), `PAUSE`, `BATTERY`, `WORK_MODE` (Lüftergeschwindigkeit)                                                                                                                                 | `cleaning` / `docked` / `paused` / `returning` / `idle` / `error` |
+| `humidifier`                | `POWER` (ein/aus), `SET` (Ziel-Luftfeuchtigkeit), `ACTUAL` (aktuelle Luftfeuchtigkeit), `MODE`                                                                                                                                   | `on` / `off`                                                      |
+| `water_heater`              | `SET` (Zieltemperatur), `ACTUAL` (aktuelle Temperatur), `POWER` (ein/aus), `MODE` (Betrieb)                                                                                                                                      | der Betriebsmodus                                                 |
+| `device_tracker` / `person` | Anwesenheit, GPS (`"lat;lon"` oder separate Breiten-/Längengradangaben), GPS-Genauigkeit, Akku, Bild (URL oder Status), Quelltyp                                                                                                 | `home` /`not_home` / ein Zonenname                                |
+| `zone`                      | Breitengrad, Längengrad und Radius (in Metern) als feste Werte oder aus Datenpunkten (GPS `"lat;lon"`, oder separate), _passive_                                                                                                 | `zoning`                                                          |
+
+#### Zonen
+
+Eine `zone` ist ein Kreis auf der Karte: Breitengrad, Längengrad und ein Radius in Metern. `zone.home` wird aus dem Standort in den ioBroker-Systemeinstellungen erstellt (Radius 100 m). Jede weitere Zone ist ein manuell angelegtes Objekt des Typs `zone`. Ihre Position kann fest vorgegeben sein oder ioBroker-Datenpunkten folgen, sodass eine Zone sich zusammen mit einem Wohnwagen oder einem Boot mitbewegen kann.
+
+Zonen dienen als Vergleichsgrundlage, gegen die ein `device_tracker` / `person` ohne eigenen Anwesenheitsdatenpunkt geprüft wird: Gemeldet wird `home` innerhalb von `zone.home`, der Name der Zone innerhalb einer anderen sowie `not_home` außerhalb aller davon. Hinzu kommen die Bedingung `zone` bedingter Karten sowie der `visibility` von Karten, Abzeichen, Abschnitten und Ansichten. Eine _passive_ Zone wird von der Anwesenheitserkennung ausgenommen, kann aber weiterhin in einer Bedingung verwendet werden.
 
 #### Experte: ein beliebiges Attribut aus einem Zustand
 
@@ -227,7 +234,8 @@ ioBroker-Geräte: Light (`light`), Dimmer (`dimmer`), Farbtemperatur (`ct`), RGB
 
 ioBroker sortiert Lampen je nach ihren Fähigkeiten in verschiedene Geräteklassen ein – drei davon für farbiges Licht (`rgb`, `rgbSingle`, `hue` Optional mit Dimmfunktion und Farbtemperaturregelung. Es wird die Klasse mit den meisten Funktionen verwendet. Die manuelle Konfiguration unterstützt derzeit nur Ein/Aus und optionales Dimmen; Leuchten mit erweiterten Funktionen benötigen eine automatische Erkennung.
 
-![Lichtwesen](../de/media/light-entity.JPG)![Lichtwesen in Lovelace](../../../../../en/adapterref/iobroker.lovelace/docs/de/media/light-entity-lovelace.JPG)
+![Lichtwesen](../../../../../en/adapterref/iobroker.lovelace/docs/de/media/light-entity.JPG)
+![Lichtwesen in Lovelace](../../../../../en/adapterref/iobroker.lovelace/docs/de/media/light-entity-lovelace.JPG)
 
 ### Sensoren
 
@@ -245,9 +253,10 @@ ioBroker-Geräte: Thermostat (`thermostat`), Klimaanlage (`airCondition`).
 
 ![Klimakarte](../../../../../en/adapterref/iobroker.lovelace/docs/de/media/climate-entity-full.JPG)
 
-Die Temperatur wird in Lovelace über einen runden Schieberegler gesteuert. Darunter befinden sich Tasten zur Auswahl des Modus (nur für bekannte Modi). Die Modi sind Zahlen zugeordnet. `states` im ioBroker-Zustand. Lovelace weiß `auto`, `heat`, `cool`, `heat_cool`, `dry`, `fan_only` Und `off` Diese werden als übersetzte Schaltflächen angezeigt. Weitere Zustände werden als Dropdown-Menü im Dialogfeld „Mehr Informationen“ angezeigt, das auch Dropdown-Menüs für Voreinstellungen enthält (falls vorhanden). `boost` oder `party` im ioBroker-Gerät vorhanden) und Lüfter / Schwingung, falls erkannt (ihre Zustände werden 1:1 angezeigt).
+Die Temperatur wird in Lovelace über einen runden Schieberegler gesteuert. Darunter wählen Schaltflächen den Modus aus (nur für bekannte Modi). Modi werden über `states` im ioBroker-Datenpunkt auf Zahlen abgebildet. Lovelace kennt `auto`, `heat`, `cool`, `heat_cool`, `dry`, `fan_only` und `off`; diese werden als übersetzte Schaltflächen angezeigt. Andere Datenpunkte werden im Dialog „Weitere Informationen" als Dropdown-Liste angezeigt, der außerdem Dropdown-Listen für Voreinstellungen enthält (falls `boost`, `party` oder `eco` im ioBroker-Gerät existieren), sowie Lüfter / Schwenken, sofern erkannt (ihre Datenpunkte werden 1:1 angezeigt). Ein Modus, den Home Assistant stattdessen als Voreinstellung kennt (`ECO`, `BOOST`, `PARTY`, `COMFORT`, `SLEEP`, `AWAY`, `HOME`, `ACTIVITY`), wird als Voreinstellung und nicht als HVAC-Modus angeboten: Die Auswahl schreibt diesen Wert in den Modus-Datenpunkt, das Verlassen schaltet zurück auf den zuvor verwendeten Modus.
 
-![Klima – mehr Infos](../de/media/climate-entity-full-moreinfo.JPG)![Klimaeigenschaften](../../../../../en/adapterref/iobroker.lovelace/docs/de/media/climate-entity-full-attributes.JPG)
+![Klima – mehr Infos](../../../../../en/adapterref/iobroker.lovelace/docs/de/media/climate-entity-full-moreinfo.JPG)
+![Klimaeigenschaften](../../../../../en/adapterref/iobroker.lovelace/docs/de/media/climate-entity-full-attributes.JPG)
 
 ## Spezielle Einrichtungen
 

@@ -4,15 +4,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.ultimate-updater/README.de.md
 title: ioBroker.ultimate-updater
-hash: 1FxG01HaE0rHcUZV2pQJgOOHD9lCTOrTOTKxAr7jB58=
+hash: dDuyP2do4cUrcAHk08P4gJePutPhLs7jVWaCuoWSQoY=
 ---
 ![Логотип](../../../en/adapterref/iobroker.ultimate-updater/admin/ultimate-updater.png)
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.ultimate-updater.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.ultimate-updater.svg)
 ![Количество установок](https://iobroker.live/badges/ultimate-updater-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/ultimate-updater-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.ultimate-updater.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/ultimate-updater-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.ultimate-updater.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/ipod86/ioBroker.ultimate-updater/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.ultimate-updater
@@ -44,7 +44,7 @@ hash: 1FxG01HaE0rHcUZV2pQJgOOHD9lCTOrTOTKxAr7jB58=
 
 ### Конфигурация
 
-| Einstellung                               | Описание                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Einstellung                               | Бесшрайбунг                                                                                                                                                                                                                                                                                                                                                                                                               |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | IP-адрес/имя хоста, порт, доступ по HTTPS | Адрес Ultimate-Updater-Weboberfläche (функционал API и HTTPS)                                                                                                                                                                                                                                                                                                                                                             |
 | API-токен                                 | **Hier eingeben** (wird verschlüsselt Gespeichert) или **aus dem Credentials-Manager** des Admin (Einstellungen → Credentials, ein Eintrag vom Typ «Key»; подходит для Admin 7.9 и js-controller 7.2.2 или новых). Ein geänderter Eintrag wird sofort ohne Neustart des Adapters übernommen.                                                                                                                              |
@@ -53,13 +53,13 @@ hash: 1FxG01HaE0rHcUZV2pQJgOOHD9lCTOrTOTKxAr7jB58=
 | Job-Abfrageintervall                      | Часто список заданий включается: в режиме ожидания (стандартно 30 с) и в режиме ожидания (стандартно 2 с)                                                                                                                                                                                                                                                                                                                 |
 | Ausgenommen von «Alle aktualisieren»      | VM/CT, используйте Sammel-Update-Buttons (например, ioBroker-Container). Einzeln lassen sie sich weiterhin aktualisieren. Die Liste wird von der laufenden Instant geladen.                                                                                                                                                                                                                                               |
 | Sammel-Updates umfassen                   | **Доступны виртуальные машины/CT** (стандартные) или **все виртуальные машины/CT** . «Все» функционируют только в том случае, если в Ultimate Updater активирована функция «Ultimate Updater» (`STOPPED_CONTAINER` /`STOPPED_VM` в дессен `update.conf`): Er startet sie dann für das Update und fährt sie danach wieder herunter. Sonst überspringt der Ultimate Updater является и вашим Джобсом, который вам нравится. |
-| Neustart-Buttons erlauben                 | Legt für Hosts/VMs/CTs, die einen Neustart brauchen, einen `reboot` -Кнопка ан. Standardmäßig aus.                                                                                                                                                                                                                                                                                                                         |
+| Neustart-Buttons erlauben                 | Legt für Hosts/VMs/CTs, die einen Neustart brauchen, einen `reboot` -Кнопка ан. Standardmäßig aus.                                                                                                                                                                                                                                                                                                                        |
 | Больше ничего не известно о целях         | В случае ввода данных с хостов/виртуальных машин/CT, Ultimate Updater больше не работает (например, в Proxmox gelöscht). Стандартный вариант; Это вариант, который может быть полезен.                                                                                                                                                                                                                                    |
 | Benachrichtigungen                        | Neue Sicherheitsupdates, Neustart erforderlich, Job fehlgeschlagen/abgebrochen – jeweils einzeln abschaltbar                                                                                                                                                                                                                                                                                                              |
 
 ### Точки данных
 
-| Пункт данных                                                                                 | Описание                                                                                                                                                                                                                                    |
+| Пункт данных                                                                                 | Бесшрайбунг                                                                                                                                                                                                                                 |
 | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `info.connection`                                                                            | Verbindung zur Web-UI                                                                                                                                                                                                                       |
 | `info.lastRefresh`, `info.targetCount`, `info.updaterVersion`, `info.updaterUpdateAvailable` | Allgemeine Informationen                                                                                                                                                                                                                    |
@@ -68,9 +68,9 @@ hash: 1FxG01HaE0rHcUZV2pQJgOOHD9lCTOrTOTKxAr7jB58=
 | `summary.report`                                                                             | Statusbericht als mehrzeiliger Text wie die Status-Mail des Ultimate Updater (Updates je Node, aktuell, Neustart notig, nicht erreichbar, Fehler, übersprungen), Überschriften in der Systemsprache – z. B. для Telegram или карты Markdown |
 | `summary.*`                                                                                  | Offene Sicherheits-/normale Updates Gesamt, Targets mit Updates, nicht erreichbare Targets, Targets mit ausstehendem Neustart                                                                                                               |
 | `targets.<Name>_<ID>.*`                                                                      | Алле Фелдер, автор Ultimate Updater pro Host/LXC/VM Lifert (z. B. `security_updates`, `normal_updates`, `reboot_required`, `reachable`, `last_check`)                                                                                       |
-| `targets.<…>.jobState`, `targets.<…>.jobUnit`                                                | Статус и идентификатор целей Джобса (`none`, wenn es keinen gibt)                                                                                                                                                                          |
+| `targets.<…>.jobState`, `targets.<…>.jobUnit`                                                | Статус и идентификатор целей Джобса (`none`, wenn es keinen gibt)                                                                                                                                                                           |
 | `widget.data`                                                                                | Все данные и данные о Джобсе в формате JSON – самые простые веб-компоненты                                                                                                                                                                  |
-| `jobs.<Unit>.*`                                                                              | Laufende und Letzte Джобс; bei fehlgeschlagenen Джобс stehen die letzten Logzeilen in `log`                                                                                                                                                  |
+| `jobs.<Unit>.*`                                                                              | Laufende und Letzte Джобс; bei fehlgeschlagenen Джобс stehen die letzten Logzeilen in `log`                                                                                                                                                 |
 
 ### Кнопки
 
@@ -79,7 +79,7 @@ hash: 1FxG01HaE0rHcUZV2pQJgOOHD9lCTOrTOTKxAr7jB58=
 | `targets.<…>.checkNow`  | Diesen Host/diese VM/diesen CT prüfen (kein Update)                                                                                                                                                                                                |
 | `targets.<…>.updateNow` | Diesen Host/diese VM/diesen CT aktualisieren (Количество хостов на обновление узла, Gäste werden nicht angefasst)                                                                                                                                  |
 | `checkAll`              | Alle Targets inklusive Hosts prüfen                                                                                                                                                                                                                |
-| `updateAllVmsCts`       | Все действующие виртуальные машины/CT, хосты и другие целевые объекты находятся в разработке.                                                                                                                                                      |
+| `updateAllVmsCts`       | Обновить все VM/CT, для которых отображаются обновления (для актуальных данных предварительно `checkAll`); хосты и исключённые цели пропускаются                                                                                                   |
 | `updateSecurityOnly`    | **Полностью** обновите виртуальные машины/CT, отключите Sicherheitsupdates; Хозяева и другие цели были сверхвысокими. Der Ultimate Updater, если вы используете Sicherheits-Update, также включает в себя все обновления, установленные для целей. |
 | `bulk.stop`             | Обновление Laufendes Sammel для актуальных целей                                                                                                                                                                                                   |
 | `targets.<…>.reboot`    | Diesen Host/diese VM/diesen CT neu starten – nur vorhanden, когда Neustart-Buttons erlaubt sind und das Target einen Neustart braucht                                                                                                              |
@@ -95,7 +95,7 @@ Es wird nie autotisch actualisiert или neu gestartet – nur per Knopfdruck. 
 
 ![Ultimate-Updater-Tabelle](https://raw.githubusercontent.com/ipod86/ioBroker.ultimate-updater/main/docs/widget_de.jpg)
 
-- Zusammenfassung mit Fortschritt von «Alle prüfen» und Sammel-Updates, Knöpfe _Alle prüfen_ , _Alle VMs/CTs updaten_ und _Nur mit Sicherheitsupdates_
+- Сводка с ходом выполнения «Проверить все» и массовых обновлений, кнопки _Проверить все_, _Обновить все с обновлениями_ и _Только с обновлениями безопасности_
 - Система Je: Status-Punkt, Typ und ID, Kennzeichen (Neustart, läuft, Fehler), Prüfen-/Update-/Neustart-Knöpfe также как символы или текст.
 - Fehlgeschlagene Jobs: Grund und letzte Logzeilen klappen unter der Zeile auf (das Log wird erst beim Öffnen gelesen)
 - Rückfragen vor Updates und Neustarts erscheinen erscheinen unter der der angetippten Zeile
@@ -131,6 +131,11 @@ Beim allerersten Start wird nichts gemeldet; der aktuelle Stand wird nur erfasst
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.2.3 (2026-12-02)
+* (ipod86) Fix: ausgeschaltete VMs/CTs (nicht geprüft, daher ohne Update-Zahlen) folgen bei Sammel-Updates wieder der Einstellung für ausgeschaltete VMs/CTs; 0.2.2 wurde nicht veröffentlicht
+
+### 0.2.2 (2026-12-02)
+* (ipod86) Änderung: „Alle VMs/CTs updaten“ aktualisiert nur noch die VMs/CTs mit angezeigten Updates – die anderen werden nicht mehr angefasst; für frische Zahlen vorher „Alle prüfen“
 ### 0.2.1 (2026-11-14)
 * (ipod86) fix: Web-Komponente lädt deutlich schneller und in einem Schritt (alle Ziele und Jobs im neuen Datenpunkt `widget.data`); Rückfrage-Box in manchen Themes nicht mehr weiß
 

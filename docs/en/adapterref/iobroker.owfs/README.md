@@ -40,68 +40,31 @@ Before you must create the directory */mnt/1wire* with command `mkdir /mnt/1wire
 http://sourceforge.net/projects/owfs/
 
 ## Changelog
+### 1.0.0 (2026-12-01)
+- (@GermanBluefox) BREAKING: The adapter was refactored to TypeScript and the settings dialog to JsonConfig. Requires Node.js >= 22.19.0 and admin >= 7.6.17 now
+- (@GermanBluefox) The list of the sensors can be sorted and filtered by name, ID and property (#26)
+- (@GermanBluefox) Added Ukrainian translations
+- (@GermanBluefox) Reading a file of the OWFS mount no longer blocks the process
+- (@GermanBluefox) Fixed wrong value type (number instead of boolean) for PIO states on read/write errors and improved error logging (#161)
+- (@GermanBluefox) Fixed: writing a value in local mode (OWFS mount) crashed the adapter (`fs.writeFile` with a number)
+- (@GermanBluefox) Fixed: reading the addresses of another OWFS server in the configuration replaced the server used for polling
+- (@GermanBluefox) Fixed: the first poll ran before the states were created (in local mode it wrote to `wires.undefined`)
+- (@GermanBluefox) Fixed: the object of the state `alarm` was never created
+- (@GermanBluefox) Fixed: a sensor name with characters that are not allowed in object IDs got a state that was never updated
+- (@GermanBluefox) Fixed: a wire without a property crashed the adapter
 
-### **WORK IN PROGRESS**
+### 0.7.4 (2026-11-30)
+- (@GermanBluefox) Publish to npm with trusted publishing. Version 0.7.3 was not published, because the npm token was no longer valid. This version contains the changes of 0.7.1 to 0.7.3
+
+### 0.7.3 (2026-11-30)
+- (@GermanBluefox) Version 0.7.2 was not published either, because mocha 10 does not run on Node.js 26. This version contains the changes of 0.7.1 and 0.7.2 (mocha 12)
+
+### 0.7.2 (2026-11-30)
+- (@GermanBluefox) Version 0.7.1 was not published, because its integration tests failed with js-controller 8. This version contains its changes (`@iobroker/testing` 6.3.4)
+
+### 0.7.1 (2026-11-30)
+- (@GermanBluefox) The port of the owserver (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
 - (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
-
-### 0.7.0 (2022-04-25)
-* IMPORTANT: Requires now at least js-controller 2.0
-* (boellner) ignore 85 degree error value for file system too
-* (Apollon77) Add sentry for crash reporting
-
-### 0.6.4 (2020-01-26)
-* (CC1337) Added option to not log 85°C readings. They appear if a DS18B20 has a power failure and returns this initial register value.
-
-### 0.6.3 (2020-01-23)
-* (INgo Rah) Added the alarm state handling
-
-### 0.6.2 (2019-10-29)
-* (RustyThePropellerHead) Improved data integrity when reading from local OWFS via a file system
-
-### 0.6.1 (2018-07-11)
-* (bluefox) compact mode supported
-* (lvogt) Added data points counter.A/.B/.ALL from DS2423 to config page
-* (lvogt) Added option to not log faulty readouts
-
-### 0.5.0 (2018-03-16)
-* (bluefox) Ready for Admin3
-
-### 0.4.1 (2017-05-29)
-* (ausHaus) fix translations
-
-### 0.4.0 (2017-02-26)
-* (bluefox) support iButtons
-
-### 0.3.4 (2016-08-28)
-* (bluefox) filter out service entries by list
-
-### 0.3.3 (2016-08-25)
-* (bluefox) custom poll interval for every sensor
-
-### 0.3.2 (2016-08-24)
-* (bluefox) support of local OWFS via a file system
-
-### 0.2.2 (2016-07-29)
-* (bluefox) add new data points: pressure, volts, ...
-
-### 0.2.1 (2016-07-28)
-* (bluefox) fixes of writing
-
-### 0.2.0 (2016-07-27)
-* (bluefox) discover sensors
-* (bluefox) used another npm library to fix writing
-
-### 0.1.1 (2016-07-25)
-* (bluefox) check configuration
-
-### 0.1.0 (2016-07-08)
-* (bluefox) remove rooms
-* (bluefox) fix creation of states
-* (bluefox) convert states to numbers
-* (bluefox) support of quality codes
-
-### 0.0.1 (2014-11-02)
-* (bluefox) support of server (actual no authentication)
 
 ## License
 

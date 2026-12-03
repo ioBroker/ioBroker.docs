@@ -3,235 +3,347 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.knx/README.md
 title: ioBroker.knx
-hash: 0Sib2rTzyeDA5rt89EwojuwAB0eMHJ89yQXpEOGet58=
+hash: BwyHBdkN4IQ9wWY+fxT9guN1GUrXKrC4Tk9wr9d9L4Y=
 ---
 ![Logo](../../../en/adapterref/iobroker.knx/admin/knx.png)
 
-![NPM-Version](http://img.shields.io/npm/v/iobroker.knx.svg)
+![NPM-Version](https://img.shields.io/npm/v/iobroker.knx.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.knx.svg)
 ![NPM](https://nodei.co/npm/iobroker.knx.png?downloads=true)
 
 # ioBroker.knx
 
+**Dieser Adapter verwendet Sentry-Bibliotheken, um Exceptions und Code-Fehler automatisch an die Entwickler zu melden.**
+Weitere Details sowie Informationen dazu, wie Sie die Fehlermeldung deaktivieren können, finden Sie in der [Sentry-Plugin-Dokumentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)!
+Die Sentry-Meldung wird ab js-controller 3.0 verwendet.
+Der Entwickler erhält keine weiteren speziellen Informationen über System, Konfiguration, Benutzer oder Umgebung.
+Falls keine Lizenz gefunden wird, werden zusätzlich die Adapterversion und die Host-ID gemeldet.
+
 #### Inhaltsverzeichnis
 
 - [Beschreibung](#description)
 - [Anforderungen](#requirements)
+- [Lizenzanforderungen](#license-requirements)
 - [Merkmale](#features)
-  - [Konfigurationsschnittstelle](#configuration-interface)
-  - [Objekte](#objects)
-  - [Verwendung](#usage)
-  - [Datenpunkttypen (DPT)](#data-point-types-dpt)
-  - [So funktioniert der Import](#how-the-import-works)
-  - [Vermeidung von Problemen](#avoidance-of-problems)
-- [GA-Tool](#ga-tool)
-  - [Direkte Verbindung zwischen Nicht-KNX- und KNX-Systemen und umgekehrt](#direct-link-non-knx-state-to-knx-vice-verse)
+- [Schnellstart & Installation](#quick-start--installation)
+- [Anleitung - Schritt für Schritt](#how-to-use--step-by-step-guide)
+  - [1. Installation & Aktivierung der Lizenz](#1-install--activate-the-license)
+  - [2. Gateway & KNX IP Secure konfigurieren](#2-configure-gateway--knx-ip-secure)
+  - [3. ETS-Projekt importieren (`.knxproj`) & Dialog prüfen](#3-import-ets-project-knxproj--review-dialog)
+  - [4. Objekte, Flags & Datenpunkttypen (DPT)](#4-objects-flags--data-point-types-dpt)
+  - [5. GA-Tools: Eigenschaften, Mehrfachauswahl, Status-Aktor & Direktsteuerung](#5-ga-tools-properties-multiselect-status-actuator--direct-control)
+  - [6. Direct Link: KNX mit fremden ioBroker-Datenpunkten verbinden](#6-direct-link-connect-knx-with-foreign-iobroker-states)
+  - [7. Best Practices & Fehlerbehebung](#7-best-practices--troubleshooting)
 - [Geplante Funktionen](#planned-features)
 - [Änderungsprotokoll](#changelog)
 
 ## Beschreibung
 
-Dieser Adapter ermöglicht den Import von `knxproj` Dateien von ETS. Es generiert die Übersetzung zwischen KNX-Gruppenadressen und ioBroker und ordnet die Geräte Räumen zu (insbesondere für MobileUI).
+- **English:** Dieser Adapter verbindet ioBroker mit Standard-KNX/IP-Gateways, einschließlich **KNX IP Secure (TCP Tunneling)**, und importiert `.knxproj`-Projektdateien, die aus ETS exportiert wurden (ETS 4 bis ETS 6.4+). Er erstellt automatisch den Objektbaum der Gruppenadressen, ordnet Geräte Räumen zu, erkennt Aktor-Status-Paare und ermöglicht es, KNX-Gruppenadressen direkt mit jedem anderen ioBroker-Adapter zu verknüpfen.
+- **Deutsch:** [Ausführliche bebilderte Anleitung auf Deutsch (How-to-Use)](https://github.com/ioBroker/ioBroker.knx/blob/master/docs/de/README.md)
+- **Русский:** [Installation und grundlegende Konfiguration des Adapters](https://github.com/ioBroker/ioBroker.knx/blob/master/docs/ru/README.md)
 
-ru: [Installation und Installation eines Adapters](https://github.com/ioBroker/ioBroker.knx/blob/master/docs/ru/README.md)
-
-Es ist mit Standard-KNX/LAN-Gateways kompatibel.
-
-**Achtung: Mit dem Wechsel zu KNX-Adapter Version 2.x hat sich die Lizenzierung geändert. Sie können eine neue Lizenz unter [https://iobroker.net](https://iobroker.net/) erwerben.**
-
-**Sie sollten außerdem iobroker js-controller UND admin auf die neueste Version aktualisieren.**
-
-Vor Beginn: Alle DPTs von com.Objects müssen in Ihrem ETS-Projekt eingerichtet sein. Alle Geräte müssen Ihrer Anlagenstruktur zugeordnet sein.
+> **Wichtig:** Ab KNX-Adapter Version 2.x wird die Lizenzierung über [https://iobroker.net](https://iobroker.net/) verwaltet. Halten Sie `js-controller` und `admin` stets auf dem neuesten Stand.
+>
+> **Bevor Sie beginnen:** Stellen Sie sicher, dass jedem Kommunikationsobjekt in Ihrem ETS-Projekt ein gültiger DPT zugewiesen ist und die Geräte in Ihrer Gebäudestruktur platziert sind.
 
 ## Anforderungen
 
-- Node-Version >= 24.0.0
-- Admin-Version >= 5.2.0
-- js-controller Version >= 3.3.20
+- **Node.js** `>= 22.19.0`
+- **ioBroker.admin** `>= 7.6.20`
+- **ioBroker.js-controller** `>= 6.0.11`
 
-Ohne diese Voraussetzung lässt sich der Adapter nicht installieren oder er funktioniert nicht richtig.
+Ohne diese Mindestversionen kann der Adapter nicht installiert werden oder funktioniert möglicherweise nicht ordnungsgemäß.
 
 ## Lizenzanforderungen
 
-Bei weniger als 500 Datenpunkten ist keine Registrierung oder Lizenzierung erforderlich. Ab 500 Datenpunkten benötigen Sie eine Lizenz. Sie können zwischen einer Jahreslizenz und einer unbefristeten Lizenz wählen.
+- **Bis zu 500 Datenpunkte:** Kostenlos, ohne Registrierung und ohne Lizenzschlüssel.
+- **Mehr als 500 Datenpunkte:** Erfordert eine Jahres- oder Dauerlizenz von <https://iobroker.net/www/pricing>.
 
-Um diesen Adapter in ioBroker zu verwenden, müssen Sie die Quellcode-Lizenz des Adapters akzeptieren. Der Quellcode dieses Adapters ist unter der CC-NC-BY-Lizenz verfügbar.
-
-Zusätzlich benötigen Sie eine Lizenz zur Nutzung des Adapters. Die verschiedenen Lizenzversionen sind unter <https://iobroker.net/www/pricing> erhältlich.
+Um diesen Adapter in ioBroker zu verwenden, müssen Sie die Quellcode-Lizenz ([CC-NC-BY](#license)) akzeptieren.
 
 ## Merkmale
 
-- Importieren `knxproj` Datei
-- Erzeugung einer ETS-ähnlichen Objektstruktur
-- Ermittlung und Kombination von Handlungs- und Zustandskanälen (Heuristik)
-- Alle Zustände werden beim Start aktualisiert
-- Keine Cloud oder Internetverbindung erforderlich
-- Senden eines Lesebefehls an den KNX-Bus, während gleichzeitig in das Zustandsobjekt geschrieben wird
-- GA-Objekte mit GA-Tools bearbeiten und modifizieren
-- Bearbeiten und Ändern von Staat-Gesetz-Beziehungen mit GA-Tools
-- NEU: Direkte Verbindung eines Nicht-KNX-Zustands zulassen (und umgekehrt)
-- NEU: Adapterantworten auf GroupValueRead für ein mit directLink verbundenes Objekt
-- NEU: Import passwortgeschützter Projektdateien (danke an aKzenT)
-- NEU: Responsives Design für die Admin-Oberfläche (materialize)
+- **KNX/IP-Tunneling & KNX IP Secure (TCP Tunneling):** Volle Unterstützung für standardmäßiges UDP-Tunneling und verschlüsseltes KNX IP Secure mit Import des `.knxkeys`-Keyrings (Zugangsdaten AES-192-CBC-verschlüsselt gespeichert).
+- **ETS 4 - ETS 6.4+ `.knxproj`-Import:** Importiert einfache und **passwortgeschützte** ETS-Projektdateien (funktioniert zuverlässig sowohl über HTTPS als auch über unverschlüsseltes HTTP).
+- **Interaktiver ETS-Import-Prüfdialog:** Erkennt fehlende oder ungültige DPTs, fehlende Flags und doppelte IDs, bevor Objekte geschrieben werden. Bietet nach Bitgröße gefilterte DPT-Vorschläge und Sammelkorrekturen und übernimmt Änderungen per **Hot-Reload, ohne den Adapter neu zu starten**.
+- **Nicht blockierende Startsynchronisierung:** Liest im Hintergrund die Anfangswerte von `R`+`W` Gruppenadressen, ohne die Betriebsbereitschaft des Adapters oder Live-Telegramme zu blockieren.
+- **ETS-ähnliche Objektstruktur & Raumzuordnung:** Erstellt die GA-Hierarchie automatisch und ordnet Geräte Räumen zu (ideal für VIS / MobileUI / Material).
+- **Automatische Erkennung von Aktor-Status-Paaren:** Verknüpft Aktor-GAs und Status-GAs heuristisch und hält beide synchron.
+- **GA-Tools:** Leistungsstarke Web-Oberfläche, um GA-Eigenschaften, Flags, DPTs und Aktor-Status-Beziehungen zu prüfen und stapelweise zu bearbeiten sowie die Buskommunikation über die **Direktsteuerung** zu testen.
+- **Direct-Link-Engine (KNX ↔ fremde ioBroker-Datenpunkte):** Verknüpfen Sie beliebige Nicht-KNX-Datenpunkte aus ioBroker (Zigbee, Homematic, Shelly, Hue, WLED, Wettersensoren, Zeit/Datum usw.) direkt mit einer KNX-GA, **auch wenn bereits eine Status-GA-Beziehung konfiguriert ist**. Dazu gehören Richtungssteuerung, **DPT1-Umschaltung (Ein/Aus)**, Wertinvertierung, Min/Max-Skalierung, Typkonvertierungen (RGB, Datum/Uhrzeit, 14-Byte-Strings), `GroupValueRead`-Antworten sowie Echo- und Schleifenschutz.
+- **100 % lokal:** Während des Betriebs ist keine Cloud- oder Internetverbindung erforderlich.
 
-\###Installation Dieser Adapter kann nur mit npm installiert werden. Die Installation über GitHub funktioniert **nicht** .
+## Schnellstart & Installation
 
-\##Adapterkonfiguration Nach der Installation dieses Adapters öffnen Sie die Adapterkonfiguration.
+1. Öffnen Sie die ioBroker-Admin-Oberfläche und wechseln Sie zum Reiter **Adapter**.
+2. Suchen Sie nach **KNX** (`iobroker.knx`) und klicken Sie auf **Installieren (+)**.
+3. Sobald die Instanz (`knx.0`) erstellt ist, öffnet sich die Konfigurationsseite des Adapters automatisch.
 
-\###Lizenz installieren Der erste Schritt besteht darin, die Lizenz anzuwenden. Falls Sie keine Lizenz installiert haben, werden 500 Datenpunkte angerechnet.
+---
 
-- (1) zeigt Ihre System-ID an; diese benötigen Sie zum Erhalt einer Lizenz.
-- (2) Klicken Sie hier, um Ihre Lizenz zu beantragen
+## Anleitung - Schritt für Schritt
 
-![knxV2-first-start-mod](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-first-start-mod.jpg)
+### 1. Installation & Aktivierung der Lizenz
 
-Wenn Sie bereits eine neue Lizenz unter [https://iobroker.net](https://iobroker.net/) erstellt haben, können Sie diese in (2) einfügen, ODER Sie können sie direkt online erwerben, indem Sie auf (1) klicken.
+> Wenn Ihr ETS-Projekt **500 oder weniger Gruppenadressen** verwendet, können Sie diesen Schritt überspringen und direkt zu [Schritt 2](#2-configure-gateway--knx-ip-secure) gehen.
 
-![knxV2-2-1-Install-License-mod](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-2-1-Install-License-mod.jpg)
+Beim ersten Start zeigt der Adapter Ihren aktuellen Lizenzstatus und Ihre Host-ID an:
 
-Wenn Sie auf (1) geklickt haben, geben Sie Ihre iobroker.net-Konto-Anmeldedaten ein.
+- **(1)** Ihre **System-/Host-ID** (erforderlich beim Erstellen einer Lizenz auf `iobroker.net`).
+- **(2)** Klicken Sie hier, um den Lizenzdialog zu öffnen.
 
-![knxV2-2-2-Install-License-online-mod](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-2-2-Install-License-online-mod.jpg)
+![Lizenz beim ersten Start](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-first-start-mod.jpg)
 
-Wenn Ihre Daten korrekt sind, werden Ihnen alle Ihre Lizenzen angezeigt. Wählen Sie die gewünschte Lizenz aus.
+Sie haben zwei Möglichkeiten, Ihre Lizenz hinzuzufügen:
 
-![knxV2-2-3-Install-License-online-mod](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-2-3-Install-License-online-mod.jpg)
+- **(1)** Rufen Sie Ihre Lizenz direkt online über Ihr `iobroker.net`-Konto ab, **oder**
+- **(2)** Fügen Sie einen Lizenzschlüssel ein, den Sie manuell auf [https://iobroker.net](https://iobroker.net/) erstellt haben.
 
-Falls dies erfolgreich war, speichern Sie es.
+![Lizenzoptionen](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-2-1-Install-License-mod.jpg)
 
-![knxV2-2-4-Install-License-online-mod](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-2-4-Install-License-online-mod.jpg)
+Bei der Online-Abfrage **(1)** geben Sie Ihre `iobroker.net`-Zugangsdaten ein:
 
-Das ist alles. Klicken Sie unten auf dieser Seite auf die Schaltfläche zum Speichern.
+![Online-Lizenz-Anmeldung](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-2-2-Install-License-online-mod.jpg)
 
-### Konfigurationsschnittstelle
+Wählen Sie die Lizenz aus, die Ihrer Host-ID zugewiesen ist:
 
-![knxV2-2-5-Install-License-online-applied-mod](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-2-5-Install-License-online-applied-mod.jpg)
+![Online-Lizenz auswählen](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-2-3-Install-License-online-mod.jpg)
 
-1. KNX-Gateway IP: IPv4 des KNX-LAN Gateways.
-2. KNX-Gateway-Port: Standardmäßig ist Port 3671.
-3. Physische Adresse: Physische Adresse der iobroker KNX-Instanz. **Wichtig: Dies ist nicht die physische Adresse des LAN-Gateways!** Die Adresse darf nicht mit 0 enden.
-4. KNX-Pakete pro Sekunde: Dieser Wert begrenzt die Paketrate. Wenn das KNX LAN-Gateway zu häufig die Verbindung wiederherstellt oder vorübergehend nicht erreichbar ist, sollte diese Rate reduziert werden.
-5. lokale iobroker-IP: Wählen Sie die IP-Adresse/Schnittstelle aus, an die der Adapter gebunden werden soll.
-6. loglevel: Normalerweise ist der Wert "Info" eingestellt. Für Debugging-Zwecke erhöhen Sie den Wert.
-7. Nur neue Datenpunkte importieren: Diese Option ist standardmäßig aktiviert. Wenn sie deaktiviert wird, werden neue GAs generiert UND bestehende GAs neu erstellt.
-8. Schaltfläche „Datei hochladen“: Drag & Drop ist hier möglich, alternativ öffnet sich nach dem Klicken der Dateiauswahldialog. Hier können Sie Ihre ETS-Exportdatei hochladen. `knxproj` Format. Nach erfolgreichem Import wird in einem Dialogfeld die Anzahl der importierten Objekte angezeigt. Klicken Sie nun auf „Speichern & Schließen“. Der Adapter sollte nun starten. Beim Start liest der Adapter alle Gruppenadressen mit Lese- und Schreibflag. Dies kann einige Zeit dauern und die KNX-Buslast erhöhen. Die Werte in Ihrer Visualisierung werden jedoch nach dem Start aktualisiert. Das Hochladen passwortgeschützter Dateien ist derzeit nicht möglich.
-9. Host-ID: Dies ist eine spezielle ID des iobroker-Hosts. Diese ID ist für die Generierung und Validierung der Lizenz erforderlich.
-10. GA-Tools: Werkzeugkasten für sich schnell ändernde GAs
+Bestätigen und speichern Sie den Dialog. Der Adapter schaltet nun die lizenzierte Anzahl an Datenpunkten frei:
 
-### Objekte
+![Angewandte Lizenz speichern](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-2-4-Install-License-online-mod.jpg)
 
-Hier finden Sie unter knx.0 die Gruppenadressstruktur, wie in Ihrem ETS-Projekt. Zum Ändern der Eigenschaften verwenden Sie GA-Tool.
+---
 
-### Verwendung
+### 2. Gateway & KNX IP Secure konfigurieren
 
-Wenn der Adapter erfolgreich startet, stehen Ihnen Ihre Datenpunkte für alle gewünschten Aktionen zur Verfügung.
+Öffnen Sie den Tab **CONFIGURATION** Ihrer `knx.0`-Instanz, um die KNX-Gateway-Verbindung, optionale KNX-IP-Secure-Einstellungen und den ETS-Projekt-Upload zu konfigurieren:
 
-### Datenpunkttypen (DPT)
+![KNX-Adapter-Konfiguration & KNX IP Secure](../../../en/adapterref/iobroker.knx/docs/pictures/knx-config-secure-import.jpg)
 
-Alle DPTs gemäß „System Specifications, Interworking, Datapointtypes“ der KNX Association sind verfügbar. Das bedeutet, dass Sie zwei Arten von Informationen erhalten können:
+#### Standard-Gateway-Einstellungen
 
-1. ein Wert oder eine Zeichenkette
-2. Kommagetrennte Werte oder ein Array von Werten (im Moment weiß ich noch nicht, welche Methode besser geeignet ist)
+| #        | Feld                          | Beschreibung                                                                                                                                                                                                   |
+| -------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **(1)**  | **KNX-Gateway-IP**            | IPv4-Adresse Ihrer KNX/IP-Schnittstelle oder Ihres Routers (z. B. `192.168.1.20`).                                                                                                                             |
+| **(2)**  | **KNX-Gateway-Port**          | Port des KNX/IP-Gateways (Standard: `3671`).                                                                                                                                                                   |
+| **(3)**  | **Physikalische KNX-Adresse** | Individuelle KNX-Adresse, die von dieser ioBroker-Instanz verwendet wird (z. B. `1.1.250`). **Wichtig:** Diese darf **nicht** die physikalische Adresse des Gateways selbst sein und **nicht** auf `.0` enden! |
+| **(4)**  | **KNX-Pakete pro Sekunde**    | Ratenbegrenzung für ausgehende KNX-Telegramme (Standard: `20`-`25`, maximal empfohlen `40`). Senken Sie diesen Wert, wenn Ihr Gateway bei hoher Busbelastung die Verbindung verliert.                          |
+| **(5)**  | **Lokale ioBroker-IP**        | Lokale Netzwerkschnittstellen-IP, an die gebunden wird (`0.0.0.0` bindet an alle Schnittstellen; wählen Sie auf Hosts mit mehreren Netzwerkschnittstellen oder bei Docker-Setups eine bestimmte LAN-IP aus).   |
+| **(6)**  | **loglevel**                  | Ausführlichkeit des Adapter-Logs (`Info` für den Normalbetrieb; für die Fehlersuche auf `Debug` / `Silly` umschalten).                                                                                         |
+| **(11)** | **KNX-Adapter-Lizenzierung**  | Zeigt Ihre Host-ID, die Gültigkeit der Lizenz sowie die Anzahl aktiver Datenpunkte im Vergleich zum Limit an.                                                                                                  |
+| **(12)** | **GA-TOOLS**                  | Wechselt zur Verwaltungsansicht von [GA-Tools](#5-ga-tools-properties-multiselect-status-actuator--direct-control).                                                                                            |
 
-Beispielsweise wird ein DPT5.001 als vorzeichenlose Ganzzahl mit 8 Bit kodiert. Dies ergibt einen einzelnen Wert. Der DPT3.007 (Steuerungsdimmung) wird als 1 Bit (Boolescher Wert) + 3 Bit (vorzeichenlose Ganzzahl) kodiert. Dies führt beispielsweise zu einem Wert wie „0,5“, wobei „0“ „Verringern“ und „5“ die Anzahl der Intervalle bedeutet.
+#### KNX IP Secure (TCP-Tunneling)
 
-### So funktioniert der Import
+Wenn Ihre KNX/IP-Schnittstelle **KNX IP Secure** verwendet, aktivieren und konfigurieren Sie es direkt in der Karte **KNX IP Secure**:
 
-1. Lesen aller CommunicationObjectReferences (COR): Kombination der GroupAddressReference-ID mit dem DPT des entsprechenden COR (falls vorhanden).
+- **(7) KNX IP Secure (TCP-Tunneling) aktivieren:** Aktiviert das verschlüsselte KNX-IP-Secure-Tunneling über TCP (Port `3671`).
+- **(8) `.KNXKEYS`-DATEI IMPORTIEREN:** Klicken Sie, um den aus ETS exportierten `.knxkeys`-Schlüsselbund hochzuladen (ETS → Projekt → Sicherheitsschlüsselbund exportieren). Geben Sie bei Aufforderung das Passwort des Schlüsselbunds ein.
+  - Der Adapter liest automatisch die **Schnittstelle**, verfügbare **Tunneling-Benutzer**, **Benutzer-ID**, **Benutzerpasswort** und die **individuelle Tunneling-Adresse** aus (und wählt automatisch einen gültigen Tunneling-Slot aus).
+  - **Wichtig:** Wählen Sie immer einen **Tunneling-Benutzer** (`User ID >= 2`) und **nicht** den Inbetriebnahme-Benutzer (`User ID = 1`), sofern Ihr Gateway dies nicht ausdrücklich verlangt.
+  - Alle sensiblen Zugangsdaten (Passwörter / Schlüssel) werden in ioBroker **mit AES-192-CBC verschlüsselt** gespeichert.
 
-2. Generierung der Gruppenadressstruktur (GAS): Generierung der GAS basierend auf GAR-IDs und Festlegung des DPT (falls noch nicht geschehen)
+> Klicken Sie unten auf der Konfigurationsseite auf **Speichern**, um Ihre Gateway-Einstellungen zu übernehmen.
 
-3. Ermittlung von Status- und Akteursadressen: In ets-exports sind keine Informationen zu Status- und Akteursadressen enthalten. Der Adapter analysiert alle GAs mit dem Wert „status“ oder „state“. Bei zwei GAs mit einer Ähnlichkeit von über 90 % wird eine Adresse dem Akteur und die andere dem Status zugeordnet. Zusätzlich wird geprüft, ob die DPTs ähnlich sind. Daher ist es schwierig, ein passendes Paar zu finden, wenn die GA-Benennung nicht einheitlich ist.
+---
 
-4. Flag-Prüfung in der Gerätekonfiguration: Die Flags werden wie folgt behandelt:
+### 3. ETS-Projekt importieren (`.knxproj`) & Überprüfungsdialog
 
-   \| KNX | KNX | KNX | ioBroker | ioBroker | | |-------|-------|----------|----------|----------|----------------------------------------------------------| | Lesen | Schreiben | Senden | Lesen | Schreiben | Erklärung | | - | - | - | - | - | Der Wert wird durch GroupValueRead aktualisiert | | x | - | - | x | x | Das Senden eines beliebigen Werts in diesem Zustand löst GroupValueRead aus | | - | x | - | - | x | Der Wert wird mit GroupValueWrite an KNX geschrieben | | - | - | x | x | - | Der Zustandswert wird durch GroupValueResponse aktualisiert | | x | - | x | x | x | Das Senden eines beliebigen Werts in diesem Zustand löst GroupValueRead aus |
+In der Karte **KNX-Projektdatei hochladen** (siehe Screenshot oben):
 
-5. Erstellung von Datenpunkt-Peers (DPP): Ein DPP wird erstellt, wenn GA, GAR und DPT gültig sind. Dies sind die DPPs, mit denen der Adapter arbeitet. Wenn DPT in einem GA fehlt, weil es nicht gefunden werden konnte, wird kein DPP erstellt. Dies kann mit dem GA-Tool erfolgen.
+- **(9) Nur neue Datenpunkte importieren:**
+  - **Aktiviert (Standard):** Bestehende ioBroker-KNX-Objekte, benutzerdefinierte Flags, Statusbeziehungen und Direktverknüpfungen bleiben erhalten; es werden nur neu erkannte Gruppenadressen hinzugefügt.
+  - **Deaktiviert:** Erstellt auch bestehende Gruppenadressen-Objekte aus der `.knxproj`-Datei neu.
+- **(10) Drag & Drop / Dateiauswahl:** Legen Sie Ihren `.knxproj`-Export aus **ETS 4, ETS 5 oder ETS 6 (bis ETS 6.4+)** hier ab oder klicken Sie, um ihn auszuwählen.
+  - **Passwortgeschützte `.knxproj`-Dateien** werden vollständig unterstützt - eine Passwortabfrage erscheint automatisch (funktioniert sowohl über HTTPS als auch über HTTP).
 
-6. Beim Start des Adapters werden alle mit dem „Lesen“-Flag markierten GAs zu Beginn geprüft. Dies kann zu einem höheren Busverkehr führen. Am Ende sind alle Zustände auf dem neuesten Stand.
+#### ETS-Importprüfung & Korrekturdialog
 
-### Vermeidung von Problemen
+Bevor Objekte in ioBroker geschrieben werden, validiert der Adapter jede eingelesene Gruppenadresse (Vorhandensein des DPT und Bitgrößen-Kompatibilität mit der Größe des ETS-Kommunikationsobjekts, Lese-/Schreib-Flags und doppelte Objekt-IDs). Sobald Probleme erkannt werden, öffnet sich automatisch der Dialog **ETS-Importprüfung & Korrektur**:
 
-- Saubere ETS-Programmierung und, noch wichtiger, saubere ETS-Programmierung und am wichtigsten: saubere ETS-Programmierung
-- Weisen Sie die DPTs zu!!
-- einheitliche Kennzeichnung der GA-Namen (eB „EG Wohnen Decke Licht schalten“ und „EG Wohnen Decke Licht schalten Status“)
-- Die Verwendung von Sonderzeichen ",./;&%$§\[]" sollte vermieden werden (kann zu Problemen bei der Gaserzeugung führen).
-- Prüfen Sie, ob das KNX/LAN-Gateway erreichbar ist. Falls nicht, versucht der Adapter ständig, eine Verbindung herzustellen.
-- Wählen Sie die korrekte physikalische Adresse (wichtig bei Verwendung von Leitungskopplern). !!! ACHTUNG: Die hier eingegebene physikalische Adresse ist NICHT die Adresse des LAN-Gateways und darf nicht mit 0 enden !!!
-- Der Port der LAN-Schnittstelle ist üblicherweise 3671.
-- Aufgrund der Möglichkeit von Statusabfragen ist Folgendes zu beachten: Es muss sichergestellt werden, dass vom ioBroker nicht mehr als 40 Anfragen pro Sekunde generiert werden, da diese dann physisch generiert werden und vom Adapter nicht mehr an das Gateway weitergeleitet werden können.
+![ETS-Importprüfung und Korrekturdialog](../../../en/adapterref/iobroker.knx/docs/pictures/knx-import-review-dialog.jpg)
 
-## GA-Tool
+- **Übersichts-Chips (oben):** Ermöglichen es, die Gesamtzahl der Objekte, fehlende/ungültige DPTs, fehlende Flags oder doppelte IDs schnell zu filtern oder zu erkennen.
+- **Intelligente, nach Bitgröße gefilterte DPT-Auswahlliste:** Hat eine GA einen fehlenden oder inkompatiblen DPT, beschränkt die Auswahlliste die Optionen automatisch auf DPTs, die der **exakten Bitlänge** des ETS-Kommunikationsobjekts entsprechen (z. B. _nur 1-Bit-DPTs_: `DPT1.001 — Switch`, `DPT1.002 — Boolean`, `DPT1.008 — Up/Down`).
+- **Massen-Schnellkorrektur-Schaltflächen:**
+  - **Doppelte IDs eindeutig machen** - löst kollidierende Objekt-IDs automatisch auf.
+  - **Fehlende Lese-/Schreib-Flags aktivieren** - setzt sinnvolle Standardwerte für Objekte ohne Flags.
+  - **Ungelöste abwählen** - überspringt Zeilen mit noch ungelösten Fehlern, damit Sie alle gültigen Objekte sauber importieren können.
+- **Änderungen übernehmen & importieren:** Schreibt die ausgewählten Objekte in ioBroker und **lädt den laufenden Adapter automatisch neu - kein manueller Neustart erforderlich!**
+- **Nicht blockierende Startsynchronisierung:** Nach der Verbindung (oder dem Neuladen) liest der Adapter im Hintergrund Anfangswerte für GAs mit Lese- und Schreibfähigkeit, ohne den normalen KNX-Betrieb zu blockieren.
 
-Mit dem GA-Tool lassen sich die Eigenschaften von GAs einfach ändern.
+---
 
-![knxV2-3-6-GATools-mod](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-3-6-GATools-mod.jpg)
+### 4. Objekte, Flags & Datenpunkttypen (DPT)
 
-1. zeigt den GA-Baum und den ausgewählten GA-Baum an.
-2. im Abschnitt „Eigenschaften“ der Name des ausgewählten GA
-3. iobroker-Flags setzen
-4. GA DPT einstellen
-5. anerkannter Akt GA
-6. Georgia ist ein anerkannter Staat.
+#### Objektbaum
 
-![knxV2-3-2-GATools-mod](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-3-2-GATools-mod.jpg)
+Unter `knx.0` bildet der Adapter Ihre ETS-Gruppenadressen-Hierarchie ab (Hauptgruppe → Mittelgruppe → Gruppenadresse). Geräte werden außerdem entsprechend Ihrer ETS-Gebäudestruktur Räumen zugeordnet.
 
-1. die Zustands-Handlungs-Beziehung darstellen
-2. Wenn eine Beziehung besteht, kann sie entfernt werden.
+#### Zuordnung von ETS-Flags zu ioBroker-Flags
 
-Besteht keine Beziehung, kann durch Klicken auf (2) für die ausgewählte GA (1) eine neue erstellt werden. Im Dialogfeld (3) kann der Peer ausgewählt werden.
+Beim Import analysiert der Adapter alle mit jeder Gruppenadresse verbundenen Kommunikationsobjekt-Referenzen (COR) und übersetzt die KNX-Flags in ioBroker-`common.read`- / `common.write`-Flags:
 
-![knxV2-3-5-GATools-mod](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-3-5-GATools-mod.jpg)
+| KNX Read (`R`) | KNX Write (`W`) | KNX Transmit (`T`) | ioBroker `read` | ioBroker `write` | Verhalten                                                                                    |
+| :------------: | :-------------: | :----------------: | :-------------: | :--------------: | -------------------------------------------------------------------------------------------- |
+|        –       |        –        |          –         |        –        |         –        | Der Wert wird passiv bei `GroupValue_Read` / Busverkehr aktualisiert                         |
+|       `x`      |        –        |          –         |       `x`       |        `x`       | Das Schreiben eines beliebigen Werts in diesen Datenpunkt löst ein KNX `GroupValue_Read` aus |
+|        –       |       `x`       |          –         |        –        |        `x`       | Das Schreiben in diesen Datenpunkt sendet ein KNX `GroupValue_Write` an den Bus              |
+|        –       |        –        |         `x`        |       `x`       |         –        | Der Datenpunkt wird aktualisiert, wenn der Bus `GroupValue_Response` / `Write` sendet        |
+|       `x`      |        –        |         `x`        |       `x`       |        `x`       | Empfängt Bus-Aktualisierungen **und** ermöglicht das Auslösen eines `GroupValue_Read`        |
 
-Wenn mehrere GAs Eigenschaften geändert werden sollen, verwenden Sie die Mehrfachauswahl. Diese Funktion ist nur für GAs ohne Beziehung verfügbar.
+#### Automatische Erkennung von Status-Aktor-Zuordnungen
 
-![knxV2-3-4-GATools-mod](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-3-4-GATools-mod.jpg)
+ETS-Exporte speichern nicht explizit, welche Status-GA zu welcher Aktor-GA gehört. Beim Import gleicht der Adapter heuristisch Paare ab, deren Namen `"status"` / `"state"` (oder ähnlich) enthalten, mit >90 % Namensähnlichkeit und kompatiblen DPTs.
+_Tipp: Verwenden Sie in ETS eine einheitliche Benennung, z. B. `GF Living Ceiling Light Switch` und `GF Living Ceiling Light Switch Status`._
 
-1. ausgewählte GAs
-2. Zu ändernde Eigenschaften
-3. Es ist keine Änderung möglich
+#### Datapoint-Typen (DPT)
 
-### Direkte Verbindung zwischen Nicht-KNX- und KNX-Systemen und umgekehrt
+Alle standardmäßigen KNX-Association-DPTs werden unterstützt (`DPT1` bis `DPT232` und darüber hinaus), einschließlich:
 
-Seit Adapterversion 2.0.6 ist es möglich, einen Nicht-KNX-ioBroker-Status direkt mit einem GA zu verknüpfen. Dies kann verwendet werden, um Zeit, Datum, beliebige Zustände oder Informationen auf KNX anzuwenden. (Kleiner Tipp: Sie können jede Ihrer IoT-Komponenten direkt mit einem GA in KNX verknüpfen (z. B. einen Homematic-Taster mit einem KNX-GA oder einen KNX-Tastersensor mit einem GA).\
-&#x20;Ihr Sonos-Player)). Die Zustände können mit GroupValueRead ausgelesen werden, und wenn sich der Zustand ändert, wird er automatisch in KNX aktualisiert. Wenn Sie eine Änderung in KNX vornehmen, wird auch das verbundene Nicht-KNX-IoT-Gerät aktualisiert.
+- **Einzelwerte & Zeichenketten:** z. B. `DPT1.001` (boolescher Schalter), `DPT5.001` (0–100 %), `DPT9.001` (°C-Gleitkomma), `DPT16.001` (14-Byte-Text), `DPT10`/`DPT11`/`DPT19` (Zeit/Datum/Datum-Zeit).
+- **Zusammengesetzte DPTs mit mehreren Feldern:** z. B. `DPT3.007` (Dimmsteuerung: 1-Bit-Richtung + 3-Bit-Schrittanzahl, dargestellt als `"0,5"`), `DPT232.600` (RGB-Farbe als `#RRGGBB` oder `[r, g, b]`).
 
-![knxV2-3-7-GATools-Directlink-mod](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-3-7-GATools-DirectLink-mod.jpg)
+---
 
-1. Wählen Sie das GA aus, mit dem eine Verbindung hergestellt werden soll.
-2. Zeige die ausgewählte GA an
-3. Dieser GA muss über **ein Schreibattribut** verfügen.
-4. Wählen Sie einen gültigen Datenpunkttyp (wenn diese nicht übereinstimmen, funktioniert es nicht).
-5. Es ist nicht zulässig, eine Akt-Zustands-Beziehung zu haben.
-6. Schaltfläche zur Auswahl eines Nicht-KNX-Objekts zur Verknüpfung mit
+### 5. GA-Tools: Eigenschaften, Mehrfachauswahl, Status-Aktor- & Direct Control
 
-![knxV2-3-8-GATools-Directlink-mod](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-3-8-GATools-DirectLink-mod.jpg)
+Wechseln Sie zum Tab **GA-TOOLS** **(12)**, um Gruppenadressen zu prüfen, zu bearbeiten, zu verknüpfen und zu testen, ohne Ihr ETS-Projekt erneut zu importieren.
 
-1. Wählen Sie das Nicht-KNX-Objekt aus, das Sie verknüpfen möchten.
-2. Klicken Sie auf OK, wenn Sie fertig sind.
+#### Einzelne GA-Eigenschaften prüfen und bearbeiten
 
-![knxV2-3-9-GATools-Directlink-mod](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-3-9-GATools-DirectLink-mod.jpg)
+![GA-Tools-Eigenschaften](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-3-6-GATools-mod.jpg)
 
-KNX-GA **(1)** ist nun direkt mit dem Nicht-KNX-IO-Broker **(2)** verknüpft. Mit **(3)** kann diese Verknüpfung aufgehoben werden.
+1. **GA-Baum & Auswahl:** Durchsuchen oder filtern Sie Ihre Gruppenadressen.
+2. **Ausgewählter GA-Name:** Zeigt die vollständige ioBroker-Objekt-ID und die GA-Nummer an.
+3. **ioBroker-Flags:** Schalten Sie die Flags `read` / `write` / `autoread` direkt um.
+4. **DPT-Auswahl:** Ändern oder weisen Sie den KNX-Datapoint-Typ zu (z. B. wenn einer GA in ETS kein DPT zugewiesen war).
+5. **Erkannte Aktor-GA** / **6. Erkannte Status-GA:** Zeigt erkannte oder manuell verknüpfte Aktor- bzw. Status-Gegenstücke an.
+
+#### Stapelbearbeitung mit Mehrfachauswahl
+
+Wählen Sie mehrere Gruppenadressen (ohne bestehende Beziehungen) aus, um gemeinsame Eigenschaften (wie Flags oder DPT) in einem Schritt zu ändern:
+
+![GA-Tools-Mehrfachauswahl](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-3-4-GATools-mod.jpg)
+
+1. Mehrere ausgewählte GAs.
+2. Eigenschaften, die für die Stapelbearbeitung verfügbar sind.
+3. Während der Mehrfachauswahl gesperrte Eigenschaften (z. B. einzelne Beziehungen).
+
+#### Status-Aktor-Beziehungen verwalten
+
+Anzeigen oder entfernen Sie eine bestehende Status-Aktor-Verknüpfung:
+
+![GA-Tools: Beziehung anzeigen/entfernen](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-3-2-GATools-mod.jpg)
+
+1. Zeigt die aktuell gepaarte Aktor-GA und Status-GA an.
+2. Klicken Sie darauf, um die Beziehung zu löschen, wenn sie falsch zugeordnet wurde.
+
+Um manuell eine neue Status-Aktor-Beziehung zu erstellen, wählen Sie die GA **(1)**, klicken Sie auf die Verknüpfungsschaltfläche **(2)** und wählen Sie im Baumdialog die passende Gegenstück-GA **(3)** aus:
+
+![GA-Tools: Beziehung erstellen](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-3-5-GATools-mod.jpg)
+
+#### Direct Control (Live-Test am Bus)
+
+Jede ausgewählte Gruppenadresse in GA-Tools bietet außerdem ein Akkordeon **Direct Control**:
+
+- **Vom Bus lesen (`GroupValue_Read`):** Sendet eine sofortige Leseanforderung an den KNX-Bus und zeigt die live empfangene Antwort samt Zeitstempel an.
+- **Auf den Bus schreiben (`GroupValue_Write`):** Sendet einen Testwert direkt an den KNX-Bus (z. B. einen `DPT1.001`-Schalter umschalten oder einen `DPT5.001`-Dimmwert schreiben), ohne die Admin-Oberfläche zu verlassen - ideal für Inbetriebnahme und Überprüfung der DPTs.
+
+---
+
+### 6. Direct Link: KNX mit fremden ioBroker-Datenpunkten verbinden
+
+**Direct Link** verbindet eine beliebige KNX-Gruppenadresse mit einem beliebigen Nicht-KNX-ioBroker-Datenpunkt (z. B. Zigbee-Taster, Homematic-Schalter, Shelly-Relais, Philips Hue / WLED-Leuchten, Sonos-Player, Wetterstationen oder Zeit-/Datumsadapter), **ohne JavaScript oder Blockly-Regeln zu schreiben**.
+
+![Architektur und Datenfluss von Direct Link](../../../en/adapterref/iobroker.knx/docs/pictures/knx-directlink-flow.jpg)
+
+Wichtige Funktionen der Direct-Link-Engine:
+
+- **Volle Koexistenz mit Status-GA-/Aktor-GA-Beziehungen:** Sie können einen Direct Link an eine KNX-Aktor-GA anbinden, **auch wenn diese bereits mit einer Status-GA gepaart ist**!
+- **Automatische `GroupValue_Read`-Antworten:** Sendet ein KNX-Gerät ein `GroupValue_Read` auf einer verknüpften GA (Richtung `both` oder `toKnx`), antwortet der Adapter automatisch mit dem aktuellen Wert des fremden ioBroker-Datenpunkts.
+- **Echo- & Schleifenschutz:** Verhindert Rückkopplungsschleifen zwischen KNX und fremden Adaptern (einschließlich Alias-Objekten und Toleranz bei der DPT9-Gleitkomma-Rundung).
+
+#### Direct Link in GA-Tools konfigurieren
+
+![GA-Tools-Direct-Link-Konfiguration](../../../en/adapterref/iobroker.knx/docs/pictures/knx-gatools-directlink.jpg)
+
+1. **(1) Wählen Sie die KNX-Gruppenadresse** im linken Baum aus (verknüpfte GAs sind mit einem Link-Symbol markiert).
+2. **(2) Status-Aktor-Beziehung (optional):** Eine verknüpfte Status-GA (z. B. `1/1/11`) kann direkt neben Direct Link aktiv bleiben und wird automatisch als aktueller Zustandsbezug verwendet, wenn der Modus **Toggle** aktiviert ist!
+3. **(3) Ziel-ioBroker-Datenpunkt:** Klicken Sie auf das Lupensymbol, um einen beliebigen fremden ioBroker-Datenpunkt aus dem Objektbrowser auszuwählen:
+
+![Direct-Link-Objektbrowser](../../../en/adapterref/iobroker.knx/docs/pictures/knxV2-3-8-GATools-DirectLink-mod.jpg)
+
+Wählen Sie den gewünschten Nicht-KNX-Datenpunkt **(1)** aus und bestätigen Sie mit **OK (2)**.
+
+4. **(4) Richtung:** Wählen Sie, in welche Richtung Werte fließen:
+   - **Bidirektional (`both`):** Änderungen in KNX aktualisieren den fremden Datenpunkt, und Änderungen am fremden Datenpunkt werden an KNX gesendet.
+   - **Nur ioBroker -> KNX (`toKnx`):** Leitet nur Aktualisierungen fremder ioBroker-Datenpunkte an den KNX-Bus weiter (ideal für Taster, Sensoren, Wetterdaten oder Zeitsynchronisation).
+   - **Nur KNX -> ioBroker (`fromKnx`):** Leitet nur KNX-Telegramme an den fremden ioBroker-Datenpunkt weiter (ideal für KNX-Wandschalter, die Hue/Shelly/Sonos steuern).
+5. **(5) Optionen für Direktverknüpfungen:** Passen Sie das Verhalten mit den Schaltern an und klicken Sie auf **SAVE** (oder **DELETE**, um die Verknüpfung zu entfernen).
+
+#### Vollständige Referenz der Optionen für Direktverknüpfungen
+
+| Option                                                      | Verfügbar für                                       | Standard        | Beschreibung                                                                                                                                                                                                                                        |
+| ----------------------------------------------------------- | --------------------------------------------------- | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Richtung**                                                | Alle DPTs                                           | `Bidirectional` | `both` (KNX ↔ ioBroker), `toKnx` (ioBroker → KNX) oder `fromKnx` (KNX → ioBroker).                                                                                                                                                                  |
+| **Initiale Synchronisierung beim Start/bei der Verbindung** | Alle DPTs                                           | `Off`           | Synchronisiert den Anfangswert automatisch, sobald der Adapter startet und sich mit dem KNX-Gateway verbindet.                                                                                                                                      |
+| **Wiederholt identische Werte senden**                      | Alle DPTs                                           | `Off`           | Leitet Ereignisse auch dann weiter, wenn der neue Wert dem vorherigen Wert entspricht (unverzichtbar für zustandslose Taster wie Zigbee `single_click`, die immer `true` senden).                                                                   |
+| **Nur bestätigte Werte (`ack=true`)**                       | Alle DPTs                                           | `Off`           | Verarbeitet nur bestätigte Zustandsaktualisierungen (`ack=true`) vom fremden Adapter und ignoriert unbestätigte Befehlszustände (`ack=false`).                                                                                                      |
+| **Umschalten (ein/aus)**                                    | `DPT1.*` (1 Bit), wenn die Richtung `toKnx` enthält | `Off`           | Liest bei jedem eingehenden fremden Auslöser den aktuellen Zustand der **verknüpften Status-GA** (oder der GA selbst, falls keine Status-GA verknüpft ist) und sendet den **invertierten** booleschen Wert (`true → false`, `false → true`) an KNX. |
+| **Wert invertieren**                                        | `DPT1.*` / numerische DPTs                          | `Off`           | Invertiert boolesche Werte (`true ↔ false`) oder spiegelt numerische Bereiche (`min ↔ max`).                                                                                                                                                        |
+| **Min-/Max-Bereich skalieren**                              | Numerische DPTs (z. B. `DPT5`, `DPT7`, `DPT9`)      | `Off`           | Skaliert Werte linear zwischen dem `common.min`/`common.max` des fremden Datenpunkts (z. B. `0..255`) und dem Wertebereich des KNX-DPT (z. B. `0..100%`).                                                                                           |
+
+#### Unterstützte Typen fremder Datenpunkte & automatische Konvertierungen
+
+| Fremder ioBroker `common.type` | Automatische Konvertierung mit KNX-DPT                                                                                                                                                                                                                   |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `boolean`                      | Wird direkt auf `DPT1.*` abgebildet (sowie `0`/`1` für numerische DPTs); unterstützt **Invertieren** und **Umschalten**.                                                                                                                                 |
+| `number`                       | Wird auf `DPT5`, `DPT6`, `DPT7`, `DPT8`, `DPT9`, `DPT12`, `DPT13`, `DPT14`, `DPT17`, `DPT18`, `DPT20` abgebildet; optional **lineare Min-/Max-Skalierung** & **Invertieren**; `> 0` / `0` für `DPT1.*`.                                                  |
+| `string`                       | Wird auf `DPT16.*` (14-Byte-ASCII-/ISO-8859-1-Text), `DPT232.600` (RGB-Hex-Zeichenketten `#RRGGBB`), `DPT10`/`DPT11`/`DPT19` (ISO-Datums-/Zeitzeichenketten) abgebildet oder analysiert numerische/boolesche Zeichenketten (`"true"`, `"on"`, `"42.5"`). |
+| `array` / `object` / `mixed`   | Unterstützt RGB-Arrays `[r, g, b]` / `{r, g, b}` für `DPT232.600`, `Date` / Zeitstempel für `DPT10`/`DPT11`/`DPT19` sowie generische Werte für `mixed`-Datenpunkte.                                                                                      |
+| `file`                         | Nicht unterstützt (wird automatisch herausgefiltert).                                                                                                                                                                                                    |
+
+#### Praktische Rezepte für Direktverknüpfungen
+
+- **Zigbee- / Homematic-Funktaster → KNX-Licht umschalten (mit Status-GA):**
+  1. Stellen Sie sicher, dass Ihre KNX-Aktor-GA (z. B. `1/1/10`, `DPT1.001`) ihre Status-GA (`1/1/11`) in der **Zustands-Aktor-Beziehung** verknüpft hat.
+  2. Wählen Sie unter **Direktverknüpfung** den Tasterereignis-Datenpunkt aus (z. B. `zigbee.0.xxxx.single_click`).
+  3. Setzen Sie **Richtung** = `Only ioBroker -> KNX`.
+  4. Aktivieren Sie **Wiederholt identische Werte senden** (damit aufeinanderfolgende `true`-Klicks immer auslösen).
+  5. Aktivieren Sie **Nur bestätigte Werte (`ack=true`)** und **Umschalten (ein/aus)**.
+  6. Ergebnis: Bei jedem Tastendruck wird der tatsächliche KNX-Lichtstatus (`1/1/11`) gelesen und das Licht zuverlässig EIN oder AUS geschaltet!
+- **Philips-Hue- / WLED-Dimmer (`0..255`) ↔ KNX-Dimmer (`DPT5.001`, `0..100%`):**
+  1. Wählen Sie die KNX-`DPT5.001`-GA aus und verknüpfen Sie den Helligkeitsdatenpunkt von Hue/WLED.
+  2. Setzen Sie **Richtung** = `Bidirectional` und aktivieren Sie **Min-/Max-Bereich skalieren**.
+  3. Ergebnis: `0..255` und `0..100%` werden in beiden Richtungen nahtlos umgerechnet, ohne Echo-Schleifen.
+- **Wetterstation-Temperatur → KNX-Display (`DPT9.001`):**
+  1. Wählen Sie die KNX-GA für die Außentemperatur (`DPT9.001`) aus und verknüpfen Sie den Datenpunkt des Wettersensors.
+  2. Setzen Sie **Richtung** = `Only ioBroker -> KNX` und aktivieren Sie **Initiale Synchronisierung beim Start/bei der Verbindung**.
+  3. Ergebnis: KNX-Raumcontroller erhalten Temperaturaktualisierungen automatisch und können die Temperatur außerdem jederzeit über `GroupValue_Read` abfragen.
+
+---
+
+### 7. Best Practices & Fehlerbehebung
+
+- **Zuerst ein sauberes ETS-Projekt anlegen:** Weisen Sie jedem Kommunikationsobjekt gültige DPTs zu und vermeiden Sie Sonderzeichen `",./;&%$§[]"` in GA-Namen.
+- **Einheitliche GA-Benennung:** Benennen Sie Aktor- und Status-GAs einheitlich (z. B. `GF Living Light Switch` und `GF Living Light Switch Status`), damit die automatische Zuordnung direkt funktioniert.
+- **Regel für die physikalische Adresse:** Die konfigurierte **physikalische KNX-Adresse** darf **nicht** mit der physikalischen Adresse des KNX/IP-Gateways übereinstimmen und darf **nicht** auf `.0` enden (wichtig bei Verwendung von Linienkopplern).
+- **Probleme mit KNX IP Secure:** Prüfen Sie, ob Sie einen **Tunneling-Benutzer (`User ID >= 2`)** ausgewählt haben und nicht den Inbetriebnahme-Benutzer (`User ID = 1`), ob Ihr Gateway KNX IP Secure TCP Tunneling auf Port `3671` unterstützt und ob die `.knxkeys`-Datei mit der aktuell programmierten ETS-Sicherheitskonfiguration übereinstimmt.
+- **Buslast / Verbindungsabbrüche:** Halten Sie **KNX-Pakete pro Sekunde** bei oder unter `40` (typisch `15`-`25` bei älteren Gateways). Trennt das Gateway beim Start Verbindungen, reduzieren Sie die Paketrate.
+- **Erreichbarkeit des Gateways:** Ist das KNX/IP-Gateway nicht erreichbar, versucht der Adapter automatisch erneut, eine Verbindung herzustellen. Setzen Sie **loglevel** im Reiter „Konfiguration“ auf `Debug`, um Verbindungs- oder Telegrammdetails im ioBroker-Log einzusehen.
 
 ## Geplante Funktionen
 
-- esf-import
+- ESF-Import
 - GA-Mon Busüberwachungstool
 
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-
-## Ausnahmen und Fehler
-
-**Dieser Adapter verwendet Sentry-Bibliotheken, um Ausnahmen und Codefehler automatisch an die Entwickler zu melden.**\
-&#x20;Weitere Details und Informationen zur Deaktivierung der Fehlerberichterstattung finden Sie in [der Sentry-Plugin-Dokumentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry) !\
-&#x20;Sentry Reporting wird ab js-controller 3.0 verwendet.
-
-Der Entwickler kann keine weiteren spezifischen Informationen über System/Konfiguration/Benutzer/Umgebung abrufen. Falls keine Lizenz gefunden wird, werden auch die Adapterversion und die Host-ID gemeldet.
 
 ## Vielen Dank für die Unterstützung und Hilfe.
 
@@ -240,45 +352,80 @@ Der Entwickler kann keine weiteren spezifischen Informationen über System/Konfi
 
 ## Changelog
 
-### 2.0.40 (05.04.2026)
+### 2.0.50 (2026-11-29)
+
+* **KNX IP Secure (TCP Tunneling):** added full KNX IP Secure support including `.knxkeys` ETS keyring import, tunneling user selection, and AES-192-CBC encrypted credential storage
+* **ETS Import Review & Correction Dialog:** added interactive pre-import validation with bit-size-filtered DPT suggestions, bulk quick-fixes, hot-reload without adapter restart, and non-blocking background startup synchronization for RW states
+* **Direct Link Overhaul:**
+  * Direct Link can now coexist with Status-GA / Actuator-GA relations
+  * added direction control (`both`, `toKnx`, `fromKnx`), initial sync, repeated-value forwarding, `ack=true` filter, value inversion, min/max linear scaling, multi-type conversions (RGB, Date/Time, 14-byte strings), and echo/loop protection
+  * added **Toggle (switch on/off)** option for `DPT1.*` group addresses (reads linked Status-GA or own state and sends inverted value on trigger)
+* **GA-Tools Direct Control:** added live Read/Write testing directly inside GA-Tools
+* migrated backend and admin UI codebase to TypeScript
+* fixed KNX telegram Repeat flag (`R`) and Priority bits in `easy-knx` (prevents repeated-flag telegrams and
+  system-priority bus congestion since v2.0.31) (#357, #353)
+* fixed KNXnet/IP disconnect request handling and disconnect channel ID logging (#375)
+* fixed Direct Link state selection in GA-Tools (`SimpleTreeView` item selection & alias object hierarchy) and prevented
+  endless state update loops with alias states (#374, #334)
+* fixed password-protected ETS6 project import over plain HTTP (pure-JS PBKDF2-SHA256 fallback when
+  `window.crypto.subtle` is unavailable) (#434)
+* fixed crash on startup/read when a linked foreign state is missing or `null` and added GA/state name to warning logs
+  (#382)
+* fixed crash/dropped writes when `state.from` is `undefined` (#364)
+* improved large ETS project import performance (`syncObjects` batch lookup), error reporting, and reliable adapter
+  restart after import (#377)
+* fixed crash of the ETS project import (DOMParser mimeType, @xmldom/xmldom 0.9) (#424, #412)
+* fixed crash of the ETS project import for projects without group addresses and for some incomplete DPTs
+* a failing ETS project import no longer terminates the adapter
+* fixed: a second ETS project import without adapter restart contained the group addresses of the previous import
+* fixed invalid common.min/max for boolean states (ETS 4 projects)
+* added Node.js 26 to CI test workflow and verified Node.js 26 compatibility (#401)
+* updated illustrated How-to-Use documentation (English `README.md` and German `docs/de/README.md`)
+* maintenance and dependency updates
+
+### 2.0.41 (2026-08-09)
+
+* maintenance and dependency updates
+
+### 2.0.40 (2026-04-05)
 
 * fixed connection state response handling
 
-### 2.0.39 (05.04.2026)
+### 2.0.39 (2026-04-05)
 
 * added support for ETS 6.4.1
 * bug fixing
 * dependency updates
 
-### 2.0.38 (01.03.2026)
+### 2.0.38 (2026-03-01)
 
 * 0
 
-### 2.0.37 (20.02.2026)
+### 2.0.37 (2026-02-20)
 
 * dependency updates
 * bug fix in adapter configuration
 
-### 2.0.35 (05.02.2026)
+### 2.0.35 (2026-02-05)
 
 * dependency updates
 * bug fixing in GA-Tools
 * feature enhancements in GA-Tools
 
-### 2.0.33 (22.6.2025)
+### 2.0.33 (2025-06-22)
 
 * unstable knx-connection problem solved
 
-### 2.0.31 (22.05.2025)
+### 2.0.31 (2025-05-22)
 
 * updated the adapter import schema for ETS 6.3.1
 * nodejs >= 22 is required
 
-### 2.0.30 (22.12.2024)
+### 2.0.30 (2024-12-22)
 
 * fixed GUI errors, starting redesign GA-Tools
 
-### 2.0.29 (11.12.2024)
+### 2.0.29 (2024-12-11)
 
 * updated the adapter import schema for ETS 6.3.0
 * nodejs >= 20 is required

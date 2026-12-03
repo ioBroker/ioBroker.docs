@@ -8,44 +8,47 @@
 
 ## JetFrame
 
-**JetFrame** is an ioBroker adapter for live flight tracking and visualization based on ADS-B data. It detects aircraft flying past your window and displays them in a modern web app with photo, flight information and statistics.
+**JetFrame** is an ioBroker adapter for live flight tracking based on ADS-B data. It detects aircraft flying past your window and shows them in a web app: the aircraft is drawn as a side-view model in the airline's livery, in front of a sky that follows the sun and the real weather at your home. Flight data, route and statistics are shown next to it.
 
 ## Features
 
-- **Live flight tracking** via ADS-B (adsb.lol with automatic fallback to adsb.fi)
-- **Window detection** – only shows aircraft that actually pass through your field of view
-- **Real-time visualization** with aircraft photo, airline logo, manufacturer logo and flight route
+- **Live flight tracking** via public ADS-B APIs (adsb.fi, adsb.lol as backup, airplanes.live)
+- **Window detection** – only aircraft that pass through your field of view are shown
+- **Rendered aircraft** – 120 aircraft types as side-view models, painted live in the airline's livery (about 545 airlines, special liveries, helicopter operators), starboard and port side
+- **Sky and weather** – the sky follows the sun and the real weather at home (day, dusk, night, clouds, rain, snow, fog, thunderstorm); wing vapour on humid approaches
+- **Details** – landing gear that follows the flight phase, position lights, beacons and strobes, turning propellers and rotors
+- **Gallery** – all models, liveries and tail fins with search, filters, gear and mirror toggle
 - **Heatmap** – daily statistics with spotter-time analysis and best spotting time
-- **Statistics** – record days, heavy-aircraft tracking, special-livery detection
-- **Speech output** – optional, via browser TTS or external ioBroker objects
+- **Statistics** – record days, heavy-aircraft tracking, special-livery detection, rankings
 - **Runway detection** – shows the probable departure/arrival runway
-- **Responsive web UI** – optimized for iPhone, iPad and desktop (portrait and landscape)
+- **Speech output** – optional, via browser TTS or external ioBroker objects
 - **Overflight mode** – optional detection of aircraft passing directly overhead
 - **Emergency detection** – squawk 7500/7600/7700 are highlighted
+- **Responsive web UI** – optimized for iPhone, iPad and desktop (portrait and landscape)
 
 ## Requirements
 
 - ioBroker js-controller ≥ 6.0.11
 - Node.js ≥ 22
-- Simple-API adapter (for the web interface)
 - ADS-B coverage near you (public APIs are used, no own receiver required)
 
 ## Configuration
 
-After installation, configure the adapter under **Admin → JetFrame → Instance → Settings**:
+After installation, configure the adapter under **Admin → JetFrame → Instance → Settings**. A map under *Location* previews home, airport and the window:
 
 | Setting | Description |
 |---|---|
-| **Home coordinates** | Latitude and longitude of your location |
-| **Airport** | IATA code, name and coordinates of the nearest airport |
-| **Search radius (nm)** | Radius (nautical miles) around the airport used for ADS-B queries |
-| **Window direction** | Compass bearing your window faces (0° = north) |
-| **Window field of view** | Field of view of your window, in degrees (e.g. 90°) |
+| **Home coordinates** | Latitude and longitude of your location (also used for the sun position and the weather); an address search fills them in |
+| **Airport** | IATA code, name and coordinates of the nearest airport; pick it from the list and apply its data |
+| **Search radius (nm)** | Radius around the airport used for ADS-B queries |
+| **Window direction / field of view** | Compass bearing your window faces (0° = north) and its field of view in degrees |
 | **Altitude limits** | Minimum/maximum altitude (ft) at which aircraft are shown |
-| **Poll interval** | How often new aircraft are searched for (search and live tracking) |
-| **Overflights** | Enables detection of aircraft passing directly overhead |
-| **Speech output** | Browser TTS, external ioBroker object, or disabled |
-| **Images** | Configuration for external airline and manufacturer logos |
+| **Poll intervals** | How often new aircraft are searched for and how often a tracked aircraft is updated |
+| **Priorities** | Which flights win when several are in view (special liveries, heavy aircraft, military/government, emergencies) |
+| **Overflights** | Detection of aircraft passing directly overhead, with distance and altitude limits |
+| **Speech output** | Browser TTS, external ioBroker object, both, or off; the spoken text can be edited |
+| **Web server** | Port, language of the web pages and default display source |
+| **Tail liveries and logos** | Airline tails on the aircraft (on by default), optional airline logos from Soaring Symbols or logo.dev (own key), see *Aircraft display* |
 
 ## Web Interface
 
@@ -62,28 +65,29 @@ The port (`webPort`, default `8189`) is configurable in the adapter settings.
 | Page | URL | Description |
 |---|---|---|
 | **Home** | `index.html` | Overview, system status, navigation |
-| **Live Frame** | `frame.html` | Real-time aircraft display with photo |
+| **Live Frame** | `frame.html` | Real-time aircraft display with route, values and info panel |
 | **Heatmap** | `heatmap.html` | Daily statistics and best spotting time |
 | **Statistics** | `stats.html` | Records, all-time rankings, daily history |
+| **Gallery** | `gallery.html` | All aircraft models, liveries and tail fins; tap a card for a large preview with gear, mirror and tilt |
+
+All pages share one sky background that follows the sun and the weather at your home.
 
 ### URL Parameters
 
 | Parameter | Example | Description |
 |---|---|---|
 | `instance` | `?instance=1` | Adapter instance (default: `0`) |
-| `source` | `?source=overflight` | Display mode: `current`, `airport`, `overflight` |
-
-### Optional: ioBroker VIS integration
-
-If you want to show JetFrame data inside a classic ioBroker VIS widget instead of (or in addition to) the built-in pages, JetFrame can still write a `vis-config.json` for the Simple-API adapter if you configure `Simple-API Host/IP` and `Simple-API Port` in the settings. This is entirely optional and not needed for the built-in web pages above.
+| `source` | `?source=overflight` | Display mode of the live frame: `current`, `airport`, `overflight` |
+| `sky` | `?sky=night` | Preview a sky: `clear`, `dusk`, `night`, `overcast`, `rain`, `snow`, `fog`, `nightrain`, `storm` (all pages) |
+| `wingfx` | `?wingfx=1` | Force (`1`) or hide (`off`) the wing vapour on the live frame |
 
 ### Language
 
-The web UI pages (`index.html`, `frame.html`, `heatmap.html`, `stats.html`) are in English. The admin configuration page is fully translated into all 11 supported ioBroker languages. The optional spoken voice announcements (`speechText`, configurable via `speechTemplate`) remain German by default, since this is a user-configurable, German-targeted voice feature; the template can be freely edited to any language.
+The web pages follow the ioBroker system language (English or German) or the language chosen in the settings. The admin page is translated into all 11 supported ioBroker languages. The optional spoken announcements (`speechText`, configurable via `speechTemplate`) are German by default; the template can be edited to any language.
 
 ## ioBroker States
 
-The adapter creates the following states under `jetframe.0.*`:
+The adapter creates the following states under `jetframe.0.*`.
 
 ### Status
 
@@ -91,53 +95,76 @@ The adapter creates the following states under `jetframe.0.*`:
 |---|---|---|
 | `enabled` | boolean | Enable/disable the adapter |
 | `status` | string | Current status text |
-| `clearImageCache` | boolean | Trigger: clear the image cache |
+| `lastUpdate` | string | Time of the last update |
+| `allCount` / `matchCount` | number | Aircraft in range / aircraft matching the window and altitude filter |
+| `airportjson`, `airportjsonLastUpdate` | string | Aircraft list of the airport area (JSON) and its time |
+| `specialLiveries`, `specialLiveriesLastUpdate` | string | Special liveries currently seen (JSON) and their time |
+| `speechEnabled` | boolean | Master switch for speech output |
+| `speechMode`, `speechTemplate` | string | Speech mode and text template |
 
-### Current flight (`current.*`)
+### Flights (`current.*`, `airport.*`, `overflight.*`)
+
+The same states exist for the flight in the window (`current`), the departure/landing flight at the airport (`airport`) and the overflight (`overflight`). The most important ones:
 
 | State | Description |
 |---|---|
-| `callsign` | IATA callsign (e.g. `LH123`) |
-| `routeDisplayText` | Route as text (e.g. `Frankfurt → Munich`) |
-| `routeCodesText` | Route as IATA codes (e.g. `FRA → MUC`) |
-| `airlineName` | Airline name |
-| `aircraftTypeText` | Aircraft type (e.g. `Airbus A321`) |
+| `callsign`, `operationalCallsign`, `routeCallsign`, `hex` | Callsign (IATA), operational callsign, callsign used for the route, ICAO hex code |
+| `airlineName`, `airlineIata`, `airlineIcao`, `ownerName` | Airline and owner |
+| `registration`, `aircraftType`, `aircraftModel`, `aircraftTypeText`, `manufacturer` | Aircraft (e.g. `A21N`, `Airbus A321`) |
 | `aircraftSize` | Size class (`Narrowbody`, `Widebody`, `Jumbo`, …) |
-| `registration` | Registration (e.g. `D-AIBL`) |
-| `altitudeFt` | Altitude in feet |
-| `speedKt` | Speed in knots |
-| `verticalRate` | Climb/descent rate (ft/min) |
-| `probableRunwayText` | Probable runway (e.g. `RWY 25L`) |
-| `windowPositionText` | Window position (e.g. `left of window · 12°`) |
-| `modeVisText` | Mode text (e.g. `🛬 Landing Frankfurt`) |
-| `localImageUrl` | URL to the cached aircraft photo |
-| `speechText` | Speech-output text |
-| `specialLiveryVisText` | Special livery (e.g. `100th Anniversary`) |
-| `emergencyText` | Emergency info (for squawk 7500/7600/7700) |
+| `routeDisplayText`, `routeCodesText`, `routeText`, `routeTextLong` | Route as text (`Frankfurt → Munich`) and as IATA codes (`FRA → MUC`) |
+| `originIata`, `destIata`, `originName`, `destName` | Origin and destination |
+| `routeSource`, `routeReliable`, `routeWarning` | Where the route came from, whether it is reliable and a warning if not |
+| `altitudeFt`, `speedKt`, `verticalRate`, `trackDeg` | Altitude (ft), speed (kt), climb/descent rate (ft/min), track |
+| `distHomeNm`, `distanceKm`, `distAirportNm` | Distances to your home and to the airport |
+| `mode`, `modeVisText`, `flightPhase` | Takeoff, landing or overflight and the flight phase |
+| `probableRunway`, `probableRunwayText`, `probableRunwayHeading`, `runwayConfidence` | Probable runway (e.g. `RWY 25L`) and how sure the guess is |
+| `windowPositionText`, `windowPositionClass`, `windowDiffDeg`, `bearingHomeDeg` | Position relative to the window (e.g. `left of window · 12°`) |
+| `isSpecial`, `specialLiveryVisText`, `specialLiveryTitle`, `specialLiveryDescription` | Special livery (e.g. `100th Anniversary`) |
+| `squawk`, `isEmergency`, `emergencyType`, `emergencyText` | Squawk and emergency info (7500/7600/7700) |
+| `speechText`, `speechTrigger` | Speech-output text and a button to speak it again |
 
-### Statistics (`statistics.today.*`, `statistics.yesterday.*`, `statistics.alltime.*`)
+### Statistics (`statistics.*`)
 
-Daily statistics with flight count, landings, departures, overflights, best spotting time, heavy-aircraft counter, special-livery counter, top airlines and top routes.
+| Channel | Content |
+|---|---|
+| `today.*`, `yesterday.*` | Date, flights, landings, departures, overflights, first/last seen, last flight, top airline and route, best spotter hour, hourly flights, rush hour (today), A380/B747/heavy-aircraft and special-livery counters, rankings |
+| `alltime.*` | Best day, best hour, best airline and route, best aircraft type, heavy-aircraft and special-livery counters, rankings |
+| `history.*` | Daily history (JSON and text) |
+| `flightLogHistory`, `flightLogHistoryText` | Log of the last flights |
+| Rankings (`airlineRanking`, `routeRanking`, `aircraftTypeRanking`, `registrationRanking`, `runwayUsageRanking`, …) | JSON and `…Text` variants for each |
 
-## Images & Logos
+## Aircraft display
 
-JetFrame can display aircraft photos, airline logos and manufacturer logos. By default these are fetched from public APIs (JetPhotos for photos, HexDB for route/airline data). External logo sources can be configured in the adapter settings. Optional local caching reduces external requests and speeds up display.
+The live page draws the aircraft from neutral aircraft models shipped with the adapter and paints the airline's livery on them. JetFrame does not download aircraft photos or airline/manufacturer logos.
+
+All aircraft models, all liveries (paint schemes, lettering, tail artwork) and the masks that go with them are AI-generated. They are artistic approximations and not official or true-to-scale depictions of the real aircraft, airlines or their liveries. The only exception are the airline tail drawings from abbyfour (see below).
+
+The airline tail drawings come from [abbyfour/airline-tails](https://github.com/abbyfour/airline-tails) (Apache License 2.0). I ship them with the adapter, adjusted to the fin frame and mirrored for the port side; the licence text and the list of changes are in `admin/aircraft/tails` (`LICENSEabbyfour`, `NOTICE.md`). Airlines that are not covered there use simplified fins that I also created with AI.
+
+Optionally, real airline logos can be set into the tails and onto the fuselage. They are never shipped: the browser loads them at run time from [Soaring Symbols](https://www.npmjs.com/package/soaring-symbols) or from [logo.dev](https://logo.dev) (own free key in the settings) and caches them. A source line is shown wherever they appear. Without this option the drawn fins are used.
+
+The sky, the landing gear, the lights and the wing vapour are visual simulations: ADS-B carries no gear or light status, so the state is estimated from altitude, speed and flight phase. The weather comes from [Open-Meteo](https://open-meteo.com) for your home coordinates.
 
 ## Privacy & Legal Notice
 
-JetFrame queries public ADS-B APIs:
+JetFrame queries public APIs:
 
-- **[adsb.lol](https://adsb.lol)** – primary data source
-- **[adsb.fi](https://adsb.fi)** – automatic fallback
-- **[Jetphotos.com](https://www.jetphotos.com)** – aircraft photos (URL lookup only, no download unless caching is enabled)
+- **[adsb.fi](https://adsb.fi)** – primary ADS-B data source
+- **[adsb.lol](https://adsb.lol)** – ADS-B backup
+- **[airplanes.live](https://airplanes.live)** – last ADS-B fallback
 - **[HexDB.io](https://hexdb.io)** – route and airline information
-- **[Flightradar24](https://www.flightradar24.com)** – supplementary route information
+- **[adsbdb](https://www.adsbdb.com)** – route fallback
+- **[adsb.lol route API](https://api.adsb.lol/docs)** (ODbL) – last route fallback, checked against the aircraft position
+- **[Open-Meteo](https://open-meteo.com)** – weather for the sky; only your home coordinates (rounded) are sent
+
+Only if you switch them on: airline logos are loaded by your browser from Soaring Symbols (via jsDelivr) or logo.dev.
 
 All data is stored exclusively locally within ioBroker. No user data is shared with third parties.
 
 ADS-B data consists of publicly broadcast signals transmitted by aircraft. Its use is legal in most countries and is tolerated by aviation authorities. Responsibility for lawful use lies with the operator.
 
-All trademarks, logos, airline names, aircraft images and related content remain the property of their respective rights holders. JetFrame is not affiliated with, endorsed by, or officially connected to any airline, airport, aircraft manufacturer, JetPhotos, ADS-B provider, or flight-tracking service.
+All trademarks, logos and airline names remain the property of their respective rights holders. JetFrame is not affiliated with, endorsed by, or officially connected to any airline, airport, aircraft manufacturer, ADS-B provider, or flight-tracking service.
 
 This adapter is intended exclusively for private, informational, non-commercial local visualization. Users are responsible for complying with the licenses and API terms of the configured external services.
 
@@ -147,30 +174,35 @@ This adapter is intended exclusively for private, informational, non-commercial 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 1.3.3 (2026-08-11)
+### 2.0.4 (2026-12-01)
 
-- (backfisch88) Fixed a flicker regression on the Statistics page (Yesterday/Top Airlines/Top Routes panels) caused by two competing DOM-update mechanisms; unified into a single, race-free update path. Reduced daily history to 5 entries and expanded alltime airline/route rankings to top 10 with column-fill layout. Fixed intermittent mouse-wheel scrolling on the Heatmap hour scroller (scroll-snap was fighting small wheel deltas).
+- (backfisch88) Fixed: overflight is no longer shown as takeoff or landing.
+- (backfisch88) Fixed: wing vapour only at the wing tip.
+- (backfisch88) Fixed: Virgin tails.
 
-### 1.3.2 (2026-08-09)
+### 2.0.3 (2026-11-30)
 
-- (backfisch88) Translated the remaining hardcoded English hour-card badges (NOW/PEAK/HR) on the Heatmap page to follow the `webLanguage` setting.
+- (backfisch88) Changed: new settings page (Admin UI) with airport and address search and a map preview.
+- (backfisch88) Changed: speaker button is hidden when speech output is off.
+- (backfisch88) Changed: overflight and scan radius are on the first settings page, above the map.
 
-### 1.3.1 (2026-08-09)
+### 2.0.2 (2026-11-29)
 
-- (backfisch88) Fixed flicker on all web UI pages caused by redundant DOM writes on every poll cycle (most noticeable on the Live Frame page). Added mouse wheel and click-and-drag support for the heatmap hour scroller (previously touch-only). Fixed runway/window-position display logic that only recognized German words, breaking display in English mode.
+- (backfisch88) Removed: PDF export of the gallery.
 
-### 1.3.0 (2026-08-08)
+### 2.0.1 (2026-11-29)
 
-- (backfisch88) Full bilingual support (English/German) for both the web UI and all dynamic flight/statistics text written to states, following a new `webLanguage` setting (auto/en/de). Adapter log messages remain English-only regardless of this setting, as required.
-- (backfisch88) Fixed 404s for cached aircraft/airline images after the Simple-API removal; images are now served directly by the built-in web server.
-- (backfisch88) Fixed relative HTTP redirects causing "Invalid URL" errors in external API requests.
-- (backfisch88) HTTP 400/404 responses from external flight-data APIs (expected for aircraft with no available data) are now logged at debug level instead of warn.
-- (backfisch88) Fixed a visual flicker on the Live Frame page caused by redundant DOM updates every 5 seconds.
-- (backfisch88) Various smaller layout and translation fixes across the web UI.
+- (backfisch88) Fixed: airline tails, liveries and gear images were missing in the package (2.0.0 shows no liveries).
 
-### 1.2.0 (2026-08-07)
+### 2.0.0 (2026-11-29)
 
-- (backfisch88) JetFrame now runs its own built-in web server for the user-facing pages (index.html, frame.html, heatmap.html, stats.html) - no external Simple-API adapter is required anymore. New `webPort` setting (default 8189). Simple-API config is now optional and only used for classic ioBroker VIS widget integration.
+- (backfisch88) New: complete redesign. The aircraft is drawn as a side-view model (120 types) in the airline's livery (about 545 airlines) instead of a photo. All models and liveries are AI-generated approximations.
+- (backfisch88) New: sky on all pages follows the sun and the real weather at home (clouds, rain, snow, fog, thunderstorm).
+- (backfisch88) New: landing gear, lights, turning propellers and rotors, wing vapour on approach.
+- (backfisch88) New: gallery of all models, liveries and fins with search, gear and mirror toggle.
+- (backfisch88) New: window arrow turns live to the aircraft; adsb.lol as route fallback.
+- (backfisch88) Changed: tail fins from abbyfour/airline-tails (Apache-2.0); logos only load at run time (Soaring Symbols / logo.dev).
+- (backfisch88) Removed: classic view, photo and logo downloads, Flightradar24 and Flightera scraping and the obsolete states `logoUrl`, `jetphotosUrl`, `jetphotosImageUrl`, `localLogoUrl`, `localImageUrl`, `finalImageUrl`, `manufacturerLogoText`, `manufacturerLogoUrl`, `clearImageCache` (deleted on start).
 
 Older entries can be found in CHANGELOG_OLD.md.
 
@@ -178,7 +210,7 @@ Older entries can be found in CHANGELOG_OLD.md.
 
 MIT License
 
-Copyright (c) 2026 backfisch88 <h@h.de>
+Copyright (c) 2026 Henrik Schönhofen <henrik.schoenhofen@icloud.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

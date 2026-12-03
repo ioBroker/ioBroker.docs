@@ -106,41 +106,41 @@ _This project is not affiliated with Alpha Innotec, Novelan, ait-deutschland Gmb
 //### **WORK IN PROGRESS**
 
 ## Changelog
-### 1.3.2 (2026-11-27)
+### 1.6.0 (2026-12-02)
 
-- Resolved ioBroker repository checker and i18n translation warnings (`W5604`, `W5606`, `W5611`, `W5612`, `E1144`)
+- Added missing cooling configuration parameters (`cooling_release_temperature` `P0110`, `cooling_start_after_hours` `P0850`, `cooling_stop_after_hours` `P0851`) under `Settings.12_Cooling`
+- Improved cooling visibility detection (`visiIndex: 5`): automatically keeps cooling datapoints visible even when the controller reports `RAW 3005 [5] = 0` (e.g. while `cooling_operation_mode = 0`) if cooling operating hours (`C0066`), active cooling status, cooling mode, or cooling energy counters are present, and added a clarifying help hint to `filter_visibility`
+- Fixed `opStateCoolingString` status calculation in `virtualStates.ts` to read the correct mapping keys (`cooling_release_temperature` `P0110` and `ID_WEB_FreigabKuehl` `C0146`)
+- Improved Custom Datapoints (`Custom.*`): switched the `factor` column in Admin UI (`admin/jsonConfig.json`) to a flexible text input supporting decimal factors (`0.1`, `0,1`) and fractions (`1/3600`), added unified `parseCustomFactor()` handling for both reading and writing, and guarded against empty or invalid `luxId` entries
+- Added Cooling efficiency tracking (**EER / SEER**) under `Information.16_Efficiency.Cooling.*` (_Today_, _Last 7 Days_, _Current Month_, _Current Year_) in `copManager.ts` and `<luxtronik-cop-cockpit>`, cleanly separating cooling cycles (`WP_BZ_akt = 7`) from the heating/DHW `Total` COP/JAZ bucket so summer cooling power does not skew annual heating efficiency
+- Fixed PV sunset cutoff (`src/pvManager.ts`) across midnight by calculating both local sunrise and sunset (blocking new PV boost starts from `sunset - buffer` through `sunrise` instead of unlocking at `00:00`) and added an astronomical night fail-safe to automatically deactivate lingering boosts after sunset
+- Added optional separate datapoints for grid import (`pv_grid_import_dp`) and battery discharge (`pv_battery_discharge_dp`) in the PV surplus configuration so unidirectional export/charge meters can be balanced accurately alongside heat pump power compensation, plus detailed `(Grid / Bat / WP)` surplus breakdown logging
 
-### 1.3.1 (2026-11-25)
+### 1.5.1 (2026-12-01)
 
-- Fixed missing error and outage descriptions in `<luxtronik-diagnostics-feed>` by expanding the JSON parser with a generic text-field fallback
-- Marked `hours_compressor1` and `starts_compressor1` as `required: true` in `src/mapping/info.ts` so compressor start counts and average cycle duration (`Ø MIN / TAKT`) in `<luxtronik-health-monitor>` are always populated regardless of visibility flags
-- Added a target temperature stepper (`−` / input / `+`) to `<luxtronik-dhw-tank>` allowing direct adjustment of `temperature_hot_water_target` alongside the one-shot heating trigger
-- Switched PV surplus calculation in `src/pvManager.ts` to a signed net-balance (`grid + battery + heat pump power`) and added optional heat pump power consumption compensation (`pv_wp_power_active`, `pv_wp_power_dp`, `pv_wp_power_unit`) so an already running compressor cycle no longer cancels out available PV surplus
+- Fixed false short-circuit warnings in `HeatingCircuitManager` during heat pump idle/standstill by gating hydraulic evaluations behind a valid snapshot or active stable heating cycle (added `waiting_cycle` status) and requiring a positive return temperature deviation above average instead of triggering on low spread alone
+- Updated `<luxtronik-heating-circuits>` to display a neutral `Warte auf Takt` badge for `waiting_cycle` and exclude waiting circuits from the issues-only filter
 
-### 1.3.0 (2026-11-25)
+### 1.5.0 (2026-12-01)
 
-- Fixed COP/JAZ datapoint paths (`Information.16_Efficiency.Total.*`) in `<luxtronik-status-card>` so daily COP and annual JAZ values populate correctly
-- Added shared Web Component base class (`luxtronik-base.js`) and two new `@iobroker/web-components` widgets for Aura, VIS-2, and WebUI:
-    - `<luxtronik-hydraulics-flow>`: animated hydraulics & energy flow diagram (heating, DHW, defrost reverse flow, ZWE1, dynamic inverter speed)
-    - `<luxtronik-dhw-tank>`: hot water tank level gauge with hysteresis recharge threshold, one-shot heating trigger, and animated ZIP countdown ring
+- Added optional **Heating Circuits & Balancing Assistant** (`Information.18_HeatingCircuits.*`) supporting external return and room temperature sensors (MQTT, Zigbee, ESPHome, 1-Wire, etc.) with per-sensor calibration offsets
+- Added multi-manifold support (e.g. Ground Floor / Upper Floor) with dedicated manifold supply sensors, supply temperature drop calculation vs. heat pump, and optional per-manifold flow sensors
+- Added hydraulic pipe calculations based on standard pipe cross-sections (14×2, 16×2, 17×2, 20×2 mm), circuit lengths, and flow rates: automatic total flow sum (`l/min` & `l/h`), circuit water volume, flow velocity (`m/s`), estimated loop transit time, and expected thermal front arrival timestamps
+- Added automatic stable heating cycle snapshots (`WP_BZ_akt = 0` & `VD1out = true`) with dynamic stabilization time extended automatically for long loop transit times, combined thermal-first balancing recommendations, and snapshot persistence across restarts
+- Added new `@iobroker/web-components` widget `<luxtronik-heating-circuits>` for Aura, VIS-2, and WebUI featuring manifold grouping, Snapshot/Live toggle, issues-only filter, return deviation bars, room badges, thermal front arrival indicators, and flow velocity hints
+- Redesigned Admin UI (`admin/jsonConfig.json` & `generateConfig.ts`) from 14+ tabs into 6 clearly grouped main tabs (`Connection`, `Control & Pumps`, `Automation & PV`, `Analytics & Circuits`, `Data & History`, `System & Maintenance`) using collapsible panels and a heating circuit accordion (100% backwards-compatible with existing configurations)
 
-- Added five additional `@iobroker/web-components` widgets for Aura, VIS-2, and WebUI (completing the 8-widget suite):
-    - `<luxtronik-heatcurve-tuner>`: interactive live heating curve with hysteresis band, heating limit indicator, live operating point, and parallel offset slider with preview and apply controls
-    - `<luxtronik-cop-cockpit>`: COP/JAZ efficiency matrix (Total, Heating, Hot Water across Today, 7 Days, Month, Year) with live COP calculation and lifetime totals
-    - `<luxtronik-health-monitor>`: compressor cycle duration gauge (avg. min/cycle), context-aware active lock/delay/defrost timers, and EEPROM write cycle monitor
-    - `<luxtronik-schedule-radar>`: 24-hour schedule bars for heating reduction, hot water lock times, and circulation pump windows with a live time marker
-    - `<luxtronik-diagnostics-feed>`: switchable error log and outage history feed with firmware update banner, changelog preview, and optional Modbus error reset
+### 1.4.1 (2026-11-30)
 
-### 1.2.1 (2026-11-24)
+- Added **History & Charts (InfluxDB / SQL)** configuration tab (`src/historyConfigurator.ts`, `admin/jsonConfig.json`) with a master toggle for full telemetry recording and granular group checkboxes (timeline states, core & source temperatures, pumps/valves, power, inverter frequency, COP/JAZ, energy meters, and counters) while preserving existing retention and interval settings
+- Added `@iobroker/web-components` widget `<luxtronik-cycle-timeline>` for Aura, VIS-2, and WebUI displaying a 3-track live timeline (Compressor 1, Operating Mode, and Adapter/PV Override) with selectable timeframes (`1h`–`24h`), duration tooltips, color legend, and automatic history instance detection
+- Fixed monotonic counter guard in `updateData()` (`src/main.ts`) to apply only to read-only `kWh` energy counters so live power consumption (`current_power_consumption`) and power limit settings properly follow decreasing values
+- Updated `@iobroker/testing` to `6.3.4` for CI workflow compatibility
 
-- Fixed `temperature_target_return` being overwritten with `35.0 °C` in SHI Modbus mode when `sync_modbus_holding_1` (`10060`, room thermostat target) is enabled by removing the duplicate Modbus mapping from `src/mapping/info.ts`
-- Cleaned up SHI holding register mapping in `src/modbusManager.ts` and added an SHI mode check (`10000 === 1`) when reading register `10001` for `heating_flow_out_temperature_target` (`sync_modbus_holding_2`) so its inactive `35.0 °C` default does not overwrite `P0017`
+### 1.4.0 (2026-11-30)
 
-### 1.2.0 (2026-11-24)
-
-- Added configurable sunset cutoff buffer (`pv_sunset_cutoff_active`, `pv_sunset_buffer`) to PV surplus management to prevent starting new PV boosts shortly before local sunset using `system.config` coordinates
-- Added `@iobroker/web-components` status card (`<luxtronik-status-card>`) for Aura, VIS-2, and WebUI displaying live temperatures, operating mode, PV boost status, COP/JAZ values, and quick actions
-- Updated Cycle Optimization description in `jsonConfig.json` to reflect the dynamic hysteresis-based offset instead of the legacy `35 °C` wording
+- Added **History & Charts (InfluxDB / SQL)** configuration tab (`src/historyConfigurator.ts`, `admin/jsonConfig.json`) to automatically enable or disable history logging for timeline and chart datapoints while preserving existing retention and interval settings
+- Added `@iobroker/web-components` widget `<luxtronik-cycle-timeline>` for Aura, VIS-2, and WebUI displaying a 3-track live timeline (Compressor 1, Operating Mode, and Adapter/PV Override) with configurable timeframes (`1h`–`24h`), duration tooltips, and color legend
 
 ## License
 

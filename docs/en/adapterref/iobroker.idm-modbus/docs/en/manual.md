@@ -197,7 +197,7 @@ _A cascade of two heat pumps: the card (bottom left) shows how many stages run o
 
 ## 9. Support
 
-_Diagnostics_ tab → **Create support file**: a report for bug reports with the configuration (without host, PIN and state ids), connection state, registers that report no value, the latest reading of every register and the last scan result. IP and e-mail addresses are removed. The file opens in a new tab and is kept in the file area `support` (last five files). Attach it together with the adapter log (set the log level to _debug_ for connection problems).
+_Diagnostics_ tab → **Create support file**: a report for bug reports with the configuration (without host, PIN and state ids), connection state, registers that report no value (with the reason, the value the device delivered and the documented range for out-of-range readings), the latest reading of every register and the last scan result. IP and e-mail addresses are removed. The file opens in a new tab and is kept in the file area `support` (last five files). A register whose value lies outside the documented range is read a second time on its own (a batch can deliver wrong data); if it is still out of range, the adapter logs one warning with the value and the range and shows no value until it reads valid again. Attach it together with the adapter log (set the log level to _debug_ for connection problems).
 
 ## 10. Troubleshooting
 

@@ -3,12 +3,12 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.millheater/README.md
 title: ioBroker.millheater
-hash: U5XLjGZGXd3SoIlA5Cb/rArKZcji+eLaoDehnSCP6HE=
+hash: BF75Q2xDxn8M9Dmufl+/uLYza3Zt67b5LW44/KPqBrY=
 ---
 ![Логотип](../../../en/adapterref/iobroker.millheater/admin/millheater.png)
 
 ![Количество установок](https://iobroker.live/badges/millheater-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/millheater-stable.svg)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/millheater-stable.svg)
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.millheater.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.millheater.svg)
 ![Тестирование и выпуск](https://github.com/webbummler/ioBroker.millheater/actions/workflows/test-and-release.yml/badge.svg)
@@ -21,7 +21,7 @@ hash: U5XLjGZGXd3SoIlA5Cb/rArKZcji+eLaoDehnSCP6HE=
 
 Адаптер предназначен для интеллектуальной автоматизации отопления. Он предоставляет значения и элементы управления, необходимые для работы устройств Mill из ioBroker, например, для использования избыточной мощности фотоэлектрических (PV) систем отопления.
 
-Для этой цели выберит&#x435;** `Control individually` ** В этом режиме обогреватель работает в соответствии с заданной ioBroker целевой температурой, а не недельной программой или таймерами. В зависимости от типа обогревателя, ioBroker также может регулировать доступную мощность обогрева. Это позволяет, например, использовать избыточную мощность солнечных батарей для отопления, автоматически регулируя уровень обогрева в соответствии с имеющимся избытком.
+Для этого выберите ** `Control individually` ** в качестве режима работы обогревателя. В этом режиме обогреватель следует целевой температуре, заданной в ioBroker, вместо своей недельной программы или таймеров. В зависимости от типа обогревателя ioBroker также может регулировать доступную мощность нагрева. Это позволяет, например, использовать доступную избыточную мощность PV для нагрева, автоматически регулируя уровень нагрева в соответствии с имеющимся излишком.
 
 Адаптер взаимодействует с нагревателем напрямую по локальной сети. Для связи между ioBroker и нагревателем не требуется подключение к облаку.
 
@@ -98,11 +98,11 @@ hash: U5XLjGZGXd3SoIlA5Cb/rArKZcji+eLaoDehnSCP6HE=
 
 Масляные нагреватели обеспечивают состояние, пригодное для записи. `settings.heating_level_percentage`:
 
-| Ценить | Уровень отопления |
-| -----: | ----------------- |
-|   `40` | 40 %              |
-|   `60` | 60 %              |
-|  `100` | 100 %             |
+| Значение | Уровень отопления |
+| -------: | ----------------- |
+|     `40` | 40 %              |
+|     `60` | 60 %              |
+|    `100` | 100 %             |
 
 Этот параметр регулирует выбранный процент от номинальной мощности нагревателя и может быть скорректирован системой автоматизации ioBroker в зависимости от доступного избытка солнечной энергии.
 
@@ -118,14 +118,14 @@ hash: U5XLjGZGXd3SoIlA5Cb/rArKZcji+eLaoDehnSCP6HE=
 
 Он `control-status.operation_mode` Состояние поддерживает следующие значения:
 
-| Ценить                 | Описание                                                                                           |
+| Значение               | Описание                                                                                           |
 | ---------------------- | -------------------------------------------------------------------------------------------------- |
 | `Off`                  | Устройство выключено.                                                                              |
 | `Weekly program`       | Обогреватель работает по недельному расписанию.                                                    |
 | `Independent device`   | Автономная работа нагревателя                                                                      |
 | `Control individually` | Обогреватель поддерживает заданную температуру без использования таймеров или недельной программы. |
 
-Для управления через ioBroker, особенно для автоматизации избыточной солнечной энергии, используйт&#x435;** `Control individually` ** Это позволяет ioBroker регулировать целевую температуру и мощность нагрева, специфичную для данного устройства, без вмешательства недельной программы нагревателя или таймеров.
+Для управления через ioBroker, особенно для автоматизации использования излишков PV, выберите ** `Control individually` **. Это позволяет ioBroker регулировать целевую температуру и мощность нагрева конкретного устройства без вмешательства недельной программы или таймеров обогревателя.
 
 Например, система управления избыточной мощностью фотоэлектрических систем может использовать доступную избыточную мощность для выбора соответствующего уровня обогрева:
 
@@ -190,7 +190,7 @@ millheater.0
 | Состояние       | Описание                                                  | Читать | Писать |
 | --------------- | --------------------------------------------------------- | :----: | :----: |
 | `name`          | Название или модель устройства, сообщаемые API.           |    ✓   |        |
-| `custom_name`   | Пользовательское имя устройства                           |    ✓   |        |
+| `custom_name`   | Пользовательское имя устройства                           |    ✓   |    ✓   |
 | `version`       | Информация о версии API или прошивки                      |    ✓   |        |
 | `operation_key` | Информация о работе или неисправностях, передаваемая API. |    ✓   |        |
 | `mac_address`   | MAC-адрес устройства                                      |    ✓   |        |
@@ -286,6 +286,26 @@ millheater.0
 
 ## Changelog
 
+### 0.2.4
+
+- Device custom names can now be changed directly via ioBroker. Input validation ensures names contain 1–32 characters.
+
+### 0.2.3
+
+- Strengthen security and reliability through safer log handling, improved API response handling and protection against excessive resource usage.
+- Improve device identification and replacement handling, including after adapter restarts.
+- Improve management of historical device data while protecting active devices and their existing values.
+- Ensure consistent handling of the operating mode reported by the Mill API.
+- Extend integration tests for security, reliability and device management.
+
+### 0.2.2
+
+- Improved API security and reliability: external response data is sanitized before logging, response sizes and total request durations are limited, and pending state changes are capped at 10 per device.
+
+### 0.2.1
+
+- Dependencies have been updated.
+
 ### 0.2.0
 
 - BREAKING: The adapter now supports multiple Mill devices within a single instance. The configuration and device
@@ -296,11 +316,6 @@ millheater.0
 - Add the `pollWhenOff` option to control polling while a heater is switched off.
 - Improve device-specific state handling and write operations.
 - Improve configuration validation and polling behaviour.
-
-### 0.1.15
-
-- Use `setStateChanged()` for regular state updates to avoid unnecessary database writes and state change events.
-- Keep `setState()` for explicit state reset operations.
 
 ## License
 

@@ -24,7 +24,7 @@ Connects ioBroker to [AgentDVR](https://www.ispyconnect.com): auto-discovers all
 ## Highlights
 
 ### Widgets (web components) for AURA, vis-2, devices and other visualisations
-The recordings gallery, the live tile and the live overview are also available as web components (`@iobroker/web-components`). AURA (0.106.0+, 0.112.0+ recommended), vis-2 (2.20.7+), the devices adapter (4.3.0+) and every other visualisation that supports web components list them in their widget palette — no HTML binding needed. They draw natively in the browser instead of showing the HTML data points, so a refresh never closes an open player.
+The recordings gallery, the live tile and the live overview are also available as web components (`@iobroker/web-components`). AURA (0.106.0+, 0.112.0+ recommended), vis-2 (2.20.7+), the devices adapter (4.3.0+) and every other visualisation that supports web components list them in their widget palette — no HTML binding needed. They draw natively in the browser instead of showing the HTML data points, so a refresh never closes an open player. Camera and widget are chosen from a list of the adapter (AURA 0.113.2+, vis-2 2.20.10+); older versions and other visualisations show a text field for the object ID instead. Widgets set up before keep working unchanged.
 - **Agent DVR recordings** — the recordings gallery of a camera, with search and tag filter, built-in player or external player URL
 - **Agent DVR live camera** — the live tile of one camera; the snapshot refreshes in the browser, a click opens the live stream
 - **Agent DVR live overview** — the live tiles of all cameras of an instance
@@ -654,6 +654,9 @@ e.g. `http://192.168.1.10:8082/agent-dvr.0/photos/cam_8_Reolink/grab1.jpg` (also
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.11.0 (2026-12-02)
+* (ipod86) feat: web components – camera and widget are chosen from a list (selectSendTo; AURA 0.113.2+, vis-2 2.20.10+), widgets set up before keep working
+
 ### 0.10.0 (2026-11-16)
 * (ipod86) feat: Notifications tab – camera offline/online again, server offline, person/animal/vehicle/other detection, new recording via the ioBroker notification system (notification-manager), each optional
 * (ipod86) feat: choose per camera which ones send notifications (checkbox list, survives renaming in Agent DVR)
@@ -675,9 +678,6 @@ e.g. `http://192.168.1.10:8082/agent-dvr.0/photos/cam_8_Reolink/grab1.jpg` (also
 ### 0.8.1 (2026-11-12)
 * (ipod86) fix: live overview web component fits its tiles to the widget size (no scrolling, no empty space); option "Fit to the widget size"
 * (ipod86) chore: description and keywords mention the widgets for vis-2, AURA and other visualisations
-
-### 0.8.0 (2026-11-12)
-* (ipod86) feat: widgets (web components) for AURA (0.106.0+), vis-2 (2.20.7+), devices (4.3.0+) and other visualisations – recordings gallery, live tile and live overview, with the adapter's widget settings or own ones
 
 ## License
 MIT License

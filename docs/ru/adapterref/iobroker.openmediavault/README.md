@@ -3,16 +3,17 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.openmediavault/README.md
 title: ioBroker.openmediavault
-hash: PIFlilMllP5K4tlwt7+nBxfg4xnUO5spN696H9Ba9tc=
+hash: EsaNpPUKMnu88+/ba+jZAT27F0ZVbWUhCRAXHR53Ef0=
 ---
 ![Логотип](../../../en/adapterref/iobroker.openmediavault/admin/openmediavault.png)
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.openmediavault.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.openmediavault.svg)
 ![Количество установок](https://iobroker.live/badges/openmediavault-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/openmediavault-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.openmediavault.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/openmediavault-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.openmediavault.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/Scrounger/ioBroker.openmediavault/workflows/Test%20and%20Release/badge.svg)
+![Покрытие](https://img.shields.io/badge/coverage-97%25-brightgreen)
 
 # ioBroker.openmediavault
 
@@ -30,12 +31,60 @@ hash: PIFlilMllP5K4tlwt7+nBxfg4xnUO5spN696H9Ba9tc=
 
 Чтобы этого избежать, данные также можно обновлять с помощью задания cron.<br> Например, вы можете запланировать запрос к адаптеру на время, когда жесткие диски и так не находятся в режиме ожидания, например, во время резервного копирования.
 
+## Разработка
+
+Тесты против реального сервера OpenMediaVault и записанных фикстур:
+
+1. Создайте git-ignored `.env` в корне проекта:
+
+   ```env
+   OMV_URL=https://omv.local
+   OMV_USER=admin
+   OMV_PASSWORD=your-password
+   # optional
+   OMV_IGNORE_SSL_CERTIFICATE=true
+   OMV_CONNECTION_TIMEOUT=10000
+   ```
+
+   - `OMV_URL`, `OMV_USER`, `OMV_PASSWORD`: необходимый
+   - `OMV_IGNORE_SSL_CERTIFICATE`: необязательно, `true` пропускает проверку сертификата
+   - `OMV_CONNECTION_TIMEOUT`: необязательно, в миллисекундах
+
+2. Записать ответы API (только чтение, записывает `test/fixtures/local/<version>/api/`):
+
+   ```bash
+   npm run record:api
+   ```
+
+   - `-- --dry-run`: показывает только, какие файлы будут записаны.
+   - `-- --no-anonymize`: хранит исходные данные без анонимизации
+
+3. Запустите тесты:
+
+   ```bash
+   npm run test:ts        # offline, uses recorded fixtures
+   npm run test:package   # validates the package files
+   npm run test:live      # against the server
+   npm run test:all       # all of the above
+   npm run test:coverage  # test:ts with coverage report (src/) in coverage/
+   ```
+
+Фикстуры хранятся в `test/fixtures/local/<version>/` и исключены из Git, так как содержат данные сервера. По умолчанию записанные значения анонимизированы (MAC-, IP- и UUID-адреса, имена, секреты, хосты URL). Проверка на утечку не позволяет записать фикстуру, если в ней остаются идентификаторы. Живым тестам нужны учётные данные из файла `.env`, который исключён из Git.
+
 ## Changelog
 
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 1.6.1 (2026-11-30)
+- (Scrounger) dependencies updated
+
+### 1.6.0 (2026-11-26)
+- (Scrounger) bug fixes
+- (Scrounger) dependencies updated
+- (Scrounger) momment replaced with day.js
+
 ### 1.5.0 (2026-07-13)
 - (Scrounger) dependencies updated
 - (Scrounger) typescript 6.x bug fixes
@@ -52,16 +101,6 @@ hash: PIFlilMllP5K4tlwt7+nBxfg4xnUO5spN696H9Ba9tc=
 - (Scrounger) translation updates
 - (Scrounger) dependencies updated
 - (Scrounger) downgrade @iobroker/adapter-core to v3.3.1 to prevent conflicts with js-controller < v7.1.0 in rare cases
-
-### 1.4.2 (2025-12-04)
-
-- (Scrounger) connection timeout bug fix
-
-### 1.4.1 (2025-12-02)
-
-- (Scrounger) session expired bug fix
-
-[Older changelogs can be found there](https://github.com/Scrounger/ioBroker.openmediavault/blob/main/CHANGELOG_OLD.md)
 
 ## License
 

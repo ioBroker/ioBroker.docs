@@ -31,6 +31,15 @@ chapters: {"pages":{"de/adapterref/iobroker.device-watcher/README.md":{"title":{
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 2.15.19 (2026-11-28)
+- (copilot) Fix hmiP mains-powered devices (lowBat val === null) being wrongly counted as battery devices (#716)
+- (copilot) Add optional room, function and full path details to notification messages (#743)
+- (copilot) Fix missing/inconsistent translations: typo key mismatch for "Add adapter name in notifications" causing untranslated label, and missing zh-cn/pl entries in lib/translations.js
+- (GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
+- (Brainbug01) Fix adapter update list not being refreshed when `admin.*.info.updatesJson` changes after adapter start
+- (arteck) add https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/743
+- (arteck) fix https://github.com/iobroker-community-adapters/ioBroker.device-watcher/issues/716
+
 ### 2.15.18 (2026-11-16)
 - (softwarecrash) Fix false WLED offline detection by applying the configured timeout only while the connection state is false.
 - (copilot) Adapter requires node.js >= 22.19.0 now
@@ -48,9 +57,6 @@ chapters: {"pages":{"de/adapterref/iobroker.device-watcher/README.md":{"title":{
 
 ### 2.15.14 (2026-05-13)
 * (arteck) fix high i/o
-
-### 2.15.13 (2026-05-13)
-* (arteck) fix new devices
 
 ## License
 

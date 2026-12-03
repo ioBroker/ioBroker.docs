@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.hass/README.md
 title: ioBroker.hass
-hash: phJ2sQDbDPneJiIUpmOpnNgVw3yp+QzrPqApF7bioRs=
+hash: euTDWOC/nX4y9FekfyXy4HNo3CA1S9NBf9Wv2j7gP6c=
 ---
 ![Logo](../../../en/adapterref/iobroker.hass/admin/hass.svg)
 
-![Anzahl der Installationen](http://iobroker.live/badges/hass-stable.svg)
-![NPM-Version](http://img.shields.io/npm/v/iobroker.hass.svg)
-![Test und Freigabe](https://github.com/ioBroker/ioBroker.hass/workflows/Test%20and%20Release/badge.svg)
+![Anzahl der Installationen](https://iobroker.live/badges/hass-stable.svg)
+![NPM-Version](https://img.shields.io/npm/v/iobroker.hass.svg)
+![Testen und Release](https://github.com/ioBroker/ioBroker.hass/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/hass/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.hass.svg)
 
@@ -109,6 +109,13 @@ Bitte schauen Sie hier nach: <https://www.smarthomejetzt.de/mit-iobroker-auf-ein
 
 **Leider nur auf Deutsch, aber [Google Translate funktioniert recht gut.](https://translate.google.com/translate?hl=en\&sl=de\&tl=en\&u=https%3A%2F%2Fwww.smarthomejetzt.de%2Fmit-iobroker-auf-eine-home-assistant-hass-io-installation-und-die-geraete-zugreifen%2F)**
 
+### Sichere Verbindung (wss)
+
+Aktivieren Sie **Secure**, wenn Home Assistant über HTTPS erreichbar ist. Verwendet Home Assistant ein selbstsigniertes Zertifikat oder ein Zertifikat Ihrer eigenen (privaten) CA, schlägt die Verbindung mit `self-signed certificate` oder `self-signed certificate in certificate chain` fehl. In diesem Fall können Sie entweder
+
+- aktivieren Sie **Ignore certificate errors**. Das Zertifikat von Home Assistant wird dann überhaupt nicht geprüft. Verwenden Sie diese Option daher nur in vertrauenswürdigen Netzwerken, oder
+- die Zertifikatsprüfung beibehalten und Node.js dem CA-Speicher Ihres Betriebssystems vertrauen lassen (dort, wo Ihre eigene CA installiert ist): `iobroker object extend system.adapter.hass.0 '{"common":{"nodeProcessParams":["--use-system-ca"]}}'`
+
 ## Entitätsausschlussfilter
 
 Optional kann eingeschränkt werden, welche Home Assistant-Entitäten mit ioBroker synchronisiert werden.
@@ -158,25 +165,34 @@ Der js-controller gibt eine Warnung aus, wenn eine Adapterinstanz mehr Objekte e
 -->
 
 ## Changelog
-### 2.1.1 (2026-09-14)
-- (copilot) Adapter requires node.js >= 22 now
-- (@rockbaer2007) Exclude patterns starting with `entities.` filter single objects (e.g. `entities.*.*.device_class`) without dropping the entity
-- (@rockbaer2007) Reduced resync noise and raised the default object warning limit to 30000 for large installations
-- (@GermanBluefox) State changes received during the initial synchronization are applied afterward instead of being lost
+<!--
+	### **WORK IN PROGRESS**
+-->
+### 2.3.1 (2026-11-30)
+* (@GermanBluefox) The port of Home Assistant (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
 
-### 2.1.0 (2026-05-16)
-* (mokusone) Added optional entity exclude filter with glob patterns, configurable via the admin UI, plus a verbose-logging toggle for inspecting matches
-* (@klein0r) Use `/core/` instead of `/api/` when connecting to supervisor directly (e.g., in ha app)
-* (@klein0r) Use ENV var SUPERVISOR_TOKEN as fallback for password
+### 2.3.0 (2026-11-24)
+* (GermanBluefox) Do not show the misleading 'Allowed field keys' hint for services without fields (#79)
+* (GermanBluefox) Added the option "Ignore certificate errors" to connect to Home Assistant with a self-signed certificate (#88)
+* (GermanBluefox) Fixed the issues reported by the repository checker (#217)
 
-### 2.0.4 (2026-05-05)
-* (@GermanBluefox) Tried to keep the custom settings of the objects when updating them with new data from HASS
+### 2.2.1 (2026-11-18)
+* (GermanBluefox) Avoid unhandled promise rejections (DB closed) during shutdown (#184)
 
-### 2.0.3 (2026-04-02)
-* (@GermanBluefox) Adapter was updated and migrated to TypeScript
-* (@Titanium177) Added roles for states and added debouncing for reading states from hass
+### 2.2.0 (2026-11-15)
+- (@GermanBluefox) State changes received during a resync or after a reconnect are no longer overwritten by the older snapshot
+- (@GermanBluefox) An invalid access token stops the connection attempts instead of retrying every 3 seconds
+- (@GermanBluefox) Requests pending when the connection is lost now fail with "connection lost" instead of never being answered
 
-### 1.4.0 (2023-01-03)
-* (Apollon77) Added more guidance logging when setting services incorrectly
-* (Apollon77) Prevent crashes when attributes contain "." at the end of their names
-* (Apollon77) Added logging for state updates for unknown objects
+### 2.1.2 (2026-10-13)
+- (@GermanBluefox) Fixed the build: 2.1.1 was not published to npm
+
+Older changes can be found in CHANGELOG_OLD.md.
+
+## License
+
+The MIT License (MIT)
+
+Copyright (c) 2018-2026 bluefox <dogafox@gmail.com>
+
+See [LICENSE](https://github.com/ioBroker/ioBroker.hass/blob/master/LICENSE).

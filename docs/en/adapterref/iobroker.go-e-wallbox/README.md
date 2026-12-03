@@ -1,11 +1,16 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.go-e-wallbox/README.md":{"title":{"en":"ioBroker.go-e-wallbox"},"content":"en/adapterref/iobroker.go-e-wallbox/README.md"},"en/adapterref/iobroker.go-e-wallbox/docs/DEVELOPMENT.md":{"title":{"en":"Development notes"},"content":"en/adapterref/iobroker.go-e-wallbox/docs/DEVELOPMENT.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.go-e-wallbox/README.md":{"title":{"en":"ioBroker.go-e-wallbox"},"content":"en/adapterref/iobroker.go-e-wallbox/README.md"},"en/adapterref/iobroker.go-e-wallbox/DEVELOPMENT.md":{"title":{"en":"Development notes"},"content":"en/adapterref/iobroker.go-e-wallbox/DEVELOPMENT.md"}}}
 ---
 ![Logo](admin/go-e-wallbox.png)
 
 # ioBroker.go-e-wallbox
 
-**English** · [Deutsch](https://github.com/BenZ-ITS/ioBroker.go-e-wallbox/blob/main/docs/de/README.md)
+**English** · [Deutsch](https://github.com/BenZ-ITS/ioBroker.go-e-wallbox/blob/main/doc/de/README.md)
+
+> **Status:** This adapter is maintained for the author's own use only. It is not listed in the ioBroker adapter
+> repository, and the npm package is deprecated and gets no new versions. Issues and feature requests are welcome on
+> [GitHub](https://github.com/BenZ-ITS/ioBroker.go-e-wallbox/issues). If you are looking for a ready-to-use go-e
+> adapter, use one of the adapters in the ioBroker adapter list.
 
 Lean device mirror for **go-e Charger** wallboxes ([manufacturer website](https://go-e.com/en/)).
 
@@ -31,9 +36,9 @@ If you want a ready-made PV surplus controller, an adapter with built-in control
 
 > **Tested with:** go-eCharger **V4**, firmware **60.5** – reading, writing a changed value, rejecting invalid values
 > and picking up changes made in the go-e app. **No other model or firmware version has been tested.** Other devices
-> with the local HTTP API v2 will probably work, but states may be missing or behave differently. Reports are welcome.
+> with the local HTTP API v2 will probably work, but states may be missing or behave differently.
 
-Support for the legacy API v1 (older hardware) is planned; the state layout will stay the same.
+Chargers that only offer the legacy API v1 (older hardware) are not supported.
 
 ## Installation
 
@@ -44,10 +49,8 @@ host name.
 
 ### 2. Install the adapter
 
-Open **Adapters** in the admin interface, search for **go-e-wallbox** and install it. Leave "Create instance" checked.
-
-The adapter is not listed in the ioBroker adapter repository yet. Until it is, and for test versions, install it from
-a package file as described in [docs/DEVELOPMENT.md](/#/docs/adapterref/iobroker.go-e-wallbox/docs/DEVELOPMENT.md#installing-a-package-file).
+The adapter is not listed in the ioBroker adapter repository. Install it from a package file as described in
+[DEVELOPMENT.md](/#/docs/adapterref/iobroker.go-e-wallbox/DEVELOPMENT.md#installing-a-package-file).
 
 ### 3. Configure the instance
 
@@ -63,7 +66,7 @@ enabled.
 
 ### Update
 
-Update the adapter on the **Adapters** page. Instance and settings are kept.
+Install the package file of the newer version the same way. Instance and settings are kept.
 
 ### Uninstall
 
@@ -136,15 +139,7 @@ their value changes, so a short poll interval does not flood the system.
 
 ## Development
 
-```bash
-npm install
-npm run check   # type check
-npm run lint
-npm test        # unit and package tests
-npm run test:integration   # starts the adapter in a real js-controller
-```
-
-Architecture, conventions and the release procedure are described in [docs/DEVELOPMENT.md](/#/docs/adapterref/iobroker.go-e-wallbox/docs/DEVELOPMENT.md).
+See [DEVELOPMENT.md](/#/docs/adapterref/iobroker.go-e-wallbox/DEVELOPMENT.md).
 
 ## Changelog
 
@@ -152,6 +147,19 @@ Architecture, conventions and the release procedure are described in [docs/DEVEL
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- New versions are published as GitHub releases only (package file attached), no longer on npm.
+
+### 0.1.5 (2026-11-29)
+
+- `settings.ledBrightness` now has the role `level` (the wallbox uses 0–255, not percent), `pv.useSurplus` the role
+  `switch.enable`
+- Errors in background tasks (polling, restoring a refused value) are logged instead of restarting the adapter
+- German readme moved to `doc/de/`, development notes to `DEVELOPMENT.md`; the documentation is registered in
+  `io-package.json`
+- Updated the test framework (`@iobroker/testing` 6.3.4)
+
 ### 0.1.4 (2026-11-17)
 
 - State and channel names in all languages of ioBroker

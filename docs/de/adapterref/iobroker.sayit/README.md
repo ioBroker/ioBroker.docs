@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.sayit/README.md
 title: ioBroker Sayit-Adapter
-hash: A6qaHOVK/4pRMXRx+uRimgtJ8twX99PPlctxbYNK8Vk=
+hash: YXvMlzUB2XCK4a3BVLICl5FRDJDJO3+MTphl81OqyF8=
 ---
 ![Logo](../../../en/adapterref/iobroker.sayit/admin/sayit.png)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/sayit-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.sayit.svg)
-![Test und Freigabe](https://github.com/ioBroker/iobroker.sayit/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/ioBroker/iobroker.sayit/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/sayit/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.sayit.svg)
 
@@ -21,7 +21,23 @@ Der SayIt-Adapter kann Text in Sprache umwandeln und auf bestimmten Geräten wie
 
 ## Konfiguration
 
-Tatsächlich werden folgende Ausgaben unterstützt:
+### Ausgänge
+
+Eine Instanz kann einen Text gleichzeitig auf mehreren Ausgängen abspielen, z. B. auf einem Fully-Kiosk-Tablet, in den Browsern und auf Bluetooth-Lautsprechern.
+Die Ausgänge werden im Reiter `Outputs` konfiguriert: Jeder Ausgang hat einen eigenen Typ, ein eigenes Gerät, eine eigene Lautstärke und einen eigenen Ankündigungston.
+Die Stimme (Engine), der Cache und der Webserver sind für alle Ausgänge gleich.
+
+- **Aktiv**: Ein Ausgang, der ausgeschaltet ist, spielt nichts ab.
+- **Spielt die Texte für alle ab**: Die Texte von `tts.text`, `say`, `speak` und `playSound` werden gleichzeitig auf allen Ausgängen mit dieser Option abgespielt. Ohne diese Option spielt der Ausgang nur seine eigenen Texte ab (z. B. ein Telefonanruf mit Asterisk, der nicht bei jedem Text klingeln soll).
+- **Lautstärke**: Die Lautstärke des Ausgangs in %. Ist das Feld leer, wird die Lautstärke des Textes (z. B. `de;80;Hallo`) oder des Datenpunkts `tts.volume` verwendet. Eine Lautstärke, die beim Text oder bei der Nachricht angegeben ist, hat Vorrang vor der Lautstärke des Ausgangs.
+- **Name**: Jeder aktive Ausgang erhält den Datenpunkt `sayit.N.outputs.<name>.text`, über den ein Text nur auf diesem Ausgang abgespielt wird (mit denselben Präfixen wie `tts.text`). Der Name darf Leerzeichen und Umlaute enthalten; Leerzeichen und Punkte werden in der ID zu `_`. Ändert sich der Name, erhält der Datenpunkt den neuen Namen und der alte wird gelöscht.
+
+Der nächste Text startet, wenn der langsamste Ausgang mit dem aktuellen Text fertig ist. Ein Ausgang, der fehlschlägt (z. B. ein Tablet, das ausgeschaltet ist), hält die anderen nicht an; der Fehler wird protokolliert.
+
+Der einzelne Ausgang der Versionen bis 5.9.0 wird beim ersten Start zum ersten Ausgang (die Instanz startet dabei einmal neu).
+Die alten Einstellungen bleiben in der Konfiguration erhalten, sodass eine ältere Version auch nach einem Downgrade noch funktioniert, allerdings mit den Einstellungen zum Zeitpunkt des Updates.
+
+Folgende Ausgangstypen werden unterstützt:
 
 - _Browser_ – der Browser spielt den Text innerhalb des geöffneten Bereichs ab. `iobroker.vis` Seite. Sie wird von nahezu allen Desktop-Browsern und einigen mobilen Browsern unterstützt. Wenn „Vis-Instanzen“ auf _Aura-Dashboards_ eingestellt ist, wird der Text stattdessen in den geöffneten [Aura-](https://github.com/hdering/ioBroker.aura) Dashboards angezeigt. „Browserinstanz“ akzeptiert dann eine durch Kommas getrennte Liste von Aura-Client-IDs. `FFFFFFFF` für jedes Dashboard.
 
@@ -42,6 +58,8 @@ Tatsächlich werden folgende Ausgaben unterstützt:
 - _WiiM / LinkPlay_ – Textwiedergabe auf einer WiiM, einem Arylic oder einem anderen LinkPlay-basierten Streamer mit dem [WiiM-](https://github.com/KaiIOB/ioBroker.wiim) Adapter. Auf Arylic-Geräten mit Firmware 4.6.415145 oder neuer und anderen LinkPlay-Geräten wird der Link zur Datei im Status gespeichert. `playPromptUrl` Der Streamer unterstützt diese Funktion nicht. Die Datei wird als Benachrichtigung abgespielt: Die aktuelle Wiedergabe wird unterbrochen und anschließend fortgesetzt. `playPromptUrl` Der Link wird also in den Zustand geschrieben. `play_URL` Die aktuelle Wiedergabe wird nach der Ansage angehalten und nicht fortgesetzt. Die Ansage wird mit der aktuellen Lautstärke des Streamers wiedergegeben. Stellen Sie sicher, dass der Webadapter aktiviert ist, damit der Streamer die generierten MP3-Dateien lesen kann.
 
 - _Assistentensatelliten_ – Text wird über die Sprachsatelliten des [Assistentenadapters](https://github.com/ioBroker/ioBroker.assistant) wiedergegeben. Wählen Sie die Instanz aus (z. B. `assistant.0`) den Text auf allen Satelliten (Zustand) abzuspielen `tts.text`) oder ein Satellit (Staat `satellites.<id>.tts` Der Text wird mit der in sayit ausgewählten Stimme vorgelesen. Der Assistant-Adapter spielt lediglich die generierte MP3-Datei ab und benötigt daher [ffmpeg](https://ffmpeg.org/) auf dem Hostsystem. Stellen Sie sicher, dass der Web-Adapter aktiviert ist, damit der Assistant-Adapter die generierten MP3-Dateien lesen kann.
+
+- _Bluetooth-Lautsprecher (bluetooth-player)_ - spielt Text auf den Bluetooth-Lautsprechern des Adapters [bluetooth-player](https://github.com/ioBroker/ioBroker.bluetooth-player) ab. Wählen Sie die Instanz (z. B. `bluetooth-player.0`) aus, um den Text auf allen Lautsprechern oder auf einem einzelnen Lautsprecher abzuspielen. sayit sendet die Nachricht `announce` und wartet auf deren Antwort, die angibt, ob der Text gehört wurde (z. B. der Fehler "Bluetooth not connected" eines Lautsprechers, der ausgeschaltet ist). Ältere Versionen von bluetooth-player erhalten stattdessen den Datenpunkt `control.announce` oder `speakers.<id>.announce`. Der Adapter liest die erzeugte Datei aus dem Dateispeicher von ioBroker, daher ist kein Webserver erforderlich (auch dann nicht, wenn bluetooth-player auf einem anderen Host läuft). Der Text wird über die laufende Wiedergabe (Radio, Music Assistant, AirPlay) abgespielt, die danach weiterläuft. Die Lautstärke von sayit (`tts.volume`) ist die Lautstärke der Ankündigung.
 
 - _Alexa_ – Text auf einem Echo-Gerät (oder einer Gruppe) mit dem [Alexa2-](https://github.com/Apollon77/ioBroker.alexa2) Adapter vorlesen. Alexa spricht den Text mit ihrer **eigenen Stimme** , daher werden die Stimme (Engine) von sayit, der Cache und der Ansageton nicht verwendet und Audiodateien (MP3, WAV) können nicht abgespielt werden. Der Text wird im Zustand gespeichert. `Commands.speak` oder `Commands.announcement` (Mit dem Alexa-Signalton, nur wenn Benachrichtigungen für das Gerät aktiviert und „Nicht stören“ deaktiviert sind). Längere Texte werden in Blöcke von 250 Zeichen unterteilt, die Lautstärke wird vor dem Text eingestellt und anschließend vom Alexa2-Adapter wiederhergestellt. Da Alexa über die Cloud spricht, kann sayit die Textdauer nur schätzen, bevor der nächste Text gesendet wird.
 
@@ -72,8 +90,19 @@ Online:
 - Google: Englisch, Deutsch, Russisch, Italienisch, Spanisch, Französisch;
 - Yandex: Russisch. Um Yandex Voices zu nutzen, müssen Sie hier einen API-Schlüssel anfordern: <https://tech.yandex.ru/speechkit/cloud/doc/dg/concepts/About-docpage/> . \[Dieser Dienst wird am 1. Januar 2019 eingestellt und durch Yandex.Cloud ersetzt.] Um Yandex.Cloud zu nutzen, registrieren Sie sich hier: \[ <https://cloud.yandex.ru/> ], installieren Sie die SpeechKIT-API in der Cloud und rufen Sie das Authentifizierungstoken und die Ordner-ID gemäß der API-Anleitung ab.
 - FreeTTS: Über 400 Stimmen in mehr als 75 Sprachen, bereitgestellt von <https://freetts.org> . Die Sprache wird nicht von der Engine, sondern von der jeweiligen Stimme ausgewählt. `de-DE-KatjaNeural` Ein API-Schlüssel von der [Preisseite](https://freetts.org/pricing) ist erforderlich. Die kostenlose Version des Dienstes fügt jedem Text den gesprochenen Hinweis „Generiert mit freeTTS.org“ hinzu und kann daher nicht für Ansagen verwendet werden.
+- OpenRouter: Die Text-to-Speech-Modelle vieler Anbieter (z. B. ElevenLabs, Google Gemini, Mistral, Microsoft, Deepgram)
+  mit einem API-Schlüssel von [openrouter.ai](https://openrouter.ai/settings/keys). Die Sprachausgabe kostet Guthaben des OpenRouter-Kontos.
+  Der Schlüssel kommt, wie bei admin und javascript, aus:
+
+  - den systemweiten KI-Einstellungen (admin: Systemeinstellungen → KI, admin 8.3.6 oder neuer), sofern deren Anbieter OpenRouter ist (Standard),
+  - einem Eintrag aus dem zentralen Credential-Speicher (admin: Einstellungen → Credentials, admin 7.9 oder neuer), z. B. `system.credentials.openrouter`,
+  - oder den Einstellungen von sayit (manuell).
+
+  Die Modelle und ihre Stimmen werden im Konfigurationsdialog von OpenRouter eingelesen. Manche Modelle (z. B. Gemini, Fish Audio) nehmen Anweisungen für die Tonlage entgegen, etwa "ruhig und freundlich", manche können die Geschwindigkeit ändern.
 - Cloud: Um Cloud Voices nutzen zu können, müssen Sie es konfigurieren und ausführen lassen. `cloud` Adapter oder App-Schlüssel direkt in den Einstellungen eingeben
-- Amazon Web Services Polly: Um AWS Polly-Stimmen zu verwenden, müssen Sie [hier](https://console.aws.amazon.com/iam/home) einen Zugriffsschlüssel und einen geheimen Schlüssel erstellen. Die Amazon-Dokumentation finden Sie [hier](http://docs.aws.amazon.com/general/latest/gr/managing-aws-access-keys.html) .
+- Amazon Web Services Polly:
+  Um die AWS-Polly-Stimmen zu nutzen, müssen Sie hier einen Access Key und einen Secret Key erstellen [hier](https://console.aws.amazon.com/iam/home). Die Amazon-Dokumentation finden Sie [hier](http://docs.aws.amazon.com/general/latest/gr/managing-aws-access-keys.html).
+  Die Schlüssel und die Region können in den Einstellungen von sayit eingetragen oder aus einem Eintrag des zentralen Credential-Speichers übernommen werden (admin: Einstellungen → Credentials, Vorlage "AWS", admin 7.9.13 oder neuer), z. B. `system.credentials.aws`.
 
 Offline:
 
@@ -97,7 +126,7 @@ Das Feld `Test text` Das Feld ist mit einem Testsatz in der Sprache der ausgewä
 
 Der Text wird lediglich generiert, aber nicht abgespielt. Der Test funktioniert daher auch ohne verfügbaren Player. Im Dialogfeld werden Größe und Dauer der generierten Datei angezeigt und versucht, diese in einem neuen Browsertab zu öffnen, damit Sie sie anhören können. Hierfür muss der Browser Pop-ups für die ioBroker-Administration zulassen.
 
-Um die Generierung **und** Wiedergabe gleichzeitig zu testen, verwenden Sie die Schaltfläche `Test` auf der Registerkarte `Player` Die
+Um die Generierung **und** die Wiedergabe gemeinsam zu testen, verwenden Sie die Schaltfläche `Test` eines Ausgangs im Reiter `Outputs`.
 
 ### Cloud- und Amazon Web Services Polly-Textformatierung
 
@@ -132,7 +161,8 @@ Es wird dazu führen `myCustomPlayer --option "/opt/iobroker/node_modules/iobrok
 
 Der SayIt-Adapter kann nicht eigenständig verwendet werden. Er muss über einen JavaScript-Adapter oder über „vis“ mit einem spezifischen Widget gesteuert werden. Nach der Erstellung der Adapterinstanz finden Sie die folgenden Objekte:
 
-- `sayit.N.tts.text`: Zu sprechender Satz.
+- `sayit.N.tts.text`: Satz, der auf allen Ausgängen gesprochen wird, die die Texte für alle abspielen.
+- `sayit.N.outputs.<name>.text`: Satz, der nur auf diesem Ausgang gesprochen wird (ein Datenpunkt für jeden aktiven Ausgang).
 - `sayit.N.tts.volume` Lautstärke, die beim Abspielen des Satzes verwendet wird.
 - `sayit.N.tts.playing` Gibt „true“ zurück, wenn gerade ein Text abgespielt wird, andernfalls „false“. Wird nur für die Wiedergabemodi „Windows“ und „System“ unterstützt.
 - `sayit.N.tts.cachetext` Dieser Satz wird zwischengespeichert und kann dann offline verwendet werden. Sie können beispielsweise manuell „Kein Internet“ eingeben. Wenn ein Ping an google.com negativ ausfällt, schreiben Sie „Kein Internet“ in „tts.text“, und der Satz wird vorgelesen. Der Cache muss natürlich aktiviert sein.
@@ -156,16 +186,20 @@ Mit `sendTo` Sie können weitere verschiedene Parameter senden, wie zum Beispiel
 ```javascript
 sendTo('sayit.0', 'say', {
     text: 'Hello',
-    sonosDevice: 'Wohnzimmer', // optional, if not defined, the device from configuration will be used
-    engine: 'Google-de', // optional, if not defined, the device from configuration will be used
-    type: 'sonos', // optional, if not defined, the device from configuration will be used
-    volume: 20, // optional, if not defined, the device from configuration will be used
+    sonosDevice: 'sonos.0.root.192_168_1_55', // optional: plays only on the Sonos output, on this device
+    engine: 'Google-de', // optional, if not defined, the engine from configuration will be used
+    volume: 20, // optional, if not defined, the volume of each output will be used
 });
 ```
+
+Eine Geräteoption (`sonosDevice`, `fullyDevice`, `browserInstance`, ...) spielt den Text nur auf dem Ausgang dieses Typs ab (dem ersten), und zwar mit diesem Gerät statt mit dessen eigenem. Ohne eine solche Option wird der Text auf allen Ausgängen abgespielt, die die Texte für alle abspielen. Bei einem Callback spielt die Option `type` den Text auf einem Ausgang dieses Typs nur mit den Optionen der Nachricht ab (wie die Schaltfläche `Test` eines Ausgangs).
 
 ### Nachrichten für Skripte und KI-Agenten
 
 `sendTo('sayit.0', 'help', {})` Antworten `{ help, commands }`: eine Beschreibung aller Nachrichten (z. B. `say` mit allen seinen Parametern) für KI-Agenten (z. B. pi-agent) und Skriptautoren sowie die Liste aller Befehle mit `write` (`true` (wenn der Befehl eine Wirkung hat, z. B. etwas abspielt).
+
+Die Befehle `speak {text, device?, room?, volume?, language?, priority?}`, `playSound {url | file, device?, room?,
+volume?}` und ` synthesize {text, language?, voice?}` folgen dem gemeinsamen Katalog der ioBroker-Befehle (Familie ` speech `): Sie antworten mit `{ok: true, devices}` (` synthesize `: `{data, contentType}` mit Base64-Audio) oder `{error, reason}`, und ` help ` kennzeichnet sie mit ` standard`.
 
 ### Prioritäten
 
@@ -203,6 +237,12 @@ Die Sprache ist Teil der Stimme, daher existiert nur ein Engine-Name. Die Stimme
 - **Piper** – Server, Stimme, Lautsprecher und Geschwindigkeit werden aus der Instanzkonfiguration übernommen.
 
 Wie bei FreeTTS ist die Sprache Teil der Stimme, z. B. `de_DE-thorsten-high` Wird keine Stimme ausgewählt, wird die Standardstimme des Servers verwendet.
+
+#### OpenRouter
+
+- **openrouter** - Modell, Stimme, Anweisungen und Geschwindigkeit werden aus der Konfiguration der Instanz übernommen
+
+Das Modell und die Stimme, z. B. `elevenlabs/eleven-v3` und `sarah`, werden im Konfigurationsdialog ausgewählt. Wählen Sie eine Stimme, die zur Sprache der Texte passt. Modelle, die keine mp3-Datei liefern (Google Gemini), liefern eine WAV-Datei, die in mp3 umgewandelt wird. Modelle, die weder mp3 noch WAV liefern, werden nicht angeboten. Aktivieren Sie den Cache, damit jeder Text nur einmal bezahlt wird.
 
 #### Yandex
 
@@ -349,31 +389,30 @@ Wie bei FreeTTS ist die Sprache Teil der Stimme, z. B. `de_DE-thorsten-high` Wir
 -->
 
 ## Changelog
+### 5.10.0 (2026-11-28)
+- (@GermanBluefox) One instance plays a text on several outputs at the same time (e.g. Fully Kiosk tablet, browsers and Bluetooth speakers): the tab "Outputs" lists them, each with its own type, device, volume and announcement; only the voice and the cache are the same for all. The single output of the older versions becomes the first output
+- (@GermanBluefox) Every active output has the state `outputs.<name>.text`, which plays a text only on this output; an output can be excluded from the texts for all
+- (@GermanBluefox) `speak` and `playSound` find the device or the room among the devices of all outputs and answer with the outputs that played
+- (@GermanBluefox) Fixed: on Windows the outputs "System" and "Windows default" did not find cmdmp3, SayStatic and nircmd
+- (@GermanBluefox) The checkbox "Active" is shown in the header of every output (with admin, which supports `titleCheckbox`); the help of "Announce" is translated
+
+### 5.9.0 (2026-11-28)
+- (@GermanBluefox) The test buttons of the settings report why nothing was played (e.g. no device selected) instead of "Ok"
+- (@GermanBluefox) Bluetooth speakers: sayit waits for the answer of bluetooth-player, so the test button tells why the text was not heard (e.g. "Bluetooth not connected"), and the next text starts right after the announcement
+- (@GermanBluefox) "Test text generation" plays the generated sound in the settings dialog (needs a json-config with `audio` in the answer of `sendTo`), older versions of admin open it in a new window as before
+- (@GermanBluefox) Added OpenRouter as a new TTS engine: the text-to-speech models of many providers (ElevenLabs, Google Gemini, Mistral, Microsoft, ...) with one API key. The key can come from the system-wide AI settings, from the central credential store or from the settings of sayit
+- (@GermanBluefox) AWS Polly can take the keys and the region from a credential of the central credential store
+- (@GermanBluefox) The announcement selector of the settings has a label and a hint; a test with an announcement answers after the text, not after the announcement
+- (@GermanBluefox) Added the output type "Bluetooth speakers" for the speakers of the bluetooth-player adapter: the text is played over the current playback, which continues afterward
+
+### 5.8.0 (2026-11-23)
+- (@GermanBluefox) Added the standard commands of the shared catalog: speech.speak, speech.playSound, speech.synthesize
+
+### 5.7.1 (2026-11-21)
+- (@GermanBluefox) Corrected sonos browsing
+
 ### 5.7.0 (2026-11-19)
 - (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
-
-### 5.6.1 (2026-11-18)
-- (@GermanBluefox) Fixed: WiiM streamers use the state play_URL, as they do not support playPromptUrl (#537)
-
-### 5.6.0 (2026-11-04)
-- (copilot) Adapter requires node.js >= 22.19.0 now
-- (@GermanBluefox) Fixed: the announcement sound was overwritten by the following text, so external players (e.g. Squeezebox) said the text twice (#527)
-- (@GermanBluefox) Added the output type "WiiM / LinkPlay" for the streamers of the wiim adapter
-- (@GermanBluefox) Added the output type "Assistant satellites" for the voice satellites of the assistant adapter
-- (@GermanBluefox) Added the output type "Alexa" for the Echo devices of the alexa2 adapter
-- (@GermanBluefox) Added the output type "Bose SoundTouch" with the notification interface of the speaker, which resumes the playback
-- (@GermanBluefox) Added the output type "Kodi" for the kodi adapter
-- (@GermanBluefox) Added the output type "Asterisk (phone call)": the text is played in a phone call of the asterisk adapter
-- (@GermanBluefox) The configuration shows a hint for the output types, which do not restore the playback (Google Home, Kodi)
-
-### 5.5.0 (2026-10-27)
-* (@hdering) Added the Aura dashboards as a target of the output type "Browser" (#518)
-* (@GermanBluefox) Added the output type "Fully Kiosk Browser" for the tablets of the fullybrowser adapter
-
-### 5.4.0 (2026-10-23)
-* (@GermanBluefox) Updated packages
-* (@GermanBluefox) Added the output type "Squeezebox" for the players of the squeezeboxrpc adapter (#5)
-* (@GermanBluefox) Added Piper as a new local TTS engine, e.g. with the voices of Thorsten-Voice (#398)
 
 ## License
 

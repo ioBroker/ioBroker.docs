@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.miner/README.md
 title: ioBroker.miner
-hash: Tko6wkB3YOM4hBBCIO7zchEoIqNrjeWBooxTgmWVdAk=
+hash: hLUPegLVhJwtJ65laLfh8rv+aw86/d4PWk+Fnh6iBTQ=
 ---
 ![Logo](../../../en/adapterref/iobroker.miner/admin/miner.png)
 
@@ -12,7 +12,7 @@ hash: Tko6wkB3YOM4hBBCIO7zchEoIqNrjeWBooxTgmWVdAk=
 ![Anzahl der Installationen](https://iobroker.live/badges/miner-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/miner-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.miner.png?downloads=true)
-![Test und Freigabe](https://github.com/SimonFischer04/ioBroker.miner/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/SimonFischer04/ioBroker.miner/workflows/Test%20and%20Release/badge.svg)
 ![Abdeckungsstatus](https://coveralls.io/repos/github/SimonFischer04/ioBroker.miner/badge.svg?branch=main)
 
 # ioBroker.miner
@@ -78,6 +78,34 @@ Avalon Nano 3/3S Miner zählen die Laufzeit ihres Staubfilters seit der letzten 
 - Nach der Filterreinigung setzen Sie die Erinnerung zurück: Drücken Sie in den Geräteeinstellungen (hinter der Steuerungstaste des Geräts im Geräte-Manager) auf „Filtererinnerung zurücksetzen“ oder stellen Sie die entsprechende Option ein. `custom.filter.reset` Zu `true` Dies entspricht der Funktion „Filter löschen“ in der Avalon Family App: Es sendet die Daten an den Miner. `ascset|0,filter-clean,1` Befehl, der seine Filterlaufzeit wieder auf 0 zurücksetzt.
 
 Die Firmware-Prüfungen für BOS verwenden den zuletzt gemeldeten Steuerplatinentyp und die installierte Version, auch wenn das Gerät offline oder deaktiviert ist. Ein BOS-Gerät muss seine Identität mindestens einmal gemeldet haben. Die Avalon-Update-Prüfungen decken derzeit nur das genaue Nano-3-Modell ab: die App `nano3` Der Feed verfügt über keine verifizierte Kompatibilität mit Nano 3S, daher ist der Update-Status von Nano 3S weiterhin unbekannt.
+
+### MCP und Agenten-Hilfe
+
+Dieser Adapter macht `common.supportedMessages.help` bekannt und beantwortet Hilfeanfragen über den ioBroker-Nachrichtenbus. Die Antwort beschreibt die Datenpunkte der Instanz, beschreibbare Steuerelemente und die aktuelle Einstellung für die automatische Update-Prüfung. Agenten wie pi-agent können sie über `adapter_help` lesen. [pi-agent-Dokumentation](https://github.com/sadam6752-tech/ioBroker.pi-agent#commands-to-other-adapters)
+
+Verwenden Sie in einem ioBroker-JavaScript-Skript die Nummer der Instanz, die Sie abfragen möchten.
+
+```javascript
+sendTo('miner.0', 'help', {}, response => log(response.help));
+```
+
+Die Antwort ist `{ help, commands }`. Die Zeichenkette `help` beschreibt, wie der Adapter verwendet wird, und `commands` enthält `{ command: 'help', write: false }`. Agenten steuern Miner, indem sie die dokumentierten Datenpunkte mit `ack: false` schreiben.
+
+#### Wiederverwendbarer Prompt für Claude oder Codex
+
+```text
+Add ioBroker agent help to this adapter. Inspect its message handlers, io-package.json, configuration, and state definitions first.
+
+For an adapter that handles messages, set common.supportedMessages.help to true in io-package.json and preserve existing flags. Make sure the adapter receives messages and replies to sendTo('<instance>', 'help', {}, callback) through the original callback. Return { help, commands }.
+
+Write help in English. Describe the adapter's purpose, its instance-specific state paths, read-only states, and writable states with their types, units, allowed values, and effects. Explain which features depend on the instance settings or hardware. Use the requested instance's namespace. For each agent-facing sendTo command, document its payload and response, including errors. Add an entry { command, write } for each of those commands. Mark help as write: false and any command with side effects as write: true.
+
+Add practical “How to act” guidance for identifying the right device, checking its status, and confirming consequential changes. Build the reply from the adapter's documented capabilities and relevant settings. Keep credentials and private configuration out of the reply, and keep help itself read-only.
+
+Verify the discovery flag, a real help callback, and the behavior of existing handlers. Document a sendTo example in the README. For a web-only adapter, provide the help through common.desc on the states declared in instanceObjects.
+```
+
+Weitere Implementierungen desselben Nachrichtenvertrags sind in [Frigate](https://github.com/iobroker-community-adapters/ioBroker.frigate/blob/main/src/lib/help.ts) und [YouTube Remote](https://github.com/ioBroker/ioBroker.youtube-remote/blob/main/src/lib/help.ts) verfügbar.
 
 ## Objektmodell
 
@@ -198,11 +226,11 @@ Einige Kanäle sind hardwareabhängig, z. B. einer pro Hashboard: Sie werden ers
 
 Sobald mehrere Miner-Typen dieselbe Funktion unterstützen, wird diese in die gemeinsamen Zustände verschoben (z. B. `control`), und die alten `custom` Der Status wurde entfernt.
 
-| Bergmann           | Zustand                                                                                                                                                                                                                                                                              | Anmerkungen                                                                                                                                                                                                                                                                                                                  |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Avalon             | `custom.light.on`, `custom.light.effect`, `custom.light.brightness`, `custom.light.colorTemperature`, `custom.light.color`                                                                                                                                                           | `effect` Der zuletzt verwendete Effekt bleibt erhalten, solange das Licht ausgeschaltet ist, und wird beim Einschalten wiederverwendet; die Auswahl eines Effekts schaltet das Licht auch ein.                                                                                                                               |
-| Avalon             | `custom.lcd.on`                                                                                                                                                                                                                                                                      | Display ein/aus                                                                                                                                                                                                                                                                                                              |
-| Avalon             | `custom.filter.runtime`, `custom.filter.cleanDue`, `custom.filter.reset`                                                                                                                                                                                                             | Erinnerung an den Staubfilter, siehe [Avalon-Erinnerung an den Staubfilter](#avalon-dust-filter-reminder)                                                                                                                                                                                                                    |
+| Bergmann          | Zustand                                                                                                                                                                                                                                                                              | Anmerkungen                                                                                                                                                                                                                                                                                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Avalon            | `custom.light.on`, `custom.light.effect`, `custom.light.brightness`, `custom.light.colorTemperature`, `custom.light.color`                                                                                                                                                           | `effect` Der zuletzt verwendete Effekt bleibt erhalten, solange das Licht ausgeschaltet ist, und wird beim Einschalten wiederverwendet; die Auswahl eines Effekts schaltet das Licht auch ein.                                                                                                                                 |
+| Avalon            | `custom.lcd.on`                                                                                                                                                                                                                                                                      | Display ein/aus                                                                                                                                                                                                                                                                                                                |
+| Avalon            | `custom.filter.runtime`, `custom.filter.cleanDue`, `custom.filter.reset`                                                                                                                                                                                                             | Erinnerung an den Staubfilter, siehe [Avalon-Erinnerung an den Staubfilter](#avalon-dust-filter-reminder)                                                                                                                                                                                                                      |
 | Brains OS (`bos`) | `custom.hashboard<id>.*`: `enabled`, `chipsCount`, `chipType`, `highestChipTemp`, `boardTemp`, `lowestInletTemp`, `highestOutletTemp`, `lowestWaterInletTemp`, `highestWaterOutletTemp`, `voltage`, `frequency`, `hashrate`, `nominalHashrate`, `model`, `boardName`, `serialNumber` | Nur lesbar, ein Kanal pro Hashboard (z. B. `custom.hashboard1` Brainins OS meldet Chipdaten nur pro Board, nicht pro Chip: `highestChipTemp` ist der heißeste Chip auf dem Board. Temperaturen in °C, Spannung in V, Frequenz in MHz, Hashrate in H/s; die Wassertemperaturen werden nur bei wassergekühlten Minern angegeben. |
 
 ## Credits
@@ -215,6 +243,7 @@ Sobald mehrere Miner-Typen dieselbe Funktion unterstützen, wird diese in die ge
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (codex) **NEW**: Agents can discover the miner adapter's states and controls through the read-only `help` message.
 * (claude) **NEW**: Avalon: dust filter reminder. The filter runtime since the last cleaning is shown as `custom.filter.runtime` and on the device card; once it reaches the reminder interval of the device settings (default 30 days, 0 = off), `custom.filter.cleanDue` turns `true` and an ioBroker notification is raised. After cleaning, reset it with the "Reset Filter Reminder" device control or `custom.filter.reset`, like "Filter Clear" in the Avalon Family app. Custom features can now raise notifications, and read-only ones are shown on the device card
 * (claude) **NEW**: Avalon: control the LED light (on/off, effect, brightness, color temperature, color) and the display (on/off), as states under `custom.light` / `custom.lcd` and in the device manager behind the device's control button. They come with the existing poll request, so they cost no extra round-trip
 * (claude) **NEW**: Avalon: `control.profile` (and the profile in the device manager) now shows the miner's active work mode, also when it was changed elsewhere, e.g. in the Avalon Family app. It comes with the existing poll request. A work mode the miner rejects is now logged as an error

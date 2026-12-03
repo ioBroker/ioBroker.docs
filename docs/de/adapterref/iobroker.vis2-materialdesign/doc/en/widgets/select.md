@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/select.md
 title: Auswählen und Autovervollständigen
-hash: SfBypcayba3PRD5a83XPnosW8xv2w/b2Xx/8oLza7jU=
+hash: YpdxWXbENCAhP+3Xn528+sJVCm77gzt5CVPxAfSY8XQ=
 ---
 # Auswählen und Autovervollständigen
 
@@ -84,11 +84,13 @@ Solange die Bildschirmtastatur noch ein Wort eingibt, haben die Tasten Enter und
 
 ## Nur lesend, gesperrt und PIN-geschützt
 
-**Der Schreibschutz** kann an einen Zustand gebunden werden: Durch das daneben stehende Kontrollkästchen und das Bindungssymbol von vis-2 wird das Feld in eine Bindung umgewandelt. `{0_userdata.0.automatik}` blockiert das Widget, solange der Zustand aktiviert ist; `{a:0_userdata.0.automatik;!a}` Kehrt das um und blockiert es, solange der Zustand deaktiviert ist. Eine gebundene Zeichenkette `true` oder `1` Zählt als aktiviert. Neu bei **„Auswählen“** und **„Automatische Vervollständigung“** : Sie zeigen im schreibgeschützten Zustand kein Schlosssymbol an. Der schreibgeschützte Zustand hat immer Vorrang vor dem Schloss: Ein schreibgeschütztes Widget reagiert auf nichts und öffnet kein PIN-Pad. Die automatische Ausfüllfunktion aktiviert das Kontrollkästchen nur für nicht beschreibbare Objekte und überschreibt niemals eine Bindung.
+**Nur lesen** kann an einen Datenpunkt gebunden werden: Die Checkbox daneben und das Bindungssymbol von vis-2 schalten das Feld in eine Bindung um. `{0_userdata.0.automatik}` sperrt das Widget, solange der Datenpunkt eingeschaltet ist; `{a:0_userdata.0.automatik;!a}` kehrt das um und sperrt es, solange der Datenpunkt ausgeschaltet ist. Eine gebundene Zeichenkette `true` oder `1` zählt als eingeschaltet. **Select** und **Autocomplete** zeigen im Modus „Nur lesen“ kein Schloss-Symbol. „Nur lesen“ hat immer Vorrang vor der Sperre: Ein schreibgeschütztes Widget reagiert auf nichts und öffnet kein PIN-Pad. Autofill aktiviert das Häkchen nur für ein nicht beschreibbares Objekt und überschreibt niemals eine Bindung.
 
-**Sperren** (Gruppe unter **„Erweiterte Optionen anzeigen** “): **Sperren aktivieren** , **automatisches Sperren nach \[s]** (1 s bis 24 h, Standard 10), **PIN** , **Symbol** und **Symbolfarbe** . Neu für „Auswählen“ und „Autovervollständigen“. „Auswählen“ öffnet nach dem Entsperren sein Menü, „Autovervollständigen“ fokussiert sein Feld. Ein fokussiertes Feld, ein geöffnetes Menü oder ein laufender Drag-Vorgang werden niemals gesperrt; das Widget sperrt sich, sobald dieser Vorgang abgeschlossen ist.
+**Sperren** (Gruppe unter **erweiterte Optionen anzeigen**): **Sperren aktivieren**, **Automatisch sperren nach \[s]** (1 s bis 24 h, Standard 10), **PIN**, **Symbol** und **Symbolfarbe**. Select öffnet nach dem Entsperren sein Menü, Autocomplete fokussiert sein Eingabefeld. Ein fokussiertes Feld, ein geöffnetes Menü oder ein laufender Ziehvorgang wird nie unter Ihren Fingern gesperrt; das Widget sperrt erst, wenn dieser endet.
 
 **PIN** (alle Widgets mit Schloss): 1 bis 12 Ziffern, leer bedeutet keine PIN. Mit einer PIN öffnet ein Tippen auf das gesperrte Widget ein Eingabefeld mit den Tasten 1 bis 9, Abbrechen, 0 und Entf. Sobald die PIN vollständig eingegeben ist, wird sie überprüft; bei falscher PIN schüttelt das Eingabefeld und wird gelöscht. Eine Hardware-Tastatur funktioniert ebenfalls (Ziffern, Rücktaste, Escape). Die richtige PIN entsperrt alle Widgets mit derselben PIN in diesem Browser, bis die Sperrzeit abläuft; ein Neuladen sperrt alles wieder. Die PIN kann einem Status zugeordnet werden, um eine zentrale PIN zu verwenden. Ist die PIN nicht 1 bis 12 Ziffern lang oder ist eine zugeordnete PIN leer, bleibt das Widget gesperrt und das Eingabefeld zeigt „PIN nicht eingerichtet“ an. Der Editor markiert eine ungültige PIN bereits rot; korrigieren oder löschen Sie sie dort. Bei einem numerischen Status gehen führende Nullen verloren (0123 wird zu 123); verwenden Sie für solche PINs einen String-Status. Im Editor öffnet sich das Eingabefeld nicht.
+
+<img src="../../media/vis2_pin_pad.png" width="230" alt="PIN pad with two of four digits entered">
 
 **Es handelt sich nicht um eine Sicherheitsfunktion:** Die PIN ist im Projekt und im Status unverschlüsselt gespeichert, und jeder, der Status ändern kann, umgeht jede Sperre. Sie schützt vor versehentlichem Tippen und Kindern, nicht aber vor Angreifern.
 

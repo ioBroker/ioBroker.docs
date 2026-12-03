@@ -3,14 +3,14 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.fullcalendar/README.md
 title: ioBroker.fullcalendar
-hash: ETWyXp7t/89/wrvgFSodtcuJGCkH3bRWVqVsBVeb/Ko=
+hash: F9uZUda+uPOZBojbpXRhgeErR9T+8ygy5XXKNcjRnQ8=
 ---
 ![Логотип](../../../en/adapterref/iobroker.fullcalendar/admin/fullcalendar.png)
 
 ![Количество установок](https://iobroker.live/badges/fullcalendar-stable.svg)
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.fullcalendar.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.fullcalendar.svg)
-![НПМ](https://nodei.co/npm/iobroker.fullcalendar.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.fullcalendar.png?downloads=true)
 
 # ioBroker.fullcalendar
 
@@ -64,7 +64,7 @@ hash: ETWyXp7t/89/wrvgFSodtcuJGCkH3bRWVqVsBVeb/Ko=
 | `fullcalendar.0.events.list`        | все события (JSON): имя, календарь, состояние, значение, время или cron, следующее выполнение |
 | `fullcalendar.0.events.today`       | выполненные сегодня (JSON), а также уже выполненные                                           |
 | `fullcalendar.0.events.tomorrow`    | казни завтра (JSON)                                                                           |
-| `fullcalendar.0.events.next`        | следующее выполнение (JSON, `null` = нет)                                                      |
+| `fullcalendar.0.events.next`        | следующее выполнение (JSON, `null` = нет)                                                     |
 | `fullcalendar.0.events.count`       | количество событий                                                                            |
 | `fullcalendar.0.events.lastChanged` | время последнего изменения события                                                            |
 
@@ -100,38 +100,38 @@ sendTo('fullcalendar.0', 'deleteEvent', { name: 'Birthday Anna' }, res => log(JS
 sendTo('fullcalendar.0', 'addCalendar', { name: 'Garden' }, res => log(JSON.stringify(res))); // {id, name, enabled}
 ```
 
-| Командование        | Сообщение                                                                                            | Отвечать                                                                                                                                  |
-| ------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `addEvent`          | см. ниже                                                                                             | `{id, name, type, start, ts, cron?}` (`start` /`ts` = первое исполнение)                                                                  |
-| `updateEvent`       | `id` и параметры `addEvent` Чтобы изменить, см. ниже.                                                 | `{id, name, type, enabled, start, ts, cron?}` (`start` /`ts` = следующее выполнение, `null` (если нет)                                     |
-| `deleteEvent`       | `id`, `ids` (список) и/или `name` (все события с точно таким же названием; необязательно) `calendar`) | `{result: "ok", deleted: [id, …], notFound?: [id, …]}`                                                                                    |
-| `getEvent`          | `id`                                                                                                 | `{event: definition}`                                                                                                                     |
-| `getEvents`         | необязательный `calendar`                                                                            | `{events: [definition, …]}`                                                                                                               |
-| `listEvents`        | необязательный `from`, `to` (по умолчанию сейчас… 7 дней, или `days`), `calendar`, `max`              | `{events: [execution, …]}`                                                                                                                |
-| `getCalendars`      | –                                                                                                    | `{calendars: [{id, name, enabled}, …]}`                                                                                                   |
-| `addCalendar`       | `name` (новый); необязательный `color`, `icon`, `enabled` (по умолчанию `true`)                       | `{id, name, enabled}`                                                                                                                     |
-| `enableCalendar`    | `calendar` (имя или идентификационный номер), `enabled` (`true` /`false`)                            | `{id, enabled}`                                                                                                                           |
-| `getEventObjects`   | необязательный `calendar` (`<namespace>.Calendars.<id>`)                                             | `{events: [object, …]}`: объекты расписания для веб-компонента                                                                           |
-| `setEventObject`    | `event` (объект расписания данного экземпляра)                                                       | `{result: "ok"}`                                                                                                                          |
-| `deleteEventObject` | `id`                                                                                                 | `{result: "ok"}`                                                                                                                          |
-| `getCommands`       | –                                                                                                    | `{commands: [{command, description, params, answer, write}, …]}` (`write` (команда что-то меняет)                                         |
-| `help`              | –                                                                                                    | `{help, commands: [{command, write}, …]}`: `help` Это описание всех сообщений для агентов искусственного интеллекта (например, pi-agent). |
+| Командование        | Сообщение                                                                                             | Отвечать                                                                                                                                             |
+| ------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `addEvent`          | см. ниже                                                                                              | `{id, name, type, start, ts, cron?}` (`start` /`ts` = первое исполнение)                                                                             |
+| `updateEvent`       | `id` и параметры `addEvent` Чтобы изменить, см. ниже.                                                 | `{id, name, type, enabled, start, ts, cron?}` (`start` /`ts` = следующее выполнение, `null` (если нет)                                               |
+| `deleteEvent`       | `id`, `ids` (список) и/или `name` (все события с точно таким же названием; необязательно) `calendar`) | `{result: "ok", deleted: [id, …], notFound?: [id, …]}`                                                                                               |
+| `getEvent`          | `id`                                                                                                  | `{event: definition}`                                                                                                                                |
+| `getEvents`         | необязательный `calendar`                                                                             | `{events: [definition, …]}`                                                                                                                          |
+| `listEvents`        | необязательный `from`, `to` (по умолчанию сейчас… 7 дней, или `days`), `calendar`, `max`              | `{events: [execution, …]}`                                                                                                                           |
+| `getCalendars`      | –                                                                                                     | `{calendars: [{id, name, enabled}, …]}`                                                                                                              |
+| `addCalendar`       | `name` (новый); необязательный `color`, `icon`, `enabled` (по умолчанию `true`)                       | `{id, name, enabled}`                                                                                                                                |
+| `enableCalendar`    | `calendar` (имя или идентификационный номер), `enabled` (`true` /`false`)                             | `{id, enabled}`                                                                                                                                      |
+| `getEventObjects`   | необязательный `calendar` (`<namespace>.Calendars.<id>`)                                              | `{events: [object, …]}`: объекты расписания для веб-компонента                                                                                       |
+| `setEventObject`    | `event` (объект расписания данного экземпляра)                                                        | `{result: "ok"}`                                                                                                                                     |
+| `deleteEventObject` | `id`                                                                                                  | `{result: "ok"}`                                                                                                                                     |
+| `getCommands`       | –                                                                                                     | `{commands: [{command, description, params, answer, write, standard?}, …]}` (`write` (команда что-то меняет)                                         |
+| `help`              | –                                                                                                     | `{help, commands: [{command, write, standard?}, …]}`: `help` Это описание всех сообщений для агентов искусственного интеллекта (например, pi-agent). |
 
 Параметры `addEvent`:
 
-| Параметр                  | Значение                                                                                                                                                                                                                                                                                                         |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `oid`                     | Состояние для записи (должно существовать и быть доступным для записи)                                                                                                                                                                                                                                           |
-| `value`                   | ценность для написания                                                                                                                                                                                                                                                                                           |
-| `start` или `in`           | `start` местное время (`"2026-10-29T07:30"`, `"07:30"` = сегодня) или метка времени в миллисекундах; `in`: задержка (секунды, или `"90s"`, `"30m"`, `"2h"`, `"1h30m"`, `"1d"`)                                                                                                                                   |
-| `duration` /`durationSec` | после этого времени (те же форматы, что и `in`) второе значение записывается; затем `type` является `"double"` по умолчанию                                                                                                                                                                                        |
-| `type`                    | `"single"` (по умолчанию), `"double"` (пишет) `endValue` после `duration`), `"toggle"` (возвращается обратно после) `duration`)                                                                                                                                                                                     |
-| `endValue`                | значение `"double"`; для логического значения `value` По умолчанию происходит обратное.                                                                                                                                                                                                                           |
-| `recurring`               | `"daily"`, `"weekly"`, `"monthly"` или `"yearly"`: повторяется в указанное время суток `start` (также из `start` в прошлом). День происходит из `start` или из `weekdays` (список, `0` = Воскресенье или `"MO"`, `"TU"` …), `monthDays` (список, 1…31), `months` (список, 1…12)                                          |
-| `rrule`                   | вместо `recurring` правило iCal, например `"FREQ=YEARLY"`, `"FREQ=WEEKLY;BYDAY=MO,FR"`, `"FREQ=MONTHLY;BYMONTHDAY=1,15"` Поддерживается: `FREQ` (ЕЖЕДНЕВНО, ЕЖЕНЕДЕЛЬНО, ЕЖЕМЕСЯЧНО, ЕЖЕГОДНО), `BYDAY` (обычные будние дни), `BYMONTHDAY`, `BYMONTH` Не поддерживается: `INTERVAL` > 1, `COUNT`, `UNTIL`, `BYDAY=2MO` |
-| `name`                    | название события, по умолчанию: название штата                                                                                                                                                                                                                                                                   |
-| `calendar`                | Название или идентификатор календаря, по умолчанию: календарь по умолчанию.                                                                                                                                                                                                                                      |
-| `color`                   | цвет в календаре                                                                                                                                                                                                                                                                                                 |
+| Параметр                   | Значение                                                                                                                                                                                                                                                                                                               |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `oid`                      | Состояние для записи (должно существовать и быть доступным для записи)                                                                                                                                                                                                                                                 |
+| `value`                    | ценность для написания                                                                                                                                                                                                                                                                                                 |
+| `start` или `in`           | `start` местное время (`"2026-10-29T07:30"`, `"07:30"` = сегодня) или метка времени в миллисекундах; `in`: задержка (секунды, или `"90s"`, `"30m"`, `"2h"`, `"1h30m"`, `"1d"`)                                                                                                                                         |
+| `duration` / `durationSec` | после этого времени (те же форматы, что и `in`) второе значение записывается; затем `type` является `"double"` по умолчанию                                                                                                                                                                                            |
+| `type`                     | `"single"` (по умолчанию), `"double"` (пишет) `endValue` после `duration`), `"toggle"` (возвращается обратно после) `duration`)                                                                                                                                                                                        |
+| `endValue`                 | значение `"double"`; для логического значения `value` По умолчанию происходит обратное.                                                                                                                                                                                                                                |
+| `recurring`                | `"daily"`, `"weekly"`, `"monthly"` или `"yearly"`: повторяется в указанное время суток `start` (также из `start` в прошлом). День происходит из `start` или из `weekdays` (список, `0` = Воскресенье или `"MO"`, `"TU"` …), `monthDays` (список, 1…31), `months` (список, 1…12)                                        |
+| `rrule`                    | вместо `recurring` правило iCal, например `"FREQ=YEARLY"`, `"FREQ=WEEKLY;BYDAY=MO,FR"`, `"FREQ=MONTHLY;BYMONTHDAY=1,15"` Поддерживается: `FREQ` (ЕЖЕДНЕВНО, ЕЖЕНЕДЕЛЬНО, ЕЖЕМЕСЯЧНО, ЕЖЕГОДНО), `BYDAY` (обычные будние дни), `BYMONTHDAY`, `BYMONTH` Не поддерживается: `INTERVAL` > 1, `COUNT`, `UNTIL`, `BYDAY=2MO` |
+| `name`                     | название события, по умолчанию: название штата                                                                                                                                                                                                                                                                         |
+| `calendar`                 | Название или идентификатор календаря, по умолчанию: календарь по умолчанию.                                                                                                                                                                                                                                            |
+| `color`                    | цвет в календаре                                                                                                                                                                                                                                                                                                       |
 
 `updateEvent` При изменении события на месте, параметры, не указанные ранее, остаются без изменений:
 
@@ -141,7 +141,9 @@ sendTo('fullcalendar.0', 'addCalendar', { name: 'Garden' }, res => log(JSON.stri
 - `enabled: false`/`true` включает или выключает его.
 - `calendar` Переносит событие в другой календарь. Событие получает новый идентификатор, и ответ его содержит.
 
-Ошибки возвращаются в виде `{error}` Неизвестная команда отвечает списком команд. В календаре появляется новое событие, как созданное вручную, и его можно редактировать там. Повторяющиеся события происходят с интервалом в целые минуты.
+`addEvent`, `updateEvent`, `deleteEvent`, `getEvents` и `getCalendars` - стандартные команды `calendar.*` общего каталога адаптеров ioBroker: `help` помечает их с помощью `standard` (например, `standard: "calendar.addEvent"`), чтобы скрипт или ИИ-агент мог одинаково вызывать любой календарный адаптер.
+
+Ошибки возвращаются как `{error}`, на неизвестную команду отвечается списком команд (и `reason: "NOT_SUPPORTED"`). Новое событие появляется в календаре так же, как созданное вручную, и его можно редактировать там. Повторяющиеся события выполняются с точностью до целых минут.
 
 ## Все
 
@@ -153,6 +155,9 @@ sendTo('fullcalendar.0', 'addCalendar', { name: 'Garden' }, res => log(JSON.stri
 -->
 
 ## Changelog
+### 3.7.0 (2026-11-23)
+* (@GermanBluefox) Added the standard commands of the shared catalog: calendar.addEvent, calendar.updateEvent, calendar.deleteEvent, calendar.getEvents, calendar.getCalendars (marked with `standard` in the answer of `help`)
+
 ### 3.6.0 (2026-11-19)
 * (@GermanBluefox) Added the message `help`: a description of all messages for AI agents (e.g. pi-agent), built from the table of `getCommands`, which has `description` and `write` now; and `common.supportedMessages.help`
 
@@ -168,10 +173,6 @@ sendTo('fullcalendar.0', 'addCalendar', { name: 'Garden' }, res => log(JSON.stri
 
 ### 3.4.1 (2026-11-09)
 * (bluefox) Web component: the time of an event always has minutes, so a full hour no longer looks different from "19:45", and a long title ends with "..." instead of being cut off
-
-### 3.4.0 (2026-11-09)
-* (bluefox) Added the web component `<iob-fullcalendar>` for Aura, devices and other hosts of web components (`common.webComponents`)
-* (bluefox) Added the messages `getEventObjects`, `setEventObject` and `deleteEventObject` for the web component
 
 ## License
 The MIT License (MIT)

@@ -4,15 +4,15 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.anthbot-genie/README.md
 title: ioBroker.anthbot-genie
-hash: RnG7fW1SEzqzYEoEIl8FoNwXY2AJVA34n8IRmNFPjFE=
+hash: rKT2gXhRpRe+SnNgL2zHnoGdhbK5kpQqRSDChGjQ7vY=
 ---
 # ioBroker.anthbot-genie
 
-![Test und Freigabe](https://github.com/reloxx13/ioBroker.anthbot-genie/actions/workflows/test-and-release.yml/badge.svg?branch=main)
+![Testen und Release](https://github.com/reloxx13/ioBroker.anthbot-genie/actions/workflows/test-and-release.yml/badge.svg?branch=main)
 ![GitHub-Version](https://img.shields.io/github/v/release/reloxx13/ioBroker.anthbot-genie)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.anthbot-genie.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.anthbot-genie.svg)
-![ioBroker installiert](https://iobroker.live/badges/anthbot-genie-installed.svg)
+![ioBroker-Installationen](https://iobroker.live/badges/anthbot-genie-installed.svg)
 ![Lizenz](https://img.shields.io/github/license/reloxx13/ioBroker.anthbot-genie)
 ![ioBroker-Phase](https://img.shields.io/badge/ioBroker%20phase-latest--repo-green)
 ![ioBroker-Forum](https://img.shields.io/badge/ioBroker-forum-blue)
@@ -120,7 +120,7 @@ Andere Anthbot-Modelle funktionieren möglicherweise auch, wenn sie die gleiche 
 | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
 | Anthbot-Kontobenutzername                                | Benutzername oder E-Mail-Adresse des Anthbot-Kontos                                                                               | leer              |
 | Anthbot-Kontopasswort                                    | Das Anthbot-Kontopasswort wird verschlüsselt von ioBroker gespeichert.                                                            | leer              |
-| Vorwahl                                                  | Telefon- oder Kontovorwahl, zum Beispiel `49` für Deutschland                                                                      | `49`              |
+| Vorwahl                                                  | Telefon- oder Kontovorwahl, zum Beispiel `49` für Deutschland                                                                     | `49`              |
 | API-Host                                                 | Anthbot Cloud-API-Host                                                                                                            | `api.anthbot.com` |
 | Abfrageintervall in Sekunden                             | Abfrageintervall für Mähwerksdaten. Der Adapter erzwingt ein Intervall von mindestens 10 Sekunden.                                | `60`              |
 | Karte abrufen (hohe CPU-Auslastung)                      | Laden Sie die native Karte, die RTK-Maske und den historischen Mähpfad herunter und rendern Sie ihn.                              | `false`           |
@@ -141,17 +141,17 @@ anthbot-genie.<instance>.<serial>.*
 
 ### Info
 
-| Zustand                            | Typ             | Beschreibung                                      |
-| ---------------------------------- | --------------- | ------------------------------------------------- |
-| `info.connection`                  | boolescher Wert | Globaler Adapter-Cloud-Verbindungsstatus          |
-| `<serial>.info.alias`              | Zeichenkette    | Mower-Alias von Anthbot                           |
-| `<serial>.info.model`              | Zeichenkette    | Rasenmähermodell/Kategorie                        |
-| `<serial>.info.region`             | Zeichenkette    | Anthbot/AWS IoT-Region                            |
-| `<serial>.info.endpoint`           | Zeichenkette    | IoT-Endpunkt für Schattenzugriffe                 |
-| `<serial>.info.online`             | boolescher Wert | Online-Statusmeldung des Rasenmähers              |
-| `<serial>.info.charging`           | boolescher Wert | Ob der Rasenmäher gerade lädt                     |
-| `<serial>.info.lastServiceCommand` | Zeichenkette    | Letzter gemeldeter Dienstbefehl                   |
-| `<serial>.info.lastPoll`           | Zeichenkette    | ISO-Zeitstempel der letzten erfolgreichen Umfrage |
+| Zustand                            | Typ             | Beschreibung                                                                                |
+| ---------------------------------- | --------------- | ------------------------------------------------------------------------------------------- |
+| `info.connection`                  | boolescher Wert | Globaler Adapter-Cloud-Verbindungsstatus                                                    |
+| `<serial>.info.alias`              | Zeichenkette    | Mower-Alias von Anthbot                                                                     |
+| `<serial>.info.model`              | Zeichenkette    | Rasenmähermodell/Kategorie                                                                  |
+| `<serial>.info.region`             | Zeichenkette    | Anthbot/AWS IoT-Region                                                                      |
+| `<serial>.info.endpoint`           | Zeichenkette    | IoT-Endpunkt für Schattenzugriffe                                                           |
+| `<serial>.info.online`             | boolescher Wert | Vom Mäher gemeldeter Online-Datenpunkt, wobei ein Herunterfahren als offline behandelt wird |
+| `<serial>.info.charging`           | boolescher Wert | Ob der Rasenmäher gerade lädt                                                               |
+| `<serial>.info.lastServiceCommand` | Zeichenkette    | Letzter gemeldeter Dienstbefehl                                                             |
+| `<serial>.info.lastPoll`           | Zeichenkette    | ISO-Zeitstempel der letzten erfolgreichen Umfrage                                           |
 
 ### Kennzahlen
 
@@ -160,7 +160,7 @@ anthbot-genie.<instance>.<serial>.*
 | `<serial>.metrics.batteryLevel`             | Nummer          | `%`     | Batteriestand                                                                                                        |
 | `<serial>.metrics.status.mower`             | Zeichenkette    |         | Normalisierter Mäherstatus                                                                                           |
 | `<serial>.metrics.status.robotRaw`          | Zeichenkette    |         | Rohroboterstatus                                                                                                     |
-| `<serial>.metrics.status.modeRaw`           | Zeichenkette    |         | Roh `mode.value` Statusmeldungen der Modelle M5/M9                                                                    |
+| `<serial>.metrics.status.modeRaw`           | Zeichenkette    |         | Roh `mode.value` Statusmeldungen der Modelle M5/M9                                                                   |
 | `<serial>.metrics.mowing.time`              | Nummer          | `s`     | Gemeldete Mähzeit                                                                                                    |
 | `<serial>.metrics.mowing.area`              | Nummer          | `m2`    | Gemeldete Mähfläche                                                                                                  |
 | `<serial>.metrics.mowing.totalTime`         | Nummer          | `s`     | Die gesamte Mähzeit wurde von den Modellen M5/M9 gemeldet.                                                           |
@@ -187,9 +187,9 @@ Der Adapter behält für alle unterstützten Mähermodelle denselben Zustandsbau
 | Zustand                           | Typ          | Beschreibung                                                                             |
 | --------------------------------- | ------------ | ---------------------------------------------------------------------------------------- |
 | `<serial>.map.image`              | Zeichenkette | Native Navigationskarte als PNG-Daten-URI                                                |
-| `<serial>.map.imageWithRtkMask`   | Zeichenkette | Native Navigationskarte mit Anthbot's `rtk_mask_map` als PNG-Daten-URI                    |
+| `<serial>.map.imageWithRtkMask`   | Zeichenkette | Native Navigationskarte mit Anthbot's `rtk_mask_map` als PNG-Daten-URI                   |
 | `<serial>.map.imageWithMowedPath` | Zeichenkette | Native Navigationskarte mit dem heruntergeladenen historischen Mähpfad als PNG-Daten-URI |
-| `<serial>.map.mowedPath`          | Zeichenkette | JSON-Array mit den exakten historischen Pfadpunkten, die für `map.imageWithMowedPath`     |
+| `<serial>.map.mowedPath`          | Zeichenkette | JSON-Array mit den exakten historischen Pfadpunkten, die für `map.imageWithMowedPath`    |
 
 Die drei Bildzustände sind schreibgeschützt und verwenden die `media.image` Rolle. Die `map.mowedPath` Der Zustand ist schreibgeschützt und verwendet die `json` Rolle. Der Adapter lädt Anthbots herunter. `multi_maps` Kartendatei, Auszüge `maps/remote_map_navi.map` und rendert das native Raster mit der app-kompatiblen Lichtpalette. `map.image` enthält nur die Karte; `map.imageWithRtkMask` fügt das vollständige hinzu `maps/rtk_mask_map` Raster der gemähten Fläche; `map.imageWithMowedPath` Anfragen `req_history_mapping_path`, Downloads `path_<SN>.txt` Der historische Verlauf wird blau dargestellt, und die aktuelle Mäherposition wird als gelbes Robotersymbol sowie die darunterliegende Markierung für das native Ladegerät hinzugefügt. `map.mowedPath` enthält dieselben JSON-Pfadpunkte, die auch von dieser PNG-Datei verwendet werden. `x` Und `y` Die Werte verwenden die nativen Zentimeterkoordinaten des historischen Pfades; dividieren Sie sie durch `100` um sie in die von den Pose-Zuständen verwendeten lokalen Kartenmeter umzurechnen. Die mitgelieferten App-Assets sind so ausgerichtet, dass die Vorderseite des Mähers nach unten zeigt, und werden mithilfe von `location.pose.yaw - 90°` (zum Beispiel eine Gierenbewegung von etwa `-16°` zeigt vorne rechts an; der generierte Fallback verwendet dieselbe Ausrichtung. Die Lademarkierung und das schreibgeschützte `location.charger.x` /`location.charger.y` Die Staaten werden gelesen von `charger_point` In `maps/remote_map.json` Die Koordinaten des Zustands werden in Metern angezeigt. Beide Overlay-Bilder stellen konfigurierte Sperrzonen rot dar. Das historische Bild greift nie auf die kurzlebige Version zurück. `curpath` Die Bilder und der Pfadstatus werden aktualisiert, wenn sich die Kartenidentität, der Zeitstempel, der Verlauf, die Position des Mähers oder der Ladepunkt ändern. Fehlende oder ungültige Kartendaten führen dazu, dass die Statuswerte leer bleiben, während der Adapter weiterhin Daten abfragt.
 
@@ -282,26 +282,26 @@ Der Rasenmäher akzeptiert nur dann Befehle zum Zurücksetzen der Verbrauchsmate
 
 Schreibbare Steuerungszustände aktualisieren die Mähereinstellungen über den Anthbot IoT-Dienstschatten. Der Adapter übernimmt die modellspezifische Kodierung der Schattennutzlast intern, sodass dieselben ioBroker-Steuerungszustände für alle unterstützten Mähermodelle verwendet werden können.
 
-| Zustand                                                        | Typ             | Reichweite                  | Beschreibung                                                                      |
-| -------------------------------------------------------------- | --------------- | --------------------------- | --------------------------------------------------------------------------------- |
+| Zustand                                                        | Typ             | Reichweite                 | Beschreibung                                                                      |
+| -------------------------------------------------------------- | --------------- | -------------------------- | --------------------------------------------------------------------------------- |
 | `<serial>.controls.fullMapMowing.mowHeight`                    | Nummer          | `30..70 mm`, 5 mm Schritte | Schnitthöhe für die gesamte Karte festlegen                                       |
-| `<serial>.controls.fullMapMowing.includeEdgeTrimming`          | boolescher Wert | `true` /`false`             | Beziehen Sie das Kantenschneiden in die Mähung der gesamten Fläche ein.           |
-| `<serial>.controls.fullMapMowing.customMowingDirection`        | Nummer          | `0..180 deg`                | Benutzerdefinierte Mährichtung für die gesamte Karte festlegen                    |
-| `<serial>.controls.fullMapMowing.customMowingDirectionEnabled` | boolescher Wert | `true` /`false`             | Benutzerdefinierte Mährichtung für die gesamte Karte aktivieren oder deaktivieren |
+| `<serial>.controls.fullMapMowing.includeEdgeTrimming`          | boolescher Wert | `true`/`false`             | Beziehen Sie das Kantenschneiden in die Mähung der gesamten Fläche ein.           |
+| `<serial>.controls.fullMapMowing.customMowingDirection`        | Nummer          | `0..180 deg`               | Benutzerdefinierte Mährichtung für die gesamte Karte festlegen                    |
+| `<serial>.controls.fullMapMowing.customMowingDirectionEnabled` | boolescher Wert | `true`/`false`             | Benutzerdefinierte Mährichtung für die gesamte Karte aktivieren oder deaktivieren |
 | `<serial>.controls.zoneMowing.mowHeight`                       | Nummer          | `30..70 mm`, 5 mm Schritte | Zonenmähschnitthöhe einstellen                                                    |
-| `<serial>.controls.zoneMowing.mowCount`                        | Nummer          | `1..3`                      | Zonenmähvorgänge einstellen                                                       |
-| `<serial>.controls.zoneMowing.customMowingDirection`           | Nummer          | `0..180 deg`                | Zonenmährichtung einstellen                                                       |
-| `<serial>.controls.zoneMowing.customMowingDirectionEnabled`    | boolescher Wert | `true` /`false`             | Zonenmährichtung aktivieren oder deaktivieren                                     |
-| `<serial>.controls.zoneMowing.obstacleAvoidanceEnabled`        | boolescher Wert | `true` /`false`             | Zonen-Hindernisvermeidung aktivieren oder deaktivieren                            |
-| `<serial>.controls.zoneMowing.obstacleAvoidanceLevel`          | Nummer          | `0..2`                      | Zonen-Hindernisvermeidungsniveau festlegen                                        |
-| `<serial>.controls.voiceVolume`                                | Nummer          | `0..100 %`                  | Sprachlautstärke einstellen                                                       |
-| `<serial>.controls.rain.perceptionEnabled`                     | boolescher Wert | `true` /`false`             | Regenwahrnehmung aktivieren oder deaktivieren                                     |
-| `<serial>.controls.rain.continueTimeHours`                     | Nummer          | `0..8 h`                    | Regendauer in Stunden einstellen                                                  |
-| `<serial>.controls.nearChargerMowing.enabled`                  | boolescher Wert | `true` /`false`             | Mähen in der Nähe der Ladesäule aktivieren oder deaktivieren                      |
+| `<serial>.controls.zoneMowing.mowCount`                        | Nummer          | `1..3`                     | Zonenmähvorgänge einstellen                                                       |
+| `<serial>.controls.zoneMowing.customMowingDirection`           | Nummer          | `0..180 deg`               | Zonenmährichtung einstellen                                                       |
+| `<serial>.controls.zoneMowing.customMowingDirectionEnabled`    | boolescher Wert | `true`/`false`             | Zonenmährichtung aktivieren oder deaktivieren                                     |
+| `<serial>.controls.zoneMowing.obstacleAvoidanceEnabled`        | boolescher Wert | `true`/`false`             | Zonen-Hindernisvermeidung aktivieren oder deaktivieren                            |
+| `<serial>.controls.zoneMowing.obstacleAvoidanceLevel`          | Nummer          | `0..2`                     | Zonen-Hindernisvermeidungsniveau festlegen                                        |
+| `<serial>.controls.voiceVolume`                                | Nummer          | `0..100 %`                 | Sprachlautstärke einstellen                                                       |
+| `<serial>.controls.rain.perceptionEnabled`                     | boolescher Wert | `true`/`false`             | Regenwahrnehmung aktivieren oder deaktivieren                                     |
+| `<serial>.controls.rain.continueTimeHours`                     | Nummer          | `0..8 h`                   | Regendauer in Stunden einstellen                                                  |
+| `<serial>.controls.nearChargerMowing.enabled`                  | boolescher Wert | `true`/`false`             | Mähen in der Nähe der Ladesäule aktivieren oder deaktivieren                      |
 | `<serial>.controls.nearChargerMowing.mowHeight`                | Nummer          | `30..70 mm`, 5 mm Schritte | Stellen Sie die Schnitthöhe für das Mähen in der Nähe der Ladesäule ein.          |
-| `<serial>.controls.nearChargerMowing.mowCount`                 | Nummer          | `1..3`                      | Mähvorgänge in der Nähe des Ladeplatzes einstellen                                |
-| `<serial>.controls.nearChargerMowing.obstacleAvoidanceEnabled` | boolescher Wert | `true`/`false`              | Hindernisvermeidung in der Nähe der Ladesäule aktivieren oder deaktivieren        |
-| `<serial>.controls.nearChargerMowing.obstacleAvoidanceLevel`   | Nummer          | `0..2`                      | Hindernisvermeidungsstufe in der Nähe des Ladeplatzes einstellen                  |
+| `<serial>.controls.nearChargerMowing.mowCount`                 | Nummer          | `1..3`                     | Mähvorgänge in der Nähe des Ladeplatzes einstellen                                |
+| `<serial>.controls.nearChargerMowing.obstacleAvoidanceEnabled` | boolescher Wert | `true`/`false`             | Hindernisvermeidung in der Nähe der Ladesäule aktivieren oder deaktivieren        |
+| `<serial>.controls.nearChargerMowing.obstacleAvoidanceLevel`   | Nummer          | `0..2`                     | Hindernisvermeidungsstufe in der Nähe des Ladeplatzes einstellen                  |
 
 ### Befehle
 
@@ -319,7 +319,7 @@ Befehlszustände sind beschreibbar. Schaltflächenzustände werden zurückgesetz
 | `<serial>.commands.mowing.startFullMap`              | boolescher Wert | Starten Sie die Mähung der gesamten Karte.                     |
 | `<serial>.commands.mowing.startZone`                 | Zeichenkette    | Beginnen Sie mit dem Mähen einer oder mehrerer manueller Zonen |
 | `<serial>.commands.mowing.startAutoZone`             | Zeichenkette    | Starten Sie das Mähen einer oder mehrerer automatischer Zonen. |
-| `<serial>.commands.mowing.startPoint`                | Zeichenkette    | Mähen mit Startpunkt `x,y` oder `{"x":123,"y":456}`             |
+| `<serial>.commands.mowing.startPoint`                | Zeichenkette    | Mähen mit Startpunkt `x,y` oder `{"x":123,"y":456}`            |
 | `<serial>.commands.mowing.startEdge`                 | boolescher Wert | Kantenmähen beginnen                                           |
 | `<serial>.commands.mowing.startNearCharger`          | boolescher Wert | Beginnen Sie mit dem Mähen in der Nähe des Ladeplatzes.        |
 | `<serial>.commands.mowing.pause`                     | boolescher Wert | Mähen pausieren                                                |
@@ -334,18 +334,18 @@ Verfügbarkeit von `commands.maintenance.startDiskMaintenance`, `commands.mainte
 
 | Zustand                           | Typ               | Beschreibung                               |
 | --------------------------------- | ----------------- | ------------------------------------------ |
-| `<serial>.zones.manual.list`      | JSON-Zeichenkette | Bekannte manuelle/benutzerdefinierte Zonen |
-| `<serial>.zones.manual.activeIds` | JSON-Zeichenkette | Aktuell aktive manuelle Zonen-IDs          |
-| `<serial>.zones.autoList`         | JSON-Zeichenkette | Bekannte automatische/regionale Zonen      |
+| `<serial>.zones.manual.list`      | JSON-Zeichenfolge | Bekannte manuelle/benutzerdefinierte Zonen |
+| `<serial>.zones.manual.activeIds` | JSON-Zeichenfolge | Aktuell aktive manuelle Zonen-IDs          |
+| `<serial>.zones.autoList`         | JSON-Zeichenfolge | Bekannte automatische/regionale Zonen      |
 
 ### Rohdaten
 
 | Zustand                          | Typ               | Beschreibung                                                                                                |
 | -------------------------------- | ----------------- | ----------------------------------------------------------------------------------------------------------- |
-| `<serial>.raw.shadow.property`   | JSON-Zeichenkette | Rohdaten des Schatten-Nutzlast                                                                              |
-| `<serial>.raw.shadow.service`    | JSON-Zeichenkette | Rohdienst-Schattennutzlast                                                                                  |
-| `<serial>.raw.shadow.event-code` | JSON-Zeichenkette | Zwischengespeicherte Anthbot-Ereigniscode-Übersetzungsnutzlast, die für Fehlerbeschreibungen verwendet wird |
-| `<serial>.raw.areaDefinition`    | JSON-Zeichenkette | Rohbereichsdefinition Nutzlast                                                                              |
+| `<serial>.raw.shadow.property`   | JSON-Zeichenfolge | Rohdaten des Schatten-Nutzlast                                                                              |
+| `<serial>.raw.shadow.service`    | JSON-Zeichenfolge | Rohdienst-Schattennutzlast                                                                                  |
+| `<serial>.raw.shadow.event-code` | JSON-Zeichenfolge | Zwischengespeicherte Anthbot-Ereigniscode-Übersetzungsnutzlast, die für Fehlerbeschreibungen verwendet wird |
+| `<serial>.raw.areaDefinition`    | JSON-Zeichenfolge | Rohbereichsdefinition Nutzlast                                                                              |
 
 ## Zonenmähen
 
@@ -430,6 +430,9 @@ Die Namen, Marken und Logos von Anthbot und Genie gehören ihren jeweiligen Eige
   ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+
+- Treat a reported shutdown as offline even if the cloud online flag remains set.
+- Read M-series network and online states and treat explicitly disconnected WLAN and cellular as offline.
 
 - Add separate read-only PNG map image states for the native map, RTK mowed-area mask, and downloaded historical mowing path.
 - Add an opt-in Admin checkbox for map downloads and rendering because map generation can use significant CPU.

@@ -4,15 +4,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis-jsontemplate/README.md
 title: JSONTemplate - адаптер для визуализации данных JSON и других данных в Vis/Vis2.
-hash: hq+wZ1QWyNk8xeBGuwpqWaDMh9jZeQX2nQzUCN2ZxHI=
+hash: U4Ql0tix7alWQqVV35Dx3Z92ji45WE7s1JJrAirDn8k=
 ---
 # JSONTemplate — адаптер для визуализации данных JSON и других данных в Vis/Vis2.
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.vis-jsontemplate.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.vis-jsontemplate.svg)
 ![Количество установок](https://iobroker.live/badges/vis-jsontemplate-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/vis-jsontemplate-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.vis-jsontemplate.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/vis-jsontemplate-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.vis-jsontemplate.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/oweitman/ioBroker.vis-jsontemplate/workflows/Test%20and%20Release/badge.svg)
 
 ![Логотип](../../../en/adapterref/iobroker.vis-jsontemplate/admin/vis-jsontemplate.png)
@@ -78,7 +78,7 @@ iobroker upload jsontemplate
 | json\_oid          | Выбор точки данных с соответствующими данными в формате JSON.                                                                                                                                                                                                                          |
 | json\_dpCount      | Количество точек данных, которые должны быть доступны в шаблоне.                                                                                                                                                                                                                       |
 | json\_dp           | Идентификатор точки данных будет предоставлен.                                                                                                                                                                                                                                         |
-| json\_dp\_variable | Имя переменной JavaScript необязательно. Переменная содержит идентификатор точки данных; то же имя, что и у других переменных. `_value` Добавленное значение содержит его текущее значение.                                                                                             |
+| json\_dp\_variable | Имя переменной JavaScript необязательно. Переменная содержит идентификатор точки данных; то же имя, что и у других переменных. `_value` Добавленное значение содержит его текущее значение.                                                                                            |
 | json\_scriptCount  | Количество загружаемых JavaScript-ссылок                                                                                                                                                                                                                                               |
 | json\_script\[]    | URL-адрес JavaScript-кода для загрузки. См. пример ниже.                                                                                                                                                                                                                               |
 | json\_cssCount     | Количество загружаемых CSS-ссылок.                                                                                                                                                                                                                                                     |
@@ -171,6 +171,10 @@ C) Необязательное имя переменной, заданное д
 - [Вариант использования: настраиваемый сегментированный индикатор](/#/docs/adapterref/iobroker.vis-jsontemplate/documentation/usecase-configurable-gauge.md)
 - [Примеры использования. Проблемы и запросы на слияние в Github.](/#/docs/adapterref/iobroker.vis-jsontemplate/documentation/usecase-githubissues.md)
 - [Пример использования списка вызовов FRITZ!Box](/#/docs/adapterref/iobroker.vis-jsontemplate/documentation/usecase-fritzbox-call-list.md)
+
+и другие примеры того, что было реализовано с помощью виджета JSONTemplate. Большое спасибо Cyberraph:
+
+<https://forum.iobroker.net/topic/31521/test-widget-json-template-vis1-und-vis2-widget/106>
 
 ## Система шаблонов
 
@@ -375,6 +379,7 @@ C) Необязательное имя переменной, заданное д
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+
 ### 5.0.1 (2026-11-12)
 
 - fix optional vis-2 dependency

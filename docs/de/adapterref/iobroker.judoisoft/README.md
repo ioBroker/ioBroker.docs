@@ -3,12 +3,12 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.judoisoft/README.md
 title: ioBroker.judoisoft
-hash: blRaZ9WWX/ThWUF+jJPu81QTwwdWs1IQ7MUn0zh0Wdk=
+hash: Pr1zFOwZycPiKx7Q5lHvjEASQQOGmFpgDw0rAjRtGY0=
 ---
 ![Logo](../../../en/adapterref/iobroker.judoisoft/admin/judo.png)
 
-![Anzahl der Installationen](http://iobroker.live/badges/judoisoft-stable.svg)
-![NPM-Version](http://img.shields.io/npm/v/iobroker.judoisoft.svg)
+![Anzahl der Installationen](https://iobroker.live/badges/judoisoft-stable.svg)
+![NPM-Version](https://img.shields.io/npm/v/iobroker.judoisoft.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.judoisoft.svg)
 ![NPM](https://nodei.co/npm/iobroker.judoisoft.png?downloads=true)
 
@@ -30,7 +30,24 @@ Bei Geräten mit dem neuen JUDO-Konnektivitätsmodul aktivieren Sie `REST API (c
 
 Die Cloud-Anmeldung hat Vorrang: Wenn sie aktiviert ist, wird die REST-API-Option ausgeblendet und ignoriert.
 
+### MCP und Agenten-Hilfe
+
+Der Adapter kündigt `common.supportedMessages.help` an. Agenten wie pi-agent können `adapter_help` verwenden, um die Telemetriedaten und Steuerungsmöglichkeiten der Instanz für ihren konfigurierten Verbindungsmodus zu ermitteln. Skripte können dieselbe Hilfe über den Message-Bus von ioBroker abfragen. Ersetzen Sie `judoisoft.0` durch die Instanz, die Sie abfragen möchten.
+
+```javascript
+sendTo('judoisoft.0', 'help', {}, response => log(response.help));
+```
+
+Die schreibgeschützte Antwort enthält eine `help`-Zeichenkette und ein `commands`-Array mit `{ command: 'help', write: false }`. Gerätesteuerungen verwenden Datenpunkt-Schreibvorgänge mit `ack: false`.
+
 ## Changelog
+### 1.1.7 (2026-09-09)
+- try fix release
+- Add Node.js 26 to CI test matrix - #218
+
+### 1.1.6 (2026-09-09)
+- fix #216
+
 ### 1.1.5 (2026-09-04)
 - fix release
 
@@ -50,13 +67,8 @@ Die Cloud-Anmeldung hat Vorrang: Wenn sie aktiviert ist, wird die REST-API-Optio
 - (@SimonFischer04) Migration to ESLint 9 and @iobroker/eslint-config. #114
 - (@SimonFischer04) Migrate admin config to ioBroker jsonConfig. Closes #55
 
-### 1.1.2 (2025-01-04)
-
-- (arteck) corr some errors
-
-### 1.1.1 (2024-09-26)
-
-- (arteck) corr cloud connection
+### Older entries
+See CHANGELOG_OLD.md
 
 ## License
 

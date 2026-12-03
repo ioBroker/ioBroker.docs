@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.anomaly-detection/README.de.md
 title: ioBroker.anomaly-detection
-hash: qrI9HCmwka06U3/Ujn9zdiLgkCvLJZUJJmvNF3bgEZc=
+hash: 87V+cRRmwqVzO39M0FngsdX3cvMLuId1gFGC60WF01o=
 ---
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.anomaly-detection.svg?color=blue)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.anomaly-detection.svg)
@@ -164,22 +164,22 @@ Normale Beobachtungen actualisieren globale und zeitbasierte Baselines schrittwe
 | **Имя**                                          | Имя лесбиянки для создания Quellgerät; ändert nicht die Quell-ID.                                                                       | `Gartenpumpe Leistung`                                                                                      |
 | **Начальное обучение**                           | Nur Live-Werte lernen или vorhandene History importieren.                                                                               | Для использования Power-Meter с InfluxDB-History: импорт истории.                                           |
 | **History-Quelle**                               | Совместимый, активный исторический адаптер для импорта.                                                                                 | `influxdb.0`                                                                                                |
-| **Zeitraum des History-Trainings (Tage)**        | Wie weit der Import zurückreicht. Представитель Nur Normalzeiten auswählen.                                                             | `30` Таге                                                                                                    |
+| **Zeitraum des History-Trainings (Tage)**        | Wie weit der Import zurückreicht. Представитель Nur Normalzeiten auswählen.                                                             | `30` Таге                                                                                                   |
 | **Maximal importierte Proben**                   | Начало импорта zum Schutz von Speicher und Raspberry Pi.                                                                                | `1000`                                                                                                      |
 | **Начало импорта истории**                       | Начать импорт напрямую со статусом `monitoring`.                                                                                        | Для активации режима работы.                                                                                |
 | **Mindestens gelernte Proben**                   | Mindestgröße einer vertrauenswürdigen Baseline.                                                                                         | `30` für häufige Leistungswerte.                                                                            |
 | **Zeit-Bucket-Größe (Minuten)**                  | Größe der Tageszeitbereiche. Kleinere Bereiche sind genauer, lernen aber langsamer.                                                     | `60` Минута                                                                                                 |
-| **Чувствительность (надежный z-показатель)**     | Нидригер ist empfindlicher, höher toleranter.                                                                                           | Ауф `5` erhöhen, wennnormale Schwankungen zu viele Meldungen erzeugen.                                       |
+| **Чувствительность (надежный z-показатель)**     | Нидригер ist empfindlicher, höher toleranter.                                                                                           | Ауф `5` erhöhen, wennnormale Schwankungen zu viele Meldungen erzeugen.                                      |
 | **Аномалия-Швелленверт**                         | Оценка, ab dem eine Anomalie Gespeichert und Nicht Mehr Gelernt Wird.                                                                   | `70`                                                                                                        |
-| **Mindestdauer einer Anomalie (Минуты)**         | Zeit, die die Schwelle überschritten sein muss, bevor `detected` dauerhaft gesetzt wird.                                                 | `5` Минута                                                                                                  |
+| **Mindestdauer einer Anomalie (Минуты)**         | Zeit, die die Schwelle überschritten sein muss, bevor `detected` dauerhaft gesetzt wird.                                                | `5` Минута                                                                                                  |
 | **Детектор для Wertabweichungen (MAD)**          | Erkennt ungewöhnliche Absolute Werte gegenüber dem gelernten Bereich.                                                                   | Для температуры, нагрева, включения и нагрева.                                                              |
 | **Detektor für Änderungsrate**                   | Erkennt ungewöhnlich schnelle Änderungen.                                                                                               | Für Durchfluss или Füllstand aktivieren; beinormalen Lastsprüngen deaktiviert lassen.                       |
 | **Детектор для праздников Верте**                | Erkennt wiederholt empfangene identische Werte über die configurierte Dauer.                                                            | Для изменения состояния датчиков, которые активируются, они не могут быть постоянными заданными значениями. |
 | **Dauer eines festhängenden Wertes**             | Wird nur bei aktiviertem Festhängend-Detektor angezeigt; legt dessen Mindestdauer fest.                                                 | `120` Минута                                                                                                |
 | **Tageszeit-Kontext verwenden**                  | Trennt Baselines nach Tageszeit.                                                                                                        | `60` -Минутные ведра для Haushaltsverbrauch.                                                                |
 | **Wochentags-Kontext verwenden**                 | Trennt zusätzlich nach Wochentag; функционировать вместе с Tageszeit-Kontext.                                                           | Büroverbrauch werktags gegenüber Wochenende.                                                                |
-| **Kontextbezogene Erkennung aktivieren**         | Lernt abhängig von bis zu drei weiteren Zuständen.                                                                                      | `pumpe.ein`, `modus`, Außentemperatur.                                                                     |
-| **Kontextzustände**                              | Die Zustände, die den Betriebszustand beschreiben. Boolesche und Enum-Werte benötigen keine Breite; numerische Werte verwenden Buckets. | `pumpe.ein=true`, Температура-Широта `5`.                                                                  |
+| **Kontextbezogene Erkennung aktivieren**         | Lernt abhängig von bis zu drei weiteren Zuständen.                                                                                      | `pumpe.ein`, `modus`, Außentemperatur.                                                                      |
+| **Kontextzustände**                              | Die Zustände, die den Betriebszustand beschreiben. Boolesche und Enum-Werte benötigen keine Breite; numerische Werte verwenden Buckets. | `pumpe.ein=true`, Температура-Широта `5`.                                                                   |
 | **Dauerhafte Erkennung von Pegelverschiebungen** | Erkennt ein anhaltend verändertes Betriebsniveau.                                                                                       | Режим ожидания от 5 Вт до 12 Вт.                                                                            |
 | **Trenderkennung aktivieren**                    | Erkennt langsame Aufwärts- или Abwärtsentwicklung über Residuen.                                                                        | Heizdauer steigt über mehrere Tage.                                                                         |
 
@@ -235,14 +235,14 @@ Ein importiertes Modell wird nach einem Neustart wiederverwendet. Eine Änderung
 | --------------------- | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | `actual`              | число /`value`                   | zuletzt akzeptierter Quellwert                                                                                                    |
 | `expected`            | число /`value`                   | Медианный базовый уровень                                                                                                         |
-| `deviation`           | число / `value`                  | `actual - expected`                                                                                                               |
+| `deviation`           | число /`value`                   | `actual - expected`                                                                                                               |
 | `score`               | число /`value`                   | нормиртер Аномалия - Оценка 0–100                                                                                                 |
 | `detected`            | логическое значение /`indicator` | persistente Anomalieanzeige                                                                                                       |
 | `status`              | нить /`info.status`              | `insufficientData`, `learning` Одер `monitoring`                                                                                  |
 | `reason`              | нить /`text`                     | детерминированный подход к актуальному регулированию                                                                              |
 | `lastAnomaly`         | нить /`date`                     | Zeitpunkt der Letzten Hohen Bewertung                                                                                             |
 | `sampleCount`         | число /`value`                   | глобальные образцы, максимум 240                                                                                                  |
-| `baselineScope`       | нить /`info.status`              | verwendete Baseline: `context`, `time`, `global` Одер `insufficient`                                                               |
+| `baselineScope`       | нить /`info.status`              | verwendete Baseline: `context`, `time`, `global` Одер `insufficient`                                                              |
 | `activeContext`       | нить /`text`                     | активный нормализатор контекста                                                                                                   |
 | `baselineSampleCount` | число /`value`                   | Образцы исходных данных                                                                                                           |
 | `contextSampleCount`  | число /`value`                   | Образцы в пассивном режиме Kontextmodell                                                                                          |
@@ -275,7 +275,9 @@ Verarbeitung und Modellspeicherung erfolgen vollständig local в ioBroker. Ке
 
 При использовании адаптера убедитесь, что проводка может быть выполнена с дополнительными расходами:
 
-[![Mit PayPal spenden](https://camo.githubusercontent.com/ef8c60305542390406855547e32850909812a73c4abada236de22a6dc88b313f/68747470733a2f2f7777772e70617970616c6f626a656374732e636f6d2f64655f44452f44452f692f62746e2f62746e5f646f6e61746543435f4c472e676966)](https://www.paypal.com/donate/?hosted_button_id=3RJQGSJNRSHUJ)
+<a href="https://www.paypal.com/donate/?hosted_button_id=3RJQGSJNRSHUJ">
+  <img src=".github/Donate.png" alt="Mit PayPal spenden" width="220">
+</a>
 
 ## Лицензия
 

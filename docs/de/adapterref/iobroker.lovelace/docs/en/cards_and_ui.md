@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.lovelace/docs/en/cards_and_ui.md
 title: Benutzerdefinierte Karten, Designs & UI-Tipps
-hash: xyLqm57g95iMos0AENiG657fcHpcI4SVOSIUhUBF1uE=
+hash: p6PUoN1cCXugIqsRdzPA1MT7QcXsydaoTWrAHj5Y8hA=
 ---
 ![Logo](../../../../../en/adapterref/iobroker.lovelace/admin/lovelace.png)
 
@@ -33,6 +33,28 @@ Die folgenden Karten wurden vom Entwickler oder der Community getestet und funkt
 - **[Clockwork Card](https://github.com/barleybobs/ha-clockwork-card)** – ein funktionierender Fork (das Original wird nicht mehr weiterentwickelt). Konfiguration: siehe [Uhr](#clock) . Es gibt keinen Zeitsensor; die Zeit wird vom Browser bezogen, daher muss die Konfiguration ohne Zeitsensor erfolgen. `entity_id` und mit Zeitzonen.
 - **[Mini Media Player](https://github.com/kalkih/mini-media-player)** – ein sehr vielseitig konfigurierbarer Mediaplayer, der auch [Text-to-Speech und Schnellzugriffstasten](#mini-media-card-with-tts-and-shortcuts) unterstützt.
 - **[Mini Graph Card](https://github.com/kalkih/mini-graph-card)** – eine sehr flexibel konfigurierbare Karte für Sensordaten, die verschiedene Entitäten als Graphen oder Balkendiagramme darstellt.
+
+## Widgets von ioBroker-Adaptern (Web-Komponenten)
+
+Adapter können Widgets als _Web-Komponenten_ mitbringen (dieselben, die vis-2 und andere Visualisierungen anzeigen, siehe [`@iobroker/web-components`](https://github.com/ioBroker/web-components)). Der Adapter liefert die Karte `iob-web-component-card` mit, die diese in Lovelace anzeigt. Es muss nichts installiert werden. Sie müssen nur **Web component cards** in den Instanzeinstellungen aktivieren (standardmäßig deaktiviert):
+
+![Alarmpanel von home-guard und Wetter-Widget von openmeteo-notify als Lovelace-Karten](../../../../../en/adapterref/iobroker.lovelace/docs/de/media/web-components.png)
+
+- Im Karten-Auswahldialog hat jede Web-Komponente der installierten Adapter einen eigenen Eintrag (`ioBroker: <name>`). Wählen Sie ihn aus und konfigurieren Sie ihn im Karteneditor: Die Einstellungen entsprechen denen der Komponente, mit denselben Listen und Feldern wie in vis-2.
+- Die Höhe richtet sich nach dem Inhalt; `height: 500` fixiert sie.
+- Die Karte nutzt die ohnehin vorhandene Verbindung von Lovelace mit den Rechten der angemeldeten Person. Es gibt keine zweite Verbindung zum Web-Adapter.
+
+```yaml
+type: custom:iob-web-component-card
+adapter: home-guard
+component: home-guard-panel
+settings:
+  instance: home-guard.0
+```
+
+Für Entwickler: Die Karte kommuniziert mit dem Adapter über die WebSocket-Nachrichten `iobroker/info`, `iobroker/get_state`, `iobroker/set_state`, `iobroker/subscribe_states`, `iobroker/get_object`, `iobroker/get_object_view`, `iobroker/send_to` (benötigt das Recht _sendto_ des Benutzerkontos), `iobroker/get_history` und `iobroker/read_file`. React für damit erstellte Komponenten wird unter `/lib/esm/react-19.js` und `/lib/esm/react-18.js` bereitgestellt, wie auch bei Web und Admin. `iobroker/read_file` liest nur Dateien unter `webcomponents/` von `<adapter>.admin`.
+
+Sicherheit: Die Karte lädt das JavaScript der installierten Adapter und führt es im Dashboard aus (und wertet die `hidden`/`disabled`-Ausdrücke ihrer Manifeste aus). Das entspricht dem Vertrauen, das auch Admin, vis-2 und benutzerdefinierte Karten voraussetzen: Ein installierter Adapter kann Code im Dashboard ausführen. Ohne Authentifizierung handeln die Karten mit den Rechten des Benutzers _Run as_. Ist dort `admin` gesetzt, kann außerdem jede Person, die den Port erreicht, Nachrichten an jede Instanz senden (`iobroker/send_to`). Aktivieren Sie die Einstellung daher nur, wenn Sie diese Karten verwenden, und möglichst zusammen mit Authentifizierung oder einem _Run as_-Benutzer mit eingeschränkten Rechten.
 
 ## Eigene Bilder
 

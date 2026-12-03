@@ -159,20 +159,39 @@ The buzzer command follows Tasmota's format: `tone,duration,count,frequency`
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
-- (ticaki) Media page (alexa2): option to not move the playing music to the new Echo when switching the speaker
-- (ticaki) Media page (alexa2): optional toolbar item "Timer" for the Alexa timers of the currently selected Echo device - while a timer runs it shows the remaining time (as on the screensaver) instead of the icon
-- (ticaki) Media page: the order of the toolbar items can be changed by drag and drop in the admin
-- (ticaki) Timer page item: option "value instead of icon" shows the remaining time while a timer runs
-- (ticaki) Selection popups: an empty value or list entry is no longer sent as "error"
-- (ticaki) panel setup, berry/TFT install, restart and reset of tasmota: the log shows the cause of network errors (e.g. `ECONNREFUSED`, `EHOSTUNREACH`) instead of only "fetch failed"
-- (ticaki) panel setup: clear hint in the admin if the panel does not answer (Tasmota HTTP API off since 15.4.0.2, enable with SetOption128 1)
-- (ticaki) dependencies updated
-- (ticaki) alarm/unlock page: the PIN lockout is now enforced in the adapter – every attempt during the lockout is rejected and extends the wait – a page with shared status shares the lockout across all panels
-- (ticaki) Admin: screensaver indicators can be pinned to their slot - a hidden pinned item leaves its slot empty and the other indicators do not move up onto it
-- (ticaki) Admin: playlist suggestions and format check for alexa2 media pages
-- (ticaki) Admin: media page headline can show only the active device
-- (ticaki) new alias channel `battery` (home battery / storage) with the states `ACTUAL` (charge level in %) and optional `POWER` (negative = charging, positive = discharging): the icon follows the charge level in steps of ten, with a flash while charging; green while charging, red while discharging, neutral color when neither. Usable as page item (also as navigation item) and on the screensaver with the new template `text.battery.channel`
-- (ticaki) Media page (alexa2): the playlist selection now goes to the currently selected Echo device
+- (ticaki) TFT 6.2.0 is now the stable version (eu, us-l, us-p)
+- (ticaki) screensaver items: the date format "Custom (JSON)" can now be selected, works without expert mode and reports invalid input
+
+### 2.7.1 (2026-11-30)
+- (ticaki) much faster adapter start, especially with many objects and several panels
+- (ticaki) memory leak fixed: timers were left behind for every page item of the admin configuration
+- (ticaki) a panel without usable configuration no longer affects the panels after it on an adapter start
+
+### 2.7.0 (2026-11-30)
+- (ticaki) **please check:** light icons - on/off colors you set yourself now take precedence over the automatic lamp color; a switched-off dimmable lamp shows its off color; dimmed icons stay clearly visible in every color
+- (ticaki) new page item kind "device with details": a tap operates the device, a long press (grid pages) or a tap on icon/name (cardEntities, TFT 6.3.0) opens a page with the states of the device you select - suggestions for Shelly, Sonoff, Zigbee2MQTT, HomeMatic and HomematicIP
+- (ticaki) device page (TFT 6.3.0): instead of the detail page a device can open a page with big icon, status line, status icons and freely assignable values, buttons and switches - three layouts ("control", "progress", "values") for all panel models and the web panel; with an older TFT the detail page opens
+- (ticaki) home battery: new alias channel `battery` (`ACTUAL` = charge level, optional `POWER` = charging/discharging) as page item and on the screensaver (template `text.battery.channel`)
+- (ticaki) switching from the old script: a new button in the NSPanel settings converts the configuration of NSPanelTs.ts (v4.4 up to v5.1.1.x) into a configuration script of the adapter; what has no counterpart is marked as TODO
+- (ticaki) trash page (.ics import): optional pickup time after which today's date disappears, without it an event with a time of its own ends at that time
+- (ticaki) trash page (.ics import): up to 5 upcoming dates can be written to states, e.g. for own scripts - the documentation has an example that shows the next pickup as info icon next to the clock - fixed #954
+- (ticaki) screensaver: indicators can be pinned to their place, other indicators no longer move up onto it
+- (ticaki) screensaver: the color of the own info icon can be set with `cmd.screenSaver.infoColor`
+- (ticaki) screensaver: several true/false states for the visibility of an item show and hide it instead of moving it to the first place
+- (ticaki) Alexa media page: new toolbar item "Timer" for the selected Echo, option to leave the music on the old Echo when switching the speaker, suggestions and format check for playlists
+- (ticaki) Alexa media page: the playlist selection goes to the currently selected Echo
+- (ticaki) media page: order of the toolbar items by drag and drop, the headline can show only the active device
+- (ticaki) timer page item: a running timer can show the remaining time instead of the icon
+- (ticaki) page items: prefix and suffix of the name are always shown, also with a typed name and in the popup; selections and fans show the value of a name state instead of its ID
+- (ticaki) alarm/unlock page: the lockout after wrong PINs can no longer be bypassed - every attempt during the lockout extends the wait, pages with shared status share it across all panels
+- (ticaki) TFT 6.3.0: the background of a grid cell blinks as soon as the long press is recognized (eu, also device pages); 33 more large icons for the notification popup; us-p: the shutter popup can be opened from the schedule page
+- (ticaki) pages keep their scroll position when a popup is closed; selection popups no longer show an empty entry as "error"
+- (ticaki) web panel: the schedule page looks and works like on the real panel (unless the web panel extensions are enabled)
+- (ticaki) panels are ready faster after an adapter start
+- (ticaki) panel setup: understandable hint if the panel does not answer because its HTTP API is off (Tasmota 15.4.0.2 or newer: `SetOption128 1`), the log names the cause of network errors
+- (ticaki) admin: single page items and screensaver items can be exported and imported in their dialogs
+- (ticaki) admin fixes: clearing the state of a screensaver item no longer crashes the tab, item dialogs no longer lose settings when applied (e.g. icon for the value 0, heat circuit of an Alexa timer, long press of a media item), help links readable in light themes
+- (ticaki) dependencies updated - fixed #960
 
 ### 2.6.0 (2026-11-22)
 - (ticaki) web panel: cardPower moves the flow dots in the same direction as the NSPanel (positive speed = left / up, i.e. away from the house on the left / upper items)
@@ -205,26 +224,6 @@ The buzzer command follows Tasmota's format: `tone,duration,count,frequency`
 - (tt-tom17) admin translations: 36 missing keys added to all nine translated languages (cardPower editor, navigation tabs, Tasmota tools, channel dialog), language files revised
 - (ticaki) admin translations: remaining labels of the instance settings translated, outdated texts updated, own keys so that state values shown on the panel (e.g. `true`, `sunny`) are not translated by accident; vacuum status texts corrected - fixed #928
 - (ticaki) admin: small fixes (frame of the color theme select, long press hint for TFT 6.2.0)
-
-### 2.4.1 (2026-11-18)
-- (ticaki) TFT 6.1.1: popups opened from the screensaver (Advanced and Tiles, long press of an indicator) show the full name as heading - the light popup with color showed "change model conf to us-l/p", other popups cut the name after 11 characters
-- (ticaki) Web panel: a browser that kept the page open over an adapter update reloads itself once and gets the new frontend
-- (ticaki) Web panel: the long press of a screensaver indicator no longer operates the popup it opens (releasing the finger moved the shutter or picked a color)
-- (ticaki) admin developer: download the configuration of a single page with its page items (stored and runtime) for support
-- (ticaki) web panel: colour temperature slider of the light popup was inverted
-- (ticaki) colour temperature with min/max of the state was set mirrored
-- (ticaki) colour temperature: fallback to the state's min/max or the defaults when the scale is missing, values outside are limited
-
-### 2.4.0 (2026-11-17)
-- (ticaki) screensaver: new long press action "Open popup" for indicators (Advanced and Tiles, TFT 6.0.9+) - opens the popup of the light, shutter, fan, selection or timer channel and returns to the screensaver afterwards (script: `ScreensaverEntityLongPressPopup: true`)
-- (ticaki) screensaver notifications: tapping away a dismissible notification with a group ID writes that ID to `panels.<panel>.screensaverNotify.id` and `screensaverNotify.id`; sendTo `screensaverNotify` finds the panel given in `panel` (topic) again and answers with `result: 'ok'`
-- (ticaki) panel setup: an existing panel is recognized by its MAC address - changing topic, name or IP updates it instead of creating a duplicate and moves its pages, screensaver and navigation assignments, its script configuration and its configuration script along (fixed #899)
-- (ticaki) admin: panel names and topics must be unique, orphaned panel assignments of pages and screensavers are marked and can be removed, a duplicated panel entry can be deleted on its own and is skipped with a warning on start
-- (ticaki) admin, screensaver items: new option to fill free slots even while hidden - by default a hidden item no longer fills a free slot
-- (ticaki) admin, panel cards (Maintain, Panelinfo, panel overview): one "?" per card for its documentation, buttons and fields link their help in the tooltip; a long panel title no longer widens the Panelinfo card
-- (ticaki) gate channel: a boolean status (`sensor.gate`) or a channel with only SET is shown, up/down work again; with a boolean status up is disabled when open and down when closed, stop no longer depends on the status
-- (ticaki) fixes: a temperature offset set in Tasmota (`TempOffset`) is taken over instead of overwritten; the internal MQTT server matches topics exactly and no longer mistakes a panel whose name starts with the name of another one; a failed Berry driver download restores the previous driver
-- (ticaki) log: no error without configured panels, no "Update detected" on every MQTT connect, panel name in the screensaver message, clearer script update errors, "setActivePage called but nothing changed" only as debug
 
 ## License
 

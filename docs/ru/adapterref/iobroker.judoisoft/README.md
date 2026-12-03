@@ -3,14 +3,14 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.judoisoft/README.md
 title: ioBroker.judoisoft
-hash: blRaZ9WWX/ThWUF+jJPu81QTwwdWs1IQ7MUn0zh0Wdk=
+hash: Pr1zFOwZycPiKx7Q5lHvjEASQQOGmFpgDw0rAjRtGY0=
 ---
 ![Логотип](../../../en/adapterref/iobroker.judoisoft/admin/judo.png)
 
-![Количество установок](http://iobroker.live/badges/judoisoft-stable.svg)
-![Версия NPM](http://img.shields.io/npm/v/iobroker.judoisoft.svg)
+![Количество установок](https://iobroker.live/badges/judoisoft-stable.svg)
+![Версия NPM](https://img.shields.io/npm/v/iobroker.judoisoft.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.judoisoft.svg)
-![НПМ](https://nodei.co/npm/iobroker.judoisoft.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.judoisoft.png?downloads=true)
 
 # ioBroker.judoisoft
 
@@ -30,7 +30,24 @@ hash: blRaZ9WWX/ThWUF+jJPu81QTwwdWs1IQ7MUn0zh0Wdk=
 
 Приоритет отдается входу в облако: если он включен, опция REST API скрывается и игнорируется.
 
+### Помощь по MCP и агентам
+
+Адаптер анонсирует `common.supportedMessages.help`. Агенты, такие как pi-agent, могут использовать `adapter_help`, чтобы обнаружить телеметрию и элементы управления экземпляра для его настроенного режима подключения. Скрипты могут запросить ту же справку через шину сообщений ioBroker. Замените `judoisoft.0` на экземпляр, который вы хотите запросить.
+
+```javascript
+sendTo('judoisoft.0', 'help', {}, response => log(response.help));
+```
+
+Ответ только для чтения содержит строку `help` и массив `commands` с `{ command: 'help', write: false }`. Элементы управления устройствами используют записи состояний с `ack: false`.
+
 ## Changelog
+### 1.1.7 (2026-09-09)
+- try fix release
+- Add Node.js 26 to CI test matrix - #218
+
+### 1.1.6 (2026-09-09)
+- fix #216
+
 ### 1.1.5 (2026-09-04)
 - fix release
 
@@ -50,13 +67,8 @@ hash: blRaZ9WWX/ThWUF+jJPu81QTwwdWs1IQ7MUn0zh0Wdk=
 - (@SimonFischer04) Migration to ESLint 9 and @iobroker/eslint-config. #114
 - (@SimonFischer04) Migrate admin config to ioBroker jsonConfig. Closes #55
 
-### 1.1.2 (2025-01-04)
-
-- (arteck) corr some errors
-
-### 1.1.1 (2024-09-26)
-
-- (arteck) corr cloud connection
+### Older entries
+See CHANGELOG_OLD.md
 
 ## License
 

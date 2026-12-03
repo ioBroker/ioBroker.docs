@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/slider.md
 title: Schieberegler
-hash: fbxPA4cZ3gNXkqIgPx0v4MbkvOawNjjSDq248Z8MVJY=
+hash: HDhewimKzSW3WlNJcEACLiAx4Abt2e65ArsCW9bUXAU=
 ---
 # Schieberegler
 
@@ -32,7 +32,7 @@ Die Screenshots zeigen die Gruppen, die das Verhalten und die Beschriftung besti
 **Skala (Striche)**
 
 - **Schritte zeigen** –`don't display`, `show when operated` oder `always show` Die
-- **Schrittbeschreibung (durch Komma getrennt)** – die Häkchenbeschriftungen, z. B. `off, half, full` Die Anzahl der Beschriftungen bestimmt auch, wie viele Markierungen gezeichnet werden; ohne Beschriftungen gelten die Regeln min, max und step.
+- **Text der Stufen (durch Kommas getrennt)** – die Beschriftungen der Skalenstriche, z. B. `off, half, full`. Die Anzahl der Beschriftungen bestimmt auch, wie viele Striche gezeichnet werden; ohne Beschriftungen richtet sie sich nach min, max und step. Größe der Striche, die Farben der Striche vor und nach dem Knopf sowie Farbe, Schriftart und Größe der Beschriftung folgen. Leere Felder behalten das Standardaussehen bei.
 
 <img src="../../media/vis2_slider_editor_2.png" width="340" alt="Slider label and thumb label options">
 
@@ -47,15 +47,17 @@ Die Screenshots zeigen die Gruppen, die das Verhalten und die Beschriftung besti
 
 - **Etikett anzeigen** –`don't display`, `show when operated` oder `always show` Die
 - **Regeln des Textes beachten** – die Daumenbeschriftung verwendet die Ersetzungstexte der Wertangabe; ohne sie wird immer nur die Zahl angezeigt.
-- Daumengröße, Hintergrund- und Schriftfarben folgen.
+- Größe des Knopfs, Hintergrund, Schriftfarbe, Schriftart und Schriftgröße folgen. Ohne Schriftfarbe übernimmt der Text die Farbe, die auf dem Hintergrund des Knopfs am besten lesbar ist.
 
 ## Nur lesend, gesperrt und PIN-geschützt
 
 **Der Schreibschutz** kann an einen Zustand gebunden werden: Durch das daneben stehende Kontrollkästchen und das Bindungssymbol von vis-2 wird das Feld in eine Bindung umgewandelt. `{0_userdata.0.automatik}` blockiert das Widget, solange der Zustand aktiviert ist; `{a:0_userdata.0.automatik;!a}` Kehrt das um und blockiert es, solange der Zustand deaktiviert ist. Eine gebundene Zeichenkette `true` oder `1` Zählt als aktiviert. Nur die Bindung ist neu; der Schieberegler zeigt im schreibgeschützten Zustand kein Schlosssymbol an. Der Schreibschutz hat immer Vorrang vor dem Schloss: Ein schreibgeschütztes Widget reagiert auf nichts und öffnet kein PIN-Pad. Die Autofill-Funktion aktiviert das Kontrollkästchen nur für nicht beschreibbare Objekte und überschreibt niemals eine Bindung.
 
-**Sperren** (Gruppe unter **„Erweiterte Optionen anzeigen** “): **Sperren aktivieren** , **automatisches Sperren nach \[s]** (1 s bis 24 h, Standard 10), **PIN** , **Symbol** und **Symbolfarbe** . Neu für den Schieberegler: Ein Tippen entsperrt, ohne den Drehknopf zu bewegen. Ein laufender Drag-Vorgang wird nicht blockiert; das Widget sperrt sich nach Beendigung des Vorgangs.
+**Sperre** (Gruppe unter **erweiterte Optionen anzeigen**): **Sperre aktivieren**, **automatische Sperre nach \[s]** (1 s bis 24 h, Standard 10), **PIN**, **Symbol** und **Symbolfarbe**. Ein Antippen entsperrt, ohne den Knopf zu bewegen. Ein laufender Ziehvorgang wird niemals unter Ihren Fingern gesperrt; das Widget sperrt erst, wenn er beendet ist.
 
 **PIN** (alle Widgets mit Schloss): 1 bis 12 Ziffern, leer bedeutet keine PIN. Mit einer PIN öffnet ein Tippen auf das gesperrte Widget ein Eingabefeld mit den Tasten 1 bis 9, Abbrechen, 0 und Entf. Sobald die PIN vollständig eingegeben ist, wird sie überprüft; bei falscher PIN schüttelt das Eingabefeld und wird gelöscht. Eine Hardware-Tastatur funktioniert ebenfalls (Ziffern, Rücktaste, Escape). Die richtige PIN entsperrt alle Widgets mit derselben PIN in diesem Browser, bis die Sperrzeit abläuft; ein Neuladen sperrt alles wieder. Die PIN kann einem Status zugeordnet werden, um eine zentrale PIN zu verwenden. Ist die PIN nicht 1 bis 12 Ziffern lang oder ist eine zugeordnete PIN leer, bleibt das Widget gesperrt und das Eingabefeld zeigt „PIN nicht eingerichtet“ an. Der Editor markiert eine ungültige PIN bereits rot; korrigieren oder löschen Sie sie dort. Bei einem numerischen Status gehen führende Nullen verloren (0123 wird zu 123); verwenden Sie für solche PINs einen String-Status. Im Editor öffnet sich das Eingabefeld nicht.
+
+<img src="../../media/vis2_pin_pad.png" width="230" alt="PIN pad with two of four digits entered">
 
 **Es handelt sich nicht um eine Sicherheitsfunktion:** Die PIN ist im Projekt und im Status unverschlüsselt gespeichert, und jeder, der Status ändern kann, umgeht jede Sperre. Sie schützt vor versehentlichem Tippen und Kindern, nicht aber vor Angreifern.
 

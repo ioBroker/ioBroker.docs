@@ -215,7 +215,7 @@ Enable **automatic 1-/3-phase switching** per wallbox (gen 3+ only, off by defau
 - It switches **up to three phases** once the surplus exceeds both the one-phase maximum and 1.25 times the three-phase minimum (5175 W with 6-16 A), so three-phase charging starts with headroom above its own floor instead of right on it.
 - It switches **down to one phase** once the surplus drops below the three-phase minimum (4140 W at 6 A) but still carries one-phase charging at the minimum (1380 W at 6 A). Below that, one phase would not charge either, so the charge stops instead of switching.
 - More surplus must hold for 1 minute before switching up, less surplus for 3 minutes before switching down. A three-phase charge that would otherwise be stopped for too little surplus switches down at once. No switch follows before the charger's own minimum time between two switches (`mptwt`, 10 minutes by default) has passed: every switch costs the charger a pause, and some firmware versions hang in that pause. A switch written while no charge runs (the vehicle waits for the release, has finished or is not plugged in) interrupts nothing, so it does not start this wait.
-- The phase count is only written to the charger while the charge release is active (force state "on"). While the charger is held off, the phase count for the next start is only planned: it follows the surplus at once without a dwell, uses the start current (10 A) instead of the minimum, sizes the charging current right away and is written right after the next charge release. The same applies to a fixed phase mode and to ChargeNOW.
+- The phase count is only written to the charger while the charge release is active (force state "on"). This is verified on gen 3+ hardware with firmware 60.6 and still untested on chargers that only speak HTTP API v1 (e.g. Gemini, HOME+). While the charger is held off, the phase count for the next start is only planned: it follows the surplus at once without a dwell, uses the start current (10 A) instead of the minimum, sizes the charging current right away and is written right after the next charge release. The same applies to a fixed phase mode and to ChargeNOW.
 - A charger set to its own automatic phase switching (`psm` 0) is taken over from the phases it charges on; while it does not charge, the start phase is picked from the surplus right away.
 
 The option makes automatic switching available; `Settings.PhaseMode` selects it at runtime without restarting the adapter:
@@ -284,15 +284,20 @@ If you enjoyed this project – or are just feeling generous – consider buying
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+
+- (HombachC) updated @iobroker/testing to 6.3.4
+
 ### 1.12.2 (2026-11-26)
 
 - (typhosj) a charge release the adapter no longer requests is no longer counted as ignored: after the vehicle was unplugged, the charger reports the release as withdrawn by itself, the adapter wrote nothing and kept waiting for its last release - five minutes later the log said the release was ignored 30 times, and a later start at car state 4 could send the release only every 6 cycles from the first attempt on
 - (typhosj) ChargeManager: a phase switch written while no charge runs - together with the charge release, while the vehicle waits, has finished or is not plugged in - no longer holds back the next switch for the charger's minimum time between two switches; a start switched to one phase at the release used to wait ten minutes before it could go up to three phases
-- (hombach) ChargeManager: documented that on firmware 60.6 a start phase switch does not count towards the charger's minimum time between two switches (`mptwt`), and added a regression test that a switch written before the car draws current does not block the next one
+- (HombachC) ChargeManager: documented that on firmware 60.6 a start phase switch does not count towards the charger's minimum time between two switches (`mptwt`), and added a regression test that a switch written before the car draws current does not block the next one
 
 ### 1.12.1 (2026-11-26)
 
-- (hombach) added support for firmware V60.4
+- (HombachC) added support for firmware V60.4
 
 ### 1.12.0 (2026-11-23)
 
@@ -302,25 +307,25 @@ If you enjoyed this project – or are just feeling generous – consider buying
 - (typhosj) the phase count is no longer switched while the charger is held off - neither by the automatic switching, nor by a fixed phase mode, nor by ChargeNOW. The new phase count is planned at once without the switching dwell, sizes the charging current right away and is written right after the next charge release. A switch without a release is never needed, starts the charger's minimum time between two switches, which can then block the switch the start needs, and left the go-e hanging in "min pause duration" for hours on some firmware versions. The info log reports a phase switch when it is written to the charger, the plan only at debug level
 - (typhosj) ChargeManager: before a charge starts, the automatic phase switching now plans with the start current (10 A) instead of the minimum current - a surplus between the three-phase minimum and the three-phase start (5520 to 6900 W with 8-16 A) kept the charger on three phases, where it never started, although one phase could have charged at full current
 - (typhosj) ChargeManager: a charger set to its own automatic phase switching (`psm` 0) now starts the automatic phase switching from the phases it charges on, or - while it does not charge - picks the start phase from the surplus right away; it used to be switched to one phase first, and the charger's minimum time between two switches then kept a sunny start on one phase for ten minutes
-- (hombach) fixed ChargeNOW and ChargeManager never starting with the total current budget (`maxAmpTotal`) active when the charger reported car state 4 (charge finished / paused): the budget took only car states 2 and 3 as a connected vehicle, withdrew the release and logged "waiting for vehicle", and without a release the charger stays at car state 4; car state 4 now counts as a connected vehicle, as everywhere else in the adapter
-- (hombach) the maximum total charging current across all wallboxes accepts 0 (budget disabled) again in the admin page, as its label and help say; values 1-5 A are refused; it is placed next to the maximum charging current per wallbox
-- (hombach) clarified the labels and help texts of the maximum charging current per wallbox (`maxChargeCurrent`): it is the upper limit and default for each individual wallbox, not the installation fuse; a tighter per-box limit is set in the wallbox list, and the summed current is limited by the maximum total charging current
+- (HombachC) fixed ChargeNOW and ChargeManager never starting with the total current budget (`maxAmpTotal`) active when the charger reported car state 4 (charge finished / paused): the budget took only car states 2 and 3 as a connected vehicle, withdrew the release and logged "waiting for vehicle", and without a release the charger stays at car state 4; car state 4 now counts as a connected vehicle, as everywhere else in the adapter
+- (HombachC) the maximum total charging current across all wallboxes accepts 0 (budget disabled) again in the admin page, as its label and help say; values 1-5 A are refused; it is placed next to the maximum charging current per wallbox
+- (HombachC) clarified the labels and help texts of the maximum charging current per wallbox (`maxChargeCurrent`): it is the upper limit and default for each individual wallbox, not the installation fuse; a tighter per-box limit is set in the wallbox list, and the summed current is limited by the maximum total charging current
 
 ### 1.11.0 (2026-11-22)
 
-- (hombach) added grid meter input for ChargeManager: one signed grid power value (import positive, export negative) instead of PV generation and house consumption, with Negate, Ack-only and maximum age options (#919)
-- (hombach) added Negate options for the solar power and home power consumption objects (#919)
-- (hombach) reorganized the ChargeManager configuration page into the logical blocks surplus input, home battery and surplus control: options are placed next to the object they belong to, settings that do not apply to the selected surplus source or home battery mode are hidden, and all value fields show their unit (#919)
-- (hombach) added support for chargers without HTTP API v1 (e.g. go-e Charger CORE / PRO, firmware 60.x): they are detected automatically and read and controlled over HTTP API v2 only; HTTP error answers (e.g. 404 for a disabled API, 401/403 for probable password protection) are now logged with a hint instead of asking to verify the IP address; a charger waiting for RFID/app authorization is logged once, and the new charger option "Start transaction without RFID on API-v2-only chargers (trx=0)" (off by default) can authorize it; rejections of API v2 writes are logged with the charger's reason; car states "Initializing" and "Unknown" are no longer shown as "Error"; these chargers are no longer asked for `ast`, `cbl` and `cards` (the go-e CORE 60.4 has none of them, and unknown keys are ignored); the cause of an HTTP 400 on a go-e CORE 60.4 is unknown, and as a safety net a charger that refuses the filtered status with HTTP 400 is read without filter; every HTTP request to a charger is logged at debug level with URL, HTTP status, duration and response length (#939)
-- (HombahombachchC) a charger set to its own automatic phase switching (`psm` 0) is still switched to the fixed phase mode of the adapter on purpose - this is now logged once; `Power.EnabledPhases` shows the phases in use instead of 0 while the charger is set to automatic phase switching
-- (hombach) moved the Sentry notice near the top of README.md to satisfy the repository checker (#938)
-- (hombach) updated iobroker/testing
-- (hombach) updated dependencies
+- (HombachC) added grid meter input for ChargeManager: one signed grid power value (import positive, export negative) instead of PV generation and house consumption, with Negate, Ack-only and maximum age options (#919)
+- (HombachC) added Negate options for the solar power and home power consumption objects (#919)
+- (HombachC) reorganized the ChargeManager configuration page into the logical blocks surplus input, home battery and surplus control: options are placed next to the object they belong to, settings that do not apply to the selected surplus source or home battery mode are hidden, and all value fields show their unit (#919)
+- (HombachC) added support for chargers without HTTP API v1 (e.g. go-e Charger CORE / PRO, firmware 60.x): they are detected automatically and read and controlled over HTTP API v2 only; HTTP error answers (e.g. 404 for a disabled API, 401/403 for probable password protection) are now logged with a hint instead of asking to verify the IP address; a charger waiting for RFID/app authorization is logged once, and the new charger option "Start transaction without RFID on API-v2-only chargers (trx=0)" (off by default) can authorize it; rejections of API v2 writes are logged with the charger's reason; car states "Initializing" and "Unknown" are no longer shown as "Error"; these chargers are no longer asked for `ast`, `cbl` and `cards` (the go-e CORE 60.4 has none of them, and unknown keys are ignored); the cause of an HTTP 400 on a go-e CORE 60.4 is unknown, and as a safety net a charger that refuses the filtered status with HTTP 400 is read without filter; every HTTP request to a charger is logged at debug level with URL, HTTP status, duration and response length (#939)
+- (HombachC) a charger set to its own automatic phase switching (`psm` 0) is still switched to the fixed phase mode of the adapter on purpose - this is now logged once; `Power.EnabledPhases` shows the phases in use instead of 0 while the charger is set to automatic phase switching
+- (HombachC) moved the Sentry notice near the top of README.md to satisfy the repository checker (#938)
+- (HombachC) updated iobroker/testing
+- (HombachC) updated dependencies
 
 ### 1.10.2 (2026-11-01)
 
-- (hombach) added a migration guide from the go-e adapter (ioBroker.go-e) in English and German
-- (hombach) fixed the RFID card energy (statistics.RFID<n>.chargedEnergy) on gen 3+ chargers freezing at the value read at adapter start: it is now read from the API V2 card keys in Wh precision, with an API V1 fallback refreshed every cycle (#889)
+- (HombachC) added a migration guide from the go-e adapter (ioBroker.go-e) in English and German
+- (HombachC) fixed the RFID card energy (statistics.RFID<n>.chargedEnergy) on gen 3+ chargers freezing at the value read at adapter start: it is now read from the API V2 card keys in Wh precision, with an API V1 fallback refreshed every cycle (#889)
 
 ## License
 

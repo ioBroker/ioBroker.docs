@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.wattcycle/README.md
 title: ioBroker.wattcycle
-hash: de2Urgk9fNWVRYzXCiaJndGbwMBecNvZWCSth6Vb5/I=
+hash: TcWo6XyDsw1ked1yJiABUzmrb1ZF9PGGH+7e60R+pec=
 ---
 <img src="admin/wattcycle.png" width="100" />
 
@@ -59,7 +59,9 @@ hash: de2Urgk9fNWVRYzXCiaJndGbwMBecNvZWCSth6Vb5/I=
 
 Откройте административный интерфейс и на вкладке **«Основные настройки»** выберите:
 
-- **Bluetooth-адаптер (hciX)** — идентификатор устройства HCI (`0` =`hci0`).
+- **Источник BLE** - _Напрямую (собственный контроллер)_: адаптер сам открывает Bluetooth-контроллер. _Через ble-gateway_: батарейки считываются через адаптер [ble-gateway](https://github.com/ioBroker/ioBroker.ble-gateway), который владеет контроллером и делит его с другими BLE-адаптерами (например, mopeka). Только одна программа может использовать контроллер одновременно, поэтому используйте шлюз, если на одном хосте работает несколько BLE-адаптеров.
+- **Bluetooth-адаптер** - контроллер, выбираемый по его MAC-адресу (только в режиме прямого подключения).
+- **Экземпляр BLE-шлюза** - например, `ble-gateway.0` (только в режиме шлюза).
 - **Интервал опроса (мс)** — интервал между полными циклами опроса.
 - **Пауза между считываниями показаний батарей (мс)** — пауза между последовательными считываниями показаний батарей в одном цикле.
 - **Длительность сканирования (мс)** — продолжительность сканирования BLE.
@@ -136,8 +138,10 @@ sendTo('wattcycle.0', 'scan', { duration: 8000 }, res => console.log(res.devices
    Placeholder for the next version (at the beginning of the line):
    ### **WORK IN PROGRESS**
 -->
-
-### **WORK IN PROGRESS**
+### 2.2.0 (2026-11-28)
+* (@GermanBluefox) The Bluetooth controller is registered as used with js-controller 8, so other adapters (e.g. bluetooth-player) leave it alone. Controllers that other instances use are marked in the list and give a warning
+* (@GermanBluefox) New option **BLE source**: the batteries can be read through the ble-gateway adapter, so wattcycle can share one Bluetooth controller with other BLE adapters. A connect that fails while the link is being set up is retried once right away
+* (@GermanBluefox) Fixed: the Bluetooth adapter configured by MAC was sometimes not found (HCI sockets were closed twice)
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
 
 ### 2.1.0 (2026-11-08)
@@ -154,10 +158,6 @@ sendTo('wattcycle.0', 'scan', { duration: 8000 }, res => console.log(res.devices
 * (@GermanBluefox) Fixed the missing translations of the widget set, the widget name and the help in vis-2
 * (@GermanBluefox) Replaced the wrong telegram context in the Copilot instructions and stopped the template check from creating duplicate issues (#70)
 * (@GermanBluefox) Updated packages
-
-### 2.0.1 (2026-10-14)
-* (@GermanBluefox) Restored the supported platforms (Linux and macOS) in package.json
-* (@GermanBluefox) Added dependabot updates for the GUI parts
 
 ## License
 

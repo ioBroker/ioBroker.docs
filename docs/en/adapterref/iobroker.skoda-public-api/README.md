@@ -205,6 +205,12 @@ If the charging state is missing or unknown, `charging.enabled` retains its last
 reported value with bad quality. Such a state cannot suppress a stop request or confirm
 a command. Plug connection and lock state alone do not indicate active charging.
 
+`charging.status.state` is `CHARGING_ERROR` when the vehicle reports a charging
+failure with the cable still connected. `charging.enabled` then reports `false`.
+The optional `charging.status.chargingErrorReason` contains the vehicle's error code,
+such as `NO_GRID_VOLTAGE`. When the reason is omitted on a later poll, the last
+reported value is marked with bad quality.
+
 ## Controlling the vehicle
 
 Each domain the vehicle supports gets three states, for example under `<vin>.charging`:
@@ -218,6 +224,11 @@ Each domain the vehicle supports gets three states, for example under `<vin>.cha
 The `enabled` switches accept only Boolean `true` and `false`. Other values, including
 strings such as `"true"`, numbers and `null`, are ignored without an API request or
 acknowledgement. They do not replace pending commands or update `info.lastCommand`.
+
+When starting auxiliary heating, the adapter uses the configured S-PIN. It sends
+the polled `targetTemperature` and `startMode` individually when the vehicle
+advertises support for them on `startAuxiliaryHeating` in the `operations` JSON
+state. The vehicle uses its own settings for omitted parameters.
 
 **`ack = true` means "handed over to the API", not "the car did it".** The API answers a
 command with `202 Accepted` and offers no endpoint that reports the outcome; the adapter
@@ -520,6 +531,11 @@ themselves. The adapter icon is original, brand-neutral project artwork and does
 reproduce the official Škoda logo; it is distributed under this project's MIT license.
 
 ## Changelog
+
+### 0.1.13 (2026-11-28)
+
+- Support MyŠkoda Public API 1.2.0 charging error status and reason, including the new status choice on existing objects.
+- Use polled vehicle capabilities for auxiliary heating parameters and keep the command available after parameter rejection.
 
 ### 0.1.12 (2026-11-06)
 

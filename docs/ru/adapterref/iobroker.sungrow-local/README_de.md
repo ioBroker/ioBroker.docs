@@ -4,38 +4,110 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.sungrow-local/README_de.md
 title: ioBroker.sungrow-local - Kurzbeschreibung auf Deutsch
-hash: zKTlvQuyEvd1Qfeyyrabi/9vlSoahpzCuHnLgcDV1Qs=
+hash: ZIKANvFi6Xvv3WqXnHmVsiT4v/6w7ddfl2/d+JI/E4Y=
 ---
 ![Логотип](../../../en/adapterref/iobroker.sungrow-local/admin/sungrow-local.png)
 
-# ioBroker.sungrow-local – Kurzbeschreibung auf Deutsch
+ioBroker.sungrow-local - Краткое описание на немецком языке
+Полная документация доступна на английском языке в [README](/#/adapters/sungrow-local).
 
-Дополнительная документация находится на английском языке [README](/#/adapters/sungrow-local) .
+Адаптер подключает гибридный инвертор Sungrow (разработан на базе SH20T) и аккумулятор (серия SBH, например SBH400) через коммуникационный модуль WiNet-S2 по Modbus TCP - локально, без iSolarCloud. Он заменяет универсальный экземпляр `ioBroker.modbus` и сохраняет ID её объектов.
 
-Привязка адаптера **Sungrow-Hybridwechselrichter** (соединена с SH20T) и **аккумулятором** (SBH-Serie, z. B. SBH400) с коммуникационным модулем **WiNet-S2** для **Modbus TCP** — локально, без iSolarCloud. Er ersetzt eine Generische `ioBroker.modbus` -Instanz und behält deren Datenpunkt-IDs bei.
+Производитель: [Sungrow Power Supply Co., Ltd.](https://www.sungrowpower.com/en) - гибридные инверторы серии SH (например, SH-RT), аккумуляторы и коммуникационный модуль WiNet-S2: [Обзор продукта](https://en.sungrowpower.com/products).
+Адаптер является независимым проектом и не имеет никакой связи с Sungrow.
 
-Hersteller: [Sungrow Power Supply Co., Ltd.](https://www.sungrowpower.com/en) – Hybridwechselrichter der SH-Serie (z. B. SH-RT), Batterien und das Kommunikationsmodul WiNet-S2: [Produktübersicht](https://en.sungrowpower.com/products) . Адаптер — это уникальный проект и ключ к использованию для выращивания растений.
+- **Ровно одно TCP-соединение** с WiNet, все запросы строго по очереди, с минимальной паузой между ними.
+- **Группы опроса** с собственным тактом, тайм-аутом и необязательной паузой после каждого запроса (задается, на одной
 
-- **Если вы используете TCP-подключение** для WiNet, все важные запросы начинаются с паузы в памяти.
-- **Abfragegruppen** mit eigenem Takt, Timeout и необязательно Pause nach jer Anfrage (Возможно, один из следующих вариантов: `live` 5 с, `energy` 60 с, `control` 60 с, `battery` 120 с, время ожидания 15 000 мс и пауза 5 000 мс). Kürzere Werte markiert die Admin-Seite rot (nur Warnung).
-- **Ein Timeout betrifft nur seinen Block** ; neu verbunden wird erst nach N Fehlern в Folge (Vorgabe 3) или когда Gateway die Verbindung schließt.
-- **Schreiben mit Vorrang** vor der nächsten Leseanfrage, danach sofortige Rücklesung; `ack=true` сначала mit dem bestätigten Wert. Опционально Нур-Лезе-Модус.
-- **Diagnose je Gruppe** unter `info.groups.<gruppe>.*` мит Герцшлаг `lastRound` – alte Zeitstempel an Registern sind Normal (geschrieben wird nur bei Änderung), ein hängender Bus zeigt sich an `lastRound`.
-- **Neue Einstellungsseite (0.4.0, Admin ≥ 8.2):** Reiter _Übersicht_ (Ampeln, Live-Kacheln, Einrichtungs- Assistent mit Verbindungstest und Modellerkennung), _Register_ (Katalog nach Themen mit Muche, aktivieren per Klick or Drag & Drop in eine Abfragegruppe, Busauslastung) je Gruppe und gesamt mit Begründung jeder zusätzlichen Anfrage, eigene Register in jeder Adressschreibweise mit Testlesen), _Steuerung_ (Schreiben je Register freigeben, Wertebereich, Protokoll der letzten Schreibbefehle), _Verbindung_ (mit aufklappbarem «Erweitert»), _Werkzeuge_ (Umrechnungshilfe, Diagnose) und _Experte_ (die bisherigen Tabellen).
-- **Время работы:** общая скорость передачи данных 1,25/с для WiNet-S2 (режим: работа 5 с + энергия 60 с + управление 60 с + батарея 120 с стабильно, работа 3 с в режиме ожидания, время ожидания батареи 60 с); Pausen langsamer Geräte (SBH: 5 с) когда-нибудь. Grün < 80 %, гельб до 100 %, гниль.
-- **Umstieg von ioBroker.modbus:** идентификаторы, Namen, Einheiten, Faktoren, Typen und Rollen – Textersatz `modbus.N.` →`sungrow-local.0.`. Альтернативный Modbus-Instanz не работает: WiNet будет использоваться для просмотра только одного клиента. Ausnahme seit 0.4.3: Zeichen außerhalb `[A-Za-z0-9_-]` (на английском языке 0.5.0) в Namensspalte werden zu `_` (Umlaute umschrieben), wie ioBroker es for Object-IDs empfiehlt – z. Б. `53051_Charge/discharge_command` →`53051_Charge_discharge_command`. Удостоверения личности могут быть отправлены в Textersatz mit ändern.
-- **Falle Weißliste:** WiNet-S2 содержит IP-Weißliste для Modbus TCP. Nicht eingetragene Absender bekommen sofort `ECONNRESET` – IP-адрес ioBroker-Rechners (на NAT) в сети WiNet.
-- Die Vorgabetabellen на английском языке; Namen, Klartexte, Einheiten und Grenzen lassen sich in den Registertabellen ändern, ohne dass ich die IDers ändern.
-- **Форма регистрации:** Необходимо зарегистрироваться в 206 строках регистрации Sungrow в каталоге (120 входов, 86 удержаний, неактивно; имя в 11 языке; введите 0.6.0 в Wallbox, экспериментируйте): Gerätetyp, Seriennummer, Firmware, MPPT 4, Akkuleistung und -strom mit Vorzeichen, Zähler des Energiezählers, Monatserträge, Fehlercodes, Akkustrom/-temperatur des SBH, Uhr, Einspeisebegrenzung, Lade-/Entladegrenzung, Zwangsladung ua Häkchen setzen und speichern – das Register wird im Leseblock seiner Gruppe mitgelesen. Quellen: Home-Assistant-Integration von mkaiser (MIT) и Registerliste der Referenzanlage. Abhaken eines bisher gelesenen Registers löscht dessen Datenpunkt – außer er Hat eigene Einstellungen (History, InfluxDB, SQL …, версия 0.6.0): dann bleibt er mit `native.orphaned = true` stehen, und eine Warnung im Log nennt ihn bei jedem Start.
-- **Gleiche Werte nicht schreiben** (0.6.0, ab Werk an): Ein Befehl mit dem Wert, den das Gerät bereits meldet, geht nicht über den WiNet; der Datenpunkt wird trotzdem mit `ack=true` bestätigt. **Шрайбцалер должен зарегистрироваться** `info.write.registers.*` и eine Warnung je Register und Tag ab N Befehlen (Vorgabe 50).
-- **Аккустирование** (0.6.0, эксперимент, ab Werk **aus** ): `control.battery.mode` = нормальный / остановленный / загруженный с Zeitlimit und Rückkehr zu Normal (auch nach einem Neustart), Mindestpause und Tageslimit; Laden über das Zwangsladefenster des Wechselrichters statt Dauerbefehlen. Nur gegen eine Attrappe getestet. Подробности в [README](/#/adapters/sungrow-local#battery-control-experimental) .
-- **Wallbox** (0.6.0, эксперимент): Сообщение о Weiterleitung des WiNet (Unit = Weiterleitungs-ID) и EMS-регистре 33539–33549 des Wechselrichters; Schreiben braucht zusätzlich den Schalter «Wallbox-EMS-Register». Формат времени «Frist/Start/Ende» неактивен (Rohwerte).
-- **Umrechnungshilfe** (собственное имя): Адрес во всех шрайбвайзенах (Sungrow-Doku ab 1 wie SunGather/openHAB; Protokolladresse ab 0 wie Excel-/Registerlisten, Home Assistant, evcc, ioBroker.modbus без псевдонима; Spalte «Adresse» = Protokoll + 30001/40001; Modicon 6-stellig), автоматический Erkennung wo eindeutig, bekanntes Register an der Adresse und die Nachbarn bei Verzähler um eins (43022 = Мощность аккумулятора, 43023 = Уровень заряда аккумулятора), Datentyp, Vorzeichen, Wortreihenfolge (Sungrow: niederwertiges Wort zuerst =`…sw`) и фактор erklärt; Мы рекомендуем вам ознакомиться со всеми предлагаемыми художественными работами, с предупреждениями и рекомендациями по проведению тестового обучения (нур уроков).
+Эталонная установка измерена: `live` 5 с, `energy` 60 с, `control` 60 с, `battery` 120 с с таймаутом 15000 мс и паузой 5000 мс). Более короткие значения страница Admin помечает красным (только как предупреждение).
 
-## Werte in evcc nutzen
+- **Таймаут затрагивает только свой блок**; повторное подключение выполняется лишь после N ошибок подряд (по умолчанию 3) или
 
-evcc принесет вам свой собственный Sungrow-Vorlage с возможностью **подключения к Modbus-клиенту** в WiNet-S2 – этот WiNet-клиент может быть поврежден только один раз (соединенный RS485-Bus, длинный аккум). Лучше всего использовать адаптер, а также ioBroker: для **простого API** (`http://<iobroker>:8087/getPlainValue/<ID>`) заказ через **MQTT-адаптер** (`source: mqtt`). Выберите конфигурацию, указанную в [README](/#/adapters/sungrow-local#using-the-values-in-evcc-or-other-software) . Strompreise lifert der Adaptor nicht – das übernehmen evcc, tibberlink, ein Börsenpreis-Adapter или ein Skript.
+когда шлюз закрывает соединение.
 
-## Visualisierung (vis-Vorlagen)
+**Ответы с нулевыми значениями являются ошибками чтения** (начиная с 0.6.1): если WiNet отвечает на блок из как минимум 4
 
-В Орднере[`vis-templates/`](https://github.com/SmarthomeElektroniker/ioBroker.sungrow-local/blob/main/vis-templates/) Ligen Fertige **vis-1** -Ansichten (Animierter Energiefluss, Akku, Wechselrichter & Netz, Adaptor-Diagnose) и значок Akku-Symbol в качестве виджета в zwei Farben. Sie nutzen nur Datenpunkte von `sungrow-local.0` – Кейне Скрипт, Кейне Андерен Адаптер. Импортируйте файлы [vis-templates/README.md](/#/docs/adapterref/iobroker.sungrow-local/vis-templates/README.md) .
+Input-регистры, содержащие только нули (наблюдалось у аккумулятора: SoC 0 %, напряжение 0 В в течение одного цикла), сохраняют последние значения точек данных; значение принимается только после третьего нулевого ответа подряд. Аналогично, значение вне диапазона min … max строки (или 0 … 100 для `%`) не принимается. Настройка `plausibilityConfirm` (`0`/`1` = выкл.).
+
+- **Запись с приоритетом** перед следующим запросом на чтение, затем немедленное повторное чтение; `ack=true` только с
+
+подтверждённое значение. Необязательный режим только для чтения.
+
+- **Диагностика каждой группы** в `info.groups.<gruppe>.*` с heartbeat `lastRound` - показывает устаревшие временные метки
+
+Регистры в норме (запись происходит только при изменении), зависшая шина проявляется в `lastRound`.
+
+- **Новая страница настроек (0.4.0, Admin ≥ 8.2):** вкладка *Обзор* (индикаторы-светофоры, живые плитки, мастер настройки-
+
+Помощник с проверкой подключения и распознаванием модели), *Регистры* (каталог по темам с поиском, активация щелчком или перетаскиванием в группу опроса, загрузка шины по каждой группе и в целом с обоснованием каждого дополнительного запроса, собственные регистры в любой форме записи адреса с тестовым чтением), *Управление* (разрешение записи для каждого регистра, диапазон значений, журнал последних команд записи), *Подключение* (с раскрывающимся «Erweitert»), *Инструменты* (помощник пересчёта, диагностика) и *Эксперт* (прежние таблицы).
+
+- **Загрузка шины:** примерно 1,25 запроса/с WiNet-S2 выдерживает постоянно (измерено: live 5 с + energy 60 с +
+
+control 60 s + battery 120 s стабильно, live 3 s пропускал раунды, battery 60 s вызывал таймауты); к этому добавляются паузы медленных устройств (SBH: 5 s). Зелёный < 80 %, жёлтый до 100 %, красный выше.
+
+- **Переход с ioBroker.modbus:** те же ID, имена, единицы измерения, коэффициенты, типы и роли - только замена текста
+
+`modbus.N.` → `sungrow-local.0.`. Предварительно отключите старый экземпляр Modbus: WiNet должен видеть только одного клиента.
+Исключение с версии 0.4.3: символы вне `[A-Za-z0-9_-]` (с версии 0.5.0 также запятая) в столбце имён заменяются на `_` (умлауты транслитерируются), как рекомендует ioBroker для ID объектов, например, `53051_Charge/discharge_command` → `53051_Charge_discharge_command`. При замене текста эти ID тоже нужно изменить.
+
+- **Подводный камень белого списка:** WiNet-S2 имеет белый список IP-адресов для Modbus TCP. Отправители, не внесённые в список, получают
+
+Сразу `ECONNRESET` - внесите IP-адрес хоста ioBroker (после NAT) в WiNet. Старая модель **WiNet-S** (без приставки), судя по отзывам пользователей, не имеет такого списка и одновременно принимает несколько Modbus-клиентов.
+
+Стандартные таблицы подписаны по-английски; названия, человекочитаемые подписи, единицы измерения и пределы можно задать в
+
+Изменение таблиц регистров без изменения ID.
+
+- **Шаблон регистров:** помимо регистров, которые считываются заранее, в шаблоне также доступны ещё 223 известных регистра Sungrow в
+
+Каталог (137 Input, 86 Holding, не активен; названия на 11 языках; начиная с 0.6.0 также Wallbox, экспериментально): тип устройства, серийный номер, прошивка, MPPT 4, мощность и ток аккумулятора со знаком, счётчики энергомера, месячная выработка, коды ошибок, ток и температура аккумулятора SBH, часы, ограничение подачи в сеть, границы зарядки и разрядки, принудительная зарядка и др. Установите флажок и сохраните - регистр читается в блоке чтения своей группы. Источники: интеграция Home Assistant от mkaiser (MIT) и список регистров эталонной установки. Снятие флажка с ранее прочитанного регистра удаляет его точку данных - за исключением случая, когда у него есть собственные настройки (History, InfluxDB, SQL … начиная с 0.6.0): тогда он остаётся с `native.orphaned = true`, и предупреждение в логе называет его при каждом запуске.
+
+- **Не записывать одинаковые значения** (0.6.0, включено по умолчанию): Команда со значением, которое устройство уже сообщает,
+
+не работает через WiNet; состояние всё равно подтверждается `ack=true`. **Счётчик записей для каждого регистра** находится в `info.write.registers.*`, а предупреждение для каждого регистра и дня выводится, когда количество команд достигает N или превышает его (по умолчанию 50).
+
+- **Управление аккумулятором** (0.6.0, экспериментально, по умолчанию **выкл**): `control.battery.mode` = normal / удерживать / заряжать с
+
+Тайм-аут и возврат к обычному режиму (в том числе после перезапуска), минимальная пауза и суточный лимит; зарядка через окно принудительной зарядки инвертора вместо постоянных команд. Протестировано только на заглушке. Подробности в [README](/#/adapters/sungrow-local#battery-control-experimental).
+
+- **Wallbox** (0.6.0, экспериментальный): измеренные значения через перенаправление WiNet (Unit = ID перенаправления) и
+
+EMS-регистр 33539-33549 инвертора; для записи дополнительно требуется переключатель „Wallbox-EMS-Register“.
+Формат времени для срока, начала и окончания не определён (необработанные значения).
+
+- **Помощник пересчёта** (отдельная вкладка): адрес во всех способах записи (документация Sungrow с 1, как в SunGather/openHAB;
+
+Адрес протокола начинается с 0, как в списках Excel/регистров, Home Assistant, evcc, ioBroker.modbus, без алиасов; столбец «Адрес» = протокол + 30001/40001; Modicon 6-значный), автоматическое распознавание там, где оно однозначно, известный регистр по адресу и соседние при смещении на единицу (43022 = Battery power, 43023 = Battery level), тип данных, знак, порядок слов (Sungrow: младшее слово первым = `…sw`) и коэффициент объяснены; необработанные значения читаются всеми обычными способами, с предупреждениями и по желанию однократным тестовым чтением с устройства (только чтение).
+
+## Обнаружение устройств и предложение регистрации (0.7.0)
+После подключения адаптер считывает **код типа устройства** (регистр Sungrow 5000) и несколько других регистров (только для чтения, один раз при каждом запуске; повторно через *Erneut erkennen* на вкладке *Übersicht*) и выводит результат в разделе **Gerät** и под `info.device.*`: модель, семейство (SH-T, SH-RT, SH-RS, MG-RL, старые SH…K, SG-RS/RT, SG-CX/KTL), количество MPPT, номинальную мощность, батарею (на инверторе или Sungrow SBH/SBR на Unit 2 с моделью по версии ПО BMS и емкостью), Smart Meter на инверторе, Wallbox (регистр Unit 3 настроен) и режим EMS.
+Регистра типа аккумулятора в протоколах нет.
+
+- **Предложение по регистрам:** *Принять предложение* отмечает вкладки шаблонов профиля (*Базовые / Батарея /
+
+«Расширенные*)» отмечаются для тех, которые устройство поддерживает согласно протоколу и для которых имеются нужные принадлежности; все остальные регистры из шаблона снимаются, собственные регистры остаются. На вкладке *Регистры* несподходящие регистры выделены серым с указанием причины («не подходит»), но их всё равно можно отметить.
+
+- **Ваш выбор действует:** семейство, батарея, Smart Meter и Wallbox можно выбрать вручную (по умолчанию
+
+«Автоматически»). Адаптер никогда не меняет этот выбор; если он расходится с результатом определения, в разделе и в журнале появляется соответствующее уведомление.
+
+- **Запрет записи:** запись (разрешённые регистры, управление аккумулятором, Wallbox-EMS) выполняется только в том случае, если семья это разрешила.
+
+Регистры поддерживаются согласно протоколу. SG, старые SH…K и неизвестные устройства никогда не перезаписываются, в том числе устройство, которое представляется как SG, даже если выбрано семейство гибридов. MG5-10RL: принудительной зарядки нет (33208 и сл.). При самом первом запуске (ещё ничего не распознано, семейство „Automatisch“) команда записи, поступившая до распознавания, ожидает её (не более 60 с), а затем либо записывается, либо отклоняется.
+
+- **SG-Stringwechselrichter (только чтение):** 17 новых строк шаблона, в т. ч. Активная мощность 5031, Мощность счётчика 5083 и далее,
+
+Мощность нагрузки 5091, подача/потребление 5093-5099, общая выработка 5144 (0,1 кВт·ч - 5004 в SG считается в 1 кВт·ч), частота сети 5148. Карточки и обзорные плитки используют адреса SG (PV 5017, AC 5031, Сеть 5083, Дом 5091).
+
+- **«Нет значения»:** 0xFFFF / 0x7FFF / 0xFFFFFFFF / 0x7FFFFFFF (регистр не поддерживается моделью, напр. MPPT 3
+
+при SH-RT) становится `null` вместо, например, 6553,5 В (настройка `noValueAsNull`, заводская установка - включено).
+
+Источники: протокол Sungrow-Hybrid V1.1.11 и протокол SG V1.1.85 (таблицы моделей, пометки «не поддерживается»), более старые модели из SunGather и mkaiser.
+
+## Использование значений в evcc
+evcc поставляется с собственным шаблоном Sungrow, но он открывает **второй Modbus-клиент** к WiNet-S2. WiNet надежно выдерживает только один (общая шина RS485, медленный аккумулятор). Лучше, чтобы evcc считывал значения, которые этот адаптер и так читает, через ioBroker: через **simple-api** (`http://<iobroker>:8087/getPlainValue/<ID>`) или через **MQTT-адаптер** (`source: mqtt`). Пример конфигурации см. в [README](/#/adapters/sungrow-local#using-the-values-in-evcc-or-other-software).
+Тарифы на электроэнергию адаптер не предоставляет. Их обеспечивают evcc, tibberlink, адаптер биржевой цены или скрипт.
+
+## Визуализация (шаблоны vis)
+В папке [`vis-templates/`](https://github.com/SmarthomeElektroniker/ioBroker.sungrow-local/blob/main/vis-templates/) лежат готовые представления **vis-1** (анимированный поток энергии, аккумулятор, инвертор и сеть, диагностика адаптера) и значок аккумулятора в виде виджета в двух цветах. Они используют только точки данных из `sungrow-local.0` - без скриптов и других адаптеров. Импорт см. в [vis-templates/README.md](/#/docs/adapterref/iobroker.sungrow-local/vis-templates/README.md).

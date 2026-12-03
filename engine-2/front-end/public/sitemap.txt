@@ -265,6 +265,7 @@ https://www.iobroker.com/adapters/autodarts
 https://www.iobroker.com/adapters/autodoc
 https://www.iobroker.com/adapters/automatic-feeder
 https://www.iobroker.com/adapters/awattar
+https://www.iobroker.com/adapters/awekas-connector
 https://www.iobroker.com/adapters/awtrix-light
 https://www.iobroker.com/adapters/awtrix-ng
 https://www.iobroker.com/adapters/b-control-em
@@ -274,6 +275,7 @@ https://www.iobroker.com/adapters/bascloud
 https://www.iobroker.com/adapters/batrium-bms
 https://www.iobroker.com/adapters/bayernluft
 https://www.iobroker.com/adapters/beckhoff
+https://www.iobroker.com/adapters/bee
 https://www.iobroker.com/adapters/benchmark
 https://www.iobroker.com/adapters/benq
 https://www.iobroker.com/adapters/bestway
@@ -321,6 +323,7 @@ https://www.iobroker.com/adapters/cloudflare
 https://www.iobroker.com/adapters/cloudless-homeconnect
 https://www.iobroker.com/adapters/cmicoe
 https://www.iobroker.com/adapters/codesys-nvl
+https://www.iobroker.com/adapters/coffeelink
 https://www.iobroker.com/adapters/cometvisu
 https://www.iobroker.com/adapters/comfoair
 https://www.iobroker.com/adapters/comfoairq
@@ -409,6 +412,7 @@ https://www.iobroker.com/adapters/exchangerates
 https://www.iobroker.com/adapters/extron
 https://www.iobroker.com/adapters/f1
 https://www.iobroker.com/adapters/faikout
+https://www.iobroker.com/adapters/faikout-ac
 https://www.iobroker.com/adapters/fairland
 https://www.iobroker.com/adapters/fakeroku
 https://www.iobroker.com/adapters/fb-checkpresence
@@ -744,6 +748,7 @@ https://www.iobroker.com/adapters/pegelalarm
 https://www.iobroker.com/adapters/ph803w
 https://www.iobroker.com/adapters/phantomjs
 https://www.iobroker.com/adapters/philips-air
+https://www.iobroker.com/adapters/philips-air-cloud
 https://www.iobroker.com/adapters/philips-tv
 https://www.iobroker.com/adapters/pi-agent
 https://www.iobroker.com/adapters/pi-hole
@@ -855,6 +860,7 @@ https://www.iobroker.com/adapters/skoda-order-status
 https://www.iobroker.com/adapters/skoda-public-api
 https://www.iobroker.com/adapters/sky-remote
 https://www.iobroker.com/adapters/slideshow
+https://www.iobroker.com/adapters/sma-echarger
 https://www.iobroker.com/adapters/sma-em
 https://www.iobroker.com/adapters/smappee
 https://www.iobroker.com/adapters/smart-eq
@@ -937,6 +943,7 @@ https://www.iobroker.com/adapters/tinker
 https://www.iobroker.com/adapters/tino
 https://www.iobroker.com/adapters/tinymqttbroker
 https://www.iobroker.com/adapters/tinyrx4
+https://www.iobroker.com/adapters/toshiba-ac
 https://www.iobroker.com/adapters/toyota
 https://www.iobroker.com/adapters/tr-064
 https://www.iobroker.com/adapters/traccar
@@ -960,6 +967,7 @@ https://www.iobroker.com/adapters/unraid
 https://www.iobroker.com/adapters/upnp
 https://www.iobroker.com/adapters/utility-monitor
 https://www.iobroker.com/adapters/uv-protect
+https://www.iobroker.com/adapters/vacuula
 https://www.iobroker.com/adapters/vaillant
 https://www.iobroker.com/adapters/valloxmv
 https://www.iobroker.com/adapters/valuetrackerovertime
@@ -991,6 +999,7 @@ https://www.iobroker.com/adapters/vis-2-widgets-sigenergy
 https://www.iobroker.com/adapters/vis-2-widgets-sweethome3d
 https://www.iobroker.com/adapters/vis-2-widgets-technic
 https://www.iobroker.com/adapters/vis-2-widgets-tibberlink
+https://www.iobroker.com/adapters/vis-2-widgets-ugso-special
 https://www.iobroker.com/adapters/vis-2-widgets-weather-and-heating
 https://www.iobroker.com/adapters/vis-3dmodel
 https://www.iobroker.com/adapters/vis-bars
@@ -1018,6 +1027,7 @@ https://www.iobroker.com/adapters/vis-metro
 https://www.iobroker.com/adapters/vis-players
 https://www.iobroker.com/adapters/vis-plumb
 https://www.iobroker.com/adapters/vis-rgraph
+https://www.iobroker.com/adapters/vis-screensaver
 https://www.iobroker.com/adapters/vis-timeandweather
 https://www.iobroker.com/adapters/vis-weather
 https://www.iobroker.com/adapters/vis2-materialdesign
@@ -1030,6 +1040,7 @@ https://www.iobroker.com/adapters/volvo
 https://www.iobroker.com/adapters/vr200
 https://www.iobroker.com/adapters/vw-connect
 https://www.iobroker.com/adapters/waip-web
+https://www.iobroker.com/adapters/waipu
 https://www.iobroker.com/adapters/wallpanel
 https://www.iobroker.com/adapters/wamo
 https://www.iobroker.com/adapters/warp
@@ -1043,6 +1054,7 @@ https://www.iobroker.com/adapters/weatherunderground
 https://www.iobroker.com/adapters/web
 https://www.iobroker.com/adapters/webcal
 https://www.iobroker.com/adapters/weblogin
+https://www.iobroker.com/adapters/webradio
 https://www.iobroker.com/adapters/webui
 https://www.iobroker.com/adapters/webuntis
 https://www.iobroker.com/adapters/webuntis2
@@ -1053,6 +1065,7 @@ https://www.iobroker.com/adapters/wiegand-tcpip
 https://www.iobroker.com/adapters/wiffi-wz
 https://www.iobroker.com/adapters/wifilight
 https://www.iobroker.com/adapters/wiim
+https://www.iobroker.com/adapters/winctrl
 https://www.iobroker.com/adapters/wiobrowser
 https://www.iobroker.com/adapters/wireguard
 https://www.iobroker.com/adapters/wireless-mbus

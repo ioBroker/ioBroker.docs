@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.life360ng/docs/en/mapdisplay.md
 title: Registerkarte: Kartendarstellung
-hash: GgWJSoRKIwQukGz8waCvdAbV8qzxMh/l7hW0Em4D6lM=
+hash: CBGqr4yLJP8/D1bqXwnoJBJBM3MQpYp2EzzTTP9S0Vc=
 ---
 ![Logo](../../../../../en/adapterref/iobroker.life360ng/admin/Life360ng.svg)
 
@@ -24,15 +24,16 @@ Alle Einstellungen in diesem Tab steuern die visuelle Darstellung der Tracker-Ka
 
 Steuert das Gesamtbild und die Bedienung aller Tracker-Karten.
 
-| Einstellung               | Beschreibung                                                                                        |
-| ------------------------- | --------------------------------------------------------------------------------------------------- |
-| Seitenhintergrund         | Hintergrundfarbe der Kartenseite                                                                    |
-| Hintergrund der Kopfzeile | Hintergrundfarbe der Kartenkopfzeile                                                                |
-| Kopfzeilentrenner         | Farbe der Trennlinie unterhalb der Überschrift                                                      |
-| Linienbreite (px)         | Breite der Routenlinie in Pixeln (1–10)                                                             |
-| Routentransparenz         | Transparenz der Routenlinie (0,0 = unsichtbar, 1,0 = vollständig undurchsichtig)                    |
-| Deckkraft des Markers     | Transparenz der Positionsmarkierung / des Pins (0,0 = unsichtbar, 1,0 = vollständig undurchsichtig) |
-| Markergröße               | Größenfaktor für die Positionsmarkierung (0,5 = halb, 1,0 = Standard, 2,0 = doppelt)                |
+| Einstellung               | Beschreibung                                                                                                                                  |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Seitenhintergrund         | Hintergrundfarbe der Kartenseite (oder aus einem Datenpunkt, z. B. für den Theme-Wechsel)                                                     |
+| Hintergrund der Kopfzeile | Hintergrundfarbe der Kopfleiste der Karte (oder aus einem Datenpunkt)                                                                         |
+| Kopfzeilentrenner         | Farbe der Trennlinie unterhalb der Kopfleiste (oder aus einem Datenpunkt)                                                                     |
+| … aus Datenpunkt          | Kontrollkästchen: Farbe aus einem ioBroker-Datenpunkt lesen (`#1a1a2e` oder `rgb(30,46,36)`); Änderungen aktualisieren die Karten automatisch |
+| Linienbreite (px)         | Breite der Routenlinie in Pixeln (1–10)                                                                                                       |
+| Routentransparenz         | Transparenz der Routenlinie (0,0 = unsichtbar, 1,0 = vollständig undurchsichtig)                                                              |
+| Deckkraft des Markers     | Transparenz der Positionsmarkierung / des Pins (0,0 = unsichtbar, 1,0 = vollständig undurchsichtig)                                           |
+| Markergröße               | Größenfaktor für die Positionsmarkierung (0,5 = halb, 1,0 = Standard, 2,0 = doppelt)                                                          |
 
 ---
 

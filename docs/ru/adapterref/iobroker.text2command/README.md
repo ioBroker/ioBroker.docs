@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.text2command/README.md
 title: ioBroker.text2command
-hash: SLUjg2r6nTymhgu+C0RahAhG4sA9x4qjwDGWAHocK9k=
+hash: oSk8QO+asFztpcoS3g6tGFCFL3rElNYXGe0JzEfuDg8=
 ---
 ![Логотип](../../../en/adapterref/iobroker.text2command/admin/text2command.png)
 
@@ -11,7 +11,7 @@ hash: SLUjg2r6nTymhgu+C0RahAhG4sA9x4qjwDGWAHocK9k=
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.text2command.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.text2command.svg)
 ![Тестирование и выпуск](https://github.com/ioBroker/ioBroker.text2command/workflows/Test%20and%20Release/badge.svg)
-![НПМ](https://nodei.co/npm/iobroker.text2command.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.text2command.png?downloads=true)
 
 # ioBroker.text2command
 
@@ -21,11 +21,11 @@ hash: SLUjg2r6nTymhgu+C0RahAhG4sA9x4qjwDGWAHocK9k=
 
 Этот адаптер может преобразовывать обычные предложения, например: `Switch light in kitchen on` для выполнения конкретной команды и устанавливает состояние. `adapter.0.device.kitchenLight` к `true`.
 
-Этот адаптер не имеет смысла активировать автономно. Его следует использовать с другими адаптерами, такими как Telegram или приложение для Android.** `iobroker.vis` ** .
+Этот адаптер не имеет смысла использовать отдельно. Его следует применять вместе с другими адаптерами, например telegram или приложением для Android ** `iobroker.vis` **.
 
 ## Использование
 
-Для выполнения команды запишите состояние.** `text2command.<INSTANCE>.text` ** с предложением. Вы всегда получите ответ в `text2command.<INSTANCE>.response`.
+Чтобы выполнить команду, запишите в состояние ** `text2command.<INSTANCE>.text` ** предложение. Ответ всегда будет получен на языке `text2command.<INSTANCE>.response`.
 
 Если вы зададите параметр **«Ответ по ID»** , ответ также будет записан в этот ID. Это необходимо, например, для реализации голосового подтверждения.
 
@@ -52,41 +52,41 @@ sendTo('text2command', 'Switch light in kitchen on', function (err, response) {
 
 `enum.functions`:
 
-** `enum.functions.light` ** (Свет | Свет):
+** `enum.functions.light` ** (Licht | Свет):
 
 - роли -`level.dimmer`
 - роли -`switch.light`
 
-** `enum.functions.backlight` **(Beleuchtung | Подсветка):
+** `enum.functions.backlight` ** (Beleuchtung | Подсветка):
 
 - роли -`level.backlight`
 - роли -`switch.backlight`
 
-** `enum.functions.blinds/shutter` **(Rollladen | Жалюзи/окна)
+** `enum.functions.blinds` ** (Rollladen | Жалюзи/окна). Принимаемые ID: `blinds`, `blind`, `shutter`, `shutters`, `rollladen`, `rolladen`, `jalousie`, `jalousien`, `жалюзи`, `окна` (без учета регистра)
 
 - роли -`level.blind`
 - роли -`switch.blind`
 
-** `enum.functions.curtain` **(Vorhänge | Шторы)
+** `enum.functions.curtain` ** (Vorhänge | Шторы)
 
 - роли -`level.curtain`
 - роли -`switch.curtain`
 
-** `enum.functions.heating` **(Heizung | Отопление/Подогрев)
+** `enum.functions.heating` ** (Heizung | Отопление/Подогрев)
 
 - роли -`level.temperature`
 - роли -`switch.temperature`
 
-** `enum.functions.music` **(Музыка | Музыка)
+** `enum.functions.music` ** (Musik | Музыка)
 
 - роли -`button.play`
 - роли -`button.stop` /`button.pause`
 
-** `enum.functions.alarm/security` **(Alarmanlage / Сигнализация | Охрана)
+** `enum.functions.alarm/security` ** (Alarmanlage / Alarm | Охрана)
 
 - роли -`switch.security`
 
-** `enum.functions.lock` **(Замок / Замок | Замок)
+** `enum.functions.lock` ** (Schloß / Schloss | Замок)
 
 - роли -`switch.open`
 - роли -`switch.lock`
@@ -128,6 +128,8 @@ sendTo('text2command', 'Switch light in kitchen on', function (err, response) {
 - `{objectId}` Здесь будет указано состояние этого objectID. Фактически, будут поддерживаться те же самые привязки, что и в [iobroker.vis](https://github.com/ioBroker/ioBroker.vis#bindings-of-objects) , за исключением специальных привязок.
 - `\n` Символ ":" будет заменен переносом строки (например, полезно для Telegram). Например: `Line 1\nLine 2`.
 
+Ответы, отформатированные для Telegram, которые начинаются с `<HTML>` и заканчиваются `</HTML>` (то же самое для `<Markdown>` и `<MarkdownV2>`), не разделяются на варианты по `/`. Поэтому можно использовать HTML-теги вроде `</b>` и тексты вида `2021/2022`, например `<HTML><b>Season 2021/2022</b>\nStart: 11.11.</HTML>`. Чтобы выбирать такие ответы случайным образом, разделяйте полные отформатированные тексты с помощью `/`: `<HTML><b>Done</b></HTML>/<HTML><i>Switched on</i></HTML>`.
+
 Поддерживаются следующие команды:
 
 ### Который сейчас час?
@@ -140,11 +142,15 @@ sendTo('text2command', 'Switch light in kitchen on', function (err, response) {
 
 ### Какова температура воздуха на улице?
 
-Пользователь должен указать идентификатор штата, из которого следует считывать наружную температуру. Ответ можно настроить. По умолчанию: `Outside temperature is %s %u` ** `%s` ** будет заменено значением температуры, округленным до целого числа.** `%u` ** будут заменены аналогичными устройствами или устройствами измерения системной температуры.
+Пользователь должен указать ID состояния, из которого нужно считывать температуру на улице.
+Ответ можно изменить. По умолчанию: `Outside temperature is %s %u`
+** `%s` ** будет заменено на температуру, округленную до целого числа. ** `%u` ** будет заменено на единицы измерения этого состояния или на системные единицы измерения температуры.
 
 ### Какова температура внутри помещения?
 
-Пользователь должен указать идентификатор состояния, из которого следует считывать внутреннюю температуру. Ответ можно настроить. По умолчанию: `Inside temperature is %s %u` ** `%s` ** будет заменено значением температуры, округленным до целого числа.** `%u` ** будут заменены аналогичными устройствами или устройствами измерения системной температуры.
+Пользователь должен указать ID состояния, из которого нужно считывать температуру в помещении.
+Ответ можно изменить. По умолчанию: `Inside temperature is %s %u`
+** `%s` ** будет заменено на температуру, округленную до целого числа. ** `%u` ** будет заменено на единицы измерения этого состояния или на системные единицы измерения температуры.
 
 ### Включение/выключение по функциям
 
@@ -164,7 +170,8 @@ sendTo('text2command', 'Switch light in kitchen on', function (err, response) {
 
 ### Открытие/закрытие жалюзи
 
-Эта команда считывает информацию из перечислений. Она используе&#x442;** `enum.functions.blind` ** чтобы найти жалюзи или ставни &#x438;** `enum.rooms` ** для определения названия комнаты.
+Эта команда считывает информацию из enum. Она использует ** `enum.functions.blinds` ** для поиска устройств типа blinds или shutter и ** `enum.rooms` **, чтобы определить название комнаты.
+Вместо `blinds` функция может принимать один из ID, перечисленных выше, например `enum.functions.rollladen` или `enum.functions.shutter`.
 
 Ключевые слова для поднятия жалюзи: _жалюзи вверх_ , например. `set blinds up in sleeping room`
 
@@ -262,7 +269,7 @@ createState("textProcessor", '', function () {
 });
 ```
 
-Настраивается в параметрах `text2command` **Идентификатор состояния процессора** ка&#x43A;_ `javascript.0.textProcessor` _ чтобы этот пример заработал.
+Укажите в настройках `text2command` в поле **Processor state ID** значение _ `javascript.0.textProcessor` _, чтобы этот пример заработал.
 
 Во-первых, команда будет обработана с вашим участием. `javascript` и если `javascript` Если команда отвечает с кавычками или не отвечает в течение заданного времени (по умолчанию 1 секунда), она будет обработана правилами.
 
@@ -280,6 +287,14 @@ createState("textProcessor", '', function () {
 -->
 
 ## Changelog
+### 5.0.3 (2026-12-01)
+* (@GermanBluefox) Blinds command finds enum.functions with all supported names (e.g. rollladen, shutter), not only blinds (#264)
+* (@GermanBluefox) Rooms nested in floors (enum subgroups) are now supported by blinds and function rules (#287)
+* (@GermanBluefox) Fixed blank admin page after creating a rule when an unsaved rule was deleted before (#303)
+* (@GermanBluefox) Empty answer from external processor falls back to rules again; timeout warning only on real timeout (#150, #439)
+* (@GermanBluefox) Fixed clearing of object IDs in rule editor (#286)
+* (@GermanBluefox) Answers formatted for Telegram (`<HTML>...</HTML>`, `<Markdown>...</Markdown>`, `<MarkdownV2>...</MarkdownV2>`) are no longer split at `/`, so tags like `</b>` work (#104)
+
 ### 5.0.2 (2026-11-21)
 * (@GermanBluefox) Allowed new line (\n) in the answer texts of rules (#220)
 
@@ -294,9 +309,6 @@ createState("textProcessor", '', function () {
 ### 4.0.0 (2025-11-03)
 * (bluefox) GUI was updated to vite
 * (bluefox) Minimal nodejs version is 20.x
-
-### 3.0.3 (2023-12-18)
-* (bluefox) Corrected GUI
 
 ## License
 

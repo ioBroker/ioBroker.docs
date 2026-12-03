@@ -320,10 +320,9 @@ This repository contains optimizations and further development.<br>
 Note: The original [repository](https://github.com/MiGoller/ioBroker.life360) is archived and no longer maintained.
 
 ## Changelog
+### 1.13.0 (2026-12-02)
+- (skvarel) Tracker map design: optional datapoints for page background, header background and header divider (theme switching, e.g. inventwo widgets; accepts hex and rgb/rgba)
 
-<!--
-    ### **WORK IN PROGRESS**
--->
 ### 1.12.1 (2026-11-26)
 - (skvarel) Add HTTPS request timeouts and recover from hung polls after network interruptions; set info.connection false after repeated poll failures (#51)
 
@@ -337,9 +336,6 @@ Note: The original [repository](https://github.com/MiGoller/ioBroker.life360) is
 ### 1.11.8 (2026-11-15)
 - (skvarel) Reduce Life360 API load: refresh circles/places at most every 15 minutes and fetch member locations every poll; after a Cloudflare 429 keep a 4× poll interval for 60 minutes instead of returning to full rate immediately (helps with frequent HTTP 429 / error 1015)
 - (skvarel) Updated @iobroker/testing dependency from 6.3.0 to 6.3.2
-
-### 1.11.7 (2026-10-16)
-- (skvarel) Ignore Cloudflare Retry-After values below 60 seconds (including 0) and use the default 10-minute backoff instead, to avoid rapid re-polls that extend the rate-limit block
 
 ## License
 

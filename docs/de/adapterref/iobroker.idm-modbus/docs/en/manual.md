@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.idm-modbus/docs/en/manual.md
 title: ioBroker.idm-modbus - Handbuch
-hash: Czj+zgSnO7QCObKp/m5Zb91RKC3J0P6F2wDNLMlz6kc=
+hash: BN/0giYp+Pj5o+XXUBjVnIxXUC00wbFrO+v49SFH/iw=
 ---
 # ioBroker.idm-modbus – Handbuch
 
@@ -71,22 +71,22 @@ _Erstellen Sie eine Supportdatei_ (Abschnitt 9).
 
 Alle Zustände befinden sich unterhalb der Instanz (`idm-modbus.0.` Die Namen werden in Ihre ioBroker-Sprache übersetzt.
 
-| Kanal                                              | Inhalt                                                                                                                               |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `info`                                             | `connection`, `family`, `errors`, `lastSuccess`                                                                                     |
-| `system`                                           | Außentemperatur, Systemmodus, Fehlernummer `internal_message` und dessen Text `internal_message_text`                                 |
-| `dhw`                                              | Warmwasser: Speicher- und Heiztemperaturen, Sollwerte, einmalige Gebühr (`boost_*`)                                                 |
-| `hp`                                               | Wärmepumpe: Vor-/Rücklauf, Betriebsart, Kompressoren, Pumpen, Ventile, Bedarf, Fehlerübersicht                                       |
-| `hc.A` …`hc.G`                                     | pro Heizkreis: Durchfluss, Raumtemperatur, Betriebsart, Sollwerte, Heizkurve, Grenzwerte                                             |
-| `zones.1.rooms.1` …                                | Zonenmodule: Raumtemperatur, Sollwert, Luftfeuchtigkeit, Betriebsart, Relais (Namen aus der Weboberfläche, falls aktiviert)          |
-| `energy`                                           | Wärmemengenzähler, Momentanleistung                                                                                                  |
+| Kanal                                               | Inhalt                                                                                                                               |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `info`                                              | `connection`, `family`, `errors`, `lastSuccess`                                                                                      |
+| `system`                                            | Außentemperatur, Systemmodus, Fehlernummer `internal_message` und dessen Text `internal_message_text`                                |
+| `dhw`                                               | Warmwasser: Speicher- und Heiztemperaturen, Sollwerte, einmalige Gebühr (`boost_*`)                                                  |
+| `hp`                                                | Wärmepumpe: Vor-/Rücklauf, Betriebsart, Kompressoren, Pumpen, Ventile, Bedarf, Fehlerübersicht                                       |
+| `hc.A` … `hc.G`                                     | pro Heizkreis: Durchfluss, Raumtemperatur, Betriebsart, Sollwerte, Heizkurve, Grenzwerte                                             |
+| `zones.1.rooms.1` …                                 | Zonenmodule: Raumtemperatur, Sollwert, Luftfeuchtigkeit, Betriebsart, Relais (Namen aus der Weboberfläche, falls aktiviert)          |
+| `energy`                                            | Wärmemengenzähler, Momentanleistung                                                                                                  |
 | `solar`, `isc`, `cascade`, `bivalence`, `pv`, `glt` | optionale Blöcke                                                                                                                     |
-| `calc`                                             | Berechnete Werte: Temperaturdifferenzen, Strömungsabweichung, momentaner COP                                                         |
-| `stats`                                            | Energieverbrauch pro Betriebsart, COP und jährlicher Leistungsfaktor, Kosten, CO₂-Emissionen, Betriebsstunden, Starts, Abtauvorgänge |
-| `web`                                              | Ein- und Ausgänge, Raumdaten und Statistiken von der Webschnittstelle                                                                |
-| `rooms`                                            | Fütterung bei Raumtemperatur: `writer_conflict`, `last_write` (wie `pv` Und `glt`)                                                     |
-| `diagram`                                          | Einstellungen des Wärmepumpendiagramms (`settings`)                                                                                 |
-| `diag`                                             | Anfragestatistiken, letzter Fehler, Schreibzähler, Scanstatus                                                                        |
+| `calc`                                              | Berechnete Werte: Temperaturdifferenzen, Strömungsabweichung, momentaner COP                                                         |
+| `stats`                                             | Energieverbrauch pro Betriebsart, COP und jährlicher Leistungsfaktor, Kosten, CO₂-Emissionen, Betriebsstunden, Starts, Abtauvorgänge |
+| `web`                                               | Ein- und Ausgänge, Raumdaten und Statistiken von der Webschnittstelle                                                                |
+| `rooms`                                             | Fütterung bei Raumtemperatur: `writer_conflict`, `last_write` (wie `pv` Und `glt`)                                                   |
+| `diagram`                                           | Einstellungen des Wärmepumpendiagramms (`settings`)                                                                                  |
+| `diag`                                              | Anfragestatistiken, letzter Fehler, Schreibzähler, Scanstatus                                                                        |
 
 Regeln für die Werte:
 
@@ -202,7 +202,7 @@ Die Seite **bleibt stets aktuell.** Sie vergleicht jede Minute alle Werte mit de
 
 ## 9. Unterstützung
 
-Registerkarte _„Diagnose“_ → **Supportdatei erstellen** : Ein Bericht für Fehlerberichte mit der Konfiguration (ohne Host-, PIN- und Status-IDs), dem Verbindungsstatus, Registern ohne Wert, dem letzten Messwert jedes Registers und dem letzten Scan-Ergebnis. IP- und E-Mail-Adressen werden entfernt. Die Datei wird in einem neuen Tab geöffnet und im Dateibereich gespeichert. `support` (Die letzten fünf Dateien). Hängen Sie diese zusammen mit dem Adapterprotokoll an (stellen Sie den Protokollierungsgrad auf _Debug_ , um Verbindungsprobleme zu erkennen).
+_Diagnose_-Tab → **Support-Datei erstellen**: Ein Bericht für Fehlermeldungen mit der Konfiguration (ohne Host, PIN und Datenpunkt-IDs), dem Verbindungsstatus, den Registern, die keinen Wert melden (mit dem Grund, dem vom Gerät gelieferten Wert und dem dokumentierten Bereich bei Werten außerhalb des Bereichs), dem letzten Messwert jedes Registers und dem letzten Scan-Ergebnis. IP- und E-Mail-Adressen werden entfernt. Die Datei wird in einem neuen Tab geöffnet und im Dateibereich `support` gespeichert (die letzten fünf Dateien). Ein Register, dessen Wert außerhalb des dokumentierten Bereichs liegt, wird separat ein zweites Mal gelesen (ein Sammelabruf kann falsche Daten liefern). Liegt der Wert auch dann noch außerhalb des Bereichs, schreibt der Adapter eine einzige Warnung mit dem Wert und dem Bereich ins Log und zeigt keinen Wert an, bis wieder ein gültiger Wert gelesen wird. Fügen Sie die Datei zusammen mit dem Adapter-Log bei (setzen Sie die Log-Stufe bei Verbindungsproblemen auf _debug_).
 
 ## 10. Fehlerbehebung
 

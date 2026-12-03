@@ -25,35 +25,43 @@ SmartVis detects devices and rooms automatically and shows them as an installabl
 - **Rooms** with live status (temperature, lights, open windows …) and devices grouped by type; Hue zones
 - **Detail view** per device: light (on/off, brightness, colour temperature, colour with "white | colour", swatches, hue and saturation), blind (position, up/stop/down, shuttercontrol automation), thermostat, air conditioner, media, sensors with their current value, all other values; Hue scenes and smart scenes; undo restores an active Hue scene
 - **History** from `sql`, `history` or `influxdb` for all recorded values (6 h / 24 h / 7 days, min/avg/max, table)
-- **Energy**: energy flow (PV, house, battery, grid, car), daily values and energy counters via adapter profiles – [qhome-ess-hyb-g2](https://github.com/Exc3pt10n/ioBroker.qhome-ess-hyb-g2) (QCells Q.HOME+ ESS HYB-G2), `kecontact` (KEBA wallbox with PV surplus charging), PV forecast from `pvforecast`
+- **Energy**: energy flow (PV, house, battery, grid, car), daily values and energy counters via adapter profiles – [qhome-ess-hyb-g2](https://github.com/Exc3pt10n/ioBroker.qhome-ess-hyb-g2) (QCells Q.HOME+ ESS HYB-G2), `victron-cerbo` (Victron GX devices in DC systems such as boats and vans), `kecontact` (KEBA wallbox with PV surplus charging), PV forecast from `pvforecast`
 - **Climate**: `toshiba-ac` air conditioners; fans from the function "ventilation"
 - **Shading** via [shuttercontrol](https://github.com/simatec/ioBroker.shuttercontrol): all blinds, areas, automation, sun protection, holiday
 - **Weather**: local weather station (HmIP-SWO-*, HM-WDS100, HmIP-SLO light sensors) or `openweathermap`, `weatherunderground`, `daswetter`; official warnings from `dwd`
-- **Security**: security mode of all stations, alarm, smoke/water/CO detectors, windows & doors, motion sensors; eufy cameras via [`eufy-next`](https://github.com/Exc3pt10n/ioBroker.eufy-next) (recommended) or `eusec` with event picture, detection (person, motion, pet, sound, crying, vehicle, doorbell), **livestream with sound** (go2rtc), light, pan/tilt and camera settings
+- **Security**: security mode of all stations, alarm, smoke/water/CO detectors, windows & doors, motion sensors; eufy cameras via [`eufy-next`](https://github.com/Exc3pt10n/ioBroker.eufy-next) (recommended) or `eusec` with event picture, detection (person, motion, pet, sound, crying, vehicle, doorbell), **livestream with sound** (go2rtc), light, pan/tilt and camera settings; Frigate cameras (`frigate`) with the current and the live picture (web extension of frigate ≥ 3.4.0) or the last event picture, and detection; the alarm system of the adapter `alarm`
 - **More**: ioBroker status (hosts with CPU, memory, disk; adapter instances with problems first), battery overview with battery type from the device model (e.g. "2× AAA", "CR2450"; table from the [Battery Notes](https://github.com/andrew-codechimp/HA-Battery-Notes) library, MIT), detection diagnosis with anonymous report
 - **Further device adapters** with corrected roles and readable names: `shelly`, `sonoff` (Tasmota), `tuya`, `fritzdect`, `zigbee`, `zigbee2mqtt`, `deconz`, `alexa2`, `hue`, `hue-v2`, `philips-hue` (lights, rooms, zones, scenes, smart scenes and motion sensors)
 - **Edit mode** (✎): rename, move to another or a new room, hide, mark as favourite, arrange tiles, rooms and sections by drag & drop; customisations **per end device** (phone and tablet can look different), stored in the ioBroker file storage (`smartvis.0/overrides.json`, part of backups); can be disabled in the instance settings
-- Own web server with WebSocket API; the app only receives detected states and may only write to released states
+- **Tiles in any size** (up to 4 × 4): wide tiles operate dimmers, blinds, thermostats and media players directly; **web components** of other adapters (`common.webComponents`, as in vis-2 and devices) can be added as tiles in rooms and on the home page (optional, off by default)
+- Runs in the ioBroker **web adapter** (`/smartvis/`): login and HTTPS come from the web instance; the app only receives detected states and may only write to released states
 - Responsive: bottom navigation on phones, sidebar from tablet size, light/dark mode automatically
 
 ## Installation
 
-Install SmartVis like any other adapter from the ioBroker Admin interface (*Adapters*), then create an instance and open `http://<iobroker>:8099`. On the phone, use "Add to home screen" to install the app.
+Install SmartVis like any other adapter from the ioBroker Admin interface (*Adapters*) and create an instance. SmartVis has no web server of its own: it runs in the **web adapter**, so a web instance is needed (with its integrated socket, the default, or a `ws`/`socketio` instance – not "none"). Open `http://<iobroker>:<web port>/smartvis/` (web's default port is `8082`, e.g. `http://192.168.1.10:8082/smartvis/`); the tile on the start page of web and the link in the instance list lead there as well. On the phone, use "Add to home screen" to install the app.
 
-Requirements: js-controller ≥ 6.0.11, Admin ≥ 7.6.20, Node.js ≥ 22.
+With more than one SmartVis instance, choose it with `?instance=`: `/smartvis/?instance=1` opens `smartvis.1` (without the parameter: `smartvis.0`).
 
-There is **no login** yet: use SmartVis only in your home network or via VPN. Edit mode can be disabled in the instance settings.
+Requirements: js-controller ≥ 6.0.11, Admin ≥ 7.6.20, web ≥ 7.0.3, Node.js ≥ 22.
+
+**Login and rights** are those of the web instance: enable authentication (and HTTPS) there if SmartVis is reachable from outside the home network. The user needs the right to send messages to instances (`sendto`). With web ≥ 9.1.13 and js-controller ≥ 7.2.5, switching uses the rights of the logged-in user; with older versions SmartVis writes with its own rights and says so in its log at start. Every end device changes only its own customizations; resetting those of all devices or removing another device needs an administrator. Without login in web, anyone in the network can use SmartVis – use it only in your home network or via VPN. Edit mode can be disabled in the instance settings.
+
+### Tiles from other adapters (web components)
+
+Adapters can bring their own tiles as web components (listed in `common.webComponents` of their `io-package.json`, e.g. `echarts`). After enabling *Allow web components of other adapters* in the instance settings, choose *Edit* → *Add tile* in a room or among the favourites on the home page, pick a component (search for it or choose its adapter), its size (up to 4 × 4) and fill in its settings. Components with React need web ≥ 9.2.0.
+
+The code of such a tile comes from the other adapter and runs in the app. It gets the socket of web and with it the rights of the logged-in web user – SmartVis does not check its requests. Keep the option off if you do not need it, and enable authentication in web if others can open SmartVis.
 
 ## Configuration
 
 | Setting | Default | Description |
 |---|---|---|
-| IP address | `0.0.0.0` | Network interface of the web server |
-| Port | `8099` | Open `http://<iobroker>:8099` |
 | Language | system language | User interface and generated device names (German or English; also used for multilingual object names) |
-| Rediscovery after object change | `10` s | Delay after object changes |
+| Rediscovery after object change | `10` s | Delay after object changes; at the latest 5 minutes after the first change, even if objects keep changing |
 | Ignored adapters | `system,admin,…,iot` | Skipped during discovery |
 | Allow edit mode | on | Save customisations from the app |
+| Allow web components of other adapters | off | Tiles with web components of other adapters in rooms and on the home page (see above) |
 
 ## Development
 
@@ -65,6 +73,59 @@ See [DEVELOPMENT.md](/#/docs/adapterref/iobroker.smartvis/DEVELOPMENT.md).
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.20.0 (2026-11-28)
+
+- (Exc3pt10n) **Breaking:** SmartVis now runs in the ioBroker web adapter at `http://<iobroker>:<web port>/smartvis/` instead of its own web server on port 8099; the settings "IP address" and "Port" are gone. Login and HTTPS come from the web instance, the app connects through the socket of web (requires web ≥ 7.0.3). Bookmarks and apps on the home screen must be created again with the new address
+- (Exc3pt10n) **Breaking:** end devices register anew with the new address (the browser stores the device ID per address); take over previous customisations under *More → Customizations → Copy from*
+- (Exc3pt10n) With web ≥ 9.1.13 and js-controller ≥ 7.2.5, switching is done with the rights of the logged-in web user; with older versions SmartVis writes with its own rights as before and says so in its log at start
+- (Exc3pt10n) Customizations: every end device changes only its own (bound to its connection, not to the device ID in the request); resetting the customizations of all devices or removing another device needs an administrator
+- (Exc3pt10n) If the first detection of the devices fails, the app shows an error instead of waiting forever; SmartVis tries again after a minute
+- (Exc3pt10n) Cards from other adapters get the socket of web and with it the rights of the logged-in web user; their files come from web (`/adapter/<name>/`, `/lib/esm/`; components built with React need web ≥ 9.2.0)
+- (Exc3pt10n) Camera pictures are loaded directly from the file storage via web; several SmartVis instances can be opened with `/smartvis/?instance=N`
+- (Exc3pt10n) SmartVis appears as a tile on the start page of web
+- (Exc3pt10n) Instance settings: the ignored adapters are entered as chips (one adapter per chip) instead of a comma-separated text; existing settings are kept
+- (Exc3pt10n) Tile grid with sizes: tiles can span several columns and rows (up to 4 × 4). Dimmers, blinds, thermostats and media players can be made wide (2 × 1) in edit mode and are then operated directly on the tile (brightness, up/stop/down, setpoint, playback)
+- (Exc3pt10n) Web components of other adapters (`common.webComponents`, contract of `@iobroker/web-components`, as in vis-2 and devices) can be added as tiles in edit mode: in a room (section "Tiles") or as favourites on the home page, with any size and the settings the component describes. React components need web ≥ 9.2.0
+- (Exc3pt10n) `tile.html` shows a single web component for the WebView of native apps (only if the instance allows web components; it accepts messages only from an embedding page of the same origin); the placement of the tiles is a shared algorithm with test vectors (`src/shared/tileGrid.vectors.json`)
+- (Exc3pt10n) Cards from other adapters of 0.19.0 are taken over as favourite tiles on the home page (size from their width and height, in their previous order at the end of the favourites); the components get the socket of web instead of the request gateway of SmartVis, with the rights of the logged-in web user. The instance setting *Allow web components of other adapters* stays and is off by default
+- (Exc3pt10n) *Add tile*: the selection lists the web components by adapter with a search, as in devices
+- (Exc3pt10n) Energy page for Victron GX devices (adapter `victron-cerbo`) in DC systems such as boats and vans: PV, shore power through a DC charger (labelled as such instead of "grid"), battery with state of charge and remaining time, and the consumption on the DC bus; without a recorded state of charge the battery history shows charging and discharging as two curves. Systems with a VE.Bus Multi are not shown yet
+- (Exc3pt10n) Security page for [Frigate](https://frigate.video) cameras (adapter `frigate`): the current picture on the tile (every 10 s) and the live picture in the camera view through the web extension of frigate 3.4.0 (frigate must be installed on the host of the web instance, and that web instance must be selected in the settings of frigate), otherwise the picture of the last detected person; person/vehicle/pet detection, camera on/off and reachability. Frigate's raw motion is not shown as an event
+- (Exc3pt10n) Alarm system of the adapter `alarm` as a security station: security mode At home (sharp inside), Away, Disarmed (also night rest and arming with delay as status) and burglary alarm
+- (Exc3pt10n) Security: detections and alarms also count when the state is a number above 0 (e.g. the number of persons a camera sees, an alarm type), not only `true`
+- (Exc3pt10n) Security: with a single security station, the mode line shows its name instead of "All cameras"
+- (Exc3pt10n) ioBroker card on the page More: instances that run as a web extension and end their own process for it (`native.webInstance`, e.g. `mcp`) no longer show "not running" but the state of their web instance; `info.extension` decides where an adapter has it (e.g. `rest-api`), and adapters that keep running next to their web extension (e.g. `frigate`) keep their own state and connection
+- (Exc3pt10n) Remaining battery time and sunshine duration in the language of the app (e.g. "3 h 5 min"); from one day on in whole hours, and at the limit of Victron (240 h) "lasts more than 10 days"
+- (Exc3pt10n) Energy flow: a label wider than its circle (e.g. "discharging 43 W") gets a smaller font
+- (Exc3pt10n) Detection (More): the headline counts all channels without a tile, the list shows the first 300
+
+### 0.19.2 (2026-11-29)
+
+- (GermanBluefox) Water, smoke and CO detectors show "Alarm"/"OK" and motion sensors "Motion"/"No motion" instead of "open"/"closed"; windows, doors and other sensors are unchanged
+- (GermanBluefox) Rediscovery after object changes runs at the latest 5 minutes after the first change: on systems whose objects change every few seconds it never ran, so e.g. a newly enabled history only reached the app after a restart
+
+### 0.19.1 (2026-11-29)
+
+- (Exc3pt10n) Security fix: customizations sent by the app are only applied to own entries; IDs such as `__proto__`, `constructor` or `prototype` are rejected. Before, such an ID changed internal objects of the adapter (e.g. all devices were hidden until the adapter was restarted). Found while reviewing the tile PRs
+
+### 0.19.0 (2026-11-28)
+
+- (Exc3pt10n) Cards from other adapters: web components (`@iobroker/web-components`, e.g. echarts charts, openweathermap weather, dwd warnings, calendars) can be added to the home page in edit mode, with settings from the component's manifest, heading, height and width. Off by default (new instance setting *Allow web components of other adapters*); each card may only access the states chosen in its settings and its own adapter (#51)
+- (Exc3pt10n) Edit mode: the label "hidden" of a hidden section is translated
+
+### 0.18.3 (2026-11-27)
+
+- (Exc3pt10n) eufy-next livestream stayed black since 0.18.1: SmartVis waits for `livestream.active` but did not subscribe to it (nor to `livestream.error`), so the app never learned that the stream was running and did not open the player
+
+### 0.18.2 (2026-11-27)
+
+- (Exc3pt10n) Camera view opened from "Just detected" on the home page stays open when the card disappears (event picture older than 10 minutes); before, the view closed with the card and stopped a running livestream
+
+### 0.18.1 (2026-11-27)
+
+- (Exc3pt10n) eufy-next livestream: the player page opens only when `livestream.active` reports a running stream (battery cameras need some seconds to wake up); if no stream arrives within 45 s, a clear hint with "Try again" is shown instead of the player's bare "Error" (an error text in `livestream.error` is shown if the adapter provides one)
+- (Exc3pt10n) Air conditioner view: missing space between the first card (on/off, operating mode) and the temperature card
 
 ### 0.18.0 (2026-11-26)
 

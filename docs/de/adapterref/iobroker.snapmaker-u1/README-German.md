@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.snapmaker-u1/README.md":{"title":{"en":"ioBroker.snapmaker-u1"},"content":"en/adapterref/iobroker.snapmaker-u1/README.md"},"en/adapterref/iobroker.snapmaker-u1/README-German.md":{"title":{"en":"ioBroker.snapmaker-u1"},"content":"en/adapterref/iobroker.snapmaker-u1/README-German.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.snapmaker-u1/README.md":{"title":{"en":"ioBroker.snapmaker-u1"},"content":"en/adapterref/iobroker.snapmaker-u1/README.md"},"en/adapterref/iobroker.snapmaker-u1/README-German.md":{"title":{"en":"ioBroker.snapmaker-u1"},"content":"en/adapterref/iobroker.snapmaker-u1/README-German.md"},"en/adapterref/iobroker.snapmaker-u1/docs/spoolman.md":{"title":{"en":"Native Spoolman integration"},"content":"en/adapterref/iobroker.snapmaker-u1/docs/spoolman.md"}}}
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.snapmaker-u1/README-German.md
 title: ioBroker.snapmaker-u1
-hash: zKlcJbhs35DKMp71a8A+rSLUN6sCnAKJQ6YPgpn3AL0=
+hash: H5BpadYjUzKP7DNVIc9vQJPjyQ0a/41O23bokPo6FcE=
 ---
 ![Logo](../../../en/adapterref/iobroker.snapmaker-u1/admin/snapmaker-u1.png)
 
@@ -28,7 +28,7 @@ Deutscher ioBroker-Adapter zur lokalen Überwachung eines [Snapmaker U1](https:/
 - Werkzeug-, Bett- und Kammertemperaturen, Sollwerte, Heizleistungen, Druckvorschub, Glattzeit sowie Bewegungs- und Durchfluss-Diagnosen.
 - Kameraerkennung und Druckvorschau-URL. Die ETA bleibt auch bei deaktivierter Vorschau verfügbar.
 - Automatisch erkannte, schreibgeschützte Lüfter-/RPM- und Temperatursensorwerte unter `printer.fans.*` und `printer.sensors.*` Die
-- AFC-/Spoolman-Status und Lane-Metadaten über Moonraker; Keine direkte Spoolman-Verbindung und keine Schreibvorgänge.
+- AFC-/Spoolman-Status und Lane-Metadaten via Moonraker; native Spoolman-API für Restgewichte und Warnungen unter `snapmaker-u1.N.spoolman`.
 - Abgesicherte Home-, Jog-, Druck-, Toolhead- und Extrusionssteuerung für PAXX12.
 
 ## Kameras, Vorschau und Lüfter
@@ -56,28 +56,28 @@ Die Makros werden anhand [der PAXX12-AFC-Lite-Konfiguration](https://github.com/
 
 ## Konfiguration
 
-| Einstellung                    | Bedeutung                                                      |
-| ------------------------------ | -------------------------------------------------------------- |
+| Einstellung                    | Bedeutung                                                       |
+| ------------------------------ | --------------------------------------------------------------- |
 | Moonraker-Host oder IP-Adresse | Lokaler Hostname oder IP-Adresse, ohne `http://` und ohne Pfad. |
 | Moonraker-Port                 | HTTP-Port von Moonraker, standardmäßig `7125` Die               |
-| Firmware-Modus                 | Automatisch erkennen, Original-Firmware oder PAXX12.           |
-| Anfrage-Timeout                | Maximale Dauer einer Moonraker-Anfrage in Sekunden.            |
-| Abstimmungsintervall           | Zeit zwischen Statusprüfungen in Sekunden.                     |
-| Spoolman-Integration           | Aktiviert AFC- und Spoolman-Statusabfragen über Moonraker.     |
-| Kameras erkennen und auswählen | Liest aktive Kameras und speichert die Auswahl.                |
-| Druckvorschau                  | Aktiviert die Thumbnail-URL der aktuellen G-Code-Datei.        |
+| Firmware-Modus                 | Automatisch erkennen, Original-Firmware oder PAXX12.            |
+| Anfrage-Timeout                | Maximale Dauer einer Moonraker-Anfrage in Sekunden.             |
+| Abstimmungsintervall           | Zeit zwischen Statusprüfungen in Sekunden.                      |
+| Spoolman-Integration           | Aktiviert AFC- und Spoolman-Statusabfragen über Moonraker.      |
+| Kameras erkennen und auswählen | Liest aktive Kameras und speichert die Auswahl.                 |
+| Druckvorschau                  | Aktiviert die Thumbnail-URL der aktuellen G-Code-Datei.         |
 
 ## Wichtige Datenpunktgruppen
 
-| Gruppe                                | Inhalt                                                                      |
-| ------------------------------------- | --------------------------------------------------------------------------- |
-| `info.connection` /`printer.info.*`   | Verbindung, Hostname, Firmware, Klippy-Status und Fehler.                   |
-| `printer.job.*`                       | Datei, Zeiten, ETA, Slicer, Schichten, Meldungen, Fortschritt und Vorschau. |
-| `printer.motion.*`                    | Position, Bewegungsgrenzen, Geschwindigkeit sowie Speed-/Flow-Faktor.       |
-| `printer.tools.*` /`printer.bed.*`    | Temperaturen, Sollwerte, Leistung und erweiterte Extruderdaten.             |
-| `printer.fans.*` /`printer.sensors.*` | Dynamisch erkannte schreibgeschützte Lüfter-/RPM- und Sensorwerte.          |
-| `printer.afc.*` /`printer.spoolman.*` | AFC-Lanes, Fehler und Spoolman-Metadaten.                                   |
-| `printer.control.*`                   | Abgesicherte PAXX12-Steuerungen und deren Diagnosen.                        |
+| Gruppe                                 | Inhalt                                                                      |
+| -------------------------------------- | --------------------------------------------------------------------------- |
+| `info.connection` / `printer.info.*`   | Verbindung, Hostname, Firmware, Klippy-Status und Fehler.                   |
+| `printer.job.*`                        | Datei, Zeiten, ETA, Slicer, Schichten, Meldungen, Fortschritt und Vorschau. |
+| `printer.motion.*`                     | Position, Bewegungsgrenzen, Geschwindigkeit sowie Speed-/Flow-Faktor.       |
+| `printer.tools.*` / `printer.bed.*`    | Temperaturen, Sollwerte, Leistung und erweiterte Extruderdaten.             |
+| `printer.fans.*` / `printer.sensors.*` | Dynamisch erkannte schreibgeschützte Lüfter-/RPM- und Sensorwerte.          |
+| `printer.afc.*` / `printer.spoolman.*` | AFC-Lanes, Fehler und Spoolman-Metadaten.                                   |
+| `printer.control.*`                    | Abgesicherte PAXX12-Steuerungen und deren Diagnosen.                        |
 
 ## Entwicklung
 
@@ -108,6 +108,16 @@ Snapmaker und U1 sind Marken ihrer jeweiligen Inhaber. Dies ist ein unabhängige
 
 ## Änderungsprotokoll
 
+### 0.0.14 (2026-11-24)
+
+- (Negalein) Native Spoolman-API für vier Slots, Restgewichte und konfigurierbare Telegram-Warnungen ergänzt.
+- (Negalein) Kameranamen und Verbindungsstatus korrigiert; Standardintervall für Restgewichte auf 30 Sekunden gesetzt.
+- VIS-Widgets verwenden direkt `snapmaker-u1.N.spoolman.*`; die VIS-Spiegelung entfällt. Telegram und die drei VIS-Widgets müssen auf dem aktiven Server noch getestet werden.
+
+### 0.0.13 (2026-11-20)
+
+- (Negalein) State-Rollen angepasst und optionale Help-Nachricht ergänzt.
+
 ### 0.0.12 (2026-11-15)
 
 - (Negalein) Offizieller ioBroker-Release-Workflow verwendet und die sieben neuesten veröffentlichten Release-Hinweise beibehalten.
@@ -136,10 +146,18 @@ Snapmaker und U1 sind Marken ihrer jeweiligen Inhaber. Dies ist ein unabhängige
 
 - (Negalein) Druck-ETA, Fertigungszeit, Schichten, Meldungen und Diagnose-Telemetrie ergänzt.
 
-Vollständige Release-Hinweise: CHANGELOG.md.
+Vollständige Release-Hinweise: CHANGELOG\_OLD.md.
 
 ## Lizenz
 
 Copyright © 2026 Negalein <negalein@gmail.com>
 
 Lizenziert unter der [MIT-Lizenz](https://github.com/Negalein/ioBroker.snapmaker-u1/blob/main/LICENSE) .
+
+## Native Spoolman-Integration
+
+Die Spoolman-Basis-URL (z. B. <http://spoolman:7912/>) in Admin konfigurieren. Die vier Slots unter `spoolman.aktiv.1` bis `spoolman.aktiv.4` entsprechen T0/E0 bis T3/E3. Standardgrenzen: unter 300 g Warnung, unter 100 g Leeralarm. Telegram ist standardmäßig ausgeschaltet. Alle Spoolman-Daten werden ausschließlich unter `snapmaker-u1.N.spoolman` bereitgestellt.
+
+VIS-Widgets auf die nativen Adapter-Datenpunkte umstellen. Das bisherige Skript erst nach erfolgreichem Vergleich und Funktionstest manuell deaktivieren. Der Adapter erstellt und aktualisiert keine Spoolman-Datenpunkte unter `0_userdata`.
+
+[Alle Einstellungen, Datenpunkte und Testschritte (Englisch)](/#/docs/adapterref/iobroker.snapmaker-u1/docs/spoolman.md).

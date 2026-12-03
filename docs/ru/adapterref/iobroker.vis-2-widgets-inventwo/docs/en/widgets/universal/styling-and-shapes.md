@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md":{"title":{"en":"inventwo Widgets for ioBroker vis 2.0"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md":{"title":{"en":"vis-2-widgets-inventwo — Documentation"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md":{"title":{"en":"Migrating inventwo vis-1 widgets"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md":{"title":{"en":"Universal Widget – Design Examples"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md":{"title":{"en":"Example View – Hexagonal Smart-Home Dashboard"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md":{"title":{"en":"Example View - Smart Home Dashboard (3x3 Grid)"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md":{"title":{"en":"inventwo Widgets for ioBroker VIS 2 — User Guide"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md":{"title":{"en":"Universal Widget — Interaction Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md":{"title":{"en":"Universal Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md":{"title":{"en":"Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md":{"title":{"en":"Radial Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md":{"title":{"en":"Switch Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md":{"title":{"en":"Checkbox Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md":{"title":{"en":"Table Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md":{"title":{"en":"Dropdown Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md":{"title":{"en":"Marquee Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md":{"title":{"en":"Value List Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md":{"title":{"en":"Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md":{"title":{"en":"Event Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md":{"title":{"en":"Universal Widget — Content Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md":{"title":{"en":"Universal Widget — Styling and Shapes"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md":{"title":{"en":"inventwo Widgets for ioBroker vis 2.0"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md":{"title":{"en":"vis-2-widgets-inventwo — Documentation"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/themes.md":{"title":{"en":"Themes"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/themes.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/theme-customizer-widget.md":{"title":{"en":"Theme Customizer Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/theme-customizer-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/design-presets.md":{"title":{"en":"Presets"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/design-presets.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md":{"title":{"en":"Universal Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md":{"title":{"en":"Universal Widget — Interaction Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md":{"title":{"en":"Universal Widget — Content Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md":{"title":{"en":"Universal Widget — Styling and Shapes"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md":{"title":{"en":"Example View – Hexagonal Smart-Home Dashboard"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md":{"title":{"en":"Example View - Smart Home Dashboard (3x3 Grid)"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md":{"title":{"en":"Universal Widget – Design Examples"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md":{"title":{"en":"Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md":{"title":{"en":"Radial Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md":{"title":{"en":"Switch Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md":{"title":{"en":"Checkbox Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md":{"title":{"en":"Dropdown Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md":{"title":{"en":"Table Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md":{"title":{"en":"Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md":{"title":{"en":"Event Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md":{"title":{"en":"Marquee Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md":{"title":{"en":"Value List Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md":{"title":{"en":"Migrating inventwo vis-1 widgets"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md":{"title":{"en":"inventwo Widgets for ioBroker VIS 2 — User Guide"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md"}}}
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md
 title: Универсальный виджет - стили и формы
-hash: 7PcsE9oID7M9YLTyduXgHdNORC9juhc2HXCZeM2xjNY=
+hash: 0+OjAaM7IR2OCJL4hAe05BZlweavgDE/BOcgNi4/JWM=
 ---
 > 🌐 **Английский** | [Немецкий](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/blob/master/docs/de/widgets/universal/styling-and-shapes.md)
 
@@ -38,7 +38,7 @@ hash: 7PcsE9oID7M9YLTyduXgHdNORC9juhc2HXCZeM2xjNY=
 
 Управляет отображением текстовой метки внутри плитки.
 
-| Параметр                                    | Что это делает                                            |
+| Параметр                                    | Что он умеет                                              |
 | ------------------------------------------- | --------------------------------------------------------- |
 | **Оформление текста**                       | Подчеркнуть, перечеркнуть или зачеркнуть.                 |
 | **Выравнивание текста**                     | Горизонтальное выравнивание текста: Начало, Центр, Конец. |
@@ -52,7 +52,7 @@ hash: 7PcsE9oID7M9YLTyduXgHdNORC9juhc2HXCZeM2xjNY=
 
 Управляет размером и положением содержимого (значка, изображения и т. д.) внутри плитки.
 
-| Параметр                            | Что это делает                                                                                                            |
+| Параметр                            | Что он умеет                                                                                                              |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | **Размер содержимого**              | Размер значка или изображения. Может быть указан в пикселях или в процентах от размера плитки.                            |
 | **Вращение**                        | Поворачивает содержимое на любой угол (в градусах).                                                                       |
@@ -67,7 +67,7 @@ hash: 7PcsE9oID7M9YLTyduXgHdNORC9juhc2HXCZeM2xjNY=
 
 Определяет, как содержимое и текст располагаются относительно друг друга внутри плитки.
 
-| Параметр                                      | Что это делает                                                                                   |
+| Параметр                                      | Что он умеет                                                                                     |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | **Выравнивание содержимого**                  | Горизонтальное выравнивание элемента содержимого: Начало, Центр, Конец, Пространство между ними. |
 | **Выравнивание текста (группа выравнивания)** | Вертикальное или горизонтальное выравнивание текста.                                             |
@@ -77,7 +77,7 @@ hash: 7PcsE9oID7M9YLTyduXgHdNORC9juhc2HXCZeM2xjNY=
 
 ### inventwo — Прозрачность
 
-| Параметр                     | Что это делает                                                                   |
+| Параметр                     | Что он умеет                                                                     |
 | ---------------------------- | -------------------------------------------------------------------------------- |
 | **Прозрачность фона**        | Прозрачность фона плитки (0 = полностью прозрачный, 1 = полностью непрозрачный). |
 | **Прозрачность содержимого** | Прозрачность элемента контента (иконки, изображения и т. д.).                    |
@@ -88,7 +88,7 @@ hash: 7PcsE9oID7M9YLTyduXgHdNORC9juhc2HXCZeM2xjNY=
 
 Задает внутренний отступ плитки — пространство между границей плитки и ее содержимым.
 
-| Параметр                                        | Что это делает                                                   |
+| Параметр                                        | Что он умеет                                                     |
 | ----------------------------------------------- | ---------------------------------------------------------------- |
 | **Верхняя/нижняя/левая/правая часть подкладки** | Расстояние от края плитки до содержимого внутри нее, в пикселях. |
 
@@ -98,7 +98,7 @@ hash: 7PcsE9oID7M9YLTyduXgHdNORC9juhc2HXCZeM2xjNY=
 
 Управляет формой углов плитки. Каждый угол можно настроить независимо.
 
-| Параметр                                                          | Что это делает                                                                                                                   |
+| Параметр                                                          | Что он умеет                                                                                                                     |
 | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | **Угловой стиль**                                                 | Способ оформления углов: **закругленные** (по умолчанию — плавная кривая) или **скошенные (фаска)** (прямой срез под углом 45°). |
 | **Верхний левый / Верхний правый / Нижний правый / Нижний левый** | Размер угла в пикселях. Для _закругленных углов_ это радиус кривой; для _скошенных углов_ это длина среза фаски.                 |
@@ -111,7 +111,7 @@ hash: 7PcsE9oID7M9YLTyduXgHdNORC9juhc2HXCZeM2xjNY=
 
 Добавляет рамку вокруг плитки.
 
-| Параметр                               | Что это делает                                                                                        |
+| Параметр                               | Что он умеет                                                                                          |
 | -------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | **Стиль границы**                      | Тип линии: Нет, Сплошная, Пунктирная, Точечная, Двойная, Канавка, Гребень, Выступ.                    |
 | **Размер верх / низ / левый / правый** | Толщина границы с каждой стороны в пикселях.                                                          |
@@ -123,7 +123,7 @@ hash: 7PcsE9oID7M9YLTyduXgHdNORC9juhc2HXCZeM2xjNY=
 
 Добавляет тень за пределами плитки.
 
-| Параметр                | Что это делает                                                                                                                                                                                   |
+| Параметр                | Что он умеет                                                                                                                                                                                     |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Цвет внешней тени**   | Цвет тени (состояние по умолчанию). Также задается для каждого штата в группах штатов.                                                                                                           |
 | **смещение по оси X**   | Горизонтальное смещение тени в пикселях.                                                                                                                                                         |
@@ -148,11 +148,11 @@ hash: 7PcsE9oID7M9YLTyduXgHdNORC9juhc2HXCZeM2xjNY=
 
 ![Обзор системы форм](../../../../../../../en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/img/preview_shapes.png)
 
-| Параметр                                  | Что это делает                                                                                                                                                                                                                                  |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Форма**                                 | Форма плитки: Прямоугольник (по умолчанию, без обрезки), Треугольник, Ромб, Пятиугольник, Шестиугольник, Семиугольник, Восьмиугольник, Звезда, Пользовательская.                                                                                |
-| **Вращение формы**                        | Поворачивает форму полигонального фрагмента. Не зависит от поворота содержимого.                                                                                                                                                                |
-| **Радиус скругления углов**               | Скругляет углы многоугольных фигур. Стандартная настройка радиуса скругления углов из **inventtwo — радиус скругления углов** игнорируется для многоугольных фигур — используйте вместо неё эту настройку.                                      |
+| Параметр                                  | Что он умеет                                                                                                                                                                                                                                     |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Форма**                                 | Форма плитки: Прямоугольник (по умолчанию, без обрезки), Треугольник, Ромб, Пятиугольник, Шестиугольник, Семиугольник, Восьмиугольник, Звезда, Пользовательская.                                                                                 |
+| **Вращение формы**                        | Поворачивает форму полигонального фрагмента. Не зависит от поворота содержимого.                                                                                                                                                                 |
+| **Радиус скругления углов**               | Скругляет углы многоугольных фигур. Стандартная настройка радиуса скругления углов из **inventtwo — радиус скругления углов** игнорируется для многоугольных фигур — используйте вместо неё эту настройку.                                       |
 | **Пользовательские точки многоугольника** | _(Только для пользовательской формы)_ Пары X%/Y%, разделенные запятыми, в порядке по часовой стрелке, например `40% 0%, 100% 50%, 40% 100%, 0% 50%`. The `%` Знак необязателен. Если путь недействителен, плитка будет заменена прямоугольником. |
 
 > **Совет:** Создавайте пользовательские многоугольные фигуры визуально с помощью инструмента на [сайте bennettfeely.com/clippy](https://bennettfeely.com/clippy/) и вставляйте результат в поле **"Пользовательские точки многоугольника"** .
@@ -163,7 +163,7 @@ hash: 7PcsE9oID7M9YLTyduXgHdNORC9juhc2HXCZeM2xjNY=
 
 При нажатии на плитку может на мгновение измениться цвет, предоставляя пользователю визуальное подтверждение того, что клик был зарегистрирован.
 
-| Параметр                 | Что это делает                                  |
+| Параметр                 | Что он умеет                                    |
 | ------------------------ | ----------------------------------------------- |
 | **Фон**                  | Цвет фона в момент нажатия кнопки.              |
 | **Цвет содержимого**     | Цвет содержимого (иконки) в момент нажатия.     |
@@ -172,6 +172,27 @@ hash: 7PcsE9oID7M9YLTyduXgHdNORC9juhc2HXCZeM2xjNY=
 | **Цвет внешней тени**    | Цвет внешней тени в момент нажатия.             |
 | **Цвет внутренней тени** | Цвет внутренней тени в момент нажатия.          |
 | **Продолжительность**    | Время видимости нажатого цвета в миллисекундах. |
+
+---
+
+### inventwo - Наведение
+
+Необязательные цвета, которые используются, пока указатель мыши находится над плиткой (в режиме **Отдельные кнопки**: над отдельной кнопкой). Все поля по умолчанию пустые. Пустое поле означает, что этот цвет **не** меняется при наведении, поэтому существующие плитки сохраняют свой вид.
+
+| Параметр                 | Что он умеет                                                                                                       |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| **Из виджета**           | Берет цвета наведения из другого Universal Widget.                                                                 |
+| **Цвет содержимого**     | Цвет содержимого (оттенок иконки, фильтр изображения) при наведении. Отображается только для иконок и изображений. |
+| **Фон**                  | Фон при наведении. Поддерживаются градиенты, например `linear-gradient(...)`.                                      |
+| **Цвет текста**          | Цвет текста при наведении.                                                                                         |
+| **цвет границы**         | Цвет рамки при наведении. Виден только если у рамки задан стиль и размер (см. **inventwo — Рамка**).               |
+| **Цвет внешней тени**    | Цвет внешней тени при наведении. Виден только если внешняя тень имеет смещение, размытие или размер.               |
+| **Цвет внутренней тени** | Цвет внутренней тени при наведении. Виден только если внутренняя тень имеет смещение, размытие или размер.         |
+
+- Заданный цвет наведения применяется при наведении независимо от текущего состояния. Незаполненные цвета сохраняют цвет активного состояния.
+- Пока отображается обратная связь при нажатии, её цвета имеют приоритет над цветами наведения.
+- Наведение реагирует только на мышь. На сенсорных устройствах касание не оставляет цвет наведения.
+- В редакторе VIS (режим редактирования) цвета наведения не отображаются.
 
 ---
 

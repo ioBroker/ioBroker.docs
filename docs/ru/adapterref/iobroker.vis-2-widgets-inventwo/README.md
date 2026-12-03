@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md":{"title":{"en":"inventwo Widgets for ioBroker vis 2.0"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md":{"title":{"en":"vis-2-widgets-inventwo — Documentation"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md":{"title":{"en":"Migrating inventwo vis-1 widgets"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md":{"title":{"en":"Universal Widget – Design Examples"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md":{"title":{"en":"Example View – Hexagonal Smart-Home Dashboard"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md":{"title":{"en":"Example View - Smart Home Dashboard (3x3 Grid)"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md":{"title":{"en":"inventwo Widgets for ioBroker VIS 2 — User Guide"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md":{"title":{"en":"Universal Widget — Interaction Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md":{"title":{"en":"Universal Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md":{"title":{"en":"Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md":{"title":{"en":"Radial Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md":{"title":{"en":"Switch Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md":{"title":{"en":"Checkbox Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md":{"title":{"en":"Table Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md":{"title":{"en":"Dropdown Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md":{"title":{"en":"Marquee Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md":{"title":{"en":"Value List Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md":{"title":{"en":"Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md":{"title":{"en":"Event Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md":{"title":{"en":"Universal Widget — Content Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md":{"title":{"en":"Universal Widget — Styling and Shapes"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md":{"title":{"en":"inventwo Widgets for ioBroker vis 2.0"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md":{"title":{"en":"vis-2-widgets-inventwo — Documentation"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/themes.md":{"title":{"en":"Themes"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/themes.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/theme-customizer-widget.md":{"title":{"en":"Theme Customizer Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/theme-customizer-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/design-presets.md":{"title":{"en":"Presets"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/design-presets.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md":{"title":{"en":"Universal Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md":{"title":{"en":"Universal Widget — Interaction Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md":{"title":{"en":"Universal Widget — Content Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md":{"title":{"en":"Universal Widget — Styling and Shapes"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md":{"title":{"en":"Example View – Hexagonal Smart-Home Dashboard"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md":{"title":{"en":"Example View - Smart Home Dashboard (3x3 Grid)"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md":{"title":{"en":"Universal Widget – Design Examples"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md":{"title":{"en":"Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md":{"title":{"en":"Radial Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md":{"title":{"en":"Switch Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md":{"title":{"en":"Checkbox Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md":{"title":{"en":"Dropdown Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md":{"title":{"en":"Table Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md":{"title":{"en":"Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md":{"title":{"en":"Event Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md":{"title":{"en":"Marquee Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md":{"title":{"en":"Value List Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md":{"title":{"en":"Migrating inventwo vis-1 widgets"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md":{"title":{"en":"inventwo Widgets for ioBroker VIS 2 — User Guide"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md"}}}
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis-2-widgets-inventwo/README.md
 title: Виджеты inventwo для ioBroker vis 2.0
-hash: cOS1g4BoGd78iSn58Bgc6qLb703xfzqXu2S57CQJ/ZY=
+hash: ON9oAoo2WogbEtyX9n61CiVpA4xo99jCVhSBDJJVeE4=
 ---
 ![Логотип](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/admin/vis-2-widgets-inventwo.png)
 
@@ -15,13 +15,259 @@ hash: cOS1g4BoGd78iSn58Bgc6qLb703xfzqXu2S57CQJ/ZY=
 
 # Виджеты inventwo для ioBroker vis 2.0
 
+**Создавайте дашборды, которые выглядят именно так, как вы хотите.** Набор из 12 виджетов для **ioBroker vis 2.0** с одной идеей: каждый виджет можно оформить до мельчайших деталей - цвета и градиенты, формы, тени, рамки, шрифты, размеры - без единой строки CSS.
+
+**Новинка: [темы](#themes) и [пресеты](#presets).** Измените оформление всего дашборда одним нажатием - двенадцать встроенных тем, ваши собственные темы и виджет Theme Customizer, который позволяет менять тему и цвета прямо на настенном планшете. Пресеты дают каждому виджету готовую форму - от карточек и плиток до часов, датчиков и колец.
+
+![Тёмный дашборд, созданный с виджетами inventwo](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/showcase_dark.png)
+
+📖 **[Пользовательская документация](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md)** - подробные руководства по всем виджетам, настройкам и примерам.
+
 ---
 
-## О
+## Зачем нужны эти виджеты?
 
-Набор настраиваемых виджетов для **ioBroker vis 2.0** — создан для пользователей, которые хотят полностью контролировать внешний вид своих панелей управления. Каждый виджет имеет обширные возможности стилизации и легко интегрируется с данными ioBroker.
+- 🌗 **Темы с живой настройкой** - привяжите виджеты к теме и переключайте оформление всего дашборда сразу: двенадцать встроенных тем, ваши собственные темы в менеджере тем и виджет [Theme Customizer](#theme-customizer) для изменений во время работы.
+- 🧱 **Пресеты** - готовые формы для каждого виджета (карточки, плитки, сегментированные кнопки, часы, цветовой круг, датчики, кольца, повестка …) для вставки из галереи, а также ваши собственные пресеты для повторного использования где угодно.
+- 🎨 **Полная свобода дизайна** - градиенты, свечение, стекло, неоморфизм, шестиугольники, звёзды или ваш собственный многоугольник. Каждое поле цвета принимает любой CSS-цвет, включая `linear-gradient(...)`.
+- 🧩 **Один виджет, много задач** - [Универсальный виджет](#universal) может быть переключателем, кнопкой, навигационной плиткой, индикатором состояния, открывателем диалога, выбором цвета, часами и многим другим, с собственным видом для каждого состояния.
+- 📊 **Показывайте данные, а не только переключайте их** - датчики с цветовыми зонами, шкалами и стрелками, ползунки, таблицы с условной окраской строк, календари, списки событий, бегущие строки.
+- 🔒 **Безопасно для настенных панелей** - защита паролем или PIN-кодом любого действия, режимы только для чтения, кнопки "активация удержанием", автоматический сброс значения.
+- ♻️ **Единый стиль** - "From widget" позволяет многим виджетам использовать общее оформление, поэтому перепроектирование сводится к изменению в одном месте.
+- 🔁 **Переходите с vis 1?** Встроенный [помощник миграции](#migrating-from-vis-inventwo-vis-1) преобразует старые виджеты `i-vis-*`.
 
-📖 **[Пользовательская документация](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md)** — подробные руководства по всем виджетам, настройкам и примерам.
+---
+
+## Посмотрите, что возможно
+
+Все экраны на этой странице созданы только с помощью виджетов этого адаптера - без пользовательского CSS и без дополнительных адаптеров.
+
+### Один дашборд, три оформления
+
+Дашборд выше с тем же макетом и виджетами. Различаются только цвета, радиусы, рамки и тени в настройках виджетов.
+
+| Свет                                                                                                            | Стекло                                                                                                                   |
+| --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| ![Светлый дашборд](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/showcase_light.png) | ![Дашборд в стиле «стекло»](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/showcase_glass.png) |
+
+### Формы и стили
+
+![Формы и стили](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/showcase_styles.png)
+
+Универсальный виджет в различных формах (скруглённый, шестиугольник, звезда, ромб, восьмиугольник, треугольник - или ваш собственный многоугольник) и стилях (неоморфизм, внутренние тени, неоновое свечение, градиенты, скошенные углы, пунктирные рамки).
+
+### Данные одним взглядом
+
+![Виджеты данных](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/showcase_data.png)
+
+Таблица устройств с форматами чисел и времени и условной окраской строк, датчики с тремя режимами цветовых зон и календарь событий - всё питается из простых датапоинтов.
+
+---
+
+## Темы
+
+![Один и тот же дашборд во всех двенадцати встроенных темах](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/themes_overview.png)
+
+_Один дашборд, двенадцать оформлений - изменена только тема._
+
+Тема - это общий набор **цветов, углов, рамки, тени и шрифта**. Привяжите виджет к теме в группе атрибутов **inventwo - Theme**, и он будет брать оформление оттуда; смените тему, и все привязанные виджеты сразу последуют за ней - в редакторе и на каждом дисплее.
+
+- **Двенадцать встроенных тем:** Graphite, Linen, Ocean, Glass, Retro 98, Neo Brutal, Synthwave, Terminal, Soft Pastel, Night Vision, High Contrast и Forest
+- **Собственные значения всегда важнее** - переопределите один цвет в одном виджете, остальное по-прежнему следует теме; отвязка сохраняет текущий вид.
+- **Менеджер тем** в редакторе: создание, дублирование, переименование, редактирование с живым предпросмотром, экспорт и импорт тем, сброс встроенных тем к исходным.
+- **Каждое значение темы - это датапоинт** в `vis-2-widgets-inventwo.0.themes` - переключайте на тёмную тему на закате с помощью скрипта или меняйте акцентный цвет откуда угодно.
+- **CSS-переменные** (`--iw-*`) для всего остального, например `var(--iw-background)` как фон представления - см. [Фон представления, следующий за темой](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/themes.md#view-background-that-follows-the-theme)
+
+| Theme Customizer (во время работы)                                                                                           | Менеджер тем (редактор)                                                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| ![Виджет Theme Customizer](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/theme_customizer_en.png) | ![Менеджер тем](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/theme_manager_en.png) |
+
+Виджет **[Theme Customizer](#theme-customizer)** переносит все это на сам дашборд: выбор темы, фон представления, акцентный цвет, углы, рамку, тень и шрифт во время работы - для всех устройств или только для текущего.
+
+📖 [Темы](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/themes.md) · [Виджет Theme Customizer](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/theme-customizer-widget.md)
+
+---
+
+## Предустановки
+
+![Галерея пресетов](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/presets_gallery_en.png)
+
+Пресеты сохраняют **форму** виджета - расположение, размеры, отступы, форму, углы, обратную связь - а цвета задаёт тема. Откройте **Пресеты** в палитре виджетов, чтобы просмотреть их с изображениями предпросмотра и вставить новый виджет одним нажатием.
+
+- **Встроенные пресеты для каждого типа виджета**, например Card, Tile, Segmented Buttons, Neumorphic, Hexagon, Slider, Thermostat, Needle Gauge, Table и Month Calendar
+- **Готовые шаблоны**, которые также настраивают виджет за вас: Analog Clock, Minimal Clock, Color Wheel, White Tone, Plus/Minus Buttons, Popup Tile, Shutter, Half Gauge, Progress Ring, Dimmer Ring, Vertical Ticker и Agenda - достаточно выбрать датапоинт
+- **Ваши собственные пресеты:** сохраняйте оформление любого виджета, применяйте его сразу к нескольким виджетам, копируйте и вставляйте оформление, экспортируйте и импортируйте пресеты в виде файла; они хранятся на сервере и доступны во всех проектах
+- Датапоинты, тексты, действия и пароли никогда не входят в состав пресета
+
+📖 [Документация по пресетам](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/design-presets.md)
+
+---
+
+## Виджеты в двух словах
+
+| Виджет                                   | Что он умеет                                                                                                                                           |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [**Универсальный**](#universal)          | Универсальный помощник: переключатель, кнопка, навигация, индикатор только для чтения, диалог, значение +/-, HTTP-запрос, выбор цвета, аналоговые часы |
+| [**Ползунок**](#slider)                  | Горизонтальный или вертикальный ползунок и индикатор-полоса со шкалой и цветовыми зонами                                                               |
+| [**Круговой ползунок**](#radial-slider)  | Круглый ползунок и датчик со шкалой, стрелкой, вторым значением и цветовыми зонами                                                                     |
+| [**Переключатель**](#switch)             | Переключатель с собственными значениями и подписями                                                                                                    |
+| [**Флажок**](#checkbox)                  | Флажок с собственными значениями и подписями                                                                                                           |
+| [**Выпадающий список**](#dropdown)       | Список выбора, заполняемый из состояний точки данных, с условным фоном                                                                                 |
+| [**Таблица**](#table)                    | Данные JSON в виде таблицы: форматы, сортировка, фильтры, постраничная навигация, цвета строк                                                          |
+| [**Календарь**](#calendar)               | Календарь на месяц как выбор даты или отображение даты                                                                                                 |
+| [**Календарь событий**](#event-calendar) | Вид записей в стиле Google Calendar (месяц, неделя, день, год, списки)                                                                                 |
+| [**Бегущая строка**](#marquee)           | Бегущая строка с текстом в любом направлении                                                                                                           |
+| [**Список значений**](#value-list)       | Маркированный список из текста или точки данных                                                                                                        |
+| [**Настройка темы**](#theme-customizer)  | Изменение темы, цветов, углов, рамки, тени и шрифта во время работы                                                                                    |
+
+> На каждой странице виджета в [документации](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md) подробно описаны все настройки.
+
+---
+
+## Universal
+
+_Флагманский виджет._ Одна плитка, которая реагирует на ваши данные и выглядит по-разному в каждом состоянии.
+
+![Предварительный просмотр универсального виджета](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_universal_widget.png)
+
+**Что происходит при нажатии (тип)**
+
+- **Switch** переключает точку данных между двумя значениями; **Button** отправляет значение - при необходимости только пока кнопка нажата ("hold") или с автоматическим сбросом через заданное время
+- **Navigation** - переход к другому виду (активный вид можно выделить); **Просмотр в диалоге** с положением, размером, заголовком, автозакрытием и необязательным управлением через точку данных
+- **Увеличение / уменьшение** числа на шаг, **HTTP-запрос** или **открытие URL**
+- **Только чтение** для плиток, которые только отображают статус
+- **Защита паролем / PIN-кодом** для любого из перечисленных действий
+
+**Что отображается (содержимое)**
+
+- Значок, изображение, текст/HTML с привязками к точкам данных, встроенный **вид**, полноценный **выбор цвета** (HEX, RGB, HSL, HSV, CIE) или **аналоговые часы** в нескольких вариантах оформления
+- Содержимое может мигать, вращаться, отражаться и масштабироваться
+
+**Состояния и режимы**
+
+- Любое количество состояний, выбираемых сравнением значений, каждое со своим текстом, значком, цветами и тенями
+- **Одна кнопка** или **раздельные кнопки** (выбор режима, в стиле радиокнопок)
+- Обратная связь при нажатии, сквозное нажатие, прозрачность содержимого
+
+**Дизайн**
+
+- Формы: прямоугольник, треугольник, ромб, пятиугольник, шестиугольник, семиугольник, восьмиугольник, звезда или **произвольный многоугольник**, с поворотом и радиусом скругления углов
+- Скругленные или скошенные углы, рамки, несколько внешних и внутренних теней, градиентные фоны, отступы и выравнивание
+
+![Предварительный просмотр фигур](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_shapes.png)
+
+📖 [Универсальный виджет](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md) · [Типы взаимодействия](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md) · [Типы содержимого](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md) · [Оформление и формы](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md)
+· Примеры: [шестиугольная панель](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md), [прямоугольная панель](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md), [примеры дизайна](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md)
+
+---
+
+## Ползунок
+
+![Предварительный просмотр слайдера](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_sliders.png)
+
+Горизонтальный или вертикальный, с min/max, шагом, шкалой (автоматической или пользовательскими метками) и подписью значения. Работает как поле ввода или как **индикатор только для чтения**.
+
+- **Цветовые зоны** (например, зеленая / желтая / красная начиная с определенного значения) поверх активного диапазона, в виде сегментов или по всей дорожке - с четкими границами или плавными градиентами
+- Градиенты для направляющей и активной направляющей, инвертированная полоса, индивидуальное оформление дорожки и ползунка, включая тени
+
+📖 [Документация по слайдеру](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md)
+
+## Радиальный ползунок
+
+![Предварительный просмотр радиального ползунка](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/src-widgets/public/img/vis-widget-inventwo-radial-slider.png)
+
+Круговой слайдер, который одновременно служит **индикатором** для температуры, мощности, влажности и других величин.
+
+- Произвольные начальный и конечный углы - полная окружность, три четверти, половина окружности
+- Значение в центре с десятичными знаками, разделителем и единицей измерения, необязательная подпись, **второе значение** (например, целевое рядом с фактическим) и **время последнего изменения**
+- **Цветовые зоны**, **шкала** с делениями и подписями, а также **стрелка**
+- Оформление дорожки и ползунка, включая тени; ползунок можно скрыть для чисто информационных индикаторов
+
+📖 [Документация по круговому слайдеру](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md)
+
+## Выключатель
+
+![Предварительный просмотр переключателей](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_switches.png)
+
+Переключатель для логической или любой двухпозиционной точки данных: собственные значения для вкл./выкл., тексты для каждого состояния, положение подписи и полностью настраиваемые дорожка и ползунок (цвета, размер, радиус, тени, градиенты).
+
+📖 [Документация по переключателю](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md)
+
+## Флажок
+
+![Флажок предварительного просмотра](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_checkbox.png)
+
+Флажок с собственными значениями true/false, текстами для каждого состояния, положением подписи, а также настраиваемыми размером и цветами квадрата.
+
+📖 [Документация по флажку](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md)
+
+## Падать
+
+![Выпадающее меню предварительного просмотра](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/src-widgets/public/img/vis-widget-inventwo-dropdown.png)
+
+Список выбора, который берет варианты из списка состояний точки данных или из собственного списка значений. Необязательный заголовок, режим только для чтения, **цвет фона в зависимости от условия**, а также полный контроль над шрифтом, цветами, рамкой, радиусом и тенями.
+
+📖 [Документация по выпадающему списку](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md)
+
+## Стол
+
+![Предварительный просмотр таблицы](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_table.png)
+
+Преобразует точку данных JSON в таблицу.
+
+- Столбцы с заголовком, шириной, выравниванием, префиксом/суффиксом и **форматами**: текст, число, логическое значение, дата/время, изображение, ссылка, IP-адрес; вычисляемые столбцы через формулу
+- **Сортировка** (в том числе по нескольким столбцам), **фильтры столбцов**, постраничная навигация, закрепленный заголовок, строка итогов
+- **Цвета строк в зависимости от условия** - подсветка ошибок, предупреждений, пороговых значений
+- Оформление заголовка и строк, рамки, скругленные углы, тени
+
+📖 [Документация по таблице](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md)
+
+## Календарь
+
+Календарь на месяц как **выбор даты**, отображение даты только для чтения или подсветка «сегодня». Метка времени или дата в формате ISO, блокировка прошедших/будущих дат, номера недель, настраиваемый размер дня и полное оформление цветами по частям (заголовок, дни недели, дни, выбранный день, сегодня).
+
+📖 [Документация по календарю](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md)
+
+## Календарь событий
+
+Вид записей в стиле Google Calendar, получаемый из точки данных JSON (например, от адаптера **ical**).
+
+- Виды: месяц, неделя, день, несколько месяцев/год и четыре вида списка
+- **Несколько календарей** с собственными цветами и легендой, **правила цвета по названию**, номера недель, «+N еще» для каждого дня
+- Настраивается каждая часть оформления
+
+📖 [Документация по календарю событий](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md)
+
+## Шатер
+
+Бегущая строка для длинных текстов и уведомлений: из точки данных или фиксированного текста, направление влево/вправо/вверх/вниз, скорость, промежуток, пауза при наведении, фон.
+
+📖 [Документация по бегущей строке](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md)
+
+## Список ценностей
+
+Маркированный список из одного текстового значения с любым разделителем. Типы маркеров (диск, круг, квадрат, тире, стрелка, числа, произвольный символ), цвет маркера, интервал и отступы.
+
+📖 [Документация по списку значений](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md)
+
+## Настройка темы
+
+![Настройка темы](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/theme_customizer_en.png)
+
+Позволяет пользователям изменять оформление дашборда во время работы, например на настенном планшете: карточки всех тем, цвет фона, акцентный и поверхностные цвета с подсказками и выбором цвета, скругление углов, границы, тень и шрифт. Изменения применяются ко всем устройствам или только к текущему устройству. См. [Темы](#themes).
+
+📖 [Документация по Theme Customizer](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/theme-customizer-widget.md)
+
+---
+
+## Начиная
+
+1. Установите адаптер **vis-2-widgets-inventwo** в ioBroker Admin (требуется vis 2.0).
+2. Откройте редактор vis 2 и выберите виджет из списка **inventwo design**.
+3. Выберите свой датапоинт и настройте параметры - предпросмотр обновляется в реальном времени.
+4. Хотите сразу получить готовый вид? Откройте **Presets** в палитре и вставьте виджет из галереи.
+5. Привяжите виджеты к теме в **inventwo - Theme** и переключайте внешний вид всех них сразу - или добавьте **Theme Customizer**, чтобы менять тему во время работы.
+6. Чтобы повторно использовать оформление между отдельными виджетами, задайте **From widget** в группе стилей и выберите другой виджет того же типа.
 
 ---
 
@@ -33,294 +279,7 @@ hash: cOS1g4BoGd78iSn58Bgc6qLb703xfzqXu2S57CQJ/ZY=
 
 📖 **Руководство по миграции:** [английский](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md) · [немецкий](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/blob/master/docs/de/migration.md)
 
-> **Обратите внимание:** миграция была разработана с особой тщательностью, но нет гарантии, что она будет безупречно работать для каждого проекта — проекты vis-1 слишком разнообразны, чтобы это было так. Если что-то не конвертируется должным образом, пожалуйста, [создайте заявку](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/issues) . Ваши отзывы помогают улучшить инструмент.
-
----
-
-## Виджеты
-
-| Виджет                                         | Описание                                                                                                                                        |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Универсальный](#widget---universal)           | Универсальный виджет: переключатель, кнопка, навигация, дисплей только для чтения, палитра цветов, аналоговые часы и многое другое.             |
-| [Ползунок](#widget---slider)                   | Горизонтальный или вертикальный слайдер с пошаговым отображением и градиентными цветами.                                                        |
-| [Радиальный ползунок](#widget---radial-slider) | Круговой слайдер с настраиваемыми углами, направляющими и ползунковым дизайном.                                                                 |
-| [Выключатель](#widget---switch)                | Переключатель с настраиваемыми метками и цветами дорожек/ползунков                                                                              |
-| [Флажок](#widget---checkbox)                   | Флажок с настраиваемыми значениями true/false и расположением метки.                                                                            |
-| [Стол](#widget---table)                        | Динамическая таблица данных JSON с возможностью сортировки, фильтрации и условной раскраски строк.                                              |
-| [Падать](#widget---dropdown)                   | Выпадающий список автоматически заполняется из состояний объекта ioBroker.                                                                      |
-| [Шатер](#widget---marquee)                     | Бегущая строка с настраиваемой скоростью, направлением и интервалом между сообщениями.                                                          |
-| [Список ценностей](#widget---value-list)       | Маркированный список, сгенерированный на основе текстового значения или точки данных.                                                           |
-| [Календарь](#widget---calendar)                | Календарный вид на месяц, который можно использовать как средство выбора даты, в режиме только для чтения и/или для выделения сегодняшнего дня. |
-
----
-
-## Виджет - Универсальный
-
-Главный виджет этого адаптера — это единственный виджет, который может выступать в качестве переключателя, кнопки, элемента навигации, дисплея только для чтения и многого другого.
-
-![Предварительный просмотр универсального виджета](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_universal_widget.png)
-
-### Типы взаимодействия
-
-- **Переключатель** — переключает значение точки данных между двумя значениями.
-- **Кнопка** – устанавливает значение при нажатии; при желании удерживает значение в течение всего времени нажатия и сбрасывается при отпускании.
-- **Навигация** – при щелчке мыши переходит к визуальному представлению.
-- **Только для чтения** – отображает значение без какого-либо взаимодействия.
-- **«Просмотр в диалоговом окне»** — открывает представление визуализации в модальном диалоговом окне.
-- **Увеличение/уменьшение значения** — увеличение или уменьшение числового значения.
-- **HTTP-запрос / Открытие URL** — отправляет HTTP-запрос или открывает URL (в той же вкладке или в новой).
-
-### Режимы отображения
-
-- **Одна кнопка** – один виджет с одним или несколькими состояниями
-- **Раздельные кнопки** – каждое состояние отображается как отдельная кнопка (заменяет классический список переключателей).
-
-### Типы контента
-
-Свободно комбинируйте несколько элементов контента в одном состоянии:
-
-![Предварительный просмотр типов контента](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_content_types.png)
-
-- **Текст / HTML** – статическая или динамическая метка
-- **Icon** – библиотека иконок ioBroker
-- **Изображение** – локальное или удаленное изображение с настраиваемыми масштабом, положением и режимом заливки.
-- **Встраивание элемента в виджет** — встраивание другого элемента vis view непосредственно в виджет.
-- **Палитра цветов** – полнофункциональная палитра цветов (HEX, HEX8, RGB, HSL, HSV, CIE) с настраиваемой видимостью компонентов.
-
-![Предварительный просмотр палитры цветов](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_colorpicker.png)
-
-- **Аналоговые часы** – SVG-изображение аналоговых часов с настраиваемым дизайном циферблата, делениями, цифрами и стрелками.
-
-![Предварительный просмотр аналоговых часов](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_content_type_clock_analog.png)
-
-### Другие функции
-
-- Несколько штатов с индивидуальным оформлением для каждого штата.
-- Анимация обратной связи при клике
-- Условное сравнение состояний (по значению или другим критериям)
-- Настраиваемые параметры диалогового окна (полноэкранный режим, закрытие по щелчку вне окна, таймер автоматического закрытия).
-
-### Дизайн
-
-Все аспекты виджета можно настроить:
-
-![Предварительный просмотр настройки CSS](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_css_customization.png)![Предварительный просмотр примеров дизайна](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_univseral_design_examples.png)
-
-Подробные примеры дизайна можно посмотреть [здесь](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md) .
-
-### Многоугольные фигуры
-
-Виджеты не ограничиваются прямоугольниками. Параметр **«Форма»** позволяет выбирать из встроенных многоугольных форм или определять полностью настраиваемый контур:
-
-| Форма         | Описание                                                      |
-| ------------- | ------------------------------------------------------------- |
-| Прямоугольник | По умолчанию — стандартная прямоугольная карта                |
-| Треугольник   | Равносторонний треугольник                                    |
-| Бриллиант     | 4-сторонний повернутый квадрат                                |
-| Пентагон      | пятиугольник                                                  |
-| Шестиугольник | Шестиугольник — идеально подходит для сотовой компоновки.     |
-| Семиугольник  | 7-сторонний многоугольник                                     |
-| Октагон       | 8-угольник                                                    |
-| Звезда        | пятиконечная звезда                                           |
-| **Обычай**    | Любой многоугольник — точки контура обрезки вводятся вручную. |
-
-![Предварительный просмотр фигур](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_shapes.png)
-
-**Дополнительные варианты формы:**
-
-- **Вращение** (0–359°) — поверните любой встроенный многоугольник на любой угол.
-- **Радиус скругления углов** (0–30) — равномерно скругляет все вершины с помощью кривых Безье; подходит для любых фигур, включая пользовательские.
-- **Пользовательские точки полигона** — разделенные запятыми `X% Y%` пары по часовой стрелке, например `40% 0%, 100% 50%, 40% 100%, 0% 50%` • Создавайте пути визуально на [сайте https://bennettfeely.com/clippy/](https://bennettfeely.com/clippy/)
-
-Все существующие функции — внутренняя/внешняя тень, рамка, градиентный фон, обратная связь при клике — работают со всеми фигурами.
-
-> **Пример:** Панель мониторинга в виде шестиугольных сот → [docs/example-views/hexagonal-view.md](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md)\
-> &#x20;**Пример:** Прямоугольная панель управления → [docs/example-views/rectangle-view.md](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md)
-
----
-
-## Виджет - Слайдер
-
-Горизонтальный или вертикальный ползунок для управления числовыми данными.
-
-![Предварительный просмотр слайдера](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_sliders.png)
-
-**Основные характеристики:**
-
-- Горизонтальная и вертикальная ориентация
-- Настраиваемые минимальные, максимальные значения и шаг (автоматическое считывание из объекта точки данных).
-- Дополнительные метки минимального/максимального значения
-- Отображение шага (автоматическое или пользовательское значение шага)
-- Ступеньки можно разместить внутри ползунка.
-- **Режим только для чтения** — отображает значение без возможности взаимодействия.
-- Поддержка градиентных цветов для боковой панели и активной боковой панели (любая строка цвета CSS, включая `linear-gradient(...)`)
-- Индивидуальный стиль для бегущей строки, активной полосы и ползунка, включая эффекты теней.
-
----
-
-## Виджет - Радиальный слайдер
-
-Ползунок в виде круговой дуги — элегантная альтернатива классическому линейному ползунку.
-
-![Предварительный просмотр радиального ползунка](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/src-widgets/public/img/vis-widget-inventwo-radial-slider.png)
-
-**Основные характеристики:**
-
-- Свободно настраиваемые начальный и конечный углы
-- Настраиваемая ширина полосы, цвет полосы и активный цвет полосы
-- Дополнительное отображение значения в центре с указанием размера и цвета шрифта.
-- Дополнительная метка под значением
-- Размер и цвет большого пальца
-- Эффекты теней для трека и большого пальца
-
----
-
-## Виджет - Переключатель
-
-Переключатель для логических или двухсостоятельных значений данных.
-
-![Предварительный просмотр переключателей](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_switches.png)
-
-**Основные характеристики:**
-
-- Настраиваемые значения true/false (не ограничиваясь логическими значениями)
-- Отдельные текстовые метки для каждого штата
-- Положение метки: верх, низ, начало или конец
-- Полностью настраиваемые цвета дорожек и ползунка (включая градиенты).
-- Стилизация "из виджета" — наследование стилизации от другого виджета-переключателя.
-
----
-
-## Виджет - Флажок
-
-Флажок для логических значений или данных с двумя состояниями.
-
-![Флажок предварительного просмотра](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_checkbox.png)
-
-**Основные характеристики:**
-
-- Настраиваемые значения true/false
-- Отдельные текстовые метки для каждого штата
-- Положение метки: верх, низ, начало или конец
-- Настраиваемые цвета и размеры блоков и активных блоков.
-
----
-
-## Виджет - Таблица
-
-Динамическая таблица данных, которая отображает JSON-объекты на основе данных из ioBroker.
-
-![Предварительный просмотр таблицы](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_table.png)
-
-**Основные характеристики:**
-
-- Настраиваемые столбцы: ключ, заголовок, префикс, суффикс, заполнитель.
-- Форматы значений столбцов: Текст, Число (с десятичными знаками), Дата и время, Изображение.
-- Сортируемые столбцы с одно- или **многоколоночной сортировкой**
-- **Фильтр по столбцу** — фильтрация строк по значению столбца.
-- **Фиксированный заголовок** — заголовок остается видимым при прокрутке.
-- Настройки сортировки по умолчанию (столбец и направление).
-- Максимальное количество строк
-- **Условное выделение цветов строк** — подсветка строк в зависимости от значений столбцов.
-- Настраиваемый стиль заголовка и строк (фон, высота, граница)
-
----
-
-## Виджет - Выпадающее меню
-
-Выпадающий список, который автоматически заполняет свои варианты из предложенных вариантов. `common.states` свойство объекта ioBroker.
-
-![Выпадающее меню предварительного просмотра](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/src-widgets/public/img/vis-widget-inventwo-dropdown.png)
-
-**Основные характеристики:**
-
-- Параметры загружаются автоматически из состояний, определенных для точки данных.
-- Параметры могут отображать значение, текстовую метку или и то, и другое.
-- Дополнительный заголовок над выпадающим списком.
-- **Режим только для чтения**
-- **Условное изменение цвета фона** — меняет фон выпадающего списка в зависимости от условий значения (с возможностью применения к заголовку).
-- Настраиваемые шрифт, цвет текста, фон, цвет выделения, граница (ширина, цвет, радиус) и тень.
-- Индивидуальное оформление заголовка (размер шрифта, цвет, отступы)
-
----
-
-## Виджет - Бегущая строка
-
-Бегущая строка с горизонтальной прокруткой — идеально подходит для отображения длинных текстовых значений или уведомлений.
-
-**Основные характеристики:**
-
-- В качестве источника используются данные в виде отдельных точек или статического текста.
-- Направление прокрутки: влево или вправо
-- Настраиваемая скорость прокрутки (пикселей/с)
-- Настраиваемое количество копий текста (предотвращает пробелы в коротких текстах)
-- Настраиваемый промежуток между копиями
-- **Пауза при наведении курсора**
-- Поддержка цвета фона
-- Наследует стиль шрифта от настроек виджета vis.
-
----
-
-## Виджет - Список значений
-
-Создает маркированный список на основе одного текстового значения — либо из точки данных, либо введенного вручную.
-
-**Основные характеристики:**
-
-- В качестве источника используются данные в виде отдельных точек или введенный вручную текст.
-- Свободно настраиваемый разделитель — любой символ или строка:
-  - Запятая: `,`
-  - Точка с запятой: `;`
-  - Новая строка: `\n`
-  - Вкладка: `\t`
-  - Любая другая пользовательская строка
-- Удаление пробелов в начале/конце каждого элемента
-- Фильтрация пустых элементов
-- Типы пуль: `•` Диск, `○` Круг, `▪` Квадрат, `–` Бросаться, `›` Стрелка, `1. 2. 3.` Пронумерованный, Нет, Пользовательский символ
-- Цвет маркера выбирается отдельно, независимо от цвета текста.
-- Цвет текста, фон, размер шрифта, выравнивание текста
-- Настраиваемое расстояние между маркером списка и текстом.
-- Настраиваемый межстрочный интервал между элементами
-- Внутренняя подкладка
-
----
-
-## Виджет - Календарь
-
-Календарный вид по месяцам, простой выбор даты на основе календаря дат MUI (выбор даты, отображение даты только для чтения и/или выделение сегодняшнего дня — свободно комбинируются с помощью «Только для чтения» и «Выделить сегодня»).
-
-**Основные характеристики:**
-
-- Считывает/записывает дату из идентификатора объекта в виде метки времени (мс) или строки даты в формате ISO. `YYYY-MM-DD`)
-- Режим «Только для чтения» позволяет отображать только дату, не допуская внесения изменений.
-- «Выделить сегодняшний день» для того, чтобы четко обозначить текущий день.
-- Отключить прошлые и/или будущие даты
-- Дополнительная функция быстрой навигации по месяцам/годам через заголовок.
-- Первый день недели: понедельник или воскресенье.
-- Дополнительная нумерация календарных недель, в формате ISO-8601 или "простая" (неделя 1 включает 1 января).
-- Настраиваемый размер ячейки в дневное время
-- Независимая настройка цвета для заголовка, дней недели, обычных дней, выбранного дня (включая тень), маркера сегодняшнего дня и номеров недель.
-- Применяет язык браузера для отображения названий месяцев и дней недели.
-- Повторное использование стиля "Из виджета" в нескольких виджетах календаря.
-
----
-
-## Виджет - Календарь событий
-
-Отображение событий/встреч в стиле Google Calendar, основанное на FullCalendar. Можно настроить каждый цвет, размер шрифта и границы.
-
-**Основные характеристики:**
-
-- Укажите точку данных "События (точка данных)", содержащую список событий в формате JSON — либо простую пользовательскую структуру, либо собственный JSON, созданный адаптером ioBroker "ical".
-- Все представления из бесплатного/MIT-пакета FullCalendar: Месяц, Неделя, День, Многомесячный (год) и Список (день/неделя/месяц/год)
-- Дополнительные номера календарных недель (ISO-8601 или "простые"/зависящие от локали), в основном для отображения данных за месяц/несколько месяцев.
-- Панель заголовка (заголовок + навигация "предыдущая/следующая/сегодня") может отображаться/скрываться, а навигацию можно отключать независимо, сохраняя при этом заголовок.
-- Корректно обрабатывает многодневные/целодневные события (согласно протоколу iCal с эксклюзивным завершением).
-- Требуется только точка данных событий — отдельный идентификатор объекта не нужен.
-- Настраиваемые правила раскрашивания событий: раскрашивание событий по заголовку (совпадение подстроки без учета регистра), переопределяя исходный цвет — обходит ограничение адаптера ioBroker "ical", предоставляющего только один цвет для календаря, а не для события.
-- Полностью настраиваемый заголовок (цвет/размер заголовка, текст кнопки/фон/граница/радиус, включая наведение курсора), дни недели (цвет/фон/размер), день недели (цвет/размер, цвет за пределами месяца, фон выходных), сегодняшний день (цвет и ширина фона/текста/границы, линия индикатора "Сейчас в режиме реального времени"), плитки событий (фон/текст/граница/радиус/размер, цвет ссылки "+N ещё") и границы сетки (показать/скрыть, ширина, цвет) — каждая цветовая группа с независимым повторным использованием стиля "Из виджета".
-- Календарь автоматически изменяет размер при изменении размера виджета в редакторе визуализации (перезагрузка страницы не требуется).
-- Применяет язык браузера для отображения названий месяцев и дней недели.
+> **Обратите внимание:** миграция выполнена тщательно, но нет гарантии, что она будет безупречно работать для каждого проекта - проекты vis-1 слишком разнообразны для этого. Если что-то конвертируется не так, как ожидалось, пожалуйста, [создайте issue](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/issues). Ваша обратная связь помогает улучшать инструмент.
 
 ---
 
@@ -335,30 +294,41 @@ hash: cOS1g4BoGd78iSn58Bgc6qLb703xfzqXu2S57CQJ/ZY=
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
-- Universal Widget: Password/PIN protection is now available for all types that trigger an action (switch, button, view in dialog, increase/decrease, HTTP), not only for navigation
-- Universal Widget: Type button can reset the value after a configurable time; the migration assistant takes over the reset time of vis-1
-- Slider & Radial Slider: New color zones – the active part changes its color depending on the value (e.g. green/yellow/red), either as a whole, per zone segment or as a fixed scale along the whole track, with a hard cut or a gradient between the zones
-- Radial Slider: Decimals, decimal separator and unit for the displayed value; the thumb can be hidden (thumb size 0) to use the widget as a gauge
-- Radial Slider: Optional scale ticks with labels, a needle, a second value (e.g. setpoint) and the time of the last change
-- Slider: Fixed min/max not being taken over from the object when selecting the object ID
+### 3.1.0 (2026-11-30)
+- Themes: three new values "Font size" (default for all widgets) and "Font size (cards)" (Universal widget with background "Card") and "Line height"; widgets coupled to a theme take their font size from the theme if they have none of their own; also available in the Theme Customizer and as CSS variables `--iw-font-size`, `--iw-font-size-card` and `--iw-line-height`
+- Universal: in the "separated buttons" mode, shadows and glow of the buttons are no longer cut off at the edge of the widget
 
-### 2.2.0 (2026-11-17)
-- Adapter settings: New migration assistant that converts the old vis-1 widgets of the adapter vis-inventwo (`i-vis-*`) in a vis-2 project into the widgets of this adapter – with preview, a list of widgets to check manually and either an automatic backup or a converted copy as new project. It can also restore widgets shown in several views, which vis-2 drops when importing a vis-1 project. Based on the community tool [inventwo-vis1-to-vis2](https://github.com/crunchip77/inventwo-vis1-to-vis2) by crunchip77
+### 3.0.1 (2026-11-27)
+- Marquee widget: border radius, border and outer shadow (also usable via themes and presets), so it can look like the Universal widget
+- Universal: an empty outer shadow color now means no shadow (before, the default card shadow of MUI was shown)
+- Presets on theme-coupled widgets: values that use the theme CSS variables (`var(--iw-…)`, e.g. a shadow color with `color-mix(...)`) are applied now instead of being left out; empty theme fields of a coupled widget are no longer stored as "not set", so applying the preset does not clear them in other widgets
+- **Themes:** new theme color **Icons / content** (`icon`, CSS variable `--iw-icon`) for the icons and content of the Universal widget and the calendar header arrows, separate from **Secondary text**; built-in themes start with their previous secondary text color, themes without the value fall back to it
+- **Themes:** new theme colors **Icons on accent** (`onAccentIcon`), **Shadow color (tiles & buttons)** (`shadowTile`, the previous shadow color is now for cards; in the built-in themes both start with the same value) and **Glow** (`glow`, defaults to the accent color with 40 % opacity); Universal widget: new settings **Active state** (accent fill or subtle with accent icon), **Glow in active state** and **Label** (text or secondary text) in the group "inventwo - Theme"; with theme background "None" the theme sets no shadow; Universal presets save and apply these settings (never the theme coupling itself)
 
-### 2.1.1 (2026-11-03)
-- Universal Widget: Fixed content color of images not being applied for `rgb()` colors and colors given as hex (`#rgb`, `#rrggbb`, with optional alpha)
+### 3.0.0 (2026-11-26)
+- **Themes:** couple any inventwo widget to a theme (colors, corners, border, shadow, font) in the new attribute group "inventwo - Theme"; own values always win, decoupling keeps the current look. Twelve built-in themes: Graphite, Linen, Ocean, Glass, Retro 98, Neo Brutal, Synthwave, Terminal, Soft Pastel, Night Vision, High Contrast, Forest
+- Every theme value is a datapoint under `vis-2-widgets-inventwo.0.themes` (active theme in `themes.active`), so scripts can switch themes or change single values; the active theme is also available as CSS variables (`--iw-*`, e.g. `var(--iw-background)` as view background)
+- New theme manager (palette entry "Themes"): create, duplicate, rename and delete themes, edit all values with live preview, set the active theme, export and import theme files; built-in themes are marked "Built-in" (or "Built-in · modified") and can be reset to the original
+- New widget **Theme Customizer**: switch the theme and adjust every theme value at runtime (colors with suggestions and a color picker, corners, border incl. 3D styles, shadow, font), for all devices or only the current device
+- **Presets** for all inventwo widgets: save, apply, copy/paste, export and import the design of a widget with a preview picture; stored on the server and available in all projects; datapoints, texts, actions and passwords are never transferred; on theme-coupled widgets the fields controlled by the theme are left out
+- New palette entry "Presets": gallery of all presets by widget type, inserts a new widget with the preset into the current view, imports preset files
+- Built-in presets for all widget types (one per form, e.g. Card, Tile, Segmented Buttons, Hexagon, Thermostat, Needle Gauge, Striped Table), read-only; templates also set up the widget and its size: Analog Clock, Minimal Clock, Color Wheel, White Tone, Plus/Minus Buttons, Popup Tile, Shutter, Half Gauge, Progress Ring, Dimmer Ring, Vertical Ticker, Agenda
+- Universal and Table: the border style "outset" can be selected again (the option set "inset" before)
+- Marquee, Table and Universal widgets: subscriptions are cleaned up correctly when the widget is removed
 
-### 2.1.0 (2026-11-03)
-- Universal Widget: Up to 5 additional inner and outer shadows per widget; X/Y offsets of shadows may now be negative (#286)
-- Universal Widget (View in dialog): New option "Set value false on close" – closing the dialog (close button, click outside, timeout) writes "Value false" to the object ID, as long as it still holds "Value true" (#309)
+### 2.4.1 (2026-11-25)
+- Dropdown Widget: the opened option list looked different on Safari/iPadOS (rounded, inset and blue selected item); items now span the full width with square corners and use the configured highlight color
 
-### 2.0.2 (2026-10-17)
-- Removed default react 19 border on universal widget
-
-### 2.0.1 (2026-10-17)
-- Breaking: Requires vis-2 >= 2.20.0 (React 19 / MUI 9). Older vis-2 versions (React 18) are no longer supported
-- Updated dependencies to React 19 and MUI 9
+### 2.4.0 (2026-11-24)
+- Calendar Widget: the day, today, selected and month/year colors had no effect with the current MUI X version (renamed CSS classes), so the theme text color was used instead; fixed
+- Checkbox Widget: true/false values default to `true`/`false` when left empty (like the Switch Widget), so a checkbox without custom values reflects and toggles boolean datapoints
+- Universal Widget: no more white border when the border color is left empty (border is now transparent instead of falling back to the text color) (#353)
+- Dropdown Widget: the opened list no longer shows a rounded border on iOS (explicit square paper without border/outline) (#350)
+- Build: `mf-manifest.json` and `mf-stats.json` are now copied into `widgets/` and thus included in the npm package (fixes 404 errors in the browser) (#349)
+- README: new overview with showcase screenshots
+- New preview images for all widgets in the vis-2 editor, rendered from real widgets (Radial Slider now shows the gauge look with color zones and scale); the Marquee Widget got a preview image for the first time
+- Fixed order of the widgets in the vis-2 editor palette (`visOrder`); before, the order depended on which widget finished loading first
+- Universal Widget: new optional hover colors (content, background incl. gradients, text, border, outer/inner shadow) with "From widget" support; empty fields leave the color unchanged, mouse only (no sticky hover on touch devices); the migration assistant now takes over the vis-1 hover colors
 
 ## License
 The MIT License (MIT)

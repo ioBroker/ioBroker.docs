@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/alerts.md
 title: Warnmeldungen
-hash: XyWYwS8bQlXNbbIHB+0uQfKLmZhYQQ5bfycSfDx6Xgg=
+hash: qXOzi1dJVHCm+I5ieHC7JLLhGIFPZ4F/fx8yAWAX2Oc=
 ---
 # Warnmeldungen
 
@@ -27,6 +27,8 @@ Der Screenshot zeigt die erweiterten Gruppen **„Allgemein“** und **„Layout
 - **Unterhalb dieser Bildschirmbreite ausblenden \[px]** – Das Widget wird unterhalb dieser Bildschirmbreite ausgeblendet. Diese Regel gilt nur für dieses Widget, daher können mehrere Benachrichtigungs-Widgets in einer Ansicht unterschiedliche Breiten verwenden.
 - **Anzahl der Warnungen anzeigen** – eine Zeile über den Warnungen mit der Anzahl aller Warnungen im Bundesstaat, einschließlich derer, die über _die maximale Anzahl der Warnungen_ hinausgehen.
 - **Schaltfläche „Alles löschen“ anzeigen** – eine Schaltfläche in derselben Zeile, die den Zustand leert (`[]` Ein Zustand, der kein gültiges JSON darstellt, wird niemals gelöscht.
+
+<img src="../../media/vis2_alerts_count_clear_all.png" width="420" alt="Alerts with the line 'Meldungen: 4' and 'Alle löschen', two alerts shown">
 
 Im Editor werden zwei Beispielwarnungen in einer leeren Liste angezeigt, sodass Layout und Farben konfiguriert werden können. Der Editor speichert den Status nicht: Das Schließen einer Warnung und das Löschen aller Warnungen haben dort keine Auswirkung, auch nicht bei echten Warnungen.
 

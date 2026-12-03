@@ -283,6 +283,8 @@ Contain the member's history for the current day.
 
 ## Changelog
 ### **WORK IN PROGRESS**
+* (afuerhoff) Updated the integration test harness to initialize correctly with js-controller 8
+* (afuerhoff) Fixed FRITZ!Box device cleanup scheduling for retention periods longer than 24 days (issue #444)
 * (afuerhoff) Fixed legacy `presenceFiltered` states that did not update
 * (afuerhoff) Fixed false-positive presence detection for devices with duplicate hostnames or MAC addresses and added warnings for conflicting active MAC addresses (issue #151)
 * (afuerhoff) Fixed the legacy filter to restore presence immediately when the device is detected again after a short absence

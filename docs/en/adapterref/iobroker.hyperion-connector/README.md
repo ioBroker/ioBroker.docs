@@ -27,6 +27,10 @@ If you require additional commands, please post in the forum or here.
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (ticaki) Adapter requires node.js >= 22.12 now
+- (ticaki) Dependencies updated
+
 ### 0.3.0 (2026-11-21)
 - (copilot) Adapter requires node.js >= 22 now
 - (ticaki) New controls: start effects (dropdown with the server's effects), video mode, processing/mapping type and adjustment thresholds (Hyperion > 2.2.1)

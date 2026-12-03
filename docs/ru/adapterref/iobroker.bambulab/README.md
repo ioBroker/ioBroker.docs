@@ -1,15 +1,16 @@
 ---
+chapters: {"pages":{"en/adapterref/iobroker.bambulab/README.md":{"title":{"en":"ioBroker.bambulab"},"content":"en/adapterref/iobroker.bambulab/README.md"},"en/adapterref/iobroker.bambulab/docs/CLOUD.md":{"title":{"en":"Cloud-Verbindung (Fork / geplanter Upstream)"},"content":"en/adapterref/iobroker.bambulab/docs/CLOUD.md"},"en/adapterref/iobroker.bambulab/DEV.md":{"title":{"en":"Entwicklung (Fork Cloud)"},"content":"en/adapterref/iobroker.bambulab/DEV.md"},"en/adapterref/iobroker.bambulab/MAINTAINER_HANDOFF.md":{"title":{"en":"Nachricht an Maintainer (Issue #186) – zum Kopieren"},"content":"en/adapterref/iobroker.bambulab/MAINTAINER_HANDOFF.md"}}}
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.bambulab/README.md
 title: ioBroker.bambulab
-hash: 6xz78qe47l9UjQdyv3+SKEGq4UogHIcdLUi8NTCG5no=
+hash: wNv4sEI/+COyAwSlbcBctUtd0OSL2qXXH7GbGemUv94=
 ---
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.bambulab.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.bambulab.svg)
 ![Количество установок](https://iobroker.live/badges/bambulab-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/bambulab-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.bambulab.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/bambulab-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.bambulab.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/DrozmotiX/ioBroker.bambulab/workflows/Test%20and%20Release/badge.svg)
 
 <img src="admin/bambulab.png" alt="Logo" width="200"/>
@@ -22,7 +23,23 @@ hash: 6xz78qe47l9UjQdyv3+SKEGq4UogHIcdLUi8NTCG5no=
 
 Благодаря [kmxak](https://forum.iobroker.net/user/kmxak) , [djalexz](https://forum.iobroker.net/user/djalexz) и всем остальным участникам и вдохновленным [этой темой на форуме,](https://forum.iobroker.net/topic/61585/bambu-lab-3d-drucker-mqtt-integration) этот адаптер интегрирует 3D-принтеры Bambulab в ioBroker.
 
-Пожалуйста, укажите IP-адрес вашего принтера, токен API и серийный номер в настройках адаптера; эти данные необходимы для локального подключения к принтеру (без использования облака). Эти учетные данные хранятся локально и не передаются третьим лицам.
+Выберите **режим подключения** в административном интерфейсе адаптера:
+
+### LAN (по умолчанию)
+
+Укажите **IP-адрес** принтера, **код доступа LAN** (API-токен), **серийный номер** и **модель**.\
+Требуется для **полного управления** (вентиляторы, температуры, G-code). На **H2D** включите на принтере **режим разработчика (3D-печать)**, если используется стороннее управление по LAN.
+
+Учётные данные хранятся локально и не передаются третьим лицам.
+
+### Облако (необязательно, учётная запись Bambu)
+
+Использует тот же облачный MQTT-брокер, что и приложение Bambu / Home Assistant ([issue #186](https://github.com/DrozmotiX/ioBroker.bambulab/issues/186)):
+
+- **Вход по коду из электронной почты** (подходит для Google/OAuth); токен сохраняется в каталоге данных экземпляра адаптера.
+- **По умолчанию остаётся LAN** для новых экземпляров.
+- **Облако** - это в основном **мониторинг** и **ограниченное управление** (например, подсветка камеры). На **H2D** прошивка часто **отклоняет** удалённые `print.*` (вентиляторы, пауза, G-code); см. состояние `info.cloudPrintControlBlocked`.
+- Подробнее: [`docs/CLOUD.md`](/#/docs/adapterref/iobroker.bambulab/docs/CLOUD.md) (на немецком/английском).
 
 ## Как найти токен API и серийный номер
 
@@ -46,7 +63,7 @@ hash: 6xz78qe47l9UjQdyv3+SKEGq4UogHIcdLUi8NTCG5no=
 2. Токен доступа отображается непосредственно в сетевых настройках.
 3. Серийный номер можно найти в том же меню или в информации об устройстве.
 
-**Примечание:** Необходимо правильно выбрать модель вашего принтера в настройках адаптера. Только принтеры серии X1 позволяют отправлять сообщения, для серии P1x необходимо запрашивать сообщения с заданным интервалом (по умолчанию каждые 5 секунд).
+**Примечание:** Необходимо правильно выбрать модель принтера в настройках адаптера. Серии X1 и H2 передают сообщения после первоначального запроса, тогда как серии P1x требуют запрашивать данные с интервалом, заданным в настройках (по умолчанию каждые 5 секунд).
 
 ## Поддерживаемые модели
 
@@ -54,6 +71,7 @@ hash: 6xz78qe47l9UjQdyv3+SKEGq4UogHIcdLUi8NTCG5no=
 | --------------- | ---------------- |
 | АМС             | :белая\_галочка: |
 | А1              | :белая\_галочка: |
+| H2C             | :белая\_галочка: |
 | П1п             | :белая\_галочка: |
 | П1с             | :белая\_галочка: |
 | X1              | :белая\_галочка: |
@@ -96,10 +114,21 @@ Sentry.io — это сервис для разработчиков, позво�
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
-### __WORK IN PROGRESS__
-* (DutchmanNL & Copilot) Update all dependencies to latest versions, consolidating 17 Dependabot PRs
-* (DutchmanNL & Copilot) Synchronize admin translations with jsonConfig.json - add missing translations and remove orphaned keys (#202)
-* (DutchmanNL) Raise minimum Node.js to 22, modernise CI (Node 24, testing-action-check v2) and release tooling, and resolve repository checker findings
+### 0.5.0 (2026-11-25)
+* (crunchip77) Optional Bambu Cloud MQTT connection: email code login, credentials stored per adapter instance, LAN (printer IP + access code) stays the default. See `docs/CLOUD.md` for limits (#186, #294)
+* (crunchip77) H2D: cloud vs. LAN behaviour tested and documented, new state `info.cloudPrintControlBlocked` when the firmware rejects remote print commands (#294)
+* (FiraSenax) Add H2C printer support: local MQTT, firmware and module discovery, dual-nozzle current and target temperatures (#272)
+* (mono1982-runner1) Add state attribute for extruder `z_bias` (X2D/H2D dual nozzle) (#317)
+* (crunchip77) AMS empty slots: stale filament data (type, colour, weight, `remain_g`, H2D extras) is reset, also via `tray_exist_bits` when the firmware keeps old tray JSON (#204, #296)
+* (crunchip77) AMS/filament state names: `remain` in % instead of print time, drying profile vs. `dry_time`, clearer `tray_weight`/`total_len`, `remain_g` estimate (#295)
+* (crunchip77) Second AMS unit (`ams_exist_bits` 3) is processed again; MQTT type normalisation for `err2.err_code` and nozzle `tar_id` stops the log spam on H2D (#292, #295)
+* (FiraSenax) Restore JavaScript type checking and refresh the runtime dependency lock (#273, #274)
+* (DutchmanNL & Copilot) Update all dependencies to latest versions, consolidating 17 Dependabot PRs (#246)
+* (DutchmanNL & Copilot) Synchronize admin translations with jsonConfig.json, add missing translations and remove orphaned keys (#202, #248)
+* (DutchmanNL & Copilot) Fix ESLint errors and establish a lint-first validation workflow (#244)
+* (DutchmanNL) Raise minimum Node.js to 22, modernise CI (Node 24, testing-action-check v2) and release tooling, resolve repository checker findings (#277, #278)
+* (ioBroker-Bot) Adapter requires admin >= 7.8.23 now.
+* (ioBroker-Bot) Template updates: tests on Node.js 22 to 26, Dependabot automerge and settings, `CHANGELOG_OLD.md` (#279, #280, #281, #282, #285, #293)
 
 ### 0.4.3 (2025-09-16)
 * (DutchmanNL) Improve error messages if printer is offline or not reachable.
@@ -126,7 +155,7 @@ Sentry.io — это сервис для разработчиков, позво�
 * (DutchmanNL) Updated missing definitions for full MQTT API incl H2D
 * (DutchmanNL & Copilot) Fix repository checker issues and improve admin UI compatibility
 
-Older changes can be found at [CHANGELOG_OLD.md](https://github.com/DrozmotiX/ioBroker.bambulab/blob/main/CHANGELOG_OLD.md).
+Older changes can be found at CHANGELOG_OLD.md.
 
 ## License
 MIT License

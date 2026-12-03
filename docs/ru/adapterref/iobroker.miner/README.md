@@ -3,15 +3,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.miner/README.md
 title: ioBroker.miner
-hash: Tko6wkB3YOM4hBBCIO7zchEoIqNrjeWBooxTgmWVdAk=
+hash: hLUPegLVhJwtJ65laLfh8rv+aw86/d4PWk+Fnh6iBTQ=
 ---
 ![Логотип](../../../en/adapterref/iobroker.miner/admin/miner.png)
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.miner.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.miner.svg)
 ![Количество установок](https://iobroker.live/badges/miner-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/miner-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.miner.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/miner-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.miner.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/SimonFischer04/ioBroker.miner/workflows/Test%20and%20Release/badge.svg)
 ![Статус покрытия](https://coveralls.io/repos/github/SimonFischer04/ioBroker.miner/badge.svg?branch=main)
 
@@ -78,6 +78,34 @@ hash: Tko6wkB3YOM4hBBCIO7zchEoIqNrjeWBooxTgmWVdAk=
 - После очистки фильтра сбросьте напоминание: нажмите кнопку «Сбросить напоминание о фильтре» в элементах управления устройства (за кнопкой управления устройством в диспетчере устройств) или установите `custom.filter.reset` к `true` Эта функция делает то же самое, что и "Очистка фильтра" в приложении Avalon Family: она отправляет майнеру... `ascset|0,filter-clean,1` команда, которая возвращает время выполнения фильтра к нулю.
 
 Проверка прошивки для BOS использует последний зарегистрированный тип платы управления и установленную версию, в том числе, когда устройство находится в автономном режиме или отключено. Устройство BOS должно было хотя бы раз сообщить о своей идентификации. В настоящее время проверки обновлений Avalon охватывают только конкретную модель Nano 3: приложение `nano3` В ленте новостей отсутствует подтвержденная совместимость с Nano 3S, поэтому статус обновления для Nano 3S остается неизвестным.
+
+### Помощь по MCP и агентам
+
+Этот адаптер объявляет `common.supportedMessages.help` и отвечает на запросы о помощи через шину сообщений ioBroker. Ответ описывает состояния экземпляра, доступные для записи элементы управления и текущую настройку автоматической проверки обновлений. Агенты, такие как pi-agent, могут считывать его через `adapter_help`. [документация pi-agent](https://github.com/sadam6752-tech/ioBroker.pi-agent#commands-to-other-adapters)
+
+Из скрипта JavaScript в ioBroker используйте номер экземпляра, который вы хотите запросить.
+
+```javascript
+sendTo('miner.0', 'help', {}, response => log(response.help));
+```
+
+Ответ представляет собой `{ help, commands }`. Строка `help` описывает, как использовать адаптер, а `commands` содержит `{ command: 'help', write: false }`. Агенты управляют майнерами, записывая документированные состояния с помощью `ack: false`.
+
+#### Многократно используемый промпт для Claude или Codex
+
+```text
+Add ioBroker agent help to this adapter. Inspect its message handlers, io-package.json, configuration, and state definitions first.
+
+For an adapter that handles messages, set common.supportedMessages.help to true in io-package.json and preserve existing flags. Make sure the adapter receives messages and replies to sendTo('<instance>', 'help', {}, callback) through the original callback. Return { help, commands }.
+
+Write help in English. Describe the adapter's purpose, its instance-specific state paths, read-only states, and writable states with their types, units, allowed values, and effects. Explain which features depend on the instance settings or hardware. Use the requested instance's namespace. For each agent-facing sendTo command, document its payload and response, including errors. Add an entry { command, write } for each of those commands. Mark help as write: false and any command with side effects as write: true.
+
+Add practical “How to act” guidance for identifying the right device, checking its status, and confirming consequential changes. Build the reply from the adapter's documented capabilities and relevant settings. Keep credentials and private configuration out of the reply, and keep help itself read-only.
+
+Verify the discovery flag, a real help callback, and the behavior of existing handlers. Document a sendTo example in the README. For a web-only adapter, provide the help through common.desc on the states declared in instanceObjects.
+```
+
+Другие реализации того же контракта сообщений доступны в [Frigate](https://github.com/iobroker-community-adapters/ioBroker.frigate/blob/main/src/lib/help.ts) и [YouTube Remote](https://github.com/ioBroker/ioBroker.youtube-remote/blob/main/src/lib/help.ts).
 
 ## Объектная модель
 
@@ -198,11 +226,11 @@ miner.0
 
 Если несколько типов майнеров поддерживают одно и то же, это перемещается в общие состояния (например, `control`), и старый `custom` Состояние удалено.
 
-| Шахтер             | Состояние                                                                                                                                                                                                                                                                            | Примечания                                                                                                                                                                                                                                                                                                                                                                  |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Авалон             | `custom.light.on`, `custom.light.effect`, `custom.light.brightness`, `custom.light.colorTemperature`, `custom.light.color`                                                                                                                                                           | `effect` Сохраняет последний эффект, пока свет выключен, и используется снова при включении; выбор эффекта также включает свет.                                                                                                                                                                                                                                             |
-| Авалон             | `custom.lcd.on`                                                                                                                                                                                                                                                                      | дисплей включен/выключен                                                                                                                                                                                                                                                                                                                                                    |
-| Авалон             | `custom.filter.runtime`, `custom.filter.cleanDue`, `custom.filter.reset`                                                                                                                                                                                                             | Напоминание о пылевом фильтре, см. [Напоминание о пылевом фильтре Avalon.](#avalon-dust-filter-reminder)                                                                                                                                                                                                                                                                    |
+| Шахтер            | Состояние                                                                                                                                                                                                                                                                            | Примечания                                                                                                                                                                                                                                                                                                                                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Авалон            | `custom.light.on`, `custom.light.effect`, `custom.light.brightness`, `custom.light.colorTemperature`, `custom.light.color`                                                                                                                                                           | `effect` Сохраняет последний эффект, пока свет выключен, и используется снова при включении; выбор эффекта также включает свет.                                                                                                                                                                                                                                               |
+| Авалон            | `custom.lcd.on`                                                                                                                                                                                                                                                                      | дисплей включен/выключен                                                                                                                                                                                                                                                                                                                                                      |
+| Авалон            | `custom.filter.runtime`, `custom.filter.cleanDue`, `custom.filter.reset`                                                                                                                                                                                                             | Напоминание о пылевом фильтре, см. [Напоминание о пылевом фильтре Avalon.](#avalon-dust-filter-reminder)                                                                                                                                                                                                                                                                      |
 | Brains OS (`bos`) | `custom.hashboard<id>.*`: `enabled`, `chipsCount`, `chipType`, `highestChipTemp`, `boardTemp`, `lowestInletTemp`, `highestOutletTemp`, `lowestWaterInletTemp`, `highestWaterOutletTemp`, `voltage`, `frequency`, `hashrate`, `nominalHashrate`, `model`, `boardName`, `serialNumber` | только для чтения, один канал на каждую хэш-панель (например) `custom.hashboard1` Операционная система Brain OS отображает данные о чипах только для каждой платы, а не для каждого чипа: `highestChipTemp` Это самый горячий чип на плате. Температура в °C, напряжение в В, частота в МГц, хешрейт в Гс; температура воды измеряется только на майнерах с гидроохлаждением. |
 
 ## Кредиты
@@ -215,6 +243,7 @@ miner.0
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (codex) **NEW**: Agents can discover the miner adapter's states and controls through the read-only `help` message.
 * (claude) **NEW**: Avalon: dust filter reminder. The filter runtime since the last cleaning is shown as `custom.filter.runtime` and on the device card; once it reaches the reminder interval of the device settings (default 30 days, 0 = off), `custom.filter.cleanDue` turns `true` and an ioBroker notification is raised. After cleaning, reset it with the "Reset Filter Reminder" device control or `custom.filter.reset`, like "Filter Clear" in the Avalon Family app. Custom features can now raise notifications, and read-only ones are shown on the device card
 * (claude) **NEW**: Avalon: control the LED light (on/off, effect, brightness, color temperature, color) and the display (on/off), as states under `custom.light` / `custom.lcd` and in the device manager behind the device's control button. They come with the existing poll request, so they cost no extra round-trip
 * (claude) **NEW**: Avalon: `control.profile` (and the profile in the device manager) now shows the miner's active work mode, also when it was changed elsewhere, e.g. in the Avalon Family app. It comes with the existing poll request. A work mode the miner rejects is now logged as an error

@@ -4,75 +4,83 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.easee/README.md
 title: ioBroker.easee
-hash: 3iMiPOsPW4SnzdW4QBTWIKsnpFOXZDGrtR7yWs0hZ/Q=
+hash: weOTWdemWltBenawvu/jXUS66LDzUWEYhgCRFfoPc7E=
 ---
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.easee.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.easee.svg)
-![Anzahl der Installationen (aktuell)](https://iobroker.live/badges/easee-installed.svg)
-![Anzahl der Installationen (stabil)](https://iobroker.live/badges/easee-stable.svg)
+![Anzahl der Installationen (aktuellste)](https://iobroker.live/badges/easee-installed.svg)
+![Anzahl der Installationen (stable)](https://iobroker.live/badges/easee-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.easee.png?downloads=true)
 
 <img src="admin/Readme.png" alt="Logo" width="538">
 
-# ioBroker.easee
+# IoBroker.easee
+> [!IMPORTANT] > Dieser Adapter kann nicht von GitHub installiert werden
 
-> \[!IMPORTANT] Dieser Adapter kann nicht von GitHub installiert werden.
-
-## EASEE-Adapter für ioBroker
-
-Adapter zum Anschluss [von Easee-Wanddosen](https://easee.com/) .
+## Easee-Adapter für ioBroker
+Adapter zum Verbinden von [Easee Wallboxen](https://easee.com/).
 
 ## Anforderungen
-
 - Node.js 22.19.0 oder neuer
 - ioBroker js-controller 7.2.2 oder neuer
-- ioBroker Admin 7.7.22 oder neuer
+- ioBroker Admin 8.3.15 oder neuer
 
-## Helfen
-
+## Hilfe
 ### Verbindungsmodus
+Die Cloud ist der Standardverbindungsmodus. Wählen Sie in den Adaptereinstellungen **Easee Cloud** oder **Bluetooth (local)** aus. Der Cloud-Modus verwendet Ihr Easee-Konto. Klicken Sie in den Verbindungseinstellungen des Adapters auf das **+** neben den Easee-Cloud-Zugangsdaten, um direkt ein **Custom login/password**-Zugangsdatum hinzuzufügen. Sie können eines auch unter **Admin Settings → Credentials** hinzufügen. Wählen Sie es aus, speichern Sie die Einstellungen und starten Sie den Adapter neu. Vorhandene Easee-Cloud-Zugangsdaten werden nicht automatisch übernommen. Geben Sie sie in den zentralen Credentials-Einstellungen erneut ein.
+Die alten Werte in der Adapterkonfiguration bleiben bis zur ersten erfolgreichen Cloud-Anmeldung erhalten und werden danach gelöscht. Der Bluetooth-Modus verbindet sich direkt mit den Ladegeräten, die im Device Manager auf dem Tab Connection konfiguriert sind. Verwenden Sie ihn, um lokale Ladegeräte hinzuzufügen, zu bearbeiten und zu entfernen. Der Bluetooth-Modus meldet sich nicht bei der Cloud an und wechselt auch nicht automatisch in die Cloud. Geben Sie für jedes Ladegerät die Seriennummer und die Bluetooth-PIN ein (nicht das Passwort Ihres Easee-Kontos). Speichern Sie anschließend die Einstellungen und starten Sie den Adapter neu. Ein optionaler Name dient nur als ioBroker-Bezeichnung. Die PIN wird verschlüsselt in der Adapterkonfiguration gespeichert.
 
-Cloud ist der Standardverbindungsmodus. Wählen Sie in den Adaptereinstellungen **„Easee Cloud“** oder **„Bluetooth (lokal)“** . Im Cloud-Modus wird Ihr Easee-Konto verwendet. Der Bluetooth-Modus verbindet sich direkt mit Ladegeräten, die im Geräte-Manager auf der Registerkarte „Verbindung“ konfiguriert sind. Verwenden Sie ihn, um lokale Ladegeräte hinzuzufügen, zu bearbeiten und zu entfernen. Im Bluetooth-Modus wird keine Cloud-Verbindung hergestellt und es wird auch nicht automatisch auf die Cloud umgeschaltet. Geben Sie die Seriennummer und die Bluetooth-PIN (nicht Ihr Easee-Kontopasswort) jedes Ladegeräts ein, speichern Sie die Einstellungen und starten Sie den Adapter neu. Ein optionaler Name ist lediglich eine ioBroker-Bezeichnung. Die PIN wird verschlüsselt in der Adapterkonfiguration gespeichert.
+Bluetooth muss auf dem Gerät aktiviert sein, auf dem ioBroker läuft, und ioBroker muss die Nutzung seines Bluetooth-Adapters erlauben. Der Tab **Erweiterte Bluetooth-Funktionen** zeigt den Bluetooth-Status und bietet eine optionale Suche nach Easee-Ladestationen in der Nähe an.
+Ein Suchergebnis bestätigt, dass ein Gerät erkannt wurde, garantiert aber keine Verbindung und konfiguriert die Ladestation nicht. Geben Sie die Seriennummer und die Bluetooth-PIN im **Geräte-Manager** ein. Wenn die Verbindung fehlschlägt, prüfen Sie die Reichweite und die Verfügbarkeit der Ladestation und schließen Sie andere Bluetooth-Anwendungen. Der Bluetooth-Modus stellt keine Informationen bereit, die nur in der Cloud verfügbar sind, etwa Standortpreise, Ladesitzungsverlauf oder Details zu Autorisierungstoken. Es werden nur Datenpunkte angezeigt, die vom gewählten Verbindungsmodus unterstützt werden; vom Adapter angelegte Datenpunkte, die nicht unterstützt werden, werden nach dem Moduswechsel entfernt. Informationen zur Einrichtung, Kompatibilität und Fehlerbehebung finden Sie unter [Bluetooth-Anleitung](/#/docs/adapterref/iobroker.easee/docs/bluetooth.md).
 
-Das Ladegerät muss sich in Bluetooth-Reichweite befinden und für eine lokale Verbindung verfügbar sein. Die Registerkarte **„Erweiterte Bluetooth-Funktionen“** zeigt den Bluetooth-Status und die Verbindungsmethode an und bietet eine optionale manuelle Suche. Die Suchergebnisse konfigurieren keine Ladegeräte und ersetzen weder die erforderliche Seriennummer noch die PIN. Im Bluetooth-Modus werden keine Cloud-spezifischen Informationen wie Website-Preise, Sitzungsverlauf oder Autorisierungstoken-Details bereitgestellt. Es werden nur die vom gewählten Verbindungsmodus unterstützten Datenpunkte angezeigt; nicht unterstützte, vom Adapter erzeugte Datenpunkte werden nach dem Wechsel des Modus entfernt. Informationen zu Einrichtung, Kompatibilität und Fehlerbehebung finden Sie im [Bluetooth-Handbuch](/#/docs/adapterref/iobroker.easee/docs/bluetooth.md) .
+### Ladegerätstatus und -steuerung
+`<chargerId>.status.chargerOpMode` zeigt den aktuellen Ladezustand an. Der Objektbrowser in Admin kennzeichnet Ladegeräte als online oder offline: im Cloud-Modus mit `<chargerId>.status.isOnline`, im Bluetooth-Modus mit `<chargerId>.info.bluetoothConnection`.
 
-### Ladestatus und Bedienelemente
+| Wert | Datenpunkt |
+| ---: | --- |
+| 0 | Offline |
+| 1 | Nicht verbunden |
+| 2 | Wartet auf den Start |
+| 3 | Laden |
+| 4 | Pausiert oder abgeschlossen |
+| 5 | Fehler |
+| 6 | Bereit zum Laden |
+| 7 | Warten auf Authentifizierung |
+| 8 | Authentifizierung beenden |
 
-`<chargerId>.status.chargerOpMode` zeigt den aktuellen Ladestatus an. Der Admin-Objektbrowser markiert Ladegeräte als online oder offline. `<chargerId>.status.isOnline` im Cloud-Modus oder `<chargerId>.info.bluetoothConnection` im Bluetooth-Modus.
+Im Cloud-Modus stellt Easee möglicherweise nach einer Ladesitzung ein Autorisierungs-Token in `status.authToken` bereit. Wenn das Token mit einem Schlüssel in Ihrem Easee-Konto übereinstimmt, zeigt `status.authTokenName` den Namen des Schlüsselinhabers an, andernfalls wird `unknown` angezeigt. Beide Zustände bleiben leer, bis ein Token verfügbar ist.
 
-| Wert | Zustand                       |
-| ---: | ----------------------------- |
-|    0 | Offline                       |
-|    1 | Getrennt                      |
-|    2 | Warten auf den Start          |
-|    3 | Laden                         |
-|    4 | Angehalten oder abgeschlossen |
-|    5 | Fehler                        |
-|    6 | Bereit zum Aufladen           |
-|    7 | Warten auf Authentifizierung  |
-|    8 | Authentifizierung beenden     |
+Im Cloud-Modus schreiben Sie einen neuen Namen in `<chargerId>.name`, um ein Ladegerät umzubenennen. Ihr Easee-Konto benötigt die Berechtigung, Ladegeräte am Standort zu ändern.
 
-Im Cloud-Modus kann Easee nach einer Ladesitzung ein Autorisierungstoken bereitstellen. `status.authToken` Wenn das Token mit einem Schlüssel in Ihrem Easee-Konto übereinstimmt, `status.authTokenName` zeigt den Namen des Schlüsselbesitzers an; andernfalls zeigt es `unknown` Beide Zustände bleiben so lange leer, bis ein Token verfügbar ist.
+`config.dynamicCircuitCurrentP1`-`P3` legen das aktuelle Limit für jede Phase fest. Im Cloud-Modus aktualisieren Sie alle Phasenwerte gemeinsam. Der Bluetooth-Modus liest vor dem Anwenden einer Änderung die übrigen Phasenwerte aus und lehnt die Änderung ab, wenn diese nicht verfügbar sind.
 
-Im Cloud-Modus einen neuen Namen eingeben `<chargerId>.name` Um ein Ladegerät umzubenennen, benötigen Sie in Ihrem Easee-Konto die Berechtigung, Ladegeräte auf der Website zu ändern.
+Das Abfragen der Cloud-Sitzung erfolgt standardmäßig automatisch. Sie können in Admin für jede Ladestation ein eigenes Intervall festlegen. Sehr kurze Intervalle werden angepasst, um übermäßige Anfragen zu vermeiden.
 
-`config.dynamicCircuitCurrentP1` –`P3` Legen Sie für jede Phase den aktuellen Grenzwert fest. Im Cloud-Modus werden alle Phasenwerte gleichzeitig aktualisiert. Im Bluetooth-Modus werden die anderen Phasenwerte vor der Anwendung einer Änderung ausgelesen und diese verworfen, falls diese nicht verfügbar sind.
+### Nachrichten für Skripte und KI-Agenten
+`sendTo("easee.0", "help", {})` beantwortet eine Beschreibung des Adapters für KI-Agenten (z. B. pi-agent) und Skriptautoren: `{ help, commands }`, wobei `commands` jede Nachricht auflistet, mit `write: true`, falls sie etwas verändert.
 
-Die Abfrage der Cloud-Sitzung erfolgt standardmäßig automatisch. Sie können im Adminbereich für jedes Ladegerät ein separates Intervall festlegen; sehr kurze Intervalle werden angepasst, um übermäßige Anfragen zu vermeiden.
-
-## Credits
-
-Dieser Adapter wäre ohne die großartige Arbeit von @Newan ( <https://github.com/Newan> ) nicht möglich gewesen, der frühere Versionen dieses Adapters entwickelt hat.
+## Danksagungen
+Dieser Adapter wäre ohne die großartige Arbeit von @Newan (https://github.com/Newan) nicht möglich gewesen, der frühere Versionen dieses Adapters entwickelt hat.
 
 ## Spende
-
-[![](https://www.paypalobjects.com/de_DE/DE/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick\&hosted_button_id=L55UBQJKJEUJL)
+[![](https://www.paypalobjects.com/de_DE/DE/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=L55UBQJKJEUJL)
 
 ## Changelog
 <!--
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 4.2.0 (2026-11-29)
+- (Voodoo2man) Updated the ioBroker testing dependency to 6.3.4.
+- (Voodoo2man) Added automatic Linux BlueZ pairing for configured chargers, including after a configuration restore, and removed their bonds when deleted.
+
+### 4.1.2 (2026-11-28)
+- (Voodoo2man) Migrated Easee Cloud login settings to central Credentials; existing users must re-enter them once.
+- (Voodoo2man) Raised the minimum supported Admin version to 8.3.15.
+
+### 4.1.1 (2026-11-22)
+- (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
+
 ### 4.1.0 (2026-11-19)
 - (Voodoo2man) Added online/offline indicators for chargers in the Admin object browser.
 - (Voodoo2man) Improved cleanup of Bluetooth connections that complete while the adapter shuts down.
@@ -80,20 +88,6 @@ Dieser Adapter wäre ohne die großartige Arbeit von @Newan ( <https://github.co
 ### 4.0.1 (2026-11-15)
 - (Voodoo2man) Fixed repository-checker findings and improved automatic Bluetooth binding selection, timer cleanup, and bounded shutdown handling (up to 10 seconds).
 - (Voodoo2man) Limited the displayed charging power to two decimal places in the Device Manager card.
-
-### 4.0.0 (2026-11-10)
-- (Voodoo2man) Added optional local Bluetooth connectivity alongside Cloud, with charger discovery and setup through the Device Manager.
-- (Voodoo2man) Improved Cloud status and session updates, charger controls, and Bluetooth charger configuration saving.
-
-### 3.2.0 (2026-11-07)
-- (Voodoo2man) Added the ability to change the charger name through the writable `<chargerId>.name` state.
-- (Voodoo2man) Replaced the adapter icon.
-- (Voodoo2man) Added an authorization token datapoint that is cleared when charging starts and set after the session, with a separate owner-name datapoint.
-
-### 3.1.0 (2026-11-01)
-- (Voodoo2man) Corrected cable-lock status reporting and improved the reliability of charger status updates.
-- (Voodoo2man) Added a readable and adjustable permanent cable-lock setting, kept separate from the actual cable-lock status.
-- (Voodoo2man) Improved recovery of live charger updates after connection interruptions while retaining regular status updates when live updates are disabled.
 
 ## License
 MIT License

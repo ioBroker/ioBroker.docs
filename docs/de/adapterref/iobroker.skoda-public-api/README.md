@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.skoda-public-api/README.md
 title: ioBroker.skoda-public-api
-hash: Z6HbHns2AA3begwIoG/DO4evMbCr+t2DJsxsYIK0fS4=
+hash: 8tz/Q/oHcUgajxxdQCEiyVauKsInYuwOQVr/VOjyqj8=
 ---
 ![Logo](../../../en/adapterref/iobroker.skoda-public-api/admin/skoda-public-api.png)
 
@@ -13,7 +13,7 @@ hash: Z6HbHns2AA3begwIoG/DO4evMbCr+t2DJsxsYIK0fS4=
 ![Anzahl der Installationen](https://iobroker.live/badges/skoda-public-api-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/skoda-public-api-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.skoda-public-api.png?downloads=true)
-![Test und Freigabe](https://github.com/tmarthy/ioBroker.skoda-public-api/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/tmarthy/ioBroker.skoda-public-api/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.skoda-public-api
 
@@ -88,18 +88,18 @@ Die Taste wird zurückgesetzt auf `false` mit `ack: true` Die Verarbeitung des A
 
 ### Der `info` Staaten
 
-| Zustand                                    | Bedeutung                                                                                                                                                                                               |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `info.connection`                          | `false` Wenn der Schlüssel abgelehnt wird (401/403). **Bleibt `true` Wenn das Kontingent erschöpft ist** – ein leeres Budget ist normal, kein Fehler.                                                     |
+| Zustand                                    | Bedeutung                                                                                                                                                                                                |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `info.connection`                          | `false` Wenn der Schlüssel abgelehnt wird (401/403). **Bleibt `true` Wenn das Kontingent erschöpft ist** – ein leeres Budget ist normal, kein Fehler.                                                    |
 | `<vin>.rateLimit.*`                        | `limit`, `remaining`, `resetAt`, `lastRequestAt` — das separate Budget für diese Fahrgestellnummer, aus dem `RateLimit-*` Header und der Speicher des Adapters werden über Neustarts hinweg gespeichert. |
 | `info.apiKey.expiresAt`, `.daysRemaining`  | vom `X-API-Key-Expires-At` Kopfzeile jeder Antwort.                                                                                                                                                      |
 | `<vin>.info.dataAge`                       | Sekunden seit dem neuesten `carCapturedTimestamp` in der Antwort.                                                                                                                                        |
 | `<vin>.info.lastErrors`                    | Der `errors[]` der letzten Antwort als JSON.                                                                                                                                                             |
-| `<vin>.info.lastCommand.*`                 | `name`, `result`, `timestamp`, `problemType` des letzten Befehls.                                                                                                                                       |
-| `<vin>.info.commandConfirmation.<group>.*` | Annahme, Zielvorgabe, Frist und beobachtete Bestätigung des zuletzt angenommenen Befehls in jeder Kontrollgruppe.                                                                                       |
+| `<vin>.info.lastCommand.*`                 | `name`, `result`, `timestamp`, `problemType` des letzten Befehls.                                                                                                                                        |
+| `<vin>.info.commandConfirmation.<group>.*` | Annahme, Zielvorgabe, Frist und beobachtete Bestätigung des zuletzt angenommenen Befehls in jeder Kontrollgruppe.                                                                                        |
 | `<vin>.info.polling.nextPollAt`            | Geplante Fälligkeitszeit des nächsten Abfrageversuchs in Unix-Millisekunden; `0` während der Abstimmung, ausgesetzt oder wiederholt lokale staatliche Schreibvorgänge.                                   |
 | `<vin>.info.polling.lastSuccessfulPollAt`  | Zeitpunkt der letzten erfolgreichen Antwort der Fahrzeug-API in Unix-Millisekunden; bleibt über Neustarts hinweg erhalten. `0` falls keine aufgezeichnet wurden.                                         |
-| `<vin>.info.polling.reason`                | Aktueller Scheduler-Status oder Grund für das Warten, mit lesbaren Bezeichnungen im Objektbrowser.                                                                                                      |
+| `<vin>.info.polling.reason`                | Aktueller Scheduler-Status oder Grund für das Warten, mit lesbaren Bezeichnungen im Objektbrowser.                                                                                                       |
 
 **Unvollständige Antworten sind normal.** Meldet die API ein fehlerhaftes Teil oder fehlt ein Feld in einem zurückgegebenen Teil, behalten die zugehörigen Zustände ihren letzten Wert mit der Qualität „nicht gut“. Dies gilt auch für Zustände, die nach einem Neustart und dem Entfernen von Ladeprofilen erhalten bleiben. Zurückgegebene Werte erhalten ihre Qualität zurück, selbst wenn sich ihr Wert nicht geändert hat. Teile, die absichtlich von der Anfrage ausgeschlossen wurden, bleiben unverändert. `dataAge` Misst das Alter des neuesten Fahrzeug-Zeitstempels bei der letzten erfolgreichen Abfrage; es handelt sich nicht um eine Live-Uhr oder eine Frischegarantie für jeden einzelnen Staat.
 
@@ -132,15 +132,17 @@ Die drei `info.polling` Die Statusinformationen werden für jedes konfigurierte 
 
 Die folgenden numerischen Werte verwenden besser lesbare Anzeigeeinheiten. Ihre Status-IDs behalten die API-Feldnamen einschließlich der ursprünglichen Einheitensuffixe bei:
 
-| Staat unten `<vin>`                                       | Anzeigeeinheit | Beispiel                    |
-| -------------------------------------------------------- | -------------- | --------------------------- |
+| Staat unten `<vin>`                                      | Anzeigeeinheit | Beispiel                     |
+| -------------------------------------------------------- | -------------- | ---------------------------- |
 | `charging.status.battery.remainingCruisingRangeInMeters` | km             | API `352000` → Zustand `352` |
 | `activeVentilation.durationInSeconds`                    | min            | API `600` → Zustand `10`     |
-| `auxiliaryHeating.durationInSeconds`                     | min            | API `90` → Zustand `1.5`      |
+| `auxiliaryHeating.durationInSeconds`                     | min            | API `90` → Zustand `1.5`     |
 
 Andere Bereiche und der Kilometerzähler verwenden bereits Kilometer; die Ladezeit wird bereits in Minuten angegeben. Werte werden ohne Rundung dividiert. Vorhandene Objekteinheiten und Standardbeschreibungen werden aktualisiert, sobald der entsprechende Wert das nächste Mal empfangen wird; benutzerdefinierte Namen bleiben erhalten. Skripte, die diese drei Zustände auslesen, müssen km/min verwenden. Vorhandene aufgezeichnete Zeitreihen werden nicht überschrieben. API-Antworten und Befehlsnutzdaten behalten die API-Einheiten bei.
 
 Die API kann auslassen `charging.status.state` auch dann, wenn das Ladekabel angeschlossen ist. `charging.status.plugConnectionState` für die gemeldete Kabelverbindung und `charging.status.plugLockState` für den Sperrstatus, wenn diese optionalen Felder verfügbar sind. Wenn ein zuvor gemeldetes Feld fehlt, bleibt sein letzter Wert mit einem Qualitätsmerkmal erhalten; dieser Wert darf nicht als aktueller Fahrzeugstatus behandelt werden. Beide Steckerstatus sind schreibgeschützte Zeichenketten; zukünftige Werte bleiben unverändert. Vorhandene automatisch erstellte Steckerstatus erhalten ihre Rolle und fehlende Auswahlwerte bei der nächsten Abfrage nach dem Upgrade zurück, wobei benutzerdefinierte Namen, Bezeichnungen und der Verlauf erhalten bleiben. Wenn der Ladestatus fehlt oder unbekannt ist, `charging.enabled` Der zuletzt gemeldete Wert wird in schlechter Qualität beibehalten. In diesem Zustand kann weder eine Stoppanforderung unterdrückt noch ein Befehl bestätigt werden. Steckerverbindung und Verriegelungsstatus allein deuten nicht auf aktiven Ladevorgang hin.
+
+`charging.status.state` ist `CHARGING_ERROR`, wenn das Fahrzeug einen Ladefehler meldet, während das Kabel noch angeschlossen ist. `charging.enabled` meldet anschließend `false`. Das optionale `charging.status.chargingErrorReason` enthält den Fehlercode des Fahrzeugs, etwa `NO_GRID_VOLTAGE`. Wird der Grund bei einer späteren Abfrage weggelassen, wird der zuletzt gemeldete Wert mit schlechter Qualität („bad“) markiert.
 
 ## Fahrzeugsteuerung
 
@@ -151,7 +153,9 @@ Jeder vom Fahrzeug unterstützte Bereich erhält drei Zustände, zum Beispiel un
 
 Der `enabled` Schalter akzeptieren nur boolesche Werte `true` Und `false` Andere Werte, einschließlich Zeichenketten wie z. B. `"true"`, Zahlen und `null` Sie werden ohne API-Anfrage oder Bestätigung ignoriert. Sie ersetzen keine ausstehenden Befehle oder Aktualisierungen. `info.lastCommand` Die
 
-** `ack = true` Das bedeutet „an die API übergeben“, nicht „das Auto hat es getan“.** Die API beantwortet einen Befehl mit `202 Accepted` Es bietet keinen Endpunkt, der das Ergebnis meldet; der Adapter plant 60 Sekunden später eine Überprüfungsabfrage, und nur diese Abfrage zeigt an, was tatsächlich passiert ist. Jeder, der darauf aufbauend Automatisierungen entwickelt, muss dies wissen.
+Beim Starten der Standheizung verwendet der Adapter die konfigurierte S-PIN. Die abgefragten `targetTemperature` und `startMode` werden einzeln gesendet, wenn das Fahrzeug deren Unterstützung auf `startAuxiliaryHeating` im JSON-Datenpunkt `operations` ankündigt. Für weggelassene Parameter verwendet das Fahrzeug seine eigenen Einstellungen.
+
+** `ack = true` bedeutet „an die API übergeben“, nicht „das Auto hat es erledigt“.** Die API antwortet auf einen Befehl mit `202 Accepted` und bietet keinen Endpunkt, der das Ergebnis meldet. Der Adapter plant daher eine Überprüfungsabfrage 60 Sekunden später, und nur diese Abfrage zeigt, was tatsächlich passiert ist. Wer Automatisierungen auf dieser Basis aufbaut, muss das wissen.
 
 Während ein Befehl auf Bestätigung wartet, ist auch die Wiederholung desselben Schalterwerts möglich. `COALESCED` Ein gegenteiliger Wert kann dennoch einen Befehl senden. Ein übereinstimmender Fahrzeugzeitstempel, der neuer ist als der des akzeptierten Befehls, beendet diese Wartephase. Ohne Bestätigung dauert sie maximal die konfigurierte Befehlslebensdauer (standardmäßig 10 Minuten). Danach kann ein neuer Schreibvorgang am Schalter wiederholt werden. Das Ablaufen des Befehls führt nicht automatisch zu einer erneuten Befehlsübertragung.
 
@@ -210,7 +214,7 @@ Schreibe eine Zeichenkette mit `ack: false` Zu `<vin>.charging.settings.preferre
 setState('skoda-public-api.0.<VIN>.charging.settings.preferredChargeMode', 'TIMER', false);
 ```
 
-Der Adapter akzeptiert `MANUAL`, `TIMER`, `TIMER_CHARGING_WITH_CLIMATISATION`, `PREFERRED_CHARGING_TIMES`, `ONLY_OWN_CURRENT`, `IMMEDIATE_DISCHARGING` Und `HOME_STORAGE_CHARGING` **nur wenn das Fahrzeug diesen Modus auflistet `charging.settings.availableChargeModes` ** Nach dem Start ist eine erfolgreiche Abfrage erforderlich. Unbekannte, nicht verfügbare oder nicht-Zeichenkettenwerte führen zu einem lokalen Fehler, ohne dass das Kontingent verbraucht wird. Der bestehende Modusstatus ist nach dem Upgrade bei der ersten Abfrage beschreibbar.
+Der Adapter akzeptiert `MANUAL`, `TIMER`, `TIMER_CHARGING_WITH_CLIMATISATION`, `PREFERRED_CHARGING_TIMES`, `ONLY_OWN_CURRENT`, `IMMEDIATE_DISCHARGING` und `HOME_STORAGE_CHARGING` **nur dann, wenn das Fahrzeug diesen Modus in `charging.settings.availableChargeModes` auflistet**. Nach dem Start ist eine erfolgreiche Abfrage erforderlich. Unbekannte, nicht verfügbare oder nicht vom Typ String vorliegende Werte schlagen lokal fehl, ohne Kontingent zu verbrauchen. Der bestehende Modus-Datenpunkt wird bei der ersten Abfrage nach dem Upgrade beschreibbar.
 
 ### Ladeprofile
 
@@ -302,11 +306,11 @@ Der Schlüssel kann nicht automatisch erneuert werden – die API bietet diese F
 | Symptom                                                      | Ursache                                                                                                                                                                                                 |
 | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `403 api-key-not-authorized`                                 | Entweder enthält die Fahrzeugidentifikationsnummer (VIN) einen Tippfehler, oder das Fahrzeug wurde bei der Schlüsselerstellung nicht ausgewählt. Die Schaltfläche **„Verbindung testen“** gibt dies an. |
-| `401 api-key-expired`                                        | Neuer Schlüssel erforderlich. `info.connection` geht zu `false` und die Abstimmungsfrequenz sinkt auf einmal pro Stunde.                                                                                  |
-| `429 rate-limit-exceeded`                                    | Budget aufgebraucht. Normalbetrieb; der Adapter wartet auf das Zeitfenster und hält den Betrieb aufrecht. `info.connection` bei `true` Die                                                                |
-| Befehle bewirken nichts.                                     | Überprüfen `info.lastCommand.result` Die `COALESCED` bedeutet, dass das Ziel bereits dem letzten bekannten Zustand entsprach – verwenden Sie die `start` /`stop` Tasten zum Erzwingen des Anrufs.          |
-| Staaten stellen die Aktualisierung ein                       | Schau dir das an `<vin>.info.dataAge` Ein Schlafwagen wird absichtlich immer seltener kontrolliert.                                                                                                      |
-| Es ist unklar, wann die nächste Abstimmung stattfinden wird. | Überprüfen `<vin>.info.polling.nextPollAt` Und `.reason`; `.lastSuccessfulPollAt` zeigt die letzte erfolgreiche API-Antwort an.                                                                           |
+| `401 api-key-expired`                                        | Neuer Schlüssel erforderlich. `info.connection` geht zu `false` und die Abstimmungsfrequenz sinkt auf einmal pro Stunde.                                                                                |
+| `429 rate-limit-exceeded`                                    | Budget aufgebraucht. Normalbetrieb; der Adapter wartet auf das Zeitfenster und hält den Betrieb aufrecht. `info.connection` bei `true` Die                                                              |
+| Befehle bewirken nichts.                                     | Überprüfen `info.lastCommand.result` Die `COALESCED` bedeutet, dass das Ziel bereits dem letzten bekannten Zustand entsprach – verwenden Sie die `start` /`stop` Tasten zum Erzwingen des Anrufs.       |
+| Staaten stellen die Aktualisierung ein                       | Schau dir das an `<vin>.info.dataAge` Ein Schlafwagen wird absichtlich immer seltener kontrolliert.                                                                                                     |
+| Es ist unklar, wann die nächste Abstimmung stattfinden wird. | Überprüfen `<vin>.info.polling.nextPollAt` Und `.reason`; `.lastSuccessfulPollAt` zeigt die letzte erfolgreiche API-Antwort an.                                                                         |
 
 ## Kompaktmodus
 
@@ -321,6 +325,11 @@ Die Adapterkonfiguration und der Objektbaum werden übersetzt. Backend-Protokoll
 Škoda und MyŠkoda sind Marken von Škoda Auto. Dieses Projekt ist ein unabhängiger Open-Source-Adapter und steht in keiner Verbindung zu Škoda Auto und wird auch nicht von Škoda Auto unterstützt. Es nutzt die öffentlich dokumentierte MyŠkoda Public API mit einem vom Fahrzeughalter selbst erstellten Schlüssel. Das Adapter-Symbol ist ein originelles, markenneutrales Projekt-Artwork und reproduziert nicht das offizielle Škoda-Logo; es wird unter der MIT-Lizenz dieses Projekts verbreitet.
 
 ## Changelog
+
+### 0.1.13 (2026-11-28)
+
+- Support MyŠkoda Public API 1.2.0 charging error status and reason, including the new status choice on existing objects.
+- Use polled vehicle capabilities for auxiliary heating parameters and keep the command available after parameter rejection.
 
 ### 0.1.12 (2026-11-06)
 

@@ -3,13 +3,41 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.aura/README.md
 title: ioBroker.aura
-hash: Ex8QdDau6rmQoOOHU9oHa22EhQSdXamINRXqWFEpfFs=
+hash: e7DD+ZT14l/UnyxXhL9rT877PFo0c9/Js4xirMkmHlU=
 ---
 # ioBroker.aura
 
-**Aura** — это современная панель визуализации для [ioBroker](https://www.iobroker.net/) .
+![Количество установок](https://iobroker.live/badges/aura-installed.svg)
+![Стабильная версия](https://iobroker.live/badges/aura-stable.svg)
+![Версия NPM](https://img.shields.io/npm/v/iobroker.aura.svg)
 
-📖 **[Документация](https://hdering.github.io/ioBroker.aura/)** – виджеты, настройки, скриншоты
+<img src="https://raw.githubusercontent.com/hdering/ioBroker.aura/main/admin/aura.png" width="80" align="right" alt="Aura logo">
+
+**Aura** - современный, удобный для касания дашборд визуализации для [ioBroker](https://www.iobroker.net/).
+Создавайте дашборды в браузере с помощью редактора drag-and-drop - без кода и без отдельного проекта VIS -
+и используйте их на настенных планшетах, телефонах и компьютерах.
+
+![Дашборд Aura: часы, погода, календарь, история, обзор состояний, вывоз мусора](https://raw.githubusercontent.com/hdering/ioBroker.aura/main/docs/public/readme/overview-dark.png)
+
+|                                                                                             |                                                                                         |
+| ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| 📖 **[Документация](https://hdering.github.io/ioBroker.aura/)**                             | Все виджеты, настройки и инструкции со скриншотами (на немецком)                        |
+| 🚀 **[Первые шаги](https://hdering.github.io/ioBroker.aura/start/)**                        | Настройте первый дашборд в правильной последовательности                                |
+| 🧩 **[Виджеты](https://hdering.github.io/ioBroker.aura/widgets/)**                          | Освещение, жалюзи, термостаты, графики, камеры, списки, обзор состояний и многое другое |
+| 💬 **[Форум (помощь и вопросы)](https://forum.iobroker.net/topic/84910/test-adapter-aura)** | Вопросы, советы и отзывы на форуме ioBroker                                             |
+| 🐞 **[Ошибки и запросы функций](https://github.com/hdering/ioBroker.aura/issues)**          | Сообщайте на GitHub                                                                     |
+
+**Основные возможности:** редактор сетки drag-and-drop · темы со светлым и темным режимом · собственные
+макеты для планшета и телефона · графики из адаптеров истории · карточки устройств и всплывающие окна · защита
+PIN-кодом · заставка · приложение на главном экране · доступ ИИ через встроенный сервер MCP.
+
+![Вкладка Energy в Aura: энергетический поток evcc, выработка PV за день, производство и потребление](https://raw.githubusercontent.com/hdering/ioBroker.aura/main/docs/public/readme/energy-dark.png)
+
+> ⚠️ **Версия 1.7.0 и новее (репозиторий Latest): порт 8095 устарел.** Aura теперь работает внутри
+> веб-адаптера по адресу `http://<iobroker-ip>:<web-port>/aura/` (обычно порт 8082). Существующие
+> установки пока сохраняют порт 8095 - перейдите на веб-адаптер с помощью
+> [руководства по переезду](https://hdering.github.io/ioBroker.aura/anleitungen/umzug-web-adapter) (на немецком).
+> **Стабильная версия 1.0.x не затронута** и по-прежнему открывается по адресу `http://<iobroker-ip>:8095/`.
 
 ---
 
@@ -27,61 +55,86 @@ hash: Ex8QdDau6rmQoOOHU9oHa22EhQSdXamINRXqWFEpfFs=
 
 После установки создайте новый экземпляр **Aura** (если это не произошло автоматически).
 
-### Шаг 3 – Настройка экземпляра
+### Шаг 3 - Выберите экземпляр web
 
-Aura использует **собственный веб-сервер** (фронтенд + встроенный прокси для iframe) и подключается к существующему серверу. `iobroker.web` Этот экземпляр предназначен только для подключения к сети Socket.io. Откройте настройки экземпляра **Aura** :
+Aura обслуживается **веб-адаптером** (`iobroker.web`, версии 8.0.0 или новее, устанавливается вместе с Aura) по адресу
+`/aura/`. Откройте настройки экземпляра **Aura**:
 
-| Параметр                          | По умолчанию   | Значение                                                                                                                                                |
-| --------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Порт**                          | `8095`         | Порт HTTP-сервера Aura (фронтенд + прокси для iframe)                                                                                                   |
-| **веб-экземпляр**                 | автоматический | Он `iobroker.web` Выберите один из доступных экземпляров, и его порт, адрес привязки и параметры HTTPS будут взяты из него — два поля ниже будут скрыты. |
-| **порт сокета ioBroker**          | `8082`         | Только в автоматическом режиме: порт `iobroker.web` экземпляр, обеспечивающий соединение socket.io                                                       |
-| **Веб-адаптер использует HTTPS.** | выключенный    | Только в автоматическом режиме: включить, если данный веб-экземпляр использует HTTPS.                                                                   |
+| Параметр                  | По умолчанию                                 | Значение                                                                                                                                                                                                                        |
+| ------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Web instance (/aura/)** | выбирается автоматически при новой установке | Экземпляр `iobroker.web`, в котором работает Aura. Его порт, HTTPS, сертификат и вход применяются к Aura. Для приложения Visu и удаленного доступа через ioBroker.pro выберите экземпляр, заданный в `cloud.0` (обычно `web.0`) |
 
-> **Требование:** Бег `iobroker.web` (или `iobroker.socketio` Экземпляр должен обслуживать socket.io на настроенном порту сокета. Стандартный `web.0` При использовании **socket.io = integrated** предоставляется эта функция на порту. `8082` (по умолчанию). Aura автоматически определяет подходящий экземпляр и устанавливает соединение через внутренний прокси, поэтому нет `/aura/` Путь или веб-расширение больше не нужны.
+Один экземпляр web обслуживает один экземпляр Aura. Второму экземпляру Aura нужен собственный экземпляр web
+(например, `web.1` на другом порту).
+
+> **Переходите с порта 8095?** Существующие установки сохраняют собственный порт, пока **Own port (deprecated)**
+> не выключен; после этого старый порт перенаправляет каждое устройство на `/aura/` и переносит его настройки.
+> Чек-лист (киоски, закладки, приложение на главном экране, обратный прокси, MCP):
+> [Переход на веб-адаптер](https://hdering.github.io/ioBroker.aura/anleitungen/umzug-web-adapter) (на немецком).
 
 **Если что-то не работает — пустая панель мониторинга, виджеты с ошибкой загрузки, изображения, которые остаются пустыми, — сначала нажмите _«Проверить бэкенд»_ в настройках экземпляра.** Это проверяет экземпляр, сокетное соединение и доставку файлов в режиме реального времени и простыми словами указывает на проблему; отчет предназначен для публикации на форуме или в теме на GitHub. Aura выполняет ту же проверку при каждом запуске и записывает результат в лог и в `aura.0.info.backendCheck`.
 
 ### Шаг 4 – Откройте панель управления
 
-Панель управления доступна по адресу:
+Дашборд доступен по адресу (порт и протокол выбранного экземпляра web):
 
 ```
-http://<iobroker-ip>:8095/
+http://<iobroker-ip>:8082/aura/
 ```
 
 Административный интерфейс находится по адресу:
 
 ```
-http://<iobroker-ip>:8095/#/admin
+http://<iobroker-ip>:8082/aura/#/admin
 ```
 
 ---
 
 ## HTTPS / Обратный прокси
 
-Aura может предоставлять HTTPS-трафик двумя способами.
+HTTPS задается в экземпляре web: включите там **Secure (HTTPS)** и выберите сертификаты. Затем Aura
+будет доступна как `https://<iobroker-ip>:8082/aura/`.
 
-### Вариант A – Встроенный TLS
+> Сертификат по умолчанию, самоподписанный, вызывает предупреждение браузера. Для корректной настройки используйте действительные
+> сертификаты (например, Let's Encrypt) или поставьте экземпляр web за обратный прокси.
 
-Включите параметр **«Использовать HTTPS»** в настройках экземпляра Aura и выберите сертификаты (загруженные из ioBroker). `system.certificates` Затем собственный сервер Aura предоставляет доступ к своим услугам. `https://<iobroker-ip>:8095/`.
+### Обратный прокси
 
-> Использование самоподписанного сертификата по умолчанию вызывает предупреждение в браузере. Для чистой установки используйте настоящие сертификаты (например, Let's Encrypt) или разместите Aura за обратным прокси-сервером (вариант B).
-
-### Вариант B – Обратный прокси
-
-Направьте обратный прокси (например **, nginx** , **Nginx Proxy Manager** , **Caddy** ) с действительным TLS-сертификатом на порт Aura. Aura проксирует соединение socket.io к веб-экземпляру внутри себя, поэтому достаточно одного перенаправленного порта.
+Направьте обратный прокси (например, **nginx**, **Nginx Proxy Manager**, **Caddy**) с действительным TLS-
+сертификатом на **экземпляр web** и передавайте весь **хост целиком**, а не только `/aura/`, с
+WebSockets. Фронтенд по адресу `/aura/` также использует верхний уровень домена: сокет экземпляра web
+на `/` (`wss://<host>/?sid=…`), `/socket.io/socket.io.js` и `/adapter/…` и `/lib/…`
+для веб-компонентов. Простой `location /aura/` на общем домене дает страницу без живых значений -
+вместо этого используйте для экземпляра web собственный (под)домен.
 
 #### Пример конфигурации Nginx Proxy Manager
 
-| Поле                                  | Ценить          |
-| ------------------------------------- | --------------- |
-| Форвардная схема                      | `http`          |
-| Переадресация имени хоста / IP-адреса | `<iobroker-ip>` |
-| Передний порт                         | `8095`          |
-| Поддержка веб-сокетов                 | включено        |
+| Поле                                  | Значение                                                   |
+| ------------------------------------- | ---------------------------------------------------------- |
+| Форвардная схема                      | `http` (или `https`, если экземпляр web работает по HTTPS) |
+| Переадресация имени хоста / IP-адреса | `<iobroker-ip>`                                            |
+| Передний порт                         | `8082` (порт экземпляра web)                               |
+| Поддержка веб-сокетов                 | включено                                                   |
+| Cache Assets                          | выключено (рекомендуется)                                  |
 
-> **Альтернативная топология:** Если вы вместо этого используете прокси `/socket.io/` и `/echarts/` Для прямого подключения к порту веб-адаптера установите **URL-адрес сокета ioBroker (переопределение)** в настройках Aura на ваш публичный URL-адрес (например, `https://your-domain.com` Таким образом, фронтенд подключает socket.io к нужной конечной точке.
+Необязательное перенаправление с `/` на `/aura/` (вкладка **Advanced**):
+
+```nginx
+if ($request_uri = "/") {
+    return 302 /aura/;
+}
+```
+
+> **Не** `location = / { return 302 /aura/; }` - `location` смотрит только на путь, поэтому также
+> перехватывает WebSocket `/?sid=…` (302 вместо 101), и дашборд не получает значений.
+> `$request_uri` учитывает строку запроса, поэтому `/?sid=…` проходит.
+
+Затем откройте `https://your-domain.com/aura/`. Примеры для простого nginx и Caddy, проверки с помощью `curl`
+и таблица устранения неполадок: [Обратный прокси](https://hdering.github.io/ioBroker.aura/anleitungen/reverse-proxy) (на немецком).
+
+> **Переход с порта 8095:** направьте прокси на экземпляр web **до** выключения собственного порта.
+> За прокси старый порт не может перенаправлять (он отправлял бы устройства на `<host>:8082`); вместо этого он показывает,
+> что нужно изменить.
 
 ---
 
@@ -105,11 +158,11 @@ Aura использует простую схему, позволяющую с �
 
 | Версия                                | Значение                                                                                                                                             |
 | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `0.10.2-next1`, `0.10.2-next2` …      | **Тестовые сборки** для предстоящего `0.10.2` Релиз. Предварительные версии, опубликованные только для тестирования.                                  |
+| `0.10.2-next1`, `0.10.2-next2`, …     | **Тестовые сборки** для предстоящего `0.10.2` Релиз. Предварительные версии, опубликованные только для тестирования.                                 |
 | `0.10.1` в **последнем** репозитории  | Опубликовано в репозитории _Latest_ на ioBroker. Доступно всем, но пока находится на испытательном сроке — ещё не переведено в _стабильную версию_ . |
 | `0.10.1` в **стабильном** репозитории | Та же самая версия, доказавшая свою безошибочность в полевых условиях. Это действительно стабильная сборка.                                          |
 
-- А ** `-nextN` Суффикс** обозначает предварительный релиз. Число подсчитывает количество тестовых сборок, предшествующих следующей стандартной версии. `next1`, `next2` Предварительные версии **не** предлагаются автоматически в ioBroker; вы получаете их только в том случае, если явно устанавливаете эту версию.
+- Суффикс ** `-nextN` ** обозначает предварительный выпуск. Номер считает тестовые сборки перед следующей обычной версией (`next1`, `next2`, …). Предварительные выпуски **не** предлагаются автоматически в ioBroker; их можно получить, только если вы явно установите эту версию.
 - **Простое число** (`0.10.1`, `0.10.2` (…) сначала публикуется в репозитории **Latest** на ioBroker. Это делает его общедоступным, но _Latest_ — это испытательный полигон, один шаг до достижения истинно стабильной работы.
 - Как только _последняя_ выпущенная версия достаточно долго работает без сообщений об ошибках, **она** добавляется в **стабильный** репозиторий. Только после этого она считается полностью стабильной.
 
@@ -121,107 +174,68 @@ Aura использует простую схему, позволяющую с �
 
 _Older releases: see CHANGELOG_OLD.md._
 
-### 1.4.0-next.0 (2026-11-21) — next/test release
-- 🌟 **New feature:** Add widget dialog - the "Web components" section shows how many components are available
-- 🌟 **New feature:** Status overview - the many settings moved from the options panel into a tabbed dialog "Configure status overview" (categories with a list on the left and their settings on the right, datapoints, reminder list, rows, names, battery types); the panel keeps only the quick display options
-- 🌟 **New feature:** Status overview - new setting "Additional battery datapoints" in the battery category: datapoints matching these patterns (text or /regex/) count as batteries even without a battery role, e.g. Shelly devices mirrored over MQTT; numbers or text are read as a level in %, booleans as a low-battery flag
+### 1.13.0 (2026-12-02)
+- 🌟 **New feature:** Waste collection, waste schedule and calendar now match the static list (bold title, divider line under the header, list-sized row text); the header divider of these widgets and both lists can be switched off in the header dialog
+- 🐛 **Bug fix:** Appearance - a newly added widget no longer shows "Reset" right away, and resetting keeps the widget type's default icon instead of switching to a different one
+- 🌟 **New feature:** Waste schedule - the compact layout can now place its entries at the top, middle or bottom of the widget (Appearance > Vertical position)
+- 🌟 **New feature:** Typography - the font size now also scales icons and controls (shutter up/stop/down buttons, toggles, checkboxes, +/− and player buttons, circle menus, custom-layout cells, list rows, status symbols, chips, tables, slider thumbs, countdown, timer, alarm and waste bins), not just the text; a separate "Icons & controls" size lets buttons and icons be scaled independently of the text (empty = follows the font size)
+- 🐛 **Bug fix:** Binary sensor - the icon of the card and minimal layouts is no longer squeezed flat when the tile is too short for a larger font size
+- 🌟 **New feature:** Web component - new option "Fit height to content": the tile grows and shrinks with components that support it (manifest size.autoHeight), e.g. when a section of the component is expanded ([#1061](https://github.com/hdering/ioBroker.aura/issues/1061))
+- 🐛 **Bug fix:** Thermostat / Climate - the + and − of the step buttons sit in the middle of the button again instead of near its bottom edge, also in the dial and custom layouts
+- 🐛 **Bug fix:** Weather - the compact and minimal layouts fill their tile again instead of shrinking to a tiny size (they were sized as if they drew the title row and the forecast)
+- 🌟 **New feature:** Design - each layout or section can now have its own light/dark switching (Design > Theme); set a layout to "Fixed" to keep it dark while the other layouts follow the datapoint or the browser ([#1063](https://github.com/hdering/ioBroker.aura/issues/1063))
+- 🌟 **New feature:** Appearance - new switch "Fit to content on phone/tablet" for lists and other content widgets: on the desktop they keep the height drawn to match their neighbours, in the stacked phone/tablet view they shrink to their content instead of leaving empty space ([#1053](https://github.com/hdering/ioBroker.aura/issues/1053))
 
-### 1.3.0-next.0 (2026-11-20) — next/test release
-- 🐛 **Bug fix:** Status overview - aliases filed as alias.0.<room>.<device>.<state> now count as one device each instead of the whole room folder, so a percent battery alias no longer hides the voltage and LOWBAT aliases of the other devices in that room; device names and the battery level lookup follow ([#1002](https://github.com/hdering/ioBroker.aura/issues/1002))
-- 🌟 **New feature:** Status overview - new layout "Table": every part of a row is a column lined up across all rows, so values, battery types and rooms sit under each other, with a header row of column names; new "Row layout" setting to order, place (left / behind the name / right; two-line layout: line 1 / line 2 / right) and hide the parts of a row, e.g. the battery type before the value ([#1003](https://github.com/hdering/ioBroker.aura/issues/1003))
-- 🌟 **New feature:** Adapter - new message "help": a description of all messages for AI agents (e.g. pi-agent) and script authors, and common.supportedMessages.help
-- 🌟 **New feature:** Datapoint picker - new "Pin filters" button: the chosen filters (e.g. adapter "alias") are remembered and every picker opens with them; changes are kept while pinned, "Unpin" goes back to the default ([#1005](https://github.com/hdering/ioBroker.aura/issues/1005))
-- 🌟 **New feature:** Click actions - the URL of "External link" and "iFrame popup" may contain datapoint placeholders: {dp} is the value of the clicked list row (or the widget's datapoint), {adapter.0.id} that of any datapoint; e.g. http://{dp}/ opens an IP stored in a datapoint, a missing http:// is added ([#1006](https://github.com/hdering/ioBroker.aura/issues/1006))
+### 1.12.1 (2026-12-01)
+- 🌟 **New feature:** Theme - CSS variables tuned for a layout or section can be saved as an own theme ("Save as own theme" in the CSS variables card) ([#1048](https://github.com/hdering/ioBroker.aura/issues/1048))
 
-### 1.2.0-next.0 (2026-11-19) — next/test release
-- 🌟 **New feature:** Web components - bind the value a component edits (e.g. a schedule or a list) to a datapoint (new widget option value datapoint); JSON text arrives as an object and changes are written back ([#958](https://github.com/hdering/ioBroker.aura/issues/958))
-- 🐛 **Bug fix:** Status overview - mains-powered HomeMatic IP devices (plugs, switches, dimmers) whose OPERATING_VOLTAGE reads 0 V are no longer reported as weak batteries; entries already remembered for them disappear ([#1000](https://github.com/hdering/ioBroker.aura/issues/1000))
-- 🌟 **New feature:** Status overview - new "Detected datapoints" list in the widget editor: every found datapoint has a checkbox to hide it (stored in the existing exclusion list), and an alias and the datapoint it reads from are marked as duplicates, with one click to hide all originals or all aliases ([#1002](https://github.com/hdering/ioBroker.aura/issues/1002))
+### 1.12.0 (2026-12-01)
+- 🐛 **Bug fix:** Theme editor - long CSS variable values (e.g. gradients) now wrap and stay fully readable, and a pencil button takes the preset value over for editing ([#1055](https://github.com/hdering/ioBroker.aura/issues/1055))
+- 🌟 **New feature:** Announcements - a rule can also write its text to datapoints, e.g. a Sonos speaker or SayIt, each with its own volume (`80;Text`), and optionally skip the Aura devices ([#1049](https://github.com/hdering/ioBroker.aura/issues/1049))
+- 🌟 **New feature:** AI/MCP - the dashboard overview and the create answers now name the layout, section and tab ids a "jump to tab" click action needs, and a rename can change the slug on request ([#1056](https://github.com/hdering/ioBroker.aura/issues/1056))
 
-### 1.1.0-next.3 (2026-11-18) — next/test release
-- 🌟 **New feature:** Status overview - choose which battery datapoints count: boolean (LOWBAT), percent, volt and millivolt, with an own warning threshold in volts; a device shows one row (percent before voltage before LOWBAT), so battery voltages like OPERATING_VOLTAGE or a Zigbee "voltage" can be listed all the time ([#1000](https://github.com/hdering/ioBroker.aura/issues/1000))
-- 🐛 **Bug fix:** Status overview - the adapter field under "Restriction" is now labelled as an include filter ("only these adapters, empty = all"), and the exclusion pattern shows how to hide a whole adapter ([#998](https://github.com/hdering/ioBroker.aura/issues/998))
-- 🌟 **New feature:** Web components - when a component cannot be loaded, the widget now says why: its file is not served (upload the adapter again) or the shared React (/lib/esm/react-19.js) is missing, which behind the web extension needs web 9.2.0; the backend check ("Check backend") reports the same for the web extension's instance; behind the web extension (<web>/aura/) with web before 9.2.0, Aura now serves /lib/esm/react-19.js itself, so web components such as flow, TR-064 or Laundrylens load there too (after a restart of the web instance)
-- 🐛 **Bug fix:** Universal widget (custom grid) - a cell without its own horizontal alignment is centred; the editor now marks "Centre" for it instead of "Left", so choosing "Left" takes effect right away ([#1001](https://github.com/hdering/ioBroker.aura/issues/1001))
+### 1.11.0 (2026-11-30)
+- 🐛 **Bug fix:** Faster start after a long pause on phones - Aura reconnects within about 3 s instead of up to 20 s when the old connection died in the background, and the weather widget shows the last forecast right away until fresh data arrives ([#1039](https://github.com/hdering/ioBroker.aura/issues/1039))
+- 🌟 **New feature:** Slideshow - the viewer bar has a refresh button that re-reads the folder at once, independent of the rescan interval ([#1044](https://github.com/hdering/ioBroker.aura/issues/1044))
+- 🐛 **Bug fix:** iFrame - single-page apps like Paperless-ngx work through the proxy under `/aura/` again: Safari no longer ends on a 404 page after the login, and pages load when the web instance requires a login ([#1047](https://github.com/hdering/ioBroker.aura/issues/1047))
+- 🌟 **New feature:** Theme - designs and CSS variables can be set separately for light and dark per layout and section, without switching "follow the browser" on and off; a new light/dark switching setting picks fixed, datapoint or browser ("fixed" hides the sun/moon button). Layout designs now also apply while the theme follows the browser ([#1048](https://github.com/hdering/ioBroker.aura/issues/1048))
+- 🌟 **New feature:** HTML widget - new "Fill tab" switch under "Look", as with the iFrame: the widget covers the whole tab area ([#1050](https://github.com/hdering/ioBroker.aura/issues/1050))
+- 🐛 **Bug fix:** Popup designer - custom CSS (e.g. a custom font) now also applies to the popup canvas in the admin when "also apply in the editor" is on, as in the dashboard editor ([#1052](https://github.com/hdering/ioBroker.aura/issues/1052))
+- 🐛 **Bug fix:** Less load on large installations, especially with the jsonl database - the idle-state summary and the idle-return countdown no longer scan the whole object database several times a minute
+- 🐛 **Bug fix:** Selection - the security prompt now also applies to "Selection" cells in the custom layout: a cell that writes the widget's datapoint asks with the widget's prompt, and every selection cell has its own "Security prompt" switch ([#1054](https://github.com/hdering/ioBroker.aura/issues/1054))
 
-### 1.1.0-next.2 (2026-11-17) — next/test release
-- 🐛 **Bug fix:** Last change - the datapoint field for the timestamp is now also shown when the widget has its own datapoint; a fixed id left there (e.g. in a device card child) made every card show the same time and could not be seen or cleared ([#996](https://github.com/hdering/ioBroker.aura/issues/996))
+### 1.10.0 (2026-11-28)
+- 🐛 **Bug fix:** AI/MCP - the datapoint check no longer reports the condition placeholders `{dp}` and `{list:...}` as missing datapoints ([#1045](https://github.com/hdering/ioBroker.aura/issues/1045))
+- 🌟 **New feature:** Slideshow - new layout "Viewer" to browse a folder by hand (e.g. camera recordings): arrows above or below the picture, counter, play/pause, skip 10 s, seek bar and mute for videos, newest first, keyboard arrows and fullscreen ([#1044](https://github.com/hdering/ioBroker.aura/issues/1044))
 
-### 1.1.0-next.1 (2026-11-17) — next/test release
-- 🐛 **Bug fix:** Status overview - classic HomeMatic window/door contacts (role value.window, e.g. HM-Sec-SCo) are now found, one row per window; a heating group's window state no longer duplicates the contacts of its room
-- 🌟 **New feature:** Status overview - better default names: generic channel names like "Channel sensor" give way to the device name, and a state name repeating its channel ("X:0.LOW_BAT") loses the prefix; new name filter preset to drop the HomeMatic channel number
-- 🌟 **New feature:** Status overview - own display names per device ("Edit device names"), used for every row of the device, the remembered hints and the history
+### 1.9.2 (2026-11-28)
+Release v1.9.2
 
-### 1.1.0-next.0 (2026-11-16) — next/test release
-- 🐛 **Bug fix:** Adapter - no more "adapter is shutting down" warnings and "Connection is closed" rejection when the instance restarts itself right after an update
-- 🌟 **New feature:** The loading bar along the top edge also runs while the connection to ioBroker is being established (start-up, reconnect) until the offline banner appears, so a page without any hint is always current
+### 1.9.1 (2026-11-27)
+- 🐛 **Bug fix:** Mirror - the mirror now shows its source's header (title colour and size, symbol place, header items) and can format its own header (Appearance -> Header); settings it leaves unset follow the source ([#1042](https://github.com/hdering/ioBroker.aura/issues/1042))
+- 🐛 **Bug fix:** Web component - after a reconnect the component kept the light theme instead of the dark one ([#1043](https://github.com/hdering/ioBroker.aura/issues/1043))
 
-### 1.0.2 (2026-11-15)
-- 🌟 **New feature:** Thin loading bar along the top edge while the values are refreshed after the app wakes up or reconnects ([#992](https://github.com/hdering/ioBroker.aura/issues/992))
-- 🌟 **New feature:** Circle menu - hide single entries (e.g. Stop for shutters, −/+ for thermostats) with the eye in the order list; thermostat and room climate can drop the setpoint in the middle of the open menu ([#993](https://github.com/hdering/ioBroker.aura/issues/993))
+### 1.9.0 (2026-11-27)
+- 🌟 **New feature:** Chart (extended) - the hover tooltip can be switched off (Behavior > Tooltip on hover) ([#1040](https://github.com/hdering/ioBroker.aura/issues/1040))
+- 🌟 **New feature:** Mirror - follows the source's "fit height to content" (e.g. HTML widget); can be switched on or off for the mirror alone; new option "Same size as source" keeps the mirror at the source's width and height ([#1041](https://github.com/hdering/ioBroker.aura/issues/1041))
+- 🌟 **New feature:** Collapsible widgets - new "Link group" option: widgets with the same group name either collapse the others when one expands (only one open at a time) or expand and collapse together ([#1038](https://github.com/hdering/ioBroker.aura/issues/1038))
 
-### 1.0.1 (2026-11-15)
-- 🐛 **Bug fix:** Clients - a client delete via clients.deleteRequest written with ack=true is now ignored and logged instead of executed; write it without ack
-- 🐛 **Bug fix:** Network requests to the WebSocket proxy and through the web extension now time out instead of hanging
-- 🐛 **Bug fix:** Device card - without frame, its widgets no longer end short on the right in the phone/tablet stack in browsers with classic scrollbars such as Fully Kiosk ([#989](https://github.com/hdering/ioBroker.aura/issues/989))
-- 🌟 **New feature:** Section menu - new option to pin the hamburger in the tab bar, so it stays reachable when a tab further along is open (mainly on phones)
-- 🐛 **Bug fix:** Tab bar - with centred or right-aligned tabs on phones, the section-menu hamburger was cut off and the first tabs could not be scrolled into view
+### 1.8.0 (2026-11-27)
+- 🌟 **New feature:** Alarm system - works without the alarm adapter: every control (state, modes, zones, contacts, countdown, notices, panic, PIN request) can be bound to your own datapoints; mode buttons and zones come from a list in the settings or from a JSON datapoint and get their own labels, icons and colours; systems with one boolean per mode are supported, and the PIN can be checked by Aura against a named PIN ([#1037](https://github.com/hdering/ioBroker.aura/issues/1037))
 
-### 1.0.0 (2026-11-14)
-- 🐛 **Bug fix:** Device card - a frameless card no longer shows a phantom border (offset and wider gaps) on tablet and phone ([#989](https://github.com/hdering/ioBroker.aura/issues/989))
-- 🐛 **Bug fix:** Device card - the last-change timestamp of a child whose datapoint uses {{parent}} is shown again ([#989](https://github.com/hdering/ioBroker.aura/issues/989))
-
-### 0.115.1 (2026-11-14)
-- 🐛 **Bug fix:** Group - a mirrored device card or group no longer scrolls inside a group on phones and tablets ([#988](https://github.com/hdering/ioBroker.aura/issues/988))
-
-### 0.115.0 (2026-11-13)
-- 🌟 **New feature:** Editor - arrange mode on touch devices: tap a widget, drag its grip to move it and its corner to resize it on tablets and phones ([#699](https://github.com/hdering/ioBroker.aura/issues/699))
-- 🌟 **New feature:** Editor - a short note when "scale like the frontend" is switched on, explaining that the shown heights follow the preview while the design grid is saved
-
-### 0.114.2 (2026-11-13)
-- 🌟 **New feature:** Group / Device card - new "No frame" option: no background, border or inner spacing, the widgets inside sit on the tab grid with the same edges and height as outside ([#981](https://github.com/hdering/ioBroker.aura/issues/981))
-- 🌟 **New feature:** Editor - resizing a widget shows its live size (grid cells and px) ([#981](https://github.com/hdering/ioBroker.aura/issues/981))
-- 🌟 **New feature:** Editor - nested groups without a header (e.g. a device card in a group) no longer stack their toolbars: the innermost one is shown, a button switches to the parent, and each level has its own colour ([#981](https://github.com/hdering/ioBroker.aura/issues/981))
-- 🐛 **Bug fix:** Editor - a widget menu opened inside a group or device card now closes on a click into an empty spot of the group ([#981](https://github.com/hdering/ioBroker.aura/issues/981))
-- 🌟 **New feature:** Editor - new toolbar switch "Scale like the frontend": with the fluid grid the editor shows the widgets stretched exactly as the frontend does on the guidelines' target size; positions are still stored in grid cells ([#981](https://github.com/hdering/ioBroker.aura/issues/981))
-
-### 0.114.1 (2026-11-13)
-- 🐛 **Bug fix:** Editor - dragging a widget no longer stutters: the grid library is back on the smooth version (react-grid-layout 2.2.4), its text is not selected any more, picking a widget up no longer restyles the whole page, widgets making room jump to their place instead of gliding, dropping no longer re-renders every widget on the page, the admin editor no longer re-renders four times a second while idle, and returning to the browser window no longer re-reads every datapoint while the first drag runs ([#982](https://github.com/hdering/ioBroker.aura/issues/982))
-
-### 0.114.0 (2026-11-13)
-- 🐛 **Bug fix:** Datapoints - object names of timers, status overview and published lists are now English, and popup.close is a write-only button
-- 🐛 **Bug fix:** Security - the built-in proxy (iframes, HTTP requests, feeds) no longer reaches services on the ioBroker host itself (localhost) or link-local addresses, and proxy and file routes refuse requests from foreign web pages; LAN devices stay reachable - use the LAN IP instead of localhost
-- 🐛 **Bug fix:** Countdowns, announcements, status overview and published lists - a command to a device datapoint (not yet confirmed by its adapter) no longer counts as a value; script datapoints under 0_userdata and javascript still count right away
-- 🐛 **Bug fix:** Client datapoints - reported values (lastSeen, screen resolution, idle.active, idle.enabled, speech.playing) are now read-only, and the auto-return and idle delays use the role level.timer
-- 🌟 **New feature:** Instance settings - all texts of the adapter configuration are now available in all eleven admin languages
-- 🐛 **Bug fix:** Speech output - SayIt's default browser instance FFFFFFFF now plays on every dashboard instead of on none
-- 🐛 **Bug fix:** Widget editor - a right-click in a field of the edit dialog (e.g. the datapoint field) no longer closes the dialog; the browser's copy/paste menu opens instead
-- 🌟 **New feature:** Tab bar / section bar - when the active tab or section changes (swipe, address, auto-return, click), a scrolling bar now centres it; on page load without animation, a bar moved by hand stays put until the active entry changes; the active entry carries aria-current ([#979](https://github.com/hdering/ioBroker.aura/issues/979))
-- 🌟 **New feature:** Shutter and thermostat - optional security prompt (Behavior › Sicherheitsabfrage): every drive, slat change or setpoint change asks first and shows the target (e.g. "Close", "40% open", "21.5 °C"); Stop never asks, and the sliders then always send on release ([#977](https://github.com/hdering/ioBroker.aura/issues/977))
-- 🌟 **New feature:** Web components - the "add widget" dialog also lists the components of adapters that are not installed yet, with name and picture from the repository (adapters with @iobroker/web-components 0.8 or newer)
-
-### 0.113.3 (2026-11-12)
-- 🐛 **Bug fix:** PIN protection - the "Editable via MCP" switch no longer turns itself off when the dashboard is saved, and a protected view no longer answers "wrong PIN" after a save that held it only as a locked placeholder
-- 🐛 **Bug fix:** PIN protection - a tab the MCP added to a protected area no longer disappears when the admin editor saves before it has loaded that tab
-- 🐛 **Bug fix:** Admin settings - the "Reachable on" option and its web-instance hint are now translated into all admin languages
-
-### 0.113.2 (2026-11-12)
-- 🐛 **Bug fix:** Web components - after an adapter update the browser loads the new files of its components instead of cached ones ([#954](https://github.com/hdering/ioBroker.aura/issues/954))
-- 🐛 **Bug fix:** Thermostat - with a Homematic MANU_MODE datapoint the widget now shows the setpoint from SET_TEMPERATURE, so changes made on the device itself appear ([#973](https://github.com/hdering/ioBroker.aura/issues/973))
-- 🌟 **New feature:** Timer and group actions - optional delay between target datapoints, so e.g. several shutters start one after another instead of all at once; the adapter runs the sequence and stop always acts on all at once ([#974](https://github.com/hdering/ioBroker.aura/issues/974))
-- 🌟 **New feature:** Web components - settings of type selectSendTo and autocompleteSendTo (@iobroker/web-components 0.8) show the choices the adapter returns instead of a plain text field, e.g. the location of openmeteo-notify ([#975](https://github.com/hdering/ioBroker.aura/issues/975))
-
-### 0.113.1 (2026-11-11)
-- 🐛 **Bug fix:** PIN-protected sections - an unlocked view now picks up changes made via MCP (edited widgets, new tabs) without a page reload
-
-### 0.113.0 (2026-11-11)
-- 🌟 **New feature:** Adapter logs - all five ioBroker log levels (Silly, Debug, Info, Warn, Error) can be filtered separately; Silly entries no longer appear under Debug ([#969](https://github.com/hdering/ioBroker.aura/issues/969))
-- 🌟 **New feature:** Adapter logs - adjustable font size for the log table ([#970](https://github.com/hdering/ioBroker.aura/issues/970))
-- 🌟 **New feature:** Adapter status - adjustable font size and larger restart/update buttons with bigger touch targets ([#971](https://github.com/hdering/ioBroker.aura/issues/971))
-- 🌟 **New feature:** Layouts - flow columns can be filled by height (masonry) or compactly with as few columns as needed, centred; columns are only re-dealt when a tab opens or the window width changes ([#939](https://github.com/hdering/ioBroker.aura/issues/939))
-
-### 0.112.1 (2026-11-10)
-- 🐛 **Bug fix:** MCP - a tab created in a PIN-protected section now goes into the PIN vault when the section is released for MCP editing, and is refused otherwise; the editor and "remove PIN" no longer drop tabs that exist only in the tab bar
+### 1.7.0 (2026-11-26)
+- ⚠️ **Breaking change:** Aura moves into the web adapter - reachable as <web-port>/aura/, the own port 8095 is deprecated; please follow the upgrade notice ([#997](https://github.com/hdering/ioBroker.aura/issues/997))
+- 🌟 **New feature:** Status overview - greatly extended: tabbed configuration dialog, table layout with configurable rows, battery voltage/percent with own thresholds (also for 1.5 V cells), additional battery/alarm/window/light datapoints, own device names, documenting battery changes, counts as header values
+- 🌟 **New feature:** Chart - selectable bar interval for consumption series (incl. per quarter), smoother live updates, command datapoint keeps external from/to fields in step ([#1036](https://github.com/hdering/ioBroker.aura/issues/1036))
+- 🌟 **New feature:** Device card - further datapoints under short names, usable as {{name}} in the card's widgets ([#1007](https://github.com/hdering/ioBroker.aura/issues/1007))
+- 🌟 **New feature:** Grid & Mobile - own column count for phones in landscape ([#1030](https://github.com/hdering/ioBroker.aura/issues/1030))
+- 🌟 **New feature:** Web components - bind the edited value to a datapoint; clear message when a component cannot be loaded ([#958](https://github.com/hdering/ioBroker.aura/issues/958))
+- 🌟 **New feature:** Click actions accept datapoint placeholders in URLs; the datapoint picker can pin its filters ([#1006](https://github.com/hdering/ioBroker.aura/issues/1006))
+- 🌟 **New feature:** History - VictoriaMetrics recognised as history source ([#1020](https://github.com/hdering/ioBroker.aura/issues/1020))
+- 🌟 **New feature:** New Aura icon for adapter, browser tab, home screen and loading screen
+- 🐛 **Bug fix:** Performance and stability - faster tab switching with groups, no more stalls of large installations after updates or reconnects, dashboards reload reliably after an update
+- 🐛 **Bug fix:** MCP server - far fewer false warnings and refusals when AI agents edit dashboards
+- All 65 changes: https://github.com/hdering/ioBroker.aura/releases/tag/v1.7.0
 
 ## License
 

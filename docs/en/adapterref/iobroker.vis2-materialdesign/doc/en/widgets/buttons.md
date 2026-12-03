@@ -28,7 +28,7 @@ listed below are self-explanatory.
 - **Link** – URL and *open in new window*.
 - **State** – object id and the value written on click.
 - **Addition** – *value* is the step, a plain number to count up and a `-` prefix to count down. *Min/Max* clamps the result: `0;100` sets both ends, a single number bounds the direction of the step – with a step of `5`, `50` is the maximum; with a step of `-1`, `5` is the minimum. Empty means unbounded.
-- **repeat while held** (State and Addition) – holding the button repeats its command: the first repeat after *repeat after [ms]* (default 500, at most 10000), then every *repeat every [ms]* (default 200, at least 50, at most 10000). A short press acts once, as without the option; the release after a repeat adds nothing. An Addition counts on from its own last write, so a hold of two seconds with step `1` really adds up, also before the state answers. A locked button does not repeat; the press only unlocks it.
+- **repeat while held** (State and Addition) – holding the button repeats its command: the first repeat after *repeat after [ms]* (default 500, at most 10000), then every *repeat every [ms]* (default 200, at least 50, at most 10000). A short press acts once, as without the option; the release after a repeat adds nothing. An Addition counts on from its own last write, so a hold of two seconds with step `1` really adds up, also before the state answers. A locked button does not repeat; the press only unlocks it. The repeat also stops when the button loses the focus, the browser window loses the focus or the page is hidden, because the release would then land elsewhere.
 - **Toggle** – *type of toggle* (`boolean`, or `value` with its own *value for on* /
   *value for off*), *push button* (write on press and release) and *Read only*
   (shows the state, writes nothing). With `value`, *state if value unequal to 'on'
@@ -72,8 +72,15 @@ have no group of their own and sit at the bottom of **Common**.
 image* and *active image color* apply while the button is active. Active means
 "the object holds the written value" for *State*, "switched on" for *Toggle* and
 "the target view is the one on screen" for *Navigation*, which is what highlights
-the current page in a navigation bar. *Link*, *Addition* and *Multi State* have no
-on state.
+the current page in a navigation bar. *Multi State* is active while every one of its
+objects holds the value it writes, so a row of Multi State buttons shows the current mode.
+*Link* and *Addition* have no on state.
+
+In the *Material 3* style, *Toggle*, *Multi State* and *Navigation* show the on state by
+fill: active buttons are filled, inactive ones pale (filled and tonal variants) or keep
+their outline or text look (outlined, text). *State* keeps its fill in both states,
+because it is usually an action button. An *active background* or *background* you set
+still wins.
 
 **Color precedence** – two groups can paint the same surface, the color from
 **colors** wins:

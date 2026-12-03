@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.snapmaker-u1/README.md":{"title":{"en":"ioBroker.snapmaker-u1"},"content":"en/adapterref/iobroker.snapmaker-u1/README.md"},"en/adapterref/iobroker.snapmaker-u1/README-German.md":{"title":{"en":"ioBroker.snapmaker-u1"},"content":"en/adapterref/iobroker.snapmaker-u1/README-German.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.snapmaker-u1/README.md":{"title":{"en":"ioBroker.snapmaker-u1"},"content":"en/adapterref/iobroker.snapmaker-u1/README.md"},"en/adapterref/iobroker.snapmaker-u1/README-German.md":{"title":{"en":"ioBroker.snapmaker-u1"},"content":"en/adapterref/iobroker.snapmaker-u1/README-German.md"},"en/adapterref/iobroker.snapmaker-u1/docs/spoolman.md":{"title":{"en":"Native Spoolman integration"},"content":"en/adapterref/iobroker.snapmaker-u1/docs/spoolman.md"}}}
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.snapmaker-u1/README.md
 title: ioBroker.snapmaker-u1
-hash: a00gVtdvnPgYY8WqXYDHl5ZXK9YOML46G/q8ExtI4+U=
+hash: L+ofApYXROgCo0IbhFWvr/mIif3NjUZenM2uoPtZDN0=
 ---
 ![Logo](../../../en/adapterref/iobroker.snapmaker-u1/admin/snapmaker-u1.png)
 
@@ -31,7 +31,7 @@ Die unten aufgeführten Kameras sind als Auswahl dargestellt. `cameras.<namespac
 
 Steuerung des Lüfters an der Oberseite: Geben Sie einen numerischen Prozentsatz an (0–100, `ack=false`) Zu `printer.cover.circulation.speed` oder `printer.cover.exhaust.speed` Befehle werden serialisiert und durch eine nachfolgende Druckerstatusabfrage bestätigt. Beide Lüfter wurden im Live-Test mit einer Änderung der Lüfterdrehzahl um fünf Prozentpunkte getestet und anschließend wiederhergestellt. Die Firmware-Automatisierung kann die Lüfterdrehzahlen später anpassen. Ungültige Werte werden verworfen.
 
-Aktivieren Sie **die Spoolman-Integration** , um Material, Filamentname, Farbe, Spool-ID, Ladestatus und Rohdaten für die AFC-Spuren 0–3 sowie die aktuelle AFC-Spur und das Fehlerflag auszulesen. Der Spoolman-Verbindungsstatus und die aktive Spool-ID von Moonraker werden unter folgendem Pfad angezeigt: `printer.spoolman` Diese Werte werden über Moonraker ausgelesen; es ist keine direkte Spoolman-Verbindung konfiguriert. Dieser Adapter erstellt keine Spool-Zuweisungen oder Verbrauchsberichte.
+Aktivieren Sie die **Spoolman-Integration**, um Material, Filamentname, Farbe, Spulen-ID, Geladen-Flag und Rohstatus für die Lanes 0-3 sowie die aktuelle AFC-Lane und das Fehler-Flag auszulesen. Der Verbindungsstatus von Spoolman in Moonraker und die ID der aktiven Spule werden unter `printer.spoolman` bereitgestellt. AFC-Metadaten und Bridge-Status werden über Moonraker gelesen. Konfigurieren Sie den optionalen direkten Spoolman-API-Dienst für Gewichte und Benachrichtigungen unter `snapmaker-u1.N.spoolman`; siehe [Einrichtung und Migration](/#/docs/adapterref/iobroker.snapmaker-u1/docs/spoolman.md). Dieser Adapter schreibt keine Spulenzuweisungen und keine Verbrauchsmeldungen.
 
 Die Abfrage des schreibgeschützten Status wurde auf PAXX12 verifiziert. `2.0.0-paxx12-24`:
 
@@ -83,8 +83,8 @@ Die unterstützten AFC Lite-Makros werden anhand [der PAXX12 AFC Lite-Konfigurat
 
 | Einstellung                     | Beschreibung                                                                                      |
 | ------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Moonraker-Host oder IP-Adresse  | Hostname oder lokale IP-Adresse des Druckers. Nicht angeben. `http://` oder ein Pfad.              |
-| Moonraker-Hafen                 | Moonraker HTTP-Port; `7125` standardmäßig.                                                         |
+| Moonraker-Host oder IP-Adresse  | Hostname oder lokale IP-Adresse des Druckers. Nicht angeben. `http://` oder ein Pfad.             |
+| Moonraker-Hafen                 | Moonraker HTTP-Port; `7125` standardmäßig.                                                        |
 | Firmware-Modus                  | Automatische Erkennung, Original-Firmware oder PAXX12.                                            |
 | Zeitüberschreitung der Anfrage  | Maximale Dauer einer Moonraker-Anfrage in Sekunden.                                               |
 | Abstimmungsintervall            | Zeit zwischen den Gesundheitschecks in Sekunden.                                                  |
@@ -95,40 +95,40 @@ Die unterstützten AFC Lite-Makros werden anhand [der PAXX12 AFC Lite-Konfigurat
 
 ## Staaten
 
-| Zustand                                                                                               | Typ                          | Bedeutung                                                                                                                             |
-| ----------------------------------------------------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `info.connection`                                                                                     | boolescher Wert              | Ob der jüngste Moonraker-Gesundheitscheck erfolgreich war.                                                                            |
-| `printer.info.hostname`                                                                               | Zeichenkette                 | Vom Server Moonraker gemeldeter Hostname.                                                                                             |
-| `printer.info.firmware`                                                                               | Zeichenkette                 | Die vom Druckerinformationsendpunkt von Moonraker zurückgegebene Klipper-Softwareversion.                                             |
-| `printer.info.status`                                                                                 | Zeichenkette                 | Druckerstatusmeldung von Moonraker.                                                                                                   |
-| `printer.info.klippyState`/`.ready` /`.lastError`                                                     | Zeichenkette/Boolescher Wert | Klipper-Status, Bereitschaft und letzter Verbindungsfehler.                                                                           |
-| `printer.info.lastUpdate`                                                                             | Nummer                       | Zeitstempel der letzten erfolgreichen Abfrage.                                                                                        |
-| `printer.job.filename`, `.duration`, `.totalDuration`, `.message`, `.displayMessage`                  | Zeichenkette/Zahl            | Aktuelle Datei, verstrichene/Gesamtdauer und Druckermeldungen.                                                                        |
-| `printer.job.slicer`, `.slicerVersion`, `.slicerEstimatedDuration`                                    | Zeichenkette/Zahl            | Die Slicer-Metadaten wurden von Moonraker aus der G-Code-Datei extrahiert.                                                            |
-| `printer.job.remaining`, `.slicerRemaining`, `.estimatedEnd`, `.estimateAvailable`                    | Zahl/Boolescher Wert         | Live-ETA-Vorhersage in Sekunden und voraussichtlicher Fertigstellungszeitpunkt.                                                       |
-| `printer.job.layer.current`, `.total`, `.progress`                                                    | Nummer                       | Aktuelle und Gesamtschichten zuzüglich berechnetem Schichtfortschritt.                                                                |
-| `printer.job.filePosition`, `.fileProgress`, `.lastCompletedFile`                                     | Zahl/Zeichenkette            | G-Code-Byte-Position, Dateifortschritt und zuletzt live abgeschlossene Datei.                                                         |
-| `printer.motion.position.x`, `.y`, `.z`                                                               | Nummer                       | Aktuelle Werkzeugkopf-Koordinaten, die von Moonraker gemeldet werden, in mm.                                                          |
-| `printer.motion.maxVelocity`, `.maxAcceleration`, `.commandedSpeed`, `.speedFactor`, `.flowFactor`    | Nummer                       | Bewegungsbegrenzungen (nur lesbar), zuletzt vorgegebene Geschwindigkeit, Geschwindigkeits- und Durchflussfaktoren.                    |
-| `printer.tools.tool0` …`.tool3`                                                                       | Zahl/Zeichenkette            | Beinhaltet, sofern gemeldet, Telemetriedaten zur Heizleistung (nur auslesbar), zum Druckanstieg und zur Zeitglättung.                 |
-| `printer.bed.power`                                                                                   | Nummer                       | Heizleistung des Bettes in Prozent (nur lesbar).                                                                                      |
-| `printer.fans.*` /`printer.sensors.*`                                                                 | Nummer                       | Dynamisch ermittelte, schreibgeschützte Lüfterdrehzahl- und Temperaturtelemetrie.                                                     |
+| Zustand                                                                                               | Typ                          | Bedeutung                                                                                                                               |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `info.connection`                                                                                     | boolescher Wert              | Ob der jüngste Moonraker-Gesundheitscheck erfolgreich war.                                                                              |
+| `printer.info.hostname`                                                                               | Zeichenkette                 | Vom Server Moonraker gemeldeter Hostname.                                                                                               |
+| `printer.info.firmware`                                                                               | Zeichenkette                 | Die vom Druckerinformationsendpunkt von Moonraker zurückgegebene Klipper-Softwareversion.                                               |
+| `printer.info.status`                                                                                 | Zeichenkette                 | Druckerstatusmeldung von Moonraker.                                                                                                     |
+| `printer.info.klippyState` / `.ready` / `.lastError`                                                  | Zeichenkette/Boolescher Wert | Klipper-Status, Bereitschaft und letzter Verbindungsfehler.                                                                             |
+| `printer.info.lastUpdate`                                                                             | Nummer                       | Zeitstempel der letzten erfolgreichen Abfrage.                                                                                          |
+| `printer.job.filename`, `.duration`, `.totalDuration`, `.message`, `.displayMessage`                  | Zeichenkette/Zahl            | Aktuelle Datei, verstrichene/Gesamtdauer und Druckermeldungen.                                                                          |
+| `printer.job.slicer`, `.slicerVersion`, `.slicerEstimatedDuration`                                    | Zeichenkette/Zahl            | Die Slicer-Metadaten wurden von Moonraker aus der G-Code-Datei extrahiert.                                                              |
+| `printer.job.remaining`, `.slicerRemaining`, `.estimatedEnd`, `.estimateAvailable`                    | Zahl/Boolescher Wert         | Live-ETA-Vorhersage in Sekunden und voraussichtlicher Fertigstellungszeitpunkt.                                                         |
+| `printer.job.layer.current`, `.total`, `.progress`                                                    | Nummer                       | Aktuelle und Gesamtschichten zuzüglich berechnetem Schichtfortschritt.                                                                  |
+| `printer.job.filePosition`, `.fileProgress`, `.lastCompletedFile`                                     | Zahl/Zeichenkette            | G-Code-Byte-Position, Dateifortschritt und zuletzt live abgeschlossene Datei.                                                           |
+| `printer.motion.position.x`, `.y`, `.z`                                                               | Nummer                       | Aktuelle Werkzeugkopf-Koordinaten, die von Moonraker gemeldet werden, in mm.                                                            |
+| `printer.motion.maxVelocity`, `.maxAcceleration`, `.commandedSpeed`, `.speedFactor`, `.flowFactor`    | Nummer                       | Bewegungsbegrenzungen (nur lesbar), zuletzt vorgegebene Geschwindigkeit, Geschwindigkeits- und Durchflussfaktoren.                      |
+| `printer.tools.tool0` … `.tool3`                                                                      | Zahl/Zeichenkette            | Beinhaltet, sofern gemeldet, Telemetriedaten zur Heizleistung (nur auslesbar), zum Druckanstieg und zur Zeitglättung.                   |
+| `printer.bed.power`                                                                                   | Nummer                       | Heizleistung des Bettes in Prozent (nur lesbar).                                                                                        |
+| `printer.fans.*` / `printer.sensors.*`                                                                | Nummer                       | Dynamisch ermittelte, schreibgeschützte Lüfterdrehzahl- und Temperaturtelemetrie.                                                       |
 | `printer.control.home.all`, `.x`, `.y`, `.z`                                                          | Boolescher Button            | Schreiben `true` Alle Achsen oder die ausgewählte Achse in die Ausgangsposition bringen. Zurücksetzen auf `false` Die                   |
-| `printer.control.jog.step`                                                                            | Nummer                       | Joggingdistanz in mm (0,1–25).                                                                                                        |
-| `printer.control.jog.speed`                                                                           | Nummer                       | Jogginggeschwindigkeit in mm/s (1–100).                                                                                               |
+| `printer.control.jog.step`                                                                            | Nummer                       | Joggingdistanz in mm (0,1–25).                                                                                                          |
+| `printer.control.jog.speed`                                                                           | Nummer                       | Jogginggeschwindigkeit in mm/s (1–100).                                                                                                 |
 | `printer.control.jog.xPositive`, `.xNegative`, `.yPositive`, `.yNegative`, `.zPositive`, `.zNegative` | Boolescher Button            | Schreiben `true` sich mit der konfigurierten Schrittweite und Geschwindigkeit bewegen. Wird zurückgesetzt auf `false` Die               |
 | `printer.control.job.pause`, `.resume`, `.cancel`                                                     | Boolescher Button            | Schreiben `true` Um den aktuellen Druckvorgang zu steuern, sofern der aktuelle Zustand dies zulässt. Wird zurückgesetzt auf `false` Die |
-| `printer.control.safety.enabled`                                                                      | boolescher Wert              | `true` nur wenn der PAXX12-Modus explizit ausgewählt wurde.                                                                           |
-| `printer.control.safety.homingAllowed`, `.joggingAllowed`, `.jobControlAllowed`                       | boolescher Wert              | Die aktuelle Verfügbarkeit wird anhand des letzten Moonraker-Status angezeigt. Jede Anfrage wird vor dem Absenden erneut geprüft.     |
-| `printer.control.safety.reason`                                                                       | Zeichenkette                 | Grund, warum die Steuerung nicht verfügbar ist, oder ein Hinweis darauf, dass einzelne Anfragen erneut geprüft werden.                |
-| `printer.control.lastCommand` /`printer.control.lastError`                                            | Zeichenkette                 | Zuletzt akzeptierte Kontrollstatus-ID / Grund für die letzte abgelehnte oder fehlgeschlagene Anfrage.                                 |
-| `printer.control.toolhead.change.e0` …`.e3`                                                           | Boolescher Button            | Änderungen und Beladung der ausgewählten AFC-Spur erfolgen nur, wenn die übereinstimmende `CHANGE_TOOL` Die Fähigkeit wurde erkannt.   |
-| `printer.control.toolhead.unload.e0` …`.e3`                                                           | Boolescher Button            | Entlädt die ausgewählte AFC-Spur nur, wenn die übereinstimmende `LANE_UNLOAD` Die Fähigkeit wurde erkannt.                             |
-| `printer.control.tools.tool0.target` …`.tool3.target`                                                 | Nummer                       | Angefordertes Ziel für einen Extruder; die Laufzeit-Klipper-Grenzwerte werden vor dem Senden überprüft.                               |
-| `printer.control.extrusion.distance` /`.speed`                                                        | Nummer                       | Manuelle Extrusionsmenge (0,1–10 mm) / Geschwindigkeit (0,1–10 mm/s).                                                                 |
-| `printer.control.extrusion.extrude` /`.retract`                                                       | Boolescher Button            | Das aktive Heißwerkzeug wird manuell extrudiert oder eingezogen, nachdem alle Sicherheitsprüfungen erfolgreich bestanden wurden.      |
-| `printer.control.toolhead.capabilities.*`                                                             | boolescher Wert/Zeichenkette | Makros erkannt und optionale Aktionen unterstützt; Parkplätze überprüft `false` in Version 0.0.4.                                      |
-| `printer.control.toolhead.safety.*` /`.diagnostics.*`                                                 | boolescher Wert/Zeichenkette | Aktuelle Befehlsverfügbarkeit, Diagnosegrund und zuletzt fehlgeschlagene/abgelehnte Werkzeugkopfanforderung.                          |
+| `printer.control.safety.enabled`                                                                      | boolescher Wert              | `true` nur wenn der PAXX12-Modus explizit ausgewählt wurde.                                                                             |
+| `printer.control.safety.homingAllowed`, `.joggingAllowed`, `.jobControlAllowed`                       | boolescher Wert              | Die aktuelle Verfügbarkeit wird anhand des letzten Moonraker-Status angezeigt. Jede Anfrage wird vor dem Absenden erneut geprüft.       |
+| `printer.control.safety.reason`                                                                       | Zeichenkette                 | Grund, warum die Steuerung nicht verfügbar ist, oder ein Hinweis darauf, dass einzelne Anfragen erneut geprüft werden.                  |
+| `printer.control.lastCommand` / `printer.control.lastError`                                           | Zeichenkette                 | Zuletzt akzeptierte Kontrollstatus-ID / Grund für die letzte abgelehnte oder fehlgeschlagene Anfrage.                                   |
+| `printer.control.toolhead.change.e0` … `.e3`                                                          | Boolescher Button            | Änderungen und Beladung der ausgewählten AFC-Spur erfolgen nur, wenn die übereinstimmende `CHANGE_TOOL` Die Fähigkeit wurde erkannt.    |
+| `printer.control.toolhead.unload.e0` … `.e3`                                                          | Boolescher Button            | Entlädt die ausgewählte AFC-Spur nur, wenn die übereinstimmende `LANE_UNLOAD` Die Fähigkeit wurde erkannt.                              |
+| `printer.control.tools.tool0.target` … `.tool3.target`                                                | Nummer                       | Angefordertes Ziel für einen Extruder; die Laufzeit-Klipper-Grenzwerte werden vor dem Senden überprüft.                                 |
+| `printer.control.extrusion.distance` / `.speed`                                                       | Nummer                       | Manuelle Extrusionsmenge (0,1–10 mm) / Geschwindigkeit (0,1–10 mm/s).                                                                   |
+| `printer.control.extrusion.extrude` / `.retract`                                                      | Boolescher Button            | Das aktive Heißwerkzeug wird manuell extrudiert oder eingezogen, nachdem alle Sicherheitsprüfungen erfolgreich bestanden wurden.        |
+| `printer.control.toolhead.capabilities.*`                                                             | boolescher Wert/Zeichenkette | Makros erkannt und optionale Aktionen unterstützt; Parkplätze überprüft `false` in Version 0.0.4.                                       |
+| `printer.control.toolhead.safety.*` / `.diagnostics.*`                                                | boolescher Wert/Zeichenkette | Aktuelle Befehlsverfügbarkeit, Diagnosegrund und zuletzt fehlgeschlagene/abgelehnte Werkzeugkopfanforderung.                            |
 
 ## Entwicklung
 
@@ -160,13 +160,23 @@ Dadurch bleiben die **neueste** GitHub-Version und die npm-Versionen erhalten. `
 3. Überprüfen Sie die Nutzlasten und Fähigkeiten von Moonraker auf einem physischen U1 mit Original-Firmware, bevor Sie irgendeine Steuerung dafür aktivieren.
 4. Automatisierte Tests für Druck-, Material- und Mediendaten ausweiten.
 5. Überprüfen Sie das Herunterfahren und den Neustart im Kompaktmodus.
-6. Fügen Sie bei Bedarf direkten Spoolman-Inventarzugriff hinzu.
+6. Schließen Sie die Hardware-Abnahme für den nativen Spoolman-Dienst ab, bevor Sie auf das Legacy-Skript umstellen.
 
 ## Haftungsausschluss
 
 Snapmaker und U1 sind Marken ihrer jeweiligen Inhaber. Dies ist ein unabhängiges Community-Projekt und steht in keiner Verbindung zu Snapmaker und wird von Snapmaker auch nicht unterstützt.
 
+## Native Spoolman-Integration
+
+Siehe [Spoolman-Einrichtung, Datenpunkte und sichere VIS-Migration](/#/docs/adapterref/iobroker.snapmaker-u1/docs/spoolman.md). Das Legacy-Skript bleibt bis zur erfolgreichen Hardware-Abnahme aktiv; native Telegram-Benachrichtigungen sind standardmäßig deaktiviert. VIS-Widgets müssen die nativen Datenpunkte des Adapters direkt verwenden.
+
 ## Changelog
+
+### 0.0.14 (2026-11-24)
+
+- (Negalein) Add native four-lane Spoolman API monitoring and configurable Telegram warnings. Publish data exclusively under `snapmaker-u1.N.spoolman`; migrate own VIS HTML Widget to these native states.
+- (Negalein) Fix readable camera labels, reset Spoolman health on disconnect/stop, and refresh weights every 30 seconds by default.
+- Live Telegram delivery and the three VIS widgets still require acceptance on the active server.
 
 ### 0.0.13 (2026-11-20)
 
@@ -191,10 +201,6 @@ Snapmaker und U1 sind Marken ihrer jeweiligen Inhaber. Dies ist ein unabhängige
 ### 0.0.8 (2026-11-15)
 
 - (Negalein) Add the separate German README for GitHub and npm.
-
-### 0.0.7 (2026-11-15)
-
-- (Negalein) Publish the complete compiled adapter bundle for the ETA and diagnostic telemetry update.
 
 Older entries are available in CHANGELOG_OLD.md.
 

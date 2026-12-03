@@ -4,27 +4,27 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.go-e-charger/README.md
 title: ioBroker.go-eCharger
-hash: HSBobmRDRjnbpxGq9t94YTVLSkGvaRp13NlzED0uAmA=
+hash: acw/JUgVZ6NFLZrdPLI4F+vesM4OJmHx2vDnnED0PuA=
 ---
 ![Логотип](../../../en/adapterref/iobroker.go-e-charger/admin/go-eCharger.png)
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.go-e-charger?style=flat-square)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.go-e-charger?label=npm%20downloads&style=flat-square)
 ![node-lts](https://img.shields.io/node/v-lts/iobroker.go-e-charger?style=flat-square)
-![Статус зависимостей Libraries.io для последней версии](https://img.shields.io/librariesio/release/npm/iobroker.go-e-charger?label=npm%20dependencies&style=flat-square)
+![Статус зависимостей Libraries.io для последнего релиза](https://img.shields.io/librariesio/release/npm/iobroker.go-e-charger?label=npm%20dependencies&style=flat-square)
 ![GitHub](https://img.shields.io/github/license/hombach/iobroker.go-e-charger?style=flat-square)
-![размер репозитория GitHub](https://img.shields.io/github/repo-size/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
-![активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
+![Размер репозитория GitHub](https://img.shields.io/github/repo-size/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
+![Активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
 ![Последний коммит на GitHub](https://img.shields.io/github/last-commit/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
-![Проблемы на GitHub](https://img.shields.io/github/issues/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
+![Issues на GitHub](https://img.shields.io/github/issues/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
 ![Статус рабочего процесса GitHub](https://img.shields.io/github/actions/workflow/status/hombach/iobroker.go-e-charger/test-and-release.yml?branch=master&logo=github&style=flat-square)
 ![CodeQL](https://github.com/hombach/ioBroker.go-e-charger/actions/workflows/codeql-analysis.yml/badge.svg)
 ![Appveyor-CI](https://ci.appveyor.com/api/projects/status/github/hombach/ioBroker.go-e-charger?branch=master&svg=true)
 ![Известные уязвимости SNYK](https://snyk.io/test/github/hombach/ioBroker.go-e-charger/badge.svg)
 ![Бета](https://img.shields.io/npm/v/iobroker.go-e-charger.svg?color=red&label=beta)
 ![Стабильный](https://iobroker.live/badges/go-e-charger-stable.svg)
-![Установлено](https://iobroker.live/badges/go-e-charger-installed.svg)
-![НПМ](https://nodei.co/npm/iobroker.go-e-charger.png?downloads=true)
+![Установлен](https://iobroker.live/badges/go-e-charger-installed.svg)
+![NPM](https://nodei.co/npm/iobroker.go-e-charger.png?downloads=true)
 
 # ioBroker.go-eCharger
 
@@ -58,12 +58,14 @@ hash: HSBobmRDRjnbpxGq9t94YTVLSkGvaRp13NlzED0uAmA=
 
 - Режим только для чтения для каждого настенного зарядного устройства — мониторинг только зарядного устройства без отправки **каких-либо** команд управления (без отпускания заряда, без зарядного тока, без переключения фаз), например, когда зарядка контролируется другим устройством или доступ управляется с помощью RFID-меток.
 
-Протестировано с прошивками V033, V040.0, V041.0, V054.7, V054.11, V055.5, V055.7, V055.8, V56.1, V56.2, V56.8, V56.9, V56.11, V57.0, V57.1, V59.4, V60.0, V60.1, V60.2, V60.5, V60.6 и с параллельным подключением до 3 зарядных устройств.
+Протестировано с прошивками V033, V040.0, V041.0, V054.7, V054.11, V055.5, V055.7, V055.8, V56.1, V56.2, V56.8, V56.9, V56.11, V57.0, V57.1, V59.4, V60.0, V60.1, V60.2, V60.4, V60.5, V60.6, а также с работой до 3 зарядных устройств параллельно.
 
 ### Требования
 
-- Для аппаратных устройств 3-го и 4-го поколений необходимо включить "HTTP API v1" в вашем приложении go-e.
+- Для аппаратных поколений 3 и 4 (например, HOME+, HOMEfix, Gemini) необходимо включить "HTTP API v1" в приложении go-e.
 - Для переключения фаз дополнительно необходимо включить "HTTP API v2" в вашем приложении go-e (для оборудования 3-го поколения и новее).
+- Зарядные устройства без HTTP API v1 (например, go-e Charger CORE / PRO с прошивкой 60.x) определяются автоматически и читаются и управляются только через "HTTP API v2", который необходимо включить в приложении go-e. На этих устройствах адаптер выдает и отзывает разрешение на зарядку с помощью состояния force (`frc` вкл / выкл) и задает ток зарядки с помощью `amp`. Защита паролем (аутентификация) локального HTTP API пока не поддерживается. Поведение зарядного устройства при ее включении (`hsa`) не описано в документации go-e и не проверено (go-e CORE с прошивкой 60.4 отвечает на локальные запросы чтения при включенном `hsa`, а в его приложении нет настройки пароля).
+- Зарядное устройство, которое требует авторизации по RFID или через приложение, игнорирует разрешение на зарядку (force state), пока не будет авторизовано. Адаптер записывает это в журнал один раз. Для зарядных устройств, работающих только через HTTP API v2, опция "Start transaction without RFID on API-v2-only chargers (trx=0)" в настройках зарядного устройства запускает транзакцию без карты перед каждым разрешением, пока подключен автомобиль. По умолчанию она отключена, так как обходит защиту доступа к зарядному устройству по RFID или через приложение.
 
 ## Конфигурация
 
@@ -77,8 +79,8 @@ hash: HSBobmRDRjnbpxGq9t94YTVLSkGvaRp13NlzED0uAmA=
 
 Каждому зарядному устройству можно дополнительно задать **минимальный** и **максимальный зарядный ток** \[А]. Эти параметры применяются **как** к ChargeManager (избыток солнечной энергии), так и к ChargeNOW, например, для регулирования мощности одного зарядного устройства или для балансировки нагрузки между несколькими устройствами, подключенными к общей сети.
 
-- Значение `0` означает «не установлено»: минимальное значение возвращается к техническому минимуму в 6 А, а максимальное — к максимальному зарядному току, установленному для всей установки, исходя из стандартных настроек.
-- Максимальное количество зарядных устройств, устанавливаемое на один блок, позволяет снизить мощность зарядного устройства только ниже установленного предела, но никогда не превысить его.
+- Значение `0` означает "не задано": минимум становится техническим минимумом 6 А, а максимум - **максимальным током зарядки на один вольбокс** из стандартных настроек.
+- Ограничение для отдельного бокса может только снизить ток зарядного устройства ниже этого значения по умолчанию, но never не может поднять его выше.
 - Если заданное минимальное значение окажется выше максимального, минимальное значение будет ограничено максимальным, и в журнал будет внесено предупреждение.
 
 Адаптер также считывает текущие значения емкости, сообщаемые каждым зарядным устройством — абсолютный максимальный ток, ограничение тока кабеля и (через API v2) минимальный зарядный ток — и включает их в эффективные ограничения, поэтому зарядное устройство никогда не будет работать за пределами возможностей своего оборудования или подключенного кабеля. Обнаруженные значения емкости публикуются в виде `Wallbox_X.info.hardwareMaxChargeCurrent` и `Wallbox_X.info.hardwareMinChargeCurrent` чтобы помочь вам выбрать разумные значения за коробку.
@@ -87,10 +89,18 @@ hash: HSBobmRDRjnbpxGq9t94YTVLSkGvaRp13NlzED0uAmA=
 
 ChargeManager вычисляет зарядный ток на основе числовых состояний ioBroker, предоставляемых системой управления энергопотреблением, инвертором, счетчиком или созданным пользователем источником данных. Он не зависит от конкретного производителя, но выбранные состояния должны соответствовать величинам, описанным ниже.
 
-Настройте идентификаторы объектов для следующих состояний:
+Страница настройки ChargeManager разделена на три блока, которые следуют порядку расчета. Опции находятся рядом с объектом, к которому они относятся. Поля, не относящиеся к текущему выбору, скрыты, а каждое поле значения показывает свою единицу измерения:
 
-- Доступная в настоящее время солнечная энергия \[Вт]
-- Текущее потребление электроэнергии в доме \[Вт]
+| Блок                       | Настройки                                                                                                                                                                                                                                                                                                              |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Входные данные избытка** | **Источник избытка**; для _Генерация PV и потребление дома_: объекты солнечной мощности и мощности потребления дома, каждый с опцией Инверсия, а также _Потребление зарядного устройства учитывается_; для _Счетчик сети_: объект мощности сети с опцией Инверсия, Только подтвержденные и максимальным возрастом \[с] |
+| **Домашний аккумулятор**   | **Режим домашнего аккумулятора**; если не выбрано _Отключено_: объект SoC, гистерезис SoC \[%] и максимальный возраст SoC \[с]; в _Приоритете аккумулятора_ также максимальный бонус аккумулятора \[Вт]                                                                                                                |
+| **Управление избытком**    | Резервная мощность сети \[Вт] и минимальный ток ChargeManager \[А]                                                                                                                                                                                                                                                     |
+
+Выберите **Источник избытка** в первом блоке и настройте ID объектов для следующих состояний:
+
+- _Генерация PV и потребление дома_ (по умолчанию): доступная солнечная мощность \[Вт] и текущее потребление мощности дома \[Вт]
+- _Счетчик сети (со знаком импорт/экспорт)_: текущая мощность сети \[Вт], см. ниже [Ввод счетчика сети](#grid-meter-input)
 - Текущий уровень заряда вашей домашней батареи \[%] (требуется только в режимах, учитывающих состояние батареи, см. _режим «Домашняя батарея»_ ниже)
 
 #### Входные требования
@@ -101,7 +111,7 @@ ChargeManager вычисляет зарядный ток на основе чи�
 | Потребление электроэнергии в домашних условиях | Совокупный текущий спрос домохозяйств                 | В       | Положительное потребление |
 | Уровень заряда домашней батареи                | Текущий уровень заряда батареи                        | %       | от 0 до 100               |
 
-Все настроенные состояния должны содержать числовые значения. Значения мощности в кВт необходимо преобразовать в Вт перед их выбором. Состояние импорта/экспорта в сеть нельзя использовать напрямую, поскольку ChargeManager в настоящее время ожидает отдельные значения генерации и потребления.
+Все настроенные состояния должны содержать числовые значения. Значения мощности в кВт необходимо перевести в Вт перед выбором. Если источник сообщает генерацию PV или потребление домохозяйства с противоположным знаком, включите **Инверсия солнечной мощности** или **Инверсия потребления мощности дома** рядом с объектом (по умолчанию выключено). Если доступно только одно значение импорта/экспорта сети, используйте ввод счетчика сети вместо двух значений выше.
 
 Если домашняя батарея не установлена, установите **режим домашней батареи** в _положение «Отключено»_ (см. ниже). Состояние заряда батареи настраивать не нужно, и ChargeManager заряжает батарею исключительно за счет доступного избытка солнечной энергии. Предыдущий обходной путь с использованием вспомогательного состояния (постоянное состояние, установленное на `Settings.Setpoint_HomeBatSoC`) больше не требуется.
 
@@ -110,6 +120,23 @@ ChargeManager вычисляет зарядный ток на основе чи�
 **Потребление зарядного устройства включается в значение потребления электроэнергии в доме** , когда выбранный режим потребления электроэнергии в доме увеличивается примерно на мощность зарядки после начала зарядки. Затем ChargeManager добавляет измеренную мощность настенного зарядного устройства обратно, прежде чем рассчитать доступный избыток. Это предотвращает ситуацию, когда контроллер рассматривает собственную зарядную нагрузку как дополнительную потребность домохозяйства.
 
 Оставьте эту опцию отключенной, если выбранное состояние уже исключает потребление энергии настенным блоком.
+
+#### Ввод счетчика сети
+
+Многие установки предоставляют только одно значение со знаком в точке подключения к сети (умный счетчик, Shelly 3EM, инвертор `P_Grid`, …). Установите **Источник избытка** в _Счетчик сети (со знаком импорт/экспорт)_ и выберите это состояние как **мощность сети** \[Вт]:
+
+| Электроэнергия из сети | Значение                     |
+| ---------------------- | ---------------------------- |
+| положительное          | импорт (потребление из сети) |
+| отрицательное          | экспорт (подача в сеть)      |
+
+Это та же схема, что и в go-e API v2 (`pGrid < 0` = подача в сеть). Объекты генерации PV и потребления мощности дома в этом случае не используются, даже если они заполнены.
+
+- **Инверсия мощности сети** - инвертирует знак для источников, которые сообщают экспорт как положительный, а импорт как отрицательный (например, Fronius `P_Grid`, который использовался с "Negate" в старом адаптере go-e).
+- **Использовать только подтвержденные значения (ack=true)** - игнорирует обновления, записанные с `ack=false` (например, команды из скриптов). Последнее подтвержденное значение остается в использовании.
+- **Максимальный возраст данных о мощности сети** \[с] (по умолчанию 0 = выключено) - зарядка от избытка прекращается, если мощность сети не обновлялась в течение этого времени. Так отказавший счетчик не сможет продолжать заряжать автомобиль из сети.
+
+Значение сети всегда содержит мощность вольбоксов, поэтому ChargeManager всегда добавляет измеренную мощность вольбоксов обратно (опция _Потребление зарядного устройства учитывается_ в этом режиме не используется). Отсутствующее, нечисловое или слишком старое значение сети останавливает зарядку от избытка, так же как недопустимое значение PV или потребления. Адаптер подписывается на состояние мощности сети и использует его последнее принятое значение в каждом цикле.
 
 #### Расчет
 
@@ -120,6 +147,13 @@ available power =
     solar power
   - home power consumption
   + wallbox power, if it is included in home power consumption
+  - grid reserve
+  + battery bonus (Battery priority mode only)
+
+grid meter input:
+available power =
+  - grid power (import positive, export negative)
+  + wallbox power
   - grid reserve
   + battery bonus (Battery priority mode only)
 
@@ -138,9 +172,9 @@ target current = floor(available power / 230 V / active phases)
 - **Максимальный бонус батареи** \[Вт] (по умолчанию 2000) – сколько дополнительной энергии, помимо чисто солнечной, может быть потреблено, пока домашняя батарея находится выше минимального уровня заряда. Бонус составляет `0` Когда уровень заряда батареи точно достигает минимального значения, он линейно возрастает до этого максимума по мере приближения к 100%, поэтому более полная батарея позволяет автомобилю заряжаться быстрее. Установите это значение. `0` Заряжать аккумулятор исключительно за счет измеренного избытка солнечной энергии, не разряжая домашний аккумулятор в автомобиль.
 - **Минимальный ток ChargeManager** \[А] (по умолчанию 6) – избыточный зарядный ток, ниже которого зарядное устройство отключается после небольшой задержки. Это относится только к зарядке избыточного тока от солнечных батарей.
 
-**Максимальный зарядный ток** \[А] (по умолчанию 16, до 32) настраивается на **странице стандартных настроек** , а не здесь: это ограничение, действующее на всю систему общего электропитания (главный выключатель/защита цепи), а не значение, устанавливаемое в ChargeManager. Оно ограничивает ток, который адаптер когда-либо будет назначать **любой** настенной зарядной станции, **как** в ChargeManager (избыток солнечной энергии) **, так и** в ChargeNOW.
+**Максимальный ток зарядки на один вольбокс** \[А] (по умолчанию 16, до 32) задается на **странице стандартных настроек**, а не здесь. Это верхний предел и значение по умолчанию для каждого отдельного вольбокса, а не параметр настройки ChargeManager. Он ограничивает ток, который адаптер назначит **одному** вольбоксу, как в **ChargeManager** (избыток PV), так и в **ChargeNOW**. Более строгий предел можно задать для каждого бокса в списке вольбоксов. Суммарный ток всех вольбоксов ограничивается отдельно **максимальным общим током зарядки**.
 
-> **⚠️ Не устанавливайте максимальный зарядный ток выше, чем позволяет ваше зарядное устройство go-e и особенности вашей электропроводки.** Модели зарядных устройств go-e рассчитаны на разные максимальные токи (например, 16 А или 32 А), и фактическое ограничение также зависит от вашего кабеля, вилки и проводки. Установка значения выше номинального значения оборудования/установки может привести к срабатыванию защитных устройств или повреждению оборудования. В случае сомнений, оставьте значение по умолчанию — 16 А.
+> **⚠️ Не устанавливайте максимальный ток зарядки для каждой wallbox выше, чем поддерживают ваше оборудование go-e Charger и цепь, питающая эту wallbox.** Модели go-e Charger рассчитаны на разные максимальные токи (например, 16 А или 32 А), а фактический предел зависит также от кабеля, вилки и проводки. Установка значения выше номинала оборудования или цепи может привести к срабатыванию защитных устройств или повреждению оборудования. В случае сомнений оставьте значение по умолчанию 16 А.
 
 В режимах, учитывающих состояние батареи, зарядка электромобиля отключена (см. ниже). `Settings.Setpoint_HomeBatSoC` Таким образом, приоритет отдается домашней батарее. Зарядка начинается, как только внутренний целевой ток достигает 10 А (или минимального тока, если он установлен выше); затем происходит текущая зарядка до достижения целевого тока и его снижения до минимального значения. Расчетный ток ограничен заданным максимальным значением, а внутренний целевой ток изменяется не более чем на 1 А за цикл опроса, чтобы уменьшить резкие изменения.
 
@@ -163,7 +197,7 @@ target current = floor(available power / 230 V / active phases)
 | `go-e-charger.0.Wallbox_0.Settings.ChargeNOW`     | Принудительная зарядка; отключение ChargeManager.                                        |
 | `go-e-charger.0.Wallbox_0.Settings.ChargeCurrent` | Текущий ток, потребляемый ChargeNOW                                                      |
 | `go-e-charger.0.Wallbox_0.Settings.Charge3Phase`  | Выбирает однофазную или трехфазную зарядку на поддерживаемом оборудовании.               |
-| `go-e-charger.0.Wallbox_0.Settings.PhaseMode`     | `1` /`3` исправляет количество фаз, `0` переключается автоматически                       |
+| `go-e-charger.0.Wallbox_0.Settings.PhaseMode`     | `1` /`3` исправляет количество фаз, `0` переключается автоматически                      |
 
 Для дополнительной зарядки установите `ChargeManager` к `true` ChargeNOW заряжает устройство в соответствии с заданными параметрами. `ChargeCurrent` без учета имеющегося избытка. Два режима взаимоисключающие: включение одного выключает другой.
 
@@ -176,15 +210,19 @@ target current = floor(available power / 230 V / active phases)
 - `false` однофазная зарядка
 - `true` трехфазная зарядка
 
+Приложение go-e также предлагает собственное автоматическое переключение фаз зарядного устройства (`psm`, отображается как "auto"). Адаптер намеренно переопределяет его фиксированным одно- или трехфазным режимом (`psm` 1/2), как только ChargeNOW или ChargeManager начинает управлять зарядным устройством, потому что собственное переключение зарядного устройства вызывает проблемы с несколькими зарядными устройствами, подключенными к смещенным фазам. Переопределение записывается в журнал один раз. Пока зарядное устройство настроено на автоматическое переключение фаз, `Power.EnabledPhases` показывает фазы, на которых оно заряжается (0 в режиме ожидания).
+
 Поскольку в текущей реализации зарядка начинается, когда внутренний целевой ток превышает 9 А, эффективная начальная точка составляет 10 А. Это требует приблизительно 2,3 кВт в однофазном режиме или 6,9 кВт в трехфазном режиме после корректировки резерва и батареи. Таким образом, однофазный режим обеспечивает более широкий диапазон работы для небольших фотоэлектрических систем или при переменчивой погоде.
 
 ##### Автоматическое переключение фаз
 
 Включите **автоматическое переключение между 1- и 3-фазным режимом** для каждой настенной розетки (только для устройств 3-го поколения и старше, по умолчанию отключено), чтобы ChargeManager мог выбирать фазовый режим из доступного избытка:
 
-- После насыщения однофазной зарядки (превышения однофазного максимума) она переключается **на три фазы** , обеспечивая доступ к более высокому трехфазному лимиту.
-- Когда избыток тока больше не может поддерживать минимальный трехфазный режим (\~4,1 кВт при 6 А), он переключается **на однофазный режим** , поэтому уменьшающийся избыток тока продолжает заряжать однофазную сеть, вместо того чтобы остановиться.
-- Разница между этими пороговыми значениями плюс время задержки предотвращает быстрое переключение туда-обратно, которое каждый раз прерывало бы зарядку.
+- Он переключается **до трех фаз**, когда избыток мощности одновременно превышает максимум для одной фазы и 1,25 минимума для трех фаз (5175 Вт при 6-16 А), поэтому трехфазная зарядка начинается с запасом над собственным минимумом, а не непосредственно на нем.
+- Он переключается **на одну фазу**, когда избыток мощности падает ниже минимума для трех фаз (4140 Вт при 6 А), но при этом еще обеспечивает однофазную зарядку на минимальном уровне (1380 Вт при 6 А). Ниже этого порога не зарядит и одна фаза, поэтому зарядка останавливается вместо переключения.
+- Для переключения вверх больший избыток мощности должен сохраняться 1 минуту, для переключения вниз меньший избыток - 3 минуты. Трехфазная зарядка, которая иначе была бы остановлена из-за недостатка избытка мощности, переключается вниз немедленно. Переключение не происходит до истечения собственного минимального времени зарядного устройства между двумя переключениями (`mptwt`, по умолчанию 10 минут): каждое переключение вызывает у зарядного устройства паузу, а некоторые версии прошивки зависают во время этой паузы. Переключение, записанное, когда зарядка не выполняется (автомобиль ожидает разрешения, зарядка завершена или автомобиль не подключен), ничего не прерывает, поэтому не запускает это ожидание.
+- Количество фаз записывается в зарядное устройство только тогда, когда разрешение на зарядку активно (force state "on"). Это проверено на оборудовании 3-го поколения и новее с прошивкой 60.6, но еще не проверено на зарядных устройствах, которые поддерживают только HTTP API v1 (например, Gemini, HOME+). Пока зарядное устройство удерживается выключенным, количество фаз для следующего запуска только планируется: оно сразу следует за избытком мощности без выдержки, использует стартовый ток (10 А) вместо минимального, сразу рассчитывает силу зарядного тока и записывается сразу после следующего разрешения на зарядку. То же относится к фиксированному режиму фаз и к ChargeNOW.
+- Зарядное устройство, настроенное на собственное автоматическое переключение фаз (`psm`), принимается с тех фаз, на которых оно заряжает; пока оно не заряжает, стартовая фаза сразу выбирается из избытка мощности.
 
 Эта опция обеспечивает автоматическое переключение; `Settings.PhaseMode` выбирает его во время выполнения без перезапуска адаптера:
 
@@ -200,7 +238,7 @@ target current = floor(available power / 230 V / active phases)
 | --------- | ------------- | -------------------------------------------------------------------------------- |
 | `false`   | `false`       | Адаптер не заряжает                                                              |
 | `false`   | `true`        | Зарядка осуществляется в соответствии с рассчитанным избытком солнечной энергии. |
-| `true`    | `false`       | Принудительная зарядка при `ChargeCurrent`                                        |
+| `true`    | `false`       | Принудительная зарядка при `ChargeCurrent`                                       |
 
 При выключенных обоих режимах адаптер отключает только тот режим зарядки, который он сам себе задал. Зарядка, начатая через приложение go-e, кнопку на зарядном устройстве или по умолчанию, остается без изменений.
 
@@ -226,9 +264,9 @@ target current = floor(available power / 230 V / active phases)
 
 Для защиты общего предохранителя или линии электропитания, питающей несколько зарядных устройств, установите **максимальный суммарный зарядный ток** \[А] на странице стандартных настроек. Это общий бюджет для всей системы: суммарный зарядный ток **всех** зарядных устройств никогда не превышает его **ни** в ChargeManager, ни в ChargeNOW. В отличие от избытка солнечной энергии (измеряемого в ваттах), предохранитель защищается в **амперах** , поскольку линия электропитания, рассчитанная, например, на 20 А, пропускает 20 А независимо от того, заряжает ли зарядное устройство однофазное или трехфазное питание.
 
-Бюджет распределяется в порядке приоритета: сначала зарядные устройства ChargeNOW, затем зарядные устройства ChargeManager в порядке списка зарядных устройств. Зарядное устройство, которое больше не подходит, ограничивается оставшимся током или отключается, если даже его минимальное количество не помещается. Пока бюджет активен, зарядное устройство без подключенного транспортного средства остается выключенным и ничего не резервирует, поэтому несколько неактивных зарядных устройств, подключенных одновременно, никогда не превысят лимит до следующего цикла перепланирования, и неактивное зарядное устройство никогда не будет лишать питания то, которое уже заряжается.
+Бюджет распределяется в порядке приоритета: сначала wallbox с ChargeNOW, затем wallbox с ChargeManager в порядке списка wallbox. Wallbox, которая больше не помещается в бюджет, ограничивается оставшимся током или выключается, если даже ее минимум не помещается. Пока бюджет активен, wallbox без подключенного автомобиля отключена и ничего не резервирует (автомобиль считается подключенным в состояниях go-e charging, waiting for the car и charge finished), поэтому несколько незанятых wallbox, подключенных одновременно, никогда не смогут превысить предохранитель до того, как следующий цикл перепланирует нагрузку, а незанятая wallbox никогда не лишает питания уже заряжающуюся.
 
-Значение `0` (по умолчанию) отключает ограничение бюджета; в этом случае адаптер не устанавливает суммарный лимит, поэтому убедитесь, что сумма максимальных токов каждого настенного блока остается в пределах мощности вашей установки.
+Значение `0` отключает бюджет (активный бюджет требует не менее 6 А; новые экземпляры запускаются с 16 А). В этом случае адаптер не применяет общий предел, поэтому убедитесь, что сумма максимальных токов каждой wallbox остается в пределах мощности вашей установки.
 
 В режиме работы адаптер также **отслеживает фактически измеренный зарядный ток** : если зарядное устройство потребляет значительно меньше допустимого тока (например, автомобиль с более низким лимитом бортового зарядного устройства, автомобиль, почти полностью заряженный, или снижение мощности из-за температуры), его неиспользованный ток восстанавливается через несколько циклов и передается следующему зарядному устройству в порядке приоритета. Зарядное устройство поддерживает небольшой запас по сравнению с фактическим потреблением и получает на один ампер больше в каждом цикле, пока использует полученный ток, чтобы восстановить свой лимит. Для обеспечения безопасности зарядное устройство всегда _снижает_ мощность только для восстановления емкости — его контрольная мощность никогда не остается высокой, пока освобождаемые амперы отдаются, — поэтому суммарный ток никогда не может превысить предохранитель, даже если автомобиль внезапно снова увеличит потребление.
 
@@ -254,47 +292,45 @@ target current = floor(available power / 230 V / active phases)
 
 ### **WORK IN PROGRESS**
 
+- (HombachC) updated @iobroker/testing to 6.3.4
+
+### 1.12.2 (2026-11-26)
+
+- (typhosj) a charge release the adapter no longer requests is no longer counted as ignored: after the vehicle was unplugged, the charger reports the release as withdrawn by itself, the adapter wrote nothing and kept waiting for its last release - five minutes later the log said the release was ignored 30 times, and a later start at car state 4 could send the release only every 6 cycles from the first attempt on
+- (typhosj) ChargeManager: a phase switch written while no charge runs - together with the charge release, while the vehicle waits, has finished or is not plugged in - no longer holds back the next switch for the charger's minimum time between two switches; a start switched to one phase at the release used to wait ten minutes before it could go up to three phases
+- (HombachC) ChargeManager: documented that on firmware 60.6 a start phase switch does not count towards the charger's minimum time between two switches (`mptwt`), and added a regression test that a switch written before the car draws current does not block the next one
+
+### 1.12.1 (2026-11-26)
+
+- (HombachC) added support for firmware V60.4
+
+### 1.12.0 (2026-11-23)
+
+- (typhosj) ChargeManager: the automatic 1-/3-phase switching now keeps a real gap between switching up and switching back down - for a 16 A wallbox both thresholds used to be the same value
+- (typhosj) ChargeManager: the automatic phase switching no longer switches down to one phase when the surplus would not be enough for one-phase charging either, waits 1 minute before switching up and 3 minutes before switching down, and never switches again before the charger's own minimum time between two switches has passed - every switch costs the charger a pause, and on some firmware versions it hangs in that pause
+- (typhosj) ChargeManager: a three-phase charge whose surplus no longer carries three phases but still carries one now switches down to one phase instead of being stopped - the shutdown delay ran out before the 3-minute down dwell, so the charge stopped and restarted on one phase instead
+- (typhosj) the phase count is no longer switched while the charger is held off - neither by the automatic switching, nor by a fixed phase mode, nor by ChargeNOW. The new phase count is planned at once without the switching dwell, sizes the charging current right away and is written right after the next charge release. A switch without a release is never needed, starts the charger's minimum time between two switches, which can then block the switch the start needs, and left the go-e hanging in "min pause duration" for hours on some firmware versions. The info log reports a phase switch when it is written to the charger, the plan only at debug level
+- (typhosj) ChargeManager: before a charge starts, the automatic phase switching now plans with the start current (10 A) instead of the minimum current - a surplus between the three-phase minimum and the three-phase start (5520 to 6900 W with 8-16 A) kept the charger on three phases, where it never started, although one phase could have charged at full current
+- (typhosj) ChargeManager: a charger set to its own automatic phase switching (`psm` 0) now starts the automatic phase switching from the phases it charges on, or - while it does not charge - picks the start phase from the surplus right away; it used to be switched to one phase first, and the charger's minimum time between two switches then kept a sunny start on one phase for ten minutes
+- (HombachC) fixed ChargeNOW and ChargeManager never starting with the total current budget (`maxAmpTotal`) active when the charger reported car state 4 (charge finished / paused): the budget took only car states 2 and 3 as a connected vehicle, withdrew the release and logged "waiting for vehicle", and without a release the charger stays at car state 4; car state 4 now counts as a connected vehicle, as everywhere else in the adapter
+- (HombachC) the maximum total charging current across all wallboxes accepts 0 (budget disabled) again in the admin page, as its label and help say; values 1-5 A are refused; it is placed next to the maximum charging current per wallbox
+- (HombachC) clarified the labels and help texts of the maximum charging current per wallbox (`maxChargeCurrent`): it is the upper limit and default for each individual wallbox, not the installation fuse; a tighter per-box limit is set in the wallbox list, and the summed current is limited by the maximum total charging current
+
+### 1.11.0 (2026-11-22)
+
+- (HombachC) added grid meter input for ChargeManager: one signed grid power value (import positive, export negative) instead of PV generation and house consumption, with Negate, Ack-only and maximum age options (#919)
+- (HombachC) added Negate options for the solar power and home power consumption objects (#919)
+- (HombachC) reorganized the ChargeManager configuration page into the logical blocks surplus input, home battery and surplus control: options are placed next to the object they belong to, settings that do not apply to the selected surplus source or home battery mode are hidden, and all value fields show their unit (#919)
+- (HombachC) added support for chargers without HTTP API v1 (e.g. go-e Charger CORE / PRO, firmware 60.x): they are detected automatically and read and controlled over HTTP API v2 only; HTTP error answers (e.g. 404 for a disabled API, 401/403 for probable password protection) are now logged with a hint instead of asking to verify the IP address; a charger waiting for RFID/app authorization is logged once, and the new charger option "Start transaction without RFID on API-v2-only chargers (trx=0)" (off by default) can authorize it; rejections of API v2 writes are logged with the charger's reason; car states "Initializing" and "Unknown" are no longer shown as "Error"; these chargers are no longer asked for `ast`, `cbl` and `cards` (the go-e CORE 60.4 has none of them, and unknown keys are ignored); the cause of an HTTP 400 on a go-e CORE 60.4 is unknown, and as a safety net a charger that refuses the filtered status with HTTP 400 is read without filter; every HTTP request to a charger is logged at debug level with URL, HTTP status, duration and response length (#939)
+- (HombachC) a charger set to its own automatic phase switching (`psm` 0) is still switched to the fixed phase mode of the adapter on purpose - this is now logged once; `Power.EnabledPhases` shows the phases in use instead of 0 while the charger is set to automatic phase switching
 - (HombachC) moved the Sentry notice near the top of README.md to satisfy the repository checker (#938)
-- (hombach) updated iobroker/testing
-- (hombach) updated dependencies
+- (HombachC) updated iobroker/testing
+- (HombachC) updated dependencies
 
 ### 1.10.2 (2026-11-01)
 
 - (HombachC) added a migration guide from the go-e adapter (ioBroker.go-e) in English and German
 - (HombachC) fixed the RFID card energy (statistics.RFID<n>.chargedEnergy) on gen 3+ chargers freezing at the value read at adapter start: it is now read from the API V2 card keys in Wh precision, with an API V1 fallback refreshed every cycle (#889)
-
-### 1.10.1 (2026-10-31)
-
-- (HombachC) an unreachable charger (e.g. without power) is now shown offline: its info.connection turns false, live readings are cleared and it is left out of ChargeManager and current budget until it answers again; the error is logged once instead of every cycle
-- (HombachC) added read-only state info.ipAddress with the configured IP address of each charger
-- (HombachC) log messages now name a charger by its configured name (e.g. charger "WEST - Tesla" (192.168.11.181)) instead of its number; the number is only used when no name is configured
-- (typhosj) ChargeManager: new state `Settings.PhaseMode` switches between fixed one-phase, fixed three-phase and automatic phase switching at runtime; the instance option now only makes the automatic mode available
-
-### 1.10.0 (2026-10-29)
-
-- (HombachC) improved log message for invalid wallbox responses (no longer suggests checking the IP)
-- (HombachC) fixed maxAmpTotal config: default 16 A, max 64 A consistent between admin and code
-- (HombachC) fixed outdated native defaults in io-package.json (e.g. subtractSelfConsumption undefined on new installs)
-- (typhosj) with ChargeNOW and ChargeManager both off, the adapter no longer aborts a charge it did not start - a charge started from the go-e app, the button or after a charger restart used to be cut off in the next cycle, until the vehicle gave up
-- (typhosj) ChargeNOW now switches itself off when the vehicle is unplugged, and with the option above when the vehicle stops drawing power; it used to hold the charge release until switched off by hand, so the next vehicle plugged in started charging at the full ChargeNOW current. While ChargeNOW waits for a vehicle, nothing is sent to the charger
-- (typhosj) ChargeNOW and ChargeManager are now exclusive: switching one on switches the other off, instead of ChargeNOW silently taking precedence
-- (typhosj) a ChargeManager that takes over a charger - at adapter start or after ChargeNOW - continues a running charge at its current, with a fresh shutdown delay; it used to start from its previous state and could withdraw the release in its first cycle
-- (typhosj) ChargeManager: a charger in force state neutral, where it decides by itself and charges any vehicle, is now held off unless the adapter released it - firmware 60.6 comes back from every restart in that state, the go-e app sets it when a setting is saved, and firmware 59.4 and 60.6 set it when a vehicle is unplugged; the next vehicle used to charge at full power from the grid until the shutdown delay ran out. The release the charger reports in that state is no longer taken for one the adapter gave
-- (HombachC) fixed TypeError in log when a state change arrives for an unconfigured wallbox number
-
-### 1.9.0 (2026-10-28)
-
-- (solar0x) new states `Wallbox_X.Power.VoltageL1`, `VoltageL2` and `VoltageL3` show the voltage the charger measures on each grid phase, in V; all hardware generations. As in the go-e app, a single-phase supply with L and N swapped shows its N voltage as L1
-- (typhosj) new state `Wallbox_X.Power.GridFrequency` shows the grid frequency the charger measures, in Hz; hardware gen 3 and newer with HTTP API v2 enabled only, and it stays empty while the charger reports the frequency as unknown [#898]
-- (typhosj) new state `Wallbox_X.info.chargeState` explains why the charger is charging or not - waiting for a vehicle, charging the home battery first, not enough PV surplus, ramping up to the start current, charging, current budget exhausted, both modes off; every change of the reason is also logged once. A charger that never started used to leave no trace in the log, because most of these reasons were only logged together with a write to the charger
-- (typhosj) ChargeManager: new per-wallbox option to withdraw the charge release when the vehicle draws no power for 5 minutes - vehicles such as the Renault Zoe otherwise stay in charging mode, e.g. in the evening when the battery bonus keeps the release active (reported by a user)
-- (hombach) phase voltages and grid frequency are rounded to 2 decimal places
-- (hombach) updated dependencies
-
-### 1.8.1 (2026-10-11)
-
-- (typhosj) after an automatic switch from one to three phases the ChargeManager now continues at the power the car was charging with instead of the one-phase current; 16 A on one phase used to become 16 A on three phases (about 11 kW) and came down only one ampere per cycle, drawing the difference from the battery or the grid
-- (typhosj) after an automatic switch from three to one phase the ChargeManager now also continues at the power reached so far, capped at what the surplus carries on one phase; it used to keep the three-phase current, so a car plugged in while the charger still held three phases from the last charge took about a minute longer to start
 
 ## License
 

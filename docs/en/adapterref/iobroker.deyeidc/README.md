@@ -56,6 +56,10 @@ All product and company names or logos are trademarks™ or registered® tradema
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.5.0-alpha.0 (2026-11-28)
+
+- (raschy) Add Modbus RTU over TCP connection (PR XHunter74)
+
 ### 0.4.0 (2026-08-17)
 
 - (raschy) Compute module redesigned and expanded (PR XHunter74)
@@ -78,10 +82,6 @@ All product and company names or logos are trademarks™ or registered® tradema
 - (raschy) Control codes have been added for Modbus RTU requests
 - (raschy) Extended Debugging can be switched
 - (raschy) Modified method for offlineReset
-
-### 0.2.0 (2025-02-06)
-
-- (raschy) Dependabot run tracked manually
 
 ## License
 

@@ -62,8 +62,13 @@ of the used resources, so another instance does not get configured to the same p
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 4.1.1 (2026-11-29)
+* (@GermanBluefox) The adapter tests run with js-controller 8 again (4.1.0 was not published)
+
+### 4.1.0 (2026-11-29)
 * (@GermanBluefox) The tab in admin runs through the port of admin, the login of admin is accepted
+* (@GermanBluefox) Corrected paste: after something was selected in the terminal, the old selection was pasted instead of the current clipboard. Ctrl+Shift+V uses the paste of the browser now
+* (@GermanBluefox) Updated packages
 
 ### 4.0.2 (2026-10-14)
 * (@GermanBluefox) Admin 7.6.20+ is required. Compact mode no longer can exit the whole host process. The tests run on Windows and macOS too
@@ -89,15 +94,6 @@ of the used resources, so another instance does not get configured to the same p
 * (bluefox) Added possibility to run under a specified user on Linux
 * (bluefox) Implemented paste on right mouse click
 * (bluefox) Implemented authentication for the terminal
-
-### 3.0.0 (2026-04-12)
-* (bluefox) Migrated the adapter to Typescript
-* (bluefox) Added multiple terminal sessions
-
-### 2.0.1 (2023-09-18)
-* (bluefox) xterm library updated
-* (bluefox) Move Lets encrypt settings to acme adapter
-* (bluefox) Minimal supported node.js version is 16
 
 ## License
 MIT License

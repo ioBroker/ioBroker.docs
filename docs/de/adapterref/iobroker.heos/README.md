@@ -3,21 +3,73 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.heos/README.md
 title: ioBroker.heos
-hash: mbV2UYF6gDlLGjFs3rWtlbbHSw0cDuEDOz7Rr073IwA=
+hash: Rpc6npAz5/YjiTzaiIzuwaAoNHCAsTtJfCNQAdzZKX8=
 ---
 ![Logo](../../../en/adapterref/iobroker.heos/admin/heos.png)
 
-![NPM-Version](http://img.shields.io/npm/v/iobroker.heos.svg)
+![NPM-Version](https://img.shields.io/npm/v/iobroker.heos.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.heos.svg)
-![Anzahl der Installationen (aktuell)](http://iobroker.live/badges/heos-installed.svg)
-![Anzahl der Installationen (stabil)](http://iobroker.live/badges/heos-stable.svg)
-![Abhängigkeitsstatus](https://img.shields.io/david/withstu/iobroker.heos.svg)
-![Bekannte Schwachstellen](https://snyk.io/test/github/withstu/ioBroker.heos/badge.svg)
+![Anzahl der Installationen (aktuellste)](https://iobroker.live/badges/heos-installed.svg)
+![Anzahl der Installationen (stable)](https://iobroker.live/badges/heos-stable.svg)
+![Bekannte Sicherheitslücken](https://snyk.io/test/github/withstu/ioBroker.heos/badge.svg)
 ![NPM](https://nodei.co/npm/iobroker.heos.png?downloads=true)
 
 # ioBroker.heos
 
-Der Adapter ermöglicht die Steuerung von HEOS über ioBroker.
+Steuern Sie Ihre HEOS-Lautsprecher und Receiver (Denon, Marantz) über ioBroker: Wiedergabe starten und pausieren, Lautstärke, Stummschaltung, Gruppen, Favoriten, Playlists und die aktuelle Wiedergabe.
+
+## Schnellstart
+
+1. **Installieren** Sie den Adapter im ioBroker-Admin (Adapter → nach "heos" suchen) und legen Sie eine Instanz an.
+2. **Optional: Geben Sie Ihr HEOS-Konto ein** (Reiter "Account settings"). Es wird nur für Ihre Favoriten (Presets) und Playlists benötigt. Alles andere funktioniert ohne Konto.
+3. **Speichern und starten.** Der Adapter findet Ihre HEOS-Geräte selbstständig im Netzwerk. Nach einigen Sekunden erscheint jedes Gerät unter `heos.0.players.<player id>`.
+4. **Verwenden Sie es.** Die wichtigsten Datenpunkte jedes Players:
+
+| Zustand                                                | Was es tut                                        |
+| ------------------------------------------------------ | ------------------------------------------------- |
+| `play`, `pause`, `stop`, `next`, `prev`                | Schaltflächen für die Wiedergabe                  |
+| `volume`                                               | Lautstärke 0–100                                  |
+| `muted`                                                | Stummschaltung ein/aus                            |
+| `current_title`, `current_artist`, `current_image_url` | Was gerade abgespielt wird                        |
+| `power`                                                | Gerät ein/Standby (nur bei unterstützten Geräten) |
+
+**Quick Select** (nur bei einigen Modellen, z. B. Denon Home, Denon Home Sound Bar 550, HEOS Bar, AV-Receiver): `quick_select_supported` zeigt an, ob ein Player es unterstützt. Falls ja, enthält der Ordner `quick_selects` für jeden Quick Select einen Eintrag mit dem Namen aus der HEOS-App, einen `play`-Button zum Aufrufen und einen `save`-Button, um den aktuellen Zustand dort zu speichern. Was gespeichert wird, hängt vom Gerät ab (z. B. Eingang, Klangmodus, Lautstärke).
+
+**Gruppen-Presets** (HEOS 3.34 oder neuer): In der HEOS-App gespeicherte Gruppen erscheinen im Ordner `group_presets`, jeweils mit ihrem Namen, den Playern, deren Player-IDs (`pids`; Player, die nicht verfügbar sind, fehlen), dem aktuellen Zustand (Active, Inactive, Disabled) und einem `apply`-Button, der die Player gruppiert. `group_presets_supported` zeigt an, ob Ihr HEOS-System es unterstützt. HEOS speichert im Preset keinen Gruppenleiter. Um einen auszuwählen, schreiben Sie eine Player-ID des Presets in `leader`, bevor Sie `apply` drücken (leer = HEOS entscheidet). Der Adapter bestätigt einen gültigen Wert mit `ack`. Eine Player-ID, die nicht Teil des Presets ist, wird nur als Warnung protokolliert. Der Wert bleibt beim Aktualisieren der Presets erhalten. `state` wird vom Gerät gemeldet und nach `apply` nicht immer aktualisiert.
+
+**AV-Receiver (Denon, Marantz):** Dieser Adapter steuert alles, was über HEOS läuft (Streaming, Gruppen, Favoriten, aktuelle Wiedergabe). Für den Receiver selbst – Eingänge, Zonen, Klangmodi, Kanalpegel – verwenden Sie zusätzlich den [Denon/Marantz-Adapter](https://github.com/iobroker-community-adapters/ioBroker.denon). Beide Adapter können gleichzeitig laufen.
+
+Um Ihre Favoriten abzuspielen, drücken Sie einmal `heos.0.sources.1028.browse`. Der Adapter legt dann für jeden Favoriten unter `heos.0.sources.1028` einen `play`-Button an. Für Playlists verwenden Sie `heos.0.sources.1025.browse`.
+
+### Keine Player gefunden?
+
+- ioBroker und die HEOS-Geräte müssen im **gleichen Netzwerk** sein. Die Suche verwendet Multicast (SSDP), der zwischen VLANs/Subnetzen oder durch ein Docker-Bridge-Netzwerk häufig blockiert wird.
+- **ioBroker in Docker**: Verwenden Sie den Netzwerkmodus `host` oder `macvlan`, oder geben Sie die IP-Adresse eines HEOS-Geräts unter "Advanced settings → preferred IP addresses" ein. Ein Gerät genügt, da es alle anderen meldet.
+- Die Geräte müssen Verbindungen auf **TCP-Port 1255** annehmen (kann in den erweiterten HEOS-Einstellungen deaktiviert werden, `https://<device-ip>/settings/`).
+
+## Einstellungen erklärt
+
+**Account settings**
+
+- **Username / Password**: Ihr HEOS-Konto. Nur für Favoriten und Playlists nötig.
+
+**General settings**
+
+- **Queue settings**: Was passiert, wenn Sie eine Playlist starten: jetzt abspielen, als Nächstes abspielen, am Ende anhängen oder die Warteschlange ersetzen und abspielen.
+- **Command scope**: Welche Player einen `scope/[cmd]`-Befehl erhalten (alle Player, alle Gruppenleiter oder die Player-IDs in `heos.0.command_scope_pid`).
+- **Volume step**: Um wie viel `volume_up` / `volume_down` die Lautstärke ändern.
+- **Automatic playback**: Startet automatisch die Wiedergabe, nachdem ein Player verbunden oder die Stummschaltung aufgehoben wurde. Sie können dies pro Player mit dem Datenpunkt `auto_play` deaktivieren.
+- **Mute on regex**: Schaltet den Player stumm, solange die Titelinformationen dem Textmuster entsprechen, z. B. um Werbung stummzuschalten. Beispiel für Spotify: `spotify:ad:|Advertisement`.
+- **Reboot on failure**: Startet ein HEOS-Gerät neu, wenn der Adapter erkennt, dass es nicht mehr ordnungsgemäß antwortet.
+
+**Advanced settings** – normalerweise müssen Sie hier nichts ändern.
+
+- **Heartbeat**: Wie oft (ms) die Verbindung geprüft wird und wie viele fehlgeschlagene Prüfungen erlaubt sind, bevor neu verbunden wird.
+- **Search**: Wie lange (ms) und wie oft (ms) der Adapter nach Geräten sucht.
+- **Reconnect / Request timeout**: Wartezeit vor dem Neuverbinden (ms) und für eine Antwort vom Gerät (s).
+- **Network**: UDP-Quellport für die Gerätesuche (0 = automatisch), bevorzugte IP-Adressen (durch Komma getrennt, werden verwendet, wenn die automatische Suche fehlschlägt) und die Option, die automatische Suche komplett abzuschalten. **Encrypted connection**: Verbindet sich per TLS über Port 1265 statt Port 1255 (HEOS 3.67 oder neuer). Nur nötig, wenn Port 1255 auf Ihren Geräten deaktiviert ist oder Sie eine verschlüsselte Verbindung wünschen. Port 1265 ist auf den Geräten standardmäßig deaktiviert. Aktivieren Sie ihn pro Gerät in der HEOS-App (My Devices → Advanced Settings) oder unter `https://<device IP>/settings/`. Andernfalls wird die Verbindung abgelehnt.
+
+Der Player-Datenpunkt `ignore_broadcast_cmd` legt fest, ob ein Player Befehle ignoriert, die an alle Player gesendet werden (z. B. `player/set_mute&state=on` oder die `play`-Buttons von Presets/Playlists).
 
 ## Haftungsausschluss
 
@@ -25,20 +77,11 @@ HEOS, DENON und Marantz sind Marken von D\&M Holdings Inc. Die Entwickler dieses
 
 ## Referenz
 
-Die verwendete HEOS-API ist hier dokumentiert: <https://rn.dmglobal.com/euheos/HEOS_CLI_ProtocolSpecification_2021.pdf>
+Die verwendete HEOS-API (HEOS CLI) ist hier dokumentiert: <https://rn.dmglobal.com/usmodel/HEOS_CLI_ProtocolSpecification-Version-1.24.pdf>
 
-## Netzwerkanforderungen
+## Erweiterte Nutzung
 
-Das SSDP-Protokoll dient der Spielersuche. UPnP benötigt Multicast-Zugriff auf die IP-Adresse 239.255.255.250:1900 sowie die entsprechenden IGMP-Nachrichten. Der Quellport für den Empfang von SSDP-Nachrichten kann in den Adaptereinstellungen konfiguriert werden (Standardeinstellung: ). `0` (Das bedeutet, dass der Port automatisch ausgewählt wird.) Weitere Details: <https://support.denon.com/app/answers/detail/a_id/4717/~/network-requirements-for-heos> Für den API-Zugriff auf die HEOS Player verwendet der Adapter den Port `1255` Die
-
-## Konfiguration
-
-- **AutoPlay** : Spielt Musik automatisch ab, sobald der Player verbunden ist oder die Stummschaltung aufgehoben wird. Kann global in den Einstellungen konfiguriert werden. Wenn die Funktion global aktiviert ist, kann sie für einen bestimmten Player deaktiviert werden. `auto_play` Die
-- **Befehlsbereich** : Definiert, für welche Spieler der Befehl gilt. `scope/[cmd]` Der Befehlsstatus wird gesendet an: Alle Spieler, alle führenden Spieler oder alle Spieler-IDs (PIDs) im durch Kommas getrennten Status. `heos.0.command_scope_pid`
-- **Stummschaltung per Regex** : In den Einstellungen können Sie eine Funktion aktivieren, die den Player basierend auf einem Regex-Treffer in den Songinformationen stummschaltet. Dies kann verwendet werden, um Werbung automatisch stummzuschalten. Für Spotify können Sie beispielsweise folgenden Regex verwenden: `spotify:ad:|Advertisement` Die
-- **ignore\_broadcast\_cmd** : Dieser Player-Status konfiguriert, ob der Player Befehle an alle Player ignorieren soll, z. B. player/set\_mute\&state=on oder das Drücken der Wiedergabetaste für Voreinstellungen/Wiedergabelisten.
-
-## Staaten und ihre Bedeutungen
+### Staaten und ihre Bedeutungen
 
 ### Befehlszustand
 
@@ -100,7 +143,8 @@ Die Suchfunktion funktioniert nicht bei allen Anbietern. Spotify und Amazon Musi
 
 [Der SayIt-Adapter](https://github.com/ioBroker/ioBroker.sayit) wird unterstützt.
 
-![Sag es](docs/media/sayit.png)![Sayit-Konfiguration](../../../en/adapterref/iobroker.heos/docs/media/sayit-config.png)
+![Sag es](../../../en/adapterref/iobroker.heos/docs/media/sayit.png)
+![Sayit-Konfiguration](../../../en/adapterref/iobroker.heos/docs/media/sayit-config.png)
 
 ## Material UI
 
@@ -131,7 +175,8 @@ Die Suchfunktion funktioniert nicht bei allen Anbietern. Spotify und Amazon Musi
 - Öffnen Sie die Datei: [presets\_view.json](https://github.com/withstu/ioBroker.heos/blob/main/docs/vis/views/presets_view.json)
 - Ansicht in VIS importieren
 
-![Voreinstellungen konfigurieren](docs/media/presets-config.png)![Voreinstellungen](../../../en/adapterref/iobroker.heos/docs/media/presets.png)
+![Voreinstellungen konfigurieren](../../../en/adapterref/iobroker.heos/docs/media/presets-config.png)
+![Voreinstellungen](../../../en/adapterref/iobroker.heos/docs/media/presets.png)
 
 ### Warteschlange
 
@@ -147,7 +192,9 @@ Die Suchfunktion funktioniert nicht bei allen Anbietern. Spotify und Amazon Musi
 - Browseransicht: [browse\_view.json](https://github.com/withstu/ioBroker.heos/blob/main/docs/vis/views/browse_view.json)
 - Browse-HTML-Generierungsskript: [browse.js](https://github.com/withstu/ioBroker.heos/blob/main/docs/vis/scripts/browse.js)
 
-![Widget durchsuchen](docs/media/browse-widget.png)![Quellen durchsuchen](docs/media/browse-sources.png)![TuneIn durchsuchen](../../../en/adapterref/iobroker.heos/docs/media/browse-tunein.png)
+![Widget durchsuchen](../../../en/adapterref/iobroker.heos/docs/media/browse-widget.png)
+![Quellen durchsuchen](../../../en/adapterref/iobroker.heos/docs/media/browse-sources.png)
+![TuneIn durchsuchen](../../../en/adapterref/iobroker.heos/docs/media/browse-tunein.png)
 
 Alternativ können Sie das Skript von Uhula verwenden: <https://forum.iobroker.net/post/498779>
 
@@ -156,25 +203,43 @@ Alternativ können Sie das Skript von Uhula verwenden: <https://forum.iobroker.n
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (cavernerg) Encrypted connection: README and settings help explain that port 1265 has to be enabled on the devices first
+* (cavernerg) Group presets: new states `pids` (player ids of the preset) and `leader` (optional player id that leads the group when the preset is applied, confirmed with ack if it is a player of the preset)
+* (cavernerg) Group presets: a second `apply` of the same preset was skipped or logged as "Response timed out" (the request time of `apply_group_preset` was never cleared)
+
+### 3.3.0 (2026-11-27)
+* (Schimi1983) Player timers use the adapter timer functions, so they are cleaned up reliably when the adapter stops
+* (Schimi1983) Fix warnings "State ...quick_selects.<n>.connected has no existing object" on start/stop
+* (Schimi1983) Player objects are only written when they are new or changed (less load on start and on player changes, history/smartName settings are kept)
+* (withstu) Update dependencies
+* (Schimi1983) README: quick start, troubleshooting and plain-language explanation of all settings; removed dead badge, updated API link to spec v1.24
+* (Schimi1983) Settings: the heartbeat interval field was labelled "Volume step"
+* (Schimi1983) Fix state metadata: buttons are write-only, `volume_lock` uses role `switch`, `connected_ip` uses role `info.ip`, `group_volume` gets range 0-100, valid time units
+* (Schimi1983) Remove roles from folder objects, set `dataSource` to `push`, translate the heartbeat header in the settings
+* (Schimi1983) New player state `update_available`: shows if a firmware update is available (checked on connect and once a day)
+* (Schimi1983) README: hint to the Denon/Marantz adapter for receiver functions (inputs, zones, sound modes)
+* (cavernerg) fix: do not share one array between preferred and next connect IPs
+* (cavernerg) fix: refill connect list when SSDP discovery is disabled
+* (cavernerg) fix: abandon startPlayers when the connection changed meanwhile
+* (Schimi1983) Quick Select: new player state `quick_select_supported` and folder `quick_selects` with name, `play` and `save` button per Quick Select (only on supported devices)
+* (Schimi1983) Group presets: new folder `group_presets` with name, players, state and `apply` button per preset from the HEOS app, plus indicator `group_presets_supported`
+* (Schimi1983) New option "Encrypted connection" (TLS, port 1265) in the advanced settings, for HEOS 3.67 or newer
+
+### 3.2.4 (2026-10-04)
+* (withstu) Update dependencies
+* (withstu) Fix #549
+
+### 3.2.3 (2026-09-27)
+* (withstu) Fix cover colors
+* (withstu) Update dependencies
+
 ### 3.2.2 (2026-08-19)
 * (withstu) Fix repository checker findings
 
 ### 3.2.1 (2026-08-19)
 * (withstu) Package update
 * (withstu) Improve number casting
-
-### 3.2.0 (2026-08-12)
-* (withstu) add flag to disable SSDP discovery
-* (withstu) fixing iobroker checks
-
-### 3.1.0 (2026-07-28)
-* (withstu) improve error handling for sign in if webservice unreachable
-
-### 3.0.5 (2026-07-28)
-* (copilot) Adapter requires node.js >= 22 now
-* (withstu) improve error handling for sign in if webservice unreachable
-
-[Older changelogs can be found there](https://github.com/withstu/ioBroker.heos/blob/main/CHANGELOG_OLD.md)
 
 ## License
 MIT License

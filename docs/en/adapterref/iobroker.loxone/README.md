@@ -727,6 +727,10 @@ Native value from ioBroker &gt; Objects
     ### **WORK IN PROGRESS**
 -->
 
+### **WORK IN PROGRESS**
+
+- (@GermanBluefox) The port of the Miniserver (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
+
 ### 4.0.2 (2026-03-25)
 
 - (raintonr) Better handling of ack timeouts from Loxone (#751)

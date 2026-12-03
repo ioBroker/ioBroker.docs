@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.solectrus-influxdb/docs/en/README.md
 title: SOLECTRUS InfluxDB-Adapter - Dokumentation
-hash: M5C7ma4qoq4JlS6jhIg/8YWp8q4pzZtSGXKHPwkKlqk=
+hash: mhTnR0//gCkljOounIKPAzUwqBWB7rHVH54gc5VJ0vI=
 ---
 # SOLECTRUS InfluxDB-Adapter – Dokumentation
 
@@ -49,15 +49,15 @@ Die Felder für URL und Token werden anschließend gesperrt. Anmeldeinformatione
 
 ### Felder
 
-| Feld                 | Beschreibung                                                                                                                           |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Berechtigung         | **Keine** (Option A) oder Anmeldeinformationen „Benutzername & Passwort“ (Option B)                                                    |
-| URL                  | InfluxDB 2.x Serveradresse ohne Port, z. B. `http://192.168.1.10`                                                                       |
+| Feld                 | Beschreibung                                                                                                                             |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Berechtigung         | **Keine** (Option A) oder Anmeldeinformationen „Benutzername & Passwort“ (Option B)                                                      |
+| URL                  | InfluxDB 2.x Serveradresse ohne Port, z. B. `http://192.168.1.10`                                                                        |
 | Hafen                | Standard `8086` Die `0` = Standardport des Protokolls (z. B. 443 für HTTPS hinter einem Reverse-Proxy). Ein Port in der URL hat Vorrang. |
-| Organisation         | Ihre InfluxDB-Organisation                                                                                                             |
-| Eimer                | Ziel-Bucket für Zeitreihendaten                                                                                                        |
-| Token                | API-Token mit **Schreibberechtigung**                                                                                                  |
-| Abfrageintervall (s) | Wie häufig werden die Sensorwerte erfasst (5-30 Sekunden)                                                                              |
+| Organisation         | Ihre InfluxDB-Organisation                                                                                                               |
+| Eimer                | Ziel-Bucket für Zeitreihendaten                                                                                                          |
+| Token                | API-Token mit **Schreibberechtigung**                                                                                                    |
+| Abfrageintervall (s) | Wie häufig werden die Sensorwerte erfasst (5-30 Sekunden)                                                                                |
 
 Der Adapter überprüft die Verbindung beim Start durch Schreiben eines Testpunkts. Der Verbindungsstatus wird angezeigt in `info.connection` Die
 
@@ -101,12 +101,12 @@ Klicken Sie auf **Hinzufügen** (Expertenmodus) oder wählen Sie einen vorhanden
 | Einstellung                               | Beschreibung                                                                                                                                                                                                                                                                                                                                                                                                                                               | Modus              |
 | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
 | Ermöglicht                                | Sensor aktivieren/deaktivieren                                                                                                                                                                                                                                                                                                                                                                                                                             | Standard + Experte |
-| Intern                                    | Spiegelt den aktuellen Wert wider und hält die Überwachung aktiv, überspringt aber Schreibvorgänge in InfluxDB. Standard: `false` Die                                                                                                                                                                                                                                                                                                                       | Experte            |
+| Intern                                    | Spiegelt den aktuellen Wert wider und hält die Überwachung aktiv, überspringt aber Schreibvorgänge in InfluxDB. Standard: `false` Die                                                                                                                                                                                                                                                                                                                      | Experte            |
 | ioBroker Quellstatus                      | Der Quellzustand, aus dem Werte gelesen werden sollen. Verwenden Sie die Schaltfläche **„Auswählen** “, um die Objektstruktur zu durchsuchen.                                                                                                                                                                                                                                                                                                              | Standard + Experte |
-| Nur auf Wechselgeld schreiben             | Der Wert wird nicht im Erfassungsintervall, sondern jedes Mal bei einer Änderung des Quellzustands mit dem Zeitpunkt dieser Änderung ( **zuletzt geändert** ) geschrieben. `lc` Eine Datenquelle, die denselben Wert wiederholt, ist sinnlos. Sie ist für Werte gedacht, die sich selten ändern, wie z. B. Fahrzeugsensoren. Nicht für JSON-Sensoren. Standardmäßig deaktiviert, für Fahrzeugsensoren aktiviert.                                            | Standard + Experte |
+| Nur auf Wechselgeld schreiben             | Der Wert wird nicht im Erfassungsintervall, sondern jedes Mal bei einer Änderung des Quellzustands mit dem Zeitpunkt dieser Änderung ( **zuletzt geändert** ) geschrieben. `lc` Eine Datenquelle, die denselben Wert wiederholt, ist sinnlos. Sie ist für Werte gedacht, die sich selten ändern, wie z. B. Fahrzeugsensoren. Nicht für JSON-Sensoren. Standardmäßig deaktiviert, für Fahrzeugsensoren aktiviert.                                           | Standard + Experte |
 | Ordner/Gruppe                             | Optionaler Gruppenname für die Sensorliste links. Leerer Wert = **Nicht gruppiert** . Standardmäßig werden Sensoren in ihrem HELIOS-Ordner (z. B. „ **Batterie“** ) angezeigt. Ältere, nicht standardmäßige Sensoren und neu erstellte Sensoren im Expertenmodus werden unter **„Benutzerdefinierte Sensoren“** angezeigt.                                                                                                                                 | Experte            |
 | Sensorname                                | Anzeigename (wird auch für die ioBroker-Status-ID verwendet unter `sensors.*`)                                                                                                                                                                                                                                                                                                                                                                             | Experte            |
-| Einheit                                   | Physikalische Einheit des Sensorwertes (z. B. `W`, `°C`, `%`, `A` Automatisch aus dem ioBroker-Status erkannt. `common.unit` wenn ein Quellstatus ausgewählt ist. Standardmäßig `W` Wenn keine Einheit konfiguriert ist. Kann im Expertenmodus manuell überschrieben werden.                                                                                                                                                                                  | Experte            |
+| Einheit                                   | Physikalische Einheit des Sensorwertes (z. B. `W`, `°C`, `%`, `A` Automatisch aus dem ioBroker-Status erkannt. `common.unit` wenn ein Quellstatus ausgewählt ist. Standardmäßig `W` Wenn keine Einheit konfiguriert ist. Kann im Expertenmodus manuell überschrieben werden.                                                                                                                                                                               | Experte            |
 | Maximalwert                               | Plausibilitätsgrenze pro Sensor. Wird diese überschritten, wird stattdessen der letzte gültige Wert gesendet und eine Warnung protokolliert. **0 = deaktiviert** (Standard).                                                                                                                                                                                                                                                                               | Experte            |
 | Zeitüberschreitung (min, 0 = deaktiviert) | Wird innerhalb dieses Zeitraums kein neuer Wert empfangen: Ist der aktuelle Wert **ungleich null** , wird eine Warnung protokolliert und der Zeitstempel in der Übersicht **orange** angezeigt; ist der aktuelle Wert **0** , wird stattdessen eine Informationsmeldung protokolliert und die nächste Prüfung nach **60 Minuten** durchgeführt. **0 = deaktiviert** . Standard: `60`. Muss größer sein als das Aktualisierungsintervall des Quelladapters. | Experte            |
 | Datentyp                                  | `int`, `float`, `bool`, `string`, oder `json` (JSON-Array)                                                                                                                                                                                                                                                                                                                                                                                                 | Experte            |
@@ -119,13 +119,13 @@ Mindestens ein Sensor muss aktiviert sein, damit Daten geschrieben werden könne
 
 SOLECTRUS unterstützt bis zu **5 Autos** . Jedes Auto `n` (1–5) hat einen Ordner **Elektroauto** mit diesen Sensoren:
 
-| Sensor                              | Bedeutung            | Typ      |
-| ----------------------------------- | -------------------- | -------- |
-| `CAR_BATTERY_SOC_n`                 | Ladezustand (%)      | schweben |
-| `CAR_ODOMETER_n`                    | Kilometerzähler (km) | schweben |
-| `CAR_RANGE_n`                       | Restreichweite (km)  | schweben |
-| `CAR_CONNECTED_n`                   | Auto angeschlossen   | bool     |
-| `CAR_LATITUDE_n` /`CAR_LONGITUDE_n` | Lage (Grad)          | schweben |
+| Sensor                               | Bedeutung            | Typ      |
+| ------------------------------------ | -------------------- | -------- |
+| `CAR_BATTERY_SOC_n`                  | Ladezustand (%)      | schweben |
+| `CAR_ODOMETER_n`                     | Kilometerzähler (km) | schweben |
+| `CAR_RANGE_n`                        | Restreichweite (km)  | schweben |
+| `CAR_CONNECTED_n`                    | Auto angeschlossen   | bool     |
+| `CAR_LATITUDE_n` / `CAR_LONGITUDE_n` | Lage (Grad)          | schweben |
 
 Auto 1 schreibt in die Messung `car`, Autos 2–5 bis `car_2` …`car_5` Ein Auto meldet seine Werte nur, solange es online ist, daher haben diese Sensoren **die Option „Nur schreiben bei Änderung“ aktiviert** und die Option „Lebend-Timeout“ deaktiviert (`0` Jeder Messwert erreicht InfluxDB nur einmal, und zwar mit dem Zeitpunkt der Änderung, anstatt alle 5 Sekunden mit der aktuellen Zeit.
 
@@ -261,12 +261,14 @@ Der Quellzustand muss ein JSON-Array von Objekten enthalten. Jedes Objekt muss e
 
 ### Standard-Vorhersagesensoren
 
-Der Adapter wird mit drei vorkonfigurierten Wettervorhersagesensoren geliefert:
+Der Adapter wird mit fünf vorkonfigurierten Prognosesensoren ausgeliefert:
 
 | Sensor                               | Messung                      | Feld          | Typ      | JSON-Feld  |
 | ------------------------------------ | ---------------------------- | ------------- | -------- | ---------- |
 | Wechselrichter-Leistungsprognose     | `inverter_forecast`          | `power`       | int      | `y`        |
 | INVERTER\_POWER\_FEARDASTE\_CLEARSKY | `inverter_forecast_clearsky` | `power`       | int      | `clearsky` |
+| INVERTER\_POWER\_FORECAST\_MIN       | `inverter_forecast`          | `power_min`   | int      | `y_min`    |
+| INVERTER\_POWER\_FORECAST\_MAX       | `inverter_forecast`          | `power_max`   | int      | `y_max`    |
 | TEMPERATURVORHERSAGE IM FREIEN       | `outdoor_forecast`           | `temperature` | schweben | `temp`     |
 
 Im **Automatikmodus** erkennt ein einzelner JSON-Sensor alle vorhandenen Felder und schreibt sie automatisch. Sie müssen lediglich einen Sensor aktivieren und ihn auf den JSON-Quellzustand verweisen.
@@ -319,6 +321,7 @@ Der Adapter erkennt automatisch alle verfügbaren Felder in den JSON-Daten und s
 
 - `y` ->`inverter_forecast.power` (immer verfügbar)
 - `clearsky` ->`inverter_forecast_clearsky.power` (nur pvnode)
+- `y_min` / `y_max` -> `inverter_forecast.power_min` / `power_max` (Schwankungsbereich, nur pvnode Plus)
 - `temp` ->`outdoor_forecast.temperature` (nur pvnode)
 
 ### Schritt 4: In InfluxDB überprüfen
@@ -359,12 +362,12 @@ Wenn diese Option aktiviert ist, erscheinen zwei zusätzliche Registerkarten:
 
 Spiegelt einen einzelnen ioBroker-Status wider. Optional kann ein Wert aus einer JSON-Nutzlast mithilfe von JSONPath extrahiert werden.
 
-| Einstellung                     | Beschreibung                                                |
-| ------------------------------- | ----------------------------------------------------------- |
-| ioBroker Quellstatus            | Der Staat soll spiegeln                                     |
+| Einstellung                     | Beschreibung                                                 |
+| ------------------------------- | ------------------------------------------------------------ |
+| ioBroker Quellstatus            | Der Staat soll spiegeln                                      |
 | JSONPath (optional)             | Extrahieren Sie einen verschachtelten Wert, z. B. `$.apower` |
 | Datentyp                        | `number` (Standard), `boolean`, `string`, oder `mixed`       |
-| Klemme den negativen Wert auf 0 | Negative Ausgabewerte durch 0 ersetzen                      |
+| Klemme den negativen Wert auf 0 | Negative Ausgabewerte durch 0 ersetzen                       |
 
 ### Formelmodus
 
@@ -398,7 +401,7 @@ Berechnet einen Wert aus mehreren benannten Eingaben mithilfe eines mathematisch
 | `IF(cond, then, else)` | Konditional                   | `IF(soc > 80, surplus, 0)` |
 | `abs(v)`               | Absolutwert                   | `abs(-5)` = 5              |
 | `round(v)`             | Auf ganze Zahl runden         | `round(3.7)` = 4           |
-| `floor(v)` /`ceil(v)`  | Abrunden / Aufrunden          | `floor(3.7)` = 3           |
+| `floor(v)` / `ceil(v)` | Abrunden / Aufrunden          | `floor(3.7)` = 3           |
 | `pow(base, exp)`       | Leistung                      | `pow(2, 3)` = 8            |
 
 ### Zustandsfunktionen (fortgeschritten)
@@ -449,7 +452,7 @@ Dies ist nützlich für:
 | Einstellung | Beschreibung                                  |
 | ----------- | --------------------------------------------- |
 | Eingaben    | Benannte Variablen (gleich dem Formelmodus)   |
-| Datentyp    | `string` oder `boolean`                        |
+| Datentyp    | `string` oder `boolean`                       |
 | Regeln      | Geordnete Liste von Bedingungs-/Ausgabepaaren |
 
 ### Regeln
@@ -589,11 +592,11 @@ Der **Benachrichtigungs-** Tab ist standardmäßig ausgeblendet. Aktivieren Sie 
 
 ### Auslöser
 
-| Ereignis                                                    | Beschreibung                                                                                                                                                                                                                                                                                                                   |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **InfluxDB-Verbindungsfehler / Wiederherstellung**          | **❗** Wird beim ersten Verbindungsabbruch gesendet und **✅** erneut, wenn die Verbindung wiederhergestellt ist.                                                                                                                                                                                                                |
-| **Sensor aktiv Zeitüberschreitung**                         | **⚠️** Wird gesendet, wenn ein Sensor innerhalb des konfigurierten Timeouts keine Aktualisierung liefert (nur für Werte ungleich Null)                                                                                                                                                                                         |
-| **Formel lebt Auszeit**                                     | **⚠️** Wird gesendet, wenn ein Eingabeparameter eines Formelelements mit eigenem Timeout (nicht von einem aktivierten Sensor verwendet) innerhalb des Timeouts keine Aktualisierung liefert (nur für Werte ungleich Null); gleiche Optionen und Drosselung wie für Sensoren                                                    |
+| Ereignis                                                   | Beschreibung                                                                                                                                                                                                                                                                                                                   |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **InfluxDB-Verbindungsfehler / Wiederherstellung**         | **❗** Wird beim ersten Verbindungsabbruch gesendet und **✅** erneut, wenn die Verbindung wiederhergestellt ist.                                                                                                                                                                                                                |
+| **Sensor aktiv Zeitüberschreitung**                        | **⚠️** Wird gesendet, wenn ein Sensor innerhalb des konfigurierten Timeouts keine Aktualisierung liefert (nur für Werte ungleich Null)                                                                                                                                                                                         |
+| **Formel lebt Auszeit**                                    | **⚠️** Wird gesendet, wenn ein Eingabeparameter eines Formelelements mit eigenem Timeout (nicht von einem aktivierten Sensor verwendet) innerhalb des Timeouts keine Aktualisierung liefert (nur für Werte ungleich Null); gleiche Optionen und Drosselung wie für Sensoren                                                    |
 | **Maximalwert überschritten** (`notifyOnMaxValueExceeded`) | **⚠️** Wird gesendet, wenn ein Sensorwert den konfigurierten Maximalwert überschreitet; maximal einmal pro Stunde und Sensor.                                                                                                                                                                                                  |
 | **JSON-Feld fehlt** (`notifyOnJsonFieldMissing`)           | **⚠️** Wird einmal pro Sitzung gesendet, wenn ein bekanntes JSON-Feld (`y`, `clearsky`, `temp`) fehlt vollständig in den Quelldaten – dies bedeutet, dass das Backend dieses Feld nicht bereitstellt (z. B. `clearsky` /`temp` (pvnode erforderlich). Die Benachrichtigung wird zurückgesetzt, wenn das Feld wieder erscheint. |
 

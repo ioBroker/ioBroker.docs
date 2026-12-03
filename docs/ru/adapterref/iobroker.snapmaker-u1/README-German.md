@@ -1,87 +1,80 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.snapmaker-u1/README.md":{"title":{"en":"ioBroker.snapmaker-u1"},"content":"en/adapterref/iobroker.snapmaker-u1/README.md"},"en/adapterref/iobroker.snapmaker-u1/README-German.md":{"title":{"en":"ioBroker.snapmaker-u1"},"content":"en/adapterref/iobroker.snapmaker-u1/README-German.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.snapmaker-u1/README.md":{"title":{"en":"ioBroker.snapmaker-u1"},"content":"en/adapterref/iobroker.snapmaker-u1/README.md"},"en/adapterref/iobroker.snapmaker-u1/README-German.md":{"title":{"en":"ioBroker.snapmaker-u1"},"content":"en/adapterref/iobroker.snapmaker-u1/README-German.md"},"en/adapterref/iobroker.snapmaker-u1/docs/spoolman.md":{"title":{"en":"Native Spoolman integration"},"content":"en/adapterref/iobroker.snapmaker-u1/docs/spoolman.md"}}}
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.snapmaker-u1/README-German.md
 title: ioBroker.snapmaker-u1
-hash: zKlcJbhs35DKMp71a8A+rSLUN6sCnAKJQ6YPgpn3AL0=
+hash: H5BpadYjUzKP7DNVIc9vQJPjyQ0a/41O23bokPo6FcE=
 ---
 ![Логотип](../../../en/adapterref/iobroker.snapmaker-u1/admin/snapmaker-u1.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.snapmaker-u1.svg)
+![NPM-Version](https://img.shields.io/npm/v/iobroker.snapmaker-u1.svg)
 ![Тесты](https://github.com/Negalein/ioBroker.snapmaker-u1/actions/workflows/test-and-release.yml/badge.svg)
 
-# ioBroker.snapmaker-u1
+# IoBroker.snapmaker-u1
+Основная документация на английском языке: [README.md](/#/adapters/snapmaker-u1).
 
-Английская основная документация: [README.md](/#/adapters/snapmaker-u1) .
+Немецкий адаптер ioBroker для локального мониторинга [Snapmaker U1](https://www.snapmaker.com/) через Moonraker. Он предоставляет статус печати, ETA, камеры, метаданные AFC-/Spoolman, предпросмотр печати и защищенные элементы управления PAXX12.
 
-Deutscher ioBroker-адаптер для локального использования [Snapmaker U1](https://www.snapmaker.com/) или Moonraker. Вы можете получить статус Druckstatus, ETA, Kameras, AFC-/Spoolman-Metadaten, Druckvorschauen и abgesicherte PAXX12-Steuerungen.
-
-> **Первая версия:** Steuerfunktionen sind nur für den ausdrücklich gewählten Modus **PAXX12** vorgesehen. Оригинальная прошивка недействительна. Друкер был в восторге от хороших результатов.
+> **Ранняя версия для разработки:** функции управления предназначены только для явно выбранного режима PAXX12. Оригинальная прошивка не проверялась на командах управления. Во время любого управления присматривайте за принтером.
 
 ## Функции
+- Локальное подключение к Moonraker через настраиваемый хост и порт (по умолчанию: `7125`).
+- статус печати, имя файла, расход филамента, прогресс, статус паузы, сообщения, слои и прогресс файла.
+- Метаданные слайсера, оставшееся время, оставшееся время слайсера и расчетное время окончания в `printer.job.*`.
+- Статус Klipper, готовность и ошибки подключения в `printer.info.*`.
+Температуры экструдера, стола и камеры, заданные значения, мощность нагрева, Pressure Advance, Smooth Time, а также диагностика движения и потока.
+Распознавание камеры и URL предпросмотра печати. ETA остается доступным даже при отключенном предпросмотре.
+- Автоматически обнаруженные значения только для чтения: обороты вентиляторов (RPM) и датчиков температуры в `printer.fans.*` и `printer.sensors.*`.
+- Статус AFC/Spoolman и метаданные лейнов через Moonraker; нативный API Spoolman для остатков веса и предупреждений в `snapmaker-u1.N.spoolman`.
+- Защищённое управление homing-, jog-, печатью, toolhead и экструзией для PAXX12.
 
-- Lokale Moonraker-Verbindung über configurierbaren Host und Port (Стандарт: `7125`).
-- Druckstatus, Dateiname, Filamentverbrauch, Fortschritt, Pausenstatus, Meldungen, Schichten und Dateifortschritt.
-- Slicer-Metadaten, Restzeit, Slicer-Restzeit и geschätzte Endzeit unter `printer.job.*`.
-- Klipper-Status, Bereitschaft und Verbindungsfehler unter `printer.info.*`.
-- Инструмент, регулировка и температура камеры, Sollwerte, Heizleistungen, опережение давления, плавное время, а также Bewegungs- и Flow-Diagnosen.
-- Kameraerkennung und Druckvorschau-URL. ETA будет отключено, если вы отключите его.
-- Автоматическое управление, регулировка люфта/об/мин и датчик температуры `printer.fans.*` унд `printer.sensors.*`.
-- AFC-/Spoolman-Status и Lane-Metadaten über Moonraker; keine direkte Spoolman-Verbindung und keine Schreibvorgänge.
-- Abgesicherte Home-, Jog-, Druck-, Toolhead- und Extrusionssteuerung für PAXX12.
+## Камеры, предпросмотр и вентиляторы
+С помощью **«Обнаружить и выбрать камеры»** считываются и сохраняются активные камеры Moonraker; сканирование сети не выполняется. Выбранные камеры отображаются в `cameras.<Moonraker UID>` с именем, статусом активности, URL потока/снимка, службой, поворотом и отражением. Адаптер только читает конфигурацию, не открывает постоянных потоков и не может гарантировать доступность.
 
-## Kameras, Vorschau und Lüfter
+`printer.job.previewUrl` содержит наибольшее встроенное превью выбранного файла G-код. Ошибки камеры и миниатюры регистрируются только на уровне debug и не отключают принтер.
 
-Камеры с **камерами, установленными и закрепленными,** были активны, камеры Moonraker были установлены и сохранены; es findet kein Netzwerkscan statt. Дополнительные камеры Ausgewählte Kameras `cameras.<Moonraker UID>` с именем, активным статусом, URL-адресом потока/снимка, Dienst, Drehung und Spiegelung. Адаптер не имеет конфигурации, он отключен от сети и не может быть гарантирован.
+Вентиляторы в крышке управляются через `printer.cover.circulation.speed` и `printer.cover.exhaust.speed`. Чтобы задать значение в процентах (0-100), запишите его в `ack=false`. Команды сериализуются, а недопустимые значения отклоняются.
 
-`printer.job.previewUrl` введите данные G-Code-Datei. Камера и миниатюра изображения были включены в протокол отладки и создания протоколов и сохранены в памяти Друкера.
+## Безопасность PAXX12
+Чтобы включить управление, установите **режим прошивки** на **PAXX12-Firmware**. `auto` и `original` намеренно отклоняют все запросы на хоуминг, джоггинг и управление печатью.
 
-Die Deckellüfter werden über `printer.cover.circulation.speed` унд `printer.cover.exhaust.speed` жест. Эйнен Прозентверт 0–100 минут `ack=false` шрайбен. Befehle Sind Serialisiert und Ungültige Werte Werden Abgelehnt.
+Каждый запрос сначала получает свежий статус Moonraker и проходит проверку безопасности. Адаптер отправляет только фиксированные, внутренне сформированные команды Klipper. Состояния G-code, доступного для свободной записи, не существует.
 
-## PAXX12-Sicherheit
+- `printer.control.home.all`, `.x`, `.y` и `.z` используют `G28` и разрешены только в состоянии простоя.
+- Команды Jog ограничены **0,1-25 мм** при **1-100 мм/с**. Для них требуются оси, прошедшие референцирование, и допустимые границы осей Moonraker.
+- `Pause` доступна только во время печати, `Resume` только при паузе, а `Cancel` только во время печати или при паузе.
+- Ошибки и отклонённые запросы хранятся в `printer.control.lastError`.
 
-Активируйте **режим** прошивки для **PAXX12-Firmware** setzen. `auto` унд `original` lehnen bewusst alle Home-, Jog- und Drucksteuerungsanfragen ab.
+Для Toolheads адаптер распознает фактические объекты Klipper и безопасные границы времени выполнения. При наличии макросов PAXX12-AFC-Lite используются исключительно `CHANGE_TOOL LANE=E0` по `E3` и `LANE_UNLOAD LANE=E0` по `E3`. Отдельные целевые температуры и ручная экструзия дополнительно проверяются по текущей температуре, статусу экструдера и сообщенным границам. Функция парковки остается отключенной, пока не будет проверен безопасный макрос парковки U1/PAXX12.
 
-Джеде Анфраге сохранил свой статус «Лунный гонщик» и сохранил его Sicherheitsprüfung. Der Adaptor sendet ausschließlich feste, стажер erzeugte Klipper-Befehle; es gibt keinen frei beschreibbaren G-Code-Datenpunkt.
-
-- `printer.control.home.all`, `.x`, `.y` унд `.z` verwenden `G28` и sind nur im Leerlauf erlaubt.
-- Скорость вращения от **0,1–25 мм** до **1–100 мм/с** начинается. Sie verlangen Referenzierte Achsen und Gültige Moonraker-Achsgrenzen.
-- `Pause` ist nur beim Drucken, `Resume` nur bei Pause und `Cancel` nur beim Drucken или Bei Pause verfügbar.
-- Fehler und abgelehnte Anfragen stehen в `printer.control.lastError`.
-
-Головки инструментов предназначены для адаптера, указанного в качестве объекта для стрижки и безопасного использования. Bei vorhandenen PAXX12-AFC-Lite-Makros werden ausschließlich `CHANGE_TOOL LANE=E0` бис `E3` унд `LANE_UNLOAD LANE=E0` бис `E3` вервендет. При задании температуры и ручной экструзии можно установить постоянную температуру, состояние экструдера и получить желаемый результат. Функция парковки должна быть деактивирована, если вы используете функцию U1-/PAXX12-Parkmakro, и она действительна.
-
-Макрос может быть отключен [от PAXX12-AFC-Lite-Konfiguration](https://github.com/paxx12-snapmaker-u1/SnapmakerU1-Extended-Firmware/blob/main/overlays/firmware-extended/31-feature-afc-lite/root/usr/local/share/firmware-config/tweaks/klipper/afc.cfg) . Die Daten werden über Moonrakers [Printer-Object-Endpunkte](https://moonraker.readthedocs.io/en/latest/external_api/printer/) abgefragt; Температура воздуха в [документации по G-коду](https://www.klipper3d.org/G-Codes.html) Klippers.
+Макросы заданы в [сверены с конфигурацией PAXX12-AFC-Lite](https://github.com/paxx12-snapmaker-u1/SnapmakerU1-Extended-Firmware/blob/main/overlays/firmware-extended/31-feature-afc-lite/root/usr/local/share/firmware-config/tweaks/klipper/afc.cfg). Данные запрашиваются через [эндпоинты Printer-Object](https://moonraker.readthedocs.io/en/latest/external_api/printer/) Moonraker, а команды для управления температурой основаны на [документации Klipper по G-Code](https://www.klipper3d.org/G-Codes.html).
 
 ## Конфигурация
-
-| Einstellung                   | Bedeutung                                                      |
-| ----------------------------- | -------------------------------------------------------------- |
-| Хост Moonraker или IP-адрес   | Имя локального хоста или IP-адрес, без `http://` und ohne Pfad. |
-| Мунрейкер-Порт                | HTTP-порт Moonraker, стандартный вариант `7125`.               |
-| Режимы прошивки               | Автоматическое использование оригинальной прошивки или PAXX12. |
-| Anfrage-Timeout               | Максимал Дауэр Эйнер Мунрейкер-Анфраге в Секундене.            |
-| Интервал опроса               | Zeit zwischen Statusprüfungen в течение нескольких секунд.     |
-| Интеграция Спулмана           | Aktiviert AFC- и Spoolman-Statusabfragen über Moonraker.       |
-| Камеры erkennen und auswählen | Самые активные камеры и настройки Auswahl.                     |
-| Druckvorschau                 | Активируйте миниатюру URL-адреса актуальных данных G-кода.     |
+| Настройка | Значение |
+| --- | --- |
+| Хост Moonraker или IP-адрес | Локальное имя хоста или IP-адрес, без `http://` и без пути. |
+| Moonraker-Port | HTTP-порт Moonraker, по умолчанию `7125`. |
+| Режим прошивки | Автоматически определять, оригинальная прошивка или PAXX12. |
+| Таймаут запроса | Максимальная продолжительность запроса Moonraker в секундах. |
+| Интервал опроса | Время между проверками состояния в секундах. |
+| Интеграция Spoolman | Включает запросы статуса AFC и Spoolman через Moonraker. |
+| Обнаружение и выбор камер | Считывает активные камеры и сохраняет выбор. |
+| Предпросмотр печати | Активирует URL миниатюры текущего файла G-Code. |
 
 ## Важные группы точек данных
+| Группа | Содержание |
+| --- | --- |
+| `info.connection` / `printer.info.*` | Подключение, имя хоста, прошивка, статус Klippy и ошибки. |
+| `printer.motion.*` | Положение, диапазоны перемещения, скорость, а также коэффициент Speed/Flow. |
+| `printer.tools.*` / `printer.bed.*` | Температуры, заданные значения, мощность и расширенные данные экструдера. |
+| `printer.fans.*` / `printer.sensors.*` | Динамически обнаруженные доступные только для чтения значения вентиляторов/RPM и датчиков. |
+| `printer.afc.*` / `printer.spoolman.*` | AFC-Lanes, ошибки и метаданные Spoolman. |
+| `printer.control.*` | Защищённые контроллеры PAXX12 и их диагностика. |
+| `printer.control.*` | Защищённые элементы управления PAXX12 и их диагностика. |
 
-| Группа                                | Инхальт                                                                          |
-| ------------------------------------- | -------------------------------------------------------------------------------- |
-| `info.connection` /`printer.info.*`   | Verbindung, Hostname, Firmware, Klippy-Status и Fehler.                          |
-| `printer.job.*`                       | Datei, Zeiten, ETA, Slicer, Schichten, Meldungen, Fortschritt und Vorschau.      |
-| `printer.motion.*`                    | Положение, Bewegungsgrenzen, Geschwindigkeit sowie Коэффициент скорости/расхода. |
-| `printer.tools.*` /`printer.bed.*`    | Температурный, Sollwerte, Leistung und erweiterte Extrumerdaten.                 |
-| `printer.fans.*` /`printer.sensors.*` | Динамичное управление скоростью вращения/об/мин и датчиками.                     |
-| `printer.afc.*` /`printer.spoolman.*` | AFC-Lanes, Fehler und Spoolman-Metadata.                                         |
-| `printer.control.*`                   | Abgesicherte PAXX12-Steuerungen und Deren Diagnosen.                             |
-
-## Entwicklung
-
-Erfordert Node.js 22.19.0 или новая версия и ioBroker Admin 7.6.20 или новая версия.
+## Разработка
+Требуется Node.js версии 22.19.0 или новее и ioBroker Admin версии 7.6.20 или новее.
 
 ```bash
 npm ci
@@ -92,54 +85,57 @@ npm run build
 ```
 
 ## Релизы
-
-Выпуск GitHub veröffentlichter ist nur gültig, когда есть тег zur Version in `package.json` passt und auf `main` время. Nach erfolgreichen Prüfungen veröffentlicht GitHub Actions Stabile Releases als npm-Tag `latest` Предварительные релизы также `next`. Bereits veröffentlichte Versionen werden nicht nachträglich verändert.
+Опубликованный релиз GitHub действителен только в том случае, если его тег соответствует версии в `package.json` и указывает на `main`. После успешных проверок GitHub Actions публикует стабильные релизы с npm-тегом `latest`, а предварительные релизы с `next`. Уже опубликованные версии задним числом не изменяются.
 
 ## Дорожная карта
+1. Проверка смены инструмента, Lane-Unload, температуры и ручной экструзии на физическом PAXX12-U1.
+2. Добавляйте управление парковкой только после того, как макрос парковки задокументирован и физически проверен.
+3. Проверьте полезные нагрузки Moonraker на U1 с оригинальной прошивкой, прежде чем активировать для них управляющие элементы.
+4. Расширить автоматизированные тесты для данных о печати, материалах и медиа.
 
-1. Инструменты, разгрузка полос, температура и ручная экструзия и действительный физический PAXX12-U1.
-2. Parksteuerung erst nach dokumentiertem und Physisch validiertem Parkmakro ergänzen.
-3. Moonraker-Payloads и einem U1 с оригинальной прошивкой должны быть активированы.
-4. Автоматические испытания материалов, материалов и медицинских материалов.
+## Отказ от ответственности
+Snapmaker и U1 являются товарными знаками их соответствующих владельцев. Это независимый проект сообщества, который не связан со Snapmaker и не поддерживается компанией Snapmaker.
 
-## Haftungsausschlus
+## Журнал изменений
+### 0.0.14 (2026-11-24)
+(Negalein) Добавлена нативная поддержка Spoolman API для четырёх слотов, остаточных весов и настраиваемых предупреждений в Telegram.
+(Negalein) Исправлены имена камер и статус подключения; стандартный интервал для остаточного веса установлен на 30 секунд.
+- VIS-виджеты напрямую используют `snapmaker-u1.N.spoolman.*`; зеркалирование для VIS не требуется. Telegram и три VIS-виджета еще нужно протестировать на активном сервере.
 
-Snapmaker и U1 также являются маркировкой ювелирных изделий. Dies ist unabhängiges Community-Projekt und weder mit Snapmaker verbunden noch von Snapmaker unterstützt.
-
-## Änderungsprotokoll
+### 0.0.13 (2026-11-20)
+- (Negalein) Адаптированы роли состояний и добавлено необязательное сообщение справки.
 
 ### 0.0.12 (2026-11-15)
-
-- (Негативно) Официальные ioBroker-Release-Workflow доступны и новые версии Release-Hinweise beibehalten.
+- (Negalein) Использован официальный рабочий процесс выпуска ioBroker, и сохранены семь последних опубликованных примечаний к выпуску.
 
 ### 0.0.11 (2026-11-15)
-
-- (Негативно) Для правильной и быстрой установки выполните следующие действия.
+(Negalein) Исправлена некорректная роль точки данных ускорения и выполнена миграция существующих установок.
 
 ### 0.0.10 (2026-11-15)
-
-- (Негаляйн) Получите доступ к тегу Ablauf Tag zu npm zu GitHub-Release wiederhergestellt und korrigiertes Dokumentationspaket veröffentlicht.
+- (Negalein) Протестированный процесс от тега к npm и к релизу на GitHub восстановлен, а исправленный пакет документации опубликован.
 
 ### 0.0.9 (2026-11-15)
-
-- (Негален) Английский Haupt-README wiederhergestellt und eigene deutsche README ergänzt.
+- (Negalein) Восстановлен английский основной README и добавлен отдельный немецкий README.
 
 ### 0.0.8 (2026-11-15)
-
-- (Негален) Немецкий README для GitHub и npm.
+- (Negalein) README на немецком языке для GitHub и npm.
 
 ### 0.0.7 (2026-11-15)
-
-- (Негативно) Полный комплект адаптеров для ETA- и диагностической телеметрии.
+(Negalein) Опубликован полный скомпилированный пакет адаптера для телеметрии ETA и диагностики.
 
 ### 0.0.6 (2026-11-15)
+- (Negalein) Добавлены ETA печати, время завершения, смены, уведомления и диагностическая телеметрия.
 
-- (Негаляйн) Druck-ETA, Fertigstellungszeit, Schichten, Meldungen und Diagnose-Telemetrie ergänzt.
-
-Vollständige Release-Hinweise: CHANGELOG.md.
+Полные примечания к выпуску: CHANGELOG_OLD.md.
 
 ## Лицензия
+Авторское право (c) 2026 Negalein <negalein@gmail.com>
 
-Авторские права (c) 2026 Negalein <negalein@gmail.com>
+Распространяется под лицензией [Лицензия MIT](https://github.com/Negalein/ioBroker.snapmaker-u1/blob/main/LICENSE).
 
-Lizenziert unter der [MIT-Lizez](https://github.com/Negalein/ioBroker.snapmaker-u1/blob/main/LICENSE) .
+## Нативная интеграция Spoolman
+Настройте базовый URL Spoolman (например, http://spoolman:7912/) в Admin. Четыре слота под `spoolman.aktiv.1` до `spoolman.aktiv.4` соответствуют T0/E0 до T3/E3. Пороговые значения по умолчанию: менее 300 г - предупреждение, менее 100 г - сигнал о пустой катушке. Telegram по умолчанию отключен. Все данные Spoolman предоставляются исключительно под `snapmaker-u1.N.spoolman`.
+
+Перевести VIS-виджеты на нативные объекты данных адаптера. Прежний скрипт отключать вручную только после успешного сравнения и функционального теста. Адаптер не создаёт и не обновляет объекты данных Spoolman в `0_userdata`.
+
+[Все настройки, точки данных и шаги тестирования (на английском)](/#/docs/adapterref/iobroker.snapmaker-u1/docs/spoolman.md).

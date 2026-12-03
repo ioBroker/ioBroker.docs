@@ -1,6 +1,6 @@
 ---
-BADGE-Number of Installations: http://iobroker.live/badges/shuttercontrol-stable.svg
-BADGE-NPM version: http://img.shields.io/npm/v/iobroker.shuttercontrol.svg
+BADGE-Number of Installations: https://iobroker.live/badges/shuttercontrol-stable.svg
+BADGE-NPM version: https://img.shields.io/npm/v/iobroker.shuttercontrol.svg
 BADGE-Downloads: https://img.shields.io/npm/dm/iobroker.shuttercontrol.svg
 BADGE-Known Vulnerabilities: https://snyk.io/test/github/simatec/ioBroker.shuttercontrol/badge.svg
 BADGE-Test and Release: https://github.com/simatec/ioBroker.shuttercontrol/workflows/Test%20and%20Release/badge.svg
@@ -11,12 +11,12 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.shuttercontrol/README.md
 title: Документация и инструкции для Shuttercontrol
-hash: aTVoh1OBUVpICq9ZyAq+MR1TaN0vy5LST1p+x2uqXDA=
+hash: /y6KVQSR5vW+ieAo8qGl8BseWyppQng52oDafhnQH+A=
 ---
 ![Логотип](../../../en/adapterref/iobroker.shuttercontrol/img/shuttercontrol.png)
 
-![Количество установок](http://iobroker.live/badges/shuttercontrol-stable.svg)
-![Версия NPM](http://img.shields.io/npm/v/iobroker.shuttercontrol.svg)
+![Количество установок](https://iobroker.live/badges/shuttercontrol-stable.svg)
+![Версия NPM](https://img.shields.io/npm/v/iobroker.shuttercontrol.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.shuttercontrol.svg)
 ![Известные уязвимости](https://snyk.io/test/github/simatec/ioBroker.shuttercontrol/badge.svg)
 ![Тестирование и выпуск](https://github.com/simatec/ioBroker.shuttercontrol/workflows/Test%20and%20Release/badge.svg)
@@ -38,7 +38,7 @@ hash: aTVoh1OBUVpICq9ZyAq+MR1TaN0vy5LST1p+x2uqXDA=
 
 ## Основы
 
-> :grey\_exclamation: Данное руководство действительно начиная со стабильной версии 1.6.2 :grey\_exclamation:
+> :grey\_exclamation: Руководство действительно начиная с версии 3.0.1 :grey\_exclamation:
 
 Shuttercontrol — это адаптер для комплексного управления рольставнями, жалюзи или навесами, включающий в себя как автоматическое затенение, так и ночное затемнение.
 
@@ -57,6 +57,21 @@ Shuttercontrol — это адаптер для комплексного упр�
 Дальнейшая настройка затем используется для адаптации к личным пожеланиям.
 
 > Shuttercontrol может управлять приводами только по положению, например, по уровню, со значениями от 0 до 100 или от 0 до 255 соответственно. Время срабатывания жалюзи или штор должно управляться приводом. Приводы жалюзи, предлагающие по одному объекту для «высоты» и «угла ламелей», могут управляться с помощью двух жалюзи. Может использоваться с двумя объектами жалюзи с одинаковой параметризацией.
+
+---
+
+## Быстрый старт
+
+Четыре шага до первой автоматической роллеты:
+
+1. **Установка:** установите shuttercontrol в админке в разделе "Adapters" и создайте экземпляр (см. [Установка](#installation)).
+2. **Время:** на вкладке [TIME SETTINGS](#time-settings) задайте, когда роллеты поднимаются и опускаются, например, в фиксированное время или на восходе и закате. Жилая зона, зона сна и детская зона являются лишь группами с собственным временем и могут использоваться для любых комнат.
+3. **Добавьте свои роллеты:** в MAIN SETTINGS удалите _shutter example_, нажмите **Add shutter** и выберите точку данных положения (например, LEVEL) роллеты (см. [Настройки роллет](#shutter-settings)).
+4. **Настройте каждую роллету:** нажмите на карандаш рядом с роллетой и выберите зону для подъема и опускания. Контакт окна и защита от солнца необязательны. Сохраните.
+
+Вот и всё: роллеты теперь двигаются самостоятельно. На вкладке Shutters в админке вы видите состояние всех роллет и можете включать или выключать автоматику для каждой роллеты.
+
+Всё остальное (защита от солнца, датчик яркости, праздники, тревоги, режим Рождества, ...) описано в следующих главах.
 
 ---
 
@@ -173,7 +188,9 @@ Shuttercontrol — это адаптер для комплексного упр�
 
 **Начало** и **конец рождественского периода:** \*Здесь вы можете установить начало или конец рождественского периода по своему усмотрению.
 
-В разделе [«Дополнительные настройки для рольставней](#extra-settings-roller-shutter) на Рождество» включается нужная на данный момент функция и устанавливается желаемое положение рольставней.
+В Extra settings для роллет, в разделе Christmas settings, включите функцию, нужную в это время, и задайте желаемое положение роллеты.
+
+> :point\_right: Точка данных `shuttercontrol.x.info.Xmas` показывает, активен ли период в данный момент. Сам режим Рождества управляется переключателем `shuttercontrol.x.control.Xmas`. Он следует заданному периоду, но может также переключаться вручную или скриптом (см. shuttercontrol0control).
 
 ---
 
@@ -186,8 +203,10 @@ Shuttercontrol — это адаптер для комплексного упр�
 > :point\_right: При необходимости можно создать два экземпляра адаптера для государственных праздников:\
 > &#x20;Один раздел отображает все возможные государственные праздники, а другой — государственные праздники, относящиеся к рабочему времени, к которому затем получает доступ shuttercontrol.
 
-\*\*Идентификатор объекта для установки праздника: \*Этот идентификатор объекта устанавливает внутреннее состояние «Праздник».\
-&#x20;В данном случае, например, можно использовать точку данных из адаптера iCal, которая возвращает значение. `true` в случае праздника, что позволяет перемещать ставни в выходные дни.
+**ID объекта для установки праздника:** _Этот ID объекта задает внутреннее состояние "Holiday"._\
+Например, здесь можно использовать точку данных из адаптера iCal, которая возвращает значение `true` в случае праздника и таким образом позволяет роллетам двигаться в выходные дни.
+
+> :point\_right: Необходимо ввести полный ID объекта точки данных (например, `0_userdata.0.holiday`). Неполный ID не распознается.
 
 ---
 
@@ -204,6 +223,8 @@ Shuttercontrol — это адаптер для комплексного упр�
 **Значение яркости для открытия с помощью датчика яркости.** _Значение яркости, при достижении которого должны открываться ставни_ .
 
 **Идентификатор объекта датчика яркости** \*Ссылка на датчик яркости, например, от метеостанции, наружного датчика движения или отдельного датчика яркости.
+
+> :point\_right: Датчик яркости открывает только ту роллету, которая закрыта на ночь (закрыта автоматикой или всё ещё закрыта утром). Днем он не перемещает роллету повторно, поэтому защита от солнца, защита от жары и положения, заданные вручную, остаются без изменений.
 
 ---
 
@@ -226,6 +247,8 @@ Shuttercontrol — это адаптер для комплексного упр�
 &#x20;Если поставить галочку, отобразится параметр **«Время, в которое настроенные рольставни должны закрываться с опозданием»** .
 
 > Эту функцию необходимо активировать для каждой рольставни в [настройках рольставни](#shutter-settings) , установив флажок **«Закрывать рольставню с задержкой»** для каждой рольставни отдельно, или деактивировать, если она не требуется.
+
+> :point\_right: Контакт окна или двери учитывается и при позднем закрытии: если окно или дверь всё ещё открыты, роллета опускается только в том случае, если [защита от блокировки](#main-shutter-settings) разрешает движение вниз. С настройкой **Drive to position after window has been closed** перемещение выполняется сразу после закрытия окна.
 
 **В промежуточном положении полностью закройте все ставни** _(например, в 22:00)_ .
 
@@ -255,9 +278,9 @@ Shuttercontrol — это адаптер для комплексного упр�
 
 ![дополнительные настройки сигнализации](../../../en/adapterref/iobroker.shuttercontrol/img/ExtraSettingsAlarm.png)
 
-> :point\_right: Для каждого сигнала тревоги требуется логическая точка данных (истина/ложь) для активации, которая активирует **сигнал тревоги** (статус **true)** или деактивирует **сигнал тревоги** (статус **false** ).\
-> &#x20;Кроме того, для каждого сигнала тревоги необходимо определить высоту (0-100%), на которую перемещается рольставня в случае срабатывания сигнализации.\
-> &#x20;point\_right: В [настройках сигнализации](#alarm-setting) соответствующей жалюзи определяется, на какие сигналы тревоги должна реагировать жалюзи.
+> :point\_right: Для каждой тревоги требуется логическая точка данных (true/false) для активации, которая включает **тревогу** = статус **true** или выключает **тревогу** = статус **false**.\
+> :point\_right: Кроме того, для каждой тревоги необходимо задать высоту (0-100%), до которой опускается роллета при срабатывании тревоги.\
+> point\_right: В настройке Alarm соответствующей роллеты затем задается, на какие тревоги должна реагировать роллета. роллета должна реагировать.
 
 Приоритеты отдельных сигналов тревоги:
 
@@ -284,42 +307,47 @@ Shuttercontrol — это адаптер для комплексного упр�
 
 Сигнализация о замерзании срабатывает напрямую только в том случае, если активированные рулонные шторы уже закрыты (опасность замерзания рулонных штор). Если сигнализация о замерзании срабатывает, когда рулонная штора еще открыта, она автоматически перемещается на высоту, заданную для срабатывания сигнализации, только в закрытом состоянии.
 
+> :point\_right: **Возврат после тревоги:**\
+> Когда тревога срабатывает, Shuttercontrol запоминает положение, которое роллета имела бы без тревоги. Когда тревога заканчивается и никакая другая тревога не активна, роллета возвращается в это положение.
+>
+> - Тревога оценивается только тогда, когда значение точки данных тревоги **действительно меняется**. Если точка данных лишь обновляется тем же значением (например, `false` записывается повторно), ничего не происходит.
+> - Если положение до тревоги не было сохранено (например, потому что роллета была добавлена, когда тревога уже была активна), роллета остается на месте по окончании тревоги.
+> - Положение вечернего опускания сохраняется только тогда, когда роллета действительно опускается или только задерживается активной тревогой. Если опускание пропускается (например, из-за `Do not close roller shutters in summer` или при выключенном автоматическом закрытии), новое положение не сохраняется. Роллета после тревоги тогда не закрывается.
+
 ---
 
 ### Настройки затвора
 
 ![главный1](../../../en/adapterref/iobroker.shuttercontrol/img/main1.png)
 
-> :point\_right: _Пример привода жалюзи_ создается автоматически, пожалуйста, удалите его через корзину (5).
+> :point\_right: Пример исполнительного механизма _shutter example_ создается автоматически, удалите его через корзину (6).
 
-Теперь добавьте свои собственные приводы жалюзи, нажав на (+) (1). Откроется окно выбора идентификатора, выберите точку данных УРОВЕНЬ, которая представляет положение нужной рольставни.
+Теперь добавьте свои исполнительные механизмы роллет с помощью кнопки **Add shutter** (1). Откроется выбор ID; выберите точку данных LEVEL, которая отражает положение нужной роллеты.
 
 ![ID\_Selector\_DP\_Levelg](../../../en/adapterref/iobroker.shuttercontrol/img/ID_Selector_DP_Level.png)
 
 Структура таблицы:
 
-![вкладка](../../../en/adapterref/iobroker.shuttercontrol/img/main1.png)
+- **№:** _порядковый номер роллет в списке_
 
-- **Нет:** _порядковый номер перечисленных ставней_ .
+- **active:** _Флажок для включения/выключения управления соответствующей роллетой_
 
-- **Активно:** _Флажок для активации/деактивации управления соответствующей рольставней_ .
+- **Name:** _Название исполнительного механизма автоматически считывается из объектов при выборе ID и затем может быть изменено по вашему усмотрению._
 
-- **Название:** \*Название исполнительного механизма автоматически считывается из объектов при выборе идентификатора и может быть изменено по вашему желанию.
+- **Object ID shutter:** _Уникальный ID точки данных объекта, которой нужно управлять. Значок списка (2) открывает выбор ID для выбора другой точки данных._
 
-- **Идентификатор объекта shutter:** _уникальный идентификатор точки данных, управляемой в объектах_ .
+- **Тип управления открытием/закрытием роллеты:** _Показывает управление, выбранное в [Основных настройках роллет](#main-shutter-settings)._
 
-- **(+)** _Изменить выбранный привод рольставней_ \* **Карандаш** \* \*Изменить выбранный привод рольставней
+- **Карандаш (3):** _Открывает индивидуальную настройку соответствующей роллеты_
 
-- **Откройте** _индивидуальную конфигурацию соответствующей рольставни_ .
+- **Двойной лист (4):** _Копирует роллету_
 
-- **Двойной лист:** _Роллетная затворная рама для копирования_
+- **Стрелки (5):** _Определяют порядок, в котором роллеты перемещаются при одинаковых настройках._
 
-- **Стрелками:** \*Определите порядок перемещения рольставней при одинаковых настройках.
+- **Корзина (6):** _Удаляет исполнительный механизм роллеты со всеми настроенными данными (после подтверждения)_
 
-- Корзина:\* \*Удаляет привод жалюзи со всеми настроенными данными.
-
-После создания рольставней нажмите карандашом (3) на соответствующую рольставню с вкладками [ОСНОВНЫЕ НАСТРОЙКИ для рольставней](#main-shutter-settings) , [НАСТРОЙКИ ЗАЩИТЫ ОТ СОЛНЦА](#sun-protection-settings) и [ДОПОЛНИТЕЛЬНЫЕ НАСТРОЙКИ](#extra-settings)\
-&#x20;Каждая ставня дополнительно настраивается индивидуально.
+После создания роллет нажатие на карандаш (3) у соответствующей роллеты открывает вкладки [MAIN SETTINGS for roller shutters](#main-shutter-settings), SUN PROTECTION SETTINGS и [EXTRA SETTINGS](#extra-settings)\
+. Каждая роллета дополнительно настраивается индивидуально.
 
 ---
 
@@ -333,30 +361,31 @@ Shuttercontrol — это адаптер для комплексного упр�
 
 Варианты выбора:
 
-- **Выкл.:** \*Не используйте таймеры.
+- **Off:** _Не использовать таймеры._
 
-- **Гостиная:** \*Жалюзи перемещаются в соответствии с настройками, указанными в _разделе «Гостиная»_ .
+- **Жилая зона:** _Рольставня перемещается в установленное в _Настройках для жилой зоны_ время._
 
-- Жилая зона (автоматический режим):\*\* \* \* Роллетные ворота перемещаются в моменты времени, заданные в _настройках жилой зоны_ , **а** также активируются в ответ на триггер, определенный в разделе «Дополнительные настройки». Идентификатор объекта для активации/деактивации автоматического режима жилой зоны. Если этот параметр установлен в значение false, роллетные ворота **не** будут перемещаться автоматически.
+- **Жилая зона (автоматически):** _Рольставня перемещается в установленное в _Настройках для жилой зоны_ время **а также** дополнительно учитывается триггер, заданный в разделе Дополнительные настройки `Object ID for activating/deactivating the auto living area`. Если он установлен в значение false, рольставня **не** перемещается автоматически._
 
-- Роллетные ворота перемещаются в то время, которое задано в _настройках спальной зоны_ .
+- **Спальная зона:** _Рольставня перемещается в установленное в _Настройках для спальной зоны_ время._
 
-- Рольставни перемещаются в моменты времени, заданные в _настройках спальной зоны_ , **а** также активируются в ответ на триггер, указанный в разделе «Дополнительные настройки». Идентификатор объекта для активации/деактивации автоматической спальной зоны. Если этот параметр установлен в значение «false», рольставни **не** будут перемещаться автоматически.
+- **Спальная зона (автоматически):** _Рольставня перемещается в установленное в _Настройках для спальной зоны_ время **а также** дополнительно учитывается триггер, заданный в разделе Дополнительные настройки `Object ID for activating/deactivating the auto sleeping area`. Если он установлен в значение false, рольставня **не** перемещается автоматически._
 
-- Детская зона: \* \*Роллетные ворота перемещаются в время, указанное в _настройках детской зоны_ .
+- **Детская зона:** _Рольставня перемещается в установленное в _Настройках для детской зоны_ время._
 
-- Детская зона (автоматическая):\* \*Роллетка перемещается в моменты времени, заданные в _настройках детской зоны_ . **Кроме** того, роллетка активируется в ответ на триггер, определенный в разделе «Дополнительные настройки». Идентификатор объекта для активации/деактивации автоматической детской зоны. Если этот параметр установлен в значение «false», роллетка **не** будет перемещаться автоматически.
+- **Детская зона (автоматически):** _Рольставня перемещается в установленное в _Настройках для детской зоны_ время **а также** дополнительно учитывается триггер, заданный в разделе Дополнительные настройки `Object ID for activating/deactivating the auto children's area`. Если он установлен в значение false, рольставня **не** перемещается автоматически._
 
-- Закат/Восход солнца:\*\* \* \*Затвор срабатывает при закате или восходе солнца.
+- **Закат/рассвет:** _Рольставня перемещается на закате или на рассвете._
 
-- Высота солнца: Если высота солнца опускается ниже заданного здесь значения, рольставни закрываются.
+- **Высота солнца:** _Если высота солнца опускается ниже заданного здесь значения, рольставня закрывается._
 
-- Золотой час:\*\* \* \* Рольставни закрываются в Золотой час, который, в зависимости от широты и времени года, наступает примерно за 1 час до захода солнца или после восхода солнца.
+- **Golden Hour:** _Рольставня перемещается в Golden Hour, который в зависимости от широты и времени года приблизительно за 1 час до заката или через 1 час после восхода солнца._
 
-- Датчик яркости:\*\* \* \* Роллетная заслонка перемещается только в соответствии с показаниями датчика яркости, которые задаются в [настройках датчика яркости](#brightness-sensor-settings) .
+- **Датчик яркости:** _Рольставня перемещается только в соответствии с датчиком яркости, который настраивается в [настройках датчика яркости](#brightness-sensor-settings)._
 
-- Только ручное управление:\*\* \* \*Роллетные ворота можно перемещать только вручную в выбранном направлении. :point\_right: Перемещение с помощью кнопок под ними невозможно. `shuttercontrol.0.control`.\
-  &#x20;point\_right: Это может быть полезно, например, для навесов, которые не следует открывать вместе с другими рольставнями.
+- **Только ручное управление:** _Рольставню можно перемещать вручную только в выбранном направлении.
+  :point\_right: Перемещение с помощью кнопок `shuttercontrol.0.control` невозможно.\
+  :point\_right: Это может быть полезно, например, для маркиз, которые не должны открываться вместе с другими рольставнями._
 
 **Значение датчика окна/двери в закрытом состоянии:** \*Здесь определяется значение, которое может принимать триггер в рамках **идентификатора объекта контакта окна/двери** (например, контакта окна или дверной ручки), при котором автоматическая система рольставней может двигаться неограниченно. :point\_right: Можно выбрать значения, такие как true, false, 0, 1 или 2.
 
@@ -411,6 +440,8 @@ Shuttercontrol — это адаптер для комплексного упр�
 
 **Идентификатор объекта контакта окна/двери:** Используйте (+) для выбора датчика (состояния), который предотвращает движение рольставни (например, контакт двери).
 
+_[Вернуться наверх](#documentation-and-instructions-for-shuttercontrol)_
+
 ---
 
 #### настройки защиты от солнца
@@ -459,6 +490,8 @@ Shuttercontrol — это адаптер для комплексного упр�
 
 **Идентификатор объекта датчика внутренней температуры:** Используйте знак (+) для выбора датчика температуры. Если в качестве триггера не выбран ни один датчик внутренней температуры, оставьте это поле пустым.
 
+_[Вернуться наверх](#documentation-and-instructions-for-shuttercontrol)_
+
 ---
 
 #### Дополнительные настройки рольставни
@@ -471,7 +504,7 @@ Shuttercontrol — это адаптер для комплексного упр�
 
 **Закрытие рольставней в позднее время.** При использовании этой опции рольставни активируются в заданное время (настраивается в разделе « [Специальное время](#special-times) ») и одновременно отключаются.
 
-> :восклицательный знак: Защита от блокировки здесь не учитывается, и рольставни опускаются, несмотря на то, что окно открыто! (Опасность оказаться запертым снаружи!!) :восклицательный знак:
+> :point\_right: Контакт окна / двери и защита от блокировки учитываются так же, как у других приводов: при открытом окне рольставня перемещается вниз только если защита от блокировки это разрешает, а при **Переместиться в положение после закрытия окна** привод выполняет перемещение после того, как окно было закрыто.
 
 **Не закрывайте рольставни летом.** Некоторые рольставни не следует закрывать летом. В [летних настройках](#summer-settings) будет указано «лето».
 
@@ -497,7 +530,12 @@ Shuttercontrol — это адаптер для комплексного упр�
 
 **Защита рольставней от солнца.** Если эта опция включена, рольставни остаются в режиме защиты от солнца, даже если требование к защите от солнца больше не требуется, и остаются в этом режиме до тех пор, пока вечером не поступит сигнал «закрыть». Это предотвращает многократное поднятие и опускание рольставней в течение дня. Очень удобно при работе с жалюзи, когда высота ограничена (опция включена), и достаточно просто открывать и закрывать ламели.
 
-**Задержка между понижением яркости и окончанием затемнения (минуты).** Здесь устанавливается время, по истечении которого должна произойти задержка, если штора затемнена и яркость падает ниже заданного уровня. Значение по умолчанию — 0, при необходимости его можно изменить. Эта опция работает только в сочетании с датчиком яркости.
+**Задержка при падении яркости до окончания затенения (минуты)**\
+Здесь задается время задержки, которая должна выполняться, если затенение включено и яркость опускается ниже установленного уровня. Значение по умолчанию - 0, при необходимости его можно изменить. Эта опция работает только вместе с датчиком яркости.
+
+Задержка начинается, как только значение светового датчика опускается ниже нижнего порога (уставка минус гистерезис). Если становится светлее (значение выше уставки) до окончания солнцезащиты, задержка отменяется, даже если она уже истекла. При следующем потемнении задержка начинается заново.
+
+> :point\_right: После истечения задержки рольставня поднимается при следующей проверке солнцезащиты. Эта проверка запускается изменением значения одного из датчиков рольставни или расчетом положения солнца (каждые 5 минут). Поэтому рольставня может подняться примерно на 5 минут позже настроенной задержки.
 
 **Защита от перегрева.** Эта опция позволяет полностью закрыть рольставни в жаркую погоду. После активации этой опции появляется поле для ввода температуры в °C.
 
@@ -520,6 +558,35 @@ Shuttercontrol — это адаптер для комплексного упр�
 ![mainExtraAlarm](../../../en/adapterref/iobroker.shuttercontrol/img/mainExtraAlarm.png)
 
 Здесь можно активировать или деактивировать сигналы тревоги, предварительно заданные для текущих рольставней в разделе [«Настройки тревоги»](#alarm-setting) .
+
+_[Вернуться наверх](#documentation-and-instructions-for-shuttercontrol)_
+
+---
+
+## Вкладка Shutters в admin
+
+Помимо настройки, адаптер предоставляет вкладку **Shutters** в административном интерфейсе. Она используется для управления и мониторинга Shuttercontrol во время работы. Вкладка имеет две страницы:
+
+**Управление и информация**
+
+- **Информация и время хода:** Плитки с азимутом и высотой, временем восхода и заката, началом и концом Golden Hour, а также временем открытия и закрытия жилой, спальной и детской зон.
+- **Управление режимом рольставней:** Кнопки для открытия, закрытия или перевода в режим солнцезащиты всех рольставней или одной зоны, а также для включения автоматического режима для всех рольставней. Если экземпляр не запущен, это отображается здесь.
+- **Настройки блока управления:** Переключатели автоматического режима для жилой, спальной и детской зон, а также для режимов каникул и школьных каникул.
+
+![tabControl](../../../en/adapterref/iobroker.shuttercontrol/img/tabControl.png)
+
+**Управление рольставнями**\
+Список всех рольставней с текущим состоянием (переведенным и цветовой индикацией, например, открыто, закрыто, солнцезащита, сигнал тревоги по дождю), переключателями автоматического открытия, автоматического закрытия и автоматической солнцезащиты, а также ползунком уровня рольставни. На узких экранах (например, смартфон) вместо таблицы отображается одна карточка на каждую рольставню.
+
+![tabShutters](../../../en/adapterref/iobroker.shuttercontrol/img/tabShutters.png)
+
+<img src="img/tabMobile.png" alt="tabMobile" width="390">
+
+Кнопка справки и меню в правом верхнем углу открывают эту документацию и настройки адаптера.
+
+> :point\_right: Кнопки и переключатели задают значения точек данных [shuttercontrol.0.control](#shuttercontrol0control) и [shuttercontrol.0.shutters](#shuttercontrol0shutters).
+
+_[Вернуться наверх](#documentation-and-instructions-for-shuttercontrol)_
 
 ---
 
@@ -583,11 +650,17 @@ Shuttercontrol создает различные точки данных в сл
 
 - _Кнопка openChildren открывает **все** рольставни в детской зоне._
 
-- Кнопка openLiving для открытия **всех** рольставней в гостиной.
+- openLiving
+  _Кнопка для открытия **всех** рольставней в жилой зоне_
 
 - _Кнопка openSleep открывает **все** жалюзи в спальной зоне._
 
 - _Кнопка «Школа свободна» позволяет вручную активировать праздничный сезон и настроить открытие рольставней в установленное время в выходные дни._
+
+- Xmas
+  _Переключатель режима Рождества. Если `true`, рольставни, которые используют уровень Рождества, при закрытии перемещаются на этот уровень._
+
+> :point\_right: Переключатель автоматически устанавливается в `true` в начале настроенного периода Рождества и в `false` в его конце. Ручное изменение (например, скриптом или VIS) сохраняется до следующего начала или окончания периода, в том числе после перезапуска адаптера.
 
 - _Кнопка sunProtect для перевода рольставней в положение защиты от солнца._
 
@@ -596,6 +669,10 @@ Shuttercontrol создает различные точки данных в сл
 - _Кнопка sunProtectLiving позволяет перевести рольставни в гостиной в положение защиты от солнца._
 
 - _Кнопка sunProtectSleep позволяет перевести рольставни в спальной зоне в положение защиты от солнца._
+
+> :point\_right: Кнопки областей выбирают рольставни по их настройкам [Main shutter settings](#main-shutter-settings):
+> `close...` и `sunProtect...` используют область для **закрытия**, `open...` использует область для **открытия**.
+> Рольставни с областью «(automatic)», например **Living area (automatic)**, также включаются в выборку.
 
 _[Вернуться наверх](#documentation-and-instructions-for-shuttercontrol)_
 
@@ -606,6 +683,9 @@ _[Вернуться наверх](#documentation-and-instructions-for-shutterco
 Точки данных для отображения вычисленных значений и проверки настроенных значений. Время:
 
 ![datapointsinfo](../../../en/adapterref/iobroker.shuttercontrol/img/datapointsinfo.png)
+
+- Xmas
+  _Принимает значение `true`, пока активен период, настроенный в [Christmas settings](#christmas-settings) (только для чтения). Может использоваться, например, для управления рождественской иллюминацией._
 
 _[Вернуться наверх](#documentation-and-instructions-for-shuttercontrol)_
 
@@ -629,6 +709,66 @@ _[Вернуться наверх](#documentation-and-instructions-for-shutterco
 
 ## Changelog
 <!-- ### __WORK IN PROGRESS__ -->
+### __WORK IN PROGRESS__
+* (simatec) Removed the unused message handler of the old admin tab (`sendTo` command `tab`); the React tab reads the shutters directly from the instance object
+* (Schimi1983) Sun protection reads a temperature or light sensor that several shutters use only once per run (and again after each drive) instead of once per shutter
+* (Schimi1983) Fix the delays between the areas: the sleep and children areas (and the complete down drive) get the delays calculated for the times of the current day (before they got the values of the previous calculation, after a start always 0); the living area recognises a shutter that is already up when the window is open; removed a position check that only ran until the first drive after the start
+* (Schimi1983) Documentation: quick start for beginners (4 steps to the first automatic shutter)
+* (Schimi1983) State roles according to the ioBroker role list: switches for auto up/down/sun use `switch.enable`, the auto level uses `value.blind`, the auto state uses `text` (some old installations still had `indicator`), the time states in `info` use `text`, elevation and azimuth show the unit °, `shutters.currentStates` is read-only (only the adapter writes it). IDs stay the same, existing objects are updated on start
+* (Schimi1983) The runtime states of the shutters are also saved when the adapter stops (a restart right after a drive no longer loses the last automatic action), written once on start instead of every 2 s per shutter and at most once per second while shutters are moving
+* (simatec) Fix late down: an open window / door contact is now respected like in the other down drives - the shutter is not closed (or only after the window was closed), unless the lockout protection allows the drive (#796)
+* (Schimi1983) The brightness sensor only opens shutters that are closed for the night; during the day it no longer overwrites sun protection, heat protection or manual positions (#794)
+* (Schimi1983) Sun protection is faster and lighter: a changed temperature or light sensor only checks the shutters that use it, and the drive delay is only waited after a shutter was really driven. After the end delay, the shutter can move up to about 5 minutes later (next sensor change or sun position check) (#959)
+* (Schimi1983) The position to return to after an alarm is only stored when the shutter is really driven down (or held by an alarm), no longer when "in summer not down" or autoDown off skip the drive, and no longer every 5 minutes for shutters of type elevation (#851)
+* (simatec) Fix heat protection: when the heat limit was exceeded while the shutter was not driven (e.g. cloudy), the sun protection was lost and the shutter stayed at the sun protection height until the evening (#794)
+* (Schimi1983) Errors in background tasks (alarms, sun protection, buttons, astro drives) are logged instead of terminating the adapter (#955)
+* (Schimi1983) The object ID for the holiday state (HolidayDP) must match the state ID exactly, a partial ID is no longer recognised (#955)
+* (Schimi1983) Fix the close and sun protect buttons of an area: shutters with the "-auto" area are selected by their down area (#954)
+* (Schimi1983) Fix the sun protection end delay: an expired delay is reset when it gets bright again, so the next darker phase starts a new delay instead of ending the sun protection at once (#953)
+* (simatec) New state info.Xmas: true while the configured christmas period is active (#827)
+* (simatec) New switch control.Xmas: christmas mode follows the configured period and can be switched manually (#827)
+* (simatec) Fix christmas/summer period check: an end day 31 was shifted in shorter months (e.g. 24.12.-31.12. was active in February)
+
+### 3.0.1 (2026-11-24)
+* (Schimi1983) Alarms are only handled when the value of the alarm state really changes; a refresh with the same value no longer drives the shutters back (#939)
+* (Schimi1983) If no position was saved before an alarm, the shutter stays where it is when the alarm ends; invalid target levels are never sent to a shutter (#939)
+* (simatec) Responsive design of the configuration according to the ioBroker responsive design initiative (cards instead of the table on narrow screens)
+* (simatec) New admin tab in React (replaces jsonTab)
+* (simatec) Fix reading of latitude/longitude from the system settings (js-controller 7)
+* (simatec) Fix crash when no coordinates are configured
+* (simatec) Skip the astro calculation when latitude/longitude are missing or invalid
+* (simatec) Admin configuration migrated from materialize to jsonConfig (custom React components for the shutter table and the shutter dialog)
+* (simatec) Accept latitude/longitude with a decimal comma
+* (simatec) Fix the delay of the complete down drive after the intermediate position
+* (simatec) Fix the check of the public holiday instance
+* (simatec) Backend migrated to TypeScript (src/ → build/)
+* (simatec) Use adapter.delay() and adapter.setTimeout() instead of custom sleep functions and plain timers
+* (simatec) Fix overlapping runs (e.g. sun protection, alarms, buttons) cancelling each other's wait, which skipped shutters
+* (simatec) Fix start-up checks of the control states and the initial brightness state
+* (simatec) Cancel the brightness down job on unload
+* (simatec) Unused translation helper (axios) removed
+* (simatec) i18n files migrated to the short format ({lang}.json)
+* (simatec) tsconfig.json added
+
+### 3.0.0 (2026-11-24)
+* (simatec) Responsive design of the configuration according to the ioBroker responsive design initiative (cards instead of the table on narrow screens)
+* (simatec) New admin tab in React (replaces jsonTab)
+* (simatec) Fix reading of latitude/longitude from the system settings (js-controller 7)
+* (simatec) Fix crash when no coordinates are configured
+* (simatec) Skip the astro calculation when latitude/longitude are missing or invalid
+* (simatec) Admin configuration migrated from materialize to jsonConfig (custom React components for the shutter table and the shutter dialog)
+* (simatec) Accept latitude/longitude with a decimal comma
+* (simatec) Fix the delay of the complete down drive after the intermediate position
+* (simatec) Fix the check of the public holiday instance
+* (simatec) Backend migrated to TypeScript (src/ → build/)
+* (simatec) Use adapter.delay() and adapter.setTimeout() instead of custom sleep functions and plain timers
+* (simatec) Fix overlapping runs (e.g. sun protection, alarms, buttons) cancelling each other's wait, which skipped shutters
+* (simatec) Fix start-up checks of the control states and the initial brightness state
+* (simatec) Cancel the brightness down job on unload
+* (simatec) Unused translation helper (axios) removed
+* (simatec) i18n files migrated to the short format ({lang}.json)
+* (simatec) tsconfig.json added
+
 ### 2.1.2 (2026-08-29)
 * (simatec) Update dependabot
 * (simatec) Fix jsonTab
@@ -643,19 +783,12 @@ _[Вернуться наверх](#documentation-and-instructions-for-shutterco
 * (Eistee82) Add the ventilation height to the down automatics with an open window
 * (simatec) Update dependabot
 
-### 2.0.12 (2026-02-21)
-* (simatec) License updated
-* (simatec) Update dependabot
-
-### 2.0.11 (2025-12-21)
-* (simatec) Update dependabot
-
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
 ## License
 MIT License
 
-Copyright (c) 2019 - 2026 simatec
+Copyright (c) 2019 - 2026 simatec <shuttercontrol@simateccloud.de>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

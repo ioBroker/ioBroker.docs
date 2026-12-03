@@ -4,11 +4,11 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.web/README.md
 title: ioBroker.web
-hash: QU5x44ZlNBT3wbOqUlp+SsA8enj4wLIHHKhPoBtmtt0=
+hash: 6xa6sR2ui3wHRzPw9J/8ddu1HFodRLZAfubeN5tniVI=
 ---
 ![Anzahl der Installationen](https://iobroker.live/badges/web-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.web.svg)
-![Test und Freigabe](https://github.com/ioBroker/ioBroker.web/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/ioBroker/ioBroker.web/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/web/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.web.svg)
 
@@ -20,9 +20,11 @@ Webserver auf Basis von Node.js und Express zum Lesen der Dateien aus der ioBrok
 
 **Dieser Adapter nutzt die Sentry-Bibliotheken, um Ausnahmen und Codefehler automatisch an die Entwickler zu melden.** Weitere Details und Informationen zum Deaktivieren der Fehlerberichterstattung finden Sie in [der Sentry-Plugin-Dokumentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry) ! Die Sentry-Berichterstattung wird ab js-controller 3.0 verwendet.
 
-## WebSockets optimieren
+## Socket
 
-Bei einigen WebSocket-Clients kann es zu Leistungsproblemen bei der Kommunikation kommen. Diese Probleme entstehen mitunter durch die Verwendung eines Long-Polling-Mechanismus anstelle der Socket.IO-Kommunikation. Sie können die Option _„WebSockets erzwingen“_ aktivieren, um die ausschließliche Verwendung von WebSockets zu erzwingen.
+Seiten wie vis kommunizieren über den integrierten Socket des web-Adapters mit ioBroker, und zwar über reine WebSockets. Dessen Client wird als `/socket.io/socket.io.js` ausgeliefert und besitzt die API von socket.io, sodass für socket.io geschriebene Seiten weiterhin funktionieren.
+
+socket.io und der Socket anderer Instanzen (ws, socketio) werden nicht mehr unterstützt. Eine Instanz, die auf eine dieser Optionen eingestellt war, verwendet nach dem Update den integrierten Socket und weist im Log mit einer Warnung darauf hin. Die Einstellung _Socket_ kann den Socket nur deaktivieren (_none_).
 
 ## Let's Encrypt-Zertifikate
 
@@ -106,14 +108,14 @@ http://IP:8082/object/0_userdata.0.branch.* =>
 
 Unterstützte Abfrageparameter:
 
-| Parameter    | Beschreibung                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `type`       | Nach Objekttyp filtern (z. B. `state`, `channel`, `device`, `folder`, `enum`, `instance`, ...). **Standardwert `state` ** wenn weggelassen. Weiter `all` Objekte jedes Typs abfragen.                                                                                                                                                                                                                                                                                                                                                                                              |
-| `commonType` | Filtern nach `common.type` des Objekts (`number`, `string`, `boolean`, `mixed`, `array`, `object`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Parameter    | Beschreibung                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `type`       | Filter nach Objekttyp (z. B. `state`, `channel`, `device`, `folder`, `enum`, `instance`, ...). Wird er weggelassen, ist der **Standardwert `state` **. Übergeben Sie `all`, um Objekte jeden Typs abzufragen.                                                                                                                                                                                                                                                                                                                                                                         |
+| `commonType` | Filtern nach `common.type` des Objekts (`number`, `string`, `boolean`, `mixed`, `array`, `object`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `depth`      | Maximale Anzahl von durch Punkte getrennten Teilen in der Objekt-ID. Um beispielsweise nur die direkten Kinder von `0_userdata.0.branch` (die aus 3 Teilen besteht), Anfrage `/object/0_userdata.0.branch.*?depth=4` Die `depth=1` ist geräuschlos daran befestigt `depth=2` (ioBroker-Objekte existieren auf einer Ebene oder auf drei oder mehr Ebenen – die zweistufigen „Instanz“-Einträge wie `0_userdata.0` (Das ist es, was ein Browser auf der Wurzel des Baums tatsächlich benötigt). Alle echten Einzelsegmentobjekte werden aus demselben Grund aus der Antwort entfernt. |
-| `extended`   | Passieren `?extended` oder `?extended=true` zusätzlich Systemattribute wie z.B. einbeziehen `acl`, `from`, `ts`, `user`, `enums`, `_rev` Die                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `native`     | Passieren `?native` oder `?native=true` zusätzlich einzuschließen `native` Teil jedes Objekts.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `system`     | Standardmäßig Objekte unter `system.*` Und `script.*` sind **ausgeblendet** . Pass `?system` oder `?system=true` um sie einzubeziehen.                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `extended`   | Passieren `?extended` oder `?extended=true` zusätzlich Systemattribute wie z.B. einbeziehen `acl`, `from`, `ts`, `user`, `enums`, `_rev` Die                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `native`     | Passieren `?native` oder `?native=true` zusätzlich einzuschließen `native` Teil jedes Objekts.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `system`     | Standardmäßig Objekte unter `system.*` Und `script.*` sind **ausgeblendet** . Pass `?system` oder `?system=true` um sie einzubeziehen.                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
 Beispiele:
 
@@ -134,7 +136,7 @@ Bis Version 6.x verfügte dieser Adapter über einen **integrierten „Simple-AP
 
 ### Einrichtung
 
-1. Installieren Sie den Adapte&#x72;** `simple-api` ** und eine Instanz davon erstellen.
+1. Installieren Sie den Adapter ** `simple-api` ** und legen Sie eine Instanz davon an.
 2. Öffnen Sie die Einstellungen dieser Instanz und legen Sie unter **„Webinstanz“** die Webinstanz fest, die die Website bereitstellen soll, z. B. `web.0` (Leer gelassen, `simple-api` (Er betreibt stattdessen einen eigenen Server auf Port 8087 – das funktioniert auch, aber dann enthalten die Adressen seinen Port und nicht den dieses Servers.)
 3. Speichern. Die Webinstanz wird neu gestartet und meldet die eingebundenen Pfade in ihrem Protokoll.
 
@@ -305,25 +307,26 @@ Diese Funktion ist standardmäßig deaktiviert. Wenn sie aktiviert ist:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 10.0.0 (2026-12-02)
+* (@GermanBluefox) Breaking change: socket.io is no longer supported. The socket is always the integrated one with pure web sockets (or none); the choice of socket.io, of a ws or socketio instance and the settings *Force Web-Sockets*, *Ping interval* and *Ping timeout* are removed. An instance set to another socket uses the integrated one and warns in the log
+* (@GermanBluefox) The permissive CORS headers that came with the socket of another instance are gone; CORS is set in the tab *CORS* (and still in the log level debug)
+
+### 9.8.1 (2026-12-02)
+* (@GermanBluefox) The integrated socket answers `extendObject` (socket-classes 2.13.0, with the same right `object.write` as `setObject`); before, a page calling it waited for ever
+
+### 9.8.0 (2026-12-01)
+* (@AlanSRU) Added the settings *Ping interval* and *Ping timeout* of the integrated socket.io (defaults unchanged: 120000/30000 ms), see ioBroker/socketio-package#25
+* (@GermanBluefox) Removed the unused service worker code of the frontends (`process.env` in the browser)
+* (@GermanBluefox) Updated packages
+
+### 9.7.1 (2026-11-30)
+* (@GermanBluefox) Fixed: web did not start with "Cannot find module 'passport'" (#737)
+* (@GermanBluefox) Improved authentication
+* (@GermanBluefox) Updated packages
+
 ### 9.7.0 (2026-11-15)
 * (@GermanBluefox) Two-factor authentication with an authenticator app: the login page asks for the code after the password, users with it cannot log in with the password alone (basic authentication, socket)
 * (@GermanBluefox) Updated `@iobroker/webserver` to 3.5.0 and `@iobroker/socket-classes` to 2.11.0 (two-factor authentication)
-
-### 9.6.0 (2026-11-13)
-* (@matthiasnissen) Added optional single sign-on with OpenID Connect for users that are linked in the admin adapter. It cannot be used together with the user list
-* (@GermanBluefox) Updated `@iobroker/webserver` to 3.4.1: a disabled user cannot sign in with single sign-on, like with a password (apart from `admin`)
-
-### 9.5.1 (2026-11-09)
-* (@GermanBluefox) The setting "Login timeout" (`ttl`) applies to the OAuth2 access token now. Before, the access token always expired after 1 hour, whatever was set. The refresh token lives at least 30 days, or as long as the access token if that is longer
-* (@GermanBluefox) Updated `@iobroker/socket-classes` to 2.10.4: a logged-in user without the permission `other.sendto` may now send `checkLicense` to vis and `dm:loadItems` to devices, so that widgets with a license and the device tiles work for users who may only look. Also: no more "REAUTHENTICATE!" log flood, and the host commands `readDiskDir` and `deleteDiskFile` need the permission for `cmdExec`
-
-### 9.5.0 (2026-11-06)
-* (@GermanBluefox) web, its socket clients and the web extensions no longer take subscriptions away from each other. js-controller keeps one subscription per pattern, so when an extension like rest-api gave up a state, the socket clients of web and the other extensions got no more changes of it either. web now notes who subscribed what and unsubscribes in the database only when nobody needs the pattern any more. What a stopped extension still holds is given up for it (#196)
-
-### 9.4.0 (2026-11-05)
-* (@GermanBluefox) A changed web extension no longer restarts web every time: a write of its instance object that changes nothing is ignored, and a newly enabled extension is started while web keeps running. An extension that sets `supportsHotReload` is stopped and started again with its new settings, or just stopped when it is disabled - the sessions and socket connections of everybody else stay. A new version of an extension still restarts web. See [WEB-EXTENSIONS-HOWTO.md](/#/docs/adapterref/iobroker.web/WEB-EXTENSIONS-HOWTO.md)
-* (@GermanBluefox) Every web extension gets a router of its own, so web can take all of its routes back when it stops
-* (@GermanBluefox) Updated packages
 
 ## License
 The MIT License (MIT)

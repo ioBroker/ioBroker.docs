@@ -66,6 +66,34 @@ Avalon Nano 3 / 3S miners count how long their dust filter has been running sinc
 
 Firmware checks for BOS use the last reported control-board type and installed version, including while the device is offline or disabled. A BOS device must have reported its identity at least once. Avalon update checks currently cover the exact Nano 3 model only: the app's `nano3` feed has no verified Nano 3S compatibility, so Nano 3S update status remains unknown.
 
+### MCP and agent help
+
+This adapter advertises `common.supportedMessages.help` and answers requests for help over the ioBroker message bus. The reply describes the instance's states, writable controls, and current automatic update check setting. Agents such as pi-agent can read it through `adapter_help`. [pi-agent documentation](https://github.com/sadam6752-tech/ioBroker.pi-agent#commands-to-other-adapters)
+
+From an ioBroker JavaScript script, use the instance number you want to query.
+
+```javascript
+sendTo('miner.0', 'help', {}, response => log(response.help));
+```
+
+The response is `{ help, commands }`. The `help` string describes how to use the adapter, and `commands` contains `{ command: 'help', write: false }`. Agents control miners by writing the documented states with `ack: false`.
+
+#### Reusable prompt for Claude or Codex
+
+```text
+Add ioBroker agent help to this adapter. Inspect its message handlers, io-package.json, configuration, and state definitions first.
+
+For an adapter that handles messages, set common.supportedMessages.help to true in io-package.json and preserve existing flags. Make sure the adapter receives messages and replies to sendTo('<instance>', 'help', {}, callback) through the original callback. Return { help, commands }.
+
+Write help in English. Describe the adapter's purpose, its instance-specific state paths, read-only states, and writable states with their types, units, allowed values, and effects. Explain which features depend on the instance settings or hardware. Use the requested instance's namespace. For each agent-facing sendTo command, document its payload and response, including errors. Add an entry { command, write } for each of those commands. Mark help as write: false and any command with side effects as write: true.
+
+Add practical “How to act” guidance for identifying the right device, checking its status, and confirming consequential changes. Build the reply from the adapter's documented capabilities and relevant settings. Keep credentials and private configuration out of the reply, and keep help itself read-only.
+
+Verify the discovery flag, a real help callback, and the behavior of existing handlers. Document a sendTo example in the README. For a web-only adapter, provide the help through common.desc on the states declared in instanceObjects.
+```
+
+Other implementations of the same message contract are available in [Frigate](https://github.com/iobroker-community-adapters/ioBroker.frigate/blob/main/src/lib/help.ts) and [YouTube Remote](https://github.com/ioBroker/ioBroker.youtube-remote/blob/main/src/lib/help.ts).
+
 ## Object model
 
 All objects are created under:
@@ -190,6 +218,7 @@ Once more than one miner type supports the same thing, it is moved to the common
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (codex) **NEW**: Agents can discover the miner adapter's states and controls through the read-only `help` message.
 * (claude) **NEW**: Avalon: dust filter reminder. The filter runtime since the last cleaning is shown as `custom.filter.runtime` and on the device card; once it reaches the reminder interval of the device settings (default 30 days, 0 = off), `custom.filter.cleanDue` turns `true` and an ioBroker notification is raised. After cleaning, reset it with the "Reset Filter Reminder" device control or `custom.filter.reset`, like "Filter Clear" in the Avalon Family app. Custom features can now raise notifications, and read-only ones are shown on the device card
 * (claude) **NEW**: Avalon: control the LED light (on/off, effect, brightness, color temperature, color) and the display (on/off), as states under `custom.light` / `custom.lcd` and in the device manager behind the device's control button. They come with the existing poll request, so they cost no extra round-trip
 * (claude) **NEW**: Avalon: `control.profile` (and the profile in the device manager) now shows the miner's active work mode, also when it was changed elsewhere, e.g. in the Avalon Family app. It comes with the existing poll request. A work mode the miner rejects is now logged as an error

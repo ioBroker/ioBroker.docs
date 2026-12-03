@@ -50,18 +50,35 @@ configuration remains usable; you do not need to re-enter stored PINs.
 
 ## Bluetooth status and search
 
-The **Advanced Bluetooth functions** tab shows whether Bluetooth is available
-and whether a search can start. Manual search is optional; use **Search for nearby Easee
-chargers** to look for nearby devices. A search runs for up to 30 seconds.
-Results show detected names, identifiers and diagnostic details, but are only
+The **Advanced Bluetooth functions** tab shows whether the host Bluetooth
+adapter is available, the selected connection method, and whether a search can
+start. Make sure Bluetooth is enabled on the device running ioBroker and that
+ioBroker can access it. Manual search is optional; use **Search for nearby Easee
+chargers** to look for nearby devices. A search runs for up to 30 seconds. Its
+results show detected names, identifiers and diagnostic details, but are only
 suggestions: they are not added automatically and do not replace the charger ID
-or PIN entered on the **Connection** tab.
+or PIN entered on the **Connection** tab. Finding an advertisement confirms
+that the host can detect the charger; it does not guarantee that a connection
+can be established. Likewise, an adapter state of `poweredOn` only reports that
+the host Bluetooth adapter is on.
 
 If a charger is not found, check that it is powered, in range, and available for
 Bluetooth. A missing search result does not necessarily mean Bluetooth is
-disabled. If the adapter cannot connect, check the serial number and PIN, make
-sure another phone or adapter is not using the charger, and verify that the
-ioBroker host can use Bluetooth.
+disabled; also check the host's Bluetooth permissions and, for Linux or Docker,
+access to the host Bluetooth adapter. If the adapter finds the charger but
+cannot connect, verify the configured serial number and PIN, and make sure
+another phone or adapter is not already using the charger. A charger may allow
+only one local connection at a time.
+
+On Linux with the BlueZ D-Bus binding, the adapter automatically requests
+operating-system-level pairing for a configured charger before its first BLE
+hello exchange. This pairing is separate from the Easee Bluetooth PIN entered in
+the adapter settings and is limited to the charger whose advertised name exactly
+matches its configured serial number. The adapter re-establishes the bond when a
+restored charger configuration first connects; the operating-system bond itself
+is not included in an ioBroker backup. When using BlueZ D-Bus, removing a
+charger from the configuration also removes its matching BlueZ bond when BlueZ
+exposes it as paired. Automatic pairing is not available with Raw HCI.
 
 On Linux, **Automatic** is the recommended connection setting. It uses
 BlueZ D-Bus and falls back to **Raw HCI** if Noble cannot resolve `dbus-next`

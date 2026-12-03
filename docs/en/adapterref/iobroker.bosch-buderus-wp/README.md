@@ -7,9 +7,7 @@
 [![Donate](https://img.shields.io/badge/Donate-PayPal-ffc439.svg)](https://www.paypal.com/donate/?hosted_button_id=BW2WL8QCH2AMU)
 
 [![NPM version](https://img.shields.io/npm/v/iobroker.bosch-buderus-wp.svg)](https://www.npmjs.com/package/iobroker.bosch-buderus-wp)
-[![Downloads](https://img.shields.io/npm/dm/iobroker.bosch-buderus-wp.svg)](https://www.npmjs.com/package/iobroker.bosch-buderus-wp)
 ![Number of Installations](https://iobroker.live/badges/bosch-buderus-wp-installed.svg)
-![Current version in stable repository](https://iobroker.live/badges/bosch-buderus-wp-stable.svg)
 
 [![NPM](https://nodei.co/npm/iobroker.bosch-buderus-wp.png?downloads=true)](https://nodei.co/npm/iobroker.bosch-buderus-wp/)
 
@@ -119,15 +117,32 @@ At the first start, the adapter checks all resources of the API. This takes abou
 | `dhwCircuits.dhw1.*` | Hot water: temperature, setpoint, status |
 | `devices.device1.*` | Paired radio devices, e.g. room controllers |
 | `recordings.*` | History data (`daily`, `monthly`, `today`, `thisMonth`) |
+| `calculated.cop.*` | Calculated coefficient of performance (COP), see below |
+| `calculated.schema` | Data for the plant diagram (JSON, only if switched on, see below) |
 | `system.*`, `gateway.*`, `notifications.*` | System information, gateway, error messages |
 
 Which folders and values appear depends on your system.
+
+### Calculated values (COP)
+
+The adapter calculates the coefficient of performance (COP) itself and writes it to `calculated.cop`: the heat produced divided by the electricity used. These values are **calculated by the adapter**, the device does not report them.
+
+| Folder | Values |
+| --- | --- |
+| `calculated.cop.heating` | COP heating: `today`, `yesterday`, `thisMonth`, `lastMonth` |
+| `calculated.cop.dhw` | COP hot water: `today`, `yesterday`, `thisMonth`, `lastMonth` |
+| `calculated.cop.total` | COP of everything: `today`, `yesterday`, `thisMonth`, `lastMonth` and `sinceStart` (since the energy counters of the device started) |
+
+- The heat produced and the electricity come from the history data and the energy counters of the device (`recordings.heatSources.emon.*` and `heatSources.emon.*`). The electricity is the energy of the compressor plus the electric heater, as the device reports it. The API does not say whether pumps and fan are included, so the COP is based on compressor and electric heater only.
+- If no electricity was used in a period (for example hot water early in the day), the value stays empty instead of showing a wrong number.
+- The history data is queried once an hour, so the values for `today` and `yesterday` can be up to an hour behind. For months that are over, the device reports whole kilowatt hours, so `lastMonth` is slightly less precise than `today`.
+- Values are only created if your device provides the matching history data.
 
 ### Recognising the operating state
 
 - `heatSources.hs1.refrigerant.status` shows what the refrigerant circuit is doing: `heating`, `cooling`, `defrost`, `dhw` (hot water charging), `idle` and others. The possible values depend on the device and can differ a little from the manufacturer's description. The adapter uses the list that your device reports itself. On a Buderus WLW186i the values `heating`, `defrost` and `dhw` were observed during the matching operation.
 - `heatSources.flameStatus` ("Heat source in operation") only says whether the heat source is running (on/off). It stays `on` while heating, charging the hot water and defrosting, because the compressor keeps running in all three cases.
-- The signals `signals.SRC.IntDHW.HeatUpActive`, `DHURunning` and `ExtraActive` did **not** show the hot water charging in our tests (they stayed off while `refrigerant.status` was `dhw`). Please use `refrigerant.status` for this.
+- The signals `signals.SRC.IntDHW.HeatUpActive`, `DHURunning` and `ExtraActive` did **not** show the hot water charging in our tests (`DHURunning` and `ExtraActive` stayed off while `refrigerant.status` was `dhw`; `HeatUpActive` has the states FALSE, HEAT and POSTHEAT, but we have not checked what it shows during hot water charging). Please use `refrigerant.status` for this.
 
 ### Diagnosis report
 
@@ -137,16 +152,43 @@ The report contains the adapter version, a few device properties (brand, firmwar
 
 To copy it, open the object `bosch-buderus-wp.0.info.diagnosis` in the admin UI (tab Objects), click the value and copy the text. State your heat pump model in your post as well. Please post the report in a code block (button `</>` in the forum editor), so that the thread stays tidy.
 
+### Plant diagram (experimental)
+
+The adapter can offer a page that shows the operating state of the heat pump (heating, hot water, defrosting) and a few values. It is **still under development**: the page draws the plant diagram (outdoor unit with refrigerant circuit, indoor unit, hot water cylinder, radiator). The pipes change their colour with the operating state, and the temperatures stand at their sensors. The values are also listed in a table below the drawing.
+
+- Switch it on in the adapter settings, tab **Plant diagram** (it is off by default), and save. Then the adapter writes the data point `calculated.schema` (a short JSON text with the operating state and the values) and keeps it up to date. If you switch it off again, the data point is deleted.
+- The page is delivered by the ioBroker **web adapter**, so a web instance must be installed. The button **Open plant diagram** in the same tab opens it (the adapter takes the port from the first enabled web instance and the address from the host; this is not yet tested with several network cards). Or you open it by hand in the browser at `http://<IP of ioBroker>:<web port>/bosch-buderus-wp/index.html` (for example `http://192.168.1.10:8082/bosch-buderus-wp/index.html`).
+- In the same tab you choose the appearance of the page: automatic (like the browser), light or dark.
+- Soft moving dots show the flow direction in the active pipes. You can switch this off in the same tab ("Animate the flow direction").
+- The page reads only the one data point `calculated.schema` (and `info.connection`) every five seconds, and only while it is open in a browser.
+- The diagram is drawn for a heat pump WLW186i/176i with indoor unit TP70. With other systems values may be missing or wrongly assigned.
+- The sensor names (T0, TC0, TC3 and so on) follow the Buderus example scheme for the WLW186i/176i TP70. T0 (heating flow) and TC0 (return) match the Buderus app; other assignments, for example TC1 (flow of the heat pump, `signals.SRC.IntFlowTemp`) and the position of the sensors in the scheme, are not confirmed by the manufacturer.
+
+### History charts (experimental)
+
+The adapter can show the course of values over time (for example the temperatures of the last 12 hours) on a second page. The adapter does **not** store the values itself: the page reads them from a history adapter that is already installed (InfluxDB, History or SQL). So the history of the values also survives a restart.
+
+- Choose the history instance in the adapter settings, tab **History charts**. There you also set up to four charts (title, line or bars, period when the page is opened) and up to four data points per chart. Every chart has a fixed number (1 to 4; you choose it in the table of data points) and a tick **Active**: switch it off to hide a chart on the page without deleting its data points. Some examples are filled in; change them as you like and save.
+- **The history adapter has to record the data points.** Switch the recording on for each chosen data point yourself (Objects view, gear symbol of the data point, then your history instance). The adapter does not do this for you. Only recorded data points deliver values.
+- Recommended settings for each recorded data point (in the same dialog): switch **record changes only** on and set **record the same values anyway (seconds)** to **300**. Without the second setting a value that does not change is not stored again, and the line in the chart can look interrupted. The block time (for example 60000 ms, at most one value per minute) is optional and only useful for values that change very fast, such as the compressor speed. The exact names of the fields depend on your history adapter.
+- When the settings are saved, the adapter writes the data point `calculated.charts` (a short JSON text with the history instance, the charts, the names and the units of the data points). Without a history instance it is deleted.
+- The page is delivered by the ioBroker **web adapter**, like the plant diagram, and the button **Open history charts** in the same tab opens it (or open `http://<IP of ioBroker>:<web port>/bosch-buderus-wp/charts.html` by hand). The page asks the history adapter through the web adapter (it needs the web adapter without a login), only while it is open, and renews the values once a minute.
+- On the page you can choose the period for all charts (10 minutes to 7 days) or enter a free range ("Custom range"), and switch each chart between line and bars. Bars show the average per bar. Data points with different units in one chart get a second axis on the right side (at most two different units per chart). The appearance (automatic, light or dark) is taken from the tab **Plant diagram**.
+- The page asks for averaged values (about 300 points per data point). If the history adapter does not support this, the stored values are used instead.
+
 ## Security notes
 
 - The MX400 uses a self-signed certificate. As recommended by the manufacturer, the adapter therefore does not verify the certificate for this connection only. The data is still transmitted encrypted. Use the adapter only in a trusted local network.
 - The token is stored encrypted in ioBroker and is only made available to the adapter itself.
 
-## Support the development
+## Support
 
-Do you like this adapter? You can support its development with a coffee donation:
+The adapter is free. If you would like to buy me a coffee, I would be happy about it:
 
-[![Donate via PayPal](https://img.shields.io/badge/Donate%20a%20coffee-PayPal-ffc439.svg?style=for-the-badge)](https://www.paypal.com/donate/?hosted_button_id=BW2WL8QCH2AMU)
+[![Donate](https://img.shields.io/badge/Donate-PayPal-ffc439.svg)](https://www.paypal.com/donate/?hosted_button_id=BW2WL8QCH2AMU)
+
+- **Bugs and ideas:** please report them as an [issue on GitHub](https://github.com/septa-cr/ioBroker.bosch-buderus-wp/issues).
+- **Questions and test reports:** please use the [ioBroker forum](https://forum.iobroker.net/topic/85916), in the test thread of the adapter.
 
 ## Note on AI involvement
 
@@ -158,10 +200,47 @@ This adapter is a private project and is not affiliated with Bosch Thermotechnik
 
 ## Changelog
 
-<!--
-    Placeholder for the next version (at the beginning of the line):
-    ### **WORK IN PROGRESS**
--->
+### 0.3.2 (2026-12-01)
+
+- (septa-cr) History charts: the lines are no longer redrawn at every renewal of the values, so the page stays calm; the default titles are empty (the page shows "Chart 1" to "Chart 4")
+- (septa-cr) Plant diagram and history charts: a button in the header leads to the other page
+- (septa-cr) Plant diagram: the status display has a fixed width, defrosting is greyish blue, and hot water is blue and fills with the colour of heating as the cylinder reaches the target temperature
+
+### 0.3.1 (2026-11-29)
+
+- (septa-cr) History charts: each chart has a fixed number (1-4) and an "Active" checkbox in the settings
+- (septa-cr) History charts: lines are now also drawn for short periods (10 minutes, 1 hour); fixed the axis for series with constant values
+- (septa-cr) Settings: one "Add data point" button instead of two plus signs, narrower table columns
+
+### 0.3.0 (2026-11-29)
+
+- (septa-cr) History charts (experimental): new page with up to four charts (lines or bars) that read their values from a history adapter (InfluxDB, History or SQL); the new tab "History charts" in the settings holds the history instance, the charts and their data points, and the button "Open history charts" opens the page; period from 10 minutes to 7 days or a free range, second axis for another unit, latest, minimum, maximum and average values
+- (septa-cr) Plant diagram: the list of all values stands next to the diagram (a button shows or hides it), and on phones the diagram uses the full width of the screen (the legend is left out there, the header and the button are smaller, zooming still works)
+- (septa-cr) Plant diagram: the button and the legend stand a little higher and no longer reach into the box of the indoor unit; the note below the diagram names the hydraulic scheme of the manufacturer as its source
+- (septa-cr) Update of @iobroker/testing to 6.3.4; the integration test uses the latest stable js-controller until js-controller 8 is stable
+
+### 0.2.2 (2026-11-28)
+
+- (septa-cr) Plant diagram: the drip pan temperature TA4 is shown below the evaporator, the low and high pressure (PL1, PH1) moved into the compressor box, and while defrosting the labels of the suction gas and the hot gas change sides, because the sensors sit at the compressor
+- (septa-cr) Plant diagram: new values are shown where the system delivers them: the state and power of the additional heater (instead of "operation unknown"), room temperature, humidity and dew point at the radiator, the target and the after-heating of the hot water cylinder, TR1 at the compressor and the speed of the pump PC0
+- (septa-cr) Plant diagram: soft moving dots show the flow direction in the active pipes; the new option "Animate the flow direction" in the tab "Plant diagram" switches them off
+
+### 0.2.1 (2026-11-28)
+
+- (septa-cr) Plant diagram: the radiator card now shows the flow target and the room target, the labels of the heating circuit flow (T0) and the heat pump return (TC0) are clearer, and the system pressure is shown in the heading of the indoor unit
+- (septa-cr) The settings tab "Plant diagram" now says that a change of the appearance can take up to one polling interval to show
+- (septa-cr) Clearer names: the evaporator temperature TL2 is named neutrally, and the pump flows carry their codes PC0 and PC1
+
+### 0.2.0 (2026-11-28)
+
+- (septa-cr) New experimental plant diagram: in the new tab "Plant diagram" of the settings you can switch on the data point `calculated.schema` (off by default). A page for the web adapter draws the plant diagram with the operating state (heating, hot water, defrosting) and the current values; the appearance can be light, dark or automatic, and a button opens the page. It is drawn for a heat pump WLW186i/176i with indoor unit TP70
+- (septa-cr) The donate button now sits at the top right of the connection tab
+
+### 0.1.0 (2026-11-27)
+
+- (septa-cr) New calculated data points `calculated.cop.*`: the coefficient of performance (COP) for heating, hot water and in total, for today, yesterday, this month and last month, and in total since the start of the counters
+- (septa-cr) Code comments are now English; the README no longer claims that `HeatUpActive` stayed off during hot water charging; the downloads and stable badges were removed
+
 ### 0.0.13 (2026-11-26)
 
 - (septa-cr) The data point "Burner in operation" is now called "Heat source in operation", which fits a heat pump better

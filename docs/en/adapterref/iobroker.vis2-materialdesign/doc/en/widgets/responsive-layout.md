@@ -30,17 +30,25 @@ follows the ioBroker system language, so the screenshots are German.
 - **alignment** – `left`, `center` (default), `right` or `justify` for the
   content of the columns.
 
+Masonry fills its columns from top to bottom and balances them by height: with
+two columns of views of the same height, View 0 and View 1 stand in the first
+column. A short view lets the next one move up, so views of different heights
+leave no gaps.
+
 **Common** (Grid) replaces the column count with a **column span** from 1 to 12
 as the default for every view, plus **vertical alignment** and **horizontal
 alignment**. Grid always counts in a 12-column grid: a view with a span of 3
-takes a quarter of the width.
+takes a quarter of the width. Views whose spans add up to more than 12 start a
+new row.
 
 The **mobile phone settings** and **tablet settings** groups only appear once
 **show advanced options** is ticked. Per breakpoint (portrait and landscape)
 they set the switching width, for Masonry the column count and the gap, for Grid
 the column span. Defaults: phone portrait up to 393 px (1 column), landscape up
 to 754 px (2), tablet portrait up to 768 px (2), landscape up to 1024 px (3),
-above that the desktop value.
+above that the desktop value. Grid spans without a value: 12 on a phone in
+portrait, 6 in landscape, 4 on a tablet in portrait, 3 in landscape and on the
+desktop.
 
 **View [n]**
 

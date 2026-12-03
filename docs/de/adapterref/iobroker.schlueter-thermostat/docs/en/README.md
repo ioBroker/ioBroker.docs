@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.schlueter-thermostat/docs/en/README.md
 title: ioBroker.schlueter-thermostat
-hash: F3hV6jgv0R8EO+IJ8G/hchma9utcC4BlMznl5423QRM=
+hash: OfdEQ1CzFmIOyJGTuNdCr798BynUnJnmuv83gdP/DXk=
 ---
 # ioBroker.schlueter-thermostat
 
@@ -76,15 +76,17 @@ Administrator → **Gerätemanager** → Instanz `schlueter-thermostat.X` Jeder 
 
 Jeder Indikator kann in der Symbolleiste ein- oder ausgeblendet werden.
 
+<img src="../images/schedule.svg" width="20"> **Wochenplan** (Kartenaktion): eigene Seite mit einem Tab pro Tag und den sechs Ereignissen (Zeit, Temperatur, aktiv). "OK" sendet die Änderungen sofort an den Thermostat und meldet, ob sie übernommen wurden. Nur mit lokaler Steuerung (WD5).
+
 ### Instanz-Symbolleiste
 
-| Symbol                                                                                                                                           | Bedeutung                                                                                            |
-| ------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| <img src="../images/cloud-ok.svg" width="20"> /<img src="../images/cloud-error.svg" width="20">                                                  | Adapter mit der Cloud verbunden / nicht verbunden                                                    |
-| <img src="../images/home.svg" width="20"> **1**                                                                                                  | Lokales Gateway: Anzahl der lokal angeschlossenen Thermostate                                        |
-| <img src="../images/home-warning.svg" width="20"> Kein Thermostat                                                                                | Gateway läuft, aber kein Thermostat angeschlossen → DNS-Eintrag prüfen                               |
-| <img src="../images/home-error.svg" width="20"> Aus                                                                                              | Gateway nicht aktiv (z. B. Port bereits belegt)                                                      |
-| <img src="../images/relay.svg" width="20"> /<img src="../images/relay-warning.svg" width="20"> /<img src="../images/relay-error.svg" width="20"> | Nur Weiterleitung: Anbieter-Gateway verbunden / nicht erreichbar / Zertifikat nicht vertrauenswürdig |
+| Symbol                                                                                                                                             | Bedeutung                                                                                            |
+| -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| <img src="../images/cloud-ok.svg" width="20"> / <img src="../images/cloud-error.svg" width="20">                                                   | Adapter mit der Cloud verbunden / nicht verbunden                                                    |
+| <img src="../images/home.svg" width="20"> **1**                                                                                                    | Lokales Gateway: Anzahl der lokal angeschlossenen Thermostate                                        |
+| <img src="../images/home-warning.svg" width="20"> Kein Thermostat                                                                                  | Gateway läuft, aber kein Thermostat angeschlossen → DNS-Eintrag prüfen                               |
+| <img src="../images/home-error.svg" width="20"> Aus                                                                                                | Gateway nicht aktiv (z. B. Port bereits belegt)                                                      |
+| <img src="../images/relay.svg" width="20"> / <img src="../images/relay-warning.svg" width="20"> / <img src="../images/relay-error.svg" width="20"> | Nur Weiterleitung: Anbieter-Gateway verbunden / nicht erreichbar / Zertifikat nicht vertrauenswürdig |
 
 ### Bedienelemente
 
@@ -96,12 +98,12 @@ Eine Seite mit Thermostat und Seriennummer und eine Zeile pro Funktion: **manuel
 
 Der Adapter bringt die Webkomponente **Thermostat** (`<iob-schlueter-thermostat-card>`, [ioBroker-Webkomponenten](https://github.com/ioBroker/web-components) ). Hosts wie vis-2, devices oder admin bieten es in ihrer Palette an; es sieht aus wie die Geräte-Manager-Karte.
 
-| Teil         | Inhalt                                                                                                                            |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-| Kopfzeile    | Name (Thermostatnummer), Gruppe (Gruppennummer), Seriennummer, online / offline (rot, wenn offline)                               |
-| Indikatoren  | Gleiche Symbole wie in der Geräte-Manager-Karte: Verbindung, Heizung, Raum, Etage, Sollwert, Modus, Urlaub, Energie               |
-| − / +        | Ändert den Sollwert in 0,5 °C-Schritten; wird 1,5 s nach dem letzten Klick als **manueller** Modus gesendet.                      |
-| Modus-Tasten | **Zeitplan** , **Eco** sofort; **Komfort** , **Manuell** , **Boost** , **Urlaub –** fragen Sie in einem Dialog nach ihren Werten. |
+| Teil                 | Inhalt                                                                                                                                                                                                                                                                                        |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kopfzeile            | Name (Thermostatnummer), Gruppe (Gruppennummer), Seriennummer, online / offline (rot, wenn offline)                                                                                                                                                                                           |
+| Seite **Übersicht**  | Verbindung, Heizung, Modus, Energie; Raum- und Bodentemperatur; − / + ändert den Sollwert in 0,5-°C-Schritten (wird 1,5 s nach dem letzten Klick als **manuell**-Modus gesendet); **Modusliste**: Zeitplan, Eco sofort - Komfort, Manuell, Boost, Urlaub fragen ihre Werte in einem Dialog ab |
+| Seite **Zeiten**     | Modus, Komfort- / Boost-Ende, Urlaubsdaten, Verbindung, Energie                                                                                                                                                                                                                               |
+| Seite **Wochenplan** | Tag Mo-So, sechs Ereignisse (Zeit, Temperatur, aktiv); "Send schedule" sendet die Änderungen (lokale Steuerung, WD5; andernfalls nur lesbar)                                                                                                                                                  |
 
 | Einstellung | Bedeutung                                       |
 | ----------- | ----------------------------------------------- |
@@ -121,28 +123,31 @@ Befehle durchlaufen denselben Prozess `apply.<mode>.*` Der Status entspricht dem
 
 Pro Thermostat: `groups.<group>.thermostats.<thermostat>`
 
-| Bereich      | Staaten                                                                                                                                  |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Status       | `online`, `heating`, `connection` (Cloud / Relay / lokal), `regulationMode`, `thermostatName`, `softwareVersion`                          |
-| Temperaturen | `temperature.room`, `temperature.floor`                                                                                                  |
-| Sollwerte    | `setpoint.active`, `setpoint.manual`, `setpoint.comfort`, `setpoint.frostProtection`                                                     |
-| Endzeit      | `endTime.comfort`, `endTime.boost` (Thermostat-Ortszeit)                                                                                 |
-| Urlaub       | `vacation.enabled`, `.begin`, `.end`, `.temperature`                                                                                     |
-| Zeitplan     | `schedule.day1` (Montag) …`day7`, jede `event0…5`                                                                                        |
+| Bereich      | Staaten                                                                                                                                    |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Status       | `online`, `heating`, `connection` (Cloud / Relay / lokal), `regulationMode`, `thermostatName`, `softwareVersion`                           |
+| Temperaturen | `temperature.room`, `temperature.floor`                                                                                                    |
+| Sollwerte    | `setpoint.active`, `setpoint.manual`, `setpoint.comfort`, `setpoint.frostProtection`                                                       |
+| Endzeit      | `endTime.comfort`, `endTime.boost` (Thermostat-Ortszeit)                                                                                   |
+| Urlaub       | `vacation.enabled`, `.begin`, `.end`, `.temperature`                                                                                       |
+| Zeitplan     | `schedule.day1` (Montag) …`day7`, jede `event0…5`                                                                                          |
 | Energie      | `energy.value0…` (Cloud); auch mit lokaler Steuerung `energy.estimatedToday` /`estimatedTotal` (Aufheizzeit × Last) und `energy.loadWatts` |
 
 **Steuerung** nur über die Anwendungsordner: Werte unter `apply.<mode>.*` dann setzen `apply.<mode>.apply` Zu `true` Die
 
-| Modus       | NEIN. | Anwenden          | Sollwert                   |
-| ----------- | ----- | ----------------- | -------------------------- |
-| Zeitplan    | 1     | `apply.schedule`  | aktuelles Ereignis         |
-| Komfort     | 2     | `apply.comfort`   | einstellbar, mit Dauer     |
-| Handbuch    | 3     | `apply.manual`    | einstellbar                |
-| Urlaub      | 4     | `apply.vacation`  | 5 °C (im Gerät festgelegt) |
-| Frostschutz | 6     | – (auf dem Gerät) | 5 °C                       |
-| Schub       | 8     | `apply.boost`     | 35 °C, mit Dauer           |
-| Öko         | 9     | `apply.eco`       | 20 °C                      |
-| Name        | –     | `apply.name`      | –                          |
+| Modus         | NEIN. | Anwenden                | Sollwert                                                            |
+| ------------- | ----- | ----------------------- | ------------------------------------------------------------------- |
+| Zeitplan      | 1     | `apply.schedule`        | aktuelles Ereignis                                                  |
+| Komfort       | 2     | `apply.comfort`         | einstellbar, mit Dauer                                              |
+| Handbuch      | 3     | `apply.manual`          | einstellbar                                                         |
+| Urlaub        | 4     | `apply.vacation`        | 5 °C (im Gerät festgelegt)                                          |
+| Frostschutz   | 6     | – (auf dem Gerät)       | 5 °C                                                                |
+| Schub         | 8     | `apply.boost`           | 35 °C, mit Dauer                                                    |
+| Öko           | 9     | `apply.eco`             | 20 °C                                                               |
+| Name          | –     | `apply.name`            | –                                                                   |
+| Wochenplan 🏠 | –     | `apply.scheduleProgram` | pro Ereignis: `dayN.eventM.time` (HH:MM), `.temperature`, `.active` |
+
+🏠 **Wochenplan** - nur mit lokaler Steuerung (WD5, "Send commands locally" aktiviert). Die Datenpunkte werden mit dem Wochenplan gefüllt, den der Thermostat meldet; Zeiten / Temperaturen / aktiv ändern, dann `apply.scheduleProgram.apply` drücken. Die gesamte Woche wird gesendet. Aktive Ereignisse eines Tages müssen in aufsteigender Reihenfolge stehen. Von einem echten OWD5 (Relais) akzeptiert; ob die App die Änderung anzeigt, ist noch nicht bestätigt.
 
 ---
 
@@ -173,7 +178,7 @@ Ein lokal angeschlossener Thermostat wird als online betrachtet – der lokale M
 
 ## 🏠 Lokale Kontrolle
 
-> **In der Testphase** – für Nutzer mit DNS- und Hostnamenkenntnissen. Bestätigt auf einem **OWD5** (Firmware 1013W220) in allen Modi. Die WG4-Serie (Nordamerika) wird unterstützt, aber nicht auf realer Hardware getestet. Feedback ist willkommen.
+> **Im Test** - für Personen, die sich mit DNS und Hostnamen auskennen. Auf einem **OWD5** (Firmware 1013W220) in allen Modi bestätigt; Heizungsstatus zusätzlich auf Firmware 1013W213 geprüft. Die WG4-Serie (Nordamerika) wird unterstützt, aber nicht an echter Hardware getestet. Rückmeldungen sind willkommen.
 
 Das Thermostat behält seine eigene Verbindung zum **Geräte-Gateway** des Herstellers. Ein DNS-Eintrag leitet die Verbindung zum ioBroker-Host um – am Thermostat selbst wird nichts geändert. Löschen Sie den DNS-Eintrag, bleibt alles wie zuvor.
 
@@ -199,8 +204,8 @@ Die Schaltfläche **„DNS prüfen“** zeigt an, wohin der Name aus Sicht von i
 
 ### Gut zu wissen
 
-- **Läuft lokal:** Zeitplan, Manuell, Komfort, Boost, Eco, Urlaub. Der Name wird immer über die Cloud übertragen (im rein lokalen Modus abgelehnt).
-- **Ein lokaler Befehl schlägt fehl** → er wird automatisch über die Cloud gesendet.
+- **Läuft lokal:** Zeitplan, manuell, Komfort, Boost, Eco, Urlaub, Wochenplan (WD5). Der Name läuft immer über die Cloud (im reinen Lokalmodus wird er abgelehnt).
+- **Schlägt ein lokaler Befehl fehl** → wird er automatisch über die Cloud gesendet. Ausnahme: der Wochenplan ist nur lokal möglich.
 - **Die Energie im rein lokalen Modus** stammt nicht aus der Cloud; sie wird aus der Aufheizzeit × Last geschätzt.
 - **Port 9513** muss frei und vom Thermostat erreichbar sein (Docker: Port veröffentlichen, VLAN: Firewall).
 - **Mehrere Thermostate:** ein DNS-Eintrag für alle (noch nicht mit mehreren realen Geräten getestet).
@@ -211,9 +216,9 @@ Die Schaltfläche **„DNS prüfen“** zeigt an, wohin der Name aus Sicht von i
 
 ## 🐞 Fehlerbehebung
 
-| Problem                                                                                        | Lösung                                                                                                                                          |
-| ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Symbolleiste<img src="../images/home-warning.svg" width="20"> "Kein Thermostat"                | Ist der DNS-Eintrag aktiv? Wurde der Thermostat neu gestartet? Ist Port 9513 erreichbar?                                                        |
-| Thermostat offline im Modus "Aus"                                                              | Der DNS-Eintrag ist noch aktiv – löschen Sie ihn und schalten Sie das Thermostat neu aus.                                                       |
-| Karte zeigt<img src="../images/cloud.svg" width="20"> Cloud, obwohl das Relais eingestellt ist | Der Thermostat ist nicht an den Adapter angeschlossen (siehe oben).                                                                             |
+| Problem                                                                                        | Lösung                                                                                                                                         |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Symbolleiste<img src="../images/home-warning.svg" width="20"> "Kein Thermostat"                | Ist der DNS-Eintrag aktiv? Wurde der Thermostat neu gestartet? Ist Port 9513 erreichbar?                                                       |
+| Thermostat offline im Modus "Aus"                                                              | Der DNS-Eintrag ist noch aktiv – löschen Sie ihn und schalten Sie das Thermostat neu aus.                                                      |
+| Karte zeigt<img src="../images/cloud.svg" width="20"> Cloud, obwohl das Relais eingestellt ist | Der Thermostat ist nicht an den Adapter angeschlossen (siehe oben).                                                                            |
 | Ich benötige Details.                                                                          | Protokollierungsstufe „ **Debug“** : alle Cloud-Anfragen und – mit lokaler Steuerung – jede Nachricht (`Thermostat (…)` /`Vendor gateway (…)`) |

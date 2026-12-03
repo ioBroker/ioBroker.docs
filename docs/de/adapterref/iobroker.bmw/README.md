@@ -3,19 +3,19 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.bmw/README.md
 title: ioBroker.bmw
-hash: uc8/ZDSKvcDBas1kQfL7/JlJX+tkarFmbZSHwLt62QM=
+hash: FBpRsKYQi/08nGBvNwhhq1zkCN+8cHyqf708jUcy8BE=
 ---
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.bmw.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.bmw.svg)
 ![node-lts](https://img.shields.io/node/v-lts/iobroker.bmw?style=flat-square)
-![Libraries.io-Abhängigkeitsstatus für die neueste Version](https://img.shields.io/librariesio/release/npm/iobroker.bmw?label=npm%20dependencies&style=flat-square)
+![Libraries.io-Abhängigkeitsstatus für die neueste Veröffentlichung](https://img.shields.io/librariesio/release/npm/iobroker.bmw?label=npm%20dependencies&style=flat-square)
 ![GitHub](https://img.shields.io/github/license/TA2k/iobroker.bmw?style=flat-square)
-![GitHub-Repository-Größe](https://img.shields.io/github/repo-size/TA2k/iobroker.bmw?logo=github&style=flat-square)
+![GitHub-Repo-Größe](https://img.shields.io/github/repo-size/TA2k/iobroker.bmw?logo=github&style=flat-square)
 ![GitHub-Commit-Aktivität](https://img.shields.io/github/commit-activity/m/TA2k/iobroker.bmw?logo=github&style=flat-square)
-![Letzter Commit auf GitHub](https://img.shields.io/github/last-commit/TA2k/iobroker.bmw?logo=github&style=flat-square)
-![GitHub-Probleme](https://img.shields.io/github/issues/TA2k/iobroker.bmw?logo=github&style=flat-square)
+![GitHub letzter Commit](https://img.shields.io/github/last-commit/TA2k/iobroker.bmw?logo=github&style=flat-square)
+![GitHub-Issues](https://img.shields.io/github/issues/TA2k/iobroker.bmw?logo=github&style=flat-square)
 ![GitHub-Workflow-Status](https://img.shields.io/github/actions/workflow/status/TA2k/iobroker.bmw/test-and-release.yml?branch=master&logo=github&style=flat-square)
-![Bekannte Schwachstellen von SNYK](https://snyk.io/test/github/TA2k/ioBroker.bmw/badge.svg)
+![SNYK Bekannte Schwachstellen](https://snyk.io/test/github/TA2k/ioBroker.bmw/badge.svg)
 ![Beta](https://img.shields.io/npm/v/iobroker.bmw.svg?color=red&label=beta)
 ![Stabil](https://iobroker.live/badges/bmw-stable.svg)
 ![Installiert](https://iobroker.live/badges/bmw-installed.svg)
@@ -136,11 +136,11 @@ Fahrzeugdaten sind organisiert unter `bmw.0.VIN.*` Wo `VIN` steht für Ihre Fahr
 
 ### Hauptordnerstruktur
 
-- ** `bmw.0.VIN.api.*` ** - API-Daten (regelmäßige Aktualisierungen)
+- ** `bmw.0.VIN.api.*` ** - API-Daten (periodische Aktualisierungen)
   - Die Daten wurden über die BMW CarData REST API via .remote abgerufen.
   - Nutzt das API-Kontingent (50 Aufrufe pro 24 Stunden).
 
-- ** `bmw.0.VIN.stream.*` ** - Streamdaten (Echtzeit-MQTT)
+- ** `bmw.0.VIN.stream.*` ** - Stream-Daten (Echtzeit-MQTT)
   - Daten, die über Echtzeit-MQTT-Streaming oder remote.fetchViaAPI empfangen werden.
   - Sofortige Aktualisierungen bei Änderungen der Fahrzeugdaten
   - Beinhaltet alle 244 konfigurierten Datenpunkte
@@ -175,7 +175,7 @@ Der Adapter empfängt Echtzeit-Updates per MQTT-Streaming, wenn:
 
 **Verfügbare Fernbedienungen:**
 
-Die BMW CarData API ist schreibgeschützt, daher bietet dieser Adapter keine Fahrzeugsteuerungsfunktionen. Für Fernsteuerungsfunktionen verwenden Sie bitte:
+Die BMW CarData API ist nur lesend nutzbar. Daher bietet dieser Adapter keine Funktion zum direkten Senden von Fahrzeugbefehlen. Um Befehle wie die Klimatisierung aus ioBroker auszulösen, siehe die unten stehende [Umgehungslösung mit iOS-Kurzbefehlen](#ios-shortcuts-workaround). Für Fernsteuerungsfunktionen verwenden Sie:
 
 **Offizielle BMW Lösungen:**
 
@@ -196,6 +196,42 @@ Die BMW CarData API ist schreibgeschützt, daher bietet dieser Adapter keine Fah
 - `smartMaintenanceTyreDiagnosis` - Reifendiagnosedaten abrufen
 
 _Hinweis: Dies sind ausschließlich Datenabrufbefehle – Fahrzeugsteuerungsbefehle werden von der BMW CarData API nicht unterstützt._
+
+### Umgehungslösung mit iOS-Kurzbefehlen
+
+Sie können ein iPhone mit der My BMW App verwenden, um Fahrzeugbefehle wie die Klimatisierung aus ioBroker auszulösen. ioBroker sendet eine E-Mail oder eine Telegram-Nachricht an Ihr iPhone, eine Automatisierung in der **Kurzbefehle**-App von Apple erkennt diese, und eine BMW-Kurzbefehlsaktion startet die Klimatisierung. Der Fahrzeugbefehl wird von der My BMW App gesendet; dadurch wird der CarData API keine Befehlsunterstützung hinzugefügt.
+
+#### iPhone vorbereiten
+
+1. Öffnen Sie die **My BMW App**, gehen Sie zu Ihrem Profil und richten Sie **"Siri und iOS-Steuerung"** ein oder erlauben Sie diese Option.
+2. Öffnen Sie **Kurzbefehle** und erstellen Sie eine Automatisierung. Je nach iOS-Version verwenden Sie **Automation > +** oder erstellen einen Kurzbefehl mit **+**, wählen **Bearbeiten** und fügen unter **Wenn** einen Automatisierungsauslöser hinzu. Falls Ihre Version KI-generierte Kurzbefehle anbietet, können Sie die Automatisierung auch beschreiben und anschließend Auslöser, Filter und BMW-Aktion im Editor prüfen.
+3. Fügen Sie die My-BMW-Aktion **"Klimaanlage starten"** oder **"Climatize (Control Center)"** hinzu und wählen Sie bei Aufforderung Ihr Fahrzeug aus. Verwenden Sie die BMW-Aktion selbst und nicht eine Aktion, die nur die App öffnet. Führen Sie sie einmal manuell aus, um erforderliche Berechtigungen zu erteilen, und prüfen Sie, ob sie funktioniert.
+4. Aktivieren Sie die Automatisierung und konfigurieren Sie sie so, dass sie ohne Bestätigung läuft: Wählen Sie je nach Oberfläche **Sofort ausführen** oder deaktivieren Sie **"Vor dem Ausführen bestätigen"**. Falls nötig, erlauben Sie in den Datenschutzeinstellungen, dass der Kurzbefehl auch bei gesperrtem iPhone ausgeführt werden kann. Für den unbeaufsichtigten Betrieb muss die gewählte BMW-Aktion außerdem ohne zusätzliche Face-ID-Prüfung oder sonstige Bestätigung ausgeführt werden.
+
+#### Option 1: E-Mail
+
+1. Richten Sie das Empfangspostfach in **Apple Mail** auf dem iPhone ein. Die E-Mail muss tatsächlich in diesem Postfach auf dem Gerät eintreffen.
+2. Wählen Sie den Auslöser **E-Mail** ("Wenn ich eine E-Mail erhalte"). Legen Sie beide Filter fest: **Absender** ist die von ioBroker verwendete Adresse, und **Betreff enthält** `BMW Klima an`. Verwenden Sie einen eigenen Betreff, damit nicht zusammenhängende E-Mails den Befehl nicht auslösen.
+3. Verwenden Sie die BMW-Klimaaktion und die oben beschriebenen Einstellungen für die automatische Ausführung.
+4. Senden Sie in ioBroker über Ihren E-Mail-Adapter immer dann eine E-Mail an dieses Postfach, wenn der gewünschte Auslöser eintritt, zum Beispiel bei einem Tastendruck oder nach einem Zeitplan. Verwenden Sie den konfigurierten Absender und den Betreff `BMW Klima an`.
+
+Das folgende Beispiel zeigt die Absender- und Betreff-Filter, die aktivierte Automatisierung, die deaktivierte Bestätigung und die BMW-Klimaaktion:
+
+![iOS-E-Mail-Automatisierung mit Betreff BMW Klima an und der BMW-Klimaaktion](../../../en/adapterref/iobroker.bmw/img/siri.png)
+
+#### Option 2: Telegram
+
+1. Konfigurieren Sie Ihren ioBroker-Telegram-Adapter so, dass er eine Nachricht an das Telegram-Konto auf Ihrem iPhone sendet. Stellen Sie sicher, dass Benachrichtigungen für den empfangenden Chat aktiviert sind und das Gerät erreichen.
+2. Wählen Sie in Kurzbefehle den Auslöser **Mitteilung** und wählen Sie **Telegram**: **"Wenn ich eine Mitteilung von Telegram erhalte"**. Diese Option erfordert eine iOS-Version, die den Mitteilungsauslöser bietet. Falls er auf Ihrem Gerät nicht verfügbar ist, verwenden Sie stattdessen die E-Mail-Option.
+3. Filtern Sie die Benachrichtigung so, dass sie genau Ihrem Befehlstext entspricht, zum Beispiel `BMW Klima an`. Fügen Sie bei Bedarf vor der BMW-Aktion eine **Wenn**-Bedingung hinzu, um den Text zu vergleichen. Führen Sie die Aktion nur aus, wenn der Text übereinstimmt.
+4. Fügen Sie **"Klimaanlage starten"** oder **"Climatize (Control Center)"** aus My BMW hinzu und aktivieren Sie die automatische Ausführung wie oben beschrieben.
+5. Lassen Sie ioBroker genau `BMW Klima an` senden, wenn der gewählte Auslöser eintritt. Die eingehende Telegram-Benachrichtigung löst dann die BMW-Aktion aus.
+
+SMS ist eine weitere Option, wenn Ihre ioBroker-Installation SMS versenden kann: Verwenden Sie den Auslöser **Nachricht** mit dem erwarteten Absender und Befehlstext und führen Sie anschließend dieselbe BMW-Aktion aus.
+
+Testen Sie den gesamten Ablauf bei gesperrtem iPhone. Das iPhone muss online sein und die E-Mail bzw. Benachrichtigung empfangen können; Verzögerungen bei der Zustellung verzögern auch den Fahrzeugbefehl. Weitere Befehle lassen sich auf die gleiche Weise einrichten, sofern My BMW für Ihr Fahrzeug eine passende Kurzbefehl-Aktion bereitstellt.
+
+Apple dokumentiert die Einrichtung der Automatisierung und die Berechtigungen im [Benutzerhandbuch für Kurzbefehle](https://support.apple.com/guide/shortcuts/add-automations-apdfbdbd7123/ios). Menünamen und verfügbare Auslöser können sich je nach iOS- und My-BMW-App-Version unterscheiden.
 
 ## Fehlerbehebung
 
@@ -237,10 +273,10 @@ Wenn Sie die erwarteten Daten nicht sehen in `VIN.api.*`:
 
 ### Datenquellen verstehen
 
-- ** `VIN.api.*` ** - Wird regelmäßig basierend auf dem Intervall und den aktivierten Endpunkten aktualisiert
-- ** `VIN.stream.*` ** - Aktualisierung in Echtzeit via MQTT bei Änderungen der Fahrzeugdaten
+- ** `VIN.api.*` ** - Wird periodisch aktualisiert, abhängig vom Intervall und den aktivierten Endpunkten
+- ** `VIN.stream.*` ** - Wird in Echtzeit über MQTT aktualisiert, wenn sich die Fahrzeugdaten ändern
 - ** `VIN.lastUpdate` ** - Zeitstempel der letzten Datenaktualisierung (API oder MQTT)
-- ** `VIN.lastStreamUpdate` ** - Zeitstempel der letzten Aktualisierung des MQTT-Streams
+- ** `VIN.lastStreamUpdate` ** - Zeitstempel der letzten MQTT-Stream-Aktualisierung
 
 ## Quelle
 
@@ -252,9 +288,18 @@ Dieser Adapter ist verfügbar unter: <https://github.com/TA2k/ioBroker.bmw>
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+
+- (HombachC) add unit tests for token refresh, reverse-geocode debounce, telematic container fallback and charging history paging
+- (HombachC) retry vehicle discovery and always schedule periodic telematic updates when the vehicle lookup fails at startup (e.g. DNS not ready after a host reboot); network errors without a server response no longer count against the daily API quota
+- (HombachC) updated @iobroker/testing to 6.3.4
+- (HombachC) updated dependencies
+- (HombachC) add @iobroker/types as a direct devDependency
+
 ### 5.0.6 (2026-11-18)
 
-- (hombach) report MQTT as connected only after a successful subscription acknowledgement
+- (HombachC) report MQTT as connected only after a successful subscription acknowledgement
 - (TA2k) add optional ABRP live telemetry using per-vehicle Generic tokens
 - (TA2k) send charging state, DC charging state, and estimated electric range alongside SoC
 - (TA2k) enforce the ABRP limit of two requests per second and API key across all vehicles and retries
@@ -262,8 +307,8 @@ Dieser Adapter ist verfügbar unter: <https://github.com/TA2k/ioBroker.bmw>
 - (TA2k) create ABRP diagnostics independently of BMW REST quota and log ABRP response errors without credentials
 - (TA2k) stop further BMW CarData REST calls temporarily after the server reports quota error `CU-429` and preserve that cooldown across adapter restarts
 - (TA2k) prevent BMW OAuth refresh tokens from appearing in debug logs
-- (hombach) updated iobroker/testing
-- (hombach) updated dependencies
+- (HombachC) updated iobroker/testing
+- (HombachC) updated dependencies
 
 ### 5.0.5 (2026-10-26)
 
@@ -275,9 +320,9 @@ Dieser Adapter ist verfügbar unter: <https://github.com/TA2k/ioBroker.bmw>
 - (TA2k) fixed unnecessary container cleanup that used up the daily API request limit
 - (TA2k) fixed telematic data fetching (CU-400): the container now uses only the data keys BMW accepts
 - (TA2k) existing installations update to the new container automatically
-- (hombach) fixed repochecker error
-- (hombach) fixed translations
-- (hombach) updated dependencies
+- (HombachC) fixed repochecker error
+- (HombachC) fixed translations
+- (HombachC) updated dependencies
 
 ### 5.0.2 (2026-08-11)
 
@@ -293,11 +338,11 @@ Dieser Adapter ist verfügbar unter: <https://github.com/TA2k/ioBroker.bmw>
 - (TA2k) fixed container cleanup deleting with an undefined containerId (CU-121)
 - (TA2k) removed the CarData Streaming Username setting - the gcid is now taken automatically from the token
 - (TA2k) added an option to create a reduced telematic container (workaround for CU-403 on container creation)
-- (hombach) updated adapter-core
-- (hombach) fixed adapterchecker errors: downgraded @types/node to ^22, added Sentry notice to README, added @iobroker/adapter-dev
-- (hombach) replaced native setInterval/setTimeout with adapter-managed equivalents in main.js
-- (hombach) moved all jsonConfig.json inline translations to i18n files
-- (hombach) updated dependencies
+- (HombachC) updated adapter-core
+- (HombachC) fixed adapterchecker errors: downgraded @types/node to ^22, added Sentry notice to README, added @iobroker/adapter-dev
+- (HombachC) replaced native setInterval/setTimeout with adapter-managed equivalents in main.js
+- (HombachC) moved all jsonConfig.json inline translations to i18n files
+- (HombachC) updated dependencies
 
 ### Old Changes see CHANGELOG OLD
 

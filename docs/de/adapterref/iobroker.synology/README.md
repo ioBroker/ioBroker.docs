@@ -4,13 +4,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.synology/README.md
 title: ioBroker Synology-Adapter
-hash: vAORVxNbS+kgucR7rGseu/Q5efleCD0vxS/Pk8714oI=
+hash: RwT+mGUowBfB7BJYiN+i4bAOvWNfAAZxDAbPr6vJnOE=
 ---
 ![Logo](../../../en/adapterref/iobroker.synology/admin/synology.png)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/synology-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.synology.svg)
-![Test und Freigabe](https://github.com/iobroker-community-adapters/ioBroker.synology/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/iobroker-community-adapters/ioBroker.synology/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/synology/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.synology.svg)
 
@@ -24,7 +24,7 @@ Der Treiber ermöglicht es Ihnen, Daten zu empfangen und Ihren Synology NAS-Serv
 
 ### 2FA-Einstellungen
 
-Wenn Sie 2FA in DSM6/7 verwenden, finden Sie [hier](/#/docs/adapterref/iobroker.synology/docs/en/template.md) die entsprechenden Anweisungen.
+Wenn Sie 2FA in DSM6/7 verwenden, finden Sie Anweisungen [hier](/#/docs/adapterref/iobroker.synology/docs/en/template.md). Nach dem ersten abgelehnten TOTP-Code versucht der Adapter die Anmeldung einmal erneut mit einem neuen Code. Wird auch der erneute Versuch abgelehnt, meldet der Adapter den Authentifizierungsfehler und beendet das Polling.
 
 ### Kompatibilität
 
@@ -94,9 +94,17 @@ sendTo('synology.0', 'getSnapshot', {camId: 2}, (res) => {
 });
 ```
 
+`sendTo('synology.0', 'help', {}, (res) => ...)` beantwortet `{ help, commands }`: eine Beschreibung aller Nachrichten und Datenpunkte für KI-Agenten (z. B. ioBroker.pi-agent) und Skriptautoren sowie die Liste aller Befehle, wobei jeder Befehl mit `write: true` gekennzeichnet ist, sofern er über die Rückgabe von Informationen hinaus eine Wirkung hat.
+
 ## Changelog
-### **WORK IN PROGRESS**
-- (Voodoo2man) Corrected object state defaults and bound the 2FA delay to the adapter lifecycle.
+### 4.2.1 (2026-11-28)
+- (Voodoo2man) Removed invalid defaults from object-valued command states.
+- (Voodoo2man) Automatically requested a fresh TOTP code after the first authentication rejection and reported a subsequent rejection.
+
+### 4.2.0 (2026-11-22)
+- (Voodoo2man) Updated syno to 3.2.0 with native per-login OTP, preserved session-safe 2FA handling, and corrected object defaults and startup delays.
+- (GermanBluefox) Added a help message describing supported adapter messages and commands.
+- (GermanBluefox) Fixed VideoStation DTV routing and invalid getSnapshot request handling.
 
 ### 4.1.0 (2026-10-31)
 - (Voodoo2man) Reduced 2FA first-start delays by reusing station sessions and skipping disabled or unavailable optional APIs.
@@ -113,18 +121,6 @@ sendTo('synology.0', 'getSnapshot', {camId: 2}, (res) => {
 
 ### 3.3.2 (2026-10-23)
 - (Voodoo2man) Migrated the adapter to TypeScript, preserved legacy 2FA settings, and configured runtime builds during npm deployment.
-
-### 3.3.1 (2026-10-18)
-- (Voodoo2man) Improved polling defaults, connection logging, and handling of invalid credentials.
-- (Voodoo2man) Filtered harmless SSH notices and bound timers to the adapter lifecycle.
-- (Voodoo2man) Corrected semantic roles for system, volume, download, and surveillance states.
-- (Voodoo2man) Corrected the hard disk capacity state role.
-- (Voodoo2man) Migrated linting to ESLint 9 with the ioBroker standard configuration.
-
-### 3.3.0 (2026-10-17)
-- (Voodoo2man) Added a guarded FFmpeg fallback for H.265 camera snapshots.
-- (Voodoo2man) Added optional SMART attribute polling over SSH.
-- (Voodoo2man) Changed SSH error logging from debug to warn.
 
 [Older changelogs can be found there](https://github.com/iobroker-community-adapters/ioBroker.synology/blob/master/CHANGELOG_OLD.md)
 

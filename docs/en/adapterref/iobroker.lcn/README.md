@@ -114,6 +114,12 @@ Every found module has the following actions:
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### 4.0.2 (2026-11-30)
+* (GermanBluefox) Version 4.0.1 was not published, because its integration tests failed with js-controller 8. This version contains its changes (`@iobroker/testing` 6.3.4)
+
+### 4.0.1 (2026-11-30)
+* (GermanBluefox) The port of the PCHK server (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
+
 ### 4.0.0 (2026-11-13)
 * (GermanBluefox) Added concurrency configuration to the test-and-release workflow to cancel outdated runs (#118)
 * (GermanBluefox) Fixed repochecker warnings: size attributes in the configuration, Sentry notice, dependabot cooldown (#132)
@@ -128,20 +134,6 @@ Every found module has the following actions:
 - (bluefox) Fixed: variables of modules with a firmware before 170206 (only 3 variables) were not created. These modules must be scanned again (#22)
 - (bluefox) Added option to read the variables of all modules cyclically (#22)
 - (bluefox) Values without the number of the variable are ignored now. Before, the adapter logged an error for `MEASURES.MEASURE`
-
-### 4.0.0-beta.1 (2026-11-03)
-- (bluefox) Modules in other segments can be scanned: the scan dialog accepts a list of segments (#53)
-
-### 4.0.0-beta.0 (2026-11-03)
-- (bluefox) Breaking change: Adapter requires admin >= 7.8.23 now
-- (bluefox) The adapter was refactored to TypeScript
-- (bluefox) The configuration dialog was migrated to JsonConfig. The modules are scanned and configured in the device manager
-- (bluefox) Fixed: the adapter reconnected to LCN after it was stopped and did not finish the stop correctly
-- (bluefox) Fixed: `ir.lowbat` was never set
-- (bluefox) Fixed: finger sensor codes were written into `ir.serial` instead of `finger.code`
-- (bluefox) Fixed: a failed authentication on LCN-PCHK was not recognized
-- (bluefox) Fixed: regulator states of scanned modules were recreated on every change of the device object
-- (bluefox) Fixed: writing a state, whose object cannot be read, could crash the adapter
 
 ## License
 The MIT License (MIT)

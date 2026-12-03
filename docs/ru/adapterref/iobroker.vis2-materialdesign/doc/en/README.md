@@ -4,16 +4,16 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis2-materialdesign/doc/en/README.md
 title: Виджеты Material Design - руководство пользователя
-hash: qwwQ4onROq+GMwhUrO54rX+iToVM21pnbwKA66FiX2Q=
+hash: /LunQ++UR0J4GR1TSFQW5UCTCFHsTOt0lDXK2Srke6c=
 ---
 # Виджеты Material Design – руководство пользователя
 
-[Обзор проекта](/#/adapters/vis2-materialdesign) · [Немецкий](https://github.com/typhosj/ioBroker.vis2-materialdesign/blob/master/doc/de/README.md)
+[Обзор проекта](/#/adapters/vis2-materialdesign) · [Deutsch](https://github.com/typhosj/ioBroker.vis2-materialdesign/blob/master/doc/de/README.md) · [Живая демонстрация](https://typhosj.github.io/ioBroker.vis2-materialdesign/)
 
 ## Требования
 
 - ioBroker Admin 7.6.20 или более поздняя версия
-- Node.js 22 или более поздняя версия
+- Node.js 22 или новее
 - Адаптер VIS 2 версии 2.20.8 или новее (версия 1.x этого адаптера по-прежнему работает на более старых версиях VIS 2).
 - В качестве целевой среды используется современный браузер на основе Chromium или Firefox.
 
@@ -113,7 +113,11 @@ hash: qwwQ4onROq+GMwhUrO54rX+iToVM21pnbwKA66FiX2Q=
 
 Оба блока являются необязательными и оцениваются независимо. Допускаются следующие 18 названий ролей:
 
-`primary`, `on-primary`, `primary-container`, `on-primary-container`, `secondary`, `secondary-container`, `on-secondary-container`, `tertiary`, `error`, `surface`, `surface-container-low`, `surface-container`, `surface-container-high`, `on-surface`, `on-surface-variant`, `outline`, `outline-variant`, `scrim`
+`primary`, `on-primary`, `primary-container`, `on-primary-container`,
+`secondary`, `secondary-container`, `on-secondary-container`, `tertiary`,
+`error`, `surface`, `surface-container-low`, `surface-container`,
+`surface-container-high`, `on-surface`, `on-surface-variant`, `outline`,
+`outline-variant`, `scrim`
 
 Значение должно быть шестнадцатеричным значением цвета (`#abc` или `#aabbcc` Неизвестные названия ролей, другие форматы цветов и некорректный JSON игнорируются, и для каждой роли, которую вы не упомянули, используется базовая палитра Google — поэтому пустое состояние означает полную базовую палитру. Шрифт взят из `vis2-materialdesign.0.fonts.md3Font` Таким же образом.
 
@@ -127,6 +131,14 @@ hash: qwwQ4onROq+GMwhUrO54rX+iToVM21pnbwKA66FiX2Q=
 - **Заданный скриптом начальный цвет не пересчитывает цветовую схему.** Цветовой шаблон преобразуется в полную схему Material 3 при сохранении конфигурации адаптера, а не при изменении состояния. Запишите начальный цвет на вкладке **«Дизайн»** и сохраните.
 
 <img src="../media/vis2_style_editor_advanced.png" width="300" alt="Additional option groups with advanced options enabled">
+
+## Попробуйте виджеты в живой демонстрации
+
+В [живой демонстрации](https://typhosj.github.io/ioBroker.vis2-materialdesign/) показаны все виджеты с имитированными данными прямо в вашем браузере. Ничего никуда не отправляется. На странице каждого виджета доступны типичные конфигурации, а **Копировать JSON виджета** копирует виджет в том виде, в котором он настроен.
+
+- **Светлая / Тёмная**, **Classic / Material 3** и **EN / DE** в верхней панели переключают всю демонстрацию. В Material 3 цветные точки рядом с ними выбирают один из цветовых пресетов настроек адаптера.
+- **Симуляция устройства** на странице виджета показывает виджет на экране телефона (390×844), настенного планшета (1920×1200) или настольного компьютера (1920×1080), поэтому виджеты, реагирующие на ширину экрана, ведут себя так же, как на реальном устройстве. Большой экран масштабируется, чтобы поместиться в окно; процент рядом с кнопками показывает, на сколько именно. **Выкл.** показывает виджет в реальном размере.
+- Для настенного планшета и телефона **примеры дашбордов** открываются с **Показать целиком**: весь экран уменьшен, чтобы поместиться в окно. **Реальный размер 1:1** показывает его без масштабирования; прокрутите, чтобы увидеть остальное.
 
 ## Выберите виджет по задаче
 

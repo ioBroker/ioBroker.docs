@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.sayit/README.md
 title: ioBroker sayit адаптер
-hash: A6qaHOVK/4pRMXRx+uRimgtJ8twX99PPlctxbYNK8Vk=
+hash: YXvMlzUB2XCK4a3BVLICl5FRDJDJO3+MTphl81OqyF8=
 ---
 ![Логотип](../../../en/adapterref/iobroker.sayit/admin/sayit.png)
 
@@ -21,7 +21,23 @@ hash: A6qaHOVK/4pRMXRx+uRimgtJ8twX99PPlctxbYNK8Vk=
 
 ## Конфигурация
 
-Фактически поддерживаются следующие выходные данные:
+### Выходы
+
+Один экземпляр может одновременно воспроизводить текст на нескольких выходах, например, на планшете Fully Kiosk, в браузерах и на Bluetooth-колонках.
+Выходы настраиваются на вкладке `Outputs`: у каждого выхода свой тип, устройство, громкость и звук объявления.
+Голос (движок), кэш и веб-сервер общие для всех выходов.
+
+- **Активен**: выход, который выключен, ничего не воспроизводит.
+- **Воспроизводит тексты для всех**: тексты `tts.text`, `say`, `speak` и `playSound` одновременно воспроизводятся на всех выходах с этой опцией. Без неё выход воспроизводит только свои тексты (например, телефонный звонок через Asterisk, который не должен звонить на каждый текст).
+- **Громкость**: громкость выхода в %. Если поле пустое, используется громкость текста (например, `de;80;Hallo`) или состояния `tts.volume`. Громкость, заданная вместе с текстом или сообщением, имеет приоритет над громкостью выхода.
+- **Имя**: каждый активный выход получает состояние `sayit.N.outputs.<name>.text`, которое воспроизводит текст только на этом выходе (с теми же префиксами, что и `tts.text`). Имя может содержать пробелы и умлауты; пробелы и точки в ID заменяются на `_`. Если имя меняется, состояние получает новое имя, а старое удаляется.
+
+Следующий текст начинается тогда, когда самый медленный выход закончит воспроизведение текущего. Выход, который дает сбой (например, выключенный планшет), не останавливает остальные; ошибка записывается в журнал.
+
+Единственный выход версий до 5.9.0 становится первым выходом при первом запуске (экземпляр перезапускается один раз).
+Старые настройки остаются в конфигурации, поэтому более старая версия продолжает работать после отката, но с настройками на момент обновления.
+
+Поддерживаются следующие типы выходов:
 
 - _Браузер_ — браузер воспроизведет текст внутри открытого окна. `iobroker.vis` страница. Она поддерживается практически всеми настольными браузерами и некоторыми мобильными браузерами. При установке параметра "Экземпляры Vis" на _панели мониторинга Aura_ текст воспроизводится на открытых панелях мониторинга [Aura](https://github.com/hdering/ioBroker.aura) . Параметр "Экземпляр браузера" принимает список идентификаторов клиентов Aura, разделенных запятыми, или `FFFFFFFF` для каждой панели мониторинга.
 
@@ -42,6 +58,8 @@ hash: A6qaHOVK/4pRMXRx+uRimgtJ8twX99PPlctxbYNK8Vk=
 - _WiiM / LinkPlay_ — воспроизведение текста на устройствах WiiM, Arylic или других устройствах на базе LinkPlay с помощью адаптера [WiiM](https://github.com/KaiIOB/ioBroker.wiim) . На устройствах Arylic с прошивкой 4.6.415145 или новее, а также на других устройствах LinkPlay ссылка на файл записывается в состояние. `playPromptUrl` стримера, поэтому файл воспроизводится как уведомление: текущая скорость воспроизведения снижается, а затем возобновляется. Устройства WiiM не поддерживают эту функцию. `playPromptUrl` Таким образом, ссылка записывается в состояние. `play_URL` Воспроизведение останавливается и не возобновляется после объявления. Объявление воспроизводится с фактической громкостью стримера. Убедитесь, что веб-адаптер включен, чтобы стример мог считывать сгенерированные файлы mp3.
 
 - _Голосовые сателлиты ассистента_ — воспроизведение текста на голосовых сателлитах адаптера [ассистента](https://github.com/ioBroker/ioBroker.assistant) . Выберите экземпляр (например, `assistant.0`) воспроизвести текст на всех спутниках (государственных) `tts.text`) или один спутник (государство) `satellites.<id>.tts` Текст озвучивается голосом, выбранным в sayit, вспомогательный адаптер воспроизводит только сгенерированный файл mp3, поэтому ему необходим [ffmpeg](https://ffmpeg.org/) на хосте. Убедитесь, что веб-адаптер включен, чтобы вспомогательный адаптер мог читать сгенерированные файлы mp3.
+
+- _Bluetooth-колонки (bluetooth-player)_ - воспроизведение текста на Bluetooth-колонках адаптера [bluetooth-player](https://github.com/ioBroker/ioBroker.bluetooth-player). Выберите экземпляр (например, `bluetooth-player.0`), чтобы воспроизводить текст на всех колонках или на одной колонке. sayit отправляет сообщение `announce` и ждет ответа, в котором указано, был ли текст услышан (например, ошибка "Bluetooth not connected" у выключенной колонки); более старые версии bluetooth-player получают состояние `control.announce` или `speakers.<id>.announce`. Адаптер читает сгенерированный файл из файлового хранилища ioBroker, поэтому веб-сервер не требуется (в том числе, когда bluetooth-player работает на другом хосте). Текст воспроизводится поверх текущего воспроизведения (радио, Music Assistant, AirPlay), которое после этого продолжается. Громкость sayit (`tts.volume`) является громкостью объявления.
 
 - _Alexa_ — произнесите текст на устройстве Echo (или группе устройств) с адаптером [alexa2](https://github.com/Apollon77/ioBroker.alexa2) . Alexa произносит текст своим **собственным голосом** , поэтому голос (движок) sayit, кэш и звуковое объявление не используются, и звуковые файлы (mp3, wav) воспроизводиться не могут. Текст записывается в состояние `Commands.speak` или `Commands.announcement` (со звуковым сигналом Alexa, только если для устройства включены уведомления и отключен режим «Не беспокоить»). Длинные тексты разбиваются на блоки по 250 символов, громкость устанавливается перед текстом и восстанавливается после него адаптером Alexa2. Поскольку Alexa говорит в облаке, она может лишь приблизительно оценить продолжительность текста до отправки следующего.
 
@@ -72,8 +90,20 @@ hash: A6qaHOVK/4pRMXRx+uRimgtJ8twX99PPlctxbYNK8Vk=
 - Google: английский, немецкий, русский, итальянский, испанский, французский;
 - Яндекс: Русский. Для использования голосов Яндекса необходимо запросить ключ API здесь: <https://tech.yandex.ru/speechkit/cloud/doc/dg/concepts/About-docpage/> . \[Этот сервис будет отключен 1 января 2019 года и заменен на Yandex.cloud]. Для использования Yandex.cloud необходимо зарегистрироваться здесь: \[ <https://cloud.yandex.ru/> ], установить API SpeechKIT в облаке и получить токен авторизации и идентификатор папки, как описано в инструкциях к API.
 - FreeTTS: более 400 голосов на более чем 75 языках, предоставленных <https://freetts.org> . Язык выбирается не движком, а самим голосом, например. `de-DE-KatjaNeural` Для использования требуется ключ API со [страницы с ценами](https://freetts.org/pricing) . Бесплатный тарифный план добавляет к каждому тексту голосовое сообщение «сгенерировано с помощью freeTTS.org», поэтому его нельзя использовать для объявлений.
+- OpenRouter: модели синтеза речи многих провайдеров (например, ElevenLabs, Google Gemini, Mistral, Microsoft, Deepgram)
+  с одним API-ключом с сайта [openrouter.ai](https://openrouter.ai/settings/keys). Синтез речи расходует кредиты аккаунта OpenRouter.
+  Ключ берется, как и в admin и javascript, из:
+
+  - общесистемные настройки ИИ (admin: системные настройки → AI, admin 8.3.6 или новее), если их провайдер - OpenRouter (по умолчанию),
+  - учетные данные из центрального хранилища учетных данных (admin: настройки → credentials, admin 7.9 или новее), например, `system.credentials.openrouter`,
+  - или настройки sayit (вручную).
+
+  Модели и их голоса считываются из OpenRouter в диалоге настройки. Некоторые модели (например, Gemini, Fish Audio) принимают инструкции по тону, например, «спокойно и дружелюбно», а некоторые могут менять скорость.
 - Облачные сервисы: Для использования облачных голосовых сервисов необходимо настроить и запустить соответствующие приложения. `cloud` адаптер или введите ключ приложения непосредственно в настройках
-- Amazon Web Services Polly: Для использования голосовых сервисов AWS Polly необходимо создать ключ доступа и секретный ключ [здесь](https://console.aws.amazon.com/iam/home) . Документацию Amazon можно найти [здесь](http://docs.aws.amazon.com/general/latest/gr/managing-aws-access-keys.html) .
+- Amazon Web Services Polly:
+  Чтобы использовать голоса AWS Polly, нужно создать ключ доступа и секретный ключ [здесь](https://console.aws.amazon.com/iam/home). Документацию Amazon можно найти [здесь](http://docs.aws.amazon.com/general/latest/gr/managing-aws-access-keys.html).
+  Ключи и регион можно ввести в настройках sayit или взять из учетных данных центрального
+  хранилища (admin: настройки → credentials, шаблон "AWS", admin 7.9.13 или новее), например, `system.credentials.aws`.
 
 Офлайн:
 
@@ -97,7 +127,7 @@ hash: A6qaHOVK/4pRMXRx+uRimgtJ8twX99PPlctxbYNK8Vk=
 
 Текст будет только сгенерирован, но не воспроизведен, поэтому тест будет работать, даже если проигрыватель недоступен. Диалоговое окно отображает размер и продолжительность сгенерированного файла и пытается открыть его в новой вкладке браузера, чтобы вы могли его прослушать. Для этого браузер должен разрешать всплывающие окна для административной панели ioBroker.
 
-Для одновременной проверки генерации **и** воспроизведения используйте кнопку. `Test` на вкладке `Player`.
+Чтобы проверить генерацию **и** воспроизведение вместе, используйте кнопку `Test` выхода на вкладке `Outputs`.
 
 ### Облачные и Amazon Web Services: форматирование текста Polly
 
@@ -132,7 +162,8 @@ hash: A6qaHOVK/4pRMXRx+uRimgtJ8twX99PPlctxbYNK8Vk=
 
 Адаптер SayIt нельзя использовать отдельно. Он должен управляться из JavaScript-адаптера или из компонента "vis" с помощью специального виджета. После создания экземпляра адаптера вы найдете следующие объекты:
 
-- `sayit.N.tts.text` Фраза для произнесения.
+- `sayit.N.tts.text`: фраза, которая произносится на всех выходах, воспроизводящих тексты для всех.
+- `sayit.N.outputs.<name>.text`: фраза, которая произносится только на этом выходе (одно состояние для каждого активного выхода).
 - `sayit.N.tts.volume`: громкость, которая будет использоваться при воспроизведении фразы.
 - `sayit.N.tts.playing`: true, если текст воспроизводится, и false, если нет. Поддерживается только для режимов воспроизведения "Windows" и "System".
 - `sayit.N.tts.cachetext` Фраза, которую необходимо кэшировать, после чего её можно будет использовать без подключения к интернету. Например, вы можете вручную ввести сюда "Нет интернета", и если пинг до google.com окажется отрицательным, напишите "Нет интернета" в "tts.text", и это будет произнесено. Конечно, кэширование должно быть включено.
@@ -156,16 +187,25 @@ hash: A6qaHOVK/4pRMXRx+uRimgtJ8twX99PPlctxbYNK8Vk=
 ```javascript
 sendTo('sayit.0', 'say', {
     text: 'Hello',
-    sonosDevice: 'Wohnzimmer', // optional, if not defined, the device from configuration will be used
-    engine: 'Google-de', // optional, if not defined, the device from configuration will be used
-    type: 'sonos', // optional, if not defined, the device from configuration will be used
-    volume: 20, // optional, if not defined, the device from configuration will be used
+    sonosDevice: 'sonos.0.root.192_168_1_55', // optional: plays only on the Sonos output, on this device
+    engine: 'Google-de', // optional, if not defined, the engine from configuration will be used
+    volume: 20, // optional, if not defined, the volume of each output will be used
 });
 ```
+
+Опция устройства (`sonosDevice`, `fullyDevice`, `browserInstance`, ...) воспроизводит текст только на выходе этого типа
+(на первом из них) с этим устройством вместо собственного. Без такой опции текст воспроизводится на всех выходах, которые
+воспроизводят тексты для всех. При обратном вызове (callback) опция `type` воспроизводит текст на выходе этого типа только с параметрами
+сообщения (как кнопка `Test` выхода).
 
 ### Сообщения для скриптов и агентов искусственного интеллекта.
 
 `sendTo('sayit.0', 'help', {})` ответы `{ help, commands }`: описание всех сообщений (например) `say` со всеми его параметрами) для агентов ИИ (например, pi-agent) и авторов скриптов, а также список всех команд с `write` (`true` (если команда имеет эффект, например, воспроизводит что-либо).
+
+Команды `speak {text, device?, room?, volume?, language?, priority?}`, `playSound {url | file, device?, room?,
+volume?}` и ` synthesize {text, language?, voice?}` соответствуют общему каталогу команд ioBroker (семейство ` speech`):
+они отвечают `{ok: true, devices}` (`synthesize`: `{data, contentType}` с аудио в base64) или `{error, reason}`, а
+`help` помечает их признаком `standard`.
 
 ### Приоритеты
 
@@ -203,6 +243,12 @@ sendTo('sayit.0', 'say', {
 - **Piper** — параметры сервера, голоса, динамика и скорости берутся из конфигурации экземпляра.
 
 Как и в FreeTTS, язык является частью голоса, например... `de_DE-thorsten-high` Если голос не выбран, используется голос сервера по умолчанию.
+
+#### OpenRouter
+
+- **openrouter** - модель, голос, инструкции и скорость берутся из настроек экземпляра
+
+Модель и голос, например `elevenlabs/eleven-v3` и `sarah`, выбираются в диалоге настроек. Выбирайте голос, подходящий языку текстов. Модели, которые не выдают файл mp3 (Google Gemini), выдают файл WAV, который конвертируется в mp3. Модели, которые не выдают ни mp3, ни WAV, не предлагаются. Включите кэш, чтобы оплачивать каждый текст только один раз.
 
 #### Яндекс
 
@@ -349,31 +395,30 @@ sendTo('sayit.0', 'say', {
 -->
 
 ## Changelog
+### 5.10.0 (2026-11-28)
+- (@GermanBluefox) One instance plays a text on several outputs at the same time (e.g. Fully Kiosk tablet, browsers and Bluetooth speakers): the tab "Outputs" lists them, each with its own type, device, volume and announcement; only the voice and the cache are the same for all. The single output of the older versions becomes the first output
+- (@GermanBluefox) Every active output has the state `outputs.<name>.text`, which plays a text only on this output; an output can be excluded from the texts for all
+- (@GermanBluefox) `speak` and `playSound` find the device or the room among the devices of all outputs and answer with the outputs that played
+- (@GermanBluefox) Fixed: on Windows the outputs "System" and "Windows default" did not find cmdmp3, SayStatic and nircmd
+- (@GermanBluefox) The checkbox "Active" is shown in the header of every output (with admin, which supports `titleCheckbox`); the help of "Announce" is translated
+
+### 5.9.0 (2026-11-28)
+- (@GermanBluefox) The test buttons of the settings report why nothing was played (e.g. no device selected) instead of "Ok"
+- (@GermanBluefox) Bluetooth speakers: sayit waits for the answer of bluetooth-player, so the test button tells why the text was not heard (e.g. "Bluetooth not connected"), and the next text starts right after the announcement
+- (@GermanBluefox) "Test text generation" plays the generated sound in the settings dialog (needs a json-config with `audio` in the answer of `sendTo`), older versions of admin open it in a new window as before
+- (@GermanBluefox) Added OpenRouter as a new TTS engine: the text-to-speech models of many providers (ElevenLabs, Google Gemini, Mistral, Microsoft, ...) with one API key. The key can come from the system-wide AI settings, from the central credential store or from the settings of sayit
+- (@GermanBluefox) AWS Polly can take the keys and the region from a credential of the central credential store
+- (@GermanBluefox) The announcement selector of the settings has a label and a hint; a test with an announcement answers after the text, not after the announcement
+- (@GermanBluefox) Added the output type "Bluetooth speakers" for the speakers of the bluetooth-player adapter: the text is played over the current playback, which continues afterward
+
+### 5.8.0 (2026-11-23)
+- (@GermanBluefox) Added the standard commands of the shared catalog: speech.speak, speech.playSound, speech.synthesize
+
+### 5.7.1 (2026-11-21)
+- (@GermanBluefox) Corrected sonos browsing
+
 ### 5.7.0 (2026-11-19)
 - (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
-
-### 5.6.1 (2026-11-18)
-- (@GermanBluefox) Fixed: WiiM streamers use the state play_URL, as they do not support playPromptUrl (#537)
-
-### 5.6.0 (2026-11-04)
-- (copilot) Adapter requires node.js >= 22.19.0 now
-- (@GermanBluefox) Fixed: the announcement sound was overwritten by the following text, so external players (e.g. Squeezebox) said the text twice (#527)
-- (@GermanBluefox) Added the output type "WiiM / LinkPlay" for the streamers of the wiim adapter
-- (@GermanBluefox) Added the output type "Assistant satellites" for the voice satellites of the assistant adapter
-- (@GermanBluefox) Added the output type "Alexa" for the Echo devices of the alexa2 adapter
-- (@GermanBluefox) Added the output type "Bose SoundTouch" with the notification interface of the speaker, which resumes the playback
-- (@GermanBluefox) Added the output type "Kodi" for the kodi adapter
-- (@GermanBluefox) Added the output type "Asterisk (phone call)": the text is played in a phone call of the asterisk adapter
-- (@GermanBluefox) The configuration shows a hint for the output types, which do not restore the playback (Google Home, Kodi)
-
-### 5.5.0 (2026-10-27)
-* (@hdering) Added the Aura dashboards as a target of the output type "Browser" (#518)
-* (@GermanBluefox) Added the output type "Fully Kiosk Browser" for the tablets of the fullybrowser adapter
-
-### 5.4.0 (2026-10-23)
-* (@GermanBluefox) Updated packages
-* (@GermanBluefox) Added the output type "Squeezebox" for the players of the squeezeboxrpc adapter (#5)
-* (@GermanBluefox) Added Piper as a new local TTS engine, e.g. with the voices of Thorsten-Voice (#398)
 
 ## License
 

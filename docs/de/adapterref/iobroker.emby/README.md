@@ -3,33 +3,21 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.emby/README.md
 title: ioBroker.emby
-hash: s4A5YxBEA/iKR3cZjzRcUPoZQLhJ3hEhTFRf1RABw+4=
+hash: GCTm3TQx9rbBujp99k9IvHRvwP2ZHb3IcybA4gwowyg=
 ---
 ![Logo](../../../en/adapterref/iobroker.emby/admin/emby.png)
 
-![GitHub-Lizenz](https://img.shields.io/github/license/iobroker-community-adapters/ioBroker.emby)
-![Downloads](https://img.shields.io/npm/dm/iobroker.emby.svg)
-![GitHub-Repository-Größe](https://img.shields.io/github/repo-size/iobroker-community-adapters/ioBroker.emby)
-![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/emby/svg-badge.svg)
-![GitHub-Commit-Aktivität](https://img.shields.io/github/commit-activity/m/iobroker-community-adapters/ioBroker.emby)
-![GitHub-Commits seit der letzten Veröffentlichung (nach Datum)](https://img.shields.io/github/commits-since/iobroker-community-adapters/ioBroker.emby/latest)
-![Letzter Commit auf GitHub](https://img.shields.io/github/last-commit/iobroker-community-adapters/ioBroker.emby)
-![GitHub-Probleme](https://img.shields.io/github/issues/iobroker-community-adapters/ioBroker.emby)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.emby.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/emby-stable.svg)
+![Stabile Version](https://iobroker.live/badges/emby-stable.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/emby-installed.svg)
-![Test und Freigabe](https://github.com/iobroker-community-adapters/ioBroker.emby/actions/workflows/test-and-release.yml/badge.svg)
+![Downloads](https://img.shields.io/npm/dm/iobroker.emby.svg)
+![Testen und Release](https://github.com/iobroker-community-adapters/ioBroker.emby/actions/workflows/test-and-release.yml/badge.svg)
+![Lizenz](https://img.shields.io/github/license/iobroker-community-adapters/ioBroker.emby)
 
 # ioBroker.emby
 
-</br>
-**Version:** </br>
-</br>
-**Tests:** </br>
-
-> \[!WICHTIG] Dieser Adapter kann nicht von GitHub installiert werden. Installieren Sie ihn über die Adapterliste in der ioBroker-Administration. Die Dateien auf GitHub enthalten lediglich den Quellcode; die Programmdateien werden erst bei der Veröffentlichung einer Version auf npm erstellt.
-
-## Emby-Adapter für ioBroker
+> \[!IMPORTANT]
+> Dieser Adapter kann nicht von GitHub installiert werden. Installieren Sie ihn aus der Adapterliste in ioBroker Admin.
 
 Verbindet ioBroker mit Ihrem [Emby-](https://emby.media) Medienserver. In ioBroker sehen Sie, was auf Ihren Emby-Apps (Fernseher, Smartphone, Tablet, Webbrowser) wiedergegeben wird und können diese steuern, zum Beispiel:
 
@@ -37,10 +25,6 @@ Verbindet ioBroker mit Ihrem [Emby-](https://emby.media) Medienserver. In ioBrok
 - Das Fernsehprogramm wird pausiert, wenn es an der Tür klingelt.
 - Eine Nachricht im Fernsehen anzeigen („Jemand ist an der Tür“),
 - Drehen Sie die Lautstärke nachts leiser.
-
-## Credits
-
-Dieser Adapter wäre ohne die großartige Arbeit von @thewhobox <iobroker@mikegerst.de> nicht möglich gewesen, der die ersten Versionen dieses Adapters geschrieben und ihn der iobroker-community-adapters-Organisation gespendet hat.
 
 ## Schnellstart
 
@@ -58,16 +42,16 @@ Voraussetzungen: Emby Server (getestet mit 4.10), den ioBroker erreichen kann, N
 
 ## Einstellungen
 
-| Einstellung                                | Was es tut                                                                                                                                                                                                                                                         | Empfehlung                                                                                |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| Adresse des Emby-Servers                   | IP-Adresse oder Hostname des Emby-Servers mit Port                                                                                                                                                                                                                 | z.B `192.168.0.100:8096`                                                                   |
-| Sichere Verbindung (https)                 | Verbindet sich mit https statt http                                                                                                                                                                                                                                | Nur wenn Sie Emby öffnen mit `https://`                                                    |
-| API-Schlüssel                              | Ermöglicht ioBroker die Steuerung Ihrer Emby-Anwendungen. Verschlüsselte Speicherung.                                                                                                                                                                              | Immer eins eingeben                                                                       |
-| Zu ignorierende Geräte                     | Geräte, die in ioBroker nicht angezeigt werden sollen, durch Kommas getrennt. Geben Sie den Ordnernamen unter ein. `emby.0` (oder der Wert von `info.deviceId` Bereits erstellte Ordner können dann im Objektbaum gelöscht werden.                                   | Leer lassen                                                                               |
-| Verzögerung vor "pausiert" / "im Leerlauf" | Wenn die Wiedergabe stoppt, `media.state` Es wartet so lange, bevor es sich ändert. Zwischen zwei Episoden bleibt der Zustand dann bestehen. `playing` statt zu flackern.                                                                                            | 500 ms; erhöhen (z. B. 3000), falls der Zustand zwischen den Episoden weiterhin flackert. |
-| Aktualisierungsintervall                   | Wie oft fragt ioBroker den Server nach dem aktuellen Status aller Geräte ab? Emby meldet Änderungen ohnehin sofort; dadurch bleibt die Kontrolle erhalten. `info.lastActivity` muss auf dem neuesten Stand sein und wird für die automatische Bereinigung benötigt. | 60er Jahre                                                                                |
-| In Emby gelöschte Geräte entfernen         | Wenn Sie ein Gerät in Emby löschen ( _Einstellungen > Geräte_ ), wird auch dessen Ordner in ioBroker entfernt.                                                                                                                                                     | An                                                                                        |
-| Entfernen Sie inaktive Geräte nach (Tagen) | Entfernt die Ordner von Geräten, die seit so vielen Tagen nicht mehr verwendet wurden, z. B. alte Handys oder Browser. Skripte und Verlaufseinstellungen dieser Geräte gehen dabei verloren.                                                                       | 0 (nie); z. B. 90, wenn sich viele alte Geräte ansammeln                                  |
+| Einstellung                                | Was es tut                                                                                                                                                                                                                                                          | Empfehlung                                                                                |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Adresse des Emby-Servers                   | IP-Adresse oder Hostname des Emby-Servers mit Port                                                                                                                                                                                                                  | z.B `192.168.0.100:8096`                                                                  |
+| Sichere Verbindung (https)                 | Verbindet sich mit https statt http                                                                                                                                                                                                                                 | Nur wenn Sie Emby öffnen mit `https://`                                                   |
+| API-Schlüssel                              | Ermöglicht ioBroker die Steuerung Ihrer Emby-Anwendungen. Verschlüsselte Speicherung.                                                                                                                                                                               | Immer eins eingeben                                                                       |
+| Zu ignorierende Geräte                     | Geräte, die in ioBroker nicht angezeigt werden sollen, durch Kommas getrennt. Geben Sie den Ordnernamen unter ein. `emby.0` (oder der Wert von `info.deviceId` Bereits erstellte Ordner können dann im Objektbaum gelöscht werden.                                  | Leer lassen                                                                               |
+| Verzögerung vor "pausiert" / "im Leerlauf" | Wenn die Wiedergabe stoppt, `media.state` Es wartet so lange, bevor es sich ändert. Zwischen zwei Episoden bleibt der Zustand dann bestehen. `playing` statt zu flackern.                                                                                           | 500 ms; erhöhen (z. B. 3000), falls der Zustand zwischen den Episoden weiterhin flackert. |
+| Leerzeichen aus der Status-ID entfernen    | Wie oft fragt ioBroker den Server nach dem aktuellen Status aller Geräte ab? Emby meldet Änderungen ohnehin sofort; dadurch bleibt die Kontrolle erhalten. `info.lastActivity` muss auf dem neuesten Stand sein und wird für die automatische Bereinigung benötigt. | 60er Jahre                                                                                |
+| In Emby gelöschte Geräte entfernen         | Wenn Sie ein Gerät in Emby löschen ( _Einstellungen > Geräte_ ), wird auch dessen Ordner in ioBroker entfernt.                                                                                                                                                      | An                                                                                        |
+| Entfernen Sie inaktive Geräte nach (Tagen) | Entfernt die Ordner von Geräten, die seit so vielen Tagen nicht mehr verwendet wurden, z. B. alte Handys oder Browser. Skripte und Verlaufseinstellungen dieser Geräte gehen dabei verloren.                                                                        | 0 (nie); z. B. 90, wenn sich viele alte Geräte ansammeln                                  |
 
 ## Geräte in ioBroker
 
@@ -89,7 +73,7 @@ Die Tabellen dienen als Referenz für Skripte und Visualisierungen. `x` steht f�
 
 | Objekt                    | Beschreibung                                                                      |
 | ------------------------- | --------------------------------------------------------------------------------- |
-| Info-Verbindung           | `true` solange die WebSocket-Verbindung zum Server geöffnet ist                   |
+| Info-Verbindung           | `true`, während ioBroker mit dem Emby-Server verbunden ist                        |
 | Servername                | Name des Emby-Servers                                                             |
 | server.version            | Version des Emby-Servers                                                          |
 | server.updateAvailable    | `true` wenn ein Serverupdate verfügbar ist                                        |
@@ -118,7 +102,7 @@ Die Serverzustände werden alle 10 Minuten ausgelesen und benötigen den API-Sch
 | x.media.title         | Titel des Artikels                          |                                                                                                                        |
 | x.media.originaltitle | Originaltitel                               |                                                                                                                        |
 | x.media.description   | Artikelbeschreibung                         |                                                                                                                        |
-| xmediatype            | Art des Artikels                            | `Episode`, `Movie`, `Audio`, `None`, …                                                                                |
+| xmediatype            | Art des Artikels                            | `Episode`, `Movie`, `Audio`, `None`, …                                                                                 |
 | x.media.seriesName    | Name der Serie                              | Nur für Episoden, ansonsten leer                                                                                       |
 | x.media.seasonName    | Name der Jahreszeit                         | Nur für Episoden, ansonsten leer                                                                                       |
 | x.media.endtime       | Voraussichtliches Ende der Wiedergabe       | `HH:MM`                                                                                                                |
@@ -154,7 +138,7 @@ Nur für Clients erstellt, die Fernsteuerung unterstützen, und nur für Befehle
 | x.command.next           | Nächster Eintrag (Folge, Titel)                                                   | Taste                                                                                                                                                                 |
 | x.command.previous       | Vorheriger Eintrag                                                                | Schaltfläche. Die iOS-App kehrt erst dann zuverlässig zurück, nachdem das Element einige Minuten lang abgespielt wurde (siehe [Getestete Clients](#tested-clients) ). |
 | x.command.seek           | Wiedergabeposition in %                                                           | Zeigt auch die aktuelle Position an; geben Sie einen Wert zwischen 0 und 100 ein, um dorthin zu springen.                                                             |
-| x.command.generalCommand | Senden Sie einen beliebigen allgemeinen Befehl der Emby-API.                      | JSON, z. B. `{"Name": "SetSubtitleStreamIndex", "Arguments": {"Index": 2}}` Die vom Client unterstützten Namen sind in `info.supportedCommands`                         |
+| x.command.generalCommand | Senden Sie einen beliebigen allgemeinen Befehl der Emby-API.                      | JSON, z. B. `{"Name": "SetSubtitleStreamIndex", "Arguments": {"Index": 2}}` Die vom Client unterstützten Namen sind in `info.supportedCommands`                       |
 | x.command.mute           | Stumm                                                                             | Taste                                                                                                                                                                 |
 | x.command.unmute         | Stummschaltung aufheben                                                           | Taste                                                                                                                                                                 |
 | x.command.togglemute     | Stummschaltung umschalten                                                         | Taste                                                                                                                                                                 |
@@ -162,7 +146,7 @@ Nur für Clients erstellt, die Fernsteuerung unterstützen, und nur für Befehle
 | x.command.goToSearch     | Suche öffnen                                                                      | Taste                                                                                                                                                                 |
 | x.command.back           | Zurück                                                                            | Taste                                                                                                                                                                 |
 | x.command.volume         | Band 0-100                                                                        | Zeigt außerdem die vom Client gemeldete aktuelle Lautstärke an. Die Android-TV-Apps ändern die Lautstärke nicht (siehe [Getestete Clients](#tested-clients) ).        |
-| x.command.message        | Zeigen Sie eine kurze Nachricht an                                                | Text. Die Apps zeigen ihn nur für etwa 2-3 Sekunden an. Für wichtige Nachrichten verwenden Sie `command.dialog`                                                        |
+| x.command.message        | Zeigen Sie eine kurze Nachricht an                                                | Text. Die Apps zeigen ihn nur für etwa 2-3 Sekunden an. Für wichtige Nachrichten verwenden Sie `command.dialog`                                                       |
 | x.command.dialog         | Zeigen Sie einen Dialog an, der so lange angezeigt wird, bis er geschlossen wird. | `Header\|Text`, ohne `\|` Der Header lautet "ioBroker"                                                                                                                |
 
 ## Nachrichten von Skripten (sendTo)
@@ -186,11 +170,11 @@ Wie lange eine Nachricht angezeigt wird, entscheidet die App: mit `timeoutMs` Al
 
 Der Adapter sendet dieselben Befehle an alle Clients; was dann passiert, hängt von der Emby-Anwendung ab. Getestet mit Emby Server 4.10.2:
 
-|                                                             | Webclient (Firefox) | Android-Smartphone | iPad (iOS)                                                                                          | Android TV (NVIDIA Shield, Fire TV)          |
-| ----------------------------------------------------------- | ------------------- | ------------------ | --------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| Wiedergabe, Pause, Stopp, Suche, Nächste                    | ✓                   | ✓                  | ✓                                                                                                   | ✓                                            |
-| Vorherige                                                   | ✓                   | ✓                  | Erst nach einigen Minuten Wiedergabe, andernfalls startet die App das Element neu oder springt vor. | ✓ (getestet nach wenigen Minuten Wiedergabe) |
-| Lautstärke, Stummschaltung                                  | ✓                   | ✓                  | ✓                                                                                                   | – (keine Wirkung)                            |
+|                                                            | Webclient (Firefox) | Android-Smartphone | iPad (iOS)                                                                                          | Android TV (NVIDIA Shield, Fire TV)          |
+| ---------------------------------------------------------- | ------------------- | ------------------ | --------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| Wiedergabe, Pause, Stopp, Suche, Nächste                   | ✓                   | ✓                  | ✓                                                                                                   | ✓                                            |
+| Vorherige                                                  | ✓                   | ✓                  | Erst nach einigen Minuten Wiedergabe, andernfalls startet die App das Element neu oder springt vor. | ✓ (getestet nach wenigen Minuten Wiedergabe) |
+| Lautstärke, Stummschaltung                                 | ✓                   | ✓                  | ✓                                                                                                   | – (keine Wirkung)                            |
 | Nachricht mit Anzeigezeit (`command.message`, `timeoutMs`) | etwa 2-3 Sekunden   | etwa 2-3 Sekunden  | etwa 2-3 Sekunden                                                                                   | etwa 2-3 Sekunden                            |
 | Dialog (`command.dialog`, Nachricht ohne `timeoutMs`)      | ✓ (Popup)           | ✓                  | ✓                                                                                                   | ✓                                            |
 
@@ -200,13 +184,17 @@ Webbrowser können die Wiedergabe blockieren, die ohne Klick im Tab gestartet wi
 
 | Problem                                                                 | Lösung                                                                                                                                                                                                    |
 | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Der Status bleibt rot/gelb.                                             | Überprüfen Sie Adresse und Port (offen). `http://<address>` in einem Browser im selben Netzwerk) und der Einstellung _für sichere Verbindungen_ . Das Protokoll der Instanz zeigt den Grund.               |
+| Der Status bleibt rot/gelb.                                             | Überprüfen Sie Adresse und Port (offen). `http://<address>` in einem Browser im selben Netzwerk) und der Einstellung _für sichere Verbindungen_ . Das Protokoll der Instanz zeigt den Grund.              |
 | Es wird kein Gerät angezeigt                                            | Emby meldet nur geöffnete Apps. Öffnen Sie eine Emby-App oder die Weboberfläche und starten Sie eine Anwendung. Prüfen Sie, ob das Gerät nicht in der _Liste der zu ignorierenden Geräte aufgeführt_ ist. |
-| Es gibt kein `command` Ordner / Schaltflächen haben keine Funktion       | Geben Sie einen API-Schlüssel ein. Einige Apps unterstützen die Fernsteuerung überhaupt nicht; die von einer App unterstützten Befehle sind aufgelistet in `info.supportedCommands` Die                    |
+| Es gibt kein `command` Ordner / Schaltflächen haben keine Funktion      | Geben Sie einen API-Schlüssel ein. Einige Apps unterstützen die Fernsteuerung überhaupt nicht; die von einer App unterstützten Befehle sind aufgelistet in `info.supportedCommands` Die                   |
 | Lautstärke und Stummschaltung haben keine Auswirkung auf den Fernseher. | Die Emby-Apps für Android TV (NVIDIA Shield, Fire TV) ignorieren diese Befehle, siehe [Getestete Clients](#tested-clients) .                                                                              |
-| Eine Nachricht verschwindet nach 2-3 Sekunden.                          | Das entscheidet die App. `command.dialog` oder `sendTo` ohne `timeoutMs` Siehe [Meldungen von Skripten](#messages-from-scripts-sendto) .                                                                     |
-| `media.state` springt zu `idle` zwischen zwei Episoden                   | _Verzögerung vor "Pausiert" / "Leerlauf"_ erhöhen.                                                                                                                                                        |
+| Eine Nachricht verschwindet nach 2-3 Sekunden.                          | Das entscheidet die App. `command.dialog` oder `sendTo` ohne `timeoutMs` Siehe [Meldungen von Skripten](#messages-from-scripts-sendto) .                                                                  |
+| `media.state` springt zu `idle` zwischen zwei Episoden                  | _Verzögerung vor "Pausiert" / "Leerlauf"_ erhöhen.                                                                                                                                                        |
 | Alte Geräte stapeln sich                                                | Löschen Sie sie in Emby ( _Einstellungen > Geräte_ ) oder stellen Sie ein _, dass inaktive Geräte nach (Tagen) entfernt werden sollten_ .                                                                 |
+
+## Credits
+
+Dieser Adapter wäre ohne die großartige Arbeit von @thewhobox <iobroker@mikegerst.de> nicht möglich gewesen, der die ersten Versionen dieses Adapters geschrieben und ihn der iobroker-community-adapters-Organisation gespendet hat.
 
 ## Changelog
 

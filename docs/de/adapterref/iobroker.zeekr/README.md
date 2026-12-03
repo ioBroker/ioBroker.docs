@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.zeekr/README.md
 title: ioBroker Zeekr Adapter
-hash: h+bxt5Ti5Z0L4NLoHjhNySSDLjnt+M109Yo0fjRMO8Y=
+hash: wLnFK2SWCU6hRuenAZWKCq5GaCkvpO4l3WBo3HXVsRU=
 ---
 # ioBroker Zeekr Adapter
 
@@ -120,7 +120,7 @@ In App 3.1.0 und neueren Versionen ist die statische Extraktion stark eingeschr�
 3. **Installieren Sie die Zeekr-App** (`com.zeekr.overseas`, aktuelle **Version 3.0.x** von [APKPure](https://apkpure.com/zeekr/com.zeekr.overseas) — die `.xapk` ist eine ZIP-Datei: entpacken, dann `adb install-multiple base.apk split_config.arm64_v8a.apk split_config.xxhdpi.apk` Öffnen Sie die App und **melden Sie sich mit dem zweiten Konto an** – die Werte existieren erst nach der ersten signierten Anfrage; das bloße Öffnen der App reicht nicht aus.
 4. **Schlüssel auslesen:**
    - `git clone https://github.com/mescon/zeekr-7x-home-assistant && cd zeekr-7x-home-assistant/tools`
-   - `bash check.sh` (Bestätigt Frida + Gerät + laufende App; die App wird angezeigt al&#x73;** `ZEEKR` ** )
+   - `bash check.sh` (bestätigt frida + Gerät + laufende App; die App erscheint als ** `ZEEKR` **)
    - `python3 extract_runtime_keys.py` — Drucke `prod_secret`, `vin_key`, `vin_iv` Die
    - Wenn gemeldet wird, dass der Getter fehlgeschlagen ist (in einem neueren Build wurden die Klassen verschoben): `jadx` die Basis-APK, öffnen `xn/a.java` Kopieren Sie die drei Base64-Strings der Felder. `c` (`prod_secret`), `a` (`vin_key`), `l` (`vin_iv`) in die `PROD` /`VKEY` /`VIV` Platzhalter in `tools/dump.js` und erneut ausführen.
 5. **In den Adapter:** Fügen Sie die drei Werte in die Registerkarte „Schlüssel“ ein (`prodSecret`, `vinKey`, `vinIv`) — oder speichern `{"prod_secret": "...", "vin_key": "...", "vin_iv": "..."}` als JSON und setzen `runtimeSecretsJsonPath`. Überprüfen Sie mit `testConnection` Die
@@ -189,13 +189,13 @@ Der Adapter stellt die folgenden Konfigurationsfelder bereit:
 
 Die Verwendung eines zweiten (gemeinsamen) Kontos für den Adapter vermeidet Sitzungskonflikte (079021) mit der App – empfehlenswert. Der Server beschränkt jedoch einige Endpunkte auf das Inhaberkonto. Konkret:
 
-| Funktion                                                         | Eigentümerkonto | Gemeinsames (2.) Konto                                                                     |
-| ---------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------ |
-| Live-Status, SoC, GPS, Kilometerzähler, Ladezustand              | Ja              | Ja                                                                                         |
-| Aufladen/Tarife/Fernsteuerung                                    | Ja              | Ja                                                                                         |
+| Funktion                                                        | Eigentümerkonto | Gemeinsames (2.) Konto                                                                     |
+| --------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------ |
+| Live-Status, SoC, GPS, Kilometerzähler, Ladezustand             | Ja              | Ja                                                                                         |
+| Aufladen/Tarife/Fernsteuerung                                   | Ja              | Ja                                                                                         |
 | API-Reiseprotokoll (`trips.*`, Trackpunkte, `ms-vehicle-trail`) | Ja              | **Nein** – bleibt leer/`total: 0` (`trips.fetchJson` selbst wenn die App Laufwerke anzeigt |
-| Eigenes Logbuch (`trips.own*` (Adapterseite)                     | Ja              | Ja                                                                                         |
-| Sitzungen aufladen (`energy.*` (Adapterseite)                    | Ja              | Ja                                                                                         |
+| Eigenes Logbuch (`trips.own*` (Adapterseite)                    | Ja              | Ja                                                                                         |
+| Sitzungen aufladen (`energy.*` (Adapterseite)                   | Ja              | Ja                                                                                         |
 
 Wenn `trips.count` Wenn die Anzahl der angezeigten Laufwerke 0 bleibt, ist dies wahrscheinlich die Ursache (Endpunkt nur für Besitzer), kein Zuordnungsfehler.
 
@@ -220,9 +220,9 @@ Die Abstimmung ist adaptiv: Fahrende Fahrzeuge nutzen `drivePollingInterval` (St
 Das API-Protokoll ist nur für den Besitzer zugänglich, daher führt der Adapter sein eigenes Protokollbuch anhand der Abfragedaten (`trips.own*`) — unabhängig von `trips.*`:
 
 - Reisebeginn bei Bewegung (`currentSpeed > 0` Fahrten mit laufendem Motor oder einem Kilometerzählersprung von ≥ 0,1 km werden nach drei geparkten Haltestellen beendet. Fahrten mit laufendem Motor im Leerlauf ohne zurückgelegte Strecke (< 0,2 km) werden verworfen und nicht protokolliert.
-- `trips.ownList` (letzte 20), `trips.ownCount`, letzte Fahrtstrecke/Start/Ziel/Dauer/Durchschnittsgeschwindigkeit/Verbrauch/Energie/Kosten, `trips.ownMonthKm` /`trips.ownMonthCount` /`trips.ownMonthUsedKwh` /`trips.ownMonthCost` Monatlicher Verbrauch und Kosten pro 100 km. Bleibt auch nach Neustarts erhalten (Instanzdatenverzeichnis).
+- `trips.ownList` (letzte 20, neueste zuerst), `trips.ownCount`, letzte Fahrt: Distanz/Start/Ende/Dauer/Durchschnittsgeschwindigkeit/Verbrauch/Energie/Kosten, `trips.ownMonthKm`/`trips.ownMonthCount`/`trips.ownMonthUsedKwh`/`trips.ownMonthCost`, Monatsverbrauch und Kosten pro 100 km. Übersteht Neustarts (Datenverzeichnis der Instanz).
 - Standardmäßig keine Koordinaten; aktivieren `storeTripPositions` um auch gerundete Start-/Endpositionen zu speichern.
-- Verbrauch/Energie stammen aus SoC-Delta ×`batteryCapacityKwh` — Stellen Sie Ihre tatsächliche Nettokapazität ein (z. B. 100 kWh für das 100-kWh-Paket, weniger für kleinere Pakete), andernfalls sind die Energiewerte falsch.
+- Verbrauch und Energie ergeben sich aus dem SoC-Delta × `batteryCapacityKwh` - tragen Sie Ihre reale **Netto**-Kapazität ein, andernfalls sind die Energiewerte falsch. Referenz (nutzbare kWh laut openzeekr-Energieprofilen): 7GT AWD/RWD 100, 7GT RWD 75, 7X 100, 001 RWD/AWD/FR 100, 009 116/140, X 66 (Standard 100 passt zu 7GT AWD, 7X und 001).
 
 ### Anzeige in VIS (und anderen Visualisierungen)
 
@@ -230,9 +230,18 @@ Alle Anzeigewerte sind einfache Zustände – es werden keine VIS-Widgets mitgel
 
 - **Heute/Woche im Überblick:** `energy.todayKwh` /`todayCost` /`todayLossKwh`, `energy.weekKwh` /`weekCost`, `trips.ownTodayKm` /`ownTodayCount`, `trips.ownWeekKm` Einzelne Zahlen, ideal für Info-Widgets oder ECharts-Balken.
 - **Monat:** `energy.monthKwh` /`monthCost` /`monthLossKwh`, `trips.ownMonthKm` /`ownMonthCount` /`ownMonthUsedKwh` /`ownMonthCost`, `trips.ownMonthConsumptionKwh100km`, `trips.ownMonthCostPer100km` Die
-- **Tabellen:** `trips.ownList` Und `energy.sessionsList` Es handelt sich um JSON-Arrays (die letzten 20) für Tabellen-Widgets (z. B. die Tabelle „vis-inventwo“, Jarvis- oder ECharts-Datensätze). Reiseeinträge enthalten Start-/Endpunkt, Entfernung, Dauer, Energie, Verbrauch und Kosten; Sitzungen enthalten kWh, Kosten, Tarif und Preis. `energy.monthByTariff` Gibt den aktuellen Monat pro Anbieter als JSON-Objekt an.
+- **Tabellen:** `trips.ownList` und `energy.sessionsList` sind JSON-Arrays (letzte 20, neueste zuerst) für Tabellen-Widgets (z. B. vis-inventwo table, Jarvis oder ECharts dataset). Fahrteinträge enthalten Start/Ende, Distanz, Dauer, Energie, Verbrauch und Kosten; Ladesitzungen enthalten kWh, Kosten, Tarif und Preis. `energy.monthByTariff` liefert den aktuellen Monat pro Anbieter als JSON-Objekt. Kein zusätzlicher Adapter nötig: `energy.sessionsHtml` und `trips.ownHtml` enthalten dieselben Listen vorgerendert als HTML-Tabellen (letzte 10, neueste zuerst).
 - **Verlauf:** Protokoll `status.batteryLevel`, `all.chargePower`, `status.isCharging`, `status.pluggedIn` (bei Standardinstallationen bereits historienfähig) für Ladekurven; `status.batterySoh` erscheint, sobald die API einen plausiblen Wert liefert (0 = nicht unterstützt, wird als leer angezeigt).
 - **CSV-Export:** Die APK-Seite („6. Logbuch-CSV herunterladen“) lädt herunter `zeekr-trips.csv` +`zeekr-sessions.csv` Für Tabellenkalkulationen – gleicher Inhalt wie die JSON-Listen, durch Semikolon getrennt.
+
+### VIS-Rezept (keine zusätzlichen Adapter nötig)
+
+Minimales Dashboard mit Standard-VIS-Widgets (`<id>` = Gerätepfad, z. B. `zeekr.0.vehicles.<vin>`):
+
+1. Zahlen: `basic - Number`-Widgets gebunden an `<id>.energy.monthKwh` (Einheit kWh), `<id>.energy.monthCost` (€), `<id>.trips.ownMonthKm`, `<id>.trips.lastOwnDistanceKm`, `<id>.status.batteryLevel`, `<id>.status.rangeKm`.
+2. Tabellen: `basic - String (unescaped)`-Widgets gebunden an `<id>.energy.sessionsHtml` und `<id>.trips.ownHtml` - vorgerendert, werden bei jedem Settle aktualisiert. Für sortier- und filterbare Tabellen verwenden Sie stattdessen `vis-inventwo - JSON table` auf `energy.sessionsList` / `trips.ownList`.
+3. Korrekturen: `basic - Input`-Widgets (Schreibzugriff) gebunden an `<id>.energy.editSessionPrice` / `editSessionKwh` / `editSessionCost` / `editSessionTariff` - Werte nach Eingang der Rechnung setzen; der Adapter übernimmt sie beim nächsten Poll und setzt die Eingabefelder zurück.
+4. Geo: `basic - ValueList HTML style` oder Karten-Widget auf `<id>.zones.currentZone`, Zahlen für `status.latitude` / `status.longitude`.
 
 ## Energie, Kosten und intelligentes Laden
 
@@ -259,7 +268,7 @@ Korrekturen im Nachhinein (der Normalfall unterwegs – ioBroker ist an der Lade
 
 `energy.monthByTariff` Aufschlüsselung des aktuellen Monats nach Tarif/Anbieter (`{"EnBW": {"kWh": …, "cost": …}}`) — die Roaming-Übersicht ohne Tabellenkalkulation.
 
-Robustheitsregeln: Eine Sitzung wird erst nach zwei aufeinanderfolgenden Leerlaufabfragen stabilisiert (um zu verhindern, dass einzelne veraltete Abfragen eine Ladung in Fragmente aufteilen) und nur im angeschlossenen Zustand – SoC-Sprünge ohne Kabel führen niemals zu Sitzungen. Fragmente, die weniger als 15 Minuten auseinanderliegen, werden wieder zu einem Sitzungsdatensatz zusammengeführt (die Summen bleiben exakt). Die Monatssummen werden automatisch zurückgesetzt, wenn der Kalendermonat wechselt.
+Robustheitsregeln: Eine Ladesitzung gilt erst als abgeschlossen, nachdem zwei aufeinanderfolgende Leerlauf-Polls erfolgt sind (Toleranz gegen einzelne veraltete Polls, die einen Ladevorgang in Fragmente aufteilen würden) und nur solange das Fahrzeug angesteckt ist - SoC-Sprünge ohne Kabel werden nie zu Ladesitzungen. Leistungsmesswerte, die während der Fahrt aufgezeichnet wurden, werden von der Energieintegration ausgeschlossen (Ladeleistung kann während der Fahrt nicht fließen - solche Werte sind veraltete API-Werte). Fragmente, die weniger als 15 Minuten auseinanderliegen, werden wieder zu einer Ladesitzung zusammengeführt (Summen bleiben exakt). Monatssummen werden automatisch zurückgesetzt, sobald der Kalendermonat wechselt. Einmalige Selbstheilung beim Update: Tarifanteile für Altdaten werden aus den Ladesitzungen neu aufgebaut, wenn die Summen übereinstimmen, und leere Session-Zustände werden mit der letzten Ladesitzung aufgefüllt.
 
 `isHome` spiegelt die konfigurierte Heimzone wider. `smartChargeEnabled` und einer Abfahrtszeit, der Adapter startet/pausiert den Ladevorgang über `RCS` Der Wagen lädt also im günstigsten passenden Zeitfenster vor der Abfahrt (`smartCharge.state` Shows `charge` /`wait` /`idle`).
 
@@ -381,6 +390,10 @@ Inoffizielles Community-Projekt. Steht in keiner Verbindung zu Zeekr oder Geely.
 - [Wysie](https://github.com/wysie) für den [Zeekr-Schlüsselextraktor](https://github.com/wysie/zeekr_key_extractor)
 
 ## Changelog
+
+### 0.1.84
+
+- Public charging package: metered kWh override, retroactive invoice correction (kWh/price/total), month cost by provider; logbook newest-first with migration; pre-rendered VIS tables plus recipe; charge integration ignores power while driving; history self-heal; requires zeekr-ev-api 0.1.16 (gateway fingerprint fix)
 
 ### 0.1.83
 

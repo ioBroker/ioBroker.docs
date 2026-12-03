@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.agent-dvr/README.md
 title: ioBroker.agent-dvr
-hash: ohtgpxpNavUZkt/nkbGJdtkMO1lW7y1qktPf9E/2LCo=
+hash: bLhgrc5r9cR6wGfGaYO3yWBahYtW3OrLI6KgOGbBgD8=
 ---
 ![Logo](../../../en/adapterref/iobroker.agent-dvr/admin/agent-dvr.png)
 
@@ -12,7 +12,7 @@ hash: ohtgpxpNavUZkt/nkbGJdtkMO1lW7y1qktPf9E/2LCo=
 ![Anzahl der Installationen](https://iobroker.live/badges/agent-dvr-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/agent-dvr-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.agent-dvr.png?downloads=true)
-![Test und Freigabe](https://github.com/ipod86/ioBroker.agent-dvr/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/ipod86/ioBroker.agent-dvr/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.agent-dvr
 
@@ -31,7 +31,7 @@ Verbindet ioBroker mit [AgentDVR](https://www.ispyconnect.com) : Erkennt automat
 
 ### Widgets (Webkomponenten) für AURA, vis-2, Geräte und andere Visualisierungen
 
-Die Aufnahmegalerie, die Live-Kachel und die Live-Übersicht sind auch als Webkomponenten verfügbar (`@iobroker/web-components` AURA (0.106.0+, 0.112.0+ empfohlen), vis-2 (2.20.7+), der Geräteadapter (4.3.0+) und alle anderen Visualisierungen, die Webkomponenten unterstützen, listen sie in ihrer Widget-Palette auf – eine HTML-Bindung ist nicht erforderlich. Sie werden nativ im Browser gerendert, anstatt die HTML-Datenpunkte anzuzeigen, sodass ein Seitenneuladen einen geöffneten Player nicht schließt.
+Die Aufnahmegalerie, die Live-Kachel und die Live-Übersicht sind auch als Web-Komponenten verfügbar (`@iobroker/web-components`). AURA (0.106.0+, 0.112.0+ empfohlen), vis-2 (2.20.7+), der Adapter devices (4.3.0+) und jede andere Visualisierung, die Web-Komponenten unterstützt, bieten sie in ihrer Widget-Palette an, ohne dass eine HTML-Bindung nötig ist. Sie werden nativ im Browser gezeichnet, statt die HTML-Datenpunkte anzuzeigen, sodass ein Aktualisieren nie einen geöffneten Player schließt. Kamera und Widget werden aus einer Liste des Adapters ausgewählt (AURA 0.113.2+, vis-2 2.20.10+). Ältere Versionen und andere Visualisierungen zeigen stattdessen ein Textfeld für die Objekt-ID an. Zuvor eingerichtete Widgets funktionieren unverändert weiter.
 
 - **Agent DVR-Aufnahmen** – die Aufnahmegalerie einer Kamera mit Such- und Tag-Filter, integriertem Player oder externer Player-URL
 - **Agent DVR Live-Kamera** – die Live-Kachel einer Kamera; das Bild wird im Browser aktualisiert, ein Klick öffnet den Live-Stream.
@@ -51,7 +51,7 @@ Die Aufnahmegalerie, die Live-Kachel und die Live-Übersicht sind auch als Webko
 
 - **Die letzten Aufnahmen im ioBroker-Dateispeicher bereitstellen** (standardmäßig deaktiviert): Jede neue Aufnahme einer Kamera wird von AgentDVR heruntergeladen und gespeichert als `rec1` …`rec3` pro Kamera — mit Dateipfad, `iobfile://` URI und http URL in `<cam>.recordings.*`, genau wie die Alarmfotos
 - Optional auch als **MP4** (verlustfreier Remux mit ffmpeg, keine Neukodierung) – überall abspielbar, auch direkt in Telegram.
-- ** `sendRecording` ** sendet die letzte, eine gespeicherte oder eine beliebige Aufnahme direkt als Video an Telegram (oder eine andere Instanz);** `getRecording` ** stellt es als Datei für Ihre eigenen Skripte zur Verfügung.
+- ** `sendRecording` ** sendet die letzte, eine gespeicherte oder eine beliebige Aufnahme direkt als Video an Telegram (oder eine andere Instanz). ** `getRecording` ** stellt sie als Datei für Ihre eigenen Skripte zur Verfügung.
 - Details: [Aufnahmen im Dateispeicher](#recordings-in-the-file-storage)
 
 ## Merkmale
@@ -89,7 +89,7 @@ Die Aufnahmegalerie, die Live-Kachel und die Live-Übersicht sind auch als Webko
 | -------------------- | ----------------------------------------------------------- | -------- |
 | AgentDVR IP          | IP-Adresse des AgentDVR-Servers                             | —        |
 | Hafen                | AgentDVR HTTP-Port                                          | `8090`   |
-| Benutzername         | Optionaler Benutzername für die HTTP-Basisauthentifizierung | —        |
+| Passwort             | Optionaler Benutzername für die HTTP-Basisauthentifizierung | —        |
 | Passwort             | Optionales HTTP-Basisauthentifizierungspasswort             | —        |
 | Umfrageintervall (s) | Wie oft sollen Daten von AgentDVR abgerufen werden (5–3600) | `30`     |
 | HTTP-Timeout (ms)    | Timeout pro API-Anfrage (1000–30000)                        | `8000`   |
@@ -111,19 +111,19 @@ Die Aufnahmegalerie, die Live-Kachel und die Live-Übersicht sind auch als Webko
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ----------- |
 | Ereignisdatenpunkte                  | Metadaten der Spiegelaufzeichnung (letztes Ereignis, Anzahl, Tags, …) pro Kamera                                         | `true`      |
 | Speichern Sie Benachrichtigungsfotos | Speichern Sie das Foto jeder Webhook-Benachrichtigung im Dateispeicher (siehe [Benachrichtigungsfotos](#alert-photos) ). | `true`      |
-| Webinstanz für Fotolinks             | Die Webinstanz wird für die `url*` Links zu Fotos und Aufnahmen von Alarmsituationen                                      | automatisch |
+| Webinstanz für Fotolinks             | Die Webinstanz wird für die `url*` Links zu Fotos und Aufnahmen von Alarmsituationen                                     | automatisch |
 
 **Aufzeichnungen im Dateispeicher** – siehe [Aufzeichnungen im Dateispeicher](#recordings-in-the-file-storage)
 
-| Einstellung                                                              | Beschreibung                                                                                                               | Standard |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- | -------- |
-| Stellen Sie die letzten Aufzeichnungen im ioBroker-Dateispeicher bereit. | Laden Sie jede neue Aufnahme herunter und speichern Sie sie pro Kamera.                                                    | `false`  |
-| Kameras                                                                  | Alle Kameras oder eine Auswahl (für die Liste muss eine laufende Instanz erforderlich sein)                                | alle     |
-| Anzahl der gespeicherten Aufnahmen pro Kamera                            | 1, 2 oder 3 (`rec1` = neueste)                                                                                             | `1`      |
+| Einstellung                                                              | Beschreibung                                                                                                                | Standard |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- | -------- |
+| Stellen Sie die letzten Aufzeichnungen im ioBroker-Dateispeicher bereit. | Laden Sie jede neue Aufnahme herunter und speichern Sie sie pro Kamera.                                                     | `false`  |
+| Kameras                                                                  | Alle Kameras oder eine Auswahl (für die Liste muss eine laufende Instanz erforderlich sein)                                 | alle     |
+| Anzahl der gespeicherten Aufnahmen pro Kamera                            | 1, 2 oder 3 (`rec1` = neueste)                                                                                              | `1`      |
 | Maximale Größe (MB)                                                      | Größere Aufnahmen werden mit einem Infoprotokoll übersprungen; außerdem wird das Limit für `sendRecording` / `getRecording` | `50`     |
-| Download-Timeout (s)                                                     | Herunterladen und Konvertieren einer Aufnahme (10–900)                                                                     | `120`    |
-| Als MP4 bereitstellen                                                    | MKV mit ffmpeg in MP4 konvertieren (keine Neukodierung); ohne ffmpeg bleibt die MKV-Datei erhalten.                        | `true`   |
-| ffmpeg-Pfad                                                              | Leer = automatische Suche                                                                                                  | —        |
+| Download-Timeout (s)                                                     | Herunterladen und Konvertieren einer Aufnahme (10–900)                                                                      | `120`    |
+| Als MP4 bereitstellen                                                    | MKV mit ffmpeg in MP4 konvertieren (keine Neukodierung); ohne ffmpeg bleibt die MKV-Datei erhalten.                         | `true`   |
+| ffmpeg-Pfad                                                              | Leer = automatische Suche                                                                                                   | —        |
 
 **Anzeige**
 
@@ -204,9 +204,9 @@ Die go2rtc-Streamnamen werden automatisch vom go2rtc-Server abgerufen, sobald di
 
 **Allgemein**
 
-| Einstellung       | Beschreibung                                                                                             | Standard |
-| ----------------- | -------------------------------------------------------------------------------------------------------- | -------- |
-| Widget aktivieren | Erzeuge ein HTML-Galerie-Widget pro Kamera                                                               | `true`   |
+| Einstellung       | Beschreibung                                                                                              | Standard |
+| ----------------- | --------------------------------------------------------------------------------------------------------- | -------- |
+| Widget aktivieren | Erzeuge ein HTML-Galerie-Widget pro Kamera                                                                | `true`   |
 | Widget-Modus      | `No JS` — reines HTML/CSS, überall einbettbar; `JS` — volle Interaktivität mit Such- und Schlagwortfilter | `No JS`  |
 
 **Layout**
@@ -232,13 +232,13 @@ Die go2rtc-Streamnamen werden automatisch vom go2rtc-Server abgerufen, sobald di
 | Suche anzeigen  | Ein Textsuchfeld im JS-Modus anzeigen                       | `false`  |
 | Kompaktmodus    | Dichtes Layout mit kleineren Vorschaubildern                | `false`  |
 | Standard-Tag    | Wählen Sie diesen Tag-Filter beim Laden des Widgets voraus. | —        |
-| Miniaturansicht | `Small` /`Medium` / `Large`                                 | `Medium` |
+| Miniaturansicht | `Small` / `Medium` / `Large`                                | `Medium` |
 
 **Spieler**
 
 | Einstellung           | Beschreibung                                                     | Standard |
 | --------------------- | ---------------------------------------------------------------- | -------- |
-| Live-Seitenverhältnis | Seitenverhältnis für die Live-Stream-Vorschau, z. B. `16/9`       | —        |
+| Live-Seitenverhältnis | Seitenverhältnis für die Live-Stream-Vorschau, z. B. `16/9`      | —        |
 | Player-URL            | Benutzerdefinierte URL für den im Widget verwendeten Videoplayer | —        |
 
 **Farbthema** – 5 Farbauswahlfelder + abgerundete Ecken:
@@ -262,8 +262,8 @@ Alle Einstellungen sind optional und standardmäßig deaktiviert. Benachrichtigu
 | Kamera wieder online                     | Erst nach einer Offline-Benachrichtigung, mit Angabe der Dauer des Ausfalls                                                                                                                                         | `false`       |
 | Agent-DVR-Server offline / wieder online | Der Agent-DVR-Server antwortet nicht zur eingestellten Zeit.                                                                                                                                                        | `false`       |
 | Offline nach (Minuten)                   | Gemeldete Ausfalldauer (1–1440)                                                                                                                                                                                     | `10`          |
-| Person / Tier / Fahrzeug erkannt         | Erkennungs-Tags von Agent DVR (`people`, `dog_cat`, `vehicle`, …)                                                                                                                                                  | `false`       |
-| Weitere Detektionen                      | Alle anderen Tags, z. B. von Ihren eigenen KI-Modellen (einfache Bewegung) `detected` Handbuch `trigger` Und `timelapse` werden nicht erkannt und nicht gemeldet)                                                      | `false`       |
+| Person / Tier / Fahrzeug erkannt         | Erkennungs-Tags von Agent DVR (`people`, `dog_cat`, `vehicle`, …)                                                                                                                                                   | `false`       |
+| Weitere Detektionen                      | Alle anderen Tags, z. B. von Ihren eigenen KI-Modellen (einfache Bewegung) `detected` Handbuch `trigger` Und `timelapse` werden nicht erkannt und nicht gemeldet)                                                   | `false`       |
 | Neue Aufnahme                            | Agent DVR hat eine neue Aufnahme erstellt                                                                                                                                                                           | `false`       |
 | Kameras                                  | Liste aller Kameras mit Kontrollkästchen; nicht markierte Kameras senden keine Benachrichtigungen. Neue Kameras werden automatisch markiert; die Einstellung bleibt auch nach dem Umbenennen einer Kamera erhalten. | alles geprüft |
 
@@ -396,9 +396,9 @@ Dieser Adapter speichert Ihre AgentDVR-Administratoranmeldeinformationen und ste
 | `<cam>.data.alertsActive`          | boolescher Wert | R   | Benachrichtigungen aktiviert                                                         |
 | `<cam>.data.alerted`               | boolescher Wert | R   | Warnung aktuell aktiv                                                                |
 | `<cam>.data.scheduleActive`        | boolescher Wert | R   | Zeitplan aktiviert                                                                   |
-| `<cam>.data.width` /`height`       | Nummer          | R   | Streamauflösung                                                                      |
+| `<cam>.data.width` / `height`      | Nummer          | R   | Streamauflösung                                                                      |
 | `<cam>.data.*`                     | verschieden     | R   | Alle weiteren Geräteeigenschaften von AgentDVR                                       |
-| `<cam>.snapshot_b64`               | Zeichenkette    | R   | Aktueller Frame als `data:image/jpeg;base64,…` (Rolle `media.picture`)                |
+| `<cam>.snapshot_b64`               | Zeichenkette    | R   | Aktueller Frame als `data:image/jpeg;base64,…` (Rolle `media.picture`)               |
 | `<cam>.control.record`             | Taste           | W   | Aufnahme starten                                                                     |
 | `<cam>.control.recordStop`         | Taste           | W   | Aufnahme stoppen                                                                     |
 | `<cam>.control.recordRestart`      | Taste           | W   | Aufnahme neu starten                                                                 |
@@ -454,13 +454,13 @@ Dieser Adapter speichert Ihre AgentDVR-Administratoranmeldeinformationen und ste
 
 ### Veranstaltungen / Galerie _(nur Kameras)_
 
-| Datenpunkt                | Typ          | R/W | Beschreibung                                                                                                                                               |
-| ------------------------- | ------------ | --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<cam>.events.*`          | verschieden  | R   | Neueste Aufzeichnungsmetadaten – erfordert „Ereignisdatenpunkte“                                                                                           |
+| Datenpunkt                | Typ          | R/W | Beschreibung                                                                                                                                              |
+| ------------------------- | ------------ | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<cam>.events.*`          | verschieden  | R   | Neueste Aufzeichnungsmetadaten – erfordert „Ereignisdatenpunkte“                                                                                          |
 | `<cam>.recordings.*`      | verschieden  | R   | Gespeicherte Aufnahmen (`file1`, `uri1`, `url1`, `name1`, `ts1`, …) — erfordert „Stellen Sie die letzten Aufzeichnungen im ioBroker-Dateispeicher bereit“ |
-| `<cam>.widget_recordings` | Zeichenkette | R   | HTML-Aufnahmegalerie – erfordert das „Galerie-Widget“                                                                                                      |
-| `<cam>.widget_live`       | Zeichenkette | R   | HTML-Live-Kachel für eine einzelne Kamera – erfordert das „Galerie-Widget“; die Momentaufnahme wird bei jeder Adapterabfrage aktualisiert.                 |
-| `<cam>.widget_data`       | Zeichenkette | R   | Aufzeichnungen als JSON für die Webkomponenten (neueste 500) — erfordert „Galerie-Widget“ oder „Ereignisdatenpunkte“                                       |
+| `<cam>.widget_recordings` | Zeichenkette | R   | HTML-Aufnahmegalerie – erfordert das „Galerie-Widget“                                                                                                     |
+| `<cam>.widget_live`       | Zeichenkette | R   | HTML-Live-Kachel für eine einzelne Kamera – erfordert das „Galerie-Widget“; die Momentaufnahme wird bei jeder Adapterabfrage aktualisiert.                |
+| `<cam>.widget_data`       | Zeichenkette | R   | Aufzeichnungen als JSON für die Webkomponenten (neueste 500) — erfordert „Galerie-Widget“ oder „Ereignisdatenpunkte“                                      |
 
 ## Webhook
 
@@ -494,12 +494,12 @@ Verwenden Sie einfach `http` Bei der Webinstanz werden selbstsignierte Zertifika
 
 Wenn **„Benachrichtigungsfotos speichern“** aktiviert ist (Standardeinstellung), wird bei jedem Webhook-Aufruf mit `?oid={ID}` speichert auch das aktuelle Foto in voller Auflösung (`photo.jpg`) im ioBroker-Dateispeicher. Die letzten 3 Fotos pro Kamera werden gespeichert:
 
-| Datenpunkt                         | Inhalt                                                                                                                                                                       |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<cam>.alertPhotos.grab1` …`grab3` | Absoluter Dateipfad des Fotos (`grab1` = neueste)                                                                                                                            |
-| `<cam>.alertPhotos.url1` …`url3`   | http(s) URL über die Webinstanz, z. B. `http://192.168.1.10:8082/agent-dvr.0/photos/cam_8_Reolink/grab1.jpg` — für TV-, Kiosk- oder andere Apps, die nur Weblinks akzeptieren |
-| `<cam>.alertPhotos.uri1` …`uri3`   | ioBroker-Datei-URI, z. B. `iobfile://agent-dvr.0/cam_8_Reolink/grab1.jpg`                                                                                                     |
-| `<cam>.alertPhotos.ts1` …`ts3`     | Zeitpunkt der Aufnahme                                                                                                                                                       |
+| Datenpunkt                          | Inhalt                                                                                                                                                                        |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<cam>.alertPhotos.grab1` … `grab3` | Absoluter Dateipfad des Fotos (`grab1` = neueste)                                                                                                                             |
+| `<cam>.alertPhotos.url1` … `url3`   | http(s) URL über die Webinstanz, z. B. `http://192.168.1.10:8082/agent-dvr.0/photos/cam_8_Reolink/grab1.jpg` — für TV-, Kiosk- oder andere Apps, die nur Weblinks akzeptieren |
+| `<cam>.alertPhotos.uri1` … `uri3`   | ioBroker-Datei-URI, z. B. `iobfile://agent-dvr.0/cam_8_Reolink/grab1.jpg`                                                                                                     |
+| `<cam>.alertPhotos.ts1` … `ts3`     | Zeitpunkt der Aufnahme                                                                                                                                                        |
 
 Dateien: `<namespace>/<cam>/grab1.jpg` …`grab3.jpg` (z.B `agent-dvr.0/cam_8_Reolink/grab1.jpg` Bei jedem neuen Foto rotieren sie (grab1 → grab2 → grab3). `ts1` wird **zuletzt** geschrieben, nachdem die Datei vollständig ist – Auslöser bei `ts1` und sende das Foto mit Telegram, eine HTTP-Anfrage ist nicht erforderlich (siehe [Telegram](#telegram) ). Der Dateipfad in `grab1` –`grab3` ist nur gültig, wenn sich der Dateispeicher auf der lokalen Festplatte befindet (Standardeinstellung); `uri1` –`uri3` Funktioniert mit jedem Speichermedium.
 
@@ -514,13 +514,13 @@ Dateien: `<namespace>/<cam>/grab1.jpg` …`grab3.jpg` (z.B `agent-dvr.0/cam_8_Re
 
 Mit der **Option „Letzte Aufnahmen im ioBroker-Dateispeicher bereitstellen“** (Registerkarte _„Funktionen_ “, standardmäßig deaktiviert) lädt der Adapter jede neue Aufnahme einer Kamera von AgentDVR herunter, sobald diese in der Aufnahmeliste erscheint. `<cam>.events.new` Impulse – _Ereignisdatenpunkte_ müssen also aktiviert sein) und speichert sie im ioBroker-Dateispeicher. Der Download erfolgt im Arbeitsspeicher, niemals in einer temporären Datei. Wie bei den Alarmfotos werden die letzten 1, 2 oder 3 Aufnahmen pro Kamera gespeichert (Einstellung _Anzahl der gespeicherten Aufnahmen pro Kamera_ , Standardwert 1):
 
-| Datenpunkt                        | Inhalt                                                                                                                                       |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<cam>.recordings.file1` …`file3` | Absoluter Dateipfad, z.B. `/opt/iobroker/iobroker-data/files/agent-dvr.0/cam_8_Reolink/rec1.mp4` (`1` = neueste)                              |
-| `<cam>.recordings.uri1` …`uri3`   | ioBroker-Datei-URI, z. B. `iobfile://agent-dvr.0/cam_8_Reolink/rec1.mp4`                                                                      |
-| `<cam>.recordings.url1` …`url3`   | http(s) URL über die Webinstanz, z. B. `http://192.168.1.10:8082/agent-dvr.0/recordings/cam_8_Reolink/rec1.mp4` (Unterstützung bei der Suche) |
-| `<cam>.recordings.name1` …`name3` | Ursprünglicher AgentDVR-Dateiname, z. B. `8_2026-11-12_15-55-29_931.mkv`                                                                      |
-| `<cam>.recordings.ts1` …`ts3`     | Zeitpunkt der Aufnahme                                                                                                                       |
+| Datenpunkt                         | Inhalt                                                                                                                                        |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `<cam>.recordings.file1` … `file3` | Absoluter Dateipfad, z.B. `/opt/iobroker/iobroker-data/files/agent-dvr.0/cam_8_Reolink/rec1.mp4` (`1` = neueste)                              |
+| `<cam>.recordings.uri1` … `uri3`   | ioBroker-Datei-URI, z. B. `iobfile://agent-dvr.0/cam_8_Reolink/rec1.mp4`                                                                      |
+| `<cam>.recordings.url1` … `url3`   | http(s) URL über die Webinstanz, z. B. `http://192.168.1.10:8082/agent-dvr.0/recordings/cam_8_Reolink/rec1.mp4` (Unterstützung bei der Suche) |
+| `<cam>.recordings.name1` … `name3` | Ursprünglicher AgentDVR-Dateiname, z. B. `8_2026-11-12_15-55-29_931.mkv`                                                                      |
+| `<cam>.recordings.ts1` … `ts3`     | Zeitpunkt der Aufnahme                                                                                                                        |
 
 Dateien: `<namespace>/<cam>/rec1.mp4` (oder `.mkv`) …`rec3` Bei jeder neuen Aufnahme rotieren die Aufnahmen (Aufnahme 1 → Aufnahme 2 → Aufnahme 3), die älteste wird gelöscht. Wenn Sie die Anzahl verringern, werden die überflüssigen Dateien und Datenpunkte beim nächsten Start entfernt. Der Speicherplatzbedarf bleibt konstant: Anzahl × maximale Größe pro Kamera. Aufnahmen, die größer als _die maximale Größe_ (standardmäßig 50 MB) sind, werden mit einem Informationsprotokoll übersprungen. `ts1` wird **zuletzt** geschrieben, nachdem die Datei fertiggestellt ist – verwenden Sie sie als Auslöser.
 
@@ -609,22 +609,22 @@ sendTo('agent-dvr.0', 'getRecording', { camera: 'cam_8_Reolink', recording: 'las
 
 | Bild                              | Datenpunkt / URL                     | Größe                                   | Zeit                                                     |
 | --------------------------------- | ------------------------------------ | --------------------------------------- | -------------------------------------------------------- |
-| Livebild, klein                   | `<cam>.urls.snapshot` (`grab.jpg`)  | Vorschau                                | Jetzt                                                    |
-| Livebild, vollständig             | `<cam>.urls.photo` (`photo.jpg`)    | Volle Auflösung, Ladezeit ca. 1 Sekunde | Jetzt                                                    |
+| Livebild, klein                   | `<cam>.urls.snapshot` (`grab.jpg`)   | Vorschau                                | Jetzt                                                    |
+| Livebild, vollständig             | `<cam>.urls.photo` (`photo.jpg`)     | Volle Auflösung, Ladezeit ca. 1 Sekunde | Jetzt                                                    |
 | Live-Stream                       | `<cam>.urls.mjpeg`, `<cam>.urls.mp4` | Video                                   | live                                                     |
 | Letzte Aufnahme – Miniaturansicht | `<cam>.events.last.thumb`            | max. 320×180 (AgentDVR-Limit)           | Der beste Moment der Aufnahme zeigt das erkannte Objekt. |
 | Letzte Aufnahme – Video           | `<cam>.events.last.video`            | Video                                   | nach der Aufnahme                                        |
-| Alarmfotos                        | `<cam>.alertPhotos.grab1`…`grab3`    | volle Auflösung                         | Zeitpunkt der Benachrichtigung (Webhook mit `oid`)       |
+| Alarmfotos                        | `<cam>.alertPhotos.grab1` … `grab3`  | volle Auflösung                         | Zeitpunkt der Benachrichtigung (Webhook mit `oid`)       |
 
 Der `urls.*` Und `events.last.*` Die URLs verweisen direkt auf AgentDVR. Sie funktionieren nur im lokalen Netzwerk – die Server von Telegram können sie nicht abrufen. Laden Sie sie daher zuerst mit einer HTTP-Anfrage (Antworttyp: .txt). `arraybuffer`) oder verwenden Sie die Alarmfotos, die bereits in ioBroker gespeichert sind.
 
 ### Welcher Auslöser für was
 
-| Auslösen                      | Brände                                                                                            | Verwendung für                           |
-| ----------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| `<cam>.alertPhotos.ts1`       | Foto gespeichert, ca. 1–2 Sekunden nach der Benachrichtigung                                      | **Senden Sie das Alarmfoto** (empfohlen) |
-| `<cam>.events.webhook`        | sofort beim Webhook-Aufruf                                                                        | ein Bild selbst abrufen                  |
-| `<cam>.events.new`            | Neue Aufnahme aufgelistet                                                                         | Miniaturansicht der Aufnahme             |
+| Auslösen                      | Brände                                                                                             | Verwendung für                           |
+| ----------------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `<cam>.alertPhotos.ts1`       | Foto gespeichert, ca. 1–2 Sekunden nach der Benachrichtigung                                       | **Senden Sie das Alarmfoto** (empfohlen) |
+| `<cam>.events.webhook`        | sofort beim Webhook-Aufruf                                                                         | ein Bild selbst abrufen                  |
+| `<cam>.events.new`            | Neue Aufnahme aufgelistet                                                                          | Miniaturansicht der Aufnahme             |
 | `<cam>.events.detected_<tag>` | KI-Tag einer neuen Aufnahme, z. B. `detected_people` — auch wenn AgentDVR das Tag später hinzufügt | nur Personen benachrichtigen             |
 
 > **Nicht verwenden `events.webhook` für das gespeicherte Alarmfoto.** Der Webhook-Impuls erfolgt, _bevor_ das neue Foto abgerufen und gespeichert wird. In diesem Moment `alertPhotos.grab1` /`uri1` /`url1` Sie verweisen weiterhin auf das Foto der **vorherigen** Warnung – eine Fernseh- oder Telegram-Nachricht zeigt dann ein altes Bild (möglicherweise Stunden alt). Für alles, was verwendet `alertPhotos.*` immer auslösen `alertPhotos.ts1` Die `events.webhook` ist nur für Skripte gedacht, die das Bild in diesem Moment selbst abrufen (z. B. `urls.photo` oder einem Schnappschuss ihrer eigenen Kamera).
@@ -665,6 +665,9 @@ z.B `http://192.168.1.10:8082/agent-dvr.0/photos/cam_8_Reolink/grab1.jpg` (Auch 
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.11.0 (2026-12-02)
+* (ipod86) feat: web components – camera and widget are chosen from a list (selectSendTo; AURA 0.113.2+, vis-2 2.20.10+), widgets set up before keep working
+
 ### 0.10.0 (2026-11-16)
 * (ipod86) feat: Notifications tab – camera offline/online again, server offline, person/animal/vehicle/other detection, new recording via the ioBroker notification system (notification-manager), each optional
 * (ipod86) feat: choose per camera which ones send notifications (checkbox list, survives renaming in Agent DVR)
@@ -686,9 +689,6 @@ z.B `http://192.168.1.10:8082/agent-dvr.0/photos/cam_8_Reolink/grab1.jpg` (Auch 
 ### 0.8.1 (2026-11-12)
 * (ipod86) fix: live overview web component fits its tiles to the widget size (no scrolling, no empty space); option "Fit to the widget size"
 * (ipod86) chore: description and keywords mention the widgets for vis-2, AURA and other visualisations
-
-### 0.8.0 (2026-11-12)
-* (ipod86) feat: widgets (web components) for AURA (0.106.0+), vis-2 (2.20.7+), devices (4.3.0+) and other visualisations – recordings gallery, live tile and live overview, with the adapter's widget settings or own ones
 
 ## License
 MIT License

@@ -4,14 +4,14 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.fingerprint/README.md
 title: ioBroker.fingerprint
-hash: 99wXQMkIBykzoE0jCJouqLb7XrETk4ClVjwKGlE84w0=
+hash: /UEaEZx6Rw3f/iz7h0lgHx0CxlJEMSOUUmZaVZVsRYA=
 ---
 ![Stabil](https://iobroker.live/badges/fingerprint-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.fingerprint.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.fingerprint.svg)
 ![Lizenz](https://img.shields.io/github/license/sadam6752-tech/ioBroker.fingerprint.svg)
 ![NPM](https://nodei.co/npm/iobroker.fingerprint.png?downloads=true)
-![Test und Freigabe](https://github.com/sadam6752-tech/ioBroker.fingerprint/actions/workflows/test-and-release.yml/badge.svg)
+![Testen und Release](https://github.com/sadam6752-tech/ioBroker.fingerprint/actions/workflows/test-and-release.yml/badge.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/fingerprint-installed.svg)
 
 <img src="https://raw.githubusercontent.com/sadam6752-tech/ioBroker.fingerprint/main/admin/fingerprint.png" width="120" alt="FingerprintDoorbell logo" />
@@ -162,6 +162,44 @@ Registerkarte **„Sicherung“** → **Wiederherstellbare Sicherung** : Wählen
    - **Vom SFTP-Server** : Registerkarte **„Backup“** → SFTP-Einstellungen eingeben, Kopieren aktivieren, speichern → **Backup auf dem Server** → auswählen → **Vom Server abrufen und wiederherstellen** . Die Datei wird in den Speicherordner abgerufen und in einem Schritt wiederhergestellt.
 3. Für die ersten beiden Methoden: Registerkarte **„Sicherung“** → **Wiederherstellbare Sicherung** → **Die ausgewählte Sicherung wiederherstellen** .
 
+### Backup und Wiederherstellung aus Skripten, auf weitere Sensoren ausrollen
+
+Backup und Wiederherstellung funktionieren auch ohne die Admin-Seite, über Datenpunkte oder per `sendTo`, z. B. um die Fingerabdrücke eines Sensors automatisch auf weitere Sensoren zu übertragen. Jeder Sensor ist eine eigene Instanz (`fingerprint.0`, `fingerprint.1`, …) mit einem eigenen Speicherordner; bei einer Wiederherstellung kann das Backup einer anderen Instanz übernommen werden.
+
+- `control.backup` (Schaltfläche): erstellt ein Backup wie **Jetzt Backup erstellen**.
+- `control.restore` (Text): stellt **alle** Fingerabdrücke des Sensors wieder her und ersetzt sie. Schreiben Sie
+
+  - `latest` - das neueste eigene Backup,
+  - einen Backup-Dateinamen, z. B. `fingerprint-backup-2026-11-21T10-00-00.json`,
+  - `fingerprint.0` - das neueste Backup dieser Instanz,
+  - `fingerprint.0/<file name>` - ein bestimmtes Backup dieser Instanz.
+
+  Ein Backup einer anderen Instanz wird zunächst unter gleichem Namen in den eigenen Speicherordner kopiert und danach wie üblich wiederhergestellt; vorher wird die Sicherungskopie `fingerprint-prerestore-<time>.json` angelegt.
+- `info.lastResult`: JSON `{ok, action, message, file, count, ts}` des letzten Backups oder der letzten Wiederherstellung, die über einen dieser Datenpunkte gestartet wurde, damit ein Skript darauf warten kann.
+- `sendTo`: `backupFingerprints` antwortet mit `{result, file, count}`; `restoreFingerprints` nimmt `{file?, from?}` entgegen (`file`: Backup-Dateiname oder `latest`, `from`: andere Instanz) und antwortet mit `{result, file, count}` oder `{error}`.
+
+Templates können nur zwischen **identischen Sensormodulen** übertragen werden (gleiches Modell wie das, mit dem sie angelernt wurden). Ein Sensor eines anderen Typs weist sie ab oder erkennt die Fingerabdrücke nicht.
+
+Beispiel (JavaScript-Adapter): Sensor 0 sichern und seine Fingerabdrücke auf die Sensoren 1 und 2 schreiben.
+
+```js
+const SOURCE = 'fingerprint.0';
+const TARGETS = ['fingerprint.1', 'fingerprint.2'];
+
+sendTo(SOURCE, 'backupFingerprints', {}, backup => {
+    if (backup.error) {
+        return log(`Backup failed: ${backup.error}`, 'warn');
+    }
+    for (const target of TARGETS) {
+        sendTo(target, 'restoreFingerprints', { from: SOURCE, file: backup.file }, res =>
+            log(`${target}: ${res.result || res.error}`, res.error ? 'warn' : 'info'),
+        );
+    }
+});
+```
+
+Dasselbe mit Datenpunkten: `fingerprint.0.control.backup` betätigen, dann `fingerprint.0` in `fingerprint.1.control.restore` und `fingerprint.2.control.restore` schreiben.
+
 ### Automatische Datensicherung
 
 Im Tab **„Backup“** der Instanzeinstellungen kann die automatische Sicherung des Fingerabdrucks **täglich** oder **wöchentlich** erstellt werden – diese Funktion ist standardmäßig **deaktiviert** . Jede automatische Sicherung erzeugt eine neue Datei im Speicherordner; das Gerät muss erreichbar sein.
@@ -196,12 +234,12 @@ Sie können einen neuen Fingerabdruck direkt über ioBroker registrieren – die
 
 Die Registrierung erfolgt auf dem Gerät und erfordert, dass der Benutzer den Finger **5 Mal** auf den Sensor legt. Der Fortschritt wird live angezeigt. `enroll` Kanal:
 
-| Zustand          | Typ             | Beschreibung                            |
-| ---------------- | --------------- | --------------------------------------- |
-| `enroll.active`  | boolescher Wert | `true` während einer Einschreibung      |
-| `enroll.step`    | Nummer          | Aktueller Scan-Schritt (0–5)            |
-| `enroll.status`  | Zeichenkette    | `idle` /`scanning` /`success` / `error` |
-| `enroll.message` | Zeichenkette    | Letzte für Menschen lesbare Statuszeile |
+| Zustand          | Typ             | Beschreibung                              |
+| ---------------- | --------------- | ----------------------------------------- |
+| `enroll.active`  | boolescher Wert | `true` während einer Einschreibung        |
+| `enroll.step`    | Nummer          | Aktueller Scan-Schritt (0–5)              |
+| `enroll.status`  | Zeichenkette    | `idle` / `scanning` / `success` / `error` |
+| `enroll.message` | Zeichenkette    | Letzte für Menschen lesbare Statuszeile   |
 
 Bei erfolgreicher Aktualisierung wird die Fingerabdruckliste automatisch aktualisiert.
 
@@ -214,58 +252,69 @@ Steuern Sie den RGB-Ring des Sensors über ioBroker:
 
 Durch Schreiben in einen der beiden Zustände wird der Ring sofort aktiviert.
 
+## Hilfe für KI-Agenten und Skripte
+
+Der Adapter antwortet auf die Nachricht `help` (`common.supportedMessages.help`) mit einer Beschreibung seiner Befehle und Datenpunkte sowie einer Liste der Befehle mit der Angabe, ob sie etwas ändern: `sendTo('fingerprint.0', 'help', {}, answer => log(answer.help))` → `{help, commands: [{command, write}]}`. KI-Agenten wie ioBroker.pi-agent lesen diese Angaben, bevor sie den Adapter verwenden.
+
 ## Staaten
 
-| Zustand                      | Typ                            | Beschreibung                                                             |
-| ---------------------------- | ------------------------------ | ------------------------------------------------------------------------ |
-| `info.connection`            | boolescher Wert                | Gerät erreichbar (über `/api/status` oder `/debug` Umfrage)                |
-| `info.uptime`                | Nummer                         | Gerätebetriebszeit in Sekunden                                           |
-| `info.freeHeap`              | Nummer                         | Freier Heap in Bytes                                                     |
-| `info.firmwareVersion`       | Zeichenkette                   | Geräte-Firmwareversion                                                   |
-| `info.serverMode`            | boolescher Wert                | Das Gerät sendet Ereignisse direkt an diesen Adapter.                    |
-| `info.wifiRssi`              | Nummer                         | WLAN-Signalstärke in dBm (Firmware ≥ v0.9.4)                             |
-| `info.lastBackup`            | Nummer                         | Zeitpunkt der letzten Fingerabdrucksicherung (manuell oder automatisch)  |
-| `info.lastRemoteBackup`      | Zeichenkette                   | Pfad der letzten Kopie auf dem externen SFTP-Server                      |
-| `info.remoteBackupError`     | Zeichenkette                   | Fehler beim letzten Kopieren auf den externen Server (leer = in Ordnung) |
-| `fingerprints.<id>.name`     | Zeichenkette                   | Name des registrierten Fingers mit dieser ID                             |
-| `fingerprints.<id>.lastSeen` | Nummer                         | Zeitstempel der letzten Fingerabgleichung                                |
-| `fingerprints.<id>.count`    | Nummer                         | Wie oft der Finger übereinstimmte                                        |
-| `lastAccess.text`            | Zeichenkette                   | Letzter lesbarer Zugriffseintrag (gewährt/verweigert)                    |
-| `lastAccess.granted`         | boolescher Wert                | Ob der letzte Zugriff gewährt wurde                                      |
-| `lastAccess.timestamp`       | Nummer                         | Zeitstempel des letzten Zugriffs                                         |
-| `stats.totalMatches`         | Nummer                         | Übereinstimmungen der gesamten Fingerabdrücke                            |
-| `stats.totalRings`           | Nummer                         | Anzahl der Türklingeln (Finger unbekannt)                                |
-| `stats.lastPerson`           | Zeichenkette                   | Name der zuletzt erkannten Person                                        |
-| `lastMatch.id`               | Nummer                         | ID des zuletzt zugeordneten Fingers (1–200)                              |
-| `lastMatch.name`             | Zeichenkette                   | Name des zuletzt übereinstimmenden Fingers                               |
-| `lastMatch.confidence`       | Nummer                         | Selbstvertrauen im Spiel                                                 |
-| `lastMatch.timestamp`        | Nummer                         | Zeitstempel des letzten Spiels                                           |
-| `lastMatch.matched`          | boolescher Wert                | Bei jedem Spielereignis auf „true“ setzen.                               |
-| `ring.ringing`               | boolescher Wert                | Trifft für ein paar Sekunden beim Klingeln an der Tür zu.                |
-| `ring.timestamp`             | Nummer                         | Zeitstempel des letzten Klingelns                                        |
-| `control.reboot`             | boolescher Wert (Schaltfläche) | Starten Sie das Gerät neu.                                               |
-| `control.ignoreTouchRing`    | boolescher Wert (Schalter)     | Den Touch-Ring ignorieren (Firmware ≥ v0.9.1)                            |
-| `control.enrollId`           | Nummer                         | Slot-ID (1–200) für die nächste Registrierung (Firmware ≥ v0.9.4)        |
-| `control.enrollName`         | Zeichenkette                   | Name für die nächste Registrierung (Firmware ≥ v0.9.4)                   |
-| `control.enrollStart`        | boolescher Wert (Schaltfläche) | Registrierung starten (Firmware ≥ v0.9.4)                                |
-| `control.ledMode`            | Nummer                         | LED-Ringmodus 0–3 (Firmware ≥ v0.9.4)                                    |
-| `control.ledColor`           | Nummer                         | LED-Ringfarbe 1–7 (Firmware ≥ v0.9.4)                                    |
-| `enroll.active`              | boolescher Wert                | Registrierung läuft (Firmware ≥ v0.9.4)                                  |
-| `enroll.step`                | Nummer                         | Aktueller Einschreibungsscan Schritt 0–5                                 |
-| `enroll.status`              | Zeichenkette                   | `idle` /`scanning` /`success` / `error`                                  |
-| `enroll.message`             | Zeichenkette                   | Letzte Zeile zum Einschreibungsstatus                                    |
+| Zustand                      | Typ                            | Beschreibung                                                                                                                   |
+| ---------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `info.connection`            | boolescher Wert                | Gerät erreichbar (über `/api/status` oder `/debug` Umfrage)                                                                    |
+| `info.uptime`                | Nummer                         | Gerätebetriebszeit in Sekunden                                                                                                 |
+| `info.freeHeap`              | Nummer                         | Freier Heap in Bytes                                                                                                           |
+| `info.firmwareVersion`       | Zeichenkette                   | Geräte-Firmwareversion                                                                                                         |
+| `info.serverMode`            | boolescher Wert                | Das Gerät sendet Ereignisse direkt an diesen Adapter.                                                                          |
+| `info.wifiRssi`              | Nummer                         | WLAN-Signalstärke in dBm (Firmware ≥ v0.9.4)                                                                                   |
+| `info.lastBackup`            | Nummer                         | Zeitpunkt der letzten Fingerabdrucksicherung (manuell oder automatisch)                                                        |
+| `info.lastRemoteBackup`      | Zeichenkette                   | Pfad der letzten Kopie auf dem externen SFTP-Server                                                                            |
+| `info.remoteBackupError`     | Zeichenkette                   | Fehler beim letzten Kopieren auf den externen Server (leer = in Ordnung)                                                       |
+| `info.lastResult`            | Zeichenkette (JSON)            | Ergebnis des letzten Backups oder der letzten Wiederherstellung, die über `control.backup` / `control.restore` gestartet wurde |
+| `fingerprints.<id>.name`     | Zeichenkette                   | Name des registrierten Fingers mit dieser ID                                                                                   |
+| `fingerprints.<id>.lastSeen` | Nummer                         | Zeitstempel der letzten Fingerabgleichung                                                                                      |
+| `fingerprints.<id>.count`    | Nummer                         | Wie oft der Finger übereinstimmte                                                                                              |
+| `lastAccess.text`            | Zeichenkette                   | Letzter lesbarer Zugriffseintrag (gewährt/verweigert)                                                                          |
+| `lastAccess.granted`         | boolescher Wert                | Ob der letzte Zugriff gewährt wurde                                                                                            |
+| `lastAccess.timestamp`       | Nummer                         | Zeitstempel des letzten Zugriffs                                                                                               |
+| `stats.totalMatches`         | Nummer                         | Übereinstimmungen der gesamten Fingerabdrücke                                                                                  |
+| `stats.totalRings`           | Nummer                         | Anzahl der Türklingeln (Finger unbekannt)                                                                                      |
+| `stats.lastPerson`           | Zeichenkette                   | Name der zuletzt erkannten Person                                                                                              |
+| `lastMatch.id`               | Nummer                         | ID des zuletzt zugeordneten Fingers (1–200)                                                                                    |
+| `lastMatch.name`             | Zeichenkette                   | Name des zuletzt übereinstimmenden Fingers                                                                                     |
+| `lastMatch.confidence`       | Nummer                         | Selbstvertrauen im Spiel                                                                                                       |
+| `lastMatch.timestamp`        | Nummer                         | Zeitstempel des letzten Spiels                                                                                                 |
+| `lastMatch.matched`          | boolescher Wert                | Bei jedem Spielereignis auf „true“ setzen.                                                                                     |
+| `ring.ringing`               | boolescher Wert                | Trifft für ein paar Sekunden beim Klingeln an der Tür zu.                                                                      |
+| `ring.timestamp`             | Nummer                         | Zeitstempel des letzten Klingelns                                                                                              |
+| `control.reboot`             | boolescher Wert (Schaltfläche) | Starten Sie das Gerät neu.                                                                                                     |
+| `control.ignoreTouchRing`    | boolescher Wert (Schalter)     | Den Touch-Ring ignorieren (Firmware ≥ v0.9.1)                                                                                  |
+| `control.enrollId`           | Nummer                         | Slot-ID (1–200) für die nächste Registrierung (Firmware ≥ v0.9.4)                                                              |
+| `control.enrollName`         | Zeichenkette                   | Name für die nächste Registrierung (Firmware ≥ v0.9.4)                                                                         |
+| `control.enrollStart`        | boolescher Wert (Schaltfläche) | Registrierung starten (Firmware ≥ v0.9.4)                                                                                      |
+| `control.ledMode`            | Nummer                         | LED-Ringmodus 0–3 (Firmware ≥ v0.9.4)                                                                                          |
+| `control.ledColor`           | Nummer                         | LED-Ringfarbe 1–7 (Firmware ≥ v0.9.4)                                                                                          |
+| `control.backup`             | boolescher Wert (Schaltfläche) | Backup erstellen                                                                                                               |
+| `control.restore`            | Zeichenkette                   | Wiederherstellen: `latest`, ein Backup-Dateiname, `fingerprint.N` oder `fingerprint.N/<file>` (Backup einer anderen Instanz)   |
+| `enroll.active`              | boolescher Wert                | Registrierung läuft (Firmware ≥ v0.9.4)                                                                                        |
+| `enroll.step`                | Nummer                         | Aktueller Einschreibungsscan Schritt 0–5                                                                                       |
+| `enroll.status`              | Zeichenkette                   | `idle` / `scanning` / `success` / `error`                                                                                      |
+| `enroll.message`             | Zeichenkette                   | Letzte Zeile zum Einschreibungsstatus                                                                                          |
 
 ## Firmware-Hinweis
 
 - **Match / Ring / Status / Reboot** funktionieren mit FingerprintDoorbell **v0.9** unverändert.
-- ** `control.ignoreTouchRing` ** Der Servermodus und die Fingerabdruckliste erfordern **Version 0.9.1** .
+- ** `control.ignoreTouchRing` **, Servermodus und die Fingerabdruckliste erfordern **v0.9.1**.
 - **Für die Sicherung/Wiederherstellung** aller Finger ist **Version 0.9.3** (vollständige 1536-Byte-Vorlagen) erforderlich.
-- **Anmeldung über Adapter, LED-Ring, `info.wifiRssi` ** Erfordert **Version 0.9.4** .
+- **Anlernen über Adapter, LED-Ring, `info.wifiRssi` ** erfordern **v0.9.4**.
 
 ## Changelog
 
-### **WORK IN PROGRESS**
+### 0.8.4
 
+- Backup and restore by states for scripts: `control.backup`, `control.restore` and `info.lastResult`
+- A restore can take the backup of another instance over (`control.restore` = `fingerprint.0`, or `restoreFingerprints` with `from`), to roll the fingers of one sensor out to further sensors of the same model
+- `backupFingerprints` and `restoreFingerprints` answer the file name and the number of fingers too
+- The adapter answers `help` for AI agents and script authors (`common.supportedMessages.help`)
 - `@iobroker/testing` 6.3.2 (repository checker W0037)
 
 ### 0.8.3

@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.echarts/README.md
 title: ioBroker.echarts
-hash: 1ke1OL2uV0B2RxI5Hbopjx+vxBRH3KHBcXCcU+X3uCM=
+hash: RLKoMuSo0TmPzfUsw7lMul7ez1jTo+xEh2t843PWSD8=
 ---
 ![Logo](../../../en/adapterref/iobroker.echarts/admin/echarts.png)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/echarts-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.echarts.svg)
-![Test und Freigabe](https://github.com/ioBroker/ioBroker.echarts/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/ioBroker/ioBroker.echarts/workflows/Test%20and%20Release/badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.echarts.svg)
 
 # ioBroker.echarts
@@ -133,11 +133,13 @@ sendTo(
         if (result.error) {
             console.error(result.error);
         } else {
-            console.log(result.data);
+            console.log(result.data); // data:image/svg+xml;base64,...
         }
     },
 );
 ```
+
+Neben `data` (einer Data-URL) enthält die Antwort `contentType` (z. B. `image/png`) sowie, mit `fileName`, `file` (z. B. `echarts.0/agent/outside.png`, zum Senden als `iobfile://echarts.0/agent/outside.png`): die Felder für Bilder des gemeinsamen Katalogs von ioBroker.assistant. Ein Bild, das von `cache` gespeichert wird, hat kein `file`.
 
 Die Voreinstellung kann auch ein eigenes Diagramm sein, ohne ein voreingestelltes Objekt, z. B. die Außentemperatur der letzten 24 Stunden:
 
@@ -179,6 +181,10 @@ Sie können Ansichtsdiagramme lokal debuggen mit:
 
 ## Changelog
 ### **WORK IN PROGRESS**
+* (@GermanBluefox) Live update does not start a new read while the previous one is still running (#1325)
+
+### 6.6.0 (2026-11-23)
+* (@GermanBluefox) The answer of `send` also carries `contentType` and, with `fileName`, `file` (the fields for pictures of the shared catalog of ioBroker.assistant); `data` stays a data URL
 * (GermanBluefox) The preset editor has a switch "Auto preview" and a button "Update preview": with the switch off, the preview is updated only by the button; with the switch on, the preview waits briefly after a change so fast changes cause only one reload (#1323)
 
 ### 6.5.1 (2026-11-20)
@@ -198,10 +204,6 @@ Sie können Ansichtsdiagramme lokal debuggen mit:
 - (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
 - (@GermanBluefox) Updated packages
 - (@GermanBluefox) The editor lists the states of a running history instance from its answer to `getEnabledDPs` and no longer only from `common.custom`, so the states that the recorder selects by itself appear as well
-
-### 6.3.0 (2026-11-09)
-- (@GermanBluefox) Added web component `<iob-echarts-chart>` for Aura and other hosts (`common.webComponents`)
-- (@GermanBluefox) Fixed: a chart drawn without iframe kept the first fixed time range and ignored every later one
 
 ## License
 

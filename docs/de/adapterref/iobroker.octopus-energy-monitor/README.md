@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.octopus-energy-monitor/README.md
 title: ioBroker.octopus-energy-monitor
-hash: HvqHQo9IAX7EIYOne5MAJpzfZbWG/wE2SZzV3/UCgyQ=
+hash: ti4YYzIYuOgfurYccPWsS06Wyj+cewJLSkWEBLQgGSI=
 ---
 ![Logo](../../../en/adapterref/iobroker.octopus-energy-monitor/admin/octopus-energy-monitor.svg?v=3)
 
@@ -12,7 +12,7 @@ hash: HvqHQo9IAX7EIYOne5MAJpzfZbWG/wE2SZzV3/UCgyQ=
 ![Anzahl der Installationen](https://iobroker.live/badges/octopus-energy-monitor-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/octopus-energy-monitor-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.octopus-energy-monitor.png?downloads=true)
-![Test und Freigabe](https://github.com/tipp88/ioBroker.octopus-energy-monitor/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/tipp88/ioBroker.octopus-energy-monitor/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.octopus-energy-monitor
 
@@ -62,7 +62,10 @@ So installieren Sie diesen Adapter in Ihrer ioBroker-Umgebung:
    - Geben Sie Ihre E-Mail-Adresse und Ihr Passwort für das Inexogy-Portal ein. Der Adapter verwaltet automatisch die Basisauthentifizierung und übersetzt sie in Discovergy-API-Abfragen.
 
 3. **Allgemeine Einstellungen:**
-   - **Diskrepanzschwelle:** Definiert, wie viele `kWh` Zwischen Octopus und Inexogy muss ein Unterschied bestehen, damit die Reaktion ausgelöst wird. `hasDiscrepancy: true` Statusflag. Standardwert ist `0.1 kWh` Die
+   - **Aktualisierungsintervall:** Mindestens 5 Minuten zwischen Synchronisierungsläufen (Standard: 60). Dies ändert nichts an der 15-minütigen Auflösung der Verbrauchsdaten.
+   - **Historische Synchronisierungstage:** 1–731 Tage (Standard: 30), genug für zwei Jahre einschließlich eines Schalttags. Setzen Sie die Datenaufbewahrung mindestens ebenso hoch oder auf 0 für unbegrenzte Aufbewahrung.
+   - **Abweichungsschwelle:** Legt fest, wie groß die `kWh`-Differenz zwischen Octopus und Inexogy mindestens sein muss, damit der Zustand `hasDiscrepancy: true` ausgelöst wird. Der Standardwert ist `0.1 kWh`.
+     Für markierte Tage im Synchronisierungsfenster prüft der Adapter Octopus nach einer Stunde erneut gegen den zwischengespeicherten Inexogy-Messwert und danach höchstens einmal pro Tag, solange die Abweichung bestehen bleibt. Bestehende Markierungen ohne Wiederholungszeitstempel sind sofort berechtigt. Jede Synchronisierung wiederholt höchstens einen zwischengespeicherten Tag, beginnend mit dem neuesten, und beachtet die Abklingzeit der Octopus-API. Leere oder Null-Antworten ersetzen keine positiven zwischengespeicherten Messwerte. Ist der Export von Intervalldaten in die Datenbank aktiviert, werden korrigierte Octopus-Viertelstundenwerte anhand des Zeitstempels verglichen: Fehlende Punkte werden eingefügt und geänderte Werte aktualisiert. Unveränderte Punkte und Punkte, die nur in der Datenbank vorhanden sind, bleiben unberührt. Eine Antwort, die nur Tageswerte enthält, erzeugt niemals Intervallpunkte. Fehlgeschlagene Datenbankkorrekturen werden nach einer Stunde wiederholt, ohne Octopus erneut abzufragen.
 
 4. **§14a EnWG-Einstellungen (optional):**
    - **§ 14a EnWG-Berechnung aktivieren:** Ist diese Option aktiviert, werden die täglichen Energiepreise unter Berücksichtigung der reduzierten Netzentgelte für steuerbare Verbrauchsgeräte berechnet.
@@ -72,8 +75,9 @@ So installieren Sie diesen Adapter in Ihrer ioBroker-Umgebung:
 
 5. **Synchronisierung der Verlaufsdatenbank (optional):**
    - **Datenbanksynchronisierung aktivieren:** Wählen Sie Ihren Ziel-ioBroker-Historienadapter (z. B. InfluxDB) aus. Der Adapter registriert automatisch 15-Minuten-Zustände und überträgt die Rohdatenpunkte des Intervalls nachträglich in die ausgewählte Datenbank.
+   - **Octopus-Tageswerte in die Datenbank exportieren:** Optional und unabhängig vom 15-Minuten-Export. Verwendet dieselbe Datenbankinstanz. Jeder abgeschlossene Berliner Kalendertag liefert pro verfügbarer Datenreihe einen Punkt um lokale Mitternacht. Zum Beispiel wählen Sie `octopus-energy-monitor.0.octopus.daily.tariff.go.consumption` in einem Diagramm für tägliche GO-kWh; verwenden Sie `tariff.go.cost` im selben Tageskanal für Bruttoeuro. Gesamtreihen sind `consumption` und `cost`; §14a-Reihen sind `enwg.nt.consumption` und `enwg.nt.costGross` (ebenso ST/HT). Die Diagrammobjekte sind Verlaufsreihen, keine Live-Messwerte. Vorhandene aufbewahrte Tage werden aus dem lokalen Verlauf nachgetragen (bis zu 30 geänderte Tage pro Synchronisierung), ohne zusätzliche Octopus-Anfragen. Unveränderte Werte werden nicht erneut übertragen. Korrigierte oder ungültig gewordene Werte aktualisieren oder entfernen nur den ursprünglichen Punkt, sofern das Backend dies unterstützt. Nicht unterstützte Operationen werden gemeldet und nicht durch doppelte oder Nullwerte ersetzt. Die Aufbewahrung des lokalen Verlaufs löscht keine alten Datenbankpunkte. Nettokosten, Grundgebühren, Vergleiche und Inexogy sind ausgeschlossen.
 
-Nach der Konfiguration erledigt der Adapter den Rest! Er synchronisiert regelmäßig die Daten der letzten 30 Tage gemäß dem konfigurierten Aktualisierungsintervall. Die Daten werden unter folgendem Pfad angezeigt: `octopus-energy-monitor.0.history.YYYY.MM.DD` Weg.
+Der Adapter synchronisiert den konfigurierten Rückblickzeitraum und speichert Tagesdaten unter `octopus-energy-monitor.0.history.YYYY.MM.DD`.
 
 ### Historische Preisentwicklung
 
@@ -91,17 +95,42 @@ Neu ermittelte Intervalltage zeigen `quality` Unterhalb jeder täglichen Datenqu
 
 ### Automatische Netzgebühren gemäß §14a
 
-Aktivieren Sie **die automatische Berechnung der Netzentgelte für Octopus Modul 3** zusätzlich zur bestehenden Berechnung nach §14a. Hierfür benötigen Sie Octopus-Zugangsdaten, ein Konto und einen Netzbetreibercode des ausgewählten Zählerstandorts. Im reinen Inexogy-Betrieb werden weiterhin die manuellen Einstellungen verwendet. Behalten Sie die gültigen manuellen Gebühren und Zeitfenster bei: Sie dienen als Ausweichlösung und werden nicht überschrieben.
+Bei ausgewähltem §14a und automatischer Abfrage fragt **Modul-3-Gebühren abrufen und importieren** vor dem Speichern das konfigurierte Octopus-Konto der laufenden Instanz ab. Die Schaltfläche kopiert den heutigen, validierten Berliner Zeitplan als Netto-EUR/kWh in die manuellen Ersatzfelder und ersetzt die Tabelle der Zeitfenster durch ganzjährige NT/HT-Fenster (`*` für alle Monate). Meldet Octopus ein anderes Modul mit einem gültigen Zeitplan, zeigt ein Dialog Datum, Preise und Zeitfenster an. In diesem Dialog verwirft **Abbrechen** die Vorschau, und **Trotzdem importieren** kopiert die angezeigten Werte in die manuellen Ersatzfelder. Prüfen Sie Tarife und Monatszuordnungen, bevor Sie speichern.
 
-Der Adapter fordert das deutsche OE-Backend an. `variableGridFees` Für jedes erforderliche Datum im Berliner Kalender werden ausschließlich Antworten von Modul 3 mit einem vollständigen, eindeutigen Viertelstundenplan, passendem Betreiber, expliziter Gültigkeitsdauer und einer eindeutigen Standardgebührenbasis berücksichtigt. Die API-Beträge werden, analog zur Integration in Home Assistant Deutschland, als **Netto-Cent/kWh** berechnet; automatische Bruttoanpassungen erfolgen anhand der Mehrwertsteuer des bestehenden Vertrags. Nachtzeitfenster und Sommerzeit werden unterstützt. Nicht unterstützte Zeitpläne oder fehlgeschlagene Anfragen greifen mit einer Warnung auf manuelle Einstellungen zurück.
+Aktivieren Sie **Automatische Octopus-Modul-3-Netzentgelte** zusammen mit der §14a-Berechnung. Die Abfrage benötigt Octopus-Zugangsdaten, ein Konto und einen Netzbetreiber-Code des ausgewählten Zählerstandorts. Manuelle Entgelte und Zeitfenster sind im automatischen Modus optional. Der reine Inexogy-Betrieb verwendet die manuellen Einstellungen.
 
-Der In-Memory-Cache ist nach Konto, Betreiber und Datum begrenzt (24 Stunden für gültige Antworten, 15 Minuten für Ausweichergebnisse; maximal 400 Einträge). Das Backend verfügt über eigene Diagnosemechanismen für Wiederholungsversuche und Wartezeiten. `info.api.gridFees` Tägliche Aufzeichnung von Quellobjekten `gridFeeSource` (`api`, `manual`, `manual_fallback`), `gridFeeFallbackReason` und die angewandte `gridFeeSchedule` Diese Felder beschreiben die Berechnung des jeweiligen Tages, nicht die aktuellen Tarife.
+Der Adapter fragt für jedes erforderliche Berliner Kalenderdatum das `variableGridFees` des deutschen OE-Backends ab. Verwendet werden nur Modul-3-Antworten mit einem vollständigen, eindeutigen Viertelstundenplan, passendem Betreiber, eindeutiger Gültigkeitsangabe mit Zeitstempel und einer eindeutigen Basis für das Standardentgelt. API-Beträge werden als **Netto-Cent/kWh** behandelt, konsistent mit der Germany-Home-Assistant-Integration. Bei automatischen Brutto-Anpassungen wird die Umsatzsteuer des historischen Vertrags verwendet. Zeitfenster über Mitternacht und Tage mit Zeitumstellung werden unterstützt. Lässt sich der API-Zeitplan nicht anwenden, dienen gültige manuelle Einstellungen als Ersatz. Ohne Ersatz warnt der Adapter einmal pro Instanzstart, erfasst den regulären Verbrauch und die Tarifkosten und markiert die §14a-Werte des Tages als nicht verfügbar.
+
+Der Cache im Arbeitsspeicher ist nach Konto, Betreiber und Datum getrennt (24 Stunden für gültige Antworten, 15 Minuten für Ersatzergebnisse; höchstens 400 Einträge). Das Backend verfügt über eigene Wiederholungs- und Abklingdiagnosen unter `info.api.gridFees`. Tägliche Quellobjekte erfassen `gridFeeSource` (`api`, `manual`, `manual_fallback` oder `unavailable`), `gridFeeFallbackReason` und die angewendete `gridFeeSchedule`. Diese Felder beschreiben die Berechnung dieses Tages, nicht die aktuellen Tarife.
 
 Durch die Änderung der Einstellungen gemäß §14a werden die Tage innerhalb des konfigurierten Synchronisierungs-/Aufbewahrungszeitraums neu berechnet. Konfigurationsmarkierungen pro Quelle setzen unvollständige Neuberechnungen nach Neustarts oder API-Limits fort, ohne zwischengespeicherte Datenbankintervalle erneut zu exportieren. Positive Tage, die mit manuellem Fallback berechnet wurden, bleiben zwischengespeichert; eine spätere API-Wiederherstellung allein löst keinen erneuten Download der Verbrauchsdaten aus. Automatische Gebühren werden durch simulierte API-Tests abgedeckt, müssen aber vor der Veröffentlichung noch anhand eines realen Modul-3-Kontos und einer Rechnung validiert werden. Die berechneten Kosten bleiben Schätzungen.
 
 Die aktuelle Netzgebührenabfrage kann eingesehen werden unter `info.api.gridFees`: `rawResponse` enthält die APIs `module` Und `gridFees` Felder vor der Validierung, `responseDate` ist der gewünschte Berlin-Tag. `httpStatus` ist der zurückgegebene Status (0, wenn keine Antwort erfolgt), und `responseTimestamp` datiert den Diagnoseversuch. `rejectionReason` Es werden fehlende Daten/Module, andere Module als Modul 3, leere Gebühren, ungültige Einträge, Gültigkeitsfehler, Lücken und Überschneidungen unterschieden; die Eintragsindizes beginnen bei null. Ein leerer Grund bedeutet, dass die Validierung erfolgreich war. Cache-Treffer aktualisieren diese Felder nicht, und es werden keine zusätzlichen Anfragen zur Diagnose ausgelöst. Fehlgeschlagene Versuche löschen die Antwort im JSON-Format. `null` Authentifizierungs-Header, Token und Kontodaten sind nicht enthalten. Diese Diagnosemeldungen geben lediglich die Ergebnisse der API wieder und stellen keine unabhängige Bestätigung der Modulregistrierung dar.
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (tipp88) Update `@iobroker/testing` to 6.3.4 so integration tests create the database configuration on a fresh js-controller 8 installation.
+* (tipp88) Keep Octopus and Inexogy synchronization running when the history adapter starts later. Retry registration and export missing intervals after it becomes available.
+
+### 1.3.0 (2026-11-23)
+* (tipp88) Recheck cached Octopus days with an open consumption discrepancy and update corrected daily totals.
+* (tipp88) Repair changed and missing Octopus database intervals on discrepancy rechecks.
+* (tipp88) Handle sync cancellation on shutdown and keep scheduled syncs running after errors.
+* (tipp88) Use the configured sync interval for Octopus rate-limit cooldowns and the next-run estimate; honor longer Retry-After delays.
+* (tipp88) Preserve published Octopus billing periods and tariff totals when daily readings or tariff metadata are temporarily missing.
+* (tipp88) Allow sync intervals from 5 minutes and historical sync windows up to 731 days.
+* (tipp88) Batch daily history existence checks per series and warn only once per instance start when automatic grid fees fall back to manual settings.
+* (tipp88) Read daily export inputs by exact Octopus state IDs in monthly batches instead of wildcard searches.
+* (tipp88) Add an optional Octopus daily database export for total, tariff and §14a consumption and gross costs.
+* (tipp88) Make Cancel the primary action in the grid-fee import confirmation.
+* (tipp88) Select the grid-fee dialog language from the ioBroker system configuration, independently of the client language.
+* (tipp88) Import manual NT/HT time windows for all months (`*`) instead of the lookup month.
+* (tipp88) Use the Admin theme and language for the grid-fee dialog and distinguish connection, API and invalid-schedule errors.
+* (tipp88) Display the reported module, date, prices and windows in a dialog with an optional manual fallback import.
+* (tipp88) Add a settings button to import a validated Module 3 schedule into the unsaved manual fallback fields.
+* (tipp88) Fetch automatic grid fees without manual settings and report unavailable §14a pricing when neither source provides a valid schedule.
+* (tipp88) Initialize the current billing period on rollover before its first daily reading, resetting totals and tariff slots while preserving the completed period.
+
 ### 1.2.1 (2026-11-16)
 * (tipp88) Use adapter-managed timers for API retry and pagination delays while preserving cancellation on unload.
 * (tipp88) Add missing responsive layout sizes for historical repricing and automatic grid-fee checkboxes.
@@ -141,9 +170,6 @@ Die aktuelle Netzgebührenabfrage kann eingesehen werden unter `info.api.gridFee
 * (tipp88) Fixed consumption data for previous days not updating automatically when initially retrieved with 0 kWh (Issue #31).
 * (tipp88) Upgraded axios dependency to 1.20.0.
 * (tipp88) Upgraded `@iobroker/testing` devDependency to 6.1.0.
-
-### 1.0.0 (2026-08-27)
-* (tipp88) Fixed the three missing history database synchronization translations reported in issue #18.
 
 ## License
 MIT License

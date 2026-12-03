@@ -23,6 +23,9 @@ Manufacturer: [Nubert electronic GmbH](https://www.nubert.de/).
 | `level` | number, rw | level in dB, −15 … +6 |
 | `lowpass` | number, rw | low-pass frequency in Hz, 35 … 140 (5 Hz steps) |
 | `phase180` | boolean, rw | phase 0° / 180° |
+| `input` | number, rw | input: `0` = AUX, `1` = Wireless |
+| `autoPower` | boolean, rw | auto power: switches on when a signal arrives |
+| `led` | number, rw | LED light: `0` = normal, `1` = auto dim, `2` = auto off |
 | `roomEq` | boolean, ro | room EQ active |
 | `refresh` | button | read status now |
 | `firmware`, `lastReply`, `error` | string, ro | diagnostics |
@@ -108,6 +111,13 @@ projects [nubertctl](https://github.com/trougnouf/nubertctl) and
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.4.7 (2026-11-30)
+- New states `input` (AUX / Wireless), `autoPower` and `led` (normal / auto dim / auto off)
+- Status read-back now also covers input, auto power and LED mode
+- Switching on/off waits 5 s after a new connection (the sub sometimes confirmed but ignored an immediate power command)
+- Fixed a D-Bus match rule leak (dbus-next never removed its match rules; after about 500 connections BlueZ refused new ones)
+- Updated `@iobroker/testing` to 6.3.4, removed the German alias `an` for boolean values
+
 ### 0.4.6 (2026-11-18)
 - All 11 languages for the name of `info.connection` (object check E6001)
 - Timer settings also limited in code (read-back 5 to 600 s, idle 2 to 300 s)

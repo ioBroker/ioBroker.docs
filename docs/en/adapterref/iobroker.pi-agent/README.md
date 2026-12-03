@@ -58,7 +58,7 @@ The settings have four tabs: **General**, **Write permissions**, **Messengers** 
 | Test connection | Asks the model one short question with the values of the form, saved or not, and shows the answer or the error. The instance must be running. |
 | Simulation mode (nothing is switched) | On by default. The agent says what it would switch, but no state is written and no instance is restarted. |
 | Long-term memory | On by default: the agent keeps facts across all conversations, see below. |
-| Write permissions | Table, one row per scope: an instance or object ID (`hm-rpc.0` covers everything below it) or a pattern with `*` (`hm-rpc.0.*.STATE`), with the checkboxes "Write allowed", "Confirmation required" and "Restart allowed" (only for a row with a whole instance, see below). **Add installed instances** adds a row for every installed instance that has none, with nothing allowed yet. The buttons **… all on/off** above the table switch one checkbox column for all rows: when every row has it set, it is cleared, otherwise it is set; "Confirmation required" only in rows where writing is allowed, "Restart allowed" only in rows with a whole instance. Like the import, they change the table only; save it as usual. States that match no row can only be read. |
+| Write permissions | Table, one row per scope: an instance or object ID (`hm-rpc.0` covers everything below it) or a pattern with `*` (`hm-rpc.0.*.STATE`), with the checkboxes "Write allowed", "Confirmation required" and "Restart allowed" (only for a row with a whole instance, see below). **Add installed instances** adds a row for every installed instance that has none, with nothing allowed yet; instances of admin, backitup and pi-agent are left out, and `0_userdata.0` (your own states) is added as well. The buttons **… all on/off** above the table switch one checkbox column for all rows: when every row has it set, it is cleared, otherwise it is set; "Confirmation required" only in rows where writing is allowed, "Restart allowed" only in rows with a whole instance. Like the import, they change the table only; save it as usual. States that match no row can only be read. |
 | Scripts | **The agent may create and change scripts** (off by default), the javascript instance of new scripts, **Also change other scripts** and **Confirm scripts by voice**, see below. |
 | Write allowlist, Confirmation required | Under "Advanced": regular expressions, one per line, in addition to the table (the settings of 0.0.5 and earlier keep working). |
 | Time zone       | IANA name such as `Europe/Berlin` for reminders, `get_time` and history times, chosen from a list with the current UTC offsets (the instance must be running for the list) or typed in. Empty: the time zone of the ioBroker server. |
@@ -633,6 +633,10 @@ contain. The tab **Backup** saves them where it does:
   ones; backups made by hand and safety copies are never deleted.
 - **Restore** replaces the conversations by the chosen backup and restarts the instance. The current conversations
   are saved first as a safety copy (`pi-agent-prerestore-….sqlite.gz`). Requests that were waiting are dropped.
+- **Before a library update**: the first start with another version of the store library (Pi Durable) saves the
+  conversations first (`pi-agent-preupgrade-….sqlite.gz`, never deleted automatically). Newer versions of the
+  library may write the store in a format that older pi-agent versions cannot read; this copy is the way back. If
+  the copy fails, the store is not opened and the start is tried again at the next start.
 - **Copy to an external server (SFTP)**: every backup is also copied to another computer, e.g. a NAS, with the SFTP
   protocol itself (no mount, no sudo). The upload is written as `.part` and renamed when it is complete; the
   fingerprint of the server can be pinned. Use a user that may only write into the target directory. The file holds
@@ -650,6 +654,16 @@ the last copy.
     ### **WORK IN PROGRESS**
 -->
 
+### 0.13.0 (2026-12-02)
+
+- (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.5.2 to 1.7.0 together: newer models of the providers (e.g. GPT-6.2 Sol and Astra for OpenAI), more temporary provider errors are retried, and fixes of the providers
+- (sadam6752-tech) **No way back without the backup:** Pi Durable 1.6.0 and later write the conversation store in a new format (tool calls v4, model requests v3) that pi-agent 0.12.x cannot use correctly: a tool call or model request that is still open is blocked there (`task_too_old`). At the first start of this version the conversations are therefore saved automatically before the store is converted, as `pi-agent.0.storage/backups/pi-agent-preupgrade-<time>.sqlite.gz` (never deleted automatically); without that copy the store is not opened. To go back to 0.12.x, install it and restore this backup in the tab **Backup**; conversations since the update are lost then
+
+### 0.12.9 (2026-12-02)
+
+- (GermanBluefox) A job that reports by voice no longer writes its report into the voice state itself: its task named the state ("say it on assistant.0.satellites.Salon.tts"), the write needed a confirmation that nobody can give to a job that only speaks, and every morning report began with "could not say it by voice" - while the answer itself was spoken there. The instructions of such a job say that its answer is spoken, and set_state on that state is refused with this hint instead of asking
+- (sadam6752-tech) **Add installed instances** in the write permissions now adds every installed instance except admin, backitup and pi-agent, and also `0_userdata.0`; before, instances of the adapter types "general" and "storage" (web, discovery, influxdb, history, recorder ...) were left out too
+
 ### 0.12.8 (2026-11-25)
 
 - (GermanBluefox) get_history asks the history instance that logs the state (its custom settings, e.g. influxdb.0) first, and house_snapshot names the asked states that a history adapter logs instead of the recorder: the gusts of a weather station logged by influxdb were answered as "not recorded"
@@ -663,14 +677,6 @@ the last copy.
 ### 0.12.6 (2026-11-21)
 
 - (sadam6752-tech) A request the model could not answer names the cause: "Request not answered (model_error: <error text of the model API>)" instead of only "model_error", in the chat, in the answer of sendTo and in the log
-
-### 0.12.5 (2026-11-21)
-
-- (sadam6752-tech) Voice messages in several languages: a chat chooses the language of its voice messages with a message `ru`, `de`, `en` (or `/ru`), kept until the next one and over restarts; without one the language of the settings applies, and with an empty field the language of the system (before, an empty field let the server decide). Canary needs the language told: a Russian voice message came back as "(nothing recognized)" while the system language is German
-
-### 0.12.4 (2026-11-21)
-
-- (sadam6752-tech) The instructions name the commands of each instance that describes itself (at most 12, e.g. `movieswipe.0 (suggest, search, …, openInLampa)`), so the agent finds the instance by what it can do: "open it in Lampa" led to nothing while only the name movieswipe.0 was listed
 
 Older changes are listed in CHANGELOG_OLD.md.
 

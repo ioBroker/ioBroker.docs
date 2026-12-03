@@ -4,96 +4,96 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/calendar.md
 title: Kalender
-hash: j4lYcW+Y5lNyyxR/t69Tr3UIOHVYRQ63yScjTJ/5SmM=
+hash: YjpxIqOQpc6aucHP63gAM2tdCDmnF9WJ/FQlq+HYdM4=
 ---
 # Kalender
 [Benutzerhandbuch](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md) › [Widget-Katalog](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/README.md) · [Deutsch](https://github.com/typhosj/ioBroker.vis2-materialdesign/blob/master/doc/de/widgets/calendar.md)
 
-Ein nativer VIS-Kalender mit zwei Monaten, Wochen und Tagen, der auf einem JSON-Ereignisstatus basiert.
+Ein natives VIS-2-Kalenderelement mit Monats-, Wochen- und Tagesansicht, gesteuert durch einen JSON-Ereignis-Datenpunkt. Template-ID: `tplVis2-materialdesign-Calendar`.
 
-Vorlagen-ID: `tplVis2-materialdesign-Calendar`.
-
-<img src="../../media/vis2_calendar_runtime.png" alt="Material Design Kalender in VIS 2">
+<img src="../../media/vis2_calendar_runtime.png" alt="Material-Design-Kalender in VIS 2">
 
 Wochen-/Tagesansicht mit Zeitachse:
 
-<img src="../../media/vis2_calendar_runtime_week.png" alt="Material Design Kalender - Wochenansicht" width="600">
+<img src="../../media/vis2_calendar_runtime_week.png" alt="Material-Design-Kalender - Wochenansicht" width="600">
 
-## Editoreinstellungen
-Die Screenshots zeigen die Gruppen „Allgemein/Layout“ und „Ereignis/Datumsformat“.
-Nicht aufgeführte Einstellungen sind selbsterklärend. Die Benutzeroberfläche des Editors verwendet die Systemsprache von ioBroker, daher sind die Screenshots auf Deutsch.
+## Editor-Einstellungen
+Die Screenshots zeigen die Gruppen für Allgemein/Layout sowie die Gruppen für Ereignis/Datumsformat. Nicht aufgeführte Einstellungen sind selbsterklärend. Die Oberfläche des Editors richtet sich nach der Systemsprache von ioBroker, daher sind die Screenshots auf Deutsch.
 
-<img src="../../media/vis2_calendar_editor_overview.png" width="340" alt="Kalender - Allgemeine und Layoutoptionen">
+<img src="../../media/vis2_calendar_editor_overview.png" width="340" alt="Allgemeine Kalender- und Layoutoptionen">
 
-**Gemeinsam**
+**Allgemein**
 
-- **Objekt-ID** - Status mit dem JSON-Ereignisarray.
-- **Kalenderansicht** - `Monat`, `Woche` oder `Tag`.
-- **Objekt-ID bei Klick auf ein Ereignis** - optional. Ein Tippen (oder Drücken der Eingabetaste/Leertaste) auf ein Ereignis
+- **Objekt-ID** - Datenpunkt mit dem JSON-Ereignis-Array.
+- **Kalenderansicht** - `month`, `week` oder `day`.
+- **Objekt-ID bei Klick auf Ereignis** - optional. Ein Tippen (oder Enter/Leertaste) auf ein Ereignis
 
-Schreibt `{"instance": "<vis-Browserinstanz>", "ts": <Zeit in ms>, "event": <Zeile des Ereignisses>}` als JSON in diesen Zustand. Die Zeile wird unverändert übergeben, sodass ein Skript oder Adapter seine eigenen Felder darin findet (z. B. `_IDID` des iCal-Adapters). `ts` bewirkt, dass ein zweiter Tipp auf dasselbe Ereignis ebenfalls einen neuen Wert liefert. Ist der Wert leer, können keine Ereignisse angetippt werden.
+schreibt `{"instance": "<vis-Browser-Instanz>", "ts": <Zeit in ms>, "event": <die Zeile des Ereignisses>}` als JSON in diesen Datenpunkt. Die Zeile wird unverändert übergeben, sodass ein Skript oder Adapter die eigenen Felder darin findet (zum Beispiel die des ical-Adapters `_IDID`). Auch `ts` sorgt dafür, dass ein erneutes Antippen desselben Ereignisses einen neuen Wert erzeugt. Leer: Ereignisse können nicht angetippt werden.
 
 **Layout**
 
-- **Anzuzeigende Wochentage** - durch Komma getrennte Wochentagsnummern, 0 = Sonntag
+- **Anzuzeigende Wochentage** - kommagetrennte Wochentagsnummern, 0 = Sonntag
 
-Bis 6 = Samstag. Die Reihenfolge entspricht auch der Anzeigereihenfolge, daher beginnt die Standardsequenz `1,2,3,4,5,6,0` am Montag. `1,2,3,4,5` blendet das Wochenende aus.
+bis 6 = Samstag. Ihre Reihenfolge ist auch die Anzeigereihenfolge, daher beginnt der Standardwert `1,2,3,4,5,6,0` am Montag. `1,2,3,4,5` blendet das Wochenende aus.
 
-- **Kurzbezeichnungen für Wochentage anzeigen** - `Mo` statt `Monday`.
+- **Kurznamen für Wochentage anzeigen** - `Mon` statt `Monday`.
 - **Rahmenfarbe / Hintergrundfarbe / Hintergrundfarbe für andere Monate** - Raster
 
-und Tageszellen; die letzte bezieht sich auf die Tage, die das Monatsraster vom vorherigen oder nächsten Monat übernimmt.
+und Tageszellen; das letzte gilt für die Tage, die das Monatsraster aus dem vorherigen oder nächsten Monat einblendet.
 
-Veranstaltungsanzeige und Datumsformate haben ihre eigenen Gruppen:
+Ereignisanzeige und Datumsformate haben eigene Gruppen:
 
-<img src="../../media/vis2_calendar_editor_2.png" width="340" alt="Kalenderereignisse und Datumsformatoptionen">
+<img src="../../media/vis2_calendar_editor_2.png" width="340" alt="Kalendereintrag und Optionen für das Datumsformat">
 
-**Terminablauf**
+**Terminlayout**
 
-- **Modusüberlappung** - wie gleichzeitig stattfindende Ereignisse in der Woche und am Tag angeordnet sind
+- **Modus-Überlappung** - wie gleichzeitige Ereignisse in der Woche und am Tag angeordnet werden
 
-Ansicht: `column` teilt die Breite zwischen ihnen auf, `stack` versetzt sie übereinander. Die Monatsansicht listet Ereignisse ohnehin untereinander auf, daher hat die Einstellung dort keine Auswirkung.
+Ansicht: `column` teilt die Breite zwischen ihnen auf, `stack` versetzt sie übereinander. Die Monatsansicht listet Termine ohnehin untereinander auf, daher hat die Einstellung dort keine Wirkung.
 
-- **Höhe** - Höhe eines Ereignisses, plus Schriftgröße und Schriftart der Ereignisse.
+- **Höhe** - Höhe eines Ereignisses, sowie Schriftgröße und Schriftfamilie der Ereignisse.
 
 **Benutzerdefinierte Datumsformate**
 
-- Pro Ansicht ein Format für die **Kopfzeile** und den **Tag**, unter Verwendung von Datums-Tokens (z.B.
+- Pro Ansicht ein Format für den **Header** und den **Tag** festlegen, unter Verwendung von Datums-Tokens (z. B.
 
-`dddd`, `D. MMMM`). Wenn diese Felder leer bleiben, gilt das Gebietsschema-Format.
+`dddd`, `D. MMMM`). Ist das Feld leer, wird das Locale-Format angewendet.
 
-**Zeitachsenlayout** (nur Wochen- und Tagesansicht)
+**Zeitachsen-Layout** (nur Wochen- und Tagesansicht)
 
-- **Startzeit / Endzeit** - der dargestellte Tagesabschnitt.
-- **Intervall in Minuten** - Abstand der Rasterlinien, z. B. 30 oder 60.
-- **Kurze Intervalle als Text anzeigen** - deaktiviert, nur volle Stunden werden angezeigt.
+- **Startstunde / Endstunde** - der angezeigte Ausschnitt des Tages. Wenn er höher ist als
+
+das Widget, die Ansicht öffnet sich gescrollt zur aktuellen Uhrzeit.
+
+- **Intervall in Minuten** - Abstand der Gitternetzlinien, z. B. 30 oder 60.
+- **Kurze Intervalle als Text anzeigen** - deaktiviert, nur volle Stunden werden beschriftet.
 - **Zeitformat** - `locale`, `24h` oder `12h`.
-- **Aktuelle Uhrzeit anzeigen / Farbe der aktuellen Uhrzeit** - eine Linie auf der aktuellen Uhrzeit, verschoben
+- **Aktuelle Uhrzeit / Farbe der aktuellen Uhrzeit anzeigen** - eine Linie auf der aktuellen Uhrzeit, verschoben
 
 jede Minute.
 
-- **Hintergrundfarbe / Hintergrundfarbe der Überschrift** - die ersten Farben die Zeit
+- **Hintergrundfarbe / Hintergrundfarbe der Überschrift** - die erste färbt die Uhrzeit
 
-Spalte, die zweite Zelle die Zelle darüber; zusammen die gesamte Spalte.
+Spalte, die zweite die Zelle darüber; zusammen die gesamte Spalte.
 
-**Kalenderwochenübersicht**
+**Layout der Kalenderwochen**
 
-- **Kalenderwoche anzeigen** - eine Spalte mit der Kalenderwoche links in der Monatsansicht, und
+- **Kalenderwoche anzeigen** - eine Spalte mit Wochennummern links in der Monatsansicht, und
 
-Die Kalenderwochennummer befindet sich in der Ecke über der Zeitachse in der Wochen- und Tagesansicht; Schriftart und Farbe stammen aus derselben Gruppe.
+die Wochennummer in der Ecke über der Zeitachse in der Wochen- und Tagesansicht; Schriftart und Farbe stammen aus derselben Gruppe.
 
-**Layout der Kalenderschaltflächen**
+**Layout der Kalender-Schaltflächen**
 
-- **Monatsansicht: zu / Wochenansicht: zu / Tagesansicht: zu** - Klicken auf den Tag
+- **Monatsansicht: Wechseln zu / Wochenansicht: Wechseln zu / Tagesansicht: Wechseln zu** - Klick auf den Tag
 
-Die Zahl wechselt zur konfigurierten Ansicht und übernimmt dabei den angeklickten Tag.
+Die Tageszahl wechselt in die konfigurierte Ansicht und übernimmt dabei den angeklickten Tag. Wenn ein Tag in der Monatsansicht mehr Termine enthält, als hineinpassen, zeigt seine letzte Zeile an, wie viele ausgeblendet sind, zum Beispiel "+2" ("2 weitere" als Tooltip), und öffnet den Tag auf die gleiche Weise.
 
-**Bedienfeldanordnung**
+**Layout-Steuerung**
 
-- **Anzeigesteuerung** - die Leiste mit vorherigem/nächstem Eintrag, Heute und der Ansichtsauswahl.
-- **Steuerungslayout** - `text`, `raised`, `unelevated` oder `outlined`.
-- **Ausrichtung** - `strecken`, `links`, `rechts` oder `zentrieren`.
-- **Beschriftungen anzeigen** - deaktiviert, es bleiben nur die Symbole sichtbar.
+- **Anzeigesteuerung** - die Leiste mit Zurück/Weiter, Heute und der Ansichtsauswahl.
+- **Steuerelement-Layout** - `text`, `raised`, `unelevated` oder `outlined`.
+- **alignment** - `stretch`, `left`, `right` oder `center`.
+- **Beschriftungen anzeigen** - deaktiviert, nur die Symbole bleiben sichtbar.
 
 ```json
 [
@@ -107,16 +107,16 @@ Die Zahl wechselt zur konfigurierten Ansicht und übernimmt dabei den angeklickt
 ]
 ```
 
-Der Zustand muss ein JSON-Array enthalten.
+Der Datenpunkt muss ein JSON-Array enthalten.
 
-## ICal-Adapter
-Der Status `ical.0.data.table` kann direkt verwendet werden. Das Widget liest die Feldnamen des iCal-Adapters (`event`, `_date`, `_end`, `_allDay`, `_calColor`) neben dem oben genannten Format und konvertiert dessen UTC-Zeitstempel in die lokale Zeit. Ganztägige Ereignisse werden von dort mit einem exklusiven Ende übernommen - der letzte Tag wird nicht mitgezählt, genau wie im Kalender selbst.
+## Ical-Adapter
+Der Datenpunkt `ical.0.data.table` kann direkt verwendet werden. Das Widget liest die Feldnamen des ical-Adapters (`event`, `_date`, `_end`, `_allDay`, `_calColor`) neben dem oben genannten Format aus und wandelt dessen UTC-Zeitstempel in die lokale Zeit um. Ganztägige Termine kommen von dort mit einem exklusiven Ende an - der letzte Tag wird nicht mitgezählt, genauso wie im Kalender selbst.
 
 ## Designstil
-Der **klassische** (links) und der **Material 3**-Stil (rechts) nebeneinander, siehe [Designstil](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#design-style): die Monatsansicht mit und ohne Wochennummern, die Wochen- und Tagesansicht, umrandete Steuerelemente und der Kalender ohne Steuerelemente.
+Die Stile **Classic** (links) und **Material 3** (rechts) nebeneinander, siehe [Designstil](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#design-style): die Monatsansicht mit und ohne Kalenderwochen, die Wochen- und Tagesansicht, umrandete Steuerelemente und der Kalender ohne Steuerelemente.
 
-<img src="../../media/vis2_calendar_styles.png" alt="Kalender im klassischen und im Material 3-Stil">
+<img src="../../media/vis2_calendar_styles.png" alt="Kalender im Classic- und Material-3-Stil">
 
-Die gleichen Widgets mit aktiviertem Dunkelmodus:
+Dieselben Widgets mit eingeschaltetem dunklen Theme:
 
-<img src="../../media/vis2_calendar_styles_dark.png" alt="Kalender im klassischen und im Material-3-Stil, dunkles Design">
+<img src="../../media/vis2_calendar_styles_dark.png" alt="Kalender im Classic- und Material-3-Stil, dunkles Design">

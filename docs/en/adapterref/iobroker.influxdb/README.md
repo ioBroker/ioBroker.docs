@@ -744,8 +744,11 @@ sendTo('influxdb.0', 'cleanupOrphaned', {
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 5.5.2 (2026-11-28)
 * (GermanBluefox) Fixed: `getHistory` for a datapoint that is not enabled in this instance no longer enables writing of this datapoint until restart (#603)
+* (GermanBluefox) Fixed: InfluxDB 2.x: with more than 20 buckets in the organization the configured bucket was not found, and the adapter tried to create it again every 10 seconds (#605)
+* (GermanBluefox) Fixed: Values got lost when InfluxDB could not store them in time (HTTP 500 "timeout"): without buffer every failed value was written again 10 times at once and then discarded. Such values now stay in the buffer and are written again 30 seconds later, a buffered batch is no longer split into single points for it (#574)
+* (GermanBluefox) Fixed: Statistics and cleanup failed completely when InfluxDB failed while counting the values (e.g. HTTP 500 "panic: … nil pointer dereference"). The datapoints are now listed without counts and with a warning, and cleaning up works anyway (#594)
 
 ### 5.5.1 (2026-11-23)
 * (GermanBluefox) Fixed connection to InfluxDB 1.x when the password contains "%" (#601)
@@ -765,11 +768,6 @@ sendTo('influxdb.0', 'cleanupOrphaned', {
 * (GermanBluefox) Data browser: the values of a datapoint can be exported as CSV (e.g. for Excel) or as JSON (the format of `storeState`) for the selected time range
 - (copilot) Adapter requires node.js >= 22.19.0 now
 * (GermanBluefox) InfluxDB 2.x: the `query` command with several Flux queries separated by `;` works again. Since 5.0 the queries were sent as one broken statement and InfluxDB answered with "invalid statement: ,". When one of several queries fails, the error names the failing query (#580)
-
-### 5.2.3 (2026-10-29)
-* (GermanBluefox) `getHistory` accepts `intervalBorders`: the client can send the borders of the intervals itself, e.g. the local days of a chart. InfluxDB groups by equally long windows, so after a switch of the daylight saving time every window ended an hour away from the midnight and a value written at 23:59:59 was shown on the next day. With borders the values are read raw and aggregated by the adapter (ioBroker/ioBroker.echarts#1311)
-* (GermanBluefox) `getHistory` with a start reads the whole range of raw values again: `count` limited them for "onchange" too, so a chart line ended after the oldest 2000 (InfluxDB 1.x) or 500 (InfluxDB 2.x) values and ran straight to the right edge. Like in the sql and history adapters, `count` limits the raw values only for "none" and for a request without start (ioBroker/ioBroker.echarts#1275)
-* (GermanBluefox) InfluxDB 2.x: deleting values (cleanup of the statistics tab, `delete`, `deleteRange`, `deleteAll`) waits up to 10 minutes. A delete walks every shard of the bucket and failed after the request timeout of 30 s with "Request timed out"
 
 ## License
 

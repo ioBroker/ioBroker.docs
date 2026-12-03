@@ -4,11 +4,11 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/README.md
 title: Material Design Widgets - Benutzerhandbuch
-hash: qwwQ4onROq+GMwhUrO54rX+iToVM21pnbwKA66FiX2Q=
+hash: /LunQ++UR0J4GR1TSFQW5UCTCFHsTOt0lDXK2Srke6c=
 ---
 # Material Design Widgets – Benutzerhandbuch
 
-[Projektübersicht](/#/adapters/vis2-materialdesign) · [Deutsch](https://github.com/typhosj/ioBroker.vis2-materialdesign/blob/master/doc/de/README.md)
+[Projektübersicht](/#/adapters/vis2-materialdesign) · [Deutsch](https://github.com/typhosj/ioBroker.vis2-materialdesign/blob/master/doc/de/README.md) · [Live-Demo](https://typhosj.github.io/ioBroker.vis2-materialdesign/)
 
 ## Anforderungen
 
@@ -113,7 +113,11 @@ Das fertige Projekt befindet sich in der `vis2-materialdesign.0.colors.md3Scheme
 
 Beide Abschnitte sind optional und werden unabhängig voneinander ausgewertet. Folgende 18 Rollennamen werden akzeptiert:
 
-`primary`, `on-primary`, `primary-container`, `on-primary-container`, `secondary`, `secondary-container`, `on-secondary-container`, `tertiary`, `error`, `surface`, `surface-container-low`, `surface-container`, `surface-container-high`, `on-surface`, `on-surface-variant`, `outline`, `outline-variant`, `scrim`
+`primary`, `on-primary`, `primary-container`, `on-primary-container`,
+`secondary`, `secondary-container`, `on-secondary-container`, `tertiary`,
+`error`, `surface`, `surface-container-low`, `surface-container`,
+`surface-container-high`, `on-surface`, `on-surface-variant`, `outline`,
+`outline-variant`, `scrim`
 
 Ein Wert muss eine Hexadezimalfarbe sein (`#abc` oder `#aabbcc` Unbekannte Rollennamen, andere Farbformate und ungültiges JSON werden ignoriert. Jede fehlende Rolle greift auf die Standardfarbpalette von Google zurück – ein leerer Zustand bedeutet also die vollständige Standardfarbpalette. Die Schriftart stammt von `vis2-materialdesign.0.fonts.md3Font` auf die gleiche Weise.
 
@@ -127,6 +131,14 @@ Auf jeder Widget-Seite werden beide Stile nebeneinander im hellen und dunklen Mo
 - **Ein per Skript generierter Seed berechnet das Farbschema nicht neu.** Die Seed-Farbe wird erst beim Speichern der Adapterkonfiguration in das vollständige Material-3-Farbschema konvertiert, nicht bei einer Statusänderung. Geben Sie den Seed im **Design-** Tab ein und speichern Sie die Einstellungen.
 
 <img src="../media/vis2_style_editor_advanced.png" width="300" alt="Additional option groups with advanced options enabled">
+
+## Widgets in der Live-Demo ausprobieren
+
+Die [Live-Demo](https://typhosj.github.io/ioBroker.vis2-materialdesign/) zeigt jedes Widget mit simulierten Daten direkt in Ihrem Browser. Es wird nichts irgendwohin gesendet. Jede Widget-Seite bietet typische Konfigurationen, und **Widget-JSON kopieren** übernimmt das Widget so, wie es eingerichtet ist.
+
+- **Light / Dark**, **Classic / Material 3** und **EN / DE** in der oberen Leiste schalten die gesamte Demo um. In Material 3 wählen die Farbpunkte daneben eine der Farbvorlagen aus den Adaptereinstellungen aus.
+- **Gerät simulieren** zeigt auf einer Widget-Seite das Widget auf einem Smartphone-Bildschirm (390×844), einem Wand-Tablet (1920×1200) oder einem Desktop-Bildschirm (1920×1080). So verhalten sich Widgets, die auf die Bildschirmbreite reagieren, dort so, wie sie es auf dem echten Gerät tun würden. Ein großer Bildschirm wird verkleinert, damit er in das Fenster passt; der Prozentwert neben den Schaltflächen gibt an, um wie viel. **Aus** zeigt das Widget in seiner tatsächlichen Größe.
+- Die **Beispiel-Dashboards** für ein Wand-Tablet und ein Smartphone öffnen sich mit **Ganz anzeigen**: der gesamte Bildschirm, verkleinert, damit er in das Fenster passt. **Originalgröße 1:1** zeigt ihn unskaliert; scrollen Sie, um den Rest zu sehen.
 
 ## Wählen Sie ein Widget nach Aufgabe aus
 

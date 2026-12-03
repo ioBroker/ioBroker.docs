@@ -36,7 +36,7 @@ BADGE-: https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=Gi
 
 ## Basics
 
->:grey_exclamation: The manual is valid from version stable 1.6.2 :grey_exclamation:
+>:grey_exclamation: The manual is valid from version 3.0.1 :grey_exclamation:
 
 Shuttercontrol is an adapter for a very comprehensive control of roller shutters,
 blinds or awnings and includes both the automatic shading and the nightly
@@ -66,6 +66,25 @@ from 0 to 100 or 0-255 respectively. The respective shutter or blind timing must
 be taken over by the actuator. Blind actuators that offer one object each for "height" and "slat angle" can be controlled using two blinds.
 can be used with two shutter objects with the same parameterisation. 
 be used.
+
+
+---
+
+
+## Quick start
+
+Four steps to the first automatic shutter:
+
+1. **Install:** install shuttercontrol in the admin under "Adapters" and create an instance (see [Installation](#installation)).
+2. **Times:** in the tab [TIME SETTINGS](#time-settings), set when the shutters go up and down, e.g. at fixed times or at sunrise and sunset. The living, sleeping and children area are only groups with their own times and can be used for any rooms.
+3. **Add your shutters:** in the MAIN SETTINGS, delete the *shutter example*, click **Add shutter** and select the position data point (e.g. LEVEL) of the shutter (see [Shutter settings](#shutter-settings)).
+4. **Set up each shutter:** click the pencil next to the shutter and choose the area for up and down. A window contact and sun protection are optional. Save.
+
+That's it, the shutters now move by themselves. In the Admin tab Shutters you see the status of all shutters and can switch the automatic on or off for each shutter.
+
+Everything else (sun protection, brightness sensor, holidays, alarms, Christmas mode, ...) is described in the following chapters.
+
+
 
 
 ---
@@ -205,14 +224,14 @@ Under [Shutter settings](#shutter-settings) of the respective shutter, setting t
 
 **Start of the Christmas period** and **End of the Christmas period:** *Here, the start or end of the Christmas period can be set according to your own wishes.
 
-Under [Extra settings for roller shutters](#extra-settings-roller-shutter) Christmas settings
+Under Extra settings for roller shutters Christmas settings
 the function desired at this time is switched on and
 the desired roller shutter position.
 
 > :point_right: The data point ```shuttercontrol.x.info.Xmas``` shows whether the period is currently active.
 The Christmas mode itself is controlled by the switch ```shuttercontrol.x.control.Xmas```.
 It follows the configured period, but can also be switched manually or by a script
-(see [shuttercontrol0control](#shuttercontrol0control)).
+(see shuttercontrol0control).
 
 
 
@@ -228,8 +247,10 @@ It follows the configured period, but can also be switched manually or by a scri
 >:point_right: If necessary, two instances of the public holiday adapter can be created:  
 > one to display all possible public holidays and one with public holidays relevant to working time, which is then accessed by shuttercontrol.
 
-**Object ID for setting the holiday: *This object ID sets the internal state "Holiday".  
-Here, for example, a data point from the iCal adapter can be used that returns the value ``true`` in the case of a holiday and thus allows the shutters to move at the weekend times.
+**Object ID for setting the holiday:** *This object ID sets the internal state "Holiday".*  
+Here, for example, a data point from the iCal adapter can be used that returns the value ```true``` in the case of a holiday and thus allows the shutters to move at the weekend times.
+
+>:point_right: The complete object ID of the data point must be entered (e.g. ```0_userdata.0.holiday```). An incomplete ID is not recognised.
 
 
 
@@ -250,6 +271,9 @@ under **Type of control for closing (or opening) the roller shutter** by selecti
 **Brightness value for opening with brightness sensor** *Brightness value from which the shutters are to be opened*.
 
 **Object ID of brightness sensor** *The reference to the brightness sensor, e.g. from a weather station or from an outdoor motion sensor or separate brightness sensor.
+
+> :point_right: The brightness sensor only opens a shutter that is closed for the night (closed by the automation, or still closed in the morning).
+> During the day it does not move the shutter again, so sun protection, heat protection and positions set by hand stay as they are.
 
 
 
@@ -282,6 +306,8 @@ When the check mark is set, the setting **Time at which the configured roller sh
 
 > This function must be activated for each shutter in the [Shutter settings](#shutter-settings) with the check mark
 at **Close roller shutter late** for each roller shutter separately or deactivated if not desired.
+
+>:point_right: The window / door contact is also respected when closing late: if the window or door is still open, the roller shutter only moves if the [lockout protection](#main-shutter-settings) allows moving down. With **Drive to position after window has been closed** the drive is made up for as soon as the window is closed.
 
 **Close all shutters completely in the intermediate position** *Time when all shutters are completely closed in the evening (e.g. 10:00 p.m.)*.
 
@@ -320,7 +346,7 @@ Here the position of the roller shutters can be rounded in steps of 5 or 10.
 >:point_right: For each alarm, a logical data point (true/false) is required for activation, 
 > which activates the **alarm** = status **true** or deactivates the **alarm** = status **false**.  
 >:point_right: Furthermore, the height (0-100%) to which the roller shutter moves in the event of an alarm must be defined for each alarm.  
->point_right: In the [Alarm setting](#alarm-setting) of the respective shutter, it is then defined to which alarms the shutter should react. 
+>point_right: In the Alarm setting of the respective shutter, it is then defined to which alarms the shutter should react. 
 shutter should react.  
 
 
@@ -348,6 +374,12 @@ When deactivating the individual alarms, however, the following priority is obse
 
 The frost alarm only has a direct effect if the activated roller blinds are already closed (danger of the roller blind freezing). If the frost alarm is triggered when the roller shutter is still open, the roller shutter automatically only moves to the height set for frost alarm when it is closed. 
 
+>:point_right: **Return after the alarm:**  
+> When an alarm is triggered, Shuttercontrol remembers the position the roller shutter would have without the alarm. When the alarm ends and no other alarm is active, the roller shutter returns to this position.  
+> * An alarm is only evaluated when the value of the alarm data point **really changes**. If the data point is only refreshed with the same value (e.g. ```false``` is written again), nothing happens.  
+> * If no position was saved before the alarm (e.g. because the roller shutter was added while an alarm was active), the roller shutter stays where it is when the alarm ends.  
+> * The position of the evening drive is only saved when the roller shutter is really driven down or is only held back by an active alarm. If the drive is skipped (e.g. by ```Do not close roller shutters in summer``` or automatic closing switched off), no new position is saved. The roller shutter then does not close after the alarm.
+
 
 
 
@@ -358,9 +390,9 @@ The frost alarm only has a direct effect if the activated roller blinds are alre
 
 ![main1](img/main1.png)
 
->:point_right: The example actuator *shutter example* is automatically created, please delete it via the waste bin (5).
+>:point_right: The example actuator *shutter example* is automatically created, please delete it via the waste bin (6).
 
-Now add your own shutter actuators by clicking on the (+) (1). The ID selection opens and 
+Now add your own shutter actuators with the button **Add shutter** (1). The ID selection opens; 
 select the data point LEVEL that represents the position of the desired roller shutter. 
 
 ![ID_Selector_DP_Levelg](img/ID_Selector_DP_Level.png)
@@ -368,32 +400,29 @@ select the data point LEVEL that represents the position of the desired roller s
 
 Structure of the table:
 
-![tab](img/main1.png)
+* **No.:** *consecutive number of the listed shutters*
 
-
-* **No:** *consecutive number of the listed shutters*.
-
-* **Active:** *Checkbox for activating/deactivating the control of the corresponding roller shutter*.
+* **active:** *Checkbox for activating/deactivating the control of the corresponding roller shutter*
 
 * **Name:** *Name of the actuator is automatically read in from the objects when the ID is selected
-and can then be changed according to your own wishes.
+and can then be changed according to your own wishes.*
 
-* **Object ID shutter:** *Unique ID of the data point to be controlled in the objects*.
+* **Object ID shutter:** *Unique ID of the data point to be controlled in the objects. The list icon (2) opens the ID selection to choose another data point.*
 
-* **(+)** *Change a selected roller shutter actuator* * **Pencil** * *Modify a selected roller shutter actuator
+* **Type of control for opening / closing the shutter:** *Shows the control selected in the [Main shutter settings](#main-shutter-settings).*
 
-* **Pencil** *Open individual configuration of the respective roller shutter*.
+* **Pencil (3):** *Open the individual configuration of the respective roller shutter*
 
-* **Double sheet:** *Copy roller shutter* 
+* **Double sheet (4):** *Copy roller shutter* 
 
-* **Arrows:** *Determine the order in which the roller shutters move with the same settings.
+* **Arrows (5):** *Determine the order in which the roller shutters move with the same settings.*
 
-* Trashcan:* *Deletes the shutter actuator with all configured data.  
+* **Trash can (6):** *Delete the shutter actuator with all configured data (after a confirmation)*  
 
 
 
 After the roller shutters have been created, pressing the pencil (3) on the corresponding roller shutter with the tabs
-[MAIN SETTINGS for roller shutters](#main-shutter-settings), [SUN PROTECTION SETTINGS](#sun-protection-settings) and [EXTRA SETTINGS](#extra-settings)  
+[MAIN SETTINGS for roller shutters](#main-shutter-settings), SUN PROTECTION SETTINGS and [EXTRA SETTINGS](#extra-settings)  
 each shutter is further configured individually.
 
 ---
@@ -407,42 +436,42 @@ are selected separately via a pull-down menu.
 > :point_right: These times have already been configured in [Time settings](#time-settings).
 
 Selection options:
-* **Off:** *Do not use timers.
 
-* **Living area:** *The shutter moves at the times as configured in *Living area settings*.
+* **Off:** *Do not use timers.*
 
-* Living area (automatic):** * *The roller shutter moves at the times configured in *Settings for the living area*.
-**and** in addition, the shutter is activated in response to the trigger defined under Extra settings.
-Object ID for activating/deactivating the auto living area''. If
-If this is set to false, the roller shutter will **not** be moved automatically.
+* **Living area:** *The roller shutter moves at the times configured in *Settings for the living area*.*
 
-* The roller shutter is moved at the times configured in *Sleeping area settings*.
+* **Living area (automatic):** *The roller shutter moves at the times configured in *Settings for the living area*
+**and** in addition, the trigger defined under Extra settings
+```Object ID for activating/deactivating the auto living area``` is taken into account. If
+this is set to false, the roller shutter is **not** moved automatically.*
 
-* The roller shutter is moved at the times configured in *Settings for the sleeping area*.
-**and** in addition, the shutter is activated in response to the trigger specified under Extra settings.
-Object ID for activating/deactivating the auto-sleep area''.
-If this is set to false, the roller shutter will **not** be moved automatically.
+* **Sleeping area:** *The roller shutter moves at the times configured in *Settings for the sleeping area*.*
 
-* Children's area: * *The roller shutter is moved at the times configured in *Children's area settings*.
+* **Sleeping area (automatic):** *The roller shutter moves at the times configured in *Settings for the sleeping area*
+**and** in addition, the trigger defined under Extra settings
+```Object ID for activating/deactivating the auto sleeping area``` is taken into account.
+If this is set to false, the roller shutter is **not** moved automatically.*
 
-* Children's area (automatic):* *The roller shutter moves at the times configured in *Settings for the children's area*.
-**and** in addition, the shutter is activated in response to the trigger defined under Extra settings.
-Object ID for activating/deactivating the auto children's area''.
-If this is set to false, the shutter will **not** be moved automatically.
+* **Children's area:** *The roller shutter moves at the times configured in *Settings for the children's area*.*
 
-* Sunset/Sunrise:** * *The shutter moves at sunset or sunrise.
+* **Children's area (automatic):** *The roller shutter moves at the times configured in *Settings for the children's area*
+**and** in addition, the trigger defined under Extra settings
+```Object ID for activating/deactivating the auto children's area``` is taken into account.
+If this is set to false, the roller shutter is **not** moved automatically.*
 
-* Sun elevation:If the elevation falls below the value set here, the roller shutter is closed.
+* **Sunset/Sunrise:** *The roller shutter moves at sunset or sunrise.*
 
-* Golden Hour:** * *The roller shutter closes at Golden Hour, which, depending on latitude and time of year, is approx. 1 hour before sunset or after sunrise.
-before sunset or after sunrise, depending on latitude and time of year.
+* **Sun elevation:** *If the elevation falls below the value set here, the roller shutter is closed.*
 
-* Brightness sensor:** * *The roller shutter only moves according to the brightness sensor, which is set under [Brightness sensor settings](#brightness-sensor-settings).
+* **Golden Hour:** *The roller shutter moves at Golden Hour, which, depending on latitude and time of year, is approx. 1 hour
+before sunset or after sunrise.*
 
-* Manual operation only:** * *The roller shutter can only be moved manually in the selected direction.
-:point_right: No movement is possible via the buttons under ``shuttercontrol.0.control``.  
-point_right: This can be useful for awnings, for example, which should not be opened together with other roller shutters.
-which should not be opened together with other shutters.
+* **Brightness sensor:** *The roller shutter only moves according to the brightness sensor, which is set under [Brightness sensor settings](#brightness-sensor-settings).*
+
+* **Manual operation only:** *The roller shutter can only be moved manually in the selected direction.
+:point_right: No movement is possible via the buttons under ```shuttercontrol.0.control```.  
+:point_right: This can be useful for awnings, for example, which should not be opened together with other roller shutters.*
 
 **Value of the window/door sensor in the closed state:** *Here, the value is defined that the trigger under **Object ID of the window/door contact** (e.g. window or door contact) can have.
 (e.g. window or turn handle contact) at which the automatic roller shutter system is allowed to move indefinitely.
@@ -526,6 +555,7 @@ Use the (+) to select the sensor (state) that is to prevent a roller shutter mov
 
 
 
+_[Back to top](#documentation-and-instructions-for-shuttercontrol)_
 
 
 ---
@@ -602,6 +632,7 @@ Use the (+) to select the temperature sensor.
 If no indoor sensor is selected as a trigger, leave this field blank.
 
 
+_[Back to top](#documentation-and-instructions-for-shuttercontrol)_
 
 
 ---
@@ -617,7 +648,7 @@ If no indoor sensor is selected as a trigger, leave this field blank.
 **Close roller shutters late**
 With this option the roller shutter is activated at a defined time (adjustable in the
 [Special times](#special-times)) is also shut down.
-> :exclamation: The lock-out protection is not taken into account here and the roller shutter is lowered despite the window being open! (Danger of being locked out!!) :exclamation:
+> :point_right: The window / door contact and the lockout protection are respected like in the other drives: with an open window the roller shutter only moves if the lockout protection allows moving down, and with **Drive to position after window has been closed** the drive is made up for after the window was closed.
 
 **Do not close roller shutters in summer**
 Some roller shutters should not be closed in summer. The period will be summer
@@ -661,9 +692,15 @@ This prevents the roller shutter from going up and down several times a day.
 Very practical in blind operation when the height is kept down (option checked),
 and just open and close the slats.
 
-**Delay for falling below the brightness until shading is ended (minutes)**
+**Delay for falling below the brightness until shading is ended (minutes)**  
 The time is set here at which a delay should take place if the shade is darkened and the brightness falls below the set level.
-The default value is 0 and can be adjusted if required. This option only works in conjunction with a brightness sensor
+The default value is 0 and can be adjusted if required. This option only works in conjunction with a brightness sensor.
+
+The delay starts as soon as the value of the light sensor falls below the lower threshold (setpoint minus hysteresis). 
+If it gets brighter again (value above the setpoint) before the sun protection has ended, the delay is cancelled - even if it had already expired. 
+The next time it gets darker, the delay starts anew.
+
+>:point_right: After the delay has expired, the roller shutter moves up at the next sun protection check. This check is triggered by a changed value of one of the shutter's sensors or by the calculation of the sun position (every 5 minutes). The shutter may therefore move up up to approx. 5 minutes later than the configured delay.
 
 **Heat protection**
 This option allows the roller shutter to be completely closed in hot weather.
@@ -691,7 +728,37 @@ Here the alarms predefined for the current roller shutter via [Alarm Settings](#
 
 
 
+_[Back to top](#documentation-and-instructions-for-shuttercontrol)_
 
+
+---
+
+## Admin tab Shutters
+
+In addition to the configuration, the adapter provides the tab **Shutters** in the admin interface. 
+It is used to operate and monitor Shuttercontrol during operation. The tab has two pages:
+
+**Control and information**
+* **Information and journey times:** Tiles with azimuth and elevation, sunrise and sunset, start and end of the golden hour and the opening and closing times of the living, sleeping and children's area.
+* **Shutter mode control:** Buttons to open, close or move into sun protection all roller shutters or one area, and to switch on the automatic mode for all roller shutters. If the instance is not running, this is shown here.
+* **Control unit settings:** Switches for the automatic mode of the living, sleeping and children's area and for holiday and school holidays.
+
+![tabControl](img/tabControl.png)
+
+**Shutter control**  
+List of all roller shutters with the current status (translated and colour-coded, e.g. open, closed, sun protection, rain alarm), 
+the switches for automatic opening, automatic closing and automatic sun protection and a slider for the shutter level. 
+On narrow screens (e.g. smartphone) one card per roller shutter is shown instead of a table.
+
+![tabShutters](img/tabShutters.png)
+
+<img src="img/tabMobile.png" alt="tabMobile" width="390">
+
+The help button and the menu in the top right corner open this documentation and the adapter configuration.
+
+>:point_right: The buttons and switches set the data points under [shuttercontrol.0.control](#shuttercontrol0control) and [shuttercontrol.0.shutters](#shuttercontrol0shutters).
+
+_[Back to top](#documentation-and-instructions-for-shuttercontrol)_
 
 ---
 
@@ -772,7 +839,7 @@ switched on with ```true``` and switched off with ```false```.*
 *Button to open **all** roller shutters in the children's area*
 
 * openLiving
-Button to open **all** roller shutters in the living area
+*Button to open **all** roller shutters in the living area*
 
 * openSleep
 *Button to open **all** shutters in the sleeping area*
@@ -798,6 +865,10 @@ or ends the next time - also over a restart of the adapter.
 
 * sunProtectSleep
 *Button to move the roller shutters in the sleeping area to the sun protection position*
+
+> :point_right: The area buttons select the roller shutters by their [Main shutter settings](#main-shutter-settings): 
+```close...``` and ```sunProtect...``` use the area for **closing**, ```open...``` uses the area for **opening**. 
+Roller shutters with an "(automatic)" area, e.g. **Living area (automatic)**, are included as well.
 
 
 _[Back to top](#documentation-and-instructions-for-shuttercontrol)_
@@ -848,7 +919,21 @@ or activated with ```true```.*
 _[Back to top](#documentation-and-instructions-for-shuttercontrol)_
 
 ## Changelog
+<!-- ### __WORK IN PROGRESS__ -->
 ### __WORK IN PROGRESS__
+* (simatec) Removed the unused message handler of the old admin tab (`sendTo` command `tab`); the React tab reads the shutters directly from the instance object
+* (Schimi1983) Sun protection reads a temperature or light sensor that several shutters use only once per run (and again after each drive) instead of once per shutter
+* (Schimi1983) Fix the delays between the areas: the sleep and children areas (and the complete down drive) get the delays calculated for the times of the current day (before they got the values of the previous calculation, after a start always 0); the living area recognises a shutter that is already up when the window is open; removed a position check that only ran until the first drive after the start
+* (Schimi1983) Documentation: quick start for beginners (4 steps to the first automatic shutter)
+* (Schimi1983) State roles according to the ioBroker role list: switches for auto up/down/sun use `switch.enable`, the auto level uses `value.blind`, the auto state uses `text` (some old installations still had `indicator`), the time states in `info` use `text`, elevation and azimuth show the unit °, `shutters.currentStates` is read-only (only the adapter writes it). IDs stay the same, existing objects are updated on start
+* (Schimi1983) The runtime states of the shutters are also saved when the adapter stops (a restart right after a drive no longer loses the last automatic action), written once on start instead of every 2 s per shutter and at most once per second while shutters are moving
+* (simatec) Fix late down: an open window / door contact is now respected like in the other down drives - the shutter is not closed (or only after the window was closed), unless the lockout protection allows the drive (#796)
+* (Schimi1983) The brightness sensor only opens shutters that are closed for the night; during the day it no longer overwrites sun protection, heat protection or manual positions (#794)
+* (Schimi1983) Sun protection is faster and lighter: a changed temperature or light sensor only checks the shutters that use it, and the drive delay is only waited after a shutter was really driven. After the end delay, the shutter can move up to about 5 minutes later (next sensor change or sun position check) (#959)
+* (Schimi1983) The position to return to after an alarm is only stored when the shutter is really driven down (or held by an alarm), no longer when "in summer not down" or autoDown off skip the drive, and no longer every 5 minutes for shutters of type elevation (#851)
+* (simatec) Fix heat protection: when the heat limit was exceeded while the shutter was not driven (e.g. cloudy), the sun protection was lost and the shutter stayed at the sun protection height until the evening (#794)
+* (Schimi1983) Errors in background tasks (alarms, sun protection, buttons, astro drives) are logged instead of terminating the adapter (#955)
+* (Schimi1983) The object ID for the holiday state (HolidayDP) must match the state ID exactly, a partial ID is no longer recognised (#955)
 * (Schimi1983) Fix the close and sun protect buttons of an area: shutters with the "-auto" area are selected by their down area (#954)
 * (Schimi1983) Fix the sun protection end delay: an expired delay is reset when it gets bright again, so the next darker phase starts a new delay instead of ending the sun protection at once (#953)
 * (simatec) New state info.Xmas: true while the configured christmas period is active (#827)
@@ -856,6 +941,8 @@ _[Back to top](#documentation-and-instructions-for-shuttercontrol)_
 * (simatec) Fix christmas/summer period check: an end day 31 was shifted in shorter months (e.g. 24.12.-31.12. was active in February)
 
 ### 3.0.1 (2026-11-24)
+* (Schimi1983) Alarms are only handled when the value of the alarm state really changes; a refresh with the same value no longer drives the shutters back (#939)
+* (Schimi1983) If no position was saved before an alarm, the shutter stays where it is when the alarm ends; invalid target levels are never sent to a shutter (#939)
 * (simatec) Responsive design of the configuration according to the ioBroker responsive design initiative (cards instead of the table on narrow screens)
 * (simatec) New admin tab in React (replaces jsonTab)
 * (simatec) Fix reading of latitude/longitude from the system settings (js-controller 7)

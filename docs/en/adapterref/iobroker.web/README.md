@@ -18,10 +18,13 @@ Web server on the base of Node.js and express to read the files from ioBroker DB
 **This adapter uses Sentry libraries to automatically report exceptions and code errors to the developers.** 
 For more details and for information how to disable the error reporting see [Sentry-Plugin Documentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)! Sentry reporting is used starting with js-controller 3.0.
 
-## Tuning Web-Sockets
-On some web-sockets clients, there is a performance problem with communication. 
-Sometimes this issue is due to the fallback of socket.io communication on a long polling mechanism.
-You can set the option *Force Web-Sockets* to force using only web-sockets transport.
+## Socket
+Pages such as vis talk to ioBroker over the integrated socket of web, with pure web sockets. Its client is
+delivered as `/socket.io/socket.io.js` and has the API of socket.io, so pages written for socket.io keep working.
+
+socket.io and the socket of another instance (ws, socketio) are no longer supported. An instance that was set to
+one of them uses the integrated socket after the update and says so with a warning in the log. The setting *Socket*
+can only switch the socket off (*none*).
 
 ## Let's Encrypt Certificates
 Read [here](https://github.com/ioBroker/ioBroker.admin#lets-encrypt-certificates)
@@ -370,25 +373,26 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 10.0.0 (2026-12-02)
+* (@GermanBluefox) Breaking change: socket.io is no longer supported. The socket is always the integrated one with pure web sockets (or none); the choice of socket.io, of a ws or socketio instance and the settings *Force Web-Sockets*, *Ping interval* and *Ping timeout* are removed. An instance set to another socket uses the integrated one and warns in the log
+* (@GermanBluefox) The permissive CORS headers that came with the socket of another instance are gone; CORS is set in the tab *CORS* (and still in the log level debug)
+
+### 9.8.1 (2026-12-02)
+* (@GermanBluefox) The integrated socket answers `extendObject` (socket-classes 2.13.0, with the same right `object.write` as `setObject`); before, a page calling it waited for ever
+
+### 9.8.0 (2026-12-01)
+* (@AlanSRU) Added the settings *Ping interval* and *Ping timeout* of the integrated socket.io (defaults unchanged: 120000/30000 ms), see ioBroker/socketio-package#25
+* (@GermanBluefox) Removed the unused service worker code of the frontends (`process.env` in the browser)
+* (@GermanBluefox) Updated packages
+
+### 9.7.1 (2026-11-30)
+* (@GermanBluefox) Fixed: web did not start with "Cannot find module 'passport'" (#737)
+* (@GermanBluefox) Improved authentication
+* (@GermanBluefox) Updated packages
+
 ### 9.7.0 (2026-11-15)
 * (@GermanBluefox) Two-factor authentication with an authenticator app: the login page asks for the code after the password, users with it cannot log in with the password alone (basic authentication, socket)
 * (@GermanBluefox) Updated `@iobroker/webserver` to 3.5.0 and `@iobroker/socket-classes` to 2.11.0 (two-factor authentication)
-
-### 9.6.0 (2026-11-13)
-* (@matthiasnissen) Added optional single sign-on with OpenID Connect for users that are linked in the admin adapter. It cannot be used together with the user list
-* (@GermanBluefox) Updated `@iobroker/webserver` to 3.4.1: a disabled user cannot sign in with single sign-on, like with a password (apart from `admin`)
-
-### 9.5.1 (2026-11-09)
-* (@GermanBluefox) The setting "Login timeout" (`ttl`) applies to the OAuth2 access token now. Before, the access token always expired after 1 hour, whatever was set. The refresh token lives at least 30 days, or as long as the access token if that is longer
-* (@GermanBluefox) Updated `@iobroker/socket-classes` to 2.10.4: a logged-in user without the permission `other.sendto` may now send `checkLicense` to vis and `dm:loadItems` to devices, so that widgets with a license and the device tiles work for users who may only look. Also: no more "REAUTHENTICATE!" log flood, and the host commands `readDiskDir` and `deleteDiskFile` need the permission for `cmdExec`
-
-### 9.5.0 (2026-11-06)
-* (@GermanBluefox) web, its socket clients and the web extensions no longer take subscriptions away from each other. js-controller keeps one subscription per pattern, so when an extension like rest-api gave up a state, the socket clients of web and the other extensions got no more changes of it either. web now notes who subscribed what and unsubscribes in the database only when nobody needs the pattern any more. What a stopped extension still holds is given up for it (#196)
-
-### 9.4.0 (2026-11-05)
-* (@GermanBluefox) A changed web extension no longer restarts web every time: a write of its instance object that changes nothing is ignored, and a newly enabled extension is started while web keeps running. An extension that sets `supportsHotReload` is stopped and started again with its new settings, or just stopped when it is disabled - the sessions and socket connections of everybody else stay. A new version of an extension still restarts web. See [WEB-EXTENSIONS-HOWTO.md](/#/docs/adapterref/iobroker.web/WEB-EXTENSIONS-HOWTO.md)
-* (@GermanBluefox) Every web extension gets a router of its own, so web can take all of its routes back when it stops
-* (@GermanBluefox) Updated packages
 
 ## License
 The MIT License (MIT)

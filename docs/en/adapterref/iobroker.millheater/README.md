@@ -183,7 +183,7 @@ millheater.0
 | State | Description | Read | Write |
 | --- | --- | :---: | :---: |
 | `name` | Device name or model reported by the API | ✓ | |
-| `custom_name` | Custom device name | ✓ | |
+| `custom_name` | Custom device name | ✓ | ✓ |
 | `version` | API or firmware version information | ✓ | |
 | `operation_key` | Operation or fault information reported by the API | ✓ | |
 | `mac_address` | MAC address of the device | ✓ | |
@@ -280,6 +280,10 @@ The adapter follows these principles:
 - Invalid or missing API values never overwrite existing states.
 
 ## Changelog
+
+### 0.2.4
+
+- Device custom names can now be changed directly via ioBroker. Input validation ensures names contain 1–32 characters.
 
 ### 0.2.3
 

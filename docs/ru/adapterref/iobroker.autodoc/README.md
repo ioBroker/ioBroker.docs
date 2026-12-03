@@ -1,116 +1,136 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.autodoc/README.md":{"title":{"en":"ioBroker.autodoc"},"content":"en/adapterref/iobroker.autodoc/README.md"},"en/adapterref/iobroker.autodoc/TODO.md":{"title":{"en":"AutoDoc Adapter — TODO-Liste"},"content":"en/adapterref/iobroker.autodoc/TODO.md"},"en/adapterref/iobroker.autodoc/docs/user-guide/README.md":{"title":{"en":"AutoDoc — user guide (first steps)"},"content":"en/adapterref/iobroker.autodoc/docs/user-guide/README.md"},"en/adapterref/iobroker.autodoc/docs/user-guide/README.de.md":{"title":{"en":"AutoDoc — Konfiguration der Instanz (Wiki)"},"content":"en/adapterref/iobroker.autodoc/docs/user-guide/README.de.md"},"en/adapterref/iobroker.autodoc/PLAN.md":{"title":{"en":"AutoDoc Adapter — Projektplan"},"content":"en/adapterref/iobroker.autodoc/PLAN.md"},"en/adapterref/iobroker.autodoc/CONTRIBUTING.md":{"title":{"en":"Contributing to ioBroker.autodoc"},"content":"en/adapterref/iobroker.autodoc/CONTRIBUTING.md"},"en/adapterref/iobroker.autodoc/docs/iobroker-adapter-references.md":{"title":{"en":"ioBroker-Adapterentwicklung — Referenzen (adapter-neutral)"},"content":"en/adapterref/iobroker.autodoc/docs/iobroker-adapter-references.md"},"en/adapterref/iobroker.autodoc/docs/user-guide/assets/SCREENSHOTS.md":{"title":{"en":"Echte Screenshots für den User-Guide (optional)"},"content":"en/adapterref/iobroker.autodoc/docs/user-guide/assets/SCREENSHOTS.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.autodoc/README.md":{"title":{"en":"ioBroker.autodoc"},"content":"en/adapterref/iobroker.autodoc/README.md"},"en/adapterref/iobroker.autodoc/CONTRIBUTING.md":{"title":{"en":"Contributing to ioBroker.autodoc"},"content":"en/adapterref/iobroker.autodoc/CONTRIBUTING.md"},"en/adapterref/iobroker.autodoc/docs/user-guide/README.md":{"title":{"en":"AutoDoc — user guide (first steps)"},"content":"en/adapterref/iobroker.autodoc/docs/user-guide/README.md"},"en/adapterref/iobroker.autodoc/docs/user-guide/README.de.md":{"title":{"en":"AutoDoc — Konfiguration der Instanz (Wiki)"},"content":"en/adapterref/iobroker.autodoc/docs/user-guide/README.de.md"},"en/adapterref/iobroker.autodoc/docs/iobroker-adapter-references.md":{"title":{"en":"ioBroker-Adapterentwicklung — Referenzen (adapter-neutral)"},"content":"en/adapterref/iobroker.autodoc/docs/iobroker-adapter-references.md"},"en/adapterref/iobroker.autodoc/TODO.md":{"title":{"en":"AutoDoc — TODO"},"content":"en/adapterref/iobroker.autodoc/TODO.md"},"en/adapterref/iobroker.autodoc/PLAN.md":{"title":{"en":"AutoDoc — Projektplan"},"content":"en/adapterref/iobroker.autodoc/PLAN.md"},"en/adapterref/iobroker.autodoc/docs/user-guide/assets/SCREENSHOTS.md":{"title":{"en":"Echte Screenshots für den User-Guide (optional)"},"content":"en/adapterref/iobroker.autodoc/docs/user-guide/assets/SCREENSHOTS.md"}}}
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.autodoc/README.md
 title: ioBroker.autodoc
-hash: 51LGCO5BrXAG4xBeyr0pv88o/QMaNGOFFcE+nFnuklE=
+hash: uZNsA2IU3LIz1MGFHFoeDGrglSGZ5/iJdbGjSXYdWws=
 ---
 ![Логотип](../../../en/adapterref/iobroker.autodoc/admin/autodoc.png)
 
 ![Тестирование и выпуск](https://github.com/crunchip77/ioBroker.autodoc/workflows/Test%20and%20Release/badge.svg)
 
-# ioBroker.autodoc
+# IoBroker.autodoc
+Автоматически генерирует структурированную документацию (HTML, Markdown, JSON) для вашей установки ioBroker - по запросу, по расписанию или при изменении системы.
 
-Автоматически генерирует структурированную документацию (HTML, Markdown, JSON) для вашей установки ioBroker — по запросу, по расписанию или при изменении системы.
+## Содержание
+- [Что это делает](#what-it-does)
+- [Установка](#installation)
+- [Конфигурация](#configuration)
+- [Примеры для копирования и вставки](#copy-paste-examples) ([Mermaid](#mermaid-cookbook-examples) · [JSON](#json-cookbook-snippets) · [CSS](#html-custom-css-examples))
+- [Список изменений](#changelog)
+- [Лицензия](#license)
 
-**Версия:** 0.9.48
+## Что это делает
+Одна база знаний, три представления. Запуск сканирует адаптеры, хосты, комнаты, функции, скрипты, алиасы и userdata, а вы добавляете то, что ioBroker не может увидеть (питание, сеть, намерения).
 
-**Установка**
+| Профиль | Аудитория | Фокус |
+| --- | --- | --- |
+| **Администратор** | Операторы | Полный архив: экземпляры, хосты, скрипты, обслуживание, диагностика |
+| **Пользователь / семья** | Домохозяйство | Тот же дом, понятный язык |
+| **Онбординг / гости** | Посетители | Приветствие, QR / последний HTML; **opt-in** (по умолчанию включено). Списки скрытия применяются здесь |
 
-1. Откройте **[административную панель ioBroker](https://www.iobroker.net/#en/documentation)** и установите...** `iobroker.autodoc` ** из списка адаптеров.
-2. Официальный индекс адаптера: **[ioBroker.repositories](https://github.com/ioBroker/ioBroker.repositories)** ( **последняя версия** ). Рабочий процесс сопровождающего / PR: **[TODO — § 1.1 Релиз](/#/docs/adapterref/iobroker.autodoc/TODO.md#release-veroeffentlichung)** .
+Файлы сохраняются в `/files/autodoc.<instance>/` (последний HTML и ротируемые `.md` / `.html` / `.json`). Необязательные уведомления и **ИИ, включаемый по желанию** (Admin **System → AI**) могут дополнить текст.
 
-|                 |                                                                                          |
-| --------------- | ---------------------------------------------------------------------------------------- |
-| **Репозиторий** | [github.com/crunchip77/ioBroker.autodoc](https://github.com/crunchip77/ioBroker.autodoc) |
-| **Проблемы**    | [Проблемы на GitHub](https://github.com/crunchip77/ioBroker.autodoc/issues)              |
+- Отдельный HTML-файл для каждого профиля (поиск, тёмная тема, адаптивная верстка)
+- Экспорт в Markdown и JSON с настраиваемой ротацией
+- Подсказки по обслуживанию (оценка настройки учитывает только тексты и базовый URL; сканирование указано отдельно; отключённые экземпляры учитываются как инвентарь и не штрафуются)
+- Family HTML описывает комнаты из скана без текстовых заметок; дополнительный текст о доме необязателен
+- Admin UI: **EN / DE / FR** полностью; остальные локали используют английский, пока не переведены ([CONTRIBUTING](/#/docs/adapterref/iobroker.autodoc/CONTRIBUTING.md#admin-ui-translations-i18n)). Сгенерированные формулировки следуют настройке **Documentation language**
+- Необязательный ИИ через Admin **System → AI** - строгое добровольное включение (Off, пока вы не выберете System-KI)
 
-## Описание
+## Установка
+1. Откройте **[ioBroker Admin](https://www.iobroker.net/#en/documentation)** и установите ** `iobroker.autodoc` ** из списка адаптеров.
+2. Официальный индекс: **[ioBroker.repositories](https://github.com/ioBroker/ioBroker.repositories)** (**latest**).
 
-Адаптер сканирует адаптеры, хосты, комнаты, функции, скрипты, псевдонимы, пользовательские данные и связанные с ними метаданные, а затем за один запуск записывает **три профиля** :
+**Требования**
 
-| Профиль              | Аудитория | Фокус                                                                    |
-| -------------------- | --------- | ------------------------------------------------------------------------ |
-| **Администратор**    | Операторы | Экземпляры, хосты, ресурсы, скрипты, советы по обслуживанию, диагностика |
-| **Пользователь**     | Семья     | Помещения, устройства, автоматизация — простым языком.                   |
-| **Ввод в должность** | Гости     | Добро пожаловать, возможности, QR-код / ссылка на последнюю версию HTML  |
+- **Node.js** ≥ 22 (`package.json` → `engines`)
+- **ioBroker.js-controller** ≥ 7.2.5 (`io-package.json` → `common.dependencies`)
+- **ioBroker Admin** ≥ 8.0.0 (`common.globalDependencies`) - jsonConfig плюс компоновка разделов на React (`guiApi` 2)
 
-Экспорт оформляется в соответствии с `/files/autodoc.<instance>/` (последняя версия HTML + повернутая метка времени) `.md` /`.html` /`.json` Дополнительные уведомления и **возможность включения текстовых сообщений с использованием ИИ** (отдельные поставщики) могут обогатить документацию.
+Никакие другие адаптеры не требуются. Необязательно: адаптер **web**, чтобы открывать созданные файлы вне файлового браузера Admin. Для **PDF** требуется необязательный `puppeteer` в каталоге адаптера - см. [Необязательный экспорт в PDF](#optional-pdf-export-puppeteer).
 
-## Требования
-
-- **Node.js** ≥ 22 (см. `package.json` →`engines`)
-- **ioBroker.js-controller** ≥ 6.0.11 (объявлен в `io-package.json` →`common.dependencies`)
-- **ioBroker Admin** ≥ 7.8.23 (объявлено в `io-package.json` →`common.globalDependencies`) — необходимый для пользовательского интерфейса конфигурации **JSON** и `jsonConfig` функции (например) `textSendTo` (складные панели)
-
-Для работы AutoDoc никаких дополнительных адаптеров не **требуется** . Дополнительно: адаптер **веб-сервера** , если вы хотите открывать сгенерированные файлы вне файлового браузера административной панели; экспорт всегда доступен в другом месте. `/files/autodoc.<instance>/` Для создания **PDF-** профилей требуется дополнительный пакет npm.** `puppeteer` ** (Встроенный Chromium) установлен в каталоге адаптера — см. **раздел «Дополнительный экспорт в PDF»** ниже.
+**Руководства:** [обзор для операторов (EN)](/#/docs/adapterref/iobroker.autodoc/docs/user-guide/README.md) · [немецкая вики по конфигурации](/#/docs/adapterref/iobroker.autodoc/docs/user-guide/README.de.md) (вкладки, скриншоты, демонстрационный сценарий).
 
 ## Конфигурация
+Настройте экземпляр в **ioBroker Admin** в зависимости от задачи:
+
+| Вкладка | Задача |
+| --- | --- |
+| **Generate** | Язык, когда запускать, фокус Markdown, переключатель guest-HTML, HTML-ссылки после запуска. Карточка форума, фильтры, базовый URL для QR, PDF в разделе **More settings** |
+| **Домашние знания** | Необязательный плейбук и заметки (помимо ioBroker), Mermaid. System-KI может составлять короткие строки для применения - но не списки скрытия |
+| **Гости** | Только если гостевой HTML включён: скрывать комнаты/адаптеры, главы для гостей |
+| **Внешний вид** | Тема, главы Admin/family, дополнительный Markdown |
+| **Дополнительно** | Необязательные уведомления и System AI |
+
+Генерация: по кнопке, при запуске, по таймеру или после изменений в адаптере (с задержкой).
+
+Необязательная строка **why**: **Объекты** → объект → вкладка **AutoDoc** (jsonCustom) - одно короткое предложение. Примечания экземпляра по **комнате / адаптеру / функции** в разделе *Домашние знания* остаются запасным вариантом, если у объекта нет примечания на вкладке. Userdata и алиасы показывают это примечание в HTML-таблицах.
 
 ### Обзор экземпляра документации
+**Язык документации** (вкладка Generate) задаёт заголовки и фиксированные формулировки во **всех HTML-профилях** и в Markdown. Строки сводки сравнения инвентаря и **changelog** при каждой регенерации выводятся на этом языке: ранее сохранённые записи changelog отображаются на **текущем** языке экспорта.
 
-Настройте экземпляр в **административной панели ioBroker** (вкладки «Основные параметры», «Примечания вручную», «Расширенные параметры», «Уведомления», «ИИ»). Генерацию можно запускать вручную, при запуске, по таймеру и после изменений адаптера (с задержкой).
+**Generate → What to include & limits → Hide "changes since last run"** удаляет только жёлтый блок с изменениями в HTML/Markdown для **Admin**. HTML для changelog, **family** и guest остаётся без изменений. Профиль **family** добавляет короткое бытовое предложение, если найдено хотя бы одно изменение в инвентаре (при первом запуске это пропускается). В профиле **Guests** такого уведомления нет.
 
-**Язык документации** (Основные настройки) определяет заголовки и фиксированный текст во **всех HTML-профилях** и в Markdown. Он также управляет **краткими сводными строками** для сравнения инвентаря («изменения с момента последнего запуска») и для карточек **изменений** при повторной генерации — более старые сохраненные строки изменений отображаются на **текущем** языке экспорта, а не на языке, который был у них при сохранении.
+| Состояние | Роль |
+| --- | --- |
+| `action.generate` | Запуск документации |
+| `info.lastGeneration` / `info.nextGeneration` | Последний / следующий запуск |
+| `info.htmlUrlAdmin` / `info.htmlUrlUser` / `info.htmlUrlOnboarding` | Последние HTML-ссылки |
+| `info.templateVersion` | Согласованность HTML-шаблона и рендерера |
+| `info.forumCardPlain` | Простой текст «системной карточки» для форумов (обновляется при генерации) |
+| `documentation.exportHashes` | Хеш SHA-256 последних MD / JSON / Admin HTML; хеши PDF объединяются после шага PDF |
+| `documentation.markdown` / `.html` / `.json` | **Только короткие заполнители** - полный текст находится в `/files/` |
+| `documentation.markdown` / `.html` / `.json` | **Только короткие заглушки** - полный текст находится в `/files/` |
 
-В разделе **«Дополнительно» → «Что включить и ограничения» параметр** « **Скрыть «изменения с момента последнего запуска» в экспорте административной панели»** удаляет только желтый блок «дельта» в верхней части главы «Система **административной** панели HTML» и соответствующий подраздел в экспорте **административной панели** Markdown. Глава **«Журнал изменений»** , экспорт **пользователей** и **адаптация новых сотрудников** остаются без изменений.
+** `sendTo` (скрипты / MCP / Admin assistant)** - экземпляр `autodoc.0`, callback получает объект, если не указано иное:
 
-В профиле **пользователя/семьи** после заголовка добавляется короткое повседневное предложение, если AutoDoc обнаружил **хотя бы одно** изменение в инвентаризации с момента предыдущего снимка (пропускается при первом запуске и когда ничего не изменилось). **При регистрации** это дополнительное уведомление не включается.
+| Команда | Результат |
+| --- | --- |
+| `getContextPack` | `{ result: 'ok', pack }` из `autodoc-context.json` или `{ result: 'error', error: 'not_generated' \| 'invalid' }` |
+| `getRoomBrief` | необязательная полезная нагрузка `Wohnzimmer` или `{ room: 'Wohnzimmer' }` → `{ result, query, items }` |
+| `getForumCard` | **string** (простой текст для форума; jsonConfig) |
+| `generateNow` | `{ result: 'ok' }` или `{ result: 'error', error: 'forbidden' }`, если задано `obj.user` и у этого пользователя нет группы **object.write**. Нет `user` (старый контроллер / скрипт / адаптер) → то же, что и раньше |
+| `getStatus` | `{ text, lastGeneration, nextGeneration, lastTrigger, running, htmlUrlAdmin, htmlUrlUser, htmlUrlOnboarding }` (`text` - это старая однострочная строка) |
+| `getPickNames` | `{ result, rooms, functions, adapters }` для автодополнения в Admin |
+| `suggestHouseNotes` | `{ result, suggestions }` черновики из System-KI + последний контекстный пакет; не сохраняет. `{ result: 'error', error: 'ai_off' \| 'no_pack' \| 'empty' \| 'failed' }` |
+| `help` | `{ help, commands: [{ command, write }] }` для ассистентов (js-controller 8 читает `supportedMessages.help`; 7.2.5 по-прежнему отвечает на команду) |
+| `cancelScriptSourceAi` | как и раньше |
+| `cancelScriptSourceAi` | как и раньше |
 
-Краткий **инструктаж** для операторов (пути установки, вкладки, экспорт, хеши, проверка):**[`docs/user-guide/README.md`](/#/docs/adapterref/iobroker.autodoc/docs/user-guide/README.md)** • **Немецкая** вики-страница конфигурации (вкладки, скриншоты, демонстрационный сценарий):**[`docs/user-guide/README.de.md`](/#/docs/adapterref/iobroker.autodoc/docs/user-guide/README.de.md)** .
+### Медиа, Redis и хранение состояний (кратко)
+- Канонические экспорты находятся в ** `/files/autodoc.<instance>/` ** и **перезаписываются** при каждом запуске.
+- Полный текст в формате Markdown, JSON и Admin HTML доступен **только** в каталоге `/files/` (`autodoc-latest.*`, HTML профиля). Скрипты, которым нужен полный текст, должны читать `/files/` или `info.htmlUrl*`.
+- **Не** сохраняйте большие фотографии или blob-объекты как значения состояний в объектной базе данных - **особенно в Redis**. Используйте внешние URL-адреса или небольшой встроенный SVG.
 
-Полезные **состояния** (выбор): `action.generate`;** `action.exportPdf` ** (записывает **PDF-** профили из последней версии HTML в) `/files` когда необязательн&#x43E;** `puppeteer` ** устанавливается в каталог адаптера — полная регенерация не производится); `info.lastGeneration` /`info.nextGeneration`; `info.htmlUrlAdmin` /`info.htmlUrlUser` /`info.htmlUrlOnboarding`; `info.templateVersion` (Выравнивание HTML-шаблона / средства рендеринга); `info.forumCardPlain` (Текстовая «системная карточка» для форумов, обновляется при создании документации).
+### Публичный базовый URL
+HTML онбординга содержит QR-код и **Копировать ссылку**. Оба указывают на `/files/autodoc.<instance>/autodoc-onboarding.html`, с префиксом **Базовый URL ioBroker** (**Расширенные** → *Базовый URL ioBroker (необязательно)*).
 
-**Экспорт и хранение:** после каждого успешного запуска,** `documentation.exportHashes` ** содержит **SHA-256 (шестнадцатеричный код)** для последних файлов MD/JSON/Admin HTML, предоставляемых с сайта. `/files` и **объединяет дайджесты для `autodoc-{admin,user,onboarding}.pdf` ** При каждом выполнении шага экспорта PDF-файлов создавались эти файлы. Полный Markdown от Canonical, модель JSON и HTML-код административной панели доступны **только** в \[укажите местоположение].** `/files/` ** (`autodoc-latest.*` (профиль HTML). Штат&#x44B;** `documentation.markdown` ** ,** `documentation.html` ** , &#x438;** `documentation.json` ** Используйте только **короткие заполнители** .** `info.htmlUrl*` ** ,** `/files/` ** или выполните действия по загрузке для получения полного текста.
+- Используйте URL, который вы открываете в браузере (схема, хост, порт при необходимости), **без завершающего слеша**. Примеры: `https://home.example.com:8081`, `http://192.168.1.10:8081`.
+- Пусто или неверно → гости получают нерабочую ссылку или ссылку только для локальной сети. Сгенерируйте ссылку заново после изменения.
 
-### Медиафайлы, Redis и хранилище состояния (кратко)
+### Необязательный экспорт файловой системы (Docker / NAS)
+**Путь экспорта в файловую систему** записывает три HTML-профиля в реальный каталог (в дополнение к `/files/…`). В **Docker** смонтируйте папку хоста в контейнер и укажите путь **внутри контейнера** (а не путь на хосте Unraid). См. подсказку к полю в Admin.
 
-- **Канонический экспорт** всегда живет по&#x434;** `/files/autodoc.<instance>/` ** и **перезаписываются** при каждом запуске (никакого накопления старых HTML-версий не происходит).
-- ** `documentation.*` Состояния тела запроса** являются **лишь заполнителями** (большие объемы данных не дублируются в базе данных объектов). Скрипты и интеграции, требующие чтения **полного текста,** не подходят.** `/files/` ** или использоват&#x44C;** `info.htmlUrl*` ** / действия загрузки.
-- **Фотографии и большие бинарные файлы:** **не** храните большие изображения или BLOB-объекты в качестве **больших значений состояния** в **объектной базе данных** ioBroker — **особенно с Redis** (бинарные данные увеличивают объем оперативной памяти). Используйте **внешние URL-адреса** (ваш NAS, HTTP-сервер) или небольшие **встроенные SVG-** диаграммы; это же правило обеспечивает предсказуемость настроек **jsonl** . AutoDoc хранит **полные** Markdown/HTML/JSON по&#x434;** `/files/` ** ;** `documentation.markdown` ** ,** `documentation.html` ** , &#x438;** `documentation.json` ** Это лишь **короткие заглушки** , а не медиамагазин.
-- Обоснование, варианты и перспективы работы со СМИ: [`PLAN.md`— Медиа (MVP), ограничения](/#/docs/adapterref/iobroker.autodoc/PLAN.md#architektur-medien-mvp) и [границы архитектуры](/#/docs/adapterref/iobroker.autodoc/PLAN.md#architektur-grenzen) .
+### Необязательный экспорт в PDF (Puppeteer)
+**По возможности:** после успешного запуска создайте `autodoc-admin.pdf`, `autodoc-user.pdf` и `autodoc-onboarding.pdf` из HTML в `/files/` (безголовый Chromium через необязательный ** `puppeteer` ** - той же основной версии, что и ** `@mermaid-js/mermaid-cli` **). Включите **Generate PDF after each documentation run** в разделе **Advanced** или запустите `action.exportPdf`. PDF-файлы сохраняются в `/files/autodoc.<instance>/` и в путь экспорта на файловой системе, если он задан.
 
-### Общедоступный базовый URL
+Встроенный SVG Mermaid (когда выполняется `mmdc`) печатается офлайн; клиентский Mermaid с jsDelivr по-прежнему требует интернета при создании PDF. Без Chromium PDF пропускается с записью в лог - HTML и Markdown всё равно формируются.
 
-HTML-код **для адаптации** включает QR-код и элемент управления **«Копировать ссылку»** . Оба элемента используют один и тот же целевой объект: файл адаптации, расположенный по адресу... `/files/autodoc.<instance>/autodoc-onboarding.html` с префиксом, содержащим **базовый URL-адрес ioBroker** из настроек адаптера (вкладка **«Дополнительно»** : _базовый URL-адрес ioBroker (необязательно)_ ).
+### Подсказки для контекста ИИ (гость против резидента)
+**Подсказки контекста ИИ** передаются только в промпт LLM и **не** выводятся в документации. Для **онбординга гостей** используйте бытовые факты: IT- и проектные формулировки могут просачиваться в текст как жаргон, поэтому защитный шаг заменяет этот блок ИИ нейтральным текстом для гостя. Профиль **резидента / семьи** этому ограничению не подчиняется. Настройка выполняется на вкладке **AI** после выбора **System-KI** (Admin → System → AI).
 
-- Укажите базовый URL-адрес, который вы используете в браузере для доступа к ioBroker (схема, хост, порт при необходимости), **без** завершающей косой черты. Примеры: `https://home.example.com:8081`, `http://192.168.1.10:8081`.
-- Если адрес **пустой или неверный** , посетители, сканирующие QR-код или использующие скопированную ссылку с другого устройства, могут получить неработающий или доступный только внутри сети URL-адрес. После внесения изменений запустите генерацию документации заново, чтобы перестроить HTML-код.
+## Примеры для копирования и вставки
+Идентификаторы полей и синтаксис: [Mermaid](#mermaid-cookbook-examples) · [Массивы JSON](#json-cookbook-snippets) · [Пользовательский CSS](#html-custom-css-examples).
 
-### Дополнительный экспорт файловой системы (Docker / NAS)
+<h3 id="mermaid-cookbook-examples">Примеры из кулинарной книги Mermaid</h3>
 
-**Путь экспорта файловой системы** записывает три HTML-профиля в реальную директорию (в дополнение к директории ioBroker). `/files/…` хранилище). В **Docker** сопоставьте папку хоста с контейнером и укажите **путь экспорта** на **стороне контейнера** (а не на стороне Unraid/хоста). Краткое напоминание см. в справке по полю в разделе «Администрирование».
+Включите **Include Mermaid diagram in documentation**, затем вставьте код в поле **Mermaid diagram** (`manualMermaidDiagram`). Используйте **обычные переводы строк** внутри поля (без HTML). Предпочтительно использовать ** `flowchart LR` **, чтобы широкие диаграммы помещались на HTML-странице. Очень большие графы трудно читать, поэтому при необходимости разбейте концепции на отдельные диаграммы.
 
-### Дополнительный экспорт в PDF (Puppeteer)
+**Встроенный SVG:** если ** `@mermaid-js/mermaid-cli` ** установлен в каталоге адаптера и генерация прошла успешно, диаграммы становятся встроенным SVG в HTML (удобно для работы офлайн и для PDF). Если встраивание не удалось или CLI отсутствует, экспорт сохраняет блок `<pre class="mermaid">`, а браузер может загрузить Mermaid с jsDelivr. См. **Необязательный экспорт в PDF** и ** `docs/user-guide` ** («Необязательный Mermaid CLI»).
 
-**Максимально возможное действие:** после успешного выполнения проверки документации вы можете создат&#x44C;** `autodoc-admin.pdf` ** ,** `autodoc-user.pdf` ** , &#x438;** `autodoc-onboarding.pdf` ** из того же HTML-кода, который хранится по адресу `/files/` (безголовый Chromium чере&#x437;** `puppeteer` ** объявлен как **необязательная** зависимость npm — та же основная строка, что &#x438;** `@mermaid-js/mermaid-cli` ** Включите параметр **«Генерировать PDF после каждого запуска документации»** в **разделе «Дополнительно»** рядом с экспортом в файловую систему или триггером.** `action.exportPdf` ** Вручную. PDF-файлы создаются &#x432;** `/files/autodoc.<instance>/` ** и зеркально отображается в **путь экспорта файловой системы** , если этот путь задан. **Встроенный SVG-файл Mermaid** (когда mmdc запускался во время генерации) печатается без дополнительного подключения к сети; клиент **jsDelivr** Mermaid по-прежнему нуждается в интернете на этапе создания PDF-файла. Без работающего стека Chromium создание PDF-файла пропускается с четкой строкой в логе — генерация HTML/Markdown остается без изменений.
-
-### Контекстные подсказки ИИ (гость против жителя)
-
-**Контекстные подсказки ИИ** вводятся только в подсказку LLM; они **не** отображаются в документации. Для **регистрации гостей** предпочтительнее использовать повседневные факты. Обилие терминов, относящихся к ИТ или проектам (адаптеры, репозитории и т. д.), может привести к проникновению профессионального жаргона в текст **гостя** ; в этом случае блок ИИ заменяется нейтральным текстом для гостя. Это сделано намеренно. Профиль **резидента/семьи** не использует такое же ограничение «только для гостей». Настройте их в разделе «Администрирование» в **документации KI / документации ИИ** (после включения поставщика); полный текст отображается в подсказке над полем.
-
-**Примеры** копирования и вставки (идентификаторы полей, синтаксис): [**Mermaid**](#mermaid-cookbook-examples) · [**Массивы JSON**](#json-cookbook-snippets) · [**Пользовательский CSS**](#html-custom-css-examples) · **Стабильные URL-адреса** для закладок / Администрирования `staticLink`:** `blob/main/README.md#…` ** — GitHub открывает Markdown в **режиме предварительного просмотра** (читаемый); фрагменты соответствуют заголовкам ниже (те же имена, что и у локальных файлов). `#…` ссылки). В просмотрщике GitHub функция прокрутки до раздела **работает наилучшим образом** ; **корневые URL-адреса репозитория** , например: `…/ioBroker.autodoc#json-cookbook-snippets` остаются ненадежными. После внесения существенных изменений в файл README **повторно проверьте идентификаторы файлов** на соответствие.** `blob/main` ** .
-
-`https://github.com/crunchip77/ioBroker.autodoc/blob/main/README.md#documentation-instance-overview`
-
-`https://github.com/crunchip77/ioBroker.autodoc/blob/main/README.md#public-base-url`
-
-`https://github.com/crunchip77/ioBroker.autodoc/blob/main/README.md#optional-pdf-export-puppeteer`
-
-`https://github.com/crunchip77/ioBroker.autodoc/blob/main/README.md#mermaid-cookbook-examples`
-
-`https://github.com/crunchip77/ioBroker.autodoc/blob/main/README.md#json-cookbook-snippets`
-
-`https://github.com/crunchip77/ioBroker.autodoc/blob/main/README.md#html-custom-css-examples`
-
-<h3 id="mermaid-cookbook-examples">Mermaid cookbook examples</h3>
-
-Вставьте в раздел **«Моя документация» → Диаграмма русалки** (`manualMermaidDiagram` Используйте **обычные переносы строк** внутри поля (без HTML). Предпочтительне&#x435;** `flowchart LR` ** Диаграммы слишком большие и не помещаются на HTML-странице; очень большие графики трудно читать — при необходимости разделите концепции на отдельные диаграммы.
-
-**Встроенный SVG:** когд&#x430;** `@mermaid-js/mermaid-cli` ** Если адаптер установлен в каталоге адаптера и генерация прошла успешно, диаграммы преобразуются в встроенный SVG в HTML (подходит для офлайн-использования/PDF). Если встраивание не удается или отсутствует CLI, экспорт сохраняет результат. `<pre class="mermaid">` блокировка, и браузер может загрузить Mermaid из jsDelivr — см. **Дополнительный экспорт в PDF** &#x438;** `docs/user-guide` ** («Дополнительный CLI Mermaid»).
-
-Краткий обзор слева направо:
+Минимальный обзор слева направо:
 
 ```text
 flowchart LR
@@ -132,48 +152,48 @@ flowchart LR
 
 **Советы**
 
-- Используйте только те конструкции **русалок** , которые вы видели в работе в других местах; экзотические директивы могут дать сбой. `mmdc`.
-- **Автоматическая топология хоста** — это отдельный процесс (`autoMermaidHostGraph` скрыть это с помощь&#x44E;** `mermaidAuto` ** в разделе **«Администратор/Пользователь»** скрыть списки (см. `EXTRA_HIDDEN_CHAPTER_IDS` в `lib/docTemplateConfig.js` Схема русалки, **созданная вручную** , находится в...** `manual` ** В разделе **«Администрирование»** — скройте этот раздел, если хотите его удалить. В **разделе «Пользователи»** — списки справки по полям.** `mermaid` ** &#x438;** `mermaidAuto` ** отдельно; при **адаптации** используйт&#x435;** `mermaid` ** Схема подключения для владельцев находится в приветственной зоне (см. справку на этой вкладке).
+- Используйте только **поддерживаемые** конструкции Mermaid, которые вы уже видели в работе в других местах; экзотические директивы могут сломать `mmdc`.
+- Mermaid включается по выбору: включите **Include Mermaid diagram in documentation**, затем вставьте исходный код. Скрыть диаграмму можно с помощью идентификатора главы ** `mermaid` **. В **Admin** диаграмма находится в ** `manual` **, а в **Onboarding** - в области приветствия.
 
-<h3 id="json-cookbook-snippets">JSON cookbook snippets</h3>
+<h3 id="json-cookbook-snippets">Примеры JSON из сборника рецептов</h3>
 
-Администрация хранит эти поля как **строки** ; содержимое должно быть **допустимым JSON** . `"` ключи/строки, без завершающих запятых). Пустой список означает значения по умолчанию: используйт&#x435;** `[]` ** где вы не хотите нарушать порядок или что-либо скрывать.
+Admin хранит эти поля как **строки**; содержимое должно быть **корректным JSON** (`"` для ключей и строк, без завершающих запятых). Пустой список означает значения по умолчанию: используйте ** `[]` **, если не хотите переопределять порядок или что-либо скрывать.
 
-Немецкая **страница с описанием сценария** («скрыть первым или изменить порядок», пошаговое руководство с возможностью копирования и вставки, привязанное к шагу 6): **[`README.de.md`— Вики — Шаг 6](/#/docs/adapterref/iobroker.autodoc/docs/user-guide/README.de.md#wiki-admin-json-cookbook)** (`docs/user-guide/`).
+Немецкая **страница сценария** («скрыть сначала против изменения порядка», пошаговое руководство для копирования и вставки, привязанное к шагу 6): [`README.de.md` - Wiki - Шаг 6](/#/docs/adapterref/iobroker.autodoc/docs/user-guide/README.de.md#wiki-admin-json-cookbook) (`docs/user-guide/`).
 
 **Допустимые идентификаторы глав** берутся из адаптера (`lib/docTemplateConfig.js`):
 
-| Профиль          | Поля заказа                  | Скрытые поля                   | Примечания                                                                                                                                                                                                                                                                                                                                                     |
-| ---------------- | ---------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Администратор    | `adminChapterOrderJson`      | `adminHiddenChaptersJson`      | Порядок по умолчанию: `manual`, `system` …, `appendices` Дополнительный идентификатор, позволяющий только скрыть данные:** `mermaidAuto` ** (Топология с автоматическим размещением хоста). Диаграмма Mermaid, **созданная вручную** , является часть&#x44E;** `manual` ** — Чтобы исключить этот раздел из экспорта администратора, полностью пропустите эту главу. |
-| Пользователь     | `userChapterOrderJson`       | `userHiddenChaptersJson`       | В число ключей входят `manual`, `ai`, `guestHelp`, `atAGlance`, `rooms`, `scripts`, `routines`, `ownerPlaybook`, `mermaid`, `adapters`, `custom`, `system`, `troubleshooting`.                                                                                                                                                                                 |
-| Ввод в должность | `onboardingChapterOrderJson` | `onboardingHiddenChaptersJson` | В число ключей входят `welcome`, `quickstart`, `tips`, `guestHelp`, `stats`, `ai`, `capabilities`, `mermaid`, `rooms`, `routines`, `ownerPlaybook`, `automations`, `adapters`, `custom`, `hint`, `system`, `manual`.                                                                                                                                           |
+| Профиль | Поля сортировки | Скрытые поля | Примечания |
+| --- | --- | --- | --- |
+| Admin | `adminChapterOrderJson` | `adminHiddenChaptersJson` | Порядок по умолчанию: `manual`, `system`, …, `appendices`. Owner Mermaid (опционально) входит в ** `manual` **. |
+| Онбординг | `onboardingChapterOrderJson` | `onboardingHiddenChaptersJson` | Ключи включают `welcome`, `quickstart`, `tips`, `guestHelp`, `stats`, `ai`, `capabilities`, `mermaid`, `rooms`, `routines`, `ownerPlaybook`, `automations`, `adapters`, `custom`, `hint`, `system`, `manual`. |
+| Онбординг | `onboardingChapterOrderJson` | `onboardingHiddenChaptersJson` | Ключи включают `welcome`, `quickstart`, `tips`, `guestHelp`, `stats`, `ai`, `capabilities`, `mermaid`, `rooms`, `routines`, `ownerPlaybook`, `automations`, `adapters`, `custom`, `hint`, `system`, `manual`. |
 
-**Reorder Admin** — разместить обзор системы непосредственно после контекста, заданного вручную:
+**Изменить порядок Admin** - поместить обзор системы сразу после контекста руководства:
 
 ```json
 ["manual", "system", "adapters", "rooms", "automationOverview", "scripts", "schedule", "userdata", "aliases", "maintenance", "diagnosis", "troubleshooting", "custom", "changelog", "appendices"]
 ```
 
-**Скрыть** список изменений и приложения административной панели:
+**Скрыть** журнал изменений и приложения Admin:
 
 ```json
 ["changelog", "appendices"]
 ```
 
-**Глава «Скрытие пользовательских скриптов»:**
+**Скрыть главу «Пользовательские скрипты»:**
 
 ```json
 ["scripts"]
 ```
 
-**Изменить порядок пользователя** — принест&#x438;** `system` ** После комнат (полный список ключей, в остальном идентификаторы совпадают с порядком по умолчанию):
+**Переупорядочивание User** - поднимите `system` выше, сразу после rooms (полный список ключей, те же id, что и в порядке по умолчанию, во всём остальном):
 
 ```json
 ["manual", "guestHelp", "ai", "atAGlance", "rooms", "system", "scripts", "routines", "ownerPlaybook", "mermaid", "adapters", "custom", "troubleshooting"]
 ```
 
-**Настраиваемые главы в формате Markdown** (`customDocSectionsJson`) — массив объектов &#x441;** `title` ** ,** `body` ** (ил&#x438;** `bodyMarkdown` ** ), необязательны&#x439;** `profiles` ** (`"admin"` |`"user"` |`"onboarding"`). Пропускат&#x44C;** `profiles` ** Отображать во **всех** профилях.
+**Пользовательские главы Markdown** (`customDocSectionsJson`) - массив объектов с ** `title` **, ** `body` ** (или ** `bodyMarkdown` **), необязательным ** `profiles` ** (`"admin"` | `"user"` | `"onboarding"`). Не указывайте ** `profiles` **, чтобы главы отображались во **всех** профилях.
 
 ```json
 [
@@ -190,21 +210,21 @@ flowchart LR
 ]
 ```
 
-Максимум **12** секций; очень длинные тела обрезаются во время генерации.
+Максимум **12** разделов; очень длинные тексты обрезаются при генерации.
 
-<h3 id="html-custom-css-examples">HTML custom CSS examples</h3>
+<h3 id="html-custom-css-examples">Примеры пользовательского CSS для HTML</h3>
 
-В разделе **Администрирование → Экспорт HTML и дополнительные разделы** , **Набор шрифтов** (`htmlFontStack`) и **Extra CSS** (`htmlExtraCss`) изменяет только **экспортированный HTML** (не Markdown). Рендерер оборачивает страницы в `lib/htmlRenderer.js` (`wrapPage` Ссылки в боковой панели находятся ниж&#x435;** `nav ul li a` ** , макет используе&#x442;** `#layout` ** ,** `nav` ** , &#x438;** `main` ** — Проверьте сгенерированный HTML-код, если вам нужен селектор.
+В разделе **Admin → HTML export & extra sections** параметры **Font stack** (`htmlFontStack`) и **Extra CSS** (`htmlExtraCss`) изменяют только **экспортированный HTML** (но не Markdown). Рендерер оборачивает страницы в `lib/htmlRenderer.js` (`wrapPage`): ссылки боковой панели находятся внутри ** `nav ul li a` **, за разметку отвечают ** `#layout` **, ** `nav` ** и ** `main` **. Если нужен селектор, изучите сгенерированный HTML.
 
-**Набор шрифтов:** один CSS `font-family` список (рискованные персонажи) `< > { }` (удалены). Пример пасты:
+**Стек шрифтов:** один CSS-список `font-family` (опасные символы `< > { }` удаляются). Пример для вставки:
 
 ```css
 "Source Serif 4", Georgia, serif
 ```
 
-**Дополнительный CSS:** добавить короткие правила после встроенной таблицы стилей. Предпочитать **существующие токены палитры** (`var(--link)`, `var(--nav-bg)`, `var(--border)`, `var(--surface)` … из `:root` /`body.dark` блоки);** `htmlThemePreset` ** обменивает их посредством `html.autodoc-preset-*` классов — отдельных нет. `--accent` токен на `:root` (некоторые компоненты используют) `var(--accent, #0066cc)` (только в качестве **локального** резервного варианта).
+**Дополнительный CSS:** добавляйте короткие правила после встроенной таблицы стилей. Предпочтительно используйте **существующие токены палитры** (`var(--link)`, `var(--nav-bg)`, `var(--border)`, `var(--surface)`, … из блоков `:root` / `body.dark`); ** `htmlThemePreset` ** переключает их через классы `html.autodoc-preset-*`. Отдельного токена `--accent` в `:root` нет (некоторые компоненты используют `var(--accent, #0066cc)` только как **локальный** запасной вариант).
 
-Начальный фрагмент кода, который можно вставить в раздел **"Дополнительный CSS"** :
+Стартовый фрагмент, который можно вставить в **Extra CSS**:
 
 ```css
 nav { width: 260px; }
@@ -212,22 +232,28 @@ nav ul li a:hover { opacity: 0.92; }
 h2 { border-bottom-color: var(--link); }
 ```
 
-## Функции (обзор)
-
-- Обнаружение объектов в экземплярах, хостах, перечислениях, скриптах, псевдонимах, пользовательских данных и конфигурации системы.
-- Для каждого профиля предусмотрен отдельный HTML-код с функцией поиска, темным режимом и адаптивным дизайном.
-- Экспорт в формат Markdown + JSON и история версий (с возможностью настройки ротации).
-- Подсказки, ориентированные на техническое обслуживание (оценка качества документации для открытых пунктов контрольного списка; отключенные экземпляры, указанные в инвентаризации, не подвергаются штрафным санкциям).
-- Многоязычные строки административного интерфейса (полностью на английском, немецком и французском языках; для других языковых версий текст на английском языке будет переведен — [CONTRIBUTING](/#/docs/adapterref/iobroker.autodoc/CONTRIBUTING.md#admin-ui-translations-i18n) ); сгенерированный текст документации соответствует **языку документации** , включая строки сводки изменений/сравнения и необязательные уведомления об изменениях в инвентаризации при экспорте пользовательских данных.
-- Поставщики услуг ИИ (например, Ollama, Groq, Anthropic) с возможностью добровольного участия.
-
-Для **составления дорожной карты и планирования** :[`TODO.md`](/#/docs/adapterref/iobroker.autodoc/TODO.md) (Открытая работа вверху, полностью заполненные контрольные списки в приложении) и[`PLAN.md`](/#/docs/adapterref/iobroker.autodoc/PLAN.md) (Разработка концепции, обоснования, мозговой штурм по архитектуре).
-
-**Участие в проекте / выпуски:** см.[`CONTRIBUTING.md`](/#/docs/adapterref/iobroker.autodoc/CONTRIBUTING.md) .
+**Участие в разработке:** см. [`CONTRIBUTING.md`](/#/docs/adapterref/iobroker.autodoc/CONTRIBUTING.md).
 
 ## Changelog
 
 **Admin `common.news`** in `io-package.json` lists only versions **published on npm** (Adapter Checker **E2004**). The detailed sections below are the **user-facing** changelog (Git-era releases plus npm); older entries are in `CHANGELOG_OLD.md`.
+
+### 0.10.0 (2026-11-30)
+
+Minor after **0.9.48**: job-based Admin tabs, optional guest HTML, System-KI only, and clearer first-run / family docs.
+
+- **Mermaid:** removed auto host topology (`autoMermaidHostGraph`). Manual diagram is **opt-in** (`enableManualMermaid`); existing instances that already have diagram text keep it until they turn the option off. `io-package.json` no longer defaults the flag to `false` (that would wipe diagrams on Git/npm upgrade).
+- **Context-Pack:** each generate writes compact `autodoc-context.json` under `/files/` (inventory, delta, rooms, forum card, maintenance gaps). Full model stays `autodoc-latest.json`.
+- **`sendTo`:** `help` (English command list for assistants), `getContextPack`, `getExportMeta`, `getRoomBrief`, `generateNow`, `getStatus`, `getForumCard`, `getPickNames`, `suggestHouseNotes`. `generateNow` needs group **object.write** when the controller sets `obj.user`. js-controller minimum **≥ 7.2.5**. `common.supportedMessages.help` is for js-controller 8 agents; 7.2.5 ignores the flag.
+- **Admin React:** instance tabs by job (Generate / home knowledge / guests / appearance / extra). Guest HTML is a switch (default on); when off, that file is not written and the Guests tab is hidden. The profile dropdown is **Markdown focus** only (Admin/Family HTML always). jsonConfig shell, Admin 8, same native keys.
+- **Home knowledge:** optional **function notes** (`enum.functions`, same table as room/adapter). No hide-by-function. Room/function/adapter names type-ahead via `sendTo getPickNames` (free text still allowed).
+- **system.ai:** instance AI is **Off** or **System-KI** (`aiCredentialType: system`) via `@iobroker/ai-core`. Provider, model and key come only from Admin → System → AI. Leftover instance `aiProvider` / `aiModel` are ignored (no silent inherit). Optional instance timeout only (batch generate).
+- **Script KI:** opt-in summaries prefer **comments / `common.desc`**; full `common.source` only when that intent is thin. Blockly/Rules: name only.
+- **Devices:** room cards use Device Manager / type-detector kinds (`rgb`, `blind`, …) when present; otherwise ChannelDetector on the channel. Enum membership is unchanged.
+- **Object AutoDoc tab:** optional one-line owner note (Objects → AutoDoc). Instance **roomNotes** / **adapterNotes** stay as fallback. Userdata and aliases show the note in the HTML tables. **Emergency short lines** in *My documentation* are a list (add rows), not four fixed fields.
+- **Honest gaps:** Admin lists empty rooms and notes that do not match ioBroker; family sees empty rooms in plain language. Enabled instances show `alive`/`connected` when those states exist. Family names rule-engine adapters (scenes/Node-RED) without listing flows. Guest HTML gets one sentence only after **five or more** inventory changes.
+- **Setup score:** Admin maintenance percentage is **setup only** (texts / base URL). Scan is pass/fail without mixing into the number; extra hints (diagram, custom chapter, devices in rooms) are unscored; AI is never required.
+- **Easier first run:** Generate tab shows the three HTML links after a run; forum/PDF stay under More settings. Family (and guest) room pages add a scan sentence without notes. Optional **System-KI** drafts house-knowledge lines (`sendTo suggestHouseNotes`); Apply then instance Save.
 
 ### 0.9.48 (2026-09-22)
 
@@ -275,12 +301,6 @@ h2 { border-bottom-color: var(--link); }
 - **Admin / Adapter Checker:** **`common.news`** lists only semver versions that exist as tarballs on **npm** (ioBroker Adapter Checker **E2004**). Removed **`news`** keys **0.9.39**, **0.9.40**, and **0.9.41** — those bumps never shipped to the registry between **0.9.38** and **0.9.42**. Full narrative for **0.9.41–0.9.39** is kept in **`CHANGELOG_OLD.md`** (README changelog window matches the **`common.news`** version set).
 - **`common.news` copy:** **0.9.42** admin news now compares against **0.9.38** (last npm release before **0.9.42**).
 - **Runtime:** unchanged.
-
-### 0.9.42 (2026-05-13)
-
-- **npm / process:** Patch **0.9.42** — **no functional change** vs **0.9.38** (previous tarball on npm before **0.9.42**); `package.json` / `io-package.json` / README **`Version:`** aligned for npm publish only (release-script housekeeping).
-
-<!-- Maintainer: Admin staticLinks — under chapter visibility: English README `#json-cookbook-snippets`, Wiki DE `#wiki-admin-json-cookbook`. Schnellzugriff in README.de; SCREENSHOTS table for PNG drift; Sync jsonConfig/i18n if URLs change. -->
 
 ## License
 

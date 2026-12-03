@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis-jsontemplate/README.md
 title: JSONTemplate - Adapter zur Visualisierung von JSON-Daten und anderen Daten in Vis/Vis2
-hash: hq+wZ1QWyNk8xeBGuwpqWaDMh9jZeQX2nQzUCN2ZxHI=
+hash: U4Ql0tix7alWQqVV35Dx3Z92ji45WE7s1JJrAirDn8k=
 ---
 # JSONTemplate – Adapter zur Visualisierung von JSON-Daten und anderen Daten in Vis/Vis2
 
@@ -13,7 +13,7 @@ hash: hq+wZ1QWyNk8xeBGuwpqWaDMh9jZeQX2nQzUCN2ZxHI=
 ![Anzahl der Installationen](https://iobroker.live/badges/vis-jsontemplate-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/vis-jsontemplate-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.vis-jsontemplate.png?downloads=true)
-![Test und Freigabe](https://github.com/oweitman/ioBroker.vis-jsontemplate/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/oweitman/ioBroker.vis-jsontemplate/workflows/Test%20and%20Release/badge.svg)
 
 ![Logo](../../../en/adapterref/iobroker.vis-jsontemplate/admin/vis-jsontemplate.png)
 
@@ -78,7 +78,7 @@ Mit diesem Widget lassen sich beliebige Datenpunkte mit JSON-Daten nach Wunsch d
 | json\_oid          | Auswahl des Datenpunkts mit den zugehörigen JSON-Daten.                                                                                                                                                                                                                                                            |
 | json\_dpCount      | Anzahl der im Template bereitzustellenden Datenpunkte.                                                                                                                                                                                                                                                             |
 | json\_dp           | Die Datenpunkt-ID wird zur Verfügung gestellt.                                                                                                                                                                                                                                                                     |
-| json\_dp\_variable | Optionaler JavaScript-Variablenname. Die Variable enthält die Datenpunkt-ID; derselbe Name wie `_value` Der Anhang enthält seinen aktuellen Wert.                                                                                                                                                                   |
+| json\_dp\_variable | Optionaler JavaScript-Variablenname. Die Variable enthält die Datenpunkt-ID; derselbe Name wie `_value` Der Anhang enthält seinen aktuellen Wert.                                                                                                                                                                  |
 | json\_scriptCount  | Anzahl der zu ladenden JavaScript-URLs                                                                                                                                                                                                                                                                             |
 | json\_script\[]    | Die zu ladende JavaScript-URL. Siehe Beispiel unten.                                                                                                                                                                                                                                                               |
 | json\_cssCount     | Anzahl der zu ladenden CSS-URLs.                                                                                                                                                                                                                                                                                   |
@@ -171,6 +171,11 @@ In den obigen Beispielen wurde nur die reine Ausgabe betrachtet. Die Vorlage kan
 - [Anwendungsfall: Konfigurierbares segmentiertes Messgerät](/#/docs/adapterref/iobroker.vis-jsontemplate/documentation/usecase-configurable-gauge.md)
 - [Anwendungsfall: GitHub-Issues und Pull Requests](/#/docs/adapterref/iobroker.vis-jsontemplate/documentation/usecase-githubissues.md)
 - [Anwendungsfall FRITZ!Box Anrufliste](/#/docs/adapterref/iobroker.vis-jsontemplate/documentation/usecase-fritzbox-call-list.md)
+
+und weitere Beispiele für Umsetzungen mit dem JSONTemplate-Widget.
+Vielen Dank an Cyberraph:
+
+<https://forum.iobroker.net/topic/31521/test-widget-json-template-vis1-und-vis2-widget/106>
 
 ## Vorlagensystem
 
@@ -375,6 +380,7 @@ Iteriere über die Attribute eines Objekts
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+
 ### 5.0.1 (2026-11-12)
 
 - fix optional vis-2 dependency

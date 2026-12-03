@@ -4,116 +4,125 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.go-e-charger/README.md
 title: ioBroker.go-eCharger
-hash: HSBobmRDRjnbpxGq9t94YTVLSkGvaRp13NlzED0uAmA=
+hash: acw/JUgVZ6NFLZrdPLI4F+vesM4OJmHx2vDnnED0PuA=
 ---
 ![Logo](../../../en/adapterref/iobroker.go-e-charger/admin/go-eCharger.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.go-e-charger?style=flat-square)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.go-e-charger?label=npm%20downloads&style=flat-square)
 ![node-lts](https://img.shields.io/node/v-lts/iobroker.go-e-charger?style=flat-square)
-![Libraries.io-Abhängigkeitsstatus für die neueste Version](https://img.shields.io/librariesio/release/npm/iobroker.go-e-charger?label=npm%20dependencies&style=flat-square)
+![Libraries.io-Abhängigkeitsstatus für die neueste Veröffentlichung](https://img.shields.io/librariesio/release/npm/iobroker.go-e-charger?label=npm%20dependencies&style=flat-square)
 ![GitHub](https://img.shields.io/github/license/hombach/iobroker.go-e-charger?style=flat-square)
-![GitHub-Repository-Größe](https://img.shields.io/github/repo-size/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
+![GitHub-Repo-Größe](https://img.shields.io/github/repo-size/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
 ![GitHub-Commit-Aktivität](https://img.shields.io/github/commit-activity/m/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
-![Letzter Commit auf GitHub](https://img.shields.io/github/last-commit/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
-![GitHub-Probleme](https://img.shields.io/github/issues/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
+![GitHub letzter Commit](https://img.shields.io/github/last-commit/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
+![GitHub-Issues](https://img.shields.io/github/issues/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
 ![GitHub-Workflow-Status](https://img.shields.io/github/actions/workflow/status/hombach/iobroker.go-e-charger/test-and-release.yml?branch=master&logo=github&style=flat-square)
 ![CodeQL](https://github.com/hombach/ioBroker.go-e-charger/actions/workflows/codeql-analysis.yml/badge.svg)
 ![Appveyor-CI](https://ci.appveyor.com/api/projects/status/github/hombach/ioBroker.go-e-charger?branch=master&svg=true)
-![Bekannte Schwachstellen von SNYK](https://snyk.io/test/github/hombach/ioBroker.go-e-charger/badge.svg)
+![SNYK Bekannte Schwachstellen](https://snyk.io/test/github/hombach/ioBroker.go-e-charger/badge.svg)
 ![Beta](https://img.shields.io/npm/v/iobroker.go-e-charger.svg?color=red&label=beta)
 ![Stabil](https://iobroker.live/badges/go-e-charger-stable.svg)
 ![Installiert](https://iobroker.live/badges/go-e-charger-installed.svg)
 ![NPM](https://nodei.co/npm/iobroker.go-e-charger.png?downloads=true)
 
-# ioBroker.go-eCharger
-
+# IoBroker.go-eCharger
 ## Versionen
-
 ## Sentry
+Dieser Adapter verwendet Sentry-Bibliotheken, um Ausnahmen und Codefehler automatisch an die Entwickler zu melden. Weitere Details und Informationen dazu, wie die Fehlerberichterstattung deaktiviert werden kann, finden Sie in [Sentry-Plugin-Dokumentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)!
 
-Dieser Adapter verwendet Sentry-Bibliotheken, um Ausnahmen und Codefehler automatisch an die Entwickler zu melden. Weitere Informationen und Hinweise zum Deaktivieren der Fehlerberichterstattung finden Sie in der [Dokumentation des Sentry-Plugins](https://github.com/ioBroker/plugin-sentry#plugin-sentry) !
+## IoBroker-Adapter für go-e Charger EV-Wallboxen
+Dieser Adapter integriert eine oder mehrere go-e Charger Wallboxen in Ihre ioBroker-Hausautomatisierung. Er fragt jede Wallbox zyklisch über deren lokale HTTP-API ab, stellt alle relevanten Daten als Datenpunkte in ioBroker bereit und ermöglicht es Ihnen, das Laden direkt aus Ihrem Smart Home heraus zu steuern.
 
-## ioBroker-Adapter für go-e Charger EV-Wallboxen
+Weitere Informationen zur Hardware des go-e Chargers finden Sie auf der Website des Herstellers: [go-e GmbH](https://go-e.com).
 
-Dieser Adapter integriert eine oder mehrere go-e Charger Wallboxen in Ihre ioBroker-Hausautomation. Er fragt jede Wallbox zyklisch über ihre lokale HTTP-API ab, stellt alle relevanten Daten gemäß den ioBroker-Statusmeldungen bereit und ermöglicht Ihnen die direkte Steuerung des Ladevorgangs von Ihrem Smart Home aus.
+### Funktionen
+- unterstützt mehrere go-e Charger innerhalb einer einzelnen Adapter-Instanz
+- Überwachung von Fahrzeugstatus, Ladeleistung, Ladestrom, Netzphasen und Energiestatistiken
+- **ChargeNOW** - startet den Ladevorgang sofort mit einer konfigurierbaren Stromstärke
+- **ChargeManager** - automatisches Laden mit PV-Überschuss: Der Ladestrom wird kontinuierlich an die verfügbare Solarleistung angepasst, wobei der Hausverbrauch und der Ladezustand Ihres Hausspeichers berücksichtigt werden. Das Laden Ihres Elektrofahrzeugs kann so lange verzögert werden, bis der Hausspeicher einen konfigurierbaren minimalen Ladezustand erreicht hat.
 
-Weitere Informationen zur go-e Charger Hardware finden Sie auf der Website des Herstellers: [go-e GmbH](https://go-e.com) .
+> **Hinweis:** Wenn ChargeManager auf mehreren Ladestationen gleichzeitig aktiviert ist, wird der verfügbare Überschuss in der Reihenfolge der Wallbox-Liste auf sie aufgeteilt - siehe [Mehrere Wallboxen bei einem PV-Überschuss](#several-wallboxes-on-one-pv-surplus).
 
-### Merkmale
-
-- unterstützt mehrere go-e Ladegeräte innerhalb einer einzigen Adapterinstanz
-
-- Überwachung des Fahrzeugzustands, der Ladeleistung, des Ladestroms, der Netzphasen und der Energiestatistik
-
-- **ChargeNOW** – Sofortiger Ladevorgang mit einstellbarem Strom
-
-- **ChargeManager** – automatisches Laden von PV-Überschussstrom: Der Ladestrom wird kontinuierlich an die verfügbare Solarenergie angepasst und berücksichtigt dabei den Hausverbrauch sowie den Ladezustand Ihrer Heimbatterie. Das Laden Ihres Elektrofahrzeugs kann verzögert werden, bis die Heimbatterie einen konfigurierbaren Mindestladezustand erreicht hat.
-
-  > **Hinweis:** Wenn ChargeManager auf mehreren Ladegeräten gleichzeitig aktiviert ist, wird der verfügbare Überschuss in der Reihenfolge der Wallbox-Liste auf diese aufgeteilt – siehe [Mehrere Wallboxen mit einem PV-Überschuss](#several-wallboxes-on-one-pv-surplus) .
-
-- Umschaltung zwischen einphasigem und dreiphasigem Laden (Hardwaregeneration 3 und neuer)
-
+- Umschalten zwischen 1-phasigem und 3-phasigem Laden (Hardware-Generation 3 und neuer)
 - Energiestatistik pro RFID-Karte (Kartenname, ID und geladene Energie)
+- Nur-Lese-Modus pro Wallbox - eine Ladestation rein überwachen, ohne **irgendwelche** Steuerbefehle an sie zu senden (keine Ladefreigabe, kein Ladestrom, keine Phasenumschaltung), z. B. wenn das Laden anderweitig gesteuert wird oder der Zugang über RFID-Tags verwaltet wird
 
-- Nur-Lese-Modus pro Wallbox – Überwachung des Ladegeräts ohne Senden **von** Steuerbefehlen (keine Ladungsabgabe, kein Ladestrom, keine Phasenumschaltung), z. B. wenn der Ladevorgang extern gesteuert oder der Zugriff über RFID-Tags verwaltet wird.
-
-Getestet mit Firmware V033, V040.0, V041.0, V054.7, V054.11, V055.5, V055.7, V055.8, V56.1, V56.2, V56.8, V56.9, V56.11, V57.0, V57.1, V59.4, V60.0, V60.1, V60.2, V60.5, V60.6 und mit bis zu 3 parallel betriebenen Ladegeräten.
+Getestet mit Firmware V033, V040.0, V041.0, V054.7, V054.11, V055.5, V055.7, V055.8, V56.1, V56.2, V56.8, V56.9, V56.11, V57.0, V57.1, V59.4, V60.0, V60.1, V60.2, V60.4, V60.5, V60.6 und mit bis zu 3 parallel betriebenen Ladegeräten.
 
 ### Anforderungen
-
-- Bei Hardware der Generationen 3 und 4 müssen Sie "HTTP API v1" in Ihrer go-e-App aktivieren.
-- Für die Phasenumschaltung müssen Sie zusätzlich "HTTP API v2" in Ihrer go-e-App aktivieren (Hardwaregeneration 3 und neuer).
+- Für Hardware-Generation 3 und 4 (z. B. HOME+, HOMEfix, Gemini) müssen Sie die "HTTP API v1" in Ihrer go-e App aktivieren.
+- Für das Umschalten der Phasen müssen Sie zusätzlich die "HTTP API v2" in Ihrer go-e App aktivieren (Hardware-Generation 3 und neuer).
+- Wallboxen ohne HTTP API v1 (z. B. go-e Charger CORE / PRO mit Firmware 60.x) werden automatisch erkannt und ausschließlich über die "HTTP API v2" ausgelesen und gesteuert, die in der go-e-App aktiviert werden muss. Bei diesen Wallboxen erteilt und entzieht der Adapter die Ladefreigabe mit dem Force-State (`frc` on / off) und setzt den Ladestrom mit `amp`. Passwortschutz (Authentifizierung) der lokalen HTTP API wird noch nicht unterstützt. Wie sich die Wallbox damit verhält (`hsa`), ist von go-e nicht dokumentiert und nicht verifiziert (eine go-e CORE mit Firmware 60.4 beantwortet lokale Lesezugriffe bei aktiviertem `hsa`, und ihre App bietet keine Passworteinstellung an).
+Ein Ladegerät, das eine RFID-/App-Autorisierung erfordert, ignoriert die Ladefreigabe (Force-State), bis es autorisiert wurde - der Adapter protokolliert dies einmalig. Für Ladegeräte, die ausschließlich über die HTTP API v2 genutzt werden, startet die Option "Start transaction without RFID on API-v2-only chargers (trx=0)" in den Ladegeräte-Einstellungen vor jeder Freigabe eine Transaktion ohne Karte, solange ein Fahrzeug angeschlossen ist. Die Option ist standardmäßig deaktiviert, da sie den RFID-/App-Zugriffsschutz des Ladegeräts umgeht.
 
 ## Konfiguration
+Fügen Sie für jeden go-e Charger einen Eintrag zur Wallbox-Liste hinzu und tragen Sie dessen IP-Adresse ein. Optional können Sie jedem Charger einen Namen zuweisen.
 
-Fügen Sie für jedes go-e Ladegerät einen Eintrag in die Wallbox-Liste ein und geben Sie dessen IP-Adresse ein. Optional können Sie jedem Ladegerät einen Namen zuweisen.
+Aktivieren Sie den **Nur-Lese-Modus** für eine Ladestation, wenn der Adapter deren Daten nur lesen und niemals darauf schreiben soll. Im Nur-Lese-Modus sendet der Adapter überhaupt keine Steuerbefehle - weder die Ladefreigabe, noch den Ladestrom, noch die Phasenumschaltung. Die Datenpunkte ChargeNOW und ChargeManager können weiterhin umgeschaltet werden, haben bei einer Ladestation im Nur-Lese-Modus jedoch keine Wirkung. Verwenden Sie diesen Modus, wenn das Laden dieser Wallbox durch ein anderes System gesteuert oder lokal über RFID-Karten verwaltet wird.
 
-Aktivieren Sie **den Nur-Lese-Modus** für ein Ladegerät, wenn der Adapter dessen Daten nur lesen, aber niemals beschreiben soll. Im Nur-Lese-Modus sendet der Adapter keinerlei Steuerbefehle – weder die Ladefreigabe noch den Ladestrom noch die Phasenumschaltung. Die Zustände „ChargeNOW“ und „ChargeManager“ können weiterhin umgeschaltet werden, haben aber keine Auswirkung auf ein Ladegerät im Nur-Lese-Modus. Verwenden Sie diesen Modus, wenn der Ladevorgang der Wallbox von einem anderen System gesteuert oder lokal über RFID-Tags verwaltet wird.
+Die Poll-Zykluszeit legt fest, wie oft der Adapter Daten von den Ladegeräten liest und den Ladestrom anpasst (Minimum 3 Sekunden, Standard 10 Sekunden).
 
-Die Abfragezykluszeit legt fest, wie oft der Adapter Daten von den Ladegeräten abruft und den Ladestrom anpasst (Minimum 3 Sekunden, Standard 10 Sekunden).
+#### Strombegrenzungen pro Wallbox
+Jede Wallbox kann optional einen eigenen **minimalen** und **maximalen Ladestrom** [A] erhalten. Diese gelten **sowohl** für ChargeManager (PV-Überschuss) **als auch** für ChargeNOW, zum Beispiel um einen einzelnen Lader zu drosseln oder die Last zwischen mehreren Wallboxen an einer gemeinsamen Stromversorgung auszugleichen.
 
-#### Strombegrenzungen pro Wanddose
+- Ein Wert von `0` bedeutet „nicht gesetzt“: Das Minimum fällt auf die technische Mindestgrenze von 6 A zurück, und das Maximum fällt auf den **maximalen Ladestrom pro Wallbox** aus den Standardeinstellungen zurück.
+Ein Maximalwert pro Box kann eine Ladestation nur unter diesen Standardwert senken, niemals darüber anheben.
+- Wenn das konfigurierte Minimum größer als das Maximum ist, wird das Minimum auf den Wert des Maximums begrenzt und eine Warnung protokolliert.
 
-Jeder Wallbox kann optional ein eigener **minimaler** und **maximaler Ladestrom** \[A] zugewiesen werden. Diese Werte gelten **sowohl** für ChargeManager (PV-Überschuss) als auch für ChargeNOW, beispielsweise um ein einzelnes Ladegerät zu drosseln oder die Last zwischen mehreren Boxen an einer gemeinsamen Stromversorgung auszugleichen.
-
-- Ein Wert von `0` bedeutet „nicht eingestellt“: Der Minimalwert fällt auf den technischen Minimalwert von 6 A zurück, und der Maximalwert fällt aus den Standardeinstellungen auf den installationsweiten maximalen Ladestrom zurück.
-- Ein Maximalwert pro Box kann die Anzahl der Ladegeräte nur unter das Installationslimit senken, niemals darüber hinaus anheben.
-- Wenn der konfigurierte Minimalwert höher als der Maximalwert ist, wird der Minimalwert auf den Maximalwert begrenzt und eine Warnung protokolliert.
-
-Der Adapter liest außerdem die von jedem Ladegerät gemeldeten Stromgrenzen – den absoluten Maximalstrom, die Kabelstrombegrenzung und (über API v2) den minimalen Ladestrom – und integriert diese in die effektiven Grenzwerte, sodass ein Ladegerät nie über die Grenzen seiner Hardware oder des angeschlossenen Kabels hinaus belastet wird. Die erfassten Grenzwerte werden veröffentlicht als `Wallbox_X.info.hardwareMaxChargeCurrent` Und `Wallbox_X.info.hardwareMinChargeCurrent` um Ihnen bei der Auswahl sinnvoller Preise pro Box zu helfen.
+Der Adapter liest außerdem die aktuellen Obergrenzen aus, die jede Wallbox meldet - den absoluten Maximalstrom, die Kabelstrombegrenzung und (über API v2) den minimalen Ladestrom - und fließt sie in die effektiven Grenzwerte ein, sodass eine Wallbox nie über das hinaus betrieben wird, was ihre Hardware oder das angesteckte Kabel zulässt. Die erkannten Obergrenzen werden als `Wallbox_X.info.hardwareMaxChargeCurrent` und `Wallbox_X.info.hardwareMinChargeCurrent` veröffentlicht, damit Sie sinnvolle Werte pro Box wählen können.
 
 ### PV-Überschussladung mit ChargeManager
+ChargeManager berechnet den Ladestrom aus numerischen ioBroker-Datenpunkten, die von einer Energiemanagement-, Wechselrichter-, Zähler- oder vom Benutzer erstellten Datenquelle bereitgestellt werden. Er ist nicht an einen bestimmten Hersteller gebunden, die ausgewählten Datenpunkte müssen jedoch die unten beschriebenen Größen abbilden.
 
-ChargeManager berechnet den Ladestrom anhand numerischer ioBroker-Zustände, die von einem Energiemanagementsystem, Wechselrichter, Zähler oder einer benutzerdefinierten Datenquelle bereitgestellt werden. Er ist herstellerunabhängig, die ausgewählten Zustände müssen jedoch die unten beschriebenen Größen repräsentieren.
+Die Konfigurationsseite von ChargeManager ist in drei Blöcke gegliedert, die dem Ablauf der Berechnung folgen. Optionen stehen direkt neben dem Objekt, zu dem sie gehören, Felder, die für die aktuelle Auswahl nicht zutreffen, sind ausgeblendet, und jedes Wertfeld zeigt seine Einheit an:
 
-Konfigurieren Sie die Objekt-IDs der folgenden Zustände:
+| Block               | Einstellungen                                                                                                                                                                                                                                                         |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Überschusseingang**   | **Überschussquelle**; für _PV-Erzeugung und Hausverbrauch_: Objekte für Solarleistung und Hausverbrauchsleistung, jeweils mit ihrer Option Negate, und _Ladestationsverbrauch ist enthalten_; für _Netzzähler_: Objekt für Netzleistung mit Negate, Ack-only und maximalem Alter [s] |
+| **Hausbatterie**    | **Hausbatterie-Modus**; sofern nicht _Disabled_: SoC-Objekt, SoC-Hysterese [%] und maximales SoC-Alter [s]; bei _Battery priority_ zusätzlich der maximale Batteriebonus [W]                                                                                                       |
+| **Überschusssteuerung** | Netzreserveleistung [W] und minimaler ChargeManager-Strom [A]                                                                                                                                                                                                     |
 
-- aktuell verfügbare Solarleistung \[W]
-- Aktueller Stromverbrauch des Haushalts \[W]
-- Aktueller Ladezustand Ihrer Heimbatterie \[%] (nur in den batteriegesteuerten Modi erforderlich, siehe _Heimbatteriemodus_ unten)
+Wählen Sie die **Überschussquelle** im ersten Block aus und konfigurieren Sie die Objekt-IDs der folgenden Datenpunkte:
+
+- _PV-Erzeugung und Hausverbrauch_ (Standard): aktuell verfügbare Solarleistung [W] und aktueller Stromverbrauch des Hauses [W]
+- _Netzzähler (vorzeichenbehafteter Bezug/Einspeisung)_: aktuelle Netzleistung [W], siehe unten [Netzzähler-Eingang](#grid-meter-input)
+- aktueller Ladezustand Ihrer Hausbatterie [%] (nur in den batteriebewussten Modi erforderlich, siehe _Home battery mode_ unten)
 
 #### Eingabeanforderungen
+| Eingabe | Erwarteter Wert | Einheit | Vorzeichen |
+| ---------------------------- | ------------------------------ | ---- | -------------------- |
+| Solarleistung                  | Aktuelle PV-Gesamterzeugung    | W    | Positive Erzeugung  |
+| Hausstromverbrauch       | Aktueller Gesamtbedarf des Haushalts | W    | Positiver Verbrauch |
+| Ladezustand der Heimbatterie | Aktueller Batterieladestand | % | 0 bis 100 |
 
-| Eingang                      | Erwartungswert                | Einheit | Zeichen             |
-| ---------------------------- | ----------------------------- | ------- | ------------------- |
-| Solarenergie                 | Aktuelle PV-Gesamterzeugung   | W       | Positive Generation |
-| Stromverbrauch im Haushalt   | Gesamtnachfrage der Haushalte | W       | Positiver Konsum    |
-| Ladezustand der Heimbatterie | Aktueller Batterieladestand   | %       | 0 bis 100           |
+Alle konfigurierten Datenpunkte müssen numerische Werte enthalten. Leistungswerte in kW müssen vor der Auswahl in W umgerechnet werden. Meldet eine Quelle die PV-Erzeugung oder den Haushaltsverbrauch mit umgekehrtem Vorzeichen, aktivieren Sie neben dem Objekt <b>Negate solar power</b> bzw. <b>Negate home power consumption</b> (Standard: deaktiviert). Ist nur ein einzelner Wert für Netzbezug und Netzeinspeisung verfügbar, verwenden Sie stattdessen den Netzzähler-Eingang anstelle der beiden oben genannten Werte.
 
-Alle konfigurierten Zustände müssen numerische Werte enthalten. Leistungswerte in kW müssen vor der Auswahl in W umgerechnet werden. Ein Netzimport-/Netzexportzustand kann nicht direkt verwendet werden, da ChargeManager derzeit separate Erzeugungs- und Verbrauchswerte erwartet.
+Falls kein Heimspeicher installiert ist, setzen Sie den **Heimspeicher-Modus** auf _Deaktiviert_ (siehe unten). Es muss kein Ladezustand des Akkus konfiguriert werden, und ChargeManager lädt ausschließlich mit dem verfügbaren PV-Überschuss. Der bisherige Workaround mit einem Hilfsdatenpunkt (einem konstanten Datenpunkt, der auf `Settings.Setpoint_HomeBatSoC` gesetzt wird) ist nicht mehr erforderlich.
 
-Ist kein Heimspeicher installiert, stellen Sie den **Heimspeichermodus** auf _„Deaktiviert“_ (siehe unten). Es muss kein Ladezustand des Speichers konfiguriert werden, und ChargeManager lädt ausschließlich mit dem verfügbaren PV-Überschuss. Die frühere Problemumgehung mit dem Hilfszustand (ein konstanter Zustand, der auf … gesetzt ist) wird dadurch nicht mehr unterstützt. `Settings.Setpoint_HomeBatSoC`) wird nicht mehr benötigt.
+#### Wallbox-Verbrauch im Hausverbrauchswert
+Aktivieren Sie **Ladeleistung ist im Wert für den Hausstromverbrauch enthalten**, wenn der ausgewählte Datenpunkt für den Hausverbrauch nach dem Ladestart um ungefähr die Ladeleistung steigt. ChargeManager addiert anschließend die gemessene Wallbox-Leistung wieder hinzu, bevor der verfügbare Überschuss berechnet wird. Dadurch wird verhindert, dass der Regler die eigene Ladelast als zusätzlichen Haushaltsbedarf wertet.
 
-#### Wallbox-Verbrauch im Haushaltsverbrauchswert
+Lassen Sie die Option deaktiviert, wenn der ausgewählte Datenpunkt den Verbrauch der Wallbox bereits ausschließt.
 
-**Der Stromverbrauch des Ladegeräts wird in den Haushaltsstromverbrauch einbezogen,** wenn der ausgewählte Haushaltsstromverbrauch nach dem Ladebeginn um etwa die Ladeleistung ansteigt. ChargeManager addiert dann die gemessene Leistung der Wallbox wieder hinzu, bevor der verfügbare Überschuss berechnet wird. Dadurch wird verhindert, dass der Controller seine eigene Ladelast als zusätzlichen Haushaltsstromverbrauch behandelt.
+#### Netzzähler-Eingang
+Viele Installationen liefern am Netzanschlusspunkt nur einen vorzeichenbehafteten Wert (Smart Meter, Shelly 3EM, Wechselrichter `P_Grid`, …). Setzen Sie **Überschussquelle** auf _Netzzähler (vorzeichenbehafteter Import/Export)_ und wählen Sie diesen Datenpunkt als **Netzleistung** [W]:
 
-Lassen Sie die Option deaktiviert, wenn der ausgewählte Zustand den Verbrauch der Wallbox bereits ausschließt.
+| Netzleistung | Bedeutung |
+| ---------- | ------------------------------ |
+| positiv   | Import (Bezug aus dem Netz) |
+| negativ   | Export (Einspeisung ins Netz) |
+
+Dies entspricht der gleichen Konvention wie bei der go-e API v2 (`pGrid < 0` = Einspeisung ins Netz). Die Objekte für die PV-Erzeugung und den Hausstromverbrauch werden dann nicht verwendet, auch wenn sie weiterhin befüllt sind.
+
+**Netzleistung negieren** - kehrt das Vorzeichen für Quellen um, die den Export als positiv und den Import als negativ melden (z. B. ein Fronius `P_Grid`, das beim alten go-e-Adapter mit "Negate" verwendet wurde).
+- **Nur bestätigte Werte verwenden (ack=true)** - ignoriert Aktualisierungen, die mit `ack=false` geschrieben werden (z. B. Befehle aus Skripten). Der zuletzt bestätigte Wert bleibt aktiv.
+- **Maximales Alter der Netzleistung** [s] (Standard 0 = aus) - Das Überschussladen wird beendet, wenn die Netzleistung innerhalb dieser Zeit nicht aktualisiert wurde, damit ein ausgefallener Zähler das Auto nicht weiterhin aus dem Netz laden lässt.
+
+Der Netzwert enthält immer die Leistung der Wallboxen, daher addiert ChargeManager die gemessene Wallbox-Leistung stets wieder hinzu (die Option _Charger consumption is included_ wird in diesem Modus nicht verwendet). Ein fehlender, nicht numerischer oder zu alter Netzwert stoppt die Überschussladung, genauso wie ein ungültiger PV- oder Verbrauchswert. Der Adapter abonniert den Datenpunkt der Netzleistung und verwendet in jedem Zyklus dessen letzten akzeptierten Wert.
 
 #### Berechnung
-
-ChargeManager verwendet die folgende Berechnung einmal pro Abfragezyklus:
+ChargeManager führt die folgende Berechnung einmal pro Abfragezyklus aus:
 
 ```text
 available power =
@@ -123,127 +132,129 @@ available power =
   - grid reserve
   + battery bonus (Battery priority mode only)
 
+grid meter input:
+available power =
+  - grid power (import positive, export negative)
+  + wallbox power
+  - grid reserve
+  + battery bonus (Battery priority mode only)
+
 target current = floor(available power / 230 V / active phases)
 ```
 
-Sechs Einstellungen auf der Konfigurationsseite von ChargeManager beeinflussen diese Berechnung:
+Sechs Einstellungen auf der Konfigurationsseite von ChargeManager stimmen diese Berechnung fein ab:
 
-- **Heimbatteriemodus** (Standardeinstellung: _Batteriepriorität_ ) – wie die Heimbatterie berücksichtigt wird:
-  - _Deaktiviert_ – es wird keine Heimbatterie verwendet. Es muss kein SoC-Status konfiguriert werden, und dem Fahrzeug wird keine Batterieleistung zugewiesen.
-  - _Mindest-SOC_ – Das Laden von Elektrofahrzeugen ist unterhalb dieses Wertes blockiert. `Settings.Setpoint_HomeBatSoC` Die Batterie trägt jedoch niemals zur Stromversorgung des Autos bei.
-  - _Batteriepriorität_ – wie oben, zuzüglich des unten beschriebenen Batteriebonus.
-- **SoC-Hysterese** \[%] (Standard 0) – wie weit der SoC unter den Mindestwert fallen darf, bevor ein _laufender_ Controller stoppt. Dadurch wird verhindert, dass ein Akku, der sich nahe seinem Mindestwert befindet, die Ladefreigabe in jedem Zyklus umschaltet; zum Starten ist weiterhin der volle Mindest-SoC erforderlich.
-- **Maximales Batterie-SoC-Alter** \[s] (Standard 0 = aus) – Die Überschusssteuerung stoppt, wenn der SoC-Zustand innerhalb dieser Zeit nicht aktualisiert wurde, sodass ein toter Hilfszustand das Auto nicht stillschweigend weiter aufladen kann.
-- **Netzreserveleistung** \[W] (Standard 100) – Leistung, die im Stromnetz freigehalten wird, anstatt dem Fahrzeug zugewiesen zu werden. Erhöhen Sie diesen Wert, um mehr Sicherheitsreserve zu gewährleisten; stellen Sie ihn auf ein. `0` den gesamten Überschuss dem Auto übergeben.
-- **Maximaler Batteriebonus** \[W] (Standardwert 2000) – wie viel zusätzliche Leistung über den reinen Solarstromüberschuss hinaus entnommen werden kann, solange sich der Hausspeicher über seinem Mindestladezustand befindet. Der Bonus beträgt `0` Wenn der Akku genau den minimalen Ladezustand (SoC) erreicht hat und dieser linear bis zum Maximum ansteigt, je näher der Akku 100 % kommt, ermöglicht ein vollerer Akku ein schnelleres Laden des Autos. Stellen Sie es so ein: `0` Das Fahrzeug wird ausschließlich mit dem gemessenen Solarstromüberschuss geladen, ohne dass die Heimbatterie jemals in das Auto entladen wird.
-- **Minimaler Ladestrom des ChargeManagers** \[A] (Standardwert 6) – der Überschussladestrom, unterhalb dessen das Ladegerät nach kurzer Verzögerung abgeschaltet wird. Dies gilt nur für das Laden von PV-Überschussstrom.
+- **Heimspeicher-Modus** (Standard _Battery priority_) - wie der Heimspeicher berücksichtigt wird:
+- _Deaktiviert_ - es wird kein Heimspeicher verwendet. Es muss kein SoC-Datenpunkt konfiguriert werden, und dem Fahrzeug wird niemals Batterieleistung zugewiesen.
+- _Mindest-SOC_ - Das Laden des E-Autos wird blockiert, solange der Ladezustand unter `Settings.Setpoint_HomeBatSoC` liegt, die Batterie liefert jedoch niemals Strom an das Auto.
+- _Batterie-Priorität_ - wie oben, plus den unten beschriebenen Batteriebonus.
+- **Hysterese des Batterie-SoC** [%] (Standard 0) - wie weit der SoC unter das Minimum fallen darf, bevor ein _laufender_ Controller stoppt. Dadurch wird verhindert, dass eine Batterie, die um ihr Minimum schwankt, die Ladefreigabe bei jedem Zyklus umschaltet; zum Starten ist weiterhin der volle Mindest-SoC erforderlich.
+- **Maximales Alter des Batterie-SoC** [s] (Standard 0 = aus) - die Überschusssteuerung stoppt, wenn der SoC-Datenpunkt innerhalb dieser Zeit nicht aktualisiert wurde. So kann ein nicht mehr aktualisierter Hilfsdatenpunkt das Laden des Fahrzeugs nicht unbemerkt weiterlaufen lassen.
+- **Netzreserveleistung** [W] (Standard: 100) - Leistung, die am Netzanschluss frei gehalten wird, anstatt dem Auto zugewiesen zu werden. Erhöhen Sie den Wert, um mehr Sicherheitsreserve zu behalten; setzen Sie ihn auf `0`, um den gesamten Überschuss dem Auto zu überlassen.
+- **Maximaler Batteriebonus** [W] (Standard 2000) - wie viel zusätzliche Leistung zum reinen Solarüberschuss aus dem Hausspeicher entnommen werden darf, solange dessen Ladezustand über dem Mindestladezustand liegt. Der Bonus beträgt `0`, wenn die Batterie genau den Mindestladezustand erreicht hat, und steigt linear bis zu diesem Maximum, je näher die Batterie an 100 % kommt. Eine vollere Batterie lässt das Auto somit schneller laden. Setzen Sie den Wert auf `0`, um ausschließlich aus dem gemessenen Solarüberschuss zu laden, ohne dass die Hausbatterie jemals in das Auto entlädt.
+- **Minimale ChargeManager-Stromstärke** [A] (Standard 6) - der Überschuss-Ladestrom, unterhalb dessen die Ladestation nach kurzer Verzögerung abgeschaltet wird. Dies gilt nur für das Laden mit PV-Überschuss.
 
-Der **maximale Ladestrom** \[A] (Standard 16, bis zu 32) wird auf der **Seite mit den Standardeinstellungen** konfiguriert, nicht hier: Es handelt sich um eine installationsweite Begrenzung der gemeinsamen Stromversorgung (Hauptsicherung/Schutzschalter) und nicht um einen im ChargeManager einstellbaren Wert. Er begrenzt den Strom, den der Adapter jemals an **eine** Wallbox abgibt, **sowohl** im ChargeManager (PV-Überschuss) **als auch** in ChargeNOW.
+Der **maximale Ladestrom pro Wallbox** [A] (Standard 16, bis 32) wird auf der **Seite mit den Standardeinstellungen** konfiguriert, nicht hier: Er ist die Obergrenze und der Standardwert für jede einzelne Wallbox und kein Tuning-Wert von ChargeManager. Er begrenzt den Strom, den der Adapter einer **einzelnen** Wallbox höchstens zuweisen kann, sowohl in **ChargeManager** (PV-Überschuss) als auch in **ChargeNOW**. Ein niedrigerer Grenzwert kann pro Box in der Wallbox-Liste eingestellt werden. Die Summe der Ströme aller Wallboxen wird separat durch den **maximalen Gesamtladestrom** begrenzt.
 
-> **⚠️ Stellen Sie den maximalen Ladestrom nicht höher ein, als es Ihr go-e Charger und Ihre Elektroinstallation zulassen.** go-e Charger-Modelle sind für unterschiedliche Maximalströme ausgelegt (z. B. 16 A oder 32 A), und die tatsächliche Grenze hängt auch von Ihrem Kabel, Stecker und der Verkabelung ab. Ein Wert über der zulässigen Belastbarkeit der Hardware/Installation kann Schutzvorrichtungen auslösen oder Geräte beschädigen. Im Zweifelsfall verwenden Sie den Standardwert von 16 A.
+> **⚠️ Stellen Sie den maximalen Ladestrom pro Wallbox nicht höher ein, als die go-e Charger-Hardware und der Stromkreis, der diese Wallbox versorgt, unterstützen.** go-e Charger-Modelle sind für unterschiedliche Maximalströme ausgelegt (z. B. 16 A oder 32 A), und die tatsächliche Grenze hängt außerdem von Ihrem Kabel, Stecker und der Verkabelung ab. Ein Wert oberhalb der Nennleistung der Hardware oder des Stromkreises kann Schutzeinrichtungen auslösen oder Geräte beschädigen. Im Zweifel belassen Sie den Standardwert von 16 A.
 
-In den batterieschonenden Modi ist das Laden von Elektrofahrzeugen unten deaktiviert. `Settings.Setpoint_HomeBatSoC` Die Heimbatterie hat somit Priorität. Der Ladevorgang beginnt, sobald der interne Zielwert 10 A erreicht (oder der Mindeststrom, falls dieser höher eingestellt ist); anschließend wird der Ladestrom bis zum Erreichen des Mindeststroms kontinuierlich angepasst. Der berechnete Strom ist auf den konfigurierten Maximalwert begrenzt, und der interne Zielwert ändert sich um maximal 1 A pro Abfragezyklus, um plötzliche Änderungen zu vermeiden.
+In den batteriebasierten Modi ist das Laden des E-Autos deaktiviert, wenn der Wert unter `Settings.Setpoint_HomeBatSoC` liegt, damit der Heimspeicher Vorrang hat. Das Laden beginnt, sobald der interne Sollwert 10 A erreicht (oder der Mindeststrom, falls dieser höher eingestellt ist). Ein laufender Ladevorgang folgt dem Sollwert bis hinunter zum Mindeststrom. Der berechnete Strom wird auf den konfigurierten Maximalwert begrenzt. Der interne Stromsollwert ändert sich pro Abfragezyklus um höchstens 1 A, um plötzliche Änderungen zu reduzieren.
 
-#### Mehrere Wandkästen an einem PV-Überschuss
+#### Mehrere Wallboxen bei einem PV-Überschuss
+Der Überschuss ist eine einzige gemeinsam genutzte Ressource und wird daher auf die Wallboxen aufgeteilt, statt jeder Wallbox vollständig angeboten zu werden. Die Wallboxen werden in der **Reihenfolge der Wallbox-Liste** bedient, die damit zugleich ihre Priorität bestimmt: Der erste Eintrag nimmt so viel Überschuss, wie er nutzen kann, und die folgenden Einträge sehen nur noch, was übrig bleibt. Ordnen Sie die Liste neu an, um festzulegen, welches Auto zuerst geladen wird.
 
-Der Überschuss ist eine gemeinsam genutzte Ressource und wird daher auf die Wallboxen aufgeteilt, anstatt jeder einzelnen vollständig zur Verfügung zu stehen. Die Wallboxen werden in der **Reihenfolge ihrer Liste** bedient, was gleichzeitig ihre Priorität bestimmt: Die erste Wallbox erhält so viel Überschuss wie möglich, die nachfolgenden Wallboxen erhalten nur den verbleibenden Betrag. Durch Ändern der Reihenfolge in der Liste kann die Ladereihenfolge der Fahrzeuge angepasst werden.
+Eine Wallbox reserviert Überschuss nur, solange ein Fahrzeug mit ihr verbunden ist. Eine leere Wallbox wird übersprungen, sodass sie keinen Überschuss zurückhalten kann, den eine andere Wallbox aktuell nutzen könnte.
 
-Eine Wallbox reserviert nur dann überschüssige Energie, solange ein Fahrzeug daran angeschlossen ist. Eine leere Wallbox wird übersprungen und kann daher keinen Überschuss zurückhalten, den eine andere Wallbox gerade nutzen könnte.
+Die weiter oben beschriebenen Stromgrenzen pro Wallbox gelten weiterhin für jede Box einzeln, sodass Sie einen einzelnen Ladepunkt auch dann begrenzen können, wenn er an erster Stelle der Liste steht.
 
-Die oben beschriebenen Strombegrenzungen pro Wanddose gelten weiterhin für jede einzelne Dose, sodass Sie ein einzelnes Ladegerät begrenzen können, selbst wenn es an erster Stelle in der Liste steht.
+#### Aktivieren des ChargeManagers
+Nachdem der Adapter gestartet wurde, verwenden Sie die folgenden beschreibbaren Datenpunkte. Ersetzen Sie gegebenenfalls die Instanz `0` und die Wallbox-Nummer `0`.
 
-#### ChargeManager aktivieren
+| Datenpunkt                                             | Zweck                                                         |
+| ------------------------------------------------- | --------------------------------------------------------------- |
+| `go-e-charger.0.Settings.Setpoint_HomeBatSoC`     | Minimaler Ladezustand (SoC) des Heimspeichers, ab dem Überschussladen erlaubt ist     |
+| `go-e-charger.0.Wallbox_0.Settings.ChargeNOW`     | Erzwingt das Laden; schaltet ChargeManager aus                     |
+| `go-e-charger.0.Wallbox_0.Settings.ChargeCurrent` | Aktuell von ChargeNOW verwendet                                       |
+| `go-e-charger.0.Wallbox_0.Settings.Charge3Phase`  | Wählt einphasiges oder dreiphasiges Laden auf unterstützter Hardware aus |
+| `go-e-charger.0.Wallbox_0.Settings.PhaseMode`     | `1` / `3` legt die Phasenanzahl fest, `0` schaltet automatisch um     |
+| `go-e-charger.0.Wallbox_0.Settings.PhaseMode`     | `1` / `3` legt die Phasenanzahl fest, `0` schaltet automatisch um     |
 
-Nach dem Start des Adapters verwenden Sie die unten aufgeführten beschreibbaren Zustände. Instanz ersetzen `0` und Wandkastennummer `0` wo dies erforderlich ist.
+Für das Überschussladen setzen Sie `ChargeManager` auf `true`. ChargeNOW lädt mit dem in `ChargeCurrent` konfigurierten Wert, ohne den verfügbaren Überschuss zu berücksichtigen. Die beiden Modi schließen sich gegenseitig aus: Wird der eine aktiviert, wird der andere deaktiviert.
 
-| Zustand                                           | Zweck                                                                             |
-| ------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `go-e-charger.0.Settings.Setpoint_HomeBatSoC`     | Mindestladezustand der Heimbatterie, bevor zusätzliches Laden zulässig ist        |
-| `go-e-charger.0.Wallbox_0.Settings.ChargeManager` | Aktiviert oder deaktiviert die PV-Überschusssteuerung                             |
-| `go-e-charger.0.Wallbox_0.Settings.ChargeNOW`     | Erzwingt den Ladevorgang; schaltet ChargeManager aus                              |
-| `go-e-charger.0.Wallbox_0.Settings.ChargeCurrent` | Stromverbrauch von ChargeNOW                                                      |
-| `go-e-charger.0.Wallbox_0.Settings.Charge3Phase`  | Wählt bei unterstützter Hardware zwischen einphasigem und dreiphasigem Laden aus. |
-| `go-e-charger.0.Wallbox_0.Settings.PhaseMode`     | `1` /`3` korrigiert die Phasenanzahl, `0` Schaltet automatisch                     |
+ChargeNOW endet von selbst und schaltet sich aus, wenn das Fahrzeug abgesteckt wird, oder, wenn für die Wallbox **withdraw release when the vehicle stops charging** aktiviert ist, wenn das Fahrzeug 5 Minuten lang keinen Strom bezieht. Sie können ChargeNOW auch einschalten, bevor Sie das Fahrzeug anstecken: Es wartet dann auf das Fahrzeug, ohne die Wallbox aufzuwecken.
 
-Für Überschussladung einstellen `ChargeManager` Zu `true` ChargeNOW lädt zu dem konfigurierten Preis. `ChargeCurrent` ohne Berücksichtigung des verfügbaren Überschusses. Die beiden Modi schließen sich gegenseitig aus: Das Einschalten des einen schaltet den anderen aus.
+Einphasiges und dreiphasiges Laden
+Bei Hardware-Generation 3 und neuer wählt `Charge3Phase` den Phasenmodus:
 
-ChargeNOW schaltet sich automatisch ab, sobald das Fahrzeug vom Stromnetz getrennt wird. **Ist die Funktion „Ladevorgang beenden“** für die Wallbox aktiviert, schaltet sich ChargeNOW automatisch ab, sobald das Fahrzeug 5 Minuten lang keinen Strom mehr verbraucht. Das Einschalten von ChargeNOW vor dem Anschließen des Fahrzeugs ist unbedenklich: Das Ladegerät wartet auf das Fahrzeug, ohne den Ladevorgang zu unterbrechen.
+- `false`: einphasiges Laden
+- `true`: Dreiphasenladung
 
-#### Einphasen- und Dreiphasenladung
+Die go-e-App bietet außerdem die eigene automatische Phasenumschaltung des Ladegeräts (`psm` 0, angezeigt als "auto"). Der Adapter überschreibt diese bewusst durch einen festen ein- oder dreiphasigen Modus (`psm` 1/2), sobald ChargeNOW oder der ChargeManager das Ladegerät steuern, da die eigene Phasenumschaltung des Ladegeräts bei mehreren Ladegeräten an rotierten Phasen Probleme verursacht. Die Überschreibung wird einmalig protokolliert. Während ein Ladegerät auf automatische Phasenumschaltung eingestellt ist, zeigt `Power.EnabledPhases` an, auf welchen Phasen es lädt (0 im Leerlauf).
 
-Auf Hardware der 3. Generation und neuer, `Charge3Phase` wählt den Phasenmodus aus:
-
-- `false`: einphasige Ladung
-- `true`: dreiphasige Ladung
-
-Da die aktuelle Implementierung den Ladevorgang startet, sobald der interne Zielwert 9 A überschreitet, liegt der effektive Startpunkt bei 10 A. Dies erfordert nach Berücksichtigung der Reserve und der Batterieeinstellungen ca. 2,3 kW im Einphasenbetrieb bzw. 6,9 kW im Dreiphasenbetrieb. Der Einphasenbetrieb bietet daher einen größeren Betriebsbereich für kleinere PV-Anlagen oder bei wechselnden Wetterbedingungen.
+Da die aktuelle Implementierung das Laden erst startet, wenn das interne Ziel 9 A überschreitet, liegt der effektive Startpunkt bei 10 A. Dafür werden nach den Reserve- und Batterieanpassungen etwa 2,3 kW im einphasigen Modus oder 6,9 kW im dreiphasigen Modus benötigt. Der einphasige Modus bietet daher einen größeren Betriebsbereich für kleinere PV-Anlagen oder wechselhaftes Wetter.
 
 ##### Automatische Phasenumschaltung
+Aktivieren Sie das **automatische Umschalten zwischen 1- und 3-phasig** pro Wallbox (nur Gen 3+, standardmäßig deaktiviert), damit ChargeManager den Phasenmodus anhand des verfügbaren Überschusses wählt:
 
-**Automatische 1-/3-Phasen-Umschaltung** pro Wanddose aktivieren (nur Gen 3+, standardmäßig deaktiviert), damit ChargeManager den Phasenmodus aus dem verfügbaren Überschuss auswählt:
+- Es schaltet **auf bis zu drei Phasen** um, sobald der Überschuss sowohl das Maximum für eine Phase als auch das 1,25-Fache des Minimums für drei Phasen überschreitet (5175 W bei 6-16 A). Das Laden mit drei Phasen beginnt dadurch mit einem Puffer über dem eigenen Minimum und nicht genau an dieser Grenze.
+- Es schaltet **auf eine Phase herunter**, sobald der Überschuss unter das Minimum für dreiphasiges Laden (4140 W bei 6 A) fällt, lädt aber noch einphasig mit dem Minimum (1380 W bei 6 A). Darunter würde auch einphasig nicht geladen, daher stoppt der Ladevorgang, anstatt umzuschalten.
+- Mehr Überschuss muss 1 Minute anliegen, bevor auf eine höhere Stufe umgeschaltet wird, weniger Überschuss muss 3 Minuten anliegen, bevor auf eine niedrigere Stufe umgeschaltet wird. Eine dreiphasige Ladung, die sonst wegen zu geringen Überschusses gestoppt würde, wird sofort auf eine niedrigere Stufe umgeschaltet. Vor Ablauf der eigenen minimalen Zeit zwischen zwei Umschaltungen des Ladegeräts (`mptwt`, standardmäßig 10 Minuten) erfolgt keine Umschaltung: Jede Umschaltung bedeutet für das Ladegerät eine Pause, und einige Firmware-Versionen hängen während dieser Pause. Eine Umschaltung, die geschrieben wird, während kein Ladevorgang läuft (das Fahrzeug wartet auf die Freigabe, ist fertig geladen oder nicht angesteckt), unterbricht nichts und startet deshalb diese Wartezeit nicht.
+- Die Phasenanzahl wird nur dann an die Wallbox geschrieben, wenn die Ladefreigabe aktiv ist (Force-Datenpunkt auf „on“). Dies ist auf Hardware ab Generation 3 mit Firmware 60.6 verifiziert und noch nicht auf Wallboxen getestet, die nur die HTTP-API v1 sprechen (z. B. Gemini, HOME+). Solange die Wallbox gesperrt ist, wird die Phasenanzahl für den nächsten Start nur geplant: Sie folgt dem Überschuss sofort ohne Wartezeit, verwendet den Startstrom (10 A) statt des Minimalstroms, dimensioniert den Ladestrom sofort und wird unmittelbar nach der nächsten Ladefreigabe geschrieben. Dasselbe gilt für einen festen Phasenmodus sowie für ChargeNOW.
+- Ein Ladegerät, das auf seine eigene automatische Phasenumschaltung (`psm` 0) eingestellt ist, übernimmt die Phasen, auf denen es gerade lädt. Solange es nicht lädt, wird die Startphase sofort aus dem Überschuss gewählt.
 
-- Sobald die einphasige Ladung gesättigt ist (der Überschuss das einphasige Maximum übersteigt), schaltet das System **auf drei Phasen um** und ermöglicht so den Zugriff auf die höhere dreiphasige Kapazität.
-- Sobald der Überschuss nicht mehr ausreicht, um das dreiphasige Minimum (\~4,1 kW bei 6 A) aufrechtzuerhalten, schaltet das System **auf einphasig um.** Dadurch wird der Ladevorgang bei schrumpfendem Überschuss einphasig fortgesetzt, anstatt zu stoppen.
-- Die Differenz zwischen diesen Schwellenwerten zuzüglich einer Verweilzeit verhindert ein schnelles Hin- und Herschalten, das den Ladevorgang jedes Mal unterbrechen würde.
+Die Option ermöglicht die automatische Umschaltung; `Settings.PhaseMode` wählt sie zur Laufzeit aus, ohne den Adapter neu zu starten:
 
-Diese Option ermöglicht das automatische Umschalten; `Settings.PhaseMode` Wählt es zur Laufzeit aus, ohne den Adapter neu zu starten:
+- `0`: automatische Umschaltung (wird nur akzeptiert, solange die Option aktiviert ist, und bei Hardware ab Generation 3; dann ist sie der Standardwert), beginnt mit der Anzahl der Phasen, die das Ladegerät gerade verwendet
+- `1`: feste einphasige Ladung, setzt `Charge3Phase` auf `false`
+- `3`: feste Dreiphasenladung, setzt `Charge3Phase` auf `true`
 
-- `0` Automatische Umschaltung (nur akzeptiert, wenn die Option aktiviert ist und Hardware der 3. Generation oder höher verwendet wird; dann Standardeinstellung), beginnt mit der Phasenanzahl, die das Ladegerät verwendet
-- `1`: feste einphasige Ladung, Sätze `Charge3Phase` Zu `false`
-- `3`: feste dreiphasige Ladung, Sätze `Charge3Phase` Zu `true`
+Im automatischen Modus wählt der ChargeManager die Phasenanzahl, ohne `Charge3Phase` zu ändern, das weiterhin für ChargeNOW gilt. Das direkte Schreiben von `Charge3Phase` beendet den automatischen Modus nicht. Da ein Umschalten das Laden kurzzeitig unterbricht und nicht jedes Fahrzeug dies problemlos verkraftet, ist die Option standardmäßig deaktiviert.
 
-Im Automatikmodus wählt der ChargeManager die Phasenanzahl aus, ohne sie zu ändern. `Charge3Phase`, das sich immer wieder bei ChargeNOW bewirbt. Schreiben `Charge3Phase` Das direkte Beenden des Automatikmodus wird dadurch nicht beendet. Da ein Schalter den Ladevorgang kurzzeitig unterbricht und nicht jedes Fahrzeug dies problemlos verkraftet, ist diese Option standardmäßig deaktiviert.
+#### Betriebsmodi
+| ChargeNOW | ChargeManager | Ergebnis                                     |
+| --------- | ------------- | ------------------------------------------ |
+| `false`   | `false`       | Der Adapter erhebt keine Kosten.                |
+| `true`    | `false`       | Erzwungenes Laden bei `ChargeCurrent`         |
+| `true`    | `false`       | Erzwungenes Laden mit `ChargeCurrent`         |
 
-#### Betriebsarten
+Bei ausgeschalteten beiden Modi nimmt der Adapter nur eine Ladefreigabe zurück, die er selbst erteilt hat. Ein Ladevorgang, der über die go-e App, die Taste am Ladegerät oder die Standardeinstellung des Ladegeräts gestartet wurde, bleibt unberührt.
 
-| ChargeNOW | ChargeManager | Ergebnis                                                       |
-| --------- | ------------- | -------------------------------------------------------------- |
-| `false`   | `false`       | Der Adapter lädt nicht.                                        |
-| `false`   | `true`        | Die Ladung erfolgt entsprechend dem berechneten PV-Überschuss. |
-| `true`    | `false`       | Zwangsladung bei `ChargeCurrent`                                |
+Im Nur-Lese-Modus können diese Datenpunkte weiterhin geändert werden, es wird jedoch kein daraus resultierender Steuerbefehl an die Ladestation gesendet.
 
-Sind beide Modi deaktiviert, entnimmt der Adapter nur die von ihm selbst freigegebene Ladung. Ein Ladevorgang, der über die go-e App, die Taste am Ladegerät oder die Standardeinstellung des Ladegeräts gestartet wurde, bleibt unberührt.
+#### Verifizierung und Fehlerbehebung
+Bevor Sie sich auf das automatische Laden verlassen, überprüfen Sie die ausgewählten Eingangsdatenpunkte in der Objektansicht von ioBroker:
 
-Im Nur-Lese-Modus können diese Zustände zwar noch geändert werden, es wird jedoch kein resultierender Steuerbefehl an das Ladegerät gesendet.
-
-#### Überprüfung und Fehlerbehebung
-
-Bevor Sie sich auf die automatische Abrechnung verlassen, überprüfen Sie die ausgewählten Eingangszustände in der ioBroker-Objektansicht:
-
-1. Nachts ist die Solarstromerzeugung nahezu null und orientiert sich tagsüber an der aktuellen Stromerzeugung.
-2. Der Stromverbrauch der Haushalte bleibt positiv und reagiert plausibel, wenn Verbraucher eingeschaltet werden.
+1. Solarstrom liegt nachts nahe null und folgt tagsüber der aktuellen Erzeugung.
+2. Der Stromverbrauch des Haushalts bleibt positiv und reagiert plausibel, wenn Haushaltsverbraucher eingeschaltet werden.
 3. Der Ladezustand der Batterie bleibt zwischen 0 und 100.
-4. Alle Leistungswerte werden in Watt (W) anstatt in Kilowatt (kW) angegeben.
-5. Die Option „Wallbox-Verbrauch“ hängt davon ab, ob die Ladeleistung im gewählten Haushaltsverbrauchswert enthalten ist.
-6. `Wallbox_0.info.connection` Ist `true` Die
-7. `Wallbox_0.Power.Charge`, `Wallbox_0.Power.GridPhases` und, auf unterstützter Hardware, `Wallbox_0.Power.EnabledPhases` enthalten plausible Werte.
+4. Alle Leistungswerte werden in W statt in kW angegeben.
+5. Die Option wallbox-consumption legt fest, ob die Ladeleistung im ausgewählten Hausverbrauchswert enthalten ist.
+6. `Wallbox_0.info.connection` ist `true`.
+7. `Wallbox_0.Power.Charge`, `Wallbox_0.Power.GridPhases` und, bei unterstützter Hardware, `Wallbox_0.Power.EnabledPhases` enthalten plausible Werte.
 
-Der Ladevorgang kann mehrere Abfragezyklen benötigen, da der interne Zielwert pro Zyklus nur um 1 A ansteigt. Bei einem standardmäßigen Zyklus von 10 Sekunden und einem anfänglichen Zielwert von 0 A kann es etwa 100 Sekunden dauern, bis der standardmäßige Startwert von 10 A erreicht ist.
+Das Laden kann mehrere Abfragezyklen benötigen, bis es beginnt, da das interne Ziel pro Zyklus nur um 1 A steigt. Bei dem Standard-Zyklus von 10 Sekunden und einem anfänglichen Ziel von 0 A kann das Erreichen des Standard-Startwerts von 10 A etwa 100 Sekunden dauern.
 
-Wenn ChargeManager mehrere Wallboxen gleichzeitig betreibt, wird der PV-Überschuss in der Reihenfolge der Wallbox-Liste zwischen ihnen aufgeteilt, wobei der erste Eintrag Priorität hat und die nachfolgenden nur den verbleibenden Überschuss erhalten (siehe [PV-Überschuss-Aufladung mit ChargeManager](#pv-surplus-charging-with-chargemanager) oben).
+Wenn der ChargeManager mehrere Wallboxen gleichzeitig betreibt, wird der PV-Überschuss in der Reihenfolge der Wallbox-Liste unter ihnen aufgeteilt. Der erste Eintrag hat daher Vorrang, spätere erhalten nur noch den verbleibenden Überschuss (siehe [Laden mit PV-Überschuss über ChargeManager](#pv-surplus-charging-with-chargemanager) oben).
 
-#### Gesamtstrombudget (Sicherungsschutz)
+#### Aktuelles Gesamtbudget (Sicherungsschutz)
+Um eine gemeinsam genutzte Sicherung oder Versorgungsleitung zu schützen, die mehrere Wallboxen speist, legen Sie den **maximalen Gesamtladestrom** [A] auf der Standard-Einstellungsseite fest. Dabei handelt es sich um ein installationsweites Budget: Die Summe des Ladestroms **aller** Wallboxen überschreitet diesen Wert nie, und zwar **sowohl** in ChargeManager **als auch** in ChargeNOW. Anders als der PV-Überschuss, der in Watt gemessen wird, wird die Sicherung in **Ampere** geschützt, denn eine Leitung mit z. B. 20 A Nennstrom führt 20 A, unabhängig davon, ob eine Wallbox ein- oder dreiphasig lädt.
 
-Um eine gemeinsame Sicherung oder Zuleitung für mehrere Wallboxen zu schützen, legen Sie den **maximalen Gesamtladestrom** \[A] auf der Seite mit den Standardeinstellungen fest. Dieser Wert gilt für die gesamte Anlage: Der summierte Ladestrom **aller** Wallboxen überschreitet ihn weder in ChargeManager **noch** in ChargeNOW. Im Gegensatz zum PV-Überschuss (der in Watt gemessen wird) ist die Sicherung in **Ampere** abgesichert, da eine Zuleitung mit einer Nennleistung von z. B. 20 A unabhängig davon, ob eine Wallbox ein- oder dreiphasig lädt, 20 A führt.
+Das Budget wird in Prioritätsreihenfolge verteilt: zuerst die ChargeNOW-Wallboxen, danach die ChargeManager-Wallboxen in der Reihenfolge der Wallbox-Liste. Eine Wallbox, die nicht mehr hineinpasst, wird auf den verbleibenden Strom gedrosselt, oder ausgeschaltet, wenn selbst ihr Minimum nicht mehr passt. Solange das Budget aktiv ist, bleibt eine Wallbox ohne angeschlossenes Fahrzeug ausgeschaltet und reserviert keinen Strom (ein Fahrzeug gilt als angeschlossen, wenn der go-e-Fahrzeugzustand charging, waiting for the car oder charge finished ist). Dadurch können mehrere ungenutzte, gleichzeitig eingesteckte Wallboxen die Sicherung nie überschreiten, bevor der nächste Zyklus neu plant, und eine ungenutzte Wallbox verdrängt nie eine Wallbox, die bereits lädt.
 
-Das Budget wird priorisiert zugeteilt: Zuerst die ChargeNOW-Wallboxen, dann die ChargeManager-Wallboxen in der Reihenfolge der Wallbox-Liste. Eine Wallbox, die nicht mehr ins Ladevolumen passt, drosselt ihren Ladestrom auf die verbleibende Leistung oder schaltet sich ab, wenn selbst die Mindestleistung nicht ausreicht. Solange das Budget aktiv ist, bleibt eine Wallbox ohne angeschlossenes Fahrzeug ausgeschaltet und reserviert keinen Strom. So wird sichergestellt, dass mehrere gleichzeitig angeschlossene, ungenutzte Wallboxen die Sicherung nicht überschreiten, bevor der nächste Ladezyklus neu geplant wird, und dass eine ungenutzte Wallbox niemals eine bereits ladende Wallbox unterbricht.
+Ein Wert von `0` deaktiviert das Budget (ein aktives Budget benötigt mindestens 6 A; neue Instanzen starten mit 16 A). Der Adapter erzwingt dann keine gemeinsame Begrenzung, daher sollten Sie sicherstellen, dass die Summe der maximalen Ströme pro Wallbox innerhalb der Kapazität Ihrer Installation bleibt.
 
-Ein Wert von `0` (Standardeinstellung) deaktiviert das Budget; der Adapter erzwingt dann kein kombiniertes Limit, stellen Sie also sicher, dass die Summe der maximalen Ströme pro Wanddose innerhalb der Kapazität Ihrer Installation bleibt.
+Während das Budget aktiv ist, berücksichtigt der Adapter außerdem den tatsächlich gemessenen Ladestrom: Zieht eine Wallbox spürbar weniger, als ihr erlaubt ist (z. B. bei einem Fahrzeug mit niedrigerem Ladegerätelimit, einem Auto, das kurz vor dem Vollladen die Leistung reduziert, oder bei temperaturbedingter Leistungsreduzierung), wird ihr ungenutzter Strom nach einigen Zyklen zurückgewonnen und in Prioritätsreihenfolge an die nächste Wallbox weitergegeben. Die Wallbox behält eine kleine Reserve oberhalb ihres tatsächlichen Verbrauchs und erhält in jedem Zyklus ein Ampere mehr, solange sie den zugeteilten Strom auch nutzt, sodass sie bis zu ihrem Limit wieder anwachsen kann. Aus Sicherheitsgründen wird eine Wallbox nur nach unten gedrosselt, um Kapazität zurückzugewinnen. Ihr Sollwert wird nie hoch belassen, während die freigewordenen Ampere bereits vergeben werden. So kann die Summe der Ströme die Sicherung auch dann nicht überschreiten, wenn ein Fahrzeug plötzlich wieder hochfährt.
 
-Solange das Budget aktiv ist, **passt sich der Adapter dem tatsächlich gemessenen Ladestrom an** : Zieht eine Wallbox deutlich weniger Strom als zulässig (z. B. bei einem Fahrzeug mit geringerer Ladekapazität des Bordladegeräts, einem fast voll geladenen Auto oder bei temperaturabhängiger Leistungsreduzierung), wird der nicht verbrauchte Strom nach einigen Ladezyklen zurückgewonnen und der nächsten Wallbox in der Reihenfolge ihrer Priorität zur Verfügung gestellt. Die Wallbox hält eine kleine Reserve über ihrem tatsächlichen Stromverbrauch und erhält pro Ladezyklus ein Ampere mehr, solange sie den verfügbaren Strom nutzt, um ihre Kapazität wieder aufzufüllen. Aus Sicherheitsgründen wird die Leistung einer Wallbox nur dann _gedrosselt_ , wenn Kapazität zurückgewonnen wird – die Ladespannung bleibt nie hoch, während die freigegebenen Ampere abgegeben werden –, sodass der Gesamtstrom die Sicherung niemals überschreiten kann, selbst wenn ein Fahrzeug plötzlich wieder stark lädt.
+> Dies ist ein konservatives, phasenunabhängiges Modell: Jedes Ampere wird auf ein gemeinsames Budget angerechnet, unabhängig davon, auf welcher Phase es anfällt. Die Sicherungsnennleistung wird dabei nie überschritten, allerdings kann bei auf die Phasen verteilten Lasten ein Teil der Kapazität ungenutzt bleiben.
 
-> Es handelt sich um ein konservatives, phasenunabhängiges Modell: Jeder Ampere zählt zu einem Gesamtbudget, unabhängig davon, auf welcher Phase er anliegt. Die Nennleistung der Sicherung wird nie überschritten, aber bei Lasten, die auf mehrere Phasen verteilt sind, kann ein Teil der Kapazität ungenutzt bleiben.
+## Migration vom go-e-Adapter
+Kommen Sie vom Adapter [ioBroker.go-e](https://github.com/MK-2001/ioBroker.go-e)? Der Migrationsleitfaden ordnet Datenpunkte und Einstellungen einander zu, beantwortet häufige Fragen (go-e-App-Modus, HTTP-API v1/v2, Vorzeichen der Eingabewerte, paralleler Betrieb beider Adapter im Nur-Lese-Modus) und listet auf, was noch nicht unterstützt wird:
 
-## Migration vom go-e Adapter
-
-Kommen Sie vom Adapter [ioBroker.go-e](https://github.com/MK-2001/ioBroker.go-e) ? Der Migrationsleitfaden ordnet Datenpunkte und Einstellungen zu, beantwortet häufig gestellte Fragen (go-e-App-Modus, HTTP-API v1/v2, Vorzeichen der Eingabewerte, paralleler Betrieb beider Adapter im Nur-Lese-Modus) und listet auf, was noch nicht unterstützt wird:
-
-- [Migrationsleitfaden (Englisch)](/#/docs/adapterref/iobroker.go-e-charger/docu/migration-from-go-e.md)
+- [Migrationsanleitung (Englisch)](/#/docs/adapterref/iobroker.go-e-charger/docu/migration-from-go-e.md)
 - [Umstiegsanleitung (Deutsch)](/#/docs/adapterref/iobroker.go-e-charger/docu/migration-from-go-e_de.md)
 
 ## Spenden
-
-<a href="https://www.paypal.com/donate/?hosted_button_id=76GBRV9BX5US8"><img src="https://raw.githubusercontent.com/Hombach/ioBroker.go-e-charger/master/docu/bluePayPal.svg" height="40"></a> Wenn dir dieses Projekt gefallen hat – oder du einfach nur in spendabler Stimmung bist – spendier mir doch ein Bier. Prost! 😉
+<a href="https://www.paypal.com/donate/?hosted_button_id=76GBRV9BX5US8"><img src="https://raw.githubusercontent.com/Hombach/ioBroker.go-e-charger/master/docu/bluePayPal.svg" height="40"></a> Wenn Ihnen dieses Projekt gefällt - oder Sie einfach großzügig sind - erwägen Sie, mir ein Bier zu spendieren. Prost! :beers:
 
 ## Changelog
 
@@ -254,47 +265,45 @@ Kommen Sie vom Adapter [ioBroker.go-e](https://github.com/MK-2001/ioBroker.go-e)
 
 ### **WORK IN PROGRESS**
 
+- (HombachC) updated @iobroker/testing to 6.3.4
+
+### 1.12.2 (2026-11-26)
+
+- (typhosj) a charge release the adapter no longer requests is no longer counted as ignored: after the vehicle was unplugged, the charger reports the release as withdrawn by itself, the adapter wrote nothing and kept waiting for its last release - five minutes later the log said the release was ignored 30 times, and a later start at car state 4 could send the release only every 6 cycles from the first attempt on
+- (typhosj) ChargeManager: a phase switch written while no charge runs - together with the charge release, while the vehicle waits, has finished or is not plugged in - no longer holds back the next switch for the charger's minimum time between two switches; a start switched to one phase at the release used to wait ten minutes before it could go up to three phases
+- (HombachC) ChargeManager: documented that on firmware 60.6 a start phase switch does not count towards the charger's minimum time between two switches (`mptwt`), and added a regression test that a switch written before the car draws current does not block the next one
+
+### 1.12.1 (2026-11-26)
+
+- (HombachC) added support for firmware V60.4
+
+### 1.12.0 (2026-11-23)
+
+- (typhosj) ChargeManager: the automatic 1-/3-phase switching now keeps a real gap between switching up and switching back down - for a 16 A wallbox both thresholds used to be the same value
+- (typhosj) ChargeManager: the automatic phase switching no longer switches down to one phase when the surplus would not be enough for one-phase charging either, waits 1 minute before switching up and 3 minutes before switching down, and never switches again before the charger's own minimum time between two switches has passed - every switch costs the charger a pause, and on some firmware versions it hangs in that pause
+- (typhosj) ChargeManager: a three-phase charge whose surplus no longer carries three phases but still carries one now switches down to one phase instead of being stopped - the shutdown delay ran out before the 3-minute down dwell, so the charge stopped and restarted on one phase instead
+- (typhosj) the phase count is no longer switched while the charger is held off - neither by the automatic switching, nor by a fixed phase mode, nor by ChargeNOW. The new phase count is planned at once without the switching dwell, sizes the charging current right away and is written right after the next charge release. A switch without a release is never needed, starts the charger's minimum time between two switches, which can then block the switch the start needs, and left the go-e hanging in "min pause duration" for hours on some firmware versions. The info log reports a phase switch when it is written to the charger, the plan only at debug level
+- (typhosj) ChargeManager: before a charge starts, the automatic phase switching now plans with the start current (10 A) instead of the minimum current - a surplus between the three-phase minimum and the three-phase start (5520 to 6900 W with 8-16 A) kept the charger on three phases, where it never started, although one phase could have charged at full current
+- (typhosj) ChargeManager: a charger set to its own automatic phase switching (`psm` 0) now starts the automatic phase switching from the phases it charges on, or - while it does not charge - picks the start phase from the surplus right away; it used to be switched to one phase first, and the charger's minimum time between two switches then kept a sunny start on one phase for ten minutes
+- (HombachC) fixed ChargeNOW and ChargeManager never starting with the total current budget (`maxAmpTotal`) active when the charger reported car state 4 (charge finished / paused): the budget took only car states 2 and 3 as a connected vehicle, withdrew the release and logged "waiting for vehicle", and without a release the charger stays at car state 4; car state 4 now counts as a connected vehicle, as everywhere else in the adapter
+- (HombachC) the maximum total charging current across all wallboxes accepts 0 (budget disabled) again in the admin page, as its label and help say; values 1-5 A are refused; it is placed next to the maximum charging current per wallbox
+- (HombachC) clarified the labels and help texts of the maximum charging current per wallbox (`maxChargeCurrent`): it is the upper limit and default for each individual wallbox, not the installation fuse; a tighter per-box limit is set in the wallbox list, and the summed current is limited by the maximum total charging current
+
+### 1.11.0 (2026-11-22)
+
+- (HombachC) added grid meter input for ChargeManager: one signed grid power value (import positive, export negative) instead of PV generation and house consumption, with Negate, Ack-only and maximum age options (#919)
+- (HombachC) added Negate options for the solar power and home power consumption objects (#919)
+- (HombachC) reorganized the ChargeManager configuration page into the logical blocks surplus input, home battery and surplus control: options are placed next to the object they belong to, settings that do not apply to the selected surplus source or home battery mode are hidden, and all value fields show their unit (#919)
+- (HombachC) added support for chargers without HTTP API v1 (e.g. go-e Charger CORE / PRO, firmware 60.x): they are detected automatically and read and controlled over HTTP API v2 only; HTTP error answers (e.g. 404 for a disabled API, 401/403 for probable password protection) are now logged with a hint instead of asking to verify the IP address; a charger waiting for RFID/app authorization is logged once, and the new charger option "Start transaction without RFID on API-v2-only chargers (trx=0)" (off by default) can authorize it; rejections of API v2 writes are logged with the charger's reason; car states "Initializing" and "Unknown" are no longer shown as "Error"; these chargers are no longer asked for `ast`, `cbl` and `cards` (the go-e CORE 60.4 has none of them, and unknown keys are ignored); the cause of an HTTP 400 on a go-e CORE 60.4 is unknown, and as a safety net a charger that refuses the filtered status with HTTP 400 is read without filter; every HTTP request to a charger is logged at debug level with URL, HTTP status, duration and response length (#939)
+- (HombachC) a charger set to its own automatic phase switching (`psm` 0) is still switched to the fixed phase mode of the adapter on purpose - this is now logged once; `Power.EnabledPhases` shows the phases in use instead of 0 while the charger is set to automatic phase switching
 - (HombachC) moved the Sentry notice near the top of README.md to satisfy the repository checker (#938)
-- (hombach) updated iobroker/testing
-- (hombach) updated dependencies
+- (HombachC) updated iobroker/testing
+- (HombachC) updated dependencies
 
 ### 1.10.2 (2026-11-01)
 
 - (HombachC) added a migration guide from the go-e adapter (ioBroker.go-e) in English and German
 - (HombachC) fixed the RFID card energy (statistics.RFID<n>.chargedEnergy) on gen 3+ chargers freezing at the value read at adapter start: it is now read from the API V2 card keys in Wh precision, with an API V1 fallback refreshed every cycle (#889)
-
-### 1.10.1 (2026-10-31)
-
-- (HombachC) an unreachable charger (e.g. without power) is now shown offline: its info.connection turns false, live readings are cleared and it is left out of ChargeManager and current budget until it answers again; the error is logged once instead of every cycle
-- (HombachC) added read-only state info.ipAddress with the configured IP address of each charger
-- (HombachC) log messages now name a charger by its configured name (e.g. charger "WEST - Tesla" (192.168.11.181)) instead of its number; the number is only used when no name is configured
-- (typhosj) ChargeManager: new state `Settings.PhaseMode` switches between fixed one-phase, fixed three-phase and automatic phase switching at runtime; the instance option now only makes the automatic mode available
-
-### 1.10.0 (2026-10-29)
-
-- (HombachC) improved log message for invalid wallbox responses (no longer suggests checking the IP)
-- (HombachC) fixed maxAmpTotal config: default 16 A, max 64 A consistent between admin and code
-- (HombachC) fixed outdated native defaults in io-package.json (e.g. subtractSelfConsumption undefined on new installs)
-- (typhosj) with ChargeNOW and ChargeManager both off, the adapter no longer aborts a charge it did not start - a charge started from the go-e app, the button or after a charger restart used to be cut off in the next cycle, until the vehicle gave up
-- (typhosj) ChargeNOW now switches itself off when the vehicle is unplugged, and with the option above when the vehicle stops drawing power; it used to hold the charge release until switched off by hand, so the next vehicle plugged in started charging at the full ChargeNOW current. While ChargeNOW waits for a vehicle, nothing is sent to the charger
-- (typhosj) ChargeNOW and ChargeManager are now exclusive: switching one on switches the other off, instead of ChargeNOW silently taking precedence
-- (typhosj) a ChargeManager that takes over a charger - at adapter start or after ChargeNOW - continues a running charge at its current, with a fresh shutdown delay; it used to start from its previous state and could withdraw the release in its first cycle
-- (typhosj) ChargeManager: a charger in force state neutral, where it decides by itself and charges any vehicle, is now held off unless the adapter released it - firmware 60.6 comes back from every restart in that state, the go-e app sets it when a setting is saved, and firmware 59.4 and 60.6 set it when a vehicle is unplugged; the next vehicle used to charge at full power from the grid until the shutdown delay ran out. The release the charger reports in that state is no longer taken for one the adapter gave
-- (HombachC) fixed TypeError in log when a state change arrives for an unconfigured wallbox number
-
-### 1.9.0 (2026-10-28)
-
-- (solar0x) new states `Wallbox_X.Power.VoltageL1`, `VoltageL2` and `VoltageL3` show the voltage the charger measures on each grid phase, in V; all hardware generations. As in the go-e app, a single-phase supply with L and N swapped shows its N voltage as L1
-- (typhosj) new state `Wallbox_X.Power.GridFrequency` shows the grid frequency the charger measures, in Hz; hardware gen 3 and newer with HTTP API v2 enabled only, and it stays empty while the charger reports the frequency as unknown [#898]
-- (typhosj) new state `Wallbox_X.info.chargeState` explains why the charger is charging or not - waiting for a vehicle, charging the home battery first, not enough PV surplus, ramping up to the start current, charging, current budget exhausted, both modes off; every change of the reason is also logged once. A charger that never started used to leave no trace in the log, because most of these reasons were only logged together with a write to the charger
-- (typhosj) ChargeManager: new per-wallbox option to withdraw the charge release when the vehicle draws no power for 5 minutes - vehicles such as the Renault Zoe otherwise stay in charging mode, e.g. in the evening when the battery bonus keeps the release active (reported by a user)
-- (hombach) phase voltages and grid frequency are rounded to 2 decimal places
-- (hombach) updated dependencies
-
-### 1.8.1 (2026-10-11)
-
-- (typhosj) after an automatic switch from one to three phases the ChargeManager now continues at the power the car was charging with instead of the one-phase current; 16 A on one phase used to become 16 A on three phases (about 11 kW) and came down only one ampere per cycle, drawing the difference from the battery or the grid
-- (typhosj) after an automatic switch from three to one phase the ChargeManager now also continues at the power reached so far, capped at what the surplus carries on one phase; it used to keep the three-phase current, so a car plugged in while the charger still held three phases from the last charge took about a minute longer to start
 
 ## License
 

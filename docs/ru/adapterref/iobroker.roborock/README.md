@@ -3,15 +3,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.roborock/README.md
 title: ioBroker.roborock
-hash: HZ9dtE55PRvygwjQM92lQqvg0B3kqiNIljmmOb9fEW0=
+hash: 1tFQvotULXcbMcFG0kekHDtJ0zUKnBrpf7NXQ+X0mh8=
 ---
 ![Логотип](../../../en/adapterref/iobroker.roborock/admin/roborock.png)
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.roborock.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.roborock.svg)
 ![Количество установок](https://iobroker.live/badges/roborock-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/roborock-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.roborock.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/roborock-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.roborock.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/copystring/ioBroker.roborock/workflows/Test%20and%20Release/badge.svg)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/roborock/svg-badge.svg)
 
@@ -44,9 +44,37 @@ hash: HZ9dtE55PRvygwjQM92lQqvg0B3kqiNIljmmOb9fEW0=
 - **Qrevo:** Qrevo Slim, Qrevo S, Qrevo Curve, Qrevo Curv Series, Qrevo Edge, Qrevo Edge Series, Qrevo L, Qrevo Master, Qrevo MaxV
 - **Saros:** Saros 10, Saros 10R, Saros 20 / Saros 20X, Saros Z70
 
+## Настройки стиральной машины Zeo One
+
+Для `roborock.wm.a102` доступные для записи настройки находятся в разделе `Devices.<DUID>.commands`:
+
+| Состояние                           | Ценности                                                                        |
+| ----------------------------------- | ------------------------------------------------------------------------------- |
+| `sound`                             | `0` off, `1` on                                                                 |
+| `child_lock`                        | `0` off, `1` on                                                                 |
+| `cache_washing_preference`          | `0` off, `1` on                                                                 |
+| `detergent_level`, `softener_level` | `0` выкл., `1` низкая, `2` средняя, `3` высокая                                 |
+| `save_program`                      | JSON-конфигурация ярлыка программы приложения для устройства; не запускает цикл |
+
+Записывать можно с помощью `ack: false`. Числовые настройки соответствуют отчетам устройства. Изменение дозирования требует, чтобы прибор был простаивающим, выключенным или завершившим цикл; сохранение программы требует режима ожидания. Подтверждение записи приходит в отчетах устройства, срок ожидания - 10 секунд. Подтверждения от брокера само по себе недостаточно для подтверждения настройки.
+
+Пример для `save_program` (Quick, стирка и сушка, 40 °C, одно полоскание, 1400 об/мин, средняя сушка):
+
+```json
+{"mode":2,"program":2,"temperatureLevel":3,"rinse":1,"spinLevel":7,"dryingLevel":2}
+```
+
+Режимы: `1` стирка, `2` стирка и сушка, `3` сушка. Температурные уровни: `1` холодная, `2` 30 °C, `3` 40 °C, `4` 60 °C, `5` 90 °C, `6` 20 °C. Уровни отжима: `1` выкл., `2` 400, `3` 600, `4` 800, `5` 1000, `6` 1200, `7` 1400 об/мин. Уровни сушки: `1` низкий, `2` средний, `3` высокий.
+
+Принимаются только комбинации из исходных региональных таблиц AppPlugin. Опции, которые не указаны, используют значения по умолчанию из таблиц. `deviceStatus.program_options` перечисляет опции после отчета GeneralInfo устройства. Существующие числовые ID статусов и именованные псевдонимы только для чтения сохранены.
+
+Необработанные состояния DP, именованные псевдонимы и декодированные поля программ приложения теперь содержат доступные отображаемые имена AppPlugin и подписи перечислений. Названия несут переводы плагина; подписи перечислений следуют системному языку ioBroker. Для отсутствующих переводов используется тот же запасной вариант на английском/китайском языке, что и в приложении. Числовые ID, необработанные значения и значения существующих псевдонимов не меняются. Неизвестные значения и битовые поля не получают придуманных подписей перечислений.
+
+Эти элементы управления восстановлены по оригинальному AppPlugin и APK; поведение при записи all еще требует подтверждения на реальной Zeo One.
+
 ## Зональная очистка
 
-Эта функция работает только при включенной возможности создания карт в параметрах адаптера. Откройте карту на вкладке веб-интерфейса адаптера в административном интерфейсе ioBroker; ввод URL-адреса вручную не требуется.
+Эта функция работает только при включенном создании карт в настройках адаптера. Откройте карту на вкладке Roborock в ioBroker Admin; веб-экземпляр адаптера для этой вкладки не требуется. Карта доступна через ioBroker Admin.
 
 ### Создание карт не работает на Raspberry Pi.
 

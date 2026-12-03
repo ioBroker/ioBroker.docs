@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.e3oncan/README.md
 title: ioBroker.e3oncan
-hash: zIKCZQA7YJbatsICen+OFouecuLVqFGtCiaqBfhlBUM=
+hash: Dv06avtpEDwBlPjRuNEFTEqyjOQKokky3jaap0n+TGM=
 ---
 ![Logo](../../../en/adapterref/iobroker.e3oncan/admin/e3oncan_small.png)
 
@@ -13,7 +13,7 @@ hash: zIKCZQA7YJbatsICen+OFouecuLVqFGtCiaqBfhlBUM=
 ![Anzahl der Installationen](https://iobroker.live/badges/e3oncan-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/e3oncan-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.e3oncan.png?downloads=true)
-![Test und Freigabe](https://github.com/MyHomeMyData/ioBroker.e3oncan/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/MyHomeMyData/ioBroker.e3oncan/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.e3oncan
 
@@ -26,6 +26,7 @@ hash: zIKCZQA7YJbatsICen+OFouecuLVqFGtCiaqBfhlBUM=
 ## Inhaltsverzeichnis
 
 - [Überblick](#overview)
+- [Neuerungen in v1.4.0](#whats-new-in-v140)
 - [Was ist neu in Version 1.3.0?](#whats-new-in-v130)
 - [Was ist neu in Version 1.2.0?](#whats-new-in-v120)
 - [Schnellstart](#quick-start)
@@ -35,7 +36,7 @@ hash: zIKCZQA7YJbatsICen+OFouecuLVqFGtCiaqBfhlBUM=
   - [Schritt 2 – Gerätescan und Energiezählererkennung](#step-2--device-scan-and-energy-meter-detection)
   - [Schritt 3 – Datenpunktscan](#step-3--data-point-scan)
   - [Schritt 4 – Aufgaben und Zeitpläne](#step-4--assignments-and-schedules)
-- [Bustopologieanalyse](#bus-topology-analysis)
+- [Analyse der Bus-Topologie und Anlagenprofil](#bus-topology-analysis-and-plant-profile)
 - [Registerkarte „e3oncan-Datenpunkte“](#e3oncan-datapoints-tab)
 - [Lesedatenpunkte](#reading-data-points)
 - [Schreiben von Datenpunkten](#writing-data-points)
@@ -64,6 +65,13 @@ Zwei Betriebsarten funktionieren unabhängig voneinander und können kombiniert 
 Welche Modi verfügbar sind, hängt von Ihrer Gerätetopologie ab. Details dazu finden Sie in der [Beschreibung der Gerätetopologie](https://github.com/MyHomeMyData/ioBroker.e3oncan/discussions/34) . Anregungen für die Verwendung des Adapters finden Sie in der [Beschreibung der Anwendungsfälle](https://github.com/MyHomeMyData/ioBroker.e3oncan/discussions/35) .
 
 > Wichtige Teile dieses Adapters basieren auf dem [open3e-](https://github.com/open3e) Projekt. Eine Python-basierte Implementierung, die ausschließlich Daten sammelt und MQTT verwendet, ist unter [E3onCAN](https://github.com/MyHomeMyData/E3onCAN) verfügbar.
+
+---
+
+## Neuerungen in v1.4.0
+
+- **Anlagenprofil:** Nach einem Datenpunkt-Scan beginnt die Topologie-Ansicht (Schaltfläche **Topology** auf der Datenpunkt-Seite) mit einem Profil der Anlage: Wärmeerzeuger, Steuergeräte, Kältekreis oder Kessel, Sensoren, Warmwasser, Pufferspeicher, Elektroheizung, Energiespeichersystem, Heizkreise sowie die Aktoren und Sensoren, die das Gerät selbst auflistet. Das Profil wird außerdem als JSON in `info.plantProfile` gespeichert. Siehe [Analyse der Bus-Topologie und Anlagenprofil](#bus-topology-analysis-and-plant-profile).
+- **Datenpunkte** wurden auf den aktuellen open3e-Stand aktualisiert; DID 1238 listet nun die an einem Gerät verbauten Aktoren und Sensoren auf.
 
 ---
 
@@ -194,7 +202,7 @@ Diese Option ist nützlich, wenn Sie eine große Anzahl von Statusänderungen w�
 
 **Bustopologieanalyse**
 
-Nach Abschluss des Scans generiert der Adapter automatisch eine Bustopologie-Zusammenfassung und speichert diese in zwei Zuständen im `info` Kanal: `info.topology` (JSON) und `info.topologyHtml` (HTML). Weitere Details finden Sie in der unten stehenden [Bus-Topologieanalyse](#bus-topology-analysis) .
+Nach Abschluss des Scans erstellt der Adapter automatisch eine Zusammenfassung der Bus-Topologie und ein Anlagenprofil und speichert sie im Kanal `info`: `info.topology` (JSON), `info.plantProfile` (JSON) und `info.topologyHtml` (HTML). Details siehe unten unter [Analyse der Bus-Topologie und Anlagenprofil](#bus-topology-analysis-and-plant-profile).
 
 Nach dem Scan können Sie die gefundenen Datenpunkte auf der **e3oncan-** Datenpunkteseite durchsuchen und verwalten (siehe [unten](#e3oncan-datapoints-tab) ).
 
@@ -210,14 +218,23 @@ Klicken Sie nach Abschluss der Arbeit auf **„Speichern & Schließen“** . Üb
 
 ---
 
-## Bustopologieanalyse
+## Analyse der Bus-Topologie und Anlagenprofil
 
-Nach dem Scan der Datenpunkte analysiert der Adapter alle während des Scans erfassten Bustopologiedaten und speichert das Ergebnis in zwei Zuständen im `info` Kanal:
+Nach dem Datenpunkt-Scan analysiert der Adapter alle während des Scans gesammelten Bus-Topologiedaten, leitet daraus ein Anlagenprofil ab und speichert das Ergebnis in drei Datenpunkten im Kanal `info`:
 
-| Zustand             | Rolle  | Inhalt                                                                                                                                  |
-| ------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `info.topology`     | `json` | Strukturiertes JSON: Liste der über UDS zugänglichen Geräte und aller Topologieelemente, Duplikate aus allen Topologiematrizen entfernt |
-| `info.topologyHtml` | `html` | Gerenderte HTML-Tabelle, farblich nach Bustyp gekennzeichnet, mit einem **UDS-** Symbol auf Geräten, die auch UDS-fähig sind.           |
+| Zustand             | Rolle  | Inhalt                                                                                                                                                                                                     |
+| ------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `info.topology`     | `json` | Strukturiertes JSON: Liste der über UDS zugänglichen Geräte und aller Topologieelemente, Duplikate aus allen Topologiematrizen entfernt                                                                    |
+| `info.plantProfile` | `json` | Strukturiertes JSON: Anlagenprofil (siehe unten)                                                                                                                                                           |
+| `info.topologyHtml` | `html` | Gerendertes HTML: Anlagenprofil, danach die Tabellen der Geräte und Topologie-Elemente, farblich nach Bus-Typ markiert, mit einem **UDS**-Kennzeichen bei Geräten, die zusätzlich per UDS erreichbar sind. |
+
+Die Schaltfläche **Topology** auf der [e3oncan-Datenpunkt-Seite](#e3oncan-datapoints-tab) zeigt `info.topologyHtml`.
+
+**Anlagenprofil**
+
+Das Anlagenprofil beschreibt die Konfiguration der Anlage: Wärmeerzeuger (Wärmepumpe oder Gas-Brennwertkessel, mit Nennleistung), die Rolle jedes Steuergeräts, Kältekreis oder Kessel, Durchfluss- und Drucksensor, Umschaltventil, Warmwasser, Umwälzpumpe, Pufferspeicher, Solar, Elektroheizung, Energiespeichersystem (z. B. Vitocharge VX3: Wechselrichter und Batterie), Heizkreise sowie die Aktoren und Sensoren, die das Gerät in DID 1238 auflistet. Ein Energiespeichersystem auf einem eigenen CAN-Bus erhält ebenfalls ein Profil.
+
+Es wird aus den Datenpunkten abgeleitet, die der Scan gefunden hat, sowie aus deren Werten zum Zeitpunkt des Scans; ein Sensor, der mit dem Status `not_available` antwortet, ist beispielsweise nicht verbaut. Dies funktioniert sowohl mit als auch ohne Speicherung der Datenpunktwerte während des Scans. Ein auf ausgewählte Datenpunkte beschränkter Scan behält das bisherige Profil bei. Die Erkennungsregeln folgen der Anlagenansicht von [open3e-esp32](https://github.com/boonkerz/open3e-esp32) von boonkerz.
 
 **Anzeige der HTML-Tabelle**
 
@@ -259,7 +276,7 @@ Beide Optionen lassen sich kombinieren. Verwenden Sie den Zeitplanfilter (Alle /
 
 **Topologie**
 
-Die Schaltfläche **„Topologie“** in der Symbolleiste öffnet das Bus-Topologiediagramm in einem modalen Dialog. Das Diagramm wird nach jedem Datenpunkt-Scan automatisch generiert (siehe [Bus-Topologieanalyse](#bus-topology-analysis) ). Die Schaltfläche ist deaktiviert, bis Topologiedaten verfügbar sind.
+Die Schaltfläche **Topology** in der Symbolleiste öffnet das Anlagenprofil und die Bus-Topologie in einem modalen Dialog. Beide werden nach jedem Datenpunkt-Scan automatisch erzeugt (siehe [Analyse der Bus-Topologie und Anlagenprofil](#bus-topology-analysis-and-plant-profile)). Die Schaltfläche ist deaktiviert, bis Topologiedaten verfügbar sind.
 
 **Sparen**
 
@@ -419,6 +436,22 @@ Ja. Bearbeiten Sie den Bundesstaat. `e3oncan.0.<DEVICE>.cmnd.udsReadByDid` und g
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (MyHomeMyData) Names of heating circuits (DIDs 627–634) are decoded in any length up to 40 bytes, also after renaming in ViCare. So far, such names were stored as raw `DeviceSpecific` data points on some devices (e.g. Vitodens). Devices with fixed length (40 bytes) keep it, values are padded when writing. Existing installations are switched on adapter start: states `06xx_DeviceSpecific` are replaced by `06xx_CentralHeating…CircuitName` - pls. check scripts using the old names. Details see [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#work-in-progress)
+* (MyHomeMyData) Data point scan removes outdated variant definitions of a device when the device matches the common definition
+* (MyHomeMyData) Data points with variable length are not written using service 0x77
+* (MyHomeMyData) Update of list of data points for E3 devices to versions 20261128 (common) and 20261127 (variants): circuit names 627–634 and DIDs 873, 875, 876 (hygiene program of the ViCare app) are marked as writable (`rw`), details see [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#work-in-progress)
+* (MyHomeMyData) Text data points (e.g. circuit names) containing a NUL character are not written
+* (MyHomeMyData) Gateway: a device scan that did not complete (e.g. the gateway restarted during its scan) is reported as failed, incl. the reset reason reported by the gateway; the list of devices is not changed. Short periods without answer of the gateway (up to 30 s) are tolerated
+* (MyHomeMyData) Fix: invalid data point numbers (e.g. typo `[627.628,629]` in `cmnd.udsReadByDid`, or in the list of data points of a schedule) created states with an empty folder name. Such commands are ignored now with a warning; invalid entries of a schedule are skipped
+* (MyHomeMyData) Fix: after a data point scan, writing was refused ("Writing not allowed") until the adapter was restarted
+
+### 1.4.0 (2026-11-25)
+* (MyHomeMyData) Plant profile: the data point scan derives the configuration of the plant (heat generator, control units, sensors, actuators, heating circuits, energy storage system) and shows it in the topology view; also stored as JSON in info.plantProfile. Detection rules after open3e-esp32 by boonkerz
+* (MyHomeMyData) Update of list of data points for E3 devices to version 20261124 (common); DID 1238 is decoded as list of the actuators and sensors of a device, details see [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#v140-2026-11-25)
+* (MyHomeMyData) Update of enumerations: new device DCIOU
+* (MyHomeMyData) Dependency updates (mqtt 5.16.1)
+
 ### 1.3.0 (2026-11-17)
 * (MyHomeMyData) Device scan and data point scan run in the background; progress and result are shown in a new scan status line below the scan buttons (states info.scanStatus and info.scanStatusHtml), the result in green on success and in red on failure. Fixes an empty device list after a device scan with admin 7.8.25 or newer, which drops answers after 30 s (ioBroker.admin#3737)
 * (MyHomeMyData) The device scan saves the list of devices to the configuration itself, and restarts the instance
@@ -442,10 +475,6 @@ Ja. Bearbeiten Sie den Bundesstaat. `e3oncan.0.<DEVICE>.cmnd.udsReadByDid` und g
 
 ### 1.1.2 (2026-07-16)
 * (MyHomeMyData) Fixed missing update of meta data (unit, description) when user changes device specific data point definition
-
-### 1.1.1 (2026-07-06)
-* (MyHomeMyData) Update of list of data points for E3 devices to version 20260705 (common)
-* (MyHomeMyData) Fixed duplicate display of variant data points in data point list of WebUI
 
 ### Older versions
 

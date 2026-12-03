@@ -3,105 +3,128 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.sainlogic/README.md
 title: ioBroker.sainlogic
-hash: ui5LKeSUWb8382OPMMp/VDeTS/H8fFlzezR8V3MHz0s=
+hash: v61r9Vy25WFPOpx/CyWdHviNcp68vPrM4/vFn3eFH2I=
 ---
 ![Logo](../../../en/adapterref/iobroker.sainlogic/admin/sainlogic.png)
 
-![NPM-Version](http://img.shields.io/npm/v/iobroker.sainlogic.svg)
+![NPM-Version](https://img.shields.io/npm/v/iobroker.sainlogic.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.sainlogic.svg)
-![Anzahl der Installationen (aktuell)](http://iobroker.live/badges/sainlogic-installed.svg)
-![Anzahl der Installationen (stabil)](http://iobroker.live/badges/sainlogic-stable.svg)
-![Abhängigkeitsstatus](https://img.shields.io/david/phifogg/iobroker.sainlogic.svg)
-![Bekannte Schwachstellen](https://snyk.io/test/github/phifogg/ioBroker.sainlogic/badge.svg)
-![NPM](https://nodei.co/npm/iobroker.sainlogic.png?downloads=true)
+![Anzahl der Installationen (aktuellste)](https://iobroker.live/badges/sainlogic-installed.svg)
+![Anzahl der Installationen (stable)](https://iobroker.live/badges/sainlogic-stable.svg)
+![Bekannte Sicherheitslücken](https://snyk.io/test/github/phifogg/ioBroker.sainlogic/badge.svg)
+![Testen und Release](https://github.com/phifogg/ioBroker.sainlogic/actions/workflows/test-and-release.yml/badge.svg)
 
-# IoBroker.sainlogic
-## Sainlogic Adapter für ioBroker
-Lesen Sie Daten von einer sainlogic-basierten Wetterstation.
+# ioBroker.sainlogic
+
+## sainlogic-Adapter für ioBroker
+
+Liest Daten von einer Wetterstation auf Basis von sainlogic aus
 
 ## Unterstützte Geräte
-Im Prinzip meldet die Firmware jedes Gerät, das mit der Sainlogic-Hardware arbeitet, als „EasyWeather Vx.x.x)“.
+
+Grundsätzlich funktioniert jedes Gerät mit sainlogic-Hardware, dessen Firmware sich üblicherweise als 'EasyWeather Vx.x.x' meldet.
 
 Bekannte funktionierende Geräte:
 
 1. ELV WS980Wifi
-1. Eurochron EFWS2900 (nur Hörermodus)
-1. Froggit WH400SE
-1. Froggit DP1500 (nur Ecowitt-Protokoll)
-1. Sainlogic WS3500 (nur Listener-Modus)
-1. WH51 Feuchtigkeitssensor
-1. Ecowitt GW1000
-1. Froggit WH3000SE (nur im Listener-Modus)
+2. Eurochron EFWS2900 (nur Listener-Modus)
+3. Froggit WH400SE
+4. Froggit DP1500 (nur Ecowitt-Protokoll)
+5. Sainlogic WS3500 (nur Listener-Modus)
+6. WH51 Feuchtigkeitssensor
+7. Ecowitt GW1000
+8. Froggit WH3000SE (nur Listener-Modus)
+9. Ecowitt WS3900A (Listener-Modus, Ecowitt-Protokoll)
 
 ## Verwendung
-Der Adapter unterstützt zwei Modi zur Anzeige der Daten Ihrer Wetterstation.
 
-Im Listener-Modus unterstützt der Adapter zusätzliche Sensoren Ihrer Wetterstation. Aktuell werden Temperatur und Luftfeuchtigkeit unterstützt. Falls Sie weitere Sensoren verwenden, erstellen Sie bitte ein GitHub-Issue und posten Sie Ihre Datenzeichenfolge. Dies hilft mir, die Funktionalität zu erweitern.
+Der Adapter unterstützt zwei Modi, um die Daten Ihrer Wetterstation anzuzeigen:
 
-### Zuhörermodus:
-Mit den neuesten Firmware-Versionen unterstützt die Wetterstation das Senden von Daten an einen benutzerdefinierten Server. Der Adapter fungiert dabei als solcher Server. Die Einrichtung erfordert zwei Schritte:
+- **Listener-Modus**: Die Wetterstation sendet ihre Daten an den Adapter (WeatherUnderground- oder Ecowitt-Protokoll).
+- **Scheduler-Modus**: Der Adapter fragt die Daten in einem festen Intervall von der Wetterstation ab (binäres WS980-Protokoll).
+
+Beide Modi können gleichzeitig aktiv sein.
+
+Im Listener-Modus unterstützt der Adapter zusätzlich Sensoren, die Ihre Wetterstation liefert, z. B. zusätzliche Temperatur-/Feuchtigkeitskanäle, Bodenfeuchte und Boden-EC (WH51, WH52), Leckageerkennung, Blitzsensoren, PM2.5/CO2-Sensoren und Regenmesser. Nummerierte Kanäle (z. B. `temp1` - `temp8`) werden als separate Kanäle angelegt. Falls Sie einen weiteren Zusatzsensor besitzen, erstellen Sie bitte ein GitHub-Issue und posten Sie Ihren Datenstring, da dies hilft, die Funktionalität zu erweitern.
+
+### Listener-Modus:
+
+Mit den neuesten Firmware-Versionen unterstützt die Wetterstation das Senden von Daten an einen benutzerdefinierten Server. Der Adapter agiert als solcher Server. Die Einrichtung erfolgt in zwei Schritten:
 
 #### Wetterstation konfigurieren
-Verwenden Sie die App „WS View“ auf Ihrem Mobilgerät, um die Wetterstation zu konfigurieren. Nehmen Sie die folgenden Einstellungen für benutzerdefinierte Servereinstellungen vor:
 
-- Server: IP-Adresse/Hostname Ihres IOBroker-Servers
-- Pfad: beliebig, merken Sie ihn sich einfach für die Adapterkonfiguration
+Verwenden Sie die App 'WS View' auf Ihrem Mobilgerät, um die Wetterstation zu konfigurieren. Nehmen Sie folgende Einstellungen für die benutzerdefinierten Server-Einstellungen vor:
 
-Hinweis: Bei einigen Stationen hat sich das Hinzufügen eines Fragezeichens am Ende des Pfades bewährt. Andere funktionieren auch ohne. Am besten probieren Sie beides aus.
+- Server: IP-Adresse/Host Ihres ioBroker-Servers
+- Pfad: beliebig, merken Sie sich ihn nur für die Adapter-Konfiguration _Hinweis:_ Bei einigen Stationen hat sich bewährt, am Ende des Pfads ein Fragezeichen anzufügen. Andere funktionieren ohne. Am besten probieren Sie beides aus.
+- Port: beliebige Zahl zwischen 1024 und 65000 (Standard ist 45000), muss auf Ihrem ioBroker-System eindeutig und frei sein
+- Station-ID: wird nicht verwendet _Hinweis:_ Manche Stationen erfordern dennoch einen beliebigen Wert.
+- Station-Schlüssel: wird nicht verwendet _Hinweis:_ Manche Stationen erfordern dennoch einen beliebigen Wert.
+- Protokolltyp: WeatherUnderground oder Ecowitt (muss mit dem im Adapter ausgewählten Protokoll übereinstimmen)
+- Upload-Intervall: beliebiger Wert, den Ihre Wetterstation unterstützt
 
-- Port: Beliebige Zahl zwischen 1024 und 65000 (Standardwert ist 45000), muss eindeutig und auf Ihrem IOBroker-System frei sein.
-- Stationskennung: nicht verwendet
-
-Hinweis: Bei einigen Stationen muss weiterhin ein Wert angegeben werden.
-
-Stationsschlüssel: nicht verwendet
-
-Hinweis: Bei einigen Stationen muss weiterhin ein Wert angegeben werden.
-
-- Protokolltyp: WeatherUnderground
-- Upload-Intervall: alles, was von Ihrer Wetterstation unterstützt wird.
+Das Ecowitt-Protokoll liefert in der Regel mehr Felder (z. B. Batteriezustände, zusätzliche Sensoren) als WeatherUnderground. Manche Stationen senden Daten nur mit einem der beiden Protokolle, siehe [Stationsspezifische Informationen](#station-specific-infos).
 
 #### Listener konfigurieren
-Wählen Sie in der Instanzkonfiguration den Tab „Listener“ und stellen Sie Folgendes ein:
 
-- Aktiv: wahr
-- IP: Wählen Sie die IP-Adresse Ihres IOBrokers, mit der sich die Wetterstation verbinden soll (Standardwert ist 0.0.0.0, um alle IP-Adressen zuzulassen). Dies ist hauptsächlich relevant, wenn Sie mehrere Netzwerke verwenden; andernfalls ist der Standardwert ausreichend.
-- Port: Geben Sie denselben Port wie in der WS View-App ein.
-- Pfad: Geben Sie denselben Pfad wie in der WS View-App ein.
-- Weiterleitungs-URL: Wenn Sie die empfangenen Daten an einen anderen Empfänger weiterleiten möchten, können Sie eine zusätzliche Adresse angeben. Beispielsweise können Sie Daten im WU-Format empfangen und diese dennoch an WeatherUnderground weiterleiten.
+Wählen Sie in der Instanzkonfiguration den Tab 'Listener' und nehmen Sie folgende Einstellungen vor:
 
-Hinweis: Die Weiterleitungs-URL muss mit einem abschließenden Fragezeichen (?) enden. Beispiel: https://weatherstation.wunderground.com/weatherstation/updateweatherstation.php?
+- Aktiv: true
+- IP: Wählen Sie die IP-Adresse Ihres ioBroker-Systems, mit der sich die Wetterstation verbinden kann (Standard ist 0.0.0.0, um alle IPs zuzulassen). Dies ist vor allem relevant, wenn Sie mehrere Netzwerke haben; ansonsten genügt der Standard.
+- Port: Geben Sie denselben Port ein wie in der App WS View
+- Pfad: Geben Sie denselben Pfad ein wie in der App WS View
+- Protokoll: Wunderground oder Ecowitt, wie in der App WS View
+- Weiterleitungs-URL: Wenn Sie die empfangenen Daten an einen anderen Empfänger weiterleiten möchten, können Sie eine zusätzliche Adresse angeben. Z. B. können Sie Daten im WU-Format empfangen und diese dennoch an WeatherUnderground weiterleiten wollen.
+
+_Hinweis_: Die Weiterleitungs-URL muss mit einem abschließenden Fragezeichen (?) enden. Beispiel: <https://weatherstation.wunderground.com/weatherstation/updateweatherstation.php>?
+
+Speichern. Der Listener wird gestartet und wartet auf eingehende Verbindungen. Je nach Intervall sollten Sie im Log eine Meldung ' Listener received update: ...' mit den Daten sehen.
+
+### Scheduler-Modus:
+
+Wenn Ihre Wetterstation das Abrufen von Daten unterstützt, können Sie den Scheduler entsprechend konfigurieren. Das verwendete Protokoll basiert auf der [WS980-Dokumentation](https://github.com/RrPt/WS980).
+
+#### Scheduler konfigurieren
+
+Wählen Sie in der Instanzkonfiguration den Tab 'Scheduler' und nehmen Sie folgende Einstellungen vor:
+
+- Aktiv: true
+- IP: Wählen Sie die IP-Adresse Ihrer Wetterstation. Stellen Sie sicher, dass die IP-Adresse fest vergeben ist und sich nicht ändert.
+- Port: Geben Sie den Port ein, mit dem verbunden werden soll (Standard ist 45000)
+- Intervall: Geben Sie ein Intervall in Sekunden ein (empfohlen werden mindestens 10 Sekunden, um System und Netzwerk nicht zu überlasten)
+- Get ... : Wählen Sie, welche Daten abgefragt werden sollen (Firmware, aktuelle Werte, Max-/Min-Werte, tägliche Max-/Min-Werte)
 
 Speichern.
-Der Listener startet und wartet auf eingehende Verbindungen. Entsprechend Ihrem Intervall sollte im Protokoll die Meldung „Listener erhielt Aktualisierung: ...“ mit den Daten erscheinen.
 
-### Planungsmodus:
-Wenn Ihre Wetterstation das Abrufen von Daten unterstützt, können Sie den Scheduler entsprechend konfigurieren. Das verwendete Protokoll basiert auf [WS980-Dokumentation](https://github.com/RrPt/WS980).
+Der Scheduler startet und verbindet sich nach dem ersten Intervall mit der Wetterstation. Im Log sollten Sie eine Meldung wie 'Scheduler pulling for new data' sehen. Wenn Sie den Log-Modus auf debug setzen, sehen Sie außerdem die empfangenen Datenstrings.
 
-#### Konfigurieren Sie den Scheduler
-Wählen Sie in der Instanzkonfiguration die Registerkarte „Scheduler“ und stellen Sie Folgendes ein:
+Werte, die die Station als "kein Wert" meldet (alle Bits gesetzt, z. B. `0xffff`), werden verworfen (im Debug-Log sichtbar). Werte außerhalb eines plausiblen Bereichs werden verworfen und als Warnung protokolliert.
 
-- Aktiv: wahr
-- IP: Wählen Sie die IP-Adresse Ihrer Wetterstation. Stellen Sie sicher, dass die IP-Adresse fest ist und sich nicht ändert.
-- Port: Geben Sie den Port ein, zu dem die Verbindung hergestellt werden soll (Standard ist 45000)
-- Intervall: Geben Sie ein Intervall in Sekunden ein (ich empfehle mindestens 10 Sekunden, um das System oder das Netzwerk nicht zu überlasten).
+### Gateway (WFC01-Bewässerungstimer)
 
-Speichern.
+Wenn Sie ein Ecowitt-Gateway mit WFC01-Bewässerungstimern verwenden, geben Sie die IP-Adresse des Gateways als 'Gateway IP Address' im Tab 'Scheduler' ein. Das Gateway wird im Scheduler-Intervall abgefragt, daher muss der Scheduler aktiviert sein. Jedes Gerät wird als Kanal `gateway.<device id>` mit seinem Status sowie den Werten für Durchfluss und Wasserverbrauch angelegt. Die Datenpunkte sind schreibgeschützt.
 
-Der Scheduler startet und verbindet sich nach dem ersten Intervall mit der Wetterstation. Im Protokoll sollte eine Meldung wie „Scheduler ruft neue Daten ab“ erscheinen. Im Debug-Modus des Protokolls werden auch die empfangenen Datenstrings angezeigt.
+### Einheiten
+
+Im Tab 'Unit Settings' können Sie die Anzeigeeinheit für Regen (mm, in), Temperatur (°C, °F), Luftdruck (hPa, inHg, mmHg), Windgeschwindigkeit (km/h, mph, m/s, knots, fpm) und Sonnenstrahlung (lx, W/m²) auswählen. Bestehende Datenpunkte und ihre aktuellen Werte werden umgerechnet, wenn die Einheit geändert wird.
 
 ## Stationsspezifische Informationen
-### Froggit DP1500
-Anscheinend sendet diese Station keine Daten, wenn WeatherUnderground als Protokoll ausgewählt ist. Mit Ecowitt funktioniert sie einwandfrei.
 
-### Eurochron EFWS290
-Die Station reagiert nicht auf Befehle des Programmplaners, daher wird nur der Zuhörermodus unterstützt.
+### Froggit DP1500
+
+Offenbar sendet diese Station keine Daten, wenn WeatherUnderground als Protokoll gewählt ist. Mit Ecowitt funktioniert sie korrekt.
+
+### Eurochron EFWS2900
+
+Die Station antwortet nicht auf Scheduler-Befehle, daher wird nur der Listener-Modus unterstützt.
 
 ### Sainlogic WS3500
-Die Station reagiert nicht auf Befehle des Programmplaners, daher wird nur der Zuhörermodus unterstützt.
+
+Die Station antwortet nicht auf Scheduler-Befehle, daher wird nur der Listener-Modus unterstützt.
 
 ## Credits
-Ein Dankeschön geht an: lemuba, StrathCole, Glasfaser, Latzi: für das unermüdliche Testen meiner Bugs :) Lisa für ihre [Code zur Umrechnung von Windgraden in einer Kurszeile](https://www.programmieraufgaben.ch/aufgabe/windrichtung-bestimmen/ibbn2e7d)
+
+Danksagung geht an: lemuba, StrathCole, Glasfaser, Latzi: für das unermüdliche Testen meiner Fehler :) Lisa für den [Code zur Umrechnung von Windgraden in eine Himmelsrichtung](https://www.programmieraufgaben.ch/aufgabe/windrichtung-bestimmen/ibbn2e7d)
 
 ## Changelog
 
@@ -109,28 +132,50 @@ Ein Dankeschön geht an: lemuba, StrathCole, Glasfaser, Latzi: für das unermüd
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 1.1.1 (2025-12-29)
+### 1.6.0 (2026-11-30)
+- Updated binary-parser to 3.0.0; Node.js 22.12 or newer is required now
+- Listener: values the station reports as -9999 for sensors that are not connected are discarded instead of producing warnings on every update (#171)
 
-Changed max values for distance sensore (#262)
+### 1.5.0 (2026-11-28)
+- Fixed values being rejected as out of range when a non-default display unit is used (e.g. temperatures above 80 °F, wind speeds above 1000 fpm). Limits are now converted to the display unit and updated on existing datapoints, also when the unit setting is changed
+- Scheduler: values the station reports as "no value" (e.g. UV raw 0xffff) are discarded
+- Tightened plausibility limits for UV raw and solar radiation, added limits for 24h rain, yearly piezo rain, total rain and VPD
+- New datapoints are created with the configured display unit right away
+- mmHg can now be selected as pressure unit; inHg is shown with 2 decimals
+- Fixed names of event and hourly rain datapoints
+- Removed the unused UV unit setting
+- Type checking (tsc) is now part of CI
 
-### 1.1.0 (2025-12-24)
+### 1.4.0 (2026-11-28)
+- #379 Added WS3900A Ecowitt listener fields: rain of the last 24h (last24hrain), VPD, console battery voltage, heap and interval
+- Added heat index (heatindex) to current and max values in scheduler mode
+- Fixed missing scheduler values: time of daily max UV index (uvi_time) and daily min relative pressure
+- Fixed rain display in inches: values are now shown with 2 decimals; small amounts were previously rounded to 0
+- Fixed swapped units of the water leak distance (depth_ch, now mm) and the leak sensor battery (ldsbatt, now V). Existing datapoints are corrected automatically
+- water_action (WFC01 gateway) is now read-only: writing was never implemented and had no effect. Existing datapoints are switched to read-only automatically
+- Temperature unit changes are now also applied to numbered channels (e.g. temp1 - temp8)
+- Listener: ignores invalid forward URLs instead of failing, no longer forwards internal fields, limits request size to 1 MB and shuts down cleanly
+- Scheduler: handles responses split over several TCP packets, adds a 10 s connection timeout and no longer queries a gateway when no gateway address is set
+- Improved stability: fewer database lookups per update, no more errors for unknown fields, failed gateway requests are logged instead of crashing
+- Updated dependencies
 
-Added deploy job for release script
-Changed to Admin UI to jsonConfig
+### 1.3.0 (2026-11-10)
+- #331 Added WH51 raw soil moisture AD values (soilad1 - soilad16)
+- #319 Added WH52 / DP110 soil sensor (moisture, temperature, EC, AD values, battery)
+- Added WN20 rain gauge battery voltage (wn20batt)
+- Fixed channel numbers 10 and higher being mapped to the wrong channel (e.g. soilmoisture12 overwrote channel 2)
+- Restored automated npm deploy via trusted publishing
+- Updated @iobroker/testing to 6.3.1
 
-### 1.0.17 (2025-12-23)
-
-Updates for releasescript changelog logic
-
-### 1.0.16
-
-Typo in io-package.json
+### 1.2.12 (2026-11-02)
+- #374 Change type if info
+- Dependabot updates
 
 ## License
 
 MIT License
 
-Copyright (c) 2025 Fogg <foggch@gmail.com>
+Copyright (c) 2025-2026 Fogg <foggch@gmail.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

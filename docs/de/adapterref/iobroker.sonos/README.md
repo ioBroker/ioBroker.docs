@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.sonos/README.md
 title: ioBroker.sonos
-hash: gM0YmoFnBxNpOqFITz5ZKr/SWkQbQTUBzbTKR01RBj4=
+hash: tElIBa6/VVM1mG861T1DHJVjVv/V0/tzSjmH53JZ10g=
 ---
 ![Logo](../../../en/adapterref/iobroker.sonos/admin/sonos.png)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/sonos-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.sonos.svg)
-![Test und Freigabe](https://github.com/ioBroker/ioBroker.sonos/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/ioBroker/ioBroker.sonos/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/sonos/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.sonos.svg)
 
@@ -128,11 +128,11 @@ Im Adminbereich erscheint die Seite auch als Kachel in der Übersicht, neben den
 ## Umgang mit Gruppen
 
 - Bundesstaaten für die Verwaltung von SONOS-Gruppen:
-  - ** `coordinator` ** : Den Koordinator festlegen/abrufen, also das SONOS-Gerät, das als Master fungiert und die Gruppe koordiniert. Hierfür wird die IP-Adresse (der Kanalname) des SONOS-Geräts benötigt, das als Koordinator fungieren soll, jedoch mit einem Unterstrich. `_` statt Punkt `.` Verwenden Sie beispielsweise `192_168_0_100` für IP-Adresse `192.168.0.100` Wenn das Gerät keiner Gruppe angehört, entspricht der Wert dem eigenen Kanalnamen (IP-Adresse).
-  - ** `group_volume` ** : das Volumen der Gruppe
-  - ** `group_muted` ** : Stummschaltungsstatus der Gruppe.
-  - ** `add_to_group` ** Fügen Sie dem SONOS-Gerät, unter dem dieser Status angezeigt wird, ein bestimmtes SONOS-Gerät hinzu. Verwenden Sie die IP-Adresse mit Unterstrichen (siehe oben).
-  - ** `remove_from_group` **&#x45;ntfernen Sie ein bestimmtes SONOS-Gerät aus dem SONOS-Gerät, unter dem dieser Status registriert ist. Verwenden Sie die IP-Adresse mit Unterstrichen (siehe oben).
+  - ** `coordinator` **: setzt bzw. liest den Koordinator, also das SONOS-Gerät, das der Master ist und die Gruppe koordiniert. Dafür wird die IP-Adresse (Kanalname) des SONOS-Geräts benötigt, das Koordinator sein soll, jedoch mit Unterstrich `_` statt Punkt `.`, also zum Beispiel `192_168_0_100` für die IP-Adresse `192.168.0.100`. Gehört das Gerät keiner Gruppe an, entspricht der Wert dem eigenen Kanalnamen (IP).
+  - ** `group_volume` **: die Lautstärke der Gruppe
+  - ** `group_muted` **: Stummschaltungsstatus der Gruppe.
+  - ** `add_to_group` **: Fügt ein bestimmtes SONOS-Gerät dem SONOS-Gerät hinzu, unter dem sich dieser Datenpunkt befindet. Verwenden Sie die IP-Adresse mit Unterstrichen (siehe oben).
+  - ** `remove_from_group` **: Entfernt ein bestimmtes SONOS-Gerät von dem SONOS-Gerät, unter dem sich dieser Datenpunkt befindet. Verwenden Sie die IP-Adresse mit Unterstrichen (siehe oben).
 
 \*) Diese Statusangaben werden aktualisiert, wenn Änderungen in der SONOS-App vorgenommen werden.
 
@@ -140,8 +140,8 @@ Im Adminbereich erscheint die Seite auch als Kachel in der Übersicht, neben den
 
 Zwei in der SONOS App mit einem Raum gekoppelte Lautsprecher – einer spielt links, der andere rechts – werden nur über einen der beiden gesteuert, der andere wird von SONOS ausgeblendet. Jeder Kanal zeigt an, ob sein Lautsprecher zu einem Paar gehört.
 
-- ** `pair_role` ** : `left` oder `right` für einen Lautsprecher eines Stereopaares, ansonsten leer
-- ** `pair_partner` ** : der andere Sprecher des Paares, als IP-Adresse mit Unterstrichen wie `coordinator` z.B. `192_168_1_21`
+- ** `pair_role` **: `left` oder `right` für einen Lautsprecher eines Stereopaars, sonst leer
+- ** `pair_partner` **: der andere Lautsprecher des Paars als IP-Adresse mit Unterstrichen wie `coordinator`, z. B. `192_168_1_21`
 
 Der Kanal eines gekoppelten Lautsprechers erhält im Objektbaum eine Beschreibung, die seinen Partner benennt und angibt, welcher der beiden das Paar steuert. Der ausgeblendete Lautsprecher meldet keine Wiedergabe und keine Lautstärkeregelung und nimmt keine Befehle entgegen: Verwenden Sie den Kanal seines Partners. Er benötigt keinen eigenen Kanal; falls er einen besitzt, nur `alive` und was zum Gerät selbst gehört -`led`, `button_lock`, die Batterie - funktionieren Sie dort.
 
@@ -149,16 +149,16 @@ Der Kanal eines gekoppelten Lautsprechers erhält im Objektbaum eine Beschreibun
 
 Lautsprecher mit Akku – Move und Roam – erhalten zwei weitere Statusmeldungen, sobald sie diese melden:
 
-- ** `battery_level` ** : die Gebühr in Prozent
-- ** `battery_charging` ** : `true` während sich der Lautsprecher auf seiner Ladestation befindet oder an eine USB-Stromversorgung angeschlossen ist
+- ** `battery_level` **: der Ladestand in Prozent
+- ** `battery_charging` **: `true`, solange der Lautsprecher auf seiner Ladestation steht oder über USB mit Strom versorgt wird
 
 Der Batteriestand wird alle 5 Minuten ausgelesen. Ein Lautsprecher im Ruhemodus behält seine letzten Werte bei. `alive` zeigt an, ob sie aktuell sind. Nur die S2-Firmware meldet den Akku auf diese Weise.
 
 ## Status-LED, Tastensperre und Sleep-Timer
 
-- ** `led` ** : Schaltet die Status-LED des Lautsprechers ein oder aus
-- ** `button_lock` ** : `true` Sperrt die Tasten am Lautsprecher
-- ** `sleep_timer` ** : Minuten bis zum Ende der Spielzeit der Gruppe. Geben Sie die Minuten an, um den Sleep-Timer einzustellen. `0` Um es zu stornieren. Es gehört zur Gruppe, daher wird bei allen Sprechern der Gruppe die gleiche Zeit angezeigt, und wenn man es bei einem von ihnen einträgt, wird es für die gesamte Gruppe festgelegt.
+- ** `led` **: schaltet die Status-LED des Lautsprechers ein oder aus
+- ** `button_lock` **: `true` sperrt die Tasten am Lautsprecher
+- ** `sleep_timer` **: Minuten, bis die Gruppe die Wiedergabe beendet. Schreiben Sie die Minuten, um den Sleep-Timer zu setzen, `0`, um ihn abzubrechen. Er gehört zur Gruppe, daher zeigt jeder Lautsprecher der Gruppe dieselbe Zeit an, und ein Schreibzugriff auf einen beliebigen davon setzt sie für die gesamte Gruppe.
 
 `led` Und `button_lock` Sie werden erstellt, sobald ein Gerät sie meldet, daher erhält ein Gerät ohne Tasten keine `button_lock` Sie werden alle 5 Minuten vorgelesen. `sleep_timer` jede Minute.
 
@@ -170,17 +170,17 @@ Die Alarme der SONOS-App sind unter `sonos.0.alarms`, ein Kanal pro Alarm, benan
 
 Jeder Alarm hat diese Zustände, alle bis auf `next_start` kann geschrieben werden:
 
-- ** `enabled` ** : Schaltet den Alarm ein oder aus
-- ** `time` ** : Startzeit als `hh:mm`, in der Ortszeit des SONOS-Haushalts
-- ** `recurrence` ** : `ONCE`, `DAILY`, `WEEKDAYS`, `WEEKENDS` oder `ON_` gefolgt von den Tagen, wobei 0 für Sonntag steht: `ON_135` Ringe am Montag, Mittwoch und Freitag
-- ** `duration` ** : wie lange der Alarm ertönt, `hh:mm`
-- ** `volume` ** : 0 bis 100
-- ** `room` ** Der Raum, aus dem der Alarm ertönt; geben Sie den Namen oder die IP-Adresse eines anderen Lautsprechers ein, um den Alarm dorthin zu verschieben.
-- ** `source` ** : Was der Wecker abspielt; geben Sie den Titel eines SONOS-Favoriten, eine URI oder ein `SONOS Chime`
-- ** `play_mode` ** : `NORMAL`, `REPEAT_ALL`, `SHUFFLE_NOREPEAT` oder `SHUFFLE` (mischen und wiederholen)
-- ** `include_grouped` ** Die mit dem Raum gruppierten Räume spielen ebenfalls den Alarm ab.
-- ** `next_start` ** : wenn der Alarm das nächste Mal klingelt, als Zeitstempel in Millisekunden; `null` während es deaktiviert ist
-- ** `delete` ** : Löscht den Alarm
+- ** `enabled` **: schaltet den Wecker ein oder aus
+- ** `time` **: Startzeit als `hh:mm`, in der Ortszeit des SONOS-Haushalts
+- ** `recurrence` **: `ONCE`, `DAILY`, `WEEKDAYS`, `WEEKENDS` oder `ON_`, gefolgt von den Tagen, 0 ist Sonntag: `ON_135` weckt am Montag, Mittwoch und Freitag
+- ** `duration` **: wie lange der Wecker spielt, `hh:mm`
+- ** `volume` **: 0 bis 100
+- ** `room` **: der Raum, der den Wecker abspielt; schreiben Sie den Namen oder die IP-Adresse eines anderen Lautsprechers, um den Wecker dorthin zu verschieben
+- ** `source` **: was der Wecker abspielt; schreiben Sie den Titel eines SONOS-Favoriten, eine URI oder `SONOS Chime`
+- ** `play_mode` **: `NORMAL`, `REPEAT_ALL`, `SHUFFLE_NOREPEAT` oder `SHUFFLE` (Zufallswiedergabe und Wiederholung)
+- ** `include_grouped` **: die Räume, die mit dem Raum gruppiert sind, spielen den Wecker ebenfalls ab
+- ** `next_start` **: wann der Wecker das nächste Mal klingelt, als Zeitstempel in ms; `null`, solange er deaktiviert ist
+- ** `delete` **: löscht den Wecker
 
 Um einen Alarm zu erstellen, schreiben Sie JSON an `sonos.0.alarms.create`. Nur `room` Und `time` sind erforderlich, die anderen Einstellungen sind wie die oben genannten Zustände benannt:
 
@@ -190,7 +190,7 @@ Um einen Alarm zu erstellen, schreiben Sie JSON an `sonos.0.alarms.create`. Nur 
 
 Die nicht ausgewählten Einstellungen beginnen mit „täglich“, „für eine Stunde“ und dem SONOS-Gong in Lautstärke 20.
 
-Jeder Lautsprecher hat außerde&#x6D;** `alarm_next` ** Wenn der nächste aktivierte Alarm im Zimmer ertönt. Ein Skript kann dies beispielsweise nutzen, um zehn Minuten vor dem Beginn der Musik ein Wecklicht einzuschalten:
+Jeder Lautsprecher hat außerdem ** `alarm_next` **: wann der nächste aktivierte Wecker seines Raums klingelt. Ein Skript kann diesen Wert zum Beispiel nutzen, um zehn Minuten vor Beginn der Musik ein Weckerlicht einzuschalten:
 
 ```js
 let timer;
@@ -206,7 +206,14 @@ on({ id: 'sonos.0.root.192_168_1_50.alarm_next' }, obj => {
 
 ## Für KI-Agenten
 
-`sendTo('sonos.0', 'help', {})` Antworten `{ help: '...', commands: [{ command, write }] }`: ein Text für einen KI-Agenten (z. B. ioBroker.pi-agent oder den MCP-Server mit `send_to`) das die Sprecher und ihre Zustände, Gruppen, Favoriten und Wiedergabelisten beschreibt, das Durchsuchen der Musikbibliothek und der Musikdienste mit `media_browse` Und `media_play` Ankündigungen, Alarme und Meldungen sowie das weitere Vorgehen (Räume statt Kanäle, Änderungen nur auf Anfrage, Ergebnis überprüfen). `commands` listet die Nachrichten auf, `write: true` für diejenigen, die etwas verändern (`send` Eine unbekannte Nachricht antwortet `{ error, commands }` mit der Liste aller Nachrichten; bevor es mit der Nachricht selbst antwortete.
+`sendTo('sonos.0', 'help', {})` antwortet mit `{ help: '...', commands: [{ command, write }] }`: ein Text für einen KI-Agenten (z. B. ioBroker.pi-agent oder der MCP-Server mit `send_to`), der die Lautsprecher und ihre Zustände, Gruppen, Favoriten und Playlists beschreibt, das Durchsuchen der Musikbibliothek und der Musikdienste mit `media_browse` und `media_play`, Durchsagen, die Wecker und die Nachrichten sowie beschreibt, wie zu handeln ist (Räume statt Kanäle, Änderungen nur auf Anfrage, Ergebnis prüfen). `commands` listet die Nachrichten auf, `write: true` für diejenigen, die etwas ändern (`send`, `play`, `playSound`). Eine unbekannte Nachricht wird mit `{ error, commands }` beantwortet, und zwar mit der Liste aller Nachrichten; zuvor wurde mit der Nachricht selbst geantwortet.
+
+Die Nachrichten `getPlayers`, `getMedia`, `play` und `playSound` folgen dem gemeinsamen Befehlskatalog von ioBroker.assistant (in `commands` mit `standard` markiert), sodass jeder Player-Adapter auf dieselbe Weise aufgerufen werden kann:
+
+- `getPlayers` antwortet mit `{ players: [{ id, name, room, roomId, online, active, kinds }] }`.
+- `getMedia { list: "favorites" | "playlists", search?, limit?, offset? }` antwortet mit `{ items: [{ type, uri, name, image? }] }`.
+- `play { uri?, device?, positionSec?, shuffle? }` spielt ein Element von `getMedia`, eine URL ab oder setzt die Wiedergabe fort, und antwortet mit `{ ok: true, device }`, wenn der Lautsprecher abspielt (`pending: true` nach 12 s) oder `{ error, reason }`.
+- `playSound { url | file, device?, room?, volume? }` spielt einen Sound wie `tts` auf einem Lautsprecher, den Lautsprechern eines Raums oder auf allen ab und antwortet mit `{ ok: true, devices }`, wann er abgespielt wurde.
 
 ## Verwendung mit dem sayIt-Adapter
 
@@ -220,7 +227,7 @@ Kann der Lautsprecher eine Datei nicht abspielen – weil er die URL nicht laden
 
 Nutzungszustände `favorites_list_html` Und `queue_html` Mit einem einfachen HTML-Widget in VIS lassen sich Wiedergabelisten und die aktuelle Wiedergabeliste anzeigen. Durch Klicken auf eine Zeile wird die entsprechende Wiedergabeliste oder der Titel sofort abgespielt.
 
-Schreiben `favorites_set` oder `playlist_set` Startet die Favoriten- oder Wiedergabeliste. Festlege&#x6E;** `autoplay` ** des Sprechers zu `false` nur laden, ohne die Wiedergabe zu starten (Standardeinstellung) `true`).
+Durch Schreiben von `favorites_set` oder `playlist_set` wird der Favorit bzw. die Playlist gestartet. Setzen Sie ** `autoplay` ** des Lautsprechers auf `false`, um ihn nur zu laden, ohne die Wiedergabe zu starten (Standard: `true`).
 
 Für eine eigene Benutzeroberfläche sind dieselben Listen als JSON verfügbar: `favorites_list_array`, `playlist_list_array` Und `queue_array` Die `queue` Verbindet die Spuren mit einem Komma und kann nicht zuverlässig wieder getrennt werden, daher verwenden Sie `queue_array` - es trägt eins `{ artist, title, album, cover }` Eintrag pro Spur, und der Index eines Eintrags ist der Wert für `current_track_number` Formatieren Sie die Tabelle mit den folgenden CSS-Klassen:
 
@@ -362,6 +369,12 @@ Wenn Sie es ausprobieren, sind folgende Anwendungsfälle interessant: Gruppierun
 -->
 
 ## Changelog
+### 4.8.1 (2026-11-23)
+* (@GermanBluefox) Updated `@iobroker/testing` to 6.3.3: the integration tests stop the adapter again with js-controller 8.0.0-alpha.23 and newer, which blocked the release of 4.8.0
+
+### 4.8.0 (2026-11-23)
+* (@GermanBluefox) Added the standard commands of the shared catalog: media.getPlayers, media.getMedia, media.play, speech.playSound
+
 ### 4.7.0 (2026-11-19)
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
 * (@GermanBluefox) Fixed the adapter stopping with "XmlError: Attribute value expected" when a speaker reports `<Cloud queue error>` (a queue of a streaming service started from the SONOS app that cannot be resumed): the value is kept as text and the rest of the event is processed. Reported to the library as [svrooij/node-sonos-ts#235](https://github.com/svrooij/node-sonos-ts/issues/235)
@@ -374,18 +387,6 @@ Wenn Sie es ausprobieren, sind folgende Anwendungsfälle interessant: Gruppierun
 
 ### 4.5.1 (2026-11-04)
 * (@GermanBluefox) Fixed "Cannot process transport-state: Parameter "timeout" needs to be of type "number"": settings saved by the old admin page hold the update interval of the elapsed time as a string, which js-controller rejects. The error aborted every update of the playback, so title, artist and cover stayed at the first track after a restart
-
-### 4.5.0 (2026-11-04)
-* (@GermanBluefox) Stereo pairs are marked: `pair_role` (`left`/`right`) and `pair_partner` tell which speakers belong together, and the description of the channel says which of the two SONOS controls the pair through. The hidden speaker of a pair never got values and ignored commands without telling why - a command written to it now names the channel to use instead
-* (@GermanBluefox) A speaker that replaces another one at the same IP address takes over its channel once the old speaker is no longer part of the SONOS system. Since 4.4.0 the new speaker got no channel and the old channel stayed empty without a word in the log (#140)
-
-### 4.4.0 (2026-11-04)
-* (@GermanBluefox) A speaker that gets a new IP address keeps its channel and states: the channel is bound to the serial id of the speaker the first time it is found, and another speaker that gets the old address does not take it over (#140)
-* (@GermanBluefox) Errors of the `sonos-discovery` backend appear in the ioBroker log: the library wrote them to the console, so an event it could not process - which then never reached the states - left no trace (#177)
-* (@GermanBluefox) TTS (sayIt): a file the speaker cannot play, no longer leaves the volume at 0 and blocks every further announcement until a restart - the state before TTS is restored and the next announcement is played (#176)
-* (@GermanBluefox) A track without a cover of its own shows the cover of what was started - the station logo or the art Alexa sends along with Amazon Music and Sonos Radio. Only real images are cached as cover: an audio file or a stream answered for the cover URL shows the default cover instead of a broken one, and an aborted download no longer stays in the cache (#64)
-* (@GermanBluefox) A speaker that leaves a group no longer keeps the playback of the group (`state_simple` stayed `true`, the title of the group was shown): after the topology change its own state is read again (#121)
-* (@GermanBluefox) vis-2 player: the tabs of the source selection always fit into the widget - without room for the labels they show the icons only - and the mute button moved into the volume row instead of wrapping into a line of its own
 
 Older changes can be found in CHANGELOG_OLD.md
 

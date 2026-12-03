@@ -1,14 +1,15 @@
 ---
+chapters: {"pages":{"en/adapterref/iobroker.dwd/README.md":{"title":{"en":"ioBroker.dwd"},"content":"en/adapterref/iobroker.dwd/README.md"},"en/adapterref/iobroker.dwd/docs/en/README.md":{"title":{"en":"DWD widgets"},"content":"en/adapterref/iobroker.dwd/docs/en/README.md"}}}
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.dwd/README.md
 title: ioBroker.dwd
-hash: ZdGwkbg3gFHRIb4H9JgzC+Aqp0KqK0C1N7koIVpcmqU=
+hash: hgnp9YSaez3j0FnqU11qy+hYsQQOA8TpM9BcVPoJ9LQ=
 ---
 ![Логотип](../../../en/adapterref/iobroker.dwd/admin/dwd.png)
 
-![Количество установок](http://iobroker.live/badges/dwd-stable.svg)
-![Версия NPM](http://img.shields.io/npm/v/iobroker.dwd.svg)
+![Количество установок](https://iobroker.live/badges/dwd-stable.svg)
+![Версия NPM](https://img.shields.io/npm/v/iobroker.dwd.svg)
 ![Тестирование и выпуск](https://github.com/ioBroker/iobroker.dwd/workflows/Test%20and%20Release/badge.svg)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/dwd/svg-badge.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.dwd.svg)
@@ -16,8 +17,6 @@ hash: ZdGwkbg3gFHRIb4H9JgzC+Aqp0KqK0C1N7koIVpcmqU=
 # ioBroker.dwd
 
 Авторское право Deutscher Wetterdienst
-
-Адаптер позволяет получить Wetterwarnungen vom deutschen Wetterdienst по ссылке JSON.
 
 Этот адаптер загружает предупреждения о погоде от немецкой метеорологической службы через JSON-ссылку.
 
@@ -29,28 +28,22 @@ hash: ZdGwkbg3gFHRIb4H9JgzC+Aqp0KqK0C1N7koIVpcmqU=
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22 now
+### 3.1.1 (2026-12-01)
+- (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
+- (@GermanBluefox) Added a warning message for users updating from 2.x to 3.x (#334)
+- (@GermanBluefox) Dependencies have been updated
 
-### 2.8.7 (2026-05-19)
-* (arteck) fix invalid JSON
-* (arteck) add info.lastUpdate
-* (arteck) add eslint
-* (arteck) Dependencies have been updated
-* (arteck) fix hint dp in widget
+### 3.1.0 (2026-11-09)
+- (@GermanBluefox) Added the web component `<iob-dwd-warnings>` for Aura, admin and other hosts of `@iobroker/web-components` (`common.webComponents`), see the [documentation](/#/docs/adapterref/iobroker.dwd/docs/en/README.md#web-component-iob-dwd-warnings); the devices tile got a translated name
 
-### 2.8.5 (2023-06-15)
-* (Quarkmax) added the hint for warning instructions
+### 3.0.3 (2026-11-01)
+- (@GermanBluefox) Removed `process.exit` from the code
 
-### 2.8.3 (2022-03-23)
-* (Apollon77) Do not add unused warning0
+### 3.0.2 (2026-11-01)
+- (@GermanBluefox) Network errors while reading warnings.json are logged as warning instead of error (#319)
 
-### 2.8.2 (2022-03-22)
-* (Apollon77) Add instruction text to warning data
-* (Apollon77) Check missing objects and add them
-
-### 2.7.7 (2021-07-01)
-* (Apollon77) Fix start/end dates
+### 3.0.1 (2026-10-27)
+- (@GermanBluefox) A truncated JSONP answer of the DWD (no closing `}`) no longer hangs the adapter in an endless loop, it is logged as a parse error
 
 ## License
 

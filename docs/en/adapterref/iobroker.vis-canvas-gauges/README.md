@@ -46,7 +46,7 @@ Every widget with its settings and screenshots: [English](/#/docs/adapterref/iob
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 1.1.0 (2026-12-02)
 * (bluefox) All four widgets were ported to vis-2 as React widgets, without jQuery
 * (bluefox) Added the widget "Progress" - a plain bar for a battery, a tank or a humidity (vis-2 only)
 * (bluefox) The widgets follow the dark theme of vis-2: plate, scale, texts, rings and the track of the bar adapt, while the needle and the colour of the bar keep their meaning. Widgets placed before this version keep their look
@@ -73,12 +73,6 @@ Every widget with its settings and screenshots: [English](/#/docs/adapterref/iob
 
 ### 0.1.3 (2016-10-06)
 * (bluefox) fix highlights if min not zero
-
-### 0.1.2 (2016-09-30)
-* (bluefox) translate english
-
-### 0.1.0 (2016-09-26)
-* (bluefox) initial checkin
 
 ## License
  Copyright (c) 2016-2026 bluefox https://github.com/GermanBluefox

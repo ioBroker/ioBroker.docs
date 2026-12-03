@@ -1,0 +1,27 @@
+---
+chapters: {"pages":{"en/adapterref/iobroker.philips-air-cloud/README.md":{"title":{"en":"ioBroker.philips-air-cloud"},"content":"en/adapterref/iobroker.philips-air-cloud/README.md"},"en/adapterref/iobroker.philips-air-cloud/docs/cloud.md":{"title":{"en":"Philips Cloud connection"},"content":"en/adapterref/iobroker.philips-air-cloud/docs/cloud.md"},"en/adapterref/iobroker.philips-air-cloud/docs/protocols/README.md":{"title":{"en":"Philips device connections"},"content":"en/adapterref/iobroker.philips-air-cloud/docs/protocols/README.md"},"en/adapterref/iobroker.philips-air-cloud/docs/devices/cx3550.md":{"title":{"en":"Philips/Versuni CX3550/01 - local CoAP"},"content":"en/adapterref/iobroker.philips-air-cloud/docs/devices/cx3550.md"},"en/adapterref/iobroker.philips-air-cloud/docs/devices/cx7550.md":{"title":{"en":"Philips/Versuni CX7550/01 - local CoAP"},"content":"en/adapterref/iobroker.philips-air-cloud/docs/devices/cx7550.md"},"en/adapterref/iobroker.philips-air-cloud/docs/README.md":{"title":{"en":"Documentation"},"content":"en/adapterref/iobroker.philips-air-cloud/docs/README.md"},"en/adapterref/iobroker.philips-air-cloud/docs/protocols/account-authentication.md":{"title":{"en":"Home.ID / OneID authentication reconstruction"},"content":"en/adapterref/iobroker.philips-air-cloud/docs/protocols/account-authentication.md"},"en/adapterref/iobroker.philips-air-cloud/docs/protocols/da-iot-mqtt.md":{"title":{"en":"Philips DA IoT cloud connections"},"content":"en/adapterref/iobroker.philips-air-cloud/docs/protocols/da-iot-mqtt.md"},"en/adapterref/iobroker.philips-air-cloud/docs/protocols/cloud-device-profiles.md":{"title":{"en":"Shared DA/NCP device profiles"},"content":"en/adapterref/iobroker.philips-air-cloud/docs/protocols/cloud-device-profiles.md"},"en/adapterref/iobroker.philips-air-cloud/docs/protocols/legacy-http.md":{"title":{"en":"Legacy CDP / CDP2 LAN connections"},"content":"en/adapterref/iobroker.philips-air-cloud/docs/protocols/legacy-http.md"},"en/adapterref/iobroker.philips-air-cloud/docs/protocols/gaoda-mqtt.md":{"title":{"en":"Gaoda / MXCHIP cloud MQTT and local routing"},"content":"en/adapterref/iobroker.philips-air-cloud/docs/protocols/gaoda-mqtt.md"},"en/adapterref/iobroker.philips-air-cloud/docs/protocols/da-iot-rest.md":{"title":{"en":"DA IoT REST API and device identity"},"content":"en/adapterref/iobroker.philips-air-cloud/docs/protocols/da-iot-rest.md"},"en/adapterref/iobroker.philips-air-cloud/docs/protocols/ac0651-control.md":{"title":{"en":"AC0651 application schema"},"content":"en/adapterref/iobroker.philips-air-cloud/docs/protocols/ac0651-control.md"},"en/adapterref/iobroker.philips-air-cloud/docs/protocols/espressif-provisioning.md":{"title":{"en":"Espressif provisioning wire reference"},"content":"en/adapterref/iobroker.philips-air-cloud/docs/protocols/espressif-provisioning.md"},"en/adapterref/iobroker.philips-air-cloud/docs/protocols/device-provisioning.md":{"title":{"en":"Local onboarding connections"},"content":"en/adapterref/iobroker.philips-air-cloud/docs/protocols/device-provisioning.md"}}}
+translatedFrom: en
+translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
+editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.philips-air-cloud/docs/README.md
+title: Dokumentation
+hash: yPssKRjvO3MPHdmH2QlahAL9v775icPAO+1Sl6R11XM=
+---
+# Dokumentation
+
+Beginnen Sie mit der [README des Adapters](/#/adapters/philips-air-cloud#usage) zur Auswahl der Verbindung und zu den unterstützten Geräten.
+
+## Anleitungen zur Einrichtung und zu den Geräten
+
+| Anleitung                                                                         | Umfang                                                                                   |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [Philips Cloud](/#/docs/adapterref/iobroker.philips-air-cloud/docs/cloud.md)      | Anmeldung per E-Mail-Code, automatische Erkennung der Geräte im Konto und Fehlerbehebung |
+| [CX3550/01](/#/docs/adapterref/iobroker.philips-air-cloud/docs/devices/cx3550.md) | Lokale CoAP-Einrichtung, getestete Bedienelemente und Einschränkung: Timer nur lesbar    |
+| [CX7550/01](/#/docs/adapterref/iobroker.philips-air-cloud/docs/devices/cx7550.md) | Lokale CoAP-Einrichtung, getestete Bedienelemente, Timer, Display und Temperatur         |
+
+HTTP und CoAP verbinden jeweils ein lokales Gerät pro Instanz. Die Cloud erkennt alle Geräte des Kontos und verwendet separate Objektbäume für die Geräte. Anleitungen zu lokalen Modellen bedeuten keine Kompatibilität mit der Cloud.
+
+## Technische Referenz
+
+[Protokollübersicht](/#/docs/adapterref/iobroker.philips-air-cloud/docs/protocols/README.md) enthält aus der App abgeleitete Nachweise zu Authentifizierung, Transport, Provisionierung und Geräteprofilen. App-Beobachtungen und synthetische Tests werden vom verifizierten Verhalten der Hardware unterschieden.
+
+Die Anleitungen zu den Geräten enthalten außerdem die beobachteten CoAP-Registertabellen, Firmware-Kennungen und bekannten nicht dekodierten Felder.

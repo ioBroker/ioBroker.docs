@@ -18,9 +18,10 @@ Controls the overall look and feel of all tracker maps.
 
 | Setting | Description |
 |---|---|
-| Page background | Background color of the map page |
-| Header background | Background color of the map header bar |
-| Header divider | Color of the dividing line below the header |
+| Page background | Background color of the map page (or from a datapoint, e.g. for theme switching) |
+| Header background | Background color of the map header bar (or from a datapoint) |
+| Header divider | Color of the dividing line below the header (or from a datapoint) |
+| … from datapoint | Checkbox: read the color from an ioBroker state (`#1a1a2e` or `rgb(30,46,36)`); changes update the maps automatically |
 | Line width (px) | Width of the route line in pixels (1–10) |
 | Route opacity | Transparency of the route line (0.0 = invisible, 1.0 = fully opaque) |
 | Marker opacity | Transparency of the position marker / pin (0.0 = invisible, 1.0 = fully opaque) |

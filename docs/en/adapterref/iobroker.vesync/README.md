@@ -114,6 +114,7 @@ Stop:
 
 ### **WORK IN PROGRESS**
 
+- Add pause/resume and per-chamber end for dual chamber air fryers (e.g. Cosori CAF-DC111S): new remote states pauseCook, resumeCook and endCookChamber (value 1, 2 or 4 = both chambers) send pauseWork, resumeWork and endCook with the chamber
 - Add control support for Levoit Vital purifiers (LAP-V102S Vital 100S, LAP-V201S Vital 200S): setSwitch, setPurifierMode, setLevel/setFanSpeed, setDisplay, setChildLock and the new setLightDetection send the Vital payload format
 ### 1.0.4 (2026-05-18)
 

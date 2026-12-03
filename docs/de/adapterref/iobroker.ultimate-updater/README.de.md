@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.ultimate-updater/README.de.md
 title: ioBroker.ultimate-updater
-hash: 1FxG01HaE0rHcUZV2pQJgOOHD9lCTOrTOTKxAr7jB58=
+hash: dDuyP2do4cUrcAHk08P4gJePutPhLs7jVWaCuoWSQoY=
 ---
 ![Logo](../../../en/adapterref/iobroker.ultimate-updater/admin/ultimate-updater.png)
 
@@ -13,7 +13,7 @@ hash: 1FxG01HaE0rHcUZV2pQJgOOHD9lCTOrTOTKxAr7jB58=
 ![Anzahl der Installationen](https://iobroker.live/badges/ultimate-updater-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/ultimate-updater-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.ultimate-updater.png?downloads=true)
-![Test und Freigabe](https://github.com/ipod86/ioBroker.ultimate-updater/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/ipod86/ioBroker.ultimate-updater/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.ultimate-updater
 
@@ -53,7 +53,7 @@ Die Anmeldung mit einem Proxmox-Konto über die Web-UI wird bewusst nicht unters
 | Job-Abfrageintervall                         | Wie oft die Jobliste geprüft wird: im Leerlauf (Standard 30 s) und während ein Job läuft (Standard 2 s)                                                                                                                                                                                                                                                                         |
 | Ausgenommen von „Alle aktualisieren“         | VMs/CTs, die die Sammel-Update-Buttons überspringen (z. B. der ioBroker-Container selbst). Einzelnen lassen sie sich weiterhin aktualisieren. Die Liste wird von der laufenden Instanz geladen.                                                                                                                                                                                 |
 | Sammel-Updates                               | **Nur laufende VMs/CTs** (Standard) oder **alle VMs/CTs** . „Alle“ funktioniert nur, wenn im Ultimate Updater das Update gestoppter Gäste ebenfalls aktiviert ist (`STOPPED_CONTAINER` /`STOPPED_VM` in dessen `update.conf`): Er startet sie dann für das Update und fährt sie danach wieder herunter. Sonst überspringt der Ultimate Updater sie und ihre Jobs schlagen fehl. |
-| Neustart-Buttons erlauben                    | Legt für Hosts/VMs/CTs, die einen Neustart brauchen, einen `reboot` -Knopf an. Standardmäßig aus.                                                                                                                                                                                                                                                                                |
+| Neustart-Buttons erlauben                    | Legt für Hosts/VMs/CTs, die einen Neustart brauchen, einen `reboot` -Knopf an. Standardmäßig aus.                                                                                                                                                                                                                                                                               |
 | Nicht mehr ist Targets löschen               | Entfernt die Datenpunkte von Hosts/VMs/CTs, die der Ultimate Updater nicht mehr meldet (z. B. in Proxmox gelöscht). Standardmäßig an; ist die Option aus, bleiben sie erhalten.                                                                                                                                                                                                 |
 | Benachrichtigungen                           | Neue Sicherheitsupdates, Neustart erforderlich, Job fehlgeschlagen/abgebrochen – jeweils einzeln abschaltbar                                                                                                                                                                                                                                                                    |
 
@@ -70,7 +70,7 @@ Die Anmeldung mit einem Proxmox-Konto über die Web-UI wird bewusst nicht unters
 | `targets.<Name>_<ID>.*`                                                                      | Alle Felder, die der Ultimate Updater pro Host/LXC/VM liefert (z. B. `security_updates`, `normal_updates`, `reboot_required`, `reachable`, `last_check`)                                                                                          |
 | `targets.<…>.jobState`, `targets.<…>.jobUnit`                                                | Status und ID des letzten Jobs dieses Targets (`none` (wenn es keinen gibt)                                                                                                                                                                       |
 | `widget.data`                                                                                | Alle Ziele und Jobs in einem JSON-Datenpunkt – liest die Web-Komponente                                                                                                                                                                           |
-| `jobs.<Unit>.*`                                                                              | Laufende und letzte Jobs; bei fehlgeschlagenen Jobs stehen die letzten Logzeilen in `log`                                                                                                                                                          |
+| `jobs.<Unit>.*`                                                                              | Laufende und letzte Jobs; bei fehlgeschlagenen Jobs stehen die letzten Logzeilen in `log`                                                                                                                                                         |
 
 ### Tasten
 
@@ -79,7 +79,7 @@ Die Anmeldung mit einem Proxmox-Konto über die Web-UI wird bewusst nicht unters
 | `targets.<…>.checkNow`  | Diesen Host/diese VM/diesen CT prüfen (kein Update)                                                                                                                                                                                                   |
 | `targets.<…>.updateNow` | Diesen Host/diese VM/diesen CT aktualisieren (Hosts per Node-Update, Gäste werden nicht erfasst)                                                                                                                                                      |
 | `checkAll`              | Alle Ziele inklusive Hosts prüfen                                                                                                                                                                                                                     |
-| `updateAllVmsCts`       | Alle VMs/CTs aktualisieren, Hosts und ausgenommene Targets werden übersprungen                                                                                                                                                                        |
+| `updateAllVmsCts`       | Alle VMs/CTs mit angezeigten Updates aktualisieren (für frische Zahlen vorher `checkAll`); Hosts und ausgenommene Targets werden übersprungen                                                                                                         |
 | `updateSecurityOnly`    | **Komplett** -Update der VMs/CTs, die offene Sicherheitsupdates haben; Hosts und ausgenommene Targets werden übersprungen. Der Ultimate Updater kennt kein reines Sicherheits-Update, es werden auch alle offenen Updates dieser Targets installiert. |
 | `bulk.stop`             | Laufendes Sammel-Update nach dem aktuellen Target beendet                                                                                                                                                                                             |
 | `targets.<…>.reboot`    | Diesen Host/diese VM/diesen CT neu starten – nur vorhanden, wenn Neustart-Buttons erlaubt sind und das Target einen Neustart braucht                                                                                                                  |
@@ -95,7 +95,7 @@ Der Adapter bringt das Widget **„Ultimate-Updater-Tabelle“** mit (eine Web-K
 
 ![Ultimative-Updater-Tabelle](https://raw.githubusercontent.com/ipod86/ioBroker.ultimate-updater/main/docs/widget_de.jpg)
 
-- Zusammenfassung mit Fortschritt von „Alle prüfen“ und Sammel-Updates, Knöpfe _Alle prüfen_ , _Alle VMs/CTs updaten_ und _Nur mit Sicherheitsupdates_
+- Zusammenfassung mit Fortschritt von „Alle prüfen“ und Sammel-Updates, Knöpfe _Alle prüfen_, _Alle mit Updates updaten_ und _Nur mit Sicherheitsupdates_
 - Je System: Status-Punkt, Typ und ID, Kennzeichen (Neustart, läuft, Fehler), Prüfen-/Update-/Neustart-Knöpfe als Symbole oder Text
 - Fehlgeschlagene Jobs: Grund und letzte Logzeilen klappen unter der Zeile auf (das Log wird erst beim Öffnen gelesen)
 - Rückfragen vor Updates und Neustarts erscheinen direkt unter der angetippten Zeile
@@ -131,6 +131,11 @@ Der Adapter nutzt die dokumentierte, versionierte Integrations-API v1 von Ultima
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.2.3 (2026-12-02)
+* (ipod86) Fix: ausgeschaltete VMs/CTs (nicht geprüft, daher ohne Update-Zahlen) folgen bei Sammel-Updates wieder der Einstellung für ausgeschaltete VMs/CTs; 0.2.2 wurde nicht veröffentlicht
+
+### 0.2.2 (2026-12-02)
+* (ipod86) Änderung: „Alle VMs/CTs updaten“ aktualisiert nur noch die VMs/CTs mit angezeigten Updates – die anderen werden nicht mehr angefasst; für frische Zahlen vorher „Alle prüfen“
 ### 0.2.1 (2026-11-14)
 * (ipod86) fix: Web-Komponente lädt deutlich schneller und in einem Schritt (alle Ziele und Jobs im neuen Datenpunkt `widget.data`); Rückfrage-Box in manchen Themes nicht mehr weiß
 

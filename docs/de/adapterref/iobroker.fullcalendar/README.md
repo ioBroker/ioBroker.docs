@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.fullcalendar/README.md
 title: ioBroker.fullcalendar
-hash: ETWyXp7t/89/wrvgFSodtcuJGCkH3bRWVqVsBVeb/Ko=
+hash: F9uZUda+uPOZBojbpXRhgeErR9T+8ygy5XXKNcjRnQ8=
 ---
 ![Logo](../../../en/adapterref/iobroker.fullcalendar/admin/fullcalendar.png)
 
@@ -64,7 +64,7 @@ Der Adapter schreibt die geplanten Aktionen in Zustände, z. B. um einen Chat- o
 | `fullcalendar.0.events.list`        | Alle Ereignisse (JSON): Name, Kalender, Status, Wert, Zeit oder Cron-Job, nächste Ausführung |
 | `fullcalendar.0.events.today`       | Ausführungen heute (JSON), auch die bereits erledigten                                       |
 | `fullcalendar.0.events.tomorrow`    | Ausführungen morgen (JSON)                                                                   |
-| `fullcalendar.0.events.next`        | die nächste Ausführung (JSON, `null` = keine)                                                 |
+| `fullcalendar.0.events.next`        | die nächste Ausführung (JSON, `null` = keine)                                                |
 | `fullcalendar.0.events.count`       | Anzahl der Ereignisse                                                                        |
 | `fullcalendar.0.events.lastChanged` | Zeitpunkt der letzten Änderung eines Ereignisses                                             |
 
@@ -100,38 +100,38 @@ sendTo('fullcalendar.0', 'deleteEvent', { name: 'Birthday Anna' }, res => log(JS
 sendTo('fullcalendar.0', 'addCalendar', { name: 'Garden' }, res => log(JSON.stringify(res))); // {id, name, enabled}
 ```
 
-| Befehl              | Nachricht                                                                                                   | Antwort                                                                                                                    |
-| ------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `addEvent`          | siehe unten                                                                                                 | `{id, name, type, start, ts, cron?}` (`start` /`ts` = erste Ausführung)                                                    |
-| `updateEvent`       | `id` und die Parameter von `addEvent` Um etwas zu ändern, siehe unten.                                       | `{id, name, type, enabled, start, ts, cron?}` (`start` /`ts` = nächste Ausführung, `null` falls keine vorhanden)            |
-| `deleteEvent`       | `id`, `ids` (eine Liste) und/oder `name` (alle Veranstaltungen mit genau diesem Namen; optional) `calendar`) | `{result: "ok", deleted: [id, …], notFound?: [id, …]}`                                                                     |
-| `getEvent`          | `id`                                                                                                        | `{event: definition}`                                                                                                      |
-| `getEvents`         | optional `calendar`                                                                                         | `{events: [definition, …]}`                                                                                                |
-| `listEvents`        | optional `from`, `to` (Standardeinstellung jetzt … 7 Tage, oder `days`), `calendar`, `max`                   | `{events: [execution, …]}`                                                                                                 |
-| `getCalendars`      | –                                                                                                           | `{calendars: [{id, name, enabled}, …]}`                                                                                    |
-| `addCalendar`       | `name` (neu); optional `color`, `icon`, `enabled` (Standard `true`)                                          | `{id, name, enabled}`                                                                                                      |
-| `enableCalendar`    | `calendar` (Name oder ID), `enabled` (`true` /`false`)                                                      | `{id, enabled}`                                                                                                            |
-| `getEventObjects`   | optional `calendar` (`<namespace>.Calendars.<id>`)                                                          | `{events: [object, …]}`: die Zeitplanobjekte für die Webkomponente                                                        |
-| `setEventObject`    | `event` (ein Zeitplanobjekt dieser Instanz)                                                                 | `{result: "ok"}`                                                                                                           |
-| `deleteEventObject` | `id`                                                                                                        | `{result: "ok"}`                                                                                                           |
-| `getCommands`       | –                                                                                                           | `{commands: [{command, description, params, answer, write}, …]}` (`write` (Der Befehl ändert etwas.)                       |
-| `help`              | –                                                                                                           | `{help, commands: [{command, write}, …]}`: `help` ist eine Beschreibung aller Nachrichten für KI-Agenten (z. B. pi-agent). |
+| Befehl              | Nachricht                                                                                                    | Antwort                                                                                                                               |
+| ------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `addEvent`          | siehe unten                                                                                                  | `{id, name, type, start, ts, cron?}` (`start` /`ts` = erste Ausführung)                                                               |
+| `updateEvent`       | `id` und die Parameter von `addEvent` Um etwas zu ändern, siehe unten.                                       | `{id, name, type, enabled, start, ts, cron?}` (`start` /`ts` = nächste Ausführung, `null` falls keine vorhanden)                      |
+| `deleteEvent`       | `id`, `ids` (eine Liste) und/oder `name` (alle Veranstaltungen mit genau diesem Namen; optional) `calendar`) | `{result: "ok", deleted: [id, …], notFound?: [id, …]}`                                                                                |
+| `getEvent`          | `id`                                                                                                         | `{event: definition}`                                                                                                                 |
+| `getEvents`         | optional `calendar`                                                                                          | `{events: [definition, …]}`                                                                                                           |
+| `listEvents`        | optional `from`, `to` (Standardeinstellung jetzt … 7 Tage, oder `days`), `calendar`, `max`                   | `{events: [execution, …]}`                                                                                                            |
+| `getCalendars`      | –                                                                                                            | `{calendars: [{id, name, enabled}, …]}`                                                                                               |
+| `addCalendar`       | `name` (neu); optional `color`, `icon`, `enabled` (Standard `true`)                                          | `{id, name, enabled}`                                                                                                                 |
+| `enableCalendar`    | `calendar` (Name oder ID), `enabled` (`true` /`false`)                                                       | `{id, enabled}`                                                                                                                       |
+| `getEventObjects`   | optional `calendar` (`<namespace>.Calendars.<id>`)                                                           | `{events: [object, …]}`: die Zeitplanobjekte für die Webkomponente                                                                    |
+| `setEventObject`    | `event` (ein Zeitplanobjekt dieser Instanz)                                                                  | `{result: "ok"}`                                                                                                                      |
+| `deleteEventObject` | `id`                                                                                                         | `{result: "ok"}`                                                                                                                      |
+| `getCommands`       | –                                                                                                            | `{commands: [{command, description, params, answer, write, standard?}, …]}` (`write` (Der Befehl ändert etwas.)                       |
+| `help`              | –                                                                                                            | `{help, commands: [{command, write, standard?}, …]}`: `help` ist eine Beschreibung aller Nachrichten für KI-Agenten (z. B. pi-agent). |
 
 Parameter von `addEvent`:
 
-| Parameter                 | Bedeutung                                                                                                                                                                                                                                                                                              |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `oid`                     | Zustand zum Schreiben (muss existieren und beschreibbar sein)                                                                                                                                                                                                                                          |
-| `value`                   | Wert zu schreiben                                                                                                                                                                                                                                                                                      |
-| `start` oder `in`          | `start`: Ortszeit (`"2026-10-29T07:30"`, `"07:30"` = heute) oder ein Zeitstempel in Millisekunden; `in`: Verzögerung (Sekunden oder `"90s"`, `"30m"`, `"2h"`, `"1h30m"`, `"1d"`)                                                                                                                      |
-| `duration` /`durationSec` | nach dieser Zeit (gleiche Formate wie `in`) wird der zweite Wert geschrieben; dann `type` Ist `"double"` standardmäßig                                                                                                                                                                                   |
-| `type`                    | `"single"` (Standard), `"double"` (schreibt `endValue` nach `duration`), `"toggle"` (schaltet danach wieder zurück) `duration`)                                                                                                                                                                           |
-| `endValue`                | Wert von `"double"`; für einen booleschen Wert `value` Standardmäßig ist das Gegenteil der Fall.                                                                                                                                                                                                        |
-| `recurring`               | `"daily"`, `"weekly"`, `"monthly"` oder `"yearly"`: wiederholt sich zur Tageszeit von `start` (auch von einem `start` (in der Vergangenheit). Der Tag kommt von `start` oder von `weekdays` (Liste, `0` = Sonntag oder `"MO"`, `"TU"` …), `monthDays` (Liste, 1…31), `months` (Liste, 1…12)                    |
-| `rrule`                   | anstatt `recurring` iCal-Regel, z. B. `"FREQ=YEARLY"`, `"FREQ=WEEKLY;BYDAY=MO,FR"`, `"FREQ=MONTHLY;BYMONTHDAY=1,15"` Unterstützt: `FREQ` (TÄGLICH, WÖCHENTLICH, MONATLICH, JÄHRLICH), `BYDAY` (normale Wochentage), `BYMONTHDAY`, `BYMONTH` Nicht unterstützt: `INTERVAL` > 1, `COUNT`, `UNTIL`, `BYDAY=2MO` |
-| `name`                    | Name des Ereignisses, Standardwert: Name des Zustands                                                                                                                                                                                                                                                  |
-| `calendar`                | Name oder ID des Kalenders, Standard: der Standardkalender                                                                                                                                                                                                                                             |
-| `color`                   | Farbe im Kalender                                                                                                                                                                                                                                                                                      |
+| Parameter                  | Bedeutung                                                                                                                                                                                                                                                                                                    |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `oid`                      | Zustand zum Schreiben (muss existieren und beschreibbar sein)                                                                                                                                                                                                                                                |
+| `value`                    | Wert zu schreiben                                                                                                                                                                                                                                                                                            |
+| `start` oder `in`          | `start`: Ortszeit (`"2026-10-29T07:30"`, `"07:30"` = heute) oder ein Zeitstempel in Millisekunden; `in`: Verzögerung (Sekunden oder `"90s"`, `"30m"`, `"2h"`, `"1h30m"`, `"1d"`)                                                                                                                             |
+| `duration` / `durationSec` | nach dieser Zeit (gleiche Formate wie `in`) wird der zweite Wert geschrieben; dann `type` Ist `"double"` standardmäßig                                                                                                                                                                                       |
+| `type`                     | `"single"` (Standard), `"double"` (schreibt `endValue` nach `duration`), `"toggle"` (schaltet danach wieder zurück) `duration`)                                                                                                                                                                              |
+| `endValue`                 | Wert von `"double"`; für einen booleschen Wert `value` Standardmäßig ist das Gegenteil der Fall.                                                                                                                                                                                                             |
+| `recurring`                | `"daily"`, `"weekly"`, `"monthly"` oder `"yearly"`: wiederholt sich zur Tageszeit von `start` (auch von einem `start` (in der Vergangenheit). Der Tag kommt von `start` oder von `weekdays` (Liste, `0` = Sonntag oder `"MO"`, `"TU"` …), `monthDays` (Liste, 1…31), `months` (Liste, 1…12)                  |
+| `rrule`                    | anstatt `recurring` iCal-Regel, z. B. `"FREQ=YEARLY"`, `"FREQ=WEEKLY;BYDAY=MO,FR"`, `"FREQ=MONTHLY;BYMONTHDAY=1,15"` Unterstützt: `FREQ` (TÄGLICH, WÖCHENTLICH, MONATLICH, JÄHRLICH), `BYDAY` (normale Wochentage), `BYMONTHDAY`, `BYMONTH` Nicht unterstützt: `INTERVAL` > 1, `COUNT`, `UNTIL`, `BYDAY=2MO` |
+| `name`                     | Name des Ereignisses, Standardwert: Name des Zustands                                                                                                                                                                                                                                                        |
+| `calendar`                 | Name oder ID des Kalenders, Standard: der Standardkalender                                                                                                                                                                                                                                                   |
+| `color`                    | Farbe im Kalender                                                                                                                                                                                                                                                                                            |
 
 `updateEvent` Wenn ein Ereignis an Ort und Stelle geändert wird, bleiben die nicht angegebenen Parameter unverändert:
 
@@ -141,7 +141,9 @@ Parameter von `addEvent`:
 - `enabled: false`/`true` schaltet es ein oder aus.
 - `calendar` verschiebt es in einen anderen Kalender. Das Ereignis erhält dann eine neue ID, die in der Antwort enthalten ist.
 
-Fehler werden zurückgegeben als `{error}` Bei einem unbekannten Befehl wird die Liste der verfügbaren Befehle angezeigt. Ein neues Ereignis erscheint im Kalender, als wäre es manuell erstellt worden, und kann dort bearbeitet werden. Wiederkehrende Ereignisse werden minutengenau ausgeführt.
+`addEvent`, `updateEvent`, `deleteEvent`, `getEvents` und `getCalendars` sind die Standardbefehle `calendar.*` des gemeinsamen Katalogs der ioBroker-Adapter: `help` kennzeichnet sie mit `standard` (z. B. `standard: "calendar.addEvent"`), sodass ein Skript oder ein KI-Agent jeden Kalender-Adapter auf dieselbe Weise aufrufen kann.
+
+Fehler werden als `{error}` zurückgegeben, ein unbekannter Befehl antwortet mit der Liste der Befehle (und `reason: "NOT_SUPPORTED"`). Ein neues Ereignis erscheint im Kalender wie ein von Hand angelegtes und kann dort bearbeitet werden. Wiederkehrende Ereignisse laufen jeweils zu vollen Minuten.
 
 ## Todo
 
@@ -153,6 +155,9 @@ Fehler werden zurückgegeben als `{error}` Bei einem unbekannten Befehl wird die
 -->
 
 ## Changelog
+### 3.7.0 (2026-11-23)
+* (@GermanBluefox) Added the standard commands of the shared catalog: calendar.addEvent, calendar.updateEvent, calendar.deleteEvent, calendar.getEvents, calendar.getCalendars (marked with `standard` in the answer of `help`)
+
 ### 3.6.0 (2026-11-19)
 * (@GermanBluefox) Added the message `help`: a description of all messages for AI agents (e.g. pi-agent), built from the table of `getCommands`, which has `description` and `write` now; and `common.supportedMessages.help`
 
@@ -168,10 +173,6 @@ Fehler werden zurückgegeben als `{error}` Bei einem unbekannten Befehl wird die
 
 ### 3.4.1 (2026-11-09)
 * (bluefox) Web component: the time of an event always has minutes, so a full hour no longer looks different from "19:45", and a long title ends with "..." instead of being cut off
-
-### 3.4.0 (2026-11-09)
-* (bluefox) Added the web component `<iob-fullcalendar>` for Aura, devices and other hosts of web components (`common.webComponents`)
-* (bluefox) Added the messages `getEventObjects`, `setEventObject` and `deleteEventObject` for the web component
 
 ## License
 The MIT License (MIT)

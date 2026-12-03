@@ -64,7 +64,10 @@ Every widget with its settings and screenshots: [English](/#/docs/adapterref/iob
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 1.3.1 (2026-12-01)
+* (bluefox) Fixed the build of the vis-2 widgets, which made the release of 1.3.0 fail: esbuild is installed explicitly now
+
+### 1.3.0 (2026-12-01)
 * (bluefox) Made widgets to be compatible with vis2
 * (bluefox) All widgets were ported to vis-2 as React widgets, without jQuery and without the vis-1 libraries
 * (bluefox) vis-2: the palette shows the icon of the widget set and a description of every widget in its tooltip
@@ -87,30 +90,6 @@ Every widget with its settings and screenshots: [English](/#/docs/adapterref/iob
 
 ### 1.1.7 (2017-01-05)
 * (bluefox) add update interval for weather
-
-### 1.1.6 (2016-07-13)
-* (bluefox) support of vis APP
-
-### 1.1.4 (2016-06-28)
-* (jens-maus) improved german translation of weather terms
-
-### 1.1.3 (2016-06-23)
-* (bluefox) enable widgets for https too
-
-### 1.1.2 (2016-06-02)
-* (bluefox) add weather custom widget
-
-### 1.1.1 (2016-05-31)
-* (bluefox) fix the slide in htc weather
-
-### 1.1.0 (2016-04-16)
-* (bluefox) add city name to display
-
-### 0.1.0 (2016-02-10)
-* (bluefox) fix typo with Dienstag=>Februar
-
-### 0.0.1 (2015-10-04)
-* (bluefox) initial checkin
 
 ## License
 The MIT License (MIT)

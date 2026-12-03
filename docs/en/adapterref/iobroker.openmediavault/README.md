@@ -75,6 +75,9 @@ Fixtures are stored in `test/fixtures/local/<version>/` and are git-ignored, as 
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 1.6.1 (2026-11-30)
+- (Scrounger) dependencies updated
+
 ### 1.6.0 (2026-11-26)
 - (Scrounger) bug fixes
 - (Scrounger) dependencies updated
@@ -96,10 +99,6 @@ Fixtures are stored in `test/fixtures/local/<version>/` and are git-ignored, as 
 - (Scrounger) translation updates
 - (Scrounger) dependencies updated
 - (Scrounger) downgrade @iobroker/adapter-core to v3.3.1 to prevent conflicts with js-controller < v7.1.0 in rare cases
-
-### 1.4.2 (2025-12-04)
-
-- (Scrounger) connection timeout bug fix
 
 ## License
 

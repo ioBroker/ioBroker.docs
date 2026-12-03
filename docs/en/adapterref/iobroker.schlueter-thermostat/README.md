@@ -126,6 +126,18 @@ flowchart TB
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (patricknitsch) Updated test dependencies so that the automatic tests run again (refers to #130)
+
+### 0.10.0 (2026-11-27)
+
+- (patricknitsch) Local control (WD5): heating status read from the field that follows the heating on all known firmware; on firmware 1013W213 `heating` stayed off locally and the local energy estimate stayed at 0
+- (patricknitsch) Repository checker findings: local control settings translated into all admin languages, `@types/mocha` removed (part of `@iobroker/testing`), Dependabot also watches `src-webcomponents`
+- (patricknitsch) Local control: the gateway uses the adapter's timers (cleared by ioBroker on unload) instead of plain Node timers
+- (patricknitsch) Local control (WD5): edit the weekly schedule under `apply.scheduleProgram` (filled with the schedule the thermostat reports) and send it locally with `apply.scheduleProgram.apply`
+- (patricknitsch) Web component: pages Overview / Times / Schedule; the mode is chosen from a list (the mode buttons were hidden on small cards); the weekly schedule can be edited and sent
+- (patricknitsch) Device Manager: action "Weekly schedule" opens a page with a tab per day to edit and send the schedule
+
 ### 0.9.0 (2026-11-19)
 
 - (patricknitsch) Web component `iob-schlueter-thermostat-card` (ioBroker web-components): thermostat card in the look of the Device Manager with temperatures, status and controls, usable in vis-2, devices, admin and other hosts
@@ -153,10 +165,6 @@ flowchart TB
 ### 0.7.3 (2026-05-25)
 
 - (copilot) Fixes for Repo Checker
-
-### 0.7.2 (2026-05-23)
-
-- (copilot) Add Icons for Notifications
 
 **Older changelog entries can be found in CHANGELOG_OLD.md.**
 

@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/input.md
 title: Eingang
-hash: d3WFhidLB2eP0IWqsDeEut8pS88thCzPJOkF0DSjvu8=
+hash: 9DRAVMmYER7g62BVRxK7iWkSlNE56DUNgHgFMi4PTD4=
 ---
 # Eingang
 
@@ -70,11 +70,15 @@ Um aus einer Liste von Werten auszuwählen, verwenden Sie stattdessen das [Selec
 
 ## Nur lesend, gesperrt und PIN-geschützt
 
-**Der Schreibschutz** kann an einen Zustand gebunden werden: Durch das daneben stehende Kontrollkästchen und das Bindungssymbol von vis-2 wird das Feld in eine Bindung umgewandelt. `{0_userdata.0.automatik}` blockiert das Widget, solange der Zustand aktiviert ist; `{a:0_userdata.0.automatik;!a}` Kehrt das um und blockiert es, solange der Zustand deaktiviert ist. Eine gebundene Zeichenkette `true` oder `1` Wird als aktiviert gezählt. Neu bei der Eingabe: Ein schreibgeschütztes Feld zeigt kein Schlosssymbol an. Schreibgeschützt hat immer Vorrang vor dem Schloss: Ein schreibgeschütztes Widget reagiert auf nichts und öffnet kein PIN-Pad. Die Autofill-Funktion aktiviert das Kontrollkästchen nur für nicht beschreibbare Objekte und überschreibt niemals eine Bindung.
+**Nur lesen** kann an einen Datenpunkt gebunden werden: Die Checkbox daneben und das Bindungssymbol von vis-2 schalten das Feld auf eine Bindung um. `{0_userdata.0.automatik}` sperrt das Widget, solange der Datenpunkt auf „an“ steht; `{a:0_userdata.0.automatik;!a}` kehrt dies um und sperrt es, solange er auf „aus“ steht. Ein gebundener String `true` oder `1` gilt als „an“. Ein Feld mit „Nur lesen“ zeigt kein Schloss-Symbol an. „Nur lesen“ hat immer Vorrang vor der Sperre: Ein Widget mit „Nur lesen“ reagiert auf nichts und öffnet kein PIN-Pad. Autofill setzt das Häkchen nur bei einem nicht beschreibbaren Objekt und überschreibt nie eine Bindung.
 
 **Sperren** (Gruppe unter **„Erweiterte Optionen anzeigen** “): **Sperren aktivieren** , **automatisches Sperren nach \[s]** (1 s bis 24 h, Standard 10), **PIN** , **Symbol** und **Symbolfarbe** . Im gesperrten Zustand ist das Feld schreibgeschützt und zeigt ein Schlosssymbol an. Durch Tippen wird das Feld entsperrt (oder die PIN abgefragt) und der Fokus darauf gesetzt. Ein fokussiertes Feld, ein geöffnetes Menü oder eine laufende Drag-and-Drop-Aktion werden niemals gesperrt; das Widget sperrt sich erst, wenn diese Aktionen beendet sind.
 
+<img src="../../media/vis2_input_locked.png" width="270" alt="Locked input field with the lock icon at its end">
+
 **PIN** (alle Widgets mit Schloss): 1 bis 12 Ziffern, leer bedeutet keine PIN. Mit einer PIN öffnet ein Tippen auf das gesperrte Widget ein Eingabefeld mit den Tasten 1 bis 9, Abbrechen, 0 und Entf. Sobald die PIN vollständig eingegeben ist, wird sie überprüft; bei falscher PIN schüttelt das Eingabefeld und wird gelöscht. Eine Hardware-Tastatur funktioniert ebenfalls (Ziffern, Rücktaste, Escape). Die richtige PIN entsperrt alle Widgets mit derselben PIN in diesem Browser, bis die Sperrzeit abläuft; ein Neuladen sperrt alles wieder. Die PIN kann einem Status zugeordnet werden, um eine zentrale PIN zu verwenden. Ist die PIN nicht 1 bis 12 Ziffern lang oder ist eine zugeordnete PIN leer, bleibt das Widget gesperrt und das Eingabefeld zeigt „PIN nicht eingerichtet“ an. Der Editor markiert eine ungültige PIN bereits rot; korrigieren oder löschen Sie sie dort. Bei einem numerischen Status gehen führende Nullen verloren (0123 wird zu 123); verwenden Sie für solche PINs einen String-Status. Im Editor öffnet sich das Eingabefeld nicht.
+
+<img src="../../media/vis2_pin_pad.png" width="230" alt="PIN pad with two of four digits entered">
 
 **Es handelt sich nicht um eine Sicherheitsfunktion:** Die PIN ist im Projekt und im Status unverschlüsselt gespeichert, und jeder, der Status ändern kann, umgeht jede Sperre. Sie schützt vor versehentlichem Tippen und Kindern, nicht aber vor Angreifern.
 

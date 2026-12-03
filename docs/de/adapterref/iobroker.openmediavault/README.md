@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.openmediavault/README.md
 title: ioBroker.openmediavault
-hash: PIFlilMllP5K4tlwt7+nBxfg4xnUO5spN696H9Ba9tc=
+hash: EsaNpPUKMnu88+/ba+jZAT27F0ZVbWUhCRAXHR53Ef0=
 ---
 ![Logo](../../../en/adapterref/iobroker.openmediavault/admin/openmediavault.png)
 
@@ -12,7 +12,8 @@ hash: PIFlilMllP5K4tlwt7+nBxfg4xnUO5spN696H9Ba9tc=
 ![Anzahl der Installationen](https://iobroker.live/badges/openmediavault-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/openmediavault-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.openmediavault.png?downloads=true)
-![Test und Freigabe](https://github.com/Scrounger/ioBroker.openmediavault/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/Scrounger/ioBroker.openmediavault/workflows/Test%20and%20Release/badge.svg)
+![Abdeckung](https://img.shields.io/badge/coverage-97%25-brightgreen)
 
 # ioBroker.openmediavault
 
@@ -30,12 +31,60 @@ Der Adapter verhindert, dass Festplatten während des zyklischen Pollings in den
 
 Um dies zu verhindern, können die Daten auch mithilfe eines Cronjobs aktualisiert werden.<br> Beispielsweise können Sie die Adapterabfrage für einen Zeitpunkt planen, an dem sich die Festplatten ohnehin nicht im Standby-Modus befinden, etwa während der Datensicherung.
 
+## Entwicklung
+
+Tests gegen einen echten OpenMediaVault-Server und aufgezeichnete Fixtures:
+
+1. Erstelle ein git-ignoriertes `.env` im Projektverzeichnis:
+
+   ```env
+   OMV_URL=https://omv.local
+   OMV_USER=admin
+   OMV_PASSWORD=your-password
+   # optional
+   OMV_IGNORE_SSL_CERTIFICATE=true
+   OMV_CONNECTION_TIMEOUT=10000
+   ```
+
+   - `OMV_URL`, `OMV_USER`, `OMV_PASSWORD`: erforderlich
+   - `OMV_IGNORE_SSL_CERTIFICATE`: optional, `true` überspringt die Zertifikatsprüfung
+   - `OMV_CONNECTION_TIMEOUT`: optional, in Millisekunden
+
+2. API-Antworten aufzeichnen (nur lesend, schreibt `test/fixtures/local/<version>/api/`):
+
+   ```bash
+   npm run record:api
+   ```
+
+   - `-- --dry-run` Zeigt nur an, welche Dateien geschrieben würden.
+   - `-- --no-anonymize`: Speichert die Rohdaten ohne Anonymisierung
+
+3. Führe die Tests aus:
+
+   ```bash
+   npm run test:ts        # offline, uses recorded fixtures
+   npm run test:package   # validates the package files
+   npm run test:live      # against the server
+   npm run test:all       # all of the above
+   npm run test:coverage  # test:ts with coverage report (src/) in coverage/
+   ```
+
+Fixtures werden in `test/fixtures/local/<version>/` gespeichert und sind per Git ignoriert, da sie Serverdaten enthalten. Standardmäßig werden die aufgezeichneten Werte anonymisiert (MAC-, IP- und UUID-Adressen, Namen, Geheimnisse, URL-Hosts). Eine Leak-Prüfung verhindert das Schreiben eines Fixtures, wenn Bezeichner übrig bleiben. Die Live-Tests benötigen die Zugangsdaten in der per Git ignorierten `.env`-Datei.
+
 ## Changelog
 
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 1.6.1 (2026-11-30)
+- (Scrounger) dependencies updated
+
+### 1.6.0 (2026-11-26)
+- (Scrounger) bug fixes
+- (Scrounger) dependencies updated
+- (Scrounger) momment replaced with day.js
+
 ### 1.5.0 (2026-07-13)
 - (Scrounger) dependencies updated
 - (Scrounger) typescript 6.x bug fixes
@@ -52,16 +101,6 @@ Um dies zu verhindern, können die Daten auch mithilfe eines Cronjobs aktualisie
 - (Scrounger) translation updates
 - (Scrounger) dependencies updated
 - (Scrounger) downgrade @iobroker/adapter-core to v3.3.1 to prevent conflicts with js-controller < v7.1.0 in rare cases
-
-### 1.4.2 (2025-12-04)
-
-- (Scrounger) connection timeout bug fix
-
-### 1.4.1 (2025-12-02)
-
-- (Scrounger) session expired bug fix
-
-[Older changelogs can be found there](https://github.com/Scrounger/ioBroker.openmediavault/blob/main/CHANGELOG_OLD.md)
 
 ## License
 

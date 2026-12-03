@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.viessmannapi/README.md
 title: ioBroker.viessmannapi
-hash: XpBNE1+nrf+97y/Jxqd49v5sxu/Ju99u19YHiYfy5XA=
+hash: zUgyombmh6Knnhnn/cMhO6ymeDNy9LeMvWAZpxdNYjI=
 ---
 ![Логотип](../../../en/adapterref/iobroker.viessmannapi/admin/viessmannapi.png)
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.viessmannapi.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.viessmannapi.svg)
-![Количество установок (последние)](https://iobroker.live/badges/viessmannapi-installed.svg)
-![Количество установок (стабильных)](https://iobroker.live/badges/viessmannapi-stable.svg)
-![Статус зависимости](https://img.shields.io/david/TA2k/iobroker.viessmannapi.svg)
-![НПМ](https://nodei.co/npm/iobroker.viessmannapi.png?downloads=true)
+![Количество установок (последнее)](https://iobroker.live/badges/viessmannapi-installed.svg)
+![Количество установок (stable)](https://iobroker.live/badges/viessmannapi-stable.svg)
+![Статус зависимостей](https://img.shields.io/david/TA2k/iobroker.viessmannapi.svg)
+![NPM](https://nodei.co/npm/iobroker.viessmannapi.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/TA2k/ioBroker.viessmannapi/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.viessmannapi
@@ -104,7 +104,34 @@ var standard = '{"mon":[{"start":"00:00","end":"24:00","mode":"standard","positi
 setState("viessmannapi.0.xxxxxxx.0.features.ventilation.schedule.commands.setSchedule.setValue", JSON.parse(standard));
 ```
 
+## Уменьшение количества точек данных
+
+API Viessmann предоставляет очень много точек данных. Их количество можно уменьшить в настройках экземпляра на странице «Точки данных». Все параметры по умолчанию отключены, без них адаптер работает как прежде. Пути оставшихся точек данных не меняются.
+
+| Einstellung                                               | Виркунг                                                                                                                                                                                                                                                                                                         |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Только эти функции (список разрешённых)                   | Создаются и обновляются только указанные функции, например, `heating.dhw.*, heating.circuits.0.*`                                                                                                                                                                                                               |
+| Не эти функции (список исключений)                        | Указанные функции не создаются и не обновляются, например, `device.messages.*`                                                                                                                                                                                                                                  |
+| Только значения и команды (без метаданных)                | Точки данных для метаданных не создаются: `feature`, `gatewayId`, `deviceId`, `apiVersion`, `isEnabled`, `isReady`, `uri` для каждой функции, `type` для каждого свойства, `name` и `params` для каждой команды. Значения (`properties`), `timestamp` и команды (`uri`, `isExecutable`, `setValue`) сохраняются |
+| Не запрашивать события шлюза                              | Папка `events` больше не запрашивается                                                                                                                                                                                                                                                                          |
+| Удалять отфильтрованные точки данных при запуске адаптера | При запуске адаптера удаляются уже существующие объекты, которые исключены указанными выше настройками. Это относится и к функциям устройств, которых нет в списке разрешённых устройств, а также к `events`. Объекты с собственными настройками (например, History) никогда не удаляются                       |
+
+Примечания:
+
+- В обоих списках `*` разрешён только в конце: `heating.dhw.*` соответствует `heating.dhw` и всему, что находится ниже него. Без `*` имя должно совпадать точно.
+- Без опции удаления отфильтрованные точки данных сохраняют последнее значение и больше не обновляются.
+- Если опция снова отключается, адаптер при следующем запуске заново создаёт точки данных.
+
 ## Changelog
+### **WORK IN PROGRESS**
+
+- fix: commands with a single object parameter (e.g. `setSchedule`) now send the JSON written to `setValue` as an object instead of a string; boolean parameters are no longer sent as 1/0
+
+### 2.6.0 (2026-11-24)
+
+- optional filters to reduce the number of objects: feature blocklist, skip metadata states, disable events, delete filtered objects
+- new settings page (jsonConfig) with grouped options, help texts and tooltips
+
 ### 2.5.0 (2026-07-16)
 
 - cleanup disabled features (e.g. unused RoomControl rooms) once and skip them server-side via skipDisabled

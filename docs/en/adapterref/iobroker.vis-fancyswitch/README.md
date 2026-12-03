@@ -49,8 +49,7 @@ Every widget with its settings: [English](/#/docs/adapterref/iobroker.vis-fancys
 -->
 
 ## Changelog
-
-### **WORK IN PROGRESS**
+### 1.2.0 (2026-12-02)
 
 - (bluefox) All widgets were ported to vis-2 as React widgets, without jQuery, jQuery UI or the iButton plug-in
 - (bluefox) All images are SVG now and are generated from one source, so the switches stay sharp at any size
@@ -84,10 +83,6 @@ Every widget with its settings: [English](/#/docs/adapterref/iobroker.vis-fancys
 ### 0.0.2 (2015-10-04)
 
 - (bluefox) fix dependencies
-
-### 0.0.1 (2015-10-04)
-
-- (bluefox) initial checkin
 
 ## License
 

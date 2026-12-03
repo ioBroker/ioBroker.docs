@@ -61,6 +61,23 @@ the whole page 228 × 228.
 | Tank             | name, a tank filled along the scale, the value, optional a second amount (litres) | square, large             | –                                  |
 | Battery          | name, a battery filled along the scale, a bolt while charging, optional the power | all                       | –                                  |
 | Status           | icon, name, a value or a text; the icon and the tile light up while on            | small, square, wide       | –                                  |
+| Radio            | a station of ioBroker.webradio, "now playing", or stop, next, sleep, volume       | small, square, wide       | plays, stops, steps (see below)    |
+
+**Radio tiles** control [ioBroker.webradio](https://github.com/sadam6752-tech/ioBroker.webradio) (0.0.5 or newer) through
+its states, without any state of their own to choose. The function of the tile:
+
+- **Play a station**: one of the favourites of webradio. A touch plays it, a second touch stops it; the tile lights
+  up while that station plays.
+- **Now playing**: the title the station sends, else the station; lit while something plays.
+- **Stop**, **next station**, **previous station** (through the favourites), **louder** / **quieter** (10 % a touch),
+  **sleep timer** (each touch: 15, 30, 60 minutes, off).
+
+The player is the display itself when the tile names none: webradio finds a panel by its own player
+(`satellites.<name>.media.url`) and a voice satellite by its player in ioBroker.assistant. A tile can also control
+another player of webradio, e.g. a panel in the kitchen that switches the radio in the living room. A tablet plays
+nothing itself, so its radio tiles name a player. They are drawn as a switch, a status or a button tile, so a
+satellite needs no new firmware (now playing needs 2.4.0, as the status tile). The editor offers the stations and
+players of webradio; the name and the icon come by themselves.
 
 Four more kinds are drawn by **tablets only** (the web app and the ioBroker Visu app; a satellite leaves them out
 with a warning). A tablet has two more sizes for them: 3 × 2 and 4 × 3 cells.
@@ -234,7 +251,9 @@ Satellites and Tablets: add, remove and rename displays there. The tab works whi
 
 - **Card**: the connection (from `connected`), the address of a satellite, the kind of display.
 - **Controls** (the button with the sliders on the card), only what the display has: the screen lock (with a PIN), the
-  brightness of the display and the volume of the player.
+  brightness of the display and the volume of the player. On a voice satellite the player belongs to
+  ioBroker.assistant: the volume slider writes the volume of that player (found by the address of the satellite,
+  shown as 0-100 %).
 - **Actions**: "Send the tiles again" on every card; on a tablet, while the web app runs, "Link and QR code" and "New
   link" (asks first; the old link stops working at once, also on the home screen of the tablet).
 - **Firmware update** (satellites with a release build of the firmware, which has the update entity "Firmware"): the
@@ -324,6 +343,11 @@ Older changes: CHANGELOG_OLD.md
 
 ### **WORK IN PROGRESS**
 
+- (sadam6752-tech) The save after a pairing waits with `this.delay()` of the adapter instead of an own timer promise;
+  repository checker S5051
+
+### 0.4.4 (2026-11-27)
+
 - (sadam6752-tech) A thermostat can take the whole page of a satellite (size `f`, 2 × 4 cells, satellite firmware 2.6.0):
   a big arc with the temperature and − target + along the bottom; the tile editor offers it for a thermostat and draws
   it, the commands `addTile`/`updateTile` take it. On a tablet `f` stays 4 × 3 cells for every kind
@@ -332,6 +356,12 @@ Older changes: CHANGELOG_OLD.md
 - (sadam6752-tech) Firmware update from the tab Devices: the card of a satellite shows its firmware version and a newer
   one from the release pages; "Update the firmware" starts the installation on the satellite and follows it until the
   satellite is back. New states `satellites.<name>.firmware.*` (version, offered version, progress, check, install)
+- (sadam6752-tech) The card of a voice satellite has a volume slider too: it sets the volume of its player in
+  ioBroker.assistant
+- (sadam6752-tech) Radio tiles for ioBroker.webradio on satellites and tablets: play a station (a touch plays, a second
+  stops), now playing, stop, next, previous, sleep timer, louder, quieter; the player is the display itself or any
+  player of webradio. The editor offers the stations and players, the commands `addTile`/`updateTile` take them
+- (sadam6752-tech) The timers of the adapter instead of plain `setTimeout` (repository checker S5005)
 
 ### 0.4.3 (2026-11-20)
 
@@ -365,14 +395,6 @@ Older changes: CHANGELOG_OLD.md
 - (sadam6752-tech) New tab Devices with the ioBroker Device Manager: every satellite and tablet as a card with its
   connection, screen lock, brightness and volume, "Send the tiles again", and for a tablet the link with the QR code
   and "New link"; the details show grid, pages and tiles, the bar above the cards the links of all tablets
-
-### 0.3.2 (2026-11-16)
-
-- (sadam6752-tech) Objects of a removed or renamed satellite or tablet, of the tablets when the web app is off and of
-  the screen lock when it is off are no longer deleted when they carry settings of other adapters (History, InfluxDB,
-  SQL): they stay with a warning in the log (review of the repository PR)
-- (sadam6752-tech) The API encryption key of a satellite is hidden in the settings (with a button to show it)
-- (sadam6752-tech) `@iobroker/testing` 6.3.2
 
 ## License
 

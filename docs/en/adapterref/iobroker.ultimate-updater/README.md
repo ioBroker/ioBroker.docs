@@ -74,7 +74,7 @@ The Web UI login with a Proxmox account is deliberately not supported: it needs 
 | `targets.<…>.checkNow` | Check this host/VM/CT (no update) |
 | `targets.<…>.updateNow` | Update this host/VM/CT (hosts via node update, guests are not touched) |
 | `checkAll` | Check all targets including hosts |
-| `updateAllVmsCts` | Update all VMs/CTs, hosts and excluded targets skipped |
+| `updateAllVmsCts` | Update all VMs/CTs that show pending updates (press `checkAll` first for fresh numbers); hosts and excluded targets skipped |
 | `updateSecurityOnly` | **Full** update of the VMs/CTs that have pending security updates, hosts and excluded targets skipped. Ultimate Updater has no security-only update, so all pending updates of these targets are installed. |
 | `bulk.stop` | Stop a running collective update after the current target |
 | `targets.<…>.reboot` | Reboot this host/VM/CT – only exists if reboot buttons are allowed and the target needs a reboot |
@@ -90,7 +90,7 @@ The adapter brings the widget **"Ultimate Updater table"** (a web component, usa
 
 ![Ultimate Updater table](https://raw.githubusercontent.com/ipod86/ioBroker.ultimate-updater/main/docs/widget_en.jpg)
 
-- Summary line with progress of "check all" and collective updates, buttons *Check all*, *Update all VMs/CTs* and *Only with security updates*
+- Summary line with progress of "check all" and collective updates, buttons *Check all*, *Update all with updates* and *Only with security updates*
 - Per system: status dot, type and ID, flags (reboot, running, failed), check/update/reboot buttons as icons or text
 - Failed jobs: the reason and the last log lines open below the row (the log is read only when opened)
 - Questions before updates and reboots appear right below the pressed row
@@ -126,6 +126,12 @@ The adapter uses the documented, versioned integration API v1 of Ultimate Update
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.2.3 (2026-12-02)
+* (ipod86) fix: shut down VMs/CTs (not checked, so without update numbers) follow the setting for shut down VMs/CTs again in collective updates; 0.2.2 was not published
+
+### 0.2.2 (2026-12-02)
+* (ipod86) change: "Update all VMs/CTs" only updates the VMs/CTs that show pending updates – the others are no longer touched; press "Check all" first for fresh numbers
+
 ### 0.2.1 (2026-11-14)
 * (ipod86) fix: web component loads much faster and in one step (all targets and jobs in the new state `widget.data`); confirmation box no longer white in some themes
 
@@ -134,16 +140,6 @@ The adapter uses the documented, versioned integration API v1 of Ultimate Update
 
 ### 0.1.3 (2026-11-14)
 * (ipod86) fix: one notification per category and status refresh with all targets, instead of one per target – the notification manager sent the open ones again for every single notification (repeated Telegram messages)
-
-### 0.1.2 (2026-11-12)
-* (ipod86) fix: object fields of the API (e.g. `error`, `skip_reason`) are always channels; null clears their states; broken objects are repaired on start
-* (ipod86) fix: log messages of notifications are always English
-* (ipod86) fix: unhandled promise rejections in background tasks; waits end right away on stop
-* (ipod86) fix: no default IP address, a missing address is reported
-* (ipod86) chore: only the buttons are subscribed; title "Ultimate Updater" in all languages; README notes the permission for name and icon
-
-### 0.1.1 (2026-10-25)
-* (ipod86) release published by the GitHub workflow (trusted publishing); news only for versions on npm; normalized repository URL
 
 Older changelogs are available in CHANGELOG_OLD.md.
 

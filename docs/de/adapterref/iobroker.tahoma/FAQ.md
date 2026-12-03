@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.tahoma/FAQ.md
 title: Häufig gestellte Fragen
-hash: mQoX1ZKRq8uJ8f5AWi1SYseLvcPBliLOWDn0+sjmn4k=
+hash: WgMfzkDLUZI4/O1eBZ+a38kpguaZgwB2LbDPfc2Pt5M=
 ---
 # Häufig gestellte Fragen
 
@@ -111,3 +111,23 @@ Allerdings birgt dies auch **erhebliche Risiken** :
   - Updates können alle manuell vorgenommenen Änderungen rückgängig machen.
   - Updates funktionieren möglicherweise gar nicht oder beschädigen Ihr Gerät.
   - Updates könnten dieses Jailbreak-Szenario irgendwann unmöglich machen.
+
+### Option D: \[Experimentell] Direkte Kommunikation mit io-homecontrol über eigene Funk-Hardware
+
+Somfy-IO-Geräte verwenden das Funkprotokoll _io-homecontrol_. Das Open-Source-Projekt [iown-homecontrol](https://github.com/Velocet/iown-homecontrol) analysiert dieses Protokoll per Reverse Engineering, dokumentiert es und arbeitet an einer Firmware für günstige ESP32-basierte LoRa32-Boards (z. B. HelTec/LilyGo), sodass Geräte ohne Somfy-Gateway oder Cloud gesteuert werden könnten.
+
+- Erste praktische Tests sehen sehr vielversprechend aus:
+  - Alles bleibt lokal, ohne dass eine Somfy-Cloud beteiligt ist.
+  - Es gibt keine Ratenbegrenzungen wie die, die die lokale API der Tahoma-Box durchsetzt.
+  - Die Hardware ist deutlich günstiger als eine Tahoma-Box.
+  - Die Identität einer bestehenden Tahoma-Installation kann dupliziert werden, sodass beide parallel laufen können. Dadurch gestaltet sich die Umstellung deutlich nahtloser.
+- Das Protokoll ist bereits weitgehend dokumentiert, Bibliothek und Firmware befinden sich jedoch noch in Entwicklung, daher sollten Sie mit etwas Bastelarbeit rechnen.
+- Es steht in keinem Zusammenhang mit diesem Adapter, und es gibt dafür bisher keine ioBroker-Integration.
+
+Ein zweites Open-Source-Projekt, [home\_io\_control](https://github.com/laberning/home_io_control), verfolgt dieselbe Idee als sofort aufspielbare [ESPHome](https://esphome.io/)-Komponente für ESP32-Boards mit einem 868-MHz-LoRa-Funkmodul (SX1276, SX1262 oder LR1121).
+
+- Rollläden, Leuchten und Schalter, Heizkörper und weitere Geräte werden unterstützt, wobei der Zustand vom Gerät selbst gemeldet wird. Die [Gerätematrix](https://github.com/laberning/home_io_control/blob/main/docs/supported-devices.md#device-matrix) listet auf, welche Geräte getestet wurden, z. B. der _Izymo io on/off receiver_ und der _Izymo IO dimmer_.
+- Betätigungen verknüpfter io-Wandschalter und Fernbedienungen sowie Auslöser von Wind- oder Regensensoren halten den Zustand aktuell.
+- Geräte können direkt angelernt werden, oder der Schlüssel einer bestehenden TaHoma kann übernommen werden, sodass beide parallel betrieben werden können.
+- In ioBroker lässt es sich mit dem [ESPHome-Adapter](https://github.com/DrozmotiX/ioBroker.esphome) integrieren, der Rollläden, Leuchten, Schalter, Schlösser, Klimageräte und Taster über die native ESPHome-API unterstützt. Alternativ kann der Hub über MQTT genutzt werden (siehe [Verwendung des Hubs über MQTT](https://github.com/laberning/home_io_control/blob/main/docs/mqtt.md)).
+- Es steht in keinem Zusammenhang mit diesem Adapter und ist noch ein junges Projekt, daher sollten Sie auch hier mit etwas Bastelarbeit rechnen.

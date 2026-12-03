@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.esphome/README.md
 title: ioBroker.esphome
-hash: DoShKKRwJvedWUyYd6TvxzWHFUsIC3hgNjV6DIdXoE4=
+hash: NUw2zcL0c6usCkE5HRdbsGZPuEIEcdzbrZQC/EE3i2g=
 ---
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.esphome.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.esphome.svg)
-![Количество установок (последние)](https://iobroker.live/badges/esphome-installed.svg)
-![Количество установок (стабильных)](https://iobroker.live/badges/esphome-stable.svg)
-![Статус зависимости](https://img.shields.io/david/DrozmotiX/iobroker.esphome.svg)
+![Количество установок (последнее)](https://iobroker.live/badges/esphome-installed.svg)
+![Количество установок (stable)](https://iobroker.live/badges/esphome-stable.svg)
+![Статус зависимостей](https://img.shields.io/david/DrozmotiX/iobroker.esphome.svg)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/ESPHome/svg-badge.svg)
 ![Известные уязвимости](https://snyk.io/test/github/DrozmotiX/ioBroker.esphome/badge.svg)
-![НПМ](https://nodei.co/npm/iobroker.esphome.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.esphome.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/DrozmotiX/ioBroker.esphome/workflows/Test%20and%20Release/badge.svg)
 
 <img src="./admin/esphome.png" width="10%" height="10%" align="center">
@@ -80,6 +80,8 @@ hash: DoShKKRwJvedWUyYd6TvxzWHFUsIC3hgNjV6DIdXoE4=
 
 ![Настройка IP-адреса на панели управления ESPHome](../../../en/adapterref/iobroker.esphome/admin/img/ESPhomeDashboardIP.png)
 
+**Вкладка Dashboard:** Встроенному дашборду нужно некоторое время на запуск: установка ESPHome занимает несколько минут при первом запуске или после смены версии. Пока он не отвечает, вкладка показывает подсказку и журнал запуска вместо пустой страницы, а затем сама переключается на дашборд. Перезагружать страницу или перезапускать экземпляр не нужно (admin 8.0.12 или новее).
+
 **Примечание:** Вы можете использовать этот адаптер для управления устройствами ESPHome без настройки IP-адреса панели управления. IP-адрес панели управления необходим только в том случае, если вы хотите интегрировать интерфейс панели управления ESPHome в административную панель ioBroker.
 
 ### Для использования этого адаптера мне необходима панель управления ESPHome?
@@ -143,6 +145,34 @@ hash: DoShKKRwJvedWUyYd6TvxzWHFUsIC3hgNjV6DIdXoE4=
 
 Адаптеру всё равно, какая версия Python установлена в вашей системе. Он всё равно установит и создаст собственную среду Python с правильными версиями. Поэтому, пожалуйста, не экспериментируйте с командами Python в вашей системе, если вы не знаете, что делаете.
 
+### Что делает кнопка "Reset Python environment"?
+
+Встроенный ESPHome Dashboard работает в собственном окружении Python, которое адаптер создает с помощью [autopy](https://github.com/tweaselORG/autopy). autopy хранит его в каталоге кэша, который зависит от платформы (в домашнем каталоге пользователя, от имени которого работает ioBroker):
+
+- Linux: `~/.cache/autopy` (обычно `/home/iobroker/.cache/autopy`), либо `$XDG_CACHE_HOME/autopy`, если задана `XDG_CACHE_HOME`
+- macOS: `~/Library/Caches/autopy`
+- Windows: `%LOCALAPPDATA%\autopy\Cache`
+
+В нем `python/` содержит версию Python, загруженную autopy, а `venv/esphome/` содержит виртуальное окружение с ESPHome, ESPHome Device Builder, Pillow и их зависимостями.
+
+Кнопка "Reset Python environment" (настройки адаптера, вкладка ESPHome Dashboard, отображается только пока экземпляр запущен) удаляет виртуальное окружение `venv/esphome/`. Загруженный Python сохраняется. Состояние `esphome.X.info.clearAutopyCache` делает то же самое, например, из скрипта (его id сохранен от прежней кнопки "Clear Autopy Cache").
+
+**Когда использовать:** только тогда, когда встроенный дашборд не запускается или не загружается, а в журнале есть указание на поврежденное окружение Python, например:
+
+- `"esphome" is missing in the Python environment` или `spawn esphome ENOENT`
+- ошибки pip или дашборд, который останавливается сразу после запуска, после прерванной установки (адаптер остановлен, отключение питания, заполненный диск) или неудачного обновления ESPHome / Pillow
+
+Менять версию ESPHome не нужно: адаптер обновляет окружение при каждом запуске.
+
+**Что происходит:**
+
+1. Перезапустите экземпляр адаптера после сброса. Работающий до этого дашборд продолжает использовать удаленные файлы и может работать с ошибками.
+2. При следующем запуске адаптер заново устанавливает ESPHome и его зависимости. Это занимает несколько минут (на Raspberry Pi дольше) и требует доступа в интернет. Дашборд недоступен до завершения установки. Ход установки смотрите в журнале.
+
+Ваши конфигурации устройств (файлы YAML) **не** затрагиваются: они хранятся в каталоге данных ioBroker, а не в окружении Python. Устройства, подключенные к адаптеру, продолжают работать, затронут только дашборд.
+
+Если сам загруженный Python поврежден (редко, например, из-за прерванной загрузки), остановите адаптер и удалите вручную весь каталог кэша autopy, указанный выше.
+
 <!--
 ## [Documentation](https://DrozmotiX.github.io/languages/en/Adapter/ESPHome/)
 
@@ -152,7 +182,7 @@ All our adapter documentation can be found at [The DrozmotiX Docu Page](https://
 ## Предварительные требования
 
 ```
-* NodeJS >= 22.x
+* NodeJS >= 22.12
 * API is activated in YAML
 * For admin tabs (optional)
     * ESPHome Dashboard IP is provided in instance settings
@@ -192,6 +222,19 @@ iobroker url iobroker.esphome
 - Использует встроенную среду Python (внешняя настройка не требуется).
 - Панель управления по умолчанию работает на порту 6052.
 - Установите IP-адрес панели управления на `127.0.0.1:6052` для интеграции с администрированием
+
+**Вариант 1b: встроенный дашборд в Docker (бета)**
+
+- Бета: опция "Use Docker Integration (Beta)" отображается только в экспертном режиме admin. Включите экспертный режим, затем включите дашборд и "Use Docker Integration" на вкладке "ESPHome Dashboard" в настройках адаптера. Чтобы отключить опцию, тоже требуется экспертный режим.
+- Вместо окружения Python дашборд работает в официальном контейнере ESPHome (`ghcr.io/esphome/esphome`), который запускается и останавливается вместе с экземпляром плагином [docker для ioBroker](https://github.com/ioBroker/plugin-docker)
+- Требуется Docker на хосте ioBroker (флажок доступен только при обнаружении Docker), не работает, например, в Windows без Docker. При мультихостовой установке флажок проверяет Docker на хосте экземпляра admin, в котором открыты настройки. Это не обязательно хост, на котором работает экземпляр ESPHome: журнал экземпляра сообщает, если Docker там отсутствует.
+- Тег образа - выбранная версия ESPHome Dashboard ("Always last available" использует самый новый релиз ESPHome, который может быть бета-версией). Образ `stable` используется, только если версия вообще не известна (нет списка релизов с GitHub и ничего не закэшировано), и тогда он загружается заново при каждом запуске. Версии Pillow и ESPHome Device Builder не используются, образ содержит свои собственные.
+- Контейнер использует сетевой режим хоста (необходимо для онлайн-статуса устройств) и порт, заданный в расширенных настройках. Docker Desktop (Windows, macOS) по умолчанию не поддерживает сетевой режим хоста, поэтому там используйте Linux-хост или дашборд без Docker.
+- Пока экземпляр запущен, остановленный контейнер запускается снова в течение минуты. Сам Docker его не перезапускает: например, после перезагрузки он запускается только тогда, когда экземпляр его запустит. Если экземпляр запускается без "Use Docker Integration" (или с отключенным дашбордом), оставшийся от него контейнер удаляется.
+- Файлы YAML остаются в `iobroker-data/esphome.<instance>`, в том же каталоге, что и без Docker. Если сам ioBroker работает в контейнере, этот путь также должен существовать на хосте Docker.
+- PlatformIO, ESP-IDF и другие инструменты, необходимые для компиляции (несколько ГБ), хранятся в томе Docker `iob_esphome_<instance>_esphome_cache`, а не в `iobroker-data`. Том остается при отключенной Docker Integration. Если он вам больше не нужен, удалите его командой `docker volume rm iob_esphome_<instance>_esphome_cache`.
+- Дашборд в контейнере работает от имени пользователя экземпляра ioBroker, поэтому файлы YAML и каталоги сборки, которые он создает, принадлежат этому пользователю, как и у дашборда без Docker. Файлы, оставленные предыдущей версией с `root`, передаются при следующем запуске контейнера. Только если ioBroker работает от имени `root`, в Windows или с rootless Docker, контейнер остается работающим под своим `root`.
+- Контейнер получает часовой пояс хоста ioBroker (`TZ`): ESPHome записывает часовой пояс системы, в которой он работает, в устройство с компонентом `time:`, но без `timezone:`, и в контейнере это был бы UTC.
 
 **Вариант 2: Внешняя панель мониторинга**
 
@@ -252,6 +295,18 @@ api:
   password: 'MyPassword'
 ```
 
+### Помощь по MCP и агентам
+
+Адаптер объявляет `common.supportedMessages.help`. Агенты, например pi-agent, могут использовать `adapter_help`, чтобы читать пути состояний экземпляра, элементы управления и относящиеся к нему настройки. [Документация pi-agent](https://github.com/sadam6752-tech/ioBroker.pi-agent#commands-to-other-adapters)
+
+Из скрипта JavaScript ioBroker подставьте экземпляр, который вы хотите запросить.
+
+```javascript
+sendTo('esphome.0', 'help', {}, response => log(response.help));
+```
+
+Ответ содержит строку `help` и массив `commands` с `{ command: 'help', write: false }`. Управляйте устройствами, записывая значения в их доступные для записи состояния ioBroker с помощью `ack: false`.
+
 ## Управление устройствами
 
 ### Добавление/изменение/удаление устройств ESPHome в ioBroker
@@ -260,27 +315,32 @@ api:
 
 > **💡 Пошаговые инструкции по добавлению устройств к адаптеру см. в разделе часто задаваемых вопросов (FAQ) выше** .
 
-На вкладке «Устройства» отображаются все известные на данный момент устройства; вы можете либо дождаться автоматического обнаружения устройств (в настоящее время эта функция отключена, см. #175), либо добавить их вручную, указав их IP-адрес и учетные данные.
+Устройствами управляют в диспетчере устройств ioBroker, который отображается как вторая вкладка ("Devices") в настройках адаптера
+и на вкладке "Devices" в admin. Там перечислены все известные устройства с их статусом подключения и, если включено автоматическое обнаружение, устройства, найденные в сети, которые еще не добавлены.
 
-![Вкладка «Устройства»](../../../en/adapterref/iobroker.esphome/admin/img/deviceTabEmpty.png)
+> \[!NOTE]
+> Диспетчер устройств доступен только при запущенном адаптере.
 
-> \[!NOTE] Кнопки для добавления/изменения/удаления устройств и загрузки таблицы устройств доступны только при работающем адаптере! Необходимо обновить таблицу устройств вручную, нажав кнопку «Обновить обзор устройств». После этого отобразятся все устройства и их состояние подключения.
+Карточка устройства показывает уровень сигнала Wi-Fi (RSSI), если у устройства есть датчик [`wifi_signal`](https://esphome.io/components/sensor/wifi_signal.html) в дБм (единица измерения по умолчанию):
 
-Пожалуйста, введите IP-адрес (если устройство уже известно, выберите его из выпадающего списка) и выберите соответствующие действия:
+```
+sensor:
+  - platform: wifi_signal
+    name: "WiFi Signal"
+    update_interval: 60s
+```
 
-- Добавить/изменить устройства
-  - Отправит IP-адрес и учетные данные на серверную часть и попытается установить соединение.
+- Добавление устройства
+  - Введите IP-адрес и ключ шифрования (или API-пароль для более старых прошивок) устройства. Адаптер подключится и сообщит, успешно ли прошло подключение
+  - Найденные, но еще не добавленные устройства имеют серый заголовок и помечены как "Not added" вместо отображения статуса подключения. Их добавляют кнопкой "Add", IP-адрес при этом уже заполнен
+- Изменение настроек подключения
+  - Введите новые учетные данные. Чтобы сохранить текущие, оставьте оба поля пустыми
   - Если предоставлен ключ шифрования, пароль API игнорируется, пожалуйста, убедитесь в правильности конфигурации YAML!
-  - API-Password поддерживается только устройствами, работающими под управлением версий ESPHome до 2026.1; для более новых версий требуется ключ шифрования.
+- Удаление устройства
+  - Удаляет устройство после подтверждения
 
-- Удалить устройство
-  - Отправлю сообщение на серверную часть для удаления этого устройства.
-
-> \[!ПРЕДУПРЕЖДЕНИЕ] Это действие удалит выбранное устройство и все связанные с ним состояния из ioBroker!
-
-> \[!NOTE] После добавления устройства будет отображаться сообщение об успешном или ошибочном добавлении. Вы можете обновить таблицу, чтобы отобразить текущие устройства и их статус подключения.
-
-![DevicesError](admin/img/connectionIssue.png)![Устройства OK](../../../en/adapterref/iobroker.esphome/admin/img/connectionOK.png)
+> \[!WARNING]
+> Удаление устройства удаляет его и все связанные с ним состояния из ioBroker!
 
 Если соединение установлено успешно, устройство будет инициализировано, и будут созданы все связанные состояния для управления его атрибутами.\
 &#x20;При внесении любых изменений в конфигурацию YAML перезагрузка ESP приведет к разрыву соединения и установлению нового.\
@@ -296,20 +356,24 @@ api:
 
 - **Загрузка YAML-файлов** : Вставьте содержимое вашей YAML-конфигурации непосредственно в административный интерфейс и загрузите его в каталог ESPHome.
 - **Просмотр списка файлов** : Отображение всех файлов YAML, хранящихся в каталоге ESPHome, с указанием размера файла и даты изменения.
-- **Загрузка файлов** : Получите содержимое любого YAML-файла для редактирования или резервного копирования.
+- **Редактирование файлов**: загрузите содержимое любого YAML-файла в редактор, измените его и загрузите обратно
 - **Удаление файлов** : Удаление YAML-файлов, которые больше не нужны.
 
 #### Как использовать
 
-1. **Перейдите на вкладку «YAML-файлы»** в конфигурации адаптера.
+Экземпляр адаптера должен быть запущен, иначе на вкладке отображается примечание.
+
+1. **Перейдите на вкладку "YAML Files"** в настройках адаптера: список файлов загружается автоматически
+   ("Refresh File List" перезагружает его, например после изменения файлов в ESPHome Dashboard)
 2. **Загрузите новый файл** :
    - Введите имя файла (должно заканчиваться на .yaml или .yml).
    - Вставьте содержимое вашего YAML-файла конфигурации.
-   - Нажмите «Загрузить файл».
-3. **Обновите список файлов** , чтобы увидеть все доступные YAML-файлы.
-4. **Скачать или удалить файлы** :
-   - Введите имя файла в поле «Выберите файл».
-   - Нажмите «Скачать файл», чтобы просмотреть содержимое, или «Удалить файл», чтобы удалить его.
+   - Нажмите "Upload File". Существующий файл с тем же именем будет перезаписан
+3. **Редактирование или удаление файла**:
+   - Выберите файл в выпадающем списке "YAML file"
+   - Нажмите "Open in Editor", чтобы загрузить файл в поля для загрузки, измените его и нажмите "Upload File", чтобы сохранить, или нажмите "Delete File", чтобы удалить его
+
+Поля имени файла и содержимого используются только для передачи файлов, они не сохраняются в настройках адаптера.
 
 > \[!NOTE] Файлы хранятся в каталоге ESPHome: `/opt/iobroker/iobroker-data/esphome.<instance>/`
 >
@@ -382,13 +446,13 @@ switch:
 
 ### Доступные состояния для светового объекта
 
-| Состояние              | Описание                                                                                                                                                                                                               |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `colorHEX`             | Записываемая шестнадцатеричная строка с указанием цвета, например `#ff6600`. Запись данных сюда обновляет значения красного/зеленого/синего цветов и отправляет команду.                                               |
-| `red` /`green` /`blue` | Отдельные цветовые каналы (0–255).                                                                                                                                                                                     |
-| `white`                | Выделенный белый канал (0–255). Присутствует только на светильниках с поддержкой RGBW.                                                                                                                                 |
-| `brightness`           | Общая яркость (0–255).                                                                                                                                                                                                 |
-| `config.rgbAutoWhite`  | **Только RGBW** — при установке соответствующего параметра. `true`, письмо `#ffffff` к `colorHEX` Автоматически активирует белый канал и обнуляет RGB. Ввод любого другого цвета отключает белый канал и использует RGB. |
+| Состояние                | Описание                                                                                                                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `colorHEX`               | Записываемая шестнадцатеричная строка с указанием цвета, например `#ff6600`. Запись данных сюда обновляет значения красного/зеленого/синего цветов и отправляет команду.                                                 |
+| `red` / `green` / `blue` | Отдельные цветовые каналы (0–255).                                                                                                                                                                                       |
+| `white`                  | Выделенный белый канал (0–255). Присутствует только на светильниках с поддержкой RGBW.                                                                                                                                   |
+| `brightness`             | Общая яркость (0–255).                                                                                                                                                                                                   |
+| `config.rgbAutoWhite`    | **Только RGBW** — при установке соответствующего параметра. `true`, письмо `#ffffff` к `colorHEX` Автоматически активирует белый канал и обнуляет RGB. Ввод любого другого цвета отключает белый канал и использует RGB. |
 
 ### Автоматическое переключение белых каналов (`rgbAutoWhite`)
 
@@ -403,7 +467,7 @@ switch:
 
 | `colorHEX` вход   | Результат                                                               |
 | ----------------- | ----------------------------------------------------------------------- |
-| `#ffffff`         | `white` → 1 (полный), `red` /`green` /`blue` → 0                         |
+| `#ffffff`         | `white` → 1 (полный), `red` /`green` /`blue` → 0                        |
 | Любой другой цвет | `white` → 0, каналы RGB установлены в соответствии со значениями цвета. |
 
 **Поведение при отключении (по умолчанию):** `white` Канал никогда не изменяется автоматически; пользователи управляют им самостоятельно.
@@ -428,14 +492,64 @@ switch:
     ### __WORK IN PROGRESS__
     * (DutchmanNL)
 -->
-### __WORK IN PROGRESS__
+### **WORK IN PROGRESS**
+
+- (codex) **NEW**: MCP agents can discover ESPHome states and controls through the read-only `help` message.
+- (@DutchmanNL) **ENHANCED**: A message of a device the ESPHome API library cannot read (for example a date, time, valve, event or update entity, #566) is logged as one warning with the message type instead of two raw errors
+- (@DutchmanNL) **FIXED**: A release no longer ends with a failed deploy when the Sentry server cannot be reached. npm and the GitHub release were published, only the Sentry release information failed (2.0.0-beta.1, beta.2). Sentry is now informed in its own step, with retries
+
+### 2.0.0-beta.2 (2026-11-24)
+
+- (@DutchmanNL) **FIXED**: `info.connection` is a boolean again, as up to 1.0.1: `true` while the adapter runs, `false` when it stops. 2.0.0-beta.0 and beta.1 wrote the list of connected devices into it, programs that read it as the online state of the adapter showed the adapter as disconnected. The list of connected devices moved to the new state `info.connectedDevices`, whether a device is connected stays in `<device>.info._online`
+
+### 2.0.0-beta.1 (2026-11-24)
+
+- (@DutchmanNL) **FIXED**: The npm package 2.0.0-beta.0 was built from an older state of the source. In it the online state `info._online` had the role `state` again instead of `indicator.reachable` (1.0.1), and a command to an offline device was still acknowledged (#541). `npm pack` and `npm publish` now always build `build/` from the source first
+
+### 2.0.0-beta.0 (2026-11-22)
 
 - (@DutchmanNL) **FIXED**: A command to a device that is offline is no longer acknowledged. The state stays at `ack: false` and a warning is logged, so other adapters that wait for the acknowledgement see that the command did not reach the device (#541)
-
-### 1.0.1 (2026-11-09)
-
-- (@DutchmanNL) **BREAKING**: ESPHome 2026.1 removed API password authentication, devices updated to ESPHome 2026.1 or later must use an encryption key. The API password option is kept for devices running older ESPHome versions, see README (#410)
-- (@DutchmanNL) **ENHANCED**: The online state `info._online` of each device has the role `indicator.reachable` (was `state`), so other adapters and visualisations can see whether an ESPHome device is reachable. Existing installations get the new role at the next adapter start
+- (@SimonFischer04) **ENHANCED**: Docker Integration: the dashboard in the container runs as the user of the ioBroker instance instead of `root`. The YAML files and build directories it creates can then be changed by the YAML file management and used by the dashboard without Docker; files left behind as `root` are handed over at the next start of the container
+- (@SimonFischer04) **FIXED**: Docker Integration: devices with a `time:` component but no `timezone:` were compiled with UTC, the container now gets the time zone of the ioBroker host
+- (@SimonFischer04) **FIXED**: YAML file management: a file the adapter may not write, e.g. created by a dashboard container as `root`, is replaced on upload instead of failing with "permission denied"
+- (@SimonFischer04) **ENHANCED**: `@iobroker/plugin-docker` 1.3.1: a Docker daemon that accepts connections but does not answer no longer blocks the start of the instance
+- (@SimonFischer04) **ENHANCED**: The ESPHome Dashboard tab of admin waits for the dashboard: while it starts (installing ESPHome takes several minutes on the first start or after a version change), the tab shows a hint and the start log, and switches to the dashboard by itself as soon as it answers. It also tells when the dashboard is disabled, could not be started or the instance is not running. The status is in the states `_ESPHomeDashboard.status` and `_ESPHomeDashboard.startLog`. Needs admin 8.0.12 or newer, older versions show the dashboard with a hint to wait
+- (@SimonFischer04) **NEW**: The Python version of the ESPHome Dashboard environment can be selected in the advanced dashboard settings, a version (e.g. `3.13.2`) or a range (e.g. `3.12` for the newest 3.12.x). The default stays Python 3.13.2. Changing it creates the Python environment again on the next start
+- (@SimonFischer04) **FIXED**: Newer Python versions can be downloaded again: autopy 1.3.1 reads the `SHA256SUMS` checksum file of newer python-build-standalone releases
+- (@SimonFischer04) **NEW**: Optional login for the ESPHome Dashboard (username and password in the advanced dashboard settings, the password is stored encrypted). Without both, the dashboard stays unprotected as before. Works for the dashboard process and the Docker Integration
+- (@SimonFischer04) **NEW**: Any ESPHome Dashboard version can be typed into the version field of the adapter configuration, e.g. a beta release or a version not (yet) in the list
+- (@SimonFischer04) **ENHANCED**: Devices can be added by host name (e.g. `kitchen.local`) or IPv6 address, the device manager no longer only accepts IPv4 addresses
+- (@SimonFischer04) **ENHANCED**: The address field of the ESPHome Dashboard also suggests the IPv6 addresses of the host, an IPv6 address is put in brackets in the dashboard URL
+- (@SimonFischer04) **ENHANCED**: The listening address of the auto discovery can be an IPv6 address, the discovery then listens for devices on the network interface of this address. Devices announcing only an IPv6 address are discovered as well
+- (@SimonFischer04) **ENHANCED**: `info.connection` lists the connected devices by name (comma-separated, like the sonoff and miner adapters do) instead of always being `true`. The admin shows the instance green while at least one device is connected and shows which ones, an instance without a connected device is shown yellow
+- (@SimonFischer04) **FIXED**: The "Clear Autopy Cache" button did nothing on macOS, on Windows and on Linux with `XDG_CACHE_HOME` set: it always deleted `~/.cache/autopy`, autopy stores its files elsewhere there. The button is renamed to "Reset Python environment" and removes the Python environment of the dashboard through autopy now, wherever autopy stores it. The downloaded Python is kept, so the reinstallation is faster
+- (@SimonFischer04) **ENHANCED**: README: FAQ entry explaining the "Reset Python environment" button, when to use it and what happens afterwards
+- (@SimonFischer04) **FIXED**: ESPHome Dashboard versions 2026.7.0 and newer work again (#479). ESPHome removed the built-in dashboard in 2026.7.0, from this version on ESPHome Device Builder is installed and started in its place, by default in the newest version supporting the selected ESPHome version. Pillow is no longer installed separately: ESPHome installs the version it requires itself, a different selected version made the installation fail. The Pillow version is set to "Auto Detect" once
+- (@SimonFischer04) **NEW**: The Pillow and ESPHome Device Builder versions can be selected in the "Advanced" section of the dashboard settings, "Auto Detect" (default) leaves them to ESPHome and pip
+- (@SimonFischer04) **FIXED**: The adapter no longer terminates when the ESPHome Dashboard cannot be started (`spawn esphome ENOENT`), an error with the reason is logged instead. Errors of the dashboard, like the reason why it stops right after the start, are logged as well
+- (@SimonFischer04) **ENHANCED**: With the ESPHome Dashboard enabled, the instance only shows green once the dashboard is reachable, `info.connection` lists no devices before that and again when the dashboard stops or cannot be installed
+- (@copilot) **NEW**: Beta: the integrated ESPHome Dashboard can run in the official ESPHome Docker container instead of a Python environment, enable "Use Docker Integration (Beta)" in the ESPHome Dashboard settings (expert mode only). Requires Docker on the ioBroker host (#493)
+- (@SimonFischer04) **ENHANCED**: With js-controller 8, the port of the ESPHome Dashboard is registered as used by the instance, a warning is logged when another instance holds it
+- (@SimonFischer04) **FIXED**: Discovered devices show their MAC address with ":" separators again
+- (@SimonFischer04) **NEW**: Support for the ioBroker device manager (#203). ESPHome devices are listed with their online status and details, can be added, adopted after discovery, given new credentials and deleted there
+- (@SimonFischer04) **NEW**: The device manager shows the Wi-Fi signal strength (RSSI) of devices with a `wifi_signal` sensor
+- (@SimonFischer04) **BREAKING**: The device tables and the add / delete buttons were removed from the adapter settings. The device manager is shown in their place as the second tab ("Devices") of the adapter settings, the discovery settings and the ignore list (previously its own tab) moved to a section "Discovery" of the main settings, where the listening address and the ignore list are only shown while device discovery is enabled, followed by a section "Connection behavior for known devices" with the configuration states, reconnect and ping settings
+- (@SimonFischer04) **BREAKING**: Requires admin 7.8.20 or newer, the first version with the current device manager
+- (@SimonFischer04) **BREAKING**: Removed the default credentials (encryption key and API password) from the main settings. They have not been used since version 0.6, when discovered devices stopped being connected automatically. Settings no longer used are removed from the instance configuration once, the adapter restarts after that
+- (@SimonFischer04) **ENHANCED**: Moved all code for the integrated ESPHome Dashboard into its own module, no change in behavior
+- (@SimonFischer04) **ENHANCED**: Removed the fallback to the ws package for compiling and flashing with the ESPHome Dashboard, the adapter always uses the WebSocket support built into Node.js 22 now, and ws is no longer installed with the adapter
+- (@SimonFischer04) **ENHANCED**: Removed unused code for newly discovered devices
+- (@SimonFischer04) **ENHANCED**: The log message when the ESPHome Dashboard starts shows the ESPHome and Pillow version used
+- (@SimonFischer04) **FIXED**: When the ESPHome Dashboard stops, the log shows its exit code and signal. A handler that was meant to log them listened to an event the dashboard process never sends
+- (@SimonFischer04) **FIXED**: The debug log for rounded values showed "[object Object]" instead of the entity name
+- (@SimonFischer04) **FIXED**: Known devices were listed as "undefined" in the device table until they connected, because the device name was not stored in the device object any more
+- (@SimonFischer04) **FIXED**: YAML file management works again (fixes #419). The file list loads when the "YAML Files" tab is opened, files are picked from a dropdown, "Open in Editor" loads a file into the upload fields, and uploading YAML with several lines no longer fails with "Filename and content are required". The upload fields are no longer stored in the adapter settings
+- **FIXED**: The YAML Files tab still listed no files after that rewrite (#419). `getYamlFileList` called `I18n.translate()` before `I18n.init()` had finished (it is started in `onReady` and not awaited), the throw was answered as `{ error }` and json-config `textSendTo` stayed empty. The list now falls back to the English key, builds `{dataDir}/esphome.{instance}` with `path.join`, and reloads when the instance becomes alive
+- (@SimonFischer04) **FIXED**: The adapter requires Node.js 22.12 or newer. The ESPHome Dashboard could not start on Node.js 22.0 to 22.11, because the build loads the ESM-only autopy package with require(), which those versions do not support
+- (@SimonFischer04) **ENHANCED**: Adapter rebuilt on the current create-adapter template and moved to TypeScript, all code is type checked now
+- (@SimonFischer04) **FIXED**: Fan speed level could not be changed, current ESPHome reports `supportedSpeedCount` instead of `supportedSpeedLevels`, so `speedLevel` was created read-only
+- (@SimonFischer04) **FIXED**: Cover position and tilt are 0-100 % in ioBroker but were sent to ESPHome unscaled (it expects 0-1), so any value above 1 % fully opened the cover
+- (@SimonFischer04) **NEW**: End-to-end test workflow that builds a real ESPHome device with the host platform and tests the adapter against it
 - (@Garfonso) **FIXED**: Brightness, RGB, white and colour temperature reached no light any more. The ColorMode values in supported_color_modes are the bitmasks from api.proto (RGB = 35), but they were compared against a 0..9 index, so every modern ESPHome light was treated as on/off only
 - (@SimonFischer04) **ENHANCED**: Dependency autopy switched to @simonfischer04/autopy (npm) instead of a GitHub build so dev dependencies do not get installed on user systems #495
 
@@ -454,17 +568,6 @@ switch:
 - (@DutchmanNL) **FIXED**: Falling back to the latest ESPHome or Pillow release no longer aborts the dashboard setup, the requirement was passed to pip without a version specifier
 - (@DutchmanNL) **FIXED**: Added the missing "pingInterval" and "pingAttempts" defaults to io-package.json, they were only defined in the admin configuration
 - (@DutchmanNL) **ENHANCED**: "npm run check" is free of type errors, so type regressions are visible again
-
-### 1.0.0-beta.1 (2026-07-28)
-
-- (@DutchmanNL) **FIXED**: Restored a green CI matrix, the dashboard integration tests no longer hang the test runner
-- (@DutchmanNL) **FIXED**: Corrected the changelog entry in io-package.json so it matches the published version
-- (@DutchmanNL) **FIXED**: Admin configuration is fully translated again, 29 texts were only available in English
-- (@DutchmanNL) **FIXED**: YAML upload field renders as a proper multi-line text area again
-- (@DutchmanNL) **ENHANCED**: Timers are now managed by the adapter, so they are always cleaned up on unload
-- (@DutchmanNL) **ENHANCED**: Pre-releases are published under the npm "beta" tag instead of "latest"
-- (@DutchmanNL) **ENHANCED**: Removed the obsolete admin/words.js and added prettier formatting scripts
-- (@dependabot) **ENHANCED**: Updated @iobroker/testing to 5.3.0 and the GitHub actions used in CI
 
 ## License
 

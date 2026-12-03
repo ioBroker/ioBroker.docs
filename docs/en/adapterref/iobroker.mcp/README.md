@@ -117,8 +117,8 @@ All options that change the system are **off** by default; turn on only what the
 
 **Developers**
 - **Allow installing packages (developers only)** (`allowPackageInstall`): Offer the `install_package` tool, which
-  installs an adapter package on an ioBroker host - from npm, GitHub, a URL or a `.tgz` file - exactly like
-  *Install from custom URL / file* in ioBroker.admin (`iobroker url ...`). Default: **off**. This option is only
+  installs an adapter package on an ioBroker host - from npm, GitHub, a URL or a `.tgz` file - the same way as
+  ioBroker.admin does with a package from a custom address (`iobroker url ...`). Default: **off**. This option is only
   relevant for adapter developers, e.g. to let an AI agent build an adapter, pack it with `npm pack` and install the
   `.tgz` on a test system. An installed package runs with full rights on the host, so never enable it on a
   productive system or for clients you do not fully trust.
@@ -377,29 +377,28 @@ tools rather than as subscribable resources.)
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.9.5 (2026-12-02)
+* (@GermanBluefox) `search_adapter_repository`, `list_adapter_updates` and `upgrade_adapter` without a version work with js-controller 8, which keeps the content of the adapter repositories as files; before they found no adapter there (`@iobroker/mcp-server` 1.10.4)
+
+### 1.9.4 (2026-12-02)
+* (@GermanBluefox) Updated `@iobroker/testing` to 6.3.4: the tests failed with the js-controller 8 beta, so 1.9.3 was not published
+
+### 1.9.3 (2026-12-02)
+* (@GermanBluefox) Objects written over MCP carry `from` = `system.adapter.<instance>.mcp` and the user of the session, also for the CLI commands of `add_instance`, `delete_instance`, `upgrade_adapter` and `install_package` with a js-controller that supports it, so the audit log shows that a change came from MCP (`@iobroker/mcp-server` 1.10.3)
+
+### 1.9.2 (2026-11-28)
+* (@GermanBluefox) `set_object` no longer deletes the protected settings of an instance (`protectedNative`, e.g. the login and password of cloud and iot), stores a new password (`encryptedNative`) encrypted and writes the current user and time (`@iobroker/mcp-server` 1.10.1)
+* (@GermanBluefox) Fixed: the memory grew with every new MCP session (about 0.5 MB each), because the sessions of clients that never end them were kept forever; a session is now closed after an hour without requests (`@iobroker/mcp-server` 1.10.2, #83)
+* (@GermanBluefox) The settings define their width for every screen size
+
 ### 1.9.1 (2026-11-24)
 * (@GermanBluefox) Release of 1.9.0, which was not published because the tests failed with the newest js-controller nightly (no changes in the adapter)
-
-### 1.9.0 (2026-11-24)
-* (@GermanBluefox) `get_script` returns a long source in parts (`offset`, `length`), like `read_file` (`@iobroker/mcp-server` 1.10.0)
-* (@MarcoHe85) `get_object` returns an object that is too large for one answer in base64 parts (`offset`, `length`), checked with SHA-256 (`sha256`), for clients that get no download links (`@iobroker/mcp-server` 1.10.0)
-* (@GermanBluefox) `list_devices`: a name (`smartName` without `smartType`) on one state of a detected device names that device instead of splitting the state off as a device of its own, and a room or function hidden from the smart home (`smartName: false`) is still the room or function of its devices (`@iobroker/mcp-server` 1.9.2)
-* (@GermanBluefox) The permissions tab shows a hint that the MCP client has to reload the tools after the permissions were changed
-
-### 1.8.1 (2026-10-27)
-* (@GermanBluefox) Fixed: js-controller usually killed the instance with SIGKILL when stopping it, because the adapter never closed its server and the connections of the MCP clients
-
-### 1.8.0 (2026-10-27)
-* (@GermanBluefox) New tool `delete_orphan_states`: deletes the states without object found by `find_orphan_states`, but never a state with an object (`@iobroker/mcp-server` 1.9.0)
-
-### 1.7.1 (2026-10-26)
-* (@GermanBluefox) `find_orphan_states` no longer reports the upload progress of the adapters (`system.adapter.<adapter>.upload`), which js-controller writes without object on purpose (`@iobroker/mcp-server` 1.8.1)
 
 ## License
 
 MIT License
 
-Copyright (c) 2025-2026 ioBroker
+Copyright (c) 2025-2026 ioBroker <info@iobroker.net>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

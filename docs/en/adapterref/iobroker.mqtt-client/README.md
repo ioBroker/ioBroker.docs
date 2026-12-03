@@ -112,6 +112,12 @@ If two state-IDs derive to the same topic (e.g. `a#b` and `a+b`), a warning is l
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### 4.1.2 (2026-11-30)
+* (@GermanBluefox) Version 4.1.1 was not published, because its integration tests failed with js-controller 8. This version contains its changes (`@iobroker/testing` 6.3.4)
+
+### 4.1.1 (2026-11-30)
+* (@GermanBluefox) The broker port (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
+
 ### 4.1.0 (2026-09-15)
 * (@GermanBluefox) Adapter requires node.js >= 22.19 now
 * (@Tarvion) Automatically derived topics no longer contain the mqtt wildcards `+` and `#` (as used by shelly IDs), slashes or whitespace taken from the state-ID. These characters are replaced by `_` now
@@ -136,16 +142,6 @@ If two state-IDs derive to the same topic (e.g. `a#b` and `a+b`), a warning is l
 
 ### 3.0.0 (2025-01-24)
 * (@klein0r) Breaking change: Underscores are not replaced by spaces in the corresponding topic anymore
-
-### 2.1.0 (2024-11-12)
-* (mcm1957) Adapter requires node.js 20 now.
-* (mcm1957) Adapter requires js-controller 5.0.19 and admin 6.17.14 now.
-* (simatec) Adapter changed to meet Responsive Design rules.
-* (mcm1957) Dependencies have been updated.
-
-### 2.0.1 (2024-09-23)
-* (@klein0r) Added missing information in configuration dialog
-* (@klein0r) Fixed type of port configuration to avoid conflicts
 
 ## License
 The MIT License (MIT)

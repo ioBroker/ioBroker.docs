@@ -326,10 +326,15 @@ Webhooks: the adapter starts a small web server (port 29170 or the next free por
 
 ### **WORK IN PROGRESS**
 
+- (Schimi1983) Device names for Tedee Dry Contact and Door Sensor (device types 6 and 8)
+- (Schimi1983) @iobroker/testing updated to 6.3.4
+### 1.0.4 (2026-11-28)
+
 - (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
 - (Schimi1983) Fix: lock and unlock are repeated when the busy bridge resets the connection (Bridge API 1.20)
 - (Schimi1983) Firmware version and other bridge data are updated after a restart of the bridge (e.g. firmware update) and every hour
 - (Schimi1983) A rejected API token right after a restart of the bridge is no longer reported; a wrong token gets a clear message
+
 ### 1.0.3 (2026-11-14)
 
 - (Schimi1983) Clear message if the bridge cannot be reached (e.g. new IP address), instead of many warnings; the adapter registers the webhook again and reloads the data by itself when the bridge is back

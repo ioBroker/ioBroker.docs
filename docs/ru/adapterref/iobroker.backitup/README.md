@@ -1,6 +1,6 @@
 ---
-BADGE-Number of Installations: http://iobroker.live/badges/backitup-stable.svg
-BADGE-NPM version: http://img.shields.io/npm/v/iobroker.backitup.svg
+BADGE-Number of Installations: https://iobroker.live/badges/backitup-stable.svg
+BADGE-NPM version: https://img.shields.io/npm/v/iobroker.backitup.svg
 BADGE-Downloads: https://img.shields.io/npm/dm/iobroker.backitup.svg
 BADGE-Known Vulnerabilities: https://snyk.io/test/github/simatec/ioBroker.backitup/badge.svg
 BADGE-Test and Release: https://github.com/simatec/ioBroker.backitup/workflows/Test%20and%20Release/badge.svg
@@ -12,12 +12,12 @@ translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.backitup/README.md
 title: Документация и инструкции для ioBroker.backitup
-hash: yKlTiDtFeI6qNNjUlp0wMKofcGyZMslgIHGbaqXu4bw=
+hash: ax30p7OLfek8CCs/KG6ikOqYZv5WTZYMtvOD2ZcPrU4=
 ---
 ![логотип](../../../de/adapterref/iobroker.backitup/img/backitup.png)
 
-![Количество установок](http://iobroker.live/badges/backitup-stable.svg)
-![Версия NPM](http://img.shields.io/npm/v/iobroker.backitup.svg)
+![Количество установок](https://iobroker.live/badges/backitup-stable.svg)
+![Версия NPM](https://img.shields.io/npm/v/iobroker.backitup.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.backitup.svg)
 ![Известные уязвимости](https://snyk.io/test/github/simatec/ioBroker.backitup/badge.svg)
 ![Тестирование и выпуск](https://github.com/simatec/ioBroker.backitup/workflows/Test%20and%20Release/badge.svg)
@@ -39,7 +39,7 @@ hash: yKlTiDtFeI6qNNjUlp0wMKofcGyZMslgIHGbaqXu4bw=
 
 ## Отказ от ответственности
 
-** `ioBroker.backitup` Это плагин резервного копирования, специально разработанный для программного обеспечения для умного дома ioBroker.**
+** `ioBroker.backitup` - плагин резервного копирования только для программного обеспечения умного дома ioBroker.**
 
 **Данная программа не связана с [Nero BackItUp](https://www.nero.com/deu/products/nero-backitup/?vlang=de) (инструментом резервного копирования данных для систем Windows) и не поддерживается ею.**
 
@@ -108,18 +108,18 @@ hash: yKlTiDtFeI6qNNjUlp0wMKofcGyZMslgIHGbaqXu4bw=
 
 Ниже приведено краткое описание параметров в меню вкладок.
 
-| Нет. | Описание                                                                                                                                                                                               |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1.   | Информация о последнем и следующем резервном копировании.                                                                                                                                              |
-| 2.   | Информация о месте хранения резервных копий.                                                                                                                                                           |
-| 3.   | Информация о том, какие типы резервного копирования активны и выполняются.                                                                                                                             |
-| 4.   | Запустите резервное копирование iobroker вручную.                                                                                                                                                      |
-| 5.   | Запустите резервное копирование Homematic вручную.                                                                                                                                                     |
-| 6.   | Открывает новое окно и отображает все резервные копии из истории.                                                                                                                                      |
+| Нет. | Описание                                                                                                                                                                                                |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.   | Информация о последнем и следующем резервном копировании.                                                                                                                                               |
+| 2.   | Информация о месте хранения резервных копий.                                                                                                                                                            |
+| 3.   | Информация о том, какие типы резервного копирования активны и выполняются.                                                                                                                              |
+| 4.   | Запустите резервное копирование iobroker вручную.                                                                                                                                                       |
+| 5.   | Запустите резервное копирование Homematic вручную.                                                                                                                                                      |
+| 6.   | Открывает новое окно и отображает все резервные копии из истории.                                                                                                                                       |
 | 7.   | Эта кнопка позволяет изменить настройки `ioBroker.backitup` Сохраните настройки. Это полезный инструмент при переключении между системами. Настройки выводятся в формате JSON.                          |
-| 8.   | В этом варианте вы выбираете место хранения, из которого должно быть выполнено восстановление.                                                                                                         |
-| 9.   | Нажатие кнопки «Восстановить резервные копии» открывает новое окно и отображает список всех доступных резервных копий в выбранном месте хранения.                                                      |
-| 10.  | Если вы хотите восстановить резервную копию с другой системы, файл резервной копии можно загрузить в систему с помощью этой кнопки.                                                                    |
+| 8.   | В этом варианте вы выбираете место хранения, из которого должно быть выполнено восстановление.                                                                                                          |
+| 9.   | Нажатие кнопки «Восстановить резервные копии» открывает новое окно и отображает список всех доступных резервных копий в выбранном месте хранения.                                                       |
+| 10.  | Если вы хотите восстановить резервную копию с другой системы, файл резервной копии можно загрузить в систему с помощью этой кнопки.                                                                     |
 | 11.  | Эта кнопка используется для просмотра сохраненных файлов. `ioBroker.backitup` Для восстановления настроек адаптера. Это не восстановление ioBroker, и сюда можно загружать только файлы в формате JSON! |
 | 12.  | Открывает новую вкладку и отображает документацию. `ioBroker.backitup` к.                                                                                                                               |
 | 13.  | Открывает новую вкладку и отображает файл readme. `ioBroker.backitup` к.                                                                                                                                |
@@ -156,6 +156,12 @@ hash: yKlTiDtFeI6qNNjUlp0wMKofcGyZMslgIHGbaqXu4bw=
 Те, кто хочет создать резервную копию более чем одного блока управления Homematic, могут активировать опцию «Резервное копирование нескольких систем», а затем указать свои блоки управления Homematic в таблице.
 
 > \[!ВАЖНО] Резервное копирование CCU может быть выполнено только пользователем. `Admin` Выполнение поручения будет осуществлено отделением интенсивной терапии!
+
+#### openccu-lite
+
+Для [openccu-lite](https://github.com/openccu-lite/openccu-lite) в разделе "System" выбирается `openccu-lite` (в таблице нескольких систем каждая система в своей строке). Вместо имени пользователя и пароля BackItUp требуется API-токен с областью `backup`, который создаётся в веб-интерфейсе openccu-lite в разделе System > Fernzugriff > API-Tokens. Соединение всегда осуществляется через HTTPS; при использовании самоподписанного сертификата опцию "Nur signierte Zertifikate zulassen" необходимо отключить.
+
+openccu-lite сначала создаёт резервную копию в системе (при больших установках это может занять несколько минут, BackItUp ждёт до 30 минут), а затем BackItUp загружает её. Файл тот же, который скачивает веб-интерфейс openccu-lite: совместимый с CCU `.sbk`, либо `.sbk.age`, если в нём включено шифрование резервных копий. Расписание, места хранения, срок хранения и уведомления такие же, как для резервной копии CCU.
 
 ### резервное копирование MySQL
 
@@ -444,7 +450,7 @@ WebDAV предлагает `ioBroker.backitup` Возможность дост�
 Для подчиненных экземпляров можно включить следующие параметры резервного копирования:
 
 - Редис
-- Зигби
+- Zigbee
 - Джарвис
 - История
 - ИнфлюксД
@@ -453,7 +459,7 @@ WebDAV предлагает `ioBroker.backitup` Возможность дост�
 - PostgreSQL
 - Графана
 - Яхка
-- Node-RED
+- Node-Red
 - Zigbee2MQTT
 
 Поскольку автоматическое резервное копирование управляется главным экземпляром в подчиненном экземпляре, резервное копирование iobroker, резервное копирование JavaScript и резервное копирование CCU выбрать нельзя.
@@ -611,6 +617,9 @@ _**Восстановление резервной копии ioBroker:**_ - Р�
 
 _**Восстановление резервной копии Raspberrymatic/CCU:**_ - Скопируйте файл \*.sbk с помощью SCP в каталог "/usr/local/tmp" на Raspberrymatic. - Войдите в Raspberrymatic как пользователь root через консоль. - Выполните команду: "/bin/restoreBackup.sh /user/local/tmp/YourBackupFilename" на Raspberrymatic. - Выполните команду: "reboot" на Raspberrymatic, чтобы перезагрузить Raspberrymatic. - В качестве альтернативы, резервную копию, конечно же, можно восстановить обычным способом через веб-интерфейс.
 
+_**Восстановление резервной копии openccu-lite:**_
+\- Резервная копия загружается в веб-интерфейсе openccu-lite в разделе Sicherung > Sicherung einspielen; там же восстанавливается и зашифрованная резервная копия (`.sbk.age`).
+
 ### Восстановление базы данных InfluxDB
 
 При восстановлении резервной копии InfluxDB важно отметить, что адаптер InfluxDB должен быть предварительно остановлен, а база данных не должна существовать.
@@ -672,33 +681,50 @@ Um Fehler zu loggen, muss `ioBroker.backitup` in unter dem ioBroker Reiter "Inst
 ---
 
 ## Changelog
+### 5.0.3 (2026-11-29)
+* (bluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
+* (hobbyquaker) backup openccu-lite through its backup API
+* (simatec) Dependencies updated
+
+### 5.0.2 (2026-11-15)
+* (simatec) Tab: download and restore from the recent backups also find backups on the storages (NAS, cloud)
+* (simatec) Tab: only one link to the backup history
+* (simatec) Fix notification: the NAS server is only shown for CIFS and NFS
+* (simatec) Slave instances that no longer exist are shown in the log and skipped
+* (simatec) Compact mode disabled
+* (simatec) Dependabot: only patch updates for typescript
+* (simatec) Dependencies updated
+
+### 5.0.1 (2026-11-09)
+* (simatec) Fix download of backups from a NAS ("Copy" mode, and CIFS / NFS when the file is not in the mounted directory)
+* (simatec) CCU backups in an own NAS directory (CIFS / NFS) are listed and can be downloaded
+* (simatec) Fix Discord notification ("Cannot read properties of undefined (reading 'sendTo')")
+* (simatec) Tab: restore console, restore log, backup log and loading the BackItUp settings in the new design
+* (simatec) Tab: the restore console shows the result of restores without ioBroker restart
+* (simatec) Tab: the JSON file is checked before the BackItUp settings are loaded
+* (simatec) Tab: missing translations added
+
+### 5.0.0 (2026-11-08)
+* (simatec) many small Fixes
+* (simatec) Added InfluxDB Warning before Restore 
+* (simatec) Added Download from all Backups Types from Backup Tab
+* (simatec) Fix MySQL Backup
+* (simatec) Fix Webdav
+* (simatec) Fix Grafana Backup
+* (simatec) Tab History redesigned
+* (bluefox) Tab redesigned, new logo and adapter icon
+* (bluefox) Existing backups can be downloaded from the tab
+* (bluefox) Upload accepts plain ioBroker backups (`iobroker backup`), also renamed ones
+* (bluefox) A click on the status of the last backup opens the log of that run
+* (bluefox) Failed backup runs save their log too
+* (bluefox) Clear error message if the InfluxDB program (`influx`/`influxd`) is not installed
+* (bluefox) The Homematic tile is only shown if the CCU backup is enabled
+* (bluefox) Updated `@iobroker/gui-components` to 10.4.0
+
 ### 4.0.4 (2026-09-13)
 * (bluefox) Fix path
 * (simatec) dependencies updated
 * (simatec) Adaptercheck for Node.js 26 added
-
-### 4.0.3 (2026-08-22)
-* (simatec) Fix signed FTP Certificates
-* (simatec) Fix Backup Timeout
-* (simatec) Fix lint check
-
-### 4.0.2 (2026-08-18)
-* (simatec) Fix Backitup Tab
-* (simatec) dependencies updated
-
-### 4.0.1 (2026-08-07)
-* (simatec) Fix Backitup Tab
-
-### 4.0.0 (2026-08-04)
-* (simatec) dependencies updated
-* (simatec) Fix Translation
-* (simatec) small Fixes
-* (simatec) Integrated token encryption
-* (simatec) Fix Yahka Backup
-* (@GermanBluefox) Updated GUI packages und removed linter errors
-* (simatec) Update Node Engine
-* (@GermanBluefox) Migrated to Admin 8
-* (simatec) Redesign Backitup Tab
 
 ## License
 

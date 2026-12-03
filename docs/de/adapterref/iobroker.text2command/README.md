@@ -3,14 +3,14 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.text2command/README.md
 title: ioBroker.text2command
-hash: SLUjg2r6nTymhgu+C0RahAhG4sA9x4qjwDGWAHocK9k=
+hash: oSk8QO+asFztpcoS3g6tGFCFL3rElNYXGe0JzEfuDg8=
 ---
 ![Logo](../../../en/adapterref/iobroker.text2command/admin/text2command.png)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/text2command-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.text2command.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.text2command.svg)
-![Test und Freigabe](https://github.com/ioBroker/ioBroker.text2command/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/ioBroker/ioBroker.text2command/workflows/Test%20and%20Release/badge.svg)
 ![NPM](https://nodei.co/npm/iobroker.text2command.png?downloads=true)
 
 # ioBroker.text2command
@@ -21,11 +21,11 @@ hash: SLUjg2r6nTymhgu+C0RahAhG4sA9x4qjwDGWAHocK9k=
 
 Dieser Adapter kann normale Sätze umwandeln, wie zum Beispiel `Switch light in kitchen on` auf einen bestimmten Befehl und legt den Zustand fest `adapter.0.device.kitchenLight` Zu `true` Die
 
-Dieser Adapter ist im Standalone-Betrieb sinnlos. Er sollte zusammen mit anderen Adaptern wie Telegram oder einer Android-App verwendet werden.** `iobroker.vis` ** Die
+Dieser Adapter ergibt allein keinen Sinn und sollte zusammen mit anderen Adaptern wie Telegram oder der Android-App ** `iobroker.vis` ** verwendet werden.
 
 ## Verwendung
 
-Um den Befehl auszuführen, schreiben Sie den Status.** `text2command.<INSTANCE>.text` ** mit Satz. Sie erhalten immer die Antwort in `text2command.<INSTANCE>.response` Die
+Um einen Befehl auszuführen, schreiben Sie den Satz in den Datenpunkt ** `text2command.<INSTANCE>.text` **. Die Antwort erhalten Sie immer in `text2command.<INSTANCE>.response`.
 
 Wenn Sie **eine Antwort-ID** definieren, wird die Antwort ebenfalls in dieser ID gespeichert. Dies ist beispielsweise erforderlich, um Sprachbestätigungen zu realisieren.
 
@@ -57,36 +57,36 @@ Die folgenden Funktionen werden interpretiert als
 - Rollen -`level.dimmer`
 - Rollen -`switch.light`
 
-** `enum.functions.backlight` **(Beleuchtung | Beitrag):
+** `enum.functions.backlight` ** (Beleuchtung | Подсветка):
 
 - Rollen -`level.backlight`
 - Rollen -`switch.backlight`
 
-** `enum.functions.blinds/shutter` **(Rollladen | Жалюзи/окна)
+** `enum.functions.blinds` ** (Rollladen | Жалюзи/окна). Akzeptierte IDs: `blinds`, `blind`, `shutter`, `shutters`, `rollladen`, `rolladen`, `jalousie`, `jalousien`, `жалюзи`, `окна` (Groß-/Kleinschreibung wird nicht beachtet)
 
 - Rollen -`level.blind`
 - Rollen -`switch.blind`
 
-** `enum.functions.curtain` **(Vorhänge | Шторы)
+** `enum.functions.curtain` ** (Vorhänge | Шторы)
 
 - Rollen -`level.curtain`
 - Rollen -`switch.curtain`
 
-** `enum.functions.heating` **(Heizung | Отопление/Подогрев)
+** `enum.functions.heating` ** (Heizung | Отопление/Подогрев)
 
 - Rollen -`level.temperature`
 - Rollen -`switch.temperature`
 
-** `enum.functions.music` **(Musik | Музыка)
+** `enum.functions.music` ** (Musik | Музыка)
 
 - Rollen -`button.play`
 - Rollen -`button.stop` /`button.pause`
 
-** `enum.functions.alarm/security` **(Alarmanlage / Alarm | Охрана)
+** `enum.functions.alarm/security` ** (Alarmanlage / Alarm | Охрана)
 
 - Rollen -`switch.security`
 
-** `enum.functions.lock` **(Schloß / Schloss | Замок)
+** `enum.functions.lock` ** (Schloß / Schloss | Замок)
 
 - Rollen -`switch.open`
 - Rollen -`switch.lock`
@@ -128,6 +128,8 @@ Sie können in Danksagungen Muster verwenden:
 - `{objectId}` Der Status dieser Objekt-ID wird hier gespeichert. Tatsächlich werden dieselben Bindungen unterstützt wie von [iobroker.vis](https://github.com/ioBroker/ioBroker.vis#bindings-of-objects) , mit Ausnahme spezieller Bindungen.
 - `\n` Der Doppelpunkt (:) wird durch einen Zeilenumbruch ersetzt (z. B. nützlich für Telegram). `Line 1\nLine 2` Die
 
+Für Telegram formatierte Antworten, die mit `<HTML>` beginnen und mit `</HTML>` enden (ebenso für `<Markdown>` und `<MarkdownV2>`), werden an `/` nicht in Alternativen aufgeteilt. HTML-Tags wie `</b>` und Texte wie `2021/2022` können daher verwendet werden, z. B. `<HTML><b>Season 2021/2022</b>\nStart: 11.11.</HTML>`. Um solche Antworten zufällig auszugeben, trennen Sie vollständig formatierte Texte durch `/`: `<HTML><b>Done</b></HTML>/<HTML><i>Switched on</i></HTML>`.
+
 Folgende Befehle werden unterstützt:
 
 ### Wie spät ist es?
@@ -140,11 +142,15 @@ Die Antwort ist anpassbar. Standard: `My name is Alpha`
 
 ### Wie hoch ist die Außentemperatur?
 
-Der Benutzer muss die Bundesland-ID angeben, aus der die Außentemperatur abgelesen werden soll. Die Antwort ist anpassbar. Standard: `Outside temperature is %s %u` ** `%s` ** wird durch die auf eine ganze Zahl gerundete Temperatur ersetzt.** `%u` ** werden durch Einheiten dieses Zustands oder durch Systemtemperatureinheiten ersetzt.
+Sie müssen die ID des Datenpunkts angeben, aus dem die Außentemperatur gelesen werden soll.
+Die Antwort ist anpassbar. Standard: `Outside temperature is %s %u`
+** `%s` ** wird durch die auf ganze Zahlen gerundete Temperatur ersetzt. ** `%u` ** wird durch die Einheiten dieses Datenpunkts oder durch die Temperatureinheiten des Systems ersetzt.
 
 ### Wie hoch ist die Innentemperatur?
 
-Der Benutzer muss die Bundesland-ID angeben, in der die Innentemperatur abgelesen werden soll. Die Antwort ist anpassbar. Standard: `Inside temperature is %s %u` ** `%s` ** wird durch die auf eine ganze Zahl gerundete Temperatur ersetzt.** `%u` ** werden durch Einheiten dieses Zustands oder durch Systemtemperatureinheiten ersetzt.
+Sie müssen die ID des Datenpunkts angeben, aus dem die Innentemperatur gelesen werden soll.
+Die Antwort ist anpassbar. Standard: `Inside temperature is %s %u`
+** `%s` ** wird durch die auf ganze Zahlen gerundete Temperatur ersetzt. ** `%u` ** wird durch die Einheiten dieses Datenpunkts oder durch die Temperatureinheiten des Systems ersetzt.
 
 ### Ein-/Ausschalten per Funktion
 
@@ -164,7 +170,7 @@ Sie können einen Standardraum in \[] definieren. Z.B. `switch the light on[slee
 
 ### Jalousien öffnen/schließen
 
-Dieser Befehl liest Informationen aus Enumerationen. Er verwende&#x74;** `enum.functions.blind` ** um den passenden Jalousien- oder Rollladentyp zu finde&#x6E;** `enum.rooms` ** um den Raumnamen zu ermitteln.
+Dieser Befehl liest Informationen aus Enums aus. Er verwendet ** `enum.functions.blinds` **, um Jalousien oder Rollläden zu finden, und ** `enum.rooms` **, um den Raumnamen zu erkennen. Anstelle von `blinds` kann die Funktion eine der oben aufgelisteten IDs haben, z. B. `enum.functions.rollladen` oder `enum.functions.shutter`.
 
 Schlüsselwörter zum Hochziehen der Jalousien sind: _Jalousien hochziehen_ , z. B. `set blinds up in sleeping room`
 
@@ -262,7 +268,7 @@ createState("textProcessor", '', function () {
 });
 ```
 
-In den Einstellungen festlegen `text2command` **Prozessorstatus-ID** al&#x73;_ `javascript.0.textProcessor` _ damit dieses Beispiel funktioniert.
+Setzen Sie in den Einstellungen von `text2command` die **Processor state ID** als _ `javascript.0.textProcessor` _, damit dieses Beispiel funktioniert.
 
 Der erste Befehl wird mit Ihrem verarbeitet. `javascript` und wenn `javascript` Antworten mit '' oder keine Antwort innerhalb der vordefinierten Zeit (standardmäßig 1 Sekunde) führten dazu, dass der Befehl gemäß den Regeln verarbeitet wurde.
 
@@ -280,6 +286,14 @@ Wenn dies durch jeden Befehl aktiviert wird (unabhängig davon, ob die Anfrage �
 -->
 
 ## Changelog
+### 5.0.3 (2026-12-01)
+* (@GermanBluefox) Blinds command finds enum.functions with all supported names (e.g. rollladen, shutter), not only blinds (#264)
+* (@GermanBluefox) Rooms nested in floors (enum subgroups) are now supported by blinds and function rules (#287)
+* (@GermanBluefox) Fixed blank admin page after creating a rule when an unsaved rule was deleted before (#303)
+* (@GermanBluefox) Empty answer from external processor falls back to rules again; timeout warning only on real timeout (#150, #439)
+* (@GermanBluefox) Fixed clearing of object IDs in rule editor (#286)
+* (@GermanBluefox) Answers formatted for Telegram (`<HTML>...</HTML>`, `<Markdown>...</Markdown>`, `<MarkdownV2>...</MarkdownV2>`) are no longer split at `/`, so tags like `</b>` work (#104)
+
 ### 5.0.2 (2026-11-21)
 * (@GermanBluefox) Allowed new line (\n) in the answer texts of rules (#220)
 
@@ -294,9 +308,6 @@ Wenn dies durch jeden Befehl aktiviert wird (unabhängig davon, ob die Anfrage �
 ### 4.0.0 (2025-11-03)
 * (bluefox) GUI was updated to vite
 * (bluefox) Minimal nodejs version is 20.x
-
-### 3.0.3 (2023-12-18)
-* (bluefox) Corrected GUI
 
 ## License
 

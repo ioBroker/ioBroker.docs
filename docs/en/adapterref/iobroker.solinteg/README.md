@@ -166,6 +166,12 @@ Pull requests are welcome, especially to verify/correct register addresses again
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.1.11 (2026-11-29)
+
+- Fix: the name of battery.power had the sign the wrong way round: positive is discharging, negative is charging (the value itself is unchanged)
+- Fix: writes to EMS registers only accept values the register is defined for: no booleans for numbers, only listed modes, no values that do not fit into the register
+- Fix: a register block the inverter refuses no longer stops the other values and causes reconnects
+- Fix: dropped and pending connections are closed properly, the connection attempt has a timeout
 
 ### 0.1.10 (2026-11-02)
 
@@ -187,21 +193,9 @@ Pull requests are welcome, especially to verify/correct register addresses again
 
 - README: link to the manufacturer website (requirement of the ioBroker repository).
 
-### 0.1.6 (2026-10-05)
-
-- Preparation for the ioBroker repository: translations of the admin texts and of the metadata (title, description, news) in all languages, square 512x512 icon, `common.tier`, updated dependencies (`@iobroker/testing` 6, release-script 5, adapter-core 3.4.3), prettier configuration, Dependabot configuration.
-
-### 0.1.5 (2026-10-05)
-
-- Fix: a register that currently holds its "no value" marker (the off-grid command register reads 0xFFFF when no command is pending) now clears its state instead of keeping a stale value (`ems.offGridSwitch` kept showing `true`).
-
-### 0.1.4 (2026-10-05)
-
-- Fix: states created by an earlier version keep their old `common.min`/`common.max`, which still caused a warning at every start for values the inverter reports outside the write range. The adapter now removes these limits from existing states at startup.
-
 ## Older changes
 
-See CHANGELOG_OLD.md for the changes of versions 0.1.3 and older.
+See CHANGELOG_OLD.md for the changes of versions 0.1.6 and older.
 
 ## License
 

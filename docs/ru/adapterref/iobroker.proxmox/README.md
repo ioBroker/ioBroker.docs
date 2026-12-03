@@ -16,7 +16,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.proxmox/README.md
 title: ioBroker.proxmox
-hash: A1abdyJWhEEKo0SkhcCFaQ4YWG/FL4j6lYpXO/9vY/I=
+hash: vYnfTzgE/kpf1qn6/GN3O+0TDSM5QzJ4H3nYHSY7K/4=
 ---
 ![Логотип](../../../en/admin/proxmox.png)
 
@@ -28,6 +28,22 @@ hash: A1abdyJWhEEKo0SkhcCFaQ4YWG/FL4j6lYpXO/9vY/I=
 - js-controller 6.0.11 (или более поздняя версия)
 - Административный адаптер 7.7.22 (или более поздняя версия)
 
+## Доступные обновления узлов
+
+С опцией **Request available updates** адаптер считывает доступные обновления пакетов (apt) каждого узла, который находится в сети. Это происходит при первом опросе после запуска, а затем с настроенным интервалом (по умолчанию 60 минут, минимум 10 минут).
+
+| Состояние                     | Описание                                                                                                                           |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `node_<name>.updates.count`   | Количество доступных обновлений                                                                                                    |
+| `node_<name>.updates.list`    | Обновления в формате JSON, например `[{"package": "pve-manager", "oldVersion": "9.0.1", "version": "9.0.2", "origin": "Proxmox"}]` |
+| `node_<name>.updates.refresh` | Кнопка: обновляет индекс пакетов узла (как `apt-get update`) и заново считывает обновления                                         |
+
+Proxmox сам обновляет индекс пакетов раз в день. Кнопка нужна только в том случае, если новые обновления должны появиться сразу. Диспетчер устройств показывает обновления в подробностях узла.
+
+Права пользователя Proxmox на `/nodes/<name>`: `Sys.Audit` для чтения, `Sys.Modify` для кнопки.
+
+Обнаруживаются только обновления хоста Proxmox. То, что установлено внутри контейнера или ВМ, через API Proxmox недоступно.
+
 ## виджет vis-2
 
 Набор виджетов "Proxmox" содержит виджет для одной виртуальной машины или контейнера. Выберите машину из списка. Виджет отображает состояние, время работы, загрузку ЦП и ОЗУ, а также имеет кнопки для запуска и остановки машины.
@@ -38,11 +54,38 @@ hash: A1abdyJWhEEKo0SkhcCFaQ4YWG/FL4j6lYpXO/9vY/I=
 - **Кнопка «Стоп»:** по умолчанию она корректно выключает устройство. Для команды «Немедленное выключение» используется команда Proxmox. `stop` что может привести к потере несохраненных данных.
 - После выполнения команды состояние обновляется при следующем опросе, примерно через 10 секунд. До этого момента виджет отображает «В процессе».
 
+### Виджет "Proxmox node"
+
+Второй виджет набора показывает узел Proxmox: состояние, время работы (uptime), ЦП и ОЗУ, а также доступные обновления. Выберите узел из списка.
+
+- **Available updates:** "Show and refresh" показывает количество обновлений и кнопку, которая обновляет индекс пакетов узла (как `apt update`). "Show only" показывает только количество, "Do not show" скрывает оба элемента. Пакеты перечислены во всплывающей подсказке индикатора.
+- Для индикатора в адаптере нужна опция **Request available updates**, для кнопки также нужно право `Sys.Modify` пользователя Proxmox.
+- Пока обновляется индекс пакетов, кнопка показывает "Refreshing". Это может занять до двух минут.
+- Установить обновления по-прежнему нужно в веб-интерфейсе Proxmox, API этого сделать не может.
+- Uptime, symbol, icon, image и "Without card" работают так же, как в виджете для ВМ и контейнеров.
+
+## Виджеты для devices и веб-компонентов
+
+Эти два виджета также есть для адаптера devices и в виде веб-компонентов:
+
+- **devices:** "Proxmox VM or container" и "Proxmox node" в наборе "Proxmox". Размер 1x1 - это плитка с состоянием и одной кнопкой, 2x0.5 - строка, 2x1 - карточка с ЦП и ОЗУ.
+- **Web components:** `<iob-proxmox-machine>` и `<iob-proxmox-node>` для Aura и любого другого интерфейса, который отображает веб-компоненты. Они подстраиваются под размер своего контейнера: маленький показывает плитку, широкий - карточку с ЦП и ОЗУ. Вместо них devices предлагает собственные виджеты.
+
+В devices сначала выберите экземпляр, а затем ВМ, контейнер или узел из списка. Список поступает из экземпляра, поэтому он должен быть запущен. В веб-компонентах выберите канал в дереве объектов, например `proxmox.0.lxc_web` или `proxmox.0.node_pve`. Остальные настройки такие же, как у виджетов vis-2. В devices виджет, для которого права доступа разрешают только чтение, не может отправлять команды. Подтверждение перед остановкой не является защитой доступа.
+
+После обновления адаптера выполните `iobroker upload proxmox`, если новые виджеты не появились.
+
 ## Changelog
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (bluefox) Added the detection of available package updates of the nodes (`node_<name>.updates`)
+- (bluefox) Added the vis-2 widget "Proxmox node" with the available updates and a button to refresh them
+- (bluefox) Added the widgets "Proxmox VM or container" and "Proxmox node" for the devices adapter and as web components for Aura and other UIs
+- (bluefox) Added a notice about the changed object IDs for users updating from 2.x (#717)
+
 ### 3.0.0 (2026-11-08)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (bluefox) The adapter was refactored to TypeScript. It can only be installed from npm now, not from GitHub

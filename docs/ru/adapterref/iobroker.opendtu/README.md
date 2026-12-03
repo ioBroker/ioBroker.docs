@@ -3,15 +3,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.opendtu/README.md
 title: ioBroker.opendtu
-hash: 9qU6Broe5Trb+HX0KfpeJG7cPEFXWE0cVErkCqQ9W68=
+hash: XMFWeYopk+ZsMleTW8k4Q90jc21T+o3Hf4rRknjIIjI=
 ---
 ![Логотип](../../../en/adapterref/iobroker.opendtu/admin/opendtu.png)
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.opendtu.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.opendtu.svg)
 ![Количество установок](https://iobroker.live/badges/opendtu-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/opendtu-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.opendtu.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/opendtu-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.opendtu.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/iobroker-community-adapters/ioBroker.opendtu/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.opendtu
@@ -42,9 +42,15 @@ hash: 9qU6Broe5Trb+HX0KfpeJG7cPEFXWE0cVErkCqQ9W68=
 
 Вот и всё. Протокол (HTTP) и порт (80) нужно менять лишь в редких случаях — они отображаются в экспертном режиме администратора.
 
+### Позвольте ioBroker найти ваш OpenDTU
+
+Адаптер **Discovery** ioBroker может найти ваш OpenDTU и создать экземпляр с уже заполненным адресом. Для этого один раз включите mDNS в OpenDTU: _Settings → Network Settings → mDNS Settings → Enable mDNS_, затем сохраните настройки.
+
+Это работает только в том случае, если ioBroker и OpenDTU находятся в одной сети. Если ваш OpenDTU находится в отдельной сети (например, гостевой или IoT-сети), просто настройте экземпляр вручную, как описано выше.
+
 ### Параметры
 
-| Вариант                                                  | Что это делает                                                                                                                                                 |
+| Вариант                                                  | Что он умеет                                                                                                                                                   |
 | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Установите значения равными 0, если инвертор недоступен. | Рекомендуется. Ночью инверторы отключаются. Без этой опции последние значения, полученные вечером, остаются видимыми всю ночь. Значения выработки сохраняются. |
 | Сохраню свои собственные названия предметов              | Включите эту опцию, если вы переименовали объекты в ioBroker. В этом случае адаптер больше не будет перезаписывать имена.                                      |
@@ -78,12 +84,12 @@ hash: 9qU6Broe5Trb+HX0KfpeJG7cPEFXWE0cVErkCqQ9W68=
 
 В папке `opendtu.0.<serial>.power_control` Вы можете ограничить мощность инвертора. Просто запишите число в один из этих файлов:
 
-| Объект                         | Лимит                     | Сохраняется ли состояние после перезапуска инвертора? |
-| ------------------------------ | ------------------------- | ----------------------------------------------------- |
+| Объект                         | Лимит                      | Сохраняется ли состояние после перезапуска инвертора? |
+| ------------------------------ | -------------------------- | ----------------------------------------------------- |
 | `limit_nonpersistent_absolute` | в ваттах, например `300`   | нет                                                   |
 | `limit_nonpersistent_relative` | в процентах, например `50` | нет                                                   |
-| `limit_persistent_absolute`    | в ваттах                  | да                                                    |
-| `limit_persistent_relative`    | в процентах               | да                                                    |
+| `limit_persistent_absolute`    | в ваттах                   | да                                                    |
+| `limit_persistent_relative`    | в процентах                | да                                                    |
 
 - Для **автоматического управления** (например, нулевая подача данных, изменения каждые несколько секунд или минут) всегда используйте **непостоянные** объекты.
 - ⚠️ **Устойчивые** ограничения сохраняются в памяти инвертора, что допускает лишь ограниченное количество записей. Изменяйте их **редко** , например, один раз при настройке системы.
@@ -178,6 +184,7 @@ opendtu.0
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (Schimi1983) README: how to let the Discovery adapter find the OpenDTU (mDNS) [#422]
 - (Schimi1983) Translations of the settings page moved to the short file format, obsolete workflow file removed (repository checker #413)
 
 ### 4.1.1 (2026-11-04)

@@ -49,6 +49,9 @@ locale connection to your [BluMartin FreeAir 100](https://blumartin.de/wohnrauml
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 1.1.4 (2026-11-30)
+- (Scrounger) dependencies updated
+
 ### 1.1.3 (2026-11-25)
 
 - (Scrounger) fix password encryption (js-controller >= 7.2.4 and Admin>= 8.1.0 requiered)
@@ -67,10 +70,6 @@ locale connection to your [BluMartin FreeAir 100](https://blumartin.de/wohnrauml
 - (iobroker-bot) Adapter requires node.js >= 22 now.
 - (copilot) Adapter requires node.js >= 22 now
 - (Scrounger) updated to typescript 6.x
-- (Scrounger) dependencies updated
-
-### 1.0.8 (2026-03-17)
-
 - (Scrounger) dependencies updated
 
 ## License

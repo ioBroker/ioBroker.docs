@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.autodoc/README.md":{"title":{"en":"ioBroker.autodoc"},"content":"en/adapterref/iobroker.autodoc/README.md"},"en/adapterref/iobroker.autodoc/TODO.md":{"title":{"en":"AutoDoc Adapter — TODO-Liste"},"content":"en/adapterref/iobroker.autodoc/TODO.md"},"en/adapterref/iobroker.autodoc/docs/user-guide/README.md":{"title":{"en":"AutoDoc — user guide (first steps)"},"content":"en/adapterref/iobroker.autodoc/docs/user-guide/README.md"},"en/adapterref/iobroker.autodoc/docs/user-guide/README.de.md":{"title":{"en":"AutoDoc — Konfiguration der Instanz (Wiki)"},"content":"en/adapterref/iobroker.autodoc/docs/user-guide/README.de.md"},"en/adapterref/iobroker.autodoc/PLAN.md":{"title":{"en":"AutoDoc Adapter — Projektplan"},"content":"en/adapterref/iobroker.autodoc/PLAN.md"},"en/adapterref/iobroker.autodoc/CONTRIBUTING.md":{"title":{"en":"Contributing to ioBroker.autodoc"},"content":"en/adapterref/iobroker.autodoc/CONTRIBUTING.md"},"en/adapterref/iobroker.autodoc/docs/iobroker-adapter-references.md":{"title":{"en":"ioBroker-Adapterentwicklung — Referenzen (adapter-neutral)"},"content":"en/adapterref/iobroker.autodoc/docs/iobroker-adapter-references.md"},"en/adapterref/iobroker.autodoc/docs/user-guide/assets/SCREENSHOTS.md":{"title":{"en":"Echte Screenshots für den User-Guide (optional)"},"content":"en/adapterref/iobroker.autodoc/docs/user-guide/assets/SCREENSHOTS.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.autodoc/README.md":{"title":{"en":"ioBroker.autodoc"},"content":"en/adapterref/iobroker.autodoc/README.md"},"en/adapterref/iobroker.autodoc/CONTRIBUTING.md":{"title":{"en":"Contributing to ioBroker.autodoc"},"content":"en/adapterref/iobroker.autodoc/CONTRIBUTING.md"},"en/adapterref/iobroker.autodoc/docs/user-guide/README.md":{"title":{"en":"AutoDoc — user guide (first steps)"},"content":"en/adapterref/iobroker.autodoc/docs/user-guide/README.md"},"en/adapterref/iobroker.autodoc/docs/user-guide/README.de.md":{"title":{"en":"AutoDoc — Konfiguration der Instanz (Wiki)"},"content":"en/adapterref/iobroker.autodoc/docs/user-guide/README.de.md"},"en/adapterref/iobroker.autodoc/docs/iobroker-adapter-references.md":{"title":{"en":"ioBroker-Adapterentwicklung — Referenzen (adapter-neutral)"},"content":"en/adapterref/iobroker.autodoc/docs/iobroker-adapter-references.md"},"en/adapterref/iobroker.autodoc/TODO.md":{"title":{"en":"AutoDoc — TODO"},"content":"en/adapterref/iobroker.autodoc/TODO.md"},"en/adapterref/iobroker.autodoc/PLAN.md":{"title":{"en":"AutoDoc — Projektplan"},"content":"en/adapterref/iobroker.autodoc/PLAN.md"},"en/adapterref/iobroker.autodoc/docs/user-guide/assets/SCREENSHOTS.md":{"title":{"en":"Echte Screenshots für den User-Guide (optional)"},"content":"en/adapterref/iobroker.autodoc/docs/user-guide/assets/SCREENSHOTS.md"}}}
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.autodoc/docs/user-guide/README.md
 title: AutoDoc - Benutzerhandbuch (Erste Schritte)
-hash: IHmoFDczSkP1TvD53BSSa+vUYbd8Dm0xkgMZutnbyV0=
+hash: z2M1t6mvcpT8x12OzEEdVtJodlwH8iar0+jQuAghvCU=
 ---
 # AutoDoc – Benutzerhandbuch (Erste Schritte)
 
@@ -21,15 +21,17 @@ Strukturierte Hilfe für **Operatoren** , die den Adapter aus dem [GitHub-Reposi
 
 ## Installation (URL / Klonen)
 
-Installation via [np&#x6D;** `iobroker.autodoc` **](https://www.npmjs.com/package/iobroker.autodoc) , Git-URL / Klonen oder (nachdem der Pull Request **für ioBroker.repositories** zusammengeführt wurde) die Standardadapterliste der ioBroker-Administration – siehe Haupt-README **Installation** . Standardlisten werden in **[ioBroker.repositories](https://github.com/ioBroker/ioBroker.repositories)** verwaltet. Nach dem Hinzufügen einer Instanz öffnen Sie **Instanzen → AutoDoc.X → Konfiguration** .
+Installation über [npm ** `iobroker.autodoc` **](https://www.npmjs.com/package/iobroker.autodoc), Git-URL / Klonen oder (nach dem Merge des PR für **ioBroker.repositories**) über die Standard-Adapterliste des ioBroker Admin - siehe Haupt-README, Abschnitt **Install**. Die Standardlisten werden im **[ioBroker.repositories](https://github.com/ioBroker/ioBroker.repositories)** gepflegt. Nach dem Hinzufügen einer Instanz öffnen Sie **Instanzen → AutoDoc.X → Config**.
 
 ## Admin-Registerkarten (Was sollte zuerst konfiguriert werden?)
 
-1. **Grundeinstellungen** – Projektname, Dokumentationssprache, Markdown-Profilpräferenz, Timer und Trigger („Generieren …“).
-2. **Manuelle Dokumentation („Meine Dokumentation“)** – von Menschen verfasster Text für Haushalte und Gäste (`guestHelpNote` (Playbook, Schnelltests zur Fehlerbehebung). Optionale **Mermaid** -Diagramme: siehe Feldhilfe dort (eingebettetes SVG vs. Browser-/CDN-Fallback).
-3. **Erweitert** – optionaler **Dateisystem-Exportpfad** , optionales **PDF nach jedem Lauf** (erforder&#x74;** `puppeteer` ** ),** `documentation.exportHashes` ** (siehe Zusammenfassung unten); große Exporte immer unte&#x72;** `/files/` ** (siehe Admin-Hinweis).
-4. **HTML-Export & zusätzliche Abschnitte** – Designs, Kapitel-Sichtbarkeit/Reihenfolge, benutzerdefinierte Abschnitte; der Einleitungstext auf dieser Registerkarte verweist auch auf **die PDF-** Einstellungen (diese befinden sich unter **Erweitert** ).
-5. **Benachrichtigungen** / **KI** — optional; nur nach vorheriger Anmeldung.
+1. **Generate** - Projektname, Dokumentationssprache, Schwerpunkt Markdown (nicht „welches HTML“), Schalter für Gäste-HTML, Timer, Scan-Limits, QR-Basis-URL, optionales PDF.
+2. **Home knowledge** - Hausleitfaden (`guestHelpNote`, Notizen, Zeilen zur Fehlerbehebung, optionales Mermaid). Ausblendlisten sind **nicht** hier enthalten.
+3. **Guests** - nur wenn Gäste-HTML aktiviert ist: Räume/Adapter zurückhalten, Gästekapitel.
+4. **Appearance** - Design, Kapitel für Admin/Familie, benutzerdefiniertes Markdown; das PDF bleibt unter **Generate**.
+5. **Extra** - optionale Benachrichtigungen und System-KI.
+
+Die folgenden PNGs zeigen möglicherweise noch die bisherigen Tab-Namen, bis sie neu aufgenommen werden ([`SCREENSHOTS.md`](/#/docs/adapterref/iobroker.autodoc/docs/user-guide/assets/SCREENSHOTS.md)).
 
 ### Abbildungen
 
@@ -53,7 +55,7 @@ _Echte Admin-Benutzeroberfläche (Demo-Instanz; **Meine Dokumentation** ist ein 
 
 _Erfassung: AutoDoc **0.9.43** , ioBroker Admin **≥ 7.6.20** (Mai **2026** )._
 
-**2/4 —** Playbook, optionales **Mermaid-** Diagramm, automatische Host-Topologie, Notfall-Einzeiler (WLAN / Strom / Wasser).
+**2/4 -** Playbook, optionales **Mermaid**-Diagramm (Kontrollkästchen), Notfall-Einzeiler (WLAN / Strom / Wasser).
 
 ![Meine Dokumentation – Screenshot (2/4)](../../../../../en/adapterref/iobroker.autodoc/docs/user-guide/assets/screen-meine-dokumentation-admin-2.png)
 
@@ -131,12 +133,12 @@ Benennung, Austausch von **PNG-** Hinweisen, Schwärzung:**[`assets/SCREENSHOTS.
 
 ## Kochbuchbeispiele (Mermaid & JSON)
 
-Eine schrittweise JSON-Anleitung für **benutzerdefinierte Abschnitte** ist ebenfalls verfügbar.**[`README.de.md`](/#/docs/adapterref/iobroker.autodoc/docs/user-guide/README.de.md)** (Szenarioabschnitt). **Weitere Diagramme zum Kopieren und Einfügen** , **Kapitelreihenfolge-/Ausblendlistenmuster** un&#x64;** `customDocSectionsJson` ** Varianten siehe die Haupt **[-README-Datei](/#/adapters/autodoc)** . Für eine **deutsche** Version ( **Listen vor der Neuanordnung ausblenden** , Mini-Rezepte): **[`README.de.md`— Schritt 6 — Kapitelreihenfolge / ausblenden](/#/docs/adapterref/iobroker.autodoc/docs/user-guide/README.de.md#wiki-admin-json-cookbook)** .
+Die schrittweise JSON-Anleitung für **benutzerdefinierte Abschnitte** findet sich auch in **[`README.de.md`](/#/docs/adapterref/iobroker.autodoc/docs/user-guide/README.de.md)** (Abschnitt zu Szenarien). Für **zusätzliche Copy-Paste-Diagramme**, Muster für **Kapitelreihenfolge / Ausblendliste** sowie Varianten von ** `customDocSectionsJson` ** siehe das Haupt-**[README](/#/adapters/autodoc)**. Für eine **deutschsprachige** Darstellung (**Ausblendlisten vor der Neusortierung**, Mini-Rezepte): **[`README.de.md` - Schritt 6 - Kapitelreihenfolge / Ausblenden](/#/docs/adapterref/iobroker.autodoc/docs/user-guide/README.de.md#wiki-admin-json-cookbook)**.
 
 - [**Beispiele aus Meerjungfrauen-Kochbüchern**](/#/adapters/autodoc#mermaid-cookbook-examples)
 - [**JSON-Kochbuch-Snippets**](/#/adapters/autodoc#json-cookbook-snippets)
 
-Verwenden Sie diese Ziele, wenn Sie von der Feldhilfe im Adminbereich verlinken —** `blob/main/README.md#…` ** Öffnet **die Vorschau** (lesbar). Überschriftenfragmente entsprechen dem englischen Original. `###` Titel in der Haupt-README; Scrollverhalten nach **bestem Wissen und Gewissen** . Repo-Root `#…` URLs bleiben unzuverlässig – verwenden Sie imme&#x72;** `blob/main/…#…` ** Die
+Verwenden Sie diese Ziele beim Verlinken aus der Admin-Feldhilfe - ** `blob/main/README.md#…` ** öffnet die **Preview** (lesbar). Die Überschriften-Fragmente entsprechen den englischen Titeln `###` im Haupt-README; das Scrollverhalten erfolgt **nach bestem Bemühen**. URLs der Repository-Wurzel mit `#…` bleiben unzuverlässig - verwenden Sie immer ** `blob/main/…#…` **.
 
 ## Dokumentation generieren
 
@@ -145,9 +147,9 @@ Trigger **Generieren** aus der Instanz (Zustand `action.generate` (oder dem von 
 - **Dateien** unter `/files/autodoc.<instance>/` — kanonisches **HTML** (Admin, Benutzer, Onboarding), **Markdown** , **JSON**
 - **Staaten** wie `info.htmlUrlAdmin` /`info.htmlUrlUser` /`info.htmlUrlOnboarding`, `info.lastGeneration`, …
 
-Große Markdown-Formate, Admin-HTML-Dateien und das JSON-Modell werden **nur** unte&#x72;** `/files/` ** (`autodoc-latest.*`, Profil-HTML). Die Staate&#x6E;** `documentation.markdown` ** ,** `documentation.html` ** , Un&#x64;** `documentation.json` ** **Platzhalter kurz** halten — verwende&#x6E;** `info.htmlUrl*` ** ,** `/files/` ** Oder laden Sie Aktionen herunter, um den vollständigen Text zu erhalten.
+Umfangreiches Markdown, Admin-HTML und das JSON-Modell liegen **ausschließlich** unter ** `/files/` ** (`autodoc-latest.*`, Profil-HTML). Die Datenpunkte ** `documentation.markdown` **, ** `documentation.html` ** und ** `documentation.json` ** enthalten **nur kurze Platzhalter** - verwenden Sie ** `info.htmlUrl*` **, ** `/files/` ** oder Download-Aktionen für den vollständigen Text.
 
-**Hashes:** die Adapteraktualisierunge&#x6E;** `documentation.exportHashes` ** — **SHA-256 (hex)** der neuesten **Markdown-** , **Admin-HTML-** , **JSON-** und (nach erfolgreicher **PDF-** Erstellung)** `autodoc-*.pdf` ** Dateien, damit Integrationen kostengünstig erkennen können, ob sich das Dokument geändert hat, ohne die vollständigen Nutzdaten analysieren zu müssen.
+**Hashwerte:** Der Adapter aktualisiert ** `documentation.exportHashes` ** - **SHA-256 (hex)** der neuesten **Markdown**-, **Admin-HTML**-, **JSON**-Dateien und (nach einem erfolgreichen **PDF**-Lauf) der ** `autodoc-*.pdf` **-Dateien, damit Integrationen ohne Auswertung der vollständigen Nutzdaten günstig erkennen können, ob sich das Dokument geändert hat („hat sich das Dokument geändert?“).
 
 ## Onboarding-QR-Code und kopierter Link
 
@@ -155,18 +157,18 @@ Gäste benötigen eine im Browser **erreichbare** URL für die Onboarding-HTML-D
 
 ## Optionale Mermaid CLI
 
-Die Wah&#x6C;** `@mermaid-js/mermaid-cli` ** Paket (installiert mit `npm install` (auf dem Adapter-Host) rendert Diagramme **während der HTML-Generierung als Inline-SVG,** sofern dies funktioniert – besser für Offline-Kopien und **ohne jsDelivr-Skript** im Export, wenn jedes Diagramm eingebettet ist. Wenn einige Blöcke als `<pre class="mermaid">` (Falls die CLI fehlt oder ein Diagramm nicht angezeigt wird), lädt der Browser Mermaid weiterhin vom CDN. Hinweise zu Puppeteer/OS finden Sie in PLAN/TODO **Phase 5** (PDF und mmdc basieren auf ähnlichen Chromium-Annahmen).
+Das optionale Paket ** `@mermaid-js/mermaid-cli` ** (installiert mit `npm install` auf dem Adapter-Host) rendert Diagramme bei der HTML-Erzeugung, sofern es funktioniert, als **Inline-SVG** - besser für Offline-Kopien und **kein jsDelivr-Skript** im Export, wenn alle Diagramme eingebettet sind. Bleiben einige Blöcke als `<pre class="mermaid">` erhalten (CLI fehlt oder ein Diagramm ist fehlgeschlagen), lädt das HTML Mermaid im Browser weiterhin vom CDN. Siehe PLAN/TODO **Phase 5** zu den Einschränkungen von Puppeteer/OS (PDF und mmdc setzen ähnliche Chromium-Voraussetzungen voraus).
 
 ## Repository-Prüfungen vor der Veröffentlichung
 
-Die Maintainer führen den **Adapter-Checker** aus dem geklonten Repository aus (erwartet den Standard-Branch, den Sie übergeben). `repochecker`; `package.json` Verwendun&#x67;** `main` ** ):
+Die Maintainer führen den **Adapter-Checker** aus dem geklonten Repository aus (er erwartet den Standard-Branch, den Sie an `repochecker` übergeben; `package.json` verwendet ** `main` **):
 
 ```bash
 npm install
 npm run adapter-check
 ```
 
-Sehe&#x6E;** `CONTRIBUTING.md` ** zur Interpretation (** `common.extIcon` ** , npm-Pake&#x74;** `iobroker.autodoc` ** ( **W4001** , bis der Pull Request für die Repositories eingeht, bekannte Repochecker-Eigenheiten). CI läuft weiterhin.** `npm test` ** ,** `npm run lint` ** ,** `npm run check` ** Die
+Die Auslegung finden Sie in ** `CONTRIBUTING.md` ** (** `common.extIcon` **, npm-Paket ** `iobroker.autodoc` **, **W4001**, bis der Repositories-PR übernommen ist, bekannte Eigenheiten von repochecker). Die CI führt weiterhin ** `npm test` **, ** `npm run lint` **, ** `npm run check` ** aus.
 
 ## Hier gibt es nur Demoinhalte.
 

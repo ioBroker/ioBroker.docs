@@ -14,7 +14,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.hassemu/README.md
 title: hassemu - отображает любую веб-страницу на экране, который принимает только Home Assistant.
-hash: UHGcrbkmrJLhW2Y8RE8VukhKmBzPOkXo387S+cic8YU=
+hash: vKaUAuNQq5kj2DoKaWqJnhJgTojGHGAcyAgHDLF8UT8=
 ---
 # hassemu — отображает любую веб-страницу на экране, который принимает только Home Assistant.
 
@@ -26,7 +26,7 @@ hash: UHGcrbkmrJLhW2Y8RE8VukhKmBzPOkXo387S+cic8YU=
 
 ## Требования
 
-- Node.js 22 или более поздняя версия
+- Node.js 22 или новее
 - ioBroker js-controller 7.2.5 или новее
 - ioBroker Admin 8.3.5 или более поздняя версия
 - Дисплей и ioBroker находятся в одной сети.
@@ -88,7 +88,7 @@ hassemu обслуживает оба варианта. В прошивке 2.7.
 | ------------------ | ------------------------------------------------ |
 | URL                | та страница                                      |
 | `Manual URL`       | что бы ни находилось на этом дисплее `manualUrl` |
-| `Global URL`       | что бы ни `global.mode` решает                    |
+| `Global URL`       | что бы ни `global.mode` решает                   |
 | `---` (нет выбора) | страница ожидания с идентификатором устройства   |
 
 `global.mode` разрешается таким же образом, за исключением того, что само по себе оно не может быть `Global URL` — это укажет на самого себя, и адаптер отклонит запись.
@@ -179,7 +179,7 @@ hassemu.0.
 | 8123 / TCP | входящий    | Интерфейс Home Assistant, с которым взаимодействует дисплей (порт по умолчанию, можно изменить). |
 | 5353 / UDP | входящий    | mDNS, поэтому дисплеи самостоятельно находят сервер.                                             |
 
-Для мониторинга времени безотказной работы и проверки работоспособности контейнеров используйте `http://<ip-of-your-ioBroker>:8123/health` (с HTTPS) `https://` (с другим портом, через этот порт). Он отвечает, ничего не создавая. `GET /` Это то, что дисплей отправляет при первом посещении, поэтому монитор, направленный на него, отобразится как новый дисплей; `HEAD /` ничего не создает.
+Для мониторов доступности (uptime) и проверок работоспособности контейнеров используйте `http://<ip-of-your-ioBroker>:8123/health` (с HTTPS - `https://`, с другим портом - указанный порт). Он отвечает только на `running` и ничего не создает. `GET /` - это то, что дисплей отправляет при первом посещении, поэтому монитор, направленный туда, показал бы новый дисплей, а `HEAD /` ничего не создает.
 
 ## Обновление с версии 1.x
 
@@ -258,6 +258,7 @@ hassemu.0.
 - Fixed: an update from 1.0 or 1.1 no longer resets the global URL choice on every start — the URL you had set before the update stays in place for good
 - Fixed: on iOS the Home Assistant app no longer keeps its loading screen over the dashboard, and on Android the bottom of the dashboard no longer hides behind the navigation bar
 - Fixed: uptime monitors and container health checks no longer create display entries, and the adapter settings name the /health address meant for them
+- Changed: /health answers only `running` (plain text) instead of a JSON object
 - Fixed: stopping the adapter no longer waits on open connections or hangs while a display is mid-request, and a stop during the start no longer brings the server up
 - Fixed: room and function assignments move along reliably when an old datapoint is replaced, and a read error no longer gives the server a new identity
 - Changed: the sign-in hands its code to an unknown address only after a click on Continue, and a signed-in app is disconnected when its display is removed

@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.skoda-public-api/docs/design-decisions.md
 title: Entwurfsentscheidungen - ioBroker.skoda-public-api
-hash: awDVfZsnj/wUed/ou8r1NiqqIz6uLeGLvH5uPF1FUAQ=
+hash: zbOYITM5qc76UqmWFgiFLBqwUMAp1CIb9vohzqL8ibM=
 ---
 # Entwurfsentscheidungen – ioBroker.skoda-public-api
 
@@ -17,14 +17,14 @@ Quelle: <https://public.api.connect.skoda-auto.cz/docs> , eingecheckte Spec unte
 | Größe                   | Wert                                                                        |
 | ----------------------- | --------------------------------------------------------------------------- |
 | A;                      | Statiker `X-API-Key`, erzeugt in der MyŠkoda-App (ab v8.16)                 |
-| Key-Gültigkeit          | begrenzt, Ablauf nur über Header `X-API-Key-Expires-At` sichtbar             |
+| Key-Gültigkeit          | begrenzt, Ablauf nur über Header `X-API-Key-Expires-At` sichtbar            |
 | Tastenbelegung          | an die bei der Erstellung ausgewählten VINs                                 |
 | Basis-URL               | `https://public.api.connect.skoda-auto.cz/api/v1`                           |
-| Lese-Endpunkte          | genau einer: `GET /vehicles/{vin}` (optional `?include=`)                    |
+| Lese-Endpunkte          | genau einer: `GET /vehicles/{vin}` (optional `?include=`)                   |
 | Schreib-Endpunkte       | 8 POSTs für Start/Stop plus 3 PUTs für Ladelimit, Lademodus und Ladeprofile |
 | Ratenbegrenzung         | **20 Anfragen/Stunde pro VIN**                                              |
 | Quotenverbrauch         | alle Antworten **außer** 401, 403, 429                                      |
-| Rückmeldung auf Befehle | `202 Accepted`, **kein Operation-Status-Endpunkt**                         |
+| Rückmeldung auf Befehle | `202 Accepted`, **kein Operation-Status-Endpunkt**                          |
 | Fahrzeugliste           | **existiert nicht** – VIN muss manuell konfiguriert werden                  |
 | Push/Webhooks           | keine                                                                       |
 
@@ -60,7 +60,22 @@ Der beobachtete Bestätigungsstatus steht getrennt unter `info.commandConfirmati
 
 ### E6 – Befehls-Schnittstelle: Schalter primär, Tasten sekundär
 
-`<vin>.charging.enabled` (`role: switch`) trägt den **Soll-Zustand** ; `<vin>.charging.start` /`.stop` (`role: button`) erzwingen einen Aufruf. Boolean-Abbildung: `true` genau bei `charging.status.state === 'CHARGING'` Die `CONNECT_CABLE`, `READY_FOR_CHARGING`, `CONSERVING` sind `false`. Das gilt ebenfalls für die bekannten inaktiven Werte `DISCHARGING` und `CHARGING_INTERRUPTED`. Fehlende und unbekannte Werte bleiben unbekannt: Der Schalter behält den letzten Wert mit schlechterer Qualität; Die Queue darf damit keinen Stop-Befehl als bereits erfüllt verwerfen oder bestätigen. Die optionalen Steckerzustände `plugConnectionState` und `plugLockState` Werden separat gelesen und erlauben keine Ableitung, ob das Fahrzeug lädt. Anzeige, Coalescing und Bestätigung verwenden dieselbe Zuordnung bekannter aktiver und inaktiver Werte. **Begründung:** Coalescing auf einem Soll-Zustand ist ein trivialer Vergleich; auf Buttons wäre es eine Heuristik. `ack=true` bedeutet **„an die API übergeben“** , nicht „das Auto hat es getan“ – mehr weiß der Adapter wegen `202` ohne Status-Endpunkt nicht.
+`<vin>.charging.enabled` (`role: switch`) trägt den **Soll-Zustand**;
+`<vin>.charging.start` / `.stop` (`role: button`) erzwingen einen Aufruf.
+Boolean-Abbildung: `true` genau bei `charging.status.state === 'CHARGING'`.
+`CONNECT_CABLE`, `READY_FOR_CHARGING`, `CONSERVING` sind `false`.
+Das gilt ebenfalls für `DISCHARGING`, `CHARGING_INTERRUPTED` und `CHARGING_ERROR`.
+Die Fehlerursache steht bei vorhandenen Fahrzeugdaten in `charging.status.chargingErrorReason`.
+Fehlende und unbekannte Werte bleiben unbekannt. Der
+Schalter behält den letzten Wert mit schlechter Qualität; die Queue darf damit
+keinen Stop-Befehl als bereits erfüllt verwerfen oder bestätigen. Die optionalen
+Steckerzustände `plugConnectionState` und `plugLockState` werden separat gelesen
+und erlauben keine Ableitung, ob das Fahrzeug lädt. Anzeige, Coalescing und
+Bestätigung verwenden dieselbe Zuordnung bekannter aktiver und inaktiver Werte.
+**Begründung:** Coalescing auf einem Soll-Zustand ist ein trivialer Vergleich;
+auf Buttons wäre es eine Heuristik.
+`ack=true` bedeutet **"an die API übergeben"**, nicht "das Auto hat es getan" -
+mehr weiß der Adapter wegen `202` ohne Status-Endpunkt nicht.
 
 ### E7 – Objektbaum: 1:1-Spiegel der API
 
@@ -100,7 +115,13 @@ Eine `sanitize()` -Funktion in der HTTP-Schicht maskiert VIN und API-Key in **je
 
 ### E15 – Wiederholungen differenziert nach Fehlertyp
 
-Siehe Tabelle in `implementation-plan.md`, Abschnitt „Fehlerbehandlung“. Kernregel: ** `5xx` Verbraucht Quota** → höchstes **ein** Wiederholungsversuch, mit Jitter, und nur oberhalb der Befehlsreserve. Beides `429` sind gratis → dort geduldig sein. Ist `Retry-After` Länger als die Rest-TTL, Befehl sofort als `EXPIRED` verwerfen. **Befehls-States entstehen aus denselben Fähigkeiten wie die Lese-States:** Fehlerkennung `auxiliaryHeating` in der Antwort, wird kein `auxiliaryHeating.start` angelegt.
+Siehe Tabelle in `implementation-plan.md`, Abschnitt "Fehlerbehandlung".
+Kernregel: ** `5xx` verbraucht Quota** → höchstens **ein** Wiederholungsversuch,
+mit Jitter, und nur oberhalb der Befehlsreserve. Beide `429` sind gratis → dort
+geduldig sein. Ist `Retry-After` länger als die Rest-TTL, Befehl sofort als
+`EXPIRED` verwerfen.
+**Befehls-States entstehen aus derselben Fähigkeitserkennung wie die Lese-States:**
+Fehlt `auxiliaryHeating` in der Antwort, wird kein `auxiliaryHeating.start` angelegt.
 
 ### E16 – Listen: ID-basiert auf Profilebene, JSON darunter
 
@@ -119,8 +140,10 @@ Editor-, Umfrage- und Bestätigungsanzeigen werden über stabile Codes bereitges
 ## Bekannte Restrisiken
 
 1. **Bang-Bang bleibt ein Kompromiss.** Die Wirksamkeit des Überschussladens entscheidet sich an der App-Einstellung `REDUCED`, nicht am Adapter.
-2. ** `429 vehicle-not-accepting-requests` kommt vom Auto** , nicht von der Quota. Kann Schaltvorgänge blockieren, obwohl Budget da ist. Von außen nicht vorhersehbar.
-3. **API ist `v0` ** , Rate-Limit laut Doku ausdrücklich nicht endgültig — in beide Richtungen.
+2. ** `429 vehicle-not-accepting-requests` kommt vom Auto**, nicht von der Quota.
+   Kann Schaltvorgänge blockieren, obwohl Budget da ist. Von außen nicht vorhersehbar.
+3. **API ist `v0` **, Rate-Limit laut Doku ausdrücklich nicht endgültig - in beide
+   Richtungen.
 4. **Nur der Enyaq ist testbar.** Alles Verbrenner-, Hybrid- und Standheizungsspezifische basiert auf Spec plus Mock.
 5. **Die Spezifikation hat Fehler.** `Charging` und `ChargingProfile` enthalten je ein Feld `tings`, das rekursiv auf den eigenen Typ zeigt – offensichtlich ein abgeschnittenes `settings` aus Škodas Generator. Der Codegen braucht dafür eine Ausnahme, sonst entsteht eine unendliche Typrekursion.
 6. **Entwicklung läuft auf Node 26, Produktion auf Node 22.** Bewusst so entschieden (kein Versionsmanager auf dem Mac). Konsequenz: Merkwürdigkeiten im `dev-server` Muss erst gegen die Node-Version abgegrenzt werden, bevor man sie als Bug behandelt. `js-controller` 7.2.2 deklariert `>=18`, ist gegen Node 26 aber nicht getestet.

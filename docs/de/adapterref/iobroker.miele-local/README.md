@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.miele-local/README.md
 title: ioBroker.miele-local
-hash: SVst0I2yT29yy+nVo0oiHAVhQ0FmawLLWHSmdh40gnY=
+hash: I3pKGfbSOn7oOI0YrAxUpCuHQk2FgL9K57uSO4lA638=
 ---
 ![Logo](../../../en/adapterref/iobroker.miele-local/admin/miele-local.png)
 
@@ -14,128 +14,126 @@ hash: SVst0I2yT29yy+nVo0oiHAVhQ0FmawLLWHSmdh40gnY=
 # IoBroker.miele-local
 *Lesen Sie dies in einer anderen Sprache: [Deutsche Dokumentation](/#/docs/adapterref/iobroker.miele-local/README_de.md).*
 
-Dieser Adapter verbindet moderne **Miele@Home**-Geräte **lokal, ohne Internetverbindung**.
-Er kommuniziert direkt über das lokale Miele-Protokoll (`MieleH256` / DOP2) im LAN - ohne Cloud-Konto und ohne Umweg über die Miele-API von Drittanbietern.
+Dieser Adapter verbindet moderne **Miele@Home**-Geräte **lokal, ohne Internet**. Er spricht das lokale Miele-Protokoll (`MieleH256` / DOP2) direkt über das LAN - ohne Cloud-Konto während des Betriebs und ohne Umweg über die Drittanbieter-API von Miele.
 
-Die einmalige **Anmeldung** mit Ihrem Miele-Konto dient lediglich dazu, den haushaltsweiten lokalen Schlüssel (Gruppen-ID/Gruppenschlüssel) zu erhalten. Danach läuft der Adapter offline, und die Miele-App funktioniert weiterhin unverändert.
+> Die einmalige Anmeldung mit Ihrem Miele-Konto dient nur dazu, den haushaltsweiten lokalen Schlüssel (GroupID/GroupKey) abzurufen. Danach läuft der Adapter offline, und die Miele-App funktioniert unverändert weiter.
 
-**Funktionsweise:** Es liest den aktuellen Status aller Geräte im Klartext aus, protokolliert jedes abgeschlossene Programm mit seinem Verbrauch und kann - falls Sie dies zulassen - Programme starten, stoppen und pausieren.
-
-**Voraussetzungen:** Ein Login und entweder mDNS in Ihrem Netzwerk oder die IP-Adressen der Geräte.
+**Was es tut:** liest den Live-Status jedes Geräts im Klartext aus, zeichnet jedes abgeschlossene Programm mit dessen Verbrauch auf und startet, stoppt und pausiert die Geräte - sofern Sie dies erlauben.
+**Was es benötigt:** ein Login sowie entweder mDNS in Ihrem Netzwerk oder die IP-Adressen der Geräte.
 
 ## Schnellstart
 1. Installieren Sie den Adapter und erstellen Sie eine Instanz.
-2. Wählen Sie auf der Registerkarte **Anmelden** Ihr Land aus und folgen Sie den drei unten stehenden Schritten.
-3. Fügen Sie die erfasste Adresse `miele://…` ein und klicken Sie auf **Gruppenschlüssel abrufen**.
-4. Speichern. Der Adapter erkennt Ihre Geräte und erstellt deren Zustände.
+2. Wählen Sie auf dem Reiter **Login** Ihr Land aus und folgen Sie den drei folgenden Schritten.
+3. Fügen Sie die erfasste `miele://…`-Adresse ein und klicken Sie auf **Fetch GroupKey**.
+4. Speichern. Der Adapter findet Ihre Geräte und legt deren Datenpunkte an.
 
-Läuft der Adapter in einem Docker-Container mit Bridge-Netzwerk, findet die Erkennung keine Ergebnisse - geben Sie die IP-Adressen manuell auf der Registerkarte **Geräte** ein. Siehe [Netzwerk](#network-ports-docker-push).
+Wenn der Adapter in einem Docker-Container mit Bridge-Networking läuft, findet die Erkennung nichts - geben Sie die IP-Adressen daher manuell auf dem Tab **Appliances** ein. Siehe [Netzwerk](#network-ports-docker-push).
 
-### Der Login, Schritt für Schritt
-Die endgültige Adresse verwendet das `miele://`-Schema der mobilen App. Desktop-Browser können sie nicht öffnen, daher bleibt die Seite bei einem Ladekreis hängen und Sie müssen die Adresse selbst aus dem Browser ablesen.
+### Die Anmeldung, Schritt für Schritt
+Die endgültige Adresse verwendet das Schema `miele://` der mobilen App. Desktop-Browser können sie nicht öffnen. Die Seite bleibt daher bei einem drehenden Ladesymbol stehen, und Sie lesen die Adresse selbst aus dem Browser aus.
 
-1. **Entwicklertools vorbereiten.** Klicken Sie auf **Anmeldeseite öffnen** - ein neuer Tab öffnet sich. Drücken Sie dort **F12**, um zu wechseln.
+1. **Bereiten Sie die DevTools vor.** Klicken Sie auf **Anmeldeseite öffnen** - ein neuer Tab öffnet sich. Drücken Sie dort **F12**, wechseln Sie
 
-Wechseln Sie zum Tab **Netzwerk** und behalten Sie das Protokoll bei:
+zur Registerkarte **Network** wechseln und das Protokoll beibehalten:
 
-- **Chrome / Edge / Brave:** Aktivieren Sie **Protokoll beibehalten**.
-- **Firefox:** Zahnradsymbol ⚙️ → **Protokolle speichern**.
-2. **Anmelden.** Geben Sie die E-Mail-Adresse und das Passwort Ihres Miele-App-Kontos ein. Die Seite bleibt dann hängen.
+- **Chrome / Edge / Brave:** Aktivieren Sie **Preserve log**.
+- **Firefox:** Zahnrad-Symbol ⚙️ → **Protokolle beibehalten**.
+2. **Anmelden.** Geben Sie die E-Mail-Adresse und das Passwort Ihres Miele-App-Kontos ein. Die Seite bleibt danach hängen bei
 
-Ein sich drehendes Rad oder eine Meldung über eine fehlgeschlagene Ladung - so sieht Erfolg hier aus.
+ein sich drehendes Rad oder die Meldung eines fehlgeschlagenen Ladevorgangs - so sieht hier Erfolg aus.
 
-3. **Adresse kopieren.** Scrollen Sie im Netzwerk-Tab zum letzten (normalerweise roten) Eintrag, beginnend mit
+3. **Adresse kopieren.** Scrollen Sie im Tab „Netzwerk“ zum letzten (meist roten) Eintrag, der beginnt mit
 
-`redirect?redirect_uri=miele…` oder `miele://oauth2-code/…`. Rechtsklick → **URL kopieren**, in das Feld **miele:// Umleitungs-URL** einfügen und auf **Gruppenschlüssel abrufen** klicken.
+`redirect?redirect_uri=miele…` oder `miele://oauth2-code/…`. Rechtsklick → **Copy URL**, fügen Sie die URL in das Feld **miele:// redirect URL** ein und klicken Sie auf **Fetch GroupKey**.
 
-GroupID und GroupKey werden anschließend in der Instanzkonfiguration gespeichert, der Schlüssel wird verschlüsselt. Dieser Vorgang ist danach nicht mehr erforderlich.
+GroupID und GroupKey werden anschließend in der Instanzkonfiguration gespeichert, wobei der Schlüssel verschlüsselt wird. Dieses Verfahren müssen Sie nie wieder durchführen.
 
-**Anmeldung schlägt mit `invalid_request … unknown contextId` fehl?** Der Anmeldedienst von Miele wechselt während des Anmeldevorgangs zwischen zwei Domänen und verliert die Sitzung, wenn ein Werbeblocker oder ein strenger Cookie-Schutz von Drittanbietern dies verhindert. Öffnen Sie die Anmeldeseite in einem privaten Fenster ohne Erweiterungen.
+**Anmeldung schlägt mit `invalid_request … unknown contextId` fehl?** Der Anmeldedienst von Miele wechselt während der Anmeldung zwischen zwei Domains und verliert seine Sitzung, wenn ein Werbeblocker oder ein strikter Schutz für Cookies von Drittanbietern dazwischenfunkt. Öffnen Sie die Anmeldeseite in einem privaten Fenster ohne Erweiterungen.
 
-**Umzug auf ein anderes System.** GroupID und GroupKey bleiben unverändert. Eine Sicherung der ioBroker-Konfiguration (z. B. mit BackItUp) sichert diese Daten; auf einem neuen System dauert die erneute Anmeldung zwei Minuten. Die Admin-Seite zeigt den Schlüssel lediglich als Platzhalter an.
+**Umzug auf ein anderes System.** GroupID und GroupKey ändern sich nie. Ein Backup der ioBroker-Konfiguration (z. B. BackItUp) übernimmt sie; auf einem frischen System dauert es zwei Minuten, die Anmeldung zu wiederholen. Die Admin-Seite zeigt den Schlüssel nur als Platzhalter an.
 
 ## Was Sie erhalten
-Jedes Gerät wird zu einem einzigen Gerät, dessen Seriennummer als ID dient. Darunter:
+Jedes Gerät wird zu einem Device mit seiner Seriennummer als ID. Darunter:
 
-### `state` - Was das Gerät gerade tut
-| Zustand | Bedeutung |
+### `state` - was das Gerät gerade tut
+| Datenpunkt | Bedeutung |
 |---|---|
-| `status` | Betriebszustand. Die Zahl enthält den Klartext als Werteliste, daher zeigen der Objektbrowser und VIS „In Verwendung“ anstelle von `5` an. |
+| `status` | Betriebszustand. Die Zahl enthält den Klartext als Werteliste, sodass der Objektbrowser und VIS "In use" anstelle von `5` anzeigen. |
 | `programId` / `programText` | laufendes Programm |
 | `programPhase` / `programPhaseText` | Phase innerhalb des Programms |
 | `remainingMinutes`, `elapsedMinutes`, `startInMinutes` | Zeiten in Minuten |
-| `remainingSeconds`, `elapsedSeconds` | bis zur Sekunde, falls aktiviert |
-| `estimatedEndTime` / `estimatedEndTimeText` | Voraussichtliches Ende (Zeitstempel in ms / `HH:MM`) |
-| `progress` | Programmfortschritt in % (verstrichen / (verstrichen + verbleibend)), 0, solange nichts ausgeführt wird |
-| `temperature`, `targetTemperature` (plus Zonen 2 und 3) | Temperaturen |
-| `signalDoor`, `signalInfo`, `signalFailure` | Tür- und Signalfahnen |
-| `mobileStart` | ob das Gerät derzeit Fernsteuerung akzeptiert |
+| `remainingSeconds`, `elapsedSeconds` | auf die Sekunde genau, falls aktiviert |
+| `estimatedEndTime` / `estimatedEndTimeText` | voraussichtliches Ende (Zeitstempel in ms / `HH:MM`) |
+| `progress` | Programmfortschritt in % (verstrichen / (verstrichen + verbleibend)), 0, solange nichts läuft |
+| `temperature`, `targetTemperature` (zuzüglich Zonen 2 und 3) | Temperaturen |
+| `signalDoor`, `signalInfo`, `signalFailure` | Tür- und Signal-Flags |
+| `mobileStart` | MobileStart auf dem Gerät aktiviert (drittes Element von `RemoteEnable`) |
+| `fullRemoteControl` | Fernsteuerung in den Geräteeinstellungen aktiviert (erstes Element) |
+| `smartGrid` | SmartGrid aktiviert, nur Waschmaschinen und Trockner (zweites Element) |
 | `light`, `spinningSpeed`, `dryingStepText` | gerätespezifisch |
 | `light`, `spinningSpeed`, `dryingStepText` | gerätespezifisch |
 
-Die Rohwerte und ihre entsprechenden `…Text`-Werte existieren absichtlich nebeneinander: Der Rohwert dient zum Vergleichen und Darstellen, der Textwert zur Anzeige. Seit Version 0.3.37 enthält der Rohwert selbst die Klartextliste, sodass der Textstatus in den meisten Fällen nicht mehr benötigt wird.
+Die Rohwerte und ihre `…Text`-Gegenstücke existieren absichtlich nebeneinander: Der Rohwert ist das, was Sie vergleichen und grafisch darstellen, der Text ist das, was angezeigt wird. Seit 0.3.37 enthält der Rohwert selbst die Klartextliste, daher wird der Text-Datenpunkt an den meisten Stellen nicht mehr benötigt.
 
-**Sprache der Texte.** Die Statusbezeichnungen `…Text` sind auf Deutsch oder, falls die Option „Statusbezeichnungen auf Deutsch“ deaktiviert ist, auf Englisch angegeben - daran hat sich nichts geändert, Skripte vergleichen sie weiterhin.
+**Sprache der Texte.** Die `…Text`-Datenpunkte sind auf Deutsch geschrieben oder auf Englisch, wenn die Option "State names in German" deaktiviert ist. Daran hat sich nichts geändert, Skripte vergleichen gegen diese Namen.
+Die Karten des Gerätemanagers verwenden sie nicht: Seit 0.5.1 zeigt eine Karte den Rohwert zusammen mit einer Werttabelle in der **Systemsprache** von ioBroker (alle elf Admin-Sprachen). Status, Programmtyp, Trocknungsschritt und Phase sind in jeder Sprache vollständig. Programmnamen stammen aus den Community-Übersetzungen von Home Assistant. Für Polnisch kommen die Programme von Waschmaschine und Wäschetrockner aus der polnischen Bedienungsanleitung von Miele (`lib/werte_eigen.js`, nur Namen, die dort wortwörtlich vorkommen). Wenn keine der beiden Quellen einen Namen liefert (Ukrainisch vollständig, Polnisch für die übrigen Geräte und für Programme, die in der Anleitung fehlen, Russisch und Niederländisch teilweise), zeigt die Karte den englischen Namen an. Es wird nichts geraten. Ein unbekannter Rohwert wird als seine Zahl angezeigt.
 
-Die Gerätemanager-Karten verwenden diese Bezeichnungen nicht: Seit Version 0.5.1 zeigt eine Karte den Rohwert zusammen mit einer Wertetabelle in der **Systemsprache** von ioBroker (alle elf Administratorsprachen). Status, Programmtyp, Trocknungsschritt und -phase sind in jeder Sprache vollständig. Die Programmbezeichnungen stammen aus den Community-Übersetzungen von Home Assistant; für Polnisch stammen die Programme für Waschmaschine und Wäschetrockner aus der polnischen Bedienungsanleitung von Miele (`lib/werte_eigen.js`, nur die dort wortwörtlich vorkommenden Bezeichnungen). Wo keine der Quellen eine Bezeichnung enthält (komplett ukrainisch, polnisch für die anderen Geräte und für Programme, die in der Bedienungsanleitung fehlen, teilweise russisch und niederländisch), zeigt die Karte die englische Bezeichnung an - es wird nichts erraten. Ein unbekannter Rohwert wird als seine Nummer angezeigt.
+**Textdatenpunkte in einer anderen Sprache (optional).** *Polling & Werte → Sprache der Textdatenpunkte* schreibt `statusText`, `programText`, `programPhaseText`, `programTypeText` und `dryingStepText` sowie die Wertelisten der Roh-Datenpunkte in einer der elf Admin-Sprachen statt auf Deutsch oder Englisch. Wo für eine Sprache keine Übersetzung vorliegt, wird der englische Text geschrieben. Programmnamen stammen aus Home Assistant und bei Miele-Waschmaschinen und -Wäschetrocknern für Polen aus den polnischen Bedienungsanleitungen von Miele, wie auf den Karten. Die Standardeinstellung belässt alles, wie es war.
 
-**Textstatus in einer anderen Sprache (optional).** *Abfrage & Werte → Sprache der Textstatus* gibt `statusText`, `programText`, `programPhaseText`, `programTypeText` und `dryingStepText` - sowie die Wertelisten der Rohstatus - in einer der elf Administratorsprachen anstelle von Deutsch oder Englisch aus. Falls eine Sprache nicht übersetzt werden kann, wird der englische Text angezeigt. Die Programmnamen stammen von Home Assistant und, bei polnischen Waschmaschinen und Wäschetrocknern, aus der polnischen Bedienungsanleitung von Miele (siehe Karten). Die Standardeinstellung bleibt unverändert.
+Bei ausgeschalteter Option "State names in German" bleiben Datenpunktnamen und -beschreibungen absichtlich als einfacher englischer Text erhalten. Ein mehrsprachiger Name würde im deutschsprachigen Admin wieder den deutschen Namen einblenden und die Option damit überflüssig machen.
 
-Wenn die Option „Bundeslandnamen auf Deutsch“ deaktiviert ist, bleiben die Bundeslandnamen und -beschreibungen absichtlich in reinem Englisch: Eine mehrsprachige Bezeichnung würde in einem deutschen Adminbereich wieder den deutschen Namen anzeigen und die Option überflüssig machen.
+### `control` - Befehle (nur mit aktivierter Gerätesteuerung)
+`start`, `stop`, `pause`, `powerOn`, `powerOff`, `lightOn`, `lightOff`: Schreiben Sie `true`, um den Befehl zu senden. Der Adapter bestätigt jeden Befehl, der Grund für einen Fehlschlag steht im Kommentar des Datenpunkts.
+`canStart`, `canStop`, `canPause`, `canPowerOn`, `canPowerOff` (schreibgeschützt) zeigen an, ob der Befehl im aktuellen Zustand sinnvoll ist und vom Gerät unterstützt wird. Die Gerätekarten zeigen damit ihre Schaltflächen an, VIS kann dasselbe tun.
 
-### `control` - Befehle (nur bei aktivierter Gerätesteuerung)
-`start`, `stop`, `pause`, `powerOn`, `powerOff`, `lightOn`, `lightOff`: Schreiben Sie `true`, um den Befehl zu senden; der Adapter bestätigt jeden Befehl, der Grund für einen Fehler ist im Statuskommentar angegeben.
-
-`canStart`, `canStop`, `canPause`, `canPowerOn`, `canPowerOff` (schreibgeschützt) geben an, ob der Befehl im aktuellen Zustand sinnvoll ist und vom Gerät unterstützt wird - die Gerätekarten zeigen ihre Tasten dazu an, VIS kann dasselbe tun.
-
-### `info` - Was ist das Gerät?
-`connected`, `techType`, `fabNumber`, `matNumber`, `deviceType`, `xkmType`, `xkmVersion`, `protocolVersion`, `operatingHours` und die Abfragezähler `pollTotal`, `pollErrors`, `pollRetries`, `pollErrorRate`. `lastError` enthält den Grund für das Fehlschlagen der letzten Anfrage.
+### `info` - Was ist das Gerät
+`connected`, `techType`, `fabNumber`, `matNumber`, `deviceType`, `xkmType`, `xkmVersion`, `protocolVersion`, `operatingHours`, und die Abfragezähler `pollTotal`, `pollErrors`, `pollRetries`, `pollErrorRate`. `lastError` enthält den Grund, warum die letzte Anfrage fehlgeschlagen ist.
 
 ### `eco` - Energie und Wasser
-`eco.energy` (kWh), `eco.energyWh` (Wh), `eco.water` (l), sofern vom Gerät angegeben, sowie `eco.source` mit Angabe der Quelle des Wertes. Siehe DOP2; bisher liefern Waschmaschinen diese Information. **Die Energieangabe ist keine Messung:** Eine Waschmaschine meldet die Heizenergie, die sie für den Hauptwaschgang *plant* - geplante Heizzeit × Nennleistung des Heizelements bei 230 V (WCR860: 2020 W).
-Diese Angabe wird einmalig beim Heizstart festgelegt und nicht aktualisiert; sie berücksichtigt weder Motor, Pumpen und Elektronik noch die Heizung anderer Phasen. Kalt- oder Kurzprogramme melden 0. Gemessen an einer WCR860 entspricht diese Angabe der tatsächlichen Heizleistung normaler Warmprogramme innerhalb weniger Prozent, jedoch nicht dem Gesamtverbrauch. Um einen konkreten Wert zu erhalten, geben Sie den Zählerstand eines Messsteckers auf der Registerkarte **Abfrage & Werte** ein - der Adapter zeichnet dann auf, wie viel jedes Programm tatsächlich verbraucht hat.
+`eco.energy` (kWh), `eco.energyWh` (Wh), `eco.water` (l), sofern das Gerät sie bereitstellt, sowie `eco.source`, das angibt, aus welcher Quelle ein Wert stammt. Ausgelesen wird er über DOP2; bisher liefern ihn nur Waschmaschinen. **Die Energie ist keine Messung:** Eine Waschmaschine meldet die Heizenergie, die sie für den Hauptwaschgang *plant* - geplante Heizdauer × Nennleistung der Heizung bei 230 V (WCR860: 2020 W). Er wird einmal beim Start des Heizvorgangs festgelegt und nie aktualisiert; er enthält weder Motor, Pumpen und Elektronik noch die Heizenergie anderer Phasen, und Kalt- oder Kurzprogramme melden 0. An einer WCR860 gemessen trifft er die tatsächliche Heizenergie normaler Warmprogramme auf wenige Prozent genau, nicht aber den Gesamtverbrauch. Für einen echten Wert tragen Sie den Zählerstand eines Messsteckers auf dem Tab **Polling & values** ein - der Adapter erfasst dann, was jedes Programm tatsächlich aufgenommen hat.
 
-Der Adapter fragt außerdem den Gerätekontext `2/1585` (und `2/391`) unabhängig vom Waschmaschinenblatt `2/6195` ab. Dessen Werte erscheinen unter `detail.ecoFeedback` (nur wenn das Gerät sie tatsächlich speichert): Energie- und Wasserverbrauch des letzten Programms (6.3/6.4), Betriebsstundenzähler (6.5/6.6) und TwinDos/AutoDos-Behälter (6.7). Die Werte des „letzten Programms“ ersetzen **nicht** `eco.*` - während eines Waschgangs wird weiterhin das vorherige Programm angezeigt. Geräte ohne `2/6195` (z. B. ein Geschirrspüler) ermitteln ihren Verbrauch pro Programm aus der **Differenz der Betriebsstundenzähler** zwischen Start und Ende. dann trägt `eco.*` diesen Wert und `eco.source` sagt `Appliance (lifetime counters 2/1585)`.
+Der Adapter fragt außerdem den Gerätekontext `2/1585` (und `2/391`) unabhängig vom Waschmaschinen-Leaf `2/6195` ab. Seine Werte erscheinen unter `detail.ecoFeedback` (nur, wenn das Gerät sie tatsächlich speichert): Energie und Wasser des letzten Programms (6.3/6.4), Lebenszeitzähler (6.5/6.6) und TwinDos-/AutoDos-Behälter (6.7). Die Werte des „letzten Programms“ ersetzen `eco.*` **nicht** - während eines Durchlaufs zeigen sie weiterhin das vorherige Programm. Geräte ohne `2/6195` (z. B. ein Geschirrspüler) erhalten ihren Verbrauch pro Programm aus der **Differenz der Lebenszeitzähler** zwischen Start und Ende; dann übernimmt `eco.*` diesen Wert, und `eco.source` gibt an, `Appliance (lifetime counters 2/1585)`.
 
-### `history` und `stats` - was ist gelaufen
-Jedes abgeschlossene Programm wird mit Dauer, Programm, Energie- und Wasserverbrauch protokolliert. Die Geräte selbst speichern keine Daten, daher beginnt die Historie mit dem Einschalten der Funktion und kann nicht nachträglich aktualisiert werden. `history.cyclesJson` enthält die letzten Programme, `stats.week`, `stats.month`, `stats.year` und `stats.total` die jeweils daneben stehenden Summen.
+### `history` und `stats` - was ausgeführt wurde
+Jedes abgeschlossene Programm wird mit Dauer, Programm, Energie- und Wasserverbrauch erfasst. Die Geräte selbst speichern nichts, daher beginnt der Verlauf erst, wenn Sie die Funktion einschalten, und kann nachträglich nicht ergänzt werden. `history.cyclesJson` enthält die letzten Programme, `stats.week`, `stats.month`, `stats.year` und `stats.total` die daneben stehenden Summen.
 
-### `control` - nur wenn Sie es zulassen
-`start`, `stop`, `pause`, `powerOn`, `powerOff`, `lightOn`, `lightOff`. Das Schreiben von `true` löst den Befehl aus; der Status wird anschließend zurückgesetzt. Befehle funktionieren nur, wenn **MobileStart / Fernsteuerung** auf dem Gerät aktiviert ist, und einige Firmware-Versionen lehnen DOP2-Schreibvorgänge kategorisch ab.
+### `control` - nur, wenn Sie es zulassen
+`start`, `stop`, `pause`, `powerOn`, `powerOff`, `lightOn`, `lightOff`. Das Schreiben von `true` löst den Befehl aus, danach setzt sich der Datenpunkt selbst zurück. Befehle funktionieren nur, wenn **MobileStart / remote control** am Gerät aktiviert ist, und manche Firmware-Versionen lehnen DOP2-Schreibvorgänge grundsätzlich ab.
 
-Die Schalter `powerOn` und `powerOff` funktionieren wie die Miele-App (ab Version 0.4.3): Sie schreiben den Gerätestatus in das DOP2-Leaf `2/1586` (4 = ein, 1 = aus). Befindet sich das Gerät im Ruhemodus und antwortet mit HTTP 500, wird es mit `{"DeviceAction":2}` aufgeweckt und der Schreibvorgang maximal zweimal wiederholt. Erst dann wird die ältere UserRequest `2/1583` versucht. Kaffeemaschinen mit Protokollversion 2 werden über Dop1 geschaltet. Anschließend wird der Status erneut ausgelesen; der Kommentar `c` des Status gibt an, welche Methode funktioniert hat und ob sich der Status geändert hat. Schlägt dies fehl, erläutert Abschnitt `c` den HTTP-Status: **404** = Das Kommunikationsmodul bietet keine DOP2-Steuerung (z. B. XKM EK057), **403** = Die Fernsteuerung ist am Gerät deaktiviert, **500** = Das Gerät akzeptiert den Befehl im aktuellen Zustand nicht. Bei der Protokollierungsstufe **debug** wird jeder Schritt mit Ressource, HTTP-Status und der Antwort als Hexadezimalwert (ohne Schlüssel) protokolliert.
+`powerOn` und `powerOff` schalten wie die Miele-App (seit 0.4.3): Sie schreiben den Gerätezustand in das DOP2-Leaf `2/1586` (4 = ein, 1 = aus). Wenn das Gerät schläft und mit HTTP 500 antwortet, wird es mit `{"DeviceAction":2}` aufgeweckt und der Schreibvorgang wiederholt, höchstens zweimal. Erst danach wird der ältere UserRequest `2/1583` versucht. Kaffeemaschinen mit Protokollversion 2 werden über Dop1 geschaltet. Anschließend wird der Status erneut gelesen; der Kommentar `c` des Datenpunkts gibt an, welcher Weg funktioniert hat und ob sich der Status geändert hat. Schlägt es fehl, erklärt `c` den HTTP-Status: **404** = das Kommunikationsmodul bietet keine DOP2-Steuerung (z. B. XKM EK057), **403** = die Fernsteuerung ist am Gerät ausgeschaltet, **500** = das Gerät nimmt den Befehl in seinem aktuellen Zustand nicht an. Mit der Instanz-Log-Stufe **debug** wird jeder Schritt mit Ressource, HTTP-Status und der Antwort als Hex protokolliert (ohne Schlüssel).
 
 ## Einstellungen
-| Registerkarte | Inhalt |
+| Reiter | Inhalt |
 |---|---|
-| **Anmeldung** | Land, geführte Anmeldung, erfasste Adresse |
-| **Geräte** | mDNS-Erkennung, Fallback-IP-Scan, manuelle IP-Adressen |
-| **Abfrage & Werte** | Abfrageintervalle, deutsche Bundeslandnamen, sekundengenaue Zeiten, EcoFeedback, Energiezähler, Geräteinterna |
-| **Push & Ports** | der optionale Echtzeitkanal und sein Eingangsport, der optionale Zeitserver |
-| **Steuerung** | der Schalter, der die beschreibbaren Zustände erzeugt |
-| **Verlauf** | Aufzeichnung abgeschlossener Programme, Ringpuffer, Aufbewahrung, Verlaufsadapter |
-| **Diagnose** | Alles zur Fehlersuche und Feldzuordnung - standardmäßig deaktiviert |
-| **Fortgeschritten** | Gruppen-ID und Gruppenschlüssel manuell |
+| **Login** | Land, der geführte Login, die erfasste Adresse |
+| **Geräte** | mDNS-Erkennung, der Fallback-IP-Scan, manuelle IP-Adressen |
+| **Polling & Werte** | Poll-Intervalle, Namen der deutschen Bundesländer, Zeitangaben mit Sekundengenauigkeit, EcoFeedback, Energiezähler, Geräteinterna |
+| **Push & Ports** | der optionale Echtzeitkanal und dessen eingehender Port, der optionale Zeitserver |
+| **Steuerung** | der Schalter, der die beschreibbaren Datenpunkte erstellt |
+| **History** | Aufzeichnung abgeschlossener Programme, Ringpuffer, Aufbewahrung, History-Adapter |
+| **Diagnose** | alles zur Fehlersuche und Feldzuordnung - standardmäßig deaktiviert |
+| **Fortgeschritten** | GroupID und GroupKey manuell |
 
-Jedes Feld hat im Adminbereich eine eigene Erklärung; diese Seite wiederholt sie nicht.
+Jedes Feld zeigt seine Erklärung direkt darunter im Admin an; diese Seite wiederholt sie nicht.
 
 ## Netzwerk: Ports, Docker, Push
-| Richtung | Hafen | Zweck | Erforderlich |
+| Richtung | Port | Zweck | Erforderlich |
 |---|---|---|---|
-| eingehend | TCP *Push-Port* (Standard 18082) | Appliances senden Updates an ioBroker | nur mit Push |
-| Ein-/Ausgang | UDP 5353 (mDNS) | Erkennung und Push-Registrierung | für die Erkennung |
-| ausgehend | TCP 80 → Geräte | Zustände lesen, Befehle senden | ja |
-| Ausgehend | TCP 443 → miele-iot.com | Gruppenschlüssel abrufen | Nur für Anmeldungen |
-| eingehend | TCP *Zeitserver-Port* (Standard 8780) | Geräte beziehen ihre Uhrzeit | nur vom Zeitserver |
+| eingehend | TCP *Push-Port* (Standard: 18082) | Geräte senden Aktualisierungen an ioBroker | nur mit Push |
+| ein/aus | UDP 5353 (mDNS) | Discovery und Push-Registrierung | für Discovery |
+| ausgehend | TCP 80 → Geräte | Datenpunkte lesen, Befehle senden | ja |
+| ausgehend | TCP 443 → miele-iot.com | GroupKey abrufen | nur Anmeldung |
+| eingehend | TCP *Zeitserver-Port* (Standard 8780) | Geräte holen ihre Uhrzeit ab | nur mit dem Zeitserver |
 
-Ohne Push-Benachrichtigung ist **kein eingehender Port** erforderlich. Für mDNS müssen sich ioBroker und die Appliances im selben Broadcast-Segment befinden. Separate IoT-WLANs oder VLANs, Firewalls (einschließlich der Windows-Firewall auf einem Testrechner) und Router, die Multicast filtern, verhindern die Erkennung ebenfalls. In all diesen Fällen ist die manuelle IP-Liste die zuverlässigste Methode.
+Ohne Push wird **kein eingehender Port** benötigt. Für mDNS müssen ioBroker und die Geräte im selben Broadcast-Segment liegen. Getrennte IoT-WLANs oder VLANs, Firewalls (einschließlich der Windows-Firewall auf einem Testrechner) und Router, die Multicast filtern, verhindern die Erkennung ebenso. In all diesen Fällen ist die manuelle IP-Liste der zuverlässige Weg.
 
-**Docker.** In einem Container mit Bridge-Netzwerk wird Multicast nicht weitergeleitet, daher findet die Erkennung keine Ergebnisse. Geben Sie die IP-Adressen manuell ein, dann funktioniert das Polling normal. Push funktioniert dort überhaupt nicht, da die Appliances den Container nicht erreichen können: Die Callback-Adresse befindet sich hinter NAT. Für zuverlässiges Push ist `network_mode: host` erforderlich.
+**Docker.** In einem Container mit Bridge-Networking wird Multicast nicht weitergeleitet, daher findet die Erkennung nichts. IP-Adressen von Hand eingeben, dann funktioniert das Polling normal. Push funktioniert dort gar nicht, weil die Geräte den Container nicht erreichen können: Die Callback-Adresse liegt hinter NAT.
+Zuverlässiger Push benötigt `network_mode: host`.
 
-**So funktioniert Push-Benachrichtigung.** Der Adapter registriert sich pro Gerät als Haushalts-Peer (`PUT /Devices/<series>/SuperVision/<own-fab>`) und abonniert eine Callback-URL. Das Gerät sendet dann Änderungen unaufgefordert innerhalb einer Sekunde. Nicht jedes Modul unterstützt diese Funktion: Die älteren Module XKM EK037 und EK057 akzeptieren zwar die Anmeldung, senden aber keine Daten. In diesem Fall ist das Polling die zuverlässigste Methode.
+**Funktionsweise von Push.** Der Adapter registriert sich pro Gerät als Haushalts-Peer (`PUT /Devices/<series>/SuperVision/<own-fab>`) und abonniert mit einer Callback-URL. Das Gerät sendet Änderungen danach ungefragt innerhalb einer Sekunde. Nicht jedes Modul kann dies: Die älteren XKM EK037 und EK057 nehmen das Abonnement an, senden aber nichts. Polling bleibt der zuverlässige Weg.
 
 ## Zeitserver für die Geräte (optional)
-Miele-Geräte steuern ihre Uhrzeit **mit einer eigenen HTTP-Anfrage, nicht mit NTP**. Das Kommunikationsmodul löst `ntp.mcs2.miele.com` auf und fragt alle 30 Sekunden ab, bis es eine Antwort erhält.
+Miele-Geräte halten ihre Uhrzeit nicht per NTP, sondern über eine eigene HTTP-Anfrage aktuell. Das Kommunikationsmodul löst `ntp.mcs2.miele.com` auf und fragt alle 30 Sekunden nach, bis es eine Antwort erhält:
 
 ```
 GET http://ntp.mcs2.miele.com/V2/NTP/ HTTP/1.1
@@ -143,90 +141,86 @@ Host: ntp.mcs2.miele.com
 Accept: application/vnd.miele.v1+json
 ```
 
-Miele antwortet mit `{"time":<Unix seconds>}`. Ein Gerät **ohne Internetzugang** (IoT-Netzwerk ohne Ausgang) erhält diese Antwort nie: Seine Uhrzeit driftet ab und kann nach der Umstellung auf Sommerzeit verbleiben. Eine DHCP-NTP-Option oder ein NTP-Server im Netzwerk helfen nicht - das Gerät verwendet kein NTP.
+Miele beantwortet `{"time":<Unix seconds>}`. Ein Gerät **ohne Internetzugang** (IoT-Netzwerk ohne Ausgang) erhält diese Antwort nie: Seine Uhr driftet, und es bleibt nach der Umstellung möglicherweise auf Sommerzeit. Eine DHCP-NTP-Option oder ein NTP-Server in Ihrem Netzwerk hilft nicht - das Gerät verwendet kein NTP.
 
-Der Adapter kann dieselbe Antwort aus Ihrem Netzwerk liefern. Aktivieren Sie **Push & Ports → Zeitanfrage der Geräte beantworten** (standardmäßig deaktiviert) und wählen Sie einen Port (Standard: 8780). **Dies allein bewirkt nichts:** Das Ziel ist im Modul festgelegt, daher müssen Sie die Geräte umleiten - entweder auf einen der folgenden Ports:
+Der Adapter kann dieselbe Antwort auch in Ihrem Netzwerk geben. Aktivieren Sie **Push & Ports → Zeitanfrage der Geräte beantworten** (standardmäßig deaktiviert) und wählen Sie einen Port (Standard: 8780). **Allein bewirkt dies nichts**: Das Ziel ist im Modul fest vorgegeben, daher müssen Sie die Geräte umleiten - eine der folgenden Möglichkeiten:
 
-1. **Router: Ziel-NAT / Portweiterleitung.** Quelle = die Miele-Geräte, Ziel
+1. **Router: Destination-NAT / Portweiterleitung.** Quelle = die Miele-Geräte, Ziel
 
-`ntp.mcs2.miele.com` (derzeit `52.136.223.17`; bitte mit `nslookup` abgleichen) TCP 80, übersetzt in die ioBroker-IP-Adresse und den hier festgelegten Port. Auf UniFi: *Einstellungen → Routing → NAT → Ziel-NAT*.
+`ntp.mcs2.miele.com` (derzeit `52.136.223.17`; prüfen mit `nslookup`) TCP 80, auf die IP-Adresse von ioBroker und den hier eingestellten Port übersetzt. In UniFi: *Settings → Routing → NAT → Destination NAT*.
+Der Dienst kann auf einem hohen Port bleiben; der Router übernimmt die Umsetzung von 80 auf den Port.
+**Wenn sich ioBroker im selben Subnetz wie die Geräte befindet**, fügen Sie für diesen Datenfluss zusätzlich eine Source-NAT (Masquerade, z. B. auf die eigene Adresse des Routers) hinzu. Andernfalls antwortet ioBroker dem Gerät direkt, die Antwort kommt nicht von der Adresse, die das Gerät angesprochen hat, und wird verworfen.
+Erlauben Sie den Datenfluss außerdem in der Firewall des Routers, falls diese den Verkehr innerhalb dieses Netzwerks oder dieser Zone filtert.
 
-Der Dienst kann auf einem hohen Port bleiben; die Portübersetzung von 80 auf den Zielport erfolgt durch den Router.
+2. **DNS-Umleitung** (AdGuard Home, Pi-hole, dnsmasq): `ntp.mcs2.miele.com` → ioBroker-IP. Der
 
-**Wenn sich ioBroker im selben Subnetz wie die Appliances befindet**, fügen Sie für diesen Datenfluss ebenfalls ein Source-NAT hinzu (z. B. durch Masquerading auf die Router-Adresse). Andernfalls antwortet ioBroker der Appliance direkt, die Antwort stammt nicht von der angeforderten Adresse und wird verworfen.
+Das Gerät verbindet sich anschließend mit Port 80 dieser IP, daher muss der Dienst dort erreichbar sein: Bei Docker bilden Sie Host-Port 80 auf den konfigurierten Port (`-p 80:8780`) ab. Ohne Docker setzen Sie entweder Port 80 (erfordert Root-Rechte oder `CAP_NET_BIND_SERVICE`) oder leiten Port 80 über die Host-Firewall weiter. Port 80 darf auf diesem Host nicht von einem anderen Webserver belegt sein.
 
-Erlauben Sie den Datenfluss außerdem in der Router-Firewall, falls diese den Datenverkehr innerhalb dieses Netzwerks oder dieser Zone filtert.
+**Docker:** Bei Bridge-Networking muss der Port im Port-Mapping des Containers enthalten sein. Soll ein neuer Port hinzugefügt werden, muss der Container neu erstellt werden. Ist einer der zugeordneten Ports nicht in Verwendung, verwenden Sie diesen.
+**Firewall:** Eine Firewall auf dem Host (z. B. Synology DSM) muss TCP-Verbindungen auf diesen Port von den Geräten aus erlauben.
 
-2. **DNS-Umleitung** (AdGuard Home, Pi-hole, dnsmasq): `ntp.mcs2.miele.com` → ioBroker-IP.
+**Prüfung:** `info.timeServer.running` ist `true`; `info.timeServer.requests`, `lastRequest`, `lastClient` und `info.timeServer.clients.<ip>.*` zählen jede beantwortete Anfrage. Je nach Docker-Konfiguration und Source-NAT kann der Absender statt des Geräts als Docker-Gateway (z. B. `172.17.0.1`) oder als Router erscheinen. Wenn nichts ankommt, liegt das Problem an der Weiterleitung oder der Firewall, nicht am Adapter.
 
-Das Gerät verbindet sich dann mit **Port 80** dieser IP-Adresse, daher muss der Dienst dort erreichbar sein: In Docker ordnen Sie Host-Port 80 dem konfigurierten Port (`-p 80:8780`) zu; ohne Docker legen Sie entweder Port 80 fest (erfordert Root-Rechte oder `CAP_NET_BIND_SERVICE`) oder leiten Sie Port 80 mit der Host-Firewall weiter. Port 80 darf nicht von einem anderen Webserver auf diesem Host belegt sein.
+**Grenzen:** Der Dienst liefert nur **UTC**. Die Zeitzone und die Sommerzeit werden vom Gerät selbst angewendet (eingestellt am Gerät oder in der Miele-App). Alles außer `GET /V2/NTP/` erhält einen 404. Anfragen werden nur auf Debug-Level protokolliert.
 
-**Docker:** Bei Bridge-Netzwerken muss der Port in der Portweiterleitung des Containers enthalten sein. Das Hinzufügen eines Ports erfordert die Neuerstellung des Containers. Ist einer der zugeordneten Ports nicht frei, verwenden Sie diesen.
-
-**Firewall:** Eine Firewall auf dem Host (z. B. Synology DSM) muss TCP-Verbindungen von den Appliances zu diesem Port zulassen.
-
-**Prüfen Sie:** `info.timeServer.running` entspricht `true`; `info.timeServer.requests`, `lastRequest`, `lastClient` und `info.timeServer.clients.<ip>.*` zählen jede beantwortete Anfrage. Abhängig von der Docker-Konfiguration und dem Source-NAT kann der Absender als Docker-Gateway (z. B. `172.17.0.1`) oder als Router anstelle des Geräts erscheinen. Wenn keine Pakete ankommen, liegt das Problem an der Umleitung oder der Firewall, nicht am Adapter.
-
-**Einschränkungen:** Der Dienst liefert **nur UTC**. Zeitzone und Sommerzeit werden vom Gerät selbst angewendet (eingestellt am Gerät oder in der Miele App). Alle Anfragen außer `GET /V2/NTP/` führen zu einem 404-Fehler. Anfragen werden nur im Debug-Modus protokolliert.
-
-### Beibehalten der Geräteuhr auf Ortszeit (optional)
-Einige Geräte verwenden zwar die korrekte UTC-Zeit, wenden die Sommerzeit aber nach eigenem Zeitplan an - ein Backofen H2469BP lief beispielsweise noch Stunden nach der Umstellung am 25.10.2026 auf Sommerzeit. **Push & Ports → Geräteuhr auf lokaler Zeit halten** (standardmäßig deaktiviert) prüft jedes Gerät beim Start und stündlich über `Settings/TimeSync`. Weicht die Geräteuhr um mehr als 2 Minuten von der lokalen Zeit des ioBrokers (Zeitzone des ioBroker-Hosts/Containers) ab, wird sie mit einer signierten Anfrage, die nur `DateTime` enthält, korrigiert (`NTPEnabled`, `UTCOffset` und `TimeMaster` bleiben unverändert). Jede Korrektur wird im Info-Protokoll erfasst. `<appliance>.info.timeSync.lastDeviation` (Sekunden, positiv = Gerät voraus) und `lastSet` zeigen das Ergebnis an. Geräte, die `TimeSync` nicht melden (z. B. G5840, WCR860 Antwort 503), werden nicht berücksichtigt. Funktioniert auch ohne den oben genannten Zeitserver und ohne „Steuerung zulassen“.
+### Die Uhr des Geräts auf lokaler Zeit halten (optional)
+Manche Geräte übernehmen die UTC-Zeit korrekt, wenden die Sommerzeit aber nach eigenem Zeitplan an. Ein Backofen H2469BP lief nach der Umstellung am 25.10.2026 noch nach Sommerzeit-Stunden. **Push & ports → Gerätezeit auf lokaler Zeit halten** (standardmäßig deaktiviert) prüft beim Start und danach stündlich alle Geräte über `Settings/TimeSync`. Weicht die Uhr eines Geräts von der lokalen Zeit des ioBroker-Hosts (Zeitzone des ioBroker-Hosts bzw. Containers) um mehr als 2 Minuten ab, wird sie mit einer signierten Anfrage korrigiert. Diese Anfrage enthält nur `DateTime`. `NTPEnabled`, `UTCOffset` und `TimeMaster` bleiben unverändert. Jede Korrektur wird auf Info-Ebene protokolliert. `<appliance>.info.timeSync.lastDeviation` (Sekunden, positiv = Gerät geht vor) und `lastSet` zeigen das Ergebnis. Geräte, die `TimeSync` nicht melden, bleiben unberührt. G5840 und WCR860 antworten etwa mit 503 und werden daher ausgelassen. Die Funktion arbeitet ohne den oben genannten Zeitserver und ohne "Allow control".
 
 ## Datenschutz
-Der Adapter speichert **keine personenbezogenen Daten**. GroupID, GroupKey und Refresh-Token befinden sich ausschließlich in der verschlüsselten Instanzkonfiguration oder in ioBroker-Objekten. Es werden keine Daten an Dritte übermittelt; im Normalbetrieb besteht keinerlei Cloud-Verbindung.
+Der Adapter speichert **keine personenbezogenen Daten**. GroupID, GroupKey und Refresh-Token werden nur in der verschlüsselten Instanzkonfiguration oder in ioBroker-Objekten gespeichert. Es werden keine Daten an Dritte übertragen. Im normalen Betrieb besteht überhaupt keine Cloud-Verbindung.
 
-Eine wichtige Ausnahme: Die Diagnosedatenerfassung zeichnet **Start- und Endzeitpunkt jedes Programms** auf. Diese Daten bleiben in Ihrer Instanz gespeichert - wenn Sie die Sammlung oder deren CSV-Export jedoch weitergeben, werden auch diese Zeitangaben übermittelt.
+Eine Ausnahme, die Sie kennen sollten: Die Sammlung der Diagnosedaten erfasst die **Start- und Endzeit jedes Programms**. Diese bleiben in Ihrer Instanz. Wenn Sie die Sammlung oder deren CSV-Export jedoch an Dritte weitergeben, geben Sie diese Zeiten mit weiter.
 
 ## Kompatibilität und Grenzen
 - Getestet mit einer Waschmaschine (WCR860/EK037), einem Geschirrspüler (G5840/EK037) und einem Backofen
 
 (H2469BP/EK057).
 
-- Kühlgeräte sind in der Regel lokal nur lesbar; die Firmware lehnt Schreibvorgänge ab.
-- Control benötigt MobileStart auf dem Gerät; einige Firmwares antworten auf DOP2-Schreibvorgänge mit 404 oder 500.
-EcoFeedback ist nicht überall verfügbar. Der hier getestete Geschirrspüler liefert weder Energie noch Wasser.
+- Kühlgeräte sind lokal in der Regel nur lesbar; die Firmware lehnt Schreibvorgänge ab.
+- Control benötigt MobileStart am Gerät; einige Firmware-Versionen antworten auf DOP2-Schreibvorgänge mit 404 oder 500.
+- EcoFeedback ist nicht überall verfügbar. Die hier getestete Spülmaschine liefert keine Energie- oder Wasserdaten
 
-Zähler über jedem lesbaren Blatt - für dieses Gerät müssen die Werte aus der Cloud stammen.
+Zähler über einen beliebigen lesbaren Endknoten - bei diesem Gerät müssen die Werte aus der Cloud bezogen werden.
 
-- Push ist eine bestmögliche Ergänzung, die den Standardwert abfragt.
+- Push ist eine Zusatzfunktion nach bestem Bemühen, Polling ist der Standard.
 
 ## Diagnose
-Alle Funktionen in diesem Abschnitt sind **standardmäßig deaktiviert** und werden für den täglichen Betrieb nicht benötigt. Sie dienen lediglich der Beantwortung der Frage, welches Rohdatenfeld *Ihres* Geräts Energie und Wasser speichert. Die Feldnummern variieren je nach Serie, und die Standardeinstellungen im Adapter stammen von einem WCR860.
+Alles in diesem Abschnitt ist **standardmäßig deaktiviert** und wird für den täglichen Betrieb nicht benötigt. Er dient einem einzigen Zweck: der Beantwortung der Frage, welches Rohfeld Ihres *Geräts* Energie- und Wasserwerte enthält. Die Feldnummern unterscheiden sich je nach Serie, und die Standardwerte im Adapter stammen von einem WCR860.
 
-**Rohdaten.** Schreibt alle Felder des Öko-Blatts in `eco.fieldsJson` anstatt nur die beiden ausgewerteten.
+**Rohfelder.** Schreibt alle Felder des Eco-Leaf nach `eco.fieldsJson` statt nur der beiden ausgewerteten.
 
-**Datenerfassung.** Pro abgeschlossenem Programm wird ein Datensatz erfasst - Modell, Programm, alle Rohdatenfelder und am Ende der Endzustand jedes Antwortknotens. Um daraus eine Zuordnung zu erstellen, benötigt der Adapter einen Referenzwert: entweder von einem Cloud-Adapter oder manuell in `collection.inputEnergy` und `collection.inputWater` eingegeben nach einem Programm. `collection.progress` gibt an, was noch fehlt, `collection.finding` enthält das Ergebnis: welches Feld mit welchem Divisor und wie genau passt.
+**Datenerfassung.** Erfasst pro abgeschlossenem Programm einen Datensatz mit Modell, Programm, allen Rohfeldern und am Ende dem Endzustand jedes antwortenden Leafs. Um daraus eine Zuordnung zu erstellen, benötigt der Adapter einen Referenzwert. Dieser stammt entweder von einem Cloud-Adapter oder wird nach einem Programm von Hand in `collection.inputEnergy` und `collection.inputWater` eingetragen. `collection.progress` zeigt, was noch fehlt, und `collection.finding` enthält das Ergebnis: welches Feld passt, mit welchem Divisor und wie genau.
 
-**Blattscan.** DOP2 adressiert Daten als `unit/attribute`, und nur wenige dieser Adressen sind dokumentiert. Der Scan durchläuft den Adressraum so schonend, dass das Modul nicht überlastet wird. `collection.scanJson` erfasst die Antworten - einschließlich Seriennummer, MAC-Adresse, IP-Adresse und WLAN-Name. **Zum Teilen verwenden Sie `collection.scanJsonAnonym` **: dieselben Daten, jedoch maskiert. Adressen, deren Antwort der Adapter noch nicht dekodieren kann, werden zusammen mit dem Fehlertext und den Rohdaten als beantwortet gespeichert, sodass der Scan immer abgeschlossen wird. `collection.trendLeaf` zeichnet während der Programmausführung ein einzelnes Blatt genau auf - das Feld, dessen Wert mit dem Verbrauch ansteigt, ist das gesuchte.
+**Leaf-Scan.** DOP2 adressiert Daten als `unit/attribute`, und nur wenige dieser Adressen sind irgendwo dokumentiert. Der Scan durchläuft den Adressraum so behutsam, dass das Modul nicht überlastet wird. `collection.scanJson` sammelt, was geantwortet hat, einschließlich Seriennummer, MAC, IP und WLAN-Name. **Zum Teilen verwenden Sie `collection.scanJsonAnonym` **: die gleichen Daten, wobei diese maskiert sind. Adressen, deren Antwort der Adapter noch nicht dekodieren kann, werden so gespeichert, wie sie geantwortet haben, mit dem Fehlertext und den Rohbytes, damit der Scan immer abgeschlossen wird. `collection.trendLeaf` zeichnet einen einzelnen Leaf während eines Programms genau auf. Das Feld, dessen Wert mit dem Verbrauch steigt, ist das gesuchte.
 
-**CSV-Export.** Die Schaltfläche auf der Registerkarte „Diagnose“ schreibt zwei Tabellen in den Dateibereich der Instanz und öffnet die erste:
+**CSV-Export.** Die Schaltfläche auf der Registerkarte Diagnostics schreibt zwei Tabellen in den Dateibereich der Instanz und öffnet die erste:
 
-- `collection-<date>.csv` - eine Zeile pro Programm: Zeiten, Programm, die Referenzwerte, jede Zeile
+- `collection-<date>.csv` - eine Zeile pro Programm: Zeiten, Programm, die Referenzwerte, jeden Rohwert
 
-Das Feld wird in einer eigenen Spalte angezeigt, und für jedes Blattfeld werden der Anfangs- und Endwert sowie die Differenz zwischen diesen Werten erfasst. Bei Lebensdauerzählern ist nur diese Differenz relevant.
+Feld in einer eigenen Spalte, und für jedes Blattfeld den Wert zu Beginn, den Wert am Ende und die Differenz zwischen beiden. Bei Lebensdauerzählern ist nur diese Differenz aussagekräftig.
 
-- `finding-<date>.csv` - eine Zeile pro Feld: wie gut es mit der Referenz übereinstimmt, der beste Teiler,
+- `finding-<date>.csv` - eine Zeile pro Feld: wie gut es mit der Referenz übereinstimmt, der beste Divisor,
 
-Der Mittelwert und die größte Abweichung. Dies ist die Antwort, für die diese Datensammlung existiert.
+den Durchschnitt und die größte Abweichung. Das ist die Antwort, für die die Sammlung da ist.
 
 Semikolon-getrennt, Dezimalkomma, BOM - ein Doppelklick öffnet sie in einer Tabellenkalkulation.
 
-**Erkundung eines unbekannten Geräts.** [docs/geraet-erkunden.md](/#/docs/adapterref/iobroker.miele-local/docs/geraet-erkunden.md) (Deutsch) beschreibt die gesamte Vorgehensweise: Wann scannt man, wie man eine Ablehnung von einem Besetztzeichen unterscheidet, wie man eine Zahlenfolge liest, sobald man eine hat, und was ein neu erkanntes Feld benötigt, um einen Status anzunehmen. Es wird auch festgehalten, was *nicht* funktioniert hat, damit es niemand wiederholt.
+**Ein unbekanntes Gerät erkunden.** [docs/geraet-erkunden.md](/#/docs/adapterref/iobroker.miele-local/docs/geraet-erkunden.md) (Deutsch) beschreibt den gesamten Ablauf der Reihe nach: wann gescannt werden sollte, wie sich eine Ablehnung von einem Besetztzeichen unterscheiden lässt, wie eine Reihe von Zahlen zu lesen ist, sobald man eine hat, und was ein neu verstandenes Feld braucht, bevor es zu einem Datenpunkt wird. Es hält außerdem fest, was *nicht* funktioniert hat, damit niemand denselben Weg noch einmal geht.
 
 ## Rechtliches / Haftungsausschluss
-Dies ist ein **inoffizielles, privat entwickeltes** Projekt und steht **in keiner Verbindung zu [Miele & Cie. KG](https://www.miele.com/)**, noch wird es von diesem unterstützt oder geprüft. „Miele“, „Miele@home“ und ähnliche Bezeichnungen sind Marken von [Miele & Cie. KG](https://www.miele.com/) und werden hier lediglich beschreibend verwendet, um die Kompatibilität anzugeben. Informationen zu den Geräten selbst erhalten Sie beim Hersteller unter <https://www.miele.com/>.
+Dies ist ein **inoffizielles, privat entwickeltes** Projekt und steht **in keiner Verbindung mit [Miele & Cie. KG](https://www.miele.com/)**. Es wurde weder von diesem Unternehmen befürwortet noch geprüft. "Miele", "Miele@home" und verwandte Namen sind Marken von [Miele & Cie. KG](https://www.miele.com/) und werden hier nur beschreibend verwendet, um die Kompatibilität anzuzeigen. Informationen zu den Geräten selbst erhalten Sie vom Hersteller unter <https://www.miele.com/>.
 
-Der Adapter verwendet ein lokales Protokoll, das durch **Reverse Engineering** öffentlich dokumentiert wurde. Die Nutzung erfolgt **auf eigene Gefahr**; je nach Gerät/Firmware kann dies Auswirkungen auf Garantieansprüche haben. Die Software wird unter der MIT-Lizenz **ohne jegliche Gewährleistung** bereitgestellt (siehe LICENSE). Der Autor haftet nicht für Schäden an Geräten, Daten oder sonstige Folgen der Nutzung.
+Der Adapter nutzt ein lokales Protokoll, das durch <b>Reverse Engineering</b> öffentlich dokumentiert wurde. Die Nutzung erfolgt <b>auf eigene Gefahr</b>. Je nach Gerät und Firmware kann sie Garantieansprüche beeinträchtigen. Die Software wird unter der MIT-Lizenz <b>ohne jegliche Gewährleistung</b> bereitgestellt (siehe LICENSE). Der Autor haftet nicht für Schäden an Geräten, Daten oder sonstige Folgen der Nutzung.
 
 ## Danksagungen
-Besonderer Dank gilt **[Meistermopp](https://github.com/meistermopper)**, einem erfahrenen ioBroker-Adapterentwickler, der diesen Adapter unaufgefordert geprüft und wesentliche Verbesserungen beigetragen hat: regelmäßige Hintergrunderkennung für aus dem Standby-Modus aufwachende Geräte, ein gerätespezifischer Verbindungsstatus, korrigierte Statusrollen und -einheiten, explizite Standardwerte für alle Status und eine deutsche Dokumentation. Seine Arbeit floss in Version 0.3.0 ein.
+Besonderer Dank gilt [meistermopper](https://github.com/meistermopper), einem erfahrenen Entwickler von ioBroker-Adaptern, der diesen Adapter ungefragt überprüft und wesentliche Verbesserungen beigetragen hat: eine periodische Hintergrunderkennung für Geräte, die aus dem Standby aufwachen, einen Verbindungsstatus pro Gerät, korrigierte Rollen und Einheiten der Datenpunkte, explizite Standardwerte für alle Datenpunkte sowie eine deutsche Dokumentation. Die Arbeit ist in Version 0.3.0 eingeflossen.
 
 Das lokale Protokoll (`MieleH256`, DOP2, Provisionierung) basiert auf der öffentlichen Reverse-Engineering-Arbeit der Projekte `MieleRESTServer` (akappner), `home-assistant-miele-mobile` und `ha-miele-at-lan`.
 
-## Credits
-Die Programm- und Phasentabellen in `lib/enums.js` sowie die Zuordnung der Gerätetypen zu den Tabellen stammen aus [Home Assistant](https://github.com/home-assistant/core) (Apache-Lizenz 2.0, © Home Assistant-Autoren), wurden über [ha-miele-at-lan](https://github.com/tiehfood/ha-miele-at-lan) (MIT, © tiehfood) übernommen und mit [ioBroker.miele-unbound](https://github.com/meistermopper/ioBroker.miele-unbound) (MIT, © meistermopper) abgeglichen. Vielen Dank an alle drei Projekte.
+## Danksagungen
+Die Programm- und Phasentabellen in `lib/enums.js` sowie die Zuordnung der Gerätetypen zu den Tabellen stammen aus [Home Assistant](https://github.com/home-assistant/core) (Apache License 2.0, © Home Assistant Authors), übernommen über [ha-miele-at-lan](https://github.com/tiehfood/ha-miele-at-lan) (MIT, © tiehfood) und gegengeprüft mit [ioBroker.miele-unbound](https://github.com/meistermopper/ioBroker.miele-unbound) (MIT, © meistermopper). Vielen Dank an alle drei Projekte.
 
-Die Übersetzungen der Status-, Phasen- und Programmnamen in `lib/werte_ha.js` (angezeigt auf den Gerätemanagerkarten) sind die Community-Übersetzungen der Home Assistant Miele-Integration (Apache License 2.0, © Home Assistant Authors), extrahiert mit `tools/werte-uebersetzungen.js`; Lücken und einige Korrekturen befinden sich in `lib/werte_eigen.js`.
+Die Übersetzungen der Status-, Phasen- und Programmnamen in `lib/werte_ha.js` (angezeigt auf den Karten des Geräte-Managers) sind die Community-Übersetzungen der Home-Assistant-Miele-Integration (Apache License 2.0, © Home Assistant Authors), extrahiert mit `tools/werte-uebersetzungen.js`. Lücken und einige Korrekturen stehen in `lib/werte_eigen.js`.
 
 ## Changelog
 
@@ -234,6 +228,12 @@ Die Übersetzungen der Status-, Phasen- und Programmnamen in `lib/werte_ha.js` (
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.6.1 (2026-11-24)
+- (SmarthomeElektroniker) `state.mobileStart` read the wrong element of `RemoteEnable`. The appliance reports `[remote control, SmartGrid, MobileStart]` in the same order as the Miele cloud (`fullRemoteControl`, `smartGrid`, `mobileStart`); until now the second element (SmartGrid) was shown as MobileStart, so MobileStart stayed `false` and washing machines with SmartGrid enabled showed it as `true`. New states `state.fullRemoteControl` (all appliances) and `state.smartGrid` (washing machines, dryers, washer-dryers). Thanks to Reinfelderjung for the precise report with raw values
+- (SmarthomeElektroniker) German: washing machine programme 50 (`dark_garments`) is now „Dunkles“ (was „Dunkles/Jeans“, which is programme 10048 `dark_jeans`), as shown on a WCR860. **Visible change:** the German `state.programText` changes accordingly
+- (SmarthomeElektroniker) Polish: „Expres 20“ (washing machine) and „Expres“ (tumble dryer) with one s, the spelling of the newer appliances (control panels WWF 664 and TWF 760 WP). Thanks to @KPIotr89 for the feedback
+- (SmarthomeElektroniker) Polling: right after switching on (status 2 "On") an appliance is polled at the active interval for 5 minutes. Directly after switching on, `/State` still reports programme 0; status 3 "Programmed" with the selected programme only follows later (WCR860: at the next poll). At the idle interval (2 min) that next poll could come after the appliance had already been switched off again, so the selected programme never showed up
+
 ### 0.6.0 (2026-11-19)
 - (SmarthomeElektroniker) DOP2 parser reads type 33 (list of structures, AStruct). Until now a leaf containing it (e.g. `2/1585`, `2/17`, `2/131`) failed completely with "Unknown DOP2 field type 33".
 - (SmarthomeElektroniker) The device context `2/1585` (and `2/391` as fallback) is queried independently of the washing-machine leaf `2/6195`. Values of the appliance's own EcoFeedback (fields 6.3–6.6, 6.29, 6.31) honour the unit type (121/46 = Wh, 45 = kWh, 44 = l) and are only created if the appliance keeps them; TwinDos/AutoDos containers (6.7) appear as JSON. Appliances without `2/6195` (dishwasher) get energy and water per programme from the difference of the lifetime counters 6.5/6.6. The "last programme" values no longer replace `eco.*` while a programme runs.

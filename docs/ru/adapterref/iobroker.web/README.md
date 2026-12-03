@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.web/README.md
 title: ioBroker.web
-hash: QU5x44ZlNBT3wbOqUlp+SsA8enj4wLIHHKhPoBtmtt0=
+hash: 6xa6sR2ui3wHRzPw9J/8ddu1HFodRLZAfubeN5tniVI=
 ---
 ![Количество установок](https://iobroker.live/badges/web-stable.svg)
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.web.svg)
@@ -20,9 +20,11 @@ hash: QU5x44ZlNBT3wbOqUlp+SsA8enj4wLIHHKhPoBtmtt0=
 
 **Этот адаптер использует библиотеки Sentry для автоматического сообщения разработчикам об исключениях и ошибках в коде.** Более подробную информацию, а также инструкции по отключению отправки сообщений об ошибках см. [в документации Sentry-Plugin](https://github.com/ioBroker/plugin-sentry#plugin-sentry) ! Система отчетности Sentry используется начиная с js-controller 3.0.
 
-## Настройка веб-сокетов
+## Сокет
 
-У некоторых клиентов, использующих веб-сокеты, возникают проблемы с производительностью связи. Иногда эта проблема связана с переходом на механизм длительного опроса (long polling) при использовании механизма связи socket.io. Вы можете установить параметр _«Принудительное использование веб-сокетов» (Force Web-Sockets)_ , чтобы принудительно использовать только транспорт веб-сокетов.
+Страницы, например vis, обмениваются данными с ioBroker через встроенный сокет адаптера web, используя чистые WebSocket. Его клиент поставляется в виде `/socket.io/socket.io.js` и имеет API socket.io, поэтому страницы, написанные для socket.io, продолжают работать.
+
+socket.io и сокет другого экземпляра (ws, socketio) больше не поддерживаются. Экземпляр, который был настроен на один из них, после обновления использует встроенный сокет и сообщает об этом предупреждением в журнале. Настройка _Socket_ может только отключить сокет (_none_).
 
 ## Сертификаты Let's Encrypt
 
@@ -106,13 +108,13 @@ http://IP:8082/object/0_userdata.0.branch.* =>
 
 Поддерживаемые параметры запроса:
 
-| Параметр     | Описание                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `type`       | Фильтрация по типу объекта (например) `state`, `channel`, `device`, `folder`, `enum`, `instance`, ...). **По умолчанию `state` ** если опущено. Пройти `all` для запроса объектов любого типа.                                                                                                                                                                                                                                                                                                                                                                  |
-| `commonType` | Фильтр по `common.type` объекта (`number`, `string`, `boolean`, `mixed`, `array`, `object`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Параметр     | Описание                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`       | Фильтр по типу объекта (например, `state`, `channel`, `device`, `folder`, `enum`, `instance`, ...). **По умолчанию используется `state` **, если параметр не указан. Передайте `all`, чтобы запрашивать объекты всех типов.                                                                                                                                                                                                                                                                                                                                       |
+| `commonType` | Фильтр по `common.type` объекта (`number`, `string`, `boolean`, `mixed`, `array`, `object`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `depth`      | Максимальное количество частей, разделённых точками, в идентификаторе объекта. Например, чтобы получить только непосредственных потомков `0_userdata.0.branch` (состоящий из 3 частей), запрос `/object/0_userdata.0.branch.*?depth=4`. `depth=1` молча прикрепляется к `depth=2` (Объекты ioBroker существуют на 1 уровне или на 3+ уровнях — записи «экземпляров» 2-го уровня, например) `0_userdata.0` (это то, что на самом деле нужно корневому древовидному браузеру). Любые объекты, состоящие из одного сегмента, удаляются из ответа по той же причине. |
-| `extended`   | Проходить `?extended` или `?extended=true` дополнительно включить такие атрибуты системы, как `acl`, `from`, `ts`, `user`, `enums`, `_rev`.                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `native`     | Проходить `?native` или `?native=true` дополнительно включить `native` часть каждого объекта.                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `extended`   | Проходить `?extended` или `?extended=true` дополнительно включить такие атрибуты системы, как `acl`, `from`, `ts`, `user`, `enums`, `_rev`.                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `native`     | Проходить `?native` или `?native=true` дополнительно включить `native` часть каждого объекта.                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `system`     | По умолчанию объекты находятся в `system.*` и `script.*` **скрыты** . Пропуск `?system` или `?system=true` включить их.                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 
 Примеры:
@@ -134,7 +136,7 @@ http://IP:8082/object/0_userdata.0.branch.* =>
 
 ### Настройка
 
-1. Установите адапте&#x440;** `simple-api` ** и создать его экземпляр.
+1. Установите адаптер ** `simple-api` ** и создайте его экземпляр.
 2. Откройте настройки этого экземпляра и установите для параметра **"Веб-экземпляр"** значение, соответствующее веб-экземпляру, который должен его обслуживать, например. `web.0` (Оставлено пустым, `simple-api` Вместо этого он запускает собственный сервер на порту 8087 — это тоже работает, но тогда в адресах будет указан его порт, а не порт этого сервера.
 3. Сохраните. Веб-экземпляр перезапускается и сообщает о смонтированных путях в своем журнале.
 
@@ -305,25 +307,26 @@ http://ip:8082//oauth/token?grant_type=password&username=<user>&password=<passwo
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 10.0.0 (2026-12-02)
+* (@GermanBluefox) Breaking change: socket.io is no longer supported. The socket is always the integrated one with pure web sockets (or none); the choice of socket.io, of a ws or socketio instance and the settings *Force Web-Sockets*, *Ping interval* and *Ping timeout* are removed. An instance set to another socket uses the integrated one and warns in the log
+* (@GermanBluefox) The permissive CORS headers that came with the socket of another instance are gone; CORS is set in the tab *CORS* (and still in the log level debug)
+
+### 9.8.1 (2026-12-02)
+* (@GermanBluefox) The integrated socket answers `extendObject` (socket-classes 2.13.0, with the same right `object.write` as `setObject`); before, a page calling it waited for ever
+
+### 9.8.0 (2026-12-01)
+* (@AlanSRU) Added the settings *Ping interval* and *Ping timeout* of the integrated socket.io (defaults unchanged: 120000/30000 ms), see ioBroker/socketio-package#25
+* (@GermanBluefox) Removed the unused service worker code of the frontends (`process.env` in the browser)
+* (@GermanBluefox) Updated packages
+
+### 9.7.1 (2026-11-30)
+* (@GermanBluefox) Fixed: web did not start with "Cannot find module 'passport'" (#737)
+* (@GermanBluefox) Improved authentication
+* (@GermanBluefox) Updated packages
+
 ### 9.7.0 (2026-11-15)
 * (@GermanBluefox) Two-factor authentication with an authenticator app: the login page asks for the code after the password, users with it cannot log in with the password alone (basic authentication, socket)
 * (@GermanBluefox) Updated `@iobroker/webserver` to 3.5.0 and `@iobroker/socket-classes` to 2.11.0 (two-factor authentication)
-
-### 9.6.0 (2026-11-13)
-* (@matthiasnissen) Added optional single sign-on with OpenID Connect for users that are linked in the admin adapter. It cannot be used together with the user list
-* (@GermanBluefox) Updated `@iobroker/webserver` to 3.4.1: a disabled user cannot sign in with single sign-on, like with a password (apart from `admin`)
-
-### 9.5.1 (2026-11-09)
-* (@GermanBluefox) The setting "Login timeout" (`ttl`) applies to the OAuth2 access token now. Before, the access token always expired after 1 hour, whatever was set. The refresh token lives at least 30 days, or as long as the access token if that is longer
-* (@GermanBluefox) Updated `@iobroker/socket-classes` to 2.10.4: a logged-in user without the permission `other.sendto` may now send `checkLicense` to vis and `dm:loadItems` to devices, so that widgets with a license and the device tiles work for users who may only look. Also: no more "REAUTHENTICATE!" log flood, and the host commands `readDiskDir` and `deleteDiskFile` need the permission for `cmdExec`
-
-### 9.5.0 (2026-11-06)
-* (@GermanBluefox) web, its socket clients and the web extensions no longer take subscriptions away from each other. js-controller keeps one subscription per pattern, so when an extension like rest-api gave up a state, the socket clients of web and the other extensions got no more changes of it either. web now notes who subscribed what and unsubscribes in the database only when nobody needs the pattern any more. What a stopped extension still holds is given up for it (#196)
-
-### 9.4.0 (2026-11-05)
-* (@GermanBluefox) A changed web extension no longer restarts web every time: a write of its instance object that changes nothing is ignored, and a newly enabled extension is started while web keeps running. An extension that sets `supportsHotReload` is stopped and started again with its new settings, or just stopped when it is disabled - the sessions and socket connections of everybody else stay. A new version of an extension still restarts web. See [WEB-EXTENSIONS-HOWTO.md](/#/docs/adapterref/iobroker.web/WEB-EXTENSIONS-HOWTO.md)
-* (@GermanBluefox) Every web extension gets a router of its own, so web can take all of its routes back when it stops
-* (@GermanBluefox) Updated packages
 
 ## License
 The MIT License (MIT)

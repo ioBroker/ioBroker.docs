@@ -86,3 +86,20 @@ However, there are **severe risks** coming with it:
   * Updates might undo everything you changed manually
   * Updates might not work at all, or break your box
   * Updates might render this jailbreak-scenario impossible at some point
+
+### Option D: [Experimental] Talk io-homecontrol directly with your own radio hardware
+Somfy IO devices use the _io-homecontrol_ radio protocol. The open-source project [iown-homecontrol](https://github.com/Velocet/iown-homecontrol) reverse-engineers this protocol, documents it and works on a firmware for cheap ESP32-based LoRa32 boards (e.g. HelTec/LilyGo), so devices could be controlled without any Somfy gateway or cloud.
+* First real tests look very promising:
+  * Everything stays local, without any Somfy cloud involved.
+  * There are no rate limits like the ones the local API of the Tahoma box enforces.
+  * The hardware is much cheaper than a Tahoma box.
+  * The identity of an existing Tahoma installation can be duplicated, so both can run in parallel. This makes switching over much more seamless.
+* The protocol is largely documented already, but the library and firmware are still work in progress, so expect some tinkering.
+* It is not related to this adapter and there is no ioBroker integration for it yet.
+
+A second open-source project, [home_io_control](https://github.com/laberning/home_io_control), builds on the same idea as a ready-to-flash [ESPHome](https://esphome.io/) component for ESP32 boards with an 868 MHz LoRa radio (SX1276, SX1262 or LR1121).
+* Covers, lights and switches, heaters and more are supported, with the state reported by the device itself. Its [device matrix](https://github.com/laberning/home_io_control/blob/main/docs/supported-devices.md#device-matrix) lists which devices have been tested, e.g. the _Izymo io on/off receiver_ and _Izymo IO dimmer_.
+* Presses of linked io wall switches and remotes, and wind or rain sensor triggers, keep the state up to date.
+* Devices can be paired directly, or the key of an existing TaHoma can be taken over, so both can run in parallel.
+* In ioBroker it can be integrated with the [ESPHome adapter](https://github.com/DrozmotiX/ioBroker.esphome), which supports covers, lights, switches, locks, climate devices and buttons via the ESPHome native API. Alternatively the hub can be used over MQTT (see [Using the hub over MQTT](https://github.com/laberning/home_io_control/blob/main/docs/mqtt.md)).
+* It is not related to this adapter and still a young project, so expect some tinkering here as well.

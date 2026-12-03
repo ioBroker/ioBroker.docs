@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.squeezeboxrpc/README.md
 title: ioBroker Logitech/Lyrion Squeezebox Adapter über JSON/RPC-Protokoll
-hash: HBWVwGuxcL6oDGMgDWDXEe3+ts2E6amlmbBytllSLqg=
+hash: pVJHHLENnAPFwxeqxTa9J1oIq/mdo2hN+7bDe/k500k=
 ---
 ![Logo](../../../en/adapterref/iobroker.squeezeboxrpc/admin/squeezeboxrpc.png)
 
@@ -14,7 +14,7 @@ hash: HBWVwGuxcL6oDGMgDWDXEe3+ts2E6amlmbBytllSLqg=
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/squeezeboxrpc-stable.svg)
 ![nycrc-Konfiguration auf GitHub](https://img.shields.io/nycrc/oweitman/ioBroker.squeezeboxrpc?preferredThreshold=functions)
 ![NPM](https://nodei.co/npm/iobroker.squeezeboxrpc.png?downloads=true)
-![Test und Freigabe](https://github.com/oweitman/ioBroker.squeezeboxrpc/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/oweitman/ioBroker.squeezeboxrpc/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker Logitech/Lyrion Squeezebox Adapter über JSON/RPC-Protokoll
 
@@ -74,9 +74,9 @@ Der `LMS` -Der Server kann sehr große Musiksammlungen auf Festplatten verwalten
 | LMS-Server      | `0.0.0.0`  | Hostname oder IP-Adresse des Logitech/Lyrion Medienservers. Ein automatisch erkannter Server kann ausgewählt werden. |
 | LMS-Port        | `9000`     | Der HTTP-Port, der von JSON-RPC oder dem experimentellen WebSocket-Plugin verwendet wird.                            |
 | Verbindungstyp  | `JSON-RPC` | Verwendet stabiles HTTP JSON-RPC oder das experimentelle LMS WebSocket-Plugin.                                       |
-| WebSocket-URL   | leer       | Optionale, unabhängige Plugin-Webserver-URL, zum Beispiel `http://192.168.1.87/` Die                                  |
+| WebSocket-URL   | leer       | Optionale, unabhängige Plugin-Webserver-URL, zum Beispiel `http://192.168.1.87/` Die                                 |
 | LMS Telnet-Port | `9090`     | CLI/Telnet-Port. Wird nur bei JSON-RPC verwendet, wenn die Telnet-Signalisierung aktiviert ist.                      |
-| Benutzername    | leer       | Optionaler LMS-Benutzername.                                                                                         |
+| Passwort        | leer       | Optionaler LMS-Benutzername.                                                                                         |
 | Passwort        | leer       | Optionales LMS-Passwort.                                                                                             |
 
 Der WebSocket-Modus erfordert das experimentelle [LMS-WebSocket-Plugin](https://github.com/LMS-Community/slimserver/tree/d1d0a683d8301c04e64be0425e0aec51fc4e8397/Slim/Plugin/WebSocket) . Er überträgt Befehle und Benachrichtigungen über dieselbe Verbindung, daher werden die Telnet-Einstellungen in diesem Modus ignoriert. Die reguläre Player-Abfrage bleibt als Fallback für fehlende oder unvollständige Benachrichtigungen aktiviert. HTTP(S)-WebSocket-URLs werden in WS(S)-URLs konvertiert. `/ws` wird automatisch hinzugefügt, wenn nur eine Stamm-URL konfiguriert ist.
@@ -96,7 +96,7 @@ Kurze Aktualisierungsintervalle erhöhen die Anzahl der an das LMS gesendeten An
 
 | Option                               | Standard    | Beschreibung                                                                                         |
 | ------------------------------------ | ----------- | ---------------------------------------------------------------------------------------------------- |
-| Playlist-Informationen bereitstellen | ermöglicht  | Erstellt und aktualisiert die `Playlist` JSON-Status für jeden Spieler.                               |
+| Playlist-Informationen bereitstellen | ermöglicht  | Erstellt und aktualisiert die `Playlist` JSON-Status für jeden Spieler.                              |
 | Suche nach anderen LMS-Servern       | ermöglicht  | Ermöglicht die Erkennung anderer LMS-Server im lokalen Netzwerk.                                     |
 | Telnet-Signalisierung verwenden      | deaktiviert | Mit JSON-RPC wird LMS CLI/Telnet für zusätzliche Spielerverbindungs- und Trennungssignale verwendet. |
 | Favoriten anfordern                  | ermöglicht  | Ruft regelmäßig den Favoritenbaum vom LMS ab.                                                        |
@@ -107,12 +107,12 @@ Deaktivieren Sie nicht benötigte Informationen, um die LMS-Anfragen und die Ada
 
 | Option                         | Standard    | Beschreibung                                                                                                                                   |
 | ------------------------------ | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| ioBroker Web-Basis-URL         | leer        | Basis-URL einer ioBroker-Webinstanz, zum Beispiel `http://192.168.1.10:8082` Nur erforderlich für Benachrichtigungen aus lokalen Dateien.       |
+| ioBroker Web-Basis-URL         | leer        | Basis-URL einer ioBroker-Webinstanz, zum Beispiel `http://192.168.1.10:8082` Nur erforderlich für Benachrichtigungen aus lokalen Dateien.      |
 | Ankündigungsvolumen            | `50`        | Lautstärke während der Wiedergabe der Ansage. Gültiger Bereich: 0 bis 100.                                                                     |
 | Verzögerung vor der Wiedergabe | `0` MS      | Warten Sie, bis das LMS die Lautstärke der Ansage bestätigt hat und bevor die Wiedergabe startet. Gültiger Bereich: 0 bis 10000 Millisekunden. |
 | Verwenden Sie FadeTools        | deaktiviert | Verwendet das optionale [LMS FadeTools-Plugin](https://github.com/oweitman/LMS-FadeTools) vor und nach den Ankündigungen.                      |
-| Ausblenddauer                  | `2` S       | Ganze Sekunden wurden übergeben an `fadeout stop` Gültiger Bereich: 1 bis 60 Sekunden.                                                          |
-| Einblenddauer                  | `2` S       | Ganze Sekunden wurden übergeben an `fadein play` Gültiger Bereich: 1 bis 60 Sekunden.                                                           |
+| Ausblenddauer                  | `2` S       | Ganze Sekunden wurden übergeben an `fadeout stop` Gültiger Bereich: 1 bis 60 Sekunden.                                                         |
+| Einblenddauer                  | `2` S       | Ganze Sekunden wurden übergeben an `fadein play` Gültiger Bereich: 1 bis 60 Sekunden.                                                          |
 
 Für lokale Ansagedateien muss das LMS die konfigurierte ioBroker-Web-URL erreichen können. HTTP(S)-Ansage-URLs werden direkt an das LMS übermittelt und benötigen diese Einstellung nicht. FadeTools-Befehle werden nur gesendet, wenn die Option aktiviert ist. Ohne FadeTools werden alle Lautstärkewerte direkt festgelegt und mit dem LMS abgeglichen.
 
@@ -158,7 +158,7 @@ Es wurde berichtet, dass ältere SLIMP3-Player möglicherweise keine Verbindung 
 | `SyncGroups`       | Vorhandene Synchronisierungsgruppen |
 | `Version`          | Version von `LMS`                   |
 | `mac`              | MAC-Adresse des Servers             |
-| `uuid`             | UUID des `LMS` -Beispiel             |
+| `uuid`             | UUID des `LMS` -Beispiel            |
 
 zusätzlich eine definierte Schaltfläche zum Aktualisieren der Favoriten
 
@@ -420,9 +420,9 @@ Das Shuffle-Widget aktiviert oder deaktiviert die Zufallswiedergabe für die akt
 | Schaltflächensymbol       | Allgemeine Gruppe | Auswahl eines Symbols für die Schaltfläche, z. B. für Zufallswiedergabe.    |
 | Aktivierter Zustand       | Allgemeine Gruppe | Farbe oder Stil der Schaltfläche, wenn die Zufallswiedergabe aktiviert ist. |
 
-### Volumen
+### Lautstärke
 
-![Volumen](../../../en/adapterref/iobroker.squeezeboxrpc/widgets/squeezeboxrpc/img/volume.png)
+![Lautstärke](../../../en/adapterref/iobroker.squeezeboxrpc/widgets/squeezeboxrpc/img/volume.png)
 
 Das Lautstärke-Widget zeigt den aktuellen Lautstärkepegel des Players an und\
 &#x20;ermöglicht es Ihnen, die Lautstärke anzupassen.
@@ -639,6 +639,18 @@ Falls Tester auf Fehler/Probleme oder fehlende Implementierungen stoßen, geben 
 
 ## SendTo-Befehle
 
+### helfen
+
+Gibt eine Beschreibung aller Befehle und der Datenpunkte zurück, die einen Player steuern, für KI-Agenten (z. B. ioBroker.pi-agent) und Skripte: `{ help, commands }`. `commands` listet jeden Befehl mit `write: true`, wenn er etwas verändern kann (nur `cmdGeneral`).
+
+```js
+async function main() {
+    const answer = await sendToAsync('squeezeboxrpc.0', 'help', {});
+    console.log(answer.help, JSON.stringify(answer.commands));
+}
+main();
+```
+
 ### Spielernamen abrufen
 
 Gibt die Namen aller aktuell im Adapter registrierten Spieler zurück. Die zurückgegebenen Namen sind die unten verwendeten, bereinigten Namen. `squeezeboxrpc.<instance>.Players` Die
@@ -760,6 +772,15 @@ Weitere Optionen und detaillierte Beschreibungen der Parameter finden Sie in der
    ### **WORK IN PROGRESS**
 
 -->
+### 4.1.2 (2026-11-22)
+
+- fix test
+
+### 4.1.1 (2026-11-22)
+
+- (@GermanBluefox) Added the message "help": a description of all messages
+  for AI agents (e.g. pi-agent), and common.supportedMessages.help
+
 ### 4.1.0 (2026-11-05)
 
 - The restoration of the status following an announcement has been optimized.
@@ -773,15 +794,6 @@ Weitere Optionen und detaillierte Beschreibungen der Parameter finden Sie in der
 ### 3.0.1 (2026-09-08)
 
 - fix little regressions
-
-### 3.0.0 (2026-09-07)
-
-- complete rework of the LMS API
-- add experimental websocket support, only usable with LMS 9.2 build after 5.9.2026
-
-### 2.0.2 (2026-09-07)
-
-- fix io-package.json
 
 Older entries are in CHANGELOG_OLD.md.
 

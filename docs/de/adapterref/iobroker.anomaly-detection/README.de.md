@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.anomaly-detection/README.de.md
 title: ioBroker.Anomalieerkennung
-hash: qrI9HCmwka06U3/Ujn9zdiLgkCvLJZUJJmvNF3bgEZc=
+hash: 87V+cRRmwqVzO39M0FngsdX3cvMLuId1gFGC60WF01o=
 ---
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.anomaly-detection.svg?color=blue)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.anomaly-detection.svg)
@@ -164,22 +164,22 @@ Der Adapter erkennt statistische Ungewöhnlichkeit, entdeckt aber keine Gerätef
 | **Name**                                         | Lesbarer Name für das generierte Quellgerät; ändert sich nicht die Quell-ID.                                                            | `Gartenpumpe Leistung`                                                                  |
 | **Initiales Training**                           | Nur Live-Werte lernen oder Geschichte importieren.                                                                                      | Für einen Power-Meter mit InfluxDB-History: History importieren.                        |
 | **History-Quelle**                               | Kompatible, aktivierte History-Adapterinstanz für den Import.                                                                           | `influxdb.0`                                                                            |
-| **Zeitraum des History-Trainings (Tage)**        | Wie weit der Import zurückreicht. Nur repräsentative Normalzeiten auswählen.                                                            | `30` Tage                                                                                |
+| **Zeitraum des History-Trainings (Tage)**        | Wie weit der Import zurückreicht. Nur repräsentative Normalzeiten auswählen.                                                            | `30` Tage                                                                               |
 | **Maximal importierte Proben**                   | Begrenzung des Imports zum Schutz von Speicher und Raspberry Pi.                                                                        | `1000`                                                                                  |
-| **Überwachung nach History-Import starten**      | Startet nach ausreichendem Import direkt den Status `monitoring` Die                                                                     | Für eine etablierte Messreihe aktivieren.                                               |
+| **Überwachung nach History-Import starten**      | Startet nach ausreichendem Import direkt den Status `monitoring` Die                                                                    | Für eine etablierte Messreihe aktivieren.                                               |
 | **Mindestensgelernte Proben**                    | Mindestgröße einer vertrauenswürdigen Baseline.                                                                                         | `30` für häufige Leistungswerte.                                                        |
 | **Zeit-Bucket-Größe (Minuten)**                  | Größe der Tageszeitbereiche. Kleinere Bereiche sind genauer, lernen aber langsamer.                                                     | `60` Minuten                                                                            |
-| **Empfindlichkeit (robusterer Z-Score)**         | Je empfindlicher, desto toleranter.                                                                                                     | Auf `5` erhöht, wenn normale Schwankungen zu viele Meldungen erzeugen.                   |
+| **Empfindlichkeit (robusterer Z-Score)**         | Je empfindlicher, desto toleranter.                                                                                                     | Auf `5` erhöht, wenn normale Schwankungen zu viele Meldungen erzeugen.                  |
 | **Anomalie-Schwellenwert**                       | Score, ab dem eine Anomalie gespeichert und nicht mehr gelernt wird.                                                                    | `70`                                                                                    |
-| **Mindestdauer einer Anomalie (Minuten)**        | Zeit, die die Schwelle überschritten sein muss, bevor `detected` dauerhaft gesetzt wird.                                                 | `5` Minuten                                                                             |
+| **Mindestdauer einer Anomalie (Minuten)**        | Zeit, die die Schwelle überschritten sein muss, bevor `detected` dauerhaft gesetzt wird.                                                | `5` Minuten                                                                             |
 | **Detektor für Wertabweichungen (MAD)**          | Erkennt ungewöhnliche absolute Werte gegenüber dem gelernten Bereich.                                                                   | Für Temperatur, Druck, Verbrauch und Leistung aktivieren.                               |
 | **Detektor für Änderungsrate**                   | Erkennt ungewöhnlich schnelle Änderungen.                                                                                               | Für Durchfluss oder Füllstand aktivieren; bei normalen Lastsprüngen deaktiviert lassen. |
 | **Detektor für festhängende Werte**              | Erkennt wiederholt empfangene identische Werte über die konfigurierte Dauer.                                                            | Für regelmäßig wechselnde Sensoren aktivieren, nicht für lange konstante Sollwerte.     |
 | **Dauer eines festhängenden Wertes**             | Wird nur bei aktiviertem Festhängend-Detektor angezeigt; legt dessen Mindestdauer fest.                                                 | `120` Minuten                                                                           |
 | **Tageszeit-Kontext verwenden**                  | Trennt Baselines nach Tageszeit.                                                                                                        | `60` -Minuten-Eimer für den Haushaltsverbrauch.                                         |
 | **Wochentags-Kontext verwenden**                 | Trennt zusätzlich nach Wochentag; funktioniert zusammen mit dem Tageszeit-Kontext.                                                      | Büroverbrauch werktags gegenüber Wochenende.                                            |
-| **Kontextbezogene Erkennung aktivieren**         | Lernt abhängig von bis zu drei weiteren Zuständen.                                                                                      | `pumpe.ein`, `modus`, Außentemperatur.                                                 |
-| **Kontextzustände**                              | Die Zustände, die den Betriebszustand beschreiben. Boolesche und Enum-Werte benötigen keine Breite; Numerische Werte verwenden Buckets. | `pumpe.ein=true` Temperatur-Breite `5` Die                                               |
+| **Kontextbezogene Erkennung aktivieren**         | Lernt abhängig von bis zu drei weiteren Zuständen.                                                                                      | `pumpe.ein`, `modus`, Außentemperatur.                                                  |
+| **Kontextzustände**                              | Die Zustände, die den Betriebszustand beschreiben. Boolesche und Enum-Werte benötigen keine Breite; Numerische Werte verwenden Buckets. | `pumpe.ein=true` Temperatur-Breite `5` Die                                              |
 | **Dauerhafte Erkennung von Pegelverschiebungen** | Erkennt ein anhaltend verändertes Betriebsniveau.                                                                                       | Die Standby-Leistung ist dauerhaft von 5 W auf 12 W gestiegen.                          |
 | **Trenderkennung aktivieren**                    | Erkennt langsame Aufwärts- oder Abwärtsentwicklung über Rückstände.                                                                     | Heizdauer steigt über mehrere Tage.                                                     |
 
@@ -235,14 +235,14 @@ Für jede Quelle legt der Adapter unter folgendem Pfad eine sichere, determinist
 | --------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | `actual`              | Nummer /`value`              | zuletzt akzeptierter Quellwert                                                                                                    |
 | `expected`            | Nummer /`value`              | Median der verwendeten Baseline                                                                                                   |
-| `deviation`           | Nummer / `value`             | `actual - expected`                                                                                                               |
+| `deviation`           | Nummer /`value`              | `actual - expected`                                                                                                               |
 | `score`               | Nummer /`value`              | normierter Anomalie-Score 0–100                                                                                                   |
 | `detected`            | boolescher Wert /`indicator` | persistente Anomalieanzeige                                                                                                       |
 | `status`              | Zeichenkette /`info.status`  | `insufficientData`, `learning` Oder `monitoring`                                                                                  |
 | `reason`              | Zeichenkette /`text`         | deterministische Erklärung der aktuellen Bewertung                                                                                |
 | `lastAnomaly`         | Zeichenkette /`date`         | Zeitpunkt der letzten hohen Bewertung                                                                                             |
 | `sampleCount`         | Nummer /`value`              | Gespeicherte globale Samples, maximal 240                                                                                         |
-| `baselineScope`       | Zeichenkette /`info.status`  | verwendete Baseline: `context`, `time`, `global` Oder `insufficient`                                                               |
+| `baselineScope`       | Zeichenkette /`info.status`  | verwendete Baseline: `context`, `time`, `global` Oder `insufficient`                                                              |
 | `activeContext`       | Zeichenkette /`text`         | aktueller normalisierter Kontext                                                                                                  |
 | `baselineSampleCount` | Nummer /`value`              | Beispiele der tatsächlich verwendeten Baseline                                                                                    |
 | `contextSampleCount`  | Nummer /`value`              | Beispiele im passenden Kontextmodell                                                                                              |
@@ -275,7 +275,9 @@ Verarbeitung und Modellspeicherung erfolgen vollständig lokal in ioBroker. Kein
 
 Wenn dir dieser Adapter gefällt, kannst du seine Weiterentwicklung mit einer Spende unterstützen:
 
-[![Mit PayPal ausgeben](https://camo.githubusercontent.com/ef8c60305542390406855547e32850909812a73c4abada236de22a6dc88b313f/68747470733a2f2f7777772e70617970616c6f626a656374732e636f6d2f64655f44452f44452f692f62746e2f62746e5f646f6e61746543435f4c472e676966)](https://www.paypal.com/donate/?hosted_button_id=3RJQGSJNRSHUJ)
+<a href="https://www.paypal.com/donate/?hosted_button_id=3RJQGSJNRSHUJ">
+  <img src=".github/Donate.png" alt="Mit PayPal spenden" width="220">
+</a>
 
 ## Lizenz
 

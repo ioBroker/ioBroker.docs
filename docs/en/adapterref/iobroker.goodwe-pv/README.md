@@ -66,6 +66,11 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+
+- (HombachC) updated @iobroker/testing to 6.3.4
+
 ### 1.1.1 (2026-11-16)
 
 - (hombach) updated iobroker/testing

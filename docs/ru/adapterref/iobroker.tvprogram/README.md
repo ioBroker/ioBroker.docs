@@ -4,15 +4,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.tvprogram/README.md
 title: ioBroker.tvprogram
-hash: IS9kTGL3DCPaaYoGAnCKtLElAfvB8ExEIPXFSf7MnnQ=
+hash: TfuY3CUP5rKPaVVf/28RJnNs5hSP5inlaMVvuVMTIlY=
 ---
 ![Логотип](../../../en/adapterref/iobroker.tvprogram/admin/tvprogram.png)
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.tvprogram.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.tvprogram.svg)
 ![Количество установок](https://iobroker.live/badges/tvprogram-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/tvprogram-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.tvprogram.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/tvprogram-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.tvprogram.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/oweitman/ioBroker.tvprogram/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.tvprogram
@@ -202,18 +202,21 @@ hash: IS9kTGL3DCPaaYoGAnCKtLElAfvB8ExEIPXFSf7MnnQ=
 
 Используйте эти команды для создания пользовательских интеграций:
 
-| Командование             | Вход                                 | Результат                |
-| ------------------------ | ------------------------------------ | ------------------------ |
+| Командование             | Вход                                  | Результат                |
+| ------------------------ | ------------------------------------- | ------------------------ |
 | `getServerData`          | `categories`, `genres` или `channels` | Множество                |
 | `getServerTVProgram`     | День трансляции как `yyyy-mm-dd`      | Множество                |
 | `getServerBroadcast`     | `viewdate` и `eventid`                | Объект                   |
-| `getFavoritesData`       | Подборка любимых названий            | Множество                |
-| `getServerBroadcastNow`  | Массив идентификаторов каналов       | Множество                |
-| `getServerBroadcastDate` | Идентификаторы каналов и дата        | Множество                |
-| `getServerBroadcastFind` | Фильтры и диапазон дат               | Множество                |
-| `getServerInfo`          | Пустой объект                        | Доступные дни трансляции |
+| `getFavoritesData`       | Подборка любимых названий             | Множество                |
+| `getServerBroadcastNow`  | Массив идентификаторов каналов        | Множество                |
+| `getServerBroadcastDate` | Идентификаторы каналов и дата         | Множество                |
+| `getServerBroadcastFind` | Фильтры и диапазон дат                | Множество                |
+| `getServerInfo`          | Пустой объект                         | Доступные дни трансляции |
+| `help`                   | Пустой объект                         | `{ help, commands }`     |
 
 Параметры и вызываемые функции описаны в документации. [`sendTo` Примеры команд](/#/docs/adapterref/iobroker.tvprogram/docs/EXAMPLES.md#sendto-command-examples) .
+
+`help` возвращает описание всех команд для ИИ-агентов (например, ioBroker.pi-agent) и скриптов; `commands` выводит список каждой команды с пометкой `write: true`, если она что-то изменяет.
 
 ## Примеры
 
@@ -249,6 +252,10 @@ hash: IS9kTGL3DCPaaYoGAnCKtLElAfvB8ExEIPXFSf7MnnQ=
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 6.2.2 (2026-11-22)
+
+- (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
+
 ### 6.2.1 (2026-10-29)
 
 - fix problem with loading channel logos while paging
@@ -270,10 +277,6 @@ hash: IS9kTGL3DCPaaYoGAnCKtLElAfvB8ExEIPXFSf7MnnQ=
 - improve seperation of data
 - Improving the management of the selected channels
 - reduce amount of data transfered to widgets
-
-### 5.0.1 (2026-09-23)
-
-- fix tests
 
 ## License
 

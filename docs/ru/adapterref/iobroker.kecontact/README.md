@@ -4,16 +4,16 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.kecontact/README.md
 title: ioBroker.kecontact
-hash: fZvtu3plm/iSHzRC9PJg9jJQopy22i/fWf76eESRQO4=
+hash: Jxbkda10FalD1rg/F+2bvVENxpgf1TIWa7BFqeftkcA=
 ---
 ![Логотип](../../../en/adapterref/iobroker.kecontact/admin/kecontact.png)
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.kecontact.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.kecontact.svg)
 ![Количество установок](https://iobroker.live/badges/kecontact-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/kecontact-stable.svg)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/kecontact-stable.svg)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/kecontact/svg-badge.svg)
-![НПМ](https://nodei.co/npm/iobroker.kecontact.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.kecontact.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/Sneak-L8/ioBroker.kecontact/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.kecontact
@@ -31,7 +31,7 @@ hash: fZvtu3plm/iSHzRC9PJg9jJQopy22i/fWf76eESRQO4=
 1. Откройте диалоговое окно конфигурации экземпляра.
 2. Введите IP-адрес вашей настенной приставки KEBA KeContact.
 3. Введите состояния счетчиков энергии для автоматической работы фотоэлектрических систем или ограничения мощности, а также необходимые данные для аккумуляторных батарей.
-4. Сохраните конфигурацию
+4. Сохраните конфигурацию.
 5. Запустите адаптер
 
 ## Конфигурация
@@ -90,6 +90,8 @@ hash: fZvtu3plm/iSHzRC9PJg9jJQopy22i/fWf76eESRQO4=
 
 В соответствии с немецким стандартом §14a EnWG существует возможность ограничить зарядную станцию максимальным фиксированным током в 6 А или динамически — потреблением из сети в 3 раза больше 6 А (4140 Вт).
 
+Кроме того, есть возможность активировать режим failsafe для wallbox. Если эта опция активирована, адаптер настраивает wallbox так, чтобы он прекращал зарядку (0 мА), если в течение 60 секунд не получает команду, и сохраняет эту настройку постоянно в wallbox (она сохраняется после перезапуска или отключения питания). Чтобы wallbox не переходил в режим failsafe, адаптер каждые 30 секунд отправляет состояние включения wallbox в качестве heartbeat. Если wallbox перешел в режим failsafe (например, из-за потери соединения), адаптер снова включает его, как только соединение восстанавливается, если только он не отключен входом X1. Деактивация этой опции отключает режим failsafe в wallbox.
+
 ### ограничение мощности
 
 Вы также можете ограничить максимальную мощность вашего настенного блока питания, чтобы ограничить основную мощность. Например, при работе ночных накопительных обогревателей вам может потребоваться соблюдать ограничение максимальной мощности. Если вы введете значение, ваш настенный блок питания будет постоянно ограничиваться, чтобы не превышать установленный вами лимит мощности. Для ограничения можно указать до трех состояний счетчиков электроэнергии. Все значения будут суммироваться для расчета текущего потребления. Дополнительный флажок используется для указания того, учитывается ли мощность настенного блока питания (в этом случае мощность настенного блока питания будет вычитаться из значений состояний).
@@ -128,6 +130,22 @@ KeConnect — зарегистрированный товарный знак к�
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+* (FernetMenta) new option to activate the failsafe mode of the wallbox for §14a EnWG
+* (Sneak-L8) fix host name issue [[#642](https://github.com/iobroker-community-adapters/ioBroker.kecontact/issues/642)]
+* (Sneak-L8) use build-in ioBroker messageBox to communicate between adapter instances instead of state internal.message (state can be deleted after update)
+* (GermanBluefox) respect automatic.1p3pCharging also when photovoltaics automatic is inactive (#643)
+
+### 3.9.0 (2026-11-03)
+* (copilot) Adapter requires node.js >= 22.19.0 now
+* (FernetMenta) skip the regulation loop when PV automatics is active but no vehicle is plugged, so the wallbox is no longer repeatedly stopped/disabled while nothing is connected
+* (GermanBluefox) timestamp of phase switch is now also stored when switching via state, so minimum time between phase switches is respected [[#588](https://github.com/iobroker-community-adapters/ioBroker.kecontact/issues/588)]
+* (Sneak-L8) fix 1p/3p switch can deadlock in state 5 [[#591](https://github.com/iobroker-community-adapters/ioBroker.kecontact/issues/591)]
+* (FernetMenta) fix endless interrupted/charging loop when PV automatics is enabled during an active charging session without surplus [[#628](https://github.com/iobroker-community-adapters/ioBroker.kecontact/issues/591)]
+* (Sneak-L8) push test script from 6.1.2 to 6.2.1, fix error [S0064]
+* (Sneak-L8) add email address to license information, fix [S4050] and [S4051]
+
 ### 3.8.0 (2026-07-22)
 * (Sneak-L8) possibility to regulate max grid power not only in settings but also dynamically by seperate state
 * (Sneak-L8) fix missing Tests for addPower setting due to label change
@@ -148,14 +166,6 @@ KeConnect — зарегистрированный товарный знак к�
 * (copilot) Adapter requires admin >= 7.7.22 now
 * (Sneak-L8) checking of firmware version is back
 * (Sneak-L8) updated dependencies
-
-### 3.4.0 (2026-01-17)
-* (Sneak-L8) new options to charge vehicle up to a specified SoC
-* (Sneak-L8) new option to stop charging at a certain SoC
-* (Sneak-L8) raise adapter-dev version from 1.4 to 1.5
-* (Sneak-L8) drop dependencies to chai, sinon and mocha
-
-[Older changelogs can be found there](https://github.com/iobroker-community-adapters/ioBroker.kecontact/blob/master/CHANGELOG_OLD.md)
 
 ## License
 
@@ -349,7 +359,7 @@ Copyright (c) 2026 iobroker-community-adapters <iobroker-community-adapters@gmx.
       same "printed page" as the copyright notice for easier
       identification within third-party archives.
 
-   Copyright 2021-2025 UncleSamSwiss, Sneak-L8
+   Copyright 2021-2025 UncleSamSwiss, Sneak-L8 (git@sengler.de)
 
    Licensed under the Apache License, Version 2.0 (the "License");
    you may not use this file except in compliance with the License.

@@ -99,8 +99,9 @@ den abgeschlossenen Status nicht nachträglich.
 `<vin>.charging.start` / `.stop` (`role: button`) erzwingen einen Aufruf.
 Boolean-Abbildung: `true` genau bei `charging.status.state === 'CHARGING'`.
 `CONNECT_CABLE`, `READY_FOR_CHARGING`, `CONSERVING` sind `false`.
-Das gilt ebenfalls für die bekannten inaktiven Werte `DISCHARGING` und
-`CHARGING_INTERRUPTED`. Fehlende und unbekannte Werte bleiben unbekannt: Der
+Das gilt ebenfalls für `DISCHARGING`, `CHARGING_INTERRUPTED` und `CHARGING_ERROR`.
+Die Fehlerursache steht bei vorhandenen Fahrzeugdaten in `charging.status.chargingErrorReason`.
+Fehlende und unbekannte Werte bleiben unbekannt. Der
 Schalter behält den letzten Wert mit schlechter Qualität; die Queue darf damit
 keinen Stop-Befehl als bereits erfüllt verwerfen oder bestätigen. Die optionalen
 Steckerzustände `plugConnectionState` und `plugLockState` werden separat gelesen

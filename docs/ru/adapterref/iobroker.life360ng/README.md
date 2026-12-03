@@ -4,16 +4,16 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.life360ng/README.md
 title: Адаптер ioBroker для Life360 (нового поколения)
-hash: TSagQzlF82t32tywkkogGLaGMCoqYRjvATnU5a9eVrY=
+hash: mWZmA9uE7GmmX72H3EsHfFR5D+eJEGdoDUs8fblsuRs=
 ---
 ![Логотип](../../../en/adapterref/iobroker.life360ng/admin/Life360ng.svg)
 
 ![Количество установок](https://iobroker.live/badges/life360ng-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/life360ng-stable.svg)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/life360ng-stable.svg)
 ![Версия NPM](https://nodei.co/npm/iobroker.life360ng.svg?style=shields&data=v,u,d&color=orange)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.life360ng.svg)
 ![СООБЩЕСТВО](https://img.shields.io/badge/community%20-ioBroker%20|%20forum-blue.svg)
-![ОБСЛУЖИВАЮЩИЙ](https://img.shields.io/badge/maintainer-skvarel%20@%20inventwo-yellowgreen.svg)
+![СОПРОВОДИТЕЛЬ](https://img.shields.io/badge/maintainer-skvarel%20@%20inventwo-yellowgreen.svg)
 ![ИИ](https://img.shields.io/badge/ai%20assisted-cursor-blue.svg)
 ![Пожертвование через PayPal](https://img.shields.io/badge/paypal-donate%20|%20spenden-green.svg)
 
@@ -67,6 +67,14 @@ hash: TSagQzlF82t32tywkkogGLaGMCoqYRjvATnU5a9eVrY=
 ### Интеграция
 
 Выберите, какие данные Life360 обрабатывать: круги, места, люди.
+
+В разделе **Refresh circles & app places** можно выбрать, когда адаптер перезагружает определения кругов и мест из Life360:
+
+- **Only on instance restart** (по умолчанию)
+- **Every X hours** (настраивается)
+- **Once a day**
+
+Местоположения людей обновляются при каждом опросе. После изменения кругов или мест в приложении Life360 перезапустите экземпляр (режим запуска) или дождитесь следующего автоматического обновления.
 
 ### Отслеживание местоположения
 
@@ -203,24 +211,28 @@ Life360 объединяет в своем каталоге связанные �
 
 Каждому человеку и семейной группе присваивается отдельный URL-адрес карты, который хранится в состоянии ioBroker:
 
-| Состояние                 | Описание                                                              |
-| ------------------------- | --------------------------------------------------------------------- |
-| `tracker.<Name>.url`      | Относительный URL-адрес индивидуальной карты пользователя             |
-| `tracker.<Name>.urlLocal` | Полный URL-адрес с IP-адресом сервера ioBroker и портом веб-адаптера. |
-| `tracker.circle.url`      | Относительный URL-адрес объединенной круговой карты                   |
-| `tracker.circle.urlLocal` | Полный URL-адрес с IP-адресом сервера ioBroker и портом веб-адаптера. |
+| Состояние                            | Описание                                                                                  |
+| ------------------------------------ | ----------------------------------------------------------------------------------------- |
+| `tracker.<Name>.url`                 | Относительный URL-адрес индивидуальной карты пользователя                                 |
+| `tracker.<Name>.urlLocal`            | Полный URL-адрес с IP-адресом сервера ioBroker и портом веб-адаптера.                     |
+| `tracker.<Name>.dateFrom`            | Записываемое `YYYY-MM-DD` — заполняет дату «От» на карте и добавляется в URL как `?from=` |
+| `tracker.<Name>.dateTo`              | Записываемое `YYYY-MM-DD` — заполняет дату «До» на карте и добавляется в URL как `?to=`   |
+| `tracker.circle.url`                 | Относительный URL-адрес объединенной круговой карты                                       |
+| `tracker.circle.urlLocal`            | Полный URL-адрес с IP-адресом сервера ioBroker и портом веб-адаптера.                     |
+| `tracker.circle.dateFrom` / `dateTo` | Тот же записываемый диапазон дат для карты круга                                          |
 
 Формат URL-адреса:
 
 ```
 /<namespace>/tracker/<name>.html
+/<namespace>/tracker/<name>.html?from=YYYY-MM-DD&to=YYYY-MM-DD
 ```
 
-Откройте этот URL-адрес в любом браузере. Карта автоматически обновляется с заданным интервалом опроса.
+Откройте этот URL в любом браузере. Карта автоматически обновляется с заданным интервалом опроса. Задайте `dateFrom`/`dateTo` из скрипта или Vis, чтобы управлять отображаемым диапазоном (например, установите `dateFrom` на сегодняшнюю дату, когда начинается поход).
 
 > **Примечание:** Карты трекеров предоставляются [веб-адаптером ioBroker](https://github.com/ioBroker/ioBroker.web) . Убедитесь, что он установлен и запущен. `urlLocal` Состояние автоматически формируется на основе IP-адреса сервера и порта веб-адаптера (по умолчанию: 8082).
 >
-> Сгенерированные HTML, CSS и JS файлы хранятся в файловой системе ioBroker и доступны для просмотра в разделе **Администрирование → Файлы →`life360ng.<instance>/tracker/` ** .
+> Сгенерированные файлы HTML, CSS и JS хранятся в файловой системе ioBroker и доступны для просмотра в разделе **Admin → Files → `life360ng.<instance>/tracker/` **.
 
 #### Особенности карты
 
@@ -251,30 +263,35 @@ Life360 объединяет в своем каталоге связанные �
 
 ##### Данные на одного человека (`tracker.<Name>.*`)
 
-| Состояние                               | Тип           | Описание                                                      |
-| --------------------------------------- | ------------- | ------------------------------------------------------------- |
-| `tracker.<Name>.allTime.geojson`        | строка (JSON) | Полная история GeoJSON (за все дни)                           |
-| `tracker.<Name>.currentYear.MM.geojson` | строка (JSON) | Ежемесячное резервное копирование GeoJSON                     |
-| `tracker.<Name>.mapSize`                | число (КБ)    | Размер файла сгенерированной HTML-карты                       |
-| `tracker.<Name>.url`                    | текст.url     | HTTP-адрес карты пользователя                                 |
-| `tracker.<Name>.urlLocal`               | текст.url     | HTTP-URL с IP-адресом сервера ioBroker и портом веб-адаптера. |
+| Состояние                               | Тип                 | Описание                                                      |
+| --------------------------------------- | ------------------- | ------------------------------------------------------------- |
+| `tracker.<Name>.allTime.geojson`        | строка (JSON)       | Полная история GeoJSON (за все дни)                           |
+| `tracker.<Name>.currentYear.MM.geojson` | строка (JSON)       | Ежемесячное резервное копирование GeoJSON                     |
+| `tracker.<Name>.mapSize`                | число (КБ)          | Размер файла сгенерированной HTML-карты                       |
+| `tracker.<Name>.url`                    | текст.url           | HTTP-адрес карты пользователя                                 |
+| `tracker.<Name>.urlLocal`               | текст.url           | HTTP-URL с IP-адресом сервера ioBroker и портом веб-адаптера. |
+| `tracker.<Name>.dateFrom`               | строка (YYYY-MM-DD) | Записываемое — дата «От» на карте / `?from=` в URL            |
+| `tracker.<Name>.dateTo`                 | строка (YYYY-MM-DD) | Записываемое — дата «До» на карте / `?to=` в URL              |
 
 ##### Круговая карта (`tracker.circle.*`)
 
-| Состояние                               | Тип           | Описание                                                      |
-| --------------------------------------- | ------------- | ------------------------------------------------------------- |
-| `tracker.circle.allTime.geojson`        | строка (JSON) | Объединенный GeoJSON со всеми участниками круга.              |
-| `tracker.circle.currentYear.MM.geojson` | строка (JSON) | Ежемесячное резервное копирование GeoJSON                     |
-| `tracker.circle.mapSize`                | число (КБ)    | Размер файла сгенерированной HTML-карты                       |
-| `tracker.circle.url`                    | текст.url     | HTTP-адрес объединенной круговой карты                        |
-| `tracker.circle.urlLocal`               | текст.url     | HTTP-URL с IP-адресом сервера ioBroker и портом веб-адаптера. |
+| Состояние                               | Тип                 | Описание                                                      |
+| --------------------------------------- | ------------------- | ------------------------------------------------------------- |
+| `tracker.circle.allTime.geojson`        | строка (JSON)       | Объединенный GeoJSON со всеми участниками круга.              |
+| `tracker.circle.currentYear.MM.geojson` | строка (JSON)       | Ежемесячное резервное копирование GeoJSON                     |
+| `tracker.circle.mapSize`                | число (КБ)          | Размер файла сгенерированной HTML-карты                       |
+| `tracker.circle.url`                    | текст.url           | HTTP-адрес объединенной круговой карты                        |
+| `tracker.circle.urlLocal`               | текст.url           | HTTP-URL с IP-адресом сервера ioBroker и портом веб-адаптера. |
+| `tracker.circle.dateFrom`               | строка (YYYY-MM-DD) | Записываемое — дата «От» на карте / `?from=` в URL            |
+| `tracker.circle.dateTo`                 | строка (YYYY-MM-DD) | Записываемое — дата «До» на карте / `?to=` в URL              |
 
 #### Встраивание в Vis / Jarvis
 
-Используйте URL-адрес карты в **виджете iFrame** (Vis) или в **виде URL-блока** (Jarvis):
+Используйте URL карты в **виджете iFrame** (Vis) или **плитке URL** (Jarvis). Привяжите iframe к `urlLocal` (или `url`), чтобы изменения дат из скриптов обновляли встроенную карту:
 
 ```
 /life360ng.0/tracker/<name>.html
+/life360ng.0/tracker/<name>.html?from=2026-11-22&to=2026-11-22
 ```
 
 Карта обновляется автоматически — дополнительная настройка не требуется.
@@ -297,26 +314,22 @@ Life360 объединяет в своем каталоге связанные �
 Данный адаптер создан на основе оригинальной работы [МиГоллера](https://github.com/MiGoller) .<br> Большое спасибо за первоначальную реализацию и идею! В этом репозитории содержатся оптимизации и дальнейшая разработка.<br> Примечание: Оригинальный [репозиторий](https://github.com/MiGoller/ioBroker.life360) заархивирован и больше не поддерживается.
 
 ## Changelog
+### 1.13.0 (2026-12-02)
+- (skvarel) Tracker map design: optional datapoints for page background, header background and header divider (theme switching, e.g. inventwo widgets; accepts hex and rgb/rgba)
 
-<!--
-    ### **WORK IN PROGRESS**
--->
-### 1.11.4 (2026-07-02)
-- (skvarel) Fixed issue detected by repository checker #31
+### 1.12.1 (2026-11-26)
+- (skvarel) Add HTTPS request timeouts and recover from hung polls after network interruptions; set info.connection false after repeated poll failures (#51)
 
-### 1.11.3 (2026-06-10)
-- (skvarel) Added meta object types for adapter and instance namespace
+### 1.12.0 (2026-11-22)
+- (skvarel) Configurable refresh for Life360 circles/app places in Integration tab: only on restart (default), every X hours, or once a day (person locations still every poll; reduces Cloudflare 429 on /circles)
+- (skvarel) Tracker maps: writable `dateFrom`/`dateTo` states and `?from=&to=` URL params to control the visible day range from scripts/Vis (#11)
 
-### 1.11.2 (2026-06-05)
-- (skvarel) Updated @alcalzone/release-script to minimum required version 5.2.1
-- (skvarel) Replaced plain setTimeout/clearTimeout with adapter.setTimeout/clearTimeout in life360DbConnector
+### 1.11.9 (2026-11-18)
+- (skvarel) Skip Life360 places API calls when places processing is disabled; refresh circles less often in that case (60 min); persist circle IDs across restarts and still fetch members if /circles is rate-limited (fixes #48 follow-ups)
 
-### 1.11.1 (2026-06-03)
-- (skvarel) Migrated project rules from GitHub Copilot to Cursor rules
-
-### 1.11.0 (2026-05-28)
-- (skvarel) Added "Enable datapoint notifications" checkbox in the Notifications tab; when enabled, the general notification settings panel is shown even without Telegram or Alexa configured
-- (skvarel) Updated geolocation-utils dependency from 1.2.5 to 1.2.6
+### 1.11.8 (2026-11-15)
+- (skvarel) Reduce Life360 API load: refresh circles/places at most every 15 minutes and fetch member locations every poll; after a Cloudflare 429 keep a 4× poll interval for 60 minutes instead of returning to full rate immediately (helps with frequent HTTP 429 / error 1015)
+- (skvarel) Updated @iobroker/testing dependency from 6.3.0 to 6.3.2
 
 ## License
 

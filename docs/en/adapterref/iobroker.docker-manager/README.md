@@ -96,6 +96,10 @@ The adapter could use the Docker API to communicate with the Docker daemon on ot
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 1.0.7 (2026-11-30)
+
+- (@GermanBluefox) The port of the Docker daemon (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
+
 ### 1.0.6 (2026-11-23)
 
 - (@GermanBluefox) Fixed adapter crash when showing image information on Docker Engine 29+ (containerd image store)
@@ -115,10 +119,6 @@ The adapter could use the Docker API to communicate with the Docker daemon on ot
 - (@GermanBluefox) Updated GUI to React 19
 - (@GermanBluefox) Added better JSON viewer for container configuration
 - (@GermanBluefox) Breaking: Node.js 22 is minimum requirement now
-
-### 0.1.5 (2026-01-09)
-
-- (@GermanBluefox) Updated packages
 
 ## License
 

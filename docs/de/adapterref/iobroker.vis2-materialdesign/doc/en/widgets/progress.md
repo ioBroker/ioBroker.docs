@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/progress.md
 title: Fortschritt
-hash: +NmZ/d2R8mSj5MA7tx9qGHgKPec+uLGa7fMtLWZxuys=
+hash: W4BzwpqIQx2bdksfxX/p38kdAauVGEgWvE2Ge4VjfEU=
 ---
 # Fortschritt
 
@@ -26,6 +26,11 @@ Der Screenshot zeigt die erweiterten Gruppen **„Allgemein“** , **„Layout�
 - **Umgekehrt** – wird von der gegenüberliegenden Seite aufgefüllt.
 - **Wert umkehren** – füllt den Balken bis zum verbleibenden Prozentsatz; die Beschriftung zeigt weiterhin den erreichten Wert an.
 - **Wertänderung per Tippen und Ziehen** – die Leiste wird zu einem Schieberegler mit identischer Darstellung: Durch Tippen oder Ziehen wird der Wert in **Schritten** (standardmäßig 1) zwischen Minimum und Maximum festgelegt und nach dem Loslassen einmalig gespeichert. Umkehren, Invertieren und Drehen der Leiste werden berücksichtigt: Die Pfeiltasten bewegen die Füllung in die jeweilige Richtung; Bild auf/ab, Pos1 und Ende funktionieren ebenfalls. Im Editor bleibt die Leiste bei undefinierten Werten oder ohne Objekt-ID schreibgeschützt.
+- **Nur lesen** (nur bei Wertänderung per Tippen und Ziehen) - zeigt den Wert an, schreibt ihn aber nie; er kann wie beim [Slider](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/slider.md#read-only-locking-and-pin) an einen Datenpunkt gebunden werden. Nur lesen hat immer Vorrang vor der Sperre.
+
+**Sperren** (Gruppe unter **Erweiterte Optionen anzeigen**, nur bei Wertänderung per Tippen und Ziehen) funktioniert wie beim [Slider](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/slider.md#read-only-locking-and-pin), einschließlich PIN: Ein Tippen auf die gesperrte Leiste entsperrt sie, ohne einen Wert zu setzen, ein laufendes Ziehen wird nie unter Ihren Fingern gesperrt, und die Pfeiltasten haben keine Wirkung, solange die Leiste gesperrt ist. Die Sperre ist keine Sicherheitsfunktion.
+
+- **Barrierefreier Name** - der Name, den ein Screenreader für die Leiste ansagt, zum Beispiel "Battery". Ohne Eintrag wird er als "Progress" angesagt. Wenn Sie die Objekt-ID auswählen, wird das Feld mit dem Objektnamen gefüllt.
 
 **Layout**
 
@@ -39,7 +44,7 @@ Der Screenshot zeigt die erweiterten Gruppen **„Allgemein“** , **„Layout�
 - **Wertbeschriftungsstil** –`percent`, `value` (der Zustandswert plus **Einheit** ) oder `custom` Die
 - **individuelles Etikett** – Freitext für die `custom` Stil. `[#value]` fügt den Statuswert ein, `[#percent]` der Prozentsatz, z.B. `[#value] of 500 W ([#percent] %)` Die
 - **Dezimalstellen** – Dezimalstellen beider Zahlen.
-- **Textausrichtung** –`start`, `center` oder `end` Die
+- **Textausrichtung** - `start`, `center` oder `end`. Ohne eine **Textfarbe** erhält der Teil des Textes auf der Leiste die Farbe, die auf der Leistenfarbe am besten lesbar ist, der übrige Teil die Textfarbe des Designs.
 
 **Farben**
 

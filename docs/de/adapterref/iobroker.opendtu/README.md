@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.opendtu/README.md
 title: ioBroker.opendtu
-hash: 9qU6Broe5Trb+HX0KfpeJG7cPEFXWE0cVErkCqQ9W68=
+hash: XMFWeYopk+ZsMleTW8k4Q90jc21T+o3Hf4rRknjIIjI=
 ---
 ![Logo](../../../en/adapterref/iobroker.opendtu/admin/opendtu.png)
 
@@ -12,7 +12,7 @@ hash: 9qU6Broe5Trb+HX0KfpeJG7cPEFXWE0cVErkCqQ9W68=
 ![Anzahl der Installationen](https://iobroker.live/badges/opendtu-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/opendtu-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.opendtu.png?downloads=true)
-![Test und Freigabe](https://github.com/iobroker-community-adapters/ioBroker.opendtu/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/iobroker-community-adapters/ioBroker.opendtu/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.opendtu
 
@@ -41,6 +41,12 @@ hash: 9qU6Broe5Trb+HX0KfpeJG7cPEFXWE0cVErkCqQ9W68=
 4. **Speichern** . Nach einigen Sekunden erscheinen die Werte unter **Objekte → opendtu.0** .
 
 Das ist alles. Protokoll (HTTP) und Port (80) müssen nur in seltenen Fällen geändert werden – sie sind im Expertenmodus des Administrators sichtbar.
+
+### Lassen Sie ioBroker Ihr OpenDTU finden
+
+Der Adapter **Discovery** von ioBroker kann Ihr OpenDTU finden und die Instanz mit bereits eingetragener Adresse anlegen. Aktivieren Sie dafür einmalig mDNS im OpenDTU: _Einstellungen → Netzwerkeinstellungen → mDNS-Einstellungen → mDNS aktivieren_, und speichern Sie anschließend.
+
+Dies funktioniert nur, wenn ioBroker und OpenDTU im selben Netzwerk sind. Befindet sich Ihr OpenDTU in einem separaten Netzwerk (z. B. einem Gast- oder IoT-Netzwerk), richten Sie die Instanz einfach manuell ein, wie oben beschrieben.
 
 ### Optionen
 
@@ -78,12 +84,12 @@ Jeder Wechselrichter erhält einen eigenen Ordner, der nach seiner Seriennummer 
 
 Im Ordner `opendtu.0.<serial>.power_control` Sie können die Leistung eines Wechselrichters begrenzen. Tragen Sie dazu einfach eine Zahl in eines dieser Felder ein:
 
-| Objekt                         | Limit                | Wurden die Daten nach dem Neustart des Wechselrichters beibehalten? |
-| ------------------------------ | -------------------- | ------------------------------------------------------------------- |
+| Objekt                         | Limit                 | Wurden die Daten nach dem Neustart des Wechselrichters beibehalten? |
+| ------------------------------ | --------------------- | ------------------------------------------------------------------- |
 | `limit_nonpersistent_absolute` | in Watt, z.B. `300`   | NEIN                                                                |
 | `limit_nonpersistent_relative` | in Prozent, z.B. `50` | NEIN                                                                |
-| `limit_persistent_absolute`    | in Watt              | Ja                                                                  |
-| `limit_persistent_relative`    | in Prozent           | Ja                                                                  |
+| `limit_persistent_absolute`    | in Watt               | Ja                                                                  |
+| `limit_persistent_relative`    | in Prozent            | Ja                                                                  |
 
 - Für die **automatische Steuerung** (z. B. Nulleinspeisung, Änderungen alle paar Sekunden oder Minuten) sollten Sie immer die **nichtpersistenten** Objekte verwenden.
 - ⚠️ Die **permanenten** Grenzwerte werden im Speicher des Wechselrichters gespeichert, der nur eine begrenzte Anzahl von Schreibvorgängen zulässt. Ändern Sie diese daher **nur selten** , z. B. einmalig bei der Systemeinrichtung.
@@ -178,6 +184,7 @@ Bitte nutzen Sie [die GitHub-Issues](https://github.com/iobroker-community-adapt
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (Schimi1983) README: how to let the Discovery adapter find the OpenDTU (mDNS) [#422]
 - (Schimi1983) Translations of the settings page moved to the short file format, obsolete workflow file removed (repository checker #413)
 
 ### 4.1.1 (2026-11-04)

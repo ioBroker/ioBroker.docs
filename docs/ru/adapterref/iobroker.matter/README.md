@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.matter/README.md
 title: ioBroker Matter Adapter
-hash: n1CeF9XURBsKiaxLGAV3nfOtLRVbX6ozlePs7+hj1A0=
+hash: wLdb04d1Iz4cJgGTapMZ26ZQ8myWjN1w6MZCyaOfuLY=
 ---
 ![Логотип](../../../en/adapterref/iobroker.matter/admin/matter.svg)
 
@@ -14,26 +14,31 @@ hash: n1CeF9XURBsKiaxLGAV3nfOtLRVbX6ozlePs7+hj1A0=
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.matter.svg)
 
 # IoBroker Matter Adapter
-**Этот адаптер использует библиотеки Sentry для автоматического сообщения разработчикам об исключениях и ошибках в коде.** Для получения более подробной информации и сведений о том, как отключить отправку сообщений об ошибках, см. [Документация по плагину Sentry](https://github.com/ioBroker/plugin-sentry#plugin-sentry)! Отправка сообщений Sentry используется начиная с js-controller 3.0.
+
+**Этот адаптер использует библиотеки Sentry для автоматического сообщения разработчикам об исключениях и ошибках в коде.** Более подробную информацию, а также инструкции по отключению отправки сообщений об ошибках, см. [в документации Sentry-Plugin](https://github.com/ioBroker/plugin-sentry#plugin-sentry) ! Система отчетности Sentry используется начиная с js-controller 3.0.
 
 ## Введение
-> [!Важно] > Адаптер НЕЛЬЗЯ установить через GitHub: адаптер необходимо установить через репозиторий ioBroker (стабильную или последнюю версию).
 
-> > Подробное описание конфигурации и использования адаптера ioBroker Matter приведено в [немецкая Википедия](https://github.com/ioBroker/ioBroker.matter/wiki) и 🇬🇧 [английская Википедия]](https://github.com/ioBroker/ioBroker.matter/wiki/Home-%E2%80%90-EN).
-
-> > Перед использованием адаптера ознакомьтесь с [Важные примечания](https://github.com/ioBroker/ioBroker.matter/wiki/Einleitung-und-wichtige-Hinweise#wichtige-hinweise-bitte-dringend-beachten).
+> \[!Важно] > Адаптер НЕЛЬЗЯ установить через GitHub: адаптер необходимо установить через репозиторий ioBroker (стабильную или последнюю версию).
+>
+> Подробное описание конфигурации и использования адаптера ioBroker Matter приведено в [немецкая Википедия](https://github.com/ioBroker/ioBroker.matter/wiki) и 🇬🇧 \[английская Википедия]]\(<https://github.com/ioBroker/ioBroker.matter/wiki/Home-%E2%80%90-EN>).
+>
+> Перед использованием адаптера ознакомьтесь с [Важные примечания](https://github.com/ioBroker/ioBroker.matter/wiki/Einleitung-und-wichtige-Hinweise#wichtige-hinweise-bitte-dringend-beachten).
 
 ## Описание
+
 С помощью адаптера ioBroker Matter можно сопоставить следующие сценарии использования:
 
-* Устройства на основе материи могут быть напрямую подключены к ioBroker и, таким образом, считывать данные/управляться ими.
-* Предоставление нескольких устройств ioBroker в качестве моста Matter: Мосты Matter могут содержать несколько устройств и являются самым простым способом интеграции устройств ioBroker в экосистему, совместимую с Matter.
-* ioBroker предоставляет отдельные виртуальные устройства Matter, основанные на устройствах ioBroker / состояниях ioBroker, которые можно обучить совместимой с Matter экосистеме (в настоящее время возможны только мосты для Amazon Alexa).
+- Устройства на основе материи могут быть напрямую подключены к ioBroker и, таким образом, считывать данные/управляться ими.
+- Предоставление нескольких устройств ioBroker в качестве моста Matter: Мосты Matter могут содержать несколько устройств и являются самым простым способом интеграции устройств ioBroker в экосистему, совместимую с Matter.
+- ioBroker предоставляет отдельные виртуальные устройства Matter, основанные на устройствах ioBroker / состояниях ioBroker, которые можно обучить совместимой с Matter экосистеме (в настоящее время возможны только мосты для Amazon Alexa).
 
 ## Обновления по воздуху (OTA)
+
 Адаптер Matter поддерживает обновление прошивки для устройств, подключенных через контроллер, что позволяет обновлять устройства Matter напрямую через ioBroker.
 
 ### Основные правила использования
+
 Когда доступно обновление, рядом с устройством на панели управления появляется **значок обновления**. Проверка обновлений выполняется один раз в день, первоначально примерно через 10-15 минут после включения адаптера.
 
 **Для обновления устройства:**
@@ -48,12 +53,14 @@ hash: n1CeF9XURBsKiaxLGAV3nfOtLRVbX6ozlePs7+hj1A0=
 
 Вы можете отменить процесс во время запроса/загрузки. После начала применения обновления отменить его будет невозможно. После завершения устройство автоматически перезагрузится (это может занять несколько минут).
 
-**Совет**: Во время загрузки обновления могут зависать - это нормально, особенно для устройств Thread. Наберитесь терпения.
+> **Совет**: Во время загрузки обновления могут зависать - это нормально, особенно для устройств Thread. Наберитесь терпения.
 
 ### Официальные обновления
+
 Адаптер автоматически проверяет наличие сертифицированной прошивки в базе данных [Распределенный реестр соответствия (DCL)](https://webui.dcl.csa-iot.org/) - официальной базе данных сертификации Matter. Настройка не требуется.
 
 ### Пользовательские обновления OTA (расширенные)
+
 Для тестирования предварительных версий или пользовательских прошивок:
 
 > **Предупреждение**: Пользовательские обновления обходят сертификацию. Используйте только прошивку из надежных источников.
@@ -61,7 +68,7 @@ hash: n1CeF9XURBsKiaxLGAV3nfOtLRVbX6ozlePs7+hj1A0=
 **Настраивать:**
 
 1. Перейдите во вкладку **Общие** → раздел **Пользовательские обновления OTA**.
-2. Включите **Разрешить пользовательские/неофициальные обновления по воздуху**.
+2. Включите **Allow test devices and custom/unofficial OTA updates**
 3. При желании можно указать пользовательский путь (по умолчанию: `matter.<instance>.custom-ota` рядом с каталогом данных экземпляра).
 4. Если путь еще не существует, он будет создан при следующем перезапуске адаптера.
 
@@ -70,52 +77,97 @@ hash: n1CeF9XURBsKiaxLGAV3nfOtLRVbX6ozlePs7+hj1A0=
 - Поместите файлы `.ota` в каталог пользовательских обновлений.
 - Нажмите **Импортировать обновления сейчас**, чтобы выполнить сканирование на наличие новых файлов (файлы импортируются автоматически при запуске адаптера).
 - Адаптер автоматически извлекает идентификаторы поставщиков/продуктов из заголовков файлов и проверяет файлы.
+- Пока настройка отключена, файлы из каталога не импортируются, и об этом сообщается в журнале.
 
-## ToDo
-* Текст частично на английском языке
-* Синхронизация значений min/max из Matter с объектами ioBroker
-* Очистка объектов при удалении устройств/состояний.
-* Типы устройств ioBroker
-* (6) пылесос
-* (7) пожарная сигнализация
-* (5) mediaPlayer
-* Предупреждение - как?
-* ворота - или жалюзи, потому что у Matter нет других типов устройств?
-* windowTilt - как уже обсуждалось, представляет собой устройство, состоящее из двух контактных датчиков... один для открытия/закрытия и один для наклона.
-* levelSlider - в идеале для использования в качестве розетки с диммированием, не предназначенной для освещения?
-* Типы устройств Matter
-* (5+) Посудомоечная машина -> ???
-* (4+) Базовый видеоплеер -> mediaPlayer
-* (4+) Стиральная машина -> ???
-* (4) Холодильник -> ???
-* (4) Шкаф с регулируемой температурой -> ???
-* (2+) Детектор замерзания воды -> предупреждение?
-* (2+) Датчик дождя -> предупреждение?
-* (2) Водяной клапан -> ???
-* (2) Сушильная машина -> ???
-* (2) Духовка -> ???
-* (2) Варочная панель -> ???
-* (2) Поверхность для приготовления пищи -> ???
-* (2) Вытяжной колпак -> ???
-* (2) Микроволновая печь -> ???
-* (2) Оборудование для электроснабжения транспортных средств -> ???
-* (2) Водонагреватель -> ???
-* (1+) Солнечная энергия -> ???
-* (1+) Хранение батареи -> ???
-* (1+) Тепловой насос -> ???
+### Сопряжение тестовых устройств
+
+При сопряжении устройства из админки адаптера контроллер проверяет его аттестацию: сертификат PAA, подписанта Certification Declaration (CD) и, при наличии сетевого доступа, списки отзыва. Сертификаты берутся из встроенной копии и обновляются из производственного и тестового DCL при каждом запуске контроллера и раз в сутки.
+
+Устройство с тестовым или отладочным сертификатом тестовой PKI Matter (например, многие отладочные платы и самодельные прошивки, собранные по примерам CHIP SDK) сопрягается только при включённой настройке **Allow test devices and custom/unofficial OTA updates**. В этом случае также загружаются отладочные сертификаты из CHIP SDK на GitHub. Без этой настройки сопряжение завершается с ошибкой, в сообщении которой она упоминается по имени. Устройство, сертификаты которого вообще неизвестны, например прошивка с собственным PAA или собственным подписантом CD, отклоняется и при включённой настройке.
+
+Эти проверки применяются при сопряжении через админку адаптера. Когда устройство сопрягается через приложение ioBroker, приложение выполняет часть сопряжения, относящуюся к аттестации, и адаптер эти проверки не применяет. Уже сопряжённые устройства повторно не проверяются.
+
+## Список дел
+
+- Текст частично на английском языке
+- Синхронизация значений min/max из Matter с объектами ioBroker
+- Очистка объектов при удалении устройств/состояний.
+- Типы устройств ioBroker
+  - (6) пылесос
+  - (7) пожарная сигнализация
+  - (5) mediaPlayer
+  - Предупреждение - как?
+  - ворота - или жалюзи, потому что у Matter нет других типов устройств?
+  - windowTilt - как уже обсуждалось, представляет собой устройство, состоящее из двух контактных датчиков... один для открытия/закрытия и один для наклона.
+  - levelSlider - в идеале для использования в качестве розетки с диммированием, не предназначенной для освещения?
+- Типы устройств Matter
+  - (5+) Посудомоечная машина -> ???
+  - (4+) Базовый видеоплеер -> mediaPlayer
+  - (4+) Стиральная машина -> ???
+  - (4) Холодильник -> ???
+  - (4) Шкаф с регулируемой температурой -> ???
+  - (2+) Детектор замерзания воды -> предупреждение?
+  - (2+) Датчик дождя -> предупреждение?
+  - (2) Водяной клапан -> ???
+  - (2) Сушильная машина -> ???
+  - (2) Духовка -> ???
+  - (2) Варочная панель -> ???
+  - (2) Поверхность для приготовления пищи -> ???
+  - (2) Вытяжной колпак -> ???
+  - (2) Микроволновая печь -> ???
+  - (2) Оборудование для электроснабжения транспортных средств -> ???
+  - (2) Водонагреватель -> ???
+  - (1+) Солнечная энергия -> ???
+  - (1+) Хранение батареи -> ???
+  - (1+) Тепловой насос -> ???
 
 ## Примечания по сопоставлению устройств
+
+Метки состояний `SPEED`, `SWING` и `AIRFLOW_DIRECTION` вентиляторов, очистителей воздуха и кондиционеров, а также состояния `MODE` кондиционеров и термостатов сравниваются без учёта регистра, поэтому `{"1": "low"}` - это скорость `LOW`. Записываемое значение по-прежнему является ключом состояния.
+
+### Жалюзи (ioBroker `blind` / `blindButtons` → Matter Window Covering)
+
+- Подъём и наклон учитывают положение, если у устройства есть состояние уровня (`SET` / `TILT_SET`). Текущее положение берётся из `ACTUAL` / `TILT_ACTUAL`, а иначе из состояния уровня. Без `ACTUAL` состояние уровня и есть положение, поэтому без состояния движения (см. ниже) движение считается завершённым сразу после отправки команды.
+- Движется ли жалюзи, определяется по его состоянию `DIRECTION_ENUM` (`value.direction`), а если его нет, то по состоянию `WORKING` (`indicator.working`) для подъёма или для наклона жалюзи без подъёма. `DIRECTION_ENUM` читается по его меткам `None`, `Up/Open` и `Down/Close`, или `STOP` / `STOPPED`, `UP` / `OPEN` / `OPENING` и `DOWN` / `CLOSE` / `CLOSING`, без учёта регистра, а без `common.states` - по числам 0, 1 и 2.
+- Без такого состояния движение завершается, когда `ACTUAL` оказывается в пределах 1 % от цели, или когда `ACTUAL` не меняется в течение 30 секунд (например, на концевом упоре). Затем цель устанавливается равной достигнутому положению.
+- Движение, которое жалюзи совершает самостоятельно, например по настенному выключателю, только меняет положение. С `DIRECTION_ENUM` или `WORKING` оно передаётся как движение, с `WORKING` - по мере изменения положения, и цель следует за положением.
+- Подъём или наклон, имеющие только кнопки открытия и закрытия, не дают положения. Без `DIRECTION_ENUM` или `WORKING` адаптер не может определить, когда движение заканчивается, поэтому после отправки команды оно передаётся как отсутствие движения. Когда контроллер задаёт обратное направление мотора, `OPEN` и `CLOSE` подъёма меняются местами.
+- Остановка нажимает `STOP` для подъёма и `TILT_STOP` для наклона. Подъём или наклон без своей кнопки остановки, но с `ACTUAL` / `TILT_ACTUAL`, получает текущее положение, записываемое в `SET` / `TILT_SET`.
+
+### Режимы термостата (термостаты и кондиционеры, экспонируемые в Matter)
+
+- `Heat` и `Cool` предлагаются, когда у устройства есть уставка для нагрева / охлаждения, `Auto` - когда есть обе, а `MODE` перечисляет `AUTO`. Устройство без уставок предлагает `Heat` (термостат) или `Cool` (кондиционер).
+- `Off` предлагается, когда у устройства есть состояние `POWER` или `MODE` перечисляет `OFF`; `FanOnly` и `Dry` - когда `MODE` перечисляет `FAN_ONLY` / `DRY`.
+- Контроллер, который задаёт режим, не предлагаемый устройством, получает ошибку, и ничего не записывается.
+- Пока `POWER` выключен, режим - `Off`. Когда `POWER` включается, устройство показывает режим своего состояния `MODE` или, если его нет либо для `MODE`, у которого нет режима Matter, - `Heat` для термостата и `Cool` для кондиционера (другой, если устройство не может этого сделать). `MODE` со значением `OFF` отображается как `Off`.
+
 ### Кондиционер (ioBroker `airCondition` ⇄ Кондиционер для помещений Matter)
+
 Некоторые возможности кондиционера в ioBroker не имеют прямого аналога в Matter. При предоставлении доступа к устройству ioBroker через Matter эти возможности сопоставляются следующим образом:
 
-* `MODE` `ECO` → В Matter отсутствует режим экосистемы, управление осуществляется в режиме `Авто`.
-* `СКОРОСТЬ` `ТИХИЙ` → В устройстве Matter отсутствует тихий режим работы вентилятора, управление осуществляется на уровне `Низкая`.
-* `СКОРОСТЬ` `ТУРБО` → У материи нет режима турбовентилятора, он регулируется как `Высокая`.
-* `SWING` `AUTO` → У объекта Matter нет функции автоматического качания, она назначена на включенное покачивание.
-* `BOOST` → Кондиционер Matter Room Air Conditioner не имеет блока управления режимом Boost, он представлен как дополнительная точка включения/выключения.
+- `MODE` `ECO` → В Matter нет системного режима Eco, он отображается как `Auto`, когда кондиционер предлагает `Auto`.
+- `SPEED` → см. ступени скорости вентилятора ниже.
+- `SWING` `AUTO` → В Matter нет автоматического качания, он отображается как качание влево/вправо или вверх/вниз, когда состояние качания содержит `VERTICAL`, но не `HORIZONTAL`. Matter предлагает только те направления качания, которые перечислены в состоянии качания; состояние качания, содержащее только `AUTO`, либо логическое состояние качания, предлагается как качание влево/вправо. Числовое состояние качания без `common.states` читается как такое логическое значение (0 - выключено, любое другое число - включено) и записывается как 0 / 1.
+- `BOOST` → Кондиционер Matter Room Air Conditioner не имеет блока управления режимом Boost, он представлен как дополнительная точка включения/выключения.
+- Вентилятор кондиционера следует за питанием и режимом кондиционера, поэтому контроллер Matter не может выключить его самостоятельно. На такой запрос возвращается ошибка. Пока кондиционер выключен, вентилятор сообщает текущую скорость 0 %.
+
+### Ступени скорости вентилятора (вентиляторы, воздухоочистители и кондиционеры, передаваемые в Matter)
+
+Matter предлагает не более режимов вентилятора `Low`, `Medium` и `High`, а также `Off` и `Auto`. Ступени, которые перечислены в состоянии `SPEED` (`QUIET` < `LOW` < `MEDIUM` < `HIGH` < `TURBO`), используются в этом порядке, поэтому каждый режим вентилятора Matter задаёт ровно одну ступень ioBroker:
+
+- Одна ступень → `High`. Две ступени → `Low` и `High`. Три ступени → `Low`, `Medium` и `High`.
+- Четыре или пять ступеней → `QUIET` объединяется со ступенью, стоящей выше, затем `TURBO` со ступенью, стоящей ниже, пока не останется три ступени. Объединённый `QUIET` отображается как `Low`, а объединённый `TURBO` как `High`; их можно задать только в ioBroker.
+- `Auto` предлагается только тогда, когда состояние `SPEED` содержит `AUTO`. Вентилятор, у которого состояние `SPEED` содержит `AUTO`, а ступеней нет, работает только в режиме Auto, в том числе при наличии состояния `SPEED_LEVEL`: запрос контроллера на ступень или процент получает ошибку.
+- `Off` и `High` предлагаются всегда, как того требует Matter. `Off` работает для отдельно стоящего вентилятора или воздухоочистителя с состоянием питания или уровня скорости; в остальных случаях на него возвращается ошибка.
+- При наличии и состояния `SPEED`, и состояния `SPEED_LEVEL` ступень `SPEED` определяет режим вентилятора. Уровень скорости отображается как заданный процент, только пока он находится в диапазоне этой ступени, а при работающем вентиляторе - как текущий процент. Диапазоны: `Low` 1-33 %, `Medium` 34-66 % и `High` 67-100 % при трёх ступенях; при двух ступенях `High` - 34-100 %, при одной ступени - 1-100 %.
+- Изменение от контроллера записывает только те состояния, которые ещё не соответствуют ему. Новый режим вентилятора записывает `SPEED`, а `SPEED_LEVEL` - только тогда, когда уровень выходит за пределы новой ступени. Новый процент записывает `SPEED_LEVEL`, а `SPEED` - только при смене ступени. Процент ровно 33, 66 или 100 % нельзя отличить от смены режима вентилятора, поэтому он записывается только тогда, когда уровень выходит за пределы ступени; отображаемый процент затем следует за уровнем.
+- Состояние `SPEED` без `common.states` или со значениями, которые не являются известными названиями скорости (например, числами), не даёт ступеней и никогда не записывается. Вентилятор тогда отображается по своему `SPEED_LEVEL`; без уровня выше 0 он показывается как `High`, если у него есть состояние питания, не равное выключено, и как `Off` для отдельно стоящего вентилятора без состояния питания. Такой вентилятор можно переключать только через его состояние питания или уровня скорости.
+- Вентилятор без состояния `SPEED_LEVEL` и с менее чем двумя ступенями отказывается от процента от 1 % до 99 %. Вентилятор со ступенями, но без уровня скорости, сообщает процент своей ступени (33, 66 или 100 %) как текущую скорость.
 
 ## Разработка
+
 ### Обновление зависимостей
+
 При обновлении зависимостей проекта (как в корневом каталоге `package.json`, так и в `src-admin/package.json`) всегда используйте следующую команду:
 
 ```bash
@@ -125,6 +177,7 @@ npm run npm
 Эта команда обновляет зависимости как в основном проекте, так и во внешнем административном интерфейсе, обеспечивая надлежащую синхронизацию файлов `package-lock.json`.
 
 ### Запуск тестов
+
 Все тесты написаны на TypeScript и выполняются напрямую без компиляции:
 
 ```bash
@@ -133,92 +186,96 @@ npm test
 
 Тесты находятся в каталоге `test/` и используют ts-node для прямого выполнения TypeScript.
 
-<!-- Заполнитель для следующей версии (в начале строки):
-
-### **РАБОТА В ПРОЦЕССЕ** -->
+<!--
+	Placeholder for the next version (at the beginning of the line):
+	### **WORK IN PROGRESS**
+-->
 
 ## Changelog
 ### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22.19.0 now
-* (@Apollon77) **IMPORTANT:** Node.js 22 is now the minimum required version
-* (@Apollon77) Matter robotic vacuum cleaners are now mapped to the ioBroker vacuumCleaner device type in controller mode, including run mode, cleaning mode, operational state and phase, cleaning progress and the pause and go-home commands
-* (@Apollon77) ioBroker vacuum cleaners can now be exposed to Matter as a robotic vacuum cleaner in bridge and device mode, with the run mode, cleaning mode, operational state and the pause and go-home commands. The cleaning phase and progress are not exposed in this direction, because Matter reports them per cleaning area and an ioBroker vacuum cleaner does not know its areas
-* (@Apollon77) Fixed several ioBroker states of a controller device never updating after the first read, because two states reading one Matter attribute silently replaced each other. This affected the actual-value states of lights, plugs, dimmers, locks and speakers
-* (@Apollon77) Fixed the Device Manager rendering every enum and text state of a device as a number field
-* (@tarikweiss/@Apollon77) Fixed the electrical power measurement of a bridged or device-mode device that reports current, voltage or frequency but no power: its accuracy list now also names active power, as the Matter specification requires
-* (@Apollon77) Fixed colour temperature commands from a Matter controller being dropped for CIE (xy) lights that have a colour temperature state, and failing with an error for those without one. CIE, colour temperature and hue/RGB lights now share one colour temperature handling that keeps the value within the range of the ioBroker state
-* (@Apollon77) Fixed hue and xy colour commands from a Matter controller arriving in ioBroker in Matter units instead of degrees or the 0..1 range, so a hue of 180° was written as 127°. An xy colour command now keeps the brightness of an RGB light and no longer changes the dimmer of a hue light. Fixed RGBW colours with a white part being reported to Matter with a wrong hue, saturation and xy colour
-* (@Apollon77) Door locks exposed to Matter now apply the Matter door lock authorization, such as the "no remote lock/unlock" operating mode, before the ioBroker lock is moved. The "unbolt" command now reaches ioBroker, "unlock" (also with a timeout) also opens the door on locks with an open state, and an auto-relock time set by a controller now locks the ioBroker lock
-* (@Apollon77) Fixed a light staying in identify mode and blinking until restart after a controller had triggered an identify effect, and a light that was off before identify sometimes staying on. Each identify effect (blink, breathe, okay, channel change) now has its own on/off pattern in steps of whole seconds; "finish" ends the effect after the current step and "stop" ends it at once
-* (@Apollon77) Matter levels are now converted the same way in all lights, speakers and pumps in both directions: Matter level 1 no longer becomes 0 % (which turned dimmers without a power state off), and ioBroker 0 % on a light, speaker or pump exposed to Matter turns it off without changing its Matter level. A start-up level of 0 % keeps its Matter meaning "minimum level of the device". Pump setpoints use the Matter scale of 0.5 % steps (level 200 = 100 %), so an ioBroker pump at 50 % was reported to controllers as 63.5 % before
-* (@Apollon77) Power (or mute) and level now work together for lights, speakers and pumps in both directions. Controller mode: level 0 turns the device off and the level state keeps the device level, so switching the power on again restores that level, and a level above 0 also turns an off or muted device on. For a level above its minimum level, a device is sent a level command "with on/off" where the device supports it, so it goes straight to the new level; other devices are turned on first and then moved. A speaker volume of 0 now mutes instead of moving to the minimum level, which kept a speaker with a minimum level of 1 audible, and a pump level of 0 now stops a pump with a minimum level of 1. Bridge and device mode: a device is now shown as off in Matter while its level is 0, a Matter "on" at level 0 also sets the level back to the last Matter level, and the "on" of a light level command "with on/off" now also switches the ioBroker power state on
-* (@Apollon77) RGB lights with a dimmer state now report the dimmer as their Matter level, instead of the brightness of the RGB colour, and colour commands from a Matter controller keep the brightness of the RGB colour. A hue light whose dimmer is 0 at start no longer reports the minimum level, so a Matter "on" restores the stored level, or 100 % when none is known, instead of 1 %
-* (@Apollon77) Fixed the mute state of a Matter speaker in controller mode never updating from the device and being written inverted
-* (@Apollon77) Fixed a blind with only a tilt set state failing to be exposed to Matter
-* (@Apollon77) Fixed the controller writing the last known value of settings such as the start-up on/off state back to the device every time a node was set up. A write the user makes to a controller state while the adapter is stopped is no longer sent at the next start
-* (@Apollon77) Sensors a Matter device exposes on child endpoints, such as the air quality, temperature and humidity of an air purifier, are now mapped as own ioBroker devices in controller mode
-* (@Apollon77) The raw Matter cluster data of such a child endpoint is now created below its own object only; the second copy below its parent, which was never updated again, is removed on the next start
-* (@Apollon77) Updated the type detector to v6, so the new device types it detects (air purifier, air quality, CO alarm, contact, electricity, fan, flow, pressure and pump) are recognized
-* (@Apollon77) Fan, air purifier, air quality, contact, flow, pressure and pump devices can now be exposed to Matter in bridge and device mode
-* (@Apollon77) Matter fan, air purifier, air quality, flow, pressure and pump devices are now mapped to their ioBroker device types in controller mode
-* (@Apollon77) Fixed smoke alarms without their own power source failing to map in controller mode
-* (@Apollon77) A smoke or CO alarm that reports its battery on the node's root endpoint now combines the alarm's own battery warning with the power source's charge level, instead of falling back to the charge level alone
-* (@Apollon77) Air quality readings are now converted between the unit a device reports and the unit the state declares, in both directions, so a sensor reporting a concentration in milligrams per cubic metre or in parts per billion no longer lands a thousand times off
-* (@Apollon77) Pressure and flow readings are converted from the unit the ioBroker state declares, so a sensor in Pa, kPa, bar, mmHg, inHg, psi or in litres per minute is no longer exposed to Matter at the wrong scale
-* (@Apollon77) Fixed a written value being remembered in the unit of the ioBroker object rather than the unit the adapter works in, so a current written in amperes was read back a thousand times too high until the device reported again
-* (@Apollon77) Fixed an error being logged for every Matter attribute that carries no value yet, such as the start-up level and colour temperature of a light; the state is now simply empty
-* (@Apollon77) A Matter fan without an on/off cluster now gets a power state derived from its fan mode, so it can be switched from ioBroker
-* (@Apollon77) Fixed adding one of the newly supported device types from a single state, which named that state wrongly and left the device without its required value
-* (@Apollon77) The controller mapping is now covered by an integration test that commissions a real Matter bridge, and it runs in CI
-* (@Apollon77) The bridge mapping is now covered by a test that replays an exported ioBroker object tree - aliases included - through the type detector and the to-matter converters, and pins the resulting Matter endpoints
-* (@Apollon77) The bridge mapping test also covers the device types the type detector added, and logs one line per device so a CI run shows which of them were mapped and to which Matter device types
-* (@Apollon77) The controller mapping test now also runs the ioBroker type detector over the states a Matter device creates, so every mapped device is pinned to the ioBroker device type those states describe, including the few where they describe none
-* (@Apollon77) Fixed a single-state RGB or RGBW device disappearing from a bridge when its colour state holds a value that is not a hex colour, such as an empty string; an unreadable colour is now reported once per value instead of on every change
-* (@Apollon77) **IMPORTANT:** Fixed the type detection never retrying without the configured type restriction. The retry handed the detector the options object the first attempt had already used, and the detector caches its pattern list and its checked patterns there, so the retry could only ever report nothing. A device whose states do not describe the type it is configured as is now detected as what those states do describe, which is reported as a type mismatch instead of passing silently. Such a device is still exposed as its single configured state, but check the log after updating: a bridge that mixes up a device type now says so
-* (@Apollon77) Fixed a bridged device staying in the bridge when its initialization failed, where it answered controllers with cluster defaults and no ioBroker state behind them; it is now removed from the bridge, as it already was when adding its endpoints failed
-* (@Apollon77) Fixed adding a single-state RGB or RGBW device, which named its state CIE or RGB instead of RGB or RGBW and so left the device without the state it needs
-* (@Apollon77) A thermostat or air conditioner detected only through its heating or cooling setpoint now declares the matching Matter capability, so its setpoint works instead of sitting at the cluster default. Devices already commissioned before this change may need to be re-added in ecosystems that cache the capability set
-* (@Apollon77) Fixed a rejected state write leaving the rejected value cached, and the Device Manager showing a value against the wrong unit
-* (@Apollon77) A bridged thermostat whose ioBroker state declares no temperature range no longer reports a 7 to 30 degree limit to Matter, so setpoints the device itself accepts are no longer rejected
+* (@Apollon77) **IMPORTANT:** Node.js 22.19.0 or newer is required
+* (@Apollon77) **IMPORTANT:** Pairing now checks the device attestation against the DCL (with a bundled copy for use without network) and refuses a device that fails. Devices with a test certificate need the setting "Allow test devices and custom/unofficial OTA updates" (renamed). The controller contacts the production and test DCL at start and once a day. Already paired devices are not affected
+* (@Apollon77) **IMPORTANT:** The files matter.js downloads move to `matter.<instance>.cache` and hand-imported OTA images to `matter.<instance>.custom-ota` on the first start. A folder that cannot be moved is logged and has to be moved by hand
+* (@Apollon77) **IMPORTANT:** Fixed the type detection retry without the configured type, which never worked. A device whose states describe another type is now logged as a type mismatch, so check the log after updating
+* (@Apollon77) Fans, air purifiers and air conditioners exposed to Matter: the fan modes follow the speed steps the `SPEED` state lists. **Behavior change:** a fan with only `MEDIUM` and `HIGH` shows `MEDIUM` as `Low`. See "Fan speed steps" in the Device Mapping Notes
+* (@Apollon77) Fans, air purifiers and air conditioners exposed to Matter: only the fan modes and swing directions the device states list are offered; others are refused with an error
+* (@Apollon77) Fixed the fan percent set by a controller not reaching air conditioners, and a fan that is on reporting `Off` when its speed is unknown
+* (@Apollon77) A controller that still shows old fan modes, swing options or thermostat modes after the update may need the device to be removed and added again
+* (@Apollon77) Blinds exposed to Matter now report their real movement (from `DIRECTION_ENUM` or `WORKING`, else from `ACTUAL`) instead of reaching the target at once. See "Blinds" in the Device Mapping Notes
+* (@Apollon77) Fixed the tilt Stop of a blind without a tilt stop button, and a blind with only a tilt set state not being exposed to Matter
+* (@Apollon77) Thermostats and air conditioners exposed to Matter: modes the device cannot run are refused, and setpoints are cropped to their limits. Fixed `MODE` `OFF`, `ECO` and the mode after `POWER` turns on. See "Thermostat modes" in the Device Mapping Notes
+* (@Apollon77) The `SPEED`, `SWING`, `AIRFLOW_DIRECTION` and `MODE` labels of fans, air purifiers, air conditioners and thermostats are read in any case. Fixed number `SWING` and `SPEED` states without `common.states`
+* (@Apollon77) A percent state with the value `null` is handled as unknown. **Behavior change:** in controller mode, a device state written as `null` no longer sends a command (before, `null` acted like `false`, e.g. it switched `ON` off)
+* (@Apollon77) Fixed sensors exposed to Matter reporting a state without value as 0 °C, 0 % or 0 lux; it is reported as unknown. The humidity of thermostats and air conditioners is limited to 100 %
+* (@Apollon77) Fixed the battery level of bridged devices: a value above the state maximum no longer prevents the device from being exposed, and a missing value is reported as unknown
+* (@Apollon77) Energy, power, current, voltage and frequency are reported in whole milli units; a missing or negative energy value is reported as unknown
+* (@Apollon77) Fixed the software version reported to controllers getting smaller on minor and major updates. It is now encoded as major, minor and patch in groups of three digits (1.3.1 becomes 1003001)
+* (@Apollon77) Fixed devices or bridges with long non-ASCII names not starting: names and labels are cut to the Matter limit in UTF-8 bytes
+* (@Apollon77) Matter levels are converted the same way for lights, speakers and pumps. Fixed Matter level 1 becoming 0 % (which turned dimmers off) and pump levels reported at the wrong scale
+* (@Apollon77) Ensure power (or mute) and level of lights, speakers and pumps work together in both directions: level 0 turns the device off, switching on restores the last level, and a speaker volume of 0 mutes
+* (@Apollon77) RGB lights with a dimmer report the dimmer as Matter level. Fixed a hue light with dimmer 0 at start turning on at 1 %
+* (@Apollon77) Fixed hue and xy colour commands from controllers being written in Matter units, and wrong colours reported for RGBW lights with white
+* (@Apollon77) Fixed colour temperature commands from controllers for CIE (xy) lights
+* (@Apollon77) Fixed a single-state RGB or RGBW device disappearing when its colour is not a hex value, and adding such a device naming its state wrongly
+* (@Apollon77) Fixed a light staying in identify mode after an identify effect; each effect has its own blink pattern
+* (@Apollon77) Door locks exposed to Matter apply the Matter door lock authorization, such as "no remote lock/unlock". Ensure "unbolt", "unlock" for locks with an open state, and auto-relock work
+* (@Apollon77) Robot vacuum cleaners: Matter robotic vacuum cleaners are mapped to the ioBroker vacuumCleaner type in controller mode, and ioBroker vacuum cleaners can be exposed to Matter (without cleaning phase and progress)
+* (@Apollon77) Robot vacuum cleaners exposed to Matter declare the DirectModeChange feature, as they accept mode changes while cleaning
+* (@Apollon77) Robot vacuum cleaners exposed to Matter report the end of a cleaning run with the OperationCompletion event
+* (@Apollon77) Updated the type detector to v6 and added its new device types (air purifier, air quality, CO alarm, contact, electricity, fan, flow, pressure, pump) in bridge/device mode and controller mode
+* (@Apollon77) Added the new states type detector v6 exposes on existing device types, such as signal strength, separate heating and cooling setpoints, valve position and filter condition
+* (@Apollon77) Added the Room Air Conditioner device type in controller and bridge/device mode
+* (@Apollon77) A thermostat or air conditioner detected only by a heating or cooling setpoint declares the matching Matter feature. Already commissioned devices may need to be added again
+* (@Apollon77) Fixed bridged thermostats without a declared range reporting 7 to 30 °C limits
+* (@Apollon77) Fixed Thermostat cooling setpoint changes from Matter being applied as heating setpoint
+* (@Apollon77) Fixed Matter hundredths values not being integer-encoded, and the Boost on/off of thermostats and air conditioners
+* (@Apollon77) Air quality readings are converted between the device unit and the state unit (e.g. mg/m³, ppb)
+* (@Apollon77) Pressure and flow readings are converted from the state unit (Pa, kPa, bar, mmHg, inHg, psi, l/min)
+* (@Apollon77) Fixed a bridged pump advertising the Lighting feature, so its setpoint can reach 0
+* (@tarikweiss/@Apollon77) Fixed the power measurement accuracy list of devices that report current, voltage or frequency but no power
 * (@Apollon77) Fixed the electrical frequency of bridged devices being reported ten times too low after its first change
-* (@Apollon77) Fixed a boolean written to a numeric state becoming an invalid value instead of 1 or 0
-* (@Apollon77) The ioBroker device model now covers the new states type detector v6 exposes on existing device types, such as signal strength, on-time countdown, separate heating and cooling setpoints, valve position, filter condition and alarm severity
-* (@Apollon77) Fixed several memory leaks: ioBroker device instances that were built but not adopted stayed registered with the state subscription manager, and listeners, timers, pending locks and custom state bookkeeping were not always released on teardown
-* (@Apollon77) Network visualization data is no longer assembled, and neither it nor Thread diagnostics data is serialized and sent, while no admin UI is listening
-* (@Apollon77) Updated matter.js to 0.18.0 and migrated the controller to its ClientNode API
-* (@Apollon77) The files matter.js downloads (OTA images, certificates, vendor data) now live in `matter.<instance>.cache` beside the instance data directory, and the folder for hand-imported OTA images moves to `matter.<instance>.custom-ota`. Both are moved on the first start; a folder that cannot be moved, for example because its target already exists, is reported in the log and has to be sorted out by hand. A custom OTA path that pointed into the old folder keeps working
-* (@Apollon77) The raw cluster states of a paired node are now filled from the values it reported before, also while the node is not connected
-* (@Apollon77) Changing the subscription interval of a paired node no longer reconnects it
-* (@Apollon77) Pairing a device with a wrong pairing code now says so, instead of showing a generic commissioning error that cannot be told apart from an unreachable device
-* (@Apollon77) Pairing failures now give a specific reason when the device was not found in the network or is already paired with this controller
-* (@Apollon77) Pairing with an address from the Visu app now falls back to discovering the device when that address is outdated
-* (@Apollon77) A node whose device does not answer can now be removed; the adapter tells you when the device could not be told to leave and may need a factory reset
-* (@Apollon77) A software update is no longer started on a node that is offline or already updating, including after an adapter restart during an update
-* (@Apollon77) The connection state of a paired node and of its devices no longer switches to offline while the controller only re-establishes a lost connection; they go offline when the device is known to be unreachable. After an adapter start, or after the node was disabled, it shows as online only once the device has reported its current state. The Device Manager still shows the node as disconnected while it reconnects
-* (@Apollon77) A paired node whose device leaves the fabric on its own, for example after a factory reset or when another controller removes it, is now removed together with its objects, instead of staying behind as a node whose commands fail
-* (@Apollon77) The raw event states of a controller device are now created for the events its clusters support. They were only created from the EventList attribute, which current devices no longer report, so most devices had none
-* (@Apollon77) Changes made in the admin while the adapter starts are now applied once the start is done, instead of being missed until the next change or restart
-* (@Apollon77) A robot vacuum cleaner exposed to Matter now reports the end of a cleaning run with the OperationCompletion event the device type requires, including the error a run ended in
-* (@Apollon77) A bridged pump no longer advertises the Matter Lighting feature on its level control, so its speed setpoint can reach zero as intended
-* (@Apollon77) Fix a paired node keeping its old ioBroker mapping until the adapter restarts when one of its endpoints changes its device type
-* (@Apollon77) The ioBroker structure of a paired node is now rebuilt once the device has finished reporting a change, so a bridge whose new devices arrive in several reports in a row is rebuilt once with all of them. The rebuild waits at most 10 seconds after the first change
-* (@Apollon77) Fix leftover observers when a node is removed
-* (@Apollon77) A second discovery request joins the running discovery instead of starting a competing one
-* (@Apollon77) Add support for the Room Air Conditioner device type (controller and bridge/device mode) mapped to the ioBroker airCondition type
-* (@Apollon77) Fix Thermostat cooling setpoint changes from Matter being applied as heating setpoint
-* (@Apollon77) Add a request timeout to the license verification API calls
-* (@Apollon77) Ensure Matter hundredths values are integer-encoded and fix Boost on/off coercion and initial sync for Thermostat/Air Conditioner devices
-* (@Apollon77) Added Battery Saver Mode (Matter LIT ICD) management for controller nodes: a status indicator on the device card and a dialog to switch modes, with a resync option for a device stuck offline
-* (@Apollon77) Long Idle Time devices no longer delay periodic processing of the other nodes
-* (@Apollon77) Thread topology data is refreshed periodically, so the network visualization no longer drifts on a long running adapter
-* (@Apollon77) Added automatic time synchronization for controller nodes that support the Matter TimeSynchronization cluster (can be disabled in the settings)
-* (@Apollon77) Added Enhanced Thread diagnostics (tries to get data from BRs when credentials are known or REST API is available)
-* (@Apollon77) Added options to store multiple Thread and WiFi credentials to use in commissioning and Visualization
-* (@Apollon77) Optimizations and Improvements for the Thread and WiFi visualizations
+* (@Apollon77) Fixed a bridged device whose initialization failed staying in the bridge
+* (@Apollon77) Fixed adding a newly supported device type from a single state
+* (@Apollon77) Fixed a written value being cached in the unit of the object (e.g. a current in A read back 1000 times too high)
+* (@Apollon77) Fixed a rejected state write leaving the value cached, and the Device Manager showing a wrong unit
+* (@Apollon77) Fixed a boolean written to a numeric state not becoming 1 or 0
+* (@Apollon77) Fixed an error being logged for Matter attributes without a value
+* (@Apollon77) Fixed the Device Manager showing enum and text states as number fields
+* (@Apollon77) Fixed several memory leaks on device teardown
+* (@Apollon77) Controller: fixed the actual-value states of lights, plugs, dimmers, locks and speakers not updating after the first read
+* (@Apollon77) Controller: fixed the speaker mute state not updating and being written inverted
+* (@Apollon77) Controller: fixed settings such as the start-up on/off state being written to the device at every setup. **Behavior change:** a write made while the adapter is stopped is no longer sent at the next start
+* (@Apollon77) Controller: fixed smoke alarms without their own power source failing to map
+* (@Apollon77) Controller: smoke and CO alarms combine their own battery warning with the charge level of the node's power source
+* (@Apollon77) Controller: sensors on child endpoints, such as the air quality of an air purifier, are mapped as their own devices
+* (@Apollon77) Controller: the raw cluster data of a child endpoint is created only once; the stale copy is removed on the next start
+* (@Apollon77) Controller: a Matter fan without an on/off cluster gets a power state from its fan mode
+* (@Apollon77) Controller: raw event states are created for all events the clusters support, and carry the absolute event time when matter.js can resolve it
+* (@Apollon77) Controller: raw cluster states are filled from the last reported values, also while the node is offline
+* (@Apollon77) Controller: a node is shown offline only when the device is known to be unreachable, not while it reconnects
+* (@Apollon77) Controller: a node whose device leaves the fabric on its own (e.g. after a factory reset) is removed with its objects
+* (@Apollon77) Controller: fixed a node keeping its old mapping until restart when an endpoint changes its device type
+* (@Apollon77) Controller: the node structure is rebuilt once after a series of changes, at most 10 seconds after the first
+* (@Apollon77) Controller: changing the subscription interval no longer reconnects the node
+* (@Apollon77) Fixed leftover observers when a node is removed
+* (@Apollon77) Fixed imported custom OTA files not being offered until restart when the controller was enabled at runtime
+* (@Apollon77) Pairing errors name the reason: wrong pairing code, device not found, or already paired
+* (@Apollon77) Pairing with an outdated address from the Visu app falls back to discovery
+* (@Apollon77) A second discovery request joins the running discovery
+* (@Apollon77) A node whose device does not answer can be removed
+* (@Apollon77) A software update is no longer started on a node that is offline or already updating
+* (@Apollon77) Ensure admin changes made during the adapter start are applied
+* (@Apollon77) Added Battery Saver Mode (Matter LIT ICD) management for controller nodes
+* (@Apollon77) Long Idle Time devices no longer delay the processing of other nodes
+* (@Apollon77) Added automatic time synchronization for controller nodes that support it (can be disabled in the settings)
+* (@Apollon77) Added Enhanced Thread diagnostics (from border routers when credentials are known or a REST API is available)
+* (@Apollon77) Added options to store multiple Thread and WiFi credentials for commissioning and visualization
+* (@Apollon77) Thread topology data is refreshed periodically, and visualization data is only built and sent while an admin UI is open
+* (@Apollon77) Optimizations and improvements for the Thread and WiFi visualizations
+* (@Apollon77) Added a request timeout to the license verification
+* (@Apollon77) Updated matter.js to 0.18.1
+* (@Apollon77) Added tests for the bridge and controller mappings (replaying an exported object tree, commissioning a real Matter bridge) that run in CI
 * (@GermanBluefox) Updated GUI to React 19
-* (@Apollon77) Fixed sensors exposed to Matter reporting a state that changed to no value as a measurement: a temperature became 0 °C, a humidity 0 %, a brightness 0 lux. Temperature and humidity sensors, the humidity of thermostats and air conditioners, illuminance and motion sensors now report such a value as unknown. Pumps also report an unknown temperature, pressure or flow instead of keeping the last value. A humidity state without a value at start is reported as unknown instead of 0 %, and the humidity of a thermostat or air conditioner is limited to 100 %
-* (@Apollon77) Fixed the battery level of a bridged or device-mode device: a value above the maximum of its state no longer keeps the device from being exposed, and a battery state without a value is reported as unknown instead of an invalid number
-* (@Apollon77) Energy, power, current, voltage and frequency are now reported to Matter in whole milli units, and the energy reading carries the time it was reported. An energy state without a value is reported as unknown instead of 0 Wh, and a negative one is reported as unknown instead of being rejected
 
 ### 1.3.1 (2026-07-23)
 * (@Apollon77) Fix Attribute Polling

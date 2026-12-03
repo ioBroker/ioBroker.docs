@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.snapmaker-u1/README.md":{"title":{"en":"ioBroker.snapmaker-u1"},"content":"en/adapterref/iobroker.snapmaker-u1/README.md"},"en/adapterref/iobroker.snapmaker-u1/README-German.md":{"title":{"en":"ioBroker.snapmaker-u1"},"content":"en/adapterref/iobroker.snapmaker-u1/README-German.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.snapmaker-u1/README.md":{"title":{"en":"ioBroker.snapmaker-u1"},"content":"en/adapterref/iobroker.snapmaker-u1/README.md"},"en/adapterref/iobroker.snapmaker-u1/README-German.md":{"title":{"en":"ioBroker.snapmaker-u1"},"content":"en/adapterref/iobroker.snapmaker-u1/README-German.md"},"en/adapterref/iobroker.snapmaker-u1/docs/spoolman.md":{"title":{"en":"Native Spoolman integration"},"content":"en/adapterref/iobroker.snapmaker-u1/docs/spoolman.md"}}}
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.snapmaker-u1/README.md
 title: ioBroker.snapmaker-u1
-hash: a00gVtdvnPgYY8WqXYDHl5ZXK9YOML46G/q8ExtI4+U=
+hash: L+ofApYXROgCo0IbhFWvr/mIif3NjUZenM2uoPtZDN0=
 ---
 ![Логотип](../../../en/adapterref/iobroker.snapmaker-u1/admin/snapmaker-u1.png)
 
@@ -31,7 +31,7 @@ hash: a00gVtdvnPgYY8WqXYDHl5ZXK9YOML46G/q8ExtI4+U=
 
 Управление вентилятором через верхнюю крышку: введите числовое значение в процентах (0–100, `ack=false`) к `printer.cover.circulation.speed` или `printer.cover.exhaust.speed` Команды передаются последовательно и подтверждаются последующим запросом состояния принтера. Оба вентилятора были протестированы в реальных условиях с изменением на пять процентных пунктов и восстановлены. Автоматизация прошивки может впоследствии изменить скорость вращения вентиляторов. Недопустимые значения отклоняются.
 
-Включите **интеграцию со Spoolman** для чтения информации о материале дорожки AFC, названии нити, цвете, идентификаторе катушки, флаге загрузки и статусе необработанных данных для дорожек 0–3, а также текущей дорожки AFC и флага ошибки. Статус подключения Spoolman в Moonraker и активный идентификатор катушки отображаются в разделе `printer.spoolman` Эти значения считываются через Moonraker; прямое подключение к Spoolman не настроено. Данный адаптер не создает назначений для спулов и не формирует отчетов о потреблении.
+Включите **интеграцию Spoolman**, чтобы считывать материал полосы AFC, название филамента, цвет, ID катушки, флаг загрузки и исходный статус для полос 0-3, а также текущую полосу AFC и флаг ошибки. Статус подключения Moonraker к Spoolman и ID активной катушки доступны в `printer.spoolman`. Метаданные AFC и состояние моста считываются через Moonraker. Настройте необязательный прямой сервис API Spoolman для весов и уведомлений в `snapmaker-u1.N.spoolman`; см. [настройку и миграцию](/#/docs/adapterref/iobroker.snapmaker-u1/docs/spoolman.md). Этот адаптер не записывает назначения катушек и отчёты о расходе.
 
 Проверка возможности опроса состояния только для чтения была проведена на PAXX12. `2.0.0-paxx12-24`:
 
@@ -83,8 +83,8 @@ hash: a00gVtdvnPgYY8WqXYDHl5ZXK9YOML46G/q8ExtI4+U=
 
 | Параметр                        | Описание                                                                                                       |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Хост или IP-адрес Moonraker     | Имя хоста или локальный IP-адрес принтера. Не указывайте. `http://` или тропа.                                  |
-| Порт Мунрейкер                  | Порт HTTP Moonraker; `7125` по умолчанию.                                                                       |
+| Хост или IP-адрес Moonraker     | Имя хоста или локальный IP-адрес принтера. Не указывайте. `http://` или тропа.                                 |
+| Порт Мунрейкер                  | Порт HTTP Moonraker; `7125` по умолчанию.                                                                      |
 | Режим прошивки                  | Автоматическое определение, оригинальная прошивка или PAXX12.                                                  |
 | Истекло время ожидания запроса  | Максимальная продолжительность одного запроса Moonraker, в секундах.                                           |
 | Интервал опроса                 | Время между медицинскими осмотрами, в секундах.                                                                |
@@ -101,7 +101,7 @@ hash: a00gVtdvnPgYY8WqXYDHl5ZXK9YOML46G/q8ExtI4+U=
 | `printer.info.hostname`                                                                               | нить                       | Имя хоста, указанное программой Moonraker.                                                                                                                   |
 | `printer.info.firmware`                                                                               | нить                       | Версия программного обеспечения Klipper, возвращаемая конечной точкой информации о принтере Moonraker.                                                       |
 | `printer.info.status`                                                                                 | нить                       | Сообщение о состоянии принтера, полученное от Moonraker.                                                                                                     |
-| `printer.info.klippyState`/`.ready` /`.lastError`                                                     | строка/логическое значение | Состояние Klipper, готовность и последняя ошибка подключения.                                                                                                |
+| `printer.info.klippyState` / `.ready` / `.lastError`                                                  | строка/логическое значение | Состояние Klipper, готовность и последняя ошибка подключения.                                                                                                |
 | `printer.info.lastUpdate`                                                                             | число                      | Временная метка последнего успешного запроса.                                                                                                                |
 | `printer.job.filename`, `.duration`, `.totalDuration`, `.message`, `.displayMessage`                  | строка/число               | Текущий файл, прошедшая/общая продолжительность и сообщения принтера.                                                                                        |
 | `printer.job.slicer`, `.slicerVersion`, `.slicerEstimatedDuration`                                    | строка/число               | Метаданные слайсера, извлеченные программой Moonraker из файла G-кода.                                                                                       |
@@ -110,25 +110,25 @@ hash: a00gVtdvnPgYY8WqXYDHl5ZXK9YOML46G/q8ExtI4+U=
 | `printer.job.filePosition`, `.fileProgress`, `.lastCompletedFile`                                     | число/строка               | Позиция байта G-кода, ход выполнения файла и последний файл, завершенный в режиме реального времени.                                                         |
 | `printer.motion.position.x`, `.y`, `.z`                                                               | число                      | Текущие координаты рабочей головки, сообщаемые программой Moonraker, в мм.                                                                                   |
 | `printer.motion.maxVelocity`, `.maxAcceleration`, `.commandedSpeed`, `.speedFactor`, `.flowFactor`    | число                      | Ограничения движения (только для чтения), последняя заданная скорость, коэффициенты скорости и потока.                                                       |
-| `printer.tools.tool0` …`.tool3`                                                                       | число/строка               | Включает в себя данные о мощности нагревателя (только для чтения), опережении давления и телеметрии сглаживания времени (если таковые имеются).              |
+| `printer.tools.tool0` … `.tool3`                                                                      | число/строка               | Включает в себя данные о мощности нагревателя (только для чтения), опережении давления и телеметрии сглаживания времени (если таковые имеются).              |
 | `printer.bed.power`                                                                                   | число                      | Выходная мощность нагревателя подложки (только для чтения) в процентах.                                                                                      |
-| `printer.fans.*` /`printer.sensors.*`                                                                 | число                      | Динамически обнаруживаемые данные телеметрии вентилятора/оборотов и температуры в режиме только для чтения.                                                  |
-| `printer.control.home.all`, `.x`, `.y`, `.z`                                                          | логическая кнопка          | Писать `true` Для возврата всех осей или выбранной оси в исходное положение. Сброс настроек. `false`.                                                         |
+| `printer.fans.*` / `printer.sensors.*`                                                                | число                      | Динамически обнаруживаемые данные телеметрии вентилятора/оборотов и температуры в режиме только для чтения.                                                  |
+| `printer.control.home.all`, `.x`, `.y`, `.z`                                                          | логическая кнопка          | Писать `true` Для возврата всех осей или выбранной оси в исходное положение. Сброс настроек. `false`.                                                        |
 | `printer.control.jog.step`                                                                            | число                      | Расстояние бега в мм (0,1–25).                                                                                                                               |
 | `printer.control.jog.speed`                                                                           | число                      | Скорость бега трусцой в мм/с (1–100).                                                                                                                        |
-| `printer.control.jog.xPositive`, `.xNegative`, `.yPositive`, `.yNegative`, `.zPositive`, `.zNegative` | логическая кнопка          | Писать `true` Перемещение с заданным шагом и скоростью. Сброс настроек. `false`.                                                                              |
-| `printer.control.job.pause`, `.resume`, `.cancel`                                                     | логическая кнопка          | Писать `true` Для управления текущей печатью, когда это позволяет текущее состояние. Сбрасывает значение. `false`.                                            |
+| `printer.control.jog.xPositive`, `.xNegative`, `.yPositive`, `.yNegative`, `.zPositive`, `.zNegative` | логическая кнопка          | Писать `true` Перемещение с заданным шагом и скоростью. Сброс настроек. `false`.                                                                             |
+| `printer.control.job.pause`, `.resume`, `.cancel`                                                     | логическая кнопка          | Писать `true` Для управления текущей печатью, когда это позволяет текущее состояние. Сбрасывает значение. `false`.                                           |
 | `printer.control.safety.enabled`                                                                      | логический                 | `true` только при явном выборе режима PAXX12.                                                                                                                |
 | `printer.control.safety.homingAllowed`, `.joggingAllowed`, `.jobControlAllowed`                       | логический                 | Информация о текущей доступности взята из последнего статуса Moonraker. Каждый запрос проверяется еще раз перед отправкой.                                   |
 | `printer.control.safety.reason`                                                                       | нить                       | Причина недоступности управления или напоминание о необходимости повторной проверки отдельных запросов.                                                      |
-| `printer.control.lastCommand` /`printer.control.lastError`                                            | нить                       | Идентификатор последнего принятого управляющего состояния / причина последнего отклоненного или неудачного запроса.                                          |
-| `printer.control.toolhead.change.e0` …`.e3`                                                           | логическая кнопка          | Изменения и загрузка выбранной полосы AFC происходят только при наличии соответствующих условий. `CHANGE_TOOL` Возможность обнаружена.                        |
-| `printer.control.toolhead.unload.e0` …`.e3`                                                           | логическая кнопка          | Разгрузка выбранной полосы AFC происходит только при совпадении условий. `LANE_UNLOAD` Возможность обнаружена.                                                |
-| `printer.control.tools.tool0.target` …`.tool3.target`                                                 | число                      | Запрошенное целевое значение для одного экструдера; перед отправкой проверяются пределы Klipper во время выполнения.                                         |
-| `printer.control.extrusion.distance` /`.speed`                                                        | число                      | Величина экструзии вручную (0,1–10 мм) / скорость (0,1–10 мм/с).                                                                                             |
-| `printer.control.extrusion.extrude` /`.retract`                                                       | логическая кнопка          | После успешного прохождения всех проверок безопасности в режиме реального времени, активный нагревательный инструмент выдавливается или втягивается вручную. |
-| `printer.control.toolhead.capabilities.*`                                                             | логическое значение/строка | Обнаружены макросы и поддерживаются дополнительные действия; проверено наличие парковочных мест. `false` в версии 0.0.4.                                      |
-| `printer.control.toolhead.safety.*` /`.diagnostics.*`                                                 | логическое значение/строка | Текущая доступность команд, причина диагностики и последний неудачный/отклоненный запрос на использование инструментальной головки.                          |
+| `printer.control.lastCommand` / `printer.control.lastError`                                           | нить                       | Идентификатор последнего принятого управляющего состояния / причина последнего отклоненного или неудачного запроса.                                          |
+| `printer.control.toolhead.change.e0` … `.e3`                                                          | логическая кнопка          | Изменения и загрузка выбранной полосы AFC происходят только при наличии соответствующих условий. `CHANGE_TOOL` Возможность обнаружена.                       |
+| `printer.control.toolhead.unload.e0` … `.e3`                                                          | логическая кнопка          | Разгрузка выбранной полосы AFC происходит только при совпадении условий. `LANE_UNLOAD` Возможность обнаружена.                                               |
+| `printer.control.tools.tool0.target` … `.tool3.target`                                                | число                      | Запрошенное целевое значение для одного экструдера; перед отправкой проверяются пределы Klipper во время выполнения.                                         |
+| `printer.control.extrusion.distance` / `.speed`                                                       | число                      | Величина экструзии вручную (0,1–10 мм) / скорость (0,1–10 мм/с).                                                                                             |
+| `printer.control.extrusion.extrude` / `.retract`                                                      | логическая кнопка          | После успешного прохождения всех проверок безопасности в режиме реального времени, активный нагревательный инструмент выдавливается или втягивается вручную. |
+| `printer.control.toolhead.capabilities.*`                                                             | логическое значение/строка | Обнаружены макросы и поддерживаются дополнительные действия; проверено наличие парковочных мест. `false` в версии 0.0.4.                                     |
+| `printer.control.toolhead.safety.*` / `.diagnostics.*`                                                | логическое значение/строка | Текущая доступность команд, причина диагностики и последний неудачный/отклоненный запрос на использование инструментальной головки.                          |
 
 ## Разработка
 
@@ -160,13 +160,23 @@ npm run build
 3. Перед включением управления необходимо проверить полезную нагрузку и возможности Moonraker на физическом устройстве U1 с оригинальной прошивкой.
 4. Расширьте возможности автоматизированного тестирования данных о печати, материалах и носителях.
 5. Проверьте завершение работы и перезапуск в компактном режиме.
-6. При необходимости добавьте прямой доступ к инвентарю Spoolman.
+6. Завершите аппаратную приемку нативного сервиса Spoolman до переключения на устаревший скрипт.
 
 ## Отказ от ответственности
 
 Snapmaker и U1 являются товарными знаками соответствующих владельцев. Это независимый общественный проект, не связанный с компанией Snapmaker и не получивший от неё поддержки.
 
+## Нативная интеграция Spoolman
+
+См. [настройку Spoolman, состояния и безопасную миграцию VIS](/#/docs/adapterref/iobroker.snapmaker-u1/docs/spoolman.md). Устаревший скрипт остаётся активным до успешной аппаратной приемки; нативные уведомления Telegram по умолчанию отключены. Виджеты VIS должны использовать состояния нативного адаптера напрямую.
+
 ## Changelog
+
+### 0.0.14 (2026-11-24)
+
+- (Negalein) Add native four-lane Spoolman API monitoring and configurable Telegram warnings. Publish data exclusively under `snapmaker-u1.N.spoolman`; migrate own VIS HTML Widget to these native states.
+- (Negalein) Fix readable camera labels, reset Spoolman health on disconnect/stop, and refresh weights every 30 seconds by default.
+- Live Telegram delivery and the three VIS widgets still require acceptance on the active server.
 
 ### 0.0.13 (2026-11-20)
 
@@ -191,10 +201,6 @@ Snapmaker и U1 являются товарными знаками соотве�
 ### 0.0.8 (2026-11-15)
 
 - (Negalein) Add the separate German README for GitHub and npm.
-
-### 0.0.7 (2026-11-15)
-
-- (Negalein) Publish the complete compiled adapter bundle for the ETA and diagnostic telemetry update.
 
 Older entries are available in CHANGELOG_OLD.md.
 

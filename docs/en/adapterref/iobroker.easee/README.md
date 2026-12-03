@@ -23,7 +23,7 @@ Adapter to connect [Easee Wallboxes](https://easee.com/).
 
 - Node.js 22.19.0 or newer
 - ioBroker js-controller 7.2.2 or newer
-- ioBroker Admin 7.7.22 or newer
+- ioBroker Admin 8.3.15 or newer
 
 ## Help
 
@@ -31,22 +31,31 @@ Adapter to connect [Easee Wallboxes](https://easee.com/).
 
 Cloud is the default connection mode. Choose **Easee Cloud** or
 **Bluetooth (local)** in the adapter settings. Cloud mode uses your Easee
-account. Bluetooth mode connects directly to chargers configured in the
-Device Manager on the Connection tab. Use it to add, edit, and remove local
-chargers; Bluetooth mode does not log in to Cloud or switch to Cloud
-automatically. Enter each charger's serial number and Bluetooth PIN (not
-your Easee account password), then save the settings and restart the adapter.
-An optional name is only an ioBroker label. The PIN is stored encrypted in the
-adapter configuration.
+account. In the adapter's Connection settings, click the **+** next to Easee
+Cloud credentials to add a **Custom login/password** credential directly. You
+can also add one under **Admin Settings → Credentials**. Select it, save the
+settings, and restart the adapter. Existing Easee Cloud credentials are
+not migrated automatically; re-enter them in the central Credentials settings.
+The old adapter-config values are kept until the first successful Cloud login,
+then cleared. Bluetooth mode connects directly to
+chargers configured in the Device Manager on the Connection tab. Use it to add,
+edit, and remove local chargers; Bluetooth mode does not log in to Cloud or
+switch to Cloud automatically. Enter each charger's serial number and Bluetooth
+PIN (not your Easee account password), then save the settings and restart the
+adapter. An optional name is only an ioBroker label. The PIN is stored
+encrypted in the adapter configuration.
 
-The charger must be in Bluetooth range and available for a local connection.
-The **Advanced Bluetooth functions** tab shows Bluetooth status and
-connection method and offers an optional manual search. Search results do not configure chargers or
-replace the required serial number and PIN. Bluetooth mode does not provide
-Cloud-only information such as site prices, session history, or authorization
-token details. Only datapoints supported by the selected connection mode are
-exposed; unsupported adapter-created datapoints are removed after switching
-modes. For setup, compatibility, and troubleshooting, see the
+Bluetooth must be enabled on the device running ioBroker, and ioBroker must be
+allowed to use its Bluetooth adapter. The **Advanced Bluetooth functions** tab
+shows Bluetooth status and offers an optional search for nearby Easee chargers.
+A search result confirms that a device was detected, but does not guarantee a
+connection or configure the charger; enter its serial number and Bluetooth PIN
+in the Device Manager. If connection fails, check the range and charger
+availability, and close other Bluetooth clients. Bluetooth mode does not
+provide Cloud-only information such as site prices, session history, or
+authorization token details. Only datapoints supported by the selected
+connection mode are exposed; unsupported adapter-created datapoints are removed
+after switching modes. For setup, compatibility, and troubleshooting, see the
 [Bluetooth guide](/#/docs/adapterref/iobroker.easee/docs/bluetooth.md).
 
 ### Charger status and controls
@@ -99,6 +108,14 @@ This adapter would not have been possible without the great work of @Newan (http
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 4.2.0 (2026-11-29)
+- (Voodoo2man) Updated the ioBroker testing dependency to 6.3.4.
+- (Voodoo2man) Added automatic Linux BlueZ pairing for configured chargers, including after a configuration restore, and removed their bonds when deleted.
+
+### 4.1.2 (2026-11-28)
+- (Voodoo2man) Migrated Easee Cloud login settings to central Credentials; existing users must re-enter them once.
+- (Voodoo2man) Raised the minimum supported Admin version to 8.3.15.
+
 ### 4.1.1 (2026-11-22)
 - (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
 
@@ -109,15 +126,6 @@ This adapter would not have been possible without the great work of @Newan (http
 ### 4.0.1 (2026-11-15)
 - (Voodoo2man) Fixed repository-checker findings and improved automatic Bluetooth binding selection, timer cleanup, and bounded shutdown handling (up to 10 seconds).
 - (Voodoo2man) Limited the displayed charging power to two decimal places in the Device Manager card.
-
-### 4.0.0 (2026-11-10)
-- (Voodoo2man) Added optional local Bluetooth connectivity alongside Cloud, with charger discovery and setup through the Device Manager.
-- (Voodoo2man) Improved Cloud status and session updates, charger controls, and Bluetooth charger configuration saving.
-
-### 3.2.0 (2026-11-07)
-- (Voodoo2man) Added the ability to change the charger name through the writable `<chargerId>.name` state.
-- (Voodoo2man) Replaced the adapter icon.
-- (Voodoo2man) Added an authorization token datapoint that is cleared when charging starts and set after the session, with a separate owner-name datapoint.
 
 ## Donation
 [![](https://www.paypalobjects.com/de_DE/DE/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=L55UBQJKJEUJL)

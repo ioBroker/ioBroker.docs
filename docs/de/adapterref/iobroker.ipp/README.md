@@ -3,12 +3,12 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.ipp/README.md
 title: ioBroker Internet Printing Protocol
-hash: PjVqH5+X037kpTEnqw4SxSnl9LKebt524OVGM2mK1fg=
+hash: Q4WKzNtGJzWQcVwjYWcrmEqHIIXHIKnJTM9+5HAwVcQ=
 ---
 # ioBroker Internet Printing Protocol
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.ipp.svg)
-![Downloads](https://img.shields.io/npm/dm/iobroker.ipp.svg)
+![Anzahl der Installationen](https://iobroker.live/badges/ipp-installed.svg)
 
 ![Illustration zur Netzwerkdruckerüberwachung](../../../en/adapterref/iobroker.ipp/admin/ipp-banner.jpg)
 
@@ -22,19 +22,27 @@ Es werden Node.js 22 oder neuer, Admin 8.2.0 oder neuer und js-controller 7.2.2 
 
 ## Konfiguration
 
-Konfigurieren Sie das Abfrageintervall und das Anforderungstimeout oben auf der Adapterkonfigurationsseite. Fügen Sie Drucker unten mithilfe des Geräte-Managers hinzu und verwalten Sie diese. Verwenden Sie die Aktionen **„Drucker hinzufügen“** , **„Bearbeiten** “ und „ **Entfernen** “. Die Druckerkarten zeigen den konfigurierten Host, den aktuellen Verbindungsstatus und das Modell an, sobald diese gemeldet werden. Beim Entfernen eines Druckers oder bei der Bereinigung älterer Systeme behält der Adapter einen Objekt-Unterbaum bei, falls ein untergeordnetes Element einen bestimmten Status aufweist. `common.custom` Einstellungen und Protokolle geben eine Warnung aus. Ein entfernter Drucker wird nicht mehr abgefragt, daher können gespeicherte Werte veralten. Nach dem Übertragen oder Entfernen der benutzerdefinierten Einstellungen sollten die gespeicherten Objekte bei Bedarf manuell gelöscht werden.
+Konfigurieren Sie das Abfrageintervall und das Anforderungs-Timeout oben auf der Konfigurationsseite des Adapters. Fügen Sie Drucker darunter im Device Manager hinzu und verwalten Sie sie. Verwenden Sie dessen Aktionen **Drucker hinzufügen**, **Drucker suchen**, **Bearbeiten** und **Entfernen**. Die Druckerkarten zeigen den konfigurierten Host, den aktuellen Verbindungsstatus und, sofern gemeldet, das Modell an. Beim Entfernen eines Druckers oder bei der Bereinigung von Altbeständen behält der Adapter einen Objektbaum bei, wenn ein untergeordneter Datenpunkt `common.custom`-Einstellungen hat, und schreibt eine Warnung ins Protokoll. Ein entfernter Drucker wird nicht mehr abgefragt, daher können beibehaltene Werte veralten. Wenn Sie die benutzerdefinierten Einstellungen übertragen oder entfernt haben, können Sie die beibehaltenen Objekte bei Bedarf manuell löschen.
 
-Druckerkonfigurationen werden pro Adapterinstanz in einem gesicherten Dateispeicher abgelegt (zum Beispiel unter `ipp.0/printer-config.json` Daher können durch das Speichern anderer Instanzeinstellungen im Adminbereich gleichzeitig vorgenommene Änderungen im Geräte-Manager nicht überschrieben werden. `native.printers` Konfigurationen und instanzspezifische Legacy-Konfigurationen werden gespeichert unter `ipp.0.info.printerConfig/printers.json` werden beim ersten Start automatisch migriert. Die vorherigen Daten wurden gemeinsam genutzt. `ipp/printer-config.json` Die Datei wird nicht automatisch migriert, da die zugehörige Instanz nicht sicher ermittelt werden kann. Stellen Sie die Druckerliste über den Geräte-Manager der entsprechenden Instanz wieder her. Vorhandene Drucker mit der alten ID `info` bleiben unabhängig von der Groß- und Kleinschreibung verwendbar; neue Drucker können nicht verwenden `info` in jeder Groß- und Kleinschreibung.
+Druckerkonfigurationen verwenden pro Instanz einen gesicherten Dateispeicher (zum Beispiel `ipp.0/printer-config.json`). Alte `native.printers`- und pro Instanz gespeicherte Dateien werden automatisch migriert. Die bisherige gemeinsame `ipp/printer-config.json` muss manuell über den Device Manager der entsprechenden Instanz wiederhergestellt werden. Bestehende `info`-IDs bleiben weiterhin nutzbar, neue Drucker können jedoch `info` nicht verwenden.
 
-| Einstellung               | Beschreibung                                                                                                                                                                                                                                                                                             |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+## Automatische Druckererkennung
+
+Verwenden Sie im Device Manager die Aktion **Drucker suchen**, um `_ipp._tcp`- und `_ipps._tcp`-Dienste per mDNS auf verfügbaren IPv4- und IPv6-Schnittstellen zu finden (bis zu zehn Sekunden). Der Scan kombiniert Datensätze aus mehreren Antworten und fordert SRV-/TXT-Details an. Er kontaktiert keine Drucker und sendet keine Druckaufträge.
+
+Prüfen Sie jedes Ergebnis, bevor Sie es hinzufügen. Der angekündigte SRV-Datensatz liefert Host und Port; TXT `rp` liefert den Ressourcenpfad. Fehlt `rp` oder ist ungültig, prüfen Sie den Pfad vor dem Speichern. IPPS wird bevorzugt, wenn beide Protokolle denselben Drucker identifizieren, und bestehende Konfigurationen werden übersprungen. `ioBroker.discovery` kann eine Adapter-Instanz vorschlagen, Drucker fügen Sie hier jedoch einzeln hinzu.
+
+Die Erkennung benötigt Multicast-mDNS, das das Druckernetzwerk erreichen muss. Firewalls oder isolierte VLANs können es blockieren. Es findet kein Subnetz- oder Portscan statt. Das Debug-Logging meldet die Anzahl der Antworten, Dienst-Datensätze und akzeptierten Ergebnisse.
+
+| Einstellung               | Beschreibung                                                                                                                                                                                                                                                                                                 |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | AUSWEIS                   | Stabiler Objektbaumbezeichner; verwenden Sie 1-32 Buchstaben, Ziffern, Unterstriche oder Bindestriche. Deutsche Umlaute werden transliteriert (`ä` Zu `ae`, `ö` Zu `oe`, `ü` Zu `ue`, `ß` Zu `ss` Die ID kann nach ihrer Erstellung nicht mehr geändert werden, da sie die Status-IDs des Druckers bestimmt. |
-| Etikett                   | Anzeigename für den Drucker.                                                                                                                                                                                                                                                                             |
-| Gastgeber                 | Drucker-Hostname oder IP-Adresse ohne Schema, Port, Anmeldeinformationen, Pfad, Abfrage, Fragment oder eingebettete Leerzeichen. IPv6-Literale müssen in eckige Klammern gesetzt werden.                                                                                                                 |
-| Hafen                     | IPP-Port; Standardwert ist `631` Die                                                                                                                                                                                                                                                                      |
-| IPP-Ressourcenpfad        | Absoluter Ressourcenpfad ohne `..`, Leerzeichen, Abfrage oder Fragment; Standardwert ist `/ipp/print` Die                                                                                                                                                                                                 |
-| Verwenden Sie TLS         | Verwenden Sie IPPS über TLS.                                                                                                                                                                                                                                                                             |
-| TLS-Zertifikat überprüfen | Das TLS-Zertifikat des Druckers überprüfen; standardmäßig deaktiviert für selbstsignierte Druckerzertifikate.                                                                                                                                                                                            |
+| Etikett                   | Anzeigename für den Drucker.                                                                                                                                                                                                                                                                                 |
+| Gastgeber                 | Drucker-Hostname oder IP-Adresse ohne Schema, Port, Anmeldeinformationen, Pfad, Abfrage, Fragment oder eingebettete Leerzeichen. IPv6-Literale müssen in eckige Klammern gesetzt werden.                                                                                                                     |
+| Hafen                     | IPP-Port; Standardwert ist `631` Die                                                                                                                                                                                                                                                                         |
+| IPP-Ressourcenpfad        | Absoluter Ressourcenpfad ohne `..`, Leerzeichen, Abfrage oder Fragment; Standardwert ist `/ipp/print` Die                                                                                                                                                                                                    |
+| Verwenden Sie TLS         | Verwenden Sie IPPS über TLS.                                                                                                                                                                                                                                                                                 |
+| TLS-Zertifikat überprüfen | Das TLS-Zertifikat des Druckers überprüfen; standardmäßig deaktiviert für selbstsignierte Druckerzertifikate.                                                                                                                                                                                                |
 
 Das Abfrageintervall ist standardmäßig auf 60 Sekunden eingestellt und kann zwischen 10 Sekunden und 24 Stunden variieren. Das Anfrage-Timeout beträgt standardmäßig 5000 ms und ist auf 500–30000 ms begrenzt; es stellt eine feste Frist für die vollständige Anfrage und Antwort dar, einschließlich langsamer oder unvollständiger Antworten. Der Adapter sendet ausschließlich schreibgeschützte Daten. `Get-Printer-Attributes` Es handelt sich um einen reinen Funktionsmodus; er sendet keine Druckaufträge und ändert keine Druckereinstellungen. Konfigurieren Sie nur Drucker, die einen IPP-Endpunkt am ausgewählten Host, Port und Ressourcenpfad bereitstellen.
 
@@ -44,17 +52,30 @@ Wenn ein Drucker ausgeschaltet oder vorübergehend nicht erreichbar ist, markier
 
 ## Staaten
 
-Jeder konfigurierte Drucker erhält ein Gerät mit `status`, `supplies`, `counters`, Und `details` Kanäle. Zusätzliche skalare numerische, boolesche und Zeichenketten-IPP-Attribute werden direkt unter erstellt. `details` (Zum Beispiel, `details.printer_up_time` Zeichenkettenwerte werden als Rückgabewerte ausgegeben und können druckerspezifischen Text enthalten. Arrays und strukturierte Werte werden ausgelassen, und Attribute, die bereits durch kanonische Status-, Modell- und Zählerzustände repräsentiert werden, werden nicht dupliziert. Der Adapter fordert alle IPP-Attribute an und erstellt Zustände für zurückgegebene Werte, mit Ausnahme explizit ausgeschlossener Funktionen, ausführlicher Attributfamilien und Rohmarkierungswerte; ausgewählte Funktionen-/Standardattribute bleiben erhalten. Kanonische Attributnamen in Kleinbuchstaben, bestehend aus alphanumerischen Segmenten, die durch einzelne Bindestriche getrennt sind, behalten ihre normalisierten IDs; andere Quellnamen erhalten deterministische Suffixe. Zuvor veröffentlichte IDs können sich ändern, wenn ein Quellname nicht kanonisch war oder die Kollisionsbehandlung ein numerisches Suffix zugewiesen hat; alte Detailzustände werden nach einer erfolgreichen Abfrage gelöscht, sodass Automatisierungen, die diese IDs verwenden, möglicherweise aktualisiert werden müssen. `status.online` ist immer vorhanden; `status.model`, `status.message` und numerische `status.state` werden veröffentlicht, sofern unterstützt. Die vollständige gekürzte Version `printer-make-and-model` Der Wert wird offengelegt als `status.model` Statusmeldungen verwenden englische Bezeichnungen, die von IPP-Grundschlüsselwörtern abgeleitet sind, einschließlich anerkannter `-report`, `-warning`, Und `-error` Suffixe oder aus dem kanonischen Druckerzustand; die vom Gerät bereitgestellte `printer-state-message` wird nicht veröffentlicht. Der Zustandswert ist `0` (`off` Solange der Drucker nicht erreichbar ist, wird der Status aktualisiert und nach Wiederherstellung der Verbindung in den gemeldeten IPP-Zustand zurückgesetzt. Zuvor gelesene Messwerte bleiben auch offline verfügbar, und die letzten Tonermesswerte werden beibehalten, falls eine Abfrage keine gültigen Verbrauchsdaten liefert. Die Verbrauchsmaterialbezeichnungen verwenden anerkannte englische Farb-/Typbezeichnungen anstelle von Rohdaten. `marker-names`; wird eine englische Gattungsbezeichnung verwendet, wenn diese Bezeichnungen nicht verfügbar sind. IPP `marker-levels` Die angegebenen Prozentwerte werden direkt verwendet; optionale Markierungsstufen (niedrig/hoch) werden nicht neu skaliert. Ungültige, reservierte oder außerhalb des zulässigen Bereichs liegende Werte werden übersprungen, während die Tintenversorgung ihre ursprüngliche Position in den Markierungsarrays des Druckers beibehält. `pages_completed`, `impressions_completed`, Und `media_sheets_completed` Sie werden nur erstellt, wenn der Drucker sie meldet. Fehlende Zähler- und Detailwerte werden bei erfolgreichen Abfragen, auch nach einem Neustart des Adapters, gelöscht statt durch Null ersetzt. Anforderungsdetails werden nicht protokolliert.
+Jeder Drucker hat die Kanäle `status`, `supplies`, `counters` und `details`.
 
-Für die Meldung von Lieferengpässen kombiniert der Adapter jeweils `marker-names` Eintrag mit der gleichen Position `marker-levels` Eintrag; anerkannt `marker-types` Und `marker-colors` Geben Sie einen englischen Anzeigenamen an, während der ursprüngliche Markername für die bestehende Status-ID beibehalten wird. Falls kein erkannter Typ verfügbar ist, lautet der Anzeigename: `Supply N` Eine Lieferung wird übersprungen, wenn ihr Name oder Prozentwert fehlt, ungültig ist oder außerhalb des Bereichs von 0-100 liegt. Zählerzuordnung von `pages-completed`, `impressions-completed`, Und `media-sheets-completed` Zu `pages_completed`, `impressions_completed`, Und `media_sheets_completed` Wenn Sie fehlende Werte melden, geben Sie bitte das Druckermodell und die Firmware an, welche dieser IPP-Attribute der Drucker zurückgibt und welche Rohwerte oder Status-IDs fehlen.
+- **Status:** `online` ist immer verfügbar. Modell, Meldung und numerischer Wert werden veröffentlicht, sofern unterstützt. Ein nicht erreichbarer Drucker hat den Wert `0` (`off`), und seine letzten Messwerte bleiben im Offline-Zustand erhalten. Modellwerte verwenden den vollständigen `printer-make-and-model`. Meldungen verwenden englische IPP-Bezeichnungen für Gründe und Zustände.
+- **Verbrauchsmaterialien:** Toner- und Tintenstände verwenden IPP-`marker-levels` direkt als Prozentwerte. Anzeigenamen verwenden erkannte Bezeichnungen für Markertyp und Farbe oder greifen auf `Supply N` zurück.
+- **Zähler:** `pages_completed`, `impressions_completed` und `media_sheets_completed` werden nur angelegt, wenn sie gemeldet werden. Fehlende Zähler- und Detailwerte werden nach einer erfolgreichen Abfrage gelöscht, auch nach einem Neustart.
+- **Details:** Zurückgegebene skalare numerische, boolesche und Zeichenkettenattribute, die nicht bereits an anderer Stelle dargestellt werden, werden bereitgestellt. Ausgenommen sind Attribute, die der Adapter ausdrücklich ausschließt (etwa Fähigkeits- und Standardfelder sowie rohe Markerwerte). Arrays und Objekte werden weggelassen. IDs leiten sich von den Attributnamen ab und können sich bei nicht kanonischen Namen oder Kollisionen ändern.
 
-[![Spenden Sie mit PayPal](https://camo.githubusercontent.com/ef8c60305542390406855547e32850909812a73c4abada236de22a6dc88b313f/68747470733a2f2f7777772e70617970616c6f626a656374732e636f6d2f64655f44452f44452f692f62746e2f62746e5f646f6e61746543435f4c472e676966)](https://www.paypal.com/donate/?hosted_button_id=3RJQGSJNRSHUJ)
+<a href="https://www.paypal.com/donate/?hosted_button_id=3RJQGSJNRSHUJ">
+  <img src=".github/Donate_eng.png" alt="Mit PayPal spenden" width="220">
+</a>
 
 ## Changelog
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.4.1 (2026-11-25)
+
+- (Voodoo2man) Improved discovery across IPv4 addresses and scoped IPv6 interfaces, matched DNS-SD names case-insensitively, and combined split mDNS service records with diagnostics.
+
+### 0.4.0 (2026-11-22)
+
+- (Voodoo2man) Added manual IPP/IPPS printer discovery with review-before-save in the Device Manager and shared-instance detection support for `ioBroker.discovery`.
+
 ### 0.3.0 (2026-11-19)
 
 - (Voodoo2man) Exposed printer online/offline status in ioBroker Admin.
@@ -72,14 +93,6 @@ Für die Meldung von Lieferengpässen kombiniert der Adapter jeweils `marker-nam
 
 - (Voodoo2man) Hardened IPP response handling, corrected supply percentages and state clearing, preserved legacy printer configurations, normalized printer IDs, refreshed state metadata, localized Device Manager actions, scheduled polls after each completed cycle, and isolated Device Manager storage from Admin saves.
 - (Voodoo2man) Aligned saved endpoint validation with polling, made colliding dynamic detail IDs unique, and removed unused UI translation entries.
-
-### 0.1.1 (2026-11-07)
-
-- (Voodoo2man) Kept the last toner readings when printers temporarily omit supply data.
-
-### 0.1.0 (2026-11-03)
-
-- (Voodoo2man) Replaced the printer list with Device Manager configuration and split basic settings into a separate tab.
 
 Older release notes are available in CHANGELOG_OLD.md.
 

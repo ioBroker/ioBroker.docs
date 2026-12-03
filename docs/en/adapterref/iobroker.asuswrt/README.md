@@ -58,6 +58,13 @@ For older ioBroker versions, install version 0.3.1
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 1.0.9 (2026-12-01)
+* (mcdhrts) Fix: device objects (states, history settings, room/function assignment) were deleted and recreated on every adapter start, because the configured MAC address (`AA:BB:…`) was compared with the stored one (`aabb…`)
+* (mcdhrts) Fix: a password stored in plain text by version 1.0.5 or older is now encrypted on start; before, the SSH login failed after upgrading until the password was entered again
+* (mcdhrts) Devices created by older versions get their missing device object and states
+* (mcdhrts) MAC addresses with `-` as separator are accepted consistently
+* (mcdhrts) Update @iobroker/testing to ^6.3.4 (#145)
+
 ### 1.0.8 (2026-11-13)
 * (mcdhrts) Node.js 26 is now tested and supported (#123)
 * (mcdhrts) Update dependencies: @iobroker/adapter-core ^3.4.3, @iobroker/testing ^6.3.2 (#133)

@@ -6,6 +6,12 @@
 
 [![NPM](https://nodei.co/npm/iobroker.socketio.png?downloads=true)](https://nodei.co/npm/iobroker.socketio/)
 
+> [!WARNING]
+> **Deprecated.** socket.io is no longer supported by ioBroker, and this adapter is not developed further. It will be
+> removed from the repository. Use the adapter [ws](https://github.com/ioBroker/ioBroker.ws) (pure web sockets)
+> instead: its client has the API of socket.io. The web adapter has its own socket since version 10 and no longer
+> uses a socketio instance.
+
 This adapter is used by WEB applications and adapters to communicate with ioBroker using websockets and the socket.io protocol.
 
 **Important Note: Since v4.0 of this adapter, pure Websockets are used exclusively! Socket.io is no longer implemented by the socket.io library but simulated via pure WebSockets!**
@@ -70,12 +76,24 @@ On some web-sockets clients, there is a performance problem with communication.
 Sometimes this issue is due to the fallback of socket.io communication on a long polling mechanism.
 You can set the option *Force Web-Sockets* to force using only web-sockets transport.
 
+*Ping interval* and *Ping timeout* (in ms, default 120000 and 30000) define how fast a lost connection is detected.
+With the defaults, a client may show frozen values for up to 2.5 minutes after the server is gone, e.g. after a failover to another host.
+Smaller values (e.g. 10000 and 5000) detect it sooner, at the cost of one ping per client per interval. Values below 1000 ms are raised to 1000 ms.
+
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
 
 ## Changelog
+### 9.2.0 (2026-12-02)
+* (@GermanBluefox) Deprecated: socket.io is no longer supported by ioBroker, and this adapter is not developed further. Use the adapter ws instead; web 10 has its own socket and no longer uses a socketio instance. The adapter warns about it in the log at start
+
+### 9.1.0 (2026-11-30)
+* (@AlanSRU) Added the settings *Ping interval* and *Ping timeout* of socket.io (defaults unchanged: 120000/30000 ms), see ioBroker/socketio-package#25
+* (@GermanBluefox) Improved authentication
+* (@GermanBluefox) Updated packages
+
 ### 9.0.2 (2026-10-13)
 * (@GermanBluefox) The listening port is reported to the registry of used resources of js-controller 8. Added `@iobroker/webserver` as a direct dependency
 * (@GermanBluefox) Admin 7.6.20+ is required. Added Ukrainian and missing translations. Compact mode no longer can exit the whole host process
@@ -86,15 +104,6 @@ You can set the option *Force Web-Sockets* to force using only web-sockets trans
 * (@GermanBluefox) Updated packages
 
 ### 8.0.2 (2026-08-31)
-* (@GermanBluefox) Updated packages
-
-### 8.0.1 (2026-06-20)
-* (@GermanBluefox) Updated packages
-* (@GermanBluefox) Moved socketio server classes to a separate package
-* (@GermanBluefox) A minimal node.js version is 20
-
-### 7.1.3 (2026-04-13)
-* (@GermanBluefox) Fixed possible problems
 * (@GermanBluefox) Updated packages
 
 ## License

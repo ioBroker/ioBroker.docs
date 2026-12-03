@@ -14,8 +14,6 @@ chapters: {"pages":{"en/adapterref/iobroker.dwd/README.md":{"title":{"en":"ioBro
 
 Copyright Deutscher Wetterdienst
 
-Dieser Adapter lädt die Wetterwarnungen vom deutschen Wetterdienst über JSON link.
-
 This adapter loads the weather warnings from the German weather service via JSON link.
 
 **This adapter uses Sentry libraries to automatically report exceptions and code errors to the developers.** For more details and for information how to disable the error reporting see [Sentry-Plugin Documentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)! Sentry reporting is used starting with js-controller 3.0.
@@ -26,9 +24,10 @@ This adapter loads the weather warnings from the German weather service via JSON
 -->
 
 ## Changelog
-
-### **WORK IN PROGRESS**
+### 3.1.1 (2026-12-01)
 - (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
+- (@GermanBluefox) Added a warning message for users updating from 2.x to 3.x (#334)
+- (@GermanBluefox) Dependencies have been updated
 
 ### 3.1.0 (2026-11-09)
 - (@GermanBluefox) Added the web component `<iob-dwd-warnings>` for Aura, admin and other hosts of `@iobroker/web-components` (`common.webComponents`), see the [documentation](/#/docs/adapterref/iobroker.dwd/docs/en/README.md#web-component-iob-dwd-warnings); the devices tile got a translated name
@@ -41,17 +40,6 @@ This adapter loads the weather warnings from the German weather service via JSON
 
 ### 3.0.1 (2026-10-27)
 - (@GermanBluefox) A truncated JSONP answer of the DWD (no closing `}`) no longer hangs the adapter in an endless loop, it is logged as a parse error
-
-### 3.0.0 (2026-10-11)
-- (@BeSiRe1) Optional warncell ID of a municipality: its warnings are read from the DWD geoserver and written below `warncell.`, in addition to the region (idea from #306 by BeSiRe1)
-- (@GermanBluefox) The vis-2 widget, the devices tile and the instance settings read the first warning from `warning` - `warning0` does not exist
-- (@GermanBluefox) The instance settings now show the warnings that are currently active
-- (@GermanBluefox) The vis widgets were ported to vis-2: the two templates became one widget with a layout setting ([documentation](/#/docs/adapterref/iobroker.dwd/docs/en/README.md))
-- (@GermanBluefox) New widget for the ioBroker.devices dashboard
-- (@GermanBluefox) Added the 24 missing inland lake regions (Bodensee, Chiemsee, Starnberger See, Müritz, Steinhuder Meer, ...)
-- (@GermanBluefox) The adapter was refactored to TypeScript, the sources are now in `src/` and are compiled to `build/`
-- (@GermanBluefox) The configuration dialog was migrated to JsonConfig
-- (@GermanBluefox) Adapter requires node.js >= 22 now
 
 ## License
 

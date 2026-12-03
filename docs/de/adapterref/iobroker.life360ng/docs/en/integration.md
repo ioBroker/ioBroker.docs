@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.life360ng/docs/en/integration.md
 title: Registerkarte: Integration
-hash: P2egVfYOrwt6q89eN+qQoIBFu60GNllJYURpW3C+sOM=
+hash: Y5xrfvdE3Ic6yKGFICX11O4vGb+eeRY1nfOcFjjj5Ug=
 ---
 ![Logo](../../../../../en/adapterref/iobroker.life360ng/admin/Life360ng.svg)
 
@@ -21,5 +21,14 @@ Auf der Registerkarte **„Integration“** steuern Sie, welche Life360-Daten vo
 - **Kreise, Orte, Personen:** Sie können individuell auswählen, ob Life360-Kreise, -Orte und -Personen importiert und synchronisiert werden sollen.
 - **Standortverfolgung:** Aktivieren Sie diese Option, um festzulegen, ob die aktuellen Standorte von Personen kontinuierlich aktualisiert werden sollen.
 - **Unbekannter Ort:** Definieren Sie einen Namen für Orte, die von Life360 nicht erkannt werden (z. B. „Unbekannt“).
+
+**Kreise & App-Orte aktualisieren:**
+Unter **Kreise & App-Orte aktualisieren** legen Sie fest, wann Kreis- und Ortsdefinitionen aus der Life360-Cloud neu geladen werden:
+
+- **Nur beim Neustart der Instanz** (Standard)
+- **Alle X Stunden** (Stunden konfigurierbar)
+- **Einmal täglich**
+
+Die Standorte der Personen werden weiterhin in jedem Abfrageintervall aktualisiert, unabhängig von dieser Einstellung. Nach Änderungen in der Life360-App starten Sie die Instanz (Startmodus) neu oder warten auf die nächste automatische Aktualisierung.
 
 **Hinweis:** Diese Einstellungen helfen Ihnen, die Anzahl Ihrer Adapterobjekte und den Datenverkehr auf ein Minimum zu reduzieren und eine klare Übersicht zu bewahren.

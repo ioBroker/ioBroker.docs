@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.openmeteo-notify/README.md
 title: ioBroker.openmeteo-notify
-hash: w5bPhWctCaVc7Ge/ZG7UfVCvCU9XElr2tS0801j6tr4=
+hash: jeC9DXrQ6FHchVaeeKHANU9pMfLR863KbyNNkwJXbHw=
 ---
 ![Logo](../../../en/adapterref/iobroker.openmeteo-notify/admin/openmeteo-notify.png)
 
@@ -12,7 +12,7 @@ hash: w5bPhWctCaVc7Ge/ZG7UfVCvCU9XElr2tS0801j6tr4=
 ![Anzahl der Installationen](https://iobroker.live/badges/openmeteo-notify-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/openmeteo-notify-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.openmeteo-notify.png?downloads=true)
-![Test und Freigabe](https://github.com/ipod86/ioBroker.openmeteo-notify/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/ipod86/ioBroker.openmeteo-notify/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.openmeteo-notify
 
@@ -59,7 +59,7 @@ Der Adapter erzeugt für jeden Standort ein in sich geschlossenes, animiertes We
 
 ### Widgets (Webkomponenten) für AURA, vis-2, Geräte und andere Visualisierungen
 
-Das Wetter-Widget und der Bildschirmschoner sind auch als Webkomponenten verfügbar (`@iobroker/web-components`). AURA (0.106.0+, 0.112.0+ empfohlen), vis-2 (2.20.7+), der Geräteadapter (4.3.0+) und alle anderen Visualisierungen, die Webkomponenten unterstützen, listen sie in ihrer Widget-Palette auf – keine HTML-Bindung erforderlich.
+Das Wetter-Widget und der Bildschirmschoner sind außerdem als Web-Komponenten verfügbar (`@iobroker/web-components`). AURA (0.106.0+, 0.112.0+ empfohlen), vis-2 (2.20.7+), der devices-Adapter (4.3.0+) und jede andere Visualisierung, die Web-Komponenten unterstützt, führen sie in ihrer Widget-Palette auf, eine HTML-Bindung ist dafür nicht nötig. Standort und Widget werden über eine Liste des Adapters ausgewählt (AURA 0.113.2+, vis-2 2.20.10+). Ältere Versionen und andere Visualisierungen zeigen stattdessen ein Textfeld für die Objekt-ID an. Bereits zuvor eingerichtete Widgets funktionieren unverändert weiter.
 
 - **Open-Meteo-Wetterdaten** – entweder als Widget in den Adaptereinstellungen oder direkt in der Visualisierung konfiguriert: Standort, Variante (einfach/detailliert/Diagramm), Tage, Symbolset, Farben, Größen und Diagrammoptionen
 - Übernimmt optional die Textfarbe des Visualisierungsthemas
@@ -95,7 +95,7 @@ Der Adapter generiert Wetterzusammenfassungen in natürlicher Sprache (`current.
 - **Tag-/Nacht-Symbole** – Die Symbole von Meteocons und amCharts (klar/bewölkt) wechseln je nach Wetterlage zu Nachtvarianten. `is_day`
 - **Windrichtung** – Grad, Kompassschrift (N/NO/O/…), Pfeil-Emoji (⬆️↗️…), SVG-Pfeilsymbol
 - **Windstärke** – Beaufort-Skala (0–12) mit Meteocons Beaufort-Symbolen
-- ** `info.lastUpdate` ** – Zeitstempel der letzten erfolgreichen Aktualisierung
+- ** `info.lastUpdate` ** - Zeitstempel der letzten erfolgreichen Aktualisierung
 
 ### Optionale Datengruppen (einzeln umschaltbar, jeweils mit der Option „auch stündlich“)
 
@@ -139,7 +139,7 @@ Installation über die ioBroker-Admin-Oberfläche (Suche nach "openmeteo-notify"
 | Windgeschwindigkeitsmessgerät             | km/h, m/s, mph, kn                                                                                   | km/h                    |
 | Niederschlagseinheit                      | mm oder Zoll                                                                                         | mm                      |
 | Symbolset                                 | Wettersymbolset mit Live-Vorschau                                                                    | Meteocons statisch      |
-| Aktualisierungsintervall                  | 60 Min. / 120 Min. / täglich um 01:00 Uhr                                                            | 60 Minuten              |
+| Leerzeichen aus der Status-ID entfernen   | 60 Min. / 120 Min. / täglich um 01:00 Uhr                                                            | 60 Minuten              |
 | Widget-Design                             | Helles oder dunkles Design für das HTML-Widget                                                       | Licht                   |
 | Widget-Hintergrundtransparenz             | Hintergrundtransparenz des HTML-Widgets                                                              | 100%                    |
 | Deckkraft der Widget-Karte                | Kartentransparenz des HTML-Widgets                                                                   | 100%                    |
@@ -147,7 +147,7 @@ Installation über die ioBroker-Admin-Oberfläche (Suche nach "openmeteo-notify"
 | Widget-Kartenfarbe                        | Kartenhintergrundfarbe                                                                               | #ffffff                 |
 | Kompaktansicht                            | Verwenden Sie ein kompaktes Layout im HTML-Widget.                                                   | aus                     |
 | Luftqualität                              | AQI + Feinstaub aktivieren                                                                           | An                      |
-| Luftqualität – ebenfalls stündlich        | Stündlicher AQI/PM unter `hXX.air_quality`                                                            | aus                     |
+| Luftqualität – ebenfalls stündlich        | Stündlicher AQI/PM unter `hXX.air_quality`                                                           | aus                     |
 | Astronomie                                | Sonnen- und Monddaten aktivieren                                                                     | An                      |
 | Astronomie – ebenfalls stündlich          | Echo-Astronomiedaten pro Stundenschlitz                                                              | aus                     |
 | Landwirtschaft / Solarenergie             | Strahlung aktivieren, CAPE, Bodentemperatur                                                          | aus                     |
@@ -168,87 +168,87 @@ Der Adapter erzeugt Datenpunkte unter `openmeteo-notify.<instance>.<location>` D
 
 ### Aktuelles Wetter (`current`)
 
-| Datenpunkt                    | Beschreibung                                                                                                                                                                                                        | Einheit         |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| `temperature`                 | Aktuelle Temperatur                                                                                                                                                                                                 | °C/°F           |
-| `feels_like`                  | Gefühlte Temperatur – kombiniert Wärme, Luftfeuchtigkeit und Wind                                                                                                                                                   | °C/°F           |
-| `weathercode`                 | WMO-Wettercode (0 = klarer Himmel, 95/99 = Gewitter) – vollständige Tabelle: [WMO 4677](https://open-meteo.com/en/docs#weathercode)                                                                                 |                 |
-| `description`                 | Wetterbeschreibung in verständlicher Sprache (11 Sprachen)                                                                                                                                                          |                 |
-| `icon`                        | Wetter-Emoji                                                                                                                                                                                                        |                 |
-| `icon_url`                    | URL des Wettersymbols (Symbolset in den Einstellungen auswählbar)                                                                                                                                                   |                 |
-| `precipitation`               | Gesamtniederschlag der letzten Stunde                                                                                                                                                                               | mm/Zoll         |
-| `rain`                        | Regenmenge der letzten Stunde                                                                                                                                                                                       | mm/Zoll         |
-| `showers`                     | Schauerartiger (konvektiver) Niederschlag in der letzten Stunde                                                                                                                                                     | mm/Zoll         |
-| `snowfall`                    | Schneefall letzte Stunde                                                                                                                                                                                            | cm              |
-| `snow_depth`                  | Aktuelle Schneehöhe am Boden                                                                                                                                                                                        | cm              |
-| `cloudcover`                  | Wolkendecke                                                                                                                                                                                                         | %               |
-| `humidity`                    | Relative Luftfeuchtigkeit                                                                                                                                                                                           | %               |
-| `dew_point`                   | Taupunkt – Temperatur, bei der die Luft gesättigt ist; nahe der Lufttemperatur = hohe Luftfeuchtigkeit                                                                                                              | °C/°F           |
-| `pressure`                    | Der atmosphärische Druck wurde auf den mittleren Meeresspiegel (MSL) reduziert.                                                                                                                                     | hPa             |
-| `visibility`                  | Horizontale Sichtweite                                                                                                                                                                                              | M               |
-| `is_day`                      | `true` zwischen Sonnenaufgang und Sonnenuntergang                                                                                                                                                                   | boolescher Wert |
-| `windspeed`                   | Windgeschwindigkeit (Einheit wählbar: km/h, m/s, mph, kn)                                                                                                                                                           | km/h …          |
-| `windgusts`                   | Maximale Windböengeschwindigkeit                                                                                                                                                                                    | km/h …          |
-| `winddirection`               | Windrichtung (meteorologisch: Richtung, aus der der Wind kommt)                                                                                                                                                     | °               |
-| `winddirection_text`          | Text zur Himmelsrichtung                                                                                                                                                                                            | N/NO/…          |
-| `winddirection_icon`          | Emoji der Himmelsrichtungen                                                                                                                                                                                         | ⬆️↗️…           |
-| `winddirection_icon_url`      | Windrichtungspfeil-Symbol URL                                                                                                                                                                                       |                 |
-| `windbeaufort`                | Windstärke auf der Beaufort-Skala (0 = Windstille, 8 = Sturm, 12 = Orkan)                                                                                                                                           | 0–12            |
-| `windbeaufort_icon_url`       | Beaufort-Symbol-URL                                                                                                                                                                                                 |                 |
-| `air_quality.*`               | Luftqualitätsindex, PM10, PM2,5, NO₂, CO, Staub, Ozon _(falls aktiviert)_                                                                                                                                           |                 |
-| `pollen.*`                    | Aktueller Pollen pro Typ _(falls aktiviert)_                                                                                                                                                                        | Körner/m³       |
-| `agriculture.solar_radiation` | Kurzwellige Sonneneinstrahlung am Boden _(falls aktiviert)_                                                                                                                                                         | W/m²            |
-| `agriculture.cape`            | CAPE – Konvektive verfügbare potenzielle Energie: Energie, die für die Gewitterentwicklung zur Verfügung steht; > 500 J/kg = nennenswertes Risiko, > 2000 J/kg = schwerwiegend _(falls aktiviert)_                  | J/kg            |
-| `agriculture.soil_temp`       | Bodentemperatur in 0 cm Tiefe _(falls aktiviert)_                                                                                                                                                                   | °C/°F           |
+| Datenpunkt                    | Beschreibung                                                                                                                                                                                                         | Einheit         |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| `temperature`                 | Aktuelle Temperatur                                                                                                                                                                                                  | °C/°F           |
+| `feels_like`                  | Gefühlte Temperatur – kombiniert Wärme, Luftfeuchtigkeit und Wind                                                                                                                                                    | °C/°F           |
+| `weathercode`                 | WMO-Wettercode (0 = klarer Himmel, 95/99 = Gewitter) – vollständige Tabelle: [WMO 4677](https://open-meteo.com/en/docs#weathercode)                                                                                  |                 |
+| `description`                 | Wetterbeschreibung in verständlicher Sprache (11 Sprachen)                                                                                                                                                           |                 |
+| `icon`                        | Wetter-Emoji                                                                                                                                                                                                         |                 |
+| `icon_url`                    | URL des Wettersymbols (Symbolset in den Einstellungen auswählbar)                                                                                                                                                    |                 |
+| `precipitation`               | Gesamtniederschlag der letzten Stunde                                                                                                                                                                                | mm/Zoll         |
+| `rain`                        | Regenmenge der letzten Stunde                                                                                                                                                                                        | mm/Zoll         |
+| `showers`                     | Schauerartiger (konvektiver) Niederschlag in der letzten Stunde                                                                                                                                                      | mm/Zoll         |
+| `snowfall`                    | Schneefall letzte Stunde                                                                                                                                                                                             | cm              |
+| `snow_depth`                  | Aktuelle Schneehöhe am Boden                                                                                                                                                                                         | cm              |
+| `cloudcover`                  | Wolkendecke                                                                                                                                                                                                          | %               |
+| `humidity`                    | Relative Luftfeuchtigkeit                                                                                                                                                                                            | %               |
+| `dew_point`                   | Taupunkt – Temperatur, bei der die Luft gesättigt ist; nahe der Lufttemperatur = hohe Luftfeuchtigkeit                                                                                                               | °C/°F           |
+| `pressure`                    | Der atmosphärische Druck wurde auf den mittleren Meeresspiegel (MSL) reduziert.                                                                                                                                      | hPa             |
+| `visibility`                  | Horizontale Sichtweite                                                                                                                                                                                               | M               |
+| `is_day`                      | `true` zwischen Sonnenaufgang und Sonnenuntergang                                                                                                                                                                    | boolescher Wert |
+| `windspeed`                   | Windgeschwindigkeit (Einheit wählbar: km/h, m/s, mph, kn)                                                                                                                                                            | km/h …          |
+| `windgusts`                   | Maximale Windböengeschwindigkeit                                                                                                                                                                                     | km/h …          |
+| `winddirection`               | Windrichtung (meteorologisch: Richtung, aus der der Wind kommt)                                                                                                                                                      | °               |
+| `winddirection_text`          | Text zur Himmelsrichtung                                                                                                                                                                                             | N/NO/…          |
+| `winddirection_icon`          | Emoji der Himmelsrichtungen                                                                                                                                                                                          | ⬆️↗️…           |
+| `winddirection_icon_url`      | Windrichtungspfeil-Symbol URL                                                                                                                                                                                        |                 |
+| `windbeaufort`                | Windstärke auf der Beaufort-Skala (0 = Windstille, 8 = Sturm, 12 = Orkan)                                                                                                                                            | 0–12            |
+| `windbeaufort_icon_url`       | Beaufort-Symbol-URL                                                                                                                                                                                                  |                 |
+| `air_quality.*`               | Luftqualitätsindex, PM10, PM2,5, NO₂, CO, Staub, Ozon _(falls aktiviert)_                                                                                                                                            |                 |
+| `pollen.*`                    | Aktueller Pollen pro Typ _(falls aktiviert)_                                                                                                                                                                         | Körner/m³       |
+| `agriculture.solar_radiation` | Kurzwellige Sonneneinstrahlung am Boden _(falls aktiviert)_                                                                                                                                                          | W/m²            |
+| `agriculture.cape`            | CAPE – Konvektive verfügbare potenzielle Energie: Energie, die für die Gewitterentwicklung zur Verfügung steht; > 500 J/kg = nennenswertes Risiko, > 2000 J/kg = schwerwiegend _(falls aktiviert)_                   | J/kg            |
+| `agriculture.soil_temp`       | Bodentemperatur in 0 cm Tiefe _(falls aktiviert)_                                                                                                                                                                    | °C/°F           |
 | `comfort.heat_index`          | Hitzeindex (Rothfusz) – wie heiß es sich anfühlt, unter Berücksichtigung von Temperatur und Luftfeuchtigkeit; nur sinnvoll bei ≥ 27 °C und ≥ 40 % relativer Luftfeuchtigkeit, `null` andernfalls _(falls aktiviert)_ | °C/°F           |
 | `comfort.windchill`           | Windchill (NWS) – wie kalt es sich aufgrund des Windes anfühlt; nur sinnvoll bei ≤ 10 °C und Windgeschwindigkeit > 4,8 km/h, `null` andernfalls _(falls aktiviert)_                                                  | °C/°F           |
-| `comfort.humidex`             | Humidex (kanadische Formel) – kombinierter Hitze- und Feuchtigkeits-Beschwerdeindex; Werte über 40 sind unangenehm, Werte über 46 gefährlich _(falls aktiviert)_                                                    | °C/°F           |
-| `comfort.humidex_level`       | Humidex-Beschwerdeniveau: 1 = keins (<29) · 2 = leicht (29–34) · 3 = spürbar (35–39) · 4 = stark (40–45) · 5 = gefährlich (≥46) _(falls aktiviert)_                                                                 | 1–5             |
-| `comfort.uv_index`            | UV-Index (0–11+) – Intensität der UV-Strahlung am Boden _(falls aktiviert)_                                                                                                                                         |                 |
+| `comfort.humidex`             | Humidex (kanadische Formel) – kombinierter Hitze- und Feuchtigkeits-Beschwerdeindex; Werte über 40 sind unangenehm, Werte über 46 gefährlich _(falls aktiviert)_                                                     | °C/°F           |
+| `comfort.humidex_level`       | Humidex-Beschwerdeniveau: 1 = keins (<29) · 2 = leicht (29–34) · 3 = spürbar (35–39) · 4 = stark (40–45) · 5 = gefährlich (≥46) _(falls aktiviert)_                                                                  | 1–5             |
+| `comfort.uv_index`            | UV-Index (0–11+) – Intensität der UV-Strahlung am Boden _(falls aktiviert)_                                                                                                                                          |                 |
 | `comfort.uv_level`            | UV-Schutzstufe (WHO-Skala): `low` (0–2, kein Schutz) ·`moderate` (3–5, Sonnenschutz) ·`high` (6–7) ·`very_high` (8–10) ·`extreme` (≥11) _(falls aktiviert)_                                                          |                 |
 
 ### Tagesvorhersage (`day1` …`day16`)
 
-| Datenpunkt                                         | Beschreibung                                                                                                                                                      |
-| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `date` /`weekday`                                  | Datum / Wochentag                                                                                                                                                 |
-| `icon` /`icon_url`                                 | Wettersymbol (Tag-/Nachtvariante)                                                                                                                                 |
-| `description`                                      | Wetterbeschreibung                                                                                                                                                |
-| `temp_max` /`temp_min`                             | Temperatur max./min.                                                                                                                                              |
-| `feels_like_max` /`feels_like_min`                 | Gefühlt Maximum/Minimum                                                                                                                                           |
-| `weathercode`                                      | WMO-Wettercode                                                                                                                                                    |
-| `precipitation`                                    | Niederschlagssumme                                                                                                                                                |
-| `rain` /`snowfall`                                 | Regen / Schneefall                                                                                                                                                |
-| `rain_probability`                                 | Niederschlagswahrscheinlichkeit                                                                                                                                   |
-| `windspeed` /`windgusts`                           | Windgeschwindigkeit / maximale Windböen                                                                                                                           |
-| `winddirection` /`_text` /`_icon` /`_icon_url`     | Windrichtung                                                                                                                                                      |
-| `windbeaufort` /`windbeaufort_icon_url`            | Beaufort-Skala                                                                                                                                                    |
-| `uv_index`                                         | Täglicher maximaler UV-Index _(unter Berücksichtigung der Bewölkung)_                                                                                             |
-| `uv_index_clear_sky`                               | Täglicher maximaler UV-Index bei völlig klarem Himmel – nützlich, um das UV-Potenzial unabhängig von Bewölkung zu ermitteln.                                      |
-| `sunshine_hours`                                   | Stunden tatsächlicher Sonnenscheindauer (direkte Strahlung)                                                                                                       |
-| `daylight_hours`                                   | Gesamtstunden zwischen Sonnenaufgang und Sonnenuntergang                                                                                                          |
-| `cloud_cover_max`                                  | Maximale Bewölkung im Laufe des Tages                                                                                                                             |
-| `temp_mean` /`feels_like_mean`                     | Tägliche Durchschnittstemperatur / gefühlte Temperatur                                                                                                            |
-| `precipitation_hours`                              | Anzahl der Stunden mit messbarem Niederschlag                                                                                                                     |
-| `showers`                                          | Konvektiver (schauerartiger) Niederschlag – kurz, intensiv; unterscheidet sich von kontinuierlichem Niederschlag `rain`                                           |
-| `snowfall_height_min`                              | Niedrigste Höhe am Tag, in der Schnee fällt (0 m = Schnee bis Talboden)                                                                                           |
-| `freezing_level_height_min`                        | Niedrigste Höhe der 0 °C-Isotherme im Laufe des Tages                                                                                                             |
-| `dew_point_mean` /`humidity_mean` /`pressure_mean` | Tagesmittelwerte                                                                                                                                                  |
-| `air_quality.european_aqi_max` …`ozone_max`        | Tägliche Höchstwerte für AQI, PM10, PM2,5, NO₂, CO, Staub, Ozon _(falls aktiviert)_                                                                               |
-| `astronomy.sunrise` /`astronomy.sunset`            | Sonnenaufgang / Sonnenuntergang _(falls aktiviert)_                                                                                                               |
-| `astronomy.solar_noon`                             | Zeitpunkt des höchsten Sonnenstands _(falls aktiviert)_                                                                                                           |
-| `astronomy.solar_elevation_max`                    | Sonnenwinkel über dem Horizont zur Mittagszeit – 90° = direkt über dem Horizont, 0° = Horizont _(falls aktiviert)_                                                |
-| `astronomy.moon_phase_val`                         | Mondphase als Zahl: 0 = Neumond · 0,25 = erstes Viertel · 0,5 = Vollmond · 0,75 = letztes Viertel _(falls aktiviert)_                                             |
-| `astronomy.moon_phase_text` /`_icon_url`           | Mondphase als Text / Symbol _(falls aktiviert)_                                                                                                                   |
-| `astronomy.moonrise` /`astronomy.moonset`          | Mondaufgang / Monduntergang _(falls aktiviert)_                                                                                                                   |
-| `agriculture.solar_radiation_sum`                  | Gesamte Sonneneinstrahlung, die im Laufe des Tages empfangen wird                                                                                                 |
-| `agriculture.evapotranspiration`                   | FAO-56 Referenzverdunstung (ET₀) – Wassermenge, die Pflanzen und Boden abgeben; wird für die Bewässerungsplanung verwendet                                        |
-| `agriculture.lifted_index_min`                     | Täglicher minimaler Lifted Index – atmosphärische Stabilität: negativ = instabil/Sturmrisiko, stark negativ (< −6) = Risiko schwerer Gewitter _(falls aktiviert)_ |
-| `comfort.heat_index_max`                           | Maximaler Hitzeindex des Tages _(falls aktiviert)_                                                                                                                |
-| `comfort.windchill_min`                            | Minimale Windchill-Temperatur des Tages _(falls aktiviert)_                                                                                                       |
-| `comfort.humidex_max` /`.humidex_level`            | Maximaler Feuchtigkeitsgehalt / Unbehaglichkeitsgrad (1–5, siehe aktueller Abschnitt) _(falls aktiviert)_                                                         |
-| `comfort.uv_index_max` /`.uv_level`                | Maximaler UV-Index / -Pegel (siehe aktuellen Abschnitt) _(falls aktiviert)_                                                                                       |
-| `pollen.alder` …`pollen.ragweed`                   | Tägliche maximale Pollenkonzentration + Niveauangabe (Keine/Niedrig/Mittel/Hoch) _(falls aktiviert, nur Tag 1–4)_                                                 |
+| Datenpunkt                                           | Beschreibung                                                                                                                                                      |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `date` / `weekday`                                   | Datum / Wochentag                                                                                                                                                 |
+| `icon` / `icon_url`                                  | Wettersymbol (Tag-/Nachtvariante)                                                                                                                                 |
+| `description`                                        | Wetterbeschreibung                                                                                                                                                |
+| `temp_max` / `temp_min`                              | Temperatur max./min.                                                                                                                                              |
+| `feels_like_max` / `feels_like_min`                  | Gefühlt Maximum/Minimum                                                                                                                                           |
+| `weathercode`                                        | WMO-Wettercode                                                                                                                                                    |
+| `precipitation`                                      | Niederschlagssumme                                                                                                                                                |
+| `rain` / `snowfall`                                  | Regen / Schneefall                                                                                                                                                |
+| `rain_probability`                                   | Niederschlagswahrscheinlichkeit                                                                                                                                   |
+| `windspeed` / `windgusts`                            | Windgeschwindigkeit / maximale Windböen                                                                                                                           |
+| `winddirection` / `_text` / `_icon` / `_icon_url`    | Windrichtung                                                                                                                                                      |
+| `windbeaufort` / `windbeaufort_icon_url`             | Beaufort-Skala                                                                                                                                                    |
+| `uv_index`                                           | Täglicher maximaler UV-Index _(unter Berücksichtigung der Bewölkung)_                                                                                             |
+| `uv_index_clear_sky`                                 | Täglicher maximaler UV-Index bei völlig klarem Himmel – nützlich, um das UV-Potenzial unabhängig von Bewölkung zu ermitteln.                                      |
+| `sunshine_hours`                                     | Stunden tatsächlicher Sonnenscheindauer (direkte Strahlung)                                                                                                       |
+| `daylight_hours`                                     | Gesamtstunden zwischen Sonnenaufgang und Sonnenuntergang                                                                                                          |
+| `cloud_cover_max`                                    | Maximale Bewölkung im Laufe des Tages                                                                                                                             |
+| `temp_mean` / `feels_like_mean`                      | Tägliche Durchschnittstemperatur / gefühlte Temperatur                                                                                                            |
+| `precipitation_hours`                                | Anzahl der Stunden mit messbarem Niederschlag                                                                                                                     |
+| `showers`                                            | Konvektiver (schauerartiger) Niederschlag – kurz, intensiv; unterscheidet sich von kontinuierlichem Niederschlag `rain`                                           |
+| `snowfall_height_min`                                | Niedrigste Höhe am Tag, in der Schnee fällt (0 m = Schnee bis Talboden)                                                                                           |
+| `freezing_level_height_min`                          | Niedrigste Höhe der 0 °C-Isotherme im Laufe des Tages                                                                                                             |
+| `dew_point_mean` / `humidity_mean` / `pressure_mean` | Tagesmittelwerte                                                                                                                                                  |
+| `air_quality.european_aqi_max` … `ozone_max`         | Tägliche Höchstwerte für AQI, PM10, PM2,5, NO₂, CO, Staub, Ozon _(falls aktiviert)_                                                                               |
+| `astronomy.sunrise` / `astronomy.sunset`             | Sonnenaufgang / Sonnenuntergang _(falls aktiviert)_                                                                                                               |
+| `astronomy.solar_noon`                               | Zeitpunkt des höchsten Sonnenstands _(falls aktiviert)_                                                                                                           |
+| `astronomy.solar_elevation_max`                      | Sonnenwinkel über dem Horizont zur Mittagszeit – 90° = direkt über dem Horizont, 0° = Horizont _(falls aktiviert)_                                                |
+| `astronomy.moon_phase_val`                           | Mondphase als Zahl: 0 = Neumond · 0,25 = erstes Viertel · 0,5 = Vollmond · 0,75 = letztes Viertel _(falls aktiviert)_                                             |
+| `astronomy.moon_phase_text` / `_icon_url`            | Mondphase als Text / Symbol _(falls aktiviert)_                                                                                                                   |
+| `astronomy.moonrise` / `astronomy.moonset`           | Mondaufgang / Monduntergang _(falls aktiviert)_                                                                                                                   |
+| `agriculture.solar_radiation_sum`                    | Gesamte Sonneneinstrahlung, die im Laufe des Tages empfangen wird                                                                                                 |
+| `agriculture.evapotranspiration`                     | FAO-56 Referenzverdunstung (ET₀) – Wassermenge, die Pflanzen und Boden abgeben; wird für die Bewässerungsplanung verwendet                                        |
+| `agriculture.lifted_index_min`                       | Täglicher minimaler Lifted Index – atmosphärische Stabilität: negativ = instabil/Sturmrisiko, stark negativ (< −6) = Risiko schwerer Gewitter _(falls aktiviert)_ |
+| `comfort.heat_index_max`                             | Maximaler Hitzeindex des Tages _(falls aktiviert)_                                                                                                                |
+| `comfort.windchill_min`                              | Minimale Windchill-Temperatur des Tages _(falls aktiviert)_                                                                                                       |
+| `comfort.humidex_max` / `.humidex_level`             | Maximaler Feuchtigkeitsgehalt / Unbehaglichkeitsgrad (1–5, siehe aktueller Abschnitt) _(falls aktiviert)_                                                         |
+| `comfort.uv_index_max` / `.uv_level`                 | Maximaler UV-Index / -Pegel (siehe aktuellen Abschnitt) _(falls aktiviert)_                                                                                       |
+| `pollen.alder` … `pollen.ragweed`                    | Tägliche maximale Pollenkonzentration + Niveauangabe (Keine/Niedrig/Mittel/Hoch) _(falls aktiviert, nur Tag 1–4)_                                                 |
 
 ### Stündliche Werte (`day1.hourly.h00` …`h23`)
 
@@ -268,12 +268,12 @@ Optional pro Stunde (falls aktiviert + "auch stündlich"):
 
 Aktiviert unter _Einstellungen → 15-Minuten-Vorhersage_ mit eigenem Abrufintervall (15/30/60 min) und Bereich (1–4 Stunden).
 
-| Datenpunkt                | Beschreibung                                                                                                                                                                                                                                                                                              | Einheit |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| `minutely.0min` …`225min` | Ein Ordner pro Viertelstunde, benannt nach den Minuten ab jetzt (`0min` = jetzt `15min`, `30min` …): `time`, `precipitation`, `rain`, `showers`, `snowfall`, `precipitation_probability`, `weathercode`, `temperature`, `windgusts`, `lightning_potential` (Nur Deutschland / Mitteleuropa)                 |         |
-| `minutely.rain_starts_in` | Minuten bis zum Einsetzen des Niederschlags (über dem Schwellenwert) – 0 = jetzt, leer = nicht im Bereich                                                                                                                                                                                                 | min     |
-| `minutely.rain_ends_at`   | Zeitpunkt, an dem der aktuelle Niederschlag endet – leer lassen, wenn es nicht regnet oder der Niederschlag über den angegebenen Zeitraum hinaus anhält.                                                                                                                                                  |         |
-| `minutely.text`           | Kurzfristvorhersage als Text in der Systemsprache, z. B. „Regen ab 08:30 Uhr (in 45 Minuten)“, „Gewitter bis ca. 09:00 Uhr“; wenn es innerhalb des Zeitraums trocken bleibt, wird die stündliche Vorhersage verwendet: „Regen ab ca. 15:00 Uhr“ (oder Schnee/Gewitter) oder „Kein Niederschlag in Sicht“. |         |
+| Datenpunkt                 | Beschreibung                                                                                                                                                                                                                                                                                              | Einheit |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `minutely.0min` … `225min` | Ein Ordner pro Viertelstunde, benannt nach den Minuten ab jetzt (`0min` = jetzt `15min`, `30min` …): `time`, `precipitation`, `rain`, `showers`, `snowfall`, `precipitation_probability`, `weathercode`, `temperature`, `windgusts`, `lightning_potential` (Nur Deutschland / Mitteleuropa)               |         |
+| `minutely.rain_starts_in`  | Minuten bis zum Einsetzen des Niederschlags (über dem Schwellenwert) – 0 = jetzt, leer = nicht im Bereich                                                                                                                                                                                                 | min     |
+| `minutely.rain_ends_at`    | Zeitpunkt, an dem der aktuelle Niederschlag endet – leer lassen, wenn es nicht regnet oder der Niederschlag über den angegebenen Zeitraum hinaus anhält.                                                                                                                                                  |         |
+| `minutely.text`            | Kurzfristvorhersage als Text in der Systemsprache, z. B. „Regen ab 08:30 Uhr (in 45 Minuten)“, „Gewitter bis ca. 09:00 Uhr“; wenn es innerhalb des Zeitraums trocken bleibt, wird die stündliche Vorhersage verwendet: „Regen ab ca. 15:00 Uhr“ (oder Schnee/Gewitter) oder „Kein Niederschlag in Sicht“. |         |
 
 Optionale Benachrichtigung „Niederschlag beginnt in Kürze“ (Vorwarnzeit und Schwellenwert konfigurierbar), einmal pro Niederschlagsereignis.
 
@@ -281,19 +281,19 @@ Die Widgets zeigen die Kurzfristvorhersage an, ohne ihre Größe zu ändern (Opt
 
 ### Offizielle Warnungen (`warnings`)
 
-| Datenpunkt                                | Beschreibung                                                                 |
-| ----------------------------------------- | ---------------------------------------------------------------------------- |
-| `warnings.source`                         | Warndienst: `"DWD"` oder `"MeteoAlarm"`                                       |
-| `warnings.active`                         | Mindestens eine aktive Warnung                                               |
-| `warnings.count`                          | Anzahl aktiver Warnungen                                                     |
-| `warnings.max_level`                      | Höchster Schweregrad: 1 = Geringfügig · 2 = Mittel · 3 = Schwer · 4 = Extrem |
-| `warnings.max_level_text`                 | Schweregrad-Text                                                             |
-| `warnings.warning_N.active`               | Warnungsschlitz N aktiv                                                      |
-| `warnings.warning_N.event`                | Ereignistyp                                                                  |
-| `warnings.warning_N.level` /`.level_text` | Schwere                                                                      |
-| `warnings.warning_N.headline`             | Warnende Überschrift                                                         |
-| `warnings.warning_N.description`          | Warnbeschreibung                                                             |
-| `warnings.warning_N.start` /`.end`        | Gültigkeitszeitraum                                                          |
+| Datenpunkt                                 | Beschreibung                                                                 |
+| ------------------------------------------ | ---------------------------------------------------------------------------- |
+| `warnings.source`                          | Warndienst: `"DWD"` oder `"MeteoAlarm"`                                      |
+| `warnings.active`                          | Mindestens eine aktive Warnung                                               |
+| `warnings.count`                           | Anzahl aktiver Warnungen                                                     |
+| `warnings.max_level`                       | Höchster Schweregrad: 1 = Geringfügig · 2 = Mittel · 3 = Schwer · 4 = Extrem |
+| `warnings.max_level_text`                  | Schweregrad-Text                                                             |
+| `warnings.warning_N.active`                | Warnungsschlitz N aktiv                                                      |
+| `warnings.warning_N.event`                 | Ereignistyp                                                                  |
+| `warnings.warning_N.level` / `.level_text` | Schwere                                                                      |
+| `warnings.warning_N.headline`              | Warnende Überschrift                                                         |
+| `warnings.warning_N.description`           | Warnbeschreibung                                                             |
+| `warnings.warning_N.start` / `.end`        | Gültigkeitszeitraum                                                          |
 
 _(Wird nur erstellt, wenn „Offizielle Wetterwarnungen“ aktiviert sind und ein unterstütztes Land erkannt wird.)_
 
@@ -329,6 +329,9 @@ Dieser Adapter ist ein unabhängiges Community-Projekt und steht in keiner Verbi
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.7.0 (2026-12-02)
+* (ipod86) feat: web components – location and widget are chosen from a list (selectSendTo; AURA 0.113.2+, vis-2 2.20.10+), widgets set up before keep working
+
 ### 0.6.1 (2026-11-18)
 * (ipod86) feat: messengers sent to directly in their own format: in addition Gotify, SMS (gsmsms, seven.io), Discord, MAX, ioBroker Visu app and Synology Chat; only supported and installed messengers can be chosen, each with its own fields
 * (ipod86) change: no more generic notification format and free instance input – other messengers via the notification manager
@@ -352,9 +355,6 @@ Dieser Adapter ist ein unabhängiges Community-Projekt und steht in keiner Verbi
 * (ipod86) fix: a widget never draws more days than the forecast has (empty second row)
 * (ipod86) fix: WMO symbols light on dark backgrounds with an own text color
 * (ipod86) fix: wind chart showed NaN where a view has no gust values
-
-### 0.4.1 (2026-10-22)
-* (ipod86) feat: short-range forecast in all widgets (text line, precipitation strip, "15 min" chart view) and as `minutely.text` – widget size unchanged
 
 Older changelogs are available in CHANGELOG_OLD.md.
 

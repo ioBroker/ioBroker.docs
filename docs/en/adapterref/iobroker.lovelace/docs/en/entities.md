@@ -47,13 +47,26 @@ For the **multi-state** types you pick the ioBroker states per role in the custo
 |---|---|---|
 | `light` | `ON` (on/off), `ON_ACTUAL`, `DIMMER` (brightness), `TEMPERATURE` (colour temp), `RGB`, `HUE`, `SATURATION`, `EFFECT` | `on` / `off` |
 | `cover` | `SET` (level), `ACTUAL`, `OPEN`/`CLOSE`/`STOP`, `TILT_SET`/`TILT_ACTUAL` | `open` / `closed` / `opening` / `closing` |
-| `climate` | `SET` (target temp), `ACTUAL` (current temp), `MODE` (HVAC mode), `POWER` (on/off), `HUMIDITY`, `SPEED`, `SWING`, `BOOST`, `PARTY`; a *Heating/cooling* choice appears when no `MODE` is mapped | the HVAC mode: `heat` / `cool` / `off` |
+| `climate` | `SET` (target temp), `ACTUAL` (current temp), `MODE` (HVAC mode), `POWER` (on/off), `HUMIDITY`, `SPEED`, `SWING`, `BOOST`, `PARTY`, `ECO`; a *Heating/cooling* choice appears when no `MODE` is mapped | the HVAC mode: `heat` / `cool` / `off` |
 | `lock` | `SET` (lock/unlock), `ACTUAL`, `OPEN` (latch) | `locked` / `unlocked` |
 | `media_player` | `STATE`, `POWER`, `PLAY`/`PAUSE`/`STOP`/`NEXT`/`PREV`, `VOLUME`/`VOLUME_ACTUAL`/`MUTE`, `SEEK`/`REPEAT`/`SHUFFLE`, `TITLE`/`ARTIST`/`COVER`/`DURATION`/`ELAPSED` | `playing` / `paused` / `idle` |
 | `vacuum` | `STATE` (status), `POWER` (start/stop), `PAUSE`, `BATTERY`, `WORK_MODE` (fan speed) | `cleaning` / `docked` / `paused` / `returning` / `idle` / `error` |
 | `humidifier` | `POWER` (on/off), `SET` (target humidity), `ACTUAL` (current humidity), `MODE` | `on` / `off` |
 | `water_heater` | `SET` (target temp), `ACTUAL` (current temp), `POWER` (on/off), `MODE` (operation) | the operation mode |
 | `device_tracker` / `person` | presence, GPS (`"lat;lon"` or separate latitude/longitude), GPS accuracy, battery, picture (URL or state), source type | `home` / `not_home` / a zone name |
+| `zone` | latitude, longitude and radius (in metres) as fixed values or from states (GPS `"lat;lon"`, or separate ones), *passive* | `zoning` |
+
+#### Zones
+A `zone` is a circle on the map: latitude, longitude and a radius in metres. `zone.home` is created
+from the location in the ioBroker system settings (radius 100 m); every further zone is a manual
+entity of the type `zone`. Its position can be fixed or follow ioBroker states, so a zone can move
+with a caravan or a boat.
+
+Zones are what a `device_tracker` / `person` without an own presence state is checked against: it
+reports `home` inside `zone.home`, the name of the zone inside another one, and `not_home` outside
+all of them - plus the `zone` condition of conditional cards and the `visibility` of cards, badges,
+sections and views. A *passive* zone is left out of the presence detection but can still be used in
+a condition.
 
 #### Expert: any attribute from a state
 At the bottom of the custom dialog the table *Expert: attributes from states* maps any Home Assistant attribute of the entity to an ioBroker state. Enter the attribute name, pick the state, done: the value follows that state like every other attribute.
@@ -229,7 +242,7 @@ ioBroker devices: thermostat (`thermostat`), air condition (`airCondition`).
 
 ![Climate card](../de/media/climate-entity-full.JPG)
 
-Temperature is controlled in Lovelace via a round slider. Below it, buttons select the mode (only for known modes). Modes are mapped to numbers via `states` in the ioBroker state. Lovelace knows `auto`, `heat`, `cool`, `heat_cool`, `dry`, `fan_only` and `off`; these are shown as translated buttons. Other states are shown as a dropdown in the more-info dialog, which also has dropdowns for presets (if `boost` or `party` exist in the ioBroker device) and fan / swing if detected (their states are shown 1:1).
+Temperature is controlled in Lovelace via a round slider. Below it, buttons select the mode (only for known modes). Modes are mapped to numbers via `states` in the ioBroker state. Lovelace knows `auto`, `heat`, `cool`, `heat_cool`, `dry`, `fan_only` and `off`; these are shown as translated buttons. Other states are shown as a dropdown in the more-info dialog, which also has dropdowns for presets (if `boost`, `party` or `eco` exist in the ioBroker device) and fan / swing if detected (their states are shown 1:1). A mode that Home Assistant knows as a preset instead (`ECO`, `BOOST`, `PARTY`, `COMFORT`, `SLEEP`, `AWAY`, `HOME`, `ACTIVITY`) is offered as a preset and not as an HVAC mode: selecting it writes that value into the mode state, leaving it switches back to the mode used before.
 
 ![Climate more info](../de/media/climate-entity-full-moreinfo.JPG)
 ![Climate attributes](../de/media/climate-entity-full-attributes.JPG)

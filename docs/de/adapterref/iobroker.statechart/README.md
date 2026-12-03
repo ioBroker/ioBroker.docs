@@ -123,6 +123,9 @@ Den Changelog gibt es im [englischen README](https://github.com/IggePop/ioBroker
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.7.3 (2026-12-01)
+* (IggePop) resizing a state no longer moves the fixed ends of its transitions: they stay where they are on the border
+
 ### 0.7.2 (2026-11-24)
 * (IggePop) saving a chart in the editor without changing its logic, e.g. after moving states or editing comments, no longer restarts it in its initial state: it continues where it was, like after a restart of the adapter
 * (IggePop) the points to drag a new transition from only appear over a state, while it is selected or while a transition is dragged, and they are larger, like the handles to resize
@@ -150,10 +153,6 @@ Den Changelog gibt es im [englischen README](https://github.com/IggePop/ioBroker
 * (IggePop) the longer explanations behind the ⓘ icons are split into paragraphs, so they are easier to read
 * (IggePop) fixed: an exception in a promise of the code of a chart restarted the adapter, and an endless loop in a promise was not aborted
 * (IggePop) fixed: with the modern themes of admin 8 (also with the automatic theme), the editor stayed light instead of following the theme of the admin
-
-### 0.5.1 (2026-11-15)
-* (IggePop) documentation updated: active states, tooltips on tap, start and pause in the toolbar, the new layout functions
-* (IggePop) the types of ioBroker are a direct development dependency (finding W048 of the repository checker)
 
 Older changes: CHANGELOG_OLD.md
 

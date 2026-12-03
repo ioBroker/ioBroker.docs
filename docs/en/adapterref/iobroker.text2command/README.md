@@ -52,7 +52,7 @@ Following functions will be interpreted as
 - roles - `level.backlight`
 - roles - `switch.backlight`
 
-**`enum.functions.blinds/shutter`** (Rollladen | Жалюзи/окна)
+**`enum.functions.blinds`** (Rollladen | Жалюзи/окна). Accepted IDs: `blinds`, `blind`, `shutter`, `shutters`, `rollladen`, `rolladen`, `jalousie`, `jalousien`, `жалюзи`, `окна` (case-insensitive)
 
 - roles - `level.blind`
 - roles - `switch.blind`
@@ -118,6 +118,8 @@ You can use patterns in acknowledgements:
 - `{objectId}`: the state of this objectID will be placed here. Actually, it will be the same bindings supported as by [iobroker.vis](https://github.com/ioBroker/ioBroker.vis#bindings-of-objects), except special bindings.
 - `\n`: will be replaced by a line break (e.g. useful for Telegram). E.g. `Line 1\nLine 2`.
 
+Answers formatted for Telegram, which start with `<HTML>` and end with `</HTML>` (the same for `<Markdown>` and `<MarkdownV2>`), are not split into alternatives at `/`. So HTML tags like `</b>` and texts like `2021/2022` can be used, e.g. `<HTML><b>Season 2021/2022</b>\nStart: 11.11.</HTML>`. To randomize such answers, separate complete formatted texts by `/`: `<HTML><b>Done</b></HTML>/<HTML><i>Switched on</i></HTML>`.
+
 The following commands are supported:
 
 ### What time is it?
@@ -153,7 +155,8 @@ Command accepts the numeric value too. It has priority, e.g. in command `switch 
 You can define default room in []. E.g. `switch the light on[sleepingroom]`
 
 ### Open/close blinds
-This command reads information from enums. It uses **`enum.functions.blind`** to find type blinds or shutter and **`enum.rooms`** to detect room name.
+This command reads information from enums. It uses **`enum.functions.blinds`** to find type blinds or shutter and **`enum.rooms`** to detect room name.
+Instead of `blinds` the function can have one of the IDs listed above, e.g. `enum.functions.rollladen` or `enum.functions.shutter`.
 
 Keywords to move blinds up are: *blinds up*, e.g. `set blinds up in sleeping room`
 
@@ -264,6 +267,14 @@ If activated so by every command (no matter if the request came via state or sen
 -->
 
 ## Changelog
+### 5.0.3 (2026-12-01)
+* (@GermanBluefox) Blinds command finds enum.functions with all supported names (e.g. rollladen, shutter), not only blinds (#264)
+* (@GermanBluefox) Rooms nested in floors (enum subgroups) are now supported by blinds and function rules (#287)
+* (@GermanBluefox) Fixed blank admin page after creating a rule when an unsaved rule was deleted before (#303)
+* (@GermanBluefox) Empty answer from external processor falls back to rules again; timeout warning only on real timeout (#150, #439)
+* (@GermanBluefox) Fixed clearing of object IDs in rule editor (#286)
+* (@GermanBluefox) Answers formatted for Telegram (`<HTML>...</HTML>`, `<Markdown>...</Markdown>`, `<MarkdownV2>...</MarkdownV2>`) are no longer split at `/`, so tags like `</b>` work (#104)
+
 ### 5.0.2 (2026-11-21)
 * (@GermanBluefox) Allowed new line (\n) in the answer texts of rules (#220)
 
@@ -278,9 +289,6 @@ If activated so by every command (no matter if the request came via state or sen
 ### 4.0.0 (2025-11-03)
 * (bluefox) GUI was updated to vite
 * (bluefox) Minimal nodejs version is 20.x
-
-### 3.0.3 (2023-12-18)
-* (bluefox) Corrected GUI
 
 ## License
 

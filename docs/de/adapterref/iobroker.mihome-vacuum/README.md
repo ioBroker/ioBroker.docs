@@ -4,14 +4,14 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.mihome-vacuum/README.md
 title: ioBroker miHome-Staubsauger-Adapter
-hash: oHBg9YLDqO9sxbuhpeTN0u+RqaGZkc3fkA6R5XuGaPE=
+hash: uNjZXmbNlISqI9f9XhPq4cPVc8xnSLrFyb6GPLAA8vE=
 ---
 ![Logo](../../../en/adapterref/iobroker.mihome-vacuum/admin/mihome-vacuum.png)
 
-![PayPal-Spende](https://img.shields.io/badge/paypal-donate%20%7C%20spenden-blue.svg)
+![Paypal-Spende](https://img.shields.io/badge/paypal-donate%20%7C%20spenden-blue.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/mihome-vacuum-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.mihome-vacuum.svg)
-![Test und Freigabe](https://github.com/iobroker-community-adapters/ioBroker.mihome-vacuum/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/iobroker-community-adapters/ioBroker.mihome-vacuum/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/mihome-vacuum/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.mihome-vacuum.svg)
 
@@ -194,17 +194,17 @@ Adaptertimer werden in ioBroker gespeichert und können daher auch über VIS ang
 
 ### Grundlegende Steuerung
 
-| Zustand              | Funktion                                                        |
-| -------------------- | --------------------------------------------------------------- |
-| `control.start`      | Beginnen Sie mit einer gründlichen Reinigung.                   |
-| `control.pause`      | Den aktuellen Auftrag pausieren                                 |
-| `control.home`       | Zur Ladestation zurückkehren                                    |
-| `control.find`       | Spiele den Standortton des Roboters ab.                         |
-| `control.spotclean`  | Beginnen Sie mit der Fleckenreinigung.                          |
-| `control.fan_power`  | Saugkraft ablesen oder einstellen                               |
-| `control.zoneClean`  | Bereinigen Sie eine oder mehrere koordinatenbasierte Zonen      |
-| `control.goTo`       | Zu den Kartenkoordinaten wechseln                               |
-| `control.clearQueue` | Leere die ausstehende Reinigungswarteschlange.                  |
+| Zustand              | Funktion                                                         |
+| -------------------- | ---------------------------------------------------------------- |
+| `control.start`      | Beginnen Sie mit einer gründlichen Reinigung.                    |
+| `control.pause`      | Den aktuellen Auftrag pausieren                                  |
+| `control.home`       | Zur Ladestation zurückkehren                                     |
+| `control.find`       | Spiele den Standortton des Roboters ab.                          |
+| `control.spotclean`  | Beginnen Sie mit der Fleckenreinigung.                           |
+| `control.fan_power`  | Saugkraft ablesen oder einstellen                                |
+| `control.zoneClean`  | Bereinigen Sie eine oder mehrere koordinatenbasierte Zonen       |
+| `control.goTo`       | Zu den Kartenkoordinaten wechseln                                |
+| `control.clearQueue` | Leere die ausstehende Reinigungswarteschlange.                   |
 | `control.clean_home` | `true` beginnt mit der Reinigung `false` kehrt nach Hause zurück |
 
 Zusätzliche Bedienelemente für Wischen, Waschen, Trocknen, Staubabsaugung, Teppichmodus und Dockingstationen werden nur dann erstellt, wenn sie vom ausgewählten Modell unterstützt werden.
@@ -235,6 +235,10 @@ Die Lebensdauer wird erst zurückgesetzt, nachdem die entsprechende Komponente g
 ### Erweiterte benutzerdefinierte Befehle
 
 Wenn **„Eigene Befehle senden“** aktiviert ist, können Befehle geschrieben werden an `control.X_send_command`; Antworten erscheinen in `control.X_get_response` Dies richtet sich an erfahrene Benutzer. Ungültige oder modellinkompatible Befehle können zu unerwartetem Roboterverhalten führen.
+
+### Nachrichten für Skripte und KI-Agenten
+
+`sendTo('mihome-vacuum.0', 'help', {})` beantwortet eine Beschreibung aller Nachrichten des Adapters für KI-Agenten (z. B. pi-agent) und Skriptentwickler: `{ help, commands }`, wobei `commands` jede Nachricht mit `write: true` auflistet, sofern sie etwas ändert.
 
 ## Wichtige Staaten
 
@@ -353,6 +357,11 @@ Nutzen Sie den [GitHub-Issue-Tracker](https://github.com/iobroker-community-adap
     ### **WORK IN PROGRESS**
     * ()
 -->
+### **WORK IN PROGRESS**
+
+* (bluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
+* (bluefox) Fixed: the message "cleanRooms" now cleans the room channels of the given ioBroker rooms instead of throwing a TypeError
+
 ### 6.2.1 (2026-10-29)
 
 * (bluefox) Fixed the release checks that stopped the publication of 6.2.0; this version contains all changes of 6.2.0

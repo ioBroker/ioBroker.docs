@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.tvprogram/README.md
 title: ioBroker.tv-Programm
-hash: IS9kTGL3DCPaaYoGAnCKtLElAfvB8ExEIPXFSf7MnnQ=
+hash: TfuY3CUP5rKPaVVf/28RJnNs5hSP5inlaMVvuVMTIlY=
 ---
 ![Logo](../../../en/adapterref/iobroker.tvprogram/admin/tvprogram.png)
 
@@ -13,7 +13,7 @@ hash: IS9kTGL3DCPaaYoGAnCKtLElAfvB8ExEIPXFSf7MnnQ=
 ![Anzahl der Installationen](https://iobroker.live/badges/tvprogram-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/tvprogram-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.tvprogram.png?downloads=true)
-![Test und Freigabe](https://github.com/oweitman/ioBroker.tvprogram/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/oweitman/ioBroker.tvprogram/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.tv-Programm
 
@@ -202,18 +202,21 @@ Der `record` Wert enthält `startTime`, `endTime`, `title`, `channel`, `channeli
 
 Verwenden Sie diese Befehle, um benutzerdefinierte Integrationen zu erstellen:
 
-| Befehl                   | Eingang                               | Ergebnis             |
-| ------------------------ | ------------------------------------- | -------------------- |
+| Befehl                   | Eingang                                | Ergebnis             |
+| ------------------------ | -------------------------------------- | -------------------- |
 | `getServerData`          | `categories`, `genres` oder `channels` | Array                |
 | `getServerTVProgram`     | Sendetag als `yyyy-mm-dd`              | Array                |
 | `getServerBroadcast`     | `viewdate` Und `eventid`               | Objekt               |
-| `getFavoritesData`       | Auswahl beliebter Titel               | Array                |
-| `getServerBroadcastNow`  | Array von Kanal-IDs                   | Array                |
-| `getServerBroadcastDate` | Kanal-IDs und Datum                   | Array                |
-| `getServerBroadcastFind` | Filter und Datumsbereich              | Array                |
-| `getServerInfo`          | Leeres Objekt                         | Verfügbare Sendetage |
+| `getFavoritesData`       | Auswahl beliebter Titel                | Array                |
+| `getServerBroadcastNow`  | Array von Kanal-IDs                    | Array                |
+| `getServerBroadcastDate` | Kanal-IDs und Datum                    | Array                |
+| `getServerBroadcastFind` | Filter und Datumsbereich               | Array                |
+| `getServerInfo`          | Leeres Objekt                          | Verfügbare Sendetage |
+| `help`                   | Leeres Objekt                          | `{ help, commands }` |
 
 Parameter und ausführbare Aufrufe sind dokumentiert in [`sendTo` Befehlsbeispiele](/#/docs/adapterref/iobroker.tvprogram/docs/EXAMPLES.md#sendto-command-examples) .
+
+`help` liefert eine Beschreibung aller Befehle für KI-Agenten (z. B. ioBroker.pi-agent) und Skripte; `commands` listet jeden Befehl mit `write: true` auf, wenn er etwas verändert.
 
 ## Beispiele
 
@@ -249,6 +252,10 @@ Alle längeren Beispiele sind in [docs/EXAMPLES.md](/#/docs/adapterref/iobroker.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 6.2.2 (2026-11-22)
+
+- (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
+
 ### 6.2.1 (2026-10-29)
 
 - fix problem with loading channel logos while paging
@@ -270,10 +277,6 @@ Alle längeren Beispiele sind in [docs/EXAMPLES.md](/#/docs/adapterref/iobroker.
 - improve seperation of data
 - Improving the management of the selected channels
 - reduce amount of data transfered to widgets
-
-### 5.0.1 (2026-09-23)
-
-- fix tests
 
 ## License
 

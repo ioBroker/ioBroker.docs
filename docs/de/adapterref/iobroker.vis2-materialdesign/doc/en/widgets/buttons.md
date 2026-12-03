@@ -4,76 +4,85 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/buttons.md
 title: Tasten
-hash: D4C22H3SzV4Dl0d0T4Gg31A85B7lq9qV5Zg15H3/3S8=
+hash: HbF+U1rQaxBPgoiOPxQE0er8o94TYgeOZJOW+UbWDRc=
 ---
-# Tasten
-
+# Schaltflächen
 [Benutzerhandbuch](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md) › [Widget-Katalog](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/README.md) · [Deutsch](https://github.com/typhosj/ioBroker.vis2-materialdesign/blob/master/doc/de/widgets/buttons.md)
 
-Sechs native VIS 2-Tastenvarianten für Navigation, Links, Status schreiben, Mehrzustandsschreiben, numerische Addition und Ein-/Ausschalten.
+Sechs native Button-Varianten für VIS 2 für Navigation, Links, Schreibvorgänge auf Datenpunkte, Schreibvorgänge auf mehrere Datenpunkte, numerische Addition und Umschalten zwischen Ein und Aus.
 
-Vorlagen-IDs: `tplVis2-materialdesign-Button-Navigation`, `-Link`, `-State`, `-State-Multi`, `-Adition` Und `-Toggle` Die
+Template-IDs: `tplVis2-materialdesign-Button-Navigation`, `-Link`, `-State`, `-State-Multi`, `-Adition` und `-Toggle`.
 
-<img src="../../media/vis2_buttons_runtime.png" alt="Material Design buttons in VIS 2">
+<img src="../../media/vis2_buttons_runtime.png" alt="Material-Design-Schaltflächen in VIS 2">
 
 ## Editor-Einstellungen
+Wählen Sie die Variante im Widget-Set **Material Design** aus, markieren Sie sie und öffnen Sie den Reiter **WIDGET**. Die Screenshots verwenden die Varianten *State* und *Multi State*. Die Oberfläche des Editors folgt der Systemsprache von ioBroker, daher ist sie auf Deutsch. Nicht aufgeführte Einstellungen sind selbsterklärend.
 
-Wählen Sie die gewünschte Variante im **Material-Design-** Widget-Set aus, markieren Sie sie und öffnen Sie den Tab **„Widget“** . Die Screenshots verwenden die Varianten _„State“_ und _„Multi State“_ . Die Benutzeroberfläche des Editors ist in der Systemsprache von ioBroker gehalten und daher auf Deutsch. Alle hier nicht aufgeführten Einstellungen sind selbsterklärend.
+<img src="../../media/vis2_buttons_editor_overview.png" width="340" alt="Schaltfläche: Allgemeine Optionen und Beschriftung">
 
-<img src="../../media/vis2_buttons_editor_overview.png" width="340" alt="Button general and label options">
+**Common** - die Aktionsfelder hängen von der gewählten Variante ab:
 
-**Gemeinsam** – die Aktionsfelder hängen von der gewählten Variante ab:
+- **Navigation** - Ziel-Ansicht von VIS 2, die geöffnet werden soll.
+- **Link** - URL und *in neuem Fenster öffnen*.
+- **Datenpunkt** - Objekt-ID und der Wert, der beim Klicken geschrieben wird.
+- **Addition** - *Wert* ist die Schrittweite, eine einfache Zahl zum Hochzählen und ein Präfix `-` zum Herunterzählen. *Min/Max* begrenzt das Ergebnis: `0;100` setzt beide Grenzen, eine einzelne Zahl begrenzt die Richtung des Schritts - bei einer Schrittweite von `5` ist `50` das Maximum; bei einer Schrittweite von `-1` ist `5` das Minimum. Leer bedeutet unbegrenzt.
+- **wiederholen, solange gedrückt** (Datenpunkt und Addition) - Halten der Schaltfläche wiederholt ihren Befehl: die erste Wiederholung nach *wiederholen nach [ms]* (Standard 500, höchstens 10000), danach alle *wiederholen alle [ms]* (Standard 200, mindestens 50, höchstens 10000). Ein kurzer Tastendruck löst den Befehl genau einmal aus, wie ohne die Option; das Loslassen nach einer Wiederholung bewirkt nichts zusätzlich. Eine Addition zählt ab ihrem eigenen letzten Schreibvorgang weiter, sodass ein zwei Sekunden langes Halten mit Schrittweite `1` tatsächlich aufaddiert, auch bevor der Datenpunkt antwortet. Eine gesperrte Schaltfläche wiederholt nicht; der Tastendruck entsperrt sie lediglich. Die Wiederholung endet außerdem, wenn die Schaltfläche den Fokus verliert, das Browserfenster den Fokus verliert oder die Seite ausgeblendet wird, da das Loslassen sonst an einer anderen Stelle erfolgen würde.
+- **Toggle** - *Art des Toggles* (`boolean`, oder `value` mit eigenem *Wert für Ein* /
 
-- **Navigation** – Zielansicht VIS 2 öffnen.
-- **Link** – URL und _in neuem Fenster öffnen_ .
-- **Status** – Objekt-ID und der beim Klick geschriebene Wert.
-- **Addition** – _Wert_ ist der Schritt, eine einfache Zahl, die hochgezählt wird, und ein `-` Vorzeichen zum Herunterzählen. _Min/Max_ begrenzt das Ergebnis: `0;100` Legt beide Enden fest, eine einzelne Zahl begrenzt die Richtung des Schritts – bei einem Schritt von `5`, `50` ist das Maximum; mit einer Schrittweite von `-1`, `5` ist das Minimum. Leer bedeutet unbegrenzt.
-- **Wiederholung bei gedrückter Taste** (Status und Addition) – Durch Gedrückthalten der Taste wird der Befehl wiederholt: die erste Wiederholung _nach \[ms]_ (Standard 500, maximal 10000), danach jede _Wiederholung alle \[ms]_ (Standard 200, mindestens 50, maximal 10000). Ein kurzer Tastendruck bewirkt eine einmalige Ausführung, wie ohne diese Option; das Loslassen nach einer Wiederholung hat keine Auswirkung. Eine Addition zählt von ihrem letzten Schreibvorgang an weiter, daher dauert ein Gedrückthalten von zwei Sekunden mit Schrittweite \[ms]. `1` Das summiert sich wirklich, auch bevor der Staat antwortet. Ein gesperrter Knopf kann nicht wiederholt gedrückt werden; der Druck entsperrt ihn lediglich.
-- **Umschalter** – _Art des Umschalters_ (`boolean`, oder `value` mit eigenem _Wert für Ein_ / _Aus_ , _Druckknopf_ (schreibt beim Drücken und Loslassen) und _schreibgeschützt_ (zeigt den Zustand an, schreibt nichts). Mit `value`, _ob der Wert ungleich der Bedingung 'on' ist; diese Bedingung_ entscheidet, wie ein dritter Wert gezählt wird: `off` bedeutet, dass nur die Schalter mit dem Ein-Wert eingeschaltet sind. `on` bedeutet alles außer dem Off-Value.
+*Wert für aus*), *Taster* (schreibt beim Drücken und Loslassen) und *Nur lesen* (zeigt den Zustand an, schreibt aber nichts). Bei `value` bestimmt *Zustand, falls Wert ungleich der Bedingung 'ein'*, wie ein dritter Wert gewertet wird: `off` bedeutet, dass nur der Ein-Wert einschaltet, `on` bedeutet, dass alle Werte außer dem Aus-Wert einschalten.
+
+- **Barrierefreier Name** - der Name, den ein Screenreader ansagt. Er gilt nur, solange die Schaltfläche keinen Text anzeigt; eine Schaltfläche mit Text wird über diesen Text benannt. Ohne Eintrag wird die Schaltfläche als "Button" angesagt. Wird die Objekt-ID ausgewählt, wird er mit dem Objektnamen gefüllt.
 
 **Beschriftung**
 
-- **Schaltflächentext / Beschriftung wahr** – Beschriftung; im eingeschalteten Zustand kann ein zweiter Text angezeigt werden.
-- **Textbreite** – Bildunterschriftenbreite in Prozent `0` Das bedeutet automatisch. Die **Ausrichtung** der [vertikalen Schaltflächen](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/buttons-vertical.md) ist hier nicht festgelegt; **die Bildposition** in der **Symbolgruppe** bestimmt, ob das Symbol links oder rechts platziert wird.
+- **Button text / Label true** - Beschriftung; im Zustand „on“ kann ein zweiter Text angezeigt werden.
+- **Textbreite** - Breite der Beschriftung in Prozent, `0` bedeutet automatisch. Der
 
-Die **Multi-State-** Variante ersetzt den Einzelwert durch indizierte Objekt-/Wertzeilen, von denen jede ihre eigene Verzögerung hat:
+**Ausrichtung** des [vertikale Buttons](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/buttons-vertical.md) ist hier nicht vorhanden; die **Bildposition** in der Gruppe **icon** legt fest, ob das Symbol links oder rechts steht.
 
-<img src="../../media/vis2_buttons_editor_2.png" width="340" alt="Multi State indexed object/value entry">
+Die Variante **Multi State** ersetzt den einzelnen Wert durch indexierte Objekt-/Wert-Zeilen, die jeweils eine eigene Verzögerung haben:
 
-Die **Symbolgruppe** verwendet einen Symbolnamen oder eine Bildquelle aus Material Design (mit eigenem **aktiven Bild** und eigener Farbe im eingeschalteten Zustand) und platziert das Symbol links oder rechts vom Text über **die Bildposition** . **Die Farbauswahl** überschreibt das Design, und **die Sperrfunktion** erfordert einen Klick zum Entsperren, bevor die Aktion ausgeführt wird. Beide Gruppen werden nur angezeigt, wenn unter **„Allgemein“** **die Option „Erweiterte Optionen anzeigen“** aktiviert ist. Vibration und Klickgeräusch haben keine eigene Gruppe und befinden sich am Ende von **„Allgemein“** .
+<img src="../../media/vis2_buttons_editor_2.png" width="340" alt="Eingabe von indizierten Objekt/Wert-Paaren für Multi-State">
 
-**Button-Stil** (nur _klassischer_ Stil)
+Die **Icon**-Gruppe nimmt einen Material-Design-Icon-Namen oder eine Bildquelle entgegen (mit eigenem **aktiven Bild** und Farbe für den Ein-Zustand) und platziert das Icon über die **Bildposition** links oder rechts vom Text. Wird das Feld **Bild** geleert, entsteht ein reiner Textbutton. **Farben** überschreibt das Theme, und **Sperren** verlangt einen Entsperrklick, bevor die Aktion ausgeführt wird. Beide Gruppen erscheinen nur, wenn **Erweiterte Optionen anzeigen** in **Allgemein** aktiviert ist. Vibration und Klickton haben keine eigene Gruppe und befinden sich unten in **Allgemein**.
 
-- **erhöht** – gefüllter Behälter mit Schatten.
-- **nicht erhöht** – derselbe gefüllte Behälter ohne Schatten.
-- **Umrissen** – nur Umriss, transparenter Container.
-- **Text** – nur Beschriftung, weder Umriss noch Container.
+**Button-Stil** (nur *Classic*-Stil)
 
-**Variante mit Material-3-Knopf** (nur _Material-3-_ Stil, an derselben Stelle)
+- **erhöht** - ein gefüllter Container mit Schatten.
+- **unelevated** - derselbe gefüllte Container ohne den Schatten.
+- **outlined** - nur Umriss, transparenter Container.
+- **Text** - nur Bezeichnung, weder Umriss noch Container.
 
-- **Ausgefüllt** (Standard), **Tonwert** , **Erhaben** , **Umrandet** und **Text** . Die Symbolschaltflächen verwenden stattdessen eine **Variante im Material-3-Design** . `standard`, `filled`, `tonal` Und `outlined` Die
+**Material-3-Button-Variante** (nur im Stil *Material 3*, an derselben Stelle)
 
-**Der Zustand** „Aktiv“ – _Beschriftung „true“_ , _Beschriftungsfarbe_ , _Hintergrund_ , _Bild_ und _Bildfarbe –_ gilt, solange die Schaltfläche aktiv ist. „Aktiv“ bedeutet bei _„Zustand_ “: „Das Objekt enthält den geschriebenen Wert“, bei „Umschalten“: „Eingeschaltet“ und bei „ _Navigation_ “: „Die Zielansicht ist diejenige, die auf dem Bildschirm angezeigt wird.“ _Navigation_ hebt die aktuelle Seite in der Navigationsleiste hervor. _„Link“_ , _„Hinzufügen_ “ und _„Mehrere Zustände“_ haben keinen Zustand „Aktiv“.
+- **filled** (Standard), **tonal**, **elevated**, **outlined** und **text**. Das Symbol
 
-**Farbpriorität** – wenn zwei Gruppen dieselbe Fläche bemalen, gewinnt die Farbe aus **der Farbauswahl** :
+Schaltflächen verwenden stattdessen die **Material-3-Icon-Button-Variante**, mit `standard`, `filled`, `tonal` und `outlined`.
 
-- _Die Primärfarbe_ überschreibt _den Hintergrund_ ; bei aktiver Farbe gewinnt _der aktive Hintergrund_ .
-- _Die Sekundärfarbe_ überschreibt _die Bildfarbe_ (und die Beschriftungsfarbe, sofern keine andere Farbe festgelegt ist).
+**Im aktiven Zustand** - *Beschriftung wahr*, *aktive Beschriftungsfarbe*, *aktiver Hintergrund*, *aktives Bild* und *aktive Bildfarbe* gelten, während die Schaltfläche aktiv ist. Aktiv bedeutet bei *State*, dass das Objekt den geschriebenen Wert enthält, bei *Toggle*, dass es eingeschaltet ist, und bei *Navigation*, dass die Zielansicht die gerade angezeigte ist. Dadurch wird die aktuelle Seite in einer Navigationsleiste hervorgehoben. *Multi State* ist aktiv, solange jedes seiner Objekte den Wert enthält, den es schreibt. So zeigt eine Reihe von Multi-State-Schaltflächen den aktuellen Modus an.
+*Link* und *Addition* haben keinen aktiven Zustand.
 
-## Nur lesend, gesperrt und PIN-geschützt
+Im Stil *Material 3* zeigen *Toggle*, *Multi State* und *Navigation* den Ein-Zustand über die Füllung an: Aktive Schaltflächen sind gefüllt, inaktive dagegen blass (bei den Varianten „gefüllt" und „tonal") oder behalten ihre Umrandung bzw. ihr Textbild (bei den Varianten „umrandet" und „Text"). *State* behält in beiden Zuständen seine Füllung, weil es meist eine Aktionsschaltfläche ist. Ein eingestellter *aktiver Hintergrund* oder *Hintergrund* hat weiterhin Vorrang.
 
-**Der Schreibschutz** kann an einen Zustand gebunden werden: Durch das daneben stehende Kontrollkästchen und das Bindungssymbol von vis-2 wird das Feld in eine Bindung umgewandelt. `{0_userdata.0.automatik}` blockiert das Widget, solange der Zustand aktiviert ist; `{a:0_userdata.0.automatik;!a}` Kehrt das um und blockiert es, solange der Zustand deaktiviert ist. Eine gebundene Zeichenkette `true` oder `1` Gilt als aktiviert. Gilt für die Toggle-Variante (Schalter und Schieberegler). Schreibgeschützt hat immer Vorrang vor dem Schloss: Ein schreibgeschütztes Widget reagiert auf nichts und öffnet kein PIN-Pad. Ein schreibgeschütztes Widget zeigt kein Schlosssymbol an. Die Autofill-Funktion aktiviert das Kontrollkästchen nur für nicht beschreibbare Objekte und überschreibt niemals eine Bindung.
+**Farbvorrang** - zwei Gruppen können dieselbe Fläche einfärben, die Farbe aus **colors** hat Vorrang:
 
-**PIN** (alle Widgets mit Schloss): 1 bis 12 Ziffern, leer bedeutet keine PIN. Mit einer PIN öffnet ein Tippen auf das gesperrte Widget ein Eingabefeld mit den Tasten 1 bis 9, Abbrechen, 0 und Entf. Sobald die PIN vollständig eingegeben ist, wird sie überprüft; bei falscher PIN schüttelt das Eingabefeld und wird gelöscht. Eine Hardware-Tastatur funktioniert ebenfalls (Ziffern, Rücktaste, Escape). Die richtige PIN entsperrt alle Widgets mit derselben PIN in diesem Browser, bis die Sperrzeit abläuft; ein Neuladen sperrt alles wieder. Die PIN kann einem Status zugeordnet werden, um eine zentrale PIN zu verwenden. Ist die PIN nicht 1 bis 12 Ziffern lang oder ist eine zugeordnete PIN leer, bleibt das Widget gesperrt und das Eingabefeld zeigt „PIN nicht eingerichtet“ an. Der Editor markiert eine ungültige PIN bereits rot; korrigieren oder löschen Sie sie dort. Bei einem numerischen Status gehen führende Nullen verloren (0123 wird zu 123); verwenden Sie für solche PINs einen String-Status. Im Editor öffnet sich das Eingabefeld nicht.
+- *Primärfarbe* überschreibt *Hintergrund*; solange aktiv, setzt sich *aktiver Hintergrund* durch.
+- *Sekundärfarbe* überschreibt *Bildfarbe* (und die Beschriftungsfarbe, solange keine gesetzt ist).
 
-**Es handelt sich nicht um eine Sicherheitsfunktion:** Die PIN ist im Projekt und im Status unverschlüsselt gespeichert, und jeder, der Status ändern kann, umgeht jede Sperre. Sie schützt vor versehentlichem Tippen und Kindern, nicht aber vor Angreifern.
+## Nur lesen, Sperren und PIN
+**Nur lesen** kann an einen Datenpunkt gebunden werden: Das Kontrollkästchen daneben und das Binding-Symbol von vis-2 schalten das Feld auf ein Binding um. `{0_userdata.0.automatik}` sperrt das Widget, solange der Zustand eingeschaltet ist; `{a:0_userdata.0.automatik;!a}` kehrt dies um und sperrt es, solange der Zustand ausgeschaltet ist. Eine gebundene Zeichenkette `true` oder `1` gilt als eingeschaltet. Gilt für die Toggle-Variante (Schalter- und Schieberegler-Typ). Nur lesen hat immer Vorrang vor der Sperre: Ein schreibgeschütztes Widget reagiert auf nichts und öffnet kein PIN-Tastenfeld. Ein schreibgeschütztes Widget zeigt kein Schloss-Symbol an. Autofill setzt das Häkchen nur bei einem nicht beschreibbaren Objekt und überschreibt niemals ein Binding.
+
+**PIN** (alle Widgets mit einem Schloss): 1 bis 12 Ziffern, leer bedeutet keine PIN. Mit einer PIN öffnet ein Tippen auf das gesperrte Widget ein Tastenfeld mit den Tasten 1 bis 9, Abbrechen, 0 und Löschen. Die PIN wird geprüft, sobald sie vollständig eingegeben ist. Bei einer falschen PIN wackelt das Feld und wird geleert. Eine Hardware-Tastatur funktioniert ebenfalls (Ziffern, Backspace, Escape). Die richtige PIN entsperrt alle Widgets mit derselben PIN in diesem Browser, bis die Sperrzeit abgelaufen ist. Ein Neuladen sperrt alles wieder. Die PIN kann an einen Datenpunkt gebunden werden, um eine zentrale PIN zu verwenden. Wenn die PIN nicht aus 1 bis 12 Ziffern besteht oder eine gebundene PIN leer ist, bleibt das Widget gesperrt und das Tastenfeld zeigt "PIN not set up" an. Der Editor markiert eine eingegebene ungültige PIN bereits in Rot. Korrigieren oder leeren Sie sie dort. Ein numerischer Datenpunkt verliert führende Nullen (0123 wird zu 123). Verwenden Sie für solche PINs einen String-Datenpunkt. Im Editor wird das Tastenfeld nie geöffnet.
+
+<img src="../../media/vis2_pin_pad.png" width="230" alt="PIN-Pad mit zwei von vier eingegebenen Ziffern">
+
+**Kein Sicherheitsmerkmal:** Die PIN steht im Klartext im Projekt und im Datenpunkt, und wer Datenpunkte schreiben kann, umgeht jede Sperre. Sie schützt vor versehentlichen Berührungen und vor Kindern, nicht aber vor Angreifern.
 
 ## Designstil
+Der **Classic**-Stil (links) und der **Material 3**-Stil (rechts) nebeneinander, siehe [Designstil](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#design-style): die gefüllten, tonalen, erhöhten, umrandeten und Text-Varianten, eine Schaltfläche nur mit Beschriftung, schreibgeschützt, gesperrt und mit explizit überschriebener Farbe.
 
-Der **klassische** (links) und **der Material 3-** Stil (rechts) nebeneinander, siehe [Designstil](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#design-style) : gefüllte, tonale, erhabene, umrandete und Textcontainer, eine Schaltfläche nur mit Beschriftung, schreibgeschützt, gesperrt und eine explizite Farbüberschreibung.
+<img src="../../media/vis2_buttons_styles.png" alt="Schaltflächen im Stil Classic und Material 3">
 
-<img src="../../media/vis2_buttons_styles.png" alt="Buttons in the Classic and the Material 3 style">
+Dieselben Widgets mit eingeschaltetem dunklen Theme:
 
-Die gleichen Widgets mit aktiviertem Dunkelmodus:
-
-<img src="../../media/vis2_buttons_styles_dark.png" alt="Buttons in the Classic and the Material 3 style, dark theme">
+<img src="../../media/vis2_buttons_styles_dark.png" alt="Buttons im Classic- und Material-3-Stil, dunkles Design">

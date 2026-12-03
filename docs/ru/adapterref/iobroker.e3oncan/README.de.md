@@ -4,15 +4,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.e3oncan/README.de.md
 title: ioBroker.e3oncan
-hash: l3F5041unittCYh7R+JaIOUAmw+XdwRqQO2nj72l1K8=
+hash: +jiTlW6x/UKkgA6u2mE2aOpHqX9wo35QaHKxbGL6J40=
 ---
 ![Логотип](../../../en/adapterref/iobroker.e3oncan/admin/e3oncan_small.png)
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.e3oncan.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.e3oncan.svg)
 ![Количество установок](https://iobroker.live/badges/e3oncan-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/e3oncan-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.e3oncan.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/e3oncan-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.e3oncan.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/MyHomeMyData/ioBroker.e3oncan/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.e3oncan
@@ -26,6 +26,7 @@ hash: l3F5041unittCYh7R+JaIOUAmw+XdwRqQO2nj72l1K8=
 ## Inhaltsverzeichnis
 
 - [Übersicht](#übersicht)
+- [Что нового в v1.4.0](#was-ist-neu-in-v140)
 - [Что нового в версии 1.3.0](#was-ist-neu-in-v130)
 - [Что нового в версии 1.2.0?](#was-ist-neu-in-v120)
 - [Schnellstart](#schnellstart)
@@ -35,7 +36,7 @@ hash: l3F5041unittCYh7R+JaIOUAmw+XdwRqQO2nj72l1K8=
   - [Schritt 2 – Gerätescan und Energiezähler-Erkennung](#schritt-2--gerätescan-und-energiezähler-erkennung)
   - [Schritt 3 – Datenpunktscan](#schritt-3--datenpunktscan)
   - [Шритт 4 – Zuweisungen und Zeitpläne](#schritt-4--zuweisungen-und-zeitpläne)
-- [Анализ топологии автобусной сети](#bus-topologie-analyse)
+- [Анализ топологии шины и профиль установки](#bus-topologie-analyse-und-anlagenprofil)
 - [e3oncan Страница с точками данных](#e3oncan-datenpunkte-seite)
 - [Читать пункты данных](#datenpunkte-lesen)
 - [Datenpunkte schreiben](#datenpunkte-schreiben)
@@ -56,7 +57,7 @@ Viessmann-Geräte der E3-Serie (One Base Ökosystem) tauschen über den CAN-Bus 
 
 Ниже перечислены возможные варианты выбора и комбинации комбинаций:
 
-| Модус        | Описание                                                                                                                                                                                           |
+| Модус        | Бесшрайбунг                                                                                                                                                                                        |
 | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Собирать** | Пассивное использование CAN-шины и дополнительные данные в Echtzeit, когда Geräte sie austauschen. Es werden keine Anfragen gesendet. Идеально подходит для использования Energiefluss.            |
 | **UDSonCAN** | Liest und schreibt Datenpunkte aktiv über das UDS-Protokoll (универсальные диагностические службы по CAN). Erforderlich für Sollwerte, Zeitprogramme und Daten, die nicht spontan gesendet werden. |
@@ -64,6 +65,13 @@ Viessmann-Geräte der E3-Serie (One Base Ökosystem) tauschen über den CAN-Bus 
 Welche Modi verfügbar sind, hängt von der Geräteconfiguration ab. Подробнее читайте в [обсуждениях по теме топологии](https://github.com/MyHomeMyData/ioBroker.e3oncan/discussions/34) . Anwendungsbeispiele sind in der [Diskussion zu Anwendungsfällen](https://github.com/MyHomeMyData/ioBroker.e3oncan/discussions/35) zu finden.
 
 > Wichtige Teile dieses Adapters basieren auf dem [open3e](https://github.com/open3e) -Projekt. Базовая реализация Python только для сбора с MQTT находится на панели [E3onCAN](https://github.com/MyHomeMyData/E3onCAN) .
+
+---
+
+## Что нового в v1.4.0
+
+- **Профиль установки:** После сканирования точек данных представление топологии (кнопка **Topology** на странице точек данных) начинается с профиля установки: генераторы тепла, контроллеры, холодильный контур или котел, датчики, горячая вода, буфер, нагревательный стержень, аккумулятор электроэнергии, отопительные контуры, а также исполнительные механизмы и датчики, которые сообщает само устройство. Профиль также доступен в формате JSON в `info.plantProfile`. См. [Анализ топологии шины и профиль установки](#bus-topologie-analyse-und-anlagenprofil).
+- **Точки данных** приведены в соответствие с текущим состоянием open3e; DID 1238 теперь перечисляет установленные исполнительные механизмы и датчики устройства.
 
 ---
 
@@ -194,7 +202,7 @@ Standardmäßig schreibt der Scan auch den aktuellen Wert jedes Datenpunkts in d
 
 **Анализ топологии автобусной сети**
 
-Nach dem Scan erzeugt der Adaptisch eine Bus-Topologie-Zusammenfassung und speichert und speichert sie in Zwei States im `info` -Канал: `info.topology` (JSON) унд `info.topologyHtml` (HTML). Подробности [для анализа топологии шины](#bus-topologie-analyse) еще раз.
+После сканирования адаптер автоматически создает сводку топологии шины и профиль установки и сохраняет их в канале `info`: `info.topology` (JSON), `info.plantProfile` (JSON) и `info.topologyHtml` (HTML). Подробности см. в разделе [Анализ топологии шины и профиль установки](#bus-topologie-analyse-und-anlagenprofil) ниже.
 
 Nach dem Scan können die gefundenen Datenpunkte über die **e3oncan Datenpunkte** -Seite durchsucht und verwaltet werden (siehe [unten](#e3oncan-datenpunkte-seite) ).
 
@@ -210,14 +218,23 @@ Die empfohlene Vorgehensweise zum Konfigurieren von Leseintervallen und gerätei
 
 ---
 
-## Анализ топологии автобусной сети
+## Анализ топологии шины и профиль установки
 
-Когда данные Datenpunktscan пересылаются адаптером во все места сканирования, общие топологические данные и сведения об их эргебнисах в двух штатах `info` -Канал:
+После сканирования точек данных адаптер анализирует все данные топологии, собранные во время сканирования, выводит профиль установки и сохраняет результат в трех состояниях в канале `info`:
 
-| Состояние           | Ролле  | Инхальт                                                                                                                                  |
-| ------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `info.topology`     | `json` | Структурированные JSON: список всех UDS-изображений, созданных и всех топологических элементов, дедупликация всех топологических матриц. |
-| `info.topologyHtml` | `html` | Создайте HTML-таблицу, кодировку для Bus-Typ, с **UDS** -Badge для создания, а также рядом с UDS-кодом                                   |
+| Состояние           | Ролле  | Инхальт                                                                                                                                                                                 |
+| ------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `info.topology`     | `json` | Структурированные JSON: список всех UDS-изображений, созданных и всех топологических элементов, дедупликация всех топологических матриц.                                                |
+| `info.plantProfile` | `json` | Структурированный JSON: профиль установки (см. ниже)                                                                                                                                    |
+| `info.topologyHtml` | `html` | Готовый отрендеренный HTML: профиль установки, затем таблицы устройств и элементов топологии, окрашенные по типу шины, с меткой **UDS** для устройств, которые также доступны через UDS |
+
+Кнопка **Topology** на [странице точек данных e3oncan](#e3oncan-datenpunkte-seite) отображает `info.topologyHtml`.
+
+**Профиль установки**
+
+Профиль установки описывает конфигурацию установки: генераторы тепла (тепловой насос или газовый конденсационный котел с номинальной мощностью), роль каждого контроллера, холодильный контур или котел, датчик расхода и давления, переключающий клапан, горячая вода, циркуляционный насос, буфер, солнечная энергия, нагревательный стержень, аккумулятор электроэнергии (например, Vitocharge VX3: инвертор и батарея), отопительные контуры, а также исполнительные механизмы и датчики, которые устройство сообщает в DID 1238. Также профиль создается для аккумулятора электроэнергии на собственной шине CAN.
+
+Из этого выводится, какие точки данных нашло сканирование и какие значения они имели при сканировании; например, датчик, который отвечает статусом `not_available`, не установлен. Это работает как с сохранением значений точек данных при сканировании, так и без него. Сканирование только выбранных точек данных сохраняет прежний профиль. Правила распознавания соответствуют представлению установки из [open3e-esp32](https://github.com/boonkerz/open3e-esp32) от boonkerz.
 
 **Anzeige der HTML-Tabelle**
 
@@ -259,7 +276,7 @@ Beide Optionen können kombiniert werden. В режиме Zeitplan-Filter (Alle 
 
 **Топология**
 
-**Топология** Schaltfläche на панели инструментов отключена от Bus-Topologie-Diagramm в одном модальном диалоговом окне. Эта диаграмма будет автоматически начата с помощью Datenpunktscan erstellt (например, [Bus-Topologie-Analyse](#bus-topologie-analyse) ). Die Schaltfläche деактивирован, поэтому необходимо изменить топологические данные.
+Кнопка **Topology** на панели инструментов открывает профиль установки и топологию шины в модальном диалоге. Оба создаются автоматически после каждого сканирования точек данных (см. [Анализ топологии шины и профиль установки](#bus-topologie-analyse-und-anlagenprofil)). Кнопка неактивна, пока нет данных топологии.
 
 **Шпайхерн**
 

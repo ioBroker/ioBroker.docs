@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis-mapwidgets/README.md
 title: ioBroker.mapwidgets
-hash: VouHFWGUKV6ZV4NnQoC0NkMeECQ0yHrju9vFfukmSkc=
+hash: ZRliGI9IxTIJxKtiBx+SRWooZR4FIKvuSm9cGgnx90w=
 ---
 # ioBroker.mapwidgets
 
@@ -13,15 +13,23 @@ hash: VouHFWGUKV6ZV4NnQoC0NkMeECQ0yHrju9vFfukmSkc=
 ![Anzahl der Installationen](https://iobroker.live/badges/vis-mapwidgets-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/vis-mapwidgets-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.vis-mapwidgets.png?downloads=true)
-![Test und Freigabe](https://github.com/oweitman/ioBroker.vis-mapwidgets/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/oweitman/ioBroker.vis-mapwidgets/workflows/Test%20and%20Release/badge.svg)
 
 ![Logo](../../../en/adapterref/iobroker.vis-mapwidgets/admin/mapwidgets-small.svg)
 
 ## MapWidgets-Adapter für ioBroker
 
-Mit diesem Adapter können Sie mithilfe des Leaflet-Widgets verschiedene Elemente auf einer Karte anzeigen. Diese Elemente lassen sich über eine JSON-Datenstruktur konfigurieren.
+Dieser Adapter ermöglicht es Ihnen, verschiedene Elemente mit dem Leaflet-Widget auf einer Karte darzustellen. Diese Elemente können über eine JSON-Datenstruktur konfiguriert werden.
 
-![Vollständiges Testbild](../../../en/adapterref/iobroker.vis-mapwidgets/example/ExampleCompleteTest/ExampleCompleteTest.png) **Beispiel aus dem vollständigen Testbeispiel**
+Der Adapter bietet derzeit 2 Widgets an.
+
+### Leaflet-Widget
+
+Das Leaflet-Widget ermöglicht die Darstellung verschiedener Elemente auf einer Karte. Diese Elemente können über eine JSON-Datenstruktur konfiguriert werden.
+
+![Vollständiges Testbild](../../../en/adapterref/iobroker.vis-mapwidgets/example/ExampleCompleteTest/ExampleCompleteTest.png)
+
+**Beispiel aus dem vollständigen Testbeispiel**
 
 Aktuell werden folgende Elemente unterstützt:
 
@@ -38,6 +46,12 @@ Anwendungsbeispiele finden Sie in den [Beispielen.](/#/docs/adapterref/iobroker.
 
 Zusätzliche Funktionen können auf Anfrage je nach Relevanz und Machbarkeit hinzugefügt werden.
 
+### Location-Timeline-Widget
+
+Das Timeline-Widget kann verwendet werden, um die an einem bestimmten Tag zurückgelegte Strecke auf Basis historischer GPS-Koordinaten zu visualisieren. Durch optionales Reverse Geocoding lassen sich aus diesen Positionen die entsprechenden Orte ermitteln.
+
+![Timeline-Widget](../../../en/adapterref/iobroker.vis-mapwidgets/example/LocationTimeline/ExampleTimeline.png)
+
 ## Konfiguration
 
 Der Adapter selbst verfügt über keine Konfigurationsoptionen.
@@ -49,6 +63,7 @@ Die Konfiguration des Widgets wird im Folgenden beschrieben.
 Folgende Widgets existieren tatsächlich
 
 - [`Map Leaflet`](#map-leaflet) - Zeigt Kartendaten mithilfe der Leaflet-Bibliothek [https://leafletjs.com/ an](https://leafletjs.com/) .
+- [`Location Timeline`](#location-timeline) - Zeigt den täglichen Standortverlauf an.
 
 ### Kartenblatt
 
@@ -585,6 +600,15 @@ Wartet auf eine globale Variable (oder eine verschachtelte Eigenschaft von `wind
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.0.0 (2026-11-29)
+
+- improve documentation and timeline picture
+- update packages
+
+### 0.3.4 (2026-09-16)
+
+- Add dialog CSS rules only if they are missing.
+
 ### 0.3.3 (2026-08-11)
 
 - remove vis dependency
@@ -597,16 +621,7 @@ Wartet auf eine globale Variable (oder eine verschachtelte Eigenschaft von `wind
 
 - fix review problems
 
-### 0.3.0 (2026-08-05)
-
-- Added an independent automatic, light, or dark map color scheme to the Map
-  Leaflet and Location Timeline widgets.
-
-### 0.2.5 (2026-08-04)
-
-- The dark theme has been adjusted to make the dialog easier to read.
-
-Older entries are in [CHANGELOG_OLD.md](https://github.com/oweitman/ioBroker.vis-mapwidgets/blob/main/CHANGELOG_OLD.md).
+Older entries are in CHANGELOG_OLD.md.
 
 ## License
 

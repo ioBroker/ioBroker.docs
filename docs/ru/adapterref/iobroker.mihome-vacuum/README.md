@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.mihome-vacuum/README.md
 title: ioBroker mihome-vacuum adapter
-hash: oHBg9YLDqO9sxbuhpeTN0u+RqaGZkc3fkA6R5XuGaPE=
+hash: uNjZXmbNlISqI9f9XhPq4cPVc8xnSLrFyb6GPLAA8vE=
 ---
 ![Логотип](../../../en/adapterref/iobroker.mihome-vacuum/admin/mihome-vacuum.png)
 
@@ -205,7 +205,7 @@ Xiaomi Cloud является необязательным инструмент�
 | `control.zoneClean`  | Очистите одну или несколько зон, основанных на координатах. |
 | `control.goTo`       | Перейти к координатам на карте                              |
 | `control.clearQueue` | Очистить очередь ожидающих очистки                          |
-| `control.clean_home` | `true` начинает уборку, `false` возвращается домой           |
+| `control.clean_home` | `true` начинает уборку, `false` возвращается домой          |
 
 Дополнительные элементы управления для влажной уборки, мытья, сушки, сбора пыли, режима работы с коврами и функций док-станции создаются только в том случае, если они поддерживаются выбранной моделью.
 
@@ -235,6 +235,10 @@ Xiaomi Cloud является необязательным инструмент�
 ### Расширенные пользовательские команды
 
 Если включена **опция «Отправлять собственные команды»** , команды можно записывать в `control.X_send_command` Ответы появляются в `control.X_get_response` Это предназначено для опытных пользователей. Недопустимые или несовместимые с моделью команды могут привести к неожиданному поведению робота.
+
+### Сообщения для скриптов и агентов искусственного интеллекта.
+
+`sendTo('mihome-vacuum.0', 'help', {})` содержит описание всех сообщений адаптера для ИИ-агентов (например, pi-agent) и авторов скриптов: `{ help, commands }`, где `commands` перечисляет каждое сообщение с `write: true`, если оно что-то меняет.
 
 ## Важные штаты
 
@@ -353,6 +357,11 @@ sudo apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev l
     ### **WORK IN PROGRESS**
     * ()
 -->
+### **WORK IN PROGRESS**
+
+* (bluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
+* (bluefox) Fixed: the message "cleanRooms" now cleans the room channels of the given ioBroker rooms instead of throwing a TypeError
+
 ### 6.2.1 (2026-10-29)
 
 * (bluefox) Fixed the release checks that stopped the publication of 6.2.0; this version contains all changes of 6.2.0

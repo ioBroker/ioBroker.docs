@@ -71,6 +71,9 @@ Fixtures are stored in `test/fixtures/local/api/` and are git-ignored, as they c
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 1.2.1 (2026-11-30)
+- (Scrounger) dependencies updated
+
 ### 1.2.0 (2026-11-24)
 
 - (Scrounger) momment replaced with day.js
@@ -93,10 +96,6 @@ Fixtures are stored in `test/fixtures/local/api/` and are git-ignored, as they c
 - (Scrounger) weather specific roles added #21
 - (Scrounger) auto translation bug fix
 - (Scrounger) dependencies updated
-
-### 1.1.1 (2025-09-30)
-
-- (Scrounger) bug fixes
 
 ## License
 

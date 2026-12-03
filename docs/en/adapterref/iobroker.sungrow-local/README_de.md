@@ -45,10 +45,12 @@ Der Adapter ist ein unabhängiges Projekt und steht in keiner Verbindung zu Sung
   `53051_Charge_discharge_command`. Diese IDs beim Textersatz mit ändern.
 - **Falle Weißliste:** Das WiNet-S2 hat eine IP-Weißliste für Modbus TCP. Nicht eingetragene Absender bekommen
   sofort `ECONNRESET` – die IP des ioBroker-Rechners (nach NAT) im WiNet eintragen.
+  Das ältere **WiNet-S** (ohne Zusatz) hat laut Nutzerberichten keine solche Liste und nimmt auch mehrere
+  Modbus-Clients gleichzeitig an.
 - Die Vorgabetabellen sind englisch beschriftet; Namen, Klartexte, Einheiten und Grenzen lassen sich in den
   Registertabellen ändern, ohne dass sich die IDs ändern.
-- **Register-Vorlage:** Neben den vorab gelesenen Registern stehen 206 weitere bekannte Sungrow-Register im
-  Katalog (120 Input, 86 Holding, nicht aktiv; Namen in 11 Sprachen; seit 0.6.0 auch die Wallbox, experimentell): Gerätetyp, Seriennummer, Firmware, MPPT 4, Akkuleistung und
+- **Register-Vorlage:** Neben den vorab gelesenen Registern stehen 223 weitere bekannte Sungrow-Register im
+  Katalog (137 Input, 86 Holding, nicht aktiv; Namen in 11 Sprachen; seit 0.6.0 auch die Wallbox, experimentell): Gerätetyp, Seriennummer, Firmware, MPPT 4, Akkuleistung und
   -strom mit Vorzeichen, Zähler des Energiezählers, Monatserträge, Fehlercodes, Akkustrom/-temperatur des SBH,
   Uhr, Einspeisebegrenzung, Lade-/Entladegrenzen, Zwangsladung u. a. Häkchen setzen und speichern – das Register
   wird im Leseblock seiner Gruppe mitgelesen. Quellen: Home-Assistant-Integration von mkaiser (MIT) und die
@@ -71,6 +73,36 @@ Der Adapter ist ein unabhängiges Projekt und steht in keiner Verbindung zu Sung
   an der Adresse und die Nachbarn bei Verzähler um eins (43022 = Battery power, 43023 = Battery level), Datentyp, Vorzeichen, Wortreihenfolge (Sungrow:
   niederwertiges Wort zuerst = `…sw`) und Faktor erklärt; Rohwerte werden auf alle üblichen Arten gelesen, mit
   Warnungen und auf Wunsch einmaliger Test-Lesung vom Gerät (nur lesen).
+
+## Geräteerkennung und Registerangebot (0.7.0)
+
+Nach dem Verbinden liest der Adapter den **Gerätetypcode** (Sungrow-Register 5000) und wenige weitere Register
+(nur lesend, einmal je Start; erneut mit *Erneut erkennen* im Reiter *Übersicht*) und zeigt das Ergebnis im
+Abschnitt **Gerät** und unter `info.device.*`: Modell, Familie (SH-T, SH-RT, SH-RS, MG-RL, ältere SH…K, SG-RS/RT,
+SG-CX/KTL), Anzahl MPPT, Nennleistung, Batterie (am Wechselrichter bzw. Sungrow SBH/SBR an Unit 2 mit Modell aus
+BMS-Softwarestand und Kapazität), Smart Meter am Wechselrichter, Wallbox (Unit-3-Register eingerichtet) und EMS-Modus.
+Ein Akkutyp-Register gibt es in den Protokollen nicht.
+
+- **Registervorschlag:** *Vorschlag übernehmen* hakt die Vorlage-Register des Profils (*Basis / Batterie /
+  Erweitert*) an, die das Gerät laut Protokoll unterstützt und deren Zubehör vorhanden ist; alle anderen
+  Vorlage-Register werden abgewählt, eigene Register bleiben. Im Reiter *Register* sind nicht passende Register mit
+  Grund ausgegraut („passt nicht“), lassen sich aber trotzdem anhaken.
+- **Ihre Auswahl gilt:** Familie, Batterie, Smart Meter und Wallbox lassen sich von Hand wählen (Vorgabe
+  „Automatisch“). Der Adapter ändert diese Auswahl nie; weicht sie von der Erkennung ab, steht ein Hinweis im
+  Abschnitt und im Log.
+- **Schreibsperre:** Geschrieben wird (freigegebene Register, Akkusteuerung, Wallbox-EMS) nur, wenn die Familie das
+  Register laut Protokoll unterstützt. SG, ältere SH…K und unbekannte Geräte werden nie beschrieben – ein Gerät, das
+  sich als SG meldet, auch dann nicht, wenn eine Hybridfamilie gewählt ist. MG5-10RL: kein Zwangsladen (33208 ff.). Beim allerersten
+  Start (noch nichts erkannt, Familie „Automatisch“) wartet ein Schreibbefehl, der vor der Erkennung kommt, auf sie
+  (höchstens 60 s) und wird dann geschrieben oder abgelehnt.
+- **SG-Stringwechselrichter (nur lesen):** 17 neue Vorlage-Zeilen, u. a. Wirkleistung 5031, Zählerleistung 5083 ff.,
+  Lastleistung 5091, Einspeisung/Bezug 5093–5099, Gesamtertrag 5144 (0,1 kWh – 5004 zählt beim SG in 1 kWh),
+  Netzfrequenz 5148. Karten und Übersichtskacheln nutzen die SG-Adressen (PV 5017, AC 5031, Netz 5083, Haus 5091).
+- **„Kein Wert“:** 0xFFFF / 0x7FFF / 0xFFFFFFFF / 0x7FFFFFFF (Register vom Modell nicht unterstützt, z. B. MPPT 3
+  beim SH-RT) wird zu `null` statt z. B. 6553,5 V (Einstellung `noValueAsNull`, ab Werk an).
+
+Quellen: Sungrow-Hybridprotokoll V1.1.11 und SG-Protokoll V1.1.85 (Modelltabellen, „nicht unterstützt“-Hinweise),
+ältere Modelle aus SunGather und mkaiser.
 
 ## Werte in evcc nutzen
 

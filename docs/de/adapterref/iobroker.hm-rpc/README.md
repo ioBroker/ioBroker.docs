@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.hm-rpc/README.md
 title: ioBroker HomeMatic RPC-Adapter
-hash: FtBJG4v/IxxrffKOkGvDipmu9hcmLuOXE4HIqDdZM5E=
+hash: IpZlXQg1HTByrubNk84J5Ur0ds1Ptd3kBkBeSEsrswU=
 ---
 ![Logo](../../../en/adapterref/iobroker.hm-rpc/admin/homematic.png)
 
@@ -161,7 +161,7 @@ Wählen Sie den Daemon **openccu-lite** aus und geben Sie die Systemadresse unte
 - **Schnittstelle** : die Schnittstelle des Systems, mit dem diese Instanz verbunden ist (`HmIP-RF`, `BidCos-RF`, `BidCos-Wired`, `VirtualDevices` Wie bei einer CCU verbindet eine Instanz eine Schnittstelle; sobald die Instanz gekoppelt ist, zeigt die Liste die Schnittstellen an, auf denen das System läuft.
 - **Koppeln** : Die Instanz muss ausgeführt werden. Klicken Sie auf die Schaltfläche: Darunter erscheint ein sechsstelliger Code zusammen mit einem Link zur Statusseite des Systems. Bestätigen Sie die Anfrage dort (als Systemadministrator mit Passwort oder Passkey) – der Code auf der Statusseite muss übereinstimmen. Token und Fingerabdruck des Systemzertifikats werden anschließend in der Instanzkonfiguration gespeichert. Speichern Sie die Konfiguration, und die Instanz wird mit diesen Daten neu gestartet. Abgelehnte oder abgelaufene Anfragen, falsche Adressen und Systeme ohne Koppelung werden im Dialogfeld gemeldet. Jede Instanz koppelt ein eigenes Token (ein System erlaubt mehrere Ereignisströme pro Token).
 - **Token** und **Zertifikat-Fingerabdruck** werden durch die Kopplung ausgefüllt. Ein auf dem System erstelltes API-Token kann auch manuell eingegeben werden; der Fingerabdruck ordnet das Zertifikat des Systems zu (lassen Sie das Feld leer, wenn das Zertifikat von Node.js als vertrauenswürdig eingestuft wird oder das System über HTTP erreicht wird).
-- **Namen, Räume und Funktionen aus dem System übernehmen** (standardmäßig aktiviert): Geräte, Kanäle und Zustände werden wie im System benannt (`<channel name>.<DATAPOINT>` für die Staaten (wie HM-REGA sie nennt), und die Räume und Funktionen des Systems füllen `enum.rooms` Und `enum.functions` - wird live aktualisiert, sobald sich ein Name oder ein Raum im System ändert. Die Raumstruktur wird vereinfacht: Jeder Knoten wird zu einer eigenen Aufzählung, benannt nach seinem Pfad (`eg/wohnzimmer` →`enum.rooms.eg_wohnzimmer` Ein Kanal ist nur Mitglied seines innersten Raums. Der Adapter verwaltet ausschließlich die Mitglieder seiner eigenen Instanz in einem Enum, sodass Geräte anderer Adapter erhalten bleiben. Ohne diese Option behalten die Objekte die Adresse als Namen, wie bei einer CCU.
+- **Namen, Räume und Funktionen aus dem System übernehmen** (standardmäßig aktiv): Die Geräte, Kanäle und Datenpunkte werden so benannt, wie sie im System heißen (`<channel name>.<DATAPOINT>` für die Datenpunkte, wie hm-rega sie benennt), und die Räume und Funktionen des Systems füllen `enum.rooms` und `enum.functions` - live, sobald sich ein Name oder ein Raum im System ändert. Die Aufzählungen (Enums) erhalten die IDs, die hm-rega den Räumen und Funktionen einer CCU gibt, damit Skripte und Visualisierungen nach einem Umzug von einer CCU mit hm-rega weiterhin funktionieren: Der Name bleibt unverändert, nur ein Punkt (und ein Zeichen, das eine Objekt-ID nicht enthalten kann) wird zu `_` (Raum "Living Room" → `enum.rooms.Living Room`). Eine Aufzählung, die mit dieser ID bereits existiert - die von hm-rega erstellte -, wird übernommen: Ihr Name, ihr Icon und die Mitglieder anderer Adapter bleiben erhalten. Die eigenen Räume und Funktionen der CCU, die hm-rega nach ihrem Schlüssel benannt hat (`enum.rooms.LivingRoom`, `enum.functions.Light`, …), werden als die Räume übernommen, die openccu-lite "Wohnzimmer", "Licht", … genannt hat, sofern keine Aufzählung mit diesem Namen existiert. Ein Raumbaum wird flachgeklopft: Jeder Knoten wird zu einer eigenen Aufzählung, eine verschachtelte Aufzählung wird nach den Namen entlang ihres Pfads benannt (`EG` / `Bad` → `enum.rooms.EG_Bad`), und ein Kanal ist nur Mitglied seines innersten Raums. Eine Umbenennung im System erzeugt eine neue Aufzählung, wie bei hm-rega. Der Adapter verwaltet nur die Mitglieder seiner eigenen Instanz und nur in den Aufzählungen, die er verwaltet (den Aufzählungen der Räume und Funktionen des Systems sowie den von ihm erstellten): In ioBroker angelegte Räume und Funktionen behalten, was ihnen zugeordnet wurde. Eine vom Adapter erstellte Aufzählung wird entfernt, wenn sie leer ist; enthält sie noch Mitglieder eines anderen Adapters, bleibt sie bestehen, und das Log nennt sie einmalig, damit sie von Hand gelöscht werden kann. Ohne diese Option behalten die Objekte die Adresse als Namen, wie bei einer CCU.
 
 Die Geräte werden bei jedem Start der Instanz synchronisiert (das System sendet seine Geräteliste mit dem Datenstrom), daher ist die Option „Objekte (einmalig) synchronisieren“ bei openccu-lite nicht erforderlich. „Geräte nicht löschen“ funktioniert wie bei einer CCU. Die vom System gespeicherten Werte werden beim Verbindungsaufbau der Instanz in die Zustände geschrieben, sodass diese vor dem ersten Ereignis aktuell sind. Die Einstellungen „Adapteradresse“, „Adapterport“, „Protokoll“, „Adapter-Callback-Adresse“, „Kommunikationsintervall prüfen“, „Wiederverbindungsintervall“, „Benutzername“ und „Passwort“ sind nicht relevant und ausgeblendet.
 
@@ -318,6 +318,13 @@ npm run update-images
 ```
 
 ## Changelog
+### 4.3.2 (2026-11-24)
+- (@hobbyquaker) openccu-lite: the rooms and functions of the system get the enum ids hm-rega gives them (`enum.rooms.Living Room` instead of `enum.rooms.living-room`), so the enums of a CCU with hm-rega are carried on after the move; enums the adapter does not manage (rooms made in ioBroker) are no longer emptied. Enums an earlier version created with the old ids are removed when nothing else is in them
+- (@hobbyquaker) openccu-lite: an enum the adapter created that is no longer a room or function of the system and stays because another adapter has members in it (also one with the ids of 4.3.0/4.3.1) is named in the log, so it can be deleted by hand
+- (@hobbyquaker) openccu-lite: the stale-object cleanup leaves the objects alone while the interface lists no device at all (e.g. right after its process on the system was restarted)
+- (@hobbyquaker) openccu-lite: the help text of the interface field is shown in the admin's language
+- (@GermanBluefox) `LEVEL` is sent together with `HUE` and `SATURATION`, HmIP-RGBW still rejected the color with `MISSING_NON_OPTIONAL_PARAMETER` (#1557)
+
 ### 4.3.1 (2026-11-21)
 - (@hobbyquaker) openccu-lite: a device paired later no longer deletes the objects of the other devices of the instance; objects of devices removed on the system are cleaned up when the instance connects, without leaving broken objects behind ("obj.type has to exist")
 
@@ -335,11 +342,6 @@ npm run update-images
 
 ### 4.2.3 (2026-10-19)
 * (@GermanBluefox) After an unclean stop, the CCU kept sending the events with the old interface ID and they were discarded silently. The adapter now removes an old registration before it registers, and registers again with a warning if events with an old ID of this instance arrive (#1542)
-
-### 4.2.2 (2026-10-13)
-* (@GermanBluefox) The virtual devices of CCU-Jack can be connected with the new daemon `CCU-Jack` (port 2121, HTTPS 2122, XML-RPC only) (#1003)
-* (@GermanBluefox) The state `updated` (new devices for hm-rega) is no longer marked as writable, as expected for the role `indicator`
-* (@GermanBluefox) Homebrew devices (AskSin++) of the add-ons from jp112sdl (JP-HB-Devices-addon) and TomMajor (HB-TM-Devices-AddOn) get the same icon as in the CCU WebUI (#903)
 
 ### Older changelog
 [here](/#/docs/adapterref/iobroker.hm-rpc/OLD_CHANGELOG.md)

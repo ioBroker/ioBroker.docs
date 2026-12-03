@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.solinteg/README.md
 title: ioBroker.soliteg
-hash: fTwpLOF+Trn4oDu/ks6Ggx7bnWgwS8bcrKGh/svYG4E=
+hash: ZvEN4Sp/0be+8bmAgLdg023evAzgmzCPQF1qME1rcPE=
 ---
 ![Logo](../../../en/adapterref/iobroker.solinteg/admin/solinteg.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.solinteg.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.solinteg.svg)
-![Test und Freigabe](https://github.com/bueste/ioBroker.solinteg/actions/workflows/test-and-release.yml/badge.svg)
+![Testen und Release](https://github.com/bueste/ioBroker.solinteg/actions/workflows/test-and-release.yml/badge.svg)
 
 # ioBroker.soliteg
 
@@ -130,7 +130,8 @@ Aktivieren Sie diese Option nur, wenn Sie den Wechselrichter/die Batterie aktiv 
 
 ## Fehlerbehebung / Häufig gestellte Fragen
 
-** `info.connection` Aufenthalte `false` / Keine Statusaktualisierung.** Überprüfen Sie die Host-/Port-/Geräte-ID in der Instanzkonfiguration und stellen Sie sicher, dass nichts (Firewall, VLAN-Trennung) den TCP-Port 502 zwischen dem ioBroker-Host und dem Wechselrichter blockiert. `info.lastError` für die eigentliche Fehlermeldung und das Adapterprotokoll (Instanz -> Expertenmodus -> Protokollierungsstufe) `debug`) für den zugrunde liegenden Modbus-Fehler.
+** `info.connection` bleibt `false` / es werden keine Datenpunkte aktualisiert.**
+Prüfen Sie Host, Port und Unit-ID in der Konfiguration der Instanz und stellen Sie sicher, dass nichts (Firewall, VLAN-Trennung) den TCP-Port 502 zwischen dem ioBroker-Host und dem Wechselrichter blockiert. Prüfen Sie `info.lastError` auf die tatsächliche Fehlermeldung und das Adapter-Log (Instanz -> Expertenmodus -> Log-Level `debug`) auf den zugrunde liegenden Modbus-Fehler.
 
 **Wie finde ich die IP-Adresse meines Wechselrichters?** Überprüfen Sie die Clientliste Ihres Routers/DHCP-Servers auf den Wechselrichter (er wird oft anhand des MAC-Herstellerpräfixes oder eines Solinteg-bezogenen Hostnamens angezeigt) oder überprüfen Sie die eigene Anzeige/WLAN-Einrichtungs-App des Wechselrichters, falls vorhanden.
 
@@ -164,7 +165,7 @@ Pull-Anfragen sind willkommen, insbesondere um Registeradressen anhand realer Ha
 
 ## Ältere Änderungen
 
-Die Änderungen der Versionen 0.1.3 und älter sind in der Datei CHANGELOG\_OLD.md aufgeführt.
+Siehe CHANGELOG\_OLD.md für die Änderungen der Versionen 0.1.6 und älter.
 
 ## Changelog
 
@@ -172,6 +173,12 @@ Die Änderungen der Versionen 0.1.3 und älter sind in der Datei CHANGELOG\_OLD.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.1.11 (2026-11-29)
+
+- Fix: the name of battery.power had the sign the wrong way round: positive is discharging, negative is charging (the value itself is unchanged)
+- Fix: writes to EMS registers only accept values the register is defined for: no booleans for numbers, only listed modes, no values that do not fit into the register
+- Fix: a register block the inverter refuses no longer stops the other values and causes reconnects
+- Fix: dropped and pending connections are closed properly, the connection attempt has a timeout
 
 ### 0.1.10 (2026-11-02)
 
@@ -192,18 +199,6 @@ Die Änderungen der Versionen 0.1.3 und älter sind in der Datei CHANGELOG\_OLD.
 ### 0.1.7 (2026-10-05)
 
 - README: link to the manufacturer website (requirement of the ioBroker repository).
-
-### 0.1.6 (2026-10-05)
-
-- Preparation for the ioBroker repository: translations of the admin texts and of the metadata (title, description, news) in all languages, square 512x512 icon, `common.tier`, updated dependencies (`@iobroker/testing` 6, release-script 5, adapter-core 3.4.3), prettier configuration, Dependabot configuration.
-
-### 0.1.5 (2026-10-05)
-
-- Fix: a register that currently holds its "no value" marker (the off-grid command register reads 0xFFFF when no command is pending) now clears its state instead of keeping a stale value (`ems.offGridSwitch` kept showing `true`).
-
-### 0.1.4 (2026-10-05)
-
-- Fix: states created by an earlier version keep their old `common.min`/`common.max`, which still caused a warning at every start for values the inverter reports outside the write range. The adapter now removes these limits from existing states at startup.
 
 ## License
 

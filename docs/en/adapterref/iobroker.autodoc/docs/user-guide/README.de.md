@@ -1,5 +1,5 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.autodoc/README.md":{"title":{"en":"ioBroker.autodoc"},"content":"en/adapterref/iobroker.autodoc/README.md"},"en/adapterref/iobroker.autodoc/TODO.md":{"title":{"en":"AutoDoc Adapter — TODO-Liste"},"content":"en/adapterref/iobroker.autodoc/TODO.md"},"en/adapterref/iobroker.autodoc/docs/user-guide/README.md":{"title":{"en":"AutoDoc — user guide (first steps)"},"content":"en/adapterref/iobroker.autodoc/docs/user-guide/README.md"},"en/adapterref/iobroker.autodoc/docs/user-guide/README.de.md":{"title":{"en":"AutoDoc — Konfiguration der Instanz (Wiki)"},"content":"en/adapterref/iobroker.autodoc/docs/user-guide/README.de.md"},"en/adapterref/iobroker.autodoc/PLAN.md":{"title":{"en":"AutoDoc Adapter — Projektplan"},"content":"en/adapterref/iobroker.autodoc/PLAN.md"},"en/adapterref/iobroker.autodoc/CONTRIBUTING.md":{"title":{"en":"Contributing to ioBroker.autodoc"},"content":"en/adapterref/iobroker.autodoc/CONTRIBUTING.md"},"en/adapterref/iobroker.autodoc/docs/iobroker-adapter-references.md":{"title":{"en":"ioBroker-Adapterentwicklung — Referenzen (adapter-neutral)"},"content":"en/adapterref/iobroker.autodoc/docs/iobroker-adapter-references.md"},"en/adapterref/iobroker.autodoc/docs/user-guide/assets/SCREENSHOTS.md":{"title":{"en":"Echte Screenshots für den User-Guide (optional)"},"content":"en/adapterref/iobroker.autodoc/docs/user-guide/assets/SCREENSHOTS.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.autodoc/README.md":{"title":{"en":"ioBroker.autodoc"},"content":"en/adapterref/iobroker.autodoc/README.md"},"en/adapterref/iobroker.autodoc/CONTRIBUTING.md":{"title":{"en":"Contributing to ioBroker.autodoc"},"content":"en/adapterref/iobroker.autodoc/CONTRIBUTING.md"},"en/adapterref/iobroker.autodoc/docs/user-guide/README.md":{"title":{"en":"AutoDoc — user guide (first steps)"},"content":"en/adapterref/iobroker.autodoc/docs/user-guide/README.md"},"en/adapterref/iobroker.autodoc/docs/user-guide/README.de.md":{"title":{"en":"AutoDoc — Konfiguration der Instanz (Wiki)"},"content":"en/adapterref/iobroker.autodoc/docs/user-guide/README.de.md"},"en/adapterref/iobroker.autodoc/docs/iobroker-adapter-references.md":{"title":{"en":"ioBroker-Adapterentwicklung — Referenzen (adapter-neutral)"},"content":"en/adapterref/iobroker.autodoc/docs/iobroker-adapter-references.md"},"en/adapterref/iobroker.autodoc/TODO.md":{"title":{"en":"AutoDoc — TODO"},"content":"en/adapterref/iobroker.autodoc/TODO.md"},"en/adapterref/iobroker.autodoc/PLAN.md":{"title":{"en":"AutoDoc — Projektplan"},"content":"en/adapterref/iobroker.autodoc/PLAN.md"},"en/adapterref/iobroker.autodoc/docs/user-guide/assets/SCREENSHOTS.md":{"title":{"en":"Echte Screenshots für den User-Guide (optional)"},"content":"en/adapterref/iobroker.autodoc/docs/user-guide/assets/SCREENSHOTS.md"}}}
 ---
 # AutoDoc — Konfiguration der Instanz (Wiki)
 
@@ -48,14 +48,14 @@ Die **sieben** dokumentierten Hauptthemen im **Schnellzugriff** unten (**vier** 
 
 <h2 id="wiki-admin-doc-lang">Kurz vom Haupt-README (Betrieb)</h2>
 
-- **Dokumentationssprache** (Grundeinstellungen): steuert Überschriften und feste Texte in **allen HTML-Profilen** und im Markdown; auch die **Kurzzeilen** für Inventarvergleich („changes since last run“) und für **Changelog**-Karten beim erneuten Erzeugen — ältere gespeicherte Changelog-Zeilen erscheinen in der **aktuellen** Export-Sprache. Details: gleicher GitHub-Sprung wie unter **„Schnellzugriff“** → *Dokumentationssprache & Deltas*.
-- **Erweitert → Ausblenden „Änderungen seit letztem Lauf“** (`hideAdminDeltaSinceLastRun`): blendet nur die **gelbe Delta-Box** in der **Admin**-HTML-Systemübersicht und den passenden Block im **Admin**-Markdown aus; **Changelog-Kapitel**, User und Onboarding bleiben unverändert.
+- **Dokumentationssprache** (Tab **Erzeugen**): steuert Überschriften und feste Texte in **allen HTML-Profilen** und im Markdown; auch die **Kurzzeilen** für Inventarvergleich („changes since last run“) und für **Changelog**-Karten beim erneuten Erzeugen — ältere gespeicherte Changelog-Zeilen erscheinen in der **aktuellen** Export-Sprache. Details: gleicher GitHub-Sprung wie unter **„Schnellzugriff“** → *Dokumentationssprache & Deltas*.
+- **Erzeugen → Ausblenden „Änderungen seit letztem Lauf“** (`hideAdminDeltaSinceLastRun`): blendet nur die **gelbe Delta-Box** in der **Admin**-HTML-Systemübersicht und den passenden Block im **Admin**-Markdown aus; **Changelog-Kapitel**, Familie- und Gäste-HTML bleiben unverändert.
 - **User/Familie**: bei **echten** Inventaränderungen seit dem letzten Schnappschuss (nicht beim ersten Lauf) erscheint ein kurzer **Alltagssatz** unter dem Titelblock — **Onboarding** nicht.
 - **Basis-URL / QR / „Link kopieren“**: dieselbe Einstellung wie der Browser-Zugang zum Admin, **ohne** Slash am Ende; nach Änderung **Dokumentation erzeugen**. Ausführlich: **„Schnellzugriff“** → *Öffentliche Basis-URL / QR*.
 
 <h3 id="wiki-admin-pdf-export">PDF-Export (Puppeteer)</h3>
 
-- **PDF**: optional **`puppeteer`** im **Adapterverzeichnis**; Schalter unter **Erweitert** oder Datenpunkt **`action.exportPdf`**. Siehe **„Schnellzugriff“** → *PDF-Export (Puppeteer)*.
+- **PDF**: optional **`puppeteer`** im **Adapterverzeichnis**; Schalter unter **Erzeugen** oder Datenpunkt **`action.exportPdf`**. Siehe **„Schnellzugriff“** → *PDF-Export (Puppeteer)*.
 - **Dateisystem-Export / Docker**: Host-Ordner einbinden und im Adapter den **Container-Pfad** eintragen — Kurzhinweis auch in der Feldhilfe.
 - **Große Bilder / Redis:** Große Bilder oder Binärdateien **nicht** als **State-Werte** in der **Objektdatenbank** ablegen — bei Backend **Redis** treiben große Blobs den RAM hoch. Lieber **externe URLs** oder kleine **SVG**. AutoDoc legt Volltext ohnehin nur unter **`/files/`** ab; **`documentation.markdown` / `.html` / `.json`** sind **kurze Platzhalter** (kein Ersatz für Medienspeicher) — siehe [PLAN.md — Medien (MVP)](/#/docs/adapterref/iobroker.autodoc/PLAN.md#architektur-medien-mvp).
 
@@ -63,12 +63,13 @@ Die **sieben** dokumentierten Hauptthemen im **Schnellzugriff** unten (**vier** 
 
 <h2 id="wiki-overview-registerkarten">Registerkarten — was gehört wohin?</h2>
 
-1. **Grundeinstellungen** — **Projektname** und **Dokumentationssprache** (alle Exporte); welches **Markdown-Profil** standardmäßig erzeugt wird; **wann** neu generiert wird (Start, Zeitplan, Adapteränderungen).
-2. **Meine Dokumentation** — **Leser-Texte** für Familie und Gäste (Notizen, Abläufe, Playbook); optionale **Notfall-Kurzzeilen**; optional **Mermaid** und **Auto-Host-Topologie**; Filter „was ausblenden“ für User vs. Onboarding.
-3. **Erweitert** — **Basis-URL** für QR/Links; Grenzen (z. B. nur aktivierte Instanzen); **Export nach Dateisystem**; optional **PDF**; **Doku-Setup-Score**; Hinweis: volle Exporte liegen unter **`/files`**, States nur Platzhalter.
-4. **HTML-Export & Zusatzkapitel** — **Erscheinungsbild** (Theme, Logo); **Kapitelreihenfolge und Ausblenden** je Profil (**JSON**); **eigene Markdown-Kapitel** (`customDocSectionsJson`); optional **Schriftart** (`htmlFontStack`) und **zusätzliches CSS** (`htmlExtraCss`, nur exportiertes HTML) — Beispiele und Selektoren: **„Schnellzugriff“** → *HTML — Schrift & CSS*; PDF-Schalter unter **Erweitert**.
-5. **Benachrichtigungen** — optional Nachricht nach erfolgreicher Generierung (abhängig vom Messaging-Adapter).
-6. **KI-Dokumentation** — nur relevant, wenn ein **Anbieter aktiv** ist; sonst bleiben die Felder ohne KI-Wirkung.
+1. **Erzeugen** — **Projektname** und **Dokumentationssprache**; **Markdown-Fokus** (nicht „welche HTML“); **Gäste-HTML** an/aus (Default an); **wann** neu generiert wird; Scan-Grenzen; **Basis-URL** / QR; optional **PDF**.
+2. **Hauswissen** — Playbook jenseits von ioBroker (Notizen, Abläufe, Mermaid, Notfall-Kurzzeilen). Ausblenden-Listen gehören **nicht** hierher.
+3. **Gäste** — nur wenn Gäste-HTML an: was Gäste (und optional Familie) nicht sehen; Gäste-Kapitel. Admin-HTML bleibt das volle Archiv.
+4. **Darstellung** — Theme, Kapitel Admin/Familie, eigene Markdown-Blöcke, Schrift/CSS. Gäste-Kapitel im Tab Gäste. PDF unter **Erzeugen**.
+5. **Extra** — optionale Benachrichtigung und **Aus \| System-KI**. Beides ist für die Doku nicht Pflicht.
+
+Screenshots darunter können noch die **alten** Tab-Namen zeigen, bis sie neu aufgenommen sind ([`SCREENSHOTS.md`](/#/docs/adapterref/iobroker.autodoc/docs/user-guide/assets/SCREENSHOTS.md)).
 
 Nach inhaltlichen Änderungen: **Dokumentation generieren** (Button oder Datenpunkt **`action.generate`**) auslösen oder den eingestellten Timer abwarten.
 
@@ -158,13 +159,13 @@ Nach inhaltlichen Änderungen: **Dokumentation generieren** (Button oder Datenpu
 
 *Echte Admin-Oberfläche — Tab **KI-Dokumentation**, langer Scroll; **zwei Screenshots von oben nach unten** (Demo). Die **Datenschutz-** und **Hardware-Hinweise** im UI sind Bestandteil des Adapters — Cloud‑Anbieter nur nutzen, wenn das für euch passt.*
 
-**1/2 —** Anbieter & Modell, **Ollama-Basis-URL**, Anfrage‑Timeout.
+**1/2 —** Zugang **Aus | System-KI** (Admin → System → KI); optionales Timeout.
 
 ![KI-Dokumentation — Screenshot (1/2)](assets/screen-ki-dokumentation-admin.png)
 
 *Aufnahme: AutoDoc **0.9.43**, ioBroker Admin **≥ 7.6.20** (Stand **2026-05**).*
 
-**2/2 —** **KI-Kontexthinweise** (nur für die Anfrage); **Temperatur**; Opt-in **„KI erklärt JavaScript-Skripte“**.
+**2/2 —** **KI-Kontexthinweise** (nur für die Anfrage); Opt-in **„KI erklärt JavaScript-Skripte“**.
 
 ![KI-Dokumentation — Screenshot (2/2)](assets/screen-ki-dokumentation-admin-2.png)
 
@@ -194,14 +195,14 @@ Nach inhaltlichen Änderungen: **Dokumentation generieren** (Button oder Datenpu
 - Dokumentationssprache: **DE**.
 - Nach Änderungen mindestens einmal **Dokumentation erzeugen**.
 
-### Schritt 2 — Gäste & Familie (Tab „Meine Dokumentation“)
+### Schritt 2 — Gäste & Familie (Tab **Hauswissen**; Ausblenden unter **Gäste**)
 
 - **`guestHelpNote`**: Stichworte (**Notfallkontakt**, **Sicherungen**, **Gäste-WLAN getrennt vom Hauptnetz** — nur das, was ihr wirklich so dokumentieren wollt).
 - Optional **Kurzzeilen** WLAN/Strom/Wasser.
 - **`ownerPlaybookNote`**: wenige Stichpunkte aus dem Alltag (z. B. **Warmwasser** erst nach …).
 - Felder dürfen **leer** bleiben — ohne eure Texte füllt sich nichts von alleine.
 
-<h3 id="wiki-step3-qr-base-url">Schritt 3 — QR &amp; Link (Tab Erweitert)</h3>
+<h3 id="wiki-step3-qr-base-url">Schritt 3 — QR &amp; Link (Tab Erzeugen)</h3>
 
 **Basis-URL** = genau die Adresse, mit der **ihr** den Admin im Browser öffnet (**https://…** oder **http://host:8081**), **ohne** Schrägstrich am Ende. Danach wieder **Dokumentation erzeugen**. Test zuerst im **Heim-WLAN**, nicht öffentlich exponieren. Ausführlicher: **„Schnellzugriff“** oben → *Öffentliche Basis-URL / QR*.
 
@@ -223,13 +224,13 @@ Im Feld: gültiges **JSON-Array** mit Objekten `title`, `body`, optional `profil
 
 Maximal **12** Einträge; sehr lange Texte werden beim Erzeugen gekürzt.
 
-<h3 id="wiki-step5-mermaid">Schritt 5 — Optional Mermaid (Tab „Meine Dokumentation“)</h3>
+<h3 id="wiki-step5-mermaid">Schritt 5 — Optional Mermaid (Tab Hauswissen)</h3>
 
-Platzhalter im Feld überschreiben. **Copy-Paste-Diagramme:** **„Schnellzugriff“** → *Mermaid-Kochbuch*.
+Zuerst die Checkbox **Mermaid-Diagramm in die Dokumentation aufnehmen** einschalten, dann Platzhalter überschreiben. **Copy-Paste-Diagramme:** **„Schnellzugriff“** → *Mermaid-Kochbuch*.
 
 Mit installierter **Mermaid-CLI** werden Diagramme als **SVG** ins HTML eingebettet (offlinefreundlich). Ohne CLI oder bei Fehler bleibt `<pre class="mermaid">` und der Browser kann **jsDelivr** laden — siehe Admin-Hilfe.
 
-**Ausblenden:** Kapitel-IDs **`mermaid`** (manuell) und **`mermaidAuto`** (nur Auto-Host-Graph) in den jeweiligen **Ausblenden**-Listen.
+**Ausblenden:** Kapitel-Id **`mermaid`** in den jeweiligen **Ausblenden**-Listen.
 
 <h3 id="wiki-admin-json-cookbook">Schritt 6 — Kapitelreihenfolge oder ausblenden</h3>
 
@@ -242,7 +243,7 @@ Die **Felderhilfe (`?`)** bleibt die **Kanontabelle** der erlaubten englischen K
 
 ### Erster Griff: weniger Pflege durch Ausblenden
 
-Wenn ihr eine Doku nur **„kürzer“** haben wollt, probiert oft zuerst **Ausblenden** statt neue Sortierung zu pflegen („erst weglassen, dann umsortieren“). **Gültige Ids:** wie in den **`?`‑Tooltipps** beim jeweiligen JSON-Feld (**Admin**/User/Onboarding unterscheiden sich). Bei **Admin** gibt es zusätzlich die Ausblend-Id **`mermaidAuto`** (nur Auto-Host‑Topologie im Handbuchteil); das **von euch geschriebene** Mermaid liegt im Kapitel **`manual`** — es komplett zu entfernen geht dort über **`manual`** in der Ausblenden-Liste (wie jedes andere Admin‑Kapitel auch). Im **User**‑Profil nennen die Hilfen ausdrücklich **`mermaid`** und **`mermaidAuto`** eigene Listeinträge.
+Wenn ihr eine Doku nur **„kürzer“** haben wollt, probiert oft zuerst **Ausblenden** statt neue Sortierung zu pflegen („erst weglassen, dann umsortieren“). **Gültige Ids:** wie in den **`?`‑Tooltipps** beim jeweiligen JSON-Feld (**Admin**/User/Onboarding unterscheiden sich). Das **von euch geschriebene** Mermaid liegt im Admin-Kapitel **`manual`**; im **User**-Profil ist **`mermaid`** eine eigene Id.
 
 Copy-Paste‑Beispiele (z. B. nur Changelog weg oder User‑Skript‑Kapitel aus): **„Schnellzugriff“** → [JSON‑Kochbuch (engl. README)](/#/adapters/autodoc#json-cookbook-snippets).
 

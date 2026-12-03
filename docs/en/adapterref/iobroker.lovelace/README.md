@@ -86,6 +86,22 @@ After that checkout modified version in `./build` folder. Then.
 	### **WORK IN PROGRESS**
     ### for next frontend update, update of auto entities card will be necessary!
 -->
+### **WORK IN PROGRESS**
+* (GermanBluefox) Statistics are no longer requested for boolean and string states (InfluxDB errors 'unsupported mean iterator type', #791)
+* (disaster123/Claude) Statistics requests without `types` return data again, as in Home Assistant: a measurement gets mean, min and max, a meter gets change, state and sum. Custom cards that send no `types`, such as apexcharts-card with `statistics`, stayed on "Loading…" before and the log claimed there was no history.
+* (Garfonso/Claude) Conditions of the type `sun` and `zone` are evaluated too, so a card can be visible after sunset or while somebody is in a zone.
+
+### 7.5.0 (2026-11-29)
+* (ipod86) Widgets of ioBroker adapters (web components, as in vis-2) can be used as cards: the new card `iob-web-component-card` offers every web component of the installed adapters in the card picker, with an editor for its settings. Needs the new instance setting "Web component cards" (off by default). (#789)
+* (ipod86) Cards can use ioBroker over the connection Lovelace has anyway (`iobroker/*` messages, with the rights of the logged-in user); React is served at `/lib/esm/react-19.js` and `react-18.js` for the components that need it.
+* (Garfonso/Claude) New manual entity type `zone`: a circle on the map, with a fixed position or following a GPS state.
+* (Garfonso/Claude) Conditions of the type `sun` and `zone` are evaluated too, so a card can be visible after sunset or while somebody is in a zone.
+* (Garfonso/Claude) A `device_tracker`/`person` without a presence state reports the zone it is in, not only `home`/`not_home`, and `zone.home` has Home Assistant's default radius of 100 m.
+* (Garfonso/Claude) A climate `ECO` state, or an `ECO` value in a mode list, becomes the `eco` preset, like `BOOST` and `PARTY` do.
+* (Garfonso/Claude) 10000 instead of 2000 history points per request by default, so long graphs are no longer coarse.
+* (disaster123/Claude) Statistics requests without `types` return data again: cards that send none, such as apexcharts-card with `statistics`, stayed on "Loading..." and the log claimed there was no history. (#770)
+* (Bluefox/Claude) `/index.html` is rendered like `/` instead of being sent as the raw frontend template, which stopped with "Unexpected token '%'". The ioBroker.visu app opens Lovelace on ioBroker.pro by this name. (#771)
+
 ### 7.4.1 (2026-10-22)
 * (Garfonso/Claude) Conditional cards and the `visibility` of cards, badges, sections and views work again: the new frontend asks the server to evaluate the conditions (`subscribe_condition`), which the adapter answered with "Unknown request" before, so everything conditional stayed hidden.
 
@@ -112,9 +128,6 @@ After that checkout modified version in `./build` folder. Then.
 ### 7.2.5 (2026-10-16)
 * (Garfonso/Claude) Editing the themes no longer loses the selected theme, and broken theme YAML cannot be saved any more.
 * (Garfonso/Claude) Custom cards are cached again, so a dashboard in the ioBroker app loads them without asking the server every time. (#755)
-
-### 7.2.4 (2026-10-09)
-* (Garfonso/Claude) Custom cards that consist of several files (like refreshable-picture-card) work again. (#755)
 
 ## License
 

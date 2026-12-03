@@ -4,16 +4,16 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.squeezeboxrpc/README.md
 title: ioBroker Logitech/Lyrion Squeezebox Adapter over JSON/RPC-Protocol
-hash: HBWVwGuxcL6oDGMgDWDXEe3+ts2E6amlmbBytllSLqg=
+hash: pVJHHLENnAPFwxeqxTa9J1oIq/mdo2hN+7bDe/k500k=
 ---
 ![Логотип](../../../en/adapterref/iobroker.squeezeboxrpc/admin/squeezeboxrpc.png)
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.squeezeboxrpc.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.squeezeboxrpc.svg)
 ![Количество установок](https://iobroker.live/badges/squeezeboxrpc-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/squeezeboxrpc-stable.svg)
-![nycrc config на GitHub](https://img.shields.io/nycrc/oweitman/ioBroker.squeezeboxrpc?preferredThreshold=functions)
-![НПМ](https://nodei.co/npm/iobroker.squeezeboxrpc.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/squeezeboxrpc-stable.svg)
+![Конфигурация nycrc на GitHub](https://img.shields.io/nycrc/oweitman/ioBroker.squeezeboxrpc?preferredThreshold=functions)
+![NPM](https://nodei.co/npm/iobroker.squeezeboxrpc.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/oweitman/ioBroker.squeezeboxrpc/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker Logitech/Lyrion Squeezebox Adapter over JSON/RPC-Protocol
@@ -69,15 +69,15 @@ hash: HBWVwGuxcL6oDGMgDWDXEe3+ts2E6amlmbBytllSLqg=
 
 ### Основные настройки
 
-| Вариант          | По умолчанию | Описание                                                                                              |
-| ---------------- | ------------ | ----------------------------------------------------------------------------------------------------- |
-| Сервер LMS       | `0.0.0.0`    | Имя хоста или IP-адрес медиасервера Logitech/Lyrion. Можно выбрать автоматически обнаруженный сервер. |
-| порт LMS         | `9000`       | HTTP-порт, используемый JSON-RPC или экспериментальным плагином WebSocket.                            |
-| Тип подключения  | `JSON-RPC`   | Использует стабильный HTTP JSON-RPC или экспериментальный плагин LMS WebSocket.                       |
-| URL WebSocket    | пустой       | Дополнительный независимый URL-адрес веб-сервера для плагина, например. `http://192.168.1.87/`.       |
-| Порт Telnet LMS  | `9090`       | Порт CLI/Telnet. Используется только с JSON-RPC при включенной сигнализации Telnet.                   |
-| Имя пользователя | пустой       | Имя пользователя LMS (необязательно).                                                                 |
-| Пароль           | пустой       | Пароль LMS (необязательно).                                                                           |
+| Вариант         | По умолчанию | Описание                                                                                              |
+| --------------- | ------------ | ----------------------------------------------------------------------------------------------------- |
+| Сервер LMS      | `0.0.0.0`    | Имя хоста или IP-адрес медиасервера Logitech/Lyrion. Можно выбрать автоматически обнаруженный сервер. |
+| порт LMS        | `9000`       | HTTP-порт, используемый JSON-RPC или экспериментальным плагином WebSocket.                            |
+| Тип подключения | `JSON-RPC`   | Использует стабильный HTTP JSON-RPC или экспериментальный плагин LMS WebSocket.                       |
+| URL WebSocket   | пустой       | Дополнительный независимый URL-адрес веб-сервера для плагина, например. `http://192.168.1.87/`.       |
+| Порт Telnet LMS | `9090`       | Порт CLI/Telnet. Используется только с JSON-RPC при включенной сигнализации Telnet.                   |
+| Пароль          | пустой       | Имя пользователя LMS (необязательно).                                                                 |
+| Пароль          | пустой       | Пароль LMS (необязательно).                                                                           |
 
 Для работы режима WebSocket требуется экспериментальный [плагин LMS WebSocket](https://github.com/LMS-Community/slimserver/tree/d1d0a683d8301c04e64be0425e0aec51fc4e8397/Slim/Plugin/WebSocket) . Он передает команды и уведомления по одному и тому же соединению, поэтому настройки Telnet в этом режиме игнорируются. Обычный опрос плеера остается включенным в качестве резервного варианта на случай отсутствия или неполноты уведомлений. URL-адреса WebSocket HTTP(S) преобразуются в WS(S), и `/ws` Добавляется автоматически, если указан только корневой URL-адрес.
 
@@ -96,7 +96,7 @@ hash: HBWVwGuxcL6oDGMgDWDXEe3+ts2E6amlmbBytllSLqg=
 
 | Вариант                              | По умолчанию  | Описание                                                                                                                  |
 | ------------------------------------ | ------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Предоставьте информацию о плейлисте. | включено      | Создает и обновляет `Playlist` JSON-состояние для каждого игрока.                                                          |
+| Предоставьте информацию о плейлисте. | включено      | Создает и обновляет `Playlist` JSON-состояние для каждого игрока.                                                         |
 | Поиск других серверов LMS            | включено      | Позволяет обнаруживать другие серверы LMS в локальной сети.                                                               |
 | Используйте сигнализацию Telnet.     | неполноценный | При использовании JSON-RPC применяется LMS CLI/Telnet для дополнительной сигнализации о подключении и отключении игроков. |
 | Запросить избранное                  | включено      | Периодически получает дерево избранных элементов из системы управления обучением (LMS).                                   |
@@ -107,12 +107,12 @@ hash: HBWVwGuxcL6oDGMgDWDXEe3+ts2E6amlmbBytllSLqg=
 
 | Вариант                         | По умолчанию  | Описание                                                                                                                                    |
 | ------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| URL-адрес веб-сайта ioBroker    | пустой        | Например, базовый URL веб-экземпляра ioBroker. `http://192.168.1.10:8082` Требуется только для объявлений из локальных файлов.               |
+| URL-адрес веб-сайта ioBroker    | пустой        | Например, базовый URL веб-экземпляра ioBroker. `http://192.168.1.10:8082` Требуется только для объявлений из локальных файлов.              |
 | Том объявлений                  | `50`          | Уровень громкости, используемый во время воспроизведения объявления. Допустимый диапазон: от 0 до 100.                                      |
 | Задержка перед воспроизведением | `0` РС        | Подождите, пока LMS подтвердит громкость объявления, и прежде чем начнется воспроизведение. Допустимый диапазон: от 0 до 10000 миллисекунд. |
 | Используйте FadeTools           | неполноценный | Использует дополнительный [плагин LMS FadeTools](https://github.com/oweitman/LMS-FadeTools) до и после объявлений.                          |
-| Длительность затухания          | `2` с         | Прошли целые секунды `fadeout stop` Допустимый диапазон: от 1 до 60 секунд.                                                                  |
-| Длительность плавного появления | `2` с         | Прошли целые секунды `fadein play` Допустимый диапазон: от 1 до 60 секунд.                                                                   |
+| Длительность затухания          | `2` с         | Прошли целые секунды `fadeout stop` Допустимый диапазон: от 1 до 60 секунд.                                                                 |
+| Длительность плавного появления | `2` с         | Прошли целые секунды `fadein play` Допустимый диапазон: от 1 до 60 секунд.                                                                  |
 
 Для локальных файлов объявлений LMS должна иметь доступ к настроенному веб-адресу ioBroker. URL-адреса объявлений HTTP(S) передаются непосредственно в LMS и не требуют этой настройки. Команды FadeTools отправляются только при включении этой опции. Без FadeTools все значения громкости устанавливаются напрямую и проверяются с помощью LMS.
 
@@ -158,7 +158,7 @@ hash: HBWVwGuxcL6oDGMgDWDXEe3+ts2E6amlmbBytllSLqg=
 | `SyncGroups`       | Существующие группы синхронизации            |
 | `Version`          | Версия `LMS`                                 |
 | `mac`              | MAC-ID сервера                               |
-| `uuid`             | uuid `LMS` -пример                            |
+| `uuid`             | uuid `LMS` -пример                           |
 
 дополнительно предусмотрена кнопка для обновления избранного.
 
@@ -639,6 +639,18 @@ hash: HBWVwGuxcL6oDGMgDWDXEe3+ts2E6amlmbBytllSLqg=
 
 ## Команды SendTo
 
+### помощь
+
+Возвращает описание всех команд и состояний, которыми управляется плеер, для ИИ-агентов (например, ioBroker.pi-agent) и скриптов: `{ help, commands }`. `commands` перечисляет каждую команду с `write: true`, если она может что-то изменить (только `cmdGeneral`).
+
+```js
+async function main() {
+    const answer = await sendToAsync('squeezeboxrpc.0', 'help', {});
+    console.log(answer.help, JSON.stringify(answer.commands));
+}
+main();
+```
+
 ### getPlayerNames
 
 Возвращает имена всех игроков, зарегистрированных в данный момент в адаптере. Возвращаемые имена — это отредактированные имена, использованные ниже. `squeezeboxrpc.<instance>.Players`.
@@ -760,6 +772,15 @@ main();
    ### **WORK IN PROGRESS**
 
 -->
+### 4.1.2 (2026-11-22)
+
+- fix test
+
+### 4.1.1 (2026-11-22)
+
+- (@GermanBluefox) Added the message "help": a description of all messages
+  for AI agents (e.g. pi-agent), and common.supportedMessages.help
+
 ### 4.1.0 (2026-11-05)
 
 - The restoration of the status following an announcement has been optimized.
@@ -773,15 +794,6 @@ main();
 ### 3.0.1 (2026-09-08)
 
 - fix little regressions
-
-### 3.0.0 (2026-09-07)
-
-- complete rework of the LMS API
-- add experimental websocket support, only usable with LMS 9.2 build after 5.9.2026
-
-### 2.0.2 (2026-09-07)
-
-- fix io-package.json
 
 Older entries are in CHANGELOG_OLD.md.
 

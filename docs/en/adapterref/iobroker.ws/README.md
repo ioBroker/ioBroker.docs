@@ -70,6 +70,10 @@ It is suggested to use [socket class](https://github.com/ioBroker/socket-client)
 -->
 
 ## Changelog
+### 5.1.5 (2026-11-30)
+* (@GermanBluefox) Improved authentication
+* (@GermanBluefox) Updated packages
+
 ### 5.1.4 (2026-11-15)
 * (@GermanBluefox) Removed the `process.exit()` fallback: `terminate()` always exists with js-controller 6, and `process.exit()` would end the whole host process in compact mode
 * (@GermanBluefox) Added the license section to the README
@@ -83,9 +87,6 @@ It is suggested to use [socket class](https://github.com/ioBroker/socket-client)
 
 ### 5.1.1 (2026-09-24)
 * (@GermanBluefox) Added the HTTP/2 option (enabled by default, with HTTP/1.1 fallback, only used with HTTPS)
-* (@GermanBluefox) Updated packages
-
-### 5.0.2 (2026-08-31)
 * (@GermanBluefox) Updated packages
 
 ## License

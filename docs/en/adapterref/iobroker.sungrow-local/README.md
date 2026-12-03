@@ -63,7 +63,7 @@ during which the bus is blocked. With a generic Modbus instance this leads to:
   `roundDuration` and `lastRoundText`, plus `info.lastValueUpdate`. Register values are only written on change,
   so an old timestamp at a register is no fault – a stuck bus shows in `lastRound`.
 - **Status tab** in the instance settings with connection state, heartbeat, response time and counters per group.
-- **Register template:** besides the registers read by default, the tables contain 100 further known Sungrow
+- **Register template:** besides the registers read by default, the tables contain more than 200 further known Sungrow
   registers (unticked). Tick a row to read it – it joins the request blocks of its group, no extra connection.
   Own registers can still be added.
 - **Conversion helper** tab: addresses in all notations, data type, sign, word order and factor explained, raw
@@ -77,6 +77,8 @@ during which the bus is blocked. With a generic Modbus instance this leads to:
 - The WiNet-S2 has an **IP allow list for Modbus TCP**. A client that is not on that list gets its connection
   accepted and then reset at the first request (`ECONNRESET`) – it looks like a network problem. Add the IP
   address of the ioBroker host (as seen by the WiNet, i.e. after NAT) in the WiNet web interface.
+  The older **WiNet-S** (without suffix) has no such list according to user reports and also accepts several
+  Modbus clients at the same time.
 - Only one Modbus client at a time should talk to the WiNet. Disable other Modbus instances that poll the same
   gateway before enabling this adapter.
 - js-controller >= 6.0.11, **admin >= 8.2.0** (the configuration page uses React components of the admin), Node.js >= 22.
@@ -149,6 +151,53 @@ The register tables contain every register this adapter knows, **ticked** ones a
 - Grid code parameters (LVRT/HVRT, frequency/voltage protection, reactive power curves) are deliberately not
   part of the template – they are installer settings without documented scaling.
 
+## Device detection and register offer (0.7.0)
+
+After the connection the adapter reads the **device type code** (Sungrow document register 5000) and a few further
+registers (read only, once per start; again with *Detect again* on the tab *Overview*) and shows the result in the
+section **Device** and in `info.device.*`:
+
+| Family | Models (examples) | Reading | Writing |
+|---|---|---|---|
+| SH-T | SH5T … SH25T | hybrid registers | yes (released registers, battery control, wallbox EMS) |
+| SH-RT | SH5.0RT … SH10RT (-20, -V112, -V122) | hybrid registers, 2 MPPT | yes |
+| SH-RS | SH3.0RS … SH10RS | hybrid registers without 13001, 13018, 13200 ff. | yes |
+| MG-RL | MG5RL, MG6RL, MG8RL, MG10RL | without 13088–13090, 33208 ff., 13200 ff. | yes, **no forced charging** |
+| SH…K | SH3K6, SH4K6, SH5K (older) | like hybrids (not in protocol V1.1.11) | **locked** |
+| SG-RS / SG-RT | SG3.0RS … SG10RS, SG3.0RT … SG25RT | SG registers 5000 ff. (17 SG rows of the template) | **locked** |
+| SG-CX / KTL / HX | SG33CX, SG110CX, SG30KTL-M … | SG registers, no meter registers | **locked** |
+| unknown | code not in the table | everything offered | **locked** until a family is chosen |
+
+Sources: Sungrow *Communication Protocol of Residential Hybrid Inverter* V1.1.11 (model table and the remarks
+"not supported" per register) and the Sungrow protocol of the SG string inverters V1.1.85 (232 type codes in
+`lib/typeCodes.json`, older models from SunGather and mkaiser).
+
+**Accessories:** battery (voltage/level at the inverter; Sungrow SBH/SBR at unit 2 with the model from the BMS
+software and the capacity), smart meter at the inverter (meter power 5601 / SG 5083 or meter voltage give a value),
+wallbox (unit-3 registers configured), EMS mode (13050). The protocols have no battery-type register.
+
+**Register proposal:** *Apply proposal* ticks the template registers of the chosen profile (*Basic / Battery /
+Extended*) that the device supports and whose accessory is there; the others are unticked, own registers stay.
+On the tab *Registers* registers that do not fit are greyed with the reason ("does not fit") but can still be ticked.
+SG: total yield `35144` (0.1 kWh) instead of `35004` (1 kWh on SG), grid frequency `35148` (0.01 Hz), meter
+`35083`, load `35091`. The cards and the overview tiles use the SG addresses (PV 5017, AC 5031, grid 5083, house 5091).
+
+**Your choice wins:** family, battery, smart meter and wallbox can be set by hand (settings `deviceFamily`,
+`deviceBattery`, `deviceMeter`, `deviceWallbox`, default `auto`). The adapter never changes them; when they differ
+from the detection, the section and the log say so.
+
+**Write lock:** a write command (register tables, battery control, wallbox EMS) is only carried out when the family
+supports the register according to the protocol. SG, SH…K and unknown devices are never written; a device that
+answers as SG string inverter is not written even when a hybrid family is chosen. Rejected commands are logged
+(`… not supported by MG5-10RL …`) and appear in the write log as "not for this device". Only the automatic return of
+the battery control to *normal* (restoring what the adapter wrote before) is allowed while the device is not detected yet.
+On the very first start (nothing detected before, family *automatic*) a register command that comes before the
+detection waits for it (at most 60 s) and is then written or rejected.
+
+**"No value":** Sungrow devices answer registers a model does not support with 0xFFFF (U16), 0xFFFFFFFF (U32),
+0x7FFF (S16) or 0x7FFFFFFF (S32). Such a value becomes `null` (e.g. MPPT 3 of an SH-RT instead of 6553.5 V);
+setting `noValueAsNull` (default on). A raw value listed in the value table of the row stays a value.
+
 ## Conversion helper
 
 Sungrow documents, Home Assistant configurations and Modbus tools count addresses differently and describe
@@ -189,6 +238,7 @@ data types in different ways. The tab **Conversion helper** puts one register in
 | `info.groups.<group>.*` | diagnostics and heartbeat per poll group (defaults: `live`, `energy`, `control`, `battery`, `info`) |
 | `info.write.*` | diagnostics of writes |
 | `info.write.registers.<register>.*` | write commands and confirmed writes per released register (today/total) |
+| `info.device.*` | device detection (0.7.0): `typeCode`, `model`, `family` (used), `detectedFamily`, `familySource`, `mppt`, `nominalPower`, `battery`, `batteryModel`, `batteryCapacity`, `meter`, `wallbox`, `emsMode`, `writeLock`, `mismatch`, `lastDetection`, `detection` (JSON) |
 | `control.battery.*` | battery control (only when switched on): `mode`, `minutes`, `targetSoc`, `active`, `until`, `lastResult` |
 
 `<address>` is the *Address* column in the ioBroker.modbus alias notation: input register = 30001 + protocol
@@ -358,6 +408,30 @@ requests, late answers, total failure and connection loss.
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.7.0 (2026-11-29)
+
+- **Device detection:** the device type code (register 5000) names model and family (SH-T, SH-RT, SH-RS, MG-RL,
+  older SH…K, SG-RS/RT, SG-CX/KTL; 232 codes), plus battery (at the inverter / Sungrow SBH/SBR at unit 2), smart
+  meter, wallbox and EMS mode – a few reads once per start, shown in the new section *Device* (tab *Overview*) and
+  in `info.device.*`.
+- **Register offer per device:** *Apply proposal* ticks only the registers the device supports (hybrid protocol
+  V1.1.11, SG protocol V1.1.85) and whose accessory is there; registers that do not fit are greyed with the reason
+  on the tab *Registers* and can still be ticked. Family and accessories can be chosen by hand – the choice is
+  saved, never replaced by the adapter, and a difference to the detection is shown.
+- **Write lock:** writing (released registers, battery control, wallbox EMS) only when the family supports the
+  register; SG, older SH…K and unknown devices are never written; MG5-10RL without forced charging. Clear log and
+  write-log entries.
+- **SG string inverters (read only):** 17 new template rows (template v9) – total active power 5031, meter 5083 ff.,
+  load 5091, feed-in/import energies 5093–5099, total yield 5144 (0.1 kWh; 5004 counts in 1 kWh on SG), grid
+  frequency 5148, phase currents, work state, insulation resistance. Cards and overview tiles use the SG addresses.
+- **"No value" answers** (0xFFFF / 0x7FFF / 0xFFFFFFFF / 0x7FFFFFFF) become `null` instead of e.g. 6553.5 V
+  (setting `noValueAsNull`, default on).
+- Setup wizard: shows the detected family and uses the same proposal.
+- First start after the update (no detection stored yet, family "automatic"): a write command that comes before
+  the detection waits for it (at most 60 s) instead of being rejected.
+- Title and description no longer limited to WiNet-S2/hybrid inverters: "Sungrow local" – Sungrow inverters
+  locally via Modbus TCP (11 languages). The Modbus IP whitelist hint only for the WiNet-S2 (the WiNet-S has none).
+
 ### 0.6.1 (2026-11-25)
 
 - **All-zero answers of the battery are no longer published as values.** The WiNet-S2 sometimes answers the

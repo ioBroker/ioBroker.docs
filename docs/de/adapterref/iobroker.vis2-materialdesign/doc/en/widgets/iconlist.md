@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/iconlist.md
 title: Symbolliste
-hash: oQmtEdd7ItYuOg4ek816SLbLragF+dVJ/4Eekjza5sE=
+hash: mH3FIBA+wFwJwh6vJqy8r9fJnZIkP9IUirtFGMR0pBc=
 ---
 # Symbolliste
 
@@ -32,7 +32,8 @@ Jede Zelle ist in ihrem eigenen indizierten **Layout der Listenelementgruppe \[n
 - **oid** – Zustand, der die Zelle antreibt.
 - **Nur lesen** – zeigt den Status an, schreibt aber nichts.
 - **Symbol / Symbolfarbe** und **Symbol aktiv / Symbolfarbe aktiv** – Aus- und Ein-Zustand des Symbols; ohne aktive Werte bleiben die normalen Werte erhalten.
-- **Beschriftung / zweiter Text** – die Texte in der Zelle.
+- **Label / zweiter Text** - die Texte der Zelle. Eine Zelle ohne Label, zweiten Text und Icon zeigt `Item 0`, `Item 1` und so weiter, damit eine neu eingefügte Liste sichtbar ist.
+- **Hintergrundfarbe der Schaltfläche / Hintergrundfarbe der aktiven Schaltfläche** - Füllfarbe der Schaltfläche. Ohne eine davon wird eine aktive Schaltfläche trotzdem markiert: in Material 3 durch die Primärfarbe (bei voller Breite: eine helle Tönung davon), in Classic durch einen Ring in der Themenfarbe. Eine **Hintergrundfarbe der Schaltfläche** von `transparent` schaltet die Markierung aus.
 - **Die Option "Wert anzeigen"** (standardmäßig aktiviert) zeigt den Statuswert an; **der Text, der an den Wert angehängt werden soll,** addiert eine Einheit.
 - **Statusleistenfarbe (falls aktiv) / Statusleistentext (falls aktiv)** – schmaler Streifen am unteren Rand der Zelle.
 - **Mindestbreite** und **Verwendung von x Prozent der** Zeilenbreite dieser einen Zelle, außerhalb des Rasters.
@@ -64,6 +65,8 @@ Mit dem `JSON string` Die Methode speichert im Zustand ein Array von Objekten, d
 **Der Schreibschutz** kann an einen Zustand gebunden werden: Durch das daneben stehende Kontrollkästchen und das Bindungssymbol von vis-2 wird das Feld in eine Bindung umgewandelt. `{0_userdata.0.automatik}` blockiert das Widget, solange der Zustand aktiviert ist; `{a:0_userdata.0.automatik;!a}` Kehrt das um und blockiert es, solange der Zustand deaktiviert ist. Eine gebundene Zeichenkette `true` oder `1` Zählt als aktiviert. Gilt pro Eintrag. Schreibgeschützt hat immer Vorrang vor dem Schloss: Ein schreibgeschütztes Widget reagiert auf nichts und öffnet kein PIN-Pad. Ein schreibgeschütztes Widget zeigt kein Schlosssymbol an. Die Autofill-Funktion aktiviert das Kontrollkästchen nur für nicht beschreibbare Objekte und überschreibt niemals eine Bindung.
 
 **PIN** (alle Widgets mit Schloss): 1 bis 12 Ziffern, leer bedeutet keine PIN. Mit einer PIN öffnet ein Tippen auf das gesperrte Widget ein Eingabefeld mit den Tasten 1 bis 9, Abbrechen, 0 und Entf. Sobald die PIN vollständig eingegeben ist, wird sie überprüft; bei falscher PIN schüttelt das Eingabefeld und wird gelöscht. Eine Hardware-Tastatur funktioniert ebenfalls (Ziffern, Rücktaste, Escape). Die richtige PIN entsperrt alle Widgets mit derselben PIN in diesem Browser, bis die Sperrzeit abläuft; ein Neuladen sperrt alles wieder. Die PIN kann einem Status zugeordnet werden, um eine zentrale PIN zu verwenden. Ist die PIN nicht 1 bis 12 Ziffern lang oder ist eine zugeordnete PIN leer, bleibt das Widget gesperrt und das Eingabefeld zeigt „PIN nicht eingerichtet“ an. Der Editor markiert eine ungültige PIN bereits rot; korrigieren oder löschen Sie sie dort. Bei einem numerischen Status gehen führende Nullen verloren (0123 wird zu 123); verwenden Sie für solche PINs einen String-Status. Im Editor öffnet sich das Eingabefeld nicht.
+
+<img src="../../media/vis2_pin_pad.png" width="230" alt="PIN pad with two of four digits entered">
 
 **Es handelt sich nicht um eine Sicherheitsfunktion:** Die PIN ist im Projekt und im Status unverschlüsselt gespeichert, und jeder, der Status ändern kann, umgeht jede Sperre. Sie schützt vor versehentlichem Tippen und Kindern, nicht aber vor Angreifern.
 
