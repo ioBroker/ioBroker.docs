@@ -441,13 +441,15 @@ function _10_build(): Promise<void> {
 
 /**
  * The pages as the app draws them, for crawlers - see build-lib/snapshots.mts. Loaded only here:
- * it brings a headless Chrome along, which no other step needs.
+ * it brings a headless Chrome along, which no other step needs. Afterwards they are packed into
+ * prerender-snapshots.zip, the one file to copy to the server.
  */
 async function _11_snapshots(
     options: { limit?: number; base?: string; force?: boolean; tabs?: number; skip?: number } = {},
 ): Promise<void> {
-    const { buildSnapshots } = await import('./build-lib/snapshots.mts');
+    const { buildSnapshots, packSnapshots } = await import('./build-lib/snapshots.mts');
     await buildSnapshots(options);
+    packSnapshots(options);
 }
 
 /**
@@ -731,6 +733,11 @@ async function main(): Promise<void> {
             tabs: value('tabs') ? Number(value('tabs')) : undefined,
             skip: value('skip') ? Number(value('skip')) : undefined,
         });
+        console.log('Done');
+    } else if (process.argv.includes('--snapshotsZip')) {
+        // pack the snapshots there are into prerender-snapshots.zip again, without drawing anything
+        const { packSnapshots } = await import('./build-lib/snapshots.mts');
+        packSnapshots();
         console.log('Done');
     } else if (process.argv.includes('--buildOnly')) {
         await buildOnly();

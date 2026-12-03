@@ -20,10 +20,12 @@ All commands run from `engine-2/` unless noted otherwise.
 npm run buildDocs          # Full 10-step pipeline (clean, blog, adapters, sync, FAQ, docs, copy, build)
 npm run 0.clean            # Remove generated language dirs from frontend
 npm run 2.downloadAdapters # Download adapter READMEs from GitHub
-npm run 5.syncDocs         # Translate docs with a language model on an OpenAI compatible server ("openai": {url, key, model} in /api-key.json, or OPENAI_BASE_URL, OPENAI_API_KEY, TRANSLATION_MODEL)
+npm run 5.syncDocs         # Translate docs with a language model on an OpenAI compatible server ("openai": {url, key, model, reasoningEffort} in /api-key.json, or OPENAI_BASE_URL, OPENAI_API_KEY, TRANSLATION_MODEL, TRANSLATION_REASONING_EFFORT)
 npm run translationMemory  # Rebuild the translation memory (engine-2/translation-memory/) from the existing translations - sends nothing
 npm run 8.copyFiles        # Copy processed markdown to front-end/public/<lang>/
 npm run 10.build           # Build frontend only (npm install + vite build in front-end/)
+npm run 11.snapshots       # Draw the pages for crawlers in headless Chrome (site must run on :5001), then pack them into engine-2/prerender-snapshots.zip
+npm run snapshotsZip       # Only pack the existing snapshots into prerender-snapshots.zip - the one file to copy to the server
 npm run buildOnly          # Alias for step 10 only
 ```
 
@@ -66,6 +68,8 @@ ESM TypeScript modules, shared by the pipeline steps. `types.mts` holds the comm
 - `documentation.mts` - content.md processing, document translation and copying into the front-end
 - `adapters.mts` - repository download, README preparation and adapters.json
 - `blog.mts`, `faq.mts` - blog posts and FAQ
+- `snapshots.mts` - step 11: the pages drawn by the app for crawlers (`prerender-snapshots/`) and their package `prerender-snapshots.zip`
+- `zip.mts` - a zip writer on node's zlib, no dependency
 - `words.mts` - legacy words.js <=> i18n conversion, currently unused
 - `tools.mts` - `isObject` / `isArray`
 

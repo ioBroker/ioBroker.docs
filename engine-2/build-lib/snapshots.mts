@@ -16,6 +16,8 @@
  *   `snapshotMaxAgeDays` - prices and statistics on a page change without its version.
  * - The server hands a snapshot to a crawler only while its version is the current one, and replaces
  *   the head the app wrote for itself: canonical, hreflang and description are the server's.
+ * - At the end everything goes into one file, `prerender-snapshots.zip`, to be copied to the server
+ *   (`packSnapshots`).
  *
  * The step needs the site running with the build just made: it reads the addresses from that
  * server's `/sitemap.xml` and draws them from there (`prerender.snapshotBase` in config.json). The
@@ -28,6 +30,7 @@ import path from 'node:path';
 import { type Browser, type BrowserContext, type Page } from 'puppeteer';
 
 import * as chrome from './chrome.mts';
+import { writeZip } from './zip.mts';
 
 interface PrerenderSettings {
     snapshotDir?: string;
@@ -529,4 +532,53 @@ export async function buildSnapshots(options: SnapshotOptions = {}): Promise<voi
     console.log(
         `Snapshots: ${counts.drawn} drawn, ${counts.unchanged} unchanged, ${counts.gone} gone, ${counts.failed} failed, ${counts.retried} retried in ${Math.round((Date.now() - started) / 1000)} s`,
     );
+}
+
+/**
+ * The snapshots in one file, to be copied to the server: `prerender-snapshots.zip` next to the
+ * snapshot directory. Next to it, not in it: the server hands out what lies in the directory.
+ *
+ * It holds what the manifest names - the pages, their stylesheets, and the manifest itself last, so
+ * that unpacked over the snapshots on the server, the new manifest names only files that are there
+ * already. What a test run left in the directory without the manifest naming it stays out. The names
+ * are those below the snapshot directory, as in the archive made by hand before:
+ * `unzip -q prerender-snapshots.zip -d prerender-snapshots` on the server.
+ *
+ * @param options only for the same settings as the run before
+ * @returns the archive
+ */
+export function packSnapshots(options: SnapshotOptions = {}): string {
+    const settings = readSettings(options);
+    const manifestFile = path.join(settings.dir, 'manifest.json');
+    if (!fs.existsSync(manifestFile)) {
+        throw new Error(`no snapshots in ${settings.dir} - run 11.snapshots first`);
+    }
+    const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf-8')) as Manifest;
+    const started = Date.now();
+
+    const pages = new Set<string>();
+    const css = new Set<string>();
+    let missing = 0;
+    for (const entry of Object.values(manifest.pages)) {
+        if (!fs.existsSync(path.join(settings.dir, entry.file))) {
+            missing++;
+            continue;
+        }
+        pages.add(entry.file);
+        for (const name of entry.css ?? []) {
+            css.add(`css/${name}`);
+        }
+    }
+    const names = [...[...css].sort(), ...[...pages].sort(), 'manifest.json'];
+    const target = `${settings.dir}.zip`;
+    const { bytes, unpacked } = writeZip(
+        target,
+        names.map(name => ({ name, file: path.join(settings.dir, name) })),
+    );
+
+    const megabytes = (count: number): string => `${(count / 1024 / 1024).toFixed(1)} MB`;
+    console.log(
+        `Snapshots packed: ${target}, ${pages.size} pages and ${css.size} stylesheets, ${megabytes(unpacked)} in ${megabytes(bytes)}, ${Math.round((Date.now() - started) / 1000)} s${missing ? ` - ${missing} pages of the manifest have no file and are left out` : ''}`,
+    );
+    return target;
 }

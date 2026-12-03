@@ -110,14 +110,26 @@ function buildLanguage(lang: LanguageCode, content: BlogContent): Promise<BlogCo
     });
 }
 
-/** Translate the next outdated or missing blog post from one language into another */
+/**
+ * Translate the next outdated or missing blog post from one language into another
+ *
+ * @param fromLang the language of the posts
+ * @param toLang the language they are translated into
+ * @param content the posts
+ * @param cb called when no post is left to translate
+ * @param failed the posts that could not be translated in this run - left as they are until the next one
+ */
 function sync2Languages(
     fromLang: LanguageCode,
     toLang: LanguageCode,
     content: BlogContent,
     cb?: (content: BlogContent) => void,
+    failed: Set<string> = new Set(),
 ): void {
     const file = Object.keys(content.pages).find(file => {
+        if (failed.has(file)) {
+            return false;
+        }
         const fromFile = `${consts.SRC_BLOG_DIR + fromLang}/${content.pages[file].originalName}`;
         const toFile = `${consts.SRC_BLOG_DIR + toLang}/${content.pages[file].originalName}`;
 
@@ -198,7 +210,16 @@ function sync2Languages(
 
             utils.writeSafe(toFile, utils.addHeader(body, localHeader));
             utils.writeSafe(toFilePublic, utils.addHeader(body, originalHeader));
-            setTimeout(() => sync2Languages(fromLang, toLang, content, cb), 200);
+            setTimeout(() => sync2Languages(fromLang, toLang, content, cb, failed), 200);
+        })
+        .catch((error: unknown) => {
+            // one post that cannot be translated took the whole build down with it - it now keeps
+            // its old translation, or none, and the next run tries it again
+            console.error(
+                `Cannot translate the blog post ${fromFile} into ${toLang}: ${error instanceof Error ? error.message : String(error)}`,
+            );
+            failed.add(file);
+            setTimeout(() => sync2Languages(fromLang, toLang, content, cb, failed), 200);
         });
 }
 

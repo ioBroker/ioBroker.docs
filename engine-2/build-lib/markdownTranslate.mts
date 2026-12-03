@@ -42,6 +42,9 @@ interface TextRun {
  */
 const BLOCKS = new Set(['paragraph', 'heading', 'tableCell']);
 
+/** How often the paragraphs an answer lost, or whose formatting it changed, are sent again */
+const RETRIES = 2;
+
 /** Between these two comments a document is left alone, whatever stands in there */
 const NO_TRANSLATE_START = /^<!--\s*notranslate\s*-->$/i;
 const NO_TRANSLATE_END = /^<!--\s*\/\s*notranslate\s*-->$/i;
@@ -379,6 +382,24 @@ export function buildPayload(runs: TextRun[]): string {
 }
 
 /**
+ * The formatting of a fragment: its tags, sorted, links and placeholders with their number. Their
+ * order may change with the sentence, how many there are of each may not - a translation that drops
+ * a `<b>`, or splits one in two because the words it held stand apart in the other language, breaks
+ * the shape of the document.
+ *
+ * @param html a fragment as `renderInline` makes it, or as the engine answered it
+ */
+export function markupOf(html: string): string {
+    return [...html.matchAll(/<(b|i|s|a|span)\b[^>]*>/gi)]
+        .map(match => {
+            const n = /\bdata-n\s*=\s*["']?(\d+)/i.exec(match[0])?.[1];
+            return n === undefined ? match[1].toLowerCase() : `${match[1].toLowerCase()}:${n}`;
+        })
+        .sort()
+        .join(' ');
+}
+
+/**
  * Reads the answer back apart.
  *
  * The ids are what makes this safe: an engine that drops or merges a paragraph is noticed here
@@ -532,8 +553,11 @@ function trimRaggedTables(tree: Root): void {
     });
 }
 
-/** What the caller has to provide: something that translates one HTML document */
-export type HtmlTranslator = (html: string) => Promise<string>;
+/**
+ * What the caller has to provide: something that translates one HTML document. `retry` says that
+ * these paragraphs came back wrong before - an engine may take more care with them.
+ */
+export type HtmlTranslator = (html: string, retry?: boolean) => Promise<string>;
 
 /**
  * Where translations of single runs are kept between two runs of the build - see
@@ -610,16 +634,37 @@ export async function translateMarkdown(
     const fresh: [string, string][] = [];
     await Promise.all(
         chunkRuns(pending).map(async chunk => {
-            const answer = await translateHtml(buildPayload(chunk));
-            const translated = parsePayload(answer);
+            const translated = parsePayload(await translateHtml(buildPayload(chunk)));
 
-            const missing = chunk.filter(run => !translated.has(run.id));
-            if (missing.length) {
-                throw new Error(
-                    `The translation lost ${missing.length} of ${chunk.length} paragraphs (ids ${missing
-                        .map(run => run.id)
-                        .join(', ')}) - the document is left untranslated rather than half translated`,
-                );
+            /*
+             * A language model now and then leaves out a paragraph of fifty, or drops or splits a
+             * `<b>` in one. Either fails the whole document, which then went to the old engine line
+             * by line - for the review of November 2026 that happened in two runs out of two, each
+             * time for another paragraph. Only the paragraphs that came back wrong go again, on
+             * their own: what goes wrong is chance, not the paragraph.
+             */
+            for (let round = 0; ; round++) {
+                const faulty = chunk.filter(run => {
+                    const text = translated.get(run.id);
+                    return text === undefined || markupOf(text) !== markupOf(run.value);
+                });
+                if (!faulty.length) {
+                    break;
+                }
+                if (round >= RETRIES) {
+                    throw new Error(
+                        `The translation lost ${faulty.length} of ${chunk.length} paragraphs or changed their formatting (ids ${faulty
+                            .map(run => run.id)
+                            .join(', ')}) - the document is left untranslated rather than half translated`,
+                    );
+                }
+                const again = parsePayload(await translateHtml(buildPayload(faulty), true));
+                for (const run of faulty) {
+                    const text = again.get(run.id);
+                    if (text !== undefined) {
+                        translated.set(run.id, text);
+                    }
+                }
             }
 
             for (const run of chunk) {
