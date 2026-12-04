@@ -11,7 +11,8 @@ reicht das eigene Netz aber nicht aus:
 
 * **Zugriff von unterwegs**, ohne einen Port im Router zu öffnen.
 * **Sprachassistenten**, weil Alexa und Google Home ihre Anfragen aus dem
-  Internet schicken.
+  Internet schicken. Ein eigener Sprachassistent, der ohne Cloud auskommt,
+  steht unter [Sprachassistent](/docs/cloud/voice.md).
 * **Dienste von außen**, die etwas an ioBroker melden sollen, etwa ein Webhook.
 
 Dafür gibt es die ioBroker-Cloud. Der entscheidende Punkt dabei: die Verbindung

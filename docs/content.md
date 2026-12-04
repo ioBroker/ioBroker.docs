@@ -98,6 +98,7 @@
   * [Visualisations](cloud/viz)
   * [Editors](cloud/editor)
   * [Services](cloud/services)
+  * [en:Voice assistant;de:Sprachassistent;ru:Голосовой ассистент](cloud/voice)
   * [Alexa Smarthome-Skill](cloud/alexasmart)
   * [Alexa Custom-Skill](cloud/alexacustom)
   * [Matter](cloud/matter)
