@@ -1,7 +1,7 @@
 ---
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/dev/stateroles.md
 title: Zustandsrollen
-lastChanged: "07.11.2026"
+lastChanged: "04.12.2026"
 ---
 # Zustandsrollen
 Objekte des Typs `state` benötigen eine Eigenschaft `common.role`, die auf eine der unten definierten Rollen gesetzt ist.
@@ -191,13 +191,13 @@ Daher kann ein Indikator nicht allein im Kanal vorkommen. Er muss Teil eines and
 * `indicator`
 * `indicator.working` - zeigt an, dass das Zielsystem gerade eine Aktion ausführt, z. B. das Öffnen von Jalousien oder Schlössern.
 * `indicator.working.test`: Ein Selbsttest des Geräts wird durchgeführt
-* `indicator.reachable` - Gibt an, ob ein Gerät online ist
-* `indicator.connected`: wird nur für Instanzen verwendet. Verwenden Sie `indicator.reachable` für Geräte.
+* ~~`indicator.reachable`~~ - **veraltet**, `true`, wenn ein Gerät online ist. Verwenden Sie stattdessen `indicator.maintenance.unreach` (mit umgekehrtem Wert), siehe *Veraltete Rollenaliase* unten
+* `indicator.connected`: wird nur für Instanzen verwendet. Verwenden Sie `indicator.maintenance.unreach` für Geräte.
 * `indicator.direction` - `true` - aufwärts/öffnen, `false` - abwärts/schließen. Verwenden Sie besser `value.direction`.
 * `indicator.error` - true, wenn ein Fehlerzustand vorliegt
 * `indicator.maintenance` - zeigt Systemwarnungen/-fehler, Alarme, Servicemeldungen, leeren Akku oder ähnliches an
 * `indicator.maintenance.lowbat`
-* `indicator.maintenance.unreach`
+* `indicator.maintenance.unreach` - `true`, wenn das Gerät nicht erreichbar (offline) ist. Das ist die Rolle für den Verbindungszustand eines Geräts
 * `indicator.maintenance.filter` - Der Filter des Geräts muss geändert werden
 * `indicator.maintenance.alarm`
 * `indicator.lowbat` - wahr, wenn der Akku schwach ist
@@ -609,6 +609,10 @@ Der gesamte Namensraum `action.*` ist eine alte Schreibweise von `button.*`. Der
 |------------------------------------------------------|---------------------------------|
 | `indicator.battery`, `indicator.maintenance.battery` | `indicator.maintenance.lowbat` |
 | `indicator.unreach` | `indicator.maintenance.unreach` |
+| `indicator.reachable` | `indicator.maintenance.unreach` |
+
+`indicator.reachable` hat die umgekehrte Bedeutung: `true` heißt, das Gerät ist online. Bei der Migration muss daher auch
+der Wert umgekehrt werden: Aus einem State `online` mit `true` = erreichbar wird ein State `unreach` mit `true` = nicht erreichbar.
 
 ### switch
 | Veraltet | Verwenden Sie stattdessen |

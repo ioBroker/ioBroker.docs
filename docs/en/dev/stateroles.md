@@ -1,7 +1,7 @@
 ---
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/dev/stateroles.md
 title: State roles
-lastChanged: "07.11.2026"
+lastChanged: "04.12.2026"
 ---
 
 # State roles
@@ -195,13 +195,13 @@ So the indicator may not be alone in the channel. It must be some other main sta
 * `indicator`
 * `indicator.working`     - indicates that the target system is executing something, like blinds or lock opening.
 * `indicator.working.test` - a self test of the device is in progress
-* `indicator.reachable`   - If a device is online
-* `indicator.connected`   - used only for instances. Use `indicator.reachable` for devices
+* ~~`indicator.reachable`~~ - **deprecated**, `true` if a device is online. Use `indicator.maintenance.unreach` (with the inverted value) instead, see *Deprecated role aliases* below
+* `indicator.connected`   - used only for instances. Use `indicator.maintenance.unreach` for devices
 * `indicator.direction`   - `true` - up/open, `false` - down/close. Use better `value.direction`
 * `indicator.error`       - true if any error condition exists
 * `indicator.maintenance` - indicates system warnings/errors, alarms, service messages, battery empty or stuff like that
 * `indicator.maintenance.lowbat`
-* `indicator.maintenance.unreach`
+* `indicator.maintenance.unreach` - `true` if the device is not reachable (offline). This is the role for the connection state of a device
 * `indicator.maintenance.filter` - the filter of the device has to be changed
 * `indicator.maintenance.alarm`
 * `indicator.lowbat`      - true if low battery
@@ -619,6 +619,10 @@ The whole `action.*` namespace is an old spelling of `button.*`. The detector ma
 |------------------------------------------------------|---------------------------------|
 | `indicator.battery`, `indicator.maintenance.battery` | `indicator.maintenance.lowbat`  |
 | `indicator.unreach`                                  | `indicator.maintenance.unreach` |
+| `indicator.reachable`                                | `indicator.maintenance.unreach` |
+
+`indicator.reachable` has the inverted meaning: `true` means the device is online. When you migrate it, invert the
+value as well: a state `online` with `true` = reachable becomes a state `unreach` with `true` = not reachable.
 
 ### Switches
 
