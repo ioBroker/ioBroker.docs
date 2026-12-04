@@ -12,9 +12,11 @@ Objekt-IDs. Beim Anlegen wählt man die eigenen Geräte aus, und der Skript-Edit
 des [javascript-Adapters](/adapters/javascript) macht daraus ein fertiges Skript.
 Programmieren muss man dafür nicht.
 
-!> Rezepte gibt es ab **javascript 10.6.1**. Solange diese Version noch nicht im
-`stable` steht, stellt man in den [Systemeinstellungen](/docs/admin/settings.md)
-das Repository auf `latest` um und aktualisiert den Adapter javascript.
+!> Rezepte gibt es ab **javascript 10.6.1**, Rezepte in JavaScript und
+TypeScript ab **10.7.0**. Ältere Versionen blenden die Rezepte aus, die sie
+nicht ausführen können. Solange diese Versionen noch nicht im `stable` stehen,
+stellt man in den [Systemeinstellungen](/docs/admin/settings.md) das Repository
+auf `latest` um und aktualisiert den Adapter javascript.
 
 ## Was ein Rezept ist
 
@@ -22,16 +24,20 @@ Ein Rezept besteht aus einer Automation mit Platzhaltern und einer Liste von
 Eingaben: welche Geräte, welche Zeiten, welche Schwellwerte. Beim Anlegen setzt
 der Editor die gewählten Geräte und Werte in die Platzhalter ein.
 
-Heraus kommt ein ganz normales [Blockly](/docs/logic/blockly.md)-Skript im
-Ordner **Rezepte** (`script.js.Rezepte.*`). Es lässt sich ansehen, ändern,
-umbenennen und verschieben wie jedes andere Skript. Eine eigene Laufzeit gibt es
-nicht, der javascript-Adapter führt es aus wie alle anderen Skripte.
+Ein Rezept kann in [Blockly](/docs/logic/blockly.md),
+[JavaScript](/docs/logic/javascript.md) oder
+[TypeScript](/docs/logic/typescript.md) geschrieben sein. Heraus kommt ein ganz
+normales Skript derselben Sprache im Ordner **Rezepte** (`script.js.Rezepte.*`).
+Es lässt sich ansehen, ändern, umbenennen und verschieben wie jedes andere
+Skript. Eine eigene Laufzeit gibt es nicht, der javascript-Adapter führt es aus
+wie alle anderen Skripte.
 
 Die Rezepte stammen aus dem Katalog
-[ioBroker.recipes](https://github.com/ioBroker/ioBroker.recipes) auf GitHub.
-Sie sind alle in Blockly geschrieben: Blockly kann jeder lesen, und ein Rezept
-kann so keinen Code enthalten, den niemand überblickt. Wer lieber JavaScript
-liest, sieht vor dem Anlegen auch das JavaScript, das aus den Blöcken entsteht.
+[ioBroker.recipes](https://github.com/ioBroker/ioBroker.recipes) auf GitHub. In
+der Liste steht neben jedem Rezept, in welcher Sprache es geschrieben ist.
+Bisher sind die Rezepte im Katalog in Blockly geschrieben, bis auf ein erstes
+Beispiel in TypeScript. Bei einem Blockly-Rezept sieht man vor dem Anlegen auch
+das JavaScript, das aus den Blöcken entsteht.
 
 ## Ein Rezept anwenden
 
@@ -47,7 +53,7 @@ rechts daneben die Schaltfläche **Rezepte ansehen**.
 Links steht die Liste der Rezepte mit einer Suche und Schlagwörtern wie
 *licht*, *fenster* oder *energie*. Rechts stehen zum gewählten Rezept die
 Beschreibung, die Eingaben, die gleich gebraucht werden, und eine Vorschau der
-Blöcke.
+Blöcke oder, bei einem Rezept in JavaScript oder TypeScript, des Codes.
 
 <img src="media/rezepte_waehlen.webp" width="900" alt="Die Liste der Rezepte mit Beschreibung und Vorschau" />
 
@@ -73,9 +79,10 @@ fehlt, bevor es weitergeht.
 
 ### 3. Prüfen und anlegen
 
-Der letzte Schritt zeigt die fertigen Blöcke mit den gewählten Geräten. Darunter
-lässt sich das erzeugte JavaScript aufklappen. **Anlegen** speichert das Skript
-im Ordner `Rezepte` und startet es auf Wunsch sofort.
+Der letzte Schritt zeigt das Skript mit den gewählten Geräten: bei Blockly die
+fertigen Blöcke und darunter zum Aufklappen das erzeugte JavaScript, bei
+JavaScript und TypeScript den fertigen Code. **Anlegen** speichert das Skript im
+Ordner `Rezepte` und startet es auf Wunsch sofort.
 
 <img src="media/rezepte_pruefen.webp" width="900" alt="Vorschau der fertigen Blöcke vor dem Anlegen" />
 
@@ -84,15 +91,15 @@ Beispiel eine Helligkeit von 100 Prozent, eine schaltbare Lampe ein *wahr*.
 
 ### Das fertige Skript
 
-Das Skript sieht aus wie jedes andere Blockly-Skript. Ein Hinweis darüber zeigt,
-aus welchem Rezept und welcher Version es stammt.
+Das Skript sieht aus wie jedes andere Skript seiner Sprache. Ein Hinweis darüber
+zeigt, aus welchem Rezept und welcher Version es stammt.
 
 <img src="media/rezepte_skript.webp" width="900" alt="Ein aus einem Rezept angelegtes Blockly-Skript mit Hinweis auf das Rezept" />
 
 Im Objekt des Skripts merkt sich der Editor unter `common.recipe`, woraus es
 entstanden ist: Name und Version des Rezepts, die IDs der gewählten Geräte, die
-eingestellten Werte und eine Prüfsumme (SHA-256) des erzeugten JavaScripts. An
-der Prüfsumme erkennt er später, ob das Skript von Hand geändert wurde.
+eingestellten Werte und eine Prüfsumme (SHA-256) des erzeugten Codes. An der
+Prüfsumme erkennt er später, ob das Skript von Hand geändert wurde.
 
 ## Updates
 
@@ -115,7 +122,7 @@ bekommt aber keine Updates mehr aus dem Katalog.
 
 ## Was im Katalog steht
 
-Zum Start enthält der Katalog acht Rezepte:
+Bisher enthält der Katalog diese Rezepte, die ersten acht in Blockly:
 
 | Rezept | Was es tut |
 |---|---|
@@ -127,6 +134,7 @@ Zum Start enthält der Katalog acht Rezepte:
 | Waschmaschine ist fertig | Meldet, wenn die Leistung nach dem Waschen eine Weile unter einer Schwelle bleibt. |
 | Einschalten bei PV-Überschuss | Schaltet eine Steckdose ein, wenn die Photovoltaik genug einspeist, und wieder aus, wenn der Überschuss fehlt. Schaltet nur aus, was es selbst eingeschaltet hat, und bemerkt, wenn jemand die Steckdose von Hand ausschaltet. |
 | Wassermelder | Warnt bei Wasser und schaltet auf Wunsch Steckdosen ab, etwa von Waschmaschine oder Pumpe. |
+| Durchschnittstemperatur | Schreibt den Durchschnitt mehrerer Temperatursensoren in einen Datenpunkt, sobald sich einer davon ändert. Sensoren ohne Wert zählen nicht mit. In TypeScript geschrieben, braucht javascript 10.7.0. |
 
 Meldungen schreiben die Rezepte ins Log und, wenn ein Datenpunkt angegeben ist,
 auch dorthin, zum Beispiel nach `telegram.0.communicate.response`. So kommt die
@@ -134,9 +142,9 @@ Nachricht direkt aufs Telefon.
 
 ## Eine eigene Automation als Rezept teilen
 
-Weil der Katalog nur Blockly aufnimmt, lassen sich Blockly-Skripte als Rezept
-exportieren. Dafür gibt es in der Werkzeugleiste das Symbol **Als Rezept
-exportieren**.
+Ein Blockly-, JavaScript- oder TypeScript-Skript lässt sich als Rezept
+exportieren. Dafür gibt es in der Werkzeugleiste des Skripts das Symbol **Als
+Rezept exportieren**.
 
 <img src="media/rezepte_export.webp" width="900" alt="Der Dialog Als Rezept exportieren" />
 
@@ -147,7 +155,17 @@ eine einfache Datenpunkt-Eingabe. Dazu kommen Titel und Beschreibung auf
 Englisch und Deutsch und der eigene GitHub-Benutzername. **Herunterladen**
 speichert das Rezept als JSON-Datei.
 
-In den Katalog kommt das Rezept über einen Pull Request mit dieser Datei. Wie
+Bei JavaScript und TypeScript sucht der Export die IDs in Texten in
+Anführungszeichen (`'...'` oder `"..."`), nicht in Kommentaren. Eine gewählte ID
+wird samt Anführungszeichen durch einen Platzhalter ersetzt. Beim Anlegen wird
+jeder Platzhalter im Code wieder zu einem vollständigen Wert: eine ID zu einem
+Text mit Anführungszeichen (`"hm-rpc.0.ABC.1.STATE"`), eine Zahl zu einer Zahl,
+ein Schalter zu `true` oder `false`. Ein solches Rezept besteht aus zwei Dateien,
+die einzeln heruntergeladen werden: `<id>.json` mit Texten und Eingaben und
+`<id>.js` oder `<id>.ts` mit dem Code.
+
+In den Katalog kommt das Rezept über einen Pull Request mit dieser Datei, bei
+JavaScript und TypeScript mit beiden Dateien. Wie
 das geht, beschreibt die
 [CONTRIBUTING.md des Katalogs](https://github.com/ioBroker/ioBroker.recipes/blob/main/CONTRIBUTING.md#deutsch).
 Ein GitHub-Konto ist dafür nötig. Die Rezepte im Katalog stehen unter der
@@ -164,15 +182,24 @@ Damit ein Rezept auch bei anderen läuft, gelten ein paar Regeln:
   übersetzen lassen.
 * Werte werden mit *Zustandswert nehmen* gelesen, nicht mit *Wert vom Objekt
   ID*. Letzteres scheitert, wenn die javascript-Instanz beim Start nicht alle
-  Datenpunkte abonniert.
-* Bausteine mit freiem Code, also `exec` und Funktionen mit eigenem JavaScript,
-  sind nicht erlaubt.
+  Datenpunkte abonniert. Im Code entspricht dem `await getStateAsync(id)` oder
+  `getState(id, callback)`, nicht `getState(id).val`.
+* In einem Blockly-Rezept sind Bausteine mit freiem Code, also `exec` und
+  Funktionen mit eigenem JavaScript, nicht erlaubt. Wer Code braucht, schreibt
+  das Rezept in JavaScript oder TypeScript.
 
-Vieles davon prüft der Katalog nach dem Öffnen des Pull Requests automatisch.
+Vieles davon prüft der Katalog nach dem Öffnen des Pull Requests automatisch,
+bei JavaScript und TypeScript auch die Syntax des fertig ausgefüllten Codes.
 Den Rest sieht sich ein Maintainer an: ob das Rezept mit allen erlaubten
 Gerätetypen funktioniert, nur tut, was die Beschreibung sagt, keine
 Endlosschleifen oder sich stapelnden Timer enthält und allgemein genug für alle
 ist. Im Pull Request sollte stehen, mit welchen Geräten getestet wurde.
+
+JavaScript und TypeScript dürfen jede Funktion der Skript-API nutzen, verboten
+ist keine. Deshalb liest der Maintainer den Code: Er muss lesbar sein, also
+nicht minifiziert und nicht erst zur Laufzeit geladen oder zusammengebaut.
+Befehle mit `exec`, Zugriffe auf Dateien und Anfragen an andere Server gehören
+nur hinein, wenn die Beschreibung sagt, warum.
 
 Wer ein bestehendes Rezept verbessert, erhöht dessen Version. Alle, die es
 nutzen, bekommen das Update dann wie oben beschrieben angeboten.
