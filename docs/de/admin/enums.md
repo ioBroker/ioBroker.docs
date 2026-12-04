@@ -1,6 +1,6 @@
 ---
 title:       "Kategorien"
-lastChanged: "16.09.2026"
+lastChanged: "04.12.2026"
 ---
 
 # Reiter Kategorien
@@ -106,5 +106,7 @@ und ordnet zu. Er eignet sich deshalb auch für eine Anlage, die schon läuft.
 [Objekte](/docs/admin/objects.md) über die
 Spalten *Raum* und *Funktion*. Alle Wege ändern dieselben Objekte.
 
-!> Zuordnungen gehören an den **Datenpunkt**, nicht an den Kanal oder das Gerät,
-sonst wissen die auswertenden Adapter nicht, welchen Wert sie schalten sollen.
+?> Empfohlen ist, Raum und Funktion dem **Kanal** oder dem **Gerät** zuzuordnen.
+So arbeitet auch der Assistent, und die Datenpunkte darunter gehören damit
+automatisch dazu. Eine Zuordnung direkt am einzelnen **Datenpunkt** funktioniert
+ebenfalls, etwa wenn nur ein Wert eines Geräts in einen Raum gehört.

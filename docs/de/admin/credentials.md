@@ -1,6 +1,6 @@
 ---
 title:       "Zugangsdaten"
-lastChanged: "20.09.2026"
+lastChanged: "04.12.2026"
 ---
 
 # Zugangsdaten
@@ -31,8 +31,11 @@ Im Admin unter **System**, dort im Reiter **Zugangsdaten**.
 ![Der Reiter Zugangsdaten in den Systemeinstellungen](media/admin_zugangsdaten_tab.webp)
 
 Die Tabelle zeigt je Eintrag den Typ, die ID, den Namen und die Spalte
-**Benutzt von**. Dort steht, welche Instanz den Eintrag gerade verwendet. Bevor
-Sie einen Eintrag ändern oder löschen, sehen Sie also, was davon betroffen ist.
+**Benutzt von**. Dort steht, welche Instanzen und welche Skripte den Eintrag
+gerade verwenden. Für die Skripte durchsucht der Admin deren Quelltext nach
+`SECRETS.<ID>` und `SECRETS['<ID>']`; beim Überfahren zeigt die Kurzinfo die
+vollständige Skript-ID. Bevor Sie einen Eintrag ändern oder löschen, sehen Sie
+also, was davon betroffen ist.
 
 ## Einen Eintrag anlegen
 
@@ -122,7 +125,7 @@ Schlüssel nirgends im Projekt.
   bleibt alles wie gewohnt.
 * Der eindeutige Name lässt sich nachträglich ändern, dann müssen Sie aber alle
   Stellen nachziehen, die ihn verwenden. Die Spalte **Benutzt von** zeigt Ihnen
-  die Instanzen, Skripte prüfen Sie selbst.
+  die Instanzen und die Skripte, die ihn über `SECRETS` lesen.
 
 !> Die Einträge liegen verschlüsselt in der Konfiguration dieser Installation.
 Sie gehören damit auch in die Sicherung: siehe [Backup](/docs/config/backup.md).

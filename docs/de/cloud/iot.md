@@ -60,7 +60,7 @@ Die ioBroker.iot Instanz muss "grün" sein.
 5. Es kann passieren, dass die Passwörter, die `#` Symbol beinhalten, noch nicht gehen. 
 Das Problem wird untersucht, deswegen, bitte kein `#` im Passwort benutzen.
 
-5. Dann den neuen "ioBroker.assistant" [Skill](https://www.amazon.de/ioBroker-ioBroker-iot/dp/B07L66BFF9) installieren und auf "Aktivieren" klicken. 
+6. Dann den neuen "ioBroker.assistant" [Skill](https://www.amazon.de/ioBroker-ioBroker-assistant/dp/B0FJHBXDZ4) installieren und auf "Aktivieren" klicken. 
 Dann sollte die Login-Maske des IoT-Service erscheinen.
 Hier die E-Mail-Adresse und das Passwort des Pro-Cloud-Accounts verwenden.
 
@@ -68,6 +68,8 @@ Hier die E-Mail-Adresse und das Passwort des Pro-Cloud-Accounts verwenden.
 
 Wer bereits die IoT-Services nutzt (früher oder mit dem Custom-Skill) loggt sich einfach 
 direkt mit seinen IoT-Zugangsdaten bei der Skill-Aktivierung ein.
+
+!> Der alte Skill `iobroker.iot` ist abgeschaltet, ioBroker.assistant ist der offizielle Alexa-Skill. Wer vom alten Skill kommt, muss nach dem Wechsel die Geräte in der Alexa-App neu suchen lassen und seine Routinen neu einrichten.
 
 ![Login](media/iot_login.png)
 

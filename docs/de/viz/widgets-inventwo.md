@@ -1,6 +1,6 @@
 ---
 title:       "inventwo-Widgets"
-lastChanged: "09.09.2026"
+lastChanged: "04.12.2026"
 ---
 
 # inventwo-Widgets
@@ -17,11 +17,14 @@ dazuzumischen, und er wird seit 2020 laufend weiterentwickelt.
 | Adapter | Für | Stand |
 | --- | --- | --- |
 | [`vis-2-widgets-inventwo`](/adapters/vis-2-widgets-inventwo) | vis-2, direkt eingebaut | 09/2026 |
-| [`vis-inventwo`](/adapters/vis-inventwo) | vis 1; läuft auch in vis-2 | 06/2026 |
+| [`vis-inventwo`](/adapters/vis-inventwo) | nur vis 1; läuft ab vis-2 2.15.8 nicht mehr in vis-2 | 06/2026 |
 
-Beide stammen von jkvarel und werden gepflegt. Für **neue Projekte in vis-2**
-ist `vis-2-widgets-inventwo` die richtige Wahl; `vis-inventwo` ist der ältere,
-deutlich umfangreichere Satz und weiterhin sinnvoll für bestehende Seiten.
+Beide stammen von jkvarel und werden gepflegt. In **vis-2** ist `vis-2-widgets-inventwo`
+die richtige Wahl; `vis-inventwo` ist der ältere, deutlich umfangreichere Satz für vis 1.
+
+!> Seit vis-2 2.15.8 laufen die alten vis-1-Widgets von `vis-inventwo` („i-vis-…“) in vis-2 nicht
+mehr. Wer sie in einem vis-2-Projekt noch nutzt, stellt auf `vis-2-widgets-inventwo` um. Die
+Hintergründe stehen im [Thread zu vis-inventwo](https://forum.iobroker.net/topic/85586/vis-inventwo-und-vis2).
 
 ## Die Widgets für vis-2
 

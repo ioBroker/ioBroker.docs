@@ -1,6 +1,6 @@
 ---
 title:       "Einleitung"
-lastChanged: "09.09.2026"
+lastChanged: "04.12.2026"
 ---
 
 # ioBroker Fehlerbehebung - Umfassender Leitfaden
@@ -101,10 +101,13 @@ curl -sL https://iobroker.net/fix.sh | bash -
 ### 5. **Node.js aktuell halten**
 
 **Kompatibilität verstehen:**
-- **js-controller 7.x**: Node.js 18.x, 20.x, 22.x, 24.x
+- **js-controller 7.x**: Node.js 18.x, 20.x, 22.x, 24.x, ab 7.2.4 auch 26.x
 - **js-controller 6.x**: Node.js 18.x, 20.x, 22.x
 - **js-controller 5.x**: Node.js 16.x, 18.x, 20.x
 - **Veraltete Versionen**: Node.js unter 20.x sind End-of-Life
+- **Die Adapter verlangen mehr als der js-controller**: Admin 8 braucht Node.js 22, die aktuellen
+  Versionen von admin, javascript, devices, iot, cloud und socketio brauchen **22.19 oder neuer**.
+  Empfohlen ist **Node.js 24**, Einzelheiten unter [Node.js Update](/docs/install/updatenode.md)
 
 **Node.js korrekt aktualisieren:**
 ```bash

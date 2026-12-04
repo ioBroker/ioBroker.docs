@@ -1,6 +1,6 @@
 ---
 title:       "Widgetsätze"
-lastChanged: "09.09.2026"
+lastChanged: "04.12.2026"
 ---
 
 # Widgetsätze
@@ -152,14 +152,10 @@ Zeitprofile, Fensterstatus, Auswertung der letzten Wochen.
 Nachrichten und Feeds auf der Bedienseite, wahlweise als Liste, Laufband oder
 Einzelmeldung.
 
-5 Widgets · oweitman · zuletzt 07/2026 · [`vis-2-widgets-rssfeed`](/adapters/vis-2-widgets-rssfeed)
+Die Widgets stecken seit Version 6.0 im Adapter `rssfeed` selbst, ein eigener Widgetsatz ist nicht
+mehr nötig. rssfeed 6.0 braucht vis-2 ab 2.20.
 
-### ovarious
-
-Ein einzelnes Widget, das den Inhalt eines Datenpunkts frei formatiert
-darstellt, gedacht als Werkzeug für eigene Lösungen.
-
-1 Widget · oweitman · zuletzt 10/2025 · [`vis-2-widgets-ovarious`](/adapters/vis-2-widgets-ovarious)
+5 Widgets · oweitman · zuletzt 11/2026 · [`rssfeed`](/adapters/rssfeed)
 
 ### SweetHome 3D
 
@@ -228,8 +224,9 @@ jeweils mit Zustandsfarbe. Einer der ältesten Sätze und bis heute gepflegt.
 ![inventwo Design](media/widgets/vis-inventwo.jpg)
 
 Ein durchgestaltetes Gesamtpaket mit eigener Bildsprache, aus dem sich eine
-komplette dunkle Oberfläche bauen lässt. Wird weiterhin gepflegt und bringt
-inzwischen auch Bausteine für vis-2 mit.
+komplette dunkle Oberfläche bauen lässt. Wird weiterhin gepflegt, ist aber nur
+für vis 1: Seit vis-2 2.15.8 laufen diese Widgets in vis-2 nicht mehr. Für vis-2
+gibt es den eigenen Satz `vis-2-widgets-inventwo`, siehe [inventwo-Widgets](/docs/viz/widgets-inventwo.md).
 
 jkvarel · zuletzt 06/2026 · [ausführliche Beschreibung](/docs/viz/widgets-inventwo.md) · [`vis-inventwo`](/adapters/vis-inventwo)
 

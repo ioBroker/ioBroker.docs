@@ -1,6 +1,6 @@
 ---
 title:       "Artikel schreiben"
-lastChanged: "08.09.2026"
+lastChanged: "04.12.2026"
 ---
 
 # Einen Artikel schreiben
@@ -23,8 +23,10 @@ Für größere Änderungen lohnt sich der übliche Weg: Repository abzweigen, lo
 
 ## Welche Datei die richtige ist
 
-Die Dokumentation liegt in vier Sprachen unter `docs/de`, `docs/en`, `docs/ru`
-und `docs/zh-cn`. Nur eine davon ist jeweils die Quelle. Erkennen lässt sich das
+Die Dokumentation erscheint in drei Sprachen: Deutsch, Englisch und Russisch,
+abgelegt unter `docs/de`, `docs/en` und `docs/ru`. Das Verzeichnis `docs/zh-cn`
+gibt es noch, es wird aber nicht mehr übersetzt und nicht mehr veröffentlicht.
+Nur eine Sprache ist jeweils die Quelle. Erkennen lässt sich das
 am Kopf der Datei:
 
 ```

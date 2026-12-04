@@ -1,6 +1,6 @@
 ---
 title:       "Kategorien und Aufzählungen"
-lastChanged: "08.09.2026"
+lastChanged: "04.12.2026"
 ---
 
 # Kategorien und Aufzählungen
@@ -36,9 +36,11 @@ Räume und Funktionen sind vorgegeben, weil viele Adapter sie auswerten. Eigene
 Kategorien sind frei benennbar und für alles gedacht, was sich weder als Raum
 noch als Funktion beschreiben lässt.
 
-?> Zuordnen lassen sich Geräte, Kanäle und Datenpunkte. Für die Sprachsteuerung
-und für die meisten auswertenden Adapter muss die Zuordnung am **Datenpunkt**
-hängen. Sonst ist nicht klar, welcher Wert gelesen oder geschaltet werden soll.
+?> Zuordnen lassen sich Geräte, Kanäle und Datenpunkte. Empfohlen ist die
+Zuordnung am **Kanal** oder am **Gerät**: Die Datenpunkte darunter gehören damit
+dazu, und die auswertenden Adapter erkennen anhand der Rollen, welcher Wert
+gelesen oder geschaltet wird. Eine Zuordnung am einzelnen **Datenpunkt**
+funktioniert ebenfalls.
 
 ## Wozu das gut ist
 

@@ -1,6 +1,8 @@
 ## Welche Node.js-Version brauche ich?
 
-ioBroker läuft auf Node.js. Empfohlen ist die LTS-Version **Node.js 22**.
+ioBroker läuft auf Node.js. Empfohlen ist die LTS-Version **Node.js 24**. Node.js 22 geht weiterhin, muss aber
+mindestens **22.19** sein, sonst lassen sich aktuelle Versionen von admin, javascript
+und anderen Adaptern nicht installieren.
 
 !> **Ungerade Versionsnummern dürfen nicht verwendet werden** (21, 23, 25 …).
 Das sind Entwicklungszweige ohne Langzeitunterstützung.

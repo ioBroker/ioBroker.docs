@@ -1,6 +1,6 @@
 ---
 title:       "KI-Assistent"
-lastChanged: "15.09.2026"
+lastChanged: "04.12.2026"
 ---
 
 # Der KI-Assistent im Admin
@@ -26,10 +26,11 @@ Zwei Schritte sind nötig:
 
 1. In den **Instanzeinstellungen des Admin** das Häkchen bei *Assistenten in der
    Benutzeroberfläche deaktivieren* entfernen.
-2. Die Schaltfläche unten rechts öffnen und unter *Einstellungen des
-   KI-Assistenten* **Anbieter**, **Zugangsdaten** und **Modell** wählen. Über
-   *Modelle laden* holt der Admin die Liste beim Anbieter; er meldet
-   „Verbindung OK" mit der Anzahl der gefundenen Modelle.
+2. **Anbieter**, **API-Schlüssel** und **Modell** eintragen. Das geschieht an
+   zentraler Stelle unter **System**, Reiter **KI** (siehe
+   [Systemeinstellungen](/docs/admin/settings.md#weitere-reiter)). Dieselbe
+   Einstellung nutzen auch der KI-Chat im JavaScript-Adapter und der Adapter
+   assistant, man trägt sie also nur einmal ein.
 
 Solange das nicht eingerichtet ist, antwortet der Assistent mit dem Hinweis,
 zuerst Anbieter, Zugangsdaten und Modell zu konfigurieren.

@@ -1,6 +1,6 @@
 ---
 title:       "JavaScript"
-lastChanged: "20.09.2026"
+lastChanged: "04.12.2026"
 ---
 
 # JavaScript
@@ -130,9 +130,12 @@ Assistent Bausteine vor, siehe [Blockly](/docs/logic/blockly.md).
 Unterstützt werden OpenAI, Anthropic Claude, Google Gemini und DeepSeek. Dazu
 kommt ein Feld für einen eigenen, OpenAI-kompatiblen Endpunkt: darüber lässt
 sich ein Modell ansprechen, das im eigenen Netz läuft, oder ein anderer Dienst,
-der dieselbe Schnittstelle spricht. Der Schlüssel wird in den
-Instanzeinstellungen hinterlegt oder aus der zentralen
-[Zugangsdatenverwaltung](/docs/admin/credentials.md) geholt. Welche Modelle zur Auswahl stehen, holt der Adapter beim Anbieter ab.
+der dieselbe Schnittstelle spricht. Ab Version 10.4.8 übernimmt der Adapter
+Anbieter, Schlüssel und Modell aus der zentralen KI-Einstellung des Admin
+(**System**, Reiter **KI**, siehe [Systemeinstellungen](/docs/admin/settings.md#weitere-reiter)),
+die auch der KI-Assistent im Admin nutzt. Ältere Versionen erwarten den Schlüssel
+in den Instanzeinstellungen oder holen ihn aus der zentralen
+[Zugangsdatenverwaltung](/docs/admin/credentials.md). Welche Modelle zur Auswahl stehen, holt der Adapter beim Anbieter ab.
 
 ### Was dabei nach draußen geht
 

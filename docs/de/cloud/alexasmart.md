@@ -1,6 +1,6 @@
 ---
 title:       "Alexa Smarthome-Skill"
-lastChanged: "08.09.2026"
+lastChanged: "04.12.2026"
 ---
 
 # Der Alexa Smarthome-Skill
@@ -46,8 +46,9 @@ Datenpunkte. Aus Raum und Funktion entsteht der Name, aus der Rolle die Art des
 Geräts.
 
 ?> Deshalb lohnt sich die Pflege der Kategorien hier doppelt. Ein Datenpunkt
-ohne Raum und Funktion taucht bei Alexa gar nicht erst auf, und die Zuordnung
-gehört an den **Datenpunkt**, nicht an das Gerät oder den Kanal.
+ohne Raum und Funktion taucht bei Alexa gar nicht erst auf. Die Zuordnung gehört
+am besten an den **Kanal** oder das **Gerät**; am einzelnen **Datenpunkt**
+funktioniert sie ebenfalls.
 
 In der Liste lässt sich jedes Gerät umbenennen, abschalten oder einem anderen
 Raum zuordnen. Der Name in dieser Liste ist der Name, den Sie später aussprechen.

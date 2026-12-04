@@ -1,6 +1,6 @@
 ---
 title:       "Systemeinstellungen"
-lastChanged: "20.09.2026"
+lastChanged: "04.12.2026"
 ---
 
 # Systemeinstellungen
@@ -153,3 +153,11 @@ Plattformen wirklich benutzt werden.
 * **Zugangsdaten**: zentrale Anmeldedaten, auf die mehrere Adapter zugreifen
   können, statt sie jeweils einzeln zu speichern. Wie das geht, steht unter
   [Zugangsdaten](/docs/admin/credentials.md).
+* **KI**: Anbieter, API-Schlüssel und Modell für alle KI-Funktionen an einer
+  Stelle. Der [KI-Assistent im Admin](/docs/admin/assistant.md) nutzt diese
+  Einstellung, ebenso der KI-Chat im [JavaScript-Adapter](/docs/logic/javascript.md)
+  ab Version 10.4.8 und der Adapter assistant (dort mit der Auswahl
+  *Systemweite KI-Einstellungen (Admin)*). Zur Auswahl stehen unter anderem
+  OpenAI, Anthropic (Claude), Google Gemini, DeepSeek und ab Admin 8.3.6
+  OpenRouter. Wer ein Modell im eigenen Netz betreibt, etwa mit Ollama oder
+  LM Studio, trägt einen OpenAI-kompatiblen Server ein.

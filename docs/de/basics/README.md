@@ -1,6 +1,6 @@
 ---
 title:       "ioBroker Grundlagen"
-lastChanged: "07.09.2026"
+lastChanged: "04.12.2026"
 ---
 
 
@@ -36,7 +36,7 @@ Gründe für die Aufteilung können räumlicher Art oder eine Leistungsverteilun
 Ein ioBroker Server kann nahezu auf jeder Hardware installiert werden.
 Einzige Bedingung ist, dass es für das entsprechende Betriebssystem eine aktuelle Version von [nodejs](https://nodejs.org/en/download/) gibt.
 
-!> ioBroker empfiehlt die LTS-Version **Node.js 22**. Ungerade Node.js-Versionen dürfen nicht verwendet werden. Einzelheiten dazu stehen unter [Node.js installieren](/docs/install/nodejs.md).
+!> ioBroker empfiehlt die LTS-Version **Node.js 24**. Node.js 22 ist weiterhin erlaubt, aber erst ab **22.19**. Ungerade Node.js-Versionen dürfen nicht verwendet werden. Einzelheiten dazu stehen unter [Node.js installieren](/docs/install/nodejs.md).
 
 Als Mindestausstattung gelten 2 GB RAM und 32 GB Speicherplatz, empfohlen werden 4 GB
 (besser 6 bis 8 GB) RAM und 64 GB Speicherplatz. Zum Ausprobieren genügt ein Raspberry Pi 4;
