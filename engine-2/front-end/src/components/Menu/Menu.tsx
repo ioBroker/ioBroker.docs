@@ -26,8 +26,8 @@ import FacebookIcon from '../icons/FacebookIcon';
 import DiscordIcon from '../icons/DiscordIcon';
 import InstagramIcon from '../icons/InstagramIcon';
 
-export type MenuItems = 'Adapters' | 'Docs' | 'Blog' | 'Licenses' | 'Profile' | 'Installation';
-export type MenuItemsSmall = 'Forum' | 'Templates' | 'Statistik' | 'Impressum' | 'Datenschutz';
+export type MenuItems = 'Adapters' | 'Docs' | 'Blog' | 'Licenses' | 'Profile' | 'Installation' | 'Templates';
+export type MenuItemsSmall = 'Forum' | 'Statistik' | 'Impressum' | 'Datenschutz';
 
 function Link(props: {
     name: MenuItems | MenuItemsSmall;
@@ -287,12 +287,6 @@ export default function Menu(props: MenuProps): React.JSX.Element {
                                 onClose={props.onClose}
                             />
                             <Link
-                                name="Templates"
-                                selected={props.selected}
-                                url={CLICK_DEMO_PAGE}
-                                onClose={props.onClose}
-                            />
-                            <Link
                                 name="Statistik"
                                 selected={props.selected}
                                 url={STATISTICS_LINK}
@@ -367,6 +361,14 @@ export default function Menu(props: MenuProps): React.JSX.Element {
                                 url={INSTALLATION_LINK}
                                 onClose={props.onClose}
                             />
+                            {/* in the order of the header: Vorlagen comes after Installation */}
+                            <Link
+                                name="Templates"
+                                selected={props.selected}
+                                big
+                                url={CLICK_DEMO_PAGE}
+                                onClose={props.onClose}
+                            />
                             <Link
                                 noDesktop
                                 name="Blog"
@@ -379,13 +381,6 @@ export default function Menu(props: MenuProps): React.JSX.Element {
                                 name="Forum"
                                 selected={props.selected}
                                 url={EXTERNAL_LINKS.FORUM}
-                                onClose={props.onClose}
-                            />
-                            <Link
-                                noDesktop
-                                name="Templates"
-                                selected={props.selected}
-                                url={CLICK_DEMO_PAGE}
                                 onClose={props.onClose}
                             />
                             <Link
