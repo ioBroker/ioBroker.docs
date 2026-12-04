@@ -71,6 +71,9 @@ Schritte:
    eingebaute Assistent arbeitet. Wer ihn in seinem Klienten als Anweisung
    einsetzt, bekommt dasselbe Verhalten.
 
+Wie die Wege zum Server aussehen, im eigenen Netz, über den Fernzugriff oder
+direkt aus dem Internet, steht unter [KI-Zugang (MCP)](/docs/admin/mcp.md).
+
 ## Was dabei nach draußen geht
 
 Der Assistent arbeitet mit dem, was in der Anlage steht: Objekte, Zustände und

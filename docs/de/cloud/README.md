@@ -1,6 +1,6 @@
 ---
 title:       "Einleitung"
-lastChanged: "16.09.2026"
+lastChanged: "04.12.2026"
 ---
 
 # Cloud-Dienste und Apps
@@ -39,7 +39,8 @@ Doppelung, die Adapter machen verschiedene Dinge.
 ?> Der **MCP-Zugang** ist neu. Über ihn erreichen KI-Assistenten das eigene
 System. Er läuft über den iot-Adapter, setzt ein Konto auf
 [ioBroker.pro](https://iobroker.pro) voraus und gehört zum Umfang der
-[Assistenten-Lizenz](/docs/licenses/cloud.md).
+[Assistenten-Lizenz](/docs/licenses/cloud.md). Wie man einen KI-Client
+verbindet, steht unter [KI-Zugang (MCP)](/docs/admin/mcp.md).
 
 Beide brauchen ein Konto. Für den kostenfreien Fernzugriff genügt eines bei
 [ioBroker.net](https://iobroker.net), für den erweiterten Fernzugriff und für

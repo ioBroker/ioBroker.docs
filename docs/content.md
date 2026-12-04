@@ -47,6 +47,7 @@
   * [en:System settings;de:Systemeinstellungen;ru:Системные настройки;zh-cn:系统设置](admin/settings)
   * [en:Credentials;de:Zugangsdaten;ru:Учётные данные;zh-cn:凭据](admin/credentials)
   * [en:AI assistant;de:KI-Assistent;ru:ИИ-ассистент;zh-cn:AI 助手](admin/assistant)
+  * [en:AI access (MCP);de:KI-Zugang (MCP);ru:Доступ ИИ (MCP)](admin/mcp)
 
 * en:Tutorials;de:Tutorials;ru:Уроки;zh-cn:教程文档
   * [en:Overview;de:Überblick;ru:Обзор;zh-cn:概览](tutorial/README)
