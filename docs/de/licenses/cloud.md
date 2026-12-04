@@ -1,6 +1,6 @@
 ---
 title:       "Zugangslizenzen"
-lastChanged: "24.09.2026"
+lastChanged: "04.12.2026"
 ---
 
 # Zugangslizenzen
@@ -37,7 +37,8 @@ Zum Matter-Adapter gehört eine Unterscheidung, die oft übersehen wird: der
 Adapter selbst ist kostenfrei, beliebig viele Matter-Geräte lassen sich
 einbinden und steuern. Begrenzt ist nur der umgekehrte Weg, also eigene
 ioBroker-Geräte über die Bridge an Apple Home, Google Home oder Alexa
-weiterzugeben.
+weiterzugeben. Kostenlos sind dabei 5 Geräte, mehr erweitert die Lizenz. Mehr dazu unter
+[Matter](/docs/cloud/matter.md).
 
 !> Ein „Befehl" ist nicht nur ein Sprachkommando, auch Statusabfragen zählen
 dazu. Öffnen Sie die Alexa-App mit 100 Geräten, sendet Amazon sofort über 100

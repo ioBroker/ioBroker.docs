@@ -100,6 +100,7 @@
   * [Services](cloud/services)
   * [Alexa Smarthome-Skill](cloud/alexasmart)
   * [Alexa Custom-Skill](cloud/alexacustom)
+  * [Matter](cloud/matter)
   * [en:App for Android and iOS;de:App für Android und iOS;ru:Приложение для Android и iOS;zh-cn:Android 和 iOS 应用](cloud/app)
 
 * en:Licenses;de:Lizenzen;ru:Лицензии;zh-cn:许可证
