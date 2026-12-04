@@ -629,6 +629,9 @@ This adapter supports the following types of authentication:
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### 4.0.5 (2026-12-04)
+- (@GermanBluefox) js-controller 8 lists the port of the web server as used by the instance only if the adapter runs on its own. Before, the port was listed as well, if the adapter runs as an extension of a web instance and opens no port
+
 ### 4.0.4 (2026-11-06)
 - (@GermanBluefox) Admin 7.6.20 or newer is required now
 
@@ -645,10 +648,6 @@ This adapter supports the following types of authentication:
 
 ### 4.0.1 (2026-11-06)
 - (@GermanBluefox) Publishing to npm goes through trusted publishing now: 4.0.0 could not be published with the old npm token
-
-### 4.0.0 (2026-11-06)
-- (iobroker-bot) Adapter requires node.js >= 22 now.
-- (@GermanBluefox) Fixed `set` and `toggle` with `wait`: the request got no answer and the state was never unsubscribed. Now it answers with the acknowledged state, or `null` if the driver does not acknowledge in time, as documented
 
 ## License
 The MIT License (MIT)

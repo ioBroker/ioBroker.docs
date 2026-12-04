@@ -3,8 +3,18 @@
         <title><![CDATA[ ioBroker Blog ]]></title>
         <description><![CDATA[News, announcements and ideas about ioBroker]]></description>
         <link>https://www.iobroker.com/blog</link>
-        <lastBuildDate>Wed, 02 Dec 2026 06:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 04 Dec 2026 06:00:00 GMT</lastBuildDate>
         <ttl>1440</ttl>
+        <item>
+            <title><![CDATA[Recipes in the javascript adapter: ready-made automations with your own devices]]></title>
+            <description><![CDATA[
+                <p>Light on motion, heating down while a window is open, a message when the washing machine is done:\nalmost everyone builds automations like these sooner or later. Until now that meant copying an\nexample from the forum and replacing the object IDs in every block with your own. With the\n**recipes** in the script editor of the javascript adapter it works differently: you pick a\nready-made automation, assign your devices, and the editor creates a finished script from it. You\ndon't need to program for this, neither in JavaScript nor in Blockly.</p>
+            ]]></description>
+            <link>https://www.iobroker.com/blog/2026_12_04</link>
+            <guid isPermaLink="true">https://www.iobroker.com/blog/2026_12_04</guid>
+            <dc:creator><![CDATA[ ioBroker ]]></dc:creator>
+            <pubDate>Fri, 04 Dec 2026 06:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[Voice assistant with ioBroker: the complete guide]]></title>
             <description><![CDATA[

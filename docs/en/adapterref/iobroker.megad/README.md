@@ -120,6 +120,9 @@ ioBrokerЗначение = MegaЗначение * Множитель + Сдви�
          
           
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The used port is reported to js-controller 8, which warns when a port is used twice
+
 ### 1.3.0 (2017-11-23)
 * (ausHaus) Removed support DHT11 sensors
 * (ausHaus) Added hysteresis function (ADC ports and DS18B20 sensors)

@@ -1,10 +1,10 @@
 ---
 title: Access data
-lastChanged: 20.09.2026
+lastChanged: 04.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/admin/credentials.md
-hash: 2+ODZu9s8NFieD0E/Kka8/t8dowLB9ozM3KB6fn1rwI=
+hash: 5syQsEl7T5rErX5CkFxxJa12LzRQeAtuplmpHq9xbf4=
 ---
 # Access data
 
@@ -26,7 +26,7 @@ In the admin area under **System** , then in the **Access Data** tab.
 
 ![The "Access Data" tab in the system settings](../../de/admin/media/admin_zugangsdaten_tab.webp)
 
-The table displays the type, ID, name, and " **Used by** " column for each entry. This column indicates which instance is currently using the entry. Therefore, before modifying or deleting an entry, you can see what will be affected.
+The table shows, for each entry, the type, the ID, the name and the column **Used by**. There you can see which instances and which scripts are currently using the entry. For the scripts, the admin searches their source code for `SECRETS.<ID>` and `SECRETS['<ID>']`; when you hover over an entry, the tooltip shows the full script ID. So before you change or delete an entry, you can see what is affected.
 
 ## Create an entry
 
@@ -87,6 +87,6 @@ They drag it to the position where the password would normally be, and select th
 ## Good to know
 
 - The login credential storage doesn't replace the existing input fields everywhere. Adapters must support it. Where it's not yet offered, everything remains as usual.
-- The unique name can be changed later, but then you must update all instances that use it. The " **Used by"** column shows you the instances; you must check scripts yourself.
+- The unique name can be changed afterwards, but then you have to update all the places that use it. The **Used by** column shows you the instances and the scripts that read it via `SECRETS`.
 
 The entries are encrypted within this installation's configuration. Therefore, they should also be included in the backup: see [Backup](/docs/config/backup.md) .

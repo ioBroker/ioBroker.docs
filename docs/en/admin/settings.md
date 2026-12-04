@@ -1,10 +1,10 @@
 ---
 title: System settings
-lastChanged: 20.09.2026
+lastChanged: 04.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/admin/settings.md
-hash: jkYa3/B3s3OGEV+DIrxkeKjUEToSjVtd1+iCNgAxUjM=
+hash: pBSe+bjadVtbeWDZYalH+SbNbP/2RB2F7gEYEeF0u0E=
 ---
 # System settings
 
@@ -114,3 +114,4 @@ On the left, you select the scope of data transfer; on the right, you'll find a 
 
 - **Licenses** : License keys for paid adapters are stored here. Information on which adapters require a license and what the license is tied to can be found under [Adapter Licenses](/docs/licenses/adapter.md) .
 - **Access data** : Central login credentials that multiple adapters can access, instead of storing them individually. How this works is explained under [Access data](/docs/admin/credentials.md) .
+- **AI**: Provider, API key and model for all AI functions in one place. The [AI assistant in the admin](/docs/admin/assistant.md) uses this setting, as does the AI chat in the [JavaScript adapter](/docs/logic/javascript.md) from version 10.4.8 onward, and the assistant adapter (there with the selection _System-wide AI settings (Admin)_). The available options include OpenAI, Anthropic (Claude), Google Gemini, DeepSeek and, from Admin 8.3.6 onward, OpenRouter. If you run a model on your own network, for example with Ollama or LM Studio, enter an OpenAI-compatible server.

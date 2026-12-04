@@ -194,6 +194,8 @@ Tests are located in the `test/` directory and use ts-node for direct TypeScript
 * (@Apollon77) **IMPORTANT:** Pairing now checks the device attestation against the DCL (with a bundled copy for use without network) and refuses a device that fails. Devices with a test certificate need the setting "Allow test devices and custom/unofficial OTA updates" (renamed). The controller contacts the production and test DCL at start and once a day. Already paired devices are not affected
 * (@Apollon77) **IMPORTANT:** The files matter.js downloads move to `matter.<instance>.cache` and hand-imported OTA images to `matter.<instance>.custom-ota` on the first start. A folder that cannot be moved is logged and has to be moved by hand
 * (@Apollon77) **IMPORTANT:** Fixed the type detection retry without the configured type, which never worked. A device whose states describe another type is now logged as a type mismatch, so check the log after updating
+* (@GermanBluefox) Fixed bridges losing all devices above 5 when iobroker.pro is not reachable at start, for example after a power outage. The last verified subscription is checked offline, and without one the license is checked again in the background
+* (@Apollon77) Fixed a bridge that is not paired yet restarting on port 5540, the port of the default bridge, when its devices change
 * (@Apollon77) Fans, air purifiers and air conditioners exposed to Matter: the fan modes follow the speed steps the `SPEED` state lists. **Behavior change:** a fan with only `MEDIUM` and `HIGH` shows `MEDIUM` as `Low`. See "Fan speed steps" in the Device Mapping Notes
 * (@Apollon77) Fans, air purifiers and air conditioners exposed to Matter: only the fan modes and swing directions the device states list are offered; others are refused with an error
 * (@Apollon77) Fixed the fan percent set by a controller not reaching air conditioners, and a fan that is on reporting `Off` when its speed is unknown
@@ -211,6 +213,20 @@ Tests are located in the `test/` directory and use ts-node for direct TypeScript
 * (@Apollon77) Matter levels are converted the same way for lights, speakers and pumps. Fixed Matter level 1 becoming 0 % (which turned dimmers off) and pump levels reported at the wrong scale
 * (@Apollon77) Ensure power (or mute) and level of lights, speakers and pumps work together in both directions: level 0 turns the device off, switching on restores the last level, and a speaker volume of 0 mutes
 * (@Apollon77) Fixed bridged lights staying on when a level command with on/off dims them to the minimum level
+* (@Apollon77) Updated the Thread and WiFi network graphs from matterjs-server: the graphs no longer keep rotating, dense Thread meshes spread apart, Thread roles use the Thread 1.4 names, and an external Thread device confirmed by Border Router diagnostics stays visible
+* (@Apollon77) Fixed pairing a device failing with "Thread operational dataset must not be empty" after the Thread dataset was cleared in the settings
+* (@Apollon77) Fixed a controller node failing completely when one of its endpoints reports no Descriptor data
+* (@Apollon77) Controller: a light that declares a colour or dimmable device type but lacks the cluster for it is mapped by the clusters it has, and a device whose mapping cannot be set up is exposed with its raw clusters instead of stopping the whole node
+* (@Apollon77) Fixed the controller and bridges not starting after a power failure or hard kill because of a storage lock left by the previous run; such a lock is removed at start and logged as a warning
+* (@Apollon77) Controller: the connection states of all nodes and their bridged devices are set to disconnected right at the start of a stop, so they no longer stay connected when the stop does not finish
+* (@Apollon77) Controller: a bridged device that aggregates further bridged devices (e.g. a gateway behind a bridge) now gets its own device with its reachable state, and its name is part of the names of its devices. **Behavior change:** the objects of such a device move from `Aggregator-<n>` to `BridgedNode-<n>`; delete the old ones by hand
+* (@GermanBluefox/@Apollon77) A QR code that offers only BLE no longer stops the pairing on a host without BLE: the device is searched on the IP network, as Matter requires, and only when it is not found there the error explains the BLE reason
+* (@Apollon77) Fixed the raw command states of controller devices for commands such as `stepWithOnOff` being created as buttons without their fields
+* (@Apollon77) Fixed the swing of Matter fans and air conditioners in controller mode for devices that do not rock in the requested direction, e.g. only round
+* (@Apollon77) Fixed the device details of a controller device labelling the battery level as "Battery Voltage"; voltage and level are now shown separately
+* (@Apollon77) Fixed untranslated texts in the Device Manager and the network graph
+* (@GermanBluefox/@Apollon77) Fixed the controller command that hands the PASE commissioner data to the mobile app crashing the adapter
+* (@Apollon77) Fixed xy colour commands from a controller setting a wrong colour and the wrong transition time on bridged lights
 * (@Apollon77) RGB lights with a dimmer report the dimmer as Matter level. Fixed a hue light with dimmer 0 at start turning on at 1 %
 * (@Apollon77) Fixed hue and xy colour commands from controllers being written in Matter units, and wrong colours reported for RGBW lights with white
 * (@Apollon77) Fixed colour temperature commands from controllers for CIE (xy) lights

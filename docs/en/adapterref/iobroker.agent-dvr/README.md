@@ -654,6 +654,9 @@ e.g. `http://192.168.1.10:8082/agent-dvr.0/photos/cam_8_Reolink/grab1.jpg` (also
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (ipod86) fix: live snapshot images in the HTML widget stop refreshing once they are no longer on the page (no orphaned timers after the view is redrawn)
+
 ### 0.11.0 (2026-12-02)
 * (ipod86) feat: web components – camera and widget are chosen from a list (selectSendTo; AURA 0.113.2+, vis-2 2.20.10+), widgets set up before keep working
 

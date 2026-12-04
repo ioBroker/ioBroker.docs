@@ -377,6 +377,9 @@ tools rather than as subscribable resources.)
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.9.6 (2026-12-04)
+* (@GermanBluefox) The used port is reported to js-controller 8, which warns when a port is used twice. As a web extension the adapter uses the port of the web instance, so then nothing is reported
+
 ### 1.9.5 (2026-12-02)
 * (@GermanBluefox) `search_adapter_repository`, `list_adapter_updates` and `upgrade_adapter` without a version work with js-controller 8, which keeps the content of the adapter repositories as files; before they found no adapter there (`@iobroker/mcp-server` 1.10.4)
 
@@ -390,9 +393,6 @@ tools rather than as subscribable resources.)
 * (@GermanBluefox) `set_object` no longer deletes the protected settings of an instance (`protectedNative`, e.g. the login and password of cloud and iot), stores a new password (`encryptedNative`) encrypted and writes the current user and time (`@iobroker/mcp-server` 1.10.1)
 * (@GermanBluefox) Fixed: the memory grew with every new MCP session (about 0.5 MB each), because the sessions of clients that never end them were kept forever; a session is now closed after an hour without requests (`@iobroker/mcp-server` 1.10.2, #83)
 * (@GermanBluefox) The settings define their width for every screen size
-
-### 1.9.1 (2026-11-24)
-* (@GermanBluefox) Release of 1.9.0, which was not published because the tests failed with the newest js-controller nightly (no changes in the adapter)
 
 ## License
 

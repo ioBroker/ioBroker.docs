@@ -5,11 +5,13 @@ chapters: {"pages":{"en/adapterref/iobroker.alias-workbench/README.md":{"title":
 
 # ioBroker.alias-workbench
 
-Erstellt komfortabel Aliase — Geräte, die vis, Alexa und der Geräte-Adapter
-verstehen. Vorlagen erledigen die Arbeit: mitgeliefert für Homematic und
-Tasmota, selbst gebaut für jedes weitere Gerät. Bei Tasmota prüft sie
-zusätzlich den Weg zum Gerät: fehlende Sendepunkte, abgeschaltetes `publish`,
-verzögerte Rückmeldung.
+Für jeden, der Aliase benutzt — egal, von welchem Adapter das Gerät kommt:
+Homematic, Tasmota, Zigbee, Shelly, Matter oder ein anderer. Die Werkbank baut
+Aliase als Geräte, die vis, Alexa und der Geräte-Adapter verstehen, und zeigt
+schon beim Bauen, ob sie taugen. Für Homematic und Tasmota liegen fertige
+Vorlagen bei; jedes andere Gerät baust du einmal selbst und sicherst es als
+eigene Vorlage. Bei Tasmota prüft sie zusätzlich den Weg zum Gerät: fehlende
+Sendepunkte, abgeschaltetes `publish`, verzögerte Rückmeldung.
 
 *(This is the German version. The English one is in [README.md](/#/adapters/alias-workbench).)*
 
@@ -37,8 +39,7 @@ Editor — links der Objektbaum, rechts der Entwurf mit Live-Werten, ein
 Trockenlauf vor jedem Schreiben, der Quellentausch, das Vorlagenblatt. Nichts
 davon passt in eine jsonConfig-Seite, die für Einstellungen gebaut ist. Die
 eigentlichen Einstellungen der Instanz liegen trotzdem in einer normalen
-jsonConfig-Seite (`adminUI.config: "json"`, vier Schalter, in alle elf Sprachen
-übersetzt). Ohne Prozess belegt der Adapter keinen Speicher, solange niemand den
+jsonConfig-Seite (`adminUI.config: "json"`, in alle elf Sprachen übersetzt). Ohne Prozess belegt der Adapter keinen Speicher, solange niemand den
 Reiter offen hat.
 
 ## Was er kann
@@ -46,6 +47,14 @@ Reiter offen hat.
 ![Die Werkbank mit einem gewählten Gerät](https://raw.githubusercontent.com/RicardoHipp/ioBroker.alias-workbench/main/docs/01-device.png)
 
 *Eine Tasmota-Steckdose im Baum gewählt: was der Detektor daraus macht, welche Vorlage gewonnen hat, und jeder Datenpunkt mit dem Wert, den er gerade liefert.*
+
+**Erst das Wichtigste, auf Wunsch alles.** Nach dem Klick auf ein Gerät zeigt
+die Werkbank zuerst eine Kurzansicht: als was das Gerät erkannt wurde, Raum,
+Funktion, Ablageort und Name, eine Ampel aus den Prüfungen und eine Vorschau,
+wie der Alias danach im Objekt-Explorer aussieht. Passt alles, ist „Alias
+erzeugen" der nächste Klick. Wer mehr einstellen will, schaltet oben rechts auf
+**Detail** — dort steht alles, was die folgenden Absätze beschreiben. Womit ein
+Gerät aufgeht, legt die Einstellung *Beim Wählen eines Geräts zeigen* fest.
 
 **Der Detektorbericht rechnet mit.** Der echte `@iobroker/type-detector` läuft
 gegen einen Entwurf deines Alias, während du ihn bearbeitest. Änderst du eine
@@ -178,6 +187,13 @@ dich mit zwei Aliasen zurücklässt statt mit keinem. Der Quellentausch lässt d
 Alias unangetastet und biegt ihn nur um, was genau das ist, was man will, wenn
 ein Gerät stirbt. Siehe [Quelle tauschen](#quelle-tauschen).
 
+**Wer nennt diesen Alias?** An einem bestehenden Alias sucht der Kasten **Wird
+genannt in** auf Klick nach seiner Kennung und der seiner Quelle: in Skripten,
+Aufzählungen, den Einträgen am Datenpunkt selbst (`common.custom`, etwa
+Aufzeichnung oder Sprachassistenten), allen geladenen Objekten und den Dateien
+der Instanzordner wie `vis.0` und `vis-2.0`. Verlegen und Entfernen nennen die
+Skripte, die den Alias benutzen, bevor etwas geschieht.
+
 **Fehlende Plätze raten.** Ein Gerät, auf das kein Muster passt, ist oft kein
 unbekanntes Gerät — es fehlt schlicht eine Rolle. **Fehlende Plätze raten**
 setzt Rollen im Entwurf und lässt den Detektor noch einmal entscheiden. Das
@@ -205,19 +221,18 @@ Neuanlegen des Objekts hilft.
 
 *Die Prüfungen laufen immer mit und fassen nichts an. Hier fällt eine durch: Der Alias sähe fertig aus, aber sein Schalter könnte nichts senden — am MQTT-Befehlspunkt ist das Senden abgeschaltet.*
 
-Früh. Benutzbar, aber nicht fertig.
-
 - Läuft als Tab im Admin; der Adapter selbst führt keinen Prozess aus
   (`mode: none`). Die Instanz gibt es nur, damit sie die Einstellungen trägt.
-- Oberfläche in allen elf Admin-Sprachen, je 712 Schlüssel — ein Wörterbuch
-  unter `admin/i18n/`, von Reiter und Einstellungsseite gemeinsam benutzt. Eine
-  unbekannte Sprache fällt auf Englisch zurück
-- 16 mitgelieferte Vorlagen: elf Homematic, vier Tasmota, ein reiner Messpunkt
-- **Es fehlt:** „wer benutzt diesen Alias" — vis-Ansichten sowie Alexa- und
-  Google-Namen lassen sich von hier aus nicht durchsuchen, deshalb warnt ein
-  Umbenennen, statt Vollständigkeit vorzutäuschen. Eine Vorlage in eine Datei
-  auszugeben und wieder einzulesen funktioniert, ist aber der am wenigsten
-  erprobte Weg.
+- Oberfläche in allen elf Admin-Sprachen — ein Wörterbuch unter
+  `admin/i18n/`, von Reiter und Einstellungsseite gemeinsam benutzt. Eine
+  unbekannte Sprache fällt auf Englisch zurück.
+- 16 mitgelieferte Vorlagen: elf Homematic, vier Tasmota, ein reiner Messpunkt.
+  Geräte anderer Adapter erkennt die Werkbank ohne Vorlage über die Rollen;
+  mit einer eigenen Vorlage ist das nächste gleiche Gerät ein Klick.
+- **Grenzen der Suche „Wird genannt in":** Zustandswerte werden nicht
+  durchsucht (etwa eine Konfiguration, die als JSON in einem Datenpunkt steht),
+  und zusammengebaute Kennungen (`'alias.0.' + raum + '.Licht'`) findet keine
+  Textsuche. Der Kasten sagt das selbst.
 
 ## Installation
 
@@ -629,7 +644,7 @@ auf Zeichenketten, die direkt in `admin/tab.html` stehen: Sie werden zur
 Laufzeit ersetzt, und eine, die niemand verdrahtet hat, bleibt in jeder Sprache englisch,
 ohne dass es auffällt.
 
-Die Werkbank besteht aus **30 ES-Modulen** unter `admin/js/`, die der Browser
+Die Werkbank besteht aus **34 ES-Modulen** unter `admin/js/`, die der Browser
 direkt lädt — einen Bauschritt gibt es für sie nicht, und die Gestaltung liegt
 in einer Datei, `admin/css/werkbank.css`. Weil eine falsch gesetzte Modulgrenze
 erst zur Laufzeit auffällt, prüft `npm test` vor jedem Commit, ob sich noch
@@ -647,7 +662,7 @@ alle elf Sprachdateien dieselben Schlüssel tragen.
 
 ## Änderungen
 
-### **WORK IN PROGRESS**
+### 0.15.0 (2026-12-03)
 * **Eine Kurzansicht rechts — der erste Eindruck erschlägt nicht mehr.** Nach dem Klick auf ein Gerät zeigt die Werkbank jetzt zuerst eine Zusammenfassung: als was das Gerät erkannt wurde, Raum, Funktion, Ablageort und Name (dieselben Felder wie bisher), eine Ampel aus den Prüfungen und eine Vorschau, wie der Alias danach im Objekt-Explorer aussieht — neue Zeilen grün, geänderte orange, wegfallende durchgestrichen, mit den aktuellen Werten des Geräts. Passt alles, bleibt nur „Alias erzeugen“ direkt unter der Vorschau; daneben stehen „Prüfungen“ und „Ich muss mehr einstellen“. Vorlagenkasten, Musterwahl, MQTT-Karte und Zeilenliste sind weiter da: Der Umschalter **Kurz | Detail** oben rechts zeigt die heutige Ansicht unverändert.
 * **Zeilen, die eine Prüfung betrifft, sind markiert.** In der Detailansicht trägt eine Zeile, die eine Prüfung nennt, ein Zeichen vor dem Namen — rot ✕ bei einem Fehler, orange ! bei einem Hinweis, der Text der Prüfung steht im Hinweis; ein Klick klappt die Zeile auf. Bisher sah man es nur im Dialog „Prüfungen“ und musste die Zeile suchen. Die Ampel der Kurzansicht zeigt außerdem, was die MQTT-Karte im Kopf meldet (offline, Sendepunkte fehlen, verzögerte Rückmeldung).
 * **„N Sendepunkte fehlen“ nur noch, wo der Alias sie braucht.** Der gelbe Chip im Kopf der MQTT-Karte zählte jeden Befehl, den das Gerät kennt und für den es noch keinen Punkt gibt — `Sleep`, `SleepMode` … —, und stand damit an fast jeder Tasmota, obwohl die kaum jemand braucht. Jetzt zählt er nur fehlende Sendepunkte, auf die eine angehakte Zeile des Alias schreiben soll. Die aufgeklappte Karte und der Dialog führen weiter alle auf. Dasselbe gilt für „N können nicht senden“: es zählen nur Sendepunkte, auf die der Alias schreibt.
@@ -798,26 +813,6 @@ alle elf Sprachdateien dieselben Schlüssel tragen.
 * JSON-Felder mit einem Punkt im Namen lassen sich auswählen.
 
 Alle Änderungen im Einzelnen, mit Ursache und Messung: [docs/aenderungen-ausfuehrlich.md](/#/docs/adapterref/iobroker.alias-workbench/docs/aenderungen-ausfuehrlich.md).
-
-### 0.9.12 (2026-09-18)
-* Die kleinen **Typkästchen im Baum** (DEV, CHA, FOL …) sind jetzt alle gleich breit. Ein Knoten ohne eigenes Objekt trägt dort nur einen Punkt, und sein Kästchen war schmaler — der Name rückte aus der Flucht.
-* **„Verlegen …“ tat an manchen Aliasen gar nichts.** Wer Aliaspunkte von Hand im Admin anlegt, bekommt oft einen Alias ohne eigenes Kanalobjekt — der Knoten steht im Baum, ist aber selbst kein Objekt. Die Werkbank zeigte dort den Knopf „Verlegen …“ an, ein Klick darauf öffnete aber keinen Dialog und sagte auch nichts. Jetzt wird so ein Alias beim Verlegen genauso behandelt wie einer mit Kanal; ein fehlender Kanal wird dabei nicht nachträglich angelegt.
-* **Kein Deutsch mehr in der englischen Oberfläche.** An drei Stellen stand fest verdrahtet Deutsch: die Typmarke in der Detailzeile („Zahl“), das Feld „Datenpunkt“ bei „schreibt auf“ und die Vorlesehilfe der Häkchen („SET anlegen“). Die festen Vorgabetexte in `tab.html` sind jetzt englisch — vorher waren es 44 deutsche Texte, die erst zur Laufzeit übersetzt wurden. Auch die zwei Meldungen in der Browserkonsole sind jetzt englisch.
-* Der **Menüeintrag** des Reiters heißt jetzt in allen elf Admin-Sprachen so wie der Adapter. Bisher gab es ihn nur auf Deutsch und Englisch; bei jeder anderen Sprache stand „Alias Workbench“.
-* **Warum `value.power.consumption`** — vier mitgelieferte Vorlagen geben dem Verbrauch diese Rolle, die in der Rollenliste von ioBroker als veraltet gilt. Das ist Absicht: der type-detector 6.0.x erkennt den Verbrauch nur mit genau dieser Rolle. Der Grund steht jetzt in jeder betroffenen Vorlage (Feld `_rolle`) und im README. Dazu erklärt das README, warum die Werkbank ein Admin-Reiter ist und keine Einstellungsseite.
-* **Die Objektzahl in der Kopfzeile wuchs, je länger der Reiter offen war.** Gezählt werden sollen nur Geräte, Kanäle, Ordner und Datenpunkte — so wird auch geladen. Beim Nachziehen nahm die Werkbank aber jede geänderte Art auf: nach dem Umstellen der Systemsprache stand `system.config` im Vorrat und die Zahl auf 3146 statt 3145, ebenso nach jeder gespeicherten Instanzeinstellung oder einem Adapter-Update. Jetzt gilt beim Nachziehen dieselbe Regel wie beim Laden.
-* **Werte aus einem anderen Knoten liefen an einer Quelle nicht mit.** Wählt man eine Quelle, zu der es schon einen Alias gibt, zeigt die Liste auch dessen Zeilen — und die lesen oft woanders. Am Stromzähler stehen drei Zeilen „aus Solar.Netz“: Bezug, Bezug geglättet und Hausverbrauch. Ihr Wert wurde beim Anklicken einmal geholt und stand danach still, gemessen stundenlang auf 428 W, während das System 22 W meldete. Abonniert war nur der angeklickte Knoten; die Quellen der Zeilen kamen nur im Modus „Alias bearbeiten“ dazu. Jetzt abonniert die Werkbank überall, was sie anzeigt — auch eine Quelle, die man in der Detailzeile von Hand auf einen anderen Knoten stellt. Die Kopfleiste zeigt am Stromzähler entsprechend zwei Abos statt einem.
-* Die Legende über der Liste behauptete **„Das Licht-Muster greift gerade nicht: SET verlangt boolean, eingestellt ist number. Deshalb hat keine Zeile einen Platz."** — an einem Gerät, dessen SET-Zeile `switch.light`/`boolean` trägt und völlig in Ordnung ist. Schuld war `0_AES_KEY`: hm-rpc vergibt dafür die Rolle `state` und den Typ `number`, und `state` ist beim Licht-Platz SET zugelassen. Die Prüfung fragt je Zeile „deine Rolle taugt für einen Platz, dein Typ aber nicht" — sie sieht nicht nach, wer den Platz am Ende bekommen hat, und die Meldung schrieb dann den PLATZ hin statt der Zeile, um die es ging. Der Satz stimmte auch hinten nicht: fünf Zeilen hatten sehr wohl einen Platz. Der Typ-Grund gilt jetzt nur noch, wenn der genannte Platz auch wirklich leer geblieben ist; sonst steht wieder die gewöhnliche Legende da, und alle platzlosen Zeilen sind getönt statt nur einer. Der Fall, für den die Meldung gebaut wurde — SET selbst im falschen Typ, Platz bleibt leer — bleibt unverändert.
-* Zeilen trugen **„weicht von der Vorlage ab"**, wo gar keine Vorlage in Kraft war — und markierten dabei ausgerechnet den besseren Wert. Verglichen wurde in Wahrheit gegen den Rohentwurf, also gegen die blanke Rolle des Quellpunkts: an einem Schaltaktor stand nach „— keine Vorlage —" an `SET` die Marke und darunter „Die Vorlage will hier: **switch**", während im Alias `switch.light` steht, was auf das Muster `light` sogar passt. Dasselbe an `UNREACH`, wo `indicator.maintenance.unreach` als Abweichung galt und `indicator.unreach` als Sollwert. Und es traf nicht nur den abgewählten Fall: an einem Gerät, zu dem **nie** eine Vorlage gefunden wird, erschien dieselbe Marke. Jetzt gilt: ist keine Vorlage in Kraft — abgewählt oder nie gefunden —, entsteht kein Vorlagenwert, und damit fallen Marke, Detailzeile, der `←`-Knopf und der Filterknopf **Vorlage** weg. Die Zeilen behalten, was im Alias steht; das ist die Bestandsregel und hängt nicht an Vorlagen. Mit Vorlage bleibt alles, wie es war — eine echte Abweichung wird weiter angezeigt.
-* Bei **„— keine Vorlage —"** blieb der **Ausgang**-Kasten stehen, wenn man von der Mehrfachvorlage kam — kam man über eine andere Vorlage, war er weg. Zwei Wege, zwei Antworten am selben Gerät. Schlimmer: wer den stehengebliebenen Kasten benutzte, holte die abgewählte Vorlage **kommentarlos zurück** (gemessen: nach dem Umschalten auf `Licht_Esstisch` stand wieder „Homematic Schaltaktor mit mehreren Ausgängen" im Feld). Ein Ausgang gehört nicht zum Gerät, sondern zum `mehrfach`-Block der Vorlage — ohne ihn gibt es keinen Platzhalter und damit nichts zu wählen; von 17 mitgelieferten Vorlagen tragen genau zwei so einen Block. Der Rohentwurf erbt ihn jetzt nicht mehr, und die Kanäle laufen über „Unterordner je Kanal". **Und angehakt ist jetzt alles.** Bisher hakte der Rohentwurf an, was im erkannten Muster einen Platz hat; an zwei **gleichartigen** Kanälen nahm der Detektor einen davon — und zwar den zweiten, so dass `Licht_Esstisch` angehakt dastand und `Licht_Bar` leer. Welcher es wird, ist Zufall, und danach zu raten ist nicht die Aufgabe eines Entwurfs ohne Vorlage: wer sie abwählt, will die Punkte selbst aussuchen.
-* Der Aufklapper im Vorlagenkasten hieß **„Warum diese Vorlage +"** und wollte immer an den rechten Rand. Bei einem langen Namen und zwei Marken — „Homematic Rollladenaktor", von Hand gewählt, erzwungen — fand er dort keinen Platz mehr und nahm sich eine **eigene Zeile**; der Kasten wuchs, ohne dass etwas dazugekommen war. Jetzt steht dort ein **Fragezeichen** und der Satz im Tooltip. Was weggelassen wurde, bleibt als kurze Marke sichtbar (`4 OHNE QUELLE`) — dass Punkte fehlen, soll niemand erst suchen müssen —, und der Satz dahinter heißt jetzt herum „4 weggelassen, weil die Quelle fehlt" statt „Weggelassen, weil die Quelle fehlt: 4". Die Kopfzeile bricht überhaupt nicht mehr um: Platz macht der Vorlagenname, der gekürzt wird und vollständig im Tooltip steht; die Kennung bleibt stehen, denn `hm-rollladen…` ist keine Kennung mehr. Aufgeklappt ist das Fragezeichen gefüllt.
-* **Ein Taster ist nicht jeder Punkt, der nur schreibt.** Die Werkbank liess die Lesequelle bei jeder Zeile weg, deren Quelle `read: false` trug. Homematic vergibt dieses Merkmal aber für zweierlei, gezählt über alle Geräte im Haus: für den Tastendruck (`PRESS_SHORT` 100 Punkte, `RAMP_STOP` 3, `STOP` 1, `OLD_LEVEL` 3 — alle mit `native.TYPE: ACTION`) **und** für eine Vorgabe, die stehen bleibt (`ON_TIME` 20 Punkte, `RAMP_TIME` 3 — `TYPE: FLOAT`). Am Wohnzimmer-Dimmer stand deshalb an `ON_TIME` „ändert sich nie" und das Feld „liest aus" war leer — bei einer Zahl in Sekunden, die man auch mal direkt an der Quelle setzt. Nachgemessen: Alias auf `1.ON_TIME` gelegt, die Quelle direkt auf 30 gesetzt, der Alias zeigte 30. `read: false` sperrt das Lesen also nicht. Die Lesequelle bleibt jetzt nur noch dort leer, wo wirklich ein Tastendruck gemeint ist: `native.TYPE: ACTION` oder eine Rolle, die mit `button` beginnt. `OLD_LEVEL` ist der Fall, an dem die Rolle nicht reicht — sie heißt `value.dimmer`.
-* **„— keine Vorlage —"** steht jetzt in der Vorlagenwahl. Hatte die Werkbank eine Vorlage erkannt, liess sie sich nur gegen eine andere tauschen, nicht weglassen: der erste Eintrag der Liste war eine blosse Überschrift mit leerem Wert, und der Zweig stieg bei leerem Wert sofort aus. Wer alle Punkte eines Geräts ohne Vorlagenvorgaben anlegen wollte, kam nicht hin. Jetzt baut die Wahl den Entwurf ohne jede Vorlage neu auf — angehakt ist, was im erkannten Muster einen Platz hat — und Ziel, Ordner, Name, Raum und Funktion bleiben stehen.
-* Die Marke an einer Zeile, deren Quelle nur schreibt, hiess **„meldet nichts"**. Das klang nach einer Störung — als wäre das Gerät stumm. Gemeint ist etwas anderes: der Wert steht da, wo man ihn hingeschrieben hat, und er meldet sich nicht von allein zurück. Sie heißt jetzt **„ändert sich nie"**, und dasselbe in der Prüfung „Ziel liest nicht".
-* **„Unterordner je Kanal"** — der Knopf neben „als ein Gerät erzeugen" hat einen anderen Zweck als dieses, und das stand nirgends: er **bildet die Ordnerstruktur der Quelle ab**. Ein Behälter für das Gerät, darunter je Kanal einer, darunter die Punkte. **Jetzt bestimmen die Haken, was entsteht**: ein Unterordner für jeden Kanal, aus dem mindestens eine angehakte Zeile stammt, und darin genau diese Zeilen. Vorher baute der Weg je Kanal einen frischen Entwurf und hakte an, was das Muster des Kanals hergab — es entstand, was niemand gewählt hatte (am Testgerät bekam der Wartungskanal drei Punkte statt der zwei angehakten), und Kanäle, aus denen nichts gewählt war, entstanden trotzdem. Handeingaben an einer Zeile — Rolle, Typ, Einheit, Formel, Beschriftung — wandern jetzt mit. **Informationskanäle zählen mit**: bisher fielen sie heraus, und am Geschirrspüler sagte der Knopf „3 Stück", während im Baum daneben sechs Kanäle standen — wer `general` einzeln anklickte, bekam längst einen Entwurf („Information ✓ 7/14 belegt") und durfte ihn anlegen. **Der Wartungskanal bekommt einen eigenen Ordner**, statt in jeden Ausgang hineinkopiert zu werden: `UNREACH` gibt es am Dimmer nur in Kanal 0, also gehört es dorthin; wer es beim Licht mit drin haben will, nimmt „als ein Gerät erzeugen". Das Verteilen hatte Unsinn produziert — 206 Rohdatenpunkte eines Rasenmähers in jedem der vier Entwürfe, die drei Emeter-Phasen eines Shelly SHEM-3 als „gemeinsam" statt als eigene Kanäle. **Virtuelle Kanäle fallen von selbst weg**: an einem Homematic-Dimmer ist in den beiden `VIRTUAL_DIMMER`-Kanälen nichts angehakt, also entsteht dort nichts. **Punkte direkt am Gerät** bleiben im Behälter, der dann als Kanal statt als Ordner entsteht. **Und der Hinweis stimmt wieder**: er rechnete `zielOrdner + Kanal`, geschrieben wird `zielOrdner + Gerät + Kanal` — am Geschirrspüler versprach er `alias.0.Befehle` und legte `alias.0.Geschirrspüler.Befehle` an, am Wohnzimmer-Dimmer las man `alias.0.1`, `alias.0.2`, `alias.0.3`. Jetzt nennt er Kennung, Zahl der angehakten Punkte und erkannten Typ. Die Beschriftung sagt es auch: „Unterordner je Kanal, N Stück …" statt „je Kanal ein Gerät"
-* An einem **Mehrfachgerät** übernahm der Entwurf die Haken eines fremden Alias. Die Werkbank fragte „gibt es für dieses Gerät schon einen Alias?" und antwortete mit dem, der **am häufigsten** aus dem Gerät liest. An Ricardos Steckdosenleiste ist das der Verbrauchsalias mit sechs Punkten aus `tele.SENSOR` — er schlug `RF1000` mit zwei Punkten aus `stat.POWER1`. Für Ausgang 1 standen danach ELECTRIC_POWER und CONSUMPTION angehakt da, SET nicht, und das Musterfeld meldete **„✕ SET fehlt"** an einem Gerät mit funktionierendem SET. Die Mehrheitsregel ist an einem Gerät mit einem Ausgang richtig und an einem Mehrfachgerät die falsche Frage. Richtig ist: **gehört dieser Alias zu dem Ausgang, der gerade gewählt ist?** Erkannt wird das nicht an Namen, sondern an der Vorlage — welche ihrer Pfade tragen den Platzhalter? Genau die unterscheiden die Ausgänge (`stat.POWER%N%`, `cmnd.POWER%N%`), alles andere (`tele.SENSOR`, `tele.LWT`) ist allen gemeinsam. Damit fällt auch die Falle aus I31 weg: `tele.INFO2` trägt zwar eine Zwei, aber keinen Platzhalter. Für Ausgang 1 zählt zusätzlich das blanke `cmnd.POWER` — bei Tasmota ist POWER ohne Nummer ein Zweitname für POWER1, am Gerät nachgemessen: eine Abfrage an `cmnd/POWER` wird mit `{"POWER1":"ON"}` beantwortet, ein Thema `stat/POWER` gibt es nicht. **Der Fehler traf nur den ersten Blick**: Über den Baum kam der falsche Bestand, beim Umschalten des Ausgangs wurde gar nicht erst gefragt und die Vorlagenvorgaben gewannen — derselbe Ausgang sah je nach Weg anders aus. Jetzt stellen alle drei Wege dieselbe Frage. Geräte mit einem Ausgang laufen per Bauart nie in den neuen Zweig; `aliasFuer` verhält sich ohne das neue Argument Zeile für Zeile wie bisher.
-* **Die Zielzeile folgt jetzt demselben Alias.** Sie stand am Mehrfachgerät immer auf der Ausgangsnummer — `alias.0.Bastelzimmer.Steckdosenleiste.POWER1`, eine Kennung, die es gar nicht gibt — und meldete „wird neu angelegt", während `RF1000` danebenstand. Wer geklickt hätte, hätte einen zweiten Alias neben seinen gesetzt. Im Quelltext stand als Begründung: „Wie der einzelne Ausgang heisst, kann die Werkbank nicht wissen." Das galt, solange sie nur nach dem Gerät fragen konnte. Jetzt zeigt die Zielzeile auf `…Steckdosenleiste.RF1000` mit dem Abzeichen „gibt es schon", und „Alias aktualisieren" trifft ihn. Gibt es für den Ausgang noch nichts — die Garten-Ventilinsel —, bleibt es beim Vorschlag aus der Ausgangsnummer und bei „wird neu angelegt".
-* Der Hinweis zu **SetOption59** stand an jedem Tasmota-Gerät, auch wo er folgenlos ist. Er behauptete, ein Alias zeige „nach dem Schalten minutenlang den alten Wert" — an der Steckdosenleiste liest aber keine einzige Zeile aus `tele/STATE`, alle lesen aus `stat.POWERn`, und das schickt das Gerät bei jedem Befehl sofort (gemessen: 1,07 s). „Minutenlang" unterstellte obendrein die Tasmota-Vorgabe von 300 Sekunden; an der Leiste sind es zehn (gemessen: `tele/STATE` im Zehnsekundentakt). Der Block erscheint jetzt nur noch, wenn wirklich eine Zeile aus `tele/…` liest **und** nach `cmnd/…` schreibt, nennt diese Zeilen beim Namen und liest den Takt aus `TelePeriod`; steht er nicht im Telegramm, sagt der Text „im Telemetrietakt" statt einer erfundenen Zahl. Dasselbe gilt für den Chip in der Kopfzeile. Und die Prüfung „Rückmeldung kommt sofort" meldet nicht länger „alle in Ordnung", wo es nichts zu prüfen gab, sondern **„betrifft keine Zeile — alle lesen aus stat/…"** mit grauem Punkt statt Haken. Karte und Prüfung fragen dieselbe Funktion und können nicht mehr auseinanderlaufen.
 
 Ältere Einträge: [CHANGELOG_OLD_de.md](https://github.com/RicardoHipp/ioBroker.alias-workbench/blob/main/CHANGELOG_OLD_de.md).
 

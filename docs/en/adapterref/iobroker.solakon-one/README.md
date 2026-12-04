@@ -190,6 +190,8 @@ All data points are created under `solakon-one.<instance>.*` (e.g. `solakon-one.
 ### 1.0.15 (2026-06-28)
 - Fix README manufacturer link: use solakon.de instead of the unrelated Home Assistant integration repo
 
+Older changelog entries can be found in CHANGELOG_OLD.md.
+
 ## License
 
 MIT License

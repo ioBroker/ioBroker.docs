@@ -1,10 +1,10 @@
 ---
 title: Access licenses
-lastChanged: 24.09.2026
+lastChanged: 04.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/licenses/cloud.md
-hash: /2/tFainpZrZ7pyuzamL5o14VFbmYUqQQc369qEO8+0=
+hash: 6DaYgxuTf6Fsoy9Lbw67Q8aWuM4nVZnD4rHGln7umCE=
 ---
 # Access licenses
 
@@ -26,7 +26,7 @@ It unlocks:
 - **MCP** : the access point through which AI assistants can reach the user's system.
 - **Matter** : the connection of Matter-enabled devices via the ioBroker Matter Bridge.
 
-There's a crucial distinction to consider with the Matter adapter that's often overlooked: the adapter itself is free, and any number of Matter devices can be integrated and controlled. The only limitation is the reverse process, i.e., sharing your own ioBroker devices via the bridge with Apple Home, Google Home, or Alexa.
+The Matter adapter has a distinction that is often overlooked: the adapter itself is free of charge, and any number of Matter devices can be integrated and controlled. The only restriction applies to the reverse direction, i.e. passing your own ioBroker devices through the bridge to Apple Home, Google Home or Alexa. 5 devices are free of charge; more require an extended license. More on this under [Matter](/docs/cloud/matter.md).
 
 A "command" isn't just a voice command; status queries also fall under this category. If you open the Alexa app with 100 devices connected, Amazon immediately sends over 100 so-called StatusReport commands, and while open, the app queries again every few seconds. This behavior is standard practice at Amazon, starting with the Alexa Smart Home API V3, and cannot be influenced by ioBroker. Therefore, a quota can be used up even without a single voice command being issued.
 

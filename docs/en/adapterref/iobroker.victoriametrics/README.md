@@ -199,11 +199,15 @@ A `unit` label is also set automatically if the ioBroker object defines a unit
 Values are first collected in a buffer and written to VictoriaMetrics in a batch, at the
 configured write interval (or once the maximum buffer size is reached).
 
-If a write fails (e.g. VM unreachable), an error counter is increased for every affected
-datapoint:
-- Below a count of `10`, the point is buffered again and retried on the next interval.
-- Once `10` is reached, the point is dropped and the counter reset (prevents unbounded buffer
-  growth while VM stays unreachable).
+If a write fails, the values stay in the buffer and are retried at every write interval:
+- While VictoriaMetrics is unreachable or fails itself (network error, timeout, HTTP 5xx, 408, 429), **all**
+  values are kept until it is back, however long that takes. Only above `200000` buffered points the oldest are
+  dropped (with a warning), so the memory cannot grow without limit. The failure is logged as a warning once, the
+  retries as debug, and an info line says when writing works again.
+- If VictoriaMetrics **refuses** the data (HTTP 4xx), waiting does not help: a point that failed `10` times is
+  dropped, so one bad value cannot block the others.
+- The buffer size setting only triggers an immediate write while writing works; during a failure only the write
+  interval retries.
 
 The buffer is also persisted on clean adapter shutdown, and (throttled to at most once a
 minute) after failed write attempts, so a hard crash (e.g. container restart) doesn't lose
@@ -307,6 +311,39 @@ sendTo('victoriametrics.0', 'features', {}, function (result) {
     console.log(JSON.stringify(result.supportedFeatures)); // ['storeState', 'deleteAll']
 });
 ```
+
+### aggregate
+
+One number for a period instead of a list (the standard command `history.aggregate` of the shared catalog, the same in the history, sql and influxdb adapters). `fn` is one of `min`, `max`, `avg`, `sum`, `count`, `delta`, `first`, `last`, `integral`, `duration`.
+
+```js
+// How many Wh did the power state use in the last 24 h?
+sendTo('victoriametrics.0', 'aggregate', {
+    id: 'javascript.0.power', start: Date.now() - 24 * 3600 * 1000, fn: 'integral',
+}, result => console.log(JSON.stringify(result))); // {value: 1234.5, unit: 'Wh', count: 4310}
+
+// How long was the heating on (state = 1) today, in seconds?
+sendTo('victoriametrics.0', 'aggregate', {
+    id: 'javascript.0.heating', start: new Date().setHours(0, 0, 0, 0), fn: 'duration', value: 1,
+}, result => console.log(result.value));
+```
+
+`end` defaults to now. `count` is the number of stored values in the period (at most 50000, otherwise the answer is `{error, reason: 'TOO_MANY_VALUES'}`). With `value`, `count` returns how often the state became this value. `integral` is value × hours (W → Wh), `duration` is in seconds, `delta` counts resets of a counter.
+
+### lastChange
+
+When did the state last change (to `value`)? Answer: `{ts, val}`, or `{error, reason: 'NOT_FOUND'}`.
+
+```js
+sendTo('victoriametrics.0', 'lastChange', { id: 'javascript.0.window', value: true },
+    result => console.log(new Date(result.ts).toString()));
+```
+
+`before` restricts it to values before this time. Only the newest 10000 stored values are searched; if the state had the value for longer, the answer contains `limited: true`.
+
+### help
+
+`sendTo('victoriametrics.0', 'help', {}, result => …)` answers `{help, commands}`: a description of all messages, written for AI agents and script authors.
 
 ### storeState
 
@@ -418,11 +455,22 @@ The current retention is visible in three places (all read-only, read once from 
 | `src/lib/vmClient.ts` | HTTP client for the VictoriaMetrics API |
 | `src/lib/history.ts` | `getHistory`, including PromQL pushdown |
 | `src/lib/dataManagement.ts` | `storeState`, `deleteAll`, `features` |
+| `src/lib/standardHistory.ts` | `aggregate` and `lastChange` (shared verbatim with history, sql, influxdb) |
+| `src/lib/standardValues.ts` | Reads the stored values for them from VictoriaMetrics |
+| `src/lib/help.ts` | The answer of `help` |
 | `src/lib/buffer.ts` | Write buffer and import payload |
 | `src/lib/metricName.ts` | Metric name and label derivation |
 | `src/lib/config.ts` | Constants and timer validation |
 
 ## Changelog
+### 0.8.0 (2026-12-04)
+* (@GermanBluefox) With the Docker container enabled, the port it publishes is reported to js-controller 8, which warns when a port is used twice
+* (SeaSpotter) Added the standard commands of the shared catalog: `aggregate` (one number for a period: min, max, avg, sum, count, delta, first, last, integral, duration) and `lastChange`; `getHistory` is marked as `history.getHistory`
+* (SeaSpotter) Fixed: `getHistory` with a date text as `start` or `end` (e.g. "2026-11-19T08:00") sent `NaN` to VictoriaMetrics; date texts and numeric texts are accepted now, an unparsable one is refused with "is not a valid date"
+* (SeaSpotter) Fixed: values are no longer lost when VictoriaMetrics is unreachable or answers with a server error for longer than 10 write intervals; they stay buffered (at most 200000 points) until writing works again. Only data that VictoriaMetrics refuses (HTTP 4xx) is dropped after 10 attempts
+* (SeaSpotter) Dev dependencies: `@iobroker/dev-server` is started with `npx` instead of being installed (it pulled in 20+ vulnerable packages with no fix); `minimatch` and `glob` of the dev tooling are pinned to patched versions; `npm audit` reports 0 vulnerabilities
+* (SeaSpotter) Added the message `help`: a description of all messages for AI agents, and `common.supportedMessages`
+
 ### 0.7.0 (2026-11-16)
 * (SeaSpotter) Code review and cleanup: removed unused code, merged duplicated logic (value filters in `lib/filters.ts`, HTTP error handling, datapoint lookups, timer validation), shortened and translated code comments; no functional changes except the two items below
 * (SeaSpotter) `getHistory`: supports the `intervalBorders` option of `@iobroker/aggregate`; an aggregate name like `constructor` no longer selects a non-existent PromQL pushdown
@@ -438,10 +486,6 @@ The current retention is visible in three places (all read-only, read once from 
 
 ### 0.5.0 (2026-11-04)
 * (SeaSpotter) Rewrote the adapter in TypeScript (sources in `src/`, compiled to `build/`); no functional changes
-
-### 0.4.5 (2026-10-02)
-* (SeaSpotter) Translated one remaining German error string in `getHistory`'s invalid-id response (`lib/history.js`) that the review's log/sendTo/errors.push sweep had missed - it's returned to the caller via `sendTo`, same category as the `dataManagement.js` fix in 0.4.4
-* (SeaSpotter) Added full i18n names for the `info` channel and the `adminTab` (flagged by the official repo review's object-structure check)
 
 Older changelog entries can be found in CHANGELOG_OLD.md.
 

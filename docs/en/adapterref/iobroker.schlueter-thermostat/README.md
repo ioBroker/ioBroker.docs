@@ -126,8 +126,14 @@ flowchart TB
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.10.1 (2026-12-04)
+* (patricknitsch) Device Manager: small cards as in the Shelly adapter, every function under its own icon with a small dialog, compact info view
+* (patricknitsch) The active mode is shown in green, in the Device Manager and in the web component
+* (patricknitsch) Web component in the new design of the Device Manager card: small values, one icon per function with its own dialog, info list
+* (patricknitsch) Fix repository checker warning W5042: the web component build script moved to `scripts/` (refers to #133)
+* (patricknitsch) AI agents (MCP) can ask the adapter for help: it describes its states and how to control the thermostats
 * (patricknitsch) Updated test dependencies so that the automatic tests run again (refers to #130)
+* (@GermanBluefox) The used gateway port is reported to js-controller 8, which warns when a port is used twice
 
 ### 0.10.0 (2026-11-27)
 
@@ -159,10 +165,6 @@ flowchart TB
 - (patricknitsch) Default customer ID is 3 for new instances
 
 ### 0.7.4 (2026-06-05)
-
-- (copilot) Fixes for Repo Checker
-
-### 0.7.3 (2026-05-25)
 
 - (copilot) Fixes for Repo Checker
 

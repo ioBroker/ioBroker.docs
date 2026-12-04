@@ -20,6 +20,7 @@ chapters: {"pages":{"en/adapterref/iobroker.solectrus-influxdb/README.md":{"titl
 13. [Debugging](#13-debugging)
 14. [Notifications](#14-notifications)
 15. [Backup](#15-backup)
+16. [MCP and agent help](#16-mcp-and-agent-help)
 
 ---
 
@@ -646,3 +647,20 @@ Like ioBroker.backitup, the Backup tab can also store backups on a WebDAV server
 Use **Test connection** to check the settings. Every backup created with **Create backup now** is then also uploaded to the WebDAV server. The backups stored there are listed below the local backups in the section **WebDAV backups** and can be restored or deleted there. On restore, the backup is first copied to the local backup directory and then restored like a local backup.
 
 > **Note:** The Admin configuration dialog does not automatically pick up the restored settings while it stays open (it only shows what was loaded when it was opened). After a restore, close the adapter configuration dialog and reopen it to see the restored values.
+
+---
+
+## 16. MCP and agent help
+
+The adapter answers the message `help` (`common.supportedMessages.help`). Agents such as
+[pi-agent](https://github.com/sadam6752-tech/ioBroker.pi-agent#commands-to-other-adapters) read it with their tool
+`adapter_help` and learn where the sensor values are (`sensors.*`, `ds.*`), what the info and buffer states mean and
+which commands they may use. The command only reads.
+
+```javascript
+sendTo('solectrus-influxdb.0', 'help', {}, response => log(response.help));
+```
+
+The answer contains the text `help` and the list `commands`: `{ command: 'help', write: false }` and, with the
+formula engine enabled, `{ command: 'evalFormulaPreview', write: false }`. This command computes a formula once
+with given values (`{ expr, vars }`) and changes nothing.

@@ -1,64 +1,87 @@
 ---
 title: AI assistant
-lastChanged: 15.09.2026
+lastChanged: 04.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/admin/assistant.md
-hash: Po1MR434jgSO7fYiInIx4N7Ned7qEApTL155A5wHEFw=
+hash: 3Fk8abNeA+ysfxkLHmxHvg0S16tLAtPgxAbi9hCM3o4=
 ---
-# The AI Assistant in the Admin
-Since Admin 8, a floating button has appeared in the bottom right corner, behind which an assistant is located. It answers questions about your system, suggests adapters for a device or service, and can also make changes if desired.
+# The AI assistant in Admin
 
-<img src="media/admin_assistent_knopf.webp" width="900" alt="The admin with the floating assistant button in the bottom right" />
+Since Admin 8, a floating button sits at the bottom right, behind which an
+assistant is hidden. It answers questions about your own installation, suggests adapters for
+a device or service and, if requested, can also make changes.
 
-*The button in the bottom right corner, above the object list: clicking it opens the wizard.*
+<img src="media/admin_assistent_knopf.webp" width="900" alt="Der Admin mit der schwebenden Schaltfläche des Assistenten unten rechts" />
 
-!> **The language model is not from ioBroker.** The administrator provides the user interface; access to a model is provided by each individual user: either through an account with a provider or by having a model on their own network. The requirements for this access are determined by the respective provider. The assistant is **disabled** by default.
+_The button at the bottom right, here above the object list: one click opens the
+assistant._
+
+!> **The language model does not come from ioBroker.** Admin provides the operation,
+but everyone brings their own access to a model: an account with a provider or a model in their
+own network. The respective provider determines what this access requires.
+By default, the assistant is **off**.
 
 ## Turn on
-The assistant relies on the administrator's MCP access, which is disabled by default.
 
+The assistant depends on the MCP access of Admin, and that is disabled by default.
 Two steps are required:
 
-1. In the **Admin's instance settings**, uncheck the box next to *Wizards in the
+1. In the **instance settings of Admin**, remove the checkmark next to _Disable assistant in the
+   user interface_.
+2. Enter the **provider**, **API key** and **model**. This is done in a central place under
+   **System**, tab **AI** (see
+   [System settings](/docs/admin/settings.md#weitere-reiter)). The same
+   setting is also used by the AI chat in the JavaScript adapter and the
+   assistant adapter, so you only enter it once.
 
-Disable* remove user interface.
+As long as this has not been set up, the assistant responds with a note to first
+configure the provider, credentials and model.
 
-2. Open the button in the bottom right corner and under *Settings of the
+?> If you do not want to see the button without disabling access, hide it via
+_Hide assistant button_.
 
-AI Assistant* **Provider**, **Access Data** and **Model**. The administrator retrieves the list from the provider via *Load Models*; they report "Connection OK" along with the number of models found.
+<img src="media/admin_assistent_chat.webp" width="900" alt="Der geöffnete Chat des Assistenten neben der Objektliste im Admin" />
 
-Until that is set up, the assistant responds with a note to first configure the provider, access data and model.
-
-If you don't want to see the button without disabling access, you can hide it using *Hide Assistant Button*.
-
-<img src="media/admin_assistent_chat.webp" width="900" alt="The assistant's open chat next to the object list in the admin" />
-
-*The open assistant: it responds in the column on the right, while the interface remains open next to it. The action button is located at the top of the window.*
+_The opened assistant: it answers in the column on the right, while the
+interface remains next to it. The switch for actions is located at the top of the window\._
 
 ## Read only or act
-The assistant has two operating modes. In **Read-only** mode, it examines the system and responds. In the "Actions" mode, it can also perform actions, such as installing an adapter or changing a setting. It doesn't execute these actions silently: it first displays which actions it intends to perform and waits for confirmation.
 
-## Without its own key: an external client
-Users who don't want to enter a provider in ioBroker can control the assistant externally. The administrator includes a built-in MCP server for this purpose; MCP is the interface through which an AI client uses the tools of an application.
+The assistant knows two operating modes. In **Read only** it examines the
+system and responds. In the mode with actions, it may also do something,
+such as installing an adapter or changing a setting. It does not do this silently:
+it shows in advance which actions it intends to perform and waits
+for confirmation.
 
-The dialog box *Use without API key (external MCP client)* contains the following three steps:
+## Without your own key: an external client
 
-1. **Deploy the MCP server.** The admin has a built-in one; for him, it is
+If you do not want to enter a provider in ioBroker, you can control the assistant from outside.
+Admin provides a built-in MCP server for this; MCP is the interface through which an AI client
+uses the tools of an application.
 
-Nothing needs to be installed. Alternatively, there is the adapter `iobroker.mcp`, ideally as a web extension of a web instance.
+In the dialog _Use without API key (external MCP client)_ there are three
+steps:
 
+1. **Provide the MCP server.** Admin has a built-in one, so nothing needs to be installed for it. Alternatively, there is the adapter `iobroker.mcp`, ideally as a web extension of a web instance.
 2. **Enter the server in your own client**, for example in Claude Desktop, Codex
+   or Gemini CLI. The dialog shows the address in the form
+   `http(s)://<host>:<port>/mcp`; it can be copied there.
+3. **Adopt the system prompt.** The same dialog shows the text with which the
+   built-in assistant works. Anyone who uses it as an instruction in their client
+   gets the same behavior.
 
-or Gemini CLI. The dialog displays the address in the form `http(s)://<host>:<port>/mcp`; it can be copied from there.
+How the paths to the server look, in your own network, via remote access or
+directly from the internet, is described under [AI access (MCP)](/docs/admin/mcp.md).
 
-3. **Accept the system prompt.** The same dialog displays the text with which the
+## What goes outside
 
-The built-in assistant is working. Anyone who uses it as an instruction in their client will get the same behavior.
-
-## What goes outwards
-The assistant works with the data contained in the system: objects, states, and logs are passed to the selected provider for processing. This is also stated in the dialog box. Users who do not want this should operate a model on their own network or simply disable the assistant.
+The assistant works with what is in the installation: objects, states and logs
+are passed to the selected provider for processing. This is also stated
+in the dialog. If you do not want that, operate a model in your own network
+or leave the assistant off.
 
 ## Further
-* [System settings](/docs/admin/settings.md)
-* [Adapter](/docs/admin/adapter.md)
+
+- [System settings](/docs/admin/settings.md)
+- [adapter](/docs/admin/adapter.md)

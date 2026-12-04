@@ -526,8 +526,9 @@ If you like my work, please consider a personal donation
     ### __WORK IN PROGRESS__
     * (DutchmanNL)
 -->
-### **WORK IN PROGRESS**
+### 2.0.0-beta.3 (2026-12-03)
 
+- (@SimonFischer04) fix #566. ignore unknown message types from the ESPHome API library, log them as warning instead of raw errors. This prevents the adapter from logging two errors for a single unknown message type, which was confusing and cluttered the logs. The warning includes the message type and a note that it is ignored. This change improves the clarity of the logs and helps users identify issues with their ESPHome devices without being overwhelmed by raw error messages.
 - (codex) **NEW**: MCP agents can discover ESPHome states and controls through the read-only `help` message.
 - (@DutchmanNL) **ENHANCED**: A message of a device the ESPHome API library cannot read (for example a date, time, valve, event or update entity, #566) is logged as one warning with the message type instead of two raw errors
 - (@DutchmanNL) **FIXED**: A release no longer ends with a failed deploy when the Sentry server cannot be reached. npm and the GitHub release were published, only the Sentry release information failed (2.0.0-beta.1, beta.2). Sentry is now informed in its own step, with retries
@@ -593,15 +594,6 @@ If you like my work, please consider a personal donation
 - (@arteck) **FIXED**: A connection loss logs one "Connection destroyed" warning per device instead of one per entity
 - (@DutchmanNL) **ENHANCED**: Updated @iobroker/testing to 6.2.2 and @iobroker/adapter-core to 3.4.3
 - (@DutchmanNL) **ENHANCED**: Tests now cover Node.js 22, 24 and 26 and the websocket library ws was updated to 8.21.3
-
-### 1.0.0-beta.2 (2026-07-30)
-
-- (@SimonFischer04) **FIXED**: ESPHome Dashboard 2026.6.5 and Pillow 12.2.0 are used instead of the latest available release, the 2026.7.x releases currently fail to install (#463)
-- (@SimonFischer04) **FIXED**: Installations still set to "Always last available" are migrated to those versions once, so an update no longer leaves behind a dashboard that cannot be installed (#463)
-- (@SimonFischer04) **NEW**: Selecting "Always last available" again is respected, the migration runs only once and such a setup only gets a warning at startup (#463)
-- (@DutchmanNL) **FIXED**: Falling back to the latest ESPHome or Pillow release no longer aborts the dashboard setup, the requirement was passed to pip without a version specifier
-- (@DutchmanNL) **FIXED**: Added the missing "pingInterval" and "pingAttempts" defaults to io-package.json, they were only defined in the admin configuration
-- (@DutchmanNL) **ENHANCED**: "npm run check" is free of type errors, so type regressions are visible again
 
 ## License
 

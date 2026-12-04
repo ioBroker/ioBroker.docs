@@ -691,7 +691,8 @@ cd src-admin && npm start   # development server on http://localhost:4173
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 4.8.2 (2026-12-04)
+* (@GermanBluefox) js-controller 8 no longer lists the port of the database server as a port used by the instance: the adapter only connects to it. Listed are the ports of the MySQL and phpMyAdmin containers, if they are enabled
 * (@Schimi1983) Settings: every setting has a short explanation below its field; the README starts with a short guide for beginners. Port limit 65535, a `getHistory` for a datapoint that was never logged no longer logs a warning (#587)
 
 ### 4.8.1 (2026-11-28)
@@ -710,10 +711,6 @@ cd src-admin && npm start   # development server on http://localhost:4173
 
 ### 4.6.0 (2026-11-19)
 * (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
-
-### 4.5.1 (2026-11-17)
-* (@Schimi1983) "Clean up" no longer deletes the history of datapoints that are logged under an alias name, and stops with an error instead of deleting everything when the object database cannot be read (#587)
-* (@Schimi1983) MySQL/MariaDB: new tables use `utf8mb4`, so values, IDs and sources with emojis are stored instead of failing, and the names compare case-sensitively (`utf8mb4_bin`), also in a database created by a hoster. Existing tables are not changed; the README explains how to convert them (#588)
 
 ## License
 

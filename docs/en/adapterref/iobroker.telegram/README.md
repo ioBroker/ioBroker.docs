@@ -909,6 +909,9 @@ Before sending it to `telegram.INSTANCE.communicate.responseJson you need to str
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 6.6.2 (2026-12-04)
+- (@GermanBluefox) js-controller 8 lists the port of the webhook server as used by the instance only in the webhook mode, and the port the server really got. Before, the port was listed in the polling mode as well, in which the adapter opens no port
+
 ### 6.6.1 (2026-11-26)
 - (@GermanBluefox) Updated packages, especially `node-telegram-bot-api` to 2.5.0: stopping the adapter while a message is processed no longer makes Telegram deliver this message again after the restart
 
@@ -921,9 +924,6 @@ Before sending it to `telegram.INSTANCE.communicate.responseJson you need to str
 
 ### 6.4.0 (2026-11-09)
 - (@GermanBluefox) Voice messages can be converted to text by an `ai-parakeet` instance (new setting "Speech recognition instance"); the text is then processed like a typed message (`communicate.request`, commands, `text2command`, assistant) and also written to the new state `communicate.requestVoiceText`. "Show the recognised text in the chat" answers with what was understood (🎤 …)
-
-### 6.3.0 (2026-11-07)
-- (@GermanBluefox) Added "Delete received files after (days)": saved voice messages, photos, videos, audio files and documents older than that are deleted, in the file system or in the file storage, checked every hour. 0 (default) keeps them as before
 
 ## License
 

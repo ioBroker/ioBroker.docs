@@ -1,14 +1,14 @@
 ---
 title: Categories and lists
-lastChanged: 08.09.2026
+lastChanged: 04.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/basics/enums.md
-hash: CO+ly/8bWSMzfbzM43uj8ymf+wiUkEDjv0RZSYJBLFE=
+hash: pkq6TAgZ88hLcs8tEsfSFttigSLkmW1FDfS+YOWwJvM=
 ---
 # Categories and lists
 
-Categories group devices and data points together: by room, by function, or by a user-defined criterion. In the object tree, they are called`enum` In older texts and in the adapter documentation, the terms _enumerations_ and _enums_ are also used for this.
+Categories group devices and data points together: by room, by function, or by a user-defined criterion. In the object tree, they are called `enum` In older texts and in the adapter documentation, the terms _enumerations_ and _enums_ are also used for this.
 
 The benefit lies in the fact that scripts, visualizations, and voice control work with the group as a whole, rather than with individual data points. If a device is replaced or added, only the assignment changes. The script and visualization remain unchanged.
 
@@ -24,11 +24,11 @@ _Each data point is associated with a room and a function. Only together do the 
 | --------------------- | -------------------------- | ---------------------------------------------- |
 | `enum.rooms`          | Rooms                      | Living room, kitchen, bedroom                  |
 | `enum.functions`      | Functions, formerly trades | Lighting, heating, windows, security           |
-| `enum.<eigener Name>` | Self-created groups        | `enum.custom.batterie` ,`enum.custom.heimkino` |
+| `enum.<eigener Name>` | Self-created groups        | `enum.custom.batterie`, `enum.custom.heimkino` |
 
 Rooms and functions are predefined because many adapters evaluate them. Custom categories can be freely named and are intended for anything that cannot be described as either a room or a function.
 
-Devices, channels, and data points can be assigned. For voice control and most evaluation adapters, the assignment must be linked to the **data point** . Otherwise, it's unclear which value should be read or switched.
+?> Devices, channels and data points can be assigned. It is recommended to assign them at the **channel** or at the **device** level: the data points below them are then included, and the evaluating adapters recognize from the roles which value is read or switched. Assigning at the level of an individual **data point** works as well.
 
 ## What's the point of that?
 
@@ -70,13 +70,13 @@ $('state(custom=batterie)').on(obj => {
 });
 ```
 
-The name in parentheses is the first level below\...`enum` , the value behind it is the category itself.`enum.custom.batterie` will therefore become`(custom=batterie)` The complete description of the selector can be found in the documentation of the [JavaScript adapter](/adapters/javascript) .
+The name in parentheses is the first level below\... `enum`, the value behind it is the category itself. `enum.custom.batterie` will therefore become `(custom=batterie)` The complete description of the selector can be found in the documentation of the [JavaScript adapter](/adapters/javascript) .
 
 When a device is added, simply assigning it to the category is sufficient. No changes need to be made to the script.
 
 ## Use in visualization
 
-Adapters like the Devices adapter or Lovelace read`enum.rooms` and`enum.functions` They extract the data and build their views from it. Spaces become pages, functions become groups within them. A newly assigned data point then automatically appears in the correct position.
+Adapters like the Devices adapter or Lovelace read `enum.rooms` and `enum.functions` They extract the data and build their views from it. Spaces become pages, functions become groups within them. A newly assigned data point then automatically appears in the correct position.
 
 ## Use in voice control
 

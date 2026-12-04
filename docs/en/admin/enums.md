@@ -1,16 +1,16 @@
 ---
 title: Categories
-lastChanged: 16.09.2026
+lastChanged: 04.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/admin/enums.md
-hash: RVi9neuK4TZ756YvW8M5gZ43GNYS4qEqV6hyPZyJG8g=
+hash: 9eftFea0OZtlqA6qxuvMlwLmTZCOC6e2M/nk00I0bKA=
 ---
 # Tab Categories
 
 Categories organize data points by **room** and **function** . A data point can belong to both: the ceiling light in the living room belongs to the room _"living room"_ and the function _"light"_ .
 
-This tab was formerly called **"Enumerations** ". Internally, the objects are still called...`enum.rooms.*` and`enum.functions.*` .
+This tab was formerly called **"Enumerations** ". Internally, the objects are still called... `enum.rooms.*` and `enum.functions.*`.
 
 The benefit lies in everything that builds upon it: visualizations, voice control via Alexa or Google Home, and scripts accessing groups of devices through it. "Turn off the living room lights" only works if the room and its function are properly defined.
 
@@ -30,7 +30,7 @@ At the top of the tab are three sections:
 
 On the left is the list of categories; the number next to each category indicates the number of members. On the right are the members of the selected category: at the top is the device or channel, and below it, indented, are the data points. Small icons on the right edge of each row indicate which other categories the entry belongs to; an **X** removes it from the current category.
 
-Above the list are a **filter** and a **"+"** button, which creates a new category. Above the members is the category's internal name, for example:`enum.functions.Aktor` , and the buttons:
+Above the list are a **filter** and a **"+"** button, which creates a new category. Above the members is the category's internal name, for example: `enum.functions.Aktor`, and the buttons:
 
 | button          | Effect                                                         |
 | --------------- | -------------------------------------------------------------- |
@@ -63,7 +63,7 @@ This section reverses the approach: Instead of starting with the category, it li
 The tools to find the gaps are listed above:
 
 - a **filter** for the name
-- a selection of the **instance** , for example only`alias.0`
+- a selection of the **instance** , for example only `alias.0`
 - The switches: **All** , **Without Room** and **Without Function** , each with quantity
 - **Only recognized devices** , which limits the list to what ioBroker has recognized as a device.
 
@@ -79,4 +79,4 @@ Existing rooms and functions remain unchanged; the assistant simply creates and 
 
 A data point can also be assigned directly in the [Objects](/docs/admin/objects.md) tab via the _Space_ and _Function_ columns. All methods modify the same objects.
 
-!> Assignments belong at the **data point** , not at the channel or the device, otherwise the evaluating adapters will not know which value to switch.
+?> It is recommended to assign the room and function to the **channel** or the **device**. The assistant works this way too, and the states below them automatically belong to it. Assigning directly to the individual **state** also works, for example when only one value of a device belongs in a room.

@@ -11,6 +11,8 @@ English: [changes-detailed.md](/#/docs/adapterref/iobroker.alias-workbench/docs/
 
 ## Noch nicht veröffentlicht
 
+## 0.15.0 (2026-12-03)
+
 * **Kurzansicht.** Nach dem Klick auf ein Gerät zeigt die Werkbank jetzt zuerst eine Zusammenfassung: als was das Gerät erkannt wurde, Raum, Funktion, Ablageort und Name (dieselben Felder wie bisher), eine Ampel aus den Prüfungen und eine Vorschau, wie der Alias danach im Objekt-Explorer aussieht — neue Zeilen grün, geänderte orange, wegfallende durchgestrichen, mit den aktuellen Werten des Geräts. Passt alles, bleibt nur „Alias erzeugen“ direkt unter der Vorschau; daneben stehen „Prüfungen“ und „Ich muss mehr einstellen“. Vorlagenkasten, Musterwahl, MQTT-Karte und Zeilenliste sind weiter da: Der Umschalter **Kurz | Detail** oben rechts zeigt die heutige Ansicht unverändert.
 
   **Warum.** Im Forum und in Rückmeldungen kam mehrfach, dass die Werkbank beim ersten Öffnen erschlägt: Vorlagenkasten, Musterwahl, MQTT-Karte, zwanzig Zeilen mit Rollen und Formeln, alles auf einmal. Gebraucht wird davon im Normalfall nichts — die Werkbank stellt Vorlage, Rollen, Formeln, Name, Raum und Funktion selbst ein. Ricardo hat am 25.11.2026 einen Entwurf als HTML-Seite durchgesehen und so entschieden: Baum links unverändert, rechts eine Kurzfassung, „Als Vorlage speichern“ in der Kurzansicht ausgeblendet, ein Umschalter in die heutige Ansicht.

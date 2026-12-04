@@ -69,6 +69,7 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (patricknitsch) Agents (MCP, e.g. pi-agent) can ask the adapter for help: it describes its sensor values, states and commands
 * (patricknitsch) Updated test dependencies so that the automatic tests run again (refers to #278)
 
 ### 2.3.2 (2026-11-27)

@@ -77,6 +77,9 @@ Join this room and try it out with your own credentials
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* bugfix #127 continued. Invalid token does no relogin
+
 ### 1.3.1 (2026-11-01)
 * bugfix for self send messages need to be ignored
 

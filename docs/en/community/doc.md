@@ -1,10 +1,10 @@
 ---
 title: Write an article
-lastChanged: 08.09.2026
+lastChanged: 04.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/community/doc.md
-hash: aiFRH7cy88V0rS5ClS7sEPvbhCG7XA1fLIHDHM017hY=
+hash: 9gqeYI98r7O2xuUJ3Xz3YjQQXvaokz1QT9bmF30Nw0k=
 ---
 # Write an article
 
@@ -18,7 +18,7 @@ For larger changes, the usual approach is worthwhile: branch off the repository,
 
 ## Which file is the correct one?
 
-The documentation is available in four languages at`docs/de` ,`docs/en` ,`docs/ru` and`docs/zh-cn` Only one of them is the source. This can be identified by the file header:
+The documentation appears in three languages: German, English and Russian, stored under `docs/de`, `docs/en` and `docs/ru`. The directory `docs/zh-cn` still exists, but it is no longer translated and no longer published. Only one language is the source at any time. This can be recognized from the header of the file:
 
 ```
 ---
@@ -27,7 +27,7 @@ lastChanged: "07.09.2026"
 ---
 ```
 
-This is what a source code looks like. A generated translation, on the other hand, displays a field.`translatedFrom` and a warning about that:
+This is what a source code looks like. A generated translation, on the other hand, displays a field. `translatedFrom` and a warning about that:
 
 ```
 ---
@@ -37,20 +37,20 @@ hash: ...
 ---
 ```
 
-!> A file with`translatedFrom` **Do not** edit. It will be regenerated on the next run, and the change will be lost. The file is edited in the language from which it was translated.
+!> A file with `translatedFrom` **Do not** edit. It will be regenerated on the next run, and the change will be lost. The file is edited in the language from which it was translated.
 
 ## Regulate
 
 The binding guidelines are set out in the [style guide](/docs/community/styleguidedoc.md) . The most important points are:
 
-- File names in small, only`a-z` ,`0-9` ,`_` and`.` .
+- File names in small, only `a-z`, `0-9`, `_` and `.`.
 - Line break at 80 characters.
 - Every document begins with a Level 1 heading.
 - No personal pronouns in reference texts, gender-neutral formulations.
 - Use the minus sign as a dash, not a long em dash.
-- Pictures and other attachments in the folder`media` next to the side.
+- Pictures and other attachments in the folder `media` next to the side.
 
-**Technical terms remain in their original form.** Anything in the code, a JSON file, or the object tree that appears in this way will not be translated.`state` ,`role` ,`button` ,`level` ,`string` ,`callback` ,`payload` Anyone looking for`level.` A search doesn't find "Stufen" (levels). For developers, the English term is the more familiar one anyway.
+**Technical terms remain in their original form.** Anything in the code, a JSON file, or the object tree that appears in this way will not be translated. `state`, `role`, `button`, `level`, `string`, `callback`, `payload` Anyone looking for `level.` A search doesn't find "Stufen" (levels). For developers, the English term is the more familiar one anyway.
 
 It's different for terms that the user reads on the screen: these are written as in the German Admin, i.e. **objects** , **states** , **categories** , **protocols** , **instances** , **hosts** .
 
@@ -58,7 +58,7 @@ Further information on available markup options, such as colored indicator boxes
 
 ## New pages
 
-A new file alone is not enough: the page must also be in`docs/content.md` It must be entered, otherwise it will not appear in the menu. The entry also determines the title in the four languages:
+A new file alone is not enough: the page must also be in `docs/content.md` It must be entered, otherwise it will not appear in the menu. The entry also determines the title in the four languages:
 
 ```
   * [en:Users;de:Benutzer;ru:Пользователи;zh-cn:用户](admin/users)

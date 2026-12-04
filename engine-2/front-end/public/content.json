@@ -398,6 +398,14 @@
             "zh-cn": "AI 助手"
           },
           "content": "admin/assistant.md"
+        },
+        "AI access (MCP)": {
+          "title": {
+            "en": "AI access (MCP)",
+            "de": "KI-Zugang (MCP)",
+            "ru": "Доступ ИИ (MCP)"
+          },
+          "content": "admin/mcp.md"
         }
       }
     },
@@ -703,6 +711,22 @@
           },
           "content": "logic/javascript.md"
         },
+        "Recipes": {
+          "title": {
+            "en": "Recipes",
+            "de": "Rezepte",
+            "ru": "Рецепты"
+          },
+          "content": "logic/recipes.md"
+        },
+        "Function block diagrams": {
+          "title": {
+            "en": "Function block diagrams",
+            "de": "Funktionspläne",
+            "ru": "Функциональные схемы"
+          },
+          "content": "logic/fbd.md"
+        },
         "TypeScript": {
           "title": {
             "en": "TypeScript",
@@ -786,6 +810,14 @@
           },
           "content": "cloud/services.md"
         },
+        "Voice assistant": {
+          "title": {
+            "en": "Voice assistant",
+            "de": "Sprachassistent",
+            "ru": "Голосовой ассистент"
+          },
+          "content": "cloud/voice.md"
+        },
         "Alexa Smarthome-Skill": {
           "title": {
             "en": "Alexa Smarthome-Skill",
@@ -801,6 +833,14 @@
             "ru": "Пользовательский навык Alexa"
           },
           "content": "cloud/alexacustom.md"
+        },
+        "Matter": {
+          "title": {
+            "en": "Matter",
+            "de": "Matter",
+            "ru": "Matter"
+          },
+          "content": "cloud/matter.md"
         },
         "App for Android and iOS": {
           "title": {

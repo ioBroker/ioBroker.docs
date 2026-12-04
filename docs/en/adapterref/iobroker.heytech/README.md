@@ -28,6 +28,13 @@ Normaly you can leave the "Auto detect" function on. If this does not work you c
 ## Changelog
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22 now
+### 1.1.13 (2026-12-04)
+* test: cover socket disconnects during HEYtech initialization and queued commands
+* fix: recheck socket while draining pending HEYtech commands
+* chore(deps): bump follow-redirects from 1.16.1 to 1.16.2
+* style: apply Prettier formatting to initialization socket guard
+* fix: stop initialization writes when HEYtech socket disconnects
+
 ### 1.1.12 (2026-11-03)
 * chore(deps-dev): bump fast-uri from 3.1.7 to 3.1.9
 * chore(deps-dev): bump proxy-addr from 2.0.7 to 2.0.8

@@ -69,13 +69,14 @@ With version 3.3.0 the group states `anyOn` and `allOn` became controllable, not
 when controlled. In some cases, it may be desirable to have a controllable `anyOn` state in your visualization.
 
 ## Changelog
-
-### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22.19.0 now
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
+### 3.17.5 (2026-12-04)
+- (@GermanBluefox) The port of the Hue bridge (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
+- (copilot) Adapter requires node.js >= 22.19.0 now
+
 ### 3.17.4 (2026-09-15))
 - (mcm1957) support to install from github has been dropped
 
@@ -90,9 +91,6 @@ when controlled. In some cases, it may be desirable to have a controllable `anyO
 
 ### 3.16.2 (2025-04-12)
 * (@foxriver76) do not try to use v2 functionality on legacy Hue bridges (closes #720)
-
-### 3.16.1 (2025-03-07)
-* (@foxriver76) fix if no tamper report is present on state creation
 
 ## Roadmap/Todo
 

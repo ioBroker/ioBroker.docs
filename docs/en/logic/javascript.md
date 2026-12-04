@@ -1,10 +1,10 @@
 ---
 title: JavaScript
-lastChanged: 20.09.2026
+lastChanged: 04.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/logic/javascript.md
-hash: TFtW7NJPz4Ebauvz8I9jDXaGUGlu7+KSaHK0T5ZoItM=
+hash: 4JimvNmRDp8atxpodwR00MzASdy2s0MjL7ItYjY60KE=
 ---
 # JavaScript
 
@@ -56,7 +56,7 @@ The complete reference with all parameters can be found in the [adapter's script
 | ---------------------------- | ------------------------------------------------------ |
 | `schedule(muster, callback)` | Run recurringly at a specific time, also known as CRON |
 | `getAstroDate(name)`         | Sunrise, sunset, twilight, and similar events          |
-| `setTimeout` /`setInterval`  | As in any JavaScript                                   |
+| `setTimeout` / `setInterval` | As in any JavaScript                                   |
 
 **Talk to other adapters**
 
@@ -90,7 +90,7 @@ Since version 10 of the JavaScript adapter, the script editor includes a chat wi
 
 **The language model is not from ioBroker.** The adapter provides the user interface; access to a language model is provided by the user: either through an account with one of the supported providers or by a language model on their own network. The specific requirements for this access are determined by the respective provider. As long as no key is entered, the function remains disabled, and everything else on the adapter works as before.
 
-OpenAI, Anthropic Claude, Google Gemini, and DeepSeek are supported. Additionally, there's a field for a custom, OpenAI-compatible endpoint: this allows you to address a model running on your own network or another service that uses the same interface. The key is stored in the instance settings or retrieved from the central [access credential manager](/docs/admin/credentials.md) . The adapter automatically retrieves the available models from the provider.
+Supported are OpenAI, Anthropic Claude, Google Gemini and DeepSeek. In addition, there is a field for a custom, OpenAI-compatible endpoint: it can be used to reach a model that runs on your own network, or another service that speaks the same interface. From version 10.4.8, the adapter takes the provider, key and model from the central AI setting in the admin (**System**, tab **AI**, see [system settings](/docs/admin/settings.md#weitere-reiter)), which the AI assistant in the admin also uses. Older versions expect the key in the instance settings or retrieve it from the central [credentials management](/docs/admin/credentials.md). The adapter fetches the models available for selection from the provider.
 
 ### What goes outside
 

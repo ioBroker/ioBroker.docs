@@ -38,6 +38,31 @@ Es können Kameras manuell gesucht werden, falls Discovery nicht funktioniert. D
 
 Kameras, deren IP in der Einstellung "Kameras mit diesen IPs ignorieren" (kommagetrennt) eingetragen ist, werden vom Adapter nicht angesprochen. Das gilt für die Discovery, die manuelle Suche und bereits unter Objekte angelegte Kameras.
 
+### Zugangsdaten und Passwörter
+
+Statt Benutzer und Passwort einzutippen, kann man in den Einstellungen Zugangsdaten aus dem zentralen Speicher von
+Admin auswählen (Einstellungen → Zugangsdaten, ab Admin 7.9.0). Zugangsdaten mit Benutzer und Passwort liefern beides;
+Zugangsdaten mit nur einem Schlüssel liefern das Passwort, der Benutzer kommt aus den Einstellungen. Eine damit
+gefundene Kamera merkt sich nur deren ID, ein geändertes Passwort gilt also für alle diese Kameras: ändern sich
+verwendete Zugangsdaten, startet die Instanz neu.
+
+Alle Passwörter werden verschlüsselt gespeichert: das der Einstellungen (als `pass`) und das jeder Kamera (im native
+ihres Geräts). Die Klartext-Passwörter der Version 1.x werden beim ersten Start verschlüsselt, die Instanz startet dabei
+einmal neu. Die Stream-URLs im native einer Kamera enthalten kein Passwort mehr; der Adapter setzt es ein, wenn ffmpeg
+sie verwendet.
+
+### Geräteverwaltung
+
+Der Tab "Kameras" der Einstellungen (und die Geräteverwaltung von Admin) zeigt alle Kameras: ein aktuelles Bild auf der
+Karte jeder verbundenen Kamera (Kameras ohne Snapshot-URL holen es mit ffmpeg, daher erst auf Klick) und in den Details
+eine Live-Ansicht (ein Bild nach dem anderen) mit den Stream-URLs ohne Passwort, z.B. für go2rtc. Dort kann man auch
+Kameras suchen, eine Kamera über ihre IP-Adresse hinzufügen, Benutzer und Passwort (oder die Zugangsdaten) einer Kamera
+ändern, ihre Infos neu lesen und sie löschen.
+
+Bei einer PTZ-Kamera hat die Live-Ansicht eine Steuerung: Pfeile (gedrückt halten, auch die Pfeiltasten), Zoom,
+Geschwindigkeit, die Grundstellung und die Presets der Kamera. Die Grundstellung fehlt, wenn die Kamera meldet, dass sie
+keine hat (z. B. Reolink).
+
 ## Datenpunkte
 
 onvif.0.IP_PORT.events Events der Kamera wie z.b. Bewegungserkennung. Manchmal muss ein Event ausgelöst werden damit er angezeigt wird.
@@ -56,9 +81,21 @@ onvif.0.IP_PORT.remote.Refresh Aktualisierung der Infodaten
 
 onvif.0.IP_PORT.remote.gotoHomePosition PTZ Kamera in die HomePosition setzen
 
-onvif.0.IP_PORT.remote.gotoPreset PTZ Kamera Preset Nummer auswählen
+onvif.0.IP_PORT.remote.gotoPreset PTZ Kamera Preset Nummer auswählen (die Presets der Kamera stehen zur Auswahl)
 
 onvif.0.IP_PORT.remote.snapshot Speichert ein snapshot unter onvif.0.IP_PORT.snapshot
+
+Nur bei PTZ-Kameras:
+
+onvif.0.IP_PORT.remote.ptzLeft, ptzRight, ptzUp, ptzDown, ptzZoomIn, ptzZoomOut Bewegt die Kamera einen Schritt (Taster)
+
+onvif.0.IP_PORT.remote.ptzSpeed Geschwindigkeit eines Schritts, 0.05 bis 1 (Standard 0.5)
+
+onvif.0.IP_PORT.remote.ptzStep Dauer eines Schritts in ms, 100 bis 5000 (Standard 500)
+
+onvif.0.IP_PORT.remote.ptzStop Hält die Bewegung an
+
+onvif.0.IP_PORT.remote.ptzSetPreset Speichert die aktuelle Position als neues Preset mit dem hier geschriebenen Namen
 
 ## Message
 
@@ -75,6 +112,23 @@ sendTo("onvif.0", "snapshot", "192_168_178_100_80", (result) => {
   }
 });
 ```
+
+Die Message "ptz" bewegt eine PTZ-Kamera und antwortet immer mit `{ result }` oder `{ error }`:
+
+```javascript
+// 2 Sekunden mit halber Geschwindigkeit nach rechts (höchstens 10 s; "stop" beendet es früher)
+sendTo('onvif.0', 'ptz', { id: '192_168_178_100_80', action: 'move', x: 0.5, y: 0, zoom: 0, time: 2000 });
+sendTo('onvif.0', 'ptz', { id: '192_168_178_100_80', action: 'stop' });
+// die Presets: { result: [{ token: '1', name: 'Tor' }, ...], home: true } - home: false, wenn die Kamera keine
+// Grundstellung hat (laut ihren PTZ-Knoten); "home" wird dann abgelehnt
+sendTo('onvif.0', 'ptz', { id: '192_168_178_100_80', action: 'presets' }, (result) => log(result));
+sendTo('onvif.0', 'ptz', { id: '192_168_178_100_80', action: 'preset', preset: '1' });
+sendTo('onvif.0', 'ptz', { id: '192_168_178_100_80', action: 'home' });
+sendTo('onvif.0', 'ptz', { id: '192_168_178_100_80', action: 'setPreset', name: 'Tor' });
+```
+
+`x` schwenkt (> 0 nach rechts), `y` neigt (> 0 nach oben), `zoom` > 0 zoomt hinein; jeweils von -1 bis 1. Eine
+Bewegung hält von selbst an, wenn `time` abgelaufen ist: ein verlorenes "stop" fährt die Kamera nicht bis zum Anschlag.
 
 ## Bewegungsmeldung zu Telegram
 
@@ -260,11 +314,38 @@ Das Widget `iFrame` hinzufügen und als Quelle den rtsp2web Server eintragen:
 
 Wenn die Kamera keine Snapshot Unterstützng hat wird mit ffmpeg ein snapshot aus dem rtsp stream erzeugt.
 
+## Web-Komponente „ONVIF-Kamera“ (vis-2, devices, Aura)
+
+Der Adapter bringt die Web-Komponente `<iob-onvif-camera>` mit (`common.webComponents`): Die Hosts für
+ioBroker-Web-Komponenten (vis-2, devices, Aura, admin) bieten sie in ihrer Palette an. Sie zeigt das Bild einer
+Kamera, ein Bild nach dem anderen: Das nächste wird „Abrufintervall“ ms nach dem Eintreffen des letzten angefordert
+(Standard 3000 ms: ein Bild einer 4K-Kamera ist etwa 1 MB groß), und nur, solange das Element sichtbar ist. Ein Klick öffnet das Bild groß in einem Dialog
+(Standard alle 300 ms).
+
+Bei einer PTZ-Kamera (einer mit den Datenpunkten `remote.ptz*`) hat sie eine PTZ-Steuerung: Pfeile (gedrückt halten;
+auf dem fokussierten Bild auch die Pfeiltasten, `+`, `-` und `Pos1`), Zoom, Grundstellung und die Presets der Kamera;
+der Dialog hat zusätzlich einen Regler für die Geschwindigkeit. Sie schickt die Nachricht „ptz“: Eine Bewegung dauert
+1 s und wird verlängert, solange ein Knopf gehalten wird, so dass die Kamera von selbst anhält, wenn die Seite
+geschlossen wird. „PTZ-Steuerung auf dem Bild“ schaltet sie in der Kachel ab; in einer kleinen Kachel (unter
+160 × 120 px) ist sie ausgeblendet; der Dialog hat sie immer. Im Bearbeitungsmodus des Hosts wird nichts gesendet.
+
+Einstellungen: Kamera (das Gerät `onvif.0.IP_PORT`), Name, PTZ-Steuerung auf dem Bild, Abrufintervall, Abrufintervall
+im Dialog. Die Bilder kommen mit der Nachricht `getSnapshotDataUrl` über die Verbindung des Hosts (web oder admin):
+Der Browser braucht weder das Passwort noch den Port der Kamera.
+
+Die Quellen liegen in `src-webcomponents/`; `npm run build:wc` baut sie nach `admin/webcomponents/`.
+
 ## Snapshot Server in vis einbinden
 
 Der Adapter bietet ein Snapshot Server ohne Passwort an. Dazu Server aktivieren in den Instanzeinstellungen und dann kann der aktuelle Snapshot http://iobrokerIp:8095/CAMERAIP_PORT z.B. http://192.168.0.1:8095/192_168_0_1_80 abgerufen werden.
 
+Mit „IP-Adresse des Servers“ lauscht der Server nur auf einer Adresse des ioBroker-Hosts, z. B. `127.0.0.1` für einen Proxy auf demselben Rechner; `0.0.0.0` (Standard) heißt alle IPv4-Adressen. Ab js-controller 8 wird der Port in den belegten Ressourcen des Hosts eingetragen, damit andere Instanzen ihn nicht nehmen, und es wird gewarnt, wenn eine andere Instanz denselben Port angemeldet hat.
+
 In der Vis ein Image Widget einfügen und die Url als Quelle angeben und eine Updatezeit auswählen
+
+## Snapshots über den web-Adapter
+
+Statt des eigenen Servers (oder zusätzlich) kann eine Instanz des web-Adapters die Snapshots ausliefern: in den Instanzeinstellungen als „Web-Instanz“ auswählen (oder „alle“). Der Snapshot ist dann unter `http(s)://iobrokerIp:8082/onvif.0/KAMERAIP_PORT` erreichbar, z. B. https://192.168.0.1:8082/onvif.0/192_168_0_1_80 – auf dem Port von web, mit dessen HTTPS und, wenn in web die Anmeldung aktiv ist, nur nach dieser Anmeldung. Ein eigener Port ist nicht nötig. Die web-Instanz holt jedes Bild mit der Nachricht `getSnapshotDataUrl` von der onvif-Instanz; das geht auch, wenn onvif auf einem anderen Host läuft (der Adapter muss dann auch auf dem Host von web installiert sein).
 
 ## Snapshot in vis einbinden
 

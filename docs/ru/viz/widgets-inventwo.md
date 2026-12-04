@@ -1,10 +1,10 @@
 ---
 title: виджеты inventtwo
-lastChanged: 09.09.2026
+lastChanged: 04.12.2026
 translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/viz/widgets-inventwo.md
-hash: jemMLB+WERz0oZodYG6XKuRi1RhWGaPLdjpi4ulOBTw=
+hash: l6xShblbpB6VpSjR8LytykvnZMYeeap7njJ8o+VFIvw=
 ---
 # виджеты inventtwo
 
@@ -14,12 +14,14 @@ hash: jemMLB+WERz0oZodYG6XKuRi1RhWGaPLdjpi4ulOBTw=
 
 ## Два адаптера
 
-| адаптер                                                      | Для                               | Статус  |
-| ------------------------------------------------------------ | --------------------------------- | ------- |
-| [`vis-2-widgets-inventwo`](/adapters/vis-2-widgets-inventwo) | vis-2, установлен непосредственно | 09/2026 |
-| [`vis-inventwo`](/adapters/vis-inventwo)                     | vis 1; также работает в vis-2     | 06/2026 |
+| адаптер                                                      | Для                                                       | Статус  |
+| ------------------------------------------------------------ | --------------------------------------------------------- | ------- |
+| [`vis-2-widgets-inventwo`](/adapters/vis-2-widgets-inventwo) | vis-2, установлен непосредственно                         | 09/2026 |
+| [`vis-inventwo`](/adapters/vis-inventwo)                     | только vis 1; перестаёт работать в vis-2 начиная с 2.15.8 | 06/2026 |
 
-Оба проекта созданы jkvarel и поддерживаются. Для **новых проектов в vis-2** ...`vis-2-widgets-inventwo` правильный выбор;`vis-inventwo` Это более старый, значительно более полный набор, который по-прежнему актуален для существующих страниц.
+Оба разработаны jkvarel и поддерживаются. Для **vis-2** правильный выбор - `vis-2-widgets-inventwo`; `vis-inventwo` - это более старый и значительно более обширный набор для vis 1.
+
+!> Начиная с vis-2 2.15.8 старые виджеты vis-1 из `vis-inventwo` („i-vis-…“) в vis-2 больше не работают. Если вы всё ещё используете их в проекте vis-2, перейдите на `vis-2-widgets-inventwo`. Подробности об этом изложены в [обсуждении vis-inventwo](https://forum.iobroker.net/topic/85586/vis-inventwo-und-vis2).
 
 ## Виджеты для vis-2
 
@@ -35,15 +37,15 @@ hash: jemMLB+WERz0oZodYG6XKuRi1RhWGaPLdjpi4ulOBTw=
 | ![Стол](../../de/viz/media/widgets/vis-2-widgets-inventwo/table.jpg)                        | **Стол**                | Сортируемая таблица на основе данных в формате JSON.                                                                                                           |
 |                                                                                | **Бегущий текст**       | Непрерывный текст для сообщений.                                                                                                                               |
 | ![календарь](../../de/viz/media/widgets/vis-2-widgets-inventwo/calendar.jpg)                | **календарь**           | Ежемесячный обзор.                                                                                                                                             |
-| ![Календарь встреч](../../de/viz/media/widgets/vis-2-widgets-inventwo/event-calendar.jpg)   | **Календарь встреч**    | Встречи в виде списка, например, из адаптера.`ical` .                                                                                                          |
+| ![Календарь встреч](../../de/viz/media/widgets/vis-2-widgets-inventwo/event-calendar.jpg)   | **Календарь встреч**    | Встречи в виде списка, например, из адаптера. `ical`.                                                                                                          |
 
 ## Предложение для vis 1
 
-`vis-inventwo` Он состоит примерно из 27 компонентов. Он развивался в два поколения, и это отражается на ассортименте продукции: более старые модели четко указывают, что **новые функции больше не будут добавляться** , и следует использовать более новые. Изменения коснулись следующих моделей:`Switch` ,`Switch Small` ,`Button` ,`Button Small` ,`Navigation` ,`Navigation Small` ,`Background` ,`Background Small` и старик`Image` .
+`vis-inventwo` Он состоит примерно из 27 компонентов. Он развивался в два поколения, и это отражается на ассортименте продукции: более старые модели четко указывают, что **новые функции больше не будут добавляться** , и следует использовать более новые. Изменения коснулись следующих моделей: `Switch`, `Switch Small`, `Button`, `Button Small`, `Navigation`, `Navigation Small`, `Background`, `Background Small` и старик `Image`.
 
-Ее преемником являетс&#x44F;**`Universal`** Он может делать всё, что они вчетвером могли делать вместе, и о нём заботятся. Кроме того, есть...`Multi` ,`Grid` ,`Colorpicker` ползунки цвета,`Simple Slider` горизонтальный и вертикальный,`JSON Table` ,`Value List` ,`Radiobutton List` ,`Checkbox/Radiobutton` и`Marquee` .
+Ее преемником являетс&#x44F;** `Universal` ** Он может делать всё, что они вчетвером могли делать вместе, и о нём заботятся. Кроме того, есть... `Multi`, `Grid`, `Colorpicker` ползунки цвета, `Simple Slider` горизонтальный и вертикальный, `JSON Table`, `Value List`, `Radiobutton List`, `Checkbox/Radiobutton` и `Marquee`.
 
-!> В`Marquee` В варианте vis-1 в палитре содержится предупреждение о том, что она работает не во всех браузерах. В варианте vis-2 для этого появилась новая **опция прокрутки текста** .
+!> В `Marquee` В варианте vis-1 в палитре содержится предупреждение о том, что она работает не во всех браузерах. В варианте vis-2 для этого появилась новая **опция прокрутки текста** .
 
 ## На что следует обратить внимание
 

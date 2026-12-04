@@ -52,6 +52,7 @@ https://www.iobroker.com/blog/2026_10_28
 https://www.iobroker.com/blog/2026_11_04
 https://www.iobroker.com/blog/2026_11_30
 https://www.iobroker.com/blog/2026_12_02
+https://www.iobroker.com/blog/2026_12_04
 https://www.iobroker.com/docs/about/brand.md
 https://www.iobroker.com/docs/about/story.md
 https://www.iobroker.com/docs/admin/adapter.md
@@ -62,6 +63,7 @@ https://www.iobroker.com/docs/admin/files.md
 https://www.iobroker.com/docs/admin/hosts.md
 https://www.iobroker.com/docs/admin/instances.md
 https://www.iobroker.com/docs/admin/log.md
+https://www.iobroker.com/docs/admin/mcp.md
 https://www.iobroker.com/docs/admin/objects.md
 https://www.iobroker.com/docs/admin/overview.md
 https://www.iobroker.com/docs/admin/README.md
@@ -82,9 +84,11 @@ https://www.iobroker.com/docs/cloud/alexasmart.md
 https://www.iobroker.com/docs/cloud/app.md
 https://www.iobroker.com/docs/cloud/editor.md
 https://www.iobroker.com/docs/cloud/iot.md
+https://www.iobroker.com/docs/cloud/matter.md
 https://www.iobroker.com/docs/cloud/README.md
 https://www.iobroker.com/docs/cloud/services.md
 https://www.iobroker.com/docs/cloud/viz.md
+https://www.iobroker.com/docs/cloud/voice.md
 https://www.iobroker.com/docs/community/doc.md
 https://www.iobroker.com/docs/community/docmarkdown.md
 https://www.iobroker.com/docs/community/project.md
@@ -164,10 +168,12 @@ https://www.iobroker.com/docs/licenses/cloud.md
 https://www.iobroker.com/docs/licenses/README.md
 https://www.iobroker.com/docs/logic/blockly.md
 https://www.iobroker.com/docs/logic/examples.md
+https://www.iobroker.com/docs/logic/fbd.md
 https://www.iobroker.com/docs/logic/help.md
 https://www.iobroker.com/docs/logic/javascript.md
 https://www.iobroker.com/docs/logic/nodered.md
 https://www.iobroker.com/docs/logic/README.md
+https://www.iobroker.com/docs/logic/recipes.md
 https://www.iobroker.com/docs/logic/typescript.md
 https://www.iobroker.com/docs/privacy-google-photos.md
 https://www.iobroker.com/docs/privacy.md
@@ -253,6 +259,7 @@ https://www.iobroker.com/adapters/apcups
 https://www.iobroker.com/adapters/apg-info
 https://www.iobroker.com/adapters/apple
 https://www.iobroker.com/adapters/apsystems-ez1
+https://www.iobroker.com/adapters/aquaclean-bridge
 https://www.iobroker.com/adapters/artnet
 https://www.iobroker.com/adapters/artnet-recorder
 https://www.iobroker.com/adapters/assistant
@@ -454,7 +461,6 @@ https://www.iobroker.com/adapters/geofency
 https://www.iobroker.com/adapters/gira-iot
 https://www.iobroker.com/adapters/go-e
 https://www.iobroker.com/adapters/go-e-charger
-https://www.iobroker.com/adapters/go-e-wallbox
 https://www.iobroker.com/adapters/goodwe
 https://www.iobroker.com/adapters/goodwe-pv
 https://www.iobroker.com/adapters/goodwe-sems
@@ -501,6 +507,8 @@ https://www.iobroker.com/adapters/history
 https://www.iobroker.com/adapters/hm-rega
 https://www.iobroker.com/adapters/hm-rpc
 https://www.iobroker.com/adapters/hmip
+https://www.iobroker.com/adapters/home-guard
+https://www.iobroker.com/adapters/home3d
 https://www.iobroker.com/adapters/homeconnect
 https://www.iobroker.com/adapters/homee
 https://www.iobroker.com/adapters/homekit-controller
@@ -650,7 +658,6 @@ https://www.iobroker.com/adapters/miio
 https://www.iobroker.com/adapters/mikrotik
 https://www.iobroker.com/adapters/milight
 https://www.iobroker.com/adapters/milight-smart-light
-https://www.iobroker.com/adapters/mill-local
 https://www.iobroker.com/adapters/millheater
 https://www.iobroker.com/adapters/miner
 https://www.iobroker.com/adapters/minuaru
@@ -834,6 +841,7 @@ https://www.iobroker.com/adapters/schoolfree
 https://www.iobroker.com/adapters/schulportal-hessen
 https://www.iobroker.com/adapters/schwoerer-ventcube
 https://www.iobroker.com/adapters/script-restore
+https://www.iobroker.com/adapters/sdui
 https://www.iobroker.com/adapters/sehybrid
 https://www.iobroker.com/adapters/seko
 https://www.iobroker.com/adapters/selverf

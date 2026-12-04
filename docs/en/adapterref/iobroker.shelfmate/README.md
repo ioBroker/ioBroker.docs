@@ -82,13 +82,20 @@ Missing ingredients can be put on the shopping list directly. What is already in
 - Capture barcodes with the phone camera or a scanner
 - Create and print QR codes for storage locations
 - Print EAN and QR labels in your own sizes, for example 50 × 30 mm
-- Labels for shelves, boxes, the freezer (with a free text line, for example the weight) and opened products; an EAN label and a freezer label with EAN and freezing date can also be printed from the product page
+- Labels for shelves, boxes, the freezer (with a free text line, for example the weight) and opened products; an EAN label and a freezer label with EAN and freezing date can also be printed from the product page; a dialog lets you change the freezing date (today by default) and the second line
 - Choose which labels the app offers
 - Code library: save your own codes (for example from other scanners or apps), print them as labels and choose which of the control codes go into the PDF
 - Scanner mode for stocking in and out without the web app open; scanners with a USB dongle or Bluetooth are read directly on the ioBroker host
 - Repeated scans (three or more) trigger actions you choose: stock in at the last location, mark as empty, put on the shopping list and more
 - Counting mode: every scan stocks in one piece without a location, three scans are three pieces
 - Do a stocktaking by product list or by scanner
+
+### Offers
+- Reads the offers of Kaufland, REWE, Lidl, EDEKA, PENNY, HIT and ALDI itself (public pages; REWE through the interface of the REWE app with your own certificate, or without one through the pickup shop); stores are found by postal code
+- Shows the offers of your products in the overview, the Tasks page and the product details; every product has its own search (words, and/or, regex, pack size)
+- View "All offers" with search and filters for shop, category and start
+- Shopping-list button for offers: product name and note (brand, label, shop, price) are split, the offer picture goes to Bring too
+- Optional link to the offer scripts (REWE, Kaufland) for existing setups
 
 ### Overview and notifications
 
@@ -300,9 +307,15 @@ It explains the web app, storage locations, product groups, minimum stock, best-
 Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfisch88/ioBroker.shelfmate/issues).
 
 ## Changelog
-### **WORK IN PROGRESS**
-- New: codes made of letters and digits (Amazon FNSKU like X001R86CKT, shop article numbers; 6 to 20 characters) are accepted as product codes; the product is created as "New product" plus the code" to be renamed once, no online search
-- Fixed: labels of scales with a store's own number (for example 2806 for carrots at REWE) are recognised; the product is created as "New product 2806" to be renamed once, the number is remembered
+### 0.7.0 (2026-12-04)
+- New: offers of seven shops (Kaufland, REWE, Lidl, EDEKA, PENNY, HIT, ALDI), store search by postal code, offer pictures
+- New: "Offers" page and view "All offers" with search, filters and shopping-list button (name and note split)
+- New: offer search with and/or, regex and plain text mixed
+- New: offers in the Bring list (note, picture, updates)
+- New: freezer labels (with and without EAN) with a dialog for date and second line
+- Changed: tile view removed, better layout on wide screens and in landscape
+- Fixed: length of Bring notes, counting of scans, many small offer fixes
+- Fixed: adapter timers (repochecker S5005, S5051)
 
 ### 0.6.0 (2026-11-18)
 - New: the action for two scans is configurable (for example two scans = open, three scans = take out); new action "Take out"; one scan stays stock in

@@ -83,6 +83,18 @@ The raw value moves by a few units, so read it after the kettle stood still for 
 - (sadam6752-tech) Fix: command states are confirmed only after the kettle accepted the command; invalid temperatures are not sent
 - (sadam6752-tech) Water level only measured while the kettle is idle and cold, calibration with two or three points (optional empty kettle) in the instance settings, new state `kettle.water_level_raw`
 - (copilot) Adapter requires node.js >= 22 now
+### 1.0.12 (2026-12-04)
+* Optional third calibration point for the empty kettle
+* Treat 127 °C as kettle off the base
+* Fix connection handling and water level
+* Update from template: X0000-setupAutomergeDependabot
+* Update from template: X0000-updateNodeJsAtTestAndRelease-22to26
+* chore(deps): bump @iobroker/adapter-core from 3.3.2 to 3.4.3
+* chore(deps): bump actions/setup-node from 6 to 7
+* chore(deps): bump actions/checkout from 6 to 7
+* chore(deps): bump ioBroker/testing-action-check from 1 to 2
+* Update from template: W0086-updateTsconfigNode
+
 ### 1.0.11 (2026-11-03)
 * chore(deps-dev): bump @types/node from 25.9.8 to 25.9.9
 

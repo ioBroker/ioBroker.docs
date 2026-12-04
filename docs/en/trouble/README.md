@@ -1,10 +1,10 @@
 ---
 title: Introduction
-lastChanged: 09.09.2026
+lastChanged: 04.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/trouble/README.md
-hash: mo6AgE5gRLGRDrQBQNCSncZDophHCjq/9wR5KwSYrpM=
+hash: PlXB+MGhcJen/Dy8NTRR4OJIWi//ZCUBplwncQ4iSBM=
 ---
 # ioBroker Troubleshooting - Comprehensive Guide
 
@@ -67,7 +67,7 @@ curl -sLf https://iobroker.net/install.sh | bash -
 
 **What the installation script does:**
 
-- Automatically creates the user`iobroker`
+- Automatically creates the user `iobroker`
 - Install the correct Node.js version
 - Set up all necessary directories and permissions.
 - Installs basic adapter (Admin, Discovery)
@@ -82,7 +82,7 @@ curl -sLf https://iobroker.net/install.sh | bash -
 
 ### 4. **Work with the right user**
 
-**Understanding the user concept:** ioBroker runs under its own system user named`iobroker` , **not** as root. This is a critical security aspect.
+**Understanding the user concept:** ioBroker runs under its own system user named `iobroker`, **not** as root. This is a critical security aspect.
 
 **User hierarchy:**
 
@@ -105,7 +105,7 @@ curl -sL https://iobroker.net/fix.sh | bash -
 
 **Things you should NEVER do:**
 
-- ioBroker with`sudo iobroker ...` carry out
+- ioBroker with `sudo iobroker ...` carry out
 - Working as root user is required for normal ioBroker operations.
 - Manually "repair" file permissions with chmod 777
 
@@ -113,10 +113,11 @@ curl -sL https://iobroker.net/fix.sh | bash -
 
 **Understanding compatibility:**
 
-- **js controller 7.x** : Node.js 18.x, 20.x, 22.x, 24.x
+- **js-controller 7.x**: Node.js 18.x, 20.x, 22.x, 24.x, and 26.x as of 7.2.4
 - **js controller 6.x** : Node.js 18.x, 20.x, 22.x
 - **js controller 5.x** : Node.js 16.x, 18.x, 20.x
 - **Outdated versions** : Node.js versions below 20.x are end-of-life.
+- **The adapters require more than the js-controller**: Admin 8 requires Node.js 22, and the current versions of admin, javascript, devices, iot, cloud and socketio require **22.19 or newer**. **Node.js 24** is recommended. For details, see [Node.js Update](/docs/install/updatenode.md)
 
 **Correctly update Node.js:**
 
@@ -150,7 +151,7 @@ SSH (Secure Shell) is the standard way to manage ioBroker systems:
 
 - **Windows** : Use PuTTY or Windows Terminal
 - **macOS/Linux** : Use the built-in terminal app
-- **Connection** :`ssh benutzername@IP-adresse`
+- **Connection** : `ssh benutzername@IP-adresse`
 
 ### Backup strategy from the start
 
@@ -197,7 +198,7 @@ sudo journalctl -u iobroker -f
 
 ### 3. Root privileges as a "solution"
 
-- **Problem** :`sudo` Place before ioBroker commands if something isn't working
+- **Problem** : `sudo` Place before ioBroker commands if something isn't working
 - **Solution** : Find the cause, don't forcefully "fix" the symptom.
 
 ### 4. Follow outdated instructions

@@ -265,6 +265,11 @@ Messenger adapters that can only send (e.g. WhatsApp, Signal, Pushover) cannot b
 - A message that the messenger adapter delivers twice is answered once.
 - Long answers are split into several messages.
 - **Telegram:** Markdown of the model is sent as Telegram HTML (bold, italic, code, links).
+- **Telegram buttons:** a pressed inline button arrives in `communicate.request` like a message. pi-agent ignores it:
+  its own confirmation buttons are answered through `ask`, buttons of other adapters and scripts are theirs. A button
+  is recognized by the raw update (`communicate.requestRaw`, setting "Store raw request" of the telegram adapter) or,
+  without it, by its data such as `movieswipe:lampa:123` (a name, a colon, no spaces); a typed message of that shape
+  is ignored too.
 - **MAX** (adapter `max` 0.1.12 or newer): answers are plain text. In a private dialog the answer goes to the user, in
   a group to the group. MAX has no "ask", so a confirmation sends callback buttons; the pressed button comes back as
   `communicate.request`, is answered with `answerCallback` and never reaches the model.
@@ -654,6 +659,10 @@ the last copy.
     ### **WORK IN PROGRESS**
 -->
 
+### 0.13.1 (2026-12-03)
+
+- (sadam6752-tech) Telegram: a pressed inline button of another adapter or script (e.g. the poster buttons of movieswipe) is no longer answered as a chat message; the telegram adapter writes the button data to `communicate.request` like a message
+
 ### 0.13.0 (2026-12-02)
 
 - (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.5.2 to 1.7.0 together: newer models of the providers (e.g. GPT-6.2 Sol and Astra for OpenAI), more temporary provider errors are retried, and fixes of the providers
@@ -673,10 +682,6 @@ the last copy.
 
 - (sadam6752-tech) Code mode: `send_to` gives a script the answer of the adapter as a value, `{sent, instance, answer, note}`, instead of the text "Sent. Answer of …: {…}"; a script read `stations` of that text and found none. The chat keeps the text
 - (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.5.0 to 1.5.2 together
-
-### 0.12.6 (2026-11-21)
-
-- (sadam6752-tech) A request the model could not answer names the cause: "Request not answered (model_error: <error text of the model API>)" instead of only "model_error", in the chat, in the answer of sendTo and in the log
 
 Older changes are listed in CHANGELOG_OLD.md.
 

@@ -323,11 +323,11 @@ Webhooks: the adapter starts a small web server (port 29170 or the next free por
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-
-### **WORK IN PROGRESS**
+### 1.0.5 (2026-12-04)
 
 - (Schimi1983) Device names for Tedee Dry Contact and Door Sensor (device types 6 and 8)
 - (Schimi1983) @iobroker/testing updated to 6.3.4
+
 ### 1.0.4 (2026-11-28)
 
 - (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help

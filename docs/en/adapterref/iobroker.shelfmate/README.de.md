@@ -78,7 +78,7 @@ Fehlende Zutaten lassen sich direkt auf die Einkaufsliste setzen. Was bereits vo
 - Barcodes mit der Smartphone-Kamera oder einem Scanner erfassen
 - QR-Codes für Lagerorte erstellen und drucken
 - EAN- und QR-Etiketten in eigenen Größen drucken, zum Beispiel 50 × 30 mm
-- Etiketten für Regale, Boxen, Gefrierfach (mit freier Textzeile, zum Beispiel dem Gewicht) und geöffnete Produkte; ein EAN-Etikett und ein Gefrier-Etikett mit EAN und Einfrierdatum lassen sich auch auf der Produktseite drucken
+- Etiketten für Regale, Boxen, Gefrierfach (mit freier Textzeile, zum Beispiel dem Gewicht) und geöffnete Produkte; ein EAN-Etikett und ein Gefrier-Etikett mit EAN und Einfrierdatum lassen sich auch auf der Produktseite drucken; ein Fenster erlaubt, das Einfrierdatum (standardmäßig heute) und die zweite Zeile zu ändern
 - Code-Bibliothek: eigene Codes speichern, als Etikett drucken und wählen, welche Steuer-Codes ins PDF kommen
 - Einstellen, welche Etiketten in der App angeboten werden
 - Zähl-Modus: Jeder Scan lagert ohne Lagerort ein Stück ein, drei Scans sind drei Stück
@@ -87,6 +87,13 @@ Fehlende Zutaten lassen sich direkt auf die Einkaufsliste setzen. Was bereits vo
 - Mehrfach scannen löst frei wählbare Aktionen aus (am letzten Lagerort einlagern, als leer markieren, auf die Einkaufsliste setzen und mehr)
 - Unbekannte Barcodes werden im Scanner-Modus automatisch angelegt (Daten von Open Food Facts) und bei fehlenden Daten zum Ergänzen vorgemerkt
 - Inventur per Produktliste oder Scanner durchführen
+
+### Angebote
+- Liest die Angebote von Kaufland, REWE, Lidl, EDEKA, PENNY, HIT und ALDI selbst (öffentliche Seiten; REWE über die Schnittstelle der REWE-App mit eigenem Zertifikat oder ohne Zertifikat über den Abholmarkt); Märkte werden per Postleitzahl gefunden
+- Zeigt die Angebote deiner Produkte in der Übersicht, auf der Aufgabenseite und in den Produktdetails; jedes Produkt hat seine eigene Suche (Wörter, und/oder, Regex, Packungsgröße)
+- Ansicht „Alle Angebote“ mit Suche und Filtern für Shop, Kategorie und Start
+- Einkaufslisten-Knopf für Angebote: Produktname und Notiz (Marke, Bezeichnung, Shop, Preis) werden getrennt, das Angebotsbild geht ebenfalls zu Bring
+- Optionale Verknüpfung mit den Angebots-Skripten (REWE, Kaufland) für bestehende Setups
 
 ### Übersicht und Benachrichtigungen
 

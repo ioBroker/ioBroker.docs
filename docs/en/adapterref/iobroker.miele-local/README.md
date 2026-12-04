@@ -77,6 +77,7 @@ Every appliance becomes one device with its serial number as the ID. Below it:
 | `remainingSeconds`, `elapsedSeconds` | to the second, if enabled |
 | `estimatedEndTime` / `estimatedEndTimeText` | projected finish (timestamp in ms / `HH:MM`) |
 | `progress` | programme progress in % (elapsed / (elapsed + remaining)), 0 while nothing runs |
+| `remainingEstimated` | `true` while remaining time, elapsed time, end time and progress are estimated by the adapter (see below) |
 | `temperature`, `targetTemperature` (plus zones 2 and 3) | temperatures |
 | `signalDoor`, `signalInfo`, `signalFailure` | door and signal flags |
 | `mobileStart` | MobileStart enabled on the appliance (third element of `RemoteEnable`) |
@@ -118,6 +119,19 @@ command; the adapter acknowledges every command, the reason for a failure is in 
 command makes sense in the current state and is supported by the appliance - the device cards show
 their buttons with them, VIS can do the same.
 
+**Remaining time that stands still.** Some appliances report the remaining time only once, when
+the programme starts, and never update it in `/State` while display and app count down (seen on
+the tumble dryer TE100CWP). If the first values of a running programme (status 5, remaining time
+> 0, elapsed time 0) stay unchanged for at least 3 minutes and at least two further polls, the
+adapter counts down by itself: initial remaining time minus the running time by the clock, never
+below 0 (at 0 the device card shows "almost finished", the progress bar stays at 99 % and the end
+time is "now"). Elapsed time, end time and progress follow. Appliances that count by themselves are
+never estimated, even if they hold a remaining time for a while later in the programme. After an
+adapter restart during an estimate it continues seamlessly. `state.remainingEstimated` is `true` meanwhile, and the device card
+marks the remaining time with "≈". During a pause the estimate stands still; at the end of the
+programme, when switched off or as soon as the appliance reports new values itself, the appliance
+values apply again.
+
 ### `info` — what the appliance is
 
 `connected`, `techType`, `fabNumber`, `matNumber`, `deviceType`, `xkmType`, `xkmVersion`,
@@ -126,7 +140,9 @@ their buttons with them, VIS can do the same.
 
 `localControl` is derived from `xkmType` and tells you at a glance whether the appliance can be
 controlled locally: `no` for the read-only EK057 class (every DOP2 write answers 404), `yes` for
-the EK057S class (DOP2 and commands accepted), `unknown` for other or missing module types.
+the EK057S class (DOP2 and commands accepted), `unknown` for other or missing module types. If the
+module type says nothing, a completed leaf scan in which not a single address answered (and at
+least one was rejected with 404) also sets `no`: such a module does not speak DOP2 at all.
 
 ### `eco` — energy and water
 
@@ -367,6 +383,13 @@ engineering work of the projects `MieleRESTServer` (akappner),
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.7.2 (2026-12-04)
+- (GermanBluefox) The TCP ports of the push listener (`pushPort`, only with push enabled) and of the Miele time server (`timeServerPort`/`timeServerBind`, only when it is enabled) are reported to js-controller 8 once they listen (`common.declareUsedResources`). js-controller lists them per host and warns when a port is used twice; older js-controller versions are not affected
+
+### 0.7.1 (2026-12-04)
+- (SmarthomeElektroniker) Remaining time that stands still is now estimated: some appliances (e.g. the tumble dryer TE100CWP) report the remaining time in `/State` only at the start of the programme and never count it down. If the first values of a running programme (elapsed time 0) stay unchanged for at least 3 minutes and two further polls, the adapter counts down by the clock (never below 0, paused during a pause, the appliance's own values win as soon as they change). Elapsed time, end time and progress follow; the new state `state.remainingEstimated` and a "≈" line on the device card show that the values are estimated. Thanks to Merlin123 for the field report and the debug log
+- (SmarthomeElektroniker) `info.localControl` is `no` instead of `unknown` when the leaf scan has completed and not a single address answered, even if `xkmType` is empty (such a module does not speak DOP2). Thanks to Merlin123
+
 ### 0.7.0 (2026-12-03)
 - (SmarthomeElektroniker) Control: on **HTTP 404** the comment `c` of a rejected command now states clearly that the module offers no local DOP2 control (read-only, EK057 class) instead of the misleading „is MobileStart enabled?“ question. Other HTTP errors keep the MobileStart hint. Thanks to gr2m for the detailed field report (Issue #25)
 - (SmarthomeElektroniker) New state `info.localControl`, derived from `xkmType`: `no` for the read-only EK057 class, `yes` for the EK057S class (DOP2 and commands accepted), `unknown` otherwise — so you can see at a glance whether your appliance is locally controllable

@@ -72,8 +72,10 @@ A live picture of your plant on a web page, drawn from the values the adapter re
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 0.2.4 (2026-12-03)
 
+- (SeaSpotter) statistics: compressors the unit does not have no longer get states (before, `stats.runtime.compressor2` to `4` were created with constant zeros on every unit); a compressor appears once its status register answers, states of absent ones are removed with "remove inactive states" switched on
+- (SeaSpotter) statistics: the operating hours and starts counted by the adapter are now named "since adapter start" (ids unchanged); next to them `hours_lifetime` and `starts_lifetime` show the Navigator's own lifetime values (compressor stage N, defrost hours) from its "System Informationen" page; needs the web interface (Navigator 2.0). Software version, controller online time, second heat generator and runtime by operating state are in `web.system`
 - (SeaSpotter) statistics: state ids of the external meters may contain umlauts and hyphens (for example `0_userdata.0.Wärmepumpe.WP-Gesamt_P`); before, such an id was rejected as invalid and the source was switched off
 - (SeaSpotter) the Navigator's "not available" values (-1, the word 0xFFFF, 65534 of the external pump demands) are no longer logged as warnings about out-of-range values
 

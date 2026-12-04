@@ -91,6 +91,7 @@ This adapter would not have been possible without the great work of @foxriver76 
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (@GermanBluefox) The used port is reported to js-controller 8, which warns when a port is used twice
 * (meistermopper) update @iobroker/testing to 6.3.4 (#132)
 
 ### 1.1.0 (2026-11-22)

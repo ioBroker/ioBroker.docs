@@ -22,6 +22,7 @@ chapters: {"pages":{"en/adapterref/iobroker.e3oncan/README.md":{"title":{"en":"i
 ## Table of contents
 
 - [Overview](#overview)
+- [What's new in v1.5.0](#whats-new-in-v150)
 - [What's new in v1.4.0](#whats-new-in-v140)
 - [What's new in v1.3.0](#whats-new-in-v130)
 - [What's new in v1.2.0](#whats-new-in-v120)
@@ -32,6 +33,7 @@ chapters: {"pages":{"en/adapterref/iobroker.e3oncan/README.md":{"title":{"en":"i
   - [Step 2 – Device scan and energy meter detection](#step-2--device-scan-and-energy-meter-detection)
   - [Step 3 – Data point scan](#step-3--data-point-scan)
   - [Step 4 – Assignments and schedules](#step-4--assignments-and-schedules)
+- [Bus guard](#bus-guard)
 - [Bus topology analysis and plant profile](#bus-topology-analysis-and-plant-profile)
 - [e3oncan datapoints tab](#e3oncan-datapoints-tab)
 - [Reading data points](#reading-data-points)
@@ -62,6 +64,14 @@ Which modes are available depends on your device topology. See the [device topol
 
 > Important parts of this adapter are based on the [open3e](https://github.com/open3e) project.
 > A Python-based collect-only implementation using MQTT is available at [E3onCAN](https://github.com/MyHomeMyData/E3onCAN).
+
+---
+
+## What's new in v1.5.0
+
+- **Bus guard:** The adapter sends no requests while another device is programming a control unit (commissioning, software update), e.g. on the internal CAN bus of Vitocal 200-A ie. The function is the same as in open3e and open3e-esp32. It is switched on by default; the state is shown in `info.busguard`, the settings are on the **CAN Adapter** tab. With the gateway, the gateway's own bus guard is shown and used. See [Bus guard](#bus-guard).
+- **Names of heating circuits** (DIDs 627–634) are decoded in any length up to 40 bytes, also after renaming in ViCare, and can be written. On some devices (e.g. Vitodens) these names were stored as raw `06xx_DeviceSpecific` data points so far. They are switched on adapter start to `06xx_CentralHeating…CircuitName` - **please check scripts using the old names**. Details see [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#work-in-progress).
+- Further changes see [Changelog](#changelog).
 
 ---
 
@@ -213,6 +223,23 @@ If the device scan detected E380 or E3100CB energy meters, a card for each detec
 Press **Save & Close** when done. Check the object tree to verify that data is being collected.
 
 ---
+
+## Bus guard
+
+The identifier of a UDS request on the CAN bus says which device is addressed, not who is asking. On the internal CAN bus of some devices (e.g. Vitocal 200-A ie), the controller of the system talks UDS to the other units itself. During commissioning and software updates it opens sessions, starts routines, resets units and downloads data to them. A request of the adapter in the middle of such a transfer reaches the same receiver and may disturb it.
+
+The bus guard watches all diagnostic messages on the UDS bus (CAN IDs `0x680`–`0x6FF`) and keeps the adapter quiet:
+
+- **Programming of a control unit** (session change, reset, routine, download by another device): nothing is sent until the bus has been free of such messages for the **hold time** (default 10 minutes). Each further message of this kind extends the hold. Cyclic reads are skipped, not caught up later. Writes are refused with a warning in the log. A device scan or data point scan is aborted; the list of devices and the data points of the last complete scan are kept unchanged.
+- **Ordinary requests of another device**: before the adapter sends a request to the same device, it waits for a gap of 150 ms, at most 1.5 s.
+
+The guard is switched on by default, also on the external bus, where it normally never becomes active. It can be switched off and the hold time can be changed on the **CAN Adapter** tab. After the start of the adapter, it listens for 2 s before the first request; before a scan it must have listened for at least 10 s. A hold survives a restart of the adapter.
+
+The state is shown in `info.busguard`: `state` (`free`/`hold`), the service and CAN ID that caused the hold (`sid`, `id`), `since`, `until`, `remaining` and counters. Press `info.busguard.release` to end a hold early when you know the commissioning run is over. The next programming message starts a new hold.
+
+With an **open3e-esp32 gateway** the gateway's own bus guard protects the bus. The adapter shows its state in `info.busguard` and forwards `release` to the gateway. Requests refused by the gateway are treated the same way as above.
+
+The bus guard is the same as in open3e and open3e-esp32 (same classification and parameters). One difference: the adapter waits for a gap only after traffic to the device it is about to address, because it reads several devices in parallel. Even with the bus guard, it is still recommended to stop the adapter during commissioning or a software update: the guard cannot foresee the first message of such a run.
 
 ## Bus topology analysis and plant profile
 
@@ -437,7 +464,9 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
 * (MyHomeMyData) Update of list of data points for E3 devices to versions 20261128 (common) and 20261127 (variants): circuit names 627–634 and DIDs 873, 875, 876 (hygiene program of the ViCare app) are marked as writable (`rw`), details see [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#work-in-progress)
 * (MyHomeMyData) Text data points (e.g. circuit names) containing a NUL character are not written
 * (MyHomeMyData) Gateway: a device scan that did not complete (e.g. the gateway restarted during its scan) is reported as failed, incl. the reset reason reported by the gateway; the list of devices is not changed. Short periods without answer of the gateway (up to 30 s) are tolerated
+* (MyHomeMyData) Bus guard: no requests while another device is programming a control unit (commissioning, software update), e.g. on the internal CAN bus of Vitocal 200-A ie. Same function as in open3e and open3e-esp32; state in `info.busguard`, settings on the CAN Adapter tab. With the gateway, its own bus guard is shown and used. Details see [Bus guard](#bus-guard)
 * (MyHomeMyData) Fix: invalid data point numbers (e.g. typo `[627.628,629]` in `cmnd.udsReadByDid`, or in the list of data points of a schedule) created states with an empty folder name. Such commands are ignored now with a warning; invalid entries of a schedule are skipped
+* (MyHomeMyData) Fix: with the gateway, a data point scan was reported as stopped (no progress for 10 s) when the scan result of the gateway contained no data points for a device
 * (MyHomeMyData) Fix: after a data point scan, writing was refused ("Writing not allowed") until the adapter was restarted
 
 ### 1.4.0 (2026-11-25)

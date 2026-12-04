@@ -1,10 +1,10 @@
 ---
 title: Widget sets
-lastChanged: 09.09.2026
+lastChanged: 04.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/viz/widgetsets.md
-hash: vg0SEIbi7Aa/cXZFCzx+jh42kY6p2VXaplMY64PGPss=
+hash: LT0vdnyTm/MhEczaPJfmlsanol0xmFtGrmJHp5MT1v0=
 ---
 # Widget sets
 
@@ -112,13 +112,9 @@ Weather forecast and complete heating control: room overview, time profiles, win
 
 News and feeds on the user interface, optionally as a list, ticker or individual message.
 
-5 Widgets · oweitman · last updated 07/2026 ·[`vis-2-widgets-rssfeed`](/adapters/vis-2-widgets-rssfeed)
+The widgets have been included in the `rssfeed` adapter itself since version 6.0, so a separate widget set is no longer needed. rssfeed 6.0 requires vis-2 from 2.20 onwards.
 
-### ovarian
-
-A single widget that freely formats the content of a data point, intended as a tool for custom solutions.
-
-1 Widget · oweitman · last updated 10/2025 ·[`vis-2-widgets-ovarious`](/adapters/vis-2-widgets-ovarious)
+5 widgets · oweitman · last updated 11/2026 · [`rssfeed`](/adapters/rssfeed)
 
 ### Sweet Home 3D
 
@@ -132,12 +128,12 @@ Displays a floor plan drawn with SweetHome 3D as a spatial model and controls li
 
 These sentences are only meaningful in conjunction with the adapter of the same name; they represent its data and serve no other purpose.
 
-| Sentence                                                                                                                                          | Belongs to                                       | Status  |
-| ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------- |
-| ![Sigenergy](media/widgets/vis-2-widgets-sigenergy.jpg)[`vis-2-widgets-sigenergy`](../../de/viz/adapters/vis-2-widgets-sigenergy)                             | Sigenergy inverters and storage systems          | 09/2026 |
-| ![Radar trap](media/widgets/vis-2-widgets-radar-trap.jpg)[`vis-2-widgets-radar-trap`](../../de/viz/adapters/vis-2-widgets-radar-trap)                         | Speed camera and route warnings from`radar-trap` | 12/2024 |
-| ![Automatic Feeder](media/widgets/vis-2-widgets-automatic-feeder.jpg)[`vis-2-widgets-automatic-feeder`](../../de/viz/adapters/vis-2-widgets-automatic-feeder) | Automatic feeder`automatic-feeder`               | 09/2026 |
-| [`vis-2-widgets-tibberlink`](/adapters/vis-2-widgets-tibberlink)                                                                                  | Electricity prices from`tibberlink`              | 07/2026 |
+| Sentence                                                                                                                                           | Belongs to                                       | Status  |
+| -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ------- |
+| ![Sigenergy](media/widgets/vis-2-widgets-sigenergy.jpg) [`vis-2-widgets-sigenergy`](../../de/viz/adapters/vis-2-widgets-sigenergy)                             | Sigenergy inverters and storage systems          | 09/2026 |
+| ![Radar-Trap](media/widgets/vis-2-widgets-radar-trap.jpg) [`vis-2-widgets-radar-trap`](../../de/viz/adapters/vis-2-widgets-radar-trap)                         | Speed camera and route warnings from `radar-trap` | 12/2024 |
+| ![Automatic Feeder](media/widgets/vis-2-widgets-automatic-feeder.jpg) [`vis-2-widgets-automatic-feeder`](../../de/viz/adapters/vis-2-widgets-automatic-feeder) | Automatic feeder `automatic-feeder`               | 09/2026 |
+| [`vis-2-widgets-tibberlink`](/adapters/vis-2-widgets-tibberlink)                                                                                   | Electricity prices from `tibberlink`              | 07/2026 |
 
 ## Sentences from vis 1
 
@@ -175,7 +171,7 @@ Tiles in the style of a control room: lamps, shutters, doors, temperatures, each
 
 ![inventwo Design](../../de/viz/media/widgets/vis-inventwo.jpg)
 
-A fully designed package with its own visual language, from which a complete dark interface can be built. It continues to be maintained and now also includes components for vis-2.
+A fully designed overall package with its own visual style, from which a complete dark interface can be built. It continues to be maintained, but it is only for vis 1: since vis-2 2.15.8, these widgets no longer work in vis-2. For vis-2 there is a separate set, `vis-2-widgets-inventwo`, see [inventwo widgets](/docs/viz/widgets-inventwo.md).
 
 jkvarel · last updated 06/2026 · [detailed description](/docs/viz/widgets-inventwo.md) ·[`vis-inventwo`](/adapters/vis-inventwo)
 
@@ -227,7 +223,7 @@ Pipes, pumps, valves and connecting lines. Intended for schematic drawings of a 
 
 ![Time and weather](../../de/viz/media/widgets/vis-timeandweather.jpg)
 
-Analog and digital clocks, date, sunrise and sunset times, and a multi-day weather forecast with a changing background image. Requires a weather adapter, for example.`daswetter` or`weatherunderground` .
+Analog and digital clocks, date, sunrise and sunset times, and a multi-day weather forecast with a changing background image. Requires a weather adapter, for example. `daswetter` or `weatherunderground`.
 
 8 widgets · bluefox · last updated 07/2022 ·[`vis-timeandweather`](/adapters/vis-timeandweather)
 
@@ -235,7 +231,7 @@ Analog and digital clocks, date, sunrise and sunset times, and a multi-day weath
 
 ![Weather](../../de/viz/media/widgets/vis-weather.jpg)
 
-A more detailed weather presentation with trend curves, also based on`daswetter` or`weatherunderground` .
+A more detailed weather presentation with trend curves, also based on `daswetter` or `weatherunderground`.
 
 1 Widget · René G. · last 10/2025 ·[`vis-weather`](/adapters/vis-weather)
 
@@ -264,7 +260,7 @@ Three sentences with a similar purpose. Which one is suitable is primarily a mat
 | [`vis-history`](/adapters/vis-history) Table and bar chart of recorded values | ![History](../../de/viz/media/widgets/vis-history.jpg) | 10/2019 |
 | [`vis-bars`](/adapters/vis-bars) : simple bar graphs                          | ![Bars](../../de/viz/media/widgets/vis-bars.jpg)       | 05/2017 |
 
-The adapters are needed for correct diagrams.`echarts` or`flot` the better choice; both bring their own building blocks for vis.
+The adapters are needed for correct diagrams. `echarts` or `flot` the better choice; both bring their own building blocks for vis.
 
 ### maps
 

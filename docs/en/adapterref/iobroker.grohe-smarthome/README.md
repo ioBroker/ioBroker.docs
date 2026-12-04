@@ -46,7 +46,10 @@ Ideas and Concept came from the Home-Assistant Integration **ha-grohe_smarthome*
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.8.1 (2026-12-04)
+* (patricknitsch) Web component: the info dialog uses the width of the dialog (two columns)
+* (patricknitsch) Device Manager and web component: small cards as in the Shelly adapter, every function under its own icon with a small dialog, compact info view
+* (patricknitsch) Agents (MCP, e.g. pi-agent) can ask the adapter for help: it describes its states and controls
 * (patricknitsch) Fix repository checker warnings W5042 and W8905: build script moved to `scripts/`, Dependabot also covers `src-webcomponents/`
 
 ### 0.8.0 (2026-11-19)
@@ -76,13 +79,6 @@ Ideas and Concept came from the Home-Assistant Integration **ha-grohe_smarthome*
 ### 0.7.0 (2026-08-05)
 * (patricknitsch) Isolate per-appliance errors during polling so one broken device doesn't abort the whole poll cycle
 * (patricknitsch) Add app-matching remaining filter sensor for Grohe Blue (`remainingFilterApp`)
-
-### 0.6.0 (2026-06-05)
-* (copilot) Fixes Repo Checker
-* (copilot) Change Raw-States to Bump Funktion for Debugging(see Doc.)
-* (copilot) Fixes Problems Error 404
-* (copilot) New functions for Grohe with Snooze, Withdrawal and Sprinkler
-* (copilot) Extend Documentation
 
 **Older entries can be found in CHANGELOG_OLD.md.**
 

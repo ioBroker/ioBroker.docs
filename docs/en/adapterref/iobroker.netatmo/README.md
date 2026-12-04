@@ -115,9 +115,11 @@ The `homeId` is the name of the top folder of your home in the objects tab, the 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 4.4.1 (2026-12-03)
 * (@Schimi1983) README: test badge shows the master branch, translation badge removed (the adapter is not translated on Weblate)
 * (@Schimi1983) README: picture links of doorbell and cameras are only valid for a few hours
+* (@Schimi1983) The adapter no longer runs in compact mode: the start in compact mode failed, the instance ran twice and restarted about every 30 seconds with a new login each time (#313)
+* (@Schimi1983) Tests run on macOS again (Node.js 24), a failing test no longer cancels the others
 
 ### 4.4.0 (2026-12-02)
 * (@Schimi1983) Weather station and Home Coach: the update is timed about one minute after the device has sent new values to Netatmo. Before, the values could be up to 10 minutes old when they were fetched; the number of requests stays the same
@@ -134,10 +136,6 @@ The `homeId` is the name of the top folder of your home in the objects tab, the 
 
 ### 4.2.1 (2026-12-02)
 * (@Schimi1983) README and configuration: "access data" used consistently, cameras (persons at home, event types) described
-
-### 4.2.0 (2026-12-02)
-* (@Schimi1983) Configuration and README: which devices need own access data is described correctly (doorbell, smoke and CO alarm, camera live stream)
-* (@Schimi1983) chai and mocha removed from devDependencies (included in `@iobroker/testing`)
 
 Older changes: CHANGELOG_OLD.md
 

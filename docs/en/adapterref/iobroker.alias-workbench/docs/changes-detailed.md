@@ -11,6 +11,8 @@ Deutsch: [aenderungen-ausfuehrlich.md](/#/docs/adapterref/iobroker.alias-workben
 
 ## Not yet released
 
+## 0.15.0 (2026-12-03)
+
 * **Short view.** After clicking a device, the workbench now shows a summary by default: what it recognised the device as, room, function, place and name (the same fields as before), a traffic light from the checks, and a preview of how the alias will look in the object browser — new rows green, changed ones orange, removed ones struck through, with the device's current values. If everything fits, "Create alias" right below the preview is all that is left; next to it are "Checks" and "I need to set more". Template box, pattern choice, MQTT card and the row list are still there: the switch **Short | Detail** at the top right shows today's view unchanged.
 
   **Why.** The forum and other feedback said more than once that the workbench overwhelms on first opening: template box, pattern choice, MQTT card, twenty rows of roles and formulas, all at once. Normally none of it is needed — the workbench sets template, roles, formulas, name, room and function itself. Ricardo reviewed a mock-up as an HTML page on 25.11.2026 and decided: tree on the left unchanged, a summary on the right, "Save as template" hidden in the short view, a switch to today's view.

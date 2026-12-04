@@ -237,6 +237,11 @@ train it twice.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.17.0 (2026-12-04)
+* (@GermanBluefox) ESPHome satellites with an encrypted API (Noise, `api: encryption: key:`, e.g. TECHO5 on an Echo Dot 2) can connect: new column "Encryption key" in the ESPHome device table (#54)
+* (@GermanBluefox) Piper: the voices come from the tag `v1.0.0` of rhasspy/piper-voices. On `main` German `thorsten` and four other default voices are now in the format of Piper 1.5, and the bundled Piper crashed on them ("Phonemes must be one codepoint"); such a stored voice is replaced at the next start (#55)
+* (@GermanBluefox) ESPHome satellites can be found in the network: a search button below the ESPHome device table lists the devices (mDNS), says which ones are voice satellites and adds them to the table. A satellite that stays offline is looked for by its MAC, and its row follows it to a new address ("Follow address changes", on by default)
+
 ### 1.16.3 (2026-12-02)
 * (@GermanBluefox) MCP tools (`@iobroker/mcp-server` 1.10.4): searching the adapter repository and the list of adapter updates work with js-controller 8, which keeps the content of the adapter repositories as files; before they found no adapter there
 
@@ -249,12 +254,6 @@ train it twice.
 ### 1.16.0 (2026-11-29)
 * (@GermanBluefox) Gender of the voice: the table "Voice per answer language" has a column "Voice gender", and the assistant speaks of itself in the form of its voice (a female Russian voice says «я сделала», not «я сделал») — in the instructions of the cloud LLM and pi-agent and in the fixed Russian answers
 * (@GermanBluefox) "Automatic" takes the gender from the voice list of Azure and AWS, or from the name of a known voice (OpenAI, Piper, Gemini, ElevenLabs, HeyGen and Kokoro on OpenRouter); the log tells at the start what was found
-
-### 1.15.2 (2026-11-28)
-* (@sadam6752-tech) Measurement and window questions are answered by the rules only when they ask nothing more: "how much does the temperature vary in deserts?" or a place that is no room of the house goes to the LLM instead of getting the values of every room. Common room words find a room named in another language (the Russian word for kitchen finds the room named in German), in their own forms only
-* (@sadam6752-tech) A Russian answer with German device names is spoken by the Russian voice, an English sentence with a Russian name by the English one
-* (@GermanBluefox) Announcements: `tts.text` and `satellites.<id>.tts` are acknowledged (`ack: true`) once a satellite got the text; an announcement nobody received stays unacknowledged
-* MCP tools (`@iobroker/mcp-server` 1.10.1): `set_object` no longer deletes the protected settings of an instance (e.g. the login and password of cloud and iot) and stores a new password (`encryptedNative`) encrypted
 
 ## License
 

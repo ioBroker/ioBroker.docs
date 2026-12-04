@@ -163,6 +163,19 @@ If the API endpoint is unreachable or returns an error, user-friendly messages a
 A **Retry** button is shown when model loading fails, allowing you to retry without closing the dialog.
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Fixed: the mirror directory kept the `.ts` file of a TypeScript script that was deleted, renamed or moved; a script that changes between JavaScript and TypeScript now gets a file with the matching extension
+
+### 10.7.0 (2026-12-04)
+* (@GermanBluefox) Recipes in JavaScript and TypeScript: the editor applies, updates and exports them like Blockly recipes; a placeholder in code becomes a complete value, e.g. `"hm-rpc.0.ABC.1.STATE"` ([docs](docs/en/recipes.md))
+* (@GermanBluefox) Fixed: "Export as recipe" named a state input after the device, when a state was chosen instead of its device
+
+### 10.6.4 (2026-12-04)
+* (@GermanBluefox) Updated packages
+
+### 10.6.3 (2026-12-03)
+* (@GermanBluefox) Fixed: the AI chat stopped with "toLowerCase is not a function" when an object in the installation has a name or role that is not a text (e.g. a number)
+
 ### 10.6.2 (2026-11-30)
 * (@GermanBluefox) Fixed: the editor asked "Some blocks were updated. Reload admin?" whenever an instance was started or stopped (#2469)
 * (@GermanBluefox) FBD: PID starts at YMIN and its integral part does not run beyond YMIN/YMAX (#2470)
@@ -176,15 +189,6 @@ A **Retry** button is shown when model loading fails, allowing you to retry with
 * (@GermanBluefox) Version 10.6.0 was not published on npm, this release contains its changes
 * (@GermanBluefox) Editor: recipes, ready-made automations from the catalog ioBroker.recipes: apply one with your own devices, update it to a new version with a comparison and a warning about local changes, detach it, or export a Blockly script as a recipe ([docs](docs/en/recipes.md))
 * (@GermanBluefox) Fixed: a variable in the time field of the Blockly blocks "pause", "timeout" and "interval" became `NaN` since 10.1.0. The adapter warns about scripts saved that way (#2471)
-
-### 10.6.0 (2026-11-19)
-* (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
-
-### 10.5.5 (2026-11-17)
-* (@GermanBluefox) Editor: log lines are kept when the script list or the log is hidden/shown (#2462)
-
-### 10.5.4 (2026-11-15)
-* (@GermanBluefox) Function block diagrams: a STATE_OUT is no longer shown as deviating when the state holds the value with float precision only (#2461)
 
 ## License
 The MIT License (MIT)

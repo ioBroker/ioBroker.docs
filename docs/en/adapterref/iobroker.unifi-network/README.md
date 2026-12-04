@@ -81,18 +81,23 @@ Tests against a real controller and recorded fixtures:
     npm run record:events
     ```
 
+    Writes to `test/fixtures/local/<version>/events/{handled,ignored,unknown}/`, file names `event-<KEY>.json` and `message-<name>.json`. Fixtures in the old flat `events/` layout are no longer read and can be deleted.
+
     - `-- --only=<ids>`: only the listed scenarios, comma-separated (ids in `tools/eventScenarios.ts`)
     - `-- --missing`: only scenarios without a fixture, existing files are kept
     - `-- --destructive`: also scenarios that delete data on the controller
     - `-- --dry-run`: only shows which files would be written
     - `-- --no-anonymize`: stores the raw data without anonymization
 
-4. Record unknown events (interactive, `q` + Enter saves, Ctrl+C aborts):
+4. Record all real-time events, known and unknown (`q` + Enter or Ctrl+C saves):
 
     ```bash
-    npm run record:events:unknown
+    npm run record:all
     ```
 
+    Writes to `test/fixtures/local/<version>/events/{handled,ignored,unknown}/`. Enter at the prompt uses 15 minutes.
+
+    - `-- --missing`: only writes files that do not exist yet
     - `-- --dry-run`: only shows which files would be written
     - `-- --no-anonymize`: stores the raw data without anonymization
 
@@ -113,6 +118,10 @@ Fixtures are stored in `test/fixtures/local/` and are git-ignored, as they conta
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (Scrounger) Network >= 11.x types adopted
+- (Scrounger) dependencies updated
+
 ### 1.6.4 (2026-11-30)
 - (Scrounger) dependencies updated
 

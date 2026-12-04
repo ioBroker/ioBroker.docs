@@ -393,6 +393,24 @@ Two widgets for the device manager:
   `Show` = `Journal` the dialog shows the alarm cycles, reaches into the archived months if it is
   allowed to, and exports what it shows as a CSV file.
 
+### Web components
+The same views as web components (`common.webComponents`, built from `src-webcomponents/` into
+`admin/webcomponents/`), so that Aura, vis-2, the device manager, admin and every other host can show them. Each
+one has its manifest next to its module; its name is the name of its native widget, so vis-2 and the device manager
+offer their own widget where they have one.
+
+- `<iob-eventlist-events>` (**Events**): the event list as a table. Settings: the instance, the number of rows, the
+  state IDs to filter by, which columns are shown and their titles.
+- `<iob-eventlist-last-event>` (**Last event**): the newest event of the list or of the filter, a click shows the
+  list in a dialog. Settings: the instance, a name, the filter, the rows of the dialog, value and duration.
+- `<iob-eventlist-alarms>` (**Alarms**): in a small box the tile with the worst standing alarm, from 360 × 240 px on
+  the counters, the standing alarms, the events and the alarm journal (the setting `Layout` can fix one of the two).
+  A click on the tile shows the lists in a dialog. The settings are those of the vis-2 widget `Alarms and events`:
+  what is shown, the level filter, the ID filter, the columns, the journal with its archived months and the CSV
+  export, and whether a click on an alarm acknowledges it.
+- `<iob-eventlist-pdf>` (**PDF**): a button that creates the PDF of the list (`triggerPDF`) and opens it, from
+  `/eventlist/report.pdf` (web) or `/files/eventlist/report.pdf` (admin). Settings: the instance and the text.
+
 ### PDF generation
 There is a possibility to generate a PDF document with all events.
 
@@ -491,7 +509,7 @@ The generated report will be stored for instance 0 in `eventlist/report.pdf`, bu
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 3.1.0 (2026-12-04)
 * (@GermanBluefox) Added devices widget
 * (@GermanBluefox) Added messages with levels, coming and going, and acknowledgement
 * (@GermanBluefox) Added delays, hysteresis, groups, flapping protection, suppression and horn for the messages
@@ -527,6 +545,11 @@ The generated report will be stored for instance 0 in `eventlist/report.pdf`, bu
 * (@GermanBluefox) Translated the whole GUI into all eleven languages, the words of the messages included
 * (@GermanBluefox) Fixed: a click into the first rows of the event list opened the dialog of a toolbar button instead of selecting the row. The text of the button had a line box of 336 pixels and hung invisibly over the table
 * (@GermanBluefox) Fixed the alarm mode, that was switched off by every restart
+* (@GermanBluefox) Added web components for Aura and other hosts (`common.webComponents`): `<iob-eventlist-events>`, `<iob-eventlist-last-event>`, `<iob-eventlist-alarms>` and `<iob-eventlist-pdf>`
+* (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
+* (@GermanBluefox) An alarm that waits for its acknowledgement flashes its level, as in a control room: the chip changes every half second between filled and framed, all of them in step, in `<iob-eventlist-alarms>`, in the vis-2 widget and in the widget of the device manager. Who asked the system for less motion gets a frame inside the chip instead
+* (@GermanBluefox) The counter strip above the alarms says how many warnings stand as well, between `active` and `events`, in `<iob-eventlist-alarms>`, in the vis-2 widget and in the widget of the device manager - as the tab of the admin did already
+* (@GermanBluefox) Updated packages
 
 ### 3.0.0 (2026-09-04)
 * (@GermanBluefox) Updated packages
@@ -545,90 +568,6 @@ The generated report will be stored for instance 0 in `eventlist/report.pdf`, bu
 ### 2.0.0 (2023-10-12)
 * (bluefox) Caught errors by subscribe
 * (bluefox) Minimum node.js version is 16
-
-### 1.2.4 (2023-05-17)
-* (bluefox) Just the packages were updated
-
-### 1.2.3 (2023-03-16)
-* (bluefox) Corrected the edit of the event sources
-* (bluefox) Added possibility to use default texts for string values like for booleans
-
-### 1.2.2 (2022-12-27)
-* (bluefox) Corrected web page loading in web adapter
-
-### 1.2.1 (2022-12-23)
-* (bluefox) Updated GUI packages
-
-### 1.2.0 (2022-11-12)
-* (bluefox) Fixed error with edit of the state settings
-* (bluefox) Added possibility to use default texts for string values like for booleans
-
-### 1.1.1 (2022-10-12)
-* (bluefox) Fixed icons of devices
-* (bluefox) Migrated GUI to `mui5`
-* (bluefox) Allowed the editing of list name
-* (Hirsch-DE) corrected events without a unit
-
-### 1.0.1 (2022-06-22)
-* (bluefox) Added preparations for ioBroker cloud
-
-### 1.0.0 (2022-06-20)
-* (bluefox) Allowed working behind reverse proxy
-
-### 0.5.5 (2022-04-23)
-* (Apollon77) Fix a crash issue
-* (Apollon77) Add Sentry also for the Node.js part
-
-### 0.5.4 (2022-02-14)
-* (bluefox) Corrected the image paths
-
-### 0.5.3 (2022-02-13)
-* (bluefox) Corrected the error with "changes only" option
-* (bluefox) Added possibility to use icons with custom events
-
-### 0.4.4 (2021-06-24)
-* (bluefox) Corrected the warning for js-controller 3.x
-
-### 0.4.3 (2021-04-19)
-* (bluefox) Added the support for Admin5
-
-### 0.4.2 (2020-12-05)
-* (bluefox) Added possibility to add multiple states
-* (bluefox) Moved the duration to the previous state
-* (bluefox) Support for multiple instances
-
-### 0.4.0 (2020-11-10)
-* (bluefox) Added setting of even/odd background for widget
-* (bluefox) Added filter
-
-### 0.2.9 (2020-10-20)
-* (bluefox) Corrected error in GUI by disabling of state
-* (bluefox) Implemented the deletion of events from the event list
-
-### 0.2.8 (2020-10-14)
-* (bluefox) Corrected error in pdf settings  
-* (bluefox) Implemented the recalculation of the relative time every 10 seconds
-
-### 0.2.6 (2020-09-25)
-* (bluefox) Corrected error in pdf creation
-
-### 0.2.5 (2020-09-24)
-* (bluefox) Extended icon selector
-
-### 0.2.1 (2020-09-21)
-* (bluefox) Vis-widget was corrected
-
-### 0.1.3 (2020-09-15)
-* (bluefox) Implemented the alarm mode and messengers
-
-### 0.0.3 (2020-09-08)
-* (bluefox) Objects with states are supported now
-
-### 0.0.2 (2020-09-07)
-* (bluefox) initial commit
-
-### 0.0.1
-* (bluefox) initial release
 
 ## License
 MIT License

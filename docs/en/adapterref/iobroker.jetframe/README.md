@@ -174,6 +174,10 @@ This adapter is intended exclusively for private, informational, non-commercial 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (@GermanBluefox) The port of the web server is reported to js-controller 8, which warns when a port is used twice
+
 ### 2.0.4 (2026-12-01)
 
 - (backfisch88) Fixed: overflight is no longer shown as takeoff or landing.

@@ -120,7 +120,8 @@ The tab "Remote control" of the settings shows a remote control: power, Wake-on-
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.2.1 (2026-12-04)
+- (GermanBluefox) The port of the TV (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
 - (Gaspode69) Fixed app discovery on TVs that cannot handle concurrent REST requests
 - (GermanBluefox) The pairing token is no longer written to the log (startup config, websocket URL, getToken)
 
@@ -152,9 +153,6 @@ The tab "Remote control" of the settings shows a remote control: power, Wake-on-
 ### 1.1.0 (2024-04-26)
 * (mcm1957) Adapter requires node.js >= 18 and js-controller >= 5 now
 * (mcm1957) Dependencies have been updated
-
-### 1.0.0 (2023-09-30)
-- (mcm1957) An official release has been created
 
 ## License
 

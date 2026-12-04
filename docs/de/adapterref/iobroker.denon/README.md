@@ -25,7 +25,7 @@ Logos oder Marken und werden von diesen nicht unterstützt.
 
 1. Am Receiver im Menü „Netzwerk“ → „Netzwerk-Strg.“ auf **„Immer ein“** stellen (Details [unten](#netzwerkeinstellungen-am-av-receiver)).
 2. In ioBroker im Reiter „Adapter“ nach **denon** suchen und auf „+“ klicken.
-3. In der Instanz die IP-Adresse des Receivers eintragen (oder aus der Liste der gefundenen Geräte wählen) und speichern.
+3. In der Instanz die IP-Adresse des Receivers eintragen (gefundene Receiver werden darunter angezeigt) und speichern.
 4. Nach wenigen Sekunden ist `info.connection` grün und unter `denon.0` erscheinen die Datenpunkte deines Receivers.
 
 Mehr ist nicht nötig. Welche Datenpunkte angelegt werden, hängt vom Modell ab: Der Adapter legt nur an, was dein Receiver auch kann.
@@ -55,7 +55,7 @@ Normalerweise muss nur die IP-Adresse eingetragen werden.
 
 | Einstellung | Bedeutung |
 |---|---|
-| IP-Adresse des Receivers | z. B. `192.168.1.50` (IPv6 und Hostname gehen auch). Solange die Instanz läuft, werden gefundene Receiver vorgeschlagen. Die Suche findet nur Geräte im selben Netz wie ioBroker, sonst die Adresse von Hand eintragen. |
+| IP-Adresse des Receivers | z. B. `192.168.1.50` (IPv6 und Hostname gehen auch). Solange die Instanz läuft, werden gefundene Receiver unter dem Feld angezeigt. Die Suche findet nur Geräte im selben Netz wie ioBroker, sonst die Adresse von Hand eintragen. |
 | Aktualisierungsintervall (ms) | Wie oft Werte gelesen werden, die der Receiver nicht selbst meldet (z. B. Sleep-Timer). Standard 7000 = alle 7 Sekunden |
 | Pause zwischen Befehlen (ms) | Nur erhöhen, wenn der Receiver Befehle verpasst. Standard 100, mindestens 50 |
 | Port | Immer 23. Nur für einen Seriell-Netzwerk-Wandler ändern |
@@ -117,6 +117,9 @@ Version 2.0 ist mit einem Denon AVR-X2200W getestet. Tester haben sie erfolgreic
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 2.0.5 (2026-12-03)
+* (Schimi1983) configuration page: plain IP field, found receivers are shown below it; fixes the page freezing and not being saveable together with other changes
+
 ### 2.0.4 (2026-11-24)
 * (Schimi1983) new states for the Bluetooth transmitter (headphones): `main.audio.bluetoothTransmitter`, `bluetoothOutput`, `bluetoothLevel`
 
@@ -132,12 +135,6 @@ Version 2.0 ist mit einem Denon AVR-X2200W getestet. Tester haben sie erfolgreic
 * (Schimi1983) value lists are updated with extendObject instead of setObject, old workflow file removed (#451)
 * (Schimi1983) Marantz Cinema: option lines (`OPINF…`) are no longer logged as unhandled
 * (Schimi1983) audio signal code 12 is shown as "No signal" (Marantz Cinema sends it in standby)
-
-### 2.0.0 (2026-11-17)
-* (Schimi1983) **Breaking change:** complete rework of the adapter. All states have new names (e.g. `zoneMain.powerZone` → `main.power`), the old object tree is deleted on the first start. Scripts, VIS and aliases must be adjusted, see "Upgrade from 1.x" in the README
-* (Schimi1983) stable connection with automatic reconnect, new configuration page, input names from the receiver, states only for functions the receiver supports
-* (Schimi1983) requires Node.js 22.19 or newer, js-controller 7.2.5 or newer and admin 8.3.5 or newer
-* (Schimi1983) adapter is now maintained by iobroker-community-adapters
 
 Older changes can be found in CHANGELOG_OLD.md
 

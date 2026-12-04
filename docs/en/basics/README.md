@@ -1,10 +1,10 @@
 ---
 title: ioBroker Basics
-lastChanged: 07.09.2026
+lastChanged: 04.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/basics/README.md
-hash: j/xHK7VMB2gNjs6dnX8/dlP8eBAtXqb5Ax/QKo+81ro=
+hash: bnDOe453PeW3Tc6ZGr3qF8uWFEzhbD2cv9YE4s/FTnA=
 ---
 # ioBroker Basics
 
@@ -33,7 +33,7 @@ A special feature of ioBroker is that tasks **can** be distributed across multip
 
 An ioBroker server can be installed on almost any hardware. The only requirement is that a current version of [Node.js](https://nodejs.org/en/download/) is available for the respective operating system.
 
-ioBroker recommends the LTS version **Node.js 22.** Odd-numbered Node.js versions must not be used. See [Installing Node.js](/docs/install/nodejs.md) for details.
+!> ioBroker recommends the LTS version **Node.js 24**. Node.js 22 is still permitted, but only from **22.19** onwards. Odd-numbered Node.js versions must not be used. Details can be found under [Installing Node.js](/docs/install/nodejs.md).
 
 The minimum requirements are 2 GB of RAM and 32 GB of storage; 4 GB (ideally 6 to 8 GB) of RAM and 64 GB of storage are recommended. A Raspberry Pi 4 is sufficient for testing; less is needed as an additional host for a few adapters in a multi-host system. The complete table can be found under [Requirements](/docs/install/requirements.md) .
 

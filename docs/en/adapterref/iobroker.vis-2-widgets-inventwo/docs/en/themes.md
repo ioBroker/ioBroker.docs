@@ -119,7 +119,7 @@ For the Universal widget the group has four additional settings. **Theme backgro
 | **Card** | Theme value **Card** | **Shadow color (cards)** |
 | **None (own background)** | The theme does not set the background; the widget keeps its own background (e.g. a transparent icon button) | The theme sets no shadow |
 
-**Active state** sets how the theme shows the active state: state 1 of a button with one state (e.g. "this view is open" or "light on"), the active button in the mode **Separated buttons**. The setting only appears in these two cases; widgets with several states keep their own state colors.
+**Active state** sets how the theme shows the active state: every state of a single button (e.g. "this view is open" or "light on"; with several states all of them alike), the active button in the mode **Separated buttons**. The setting only appears if the widget has at least one state. To make a state stand out (e.g. "fault" in red), enter own colors in that state; empty fields keep following the theme.
 
 | Option | Background | Icon | Text |
 |---|---|---|---|
@@ -133,6 +133,8 @@ For the Universal widget the group has four additional settings. **Theme backgro
 In the inactive state the icon gets the color **Icons / content**, separated buttons use the background **Tiles & buttons**. The click feedback always uses **Accent**, **Icons on accent** and **Text on accent**.
 
 If a field already has an own value (e.g. `contentColor1 = var(--iw-accent)`), it wins here too. For a new selection to take effect, clear the own values with **Reset own values**.
+
+When you add a state, vis-2 enters default colors into it (background `rgb(69,86,24)`, shadow color `rgb(0,0,0)`). These are own values too. For the new state to follow the theme, clear these fields or click **Reset own values**.
 
 ### What the theme controls per widget
 

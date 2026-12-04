@@ -1,10 +1,10 @@
 ---
 title: Node.js и npm
-lastChanged: 13.10.2025
+lastChanged: 04.12.2026
 translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/install/nodejs.md
-hash: enuwLHxRKfPclZLhbmvJFhPgpFTZneilCawzZjVN/ws=
+hash: bE3J393FzJfbmNJ3WDzc2uV05fAGkyfYSp7hcfoV7z4=
 ---
 # Node.js и npm
 
@@ -14,7 +14,7 @@ ioBroker и его адаптеры написаны преимуществен�
 
 Рекомендуются дистрибутивы на основе Debian и Ubuntu.
 
-В настоящее время ioBroker рекомендует использовать версию **Node.js 22** с долгосрочной поддержкой (LTS). Использовать версии с нечетными номерами не рекомендуется.
+!> В настоящее время ioBroker рекомендует LTS-версию **Node.js 24** (с конца сентября 2026 года). Node.js 22 по-прежнему разрешён, но должен быть версии не ниже **22.19**: текущие версии admin, javascript, devices, iot, cloud и socketio требуют именно её. Нечётные версии использовать нельзя.
 
 ## Стандартное обновление Node.js
 
@@ -24,12 +24,12 @@ ioBroker и его адаптеры написаны преимуществен�
 iobroker nodejs-update
 ```
 
-Эта команда автоматически загружает и устанавливает рекомендуемую версию **Node.js 22** с долгосрочной поддержкой (LTS) и соответствующий npm.
+Эта команда автоматически загружает и устанавливает рекомендуемую LTS-версию **Node.js 24**, а также подходящий npm.
 
-Если вы хотите переключиться именно на другую версию (например, Node.js 24), укажите желаемую версию в качестве параметра:
+Если вы хотите перейти на другую версию (например, Node.js 22), укажите нужную версию в качестве параметра. Допустимые значения: 22, 24 и 26:
 
 ```
-iobroker nodejs-update 24
+iobroker nodejs-update 22
 ```
 
 ## Альтернативный способ ручной установки
@@ -37,8 +37,8 @@ iobroker nodejs-update 24
 Если требуется ручная установка или определенная версия, используйте репозиторий Nodesource:
 
 ```
-curl -sL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+curl -sL https://deb.nodesource.com/setup_24.x | sudo -E bash -
 sudo apt-get install -y nodejs
 ```
 
-Для другой версии,`setup_22.x` соответственно (например,`setup_24.x` ).
+Для другой версии, `setup_24.x` соответственно (например, `setup_22.x`).

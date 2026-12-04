@@ -14,10 +14,18 @@ jarvis - just another remarkable vis
 [![open bugs](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20is%3Aopen%20label%3A%22bug%20%3Abug%3A%22%20-label%3A%22%23status%3A%20ready-to-test%20%3Aheavy_check_mark%3A%22%20-label%3A%22%23status%3A%20waiting-for-feedback%20%3Ahourglass%3A%22%20&label=open%20bugs&color=red)](https://github.com/Zefau/ioBroker.jarvis/issues?q=is%3Aissue+is%3Aopen+label%3A%22bug+%3Abug%3A%22+-label%3A%22%23status%3A+implemented-locally+%3Ahammer_and_wrench%3A%22+-label%3A%22%23status%3A+ready-to-test+%3Aheavy_check_mark%3A%22+-label%3A%22%23status%3A+waiting-for-feedback+%3Ahourglass%3A%22+)
 [![in testing or waiting for feedback](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20is%3Aopen%20label%3A%22%23status%3A%20ready-to-test%20%3Aheavy_check_mark%3A%22%2C%22%23status%3A%20waiting-for-feedback%20%3Ahourglass%3A%22%20&label=in%20testing%20or%20waiting%20for%20feedback&color=green)](https://github.com/Zefau/ioBroker.jarvis/issues?q=is%3Aissue+is%3Aopen+label%3A%22%23status%3A+ready-to-test+%3Aheavy_check_mark%3A%22%2C%22%23status%3A+waiting-for-feedback+%3Ahourglass%3A%22+)
 
-## Anleitung / Installation / Hilfe
-Siehe [Linksammlung im Wiki](https://github.com/Zefau/ioBroker.jarvis/wiki).
+## Guide / Installation / Help
+See the [link collection in the wiki](https://github.com/Zefau/ioBroker.jarvis/wiki).
 
 ## Changelog
+
+### v4.0.0-alpha.13 (2025-11-19)
+
+- No changelog available for this release.
+
+### v3.2.0-rc.5 (2024-09-14)
+
+- No changelog available for this release.
 
 ### v3.2.0-alpha.39 (2024-01-07)
 
@@ -204,7 +212,7 @@ SyntaxError: Unexpected token t in JSON at position 142
 - Allow styling of Device body and label ([#612](https://github.com/Zefau/ioBroker.jarvis/issues/612))
 
 **Modul Chart**
-- *Anmerkung:* Das Modul `Chart` (aus v2) wurde in v3 in `HistoryGraph` umbenannt. Das neu eingeführte Modul `Chart` in v3 erlaubt den Vergleich von verschiedenen Datenpunkt-Wertern (keine historischen Werte mehr; hierfür ist nun `HistoryGraph` zu nutzen).
+- *Note:* The Chart module (from v2) was renamed to HistoryGraph in v3. The new Chart module in v3 compares data-point values (not historical values; use HistoryGraph for historical data).
 - Migrate from Chart.js to Apache ECharts ([#282](https://github.com/Zefau/ioBroker.jarvis/issues/282))
 - Rework / dense Chart layout ([#446](https://github.com/Zefau/ioBroker.jarvis/issues/446))
 - Bar graph ([#427](https://github.com/Zefau/ioBroker.jarvis/issues/427))

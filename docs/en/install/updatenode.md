@@ -1,20 +1,22 @@
 ---
 title: Update NodeJS
-lastChanged: 09.09.2026
+lastChanged: 04.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/install/updatenode.md
-hash: spIj11/tZoz1oXvUP0RBUpJQaCBUTljoe/g9uZhcDB8=
+hash: BeZwETvOoOO6sYHdEXp6FMJtdQ94g5rKeoa+eRBNRJQ=
 ---
 # Node.js Update
 
-| js-controller | Node.js                      | npm                      |
-| ------------- | ---------------------------- | ------------------------ |
-| < 4.x         | 12.x, 14.x, 16.x             | 6.x                      |
-| 4.x           | 12.x, 14.x, 16.x             | 6.x, 7.x, 8.x            |
-| 5.x           | 16.x, 18.x, 20.x             | 8.x, 9.x                 |
-| **6.x**       | **18.x, 20.x, 22.x**         | **8.x, 9.x, 10.x**       |
-| **7.x**       | **18.x, 20.x, 22.x, (24.x)** | **8.x, 9.x, 10.x, 11.x** |
+| js-controller | Node.js                                       | npm                      |
+| ------------- | --------------------------------------------- | ------------------------ |
+| < 4.x         | 12.x, 14.x, 16.x                              | 6.x                      |
+| 4.x           | 12.x, 14.x, 16.x                              | 6.x, 7.x, 8.x            |
+| 5.x           | 16.x, 18.x, 20.x                              | 8.x, 9.x                 |
+| **6.x**       | **18.x, 20.x, 22.x**                          | **8.x, 9.x, 10.x**       |
+| **7.x**       | **18.x, 20.x, 22.x, 24.x, 26.x (from 7.2.4)** | **8.x, 9.x, 10.x, 11.x** |
+
+!> The table shows what the js-controller itself runs on. The adapters now require more: Admin from version 8 requires **Node.js 22**, and the current versions of **admin, javascript, devices, iot, cloud and socketio** require **Node.js 22.19 or newer**. Admin from 8.1.0 and javascript from 10.4.0 also require **js-controller 7.2.5**. The order when updating is therefore: first Node.js, then the js-controller, then the adapters.
 
 ## Why is it necessary to update this?
 
@@ -24,14 +26,15 @@ ioBroker does not work without Node.js; details can be found under [Architecture
 As is common with many open-source technologies, Node.js is evolving rapidly.\
 &#x20;Updates that improve **stability** and **security** , or even add **new features** , are released regularly.
 
-Node.js 22.x is the current recommended version for ioBroker installations. This version has been in Active Long Term Support (LTS) status since October 2024 and will be supported until April 2027. The ioBroker community has officially recommended this version, and the **\`iob nodejs-update\`** command automatically installs the recommended version.
+Node.js 24.x has been the official recommendation for ioBroker installations since 29.09.2026 ([announcement in the forum](https://forum.iobroker.net/topic/85467/node-js-24-ist-jetzt-offiziell-empfohlen)). This version has been LTS since October 2025 and will be supported until April 2028.
+The command **iob nodejs-update** installs this recommended version when no other version is specified.
 
-Node.js 24.x has also been LTS since October 2025 and will be supported until April 2028. It works, but is not yet the general recommendation: Until all adapters have been tested for it, 22.x remains the safer option.
+Node.js 22.x is still allowed and will be supported until April 2027, but it must be at least **22.19**. If you are still running 22, you do not need to switch immediately, but you should plan the move to 24.
 
 **When switching Node.js versions, certain prerequisites must be checked and corrected beforehand if necessary.\
 &#x20;It is important to pay attention to the paths in which the installation is located.**
 
-Node.js 18.x has been end-of-life since April 2025 and no longer receives security updates. **Node.js 22.x is the recommended LTS version.** Administrators using version 8 and later require Node.js 22 anyway.
+!> Node.js 18.x has been end-of-life since April 2025 and no longer receives security updates. **Node.js 24.x is the recommended LTS version.** Admin from version 8 requires Node.js 22 in any case, and many current adapters require Node.js 22.19.
 
 #### Recommended update methods
 
@@ -84,7 +87,7 @@ This usually terminates all processes. However, to be on the safe side, you shou
 
 The next step is to update Node.js to the desired new version. However, the update process differs depending on the installed operating system; see the instructions.
 
-The Node Package Manager, or Node Package Manager for short`npm` , is also automatically updated.
+The Node Package Manager, or Node Package Manager for short `npm`, is also automatically updated.
 
 #### 7 - Check version and paths
 
@@ -96,7 +99,7 @@ Since installing Node.js, as mentioned earlier, makes some changes to the system
 
 #### 9 - Start ioBroker
 
-Some JavaScript modules contain components that need to be compiled. This process occurs during installation. Compiling these modules binds them to the Node.js version. After an update, these components must therefore be recompiled. Since js-controller version 3.0, an attempt is made to detect adapters containing such components and automatically perform a rebuild. This process can take some time, and the affected adapters may restart multiple times. This can be observed in the log file. The easiest way to do this is in a terminal using...`iob logs --watch | uniq` .
+Some JavaScript modules contain components that need to be compiled. This process occurs during installation. Compiling these modules binds them to the Node.js version. After an update, these components must therefore be recompiled. Since js-controller version 3.0, an attempt is made to detect adapters containing such components and automatically perform a rebuild. This process can take some time, and the affected adapters may restart multiple times. This can be observed in the log file. The easiest way to do this is in a terminal using... `iob logs --watch | uniq`.
 
 <details>
 <summary>Automatische Rebuilds</summary>
@@ -141,7 +144,7 @@ A log file might look like this (even after all rebuild attempts).
 
 There are other error messages as well, but they all boil down to the same thing. The simplest option is then to rebuild manually in the **correct** directory. In that case, look for the directory containing "bindings" - above, it's _/opt/iobroker/node\_modules/serialport/node\_modules/bindings..._ in newer versions, it might be something like _/opt/iobroker/node\_modules/serialport/node\_modules/@serialport/bindings_ .
 
-Then change to this directory and`npm install --omit=dev` Run the command. Then restart the adapter.
+Then change to this directory and `npm install --omit=dev` Run the command. Then restart the adapter.
 
 Another case involves adapters with a canvas module (e.g., echarts or Mihome-vacuum) where problems can occur.
 
@@ -164,8 +167,8 @@ type -p nodejs node npm npx corepack && nodejs -v && node -v && npm -v && npx -v
 /usr/bin/npm
 /usr/bin/npx
 /usr/bin/corepack
-v22.x.x
-v22.x.x
+v24.x.x
+v24.x.x
 10.x.x
 10.x.x
 0.x.x
@@ -222,13 +225,13 @@ sudo pkill -f "io\."
 
 #### 6 - Node.JS Update
 
-**Method A: ioBroker's own update command (Recommended for 2025)**
+**Method A: ioBroker's own update command (recommended)**
 
 ```bash
-# Direktes Update auf empfohlene Version (22.x)
+# Direktes Update auf die empfohlene Version (24.x)
 iob nodejs-update
 
-# Oder spezifische Version
+# Oder eine bestimmte Version (erlaubt sind 22, 24 und 26)
 iob nodejs-update 22
 ```
 
@@ -237,13 +240,13 @@ iob nodejs-update 22
 - Details about [Node.js](https://github.com/nodesource/distributions#installation-instructions)
 
 ```
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
 sudo apt install -y nodejs
 ```
 
-- For other Node.js versions, simply add the following to the URL:`22` replace it with the other version number.
+- For other Node.js versions, simply add the following to the URL: `24` replace it with the other version number.
 
-**As of October 2025, version 22.x of Node.js is recommended for ioBroker!**
+!> **Since the end of September 2026, version 24.x of Node.js has been recommended for ioBroker!** If you stay on 22.x, you need at least 22.19.
 
 !> **Odd-numbered Node.js versions must not be used.**
 
@@ -271,12 +274,12 @@ iobroker start
 
 Node.js is updated by running the Windows Installer.
 
-**Recommended steps for Windows (2025):**
+**Recommended steps for Windows:**
 
-1. Download **the latest Node.js Windows Installer** from [nodejs.org](https://nodejs.org) (version 22.x LTS)
+1. **Download the current Node.js Windows installer** from [nodejs.org](https://nodejs.org) (version 24.x LTS)
 2. **Stop ioBroker** via services management or command line
 3. **Run the installer** (automatic update)
-4. **Run ioBroker Fixer:**`iobroker fix`
+4. **Run ioBroker Fixer:** `iobroker fix`
 5. **Start ioBroker**
 
 **Alternative for Windows:** Windows Subsystem for Linux (WSL2) with Ubuntu and then follow the Linux instructions.
@@ -306,7 +309,7 @@ iobroker rebuild --install
 
 This command performs a complete reinstallation of all Node modules and should resolve most problems after a Node.js update.
 
-### Common problems (2025)
+### Common problems
 
 **"nodejs is NOT correctly installed"**
 
@@ -315,7 +318,7 @@ This command performs a complete reinstallation of all Node modules and should r
 iobroker fix
 
 # Falls das nicht hilft, Node.js neu installieren
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
 sudo apt install -y nodejs
 ```
 

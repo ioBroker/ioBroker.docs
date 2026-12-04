@@ -76,67 +76,68 @@ Enable push notifications to be informed about device events. Messages are sent 
 
 ## Device Manager
 
-The adapter integrates with the ioBroker **Device Manager**. Select a registered Grohe device to open its tile.
+The adapter integrates with the ioBroker **Device Manager**: one small card per Grohe appliance, as in the Shelly adapter.
 
-### Device tile
+### Device card
 
-Each tile shows live status indicators and key measurements at a glance.
+The card shows live status indicators and the key measurements in small text. Below them, every function of the appliance has its own icon (see [Functions](#functions)).
 
-| Device | Status indicators | Tile values |
-|---|---|---|
-| **Grohe Sense** | Online, WiFi quality, Battery | Temperature, Humidity, Battery |
-| **Grohe Sense Guard** | Online, WiFi quality, Valve warning | Water temperature, Flow rate, Pressure, Daily consumption, Open / close valve |
-| **Grohe Blue** | Online, WiFi quality | CO₂ remaining, Filter remaining, Last measurement |
+| Device | Status indicators | Card values | Function icons |
+|---|---|---|---|
+| **Grohe Sense** | Online, WiFi quality, Battery | Temperature, Humidity (as text without a bar, value at loading the cards) | – |
+| **Grohe Sense Guard** | Online, WiFi quality, Valve warning | Water temperature, Flow rate, Pressure, Daily consumption | Valve, Pipe check, Snooze, Water limit, Sprinkler mode |
+| **Grohe Blue** | Online, WiFi quality | CO₂ remaining, Filter remaining (as text without a bar, value at loading the cards), Last measurement | Dispense, Reset CO₂, Reset filter |
 
-### Detail view (Info tab)
+### Detail view
 
-Click the tile to open the detail view. The **Info** tab shows:
+Click the card to open the detail view: a compact list as in the Shelly adapter – every point in bold with its value when the view opens (✓ / ✗ for yes / no, points without a value are left out; the appliance ID can be copied), sub-points (notification time, CO₂ and filter in litres) small and dimmed below their point. It shows
 
 - Appliance ID, device type, online status, update available, WiFi quality
 - Latest notification message and timestamp
 - Device-specific measurements (see per-device sections below)
 
-### Detail view (Controls tab)
+### Functions
 
-The **Controls** tab is available for Grohe Sense Guard and Grohe Blue devices. It is organized in function groups, each separated by a divider.
+Each icon opens a small dialog for its function, with a coloured bar above every part, or asks for a confirmation. The functions write the same `controls.*` states as scripts do. While the appliance is offline, they only show a message.
 
-**Grohe Sense Guard – Controls tab:**
+**Grohe Sense Guard:**
 
-| Group | Controls |
+| Icon | Dialog |
 |---|---|
-| **Valve control** | Open valve button, Close valve button |
-| **Pressure measurement** | Start button *(valve must be closed – see note below)* |
-| **Snooze** | Active indicator (read-only), Duration input (1–240 min), Start snooze button, Stop snooze button |
-| **Water limits** | Withdrawal amount limit input (0–2000 l) |
-| **Sprinkler mode** | Start time (h + min), Stop time (h + min), Active days (Mon–Sun), Status (saved / unsaved), Save button |
+| **Valve** | Confirmation: closes the open valve or opens the closed one. While the valve is closed the icon is an orange block sign; after the command the cards are reloaded |
+| **Pipe check** | Confirmation, then starts the pipe check – only with the valve closed *(see note below)* |
+| **Snooze** | Duration (1–240 min) and **Start**; while snooze is active: **Stop** |
+| **Water limit** | Withdrawal amount (0–2000 l) and **Save** |
+| **Sprinkler mode** | Start and stop (hour + minute), days (Mon–Sun, four per row) and **Save** – all values in one API call |
 
-> **Note on pressure measurement:** The pipe check (Leitungscheck) is performed automatically by the device – typically overnight when no water is flowing. Pressing the start button sends the `measure_now` command, which the device will only execute when the **valve is closed** and no water is flowing. The results are always shown in the `pressureMeasurement.*` states regardless of whether the test was triggered manually or automatically.
+> **Note on pressure measurement:** The pipe check (Leitungscheck) is performed automatically by the device – typically overnight when no water is flowing. Starting it sends the `measure_now` command, which the device will only execute when the **valve is closed** and no water is flowing. The results are always shown in the `pressureMeasurement.*` states regardless of whether the test was triggered manually or automatically.
 
-> **Note on sprinkler settings:** Changes to individual sprinkler fields (times, day switches) are acknowledged locally but **not** sent to the API immediately. Press **Save sprinkler settings** to send all values in a single API call. This avoids triggering 7+ API calls when toggling weekdays one by one.
+> **Note on sprinkler settings (scripts):** Changes to individual sprinkler states (times, days) are acknowledged locally but **not** sent to the API immediately. Set `controls.sprinkler.save` to send all values in a single API call. This avoids triggering 7+ API calls when toggling weekdays one by one. The dialog of the card does this in one step.
 
 > **Note on withdrawal amount limit and sprinkler settings:** These values are taken from the dashboard data on every poll (no extra API call). If the dashboard carries no config, it is read via `/details` every 10th poll. Changes made in the Grohe app therefore usually show up in ioBroker on the next poll. While `controls.sprinkler.pending` is `true` (unsaved changes), the sprinkler fields are **not** overwritten by the API.
 
-**Grohe Blue Home / Professional – Controls tab:**
+**Grohe Blue Home / Professional:**
 
-| Group | Controls |
+| Icon | Dialog |
 |---|---|
-| **Dispense** | Tap type (Still / Medium / Carbonated), Amount (ml), Dispense button |
-| **Service** | Reset CO₂ button, Reset filter button |
+| **Dispense** | Type (Still / Medium / Carbonated), amount (50–2000 ml) and **Dispense** |
+| **Reset CO₂** | Confirmation – only after putting in a new CO₂ bottle |
+| **Reset filter** | Confirmation – only after putting in a new filter |
 
 ---
 
 ## Web component
 
 The adapter brings the web component **Grohe appliance** (`<iob-grohe-device-card>`, [ioBroker web-components](https://github.com/ioBroker/web-components)).
-Hosts such as devices, vis-2 or admin offer it in their palette; it looks like the Device Manager card.
+Hosts such as devices, vis-2 or admin offer it in their palette; it looks like the small Device Manager card.
 
 | Part | Content |
 |---|---|
 | Header | appliance icon, name, type; status icons: connection / WiFi quality, battery (Sense), valve closed (Sense Guard), update available. Red when offline |
-| ⓘ button | dialog with information the card does not show: appliance ID, type, online, WiFi quality, update, last measurement, latest notification with category and time; Sense Guard: average daily / monthly consumption, last withdrawal, pressure measurement (time, drop, leakage), snooze duration; Blue: maintenance (filter in the app, last cleaning / CO₂ / filter replacement, counters) and operation (operating and pump times, tap cycles, water running times, idle time, power cuts). The states are read once when the dialog opens; rows without a value are left out. Works while the appliance is offline |
-| **Info** tab | the values of the Device Manager tile (Sense: temperature, humidity, battery; Sense Guard: valve, water temperature, flow rate, pressure, daily / total consumption, pressure drop; Blue: CO₂ and filter in % and liters), last measurement and latest notification |
-| **Controls** tab (Sense Guard) | open / close valve, start pressure measurement (only while the valve is closed), start snooze (asks for the duration) / stop snooze, withdrawal amount limit, sprinkler mode (times and days in one dialog, saved in one call) |
-| **Controls** tab (Blue) | tap type, amount (± 50 ml), dispense; reset CO₂ / filter after a confirmation |
+| ⓘ button | dialog with information the card does not show, points in bold, details (category and time of the notification) small: appliance ID, type, online, WiFi quality, update, last measurement, latest notification with category and time; Sense Guard: average daily / monthly consumption, last withdrawal, pressure measurement (time, drop, leakage), snooze duration; Blue: maintenance (filter in the app, last cleaning / CO₂ / filter replacement, counters) and operation (operating and pump times, tap cycles, water running times, idle time, power cuts). The points are laid out in two columns (narrow: one). The states are read once when the dialog opens; rows without a value are left out. Works while the appliance is offline |
+| Values | the values of the Device Manager tile as small rows (Sense: temperature, humidity – the battery is shown by its status icon; Sense Guard: valve, water temperature, flow rate, pressure, daily / total consumption, pressure drop; Blue: CO₂ and filter in % and liters) |
+| Icons (Sense Guard) | one icon per function, each with a small dialog with a coloured bar per part, as in the Device Manager: valve (open / close after a question; an orange block sign while the valve is closed), pipe check (only while the valve is closed), snooze (**Start** with duration / **Stop**), water limit, sprinkler mode (start, stop, days four per row; saved in one call) |
+| Icons (Blue) | dispense (type and amount 50–2000 ml), reset CO₂ / filter after a question |
 
 | Setting | Meaning |
 |---|---|
@@ -146,7 +147,7 @@ Hosts such as devices, vis-2 or admin offer it in their palette; it looks like t
 Commands go through the same `controls.*` states as the Device Manager, so the adapter handles them as usual:
 values first (e.g. `controls.snooze.duration`, `controls.tapType`, `controls.tapAmount`), the trigger last. The card
 sends no extra requests to the Grohe cloud and does not change the polling strategy. While an appliance is offline
-the controls are disabled; in the editor of a host the card writes nothing.
+the icons are disabled; in the editor of a host the card writes nothing.
 
 | Host | Note |
 |---|---|
@@ -155,6 +156,22 @@ the controls are disabled; in the editor of a host the card writes nothing.
 
 Source: `src-webcomponents/`; `npm run build` bundles it into `admin/webcomponents/device-card.js` (the built file is committed).
 `common.webComponents` in `io-package.json` lists the plain manifest path, because devices 4.4 ignores the object short form.
+
+---
+
+## MCP and agent help
+
+The adapter answers the message `help` (`common.supportedMessages.help`). Agents such as
+[pi-agent](https://github.com/sadam6752-tech/ioBroker.pi-agent#commands-to-other-adapters) read it with their tool
+`adapter_help` and learn which states of the appliances they can read and write, how the controls work (values first,
+trigger last) and what to be careful with (valve, dispensing, rate limits). The command only reads.
+
+```javascript
+sendTo('grohe-smarthome.0', 'help', {}, response => log(response.help));
+```
+
+The answer contains the text `help` and the list `commands` with `{ command: 'help', write: false }`. The appliances
+are controlled through their writable `controls.*` states with `ack: false`.
 
 ---
 
@@ -245,7 +262,7 @@ Updated every 10th poll. Only present if the API provides data (may be missing i
 
 ### Controls
 
-Controls are available in the **Controls tab** of the Device Manager detail view and as writable ioBroker states.
+Controls are available as function icons on the Device Manager card and as writable ioBroker states.
 
 **Valve:**
 
@@ -356,7 +373,7 @@ The sprinkler schedule is refreshed from the dashboard data on every poll – ex
 <applianceId>.controls.resetFilter    boolean button
 ```
 
-Setting `dispenseTrigger` to `true` reads `tapType` and `tapAmount`, executes the dispense, then resets all three states back to `false` / `0`.
+Setting `dispenseTrigger` to `true` reads `tapType` and `tapAmount`, executes the dispense, then resets `dispenseTrigger` to `false`. `tapType` and `tapAmount` keep their values for the next dispense.
 
 ---
 
@@ -443,8 +460,10 @@ Fallback mode is detected once on startup and maintained for the lifetime of the
 | File | Purpose |
 |---|---|
 | `main.js` | Adapter core: polling, state management, command handling, Device Manager messages |
-| `lib/device-manager.js` | Device Manager integration: tiles, info/controls tabs, per-device templates |
+| `lib/device-manager.js` | Device Manager integration: cards, detail view, per-device templates |
+| `lib/dm-actions.js` | Functions of the Device Manager cards: one icon and dialog per function |
 | `lib/web-components.js` | Backend of the web component: appliance list for its settings (`getDevices`) |
+| `lib/help.js` | Answer to the message `help` for agents (MCP, pi-agent `adapter_help`) |
 | `src-webcomponents/` | Web component source (browser ESM); bundled into `admin/webcomponents/` by `npm run build` |
 | `admin/webcomponents/` | Web component manifest (hand-written), icon and built module |
 | `lib/groheClient.js` | Grohe API client: authenticated requests, token renewal / re-login on 401 |

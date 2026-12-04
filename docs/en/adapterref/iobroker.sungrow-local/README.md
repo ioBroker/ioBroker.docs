@@ -408,6 +408,13 @@ requests, late answers, total failure and connection loss.
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.7.2 (2026-12-04)
+
+- **Log – ticked but not polled registers are named:** ticked registers that are not polled for the detected
+  device are now named with the reason, one info line per reason with address and name as in the register table
+  (e.g. `Ticked but not polled - not in the SG protocol (hybrid inverters only): 43034 …`). Logged once after the
+  start and again only when the set changes. Suggested by Alex1808 in the forum, thanks!
+
 ### 0.7.1 (2026-12-03)
 
 - **Bugfix – SG string inverters no longer poll hybrid registers:** a detected SG string inverter (e.g. the

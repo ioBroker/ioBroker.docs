@@ -80,6 +80,7 @@ Jedes Gerät wird ein Objekt mit seiner Seriennummer als Kennung. Darunter:
 | `remainingSeconds`, `elapsedSeconds` | sekundengenau, wenn eingeschaltet |
 | `estimatedEndTime` / `estimatedEndTimeText` | voraussichtliches Ende (Zeitstempel in ms / `HH:MM`) |
 | `progress` | Programmfortschritt in % (verstrichen / (verstrichen + Rest)), 0, solange nichts läuft |
+| `remainingEstimated` | `true`, solange Restzeit, verstrichene Zeit, Ende und Fortschritt vom Adapter geschätzt sind (siehe unten) |
 | `temperature`, `targetTemperature` (dazu Zone 2 und 3) | Temperaturen |
 | `signalDoor`, `signalInfo`, `signalFailure` | Tür- und Signalmerker |
 | `mobileStart` | MobileStart am Gerät freigegeben (drittes Element von `RemoteEnable`) |
@@ -121,6 +122,19 @@ des Datenpunkts. `canStart`, `canStop`, `canPause`, `canPowerOn`, `canPowerOff` 
 ob der Befehl im jetzigen Zustand sinnvoll ist und das Gerät ihn kann – die Gerätekarten blenden
 ihre Knöpfe damit ein und aus, VIS kann das genauso.
 
+**Restzeit, die stehen bleibt.** Manche Geräte melden die Restzeit nur einmal beim Programmstart
+und ändern sie in `/State` nicht mehr, während Display und App herunterzählen (gesehen beim
+Trockner TE100CWP). Bleiben die ersten Werte eines laufenden Programms (Status 5, Restzeit > 0,
+verstrichene Zeit 0) mindestens 3 Minuten und mindestens zwei weitere Abfragen lang unverändert,
+zählt der Adapter selbst: anfängliche Restzeit minus Laufzeit nach der Uhr, nie unter 0 (bei 0
+zeigt die Gerätekarte „gleich fertig“, der Fortschrittsbalken bleibt auf 99 %, das Ende steht auf
+„jetzt“). Verstrichene Zeit, Ende und Fortschritt folgen. Geräte, die selbst zählen, werden nie
+geschätzt, auch wenn sie später eine Restzeit eine Weile halten. Nach einem Adapterneustart
+während einer Schätzung geht es nahtlos weiter.
+`state.remainingEstimated` ist so lange `true`, die Gerätekarte kennzeichnet die Restzeit mit „≈“.
+In einer Pause bleibt die Schätzung stehen; bei Programmende, beim Ausschalten oder sobald das Gerät
+selbst neue Werte meldet, gelten wieder die Gerätewerte.
+
 ### `info` – was das Gerät ist
 
 `connected`, `techType`, `fabNumber`, `matNumber`, `deviceType`, `xkmType`, `xkmVersion`,
@@ -131,6 +145,8 @@ scheiterte.
 `localControl` wird aus `xkmType` abgeleitet und zeigt sofort, ob das Gerät lokal steuerbar ist:
 `no` für die read-only-Klasse EK057 (jeder DOP2-Schreibbefehl antwortet mit 404), `yes` für die
 Klasse EK057S (DOP2 und Befehle werden angenommen), `unknown` für andere oder fehlende Modultypen.
+Sagt der Modultyp nichts, setzt auch ein abgeschlossener Leaf-Scan, bei dem keine einzige Adresse
+geantwortet hat (und mindestens eine mit 404 abgelehnt wurde), `no`: Ein solches Modul spricht überhaupt kein DOP2.
 
 ### `eco` – Energie und Wasser
 
@@ -383,6 +399,13 @@ Reverse-Engineering-Arbeit der Projekte `MieleRESTServer` (akappner),
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.7.2 (2026-12-04)
+- (GermanBluefox) Die TCP-Ports des Push-Empfängers (`pushPort`, nur bei eingeschaltetem Push) und des Miele-Zeitdienstes (`timeServerPort`/`timeServerBind`, nur wenn er eingeschaltet ist) werden an den js-controller 8 gemeldet, sobald sie lauschen (`common.declareUsedResources`). Der js-controller führt sie je Host auf und warnt, wenn ein Port doppelt belegt ist; ältere js-controller-Versionen sind nicht betroffen
+
+### 0.7.1 (2026-12-04)
+- (SmarthomeElektroniker) Restzeit, die stehen bleibt, wird jetzt geschätzt: Manche Geräte (z. B. der Trockner TE100CWP) melden die Restzeit in `/State` nur beim Programmstart und zählen sie nie herunter. Bleiben die ersten Werte eines laufenden Programms (verstrichene Zeit 0) mindestens 3 Minuten und zwei weitere Abfragen lang unverändert, zählt der Adapter nach der Uhr (nie unter 0, angehalten in der Pause, die Gerätewerte gelten wieder, sobald sie sich ändern). Verstrichene Zeit, Ende und Fortschritt folgen; der neue Datenpunkt `state.remainingEstimated` und eine „≈“-Zeile auf der Gerätekarte zeigen, dass die Werte geschätzt sind. Danke an Merlin123 für den Feldbericht und das Debug-Log
+- (SmarthomeElektroniker) `info.localControl` meldet `no` statt `unknown`, wenn der Leaf-Scan abgeschlossen ist und keine einzige Adresse geantwortet hat, auch bei leerem `xkmType` (ein solches Modul spricht kein DOP2). Danke an Merlin123
+
 ### 0.7.0 (2026-12-03)
 - (SmarthomeElektroniker) Steuerung: Bei **HTTP 404** steht im Kommentarfeld `c` eines abgelehnten Befehls jetzt klar, dass das Modul keine lokale DOP2-Steuerung anbietet (read-only, EK057-Klasse) – statt der irreführenden Rückfrage „is MobileStart enabled?“. Bei anderen HTTP-Fehlern bleibt der MobileStart-Hinweis. Danke an gr2m für den ausführlichen Field-Report (Issue #25)
 - (SmarthomeElektroniker) Neuer Datenpunkt `info.localControl`, abgeleitet aus `xkmType`: `no` für die read-only-Klasse EK057, `yes` für die Klasse EK057S (DOP2 und Befehle werden angenommen), sonst `unknown` – so sieht man sofort, ob das Gerät lokal steuerbar ist

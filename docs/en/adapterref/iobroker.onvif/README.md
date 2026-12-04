@@ -40,6 +40,29 @@ Cameras can be searched for manually if Discovery does not work. To do this, an 
 
 Cameras whose IP is entered in the setting "Ignore cameras with these IPs" (comma separated) are never contacted by the adapter. This applies to the discovery, the manual search and cameras already created under Objects.
 
+### Credentials and passwords
+
+Instead of typing user and password, you can select a credential of the central credential storage of admin
+(Settings → Credentials, admin 7.9.0 or newer) in the settings. A credential with login and password gives both; a
+credential with only a key gives the password, the user is taken from the settings. A camera found with a credential
+keeps only its ID, so a changed password is used by all these cameras: the instance restarts when a credential in use
+changes.
+
+All passwords are stored encrypted: the one of the settings (as `pass`) and the one of every camera (in the native of
+its device). The plain text passwords of version 1.x are encrypted at the first start: the instance restarts once.
+The stream URLs in the native of a camera contain no password anymore; the adapter adds it when ffmpeg uses them.
+
+### Device manager
+
+The tab "Cameras" of the settings (and the device manager of admin) shows all cameras: a current picture on the card of
+every connected camera (cameras without a snapshot URL take it with ffmpeg, so only on request), and in the details a
+live view (one picture after the other) with the stream URLs without password, e.g. for go2rtc. There you can also
+discover cameras, add a camera by its IP address, change the user and password (or the credential) of a camera, read
+its infos again and delete it.
+
+For a PTZ camera the live view has controls: arrows (press and hold, also the arrow keys), zoom, speed, the home
+position and the presets of the camera. The home position is left out if the camera says it has none (e.g. Reolink).
+
 ## States
 
 onvif.0.IP_PORT.events Events of the camera like e.g. motion detection. Sometimes you have to trigger the event to see it.
@@ -58,9 +81,21 @@ onvif.0.IP_PORT.remote.Refresh Updating the info data
 
 onvif.0.IP_PORT.remote.gotoHomePosition Set PTZ camera to home position
 
-onvif.0.IP_PORT.remote.gotoPreset Select PTZ camera preset number
+onvif.0.IP_PORT.remote.gotoPreset Select PTZ camera preset number (the presets of the camera are offered as values)
 
 onvif.0.IP_PORT.remote.snapshot Save snapshot to onvif.0.IP_PORT.snapshot
+
+Only for PTZ cameras:
+
+onvif.0.IP_PORT.remote.ptzLeft, ptzRight, ptzUp, ptzDown, ptzZoomIn, ptzZoomOut Move the camera one step (button)
+
+onvif.0.IP_PORT.remote.ptzSpeed Speed of a step, 0.05 to 1 (default 0.5)
+
+onvif.0.IP_PORT.remote.ptzStep Duration of a step in ms, 100 to 5000 (default 500)
+
+onvif.0.IP_PORT.remote.ptzStop Stop a move
+
+onvif.0.IP_PORT.remote.ptzSetPreset Save the current position as a new preset with the name written here
 
 ## Message
 
@@ -83,6 +118,26 @@ sendTo('onvif.0', 'snapshot', '192_168_178_100_80', (result) => {
 The image is a Buffer, which arrives in a script as `{ type: 'Buffer', data: [...] }` (`Buffer.from(result.data)`).
 The message "getSnapshot" with `{ id: '192_168_178_100_80' }` answers `{ img: { rawImage } }` with the same Buffer; with
 `{ id: '192_168_178_100_80', base64: true }` it answers `{ img: { base64 } }`, the JPEG as a base64 string.
+
+The message "getSnapshotDataUrl" with `{ id: '192_168_178_100_80' }` always answers: the picture as
+`data:image/jpeg;base64,...`, or `''` if there is none (used by the device manager).
+
+The message "ptz" moves a PTZ camera and always answers `{ result }` or `{ error }`:
+
+```javascript
+// move to the right at half speed for 2 seconds (at most 10 s; "stop" ends it earlier)
+sendTo('onvif.0', 'ptz', { id: '192_168_178_100_80', action: 'move', x: 0.5, y: 0, zoom: 0, time: 2000 });
+sendTo('onvif.0', 'ptz', { id: '192_168_178_100_80', action: 'stop' });
+// the presets: { result: [{ token: '1', name: 'Gate' }, ...], home: true } - home: false if the camera has no home
+// position (its PTZ nodes say so); "home" is refused then
+sendTo('onvif.0', 'ptz', { id: '192_168_178_100_80', action: 'presets' }, (result) => log(result));
+sendTo('onvif.0', 'ptz', { id: '192_168_178_100_80', action: 'preset', preset: '1' });
+sendTo('onvif.0', 'ptz', { id: '192_168_178_100_80', action: 'home' });
+sendTo('onvif.0', 'ptz', { id: '192_168_178_100_80', action: 'setPreset', name: 'Gate' });
+```
+
+`x` pans (> 0 to the right), `y` tilts (> 0 up), `zoom` > 0 zooms in; each from -1 to 1. A move stops by itself when
+`time` is over, so a lost "stop" does not drive the camera to its end stop.
 
 The message "help" (`sendTo('onvif.0', 'help', {}, result => ...)`) answers `{ help, commands }`: a description of all
 messages and states for AI agents (e.g. ioBroker.pi-agent) and script authors, and the list of all commands, each with
@@ -266,11 +321,37 @@ Add the widget `iFrame` and enter the rtsp2web server as source:
 
 If the camera does not have snapshot support, ffmpeg will create a snapshot from the rtsp stream.
 
+## Web component "ONVIF camera" (vis-2, devices, Aura)
+
+The adapter brings the web component `<iob-onvif-camera>` (`common.webComponents`): the hosts of ioBroker web
+components (vis-2, devices, Aura, admin) offer it in their palette. It shows the picture of a camera, one picture
+after the other: the next one is requested "Polling interval" ms after the last one arrived (default 3000 ms: a
+picture of a 4K camera is about 1 MB), and
+only while the element is visible. A click opens the picture big in a dialog (default every 300 ms).
+
+For a PTZ camera (one with the states `remote.ptz*`) it has PTZ controls: arrows (press and hold; on the focused
+picture also the arrow keys, `+`, `-` and `Home`), zoom, home position and the presets of the camera; the dialog has a
+speed slider too. They send the message "ptz": a move lasts 1 s and is renewed while a control is held, so the camera
+stops by itself when the page is closed. "PTZ controls on the picture" switches them off in the box; in a small box
+(less than 160 × 120 px) they are hidden; the dialog always has them. In the edit mode of the host nothing is sent.
+
+Settings: camera (the device `onvif.0.IP_PORT`), name, PTZ controls on the picture, polling interval, polling
+interval in the dialog. The pictures come with the message `getSnapshotDataUrl` over the connection of the host
+(web or admin): the browser needs neither the password nor the port of the camera.
+
+The sources are in `src-webcomponents/`; `npm run build:wc` builds them into `admin/webcomponents/`.
+
 ## Include snapshot server in vis
 
 The adapter offers a snapshot server without password. Activate the server in the instance settings and then you can get the current snapshot http://iobrokerIp:8095/CAMERAIP_PORT e.g. http://192.168.0.1:8095/192_168_0_1_80.
 
+"Server bind address" limits the server to one address of the ioBroker host, e.g. `127.0.0.1` for a proxy on the same machine; `0.0.0.0` (default) listens on all IPv4 addresses. With js-controller 8 the port is listed in the used resources of the host, so other instances do not take it, and a warning is logged if another instance has declared the same port.
+
 Insert an image widget in the vis and specify the url as source and select an update time
+
+## Snapshots via the web adapter
+
+Instead of the own server (or in addition), the snapshots can be served by an instance of the web adapter: choose it as "Web instance" in the instance settings (or "all"). The snapshot is then at `http(s)://iobrokerIp:8082/onvif.0/CAMERAIP_PORT`, e.g. https://192.168.0.1:8082/onvif.0/192_168_0_1_80 – on the port of web, with its HTTPS and, if web has authentication enabled, only after its login. No own port is needed. The web instance asks the onvif instance for every picture with the message `getSnapshotDataUrl`, so it works also if onvif runs on another host (the adapter has to be installed on the host of web, too).
 
 ## Include snapshot in vis
 
@@ -312,9 +393,22 @@ on('onvif.0.192_168_178_100_80.events.RuleEngine/CellMotionDetector/Motion', (ob
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.0.0 (2026-12-03)
 - (copilot) Adapter requires node.js >= 22.19.0 now
-
+- (GermanBluefox) Breaking: requires admin 7.9.0 or newer
+- (GermanBluefox) User and password can be taken from a credential of the central credential storage of admin (Settings → Credentials)
+- (GermanBluefox) All passwords are stored encrypted now, also the ones of the cameras and in their stream URLs; existing ones are migrated at the first start
+- (GermanBluefox) Added the device manager, also as the tab "Cameras" in the settings: pictures of the cameras, live view, add, change the login and delete cameras
+- (GermanBluefox) Added the message "getSnapshotDataUrl"
+- (GermanBluefox) Added the setting "Server bind address" for the snapshot server (default `0.0.0.0`)
+- (GermanBluefox) The port of the snapshot server is reported to the used resources of js-controller 8
+- (GermanBluefox) Added a web extension: the snapshots can be served by the web adapter, with its HTTPS and login
+- (GermanBluefox) New layout of the settings: tabs "Discovery", "Snapshots" and "Cameras"; "high resolution" applies to all snapshots and is always shown
+- (GermanBluefox) A camera that refuses the login is no longer asked every 30 seconds, which kept Reolink cameras locked: the next try is after 5 minutes, then after up to an hour. Snapshots are not requested meanwhile; discovery and manual search no longer add such a camera
+- (GermanBluefox) A camera password that cannot be decrypted is no longer overwritten with an empty one
+- (GermanBluefox) PTZ: controls in the live view of the device manager, the message "ptz" and the states `remote.ptzLeft` ... `remote.ptzZoomOut`, `remote.ptzStop`, `remote.ptzSpeed`, `remote.ptzStep` and `remote.ptzSetPreset`; `remote.gotoPreset` offers the presets of the camera; a camera without a home position (e.g. Reolink) gets no home button
+- (GermanBluefox) Added the web component "ONVIF camera" for vis-2, devices and Aura: the picture of a camera, big on a click, with PTZ controls for a PTZ camera
+- (GermanBluefox) A failed snapshot is logged with its reason (e.g. "Request timeout for 7000 ms") instead of the whole request
 - (rug1024) Fixed HTTP 500 for concurrent snapshot requests to the same camera
 - (GermanBluefox) Added ignore list for camera IPs (#391)
 - (GermanBluefox) Fixed warning about missing connection object (#391)
@@ -323,6 +417,8 @@ on('onvif.0.192_168_178_100_80.events.RuleEngine/CellMotionDetector/Motion', (ob
 - (GermanBluefox) Translated the remaining labels in the settings and updated the CI check action
 - (GermanBluefox) Fixed: writing `remote.refresh` (as the README called it) now reads the infos again like `remote.Refresh`
 - (GermanBluefox) Added the option `base64: true` to the message "getSnapshot": the picture comes as a base64 string instead of a serialized Buffer
+- (GermanBluefox) The adapter was refactored to TypeScript and the settings use translation files. Because the code is compiled now, the adapter can only be installed from npm, not from GitHub
+- (GermanBluefox) Fixed a crash of the adapter when the port of the snapshot server is already in use: it is logged now
 
 ### 1.1.9 (2026-09-13)
 
@@ -344,21 +440,6 @@ on('onvif.0.192_168_178_100_80.events.RuleEngine/CellMotionDetector/Motion', (ob
 - (TA2k) Faster reconnect after a camera reboot (detection in ~30-50s instead of ~4min)
 - (TA2k) Connection state now reflects the real reconnect instead of flipping back to true too early
 - (TA2k) Throttled the repeated event error log messages during a reboot
-
-### 1.1.5 (2026-08-06)
-
-- (copilot) Adapter requires node.js >= 22 now
-- (copilot) Adapter requires admin >= 7.7.22 now
-- (copilot) Adapter requires js-controller >= 6.0.11 now
-
-### 1.1.4 (2024-05-27)
-
-- update onvif lib to support newer TAPO cameras
-- (mcm1957) Adapter requires nodejs >=18 now.
-
-### 1.1.3 (2024-03-15)
-
-- Allow non number PTZ presets
 
 ## License
 

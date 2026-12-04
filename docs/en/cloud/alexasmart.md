@@ -1,10 +1,10 @@
 ---
 title: Alexa Smart Home Skill
-lastChanged: 08.09.2026
+lastChanged: 04.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/cloud/alexasmart.md
-hash: wqPl4U6FTDIXtdZvRd984GFRGO6rgEA7Zr5E3sPLUKQ=
+hash: +g2b6weR7q/eeyrmLKDXzxeAMW/RZ7XLX1oVVMt2XW0=
 ---
 # The Alexa Smart Home Skill
 
@@ -20,7 +20,7 @@ No configuration is required with Alexa for these commands. They are part of Ale
 
 |          | Smart home skill                                 | [Custom Skill](/docs/cloud/alexacustom.md) |
 | -------- | ------------------------------------------------ | ------------------------------------------ |
-| commands | Suggested by Alexa                               | Free, via the call`i o Broker`             |
+| commands | Suggested by Alexa                               | Free, via the call `i o Broker`             |
 | Good for | Switching, dimming, temperature, roller shutters | Status queries, scenes, custom workflows   |
 | Expense  | Select devices, done                             | Define commands yourself                   |
 
@@ -34,12 +34,12 @@ The smart home skill is part of the [IoT adapter](/docs/cloud/iot.md) . The comp
 
 The device list is stored in the configuration of the IoT instance. The adapter suggests it automatically, based on the [categories](/docs/basics/enums.md) and [roles](/docs/basics/roles.md) of the data points. The name is derived from the room and function, and the device type from the role.
 
-Therefore, maintaining the categories here is doubly worthwhile. A data point without a room and function won't even appear in Alexa, and the assignment belongs to the **data point** , not to the device or the channel.
+?> That is why maintaining the categories here pays off twice. A data point without a room and function does not show up in Alexa at all. The assignment is best made at the **channel** or the **device**; it also works at the individual **state**.
 
 In this list, you can rename, turn off, or assign each device to a different room. The name in this list is the name you will use when speaking the device.
 
 Names that Alexa understands well are short, German, and unambiguous.`hm-rpc.0
-Wohnzimmer Deckenlampe LEVEL` doesn't work,`Deckenlampe` Yes. Two devices with similar names cause Alexa to switch on the wrong one.
+Wohnzimmer Deckenlampe LEVEL ` doesn't work,` Deckenlampe` Yes. Two devices with similar names cause Alexa to switch on the wrong one.
 
 ## If a device does not appear
 

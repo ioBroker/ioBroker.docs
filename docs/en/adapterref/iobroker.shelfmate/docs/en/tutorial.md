@@ -33,8 +33,9 @@ Deutsche Version: [Anleitung](https://github.com/backfisch88/ioBroker.shelfmate/
 18. [Export and backup](#export-and-backup)
 19. [Offline mode](#offline-mode)
 20. [HTTPS and certificates](#https-and-certificates)
-21. [Printing labels](#printing-labels)
-22. [Appearance](#appearance)
+21. [Offers](#offers)
+22. [Printing labels](#printing-labels)
+23. [Appearance](#appearance)
 
 ---
 
@@ -292,7 +293,7 @@ Tick "Freezer location" when editing a location (chest freezer, freezer drawer).
 - **Moving into the freezer:** when you move a product from a normal location into a freezer location, the best-before date is set to today plus the frozen shelf life. Moving it back keeps that date.
 - **Opening:** choose "When opened, move to" (for example the fridge) on the freezer location. If you open a package from the freezer, it moves there automatically. The date then follows the shelf life after opening, and undo takes the move back. The history shows the move (for example "Chest → Fridge"), and "Undo opening" on the product page puts the package back into the freezer.
 - **Bought frozen:** tick "Frozen product" on the product page for products you buy frozen, such as chips. They keep their normal shelf life, also in the freezer.
-- **Vacuum-sealed and frozen:** cold cuts keep the same barcode. Give the product its own frozen value and print the "Freezer EAN label" from the product page.
+- **Vacuum-sealed and frozen:** cold cuts keep the same barcode. Give the product its own frozen value and print the "Freezer EAN label" from the product page. A dialog opens with the date "Frozen on" (today by default) and a "Second line". If it stays empty, no second line is printed. If there is text, the check mark "With a line to write on" adds a line behind it. Text and check mark can be preset under settings, labels. This applies to both freezer labels.
 
 The date is only filled in automatically if automatic shelf life is switched on for stocking in; you can always change it by hand.
 
@@ -359,7 +360,7 @@ In the adapter settings you can add more sources, all read only:
 
 JSON list, JSON object with the barcodes as keys and CSV with a header line are understood; "Detect automatically" picks the right one.
 
-If your data uses other names, enter them in the table "Field names in your data", for example the field "name" → `Krömpel`. A dot reaches into nested data (`data.title`). Every product field can be mapped: barcode, name, brand, package size, unit, category, product group, tags, image URL, minimum stock and the shelf lives (normal, after opening, frozen). Only the name is required besides the barcode. The data point `ownDb.data` always uses the ShelfMate names.
+If your data uses other names, enter them at "Data points for the searches" "Field names in your data", for example the field "name" → `Krömpel`. A dot reaches into nested data (`data.title`). Every product field can be mapped: barcode, name, brand, package size, unit, category, product group, tags, image URL, minimum stock and the shelf lives (normal, after opening, frozen). Only the name is required besides the barcode. The data point `ownDb.data` always uses the ShelfMate names.
 
 Under "Use of the own database" you choose:
 
@@ -1237,6 +1238,199 @@ After that, ShelfMate starts like a normal app.
 
 ---
 
+## Offers
+
+ShelfMate reads the offers of your stores itself: Kaufland, REWE, Lidl, EDEKA, PENNY, HIT and ALDI. Everything is built in, you only have to configure it: every store has its own switch in the settings (section "Let ShelfMate read the offers itself"). The offers then show up at your products, on the Tasks page and in the view "All offers". All stores are off until you switch them on.
+
+If you already run your own scripts for REWE or Kaufland, you can link them as well (section "Link your own scripts"). That is optional: ShelfMate then writes the search rules of the products into the scripts and looks in their saved offers.
+
+### Link your own scripts (optional)
+
+1. Open the settings of the instance and go to the section "Offers".
+2. Switch on "Write the offer searches of my products" and enter the "search rules" data point of each script at "Data points for the searches".
+3. Switch on "Show offers and check the search" and enter the data points with the saved offers at "Saved offers", for example AngeboteAktuell, AngeboteNaechsteWoche and AngeboteArchiv of the REWE script and AngeboteAktuell of the Kaufland script. Give all data points of a store the same name, for example "REWE".
+4. Save.
+
+AngeboteArchiv collects the offers of the last 12 months. It grows from the first run of the script because REWE only delivers the current and the next week. "Last on offer" comes from it later.
+
+The fields and the offer badge only appear when their switch is on.
+
+### Let ShelfMate read the offers itself
+
+Instead of my scripts, ShelfMate can read the offers of the stores itself. Each store has its own switch and all are off by default.
+
+1. Open the settings of the instance and go to the section "Offers".
+   Tip: enter your postal code at "Postal code for the store search", right above the store number. The field below then offers the stores nearby. I can still type the number by hand. REWE lists only markets with a pick-up service, and Lidl has no search yet.
+2. For ALDI switch on "Read the ALDI offers". ALDI SÜD and ALDI Nord are two companies, I show them together as "ALDI". The field above takes a postal code and offers the ALDI SÜD and ALDI Nord stores within 15 km; the store is saved as `S-…` (SÜD) or `N-…` (Nord), and you can mix both. No login is needed. After the choice a field for another store appears, three at most. ALDI SÜD names only the day an offer starts, so I assume that it ends on the Saturday of that week (the offers are read for every day from Monday to Saturday of this and the next week, a read takes about a minute per store). ALDI Nord names start and end of every offer and has the same offers in all stores. The pages of ALDI are not an official interface and can change.
+3. For EDEKA switch on "Read the EDEKA offers" and enter the number of your market as the EDEKA market search knows it, for example `54321`. No login is needed. After the choice a field for another market appears, three at most in total. A chosen market only changes when you delete it, not through a new postal code. This interface (the web interface of edeka.de) is unofficial too and can change.
+4. For HIT switch on "Read the HIT offers". The field above takes a postal code and offers the HIT markets nearby; when no market has this postal code, I use the first three or two digits. You can also enter the name of your market by hand, for example `langen` from `hit.de/maerkte/langen/angebote`, or paste the whole address. No login is needed. After the choice a field for another market appears, three at most. Every offer has its own start and end date. I show the HIT app price as the card price. The pages of hit.de are not an official interface and can change.
+5. For Kaufland switch on "Read the Kaufland offers" and enter the number of your store, for example `DE1234`. No login is needed. After the choice a field for another store appears, three at most in total.
+6. For Lidl switch on "Read the Lidl offers" and enter the number of your store, for example `DE1234`. No login is needed. The field above takes a postal code and offers the stores nearby. After the choice a field for another store appears, three at most in total. The interface of Lidl (the one of the Lidl Plus app) is unofficial too and can change.
+7. For PENNY switch on "Read the PENNY offers" and enter the number of your market, for example `230009`. No login is needed. The field above takes a postal code and offers the markets nearby. After the choice a field for another market appears, three at most in total. Markets of the same selling region have the same offers and are read only once. The pages of penny.de are not an official interface and can change.
+8. For REWE switch on "Read the REWE offers" and enter the number of your market, for example `123456` (more markets, three at most in total, are chosen in the fields below), and paste the text of the certificate and of the key (PEM, including the lines with BEGIN and END) into the two fields. ShelfMate stores both encrypted. ShelfMate does not provide a certificate, I get it myself (see "Get the REWE certificate" below). The offers come from the interface of the REWE app (the mobile API of REWE). The interface of REWE is unofficial and can stop working at any time.
+   Alternatively without a certificate: choose "Pickup shop only" at "REWE source" and enter the number and the postcode of your market. ShelfMate then reads the pickup offers of the REWE shop for your market, only the first market is read. That is many more offers than in the leaflet, but they are shop prices that can differ from the price in the store, and the interface names only the end of an offer, not its start. So a pickup offer counts as current until its end, I do not invent a start, and there is no "next week". The offers show up as their own shop "REWE Pickup". With "Both" the certificate comes first: every offer of the certificate stays unchanged with its store price, the pickup shop only adds offers that are surely missing there. When in doubt I leave the pickup offer out. ShelfMate reads the shop once a day with pauses between the pages (about a minute) and leaves it alone for a while after a block (HTTP 403 or 429). The interface is unofficial and can stop working at any time.
+9. Save.
+
+ShelfMate reads Kaufland once a day. REWE is read a few times more, because REWE names a late start (for example a Thursday offer) only in advance. Lidl is read once a day, on Sundays and Mondays a few more times, because the new week shows up late there. Every Lidl offer keeps its own validity, no week is invented. EDEKA is read once a day, on Sundays and Mondays once more. EDEKA names only the end of an offer, no start. So an EDEKA offer counts as current until its end, I do not invent a start, and EDEKA has no "next week". EDEKA does not give the pack size reliably, so with EDEKA and other stores the note only says "REWE & EDEKA" and does not say which is cheaper as long as the size is missing. PENNY is read once a day, on Sundays and Mondays once more. PENNY names neither a start nor an end per offer. I derive the days from the part of the offer page (Monday to Saturday, Thursday to Saturday or Friday to Saturday), which is a derivation and no promise of PENNY. At PENNY "this week" starts on Monday, so on a Sunday the week that starts tomorrow already counts as this week. Permanent price cuts are not taken as offers. The PENNY app price is kept apart and is not taken as the price of the offer. Reading takes about a minute because every section is asked one by one. I do not take offers without a price (for example "Spare 20 %" or "15 % Rabatt auf ..."), because they cannot be compared. The time differs a little on every installation. The offers are saved in the data points `offers.kaufland.*`, `offers.rewe.*`, `offers.lidl.*` and `offers.edeka.*` of the instance (this week, next week, archive) and are read like the saved offers of a script, so "Saved offers" stays empty. The archive keeps the pictures too. If a read fails, the old offers stay and the data point `status` says why. The log shows one line per read. As soon as a store is switched on, the offer search field appears at the product under "More". ShelfMate reads HIT once a day and on Sundays and Mondays a few more times, because the page can already show the new week on Sundays.
+
+### Get the REWE certificate
+
+The REWE app carries a certificate (the file `mtls_prod.pfx`) with which it identifies itself to the REWE server. ShelfMate needs it in two parts: the certificate (PEM) and the key. You take both out of the app file. The groundwork comes from the project [rewerse-engineering](https://github.com/ByteSizedMarius/rewerse-engineering). This is unofficial and at your own risk.
+
+**With a script (Windows):**
+
+1. Download the REWE app as an `.xapk` file from a download site, for example [Uptodown](https://rewe.en.uptodown.com/android/download/1220537953-x). Read the buttons carefully: you want the file itself, not the installer or store of the site.
+2. Open PowerShell in the folder with the file and run this line. It downloads the project, allows scripts for this window only and starts the script:
+
+   ```powershell
+   git clone https://github.com/ByteSizedMarius/rewerse-engineering; Set-ExecutionPolicy Bypass -Scope Process -Force; .\rewerse-engineering\docs\rewerse-engineering.ps1
+   ```
+
+3. Next to the app file you then find the certificate and the key.
+
+The script opens the app file in memory as a ZIP, which Windows Defender does not like and may warn about. Read the script before you run it.
+
+**By hand (any system):**
+
+1. Download the app as `.apk` or `.xapk`, for example from [APKPure](https://apkpure.com/de/rewe-supermarkt/de.rewe.app.mobile/download). The version hardly matters. Again: do not click the installer or store of the site.
+2. Rename the extension to `.zip` and open the file as an archive. If it contains the file `de.rewe.app.mobile.apk` (with `.xapk`, which is the case since app version 3.19), copy it out, rename it to `.zip` as well and open it.
+3. Go to the folder `res/raw` and copy out `mtls_prod.pfx`.
+4. Split the `.pfx` into certificate and key. On Windows the script of the project does it: `.\rewerse-engineering.ps1 -PfxPath "path\to\mtls_prod.pfx"`. On other systems use the openssl commands from [Torben](https://github.com/torbenpfohl/rewe-discounts/blob/main/how%20to%20get%20private.pem%20and%20private.key.txt#L16). The file uses an old format (RC2-40-CBC). Newer OpenSSL versions or other tools may have trouble with it, then convert it to a newer format first.
+
+At the end open the two files in a text editor and paste the content into ShelfMate: the certificate at "REWE certificate", the key at "REWE key", each with the lines `BEGIN` and `END`. Without a certificate you can use the REWE pickup shop instead (see above).
+
+### Enter the search at a product
+
+1. Open the product and tap "Edit".
+2. Open "More".
+3. Enter the search term at "Offer search" the way the scripts read it, for example `Barilla|Nudeln !!Glutenfrei` or `regex:/barilla.*pasta/i`.
+4. Enter the category in the store if you need it.
+5. Save the product.
+
+The field only appears when "Write the offer searches of my products" is switched on.
+
+### And, or and must-have terms
+
+A space or `&&` combines terms with "and": all words must appear in the name, in any order. `|` or `||` separates alternatives (or). `&&` and spaces bind stronger than `|`.
+
+- `Barilla Pasta` only finds offers whose name has both words.
+- `Barilla|Rummo` finds offers with Barilla or Rummo in the name.
+- `Barilla Pasta | Rummo` finds Barilla with Pasta, or everything from Rummo.
+- `((text))` must appear somewhere: in the name, the description or the pack size.
+- `[[text]]` must appear in the description (Kaufland: description and unit).
+- `!!word` or `!!"two words"` excludes offers that have it in the name or description.
+
+A search may consist only of `((…))` and `[[…]]`, for example `((De Cecco)) ((je 500 g))`. Exclusions alone are not enough. A regex (`regex:/…/i`) still searches name and description.
+
+The category cannot be searched with `((…))`, use the separate "Category" field.
+
+The scripts read the same syntax as ShelfMate. You need the REWE script version 1.6.0 or newer and the Kaufland script version 0.5.0 or newer. Older searches with `((text))` keep working, they now also find hits in the name. `&&` now searches the name only, before it also searched the description.
+
+### Searching by pack size
+
+The pack size counts as part of the description. So `((je 500 g))` only finds offers with 500 g packs, for example `De Cecco | Rummo ((je 500 g))`. If the text must be in the description only, use `[[je 500 g]]`. The "je" is part of it so "1500 g" does not count. The size shown after the name in the preview tells you whether an offer fits.
+
+### Tap terms and regex
+
+Below the field, three buttons set how you build the search:
+
+1. "Suchen": Tap a term to add it to the search (with a space, so "and"). The `&&` and `||` buttons insert operators at the cursor. The suggestions come from the name, brand, group and tags of the product. Tap again to remove the term.
+
+<p align="center"><img src="../images/offerChipsSearch.jpg" width="250"><br><sub>"Suchen" adds terms. The preview shows the hits with price.</sub></p>
+
+2. "Ausschließen": Tap a term to exclude it with `!!`. The suggestions come from the hits of the preview. You see at once which hits disappear.
+
+<p align="center"><img src="../images/offerChipsExclude.jpg" width="250"><br><sub>"Ausschließen" excludes terms. The suggestions come from the hits.</sub></p>
+
+3. "Regex": The current search is converted into a regex that you can edit freely. A regex searches name and description together, so it can find one hit more than the simple search. The preview shows the difference. To go back to the simple search, confirm the question, the regex is replaced then.
+
+<p align="center"><img src="../images/offerRegex.jpg" width="250"><br><sub>"Regex" turns the search into a regex that you can keep editing.</sub></p>
+
+A regex can be mixed with plain search texts. Separate the alternatives with `|` ("or"): `regex:/^(?=.*\bbarilla\b)(?=.*\bpesto\b).*$/i | Bertolli olive oil` finds Barilla pesto and Bertolli olive oil. The text on the right may contain `!!`, `((…))` and `[[…]]` and, like a regex, searches name and description. ShelfMate turns it into one regex for the scripts (at most 500 characters). Separate several regex with `|` as well, never with a comma or semicolon.
+
+When you link an offer to a product whose search is a regex, the search text of the offer is appended with `|` and the regex stays as it is.
+
+### Name and note for Bring
+
+Name and note belong to the product, not to the offer search. You find them in the product under "Group & tags" as soon as the shopping list is active:
+
+1. "Name in Bring": the name that appears on the list, for example `Nudeln`. If the field is empty, the title of the product is used. The name applies to the whole group.
+2. "Notiz in Bring": a note behind the name, for example `Barilla`. Separate several notes with a comma.
+
+The name is used on every way to the shopping list, not only for offers.
+
+### Offers on the shopping list
+
+In the "Offers" task list every product has a shopping cart. One tap puts the product on the shopping list with the Bring name and a note in the format of the former BringManager:
+
+`Barilla · REWE 0,88 € bis 21.11.`
+
+- Your own note comes first, then the offers, separated by ` · `. With several stores, the cheaper one is named first ("REWE, Kaufland Angebot ...", with Lidl and EDEKA for example "Lidl, REWE, Kaufland, EDEKA Angebot ...").
+- An offer that starts later is put in front with the weekday: `ab Do. 26.11.: REWE 0,79 € bis Sa. 28.11.`. A Thursday offer also sets the label "urgent".
+- The label "discounted" is set while an offer runs.
+- The normal cart in the overview (and the automatic entry at minimum stock) writes the note too when there are offers.
+
+In "All offers" every offer has a shopping cart as well. The name is split: a brand in capitals at the start and a label in quotation marks go into the note, the rest is the name. `K-PURLAND Hähnchen-Oberkeulenfleisch »Pollo Fino«` becomes the name `Hähnchen-Oberkeulenfleisch` in Bring with the note `K-PURLAND »Pollo Fino«`. This applies to all offers, a name without a brand stays as it is. The check on the button stays as long as the item is on the list.
+- The offer picture is taken over. It must be under 700 KiB; ShelfMate makes larger pictures smaller with ImageMagick (installed on the host).
+- The items on the list are updated hourly and when new offers arrive. Your own note stays.
+- An item you ticked off never comes back: ShelfMate only changes items that are still on the list.
+
+This replaces the BringManager script. Switch it off so nothing is written twice. It needs the Bring adapter with `saveItem` (JSON) and `saveItemImage`, mode "Bring" or "Bring! Spezial". The settings have "Offer picture in Bring" and the folder for smaller pictures (the Bring adapter must be allowed to read it).
+
+### Preview
+
+With "Show offers and check the search" switched on, ShelfMate checks while you type what the search finds in the saved offers. You see the number of hits and for each hit the store, the name, the price, the validity and a discount if there is one. Without a hit it says how many offers were searched, and a broken regex is shown with the reason.
+
+The preview uses the same rules as my scripts. The scripts still do the real search and save the result, the preview writes nothing.
+
+### Offer badge
+
+A product with its own offer search that has an offer today carries a red badge with a price tag symbol and the lowest price in the overview and in the product details. ShelfMate searches the saved offers with the search of the product. Products without their own search show nothing.
+
+The "Offers" section of the product details lists all hits with store, price and validity. Offers that only start later carry "from" and the date. A product without an offer at the moment shows "Last on offer" with the last hit from the past week or the archive. Expired offers never show as an offer, neither at the badge nor in the tasks. The app checks the date itself, even when it stays open overnight.
+
+All products with an offer are also listed on the "Aufgaben" page. Switch with "Aufgaben | Angebote" at the top; the switch only appears when offers are on and shows the number of products with an offer. New offers show as a dot on the "Aufgaben" tab. It goes away once you have opened the "Angebote" view and only comes back for new offers or new prices. The "Gesucht" list is open by default; you can collapse it and ShelfMate remembers that. It shows the store, the price and the end of the validity, the earliest end first. Tap a row to open the product.
+
+Offers that start later (for example on Thursday, when the offers of the new week are already known on Sunday) show a marker "from Thu" in the accent colour with the start day until they apply. When they start, it becomes the red offer badge. If a product has several offers, for example one for 1.69 until Saturday and another for 0.88 from Thursday, all of them are listed one below the other in one tile, for example Kaufland 1.29, REWE 1.69 and from Thu REWE 0.88. If a store also has a card price (for example Kaufland Card XTRA), I show only that card price and mark it with "Card" in the tile and "with Card" below the price in the detail view. For REWE offers with a bonus, the cashier price is shown with the bonus in a small badge in the accent colour to the left of it, for example "+0.10 Bonus" before "1.11", so all prices line up, because the bonus is not a discount but credit I can spend at REWE later. The red price in the offer badge is the lowest price. The pack size, for example "250 g", is shown after the store so I do not compare offers of different sizes by accident; it is deliberately not part of the small price badge. The tile shows four lines at most. An offer that starts later than the others of the same week (for example on Thursday) shows "since Thu" in front once it applies, and "from Thu" before that.
+
+The third item "All offers" shows the offers of all stores in one list, grouped by category. I put the categories of the stores into a few common ones, for example "Milk, cheese & eggs". At the top I search for a word and filter by store, category and whether the offer applies already or starts later. The filter "Highlights" brings together the themes of the stores, for example "Highlights der Woche", "Unsere Knüller" or "Knaller". An offer that already belongs to a product shows "Linked to ...". For offers without a count that Kaufland lists as a quantity offer, "Mengenangebot" follows the size, because then the price is for more than one pack. For "3 for 6" the count comes before the size, for example "3 × 250 g".
+
+With the small link icon on the right I connect an offer to a product: I tap the icon, search my ShelfMate products for example for "Bergkäse Aarla" and tap it. ShelfMate takes the words of the offer name as the search text and enters it at the product. If the product has an offer search already, the new text is added as another option with "|", a regex search stays as it is. If an offer is already linked to a product, the icon is colored. Each offer shows the picture of the store when the store provides one.
+
+Below it is the "Searched for" section ("Gesucht"). It lists all products with their own offer search that have no offer at the moment, with the store, the end and the price of the last offer, or "No offer found yet". The products that were on offer most recently come first. The section is collapsed by default to keep the list short; I tap the heading to expand it, and the choice is remembered.
+
+ShelfMate writes the rules between these two lines in the "search rules" data point. Everything outside stays as it is:
+
+```
+# --- ShelfMate start (written by ShelfMate, do not edit) ---
+# --- ShelfMate end ---
+```
+
+Every line has the form `search, category, name on the shopping list`. A plain search text must not contain a comma or semicolon, use `|` or a regex instead (at most 500 characters, flags i, m, s, u). A broken rule is not written, the log shows a warning.
+
+### Format of the saved offers
+
+ShelfMate reads this JSON, this is how my scripts save it. `AngeboteAktuell`, `AngeboteNaechsteWoche`, `AngeboteVergangeneWoche` and `AngeboteArchiv` of the REWE script and `AngeboteAktuell` and `AngeboteRoh` of the Kaufland script fit.
+
+```json
+{
+  "produkte": [
+    {
+      "name": "Barilla Classic Pasta",
+      "beschreibung": "je 500-g-Pckg.",
+      "kategorien": ["Nudeln und Reis"],
+      "preisEuro": 0.88,
+      "gueltigVon": "2026-11-19",
+      "gueltigBis": "2026-11-21"
+    }
+  ]
+}
+```
+
+An offer is valid today when today lies between `gueltigVon` and `gueltigBis`. If it starts later it is shown with "from". If its end is in the past it counts for "Last on offer". The same offer in several data points counts once.
+
+The display in the app is available in the variant without the ioBroker web adapter.
+
 ## Printing labels
 
 ShelfMate creates labels as PNG images in the set size.
@@ -1254,6 +1448,16 @@ Supported are, among others:
 - Freezer labels
 
 Which label types are available, you choose in the instance settings in the ioBroker admin under "Label buttons in the app".
+
+### Freezer labels
+
+Tap "Freezer label" or "Freezer EAN label" on the product page. A dialog opens:
+
+- **Frozen on:** set to today, you can pick another date.
+- **Second line:** optional, for example "Best before" or the weight. Empty means no second line on the label.
+- **With a line to write on:** appears as soon as there is text. ShelfMate then prints a line behind it to fill in.
+
+Text and check mark can be preset in the app settings under "Labels". Tap "OK" to create the label.
 
 ### Example: Niimbot B1
 
@@ -1285,6 +1489,8 @@ Under Settings → Appearance you change how the app looks. The settings apply t
 - Transparency: the slider sets how see-through the glass parts are: the bar at the bottom, the scan button and the messages. The cards are not affected. In the middle position the bar is almost clear like in iOS. If your device has "Reduce transparency" switched on, the glass stays frosted.
 
 - Blur: the second slider sets how strongly the glass blurs what is behind it. The middle position is a light blur like in iOS; move it down for almost sharp glass or up for frostier glass. It works together with the transparency slider. With "Reduce transparency" switched on the glass stays frosted and both sliders have no effect.
+
+- Tile size: the third slider sets how wide the tiles of the overview, the offers, the storage places and the history are in landscape and on wide screens. The number next to it shows how many columns fit side by side right now: for example 3 on an iPhone in landscape, more on a very wide screen. The number always refers to the wide side of the device, even when I hold it upright; upright it always stays at one column. The boxes of the settings also arrange themselves by width, up to 4 columns. The setting applies only to the device where I change it.
 
 The search bars have the same glass look as the bottom bar and follow both sliders. They stay at the top while you scroll.
 
