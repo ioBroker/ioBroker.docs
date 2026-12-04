@@ -1,6 +1,6 @@
 ---
 title:       "Logik & Automatisierung"
-lastChanged: "10.09.2026"
+lastChanged: "04.12.2026"
 ---
 
 # Logik und Automatisierung
@@ -33,6 +33,7 @@ speichert Szenen, ohne dass dafür programmiert werden muss.
 | Weg | Was es ist | Adapter |
 |---|---|---|
 | [Blockly](/docs/logic/blockly.md) | Grafische Bausteine, die ineinandergesteckt werden | javascript |
+| [Rezepte](/docs/logic/recipes.md) | Fertige Automationen, nur die eigenen Geräte wählen | javascript |
 | Regeln | Ein Formular nach dem Muster *wenn - dann*, ohne Bausteine | javascript |
 | [JavaScript](/docs/logic/javascript.md) | Die volle Programmiersprache mit der ioBroker-Skript-API | javascript |
 | [TypeScript](/docs/logic/typescript.md) | JavaScript mit Typprüfung vor dem Start | javascript |

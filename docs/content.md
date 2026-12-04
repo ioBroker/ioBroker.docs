@@ -84,6 +84,7 @@
   * [en:Overview;de:Überblick;ru:Обзор;zh-cn:概览](logic/README)
   * [Blockly](logic/blockly)
   * [JavaScript](logic/javascript)
+  * [en:Recipes;de:Rezepte;ru:Рецепты](logic/recipes)
   * [TypeScript](logic/typescript)
   * [Node Red](logic/nodered)
   * [Troubleshooting](logic/help)
