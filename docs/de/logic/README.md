@@ -19,7 +19,7 @@ nebeneinander, jedes dort, wo es am wenigsten Aufwand macht.
 Die meisten Wege gehören zu **einem** Adapter, dem
 [javascript-Adapter](/adapters/javascript).
 Er bringt nach der Installation den Reiter *Skripte* in die Admin-Oberfläche und
-führt dort Blockly, Regeln, JavaScript und TypeScript aus. Wer eines dieser vier
+führt dort Blockly, Regeln, Funktionspläne, JavaScript und TypeScript aus. Wer eines dieser fünf
 nutzen möchte, installiert also nur diesen einen Adapter.
 
 Zwei weitere Wege sind eigene Adapter:
@@ -35,6 +35,7 @@ speichert Szenen, ohne dass dafür programmiert werden muss.
 | [Blockly](/docs/logic/blockly.md) | Grafische Bausteine, die ineinandergesteckt werden | javascript |
 | [Rezepte](/docs/logic/recipes.md) | Fertige Automationen, nur die eigenen Geräte wählen | javascript |
 | Regeln | Ein Formular nach dem Muster *wenn - dann*, ohne Bausteine | javascript |
+| [Funktionspläne (FBD)](/docs/logic/fbd.md) | Bausteine wie in einer SPS, mit Linien verbunden, laufen dauerhaft | javascript |
 | [JavaScript](/docs/logic/javascript.md) | Die volle Programmiersprache mit der ioBroker-Skript-API | javascript |
 | [TypeScript](/docs/logic/typescript.md) | JavaScript mit Typprüfung vor dem Start | javascript |
 | [Node-RED](/docs/logic/nodered.md) | Ein eigener Editor, in dem Knoten mit Linien verbunden werden | node-red |
@@ -65,6 +66,10 @@ oder Schleifen ins Spiel kommen und trotzdem niemand Code schreiben möchte. Es
 ist keine Spielzeugversion: die Bausteine decken den größten Teil der
 Skript-API ab, und aus jedem Blockly-Skript lässt sich der erzeugte
 JavaScript-Code anzeigen.
+
+**Funktionspläne** sind für Logik, die dauerhaft läuft: Zeitglieder,
+Selbsthaltungen, Schwellwerte, Regelungen bis zum PID-Regler. Wer aus der
+SPS-Welt kommt und CFC kennt, ist hier sofort zu Hause.
 
 **JavaScript** lohnt sich, sobald ein Skript unübersichtlich wird - viele
 gleichartige Fälle, eigene Funktionen, Datenstrukturen, npm-Module. Ein
@@ -110,14 +115,31 @@ mitteilen soll, geschieht das über einen Zustand.
    Sonnenauf- und -untergang nicht berechenbar, und genau die braucht man
    schnell.
 3. Der neue Reiter *Skripte* erscheint. Dort links über das Blatt-Symbol ein
-   neues Skript anlegen und dabei den Typ wählen - Regeln, Blockly, JavaScript
-   oder TypeScript.
+   neues Skript anlegen und dabei den Typ wählen - Regeln, Blockly,
+   Funktionsplan, JavaScript oder TypeScript. Oder mit einem
+   [Rezept](/docs/logic/recipes.md) beginnen.
 4. Das Skript wird erst ausgeführt, wenn es über den Play-Knopf aktiviert wird.
 
 ?> Für die ersten Versuche empfiehlt sich eine zweite javascript-Instanz. Ein
    schwerer Fehler beendet dann nur diese Testinstanz und nicht die, in der die
    Heizungssteuerung läuft. Mehr dazu unter
    [Fehlersuche](/docs/logic/help.md).
+
+## Frühere Fassungen eines Skripts
+
+Seit Version 10.4.0 des javascript-Adapters hat jedes Skript eine Historie. Die
+Schaltfläche in der Werkzeugleiste des Editors öffnet die Liste aller
+gespeicherten Fassungen, mit Zeitpunkt, Zeilenzahl und dem Benutzer, der
+gespeichert hat. Links wird eine Fassung gewählt, rechts steht die aktuelle,
+dazwischen stehen die Unterschiede Zeile für Zeile. **In den Editor übernehmen**
+holt die alte Fassung zurück.
+
+<img src="media/skript_historie.webp" width="900" alt="Die Historie eines Skripts mit dem Vergleich zweier Fassungen" />
+
+Voreingestellt werden 30 Fassungen je Skript aufgehoben, `0` schaltet die
+Historie ab. Der Reiter **Skript-Historie** in den Einstellungen der Instanz
+zeigt, wie viel Platz jedes Skript belegt. Dort lassen sich einzelne,
+verwaiste oder alle Historien löschen.
 
 ## Weiter
 

@@ -85,6 +85,7 @@
   * [Blockly](logic/blockly)
   * [JavaScript](logic/javascript)
   * [en:Recipes;de:Rezepte;ru:Рецепты](logic/recipes)
+  * [en:Function block diagrams;de:Funktionspläne;ru:Функциональные схемы](logic/fbd)
   * [TypeScript](logic/typescript)
   * [Node Red](logic/nodered)
   * [Troubleshooting](logic/help)
