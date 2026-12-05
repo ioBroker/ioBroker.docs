@@ -31,6 +31,9 @@
         "snapshotBase": "",
         "snapshotTabs": 8,
         "snapshotMaxAgeDays": 7,
+        "autoSnapshots": false,
+        "autoSnapshotsTabs": 2,
+        "autoSnapshotsHours": 24,
         "chromePath": "",
         "log": false
     },

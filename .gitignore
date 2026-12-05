@@ -41,5 +41,6 @@
 /engine-2/prerender-cache
 /engine-2/prerender-snapshots
 /engine-2/prerender-snapshots.zip*
+/engine-2/prerender-snapshots.lock
 /blog/README_themenideen.md
 /engine-2/translation-memory

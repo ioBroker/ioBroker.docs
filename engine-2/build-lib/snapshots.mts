@@ -18,6 +18,9 @@
  *   the head the app wrote for itself: canonical, hreflang and description are the server's.
  * - At the end everything goes into one file, `prerender-snapshots.zip`, to be copied to the server
  *   (`packSnapshots`).
+ * - Or the server draws them itself: with `prerender.autoSnapshots` it starts this file a minute after
+ *   its own start, and again every `autoSnapshotsHours` (src/lib/snapshotRunner.ts). Only one run at a
+ *   time draws, see `lock`.
  *
  * The step needs the site running with the build just made: it reads the addresses from that
  * server's `/sitemap.xml` and draws them from there (`prerender.snapshotBase` in config.json). The
@@ -387,6 +390,58 @@ function keep(
     return { file, css };
 }
 
+/** whether a process with this id runs */
+function isRunning(pid: number): boolean {
+    try {
+        process.kill(pid, 0);
+        return true;
+    } catch (error) {
+        // EPERM: it runs, under another user
+        return (error as NodeJS.ErrnoException).code === 'EPERM';
+    }
+}
+
+/**
+ * One run at a time: `<dir>.lock` with the process id, next to the directory like the zip.
+ *
+ * The server draws the snapshots by itself after its start (src/lib/snapshotRunner.ts), and a run
+ * started by hand at the same moment would write the same manifest. A lock whose process is gone -
+ * a run that was killed - is taken over.
+ *
+ * @returns the function that gives the lock back
+ */
+function lock(settings: SnapshotSettings): () => void {
+    const file = `${settings.dir}.lock`;
+    for (let attempt = 0; ; attempt++) {
+        try {
+            fs.writeFileSync(file, String(process.pid), { flag: 'wx' });
+            break;
+        } catch (error) {
+            if ((error as NodeJS.ErrnoException).code !== 'EEXIST' || attempt) {
+                throw error;
+            }
+            const pid = Number(fs.readFileSync(file, 'utf-8'));
+            if (pid && pid !== process.pid && isRunning(pid)) {
+                throw new Error(`another run draws the snapshots (process ${pid}, ${file})`);
+            }
+            fs.rmSync(file, { force: true });
+        }
+    }
+    const release = (): void => {
+        process.off('exit', release);
+        try {
+            if (Number(fs.readFileSync(file, 'utf-8')) === process.pid) {
+                fs.rmSync(file, { force: true });
+            }
+        } catch {
+            // gone already
+        }
+    };
+    // also when the run ends by process.exit() - the server that started it went away
+    process.on('exit', release);
+    return release;
+}
+
 /**
  * Draws the pages that changed and keeps them for the crawlers.
  *
@@ -394,6 +449,16 @@ function keep(
  */
 export async function buildSnapshots(options: SnapshotOptions = {}): Promise<void> {
     const settings = readSettings(options);
+    fs.mkdirSync(path.dirname(settings.dir), { recursive: true });
+    const release = lock(settings);
+    try {
+        await drawChanged(settings, options);
+    } finally {
+        release();
+    }
+}
+
+async function drawChanged(settings: SnapshotSettings, options: SnapshotOptions): Promise<void> {
     const manifestFile = path.join(settings.dir, 'manifest.json');
     fs.mkdirSync(path.join(settings.dir, 'css'), { recursive: true });
     const manifest: Manifest = fs.existsSync(manifestFile)
@@ -413,11 +478,29 @@ export async function buildSnapshots(options: SnapshotOptions = {}): Promise<voi
         `Snapshots: ${addresses.length} addresses from ${settings.base}, ${settings.tabs} tabs, into ${settings.dir}`,
     );
 
-    const browser = await chrome.launch(settings.chromePath);
     const counts = { drawn: 0, unchanged: 0, gone: 0, failed: 0, retried: 0 };
     const queue = [...addresses];
     const started = Date.now();
     let unsaved = 0;
+
+    /*
+     * Chrome starts with the first page that has to be drawn, not before. The server runs this step
+     * after every start of its own, and mostly nothing changed since the run before: then the run
+     * is only the HEAD requests, without a browser that takes a gigabyte and more.
+     */
+    // an object: what the tabs set in here, TypeScript does not narrow away after `await`
+    const chromeState: { launching: Promise<Browser> | null; error: Error | null } = { launching: null, error: null };
+    const browserOf = async (): Promise<Browser> => {
+        chromeState.launching ??= Promise.resolve().then(() => chrome.launch(settings.chromePath));
+        try {
+            return await chromeState.launching;
+        } catch (error) {
+            // without a browser no page can be drawn - the run ends here
+            chromeState.error ??= error instanceof Error ? error : new Error(String(error));
+            queue.length = 0;
+            throw error;
+        }
+    };
 
     const work = async (): Promise<void> => {
         // the context of this tab - see `openContext`; the browser closes it at the end of the run
@@ -426,7 +509,7 @@ export async function buildSnapshots(options: SnapshotOptions = {}): Promise<voi
         const contextOfTab = async (): Promise<BrowserContext> => {
             if (!context || drawnInContext >= CONTEXT_PAGES) {
                 await context?.close().catch(() => undefined);
-                context = await openContext(browser, settings);
+                context = await openContext(await browserOf(), settings);
                 drawnInContext = 0;
             }
             drawnInContext++;
@@ -506,7 +589,13 @@ export async function buildSnapshots(options: SnapshotOptions = {}): Promise<voi
     try {
         await Promise.all(Array.from({ length: settings.tabs }, () => work()));
     } finally {
-        await browser.close();
+        // a launch that failed leaves nothing to close
+        await chromeState.launching?.then(browser => browser.close()).catch(() => undefined);
+    }
+    if (chromeState.error) {
+        // what the HEAD requests found out until then - pages that are gone - is kept
+        save();
+        throw chromeState.error;
     }
 
     // only a run over the whole sitemap knows what is no longer in it
@@ -581,4 +670,37 @@ export function packSnapshots(options: SnapshotOptions = {}): string {
         `Snapshots packed: ${target}, ${pages.size} pages and ${css.size} stylesheets, ${megabytes(unpacked)} in ${megabytes(bytes)}, ${Math.round((Date.now() - started) / 1000)} s${missing ? ` - ${missing} pages of the manifest have no file and are left out` : ''}`,
     );
     return target;
+}
+
+/*
+ * Started directly: `node build-lib/snapshots.mts [--base=<url>] [--tabs=<n>] [--force] [--limit=<n>]
+ * [--skip=<n>] [--zip]`. This is how the server draws the changed pages after its start
+ * (src/lib/snapshotRunner.ts); `--zip` packs them as well, which the server does not need.
+ */
+if (process.argv[1] === import.meta.filename) {
+    const value = (name: string): string | undefined =>
+        process.argv.find(arg => arg.startsWith(`--${name}=`))?.slice(name.length + 3);
+    const options: SnapshotOptions = {
+        base: value('base'),
+        tabs: value('tabs') ? Number(value('tabs')) : undefined,
+        force: process.argv.includes('--force'),
+        limit: value('limit') ? Number(value('limit')) : undefined,
+        skip: value('skip') ? Number(value('skip')) : undefined,
+    };
+    // started by the server: when it stops, this run stops too - puppeteer closes its Chrome on exit
+    process.on('disconnect', () => {
+        console.log('Snapshots: the server went away - stopping');
+        process.exit(0);
+    });
+    buildSnapshots(options)
+        .then(() => {
+            if (process.argv.includes('--zip')) {
+                packSnapshots(options);
+            }
+            process.exit(0);
+        })
+        .catch((error: unknown) => {
+            console.error(`Snapshots failed: ${error instanceof Error ? error.message : String(error)}`);
+            process.exit(1);
+        });
 }

@@ -14,6 +14,7 @@ import compression from 'compression';
 import cors from 'cors';
 import { rateLimit } from 'express-rate-limit';
 import Logger from './logger.js';
+import { startSnapshotRunner } from './snapshotRunner.js';
 // HTTP(S) module depending on `secure`
 const logger = new Logger();
 // Brute-force protection
@@ -646,6 +647,10 @@ export default function init(config) {
         const addr = app.server.address();
         const bind = typeof addr === 'string' ? `pipe ${addr}` : `port ${addr && 'port' in addr ? addr.port : 'unknown'}`;
         logger.log(`WEB Side started on ${bind}`);
+        // the snapshots for the crawlers, drawn in the background - only with prerender.autoSnapshots
+        if (addr && typeof addr !== 'string') {
+            startSnapshotRunner(config, addr.port);
+        }
     });
     return app;
 }

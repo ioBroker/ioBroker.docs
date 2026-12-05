@@ -17,6 +17,7 @@ import cors from 'cors';
 import { rateLimit } from 'express-rate-limit';
 
 import Logger from './logger.js';
+import { startSnapshotRunner } from './snapshotRunner.js';
 import type { AppConfig } from '../types.js';
 
 // HTTP(S) module depending on `secure`
@@ -755,6 +756,10 @@ export default function init(config: AppConfig): {
             typeof addr === 'string' ? `pipe ${addr}` : `port ${addr && 'port' in addr ? addr.port : 'unknown'}`;
 
         logger.log(`WEB Side started on ${bind}`);
+        // the snapshots for the crawlers, drawn in the background - only with prerender.autoSnapshots
+        if (addr && typeof addr !== 'string') {
+            startSnapshotRunner(config, addr.port);
+        }
     });
 
     return app;

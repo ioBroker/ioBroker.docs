@@ -26,13 +26,13 @@ npm run 8.copyFiles        # Copy processed markdown to front-end/public/<lang>/
 npm run 10.build           # Build frontend only (npm install + vite build in front-end/)
 npm run 11.snapshots       # Draw the pages for crawlers in headless Chrome (site must run on :5001), then pack them into engine-2/prerender-snapshots.zip
 npm run snapshotsZip       # Only pack the existing snapshots into prerender-snapshots.zip - the one file to copy to the server
-npm run buildOnly          # Alias for step 10 only
+npm run build:gui          # Alias for step 10 only
 ```
 
 ### Backend
 
 ```bash
-npm run buildBackend       # tsc -p tsconfig.build.json
+npm run build:backend      # tsc -p tsconfig.build.json
 npm start                  # node main (serves on port 5001)
 ```
 
@@ -68,7 +68,7 @@ ESM TypeScript modules, shared by the pipeline steps. `types.mts` holds the comm
 - `documentation.mts` - content.md processing, document translation and copying into the front-end
 - `adapters.mts` - repository download, README preparation and adapters.json
 - `blog.mts`, `faq.mts` - blog posts and FAQ
-- `snapshots.mts` - step 11: the pages drawn by the app for crawlers (`prerender-snapshots/`) and their package `prerender-snapshots.zip`
+- `snapshots.mts` - step 11: the pages drawn by the app for crawlers (`prerender-snapshots/`) and their package `prerender-snapshots.zip`. Only one run at a time (`prerender-snapshots.lock`); Chrome starts only when a page has to be drawn, so a run without changes is just HEAD requests; started directly (`node build-lib/snapshots.mts --base=... --tabs=...`) it is what the server runs by itself
 - `zip.mts` - a zip writer on node's zlib, no dependency
 - `words.mts` - legacy words.js <=> i18n conversion, currently unused
 - `tools.mts` - `isObject` / `isArray`
@@ -81,6 +81,7 @@ Express server (TypeScript) with:
 - `main.ts` - Entry point, loads `config.json`, initializes search
 - `lib/web.ts` - Routes, CORS, rate limiting (express-brute), static file serving from `front-end/build/`
 - `lib/search.ts` - MiniSearch full-text indexing of markdown files. API: `GET /search?ln=<lang>&q=<query>`
+- `lib/snapshotRunner.ts` - with `prerender.autoSnapshots` in config.json the server draws the snapshots for crawlers itself: a minute after its start and every `autoSnapshotsHours` (24), only the changed pages, as a child process (`build-lib/snapshots.mts`) at the lowest priority with `autoSnapshotsTabs` (2) tabs. Draws from `snapshotBase`, else `http://localhost:<port>`, or `prerender.origin` when `secure`
 - `lib/utils.ts` - YAML frontmatter extraction, title parsing
 
 ### Frontend (`engine-2/front-end/src/`)

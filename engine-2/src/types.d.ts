@@ -48,8 +48,20 @@ export interface PrerenderConfig {
     /**
      * The server the snapshots are drawn from - "http://localhost:<port>" when not set. It has to
      * be the site as it runs: the app builds some of its addresses out of the port it is reached on.
+     * The server drawing them itself (`autoSnapshots`) with `secure` takes `origin` instead.
      */
     snapshotBase?: string;
+    /**
+     * The server draws the snapshots itself: a minute after its start and every `autoSnapshotsHours`,
+     * only the pages that changed, in a process of its own at the lowest priority - see
+     * src/lib/snapshotRunner.ts. Needs a Chrome that starts on this machine (`chromePath`). Off when
+     * not set.
+     */
+    autoSnapshots?: boolean;
+    /** pages the server draws at the same time - 2 when not set, it serves its visitors meanwhile */
+    autoSnapshotsTabs?: number;
+    /** the server draws again after this many hours - 24 when not set, 0 = only after the start */
+    autoSnapshotsHours?: number;
     /** pages drawn at the same time - 8 when not set */
     snapshotTabs?: number;
     /** a snapshot older than this is drawn again even if its page did not change - 7 when not set */
