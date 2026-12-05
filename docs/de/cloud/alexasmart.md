@@ -1,6 +1,6 @@
 ---
 title:       "Alexa Smarthome-Skill"
-lastChanged: "04.12.2026"
+lastChanged: "05.12.2026"
 ---
 
 # Der Alexa Smarthome-Skill
@@ -35,6 +35,22 @@ Der Smarthome-Skill ist Teil des
 steht der vollständige Ablauf: Konto bei ioBroker.pro, Instanz einrichten,
 Verbindung prüfen, Skill in der Alexa-App aktivieren und mit dem Konto
 verknüpfen. Danach die Gerätesuche in der Alexa-App starten.
+
+Der Skill heißt in der Alexa-App
+[**ioBroker.assistant**](https://www.amazon.de/ioBroker-ioBroker-assistant/dp/B0FJHBXDZ4).
+
+!> **Umstieg vom alten Skill.** Der frühere Skill `iobroker.iot` wurde Ende
+2025 abgeschaltet. Wer ihn noch in der Alexa-App hat, aktiviert stattdessen
+ioBroker.assistant. Die Geräte und Routinen lassen sich dabei nicht übernehmen:
+Nach dem Wechsel die Gerätesuche in der Alexa-App neu starten, die Geräte wieder
+in Gruppen einsortieren und jede Routine mit ioBroker-Geräten neu einrichten.
+Alte Einträge, die nicht mehr reagieren, in der Alexa-App löschen.
+
+?> Ab **iot 7.1.6** meldet der Adapter Rollläden als echte Rollläden an,
+„Alexa, öffne den Rollladen“ funktioniert damit wie erwartet. Dafür muss Alexa
+die Geräte einmal neu suchen, und bestehende Routinen mit Rollläden müssen
+einmal bearbeitet werden: den Rollladen aus der Routine entfernen, wieder
+hinzufügen und speichern.
 
 ## Welche Geräte Alexa sieht
 
