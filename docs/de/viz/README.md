@@ -1,6 +1,6 @@
 ---
 title:       "Visualisierung"
-lastChanged: "09.09.2026"
+lastChanged: "05.12.2026"
 ---
 
 # Visualisierung
@@ -34,6 +34,7 @@ saubere Zuordnungen bleibt die Oberfläche leer, egal welcher Adapter.
 | --- | --- | --- |
 | **[vis-2](/docs/viz/vis-2.md)** | Selbst gestalten | Der Nachfolger von vis und für neue Projekte die erste Wahl. |
 | **[vis](/docs/viz/vis.md)** | Selbst gestalten | Die ältere Fassung. Sehr verbreitet, wird aber nur noch gepflegt. |
+| **[Aura](/adapters/aura)** | Selbst gestalten | Ein touchfreundliches Dashboard, gebaut mit Drag-and-drop direkt im Browser, ohne Code. Für Wandtablet, Telefon und Desktop. Seit November 2026 im `stable`. |
 | **[webui](/docs/viz/webui.md)** | Selbst gestalten | Ein eigenständiges System aus Web Components. Mächtig, verlangt aber HTML-Kenntnisse. |
 | **[Devices-Adapter](/docs/viz/devices.md)** | Erzeugen lassen | Baut die Oberfläche aus den angelegten Geräten. Der kürzeste Weg zu einer brauchbaren Ansicht. |
 | **[Lovelace](/docs/viz/lovelace.md)** | Erzeugen lassen | Bringt die Oberfläche von Home Assistant nach ioBroker. Fertige Karten, eingebauter Editor. |
@@ -47,8 +48,8 @@ welche **Widgetsätze** installiert sind. Davon gibt es über dreißig, siehe
 [Widgetsätze](/docs/viz/widgetsets.md).
 
 ?> Im Repository stehen fast siebzig Adapter vom Typ Visualisierung, dazu
-Widgetsätze und Symbolsammlungen. Die Tabelle nennt die vier, die gepflegt
-werden. Wer etwas Bestimmtes sucht, filtert im Reiter
+Widgetsätze und Symbolsammlungen. Die Tabelle nennt die verbreiteten, die
+gepflegt werden. Wer etwas Bestimmtes sucht, filtert im Reiter
 [Adapter](/docs/admin/adapter.md) nach der Gruppe **Visualisierung**. Dabei
 lohnt ein Blick auf das Datum der letzten Veröffentlichung: Bei einigen
 bekannten Namen liegt es Jahre zurück.
@@ -58,7 +59,11 @@ bekannten Namen liegt es Jahre zurück.
 **Ein Webserver.** vis, vis-2 und webui haben keinen eigenen. Sie werden über
 eine Instanz des `web`-Adapters ausgeliefert, und dort wird auch die
 [Anmeldung](/docs/config/login.md) eingeschaltet. Lovelace bringt einen eigenen
-mit.
+mit. Aura hat in der Version im `stable` (1.0) einen eigenen Webserver auf Port
+8095. Ab 1.10, bisher nur im `latest`, läuft es unter `/aura/` im `web`-Adapter.
+Wer wechselt, muss Lesezeichen, Kiosk-Geräte und einen Reverse Proxy anpassen.
+Die Anleitung dazu steht in der
+[Dokumentation von Aura](https://hdering.github.io/ioBroker.aura/).
 
 **Aufgezeichnete Werte**, wenn Diagramme gezeigt werden sollen. Ein Datenpunkt
 kennt nur seinen aktuellen Wert. Den Verlauf liefern `history`, `influxdb` oder
