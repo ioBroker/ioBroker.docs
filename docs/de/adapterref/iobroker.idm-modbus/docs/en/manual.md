@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.idm-modbus/docs/en/manual.md
 title: ioBroker.idm-modbus - Handbuch
-hash: BN/0giYp+Pj5o+XXUBjVnIxXUC00wbFrO+v49SFH/iw=
+hash: VhDBboQHl8VNYkLvwhem5jA5kdwEAmNPSLdAPqLOLaM=
 ---
 # ioBroker.idm-modbus – Handbuch
 
@@ -105,6 +105,7 @@ Jeder Schreibvorgang durchläuft diese Prüfungen: zulässige Gruppe, gültiger 
 - **Berechnete Werte** (`calc`): Wärmepumpen-Vorlauf minus Rücklauf, Wärmequellen-Einlass minus Auslass, Warmwasser minus Sollwert, Durchflussabweichung pro Heizkreis, momentaner COP (intern von den Leistungsregistern des Navigators, extern, wenn Sie über einen eigenen Zähler verfügen).
 - **Energie und Effizienz** (`stats`): elektrische und thermische Energie pro Betriebsart (Heizung, Warmwasser, Kühlung, Abtauung) für heute, diesen Monat, dieses Jahr und seit Beginn, COP und jährlicher Leistungsfaktor (auch die letzten 365 Tage), Kosten zum Preis, der zum Zeitpunkt der Nutzung der Energie gültig war, CO₂ bei der damals gültigen Intensität (`stats.co2.intensity` Zeigt den Betriebsfaktor (Betriebsstunden), die Anzahl der Starts und Kurzläufe pro Kompressor sowie die Anzahl der Abtauzyklen und -stunden. Die Statistiken bleiben auch nach Neustarts erhalten. COP-Grenzwerte: mindestens 50 W, mindestens 0,1 kWh pro Periode.
 - **Externe Messgeräte:** Ein Zählerzustand ist bevorzugt (er zählt weiter, auch wenn der Adapter ausgeschaltet ist); ein reiner Strommodus ist integriert. Die Einheit wird aus dem Zustand ausgelesen; falls keine Einheit vorhanden ist, wird diese ausgewählt, andernfalls bleibt die Stromquelle mit einer Warnung ausgeschaltet (der Adapter ermittelt die Einheit nicht automatisch).
+- **Systeminformationen** (benötigt die PIN, Navigator 2.0): die Werte der Seite „Systeminformationen“ des Navigators. `web.system` enthält die Softwareversion, die Zeit der „Regler Online“, die Betriebsstunden und Schaltzyklen des zweiten Wärmeerzeugers (Heizstab) sowie die Betriebsstunden nach Heizen, Kühlen, Warmwasser und Abtauen. Die Lebensdauer-Betriebsstunden und Starts („Schaltzyklen“) jeder Verdichterstufe stehen neben den Zählern, die der Adapter selbst führt: `stats.runtime.compressorN.hours_lifetime` und `starts_lifetime` (die Abtaustunden als `stats.runtime.defrost.hours_lifetime`). Der Navigator zählt diese ab seiner Inbetriebnahme, der Adapter zählt seine eigenen `hours_total` und `starts_total` seit dem Start des Adapters (IDM stellt dafür keine Modbus-Register bereit). Stufe N wird als Verdichter N gelesen. Die Seite wird gelesen, während die Sprache des Navigators auf nur Deutsch eingestellt ist.
 - **Webstatistik** (`web.statistics` (PIN erforderlich): Laufzeit, Wärmemenge und elektrischer Energieverbrauch pro Betriebszustand für heute, Monat, Jahr und Gesamt, ein JSON-Verlauf der Tage, Monate und Jahre (zurück zum ersten Betrieb) sowie der daraus berechnete COP. Vergleichen Sie diese Werte mit den Modbus-basierten Daten, bevor Sie sich darauf verlassen; insbesondere der COP für Warmwasser hängt davon ab, wie der Navigator die Energie zuordnet.
 
 ## 7. Werte an den Navigator übermitteln

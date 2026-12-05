@@ -3,19 +3,19 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.jarvis/README.md
 title: ioBroker.jarvis
-hash: GynK9qT02tdYQy+Fk20on4IlLCmUpUWFtmceSAB9oXw=
+hash: u5zRk9htecqQ+hmKJIr5/h2chtjxHPYZ54e57tNSw1Y=
 ---
 ![Logo](../../../en/adapterref/iobroker.jarvis/admin/jarvis.png)
 
-![GitHub](https://img.shields.io/github/package-json/v/Zefau/ioBroker.jarvis/master?color=orange&label=github)
-![letzte](https://img.shields.io/npm/v/iobroker.jarvis.svg?color=blue&label=latest)
+![Github](https://img.shields.io/github/package-json/v/Zefau/ioBroker.jarvis/master?color=orange&label=github)
+![neueste](https://img.shields.io/npm/v/iobroker.jarvis.svg?color=blue&label=latest)
 ![stabil](https://iobroker.live/badges/jarvis-stable.svg)
 ![installiert](https://iobroker.live/badges/jarvis-installed.svg)
-![Commits seit der letzten Veröffentlichung](https://img.shields.io/github/commits-since/Zefau/ioBroker.jarvis/latest.svg)
-![Test und Freigabe](https://github.com/Zefau/ioBroker.jarvis/actions/workflows/test-and-release.yml/badge.svg)
-![Funktionsanfragen offenhalten](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20is%3Aopen%20label%3A%22feature%20%3Astar2%3A%22%20&label=open%20feature%20requests&color=purple)
+![Commits since last release](https://img.shields.io/github/commits-since/Zefau/ioBroker.jarvis/latest.svg)
+![Testen und Release](https://github.com/Zefau/ioBroker.jarvis/actions/workflows/test-and-release.yml/badge.svg)
+![offene Feature-Requests](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20is%3Aopen%20label%3A%22feature%20%3Astar2%3A%22%20&label=open%20feature%20requests&color=purple)
 ![offene Fehler](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20is%3Aopen%20label%3A%22bug%20%3Abug%3A%22%20-label%3A%22%23status%3A%20ready-to-test%20%3Aheavy_check_mark%3A%22%20-label%3A%22%23status%3A%20waiting-for-feedback%20%3Ahourglass%3A%22%20&label=open%20bugs&color=red)
-![sich in der Testphase befinden oder auf Feedback warten](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20is%3Aopen%20label%3A%22%23status%3A%20ready-to-test%20%3Aheavy_check_mark%3A%22%2C%22%23status%3A%20waiting-for-feedback%20%3Ahourglass%3A%22%20&label=in%20testing%20or%20waiting%20for%20feedback&color=green)
+![in Prüfung oder wartet auf Rückmeldung](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20is%3Aopen%20label%3A%22%23status%3A%20ready-to-test%20%3Aheavy_check_mark%3A%22%2C%22%23status%3A%20waiting-for-feedback%20%3Ahourglass%3A%22%20&label=in%20testing%20or%20waiting%20for%20feedback&color=green)
 
 # ioBroker.jarvis
 
@@ -23,9 +23,17 @@ Jarvis – einfach ein weiterer bemerkenswerter Vis
 
 ## Anleitung / Installation / Hilfe
 
-Siehe [Linksammlung im Wiki](https://github.com/Zefau/ioBroker.jarvis/wiki) .
+Siehe die [Linksammlung im Wiki](https://github.com/Zefau/ioBroker.jarvis/wiki).
 
 ## Changelog
+
+### v4.0.0-alpha.13 (2025-11-19)
+
+- No changelog available for this release.
+
+### v3.2.0-rc.5 (2024-09-14)
+
+- No changelog available for this release.
 
 ### v3.2.0-alpha.39 (2024-01-07)
 
@@ -212,7 +220,7 @@ SyntaxError: Unexpected token t in JSON at position 142
 - Allow styling of Device body and label ([#612](https://github.com/Zefau/ioBroker.jarvis/issues/612))
 
 **Modul Chart**
-- *Anmerkung:* Das Modul `Chart` (aus v2) wurde in v3 in `HistoryGraph` umbenannt. Das neu eingeführte Modul `Chart` in v3 erlaubt den Vergleich von verschiedenen Datenpunkt-Wertern (keine historischen Werte mehr; hierfür ist nun `HistoryGraph` zu nutzen).
+- *Note:* The Chart module (from v2) was renamed to HistoryGraph in v3. The new Chart module in v3 compares data-point values (not historical values; use HistoryGraph for historical data).
 - Migrate from Chart.js to Apache ECharts ([#282](https://github.com/Zefau/ioBroker.jarvis/issues/282))
 - Rework / dense Chart layout ([#446](https://github.com/Zefau/ioBroker.jarvis/issues/446))
 - Bar graph ([#427](https://github.com/Zefau/ioBroker.jarvis/issues/427))

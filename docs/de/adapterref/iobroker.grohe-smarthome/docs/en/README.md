@@ -4,159 +4,191 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.grohe-smarthome/docs/en/README.md
 title: ioBroker Grohe Smarthome-Adapter
-hash: xHw4HbCTiefLa2/KFC8+RpO9zXhqBwAzvvjQh4RQ6tw=
+hash: 8MTCpzW1ZqcAZj2ggAp4NSTR23kPtS5owJKvkkcMQJs=
 ---
-# IoBroker Grohe Smarthome-Adapter
-Dieser Adapter verbindet ioBroker mit der **Grohe Smarthome / Ondus** Cloud und stellt Grohe-Geräte als Zustände und Steuerelemente innerhalb von ioBroker bereit.
+# ioBroker Grohe Smarthome-Adapter
+
+Dieser Adapter verbindet ioBroker mit der **Grohe Smarthome / Ondus**-Cloud und stellt Grohe-Geräte als Datenpunkte und Steuerelemente innerhalb von ioBroker bereit.
 
 Unterstützte Geräte:
 
-| Gerät | Typ |
-|---|---|
-| **Grohe Sense** | `101` |
-| **Grohe Blue Home** | `104` |
+| Gerät                       | Typ   |
+| --------------------------- | ----- |
+| **Grohe Sense**             | `101` |
+| **Grohe Sense Guard**       | `103` |
+| **Grohe Blue Home**         | `104` |
 | **Grohe Blue Professional** | `105` |
-| **Grohe Blue Professional** | 105 |
 
-Der Adapter meldet sich über den OIDC/Keycloak-Flow von Grohe an, speichert ein **verschlüsseltes Aktualisierungstoken** in einem Zustand und fragt die Grohe Cloud-API in einem konfigurierbaren Intervall ab.
+Der Adapter meldet sich über den OIDC/Keycloak-Ablauf von Grohe an, speichert ein **verschlüsseltes** Refresh-Token in einem Datenpunkt und fragt die Grohe-Cloud-API in einem einstellbaren Intervall ab.
 
-Ideen und Konzept stammen aus der Home Assistant-Integration **ha-grohe_smarthome**. Besonderer Dank gilt **Flo-Schilli**.
+Idee und Konzept stammen von der Home-Assistant-Integration **ha-grohe\_smarthome**. Besonderer Dank gilt **Flo-Schilli**.
 
 ---
 
 ## Konfiguration
-Die Adapterkonfiguration ist in zwei Registerkarten unterteilt.
+
+Die Adapterkonfiguration ist in zwei Reiter aufgeteilt.
 
 ### Registerkarte „Einstellungen“
-| Schauplatz | Beschreibung |
-|---|---|
-| **E-Mail** | Die E-Mail-Adresse Ihres Grohe-/Ondus-Kontos |
-| **Passwort** | Ihr Grohe-/Ondus-Kontopasswort |
-| **Abfrageintervall (Sekunden)** | Abfrageintervall - Minimum **60 s**, Standard **300 s** |
-| **Rohzustände** | Gibt die vollständige API-Antwortstruktur zur Diagnose im Protokoll aus. Die Abfrage wird nach 3 Zyklen beendet. Deaktivieren und neu starten für normalen Betrieb. |
 
-Der Adapter speichert das Aktualisierungstoken im Status `auth.refreshToken` (verschlüsselt), **nicht** in der Konfiguration. Das Schreiben der Konfiguration würde einen Neustart auslösen und den Tokenfluss unterbrechen.
+| Einstellung                     | Beschreibung                                                                                                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **E-Mail**                      | E-Mail-Adresse Ihres Grohe / Ondus-Kontos                                                                                                                                      |
+| **Passwort**                    | Passwort Ihres Grohe / Ondus-Kontos                                                                                                                                            |
+| **Abfrageintervall (Sekunden)** | Abfrageintervall - Minimum **60 s**, Standard **300 s**                                                                                                                        |
+| **Rohdatenpunkte**              | Schreibt die vollständige Struktur der API-Antwort zur Diagnose in das Protokoll. Die Abfrage wird nach 3 Zyklen gestoppt. Für den Normalbetrieb deaktivieren und neu starten. |
 
-### Registerkarte „Benachrichtigungen“
-Aktivieren Sie Push-Benachrichtigungen, um über Geräteereignisse informiert zu werden. Die Nachrichten werden in der in Ihrem ioBroker-System konfigurierten Sprache versendet.
+> Der Adapter speichert das Refresh-Token verschlüsselt im Datenpunkt `auth.refreshToken`, **nicht** in der Konfiguration. Ein Schreiben der Konfiguration würde einen Neustart auslösen und den Token-Ablauf unterbrechen.
+
+### Reiter Benachrichtigungen
+
+Aktivieren Sie Push-Benachrichtigungen, um über Geräteereignisse informiert zu werden. Die Nachrichten werden in der in Ihrem ioBroker-System eingestellten Sprache gesendet.
 
 #### Benachrichtigungskategorien
-| # | Kategorie | Beispiele |
-|---|---|---|
-| 1 | **Kritische Alarme** | Überschwemmung erkannt, Sensorfehler, Systemfehler |
-| 2 | **Warnungen** | Niedriger Batteriestand, Temperatur/Luftfeuchtigkeit außerhalb des zulässigen Bereichs, WLAN-Verbindung unterbrochen, Gerät online/offline, Blaufilter/CO₂-Wert niedrig |
-| 3 | **Ventil- und Steuerungsereignisse** | Ventil geöffnet / geschlossen, Wasserausgabe |
-| 4 | **Verbindungsfehler** | HTTP-Polling-Fehler (z. B. HTTP 403), die bei jedem Fehler gesendet werden |
+
+| # | Kategorie                        | Beispiele                                                                                                                                |
+| - | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 | **Kritische Alarme**             | Überflutung erkannt, Sensorfehler, Systemfehler                                                                                          |
+| 2 | **Warnungen**                    | Batterie schwach, Temperatur / Luftfeuchtigkeit außerhalb des Bereichs, WLAN verloren, Gerät online / offline, Blue-Filter / CO₂ niedrig |
+| 3 | **Ventil- und Steuerereignisse** | Ventil geöffnet / geschlossen, Wasserentnahme                                                                                            |
+| 4 | **Verbindungsfehler**            | HTTP-Abfragefehler (z. B. HTTP 403), werden bei jedem Fehler gesendet                                                                    |
 
 #### Benachrichtigungssymbole
-| Symbol | Bedeutung |
-|---|---|
-| 🚨 | Kritischer Alarm (Grohe Kategorie 30) |
-| ⚠️ | Warnung (Grohe Kategorie 20), Gerät offline, Abfragefehler |
-| ✅ | Gerät online, Umfrage wiederhergestellt |
-| 🔓 | Ventil geöffnet |
-| 🔒 | Ventil geschlossen |
-| 💧 | Wasserausgabe |
-| ℹ️ | Letzte Benachrichtigung geändert |
+
+| Symbol | Bedeutung                                                  |
+| ------ | ---------------------------------------------------------- |
+| 🚨     | Kritischer Alarm (Grohe-Kategorie 30)                      |
+| ⚠️     | Warnung (Grohe-Kategorie 20), Gerät offline, Abfragefehler |
+| ✅      | Gerät online, Abfrage wieder erfolgreich                   |
+| 🔓     | Ventil geöffnet                                            |
+| 🔒     | Ventil geschlossen                                         |
+| 💧     | Wasser entnommen                                           |
+| ℹ️     | Letzte Benachrichtigungsnachricht geändert                 |
 
 #### Unterstützte Anbieter
-| Anbieter | Notizen |
-|---|---|
-| **Telegram** | Instanz; optional Benutzer- oder Chat-ID |
-| **Pushover** | Instanz; optional Titel, Gerät |
-| **WhatsApp** (`whatsapp-cmb`) | Instanz; optional Telefonnummer |
-| **Signal** (`signal-cmb`) | Instanz; optional Telefonnummer |
-| **Matrix** (`matrix-org`) | Instanz |
-| **Matrix** (`matrix-org`) | Instanz |
-| **Synology Chat** | Instanz; Kanalname (erforderlich) |
+
+| Anbieter                      | Anmerkungen                             |
+| ----------------------------- | --------------------------------------- |
+| **Telegramm**                 | Instanz; optional Benutzer oder Chat-ID |
+| **Leichtgläubig**             | Instanz; optional Titel, Gerät          |
+| **WhatsApp** (`whatsapp-cmb`) | Instanz; optional Telefonnummer         |
+| **E-Mail**                    | Instanz; optional Empfänger, Betreff    |
+| **Signal** (`signal-cmb`)     | Instanz; optional Telefonnummer         |
+| **Matrix** (`matrix-org`)     | Beispiel                                |
+| **Synology-Chat**             | Instanz; Raumname (erforderlich)        |
 
 ---
 
 ## Gerätemanager
-Der Adapter ist in den ioBroker **Gerätemanager** integriert. Wählen Sie ein registriertes Grohe-Gerät aus, um dessen Kachel zu öffnen.
 
-### Gerätekachel
-Jede Kachel zeigt Live-Statusindikatoren und wichtige Messwerte auf einen Blick.
+Der Adapter wird in den ioBroker **Device Manager** integriert: pro Grohe-Gerät eine kleine Karte, wie beim Shelly-Adapter.
 
-| Gerät | Statusanzeigen | Kachelwerte |
-|---|---|---|
-| **Grohe Sense** | Online, WLAN-Qualität, Akku | Temperatur, Luftfeuchtigkeit, Akku |
-| **Grohe Sense Guard** | Online, WLAN-Qualität, Ventilwarnung | Wassertemperatur, Durchflussrate, Druck, Tagesverbrauch, Ventil öffnen/schließen |
-| **Grohe Blue** | Online, WLAN-Qualität | CO₂-Rest, Filterrest, Letzte Messung |
+### Gerätekarte
 
-### Detailansicht (Registerkarte „Info“)
-Klicken Sie auf die Kachel, um die Detailansicht zu öffnen. Der **Info-Tab** zeigt Folgendes an:
+Die Karte zeigt Statusanzeigen und die wichtigsten Messwerte in kleiner Schrift. Darunter hat jede Funktion des Geräts ein eigenes Symbol (siehe [Funktionen](#functions)).
 
-- Geräte-ID, Gerätetyp, Online-Status, Update verfügbar, WLAN-Qualität
-- Neueste Benachrichtigung und Zeitstempel
-- Gerätespezifische Messungen (siehe die gerätespezifischen Abschnitte weiter unten)
+| Gerät                 | Statusanzeigen                       | Kartenwerte                                                                                        | Funktionssymbole                                                    |
+| --------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| **Grohe Sense**       | Online, WLAN-Qualität, Batterie      | Temperatur, Luftfeuchtigkeit (als Text ohne Balken, Wert beim Laden der Karten)                    | –                                                                   |
+| **Grohe Sense Guard** | Online, WLAN-Qualität, Ventilwarnung | Wassertemperatur, Durchflussmenge, Druck, Tagesverbrauch                                           | Ventil, Leitungscheck, Schlummermodus, Wasserlimit, Beregnungsmodus |
+| **Grohe Blue**        | Online, WLAN-Qualität                | CO₂-Restmenge, Filter-Restmenge (als Text ohne Balken, Wert beim Laden der Karten), letzte Messung | Zapfen, CO₂ zurücksetzen, Filter zurücksetzen                       |
 
-### Detailansicht (Registerkarte „Steuerelemente“)
-Die Registerkarte **Steuerung** ist für Grohe Sense Guard- und Grohe Blue-Geräte verfügbar. Sie ist in Funktionsgruppen unterteilt, die jeweils durch eine Trennlinie voneinander abgegrenzt sind.
+### Detailansicht
 
-**Grohe Sense Guard - Registerkarte „Steuerung“:**
+Klicken Sie auf die Karte, um die Detailansicht zu öffnen: eine kompakte Liste wie beim Shelly-Adapter - jeder Punkt fett mit seinem Wert, sobald die Ansicht geöffnet wird (✓ / ✗ für Ja / Nein; Punkte ohne Wert werden weggelassen; die Geräte-ID kann kopiert werden), Unterpunkte (Benachrichtigungszeit, CO₂ und Filter in Litern) klein und abgeschwächt unter dem jeweiligen Punkt. Sie zeigt
 
-| Gruppe | Steuerelemente |
-|---|---|
-| **Ventilsteuerung** | Ventil öffnen-Taste, Ventil schließen-Taste |
-| **Druckmessung** | Startknopf *(Ventil muss geschlossen sein - siehe Hinweis unten)* |
-| **Schlummerfunktion** | Aktivanzeige (schreibgeschützt), Eingabe der Dauer (1-240 Min.), Schlummerfunktion starten, Schlummerfunktion stoppen |
-| **Wasserbeschränkungen** | Maximale Entnahmemenge (0-2000 l) |
-| **Bewässerungsmodus** | Startzeit (h + min), Stoppzeit (h + min), Aktive Tage (Mo-So), Status (gespeichert / nicht gespeichert), Speichern-Schaltfläche |
+- Geräte-ID, Gerätetyp, Online-Status, verfügbares Update, WLAN-Qualität
+- Letzte Benachrichtigungsnachricht und Zeitstempel
+- Gerätespezifische Messwerte (siehe die Abschnitte zu den einzelnen Geräten unten)
 
-**Hinweis zur Druckmessung:** Die Leitungsprüfung wird vom Gerät automatisch durchgeführt - in der Regel über Nacht, wenn kein Wasser fließt. Durch Drücken der Starttaste wird der Befehl `measure_now` gesendet, den das Gerät nur ausführt, wenn das **Ventil geschlossen** ist und kein Wasser fließt. Die Ergebnisse werden immer im Status `pressureMeasurement.*` angezeigt, unabhängig davon, ob die Prüfung manuell oder automatisch ausgelöst wurde.
+### Funktionen
 
-**Hinweis zu den Bewässerungseinstellungen:** Änderungen an einzelnen Bewässerungsfeldern (Zeiten, Wochentagswechsel) werden lokal gespeichert, aber **nicht** sofort an die API gesendet. Klicken Sie auf **Bewässerungseinstellungen speichern**, um alle Werte in einem einzigen API-Aufruf zu senden. Dadurch werden mehr als sieben API-Aufrufe vermieden, wenn Sie die Wochentage einzeln umschalten.
+Jedes Symbol öffnet einen kleinen Dialog für seine Funktion mit einer farbigen Leiste über jedem Teil oder fordert eine Bestätigung an. Die Funktionen schreiben dieselben `controls.*`-Datenpunkte wie Skripte. Solange das Gerät offline ist, zeigen sie nur eine Meldung an.
 
-**Hinweis zu Auszahlungslimit und Sprinklereinstellungen:** Diese Werte werden bei jeder Abfrage aus den Dashboard-Daten übernommen (kein zusätzlicher API-Aufruf). Falls das Dashboard keine Konfiguration enthält, werden diese alle zehnte Abfrage über `/details` ausgelesen. Änderungen in der Grohe-App werden daher in der Regel bei der nächsten Abfrage in ioBroker angezeigt. Solange `controls.sprinkler.pending` `true` entspricht (ungespeicherte Änderungen), werden die Sprinklerfelder **nicht** von der API überschrieben.
+**Grohe Sense Guard:**
 
-**Grohe Blue Home / Professional - Registerkarte „Steuerung“:**
+| Symbol              | Dialog                                                                                                                                                                                      |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ventil**          | Bestätigung: schließt das offene Ventil bzw. öffnet das geschlossene. Bei geschlossenem Ventil ist das Symbol ein orangefarbenes Sperrschild; nach dem Befehl werden die Karten neu geladen |
+| **Leitungscheck**   | Bestätigung, danach wird der Leitungscheck gestartet - nur bei geschlossenem Ventil _(siehe Hinweis unten)_                                                                                 |
+| **Schlummermodus**  | Dauer (1-240 min) und **Starten**; während der Schlummermodus aktiv ist: **Stoppen**                                                                                                        |
+| **Wasserlimit**     | Entnahmemenge (0-2000 l) und **Speichern**                                                                                                                                                  |
+| **Beregnungsmodus** | Start und Stopp (Stunde + Minute), Tage (Mo-So, vier pro Zeile) und **Speichern** - alle Werte in einem einzigen API-Aufruf                                                                 |
 
-| Gruppe | Steuerelemente |
-|---|---|
-| **Ausgabe** | Zapfart (Still / Mittel / Kohlensäurehaltig), Menge (ml), Ausgabetaste |
-| **Service** | CO₂-Reset-Taste, Filter-Reset-Taste |
+> **Hinweis zur Druckmessung:** Der Leitungscheck (Leitungscheck) wird automatisch vom Gerät durchgeführt - typischerweise nachts, wenn kein Wasser fließt. Das Starten sendet den Befehl `measure_now`, den das Gerät nur ausführt, wenn das **Ventil geschlossen** ist und kein Wasser fließt. Die Ergebnisse werden immer in den Datenpunkten `pressureMeasurement.*` angezeigt, unabhängig davon, ob der Test manuell oder automatisch ausgelöst wurde.
+
+> **Hinweis zu den Beregnungseinstellungen (Skripte):** Änderungen an einzelnen Beregnungs-Datenpunkten (Zeiten, Tage) werden lokal bestätigt, aber **nicht** sofort an die API gesendet. Setzen Sie `controls.sprinkler.save`, um alle Werte in einem einzigen API-Aufruf zu senden. So werden bei jedem Umschalten der Wochentage nicht 7 oder mehr API-Aufrufe ausgelöst. Der Dialog der Karte erledigt dies in einem Schritt.
+
+> **Hinweis zur Entnahmemengen-Grenze und den Beregnungseinstellungen:** Diese Werte werden bei jeder Abfrage aus den Dashboard-Daten übernommen (ohne zusätzlichen API-Aufruf). Enthalten die Dashboard-Daten keine Konfiguration, wird sie alle 10 Abfragen über `/details` gelesen. Änderungen in der Grohe-App erscheinen daher meist bei der nächsten Abfrage in ioBroker. Solange `controls.sprinkler.pending` auf `true` steht (ungespeicherte Änderungen), werden die Beregnungsfelder **nicht** von der API überschrieben.
+
+**Grohe Blue Home / Professional:**
+
+| Symbol                  | Dialog                                                            |
+| ----------------------- | ----------------------------------------------------------------- |
+| **Zapfen**              | Art (Still / Medium / Sprudel), Menge (50-2000 ml) und **Zapfen** |
+| **CO₂ zurücksetzen**    | Bestätigung - nur nach dem Einsetzen einer neuen CO₂-Flasche      |
+| **Filter zurücksetzen** | Bestätigung - nur nach dem Einsetzen eines neuen Filters          |
 
 ---
 
 ## Webkomponente
-Der Adapter bringt die Webkomponente **Grohe Appliance** (`<iob-grohe-device-card>`, [ioBroker-Webkomponenten](https://github.com/ioBroker/web-components)).
-Hosts wie devices, vis-2 oder admin bieten sie in ihrer Palette an; sie sieht aus wie die Karte des Geräte-Managers.
 
-| Teil | Inhalt |
-|---|---|
-| Kopfzeile | Gerätesymbol, Name, Typ; Statussymbole: Verbindungs-/WLAN-Qualität, Akku (Sense), Ventil geschlossen (Sense Guard), Update verfügbar. Rot bei Offline-Status |
-| ⓘ-Taste | Dialog mit Informationen, die auf der Karte nicht angezeigt werden: Geräte-ID, Typ, Online-Status, WLAN-Qualität, Update, letzte Messung, letzte Benachrichtigung mit Kategorie und Uhrzeit; Sense Guard: durchschnittlicher Tages-/Monatsverbrauch, letzte Entnahme, Druckmessung (Zeit, Abfall, Leckage), Schlummerdauer; Blau: Wartung (Filter in der App, letzte Reinigung/CO₂-Abgabe/Filterwechsel, Zähler) und Betrieb (Betriebs- und Pumpenzeiten, Zapfzyklen, Wasserlaufzeiten, Leerlaufzeiten, Stromausfälle). Die Statuswerte werden beim Öffnen des Dialogs einmalig ausgelesen; Zeilen ohne Wert werden ausgelassen. Funktioniert auch offline. |
-| **Info**-Registerkarte | die Werte der Gerätemanager-Kachel (Sense: Temperatur, Luftfeuchtigkeit, Batterie; Sense Guard: Ventil, Wassertemperatur, Durchflussrate, Druck, Tages-/Gesamtverbrauch, Druckabfall; Blau: CO₂ und Filter in % und Litern), letzte Messung und letzte Benachrichtigung |
-| **Steuerungs-Registerkarte** (Sense Guard) | Ventil öffnen/schließen, Druckmessung starten (nur bei geschlossenem Ventil), Schlummerfunktion starten (Dauer wird abgefragt)/Schlummerfunktion stoppen, Entnahmemengenbegrenzung, Sprinklermodus (Zeiten und Tage in einem Dialog, Speicherung in einem Aufruf) |
-| **Steuerungs-Reiter** (Blau) | Zapfhahnart, Menge (± 50 ml), Ausgabe; CO₂-/Filter nach Bestätigung zurücksetzen |
+Der Adapter stellt die Web-Komponente **Grohe appliance** bereit (`<iob-grohe-device-card>`, [ioBroker web-components](https://github.com/ioBroker/web-components)).
+Hosts wie devices, vis-2 oder admin bieten sie in ihrer Palette an; sie sieht aus wie die kleine Gerätemanager-Kachel.
 
-| Schauplatz | Bedeutung |
-|---|---|
-| Instanz | Adapterinstanz (leer: `grohe-smarthome.0`) |
-| Gerät | Gerät der Instanz (leer: das erste); die Liste stammt vom Adapter (`sendTo`-Befehl `getDevices`) |
+| Teil                  | Inhalt                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kopfzeile             | Gerätesymbol, Name, Typ; Statussymbole: Verbindung / WLAN-Qualität, Batterie (Sense), geschlossenes Ventil (Sense Guard), verfügbares Update. Rot, wenn offline                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ⓘ-Schaltfläche        | Dialog mit Informationen, die die Karte nicht zeigt, Punkte in Fettschrift, Details (Kategorie und Zeitpunkt der Benachrichtigung) klein: Geräte-ID, Typ, online, WLAN-Qualität, Update, letzte Messung, letzte Benachrichtigung mit Kategorie und Zeitpunkt; Sense Guard: durchschnittlicher Tages- / Monatsverbrauch, letzte Entnahme, Druckmessung (Zeitpunkt, Abfall, Leckage), Stummschaltungsdauer; Blue: Wartung (Filter in der App, letzte Reinigung / CO₂ / Filterwechsel, Zähler) und Betrieb (Betriebs- und Pumpenzeiten, Zapfzyklen, Laufzeiten des Wassers, Leerlaufzeit, Stromausfälle). Die Punkte sind in zwei Spalten angeordnet (schmal: eine). Die Zustände werden einmal beim Öffnen des Dialogs gelesen; Zeilen ohne Wert werden weggelassen. Funktioniert, während das Gerät offline ist |
+| Werte                 | die Werte der Gerätemanager-Kachel als kleine Zeilen (Sense: Temperatur, Luftfeuchtigkeit – die Batterie wird über ihr Statussymbol angezeigt; Sense Guard: Ventil, Wassertemperatur, Durchflussmenge, Druck, täglicher / gesamter Verbrauch, Druckabfall; Blue: CO₂ und Filter in % und Litern)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Symbole (Sense Guard) | ein Symbol pro Funktion, jeweils mit einem kleinen Dialog mit einem farbigen Balken pro Teil, wie im Gerätemanager: Ventil (öffnen / schließen nach einer Rückfrage; ein orangefarbenes Verbotszeichen, solange das Ventil geschlossen ist), Rohrprüfung (nur bei geschlossenem Ventil), Stummschaltung (**Start** mit Dauer / **Stopp**), Wassergrenze, Sprinklermodus (Start, Stopp, Tage vier pro Zeile; in einem Aufruf gespeichert)                                                                                                                                                                                                                                                                                                                                                                       |
+| Symbole (Blue)        | Ausgabe (Art und Menge 50–2000 ml), Zurücksetzen von CO₂ / Filter nach einer Rückfrage                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
-Befehle durchlaufen dieselben `controls.*`-Zustände wie der Geräte-Manager, daher verarbeitet der Adapter sie wie gewohnt: zuerst die Werte (z. B. `controls.snooze.duration`, `controls.tapType`, `controls.tapAmount`), zuletzt den Auslöser. Die Karte sendet keine zusätzlichen Anfragen an die Grohe Cloud und ändert die Abfragestrategie nicht. Solange ein Gerät offline ist, sind die Steuerelemente deaktiviert; im Editor eines Hosts schreibt die Karte nichts.
+| Einstellung | Bedeutung                                                                                       |
+| ----------- | ----------------------------------------------------------------------------------------------- |
+| Beispiel    | Adapterinstanz (leer: `grohe-smarthome.0`)                                                      |
+| Gerät       | Gerät der Instanz (leer: das erste); die Liste kommt vom Adapter (`sendTo`-Befehl `getDevices`) |
 
-| Gastgeber | Hinweis |
-|---|---|
-| Geräte (≥ 4.3) | Bearbeitungsmodus → „Widget hinzufügen“ → „Grohe Smarthome“ → „Grohe-Gerät“; die Größe 2×2 ist am besten geeignet. Nach einem Update die Adapterdateien erneut hochladen (`iobroker upload grohe-smarthome`) und die Seite neu laden. |
-| Aura | Stellen Sie in den Widget-Einstellungen **Klicken Sie auf die Komponente** auf **Komponente** ein, andernfalls speichert Aura die Klicks. |
+Befehle laufen über dieselben `controls.*`-Datenpunkte wie beim Gerätemanager, daher behandelt der Adapter sie wie gewohnt:
+zuerst die Werte (z. B. `controls.snooze.duration`, `controls.tapType`, `controls.tapAmount`), zuletzt der Auslöser. Die Karte
+sendet keine zusätzlichen Anfragen an die Grohe-Cloud und ändert die Abfragestrategie nicht. Während ein Gerät offline ist,
+sind die Symbole deaktiviert; im Editor eines Hosts schreibt die Karte nichts.
 
-Quelle: `src-webcomponents/`; `npm run build` bündelt es in `admin/webcomponents/device-card.js` (die erstellte Datei wird eingecheckt).
+| Gastgeber       | Notiz                                                                                                                                                                                                                             |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| devices (≥ 4.3) | Bearbeitungsmodus → „Widget hinzufügen“ → „Grohe Smarthome“ → „Grohe appliance“; die Größe 2×2 passt am besten. Nach einem Update die Adapterdateien erneut hochladen (`iobroker upload grohe-smarthome`) und die Seite neu laden |
+| Aura            | In den Widget-Einstellungen **Klick auf die Komponente** auf **Komponente** setzen, sonst behält Aura die Klicks                                                                                                                  |
 
-`common.webComponents` in `io-package.json` listet den einfachen Manifestpfad auf, da Geräteversion 4.4 die Objektkurzform ignoriert.
+Quelle: `src-webcomponents/`; `npm run build` bündelt sie in `admin/webcomponents/device-card.js` (die erzeugte Datei ist committet).
+`common.webComponents` in `io-package.json` listet den einfachen Manifestpfad auf, weil devices 4.4 die Kurzform als Objekt ignoriert.
 
 ---
 
-## IoBroker-Zustandsstruktur
-Geräte werden im Adapter-Namespace erstellt:
+## MCP und Agenten-Hilfe
+
+Der Adapter beantwortet die Nachricht `help` (`common.supportedMessages.help`). Agenten wie
+[pi-agent](https://github.com/sadam6752-tech/ioBroker.pi-agent#commands-to-other-adapters) lesen sie mit ihrem Werkzeug
+`adapter_help` und erfahren, welche Datenpunkte der Geräte sie lesen und schreiben können, wie die Steuerung funktioniert (zuerst Werte, zuletzt der Auslöser) und worauf sie achten müssen (Ventil, Ausgabe, Ratenbegrenzungen). Der Befehl liest nur.
+
+```javascript
+sendTo('grohe-smarthome.0', 'help', {}, response => log(response.help));
+```
+
+Die Antwort enthält den Text `help` und die Liste `commands` mit `{ command: 'help', write: false }`. Die Geräte
+werden über ihre beschreibbaren `controls.*`-Datenpunkte mit `ack: false` gesteuert.
+
+---
+
+## Datenpunktstruktur in ioBroker
+
+Geräte werden unter dem Namensraum des Adapters angelegt:
 
 ```
 grohe-smarthome.0.<applianceId>.*
 ```
 
-### Zustände, die allen Geräten gemeinsam sind
+### Datenpunkte, die allen Geräten gemeinsam sind
+
 ```
 <applianceId>.status.online                 boolean
 <applianceId>.status.updateAvailable        boolean
@@ -169,12 +201,14 @@ grohe-smarthome.0.<applianceId>.*
 <applianceId>.notifications.latestType          number
 ```
 
-Grohe Benachrichtigungskategorien: `0` Werbung · `10` Information · `20` Warnung · `30` Alarm · `40` WebURL
+Grohe-Benachrichtigungskategorien: `0` Werbung · `10` Information · `20` Warnung · `30` Alarm · `40` WebURL
 
 ---
 
 ## Grohe Sense (Typ 101)
-### Messungen
+
+### Messwerte
+
 ```
 <applianceId>.temperature           °C
 <applianceId>.humidity              %
@@ -185,7 +219,9 @@ Grohe Benachrichtigungskategorien: `0` Werbung · `10` Information · `20` Warnu
 ---
 
 ## Grohe Sense Guard (Typ 103)
-### Messungen
+
+### Messwerte
+
 ```
 <applianceId>.temperature           °C    water temperature
 <applianceId>.flowRate              l/min
@@ -194,7 +230,8 @@ Grohe Benachrichtigungskategorien: `0` Werbung · `10` Information · `20` Warnu
 <applianceId>.valveOpen             boolean (indicator – read only)
 ```
 
-### Konsumkanal
+### Verbrauchskanal
+
 ```
 <applianceId>.consumption.daily                  l
 <applianceId>.consumption.averageDaily           l
@@ -205,18 +242,18 @@ Grohe Benachrichtigungskategorien: `0` Werbung · `10` Information · `20` Warnu
 <applianceId>.consumption.lastMaxFlowRate        l/min
 ```
 
-** `totalWaterConsumption`:** Die Grohe Dashboard API liefert keinen zuverlässigen Gesamtverbrauchswert. Der Adapter berechnet diesen anhand von `/data/aggregated`: > > - Der Verlauf seit dem Installationsdatum wird **nur einmal** in Kalenderjahr-Blöcken abgerufen (ein Timeout kostet nur einen Block; der nächste Versuch wird von dort fortgesetzt). Das Ergebnis wird in `totalWaterConsumptionSync` gespeichert und bleibt auch nach Neustarts des Adapters erhalten.
+> ** `totalWaterConsumption`:** Die Dashboard-API von Grohe liefert keine verlässliche Gesamtsumme. Der Adapter berechnet sie aus `/data/aggregated`:
+>
+> - Die Historie seit dem Installationsdatum wird **nur einmal** in Kalenderjahresblöcken abgerufen (eine Zeitüberschreitung kostet nur einen Block; der nächste Versuch setzt dort fort). Das Ergebnis wird in `totalWaterConsumptionSync` gespeichert und übersteht Neustarts des Adapters.
+> - Danach werden nur der aktuelle und der vorherige Monat abgerufen, **einmal pro Tag** (so werden verspätete Uploads vom Gerät erfasst).
+> - Bei jeder 5. Abfrage wird der Verbrauch des laufenden Tages hinzugerechnet.
+> - Schlägt eine Anfrage fehl, behält der Datenpunkt seinen letzten Wert – er wird nie auf 0 gesetzt.
+>
+> Die erste Berechnung nach Installation oder Update des Adapters kann bei älteren Geräten einige Abfragen dauern. Um die Gesamtsumme neu zu berechnen, löschen Sie `totalWaterConsumptionSync`.
 
-- Danach werden nur noch der aktuelle und der vorherige Monat **einmal täglich** abgerufen (verspätete Uploads vom Gerät werden so erfasst).
+### Kanal für die Druckmessung
 
-- Bei jeder fünften Abfrage wird der Verbrauch des aktuellen Tages addiert.
-
-- Schlägt eine Anfrage fehl, behält der Status seinen letzten Wert bei - er wird niemals auf 0 gesetzt.
-
-> Die erste Berechnung nach der Installation oder Aktualisierung des Adapters kann bei älteren Geräten einige Abfragen erfordern. Um die Gesamtsumme von Grund auf neu zu berechnen, löschen Sie `totalWaterConsumptionSync`.
-
-### Druckmesskanal
-Aktualisiert bei jeder 10. Umfrage. Nur vorhanden, wenn die API Daten liefert (können anfänglich fehlen).
+Wird alle 10 Abfragen aktualisiert. Nur vorhanden, wenn die API Daten liefert (anfangs möglicherweise nicht vorhanden).
 
 ```
 <applianceId>.pressureMeasurement.dropOfPressure   bar
@@ -225,10 +262,11 @@ Aktualisiert bei jeder 10. Umfrage. Nur vorhanden, wenn die API Daten liefert (k
 <applianceId>.pressureMeasurement.startTime        date string
 ```
 
-Die Rohrprüfung läuft automatisch (in der Regel über Nacht). Sie kann manuell über die Taste `startPressureMeasurement` ausgelöst werden. Dabei muss das **Ventil geschlossen sein** und es darf kein Wasser fließen, damit das Gerät den Befehl akzeptiert und ausführt. Die Benachrichtigung `20_333` (Rohrprüfung abgeschlossen) wird nach Abschluss der Prüfung versendet.
+> Die Rohrprüfung läuft automatisch (typischerweise nachts). Die Schaltfläche `startPressureMeasurement` kann sie manuell auslösen, aber das **Ventil muss geschlossen** sein und es darf kein Wasser fließen, damit das Gerät den Befehl annimmt und ausführt. Die Benachrichtigung `20_333` (Rohrprüfung abgeschlossen) wird gesendet, wenn die Prüfung beendet ist.
 
-### Steuerelemente
-Die Steuerelemente sind auf der Registerkarte **Steuerelemente** der Detailansicht des Geräte-Managers und als beschreibbare ioBroker-Zustände verfügbar.
+### Bedienelemente
+
+Steuerelemente sind als Funktionssymbole auf der Gerätemanager-Karte sowie als beschreibbare ioBroker-Datenpunkte verfügbar.
 
 **Ventil:**
 
@@ -243,9 +281,9 @@ Die Steuerelemente sind auf der Registerkarte **Steuerelemente** der Detailansic
 <applianceId>.controls.startPressureMeasurement   boolean button
 ```
 
-Das Ventil muss vor der Auslösung geschlossen sein. Das Gerät führt die Prüfung automatisch durch, sobald die Bedingungen erfüllt sind.
+> Das Ventil muss vor dem Auslösen geschlossen sein. Das Gerät führt die Prüfung automatisch aus, sobald die Bedingungen erfüllt sind.
 
-**Schlummerfunktion** - Alarme werden vorübergehend stummgeschaltet:
+**Snooze** - unterdrückt Alarme vorübergehend:
 
 ```
 <applianceId>.controls.snooze.active     boolean (read-only) – snooze currently active
@@ -254,17 +292,17 @@ Das Ventil muss vor der Auslösung geschlossen sein. Das Gerät führt die Prüf
 <applianceId>.controls.snooze.stop       boolean button – deactivates snooze immediately
 ```
 
-Der Status `active` wird bei jeder dritten Abfrage von der Grohe API gelesen und unmittelbar nach Start-/Stopp-Aktionen aktualisiert.
+Der Datenpunkt `active` wird alle 3. Abfrage über die Grohe-API gelesen und unmittelbar nach Start-/Stopp-Aktionen aktualisiert.
 
-**Wasserbeschränkungen:**
+**Wasserlimits:**
 
 ```
 <applianceId>.controls.withdrawalAmountLimit   number  0–2000 l
 ```
 
-Ein geänderter Wert wird nach **3 Sekunden** ohne weitere Änderungen an die Grohe API gesendet (nur der letzte Wert zählt, z. B. während der Eingabe). Der Status übernimmt den Wert aus der API-Antwort. Der Wert wird bei jeder Abfrage anhand der Dashboard-Daten aktualisiert. Ein gerade eingegebener Wert wird bis zu 15 Minuten lang nicht durch ältere Werte aus der API überschrieben (gilt auch für die Sprinklereinstellungen), bis Grohe den neuen Wert bestätigt hat.
+Ein geänderter Wert wird nach **3 Sekunden** ohne weitere Änderungen an die Grohe-API gesendet (nur der letzte Wert zählt, z. B. während der Eingabe). Der Datenpunkt übernimmt den Wert aus der API-Antwort. Der Wert wird bei jeder Abfrage aus den Dashboard-Daten aktualisiert. Ein gerade geschriebener Wert wird bis zu 15 Minuten lang nicht durch ältere Werte aus der API überschrieben (gilt auch für die Bewässerungseinstellungen), bis Grohe den neuen Wert bestätigt.
 
-**Sprinklermodus** - Bewässerungsplan:
+**Bewässerungsmodus** - Zeitplan für Gießen/Bewässerung:
 
 ```
 <applianceId>.controls.sprinkler.startHour      number  0–23 h
@@ -284,14 +322,16 @@ Ein geänderter Wert wird nach **3 Sekunden** ohne weitere Änderungen an die Gr
 <applianceId>.controls.sprinkler.pending  boolean indicator (read-only) – true = unsaved changes
 ```
 
-Start- und Stoppzeiten werden als separate Stunden (0-23) und Minuten (0-59) gespeichert. Der Adapter kombiniert diese intern zu Minuten ab Mitternacht, bevor die Daten an die API gesendet werden. Änderungen an einzelnen Feldern werden lokal gespeichert, aber erst nach dem Klicken auf „Speichern“ an die API gesendet.
+> Start- und Stoppzeiten werden als getrennte Datenpunkte für Stunde (0-23) und Minute (0-59) gespeichert. Der Adapter fasst diese beim Senden an die API intern zu Minuten seit Mitternacht zusammen. Änderungen einzelner Felder werden lokal bestätigt, aber **nicht** an die API gesendet, bis **Speichern** gedrückt wird.
 
-Der Bewässerungsplan wird bei jeder Abfrage anhand der Dashboard-Daten aktualisiert - außer wenn `pending` `true` entspricht. Nach dem Speichern werden die Zustände anhand der API-Antwort festgelegt und `pending` zurückgesetzt. Beim Start des Adapters hat die Gerätekonfiguration immer Vorrang.
+Der Bewässerungszeitplan wird bei jeder Abfrage aus den Dashboard-Daten aktualisiert - außer solange `pending` auf `true` steht. Nach dem Speichern werden die Datenpunkte aus der API-Antwort gesetzt und `pending` wird zurückgesetzt. Beim Start des Adapters hat die Gerätekonfiguration immer Vorrang.
 
 ---
 
-## Grohe Blue Home / Professional (Typ 104 / 105)
-### Messungen
+## Grohe Blue Home / Professional (type 104 / 105)
+
+### Messwerte
+
 ```
 <applianceId>.remainingCo2              %
 <applianceId>.remainingFilter           %
@@ -322,11 +362,12 @@ Der Bewässerungsplan wird bei jeder Abfrage anhand der Dashboard-Daten aktualis
 <applianceId>.pumpCount
 ```
 
-**Aktualität der Messwerte:** Grohe Blue Geräte übertragen Messwerte **nicht** automatisch. Der Adapter sendet alle drei Abfragezyklen den Befehl `get_current_measurement`. Anschließend fragt eine Hintergrundschleife alle 10 Sekunden (bis zu 3 Versuche / insgesamt 30 Sekunden) erneut `/details` ab, bis ein aktueller Zeitstempel erscheint. Nach dem Start des Adapters kann es 1-2 Abfragezyklen dauern, bis die aktuellen Werte angezeigt werden.
+> **Aktualität der Messwerte:** Grohe-Blue-Geräte senden Messwerte **nicht** automatisch. Der Adapter sendet alle 3. Abfragezyklus einen `get_current_measurement`-Befehl. Anschließend fragt eine Hintergrundschleife `/details` alle 10 s erneut ab (bis zu 3 Versuche / insgesamt 30 s), bis ein aktueller Zeitstempel erscheint. Nach dem Start des Adapters kann es 1-2 Abfragezyklen dauern, bis aktuelle Werte angezeigt werden.
 
-** `remainingFilter` vs. `remainingFilterApp`:** Die Grohe App zeigt den verbrauchsbasierten API-Wert (`remainingFilter`) für den Filter nicht an. Zusätzlich wird er auf eine feste Lebensdauer von 360 Tagen seit dem letzten Filterwechsel begrenzt (`dateFilterReplacement`). Daher werden Nutzer unabhängig von der tatsächlichen Nutzung nach etwa einem Jahr zum Filterwechsel aufgefordert. `remainingFilterApp` entspricht diesem Verhalten (Minimum des verbrauchs- und zeitbasierten Werts) und der Anzeige der Grohe App.
+> ** `remainingFilter` vs. `remainingFilterApp`:** Die Grohe-App zeigt den rohen, verbrauchsbasierten API-Wert (`remainingFilter`) für den Filter nicht an. Zusätzlich begrenzt sie ihn anhand einer festen Lebensdauer von 360 Tagen seit dem letzten Filterwechsel (`dateFilterReplacement`). Dadurch werden Personen etwa nach einem Jahr unabhängig vom tatsächlichen Verbrauch aufgefordert, den Filter zu wechseln. `remainingFilterApp` bildet dieses Verhalten nach (Minimum aus verbrauchs- und zeitbasiertem Wert) und entspricht der Anzeige in der Grohe-App.
 
-### Steuerelemente
+### Bedienelemente
+
 ```
 <applianceId>.controls.tapType        number  1 = still · 2 = medium · 3 = carbonated
 <applianceId>.controls.tapAmount      number  ml, 50–2000 in steps of 50
@@ -336,94 +377,102 @@ Der Bewässerungsplan wird bei jeder Abfrage anhand der Dashboard-Daten aktualis
 <applianceId>.controls.resetFilter    boolean button
 ```
 
-Durch das Setzen von `dispenseTrigger` auf `true` werden `tapType` und `tapAmount` gelesen, der Ausgabevorgang ausgeführt und anschließend alle drei Zustände wieder auf `false` / `0` zurückgesetzt.
+Wenn `dispenseTrigger` auf `true` gesetzt wird, werden `tapType` und `tapAmount` gelesen, die Entnahme ausgeführt und anschließend `dispenseTrigger` auf `false` zurückgesetzt. `tapType` und `tapAmount` behalten ihre Werte für die nächste Entnahme.
 
 ---
 
-## Umfragestrategie
-Um API-Aufrufe zu minimieren und eine Ratenbegrenzung (HTTP 403) zu vermeiden, werden verschiedene Endpunkte in unterschiedlichen Frequenzen abgefragt:
+## Abfragestrategie
 
-| Endpunkt | Häufigkeit | Geräte | Hinweise |
-|---|---|---|---|
-| `/dashboard` | jede Abfrage | Alle | Kernsensordaten |
-| `/command` (gelesen) | jede 3. Abfrage | Sense Guard | Valve-Status; liest auch unmittelbar nach Befehlen zurück |
-| `/snooze` (gelesen) | jede 3. Abfrage | Sense Guard | Schlummerstatus; HTTP 404 = kein aktiver Schlummermodus |
-| `/command` (`get_current_measurement`) | jede 3. Abfrage | Blau | Löst eine neue Messung auf dem Gerät aus |
-| `/details` (Überprüfung) | bis zu 3× nach Aktualisierung | Blau | Hintergrundabfrage für neue Daten (10-Sekunden-Intervalle, max. 30 Sekunden) |
-| `/details` (Konfiguration) | jede 10. Abfrage | Sense Guard | Nur wenn das Dashboard kein `config` enthält; Bewässerungsplan, Entnahmelimit |
-| `/data/aggregated` (heute) | jede 5. Umfrage | Sense Guard | Heutiger Verbrauch für `totalWaterConsumption` |
-| `/data/aggregated` (Verlauf) | einmalig | Sense Guard | Vollständiger Verlauf in Kalenderjahr-Abschnitten, gespeichert in `totalWaterConsumptionSync` |
-| `/data/aggregated` (letzte Monate) | einmal täglich | Sense Guard | Aktueller und vorheriger Monat für `totalWaterConsumption` |
-| `/pressuremeasurement` | jede 10. Abfrage | Sense Guard | Ändert sich nur nach einer Pipe-Prüfung |
-| `/pressuremeasurement` | jede 10. Abfrage | Sense Guard | Ändert sich nur nach einer Rohrprüfung |
+Um API-Aufrufe zu minimieren und Ratenbegrenzungen (HTTP 403) zu vermeiden, werden unterschiedliche Endpunkte in unterschiedlichen Abständen abgefragt:
 
-**Tipp:** Sollten HTTP-403-Fehler auftreten, erhöhen Sie das Abfrageintervall. Die Grohe Cloud-API hat Ratenbegrenzungen.
+| Endpunkt                               | Frequenz                         | Geräte      | Anmerkungen                                                                               |
+| -------------------------------------- | -------------------------------- | ----------- | ----------------------------------------------------------------------------------------- |
+| `/dashboard`                           | bei jeder Abfrage                | Alle        | Kernsensordaten                                                                           |
+| `/status`                              | alle 5. Abfrage                  | Alle        | Online-/WLAN-/Update-Status ändert sich langsam                                           |
+| `/command` (lesen)                     | alle 3. Abfrage                  | Sense Guard | Ventilzustand; wird zusätzlich unmittelbar nach Befehlen zurückgelesen                    |
+| `/snooze` (lesen)                      | alle 3. Abfrage                  | Sense Guard | Snooze-Status; HTTP 404 = kein aktives Snooze                                             |
+| `/command` (`get_current_measurement`) | alle 3. Abfrage                  | Blau        | Löst eine neue Messung am Gerät aus                                                       |
+| `/details` (Prüfung)                   | bis zu 3× nach dem Aktualisieren | Blau        | Hintergrundabfrage nach aktuellen Daten (Intervalle von 10 s, maximal 30 s)               |
+| `/details` (Konfiguration)             | alle 10. Abfrage                 | Sense Guard | Nur, wenn das Dashboard kein `config` enthält; Bewässerungszeitplan, Entnahmelimit        |
+| `/data/aggregated` (heute)             | alle 5. Abfrage                  | Sense Guard | Heutiger Verbrauch für `totalWaterConsumption`                                            |
+| `/data/aggregated` (Verlauf)           | einmalig                         | Sense Guard | Vollständiger Verlauf in Kalenderjahr-Blöcken, gespeichert in `totalWaterConsumptionSync` |
+| `/data/aggregated` (letzte Monate)     | einmal täglich                   | Sense Guard | Aktueller und vorheriger Monat für `totalWaterConsumption`                                |
+| `/pressuremeasurement`                 | alle 10. Abfrage                 | Sense Guard | Ändert sich nur nach einer Leitungsprüfung                                                |
+
+> **Tipp:** Treten HTTP-403-Fehler auf, erhöhen Sie das Abfrageintervall. Die Grohe-Cloud-API unterliegt Ratenbegrenzungen.
 
 ### Exponentielles Backoff
-Bei Abfragefehlern erhöht der Adapter automatisch das Intervall:
 
-1. Jeder aufeinanderfolgende Ausfall **verdoppelt** das Intervall (300 → 600 → 1200 → 2400 → 3600 s).
-2. Maximal: **1 Stunde**.
-3. Nach Ablauf einer Stunde: Pause bis **12:00** Mittag, oder, falls es bereits nach Mittag ist, bis **00:00** Mitternacht.
+Bei Abfragefehlern erhöht der Adapter das Intervall automatisch:
+
+1. Jeder aufeinanderfolgende Fehler **verdoppelt** das Intervall (300 → 600 → 1200 → 2400 → 3600 s).
+2. Maximum: **1 Stunde**.
+3. Nach Erreichen von 1 Stunde wird bis **12:00** (Mittag) pausiert, bzw. wenn es bereits nach Mittag ist, bis **00:00** (Mitternacht).
 4. Nach einer **erfolgreichen** Abfrage wird das Intervall auf den konfigurierten Wert zurückgesetzt.
 
 ---
 
 ## Authentifizierung
+
 Beim Start:
 
-1. Das gespeicherte Aktualisierungstoken wird aus `auth.refreshToken` gelesen.
-2. Sofern verfügbar, aktualisiert der Adapter die Token automatisch.
-3. Falls das Aktualisierungstoken abgelehnt wird oder kein Token vorhanden ist, wird eine vollständige Anmeldung mit E-Mail-Adresse und Passwort durchgeführt.
-4. Das neue Refresh-Token wird **verschlüsselt** (`enc:<...>`) in `auth.refreshToken` gespeichert.
+1. Der gespeicherte Refresh-Token wird aus `auth.refreshToken` gelesen.
+2. Falls verfügbar, aktualisiert der Adapter die Tokens automatisch.
+3. Wird der Refresh-Token abgelehnt oder existiert kein Token, erfolgt eine vollständige Anmeldung mit E-Mail-Adresse und Passwort.
+4. Der neue Refresh-Token wird **verschlüsselt** (`enc:<...>`) in `auth.refreshToken` gespeichert.
 
-Wenn die Anmeldung beim Start fehlschlägt (z. B. weil noch kein Netzwerk besteht oder Grohe Anfragen vorübergehend ablehnt), stoppt der Adapter **nicht**: Er versucht es erneut mit dem regulären [exponentielles Backoff](#exponential-backoff).
+Schlägt die Anmeldung beim Start fehl (z. B. weil noch kein Netzwerk verfügbar ist oder Grohe Anfragen vorübergehend ablehnt), beendet sich der Adapter **nicht**: Er versucht es mit dem regulären [exponentiellen Backoff](#exponential-backoff) erneut.
 
-Unverschlüsselte Token aus älteren Versionen werden automatisch in den verschlüsselten Speicher migriert.
+Unverschlüsselte Tokens aus älteren Versionen werden automatisch in den verschlüsselten Speicher übernommen.
 
-Während der Laufzeit:
+Während des Betriebs:
 
-- Bei einem **HTTP 401**-Fehler (oder einem abgelaufenen Zugriffstoken) werden die Token aktualisiert und die Anfrage einmal wiederholt.
-- Falls Grohe das Refresh-Token ablehnt, meldet sich der Adapter **erneut** mit E-Mail-Adresse und Passwort an - ein Neustart ist nicht erforderlich.
-- Netzwerkfehler, HTTP 429 und Serverfehler (5xx) während der Aktualisierung lösen keine neue Anmeldung aus; der nächste Abfragevorgang versucht es erneut.
-- Erneuerte Aktualisierungstoken werden in `auth.refreshToken` gespeichert.
+- Bei **HTTP 401** (oder einem abgelaufenen Access-Token) werden die Tokens aktualisiert und die Anfrage einmal wiederholt.
+- Lehnt Grohe den Refresh-Token selbst ab, meldet sich der Adapter mit E-Mail-Adresse und Passwort **erneut an** - ein Neustart ist nicht nötig.
+- Netzwerkfehler, HTTP 429 und Serverfehler (5xx) während der Aktualisierung lösen keine neue Anmeldung aus; die nächste Abfrage versucht es erneut.
+- Erneuerte Refresh-Tokens werden in `auth.refreshToken` gespeichert.
 
 ---
 
 ## Fallback-Erkennung
-Wenn `/dashboard` den HTTP-Statuscode 404 zurückgibt (bei einigen älteren Konten), schaltet der Adapter auf die Fallback-Erkennung um:
 
-1. Extrahiert die Benutzer-ID aus dem JWT-Zugriffstoken.
-2. Ruft `/users/{userId}` auf, um Standorte zu erhalten.
-3. Ruft pro Gerät `/rooms` → `/appliances` + `/details` + `/notifications` ab.
+Gibt `/dashboard` HTTP 404 zurück (bei einigen älteren Konten), wechselt der Adapter zur Fallback-Erkennung:
 
-Der Fallback-Modus wird einmalig beim Start erkannt und für die gesamte Lebensdauer der Instanz beibehalten.
+1. Extrahiert die Benutzer-ID aus dem JWT-Access-Token.
+2. Ruft `/users/{userId}` auf, um die Standorte abzurufen.
+3. Ruft `/rooms` → `/appliances` + `/details` + `/notifications` pro Gerät ab.
+
+Der Fallback-Modus wird beim Start einmalig erkannt und für die gesamte Lebensdauer der Instanz beibehalten.
 
 ---
 
 ## Fehlerbehandlung
-| Situation | Verhalten |
-|---|---|
-| Abfragefehler | `info.connection` → `false`; exponentieller Backoff |
-| Anmeldeversuch beim Start fehlgeschlagen | Erneuter Versuch mit exponentiellem Backoff |
-| HTTP 401 | Token aktualisiert, Anfrage wird einmal wiederholt; falls das Aktualisierungstoken abgelehnt wird, erneute Anmeldung mit E-Mail-Adresse/Passwort |
-| HTTP 404 auf `/pressuremeasurement` | Nur Debug-Protokoll (noch keine Messdaten sind normal) |
-| HTTP 404 bei `/dashboard` | Wechselt zur Fallback-Erkennung |
-| HTTP 404 auf `/dashboard` | Wechselt zur Fallback-Suche |
+
+| Situation                           | Verhalten                                                                                                                                  |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Fehler beim Polling                 | `info.connection` → `false`; exponentielles Backoff                                                                                        |
+| Anmeldung schlägt beim Start fehl   | Wird mit exponentiellem Backoff erneut versucht                                                                                            |
+| HTTP 401                            | Token wird erneuert und die Anfrage einmal wiederholt; wird der Refresh-Token abgelehnt, erfolgt eine neue Anmeldung mit E-Mail / Passwort |
+| HTTP 403                            | Warnung wird protokolliert; empfiehlt, das Grohe-Konto bzw. die Grohe-App zu prüfen                                                        |
+| HTTP 404 bei `/pressuremeasurement` | Nur Debug-Protokoll (noch keine Messdaten vorhanden ist normal)                                                                            |
+| HTTP 404 bei `/dashboard`           | Wechselt zur Fallback-Erkennung                                                                                                            |
 
 ---
 
 ## Modulübersicht
-| Datei | Zweck |
-|---|---|
-| `main.js` | Adapterkern: Abfrage, Zustandsverwaltung, Befehlsverarbeitung, Geräte-Manager-Meldungen |
-| `lib/web-components.js` | Backend der Webkomponente: Geräteliste für ihre Einstellungen (`getDevices`) |
-| `src-webcomponents/` | Quellcode der Webkomponente (Browser-ESM); gebündelt in `admin/webcomponents/` durch `npm run build` |
-| `admin/webcomponents/` | Webkomponentenmanifest (handgeschrieben), Symbol und erstelltes Modul |
-| `lib/groheClient.js` | Grohe API-Client: Authentifizierte Anfragen, Token-Erneuerung / erneute Anmeldung bei 401 |
-| `lib/waterConsumptionTracker.js` | Gesamtwasserverbrauch des Sense Guard |
-| `lib/auth.js` | OAuth-/Keycloak-Anmeldung und Token-Aktualisierung |
-| `lib/notificationManager.js` | Sendet Push-Benachrichtigungen an konfigurierte Anbieter |
-| `lib/notificationMessages.js` | Lokalisierte Nachrichtenvorlagen und Grohe-Benachrichtigungstexte (11 Sprachen) |
-| `lib/apiDump.js` | Vollständiger API-Strukturauszug für Diagnosezwecke (ausgelöst durch die Option „Rohzustände“) |
-| `lib/apiDump.js` | Vollständiger API-Struktur-Dump für Diagnosezwecke (ausgelöst durch die Option "Raw states") |
+
+| Datei                            | Zweck                                                                                                    |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `main.js`                        | Adapter-Kern: Polling, Zustandsverwaltung, Befehlsverarbeitung, Nachrichten des Device Managers          |
+| `lib/device-manager.js`          | Integration in den Device Manager: Karten, Detailansicht, gerätespezifische Vorlagen                     |
+| `lib/dm-actions.js`              | Funktionen der Device-Manager-Karten: je ein Symbol und ein Dialog pro Funktion                          |
+| `lib/web-components.js`          | Backend der Web-Komponente: Geräteliste für deren Einstellungen (`getDevices`)                           |
+| `lib/help.js`                    | Beantwortet die Nachricht `help` für Agenten (MCP, pi-agent `adapter_help`)                              |
+| `src-webcomponents/`             | Quellcode der Web-Komponente (Browser-ESM); wird von `npm run build` in `admin/webcomponents/` gebündelt |
+| `admin/webcomponents/`           | Manifest der Web-Komponente (handgeschrieben), Symbol und erzeugtes Modul                                |
+| `lib/groheClient.js`             | Grohe-API-Client: authentifizierte Anfragen, Token-Erneuerung bzw. erneute Anmeldung bei 401             |
+| `lib/waterConsumptionTracker.js` | Persistenter Gesamtwasserverbrauch des Sense Guard                                                       |
+| `lib/auth.js`                    | OAuth-/Keycloak-Anmeldung und Token-Erneuerung                                                           |
+| `lib/notificationManager.js`     | Versendet Push-Benachrichtigungen an die konfigurierten Anbieter                                         |
+| `lib/notificationMessages.js`    | Lokalisierte Nachrichtenvorlagen und Texte der Grohe-Benachrichtigungstypen (11 Sprachen)                |
+| `lib/apiDump.js`                 | Vollständiger Dump der API-Struktur für die Diagnose (ausgelöst durch die Option Raw states)             |

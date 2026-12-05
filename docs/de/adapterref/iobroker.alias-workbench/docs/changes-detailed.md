@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.alias-workbench/docs/changes-detailed.md
 title: Änderungen im Detail
-hash: 5TXgVBzuRFFsgxASv5UykYqmPNDojP307w3iXgS2HQc=
+hash: luuf4Jhz9eyqFyi0H8pA8RHCjyecVltYW4lUMIJfWu0=
 ---
 # Änderungen im Detail
 Die Release Notes in den READMEs fassen zusammen, was sich für Nutzende ändert. Diese Datei enthält dieselben Änderungen vollständig, mit Ursache und Messung, so wie sie beim Beheben notiert wurden - ein Abschnitt pro Release, der neueste zuerst.
@@ -12,6 +12,7 @@ Die Release Notes in den READMEs fassen zusammen, was sich für Nutzende ändert
 Deutsch: [aenderungen-ausfuehrlich.md](/#/docs/adapterref/iobroker.alias-workbench/docs/aenderungen-ausfuehrlich.md)
 
 ## Noch nicht veröffentlicht
+## 0.15.0 (2026-12-03)
 * **Kurzansicht.** Nach dem Klick auf ein Gerät zeigt die Arbeitsfläche jetzt standardmäßig eine Zusammenfassung: welche Erkennung für das Gerät vorgenommen wurde, Raum, Funktion, Ort und Name (dieselben Felder wie zuvor), eine Ampel aus den Prüfungen sowie eine Vorschau, wie der Alias im Objektbrowser aussehen wird - neue Zeilen grün, geänderte orange, entfernte durchgestrichen, jeweils mit den aktuellen Werten des Geräts. Passt alles, bleibt nur noch „Create alias“ direkt unter der Vorschau; daneben befinden sich „Checks“ und „I need to set more“. Das Vorlagenfeld, die Musterauswahl, die MQTT-Karte und die Zeilenliste sind weiterhin vorhanden: Der Schalter **Short | Detail** oben rechts zeigt die bisherige Ansicht unverändert an.
 
 <b>Warum.</b> Das Forum und weiteres Feedback haben mehrfach bemängelt, dass die Workbench beim ersten Öffnen überfordert: Vorlagenfeld, Auswahl des Musters, MQTT-Karte, zwanzig Zeilen mit Rollen und Formeln, alles auf einmal. Normalerweise wird davon nichts benötigt - die Workbench legt Vorlage, Rollen, Formeln, Namen, Raum und Funktion selbst fest. Ricardo hat einen Entwurf als HTML-Seite am 25.11.2026 geprüft und entschieden: Baum links unverändert, eine Zusammenfassung rechts, "Save as template" in der Kurzansicht ausgeblendet, ein Umschalter zur heutigen Ansicht.

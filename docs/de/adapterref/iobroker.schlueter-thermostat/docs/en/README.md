@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.schlueter-thermostat/docs/en/README.md
 title: ioBroker.schlueter-thermostat
-hash: OfdEQ1CzFmIOyJGTuNdCr798BynUnJnmuv83gdP/DXk=
+hash: XnY6IN/2N+eKAecMb7+dhlDZ7cFG3wUCadTklIJWN0g=
 ---
 # ioBroker.schlueter-thermostat
 
@@ -59,7 +59,7 @@ Informationen zum Einrichten der lokalen Steuerung finden Sie [unter Lokale Steu
 
 ## 🖥️ Gerätemanager
 
-Administrator → **Gerätemanager** → Instanz `schlueter-thermostat.X` Jeder Thermostat ist eine Karte; über das Drei-Punkte-Menü werden die Bedienelemente geöffnet.
+Admin → **Geräte-Manager** → Instanz `schlueter-thermostat.X`. Jeder Thermostat ist eine kleine Karte mit seinen Anzeigen und einem Symbol pro Funktion; die Details zeigen eine kompakte Infoliste.
 
 ### Karte
 
@@ -70,13 +70,28 @@ Administrator → **Gerätemanager** → Instanz `schlueter-thermostat.X` Jeder 
 | <img src="../images/thermometer.svg" width="20">                                                                                                      | Raumtemperatur                                                                                               |
 | <img src="../images/floor.svg" width="20">                                                                                                            | Bodentemperatur                                                                                              |
 | <img src="../images/target.svg" width="20">                                                                                                           | Sollwert des aktiven Modus (Eco 20 °C, Boost 35 °C, Urlaubs-/Frostschutz 5 °C, Zeitplan: aktuelles Ereignis) |
-| <img src="../images/mode.svg" width="20">                                                                                                             | Regulierungsmodus                                                                                            |
+| <img src="../images/mode.svg" width="20">                                                                                                             | Regelungsmodus, mit dem Symbol des aktiven Modus in Grün                                                     |
 | <img src="../images/flight.svg" width="20">                                                                                                           | Urlaub geplant oder aktiv                                                                                    |
 | <img src="../images/bolt.svg" width="20">                                                                                                             | Energie (Wolke; geschätzt im lokalen Modus)                                                                  |
 
 Jeder Indikator kann in der Symbolleiste ein- oder ausgeblendet werden.
 
-<img src="../images/schedule.svg" width="20"> **Wochenplan** (Kartenaktion): eigene Seite mit einem Tab pro Tag und den sechs Ereignissen (Zeit, Temperatur, aktiv). "OK" sendet die Änderungen sofort an den Thermostat und meldet, ob sie übernommen wurden. Nur mit lokaler Steuerung (WD5).
+### Funktionen
+
+Jede Funktion ist auf der Karte ein eigenes Symbol und öffnet einen kleinen Dialog mit einer farbigen Leiste oder fragt zuerst nach. Solange der Thermostat offline und nicht lokal verbunden ist, erscheint nur eine Meldung. Das Symbol des aktiven Modus ist grün ("aktiv" im Tooltip); nach einem Moduswechsel lädt die Karte neu, sobald der Thermostat den neuen Modus meldet (höchstens 15 s).
+
+| Symbol                                        | Funktion                                                                                                                                                                                                                                    |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="../images/manual.svg" width="20">   | **Manuell**: Sollwert (5–35 °C) eingeben → _Übernehmen_                                                                                                                                                                                     |
+| <img src="../images/comfort.svg" width="20">  | **Komfort**: Sollwert (12–35 °C) und Dauer → _Starten_                                                                                                                                                                                      |
+| <img src="../images/rocket.svg" width="20">   | **Boost**: volle Heizleistung (35 °C) für eine Dauer → _Starten_                                                                                                                                                                            |
+| <img src="../images/schedule.svg" width="20"> | **Zeitplanmodus**: folgt dem Wochenzeitplan, nach einer Rückfrage                                                                                                                                                                           |
+| <img src="../images/eco.svg" width="20">      | **Eco**: Eco-Modus (20 °C), nach einer Rückfrage                                                                                                                                                                                            |
+| <img src="../images/flight.svg" width="20">   | **Urlaub**: aktiv, Beginn und Ende (JJJJ-MM-TT) → _Übernehmen_; die Temperatur ist die des Thermostats                                                                                                                                      |
+| <img src="../images/calendar.svg" width="20"> | **Wochenzeitplan**: eigene Seite mit einem Reiter pro Tag und den sechs Ereignissen (Uhrzeit, Temperatur, aktiv). "OK" sendet die Änderungen sofort an den Thermostat und meldet, ob er sie übernommen hat. Nur mit lokaler Steuerung (WD5) |
+| <img src="../images/edit.svg" width="20">     | **Umbenennen**                                                                                                                                                                                                                              |
+
+Wie in jeder UI werden die Werte an `apply.<mode>.*` übergeben, danach wird `apply.<mode>.apply` gedrückt.
 
 ### Instanz-Symbolleiste
 
@@ -88,22 +103,21 @@ Jeder Indikator kann in der Symbolleiste ein- oder ausgeblendet werden.
 | <img src="../images/home-error.svg" width="20"> Aus                                                                                                | Gateway nicht aktiv (z. B. Port bereits belegt)                                                      |
 | <img src="../images/relay.svg" width="20"> / <img src="../images/relay-warning.svg" width="20"> / <img src="../images/relay-error.svg" width="20"> | Nur Weiterleitung: Anbieter-Gateway verbunden / nicht erreichbar / Zertifikat nicht vertrauenswürdig |
 
-### Bedienelemente
+### Details
 
-Eine Seite mit Thermostat und Seriennummer und eine Zeile pro Funktion: **manuell** , **Komfort** (mit Dauer), **Boost** (Dauer), **Zeitplan / Eco** , **Urlaub** (aktiv, Beginn, Ende), **Name** .
+Kompakte Liste wie beim Shelly-Adapter, wird beim Öffnen gelesen; Datenpunkte ohne Wert werden weggelassen. Fett: Thermostat und Seriennummer (kopierbar), Name, online, Verbindung, Software, Regelungsmodus, Sollwert, Raum- und Estrichtemperatur, Heizung, Urlaub, Energie. Darunter klein: Komfort / Boost bis (im jeweiligen Modus), die Sollwerte für Manuell / Komfort / Frostschutz, Urlaubsbeginn und -ende, geschätzte Energie heute und Heizlast (lokale Steuerung).
 
 ---
 
 ## 🧩 Webkomponente
 
-Der Adapter bringt die Webkomponente **Thermostat** (`<iob-schlueter-thermostat-card>`, [ioBroker-Webkomponenten](https://github.com/ioBroker/web-components) ). Hosts wie vis-2, devices oder admin bieten es in ihrer Palette an; es sieht aus wie die Geräte-Manager-Karte.
+Der Adapter bringt das Web-Component **Thermostat** (`<iob-schlueter-thermostat-card>`, [ioBroker web-components](https://github.com/ioBroker/web-components)) mit. Hosts wie vis-2, Devices oder Admin bieten es in ihrer Palette an; es sieht aus wie die kleine Karte des Geräte-Managers.
 
-| Teil                 | Inhalt                                                                                                                                                                                                                                                                                        |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Kopfzeile            | Name (Thermostatnummer), Gruppe (Gruppennummer), Seriennummer, online / offline (rot, wenn offline)                                                                                                                                                                                           |
-| Seite **Übersicht**  | Verbindung, Heizung, Modus, Energie; Raum- und Bodentemperatur; − / + ändert den Sollwert in 0,5-°C-Schritten (wird 1,5 s nach dem letzten Klick als **manuell**-Modus gesendet); **Modusliste**: Zeitplan, Eco sofort - Komfort, Manuell, Boost, Urlaub fragen ihre Werte in einem Dialog ab |
-| Seite **Zeiten**     | Modus, Komfort- / Boost-Ende, Urlaubsdaten, Verbindung, Energie                                                                                                                                                                                                                               |
-| Seite **Wochenplan** | Tag Mo-So, sechs Ereignisse (Zeit, Temperatur, aktiv); "Send schedule" sendet die Änderungen (lokale Steuerung, WD5; andernfalls nur lesbar)                                                                                                                                                  |
+| Teil       | Inhalt                                                                                                                                                                                                                                                                                      |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kopfzeile  | Name (Thermostat-Nr.), Gruppe (Gruppen-Nr.), Seriennummer; Verbindung, Heizung, Urlaub als Symbole; rot bei Offline; ⓘ öffnet die Infoliste wie im Geräte-Manager                                                                                                                           |
+| Werte      | Raum, Estrich, Sollwert, Modus, Energie als kleine Zeilen                                                                                                                                                                                                                                   |
+| Funktionen | dieselben Symbole und Dialoge wie im Geräte-Manager (siehe [Funktionen](#functions)); das Symbol des aktiven Modus ist grün. Der **Wochenzeitplan** zeigt pro Tag eine Schaltfläche und die sechs Ereignisse; "Senden" übermittelt die Änderungen (lokale Steuerung, WD5; sonst nur lesbar) |
 
 | Einstellung | Bedeutung                                       |
 | ----------- | ----------------------------------------------- |
@@ -148,6 +162,21 @@ Pro Thermostat: `groups.<group>.thermostats.<thermostat>`
 | Wochenplan 🏠 | –     | `apply.scheduleProgram` | pro Ereignis: `dayN.eventM.time` (HH:MM), `.temperature`, `.active` |
 
 🏠 **Wochenplan** - nur mit lokaler Steuerung (WD5, "Send commands locally" aktiviert). Die Datenpunkte werden mit dem Wochenplan gefüllt, den der Thermostat meldet; Zeiten / Temperaturen / aktiv ändern, dann `apply.scheduleProgram.apply` drücken. Die gesamte Woche wird gesendet. Aktive Ereignisse eines Tages müssen in aufsteigender Reihenfolge stehen. Von einem echten OWD5 (Relais) akzeptiert; ob die App die Änderung anzeigt, ist noch nicht bestätigt.
+
+---
+
+## 🤖 Agentenhilfe (MCP)
+
+Der Adapter beantwortet die Nachricht `help` (`common.supportedMessages.help`) mit einer Beschreibung seiner Datenpunkte und Übernahme-Ordner für KI-Agenten (MCP). Der Befehl liest nur.
+
+```javascript
+sendTo('schlueter-thermostat.0', 'help', {}, response => log(response.help));
+```
+
+| Antwort    | Inhalt                                                                                                                                             |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `help`     | Text: Suche nach einem Thermostat, schreibgeschützte Datenpunkte, Übernahme-Ordner, aktueller lokaler Modus, was vor einer Übernahme zu prüfen ist |
+| `commands` | `[{ command: 'help', write: false }]`                                                                                                              |
 
 ---
 

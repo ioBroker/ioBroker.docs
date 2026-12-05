@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.alias-workbench/docs/aenderungen-ausfuehrlich.md
 title: Änderungen im Einzelnen
-hash: D2qme2lqHNlpGO/8lNsJ5QcbBFjZJ/EsZw1rKqJaO8Q=
+hash: EHEKP3e0ovdGCJOc439JPt5TPGwBj5hUHH+V6IyKaP0=
 ---
 # Änderungen im Einzelnen
 
@@ -15,6 +15,8 @@ sie beim Beheben notiert wurden — je Fassung ein Abschnitt, neueste zuerst.
 Englisch: [changes-detailed.md](/#/docs/adapterref/iobroker.alias-workbench/docs/changes-detailed.md)
 
 ## Noch nicht veröffentlicht
+
+## 0.15.0 (2026-12-03)
 
 - **Kurzansicht.** Nach dem Klick auf ein Gerät zeigt die Werkbank jetzt zuerst eine Zusammenfassung: als was das Gerät erkannt wurde, Raum, Funktion, Ablageort und Name (dieselben Felder wie bisher), eine Ampel aus den Prüfungen und eine Vorschau, wie der Alias danach im Objekt-Explorer aussieht — neue Zeilen grün, geänderte orange, wegfallende durchgestrichen, mit den aktuellen Werten des Geräts. Passt alles, bleibt nur „Alias erzeugen“ direkt unter der Vorschau; daneben stehen „Prüfungen“ und „Ich muss mehr einstellen“. Vorlagenkasten, Musterwahl, MQTT-Karte und Zeilenliste sind weiter da: Der Umschalter **Kurz | Detail** oben rechts zeigt die heutige Ansicht unverändert.
 

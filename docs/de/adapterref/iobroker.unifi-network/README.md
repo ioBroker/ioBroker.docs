@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.unifi-network/README.md
 title: ioBroker.unifi-network
-hash: bm6V3SyL09+erkK6OpwVpHZAmZdJ/5pZsbmCF0BI8ng=
+hash: uv8S1xQb1vexSUe+7Wtib1bReMJFhXWvk6NSw0ldRZI=
 ---
 ![Logo](../../../en/adapterref/iobroker.unifi-network/admin/unifi-network.png)
 
@@ -12,8 +12,8 @@ hash: bm6V3SyL09+erkK6OpwVpHZAmZdJ/5pZsbmCF0BI8ng=
 ![Anzahl der Installationen](https://iobroker.live/badges/unifi-network-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/unifi-network-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.unifi-network.png?downloads=true)
-![Test und Freigabe](https://github.com/Scrounger/ioBroker.unifi-network/workflows/Test%20and%20Release/badge.svg)
-![Abdeckung](https://img.shields.io/badge/coverage-96%25-brightgreen)
+![Testen und Release](https://github.com/Scrounger/ioBroker.unifi-network/workflows/Test%20and%20Release/badge.svg)
+![Abdeckung](https://img.shields.io/badge/coverage-98%25-brightgreen)
 
 # ioBroker.unifi-network
 
@@ -87,18 +87,23 @@ Tests mit einem realen Controller und aufgezeichneten Testeinrichtungen:
    npm run record:events
    ```
 
+   Schreibt in `test/fixtures/local/<version>/events/{handled,ignored,unknown}/`, Dateinamen `event-<KEY>.json` und `message-<name>.json`. Fixtures im alten flachen Layout `events/` werden nicht mehr gelesen und können gelöscht werden.
+
    - `-- --only=<ids>`: nur die aufgeführten Szenarien, durch Komma getrennt (IDs in `tools/eventScenarios.ts`)
    - `-- --missing` Nur Szenarien ohne Fixture, bestehende Dateien werden beibehalten
    - `-- --destructive`: auch Szenarien, die Daten auf dem Controller löschen
    - `-- --dry-run` Zeigt nur an, welche Dateien geschrieben würden.
    - `-- --no-anonymize`: Speichert die Rohdaten ohne Anonymisierung
 
-4. Unbekannte Ereignisse protokollieren (interaktiv, `q` + Eingabetaste speichert, Strg+C bricht ab):
+4. Alle Echtzeit-Ereignisse aufzeichnen, bekannte und unbekannte (`q` + Enter oder Strg+C speichert):
 
    ```bash
-   npm run record:events:unknown
+   npm run record:all
    ```
 
+   Schreibt in `test/fixtures/local/<version>/events/{handled,ignored,unknown}/`. Enter an der Eingabeaufforderung verwendet 15 Minuten.
+
+   - `-- --missing`: Schreibt nur Dateien, die noch nicht existieren.
    - `-- --dry-run` Zeigt nur an, welche Dateien geschrieben würden.
    - `-- --no-anonymize`: Speichert die Rohdaten ohne Anonymisierung
 
@@ -119,6 +124,23 @@ Die Einrichtungsgegenstände werden gelagert in `test/fixtures/local/` Diese Dat
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (Scrounger) Network >= 11.x types adopted
+- (Scrounger) dependencies updated
+
+### 1.6.4 (2026-11-30)
+- (Scrounger) dependencies updated
+
+### 1.6.3 (2026-11-27)
+- (Scrounger) token renewal bug fixes
+
+### 1.6.2 (2026-11-26)
+
+- (Scrounger) bug fixes in user sync, client updates, whitelist and API timeouts
+- (Scrounger) state properties (step, expert, icon) and timestamps updated correctly
+- (Scrounger) warning texts corrected
+- (Scrounger) performance optimizations
+
 ### 1.6.1 (2026-11-20)
 
 - (Scrounger) bug fixes found by adapter checker
@@ -134,41 +156,6 @@ Die Einrichtungsgegenstände werden gelagert in `test/fixtures/local/` Diese Dat
 - (Scrounger) channel / device name undefined bug fix #116
 - (Scrounger) vpn client handling optimized
 - (Scrounger) event messages improved #122 #115
-
-### 1.5.0 (2026-06-23)
-
-- (Scrounger) vpn event handler for network >= 10.3.x added #89
-- (Scrounger) event messages improved #109, #91
-- (Scrounger) typescript 6.x bug fixes
-- (Scrounger) dependencies updated
-- (ioBrokerTranslator) spanish language added #98
-- (Scrounger) bug fix for expired token since v10.4.57 #108
-- (copilot) Adapter requires node.js >= 22 now
-
-### 1.4.0 (2026-04-08)
-
-- (Scrounger) bug fix for speed test event spamming since v.10.2.105
-- (Scrounger) event messages improved #68 #54
-- (Scrounger) dependencies updated
-- (Scrounger) support for Unifi OS on custom port added (e.g. UniFi OS Server) #65
-- (Scrounger) bug fix: vpn is wrongly shown as lan
-- (Scrounger) system informations added #63
-- (Scrounger) port states up, rx/tx error and rx/tx dropped added
-- (Scrounger) event messages improved #64
-- (Scrounger) read controller version added #59
-- (Scrounger) option to set debug level for client connection events added #61
-- (Scrounger) property version for devices added
-- (Scrounger) satisfaction object create condition removed to prevent create and deletion of object
-- (Scrounger) event messages for dream machines compatibility < v10.x added #72
-- (Scrounger) weblate translation added
-- (Scrounger) downgrade @iobroker/adapter-core to v3.3.1 to prevent conflicts with js-controller < v7.1.0 in rare cases #56
-
-### 1.3.1 (2025-12-01)
-
-- (Scrounger) null bug fix #48
-- (Scrounger) dependencies updated
-- (Scrounger) event messages improved #46
-- (Scrounger) bug fixes
 
 ## License
 

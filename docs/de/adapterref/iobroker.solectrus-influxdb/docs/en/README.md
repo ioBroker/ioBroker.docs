@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.solectrus-influxdb/docs/en/README.md
 title: SOLECTRUS InfluxDB-Adapter - Dokumentation
-hash: mhTnR0//gCkljOounIKPAzUwqBWB7rHVH54gc5VJ0vI=
+hash: IzIPHzd1tMbhhIKs3DT67W9uOPiVqDGmJRq/d3pUOAI=
 ---
 # SOLECTRUS InfluxDB-Adapter – Dokumentation
 
@@ -25,6 +25,7 @@ hash: mhTnR0//gCkljOounIKPAzUwqBWB7rHVH54gc5VJ0vI=
 13. [Debugging](#13-debugging)
 14. [Benachrichtigungen](#14-notifications)
 15. [Backup](#15-backup)
+16. [MCP- und Agenten-Hilfe](#16-mcp-and-agent-help)
 
 ---
 
@@ -653,3 +654,15 @@ Wie ioBroker.backitup kann auch der Backup-Tab Backups auf einem WebDAV-Server (
 Verwenden Sie **„Verbindung testen“** , um die Einstellungen zu überprüfen. Jede mit **„Sicherung jetzt erstellen“** erstellte Sicherung wird anschließend auch auf den WebDAV-Server hochgeladen. Die dort gespeicherten Sicherungen werden im Abschnitt **„WebDAV-Sicherungen“** unterhalb der lokalen Sicherungen aufgelistet und können dort wiederhergestellt oder gelöscht werden. Bei der Wiederherstellung wird die Sicherung zunächst in das lokale Sicherungsverzeichnis kopiert und anschließend wie eine lokale Sicherung wiederhergestellt.
 
 > **Hinweis:** Der Konfigurationsdialog für Administratoren übernimmt die wiederhergestellten Einstellungen nicht automatisch, solange er geöffnet ist (es werden nur die beim Öffnen geladenen Einstellungen angezeigt). Schließen Sie nach einer Wiederherstellung den Adapterkonfigurationsdialog und öffnen Sie ihn erneut, um die wiederhergestellten Werte zu sehen.
+
+---
+
+## 16. MCP- und Agenten-Hilfe
+
+Der Adapter antwortet auf die Nachricht `help` (`common.supportedMessages.help`). Agenten wie [pi-agent](https://github.com/sadam6752-tech/ioBroker.pi-agent#commands-to-other-adapters) lesen sie mit ihrem Werkzeug `adapter_help` und erfahren, wo die Sensorwerte liegen (`sensors.*`, `ds.*`), was die Info- und Buffer-Zustände bedeuten und welche Befehle sie verwenden dürfen. Der Befehl liest nur.
+
+```javascript
+sendTo('solectrus-influxdb.0', 'help', {}, response => log(response.help));
+```
+
+Die Antwort enthält den Text `help` und die Liste `commands`: `{ command: 'help', write: false }` und, wenn die Formel-Engine aktiviert ist, `{ command: 'evalFormulaPreview', write: false }`. Dieser Befehl berechnet eine Formel einmalig mit den übergebenen Werten (`{ expr, vars }`) und ändert nichts.

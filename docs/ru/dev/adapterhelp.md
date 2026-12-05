@@ -4,7 +4,7 @@ title: Сообщение help для ИИ-агентов
 lastChanged: 05.12.2026
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
-hash: KpzB0IZsJQqJKQjT/KKrRnRjH9WsJLlmGrw4hpKXUIU=
+hash: JRcQ19iVk7GH3PdtBIRJsnJ22TDfxLHokM8Ow+vOX+A=
 ---
 # Сообщение `help` для ИИ-агентов
 
@@ -195,8 +195,7 @@ describe('help', () => {
 - README: там, где адаптер описывает свои сообщения, добавьте `help`. Если он не описывает ни одного, добавьте
   короткий раздел «Messages for scripts and AI agents» (на языке README) с одним предложением о `help` и о том, что
   ответ перечисляет все команды с `write`.
-- Журнал изменений (changelog), например: `Added the message "help": a description of all messages for AI agents
-  (e.g. pi-agent), and common.supportedMessages.help`.
+- Журнал изменений (changelog), например: `Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help`.
 
 ## Как клиент использует сообщение
 

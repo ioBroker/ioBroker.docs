@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.eventlist/README.md
 title: ioBroker.eventlist
-hash: if8JP8cQ+85HAv1tSDadJePE9guYw/SREWFxAsnKjE8=
+hash: MjmQUnRpbJ5V7ByrisS+KFrAv5DGaqztkJBkgB+JcyY=
 ---
 ![Logo](../../../en/adapterref/iobroker.eventlist/admin/eventlist.png)
 
-![Anzahl der Installationen](http://iobroker.live/badges/eventlist-stable.svg)
-![NPM-Version](http://img.shields.io/npm/v/iobroker.eventlist.svg)
-![Test und Freigabe](https://github.com/ioBroker/iobroker.eventlist/workflows/Test%20and%20Release/badge.svg)
+![Anzahl der Installationen](https://iobroker.live/badges/eventlist-stable.svg)
+![NPM-Version](https://img.shields.io/npm/v/iobroker.eventlist.svg)
+![Testen und Release](https://github.com/ioBroker/iobroker.eventlist/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/eventlist/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.eventlist.svg)
 
@@ -294,18 +294,18 @@ Die Instanzeinstellungen enthalten einen Tab **„Nachrichten“** mit folgenden
 
 ### Staaten
 
-| Zustand                            |                                                                                                              |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `messages.list`                    | Die stehenden Nachrichten, sortiert und bereit zur Anzeige                                                   |
-| `messages.raw`                     | Die gleichen Nachrichten mit ihrem internen Zustand bleiben auch nach einem Neustart erhalten.               |
-| `messages.count`                   | Wie viele Nachrichten stehen                                                                                 |
-| `messages.countFatal` …`countInfo` | gleich pro Stufe                                                                                             |
-| `messages.unacknowledged`          | Wie viele von ihnen hat niemand anerkannt?                                                                   |
-| `messages.highest`                 | Die höchste Stehplatzstufe, leer, wenn nichts steht                                                          |
-| `messages.horn`                    | Eine nicht bestätigte Nachricht von der konfigurierten Ebene auf den Ständen                                 |
-| `messages.ack`                     | Hier schreiben, um den Erhalt einer Nachricht, einer Gruppe oder eines anderen Ereignisses zu bestätigen `*` |
-| `messages.suppress`                | Hier schreiben, um zu unterdrücken, wie `target:minutes`                                                     |
-| `messages.suppressed`              | was im Moment unterdrückt wird und bis wann                                                                  |
+| Zustand                             |                                                                                                              |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `messages.list`                     | Die stehenden Nachrichten, sortiert und bereit zur Anzeige                                                   |
+| `messages.raw`                      | Die gleichen Nachrichten mit ihrem internen Zustand bleiben auch nach einem Neustart erhalten.               |
+| `messages.count`                    | Wie viele Nachrichten stehen                                                                                 |
+| `messages.countFatal` … `countInfo` | gleich pro Stufe                                                                                             |
+| `messages.unacknowledged`           | Wie viele von ihnen hat niemand anerkannt?                                                                   |
+| `messages.highest`                  | Die höchste Stehplatzstufe, leer, wenn nichts steht                                                          |
+| `messages.horn`                     | Eine nicht bestätigte Nachricht von der konfigurierten Ebene auf den Ständen                                 |
+| `messages.ack`                      | Hier schreiben, um den Erhalt einer Nachricht, einer Gruppe oder eines anderen Ereignisses zu bestätigen `*` |
+| `messages.suppress`                 | Hier schreiben, um zu unterdrücken, wie `target:minutes`                                                     |
+| `messages.suppressed`               | was im Moment unterdrückt wird und bis wann                                                                  |
 
 Jeder Übergang erzeugt zudem einen normalen Eintrag in der Ereignisliste mit Ebene, Nachrichten-ID und Beschreibung des Ereignisses. So bleibt der Verlauf vollständig und alle bestehenden Ansichten, das PDF und die Messenger funktionieren weiterhin.
 
@@ -334,6 +334,17 @@ Zwei Widgets für den Gerätemanager:
 
 - **Letztes Ereignis** : Eine Kachel mit dem neuesten Ereignis. Ein Klick darauf öffnet die gesamte Liste in einem Dialogfeld. Die Kachel kann auf die Ereignisse eines bestimmten Zustands beschränkt werden, sodass jedes Gerät seine eigene Kachel haben kann.
 - **Alarme** : Eine Kachel mit dem schwerwiegendsten Alarm – seiner Klasse, seinem Text und seinem Wert, in der Farbe des jeweiligen Alarmlevels, sowie der Anzahl weiterer bestehender Alarme. Ein Klick öffnet die Übersicht mit den Alarmen und Ereignissen; die Einstellungen legen fest, was dort angezeigt wird und ob ein Klick eine Bestätigung auslöst. `Show` =`Journal` Der Dialog zeigt die Alarmzyklen an, greift, sofern zulässig, auf die archivierten Monate zu und exportiert die angezeigten Daten als CSV-Datei.
+
+### Webkomponenten
+
+Die gleichen Ansichten als Web-Komponenten (`common.webComponents`, gebaut aus `src-webcomponents/` in
+`admin/webcomponents/`), damit Aura, vis-2, der Geräte-Manager, Admin und jeder andere Host sie anzeigen können. Jede
+davon hat ihr Manifest neben ihrem Modul; ihr Name ist der Name ihres nativen Widgets, sodass vis-2 und der Geräte-Manager dort, wo sie eines haben, ihr eigenes Widget anbieten.
+
+- `<iob-eventlist-events>` (**Ereignisse**): die Ereignisliste als Tabelle. Einstellungen: die Instanz, die Anzahl der Zeilen, die Datenpunkt-IDs zum Filtern, welche Spalten angezeigt werden und ihre Titel.
+- `<iob-eventlist-last-event>` (**Letztes Ereignis**): das neueste Ereignis der Liste oder des Filters, ein Klick zeigt die Liste in einem Dialog. Einstellungen: die Instanz, ein Name, der Filter, die Zeilen des Dialogs, Wert und Dauer.
+- `<iob-eventlist-alarms>` (**Alarme**): in einem kleinen Kasten die Kachel mit dem schwerwiegendsten anstehenden Alarm, ab 360 × 240 px mit den Zählern, den anstehenden Alarmen, den Ereignissen und dem Alarmjournal (die Einstellung `Layout` kann eines der beiden festlegen). Ein Klick auf die Kachel zeigt die Listen in einem Dialog. Die Einstellungen entsprechen denen des vis-2-Widgets `Alarms and events`: was angezeigt wird, der Stufenfilter, der ID-Filter, die Spalten, das Journal mit seinen archivierten Monaten und dem CSV-Export sowie ob ein Klick auf einen Alarm diesen quittiert.
+- `<iob-eventlist-pdf>` (**PDF**): eine Schaltfläche, die das PDF der Liste (`triggerPDF`) erstellt und öffnet, von `/eventlist/report.pdf` (Web) oder `/files/eventlist/report.pdf` (Admin) aus. Einstellungen: die Instanz und der Text.
 
 ### PDF-Generierung
 
@@ -442,7 +453,7 @@ Der generierte Bericht wird beispielsweise unter 0 gespeichert. `eventlist/repor
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 3.1.0 (2026-12-04)
 * (@GermanBluefox) Added devices widget
 * (@GermanBluefox) Added messages with levels, coming and going, and acknowledgement
 * (@GermanBluefox) Added delays, hysteresis, groups, flapping protection, suppression and horn for the messages
@@ -478,6 +489,11 @@ Der generierte Bericht wird beispielsweise unter 0 gespeichert. `eventlist/repor
 * (@GermanBluefox) Translated the whole GUI into all eleven languages, the words of the messages included
 * (@GermanBluefox) Fixed: a click into the first rows of the event list opened the dialog of a toolbar button instead of selecting the row. The text of the button had a line box of 336 pixels and hung invisibly over the table
 * (@GermanBluefox) Fixed the alarm mode, that was switched off by every restart
+* (@GermanBluefox) Added web components for Aura and other hosts (`common.webComponents`): `<iob-eventlist-events>`, `<iob-eventlist-last-event>`, `<iob-eventlist-alarms>` and `<iob-eventlist-pdf>`
+* (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
+* (@GermanBluefox) An alarm that waits for its acknowledgement flashes its level, as in a control room: the chip changes every half second between filled and framed, all of them in step, in `<iob-eventlist-alarms>`, in the vis-2 widget and in the widget of the device manager. Who asked the system for less motion gets a frame inside the chip instead
+* (@GermanBluefox) The counter strip above the alarms says how many warnings stand as well, between `active` and `events`, in `<iob-eventlist-alarms>`, in the vis-2 widget and in the widget of the device manager - as the tab of the admin did already
+* (@GermanBluefox) Updated packages
 
 ### 3.0.0 (2026-09-04)
 * (@GermanBluefox) Updated packages
@@ -496,90 +512,6 @@ Der generierte Bericht wird beispielsweise unter 0 gespeichert. `eventlist/repor
 ### 2.0.0 (2023-10-12)
 * (bluefox) Caught errors by subscribe
 * (bluefox) Minimum node.js version is 16
-
-### 1.2.4 (2023-05-17)
-* (bluefox) Just the packages were updated
-
-### 1.2.3 (2023-03-16)
-* (bluefox) Corrected the edit of the event sources
-* (bluefox) Added possibility to use default texts for string values like for booleans
-
-### 1.2.2 (2022-12-27)
-* (bluefox) Corrected web page loading in web adapter
-
-### 1.2.1 (2022-12-23)
-* (bluefox) Updated GUI packages
-
-### 1.2.0 (2022-11-12)
-* (bluefox) Fixed error with edit of the state settings
-* (bluefox) Added possibility to use default texts for string values like for booleans
-
-### 1.1.1 (2022-10-12)
-* (bluefox) Fixed icons of devices
-* (bluefox) Migrated GUI to `mui5`
-* (bluefox) Allowed the editing of list name
-* (Hirsch-DE) corrected events without a unit
-
-### 1.0.1 (2022-06-22)
-* (bluefox) Added preparations for ioBroker cloud
-
-### 1.0.0 (2022-06-20)
-* (bluefox) Allowed working behind reverse proxy
-
-### 0.5.5 (2022-04-23)
-* (Apollon77) Fix a crash issue
-* (Apollon77) Add Sentry also for the Node.js part
-
-### 0.5.4 (2022-02-14)
-* (bluefox) Corrected the image paths
-
-### 0.5.3 (2022-02-13)
-* (bluefox) Corrected the error with "changes only" option
-* (bluefox) Added possibility to use icons with custom events
-
-### 0.4.4 (2021-06-24)
-* (bluefox) Corrected the warning for js-controller 3.x
-
-### 0.4.3 (2021-04-19)
-* (bluefox) Added the support for Admin5
-
-### 0.4.2 (2020-12-05)
-* (bluefox) Added possibility to add multiple states
-* (bluefox) Moved the duration to the previous state
-* (bluefox) Support for multiple instances
-
-### 0.4.0 (2020-11-10)
-* (bluefox) Added setting of even/odd background for widget
-* (bluefox) Added filter
-
-### 0.2.9 (2020-10-20)
-* (bluefox) Corrected error in GUI by disabling of state
-* (bluefox) Implemented the deletion of events from the event list
-
-### 0.2.8 (2020-10-14)
-* (bluefox) Corrected error in pdf settings  
-* (bluefox) Implemented the recalculation of the relative time every 10 seconds
-
-### 0.2.6 (2020-09-25)
-* (bluefox) Corrected error in pdf creation
-
-### 0.2.5 (2020-09-24)
-* (bluefox) Extended icon selector
-
-### 0.2.1 (2020-09-21)
-* (bluefox) Vis-widget was corrected
-
-### 0.1.3 (2020-09-15)
-* (bluefox) Implemented the alarm mode and messengers
-
-### 0.0.3 (2020-09-08)
-* (bluefox) Objects with states are supported now
-
-### 0.0.2 (2020-09-07)
-* (bluefox) initial commit
-
-### 0.0.1
-* (bluefox) initial release
 
 ## License
 MIT License

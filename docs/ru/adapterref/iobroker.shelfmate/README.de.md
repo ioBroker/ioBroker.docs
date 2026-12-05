@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.shelfmate/README.de.md
 title: ioBroker.shelfmate
-hash: TRNP5Y29td0vKpUAEKSV5kpbNtgvtsZaD98vqlKTA6c=
+hash: 3erDvJ6zqfAmcielgm3hi4UgAJ3V6lVi88PRyZGIpYE=
 ---
 <p align="center">
   <img src="admin/shelfmate.png" alt="ShelfMate" width="160">
@@ -83,7 +83,7 @@ Fehlende Zutaten lassen sich direkt auf die Einkaufsliste setzen. Было berei
 - Штрих-коды с камерой смартфона или другим сканером доступны
 - QR-коды для пива Lagerorte erstellen и Drucken
 - EAN- и QR-Etiketten in eigenen Größen Drucken, zum Beispiel 50 × 30 мм
-- Etiketten für Regale, Boxen, Gefrierfach (mit freier Textzeile, zum Beispiel dem Gewicht) и Geöffnete Produkte; EAN-Etikett und ein Gefrier-Etikett mit EAN und Einfrierdatum lassen sich auch auf der Produktseite Drucken
+- Этикетки для полок, коробок, морозилки (со свободной текстовой строкой, например, весом) и открытых продуктов; EAN-этикетку и этикетку для заморозки с EAN и датой заморозки также можно распечатать на странице продукта; в окне можно изменить дату заморозки (по умолчанию сегодняшнюю) и вторую строку
 - Библиотека кодексов: собственные коды, а также этикетты, а также коды Штойера в PDF-файлах.
 - Einstellen, welche Etiketten in der App angeboten werden
 - Zähl-Modus: Jeder Scan lagert ohne Lagerort ein Stück ein, drei Scans sind drei Stück
@@ -92,6 +92,14 @@ Fehlende Zutaten lassen sich direkt auf die Einkaufsliste setzen. Было berei
 - Mehrfach scannen löst frei wählbare Aktionen aus (am letzten Lagerort einlagern, als leer markieren, auf die Einkaufsliste setzen und mehr)
 - Unbekannte Barcodes werden im Scanner-Modus autotisch angelegt (Datan von Open Food Facts) и bei fehlenden Daten zum Ergänzen vorgemerkt
 - Изобретение для списка продуктов или сканера в будущем
+
+### Предложения
+
+- Самостоятельно считывает предложения Kaufland, REWE, Lidl, EDEKA, PENNY, HIT и ALDI (публичные страницы; REWE - через интерфейс приложения REWE с собственным сертификатом или без сертификата через рынок самовывоза); магазины находятся по почтовому индексу
+- Показывает предложения для ваших продуктов в обзоре, на странице задач и в подробностях продукта; у каждого продукта есть собственный поиск (слова, и/или, регулярное выражение, размер упаковки)
+- Режим «Все предложения» с поиском и фильтрами по магазину, категории и началу
+- Кнопка списка покупок для предложений: название продукта и примечание (марка, наименование, магазин, цена) разделяются, изображение предложения также передается в Bring
+- Необязательная связь со скриптами предложений (REWE, Kaufland) для существующих настроек
 
 ### Übersicht und Benachrichtigungen
 
@@ -156,26 +164,26 @@ Eine ausführliche Beschreibung findest du in der [Anleitung](https://github.com
 
 Wichtigsten Funktionen lassen sich непосредственно в конфигурации адаптера.
 
-| Einstellung                         | Описание                                                                                                                                                                                              |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Darstellung (in der App)            | Design, Akzentfarbe (стандарт: Blau), Hintergrundfarbe (стандарт: Grau), Transparenz und Unschärfe der gläsernen Teile. Gilt nur für dieses Gerät                                                     |
-| Порт / Адрес привязки               | Порт и сеть веб-серверов (стандарт: 8120)                                                                                                                                                             |
-| HTTPS                               | Активация HTTPS и дополнительная сертификация                                                                                                                                                         |
-| Zertifikat erstellen                | Укажите сертификат, подтверждающий имя хоста и IP-адрес, для 825 тегов. Danach die Instantz neu starten                                                                                               |
-| Сертификаты                         | Сертификация для ioBroker или для использования адаптера acme-Adapter                                                                                                                                 |
-| Zugriffsschlüssel                   | Опционально Schutz für den API-Zugriff, einmalige Eingabe pro Gerät                                                                                                                                   |
-| Список покупок                      | Аус, сценарий, принеси! или принеси! Специальный                                                                                                                                                      |
-| MHD-Verwaltung                      | Aus, pro Produkt или pro Einlagerung                                                                                                                                                                  |
-| Формат данных                       | TT.MM.JJJJ, TT/MM/JJJJ или JJJJ-MM-TT                                                                                                                                                                 |
-| Benachrichtigungen                  | Адаптер, Empfänger и Gewünschte Meldungen auswählen                                                                                                                                                   |
-| Автоматическая стабилизация         | Стандартное погружение, только в режиме сканирования или в другом месте                                                                                                                               |
-| Standardwerte verwenden             | Все подсказки Haltbarkeiten или nur die eingebaute Trockenwarenliste                                                                                                                                  |
-| Ablaufwarnung                       | Festlegen, wie viele Tage vor Ablauf gewarnt wird                                                                                                                                                     |
-| Zutaten-Prüfung                     | Автоматическое выполнение действий в наборе Einkaufsliste и дополнительном выборе, когда необходимо выполнить настройку, но не в списке камней.                                                       |
-| Собственный банк данных о продуктах | Festlegen, ob sie zuerst, allein oder gar nicht gefragt wird; Datenpunkt, Datei или Netzwerk-Adresse (JSON или CSV) доступные и собственные поля                                                      |
+| Einstellung                         | Бесшрайбунг                                                                                                                                                                                            |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Darstellung (in der App)            | Design, Akzentfarbe (стандарт: Blau), Hintergrundfarbe (стандарт: Grau), Transparenz und Unschärfe der gläsernen Teile. Gilt nur für dieses Gerät                                                      |
+| Порт / Адрес привязки               | Порт и сеть веб-серверов (стандарт: 8120)                                                                                                                                                              |
+| HTTPS                               | Активация HTTPS и дополнительная сертификация                                                                                                                                                          |
+| Zertifikat erstellen                | Укажите сертификат, подтверждающий имя хоста и IP-адрес, для 825 тегов. Danach die Instantz neu starten                                                                                                |
+| Сертификаты                         | Сертификация для ioBroker или для использования адаптера acme-Adapter                                                                                                                                  |
+| Zugriffsschlüssel                   | Опционально Schutz für den API-Zugriff, einmalige Eingabe pro Gerät                                                                                                                                    |
+| Список покупок                      | Аус, сценарий, принеси! или принеси! Специальный                                                                                                                                                       |
+| MHD-Verwaltung                      | Aus, pro Produkt или pro Einlagerung                                                                                                                                                                   |
+| Формат данных                       | TT.MM.JJJJ, TT/MM/JJJJ или JJJJ-MM-TT                                                                                                                                                                  |
+| Benachrichtigungen                  | Адаптер, Empfänger и Gewünschte Meldungen auswählen                                                                                                                                                    |
+| Автоматическая стабилизация         | Стандартное погружение, только в режиме сканирования или в другом месте                                                                                                                                |
+| Standardwerte verwenden             | Все подсказки Haltbarkeiten или nur die eingebaute Trockenwarenliste                                                                                                                                   |
+| Ablaufwarnung                       | Festlegen, wie viele Tage vor Ablauf gewarnt wird                                                                                                                                                      |
+| Zutaten-Prüfung                     | Автоматическое выполнение действий в наборе Einkaufsliste и дополнительном выборе, когда необходимо выполнить настройку, но не в списке камней.                                                        |
+| Собственный банк данных о продуктах | Festlegen, ob sie zuerst, allein oder gar nicht gefragt wird; Datenpunkt, Datei или Netzwerk-Adresse (JSON или CSV) доступные и собственные поля                                                       |
 | Режим сканера                       | Сканер-Gerät, Zeitabstände, Präfix, Suffix и QR-Code-Art einstellen; «Сканирование = Menge» lagert pro Scan ein Stück ohne Lagerort ein (Standard-Lagerort für neue Produkte, `SM:OUT` (zum Entnehmen) |
-| Этикетки                            | Verfügbare Etikettentypen und Druckoptionen auswählen                                                                                                                                                 |
-| Inventur-Erinnerung                 | Erinnerung nach einer festgelegten Anzahl von Tagen ohne Inventur                                                                                                                                     |
+| Этикетки                            | Verfügbare Etikettentypen und Druckoptionen auswählen                                                                                                                                                  |
+| Inventur-Erinnerung                 | Erinnerung nach einer festgelegten Anzahl von Tagen ohne Inventur                                                                                                                                      |
 
 ### Mindesthaltbarkeit
 
@@ -223,7 +231,7 @@ ShelfMate предоставляет вам информацию и функци
 
 ### Bestand und Statistiken
 
-| Пункт данных          | Описание                                          |
+| Пункт данных          | Бесшрайбунг                                       |
 | --------------------- | ------------------------------------------------- |
 | `info.connection`     | Webserver läuft                                   |
 | `stats.products`      | Количество товаров                                |
@@ -239,25 +247,25 @@ ShelfMate предоставляет вам информацию и функци
 
 ### Einkaufsliste und Zutaten
 
-| Пункт данных         | Описание                                                                               |
+| Пункт данных         | Бесшрайбунг                                                                            |
 | -------------------- | -------------------------------------------------------------------------------------- |
-| `shopping.addItem`   | Produkt zur Einkaufsliste hinzufügen (`ack=false`)                                    |
+| `shopping.addItem`   | Produkt zur Einkaufsliste hinzufügen (`ack=false`)                                     |
 | `shopping.lastItem`  | Режим сценария: zuletzt hinzugefügter Artikel als JSON (Имя, Значение, Einheit, Текст) |
-| `check.request`      | Zutatenliste zur Prüfung übergeben (`ack=false`)                                      |
+| `check.request`      | Zutatenliste zur Prüfung übergeben (`ack=false`)                                       |
 | `check.result`       | Ergebnis der letzten Zutaten-Prüfung как JSON                                          |
 | `check.available`    | Vorhandene Zutaten                                                                     |
 | `check.missing`      | Fehlende Zutaten                                                                       |
-| `check.allAvailable` | `true`, если все Zutaten vorhanden sind                                               |
+| `check.allAvailable` | `true`, если все Zutaten vorhanden sind                                                |
 | `check.addMissing`   | Fehlende Zutaten auf die Einkaufsliste setzen                                          |
 
 ### Режим сканера
 
-| Пункт данных         | Описание                                                                                                      |
+| Пункт данных         | Бесшрайбунг                                                                                                   |
 | -------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `ownDb.data`         | Eigene Produktdatenbank как JSON-Liste; Продукты с собственными штрих-кодами автоматически обрабатываются     |
 | `plu.data`           | Эйджин Вареннумерн (PLU) как JSON, zum Beispiel `{"4238": "Banane Bio"}`; sie gehen der eingebauten Liste vor |
 | `scanner.active`     | Scanner-Modus ein- oder ausschalten                                                                           |
-| `scanner.input`      | Штрих-код или QR-код доступен (`ack=false`)                                                                  |
+| `scanner.input`      | Штрих-код или QR-код доступен (`ack=false`)                                                                   |
 | `scanner.lastCode`   | Zuletzt gescannter Code                                                                                       |
 | `scanner.lastAction` | Letzte Aktion eines mehrfachen Scans (Regel) как Text                                                         |
 | `scanner.result`     | Ergebnis des letzten Scans                                                                                    |

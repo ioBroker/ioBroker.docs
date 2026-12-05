@@ -71,8 +71,7 @@ for this page. The catalog only works if it says what the adapters really do.
 6. **Times**: `start`, `end`, `at` as ms since 1970 or ISO 8601 text (without a zone = local time of the host);
    durations in `seconds`. Times in answers: ms since 1970.
 7. **Pictures and files**: an answer carries `{data, contentType}`, `data` = base64 without a `data:` prefix (as
-   frigate does; echarts answers a data URL instead). Not a Node.js Buffer (it arrives as `{type: 'Buffer', data:
-[bytes]}`) and not a path on the disk of the host (the caller may run on another host). The option `fileName` also
+   frigate does; echarts answers a data URL instead). Not a Node.js Buffer (it arrives as `{type: 'Buffer', data: [bytes]}`) and not a path on the disk of the host (the caller may run on another host). The option `fileName` also
    stores the file in the files of the adapter and answers `file: "<adapter>.<n>/<path>"`, which a messenger sends as
    `iobfile://<file>`. Videos only as `file`, never as data on the message bus. A parameter that takes a picture or a
    file (`image`, `file`) accepts a data URL, base64 with `contentType`, an `iobfile://` path or an http(s) URL.
@@ -349,8 +348,7 @@ item yet), jellyfin, alexa2, heos, mpd.
 
 ### `media.nowPlaying {device?}` — read, optional
 
-Answer `{device, state: 'playing' | 'paused' | 'stopped', title?, artist?, album?, positionSec?, durationSec?, image?,
-volume?}`. Only worth it where the values are spread over many states without roles; otherwise the states do.
+Answer `{device, state: 'playing' | 'paused' | 'stopped', title?, artist?, album?, positionSec?, durationSec?, image?, volume?}`. Only worth it where the values are spread over many states without roles; otherwise the states do.
 
 Existing: all 🔸 (`player.*`, `metadata.*` …; androidtv `media.*` over ADB).
 Candidates: plex, emby, jellyfin, kodi, squeezeboxrpc, music-assistant.
@@ -432,8 +430,7 @@ sony-bravia and panasonic-viera (the standard key names: they map them already f
 
 ### `screen.getScreens {}` — read
 
-Answer `{screens: [{id, name, room?, kinds: ['image', 'url', 'camera', 'chart', 'text', 'view', 'place', 'qr'],
-views?: [names]}]}` — the kinds of `show` this screen can do, and the values for `show {kind: 'view'}`.
+Answer `{screens: [{id, name, room?, kinds: ['image', 'url', 'camera', 'chart', 'text', 'view', 'place', 'qr'], views?: [names]}]}` — the kinds of `show` this screen can do, and the values for `show {kind: 'view'}`.
 
 Existing:
 
@@ -470,8 +467,7 @@ Existing:
   overlay with picture, text or view, `{ok, id}`
 - vis-2 🔸 `control.command` with `changeView`, `alert`, `dialog`, `popup` (a JSON text with `instance` = browser)
 - home3d 🔸 `show` = a place (acknowledged when the 3D views flew there)
-- awtrix-light `notification {text, icon?, duration?, …}` ≈; awtrix-ng `notification {text?, icon?, durationMs?,
-hold?, barChart?, lineChart?, …}` ≈ (text, and charts of numbers); lametric `notification {text, icon?, …}` ≈ (text
+- awtrix-light `notification {text, icon?, duration?, …}` ≈; awtrix-ng `notification {text?, icon?, durationMs?, hold?, barChart?, lineChart?, …}` ≈ (text, and charts of numbers); lametric `notification {text, icon?, …}` ≈ (text
   and chart frames of numbers; answers the object of the device with its `id`)
 - iqontrol `send {PopupMessage, PopupDuration?, PopupButtonNames?, …}` ≈ (text or HTML on all open frontends; ms,
   default until confirmed; answers 'Message received')
@@ -700,8 +696,7 @@ Existing:
 - webcal `addEvents {calendar?, events: [{summary, start, end?}]}`, `updateEvents`, `deleteEvents` ≈ (lists of events;
   times only as text), `getCalendars` ≈ (`[{label, value}]`); no command to read events (🔸 the events of its keyword
   filters)
-- icloud `getCalendars` ≈ (`{success, calendars: [{guid, title, …}]}`), `getCalendarEvents {from?, to?,
-calendarGuid?}` ≈, `createCalendarEvent {calendarGuid, title, startDate, endDate}` ≈, `updateCalendarEvent`,
+- icloud `getCalendars` ≈ (`{success, calendars: [{guid, title, …}]}`), `getCalendarEvents {from?, to?, calendarGuid?}` ≈, `createCalendarEvent {calendarGuid, title, startDate, endDate}` ≈, `updateCalendarEvent`,
   `deleteCalendarEvent {calendarGuid, eventGuid}` ≈ (times in ms only)
 
 Candidates: ical (`getEvents {start, end, calendar?}`, read-only), webcal (`getEvents`).
@@ -748,9 +743,7 @@ this (per litre and station): see tankerkoenig in the [ideas](#ideas-for-single-
 How much energy in a period: `period` = `day`, `week`, `month`, `quarter`, `year` (the current one; `previous: true` =
 the one before); `source` = a meter of the adapter. Answer `{quantity, unit, money?, currency?}`. "How much power did
 I use this month, and what did it cost?"
-A series instead of one number: `energy.getStatistics {period: 'hour' | 'day' | 'week' | 'month' | 'year', start?,
-end?}` → `{unit: 'kWh', points: [{from, to, yield?, consumption?, gridImport?, gridExport?, batteryCharge?,
-batteryDischarge?}]}`.
+A series instead of one number: `energy.getStatistics {period: 'hour' | 'day' | 'week' | 'month' | 'year', start?, end?}` → `{unit: 'kWh', points: [{from, to, yield?, consumption?, gridImport?, gridExport?, batteryCharge?, batteryDischarge?}]}`.
 
 Existing: sourceanalytix `getSources` ≈ (all sources with all periods at once, with cost); 🔸 statistics
 `save.sumDelta.<id>.<period>`, janitza-gridvis `<device>.historic*`, sun2000 `statistics.json*` (its `statistics`
@@ -793,8 +786,7 @@ a VIN or a name from `getVehicles`, default the only car. A wallbox counts as a 
 ### `vehicle.getVehicles {}` / `vehicle.getStatus {vehicle?}` — read
 
 `getVehicles` answers `{vehicles: [{id, name, model?, fuel?}]}` (`id` = the VIN). `getStatus` answers
-`{batteryPercent?, rangeKm?, fuelPercent?, charging?, plugged?, locked?, climate?, insideTemp?, odometerKm?, lat?,
-lon?, ts}`. "Is the car charged? Is it locked?"
+`{batteryPercent?, rangeKm?, fuelPercent?, charging?, plugged?, locked?, climate?, insideTemp?, odometerKm?, lat?, lon?, ts}`. "Is the car charged? Is it locked?"
 
 Existing: volvo `getVehicleInfo` ≈ (one text for all cars). 🔸 the status: tesla-motors `charge_state.*`,
 `vehicle_state.locked`, `climate_state.*`, `drive_state.*`; volvo `energy.*`, `status.*`, `location.*`; porsche
@@ -851,8 +843,7 @@ Candidates for the family: tesla-motors, volvo, porsche, renault, easee (`charge
 
 ### `weather.getForecast {days?, location?}` — read
 
-Answer `{current: {temp, code, text, wind, humidity?}, days: [{date, min, max, code, text, precipitation,
-precipitationProbability?, wind?}]}`, `code` = WMO weather code, `text` in `language`.
+Answer `{current: {temp, code, text, wind, humidity?}, days: [{date, min, max, code, text, precipitation, precipitationProbability?, wind?}]}`, `code` = WMO weather code, `text` in `language`.
 
 Existing: none. ioBroker.assistant reads the states of 8 weather adapters with one mapper each;
 with this command the mappers could go.
@@ -966,8 +957,7 @@ Existing:
 - tedee `createPin {lockId?, pin, alias, startDate?, endDate?, dayStartTime?, dayEndTime?, weekdays?}` ≈ (`pin`
   required; answers `{lockId, pinId}`), `getPins {lockId?}` ≈ (without the codes), `getPin {pinId, includeCode?}`,
   `updatePin` ≈, `deletePin {pinId}` ≈, `refreshPins`; 🔸 `lastAction.*` (the last action only)
-- wiegand-tcpip `userList` ≈ (users with their cards and PINs), `userUpsert {id, displayName?, credentials: [{type:
-'card' | 'pin', value}]}` ≈ (create and update; no times; reaches the controllers with `userSyncApply`),
+- wiegand-tcpip `userList` ≈ (users with their cards and PINs), `userUpsert {id, displayName?, credentials: [{type: 'card' | 'pin', value}]}` ≈ (create and update; no times; reaches the controllers with `userSyncApply`),
   `userDelete {id}` ≈; 🔸 `lastSwipe`, `lastGranted` (the last event only)
 - nuki-extended 🔸 `<lock>.users.*` (keypad codes with their times, read-only) and `<lock>.logs` (both only with the
   Nuki Web API)
@@ -981,8 +971,7 @@ log), wiegand-tcpip (access log; from/to per card).
 
 ### `alarm.getStatus {area?}` / `alarm.arm {mode, area?}` / `alarm.disarm {area?, code?}` — read / write / write
 
-`getStatus` answers `{areas: [{id, name, mode: 'disarmed' | 'armed' | 'home' | 'night', alarm: boolean, open?: [zone
-names]}]}`. `arm` answers which zones are still open (`open`), so the user can close the window first. Disarm only on
+`getStatus` answers `{areas: [{id, name, mode: 'disarmed' | 'armed' | 'home' | 'night', alarm: boolean, open?: [zone names]}]}`. `arm` answers which zones are still open (`open`), so the user can close the window first. Disarm only on
 the user's explicit request, like unlocking.
 
 Existing: lupusec 🔸 `status.mode_pc_a1`, `mode_pc_a2` (0 disarm, 1 arm, 2–4 home 1–3), `alarm_ex`.
@@ -1029,8 +1018,7 @@ devices), zwave2, matter (pairing code).
 
 ### `device.renameDevice {id, name}` — write
 
-Existing: zigbee `renameDevice` ✅, tr-064 `setHostName {mac, name}` ≈, assistant `setDeviceName {stateId, name,
-language}` ≈ (writes `common.smartName`); 🔸 deconz `Lights.<id>.name` (and of sensors and groups), easee
+Existing: zigbee `renameDevice` ✅, tr-064 `setHostName {mac, name}` ≈, assistant `setDeviceName {stateId, name, language}` ≈ (writes `common.smartName`); 🔸 deconz `Lights.<id>.name` (and of sensors and groups), easee
 `<charger>.name` (renames it in the Easee cloud); tradfri renames on the gateway when `common.name` of the object
 changes.
 Candidates: zigbee2mqtt, hue, deconz, shelly, homekit-controller, tradfri.
@@ -1105,15 +1093,11 @@ Smaller families, so far with one or two adapters each. Not worked out like the 
 - **doorbell** — `doorbell.getReplies {device?}` → `{replies: [{id, name}]}`, `doorbell.reply {device?, reply}` (a
   recorded answer played at the door), `doorbell.chime {device?, sound?}`. eusec `getQuickResponseVoices` ≈,
   `quickResponse` ≈, `chime` ≈. Candidates: ring, unifi-protect (the text on the doorbell).
-- **transport** — `transport.getDepartures {station?, limit?}` → `{departures: [{line, direction, when, delay,
-platform, cancelled?}]}` ("when does the next bus go?"), `transport.getJourneys {from, to, at?}`,
+- **transport** — `transport.getDepartures {station?, limit?}` → `{departures: [{line, direction, when, delay, platform, cancelled?}]}` ("when does the next bus go?"), `transport.getJourneys {from, to, at?}`,
   `transport.findStation {query}`. public-transport 🔸 (the departures and connections of the settings as states).
-- **parcel** — `parcel.getParcels {active?}` → `{parcels: [{id, description, carrier, status, eta, deliveryWindow,
-lastEvent}]}` ("when does my parcel come?"), `parcel.addParcel {trackingNumber, carrier, description}`. parcelapp
+- **parcel** — `parcel.getParcels {active?}` → `{parcels: [{id, description, carrier, status, eta, deliveryWindow, lastEvent}]}` ("when does my parcel come?"), `parcel.addParcel {trackingNumber, carrier, description}`. parcelapp
   `addDelivery {tracking_number, carrier_code, description}` ≈, 🔸 `deliveries.*`. Candidates: parcel.
-- **schedule** (time switches) — `schedule.getSchedules {}` → `{schedules: [{id, name, enabled, triggers: [{id, time |
-astro, offset, weekdays, value}]}]}`, `schedule.enable {schedule, enabled}`, `schedule.addTrigger {schedule, time |
-astro, offsetMinutes?, weekdays?, value}`, `schedule.removeTrigger {schedule, trigger}` ("switch the garden light off
+- **schedule** (time switches) — `schedule.getSchedules {}` → `{schedules: [{id, name, enabled, triggers: [{id, time | astro, offset, weekdays, value}]}]}`, `schedule.enable {schedule, enabled}`, `schedule.addTrigger {schedule, time | astro, offsetMinutes?, weekdays?, value}`, `schedule.removeTrigger {schedule, trigger}` ("switch the garden light off
   at sunset on weekdays"). time-switch `add-trigger`, `update-trigger`, `delete-trigger`, `enable-schedule`,
   `disable-schedule` ≈ (made for its widget; never answer). Candidates: schedule-switcher, heatingcontrol.
 - **timer** — `timer.setTimer {seconds, name?, device?}`, `timer.getTimers {}`, `timer.cancelTimer {id | name}`.

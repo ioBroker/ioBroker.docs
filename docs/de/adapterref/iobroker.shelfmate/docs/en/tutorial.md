@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.shelfmate/docs/en/tutorial.md
 title: ShelfMate - Leitfaden
-hash: VDfYnlAH0/t8eE+R2hSyJSEVLdrCEcoZn8KfOlpGS8M=
+hash: 3gyhStbGkuaWfkoPd1SefTBO16TAZflKfqs7VhWWR4U=
 ---
 # ShelfMate – Leitfaden
 
@@ -38,8 +38,9 @@ Deutsche Version: [Anleitung](https://github.com/backfisch88/ioBroker.shelfmate/
 18. [Exportieren und Sichern](#export-and-backup)
 19. [Offline-Modus](#offline-mode)
 20. [HTTPS und Zertifikate](#https-and-certificates)
-21. [Etiketten drucken](#printing-labels)
-22. [Aussehen](#appearance)
+21. [Angebote](#offers)
+22. [Etiketten drucken](#printing-labels)
+23. [Aussehen](#appearance)
 
 ---
 
@@ -285,7 +286,7 @@ Aktivieren Sie beim Bearbeiten des Standorts die Option „Verbrauchsmaterialien
 | Datenpunkt              | Beschreibung                                                                                                                                           |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `stats.consumables`     | JSON-Liste mit Name, Marke, Menge, Einheit, Standorten, geöffneter Menge, nächstliegendem Mindesthaltbarkeitsdatum, verbleibenden Tagen und `expiring` |
-| `stats.consumablesText` | Eine Zeile pro Produkt, zum Beispiel `2 Stück Joghurt (1 geöffnet, MHD 2026-10-25)`                                                                     |
+| `stats.consumablesText` | Eine Zeile pro Produkt, zum Beispiel `2 Stück Joghurt (1 geöffnet, MHD 2026-10-25)`                                                                    |
 
 Der Text zeigt die geöffnete Menge und das Mindesthaltbarkeitsdatum nur dann an, wenn etwas geöffnet ist oder bald abläuft. Das ist praktisch für die Rezeptplanung oder für eigene Rezepte.
 
@@ -297,7 +298,7 @@ Aktivieren Sie beim Bearbeiten eines Lagerorts (Gefriertruhe, Gefrierschublade) 
 - **Einlagern in den Gefrierschrank:** Wenn Sie ein Produkt von einem normalen Lagerort in den Gefrierschrank umlagern, wird das Mindesthaltbarkeitsdatum auf das heutige Datum plus die Haltbarkeit im Gefrierschrank festgelegt. Beim Zurückräumen bleibt dieses Datum erhalten.
 - **Öffnen:** Wählen Sie unter „Gefrierfach“ die Option „Nach dem Öffnen verschieben nach“ (z. B. Kühlschrank). Wenn Sie eine Packung aus dem Gefrierfach öffnen, wird sie automatisch dorthin verschoben. Das Datum richtet sich dann nach dem Mindesthaltbarkeitsdatum nach dem Öffnen. Mit „Rückgängig“ können Sie die Verschiebung rückgängig machen. Der Verlauf zeigt die Verschiebung an (z. B. „Gefrierschrank → Kühlschrank“). Mit „Öffnung rückgängig machen“ auf der Produktseite legen Sie die Packung wieder ins Gefrierfach.
 - **Tiefgekühlt gekauft:** Markieren Sie auf der Produktseite „Tiefkühlprodukt“ bei Produkten, die Sie tiefgekühlt kaufen, wie z. B. Pommes frites. Diese behalten auch im Gefrierschrank ihre normale Haltbarkeit.
-- **Vakuumverpackt und gefroren:** Aufschnitt behält denselben Barcode. Weisen Sie dem Produkt seinen eigenen Tiefkühlwert zu und drucken Sie das „Gefrier-EAN-Etikett“ von der Produktseite aus.
+- **Vakuumverpackt und tiefgefroren:** Aufschnitt behält denselben Barcode. Geben Sie dem Produkt einen eigenen Tiefkühlwert und drucken Sie das "Gefrieretikett (EAN)" von der Produktseite aus. Es öffnet sich ein Dialog mit dem Datum "Eingefroren am" (standardmäßig heute) und einer "zweiten Zeile". Bleibt sie leer, wird keine zweite Zeile gedruckt. Steht dort Text, fügt das Häkchen "Mit Zeile zum Beschreiben" eine Zeile dahinter hinzu. Text und Häkchen können unter Einstellungen, Etiketten voreingestellt werden. Dies gilt für beide Gefrieretiketten.
 
 Das Datum wird nur dann automatisch ausgefüllt, wenn die automatische Haltbarkeitsdauer für die Einlagerung aktiviert ist; Sie können es jederzeit manuell ändern.
 
@@ -364,7 +365,7 @@ In den Adaptereinstellungen können Sie weitere Quellen hinzufügen, die alle sc
 
 JSON-Listen, JSON-Objekte mit Barcodes als Schlüsseln und CSV-Dateien mit Kopfzeile werden erkannt; die Option „Automatisch erkennen“ wählt das richtige Format aus.
 
-Falls Ihre Daten andere Namen verwenden, tragen Sie diese in die Tabelle „Feldnamen in Ihren Daten“ ein, z. B. das Feld „Name“ →`Krömpel` Ein Punkt greift in verschachtelte Daten hinein (`data.title` Jedes Produktfeld kann zugeordnet werden: Barcode, Name, Marke, Packungsgröße, Einheit, Kategorie, Produktgruppe, Tags, Bild-URL, Mindestbestand und Haltbarkeit (normal, nach dem Öffnen, gefroren). Neben dem Barcode wird nur der Name benötigt. Der Datenpunkt `ownDb.data` verwendet immer die ShelfMate-Namen.
+Verwenden Ihre Daten andere Namen, tragen Sie diese unter "Datenpunkte für die Suchen" bei "Feldnamen in Ihren Daten" ein, zum Beispiel das Feld "name" → `Krömpel`. Ein Punkt greift in verschachtelte Daten hinein (`data.title`). Jedes Produktfeld lässt sich zuordnen: Barcode, Name, Marke, Packungsgröße, Einheit, Kategorie, Produktgruppe, Tags, Bild-URL, Mindestbestand und die Haltbarkeiten (normal, nach dem Öffnen, tiefgefroren). Neben dem Barcode ist nur der Name erforderlich. Der Datenpunkt `ownDb.data` verwendet immer die ShelfMate-Namen.
 
 Unter „Nutzung der eigenen Datenbank“ wählen Sie:
 
@@ -631,7 +632,7 @@ Dieser Modus berücksichtigt auch Mengen und Varianten.
 
 Beispiele:
 
-- `Mehl` →`Mehl, 2` →`Mehl, 3`
+- `Mehl` → `Mehl, 2` → `Mehl, 3`
 - `Feta, 200g` und dann `Feta, Kräuter` **einen** Eintrag geben: `Feta, Kräuter, 200g` Sie sehen also: ein Feta mit 200 g und ein Feta als Kräutervariante.
 - Wenn ein anderer `Feta, Kräuter` wird hinzugefügt, lautet der Eintrag `Feta, Kräuter 2, 200g`
 
@@ -872,7 +873,7 @@ Die Aktionen werden in den Adaptereinstellungen unter „Aktionen für wiederhol
 | Lagerbestand am zuletzt bekannten Standort         | Ein Artikel wird an seinen letzten Lagerort zurückgebracht. Stattdessen wird ein anschließend gescannter Lagerort verwendet.                                                             |
 | Mehrere Artikel sind am letzten Standort vorrätig. | Wie oben, jedoch mit der Menge aus dem Feld „Wert“. Ist dieses Feld leer, wird die Anzahl der Scans gezählt.                                                                             |
 | Als leer markieren                                 | Der gesamte Lagerbestand ist auf 0 gesetzt. Bei einem Mindestbestand landet das Produkt auf der Einkaufsliste.                                                                           |
-| Schalter geöffnet / geschlossen                    | Markiert eine Packung als geöffnet, z.B. `SM:OPEN` ohne den Kontrollcode. Wenn ein Paket bereits geöffnet ist, wird es durch denselben Scan wieder geschlossen.                           |
+| Schalter geöffnet / geschlossen                    | Markiert eine Packung als geöffnet, z.B. `SM:OPEN` ohne den Kontrollcode. Wenn ein Paket bereits geöffnet ist, wird es durch denselben Scan wieder geschlossen.                          |
 | Auf die Einkaufsliste setzen                       | Das Produkt ist vermerkt. Das Feld „Wert“ kann eine Menge enthalten.                                                                                                                     |
 | Von der Einkaufsliste entfernen                    | Das Produkt wurde aus der Liste entfernt.                                                                                                                                                |
 
@@ -1242,6 +1243,201 @@ Danach startet ShelfMate wie eine normale Anwendung.
 
 ---
 
+## Angebote
+
+ShelfMate liest die Angebote Ihrer Märkte selbst aus: Kaufland, REWE, Lidl, EDEKA, PENNY, HIT und ALDI. Alles ist bereits eingebaut, Sie müssen es nur einrichten: Jeder Markt hat einen eigenen Schalter in den Einstellungen (Abschnitt "ShelfMate die Angebote selbst auslesen lassen"). Die Angebote erscheinen dann bei Ihren Produkten, auf der Aufgabenseite und in der Ansicht "Alle Angebote". Alle Märkte sind ausgeschaltet, bis Sie sie einschalten.
+
+Wenn Sie bereits eigene Skripte für REWE oder Kaufland betreiben, können Sie diese ebenfalls verknüpfen (Abschnitt "Eigene Skripte verknüpfen"). Das ist optional: ShelfMate schreibt dann die Suchregeln der Produkte in die Skripte und sucht in deren gespeicherten Angeboten.
+
+### Eigene Skripte verknüpfen (optional)
+
+1. Öffnen Sie die Einstellungen der Instanz und wechseln Sie zum Abschnitt "Angebote".
+2. Schalten Sie "Die Angebotssuchen meiner Produkte schreiben" ein und tragen Sie bei "Datenpunkte für die Suchen" den Datenpunkt "Suchregeln" jedes Skripts ein.
+3. Schalten Sie "Angebote anzeigen und die Suche prüfen" ein und tragen Sie bei "Gespeicherte Angebote" die Datenpunkte mit den gespeicherten Angeboten ein, zum Beispiel AngeboteAktuell, AngeboteNaechsteWoche und AngeboteArchiv des REWE-Skripts sowie AngeboteAktuell des Kaufland-Skripts. Geben Sie allen Datenpunkten eines Marktes denselben Namen, zum Beispiel "REWE".
+4. Speichern.
+
+AngeboteArchiv sammelt die Angebote der letzten 12 Monate. Es wächst ab dem ersten Lauf des Skripts, weil REWE nur die aktuelle und die nächste Woche liefert. "Zuletzt im Angebot" ergibt sich daraus später.
+
+Die Felder und das Angebotsabzeichen erscheinen nur, wenn ihr Schalter eingeschaltet ist.
+
+### ShelfMate die Angebote selbst auslesen lassen
+
+Statt meiner Skripte kann ShelfMate die Angebote der Märkte selbst auslesen. Jeder Markt hat einen eigenen Schalter, und alle sind standardmäßig ausgeschaltet.
+
+1. Öffnen Sie die Einstellungen der Instanz und wechseln Sie zum Abschnitt "Angebote".
+   Tipp: Tragen Sie Ihre Postleitzahl bei "Postleitzahl für die Marktsuche" direkt über der Marktnummer ein. Das Feld darunter bietet dann die Märkte in der Nähe an. Die Nummer können Sie weiterhin von Hand eingeben. REWE listet nur Märkte mit Abholservice, und für Lidl gibt es noch keine Suche.
+2. Für ALDI schalten Sie "ALDI-Angebote auslesen" ein. ALDI SÜD und ALDI Nord sind zwei Unternehmen, ich zeige sie gemeinsam als "ALDI" an. Das Feld darüber nimmt eine Postleitzahl entgegen und bietet die ALDI-SÜD- und ALDI-Nord-Märkte im Umkreis von 15 km an; der Markt wird als `S-…` (SÜD) bzw. `N-…` (Nord) gespeichert, und Sie können beide mischen. Eine Anmeldung ist nicht nötig. Nach der Auswahl erscheint ein Feld für einen weiteren Markt, höchstens drei. ALDI SÜD nennt nur den Tag, an dem ein Angebot beginnt, daher nehme ich an, dass es am Samstag derselben Woche endet (die Angebote werden für jeden Tag von Montag bis Samstag dieser und der nächsten Woche gelesen; ein Lesevorgang dauert etwa eine Minute pro Markt). ALDI Nord nennt Beginn und Ende jedes Angebots und hat in allen Märkten dieselben Angebote. Die Seiten von ALDI sind keine offizielle Schnittstelle und können sich ändern.
+3. Für EDEKA schalten Sie "EDEKA-Angebote auslesen" ein und tragen die Nummer Ihres Marktes so ein, wie sie die EDEKA-Marktsuche kennt, zum Beispiel `54321`. Eine Anmeldung ist nicht nötig. Nach der Auswahl erscheint ein Feld für einen weiteren Markt, insgesamt höchstens drei. Ein gewählter Markt ändert sich nur, wenn Sie ihn löschen, nicht durch eine neue Postleitzahl. Auch diese Schnittstelle (die Webschnittstelle von edeka.de) ist inoffiziell und kann sich ändern.
+4. Für HIT schalten Sie "HIT-Angebote auslesen" ein. Das Feld darüber nimmt eine Postleitzahl entgegen und bietet die HIT-Märkte in der Nähe an; gibt es für diese Postleitzahl keinen Markt, verwende ich die ersten drei oder zwei Ziffern. Sie können den Namen Ihres Marktes auch von Hand eingeben, zum Beispiel `langen` aus `hit.de/maerkte/langen/angebote`, oder die ganze Adresse einfügen. Eine Anmeldung ist nicht nötig. Nach der Auswahl erscheint ein Feld für einen weiteren Markt, höchstens drei. Jedes Angebot hat einen eigenen Beginn- und Endtermin. Als Kartenpreis zeige ich den Preis der HIT-App. Die Seiten von hit.de sind keine offizielle Schnittstelle und können sich ändern.
+5. Für Kaufland schalten Sie "Kaufland-Angebote auslesen" ein und tragen die Nummer Ihrer Filiale ein, zum Beispiel `DE1234`. Eine Anmeldung ist nicht nötig. Nach der Auswahl erscheint ein Feld für eine weitere Filiale, insgesamt höchstens drei.
+6. Für Lidl schalten Sie "Lidl-Angebote auslesen" ein und tragen die Nummer Ihrer Filiale ein, zum Beispiel `DE1234`. Eine Anmeldung ist nicht nötig. Das Feld darüber nimmt eine Postleitzahl entgegen und bietet die Filialen in der Nähe an. Nach der Auswahl erscheint ein Feld für eine weitere Filiale, insgesamt höchstens drei. Auch die Schnittstelle von Lidl (die der Lidl-Plus-App) ist inoffiziell und kann sich ändern.
+7. Für PENNY schalten Sie "PENNY-Angebote auslesen" ein und tragen die Nummer Ihres Marktes ein, zum Beispiel `230009`. Eine Anmeldung ist nicht nötig. Das Feld darüber nimmt eine Postleitzahl entgegen und bietet die Märkte in der Nähe an. Nach der Auswahl erscheint ein Feld für einen weiteren Markt, insgesamt höchstens drei. Märkte derselben Verkaufsregion haben dieselben Angebote und werden nur einmal gelesen. Die Seiten von penny.de sind keine offizielle Schnittstelle und können sich ändern.
+8. Bei REWE schalten Sie "Read the REWE offers" ein und geben die Nummer Ihres Marktes ein, zum Beispiel `123456` (weitere Märkte, insgesamt höchstens drei, werden in den Feldern unten gewählt), und fügen den Text des Zertifikats und des Schlüssels (PEM, einschließlich der Zeilen mit BEGIN und END) in die beiden Felder ein. ShelfMate speichert beide verschlüsselt. ShelfMate stellt kein Zertifikat bereit, Sie beschaffen es selbst (siehe "Get the REWE certificate" unten). Die Angebote stammen von der Schnittstelle der REWE-App (der mobilen API von REWE). Die Schnittstelle von REWE ist inoffiziell und kann jederzeit den Dienst einstellen.
+   Alternativ ohne Zertifikat: Wählen Sie bei "REWE source" die Option "Pickup shop only" und geben die Nummer und die Postleitzahl Ihres Marktes ein. ShelfMate liest dann die Abholangebote des REWE-Shops für Ihren Markt, es wird nur der erste Markt gelesen. Das sind weit mehr Angebote als im Prospekt, es handelt sich aber um Shop-Preise, die vom Preis im Markt abweichen können, und die Schnittstelle nennt nur das Ende eines Angebots, nicht dessen Beginn. Ein Abholangebot gilt daher bis zu seinem Ende als aktuell, einen Beginn erfinde ich nicht, und es gibt kein "nächste Woche". Die Angebote erscheinen als eigener Shop "REWE Pickup". Bei "Both" kommt das Zertifikat zuerst: Jedes Angebot des Zertifikats bleibt mit seinem Marktpreis unverändert, der Pickup-Shop ergänzt nur Angebote, die dort sicher fehlen. Im Zweifel lasse ich das Abholangebot weg. ShelfMate liest den Shop einmal täglich mit Pausen zwischen den Seiten (etwa eine Minute) und lässt ihn nach einer Sperre (HTTP 403 oder 429) eine Zeit lang in Ruhe. Die Schnittstelle ist inoffiziell und kann jederzeit den Dienst einstellen.
+9. Speichern.
+
+ShelfMate liest Kaufland einmal täglich. REWE wird einige Male mehr gelesen, weil REWE einen späten Start (zum Beispiel ein Angebot ab Donnerstag) erst im Voraus nennt. Lidl wird einmal täglich gelesen, sonntags und montags einige Male mehr, weil die neue Woche dort spät erscheint. Jedes Lidl-Angebot behält seine eigene Gültigkeit, es wird keine Woche erfunden. EDEKA wird einmal täglich gelesen, sonntags und montags noch einmal. EDEKA nennt nur das Ende eines Angebots, keinen Beginn. Ein EDEKA-Angebot gilt daher bis zu seinem Ende als aktuell, einen Beginn erfinde ich nicht, und EDEKA hat kein "nächste Woche". EDEKA gibt die Packungsgröße nicht zuverlässig an, deshalb sagt der Hinweis bei EDEKA und anderen Shops nur "REWE & EDEKA" und nicht, welches günstiger ist, solange die Größe fehlt. PENNY wird einmal täglich gelesen, sonntags und montags noch einmal. PENNY nennt pro Angebot weder Beginn noch Ende. Die Tage leite ich aus dem Teil der Angebotsseite ab (Montag bis Samstag, Donnerstag bis Samstag oder Freitag bis Samstag), das ist eine Ableitung und kein Versprechen von PENNY. Bei PENNY beginnt "diese Woche" am Montag, am Sonntag zählt also die Woche, die morgen beginnt, schon als diese Woche. Dauerhafte Preissenkungen gelten nicht als Angebote. Der PENNY-App-Preis wird getrennt gehalten und nicht als Preis des Angebots übernommen. Das Lesen dauert etwa eine Minute, weil jeder Abschnitt einzeln abgefragt wird. Angebote ohne Preis (zum Beispiel "Spare 20 %" oder "15 % Rabatt auf ...") übernehme ich nicht, weil sie sich nicht vergleichen lassen. Die Zeit unterscheidet sich bei jeder Installation etwas. Die Angebote werden in den Datenpunkten `offers.kaufland.*`, `offers.rewe.*`, `offers.lidl.*` und `offers.edeka.*` der Instanz gespeichert (diese Woche, nächste Woche, Archiv) und wie die gespeicherten Angebote eines Skripts gelesen, daher bleibt "Saved offers" leer. Das Archiv behält auch die Bilder. Schlägt ein Lesen fehl, bleiben die alten Angebote erhalten, und der Datenpunkt `status` sagt, warum. Das Log zeigt pro Lesevorgang eine Zeile. Sobald ein Shop eingeschaltet ist, erscheint das Suchfeld für Angebote bei dem Produkt unter "More". ShelfMate liest HIT einmal täglich und sonntags sowie montags einige Male mehr, weil die Seite am Sonntag die neue Woche bereits zeigen kann.
+
+### Das REWE-Zertifikat beschaffen
+
+Die REWE-App enthält ein Zertifikat (die Datei `mtls_prod.pfx`), mit dem sie sich gegenüber dem REWE-Server ausweist. ShelfMate benötigt es in zwei Teilen: das Zertifikat (PEM) und den Schlüssel. Beide holen Sie aus der App-Datei heraus. Die Vorarbeit stammt vom Projekt [rewerse-engineering](https://github.com/ByteSizedMarius/rewerse-engineering). Dies ist inoffiziell und geschieht auf eigene Gefahr.
+
+**Mit einem Skript (Windows):**
+
+1. Laden Sie die REWE-App als `.xapk`-Datei von einer Download-Seite herunter, zum Beispiel [Uptodown](https://rewe.en.uptodown.com/android/download/1220537953-x). Achten Sie genau auf die Schaltflächen: Sie wollen die Datei selbst, nicht den Installer oder den Store der Seite.
+
+2. Öffnen Sie PowerShell in dem Ordner mit der Datei und führen Sie diese Zeile aus. Sie lädt das Projekt herunter, erlaubt Skripte nur für dieses Fenster und startet das Skript:
+
+   ```powershell
+   git clone https://github.com/ByteSizedMarius/rewerse-engineering; Set-ExecutionPolicy Bypass -Scope Process -Force; .\rewerse-engineering\docs\rewerse-engineering.ps1
+   ```
+
+3. Neben der App-Datei finden Sie danach das Zertifikat und den Schlüssel.
+
+Das Skript öffnet die App-Datei im Speicher als ZIP-Archiv, was Windows Defender nicht mag und gegebenenfalls warnt. Lesen Sie das Skript, bevor Sie es ausführen.
+
+**Von Hand (beliebiges System):**
+
+1. Laden Sie die App als `.apk` oder `.xapk` herunter, zum Beispiel von [APKPure](https://apkpure.com/de/rewe-supermarkt/de.rewe.app.mobile/download). Die Version spielt kaum eine Rolle. Auch hier gilt: Klicken Sie nicht auf den Installer oder Store der Seite.
+2. Benennen Sie die Endung in `.zip` um und öffnen Sie die Datei als Archiv. Enthält sie die Datei `de.rewe.app.mobile.apk` (mit `.xapk`, was seit App-Version 3.19 der Fall ist), kopieren Sie sie heraus, benennen sie ebenfalls in `.zip` um und öffnen sie.
+3. Wechseln Sie in den Ordner `res/raw` und kopieren Sie `mtls_prod.pfx` heraus.
+4. Teilen Sie die `.pfx` in Zertifikat und Schlüssel auf. Unter Windows erledigt dies das Skript des Projekts: `.\rewerse-engineering.ps1 -PfxPath "path\to\mtls_prod.pfx"`. Auf anderen Systemen verwenden Sie die openssl-Befehle von [Torben](https://github.com/torbenpfohl/rewe-discounts/blob/main/how%20to%20get%20private.pem%20and%20private.key.txt#L16). Die Datei verwendet ein altes Format (RC2-40-CBC). Neuere OpenSSL-Versionen oder andere Werkzeuge können damit Probleme haben. Konvertieren Sie sie dann zuerst in ein neueres Format.
+
+Öffnen Sie am Ende die beiden Dateien in einem Texteditor und fügen Sie den Inhalt in ShelfMate ein: das Zertifikat unter "REWE certificate", den Schlüssel unter "REWE key", jeweils mit den Zeilen `BEGIN` und `END`. Ohne Zertifikat können Sie stattdessen den REWE-Abholmarkt verwenden (siehe oben).
+
+### Geben Sie die Suche bei einem Produkt ein
+
+1. Öffnen Sie das Produkt und tippen Sie auf "Bearbeiten".
+2. Öffnen Sie "Mehr".
+3. Geben Sie den Suchbegriff bei "Angebotssuche" so ein, wie ihn die Skripte lesen, zum Beispiel `Barilla|Nudeln !!Glutenfrei` oder `regex:/barilla.*pasta/i`.
+4. Geben Sie die Kategorie im Markt ein, falls Sie sie benötigen.
+5. Speichern Sie das Produkt.
+
+Das Feld erscheint nur, wenn "Angebotssuchen meiner Produkte schreiben" eingeschaltet ist.
+
+### Und, oder und Pflichtbegriffe
+
+Ein Leerzeichen oder `&&` verknüpft Begriffe mit "und": Alle Wörter müssen im Namen vorkommen, in beliebiger Reihenfolge. `|` oder `||` trennt Alternativen (oder). `&&` und Leerzeichen binden stärker als `|`.
+
+- `Barilla Pasta` findet nur Angebote, deren Name beide Wörter enthält.
+- `Barilla|Rummo` findet Angebote mit Barilla oder Rummo im Namen.
+- `Barilla Pasta | Rummo` findet Barilla mit Pasta oder alles von Rummo.
+- `((text))` muss irgendwo vorkommen: im Namen, in der Beschreibung oder in der Packungsgröße.
+- `[[text]]` muss in der Beschreibung vorkommen (Kaufland: Beschreibung und Einheit).
+- `!!word` oder `!!"two words"` schließt Angebote aus, die den Begriff im Namen oder in der Beschreibung haben.
+
+Eine Suche darf nur aus `((…))` und `[[…]]` bestehen, zum Beispiel `((De Cecco)) ((je 500 g))`. Ausschlüsse allein reichen nicht aus. Ein Regex (`regex:/…/i`) durchsucht weiterhin Name und Beschreibung.
+
+Die Kategorie kann nicht mit `((…))` durchsucht werden, verwenden Sie dafür das eigene Feld "Kategorie".
+
+Die Skripte lesen dieselbe Syntax wie ShelfMate. Sie benötigen das REWE-Skript ab Version 1.6.0 und das Kaufland-Skript ab Version 0.5.0. Ältere Suchen mit `((text))` funktionieren weiterhin, sie finden jetzt zusätzlich Treffer im Namen. `&&` durchsucht jetzt nur noch den Namen, früher wurde auch die Beschreibung durchsucht.
+
+### Suche nach Packungsgröße
+
+Die Packungsgröße zählt als Teil der Beschreibung. `((je 500 g))` findet daher nur Angebote mit 500-g-Packungen, zum Beispiel `De Cecco | Rummo ((je 500 g))`. Soll der Text ausschließlich in der Beschreibung stehen, verwenden Sie `[[je 500 g]]`. Das "je" gehört dazu, sodass "1500 g" nicht zählt. Die Größe, die in der Vorschau nach dem Namen angezeigt wird, zeigt Ihnen, ob ein Angebot passt.
+
+### Begriffe antippen und Regex
+
+Unter dem Feld legen drei Schaltflächen fest, wie Sie die Suche aufbauen:
+
+1. "Suchen": Tippen Sie einen Begriff an, um ihn zur Suche hinzuzufügen (mit einem Leerzeichen, also "und"). Die Schaltflächen `&&` und `||` fügen Operatoren an der Cursorposition ein. Die Vorschläge stammen aus Name, Marke, Gruppe und Schlagwörtern des Produkts. Tippen Sie erneut, um den Begriff wieder zu entfernen.
+
+<p align="center"><img src="../images/offerChipsSearch.jpg" width="250"><br><sub>"Suchen" adds terms. The preview shows the hits with price.</sub></p>
+
+2. "Ausschließen": Tippen Sie einen Begriff an, um ihn mit `!!` auszuschließen. Die Vorschläge stammen aus den Treffern der Vorschau. Sie sehen sofort, welche Treffer verschwinden.
+
+<p align="center"><img src="../images/offerChipsExclude.jpg" width="250"><br><sub>"Ausschließen" excludes terms. The suggestions come from the hits.</sub></p>
+
+3. "Regex": Die aktuelle Suche wird in einen Regex umgewandelt, den Sie frei bearbeiten können. Ein Regex durchsucht Name und Beschreibung zusammen, daher kann er einen Treffer mehr finden als die einfache Suche. Die Vorschau zeigt den Unterschied. Um zur einfachen Suche zurückzukehren, bestätigen Sie die Abfrage, dann wird der Regex ersetzt.
+
+<p align="center"><img src="../images/offerRegex.jpg" width="250"><br><sub>"Regex" turns the search into a regex that you can keep editing.</sub></p>
+
+Ein Regex lässt sich mit einfachen Suchtexten mischen. Trennen Sie die Alternativen mit `|` ("oder"): `regex:/^(?=.*\bbarilla\b)(?=.*\bpesto\b).*$/i | Bertolli olive oil` findet Barilla-Pesto und Bertolli-Olivenöl. Der Text rechts darf `!!`, `((…))` und `[[…]]` enthalten und durchsucht wie ein Regex Name und Beschreibung. ShelfMate macht daraus einen einzigen Regex für die Skripte (höchstens 500 Zeichen). Trennen Sie mehrere Regex ebenfalls mit `|`, niemals mit einem Komma oder Semikolon.
+
+Wenn Sie ein Angebot einem Produkt zuordnen, dessen Suche ein Regex ist, wird der Suchtext des Angebots mit `|` angehängt, und der Regex bleibt unverändert.
+
+### Name und Notiz für Bring
+
+Name und Notiz gehören zum Produkt, nicht zur Angebotssuche. Sie finden sie im Produkt unter "Gruppe & Schlagwörter", sobald die Einkaufsliste aktiv ist:
+
+1. "Name in Bring": der Name, der auf der Liste erscheint, zum Beispiel `Nudeln`. Ist das Feld leer, wird der Titel des Produkts verwendet. Der Name gilt für die ganze Gruppe.
+2. "Notiz in Bring": eine Notiz hinter dem Namen, zum Beispiel `Barilla`. Trennen Sie mehrere Notizen mit einem Komma.
+
+Der Name wird auf allen Wegen auf die Einkaufsliste verwendet, nicht nur für Angebote.
+
+### Angebote auf der Einkaufsliste
+
+In der Aufgabenliste "Angebote" hat jedes Produkt einen Einkaufswagen. Ein Tipp setzt das Produkt mit dem Bring-Namen und einer Notiz im Format des früheren BringManagers auf die Einkaufsliste:
+
+`Barilla · REWE 0,88 € bis 21.11.`
+
+- Ihre eigene Notiz steht zuerst, danach folgen die Angebote, getrennt durch `·`. Bei mehreren Märkten wird der günstigere zuerst genannt ("REWE, Kaufland Angebot ...", mit Lidl und EDEKA zum Beispiel "Lidl, REWE, Kaufland, EDEKA Angebot ...").
+- Ein Angebot, das später beginnt, wird mit dem Wochentag vorangestellt: `ab Do. 26.11.: REWE 0,79 € bis Sa. 28.11.`. Ein Donnerstagsangebot setzt außerdem das Label "dringend".
+- Das Label "reduziert" wird gesetzt, solange ein Angebot läuft.
+- Der normale Einkaufswagen in der Übersicht (und der automatische Eintrag bei Mindestbestand) schreibt die Notiz ebenfalls, sobald Angebote vorhanden sind.
+
+In „Alle Angebote“ hat jedes Angebot auch einen Einkaufswagen. Der Name wird aufgeteilt: Eine Marke in Großbuchstaben am Anfang und ein Label in Anführungszeichen kommen in die Notiz, der Rest ist der Name. `K-PURLAND Hähnchen-Oberkeulenfleisch »Pollo Fino«` wird zum Namen `Hähnchen-Oberkeulenfleisch` in Bring mit der Notiz `K-PURLAND »Pollo Fino«`. Das gilt für alle Angebote, ein Name ohne Marke bleibt unverändert. Der Haken auf dem Button bleibt erhalten, solange der Artikel auf der Liste steht.
+
+- Das Angebotsbild wird übernommen. Es muss unter 700 KiB liegen; ShelfMate verkleinert größere Bilder mit ImageMagick (auf dem Host installiert).
+- Die Artikel auf der Liste werden stündlich und bei neuen Angeboten aktualisiert. Ihre eigene Notiz bleibt erhalten.
+- Ein Artikel, den Sie abgehakt haben, kommt nie zurück: ShelfMate ändert nur Artikel, die noch auf der Liste stehen.
+
+Dies ersetzt das BringManager-Skript. Schalten Sie es ab, damit nichts doppelt geschrieben wird. Es benötigt den Bring-Adapter mit `saveItem` (JSON) und `saveItemImage`, Modus "Bring" oder "Bring! Spezial". Die Einstellungen enthalten „Angebotsbild in Bring“ und den Ordner für verkleinerte Bilder (der Bring-Adapter muss diesen lesen dürfen).
+
+### Vorschau
+
+Ist „Angebote anzeigen und Suche prüfen“ aktiviert, prüft ShelfMate beim Tippen, was die Suche in den gespeicherten Angeboten findet. Sie sehen die Anzahl der Treffer und zu jedem Treffer den Markt, den Namen, den Preis, die Gültigkeit und gegebenenfalls einen Rabatt. Ohne Treffer wird angezeigt, wie viele Angebote durchsucht wurden, und ein fehlerhafter regulärer Ausdruck wird mit dem Grund angezeigt.
+
+Die Vorschau verwendet dieselben Regeln wie meine Skripte. Die Skripte führen die eigentliche Suche aus und speichern das Ergebnis, die Vorschau schreibt nichts.
+
+### Angebots-Badge
+
+Ein Produkt mit eigener Angebotssuche, das heute ein Angebot hat, trägt in der Übersicht und in den Produktdetails ein rotes Badge mit einem Preisschild-Symbol und dem niedrigsten Preis. ShelfMate durchsucht die gespeicherten Angebote mit der Suche des Produkts. Produkte ohne eigene Suche zeigen nichts an.
+
+Der Bereich „Angebote“ in den Produktdetails listet alle Treffer mit Markt, Preis und Gültigkeit auf. Angebote, die erst später beginnen, tragen „ab“ und das Datum. Ein Produkt ohne aktuelles Angebot zeigt „Zuletzt im Angebot“ mit dem letzten Treffer der vergangenen Woche oder aus dem Archiv. Abgelaufene Angebote werden nie als Angebot angezeigt, weder beim Badge noch bei den Aufgaben. Die App prüft das Datum selbst, auch wenn sie über Nacht geöffnet bleibt.
+
+Alle Produkte mit einem Angebot werden außerdem auf der Seite „Aufgaben“ aufgelistet. Umschalten mit „Aufgaben | Angebote“ oben; der Schalter erscheint nur, wenn Angebote aktiviert sind, und zeigt die Anzahl der Produkte mit einem Angebot. Neue Angebote werden als Punkt auf dem Tab „Aufgaben“ angezeigt. Dieser verschwindet, sobald Sie die Ansicht „Angebote“ geöffnet haben, und kehrt nur bei neuen Angeboten oder neuen Preisen zurück. Die Liste „Gesucht“ ist standardmäßig geöffnet; Sie können sie einklappen, und ShelfMate merkt sich das. Sie zeigt Markt, Preis und das Ende der Gültigkeit, wobei das früheste Ende zuerst steht. Tippen Sie auf eine Zeile, um das Produkt zu öffnen.
+
+Angebote, die später beginnen (zum Beispiel am Donnerstag, wenn die Angebote der neuen Woche bereits am Sonntag bekannt sind), zeigen eine Markierung „ab Do“ in der Akzentfarbe mit dem Starttag, bis sie gelten. Wenn sie beginnen, wird daraus das rote Angebots-Badge. Hat ein Produkt mehrere Angebote, zum Beispiel eines für 1,69 bis Samstag und ein anderes für 0,88 ab Donnerstag, werden alle untereinander in einer Kachel aufgelistet, zum Beispiel Kaufland 1,29, REWE 1,69 und ab Do REWE 0,88. Hat ein Markt zusätzlich einen Kartenpreis (zum Beispiel Kaufland Card XTRA), zeige ich nur diesen Kartenpreis und markiere ihn in der Kachel mit „Karte“ und in der Detailansicht unter dem Preis mit „mit Karte“. Bei REWE-Angeboten mit Bonus wird der Kassenpreis mit dem Bonus in einem kleinen Badge in der Akzentfarbe links davon angezeigt, zum Beispiel „+0,10 Bonus“ vor „1,11“, damit alle Preise bündig stehen, denn der Bonus ist kein Rabatt, sondern Guthaben, das ich später bei REWE einsetzen kann. Der rote Preis im Angebots-Badge ist der niedrigste Preis. Die Packungsgröße, zum Beispiel „250 g“, wird nach dem Markt angezeigt, damit ich Angebote unterschiedlicher Größen nicht versehentlich vergleiche; sie ist bewusst nicht Teil des kleinen Preis-Badges. Die Kachel zeigt höchstens vier Zeilen. Ein Angebot, das später beginnt als die übrigen der gleichen Woche (zum Beispiel am Donnerstag), zeigt „seit Do“ davor, sobald es gilt, und „ab Do“ davor, solange es noch nicht gilt.
+
+Der dritte Punkt „Alle Angebote“ zeigt die Angebote aller Märkte in einer Liste, gruppiert nach Kategorie. Ich habe die Kategorien der Märkte in einige gängige zusammengefasst, zum Beispiel „Milch, Käse & Eier“. Oben suche ich nach einem Wort und filtere nach Markt, Kategorie und danach, ob das Angebot bereits gilt oder später beginnt. Der Filter „Highlights“ fasst die Themen der Märkte zusammen, zum Beispiel „Highlights der Woche“, „Unsere Knüller“ oder „Knaller“. Ein Angebot, das bereits zu einem Produkt gehört, zeigt „Verknüpft mit ...“. Bei Angeboten ohne Stückzahl, die Kaufland als Mengenangebot führt, folgt „Mengenangebot“ der Größe, weil sich der Preis dann auf mehr als eine Packung bezieht. Bei „3 für 6“ steht die Stückzahl vor der Größe, zum Beispiel „3 × 250 g“.
+
+Mit dem kleinen Verknüpfungssymbol rechts verbinde ich ein Angebot mit einem Produkt: Ich tippe auf das Symbol, suche in meinen ShelfMate-Produkten, zum Beispiel nach „Bergkäse Aarla“, und tippe darauf. ShelfMate übernimmt die Wörter des Angebotsnamens als Suchtext und trägt ihn beim Produkt ein. Hat das Produkt bereits eine Angebotssuche, wird der neue Text als weitere Option mit „|“ angehängt; eine Suche mit regulärem Ausdruck bleibt unverändert. Ist ein Angebot bereits mit einem Produkt verknüpft, ist das Symbol eingefärbt. Jedes Angebot zeigt das Bild des Marktes, sofern der Markt eines bereitstellt.
+
+Darunter steht der Bereich „Gesucht“. Er listet alle Produkte mit eigener Angebotssuche auf, die derzeit kein Angebot haben, mit Markt, Ende und Preis des letzten Angebots oder „Noch kein Angebot gefunden“. Die zuletzt im Angebot gewesenen Produkte stehen zuerst. Der Bereich ist standardmäßig eingeklappt, um die Liste kurz zu halten; Sie tippen auf die Überschrift, um ihn auszuklappen, und die Auswahl wird gespeichert.
+
+ShelfMate schreibt die Regeln zwischen diesen beiden Zeilen in den Datenpunkt "search rules". Alles außerhalb bleibt unverändert:
+
+```
+# --- ShelfMate start (written by ShelfMate, do not edit) ---
+# --- ShelfMate end ---
+```
+
+Jede Zeile hat die Form `search, category, name on the shopping list`. Ein einfacher Suchtext darf kein Komma und kein Semikolon enthalten. Verwenden Sie stattdessen `|` oder einen regulären Ausdruck (höchstens 500 Zeichen, Flags i, m, s, u). Eine fehlerhafte Regel wird nicht gespeichert, das Protokoll zeigt eine Warnung.
+
+### Format der gespeicherten Angebote
+
+ShelfMate liest dieses JSON, so speichern es Ihre Skripte. `AngeboteAktuell`, `AngeboteNaechsteWoche`, `AngeboteVergangeneWoche` und `AngeboteArchiv` des REWE-Skripts sowie `AngeboteAktuell` und `AngeboteRoh` des Kaufland-Skripts passen dazu.
+
+```json
+{
+  "produkte": [
+    {
+      "name": "Barilla Classic Pasta",
+      "beschreibung": "je 500-g-Pckg.",
+      "kategorien": ["Nudeln und Reis"],
+      "preisEuro": 0.88,
+      "gueltigVon": "2026-11-19",
+      "gueltigBis": "2026-11-21"
+    }
+  ]
+}
+```
+
+Ein Angebot ist heute gültig, wenn das heutige Datum zwischen `gueltigVon` und `gueltigBis` liegt. Beginnt es später, wird es mit "ab" angezeigt. Ist sein Ende in der Vergangenheit, zählt es für "Zuletzt im Angebot". Dasselbe Angebot in mehreren Datenpunkten zählt nur einmal.
+
+Die Anzeige in der App ist in der Variante ohne den ioBroker-Web-Adapter verfügbar.
+
 ## Etiketten drucken
 
 ShelfMate erstellt Etiketten als PNG-Bilder in der festgelegten Größe.
@@ -1259,6 +1455,16 @@ Unterstützt werden unter anderem:
 - Gefrieretiketten
 
 Welche Label-Typen verfügbar sind, wählen Sie in den Instanzeinstellungen im ioBroker-Adminbereich unter „Beschriftungsschaltflächen in der App“ aus.
+
+### Gefrieretiketten
+
+Tippen Sie auf der Produktseite auf "Tiefkühl-Etikett" oder "Tiefkühl-EAN-Etikett". Es öffnet sich ein Dialog:
+
+- **Eingefroren am:** Ist auf heute gesetzt, Sie können aber auch ein anderes Datum wählen.
+- **Zweite Zeile:** Optional, zum Beispiel "Mindestens haltbar bis" oder das Gewicht. Ist das Feld leer, erscheint keine zweite Zeile auf dem Etikett.
+- **Mit Zeile zum Beschreiben:** Erscheint, sobald Text eingegeben ist. ShelfMate druckt dann eine Zeile dahinter zum Ausfüllen.
+
+Text und Häkchen lassen sich in den App-Einstellungen unter "Etiketten" voreinstellen. Tippen Sie auf "OK", um das Etikett zu erstellen.
 
 ### Beispiel: Niimbot B1
 
@@ -1293,6 +1499,8 @@ Unter Einstellungen → Darstellung können Sie das Aussehen der App ändern. Di
 - Transparenz: Mit dem Schieberegler lässt sich die Durchsichtigkeit der Glaselemente einstellen: die Leiste am unteren Rand, die Scan-Taste und die Nachrichten. Die Karten selbst bleiben davon unberührt. In der mittleren Position ist die Leiste fast transparent wie unter iOS. Ist auf Ihrem Gerät die Option „Transparenz reduzieren“ aktiviert, bleibt das Glas mattiert.
 
 - Unschärfe: Mit dem zweiten Schieberegler regelt man, wie stark das Glas den Bereich dahinter unscharf darstellt. Die mittlere Position erzeugt eine leichte Unschärfe wie in iOS; durch Verschieben nach unten wird das Glas fast scharf, durch Verschieben nach oben mattiert. Dieser Regler wirkt zusammen mit dem Transparenzregler. Ist „Transparenz reduzieren“ aktiviert, bleibt das Glas mattiert und beide Regler haben keine Auswirkung.
+
+- Kachelgröße: Der dritte Schieberegler legt fest, wie breit die Kacheln der Übersicht, der Angebote, der Lagerplätze und des Verlaufs im Querformat und auf breiten Bildschirmen sind. Die Zahl daneben zeigt, wie viele Spalten gerade nebeneinander passen, zum Beispiel 3 auf einem iPhone im Querformat, mehr auf einem sehr breiten Bildschirm. Die Zahl bezieht sich immer auf die breite Seite des Geräts, auch wenn Sie es hochkant halten. Hochkant bleibt es immer bei einer Spalte. Die Boxen der Einstellungen ordnen sich ebenfalls nach Breite an, bis zu 4 Spalten. Die Einstellung gilt nur für das Gerät, auf dem Sie sie ändern.
 
 Die Suchleisten haben die gleiche Glasoptik wie die untere Leiste und folgen beiden Schiebereglern. Sie bleiben beim Scrollen oben.
 

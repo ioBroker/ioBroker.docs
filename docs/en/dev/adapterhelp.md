@@ -190,8 +190,7 @@ describe('help', () => {
 
 - README: where the adapter documents its messages, add `help`. If it documents none, a short section "Messages for
   scripts and AI agents" with one sentence on `help`, and that the answer lists all commands with `write`.
-- Changelog, e.g.: `Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and
-  common.supportedMessages.help`.
+- Changelog, e.g.: `Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help`.
 
 ## How a client uses it
 

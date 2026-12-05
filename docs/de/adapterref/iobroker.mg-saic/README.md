@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.mg-saic/README.md
 title: ioBroker MG/SAIC
-hash: +1LEaJlDGHV8N5Q2xXpSpm1+FBV6tyobydSKSQN2v+Y=
+hash: +mevvvhu1Qqfv3yWBI7rq2uGJ2aWbs//YH0xArt41B8=
 ---
 # ioBroker MG/SAIC
 
@@ -45,57 +45,49 @@ Der Adapter importiert zuvor gespeicherte native Login- oder Passwortwerte nicht
 - Unterstützt Klimatisierungs-, Heizungs- und Ladefunktionen, sofern diese für das Fahrzeug verfügbar sind.
 - Nicht erkannte Freitextangaben zum Ladevorgang werden ausgeblendet, während numerische Messwerte und validierte Ladepunktkennungen beibehalten werden.
 
-### Batteriekapazität und verfügbare Energie
+### Batteriekapazität, Ladezustand und verfügbare Energie
 
-Der Adapter versucht, die Batteriekapazität Ihres Fahrzeugs automatisch zu ermitteln. Einige SAIC-Werte können falsch oder unklar sein. Daher können Sie den Wert für jedes Fahrzeug separat korrigieren. Dies geschieht in den Datenpunkten des Fahrzeugs, nicht in den allgemeinen Adaptereinstellungen.
+Der Adapter ermittelt die Brutto- und die nutzbare bzw. Netto-Batteriekapazität für jedes Fahrzeug unabhängig voneinander. In der Admin-Instanzkonfiguration können Sie unter **Batteriekapazität** die erkannten Fahrzeuge prüfen und beide Werte gemeinsam bearbeiten. Findet der Adapter mögliche lokale Profiltreffer, für die die Beweislage für eine automatische Erkennung nicht ausreicht, können Sie in Admin einen Treffer auswählen, um die bearbeitbaren Felder für Brutto- und Netto-Kapazität zu befüllen. Eine Kapazität, die der Kandidat nicht liefert, wird auf `0` (automatisch) gesetzt. Prüfen Sie die Werte und speichern Sie sie mit **Beide Werte speichern**, um die Überschreibungen des Fahrzeugs zu aktualisieren. Die ausgewählte Profil-ID wird nicht gespeichert, daher werden die resultierenden Werte als manuelle Überschreibungen angezeigt. Die Kandidatenliste ist im Adapter enthalten; sie durchsucht EV Database nicht online. Dieselben dauerhaften Zustände sind unter `vehicles.<vehicleId>.status.charging.statistics` verfügbar; die Zustände pro Fahrzeug sind die einzige Quelle der Wahrheit. Das Speichern der Einstellungen meldet sich nicht an, weckt kein Fahrzeug auf und sendet keine zusätzliche API-Anfrage. Ist der Adapter gestoppt, bleibt ein übermitteltes Wertepaar bis zu seinem nächsten Start ausstehend. Direkte Zustandsänderungen werden ebenfalls unterstützt; für eine abgestimmte Änderung verwenden Sie das Admin-Wertepaar-Speichern oder schreiben `batteryCapacityOverridesCommit` mit einem JSON-Paar wie `{"gross":51,"net":48}`.
 
-#### Kapazität manuell korrigieren
+`0` bedeutet automatische Erkennung für beide Überschreibungen. Brutto ist die volle Akkukapazität, netto ist die werkseitig nutzbare Kapazität, die für Energieschätzungen verwendet wird. Beworbene Batteriegrößen sind häufig Bruttowerte. Prüfen Sie das genaue Modell, das Modelljahr, den Verkaufsmarkt und die Batterievariante und bevorzugen Sie Herstellerangaben, die die Art der Kapazität eindeutig ausweisen. Die Admin-Hilfe verlinkt auf [EV Database](https://ev-database.org/) und [ADAC](https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/).
 
-1. Öffnen Sie in ioBroker Admin **Objekte** und suchen Sie Ihr Fahrzeug unter `mg-saic.<instance> > vehicles > <vehicleId>` (`<instance>` lautet meist `0`).
-2. Öffnen Sie `status > charging > statistics` und bearbeiten Sie `batteryCapacityOverride`.
-3. Geben Sie die **nutzbare Kapazität** der Batterie in kWh ein. Dies ist die Kapazität, die zum Fahren des Fahrzeugs zur Verfügung steht, nicht die größere Brutto-/Nennkapazität des Akkus. Wenn Sie nicht sicher sind, welchen Wert Sie haben, melden Sie zuerst die Details, statt einen Schätzwert einzugeben.
-4. Setzen Sie `batteryCapacityOverride` auf `0`, um den manuellen Wert zu löschen und zur automatischen Erkennung zurückzukehren.
+#### Batterie-Datenpunkte
 
-Die Überschreibung wird für jedes Fahrzeug separat gespeichert, bleibt nach einem Adapter-Neustart erhalten und wird sofort wirksam. Eine Änderung sendet keinen Befehl an das Fahrzeug und löst keine zusätzliche SAIC-API-Anfrage aus. Ungültige Werte werden abgelehnt, und der zuletzt gültige Wert wird wiederhergestellt.
+- `batteryCapacityGrossOverride` und `batteryCapacityNetOverride` sind beschreibbare kWh-Überschreibungen. Jeder Wert kann unabhängig geändert werden; die Werte müssen endlich und positiv sein oder genau `0`. Sind beide ausdrücklich gesetzt, darf der Netto-Wert den Brutto-Wert nicht übersteigen. Der Adapter lehnt ungültige Schreibvorgänge ab, ohne die bisherigen Werte zu verlieren, und meldet Konflikte, anstatt einen der beiden Werte stillschweigend anzupassen.
+- `batteryCapacityGross` und `batteryCapacityNet` zeigen die wirksamen Werte an, mit getrennten Zuständen `batteryCapacityGrossSource` und `batteryCapacityNetSource`. Unbekannte oder widersprüchliche Werte sind `null`, nicht `0`.
+- `batteryCapacityProfileCandidates` ist ein schreibgeschützter JSON-Zustand mit lokalen, auswählbaren Profiltreffern für Admin. Die Auswahl eines Treffers befüllt die bearbeitbaren Kapazitätsfelder, ändert die gespeicherten Überschreibungen jedoch erst, wenn der Benutzer diese Werte mit **Beide Werte speichern** speichert.
+- `batteryCapacityOverridesCommit` ist der atomare JSON-Paarzustand, den die Admin-Oberfläche verwendet. `batteryCapacityOverrideError` meldet Validierungs- oder Konsistenzfehler.
+- Das bisherige `batteryCapacityOverride` wird nur noch als einmalige Migrationseingabe akzeptiert. Beim Start wird sein positiver Wert nur dann nach `batteryCapacityNetOverride` kopiert, wenn keine gültige kanonische Netto-Überschreibung vorliegt und die Migration noch nicht als abgeschlossen markiert ist; kanonische Werte, einschließlich `0`, haben Vorrang. Der alte Alias `totalBatteryCapacity`, `batteryCapacitySource` sowie der alte `session.totalBatteryCapacity`-Spiegel werden gelöscht. Skripte sollten die kanonischen Zustände wie `batteryCapacityNet` und `batteryCapacityNetOverride` verwenden.
+- `totalBatteryCapacityRaw` zeigt die rohe SAIC-Kapazität, skaliert mit `0.1` (zum Beispiel wird die Rohangabe `725` als `72.5 kWh` angezeigt), ausschließlich zur Diagnose. Die Bedeutung des Brutto-/Netto-Feldes der API ist nicht verifiziert, daher wird sie allein nicht als wirksame Kapazität verwendet.
+- `vehicles.<vehicleId>.status.energy.stateOfCharge` ist der kanonische, validierte SoC, der für Energieberechnungen verwendet wird; `stateOfChargeSource` und `stateOfChargeUpdatedAt` beschreiben seine Herkunft bzw. den Zeitpunkt der Aktualisierung. Der bestehende Lade-`bmsPackSOCDsp` bleibt das BMS-Signal, während `bmsPackSOCDspRaw` seinen Rohwert für Diagnosezwecke erhält. Ein ungültiger oder fehlender BMS-SoC ist `null`, nicht ein veralteter Wert und auch nicht ein angenommenes `0`; ein tatsächlicher `0%` ist gültig. `extendedData1` wird nicht als Ersatzwert verwendet, da es in mindestens einem regionalen Backend eine andere Bedeutung hat.
+- `batteryAvailableEnergy` ist `batteryCapacityNet × stateOfCharge / 100`, auf zwei Nachkommastellen gerundet. Er ist `null`, wenn eine der beiden Eingaben unbekannt oder ungültig ist, und genau `0` bei einem gültigen `0%`. Er ist eine Schätzung auf Basis der nominalen nutzbaren Kapazität und des SoC, kein gemessener Energiewert und keine Korrektur für den Batteriezustand (SoH). Eine Alterung der Batterie wird nicht automatisch berücksichtigt.
 
-#### Was die Batterie-Datenpunkte anzeigen
+Der SAIC-API-Client stellt das optionale `bmsPackSOCDsp` als rohes numerisches Feld bereit, während Community-Implementierungen es um `0.1` skalieren; es gibt keine offizielle öffentliche SAIC-Feldspezifikation, die einen Sentinel-Wert bestätigt. Dieser Adapter akzeptiert nur skalierte Werte von `0` bis `100` und begrenzt ungültige Werte nicht. Rohes `1023` wird zu `102.3%` und abgelehnt. Eine Ersatzlösung, die der Frische-Information entspricht, ist derzeit nicht verifiziert. Die Forschungsreferenzen sind festgelegt auf [saic-python-client-ng 0.10.0, Commit `cc83075`](https://github.com/SAIC-iSmart-API/saic-python-client-ng/tree/cc83075f8ff1c86a7c22e210b5c854144c18521c), das [`vehicle_info.py` des Gateways, Commit `444b370`](https://github.com/SAIC-iSmart-API/saic-python-mqtt-gateway/blob/444b370a6b0eba4ed578535ac789d1d06a6b0c88/src/vehicle_info.py), sowie die [Fahrzeugkonstanten](https://github.com/townsmcp/mg-saic-ha/blob/ac4ac56c25a45cfb106f9df2d9d306f225a4cbbf/custom_components/mg_saic/const.py) und die [Modelllogik](https://github.com/townsmcp/mg-saic-ha/blob/ac4ac56c25a45cfb106f9df2d9d306f225a4cbbf/custom_components/mg_saic/logic.py) der Home-Assistant-Integration, Commit `ac4ac56`.
 
-- `totalBatteryCapacity` ist die Kapazität, die der Adapter derzeit verwendet. Ihre Quelle wird in `batteryCapacitySource` angezeigt: `manual` (Ihre Überschreibung), `profile` (ein erkanntes Fahrzeug), `api` (ein vertrauenswürdiger SAIC-Wert) oder `unknown`.
-- `totalBatteryCapacityRaw` zeigt den von SAIC gemeldeten Wert, umgerechnet in kWh. Er dient dem Vergleich und der Fehlersuche; er kann falsch oder nicht verfügbar sein.
-- `batteryCapacityOverride` ist die oben beschriebene beschreibbare, fahrzeugspezifische Korrektur. Ein Wert von `0` bedeutet automatische Erkennung.
-- `batteryAvailableEnergy` wird nur aus dem Ladezustand berechnet, wenn der Adapter eine nutzbare Batteriekapazität kennt. Er bleibt `null`, statt eine irreführende Schätzung anzuzeigen, wenn diese Information nicht zuverlässig ist.
+#### Automatisch erkannte Profile
 
-Der Adapter prüft zuerst eine manuelle Überschreibung, dann ein exaktes Fahrzeugprofil und anschließend einen gültigen API-Wert. Ist keiner davon vertrauenswürdig, meldet er die Kapazität als unbekannt. Manche Profile listen die Brutto-/Nennkapazität, andere die nutzbare Kapazität. Wo diese Unterscheidung nicht verifiziert ist, behandelt der Adapter die Zahl nicht als nutzbare Energie. Verwenden Sie deshalb für die manuelle Überschreibung einen bestätigten nutzbaren Wert.
+Profile erfordern die passende Serie/Variante und, sofern eine Reichweite bekannt ist, Nachweise zum Modelljahr. Die aufgeführten Herkunftsmärkte beschreiben den zitierten Katalogeintrag; der Adapter kann den Verkaufsmarkt eines Fahrzeugs nicht selbst aus der Region des SAIC-Kontos ableiten. Weicht Ihr Modell, Baujahr, Markt oder Batterievariante ab, verwenden Sie eine verifizierte manuelle Überschreibung, anstatt eine Übereinstimmung anzunehmen.
 
-#### Automatisch erkannte Fahrzeuge
+- MG4 Electric: `EH32` / Modellname `EH32 X3`, MY23–25 sind 77 / 74,4 kWh; `EH32` mit `BType` `1`, MY22–25 sind 64 / 61,7 kWh; `BType` `0` sind 51 / 50,8 kWh.
+- MG4 Urban: `AH4EM L`, MY26 sind 42,8 / 41,9 kWh; `AH4EM S`, MY26 sind 53,9 / 52,8 kWh.
+- MGS5 EV: `MZS3E` mit `BType` `0`, ab MY25 sind 49 / 47,1 kWh; `BType` `1` sind 64 / 62,1 kWh.
+- MG5 Electric: `EP2DP3`, MY22–25 sind 61,1 / 57,4 kWh. `EP2CP3`, MY22–25, hat einen Nennwert von 50,3 kWh, doch sein nutzbarer Wert von 46,0 kWh ist von der Quelle als geschätzt markiert und wird nicht für die Netto-Kapazität verwendet.
+- MG ZS EV: `BType` `0`, MY22–25 sind 51,1 / 49 kWh; `BType` `1`, MY22–25 sind 72,6 / 68,3 kWh.
+- MGS6 EV: Serie `MIS3E`, ab MY25 sind 77 / 74,3 kWh für die zitierten RWD- und Dual-Motor-Varianten.
 
-Die Profile umfassen derzeit:
+Für die Admin-Vorschau ist das vom Eigentümer bestätigte `EH32MCE S`-Profil für MY22–25 MG4 nur als explizite Auswahl verfügbar (64 kWh brutto / 61,7 kWh nutzbar); es wird nicht automatisch angewendet. Die Profildatenbank hält außerdem ungeklärte Belege von der automatischen Auflösung fern: `EC32` (Cyberster) hat widersprüchliche Angaben von 72,5 kWh gegenüber den Werten von EV Database mit 77 / 74,4 kWh und ungeprüfter SAIC-Feldsemantik; `EP21` und `AS33P` haben kein automatisches Kapazitätsprofil. Wenn die mitgelieferten Profildaten eine mögliche Übereinstimmung enthalten, kann Admin diese zur ausdrücklichen Auswahl durch die Nutzer anbieten; nicht unterstützte Varianten werden nicht automatisch abgeleitet. Lokale Profilwerte sind mit ihrer Quelle verknüpft; der Adapter führt keine externe Laufzeitabfrage durch und kopiert keine externe Fahrzeugdatenbank.
 
-- MG4: `EH32MCE S` hat 64 kWh Brutto-/Nennkapazität mit 59,5 kWh nutzbarer Kapazität; `EH32 X3` hat 77 kWh. Andere `EH32`-Varianten erfordern einen Batterietyp-Wert (`BType`): `1` entspricht 64 kWh und `0` entspricht 51 kWh. Die Kapazitätsbasis für diese anderen Werte ist nicht bestätigt.
-- Marvel R (`EP21`): 69,9 kWh nutzbar, wenn die Kontoregion des Adapters auf `EU` eingestellt ist. Die Regionsprüfung ist eine Schutzmaßnahme und kein Nachweis des Verkaufsmarktes des Fahrzeugs. Verwenden Sie eine manuelle Überschreibung, wenn Ihr Fahrzeug aus einem anderen Markt stammt.
-- MG4 Urban: `AH4EM L` beträgt 43 kWh; `AH4EM S` beträgt 54 kWh.
-- MGS5: `MZS3E` mit `BType` `0` beträgt 49 kWh; `BType` `1` beträgt 64 kWh brutto bzw. 62,1 kWh nutzbar.
-- MG5: Serie, die mit `EP2CP3` beginnt, beträgt 50,3 kWh; `EP2DP3` beträgt 61,1 kWh.
-- ZS EV: `BType` `0` beträgt 49 kWh; `BType` `1` beträgt 68,3 kWh.
-- Cyberster (`EC32`): 72,5 kWh nutzbar (77 kWh nominal werden ebenfalls angegeben).
-- MGS6 (Serie, die mit `MIS3E` beginnt): 74,3 kWh nutzbar.
-- HS PHEV (Serie, die mit `AS33P` beginnt): 23,2 kWh nutzbar (24,7 kWh nominal werden ebenfalls angegeben).
+#### Ladeleistung und weitere modellspezifische Messwerte
 
-Diese Liste ist nicht vollständig. Manche Varianten lassen sich anhand der verfügbaren Fahrzeugdaten derzeit nicht zuverlässig identifizieren, und der Adapter rät die Batteriegröße in diesem Fall nicht. Insbesondere kann ein unverarbeiteter SAIC-Wert von `725` (72,5 kWh) ein Platzhalter sein. Er wird nur dann automatisch übernommen, wenn ein passendes Profil diesen Wert bestätigt, etwa das Cyberster-Profil. Der Rohwert bleibt zur Fehlersuche in `totalBatteryCapacityRaw` sichtbar.
+`realtimePower` ist die geschätzte **DC-Batteriepack-Leistung**, berechnet aus `bmsPackCrnt` und `bmsPackVol`; sie ist nicht die AC-Leistung der Wallbox. Die Skalierungen der Felder und das Gültigkeitsflag des Stroms sind Implementierungskonventionen aus dem zitierten Gateway und den Integrationen, keine formale öffentliche Protokollspezifikation. Ein gültiger mathematischer Nullwert bleibt `0 kW`; fehlende oder abgelehnte Signale ergeben `null`. Eine Messung an einem realen Fahrzeug hat bisher nicht bestätigt, dass dies die gemeldeten 0 kW beim Laden behebt. Zur Untersuchung stellen Sie bitte anonymisierte Rohwerte von `bmsPackCrnt`, `bmsPackVol`, `bmsPackCrntV`, `bmsPackSOCDsp`, Modellserie/Baujahr sowie die entsprechenden normalisierten Werte bereit; geben Sie keine FIN und keine Kontodaten an.
 
-Bei weiteren modellspezifischen Messwerten verwendet `AH4EM L` für die Batteriespannung die gemessene Korrektur `reported voltage × 0.82 + 4.85`, die in der Home-Assistant-Integration dokumentiert ist; sie gilt nicht für `AH4EM S`. Bei `AS33P` verwendet die angezeigte elektrische Reichweite `imcuVehElecRng` aus den bereits vom Adapter abgerufenen Ladedaten, statt des unzuverlässigen Messwerts `fuelRangeElec`. Der letzte gültige IMCU-Reichweitenwert wird beibehalten, wenn eine spätere Antwort ihn nicht enthält. Bis der erste gültige IMCU-Wert nach dem Start eintrifft, wird für dieses Modell keine Reichweitenschätzung veröffentlicht. Diese Korrekturen erzeugen keine zusätzlichen API-Anfragen.
+`bmsChrgOtptCrntReq` ist der angeforderte Ladeausgangsstrom und kein gemessener Batteriestrom. Entsprechend der in der Community beobachteten Behandlung und nicht einer formalen SAIC-Spezifikation werden der Sentinel-Wert `1023`, negative Werte und Messwerte, die durch ein von null verschiedenes `bmsChrgOtptCrntReqV`-Flag als ungültig markiert sind, als `null` gespeichert; gültige Werte werden nur für Profile mit einem verifizierten modellspezifischen Faktor umgerechnet.
+
+`vehicles.<vehicleId>.status.energy.batteryVoltage` wird erstellt, sobald der Fahrzeugstatus erstmals verarbeitet wird, und bleibt verfügbar, wenn eine Statusantwort die Messung auslässt. In diesem Fall wird er als `null` gemeldet; verfügbare Messwerte werden auf Volt normalisiert. Bei anderen modellspezifischen Werten verwendet die Batteriespannung `AH4EM L` die gemessene Korrektur `reported voltage × 0.82 + 4.85`, die in der Home-Assistant-Integration dokumentiert ist; sie gilt nicht für `AH4EM S`. Bei `AS33P` verwendet die angezeigte elektrische Reichweite `imcuVehElecRng` aus den Ladedaten, die der Adapter bereits abgerufen hat, anstelle des unzuverlässigen Messwerts `fuelRangeElec`. Der letzte gültige IMCU-Reichweitenwert wird beibehalten, wenn eine spätere Antwort ihn auslässt; bis der erste gültige IMCU-Wert nach dem Start eintrifft, wird für dieses Modell keine Reichweitenschätzung veröffentlicht. Diese Korrekturen erzeugen keine zusätzlichen API-Anfragen.
 
 #### Melden eines falschen oder nicht unterstützten Fahrzeugs
 
-Bitte [eröffnen Sie ein GitHub-Issue](https://github.com/Voodoo2man/ioBroker.mg-saic/issues/new), schreiben Sie eine E-Mail an <Voodoo2man@outlook.de> oder senden Sie mir eine Direktnachricht über das [ioBroker-Forum](https://forum.iobroker.net). Bitte geben Sie Folgendes an:
-
-- den genauen Wert des Fahrzeug-Datenpunkts `series` (`vehicles.<vehicleId>.series`);
-- die tatsächliche Batteriekapazität in kWh sowie, falls bekannt, ob es sich um nutzbar/netto oder brutto/nominal handelt;
-- das Fahrzeugmodell und das Modelljahr, falls verfügbar.
-
-Bitte fügen Sie keine Fahrgestellnummer (VIN), Kontodaten oder Zugangsdaten bei. Der genaue Wert von `series` und die verifizierte Kapazität helfen uns, das passende Fahrzeugprofil zu korrigieren oder hinzuzufügen.
-
-Referenzen zu Profilen und Korrekturen: [SAIC-iSmart-API/saic-python-mqtt-gateway](https://github.com/SAIC-iSmart-API/saic-python-mqtt-gateway/blob/444b370a6b0eba4ed578535ac789d1d06a6b0c88/src/vehicle_info.py), die [Fahrzeugprofile von mg-saic-ha](https://github.com/townsmcp/mg-saic-ha/blob/ac4ac56c25a45cfb106f9df2d9d306f225a4cbbf/custom_components/mg_saic/const.py), deren [modellspezifische Logik](https://github.com/townsmcp/mg-saic-ha/blob/ac4ac56c25a45cfb106f9df2d9d306f225a4cbbf/custom_components/mg_saic/logic.py) sowie der [EP21-EU-Besitzerbericht](https://github.com/townsmcp/mg-saic-ha/issues/374).
+Bitte [eröffnen Sie ein GitHub-Issue](https://github.com/Voodoo2man/ioBroker.mg-saic/issues/new), schreiben Sie an <Voodoo2man@outlook.de> oder senden Sie eine Direktnachricht über das [ioBroker-Forum](https://forum.iobroker.net). Sie können gerne den genauen `series`-Zustandswert (`vehicles.<vehicleId>.series`) sowie die überprüften Brutto- und Netto-Batteriekapazitäten in kWh mitteilen, damit diese als Fahrzeugprofil in den Adapter aufgenommen werden können. Bitte geben Sie außerdem Modell und Modelljahr, Markt und Batterievariante an, sofern bekannt, sowie die Quelle der Kapazitätsangabe. Wenn Sie ein Problem mit Live-Signalen melden, fügen Sie anonymisierte Rohwerte des Ladevorgangs bei. Geben Sie weder Ihre FIN, Kontodaten noch Zugangsdaten an.
 
 ## Abfragemodi
 
@@ -171,6 +163,13 @@ Der Adapter ist auf npm veröffentlicht und über das Stable-Adapter-Repository 
 </a>
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+
+- (Voodoo2man) Added validated SoC and battery-pack DC reporting, clarified the realtime DC charging power label, and kept missing voltage and invalid charging current readings empty.
+- (Voodoo2man) Added per-vehicle gross/net capacity settings and responsive Admin profile selection with a normal capacity-save flow.
+- (Voodoo2man) Removed the legacy `batteryCapacityOverride`, `totalBatteryCapacity`, and `batteryCapacitySource` states; migrated eligible net overrides to `batteryCapacityNetOverride`, so scripts must use the canonical capacity IDs.
+
 ### 0.5.0 (2026-12-01)
 
 - (Voodoo2man) Added per-vehicle battery-capacity resolution and overrides, logged API/profile capacity differences as informational messages, and corrected model-specific voltage and range values.

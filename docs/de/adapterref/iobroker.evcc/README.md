@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.evcc/README.md
 title: ioBroker.evcc
-hash: 7udz7n4TzMv7UZDymeE6SlNIHn6Z+23crwx2ZA/yuyA=
+hash: IgRajR6x1uZ7Hi09zYQM4XfLntNv1ERoIil0UUmgWu8=
 ---
 ![Logo](../../../en/adapterref/iobroker.evcc/admin/evcc.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.evcc.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.evcc.svg)
-![Anzahl der Installationen (aktuell)](https://iobroker.live/badges/evcc-installed.svg)
-![Anzahl der Installationen (stabil)](https://iobroker.live/badges/evcc-stable.svg)
+![Anzahl der Installationen (aktuellste)](https://iobroker.live/badges/evcc-installed.svg)
+![Anzahl der Installationen (stable)](https://iobroker.live/badges/evcc-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.evcc.png?downloads=true)
-![Test und Freigabe](https://github.com/Newan/ioBroker.evcc/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/Newan/ioBroker.evcc/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.evcc
 
@@ -38,38 +38,38 @@ Forum: <https://forum.iobroker.net/topic/49165/neuer-adapter-iobroker-evcc>
 
 | Einstellung            | Bedeutung                                                                                                                                                                                                                                 |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Host- oder IP-Adresse  | Adresse von evcc, z.B. `192.168.1.10` oder `evcc.local`                                                                                                                                                                                     |
-| Hafen                  | Portierung der EVCC-Weboberfläche, üblicherweise `7070`                                                                                                                                                                                    |
-| Umfrageintervall       | Wie oft evcc ausgelesen wird. Kürzere Intervalle liefern aktuellere Werte, erhöhen aber die Systemlast. Standardwert: 60 Sekunden.                                                                                                        |
+| Host- oder IP-Adresse  | Adresse von evcc, z.B. `192.168.1.10` oder `evcc.local`                                                                                                                                                                                   |
+| Hafen                  | Portierung der EVCC-Weboberfläche, üblicherweise `7070`                                                                                                                                                                                   |
+| Umfrageintervall       | evcc sendet Änderungen normalerweise sofort (Live-Verbindung). Das Intervall wird nur verwendet, wenn dies nicht möglich ist. Standard: 60 s                                                                                              |
 | Testverbindung         | Überprüft die eingegebene Adresse, ohne sie zu speichern.                                                                                                                                                                                 |
 | Statusobjekte auflösen | Aus: Zusammengehörige Werte (z. B. Netzstrom, PV-Anlage, Batterie) werden in einem Datenpunkt gespeichert. Ein: Jeder Wert erhält einen eigenen Datenpunkt – praktisch für Visualisierungen und Diagramme, erzeugt aber mehr Datenpunkte. |
 | Prognosen              | Speichert die Prognosen von EVCC (Solarstrom, Preise, CO₂-Emissionen, Temperatur). Wird nur benötigt, wenn Sie diese in ioBroker auswerten möchten; erzeugt ca. 1.800 Datenpunkte.                                                        |
 
 ## Datenpunkte
 
-| Weg                            | Inhalt                                                                                                                |
-| ------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `info.connection`              | `true` solange evcc erreichbar ist                                                                                    |
-| `status`                       | Werte des gesamten Standorts, z.B. `pvPower`, `homePower`, `tariffGrid`                                               |
-| `control`                      | Einstellungen des gesamten Standorts, z. B. Heimbatterie (`bufferSoc`, `prioritySoc` und Preislimits                  |
+| Weg                            | Inhalt                                                                                                                  |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `info.connection`              | `true` solange evcc erreichbar ist                                                                                      |
+| `status`                       | Werte des gesamten Standorts, z.B. `pvPower`, `homePower`, `tariffGrid`                                                 |
+| `control`                      | Einstellungen des gesamten Standorts, z. B. Heimbatterie (`bufferSoc`, `prioritySoc` und Preislimits                    |
 | `loadpoint.1`, `loadpoint.2` … | ein Eintrag pro Ladepunkt (benannt wie in evcc), mit `status` (aktuelle Werte) und `control` (Einstellungen und Tasten) |
-| `vehicle.<name>`               | Ein Eintrag pro Fahrzeug (benannt wie in EVCC): minimaler und angestrebter Ladezustand, Ladeplan                      |
+| `vehicle.<name>`               | Ein Eintrag pro Fahrzeug (benannt wie in EVCC): minimaler und angestrebter Ladezustand, Ladeplan                        |
 
 Alles unten `control` kann geändert werden – der Adapter sendet den neuen Wert an evcc.
 
 ## Ladekontrolle
 
-| Datenpunkt                                      | Was es tut                                                                                                                                                       |
-| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `loadpoint.X.control.off` /`.now` /`.smart`     | Tasten: Ladevorgang stoppen, jetzt mit voller Leistung laden, mit Solarenergie laden                                                                             |
-| `loadpoint.X.control.pvControl`                 | dasselbe wie ein Wert: `0` aus, `1` schlau, `2` Smart + immer aufladen `3` Jetzt. Zeigt auch den aktuellen Modus an.                                                 |
-| `loadpoint.X.control.alwaysCharge`              | `on` Im intelligenten Modus immer mindestens mit minimaler Leistung laden. `once` nur bis das Fahrzeug abgekoppelt ist, `off`                                     |
-| `loadpoint.X.control.limitSoc`                  | Auf diesen Betrag aufladen (%)                                                                                                                                   |
-| `loadpoint.X.control.minCurrent` /`.maxCurrent` | minimaler / maximaler Ladestrom (A)                                                                                                                              |
-| `loadpoint.X.control.batteryBoost`              | `true`: Verwenden Sie auch die Heimbatterie zum Laden, bis hin zu `batteryBoostLimit` (%). Mit `batteryBoostLimit` = 100 Der Boost ist aus                        |
-| `loadpoint.X.control.limitEnergy`               | Nur diese Energie (kWh) wird für Gastfahrzeuge oder Fahrzeuge ohne Ladezustand geladen. Wird vom EVCC entfernt, sobald das Fahrzeug vom Stromnetz getrennt wird. |
-| `loadpoint.X.control.priority`                  | Bei mehreren Lastpunkten erhält derjenige mit der höheren Priorität zuerst den Solarstrom.                                                                       |
-| `loadpoint.X.control.pv` /`.min`                | alte Knöpfe, funktionieren noch (smart ohne / mit immer Ladung)                                                                                                  |
+| Datenpunkt                                       | Was es tut                                                                                                                                                       |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `loadpoint.X.control.off` / `.now` / `.smart`    | Tasten: Ladevorgang stoppen, jetzt mit voller Leistung laden, mit Solarenergie laden                                                                             |
+| `loadpoint.X.control.pvControl`                  | dasselbe wie ein Wert: `0` aus, `1` schlau, `2` Smart + immer aufladen `3` Jetzt. Zeigt auch den aktuellen Modus an.                                             |
+| `loadpoint.X.control.alwaysCharge`               | `on` Im intelligenten Modus immer mindestens mit minimaler Leistung laden. `once` nur bis das Fahrzeug abgekoppelt ist, `off`                                    |
+| `loadpoint.X.control.limitSoc`                   | Auf diesen Betrag aufladen (%)                                                                                                                                   |
+| `loadpoint.X.control.minCurrent` / `.maxCurrent` | minimaler / maximaler Ladestrom (A)                                                                                                                              |
+| `loadpoint.X.control.batteryBoost`               | `true`: Verwenden Sie auch die Heimbatterie zum Laden, bis hin zu `batteryBoostLimit` (%). Mit `batteryBoostLimit` = 100 Der Boost ist aus                       |
+| `loadpoint.X.control.limitEnergy`                | Nur diese Energie (kWh) wird für Gastfahrzeuge oder Fahrzeuge ohne Ladezustand geladen. Wird vom EVCC entfernt, sobald das Fahrzeug vom Stromnetz getrennt wird. |
+| `loadpoint.X.control.priority`                   | Bei mehreren Lastpunkten erhält derjenige mit der höheren Priorität zuerst den Solarstrom.                                                                       |
+| `loadpoint.X.control.pv` / `.min`                | alte Knöpfe, funktionieren noch (smart ohne / mit immer Ladung)                                                                                                  |
 
 ## Heimbatterie
 
@@ -95,12 +95,13 @@ Mit einem Ladeplan wird das Fahrzeug bis zu einem bestimmten Zeitpunkt bis zum Z
 | `plan.time`   | wenn das Ziel erreicht werden muss. Leer oder in der Vergangenheit: in 24 Stunden                 |
 | `plan.soc`    | Zielladestand in % (wird verwendet, wenn ein Fahrzeug dem Ladepunkt zugewiesen wird)              |
 | `plan.energy` | Zu ladende Energie in kWh (wird verwendet, wenn kein Fahrzeug zugewiesen ist, z. B. Gastfahrzeug) |
-| `plan.active` | `true` erstellt den Plan, `false` Löscht es. Zeigt an, ob in evcc ein Plan festgelegt ist.         |
+| `plan.active` | `true` erstellt den Plan, `false` Löscht es. Zeigt an, ob in evcc ein Plan festgelegt ist.        |
 
 Satz `time` Und `soc` /`energy` zuerst, dann `active = true` Gleiches gilt pro Fahrzeug unter `vehicle.<name>.plan` Die
 
 ## Anmerkungen
 
+- **Live-Werte:** Der Adapter erhält Änderungen von evcc, sobald evcc diese berechnet (in der Regel alle 15–30 s), und schreibt nur Werte, die sich geändert haben.
 - **evcc-Neustarts (z. B. Updates):** Der Adapter schreibt eine Warnung und setzt `info.connection` Zu `false` und verbindet sich automatisch wieder. Sobald evcc wieder erreichbar ist, erscheint eine Informationsmeldung im Protokoll.
 - **Änderungen in evcc** (neue, entfernte oder umbenannte Ladepunkte und Fahrzeuge) werden automatisch übernommen. Objekte von Ladepunkten und Fahrzeugen, die nicht mehr in evcc vorhanden sind, werden nach dem Start des Adapters oder einem Neustart von evcc gelöscht.
 - **Werte, die evcc nicht mehr meldet** (z. B. die verbleibende Ladezeit nach dem Ladevorgang), werden auf leer gesetzt (`null`).
@@ -112,6 +113,10 @@ Satz `time` Und `soc` /`energy` zuerst, dann `active = true` Gleiches gilt pro F
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (Schimi1983) live values: the adapter uses evcc's live connection (WebSocket) instead of reading everything every 60 s; polling stays as fallback
+* (Schimi1983) only changed values are written (much less load on the ioBroker databases)
+
 ### 0.3.3 (2026-11-17)
 * (Schimi1983) new: `control.batteryMode` sets the home battery mode in evcc (normal, hold, charge, holdcharge, discharge) and keeps it active, `off` returns control to evcc
 * (Schimi1983) new per loadpoint: `batteryBoost`, `batteryBoostLimit`, `limitEnergy`, `priority`

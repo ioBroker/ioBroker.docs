@@ -4,7 +4,7 @@ title: Die Nachricht help für KI-Agenten
 lastChanged: 05.12.2026
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
-hash: KpzB0IZsJQqJKQjT/KKrRnRjH9WsJLlmGrw4hpKXUIU=
+hash: JRcQ19iVk7GH3PdtBIRJsnJ22TDfxLHokM8Ow+vOX+A=
 ---
 # Die Nachricht `help` für KI-Agenten
 
@@ -196,8 +196,7 @@ describe('help', () => {
 - Readme: Wo der Adapter seine Nachrichten beschreibt, `help` ergänzen. Beschreibt er keine, einen kurzen Abschnitt
   „Messages for scripts and AI agents“ (in der Sprache der Readme) mit einem Satz zu `help` und dem Hinweis, dass die
   Antwort alle Befehle mit `write` auflistet.
-- Changelog, z. B.: `Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and
-  common.supportedMessages.help`.
+- Changelog, z. B.: `Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help`.
 
 ## So nutzt ein Client die Nachricht
 

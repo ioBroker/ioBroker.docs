@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.miele-local/README.md
 title: ioBroker.miele-local
-hash: N7oTZnn4y+tStK/Gilo7JZPVHFLbmfvUOyvcP1RWCng=
+hash: tJI6peY1ymEKA65ezYGpw8BUFyEH/ReS19sLiVWIWe0=
 ---
 ![Логотип](../../../en/adapterref/iobroker.miele-local/admin/miele-local.png)
 
@@ -66,6 +66,7 @@ GroupID и GroupKey сохраняются в конфигурации экзе�
 | `remainingSeconds`, `elapsedSeconds`                   | до секунды, если включено                                                                                                                    |
 | `estimatedEndTime` / `estimatedEndTimeText`            | прогнозируемое время окончания (метка времени в мс / `HH:MM`)                                                                                |
 | `progress`                                             | прогресс программы в % (прошло / (прошло + осталось)), 0, пока ничего не выполняется                                                         |
+| `remainingEstimated`                                   | `true` пока оставшееся, прошедшее и конечное время, а также прогресс оцениваются адаптером (см. ниже)                                        |
 | `temperature`, `targetTemperature` (плюс зоны 2 и 3)   | температуры                                                                                                                                  |
 | `signalDoor`, `signalInfo`, `signalFailure`            | флаги дверцы и сигналов                                                                                                                      |
 | `mobileStart`                                          | MobileStart включен на устройстве (третий элемент `RemoteEnable`)                                                                            |
@@ -90,14 +91,18 @@ GroupID и GroupKey сохраняются в конфигурации экзе�
 команду; адаптер подтверждает каждую команду, причина сбоя указана в комментарии состояния.
 `canStart`, `canStop`, `canPause`, `canPowerOn`, `canPowerOff` (только чтение) показывают, имеет ли команда смысл в текущем состоянии и поддерживается ли она устройством. Карточки устройств отображают с их помощью свои кнопки, а VIS может делать то же самое.
 
+**Оставшееся время, которое стоит на месте.** Некоторые приборы сообщают оставшееся время только один раз, при запуске программы, и никогда не обновляют его в `/State`, пока дисплей и приложение показывают обратный отсчет (наблюдается у сушильной машины TE100CWP). Если первые значения работающей программы (статус 5, оставшееся время
+
+> 0, прошедшее время 0) не меняются не менее 3 минут и как минимум при двух последующих опросах, адаптер сам ведет обратный отсчет: начальное оставшееся время минус время работы по часам, но не ниже 0 (при 0 карточка устройства показывает "almost finished", полоса прогресса остается на 99 %, а время окончания - "now"). Прошедшее время, время окончания и прогресс следуют за этим. Приборы, которые считают сами, никогда не оцениваются, даже если позже в программе они ненадолго получают оставшееся время. После перезапуска адаптера во время оценки он продолжает работу без разрыва. Между тем `state.remainingEstimated` имеет значение `true`, а в карточке устройства оставшееся время отмечается знаком "≈". Во время паузы оценка остается неизменной. В конце программы, при выключении или как только прибор сам сообщает новые значения, снова действуют значения прибора.
+
 ### `info` — что represents собой устройство
 
 `connected`, `techType`, `fabNumber`, `matNumber`, `deviceType`, `xkmType`, `xkmVersion`,
 `localControl`, `protocolVersion`, `operatingHours`, а также счётчики опросов `pollTotal`,
 `pollErrors`, `pollRetries`, `pollErrorRate`. `lastError` содержит причину, по которой последний запрос завершился ошибкой.
 
-`localControl` вычисляется из `xkmType` и сразу показывает, можно ли управлять устройством локально: `no` для класса только для чтения EK057 (каждая запись DOP2 возвращает 404), `yes` для
-класса EK057S (DOP2 и команды принимаются), `unknown` для других или отсутствующих типов модулей.
+`localControl` выводится из `xkmType` и позволяет сразу понять, можно ли управлять прибором локально: `no` для класса EK057 только для чтения (каждая запись DOP2 получает ответ 404), `yes` для
+класса EK057S (DOP2 и команды принимаются), `unknown` для других или отсутствующих типов модулей. Если тип модуля ничего не говорит, то завершённое сканирование дерева, в котором ни один адрес не ответил (и как минимум один был отклонён с ответом 404), также устанавливает `no`: такой модуль вообще не работает по DOP2.
 
 ### `eco` — энергия и вода
 
@@ -243,6 +248,13 @@ Miele отвечает `{"time":<Unix seconds>}`. Устройство **без 
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.7.2 (2026-12-04)
+- (GermanBluefox) The TCP ports of the push listener (`pushPort`, only with push enabled) and of the Miele time server (`timeServerPort`/`timeServerBind`, only when it is enabled) are reported to js-controller 8 once they listen (`common.declareUsedResources`). js-controller lists them per host and warns when a port is used twice; older js-controller versions are not affected
+
+### 0.7.1 (2026-12-04)
+- (SmarthomeElektroniker) Remaining time that stands still is now estimated: some appliances (e.g. the tumble dryer TE100CWP) report the remaining time in `/State` only at the start of the programme and never count it down. If the first values of a running programme (elapsed time 0) stay unchanged for at least 3 minutes and two further polls, the adapter counts down by the clock (never below 0, paused during a pause, the appliance's own values win as soon as they change). Elapsed time, end time and progress follow; the new state `state.remainingEstimated` and a "≈" line on the device card show that the values are estimated. Thanks to Merlin123 for the field report and the debug log
+- (SmarthomeElektroniker) `info.localControl` is `no` instead of `unknown` when the leaf scan has completed and not a single address answered, even if `xkmType` is empty (such a module does not speak DOP2). Thanks to Merlin123
+
 ### 0.7.0 (2026-12-03)
 - (SmarthomeElektroniker) Control: on **HTTP 404** the comment `c` of a rejected command now states clearly that the module offers no local DOP2 control (read-only, EK057 class) instead of the misleading „is MobileStart enabled?“ question. Other HTTP errors keep the MobileStart hint. Thanks to gr2m for the detailed field report (Issue #25)
 - (SmarthomeElektroniker) New state `info.localControl`, derived from `xkmType`: `no` for the read-only EK057 class, `yes` for the EK057S class (DOP2 and commands accepted), `unknown` otherwise — so you can see at a glance whether your appliance is locally controllable

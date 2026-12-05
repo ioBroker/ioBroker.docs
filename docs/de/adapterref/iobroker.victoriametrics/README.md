@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.victoriametrics/README.md
 title: ioBroker.victoriametrics
-hash: gjrHMF4GrhhlAXNv2z0t8tuDDUxvWSz7ardzkXh8N6g=
+hash: ULVe97bJkIluJkA6hw0WxctglDtyAbR3Z9ybNdCQJSI=
 ---
 ![Logo](../../../en/adapterref/iobroker.victoriametrics/admin/victoriametrics.png)
 
@@ -11,7 +11,7 @@ hash: gjrHMF4GrhhlAXNv2z0t8tuDDUxvWSz7ardzkXh8N6g=
 ![Downloads](https://img.shields.io/npm/dm/iobroker.victoriametrics.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/victoriametrics-stable.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/victoriametrics/svg-badge.svg)
-![Test und Freigabe](https://github.com/seaspotter/ioBroker.victoriametrics/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/seaspotter/ioBroker.victoriametrics/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.victoriametrics
 
@@ -54,12 +54,12 @@ Der Adapter kann, wie die InfluxDB- und SQL-Adapter, einen eigenen VictoriaMetri
 1. Öffnen Sie die Instanzeinstellungen und aktivieren Sie auf der Registerkarte „Verbindung“ die Option „ **Selbstgehostetes VictoriaMetrics in Docker verwenden** “. Die Verbindungsfelder (Protokoll, Host, Port, Authentifizierung) sind dann ausgeblendet, da der Adapter die Verbindung selbst konfiguriert.
 2. Passen Sie bei Bedarf das **VictoriaMetrics Docker-** Panel an und speichern Sie die Einstellungen. Der Adapter erstellt und startet den Container.
 
-| Einstellung                                           | Standard    | Beschreibung                                                                                                                                                                                                                                                                                      |
-| ----------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Einstellung                                           | Standard    | Beschreibung                                                                                                                                                                                                                                                                                       |
+| ----------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Container auf IP-Adresse starten                      | `127.0.0.1` | Der Container ist nur von diesem Host aus erreichbar. `0.0.0.0` oder die IP-Adresse des Hosts, um VictoriaMetrics (VMUI, andere Tools) von einem anderen Computer aus zu erreichen – **nur in einem vertrauenswürdigen Netzwerk** , VictoriaMetrics unterliegt hier keinen Zugriffsbeschränkungen. |
-| Hafen                                                 | `8428`      | Port, auf dem der Container auf dem Host veröffentlicht wird                                                                                                                                                                                                                                      |
-| Aufbewahrungsfrist                                    | `100y`      | Bestanden als `-retentionPeriod` Eine einfache Zahl bedeutet Monate, andernfalls addieren Sie eine Einheit. `h`, `d`, `w` oder `y` (z.B `12`, `90d`, `100y` Durch die Änderung wird der Container neu erstellt; die Daten bleiben erhalten.                                                           |
-| Der Container wird gestoppt, wenn die Instanz stoppt. | aus         | Lassen Sie diese Option deaktiviert, wenn andere Tools dieselben VictoriaMetrics verwenden.                                                                                                                                                                                                       |
+| Hafen                                                 | `8428`      | Port, auf dem der Container auf dem Host veröffentlicht wird                                                                                                                                                                                                                                       |
+| Aufbewahrungsfrist                                    | `100y`      | Bestanden als `-retentionPeriod` Eine einfache Zahl bedeutet Monate, andernfalls addieren Sie eine Einheit. `h`, `d`, `w` oder `y` (z.B `12`, `90d`, `100y` Durch die Änderung wird der Container neu erstellt; die Daten bleiben erhalten.                                                        |
+| Der Container wird gestoppt, wenn die Instanz stoppt. | aus         | Lassen Sie diese Option deaktiviert, wenn andere Tools dieselben VictoriaMetrics verwenden.                                                                                                                                                                                                        |
 | Docker-Image automatisch aktualisieren                | An          | Zieht die neueste `victoriametrics/victoria-metrics` Bild beim Start des Adapters                                                                                                                                                                                                                  |
 
 - Die Daten befinden sich im Docker-Volume. `victoriametrics_data` (mit dem Instanznamen vorangestellt, z. B. `iob_victoriametrics_0_victoriametrics_data`) und übersteht Aktualisierungen und die Neuerstellung des Containers. Das Volume ist in den ioBroker-Backups enthalten.
@@ -84,9 +84,9 @@ Ausführliche Installationsanleitungen (inkl. systemd-Dienst, Kubernetes, Cluste
 
 | Feld                                      | Beschreibung                                                     |
 | ----------------------------------------- | ---------------------------------------------------------------- |
-| Protokoll                                 | `http` oder `https`                                               |
+| Protokoll                                 | `http` oder `https`                                              |
 | Host / IP-Adresse                         | Hostname/IP-Adresse der VictoriaMetrics-Instanz, ohne Protokoll  |
-| Hafen                                     | Standard: `8428`                                                  |
+| Hafen                                     | Standard: `8428`                                                 |
 | Verwenden Sie die Basisauthentifizierung. | Aktiviert Benutzername/Passwort (VictoriaMetrics) `-httpAuth.*`) |
 | Zeitüberschreitung (ms)                   | HTTP-Anfrage-Timeout                                             |
 
@@ -115,7 +115,7 @@ Die linke Seitenleiste von ioBroker.admin erhält ebenfalls einen Menüeintrag *
 | Blockzeit (ms, optional)                     | Ignoriert neue Werte für den angegebenen Zeitraum nach dem letzten geschriebenen Wert (Ratenbegrenzung).                                                                                     |
 | Werte darunter/darüber ignorieren (optional) | Schwellenwertfilter, z. B. um offensichtliche Ausreißer bei Sensoren zu verwerfen                                                                                                            |
 | Nullwerte (0) ignorieren                     | Überspringt Werte, die genau 0 sind.                                                                                                                                                         |
-| Metrikname (optional)                        | Überschreibt die Metrik (`__name__`) automatisch aus der Objekt-ID abgeleitet, siehe unten                                                                                                  |
+| Metrikname (optional)                        | Überschreibt die Metrik (`__name__`) automatisch aus der Objekt-ID abgeleitet, siehe unten                                                                                                   |
 | Auf Dezimalstellen runden (optional)         | Rundet den Wert vor dem Schreiben; leer lassen für keine Rundung                                                                                                                             |
 | Mindestwechsel (optional)                    | Werte, die sich um weniger als diesen Betrag vom zuletzt geschriebenen Wert unterscheiden, werden nicht geschrieben; leer lassen für keine Filterung.                                        |
 | Nur Protokolländerungen                      | Schreibt nur dann einen Wert, wenn dieser sich vom zuletzt geschriebenen Wert unterscheidet.                                                                                                 |
@@ -152,10 +152,11 @@ A `unit` Die Bezeichnung wird auch automatisch gesetzt, wenn das ioBroker-Objekt
 
 Die Werte werden zunächst in einem Puffer gesammelt und dann in einem Batch an VictoriaMetrics geschrieben, und zwar im konfigurierten Schreibintervall (oder sobald die maximale Puffergröße erreicht ist).
 
-Schlägt ein Schreibvorgang fehl (z. B. weil die VM nicht erreichbar ist), wird für jeden betroffenen Datenpunkt ein Fehlerzähler erhöht:
+Wenn ein Schreibvorgang fehlschlägt, bleiben die Werte im Puffer und werden in jedem Schreibintervall erneut versucht:
 
-- Unterhalb einer Zählung von `10` Der Punkt wird erneut zwischengespeichert und im nächsten Intervall erneut versucht.
-- Einmal `10` Wird dieser Punkt erreicht, wird er verworfen und der Zähler zurückgesetzt (verhindert unbegrenztes Pufferwachstum, solange die VM nicht erreichbar ist).
+- Solange VictoriaMetrics nicht erreichbar ist oder selbst einen Fehler meldet (Netzwerkfehler, Timeout, HTTP 5xx, 408, 429), werden **alle** Werte aufbewahrt, bis der Dienst wieder verfügbar ist, und zwar unabhängig davon, wie lange das dauert. Nur wenn mehr als `200000` Datenpunkte gepuffert sind, werden die ältesten verworfen (mit einer Warnung), damit der Speicherbedarf nicht unbegrenzt wächst. Der Fehler wird einmalig als Warnung protokolliert, die Wiederholungsversuche als Debug-Meldungen, und eine Info-Meldung zeigt an, wenn das Schreiben wieder funktioniert.
+- Wenn VictoriaMetrics die Daten **ablehnt** (HTTP 4xx), hilft Warten nicht: Ein Datenpunkt, der `10`-mal fehlgeschlagen ist, wird verworfen, damit ein fehlerhafter Wert die anderen nicht blockiert.
+- Die Einstellung der Puffergröße löst nur dann einen sofortigen Schreibvorgang aus, wenn das Schreiben funktioniert; bei einem Fehler wird nur das Schreibintervall für die Wiederholungsversuche genutzt.
 
 Der Puffer bleibt auch bei einem ordnungsgemäßen Herunterfahren des Adapters erhalten und (auf höchstens einmal pro Minute begrenzt) nach fehlgeschlagenen Schreibversuchen, sodass ein schwerwiegender Absturz (z. B. ein Neustart des Containers) unter normalen Umständen nicht zu Datenverlusten führt.
 
@@ -167,7 +168,7 @@ Der Adapter antwortet `getHistory()` Anfragen (die von Visualisierungsdiagramm-W
 
 **Benutzerdefinierte Intervalle:** die `intervalBorders` Option `@iobroker/aggregate` (z. B. Kalendertage mit 23 oder 25 Stunden bei der Sommerzeitumstellung) werden unterstützt. Der Lesebereich wird von den Grenzen abgeleitet und der Rohdatenpfad verwendet, da Pushdown nur mit einem festen Schritt funktioniert.
 
-** `id: '*'`:** Gibt die aktuellsten Rohwerte aller _derzeit in der Administration aktivierten_ Datenpunkte zurück (nicht verwaiste Metriken von zwischenzeitlich deaktivierten Datenpunkten), jeweils mit einem `id` Feld. Eine Aggregation wird in diesem Fall nicht unterstützt (ergibt keinen Sinn bei verschiedenen Metriken) – es werden immer Rohwerte zurückgegeben.
+** `id: '*'`:** liefert die neuesten Rohwerte aller Datenpunkte, die aktuell in _Admin_ aktiviert sind (keine verwaisten Metriken von Datenpunkten, die zwischenzeitlich deaktiviert wurden), jeweils mit einem `id`-Feld. Eine Aggregation wird in diesem Fall nicht unterstützt (sie ergibt über verschiedene Metriken hinweg keinen Sinn) - es werden immer Rohwerte zurückgegeben.
 
 **Weitere bekannte Einschränkungen:**
 
@@ -236,6 +237,39 @@ sendTo('victoriametrics.0', 'features', {}, function (result) {
 });
 ```
 
+### aggregate
+
+Eine einzelne Zahl für einen Zeitraum anstelle einer Liste (der Standardbefehl `history.aggregate` des gemeinsamen Katalogs, identisch in den Adaptern history, sql und influxdb). `fn` ist einer der Werte `min`, `max`, `avg`, `sum`, `count`, `delta`, `first`, `last`, `integral`, `duration`.
+
+```js
+// How many Wh did the power state use in the last 24 h?
+sendTo('victoriametrics.0', 'aggregate', {
+    id: 'javascript.0.power', start: Date.now() - 24 * 3600 * 1000, fn: 'integral',
+}, result => console.log(JSON.stringify(result))); // {value: 1234.5, unit: 'Wh', count: 4310}
+
+// How long was the heating on (state = 1) today, in seconds?
+sendTo('victoriametrics.0', 'aggregate', {
+    id: 'javascript.0.heating', start: new Date().setHours(0, 0, 0, 0), fn: 'duration', value: 1,
+}, result => console.log(result.value));
+```
+
+`end` ist standardmäßig die aktuelle Zeit. `count` ist die Anzahl der gespeicherten Werte im Zeitraum (höchstens 50000, andernfalls lautet die Antwort `{error, reason: 'TOO_MANY_VALUES'}`). Mit `value` liefert `count` zurück, wie oft der Zustand diesen Wert angenommen hat. `integral` ist Wert × Stunden (W → Wh), `duration` wird in Sekunden angegeben, `delta` zählt die Rücksetzungen eines Zählers.
+
+### lastChange
+
+Wann hat sich der Zustand zuletzt geändert (auf `value`)? Antwort: `{ts, val}` oder `{error, reason: 'NOT_FOUND'}`.
+
+```js
+sendTo('victoriametrics.0', 'lastChange', { id: 'javascript.0.window', value: true },
+    result => console.log(new Date(result.ts).toString()));
+```
+
+`before` beschränkt die Suche auf Werte vor dieser Zeit. Es werden nur die neuesten 10000 gespeicherten Werte durchsucht; hat der Zustand den Wert länger gehalten, enthält die Antwort `limited: true`.
+
+### helfen
+
+`sendTo('victoriametrics.0', 'help', {}, result => …)` liefert `{help, commands}`: eine Beschreibung aller Nachrichten, verfasst für KI-Agenten und Skriptautoren.
+
 ### storeState
 
 Schreibt einen oder mehrere historische Datenpunkte, z. B. um alte Historien aus einer anderen Quelle (z. B. InfluxDB) zu importieren:
@@ -289,7 +323,7 @@ Die Datenspeicherung bei VictoriaMetrics ist ein **serverseitiges Startflag** (`
 
 Die aktuelle Speicherdauer ist an drei Stellen sichtbar (alle schreibgeschützt, einmalig ausgelesen). `/flags` Endpunkt beim Start des Adapters):
 
-- Datenpunk&#x74;** `<instance>.info.retention` ** (Zeichenkette, z. B.) `"100y"`) – für Skripte/vis
+- Datenpunkt ** `<instance>.info.retention` ** (Zeichenkette, z. B. `"100y"`) - für Skripte und Visualisierungen
 - Logeintrag beim Start (`VictoriaMetrics reachable at ... (Retention: 100y)`)
 - Erfolgsmeldung der Schaltfläche **„Verbindung testen“** auf der Registerkarte „Verbindung“.
 
@@ -310,28 +344,39 @@ Die aktuelle Speicherdauer ist an drei Stellen sichtbar (alle schreibgeschützt,
 
 | Skript                     | Beschreibung                                                                                                                                                               |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run build`            | Kompiliert die TypeScript-Quellen in `src/` Zu `build/` (Vor dem Starten des Adapters erforderlich)                                                                          |
+| `npm run build`            | Kompiliert die TypeScript-Quellen in `src/` Zu `build/` (Vor dem Starten des Adapters erforderlich)                                                                        |
 | `npm run lint`             | ESLint                                                                                                                                                                     |
-| `npm run check`            | Typprüfung (`tsc --noEmit`)                                                                                                                                               |
-| `npm test`                 | Unit-Tests (`npm run test:js`) und Paketprüfungen (`npm run test:package`)                                                                                               |
+| `npm run check`            | Typprüfung (`tsc --noEmit`)                                                                                                                                                |
+| `npm test`                 | Unit-Tests (`npm run test:js`) und Paketprüfungen (`npm run test:package`)                                                                                                 |
 | `npm run test:integration` | Startet den erstellten Adapter in einem Test-JS-Controller gegen ein simuliertes VictoriaMetrics-Objekt.                                                                   |
 | `npm run dev-server`       | Beginnt[`dev-server`](https://github.com/ioBroker/dev-server) für einen lokalen Testlauf inkl. Admin-Oberfläche                                                            |
 | `npm run release`          | Erstellt eine Release-Version (Versionserhöhung, Changelog-/News-Synchronisierung, Git-Tag) über[`@alcalzone/release-script`](https://github.com/AlCalzone/release-script) |
 
 ### Codestruktur
 
-| Datei                       | Zweck                                                                                           |
-| --------------------------- | ----------------------------------------------------------------------------------------------- |
-| `src/main.ts`               | Adapterklasse: Lebenszyklus, Abonnements, Pufferung, Leerung, Nachrichtenverteilung             |
-| `src/lib/filters.ts`        | Wertfilter pro Datenpunkt (Schwellenwerte, Rundung, Mindeständerung, nur Änderungen, Blockzeit) |
-| `src/lib/vmClient.ts`       | HTTP-Client für die VictoriaMetrics-API                                                         |
-| `src/lib/history.ts`        | `getHistory` einschließlich PromQL-Pushdown                                                     |
-| `src/lib/dataManagement.ts` | `storeState`, `deleteAll`, `features`                                                          |
-| `src/lib/buffer.ts`         | Schreibpuffer und Importnutzlast                                                                |
-| `src/lib/metricName.ts`     | Ableitung von Metriknamen und -bezeichnungen                                                    |
-| `src/lib/config.ts`         | Konstanten- und Timervalidierung                                                                |
+| Datei                        | Zweck                                                                                           |
+| ---------------------------- | ----------------------------------------------------------------------------------------------- |
+| `src/main.ts`                | Adapterklasse: Lebenszyklus, Abonnements, Pufferung, Leerung, Nachrichtenverteilung             |
+| `src/lib/filters.ts`         | Wertfilter pro Datenpunkt (Schwellenwerte, Rundung, Mindeständerung, nur Änderungen, Blockzeit) |
+| `src/lib/vmClient.ts`        | HTTP-Client für die VictoriaMetrics-API                                                         |
+| `src/lib/history.ts`         | `getHistory` einschließlich PromQL-Pushdown                                                     |
+| `src/lib/dataManagement.ts`  | `storeState`, `deleteAll`, `features`                                                           |
+| `src/lib/standardHistory.ts` | `aggregate` und `lastChange` (wortgleich mit history, sql und influxdb übernommen)              |
+| `src/lib/standardValues.ts`  | Liest die gespeicherten Werte dafür aus VictoriaMetrics                                         |
+| `src/lib/help.ts`            | Die Antwort von `help`                                                                          |
+| `src/lib/buffer.ts`          | Schreibpuffer und Importnutzlast                                                                |
+| `src/lib/metricName.ts`      | Ableitung von Metriknamen und -bezeichnungen                                                    |
+| `src/lib/config.ts`          | Konstanten- und Timervalidierung                                                                |
 
 ## Changelog
+### 0.8.0 (2026-12-04)
+* (@GermanBluefox) With the Docker container enabled, the port it publishes is reported to js-controller 8, which warns when a port is used twice
+* (SeaSpotter) Added the standard commands of the shared catalog: `aggregate` (one number for a period: min, max, avg, sum, count, delta, first, last, integral, duration) and `lastChange`; `getHistory` is marked as `history.getHistory`
+* (SeaSpotter) Fixed: `getHistory` with a date text as `start` or `end` (e.g. "2026-11-19T08:00") sent `NaN` to VictoriaMetrics; date texts and numeric texts are accepted now, an unparsable one is refused with "is not a valid date"
+* (SeaSpotter) Fixed: values are no longer lost when VictoriaMetrics is unreachable or answers with a server error for longer than 10 write intervals; they stay buffered (at most 200000 points) until writing works again. Only data that VictoriaMetrics refuses (HTTP 4xx) is dropped after 10 attempts
+* (SeaSpotter) Dev dependencies: `@iobroker/dev-server` is started with `npx` instead of being installed (it pulled in 20+ vulnerable packages with no fix); `minimatch` and `glob` of the dev tooling are pinned to patched versions; `npm audit` reports 0 vulnerabilities
+* (SeaSpotter) Added the message `help`: a description of all messages for AI agents, and `common.supportedMessages`
+
 ### 0.7.0 (2026-11-16)
 * (SeaSpotter) Code review and cleanup: removed unused code, merged duplicated logic (value filters in `lib/filters.ts`, HTTP error handling, datapoint lookups, timer validation), shortened and translated code comments; no functional changes except the two items below
 * (SeaSpotter) `getHistory`: supports the `intervalBorders` option of `@iobroker/aggregate`; an aggregate name like `constructor` no longer selects a non-existent PromQL pushdown
@@ -347,10 +392,6 @@ Die aktuelle Speicherdauer ist an drei Stellen sichtbar (alle schreibgeschützt,
 
 ### 0.5.0 (2026-11-04)
 * (SeaSpotter) Rewrote the adapter in TypeScript (sources in `src/`, compiled to `build/`); no functional changes
-
-### 0.4.5 (2026-10-02)
-* (SeaSpotter) Translated one remaining German error string in `getHistory`'s invalid-id response (`lib/history.js`) that the review's log/sendTo/errors.push sweep had missed - it's returned to the caller via `sendTo`, same category as the `dataManagement.js` fix in 0.4.4
-* (SeaSpotter) Added full i18n names for the `info` channel and the `adminTab` (flagged by the official repo review's object-structure check)
 
 Older changelog entries can be found in CHANGELOG_OLD.md.
 

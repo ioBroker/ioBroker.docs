@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.pi-agent/README.md
 title: ioBroker.pi-agent
-hash: 4DSYzO+63p/NWwuMqkYohFnlKsJzP76oq8Hg5ngpR7k=
+hash: cGcmdD7xHCE2C9Z6FWG4xg4DwhlabvnJd/j/nYIdqDQ=
 ---
 ![Логотип](../../../en/adapterref/iobroker.pi-agent/admin/pi-agent.png)
 
@@ -172,6 +172,7 @@ sendTo('pi-agent.0', 'ask', {
 - Сообщение, которое адаптер мессенджера доставляет дважды, получает ответ только один раз.
 - Развернутые ответы разбиты на несколько сообщений.
 - **Telegram:** Markdown-версия модели отправляется в формате HTML (жирный шрифт, курсив, код, ссылки).
+- **Кнопки Telegram:** нажатая inline-кнопка приходит в `communicate.request` как сообщение. pi-agent её игнорирует: его собственные кнопки подтверждения обрабатываются через `ask`, а кнопки других адаптеров и скриптов принадлежат им. Кнопка распознаётся по необработанному обновлению (`communicate.requestRaw`, настройка «Store raw request» адаптера telegram) или, если она включена, по её данным, например `movieswipe:lampa:123` (имя, двоеточие, без пробелов). Текстовое сообщение такого вида также игнорируется.
 - **МАКС** (адаптер) `max` (версия 0.1.12 или новее): ответы представляют собой обычный текст. В приватном диалоге ответ отправляется пользователю, в групповом — группе. В MAX нет функции «спросить», поэтому подтверждение отправляет кнопки обратного вызова; нажатая кнопка возвращается как `communicate.request` на это отвечают `answerCallback` и никогда не достигает модели.
 
 ### Голосовые сообщения (Телеграмма и MAX)
@@ -382,6 +383,10 @@ for (const room of rooms.rows) {
     ### **WORK IN PROGRESS**
 -->
 
+### 0.13.1 (2026-12-03)
+
+- (sadam6752-tech) Telegram: a pressed inline button of another adapter or script (e.g. the poster buttons of movieswipe) is no longer answered as a chat message; the telegram adapter writes the button data to `communicate.request` like a message
+
 ### 0.13.0 (2026-12-02)
 
 - (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.5.2 to 1.7.0 together: newer models of the providers (e.g. GPT-6.2 Sol and Astra for OpenAI), more temporary provider errors are retried, and fixes of the providers
@@ -401,10 +406,6 @@ for (const room of rooms.rows) {
 
 - (sadam6752-tech) Code mode: `send_to` gives a script the answer of the adapter as a value, `{sent, instance, answer, note}`, instead of the text "Sent. Answer of …: {…}"; a script read `stations` of that text and found none. The chat keeps the text
 - (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.5.0 to 1.5.2 together
-
-### 0.12.6 (2026-11-21)
-
-- (sadam6752-tech) A request the model could not answer names the cause: "Request not answered (model_error: <error text of the model API>)" instead of only "model_error", in the chat, in the answer of sendTo and in the log
 
 Older changes are listed in CHANGELOG_OLD.md.
 

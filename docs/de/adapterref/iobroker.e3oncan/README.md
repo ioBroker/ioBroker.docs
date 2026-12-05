@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.e3oncan/README.md
 title: ioBroker.e3oncan
-hash: Dv06avtpEDwBlPjRuNEFTEqyjOQKokky3jaap0n+TGM=
+hash: 1kkoM7xoZHP1h2YZ1xH8raXUH++gEjYF0ZReNUPfWTA=
 ---
 ![Logo](../../../en/adapterref/iobroker.e3oncan/admin/e3oncan_small.png)
 
@@ -26,6 +26,7 @@ hash: Dv06avtpEDwBlPjRuNEFTEqyjOQKokky3jaap0n+TGM=
 ## Inhaltsverzeichnis
 
 - [Überblick](#overview)
+- [Neuerungen in v1.5.0](#whats-new-in-v150)
 - [Neuerungen in v1.4.0](#whats-new-in-v140)
 - [Was ist neu in Version 1.3.0?](#whats-new-in-v130)
 - [Was ist neu in Version 1.2.0?](#whats-new-in-v120)
@@ -36,6 +37,7 @@ hash: Dv06avtpEDwBlPjRuNEFTEqyjOQKokky3jaap0n+TGM=
   - [Schritt 2 – Gerätescan und Energiezählererkennung](#step-2--device-scan-and-energy-meter-detection)
   - [Schritt 3 – Datenpunktscan](#step-3--data-point-scan)
   - [Schritt 4 – Aufgaben und Zeitpläne](#step-4--assignments-and-schedules)
+- [Bus-Wächter](#bus-guard)
 - [Analyse der Bus-Topologie und Anlagenprofil](#bus-topology-analysis-and-plant-profile)
 - [Registerkarte „e3oncan-Datenpunkte“](#e3oncan-datapoints-tab)
 - [Lesedatenpunkte](#reading-data-points)
@@ -65,6 +67,14 @@ Zwei Betriebsarten funktionieren unabhängig voneinander und können kombiniert 
 Welche Modi verfügbar sind, hängt von Ihrer Gerätetopologie ab. Details dazu finden Sie in der [Beschreibung der Gerätetopologie](https://github.com/MyHomeMyData/ioBroker.e3oncan/discussions/34) . Anregungen für die Verwendung des Adapters finden Sie in der [Beschreibung der Anwendungsfälle](https://github.com/MyHomeMyData/ioBroker.e3oncan/discussions/35) .
 
 > Wichtige Teile dieses Adapters basieren auf dem [open3e-](https://github.com/open3e) Projekt. Eine Python-basierte Implementierung, die ausschließlich Daten sammelt und MQTT verwendet, ist unter [E3onCAN](https://github.com/MyHomeMyData/E3onCAN) verfügbar.
+
+---
+
+## Neuerungen in v1.5.0
+
+- **Bus-Wächter:** Der Adapter sendet keine Anfragen, solange ein anderes Gerät ein Steuergerät programmiert (Inbetriebnahme, Software-Update), z. B. auf dem internen CAN-Bus der Vitocal 200-A ie. Die Funktion ist dieselbe wie in open3e und open3e-esp32. Sie ist standardmäßig eingeschaltet; der Zustand wird in `info.busguard` angezeigt, die Einstellungen befinden sich auf dem Reiter **CAN Adapter**. Mit dem Gateway werden der eigene Bus-Wächter des Gateways angezeigt und verwendet. Siehe [Bus-Wächter](#bus-guard).
+- **Namen von Heizkreisen** (DIDs 627–634) werden in beliebiger Länge bis 40 Byte dekodiert, auch nach einer Umbenennung in ViCare, und können geschrieben werden. Bei manchen Geräten (z. B. Vitodens) wurden diese Namen bisher als rohe `06xx_DeviceSpecific`-Datenpunkte gespeichert. Sie werden beim Start des Adapters auf `06xx_CentralHeating…CircuitName` umgestellt - **bitte prüfen Sie Skripte, die die alten Namen verwenden**. Details siehe [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#work-in-progress).
+- Weitere Änderungen siehe [Changelog](#changelog).
 
 ---
 
@@ -217,6 +227,23 @@ Wenn der Gerätescan E380- oder E3100CB-Energiezähler erkannt hat, wird auf der
 Klicken Sie nach Abschluss der Arbeit auf **„Speichern & Schließen“** . Überprüfen Sie die Objektstruktur, um sicherzustellen, dass Daten erfasst werden.
 
 ---
+
+## Bus-Wächter
+
+Die Kennung einer UDS-Anfrage auf dem CAN-Bus gibt an, welches Gerät angesprochen wird, nicht, wer fragt. Auf dem internen CAN-Bus mancher Geräte (z. B. Vitocal 200-A ie) spricht die Steuerung der Anlage die übrigen Einheiten selbst per UDS an. Bei der Inbetriebnahme und bei Software-Updates öffnet sie Sitzungen, startet Routinen, setzt Einheiten zurück und lädt Daten auf sie herunter. Eine Anfrage des Adapters mitten in einer solchen Übertragung erreicht denselben Empfänger und kann ihn stören.
+
+Der Bus-Wächter überwacht alle Diagnosenachrichten auf dem UDS-Bus (CAN-IDs `0x680`–`0x6FF`) und hält den Adapter ruhig:
+
+- **Programmierung eines Steuergeräts** (Sitzungswechsel, Reset, Routine, Download durch ein anderes Gerät): Es wird nichts gesendet, bis der Bus für die **Haltezeit** (Standard 10 Minuten) frei von solchen Nachrichten war. Jede weitere Nachricht dieser Art verlängert die Haltezeit. Zyklische Lesevorgänge werden übersprungen und nicht später nachgeholt. Schreibvorgänge werden mit einer Warnung im Protokoll abgelehnt. Ein Geräte-Scan oder ein Datenpunkt-Scan wird abgebrochen; die Geräteliste und die Datenpunkte des letzten vollständigen Scans bleiben unverändert.
+- **Gewöhnliche Anfragen eines anderen Geräts**: Bevor der Adapter eine Anfrage an dasselbe Gerät sendet, wartet er auf eine Lücke von 150 ms, höchstens 1,5 s.
+
+Der Wächter ist standardmäßig eingeschaltet, auch auf dem externen Bus, wo er normalerweise nie aktiv wird. Er kann auf dem Reiter **CAN Adapter** ausgeschaltet und die Haltezeit geändert werden. Nach dem Start des Adapters hört er 2 s lang zu, bevor die erste Anfrage gesendet wird; vor einem Scan muss er mindestens 10 s lang zugehört haben. Eine Haltezeit übersteht einen Neustart des Adapters.
+
+Der Zustand wird in `info.busguard` angezeigt: `state` (`free`/`hold`), der Dienst und die CAN-ID, die die Haltezeit ausgelöst haben (`sid`, `id`), `since`, `until`, `remaining` sowie Zähler. Drücken Sie `info.busguard.release`, um eine Haltezeit vorzeitig zu beenden, wenn Sie wissen, dass die Inbetriebnahme abgeschlossen ist. Die nächste Programmiernachricht startet eine neue Haltezeit.
+
+Mit einem **open3e-esp32-Gateway** schützt der eigene Bus-Wächter des Gateways den Bus. Der Adapter zeigt seinen Zustand in `info.busguard` an und leitet `release` an das Gateway weiter. Vom Gateway abgelehnte Anfragen werden genauso behandelt wie oben beschrieben.
+
+Der Bus-Wächter entspricht dem in open3e und open3e-esp32 (gleiche Klassifizierung und gleiche Parameter). Ein Unterschied: Der Adapter wartet nur dann auf eine Lücke, wenn zuvor Verkehr zu dem Gerät stattfand, das er gleich ansprechen will, da er mehrere Geräte parallel ausliest. Auch mit dem Bus-Wächter wird empfohlen, den Adapter während der Inbetriebnahme oder eines Software-Updates anzuhalten, denn der Wächter kann die erste Nachricht eines solchen Vorgangs nicht vorhersehen.
 
 ## Analyse der Bus-Topologie und Anlagenprofil
 
@@ -443,7 +470,9 @@ Ja. Bearbeiten Sie den Bundesstaat. `e3oncan.0.<DEVICE>.cmnd.udsReadByDid` und g
 * (MyHomeMyData) Update of list of data points for E3 devices to versions 20261128 (common) and 20261127 (variants): circuit names 627–634 and DIDs 873, 875, 876 (hygiene program of the ViCare app) are marked as writable (`rw`), details see [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#work-in-progress)
 * (MyHomeMyData) Text data points (e.g. circuit names) containing a NUL character are not written
 * (MyHomeMyData) Gateway: a device scan that did not complete (e.g. the gateway restarted during its scan) is reported as failed, incl. the reset reason reported by the gateway; the list of devices is not changed. Short periods without answer of the gateway (up to 30 s) are tolerated
+* (MyHomeMyData) Bus guard: no requests while another device is programming a control unit (commissioning, software update), e.g. on the internal CAN bus of Vitocal 200-A ie. Same function as in open3e and open3e-esp32; state in `info.busguard`, settings on the CAN Adapter tab. With the gateway, its own bus guard is shown and used. Details see [Bus guard](#bus-guard)
 * (MyHomeMyData) Fix: invalid data point numbers (e.g. typo `[627.628,629]` in `cmnd.udsReadByDid`, or in the list of data points of a schedule) created states with an empty folder name. Such commands are ignored now with a warning; invalid entries of a schedule are skipped
+* (MyHomeMyData) Fix: with the gateway, a data point scan was reported as stopped (no progress for 10 s) when the scan result of the gateway contained no data points for a device
 * (MyHomeMyData) Fix: after a data point scan, writing was refused ("Writing not allowed") until the adapter was restarted
 
 ### 1.4.0 (2026-11-25)

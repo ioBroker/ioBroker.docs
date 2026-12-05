@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.solectrus-influxdb/docs/en/README.md
 title: Документация по адаптеру Solectrus InfluxDB
-hash: mhTnR0//gCkljOounIKPAzUwqBWB7rHVH54gc5VJ0vI=
+hash: IzIPHzd1tMbhhIKs3DT67W9uOPiVqDGmJRq/d3pUOAI=
 ---
 # Документация по адаптеру SOLECTRUS InfluxDB
 
@@ -25,6 +25,7 @@ hash: mhTnR0//gCkljOounIKPAzUwqBWB7rHVH54gc5VJ0vI=
 13. [Отладка](#13-debugging)
 14. [Уведомления](#14-notifications)
 15. [Резервное копирование](#15-backup)
+16. [Помощь для MCP и агентов](#16-mcp-and-agent-help)
 
 ---
 
@@ -653,3 +654,15 @@ Sensor "HOUSE_POWER → modbus.0.inputRegisters.grid": no update since 4/5/2026,
 Используйте **Проверить соединение**, чтобы проверить настройки. Каждая резервная копия, созданная с помощью **Создать резервную копию сейчас**, также загружается на WebDAV-сервер. Сохраненные там резервные копии отображаются ниже локальных резервных копий в разделе **Резервные копии WebDAV** и могут быть восстановлены или удалены там. При восстановлении резервная копия сначала копируется в локальный каталог резервных копий, а затем восстанавливается как локальная резервная копия.
 
 > **Примечание:** Диалоговое окно конфигурации администратора не автоматически считывает восстановленные настройки, пока оно открыто (оно отображает только то, что было загружено при открытии). После восстановления закройте диалоговое окно конфигурации адаптера и откройте его снова, чтобы увидеть восстановленные значения.
+
+---
+
+## 16. Помощь для MCP и агентов
+
+Адаптер отвечает на сообщение `help` (`common.supportedMessages.help`). Агенты, такие как [pi-agent](https://github.com/sadam6752-tech/ioBroker.pi-agent#commands-to-other-adapters), читают его с помощью инструмента `adapter_help` и узнают, где находятся значения датчиков (`sensors.*`, `ds.*`), что означают состояния информации и буфера, а также какие команды им разрешено использовать. Команда только читает данные.
+
+```javascript
+sendTo('solectrus-influxdb.0', 'help', {}, response => log(response.help));
+```
+
+Ответ содержит текст `help` и список `commands`: `{ command: 'help', write: false }` а при включенном движке формул - `{ command: 'evalFormulaPreview', write: false }`. Эта команда вычисляет формулу один раз по заданным значениям (`{ expr, vars }`) и ничего не меняет.

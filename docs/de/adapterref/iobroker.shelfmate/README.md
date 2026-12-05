@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.shelfmate/README.md
 title: ioBroker.shelfmate
-hash: iBwuCdqc6/dQNSzfWPaMmWtCLDPpIu1A5rpAjkkPvCI=
+hash: k1Qtx+LVQYXRuCraDJLQEPKrSwzyq1UClOL6rWymg2M=
 ---
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.shelfmate.svg)
 ![Lizenz: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
@@ -85,13 +85,21 @@ Sie möchten kochen und wissen, ob Sie alle Zutaten zu Hause haben? ShelfMate ve
 - Barcodes mit der Handykamera oder einem Scanner erfassen
 - QR-Codes für Lagerorte erstellen und drucken
 - Drucken Sie EAN- und QR-Etiketten in Ihren eigenen Größen, z. B. 50 × 30 mm.
-- Etiketten für Regale, Kartons, den Gefrierschrank (mit einer Freitextzeile, z. B. für das Gewicht) und geöffnete Produkte; ein EAN-Etikett und ein Gefrierschranketikett mit EAN-Nummer und Einfrierdatum können ebenfalls von der Produktseite aus gedruckt werden.
+- Etiketten für Regale, Kisten, die Gefriertruhe (mit einer freien Textzeile, zum Beispiel für das Gewicht) und geöffnete Produkte; ein EAN-Etikett und ein Gefrieretikett mit EAN und Einfrierdatum können ebenfalls über die Produktseite gedruckt werden; ein Dialog erlaubt es, das Einfrierdatum (standardmäßig heute) und die zweite Zeile zu ändern
 - Wählen Sie aus, welche Etiketten die App anbietet.
 - Codebibliothek: Speichern Sie Ihre eigenen Codes (z. B. von anderen Scannern oder Apps), drucken Sie sie als Etiketten und wählen Sie aus, welche der Steuercodes in die PDF-Datei übernommen werden sollen.
 - Scannermodus für die Ein- und Auslagerung von Waren ohne geöffnete Web-App; Scanner mit USB-Dongle oder Bluetooth werden direkt auf dem ioBroker-Host gelesen.
 - Wiederholte Scans (drei oder mehr) lösen von Ihnen festgelegte Aktionen aus: Einlagern am letzten Standort, als leer markieren, auf die Einkaufsliste setzen und mehr.
 - Zählmodus: Jeder Scan zählt als ein einzelnes Stück ohne Positionsangabe, drei Scans ergeben drei Stücke.
 - Führen Sie eine Bestandsaufnahme anhand der Produktliste oder per Scanner durch.
+
+### Angebote
+
+- Liest die Angebote von Kaufland, REWE, Lidl, EDEKA, PENNY, HIT und ALDI selbstständig aus (öffentliche Seiten; REWE über die Schnittstelle der REWE-App mit einem eigenen Zertifikat oder ohne Zertifikat über den Abholshop); Märkte werden anhand der Postleitzahl gefunden
+- Zeigt die Angebote Ihrer Produkte in der Übersicht, auf der Seite "Aufgaben" und in den Produktdetails; jedes Produkt hat eine eigene Suche (Wörter, und/oder, regulärer Ausdruck, Packungsgröße)
+- Ansicht "Alle Angebote" mit Suche und Filtern nach Markt, Kategorie und Beginn
+- Einkaufslisten-Schaltfläche für Angebote: Produktname und Notiz (Marke, Siegel, Markt, Preis) werden getrennt, das Angebotsbild wird ebenfalls an Bring übergeben
+- Optionaler Link zu den Angebots-Skripten (REWE, Kaufland) für bestehende Installationen
 
 ### Übersicht und Benachrichtigungen
 
@@ -154,30 +162,30 @@ Eine detaillierte Beschreibung finden Sie im [Leitfaden](/#/docs/adapterref/iobr
 
 Die wichtigsten Funktionen können direkt in der Adapterkonfiguration angepasst werden.
 
-| Einstellung                          | Beschreibung                                                                                                                                                                                                                         |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Erscheinungsbild (in der App)        | Design, Akzentfarbe (Standard: Blau), Hintergrundfarbe (Standard: Grau), Transparenz und Unschärfe der Glasteile. Gilt nur für dieses Gerät.                                                                                         |
-| Port-/Bindungsadresse                | Port und Netzwerkschnittstelle des Webservers (Standard: 8120)                                                                                                                                                                       |
-| HTTPS                                | Aktivieren Sie HTTPS und wählen Sie die Zertifikate aus.                                                                                                                                                                             |
-| Zertifikat erstellen                 | Erstellt ein selbstsigniertes Zertifikat für den Hostnamen und die IP-Adressen mit einer Gültigkeit von 825 Tagen. Starten Sie die Instanz anschließend neu.                                                                         |
-| Zertifikate                          | Verwenden Sie Zertifikate von ioBroker oder beispielsweise vom acme-Adapter.                                                                                                                                                         |
-| Zugangsschlüssel                     | Optionaler Schutz für den API-Zugriff, einmal pro Gerät eingegeben                                                                                                                                                                   |
-| Einkaufsliste                        | Aus, Drehbuch, Bringen! oder Bringen! Spezial                                                                                                                                                                                        |
-| Websuche nach unbekannten Produkten  | Fügt dem Produkteditor die Schaltfläche „Im Web suchen“ hinzu (standardmäßig aktiviert). Sie wird nur beim Antippen ausgeführt und sendet nur den Barcode.                                                                           |
-| Token für ean-search.org             | Optionaler Gratis-Token. Damit nutzt die Websuche die offizielle Schnittstelle von ean-search.org und wird nicht nach einigen Suchanfragen blockiert.                                                                                |
-| Schlüssel für die Open EAN-Datenbank | Optionale kostenlose Abfrage-ID von opengtindb.org. Damit fragt die Websuche auch die Open EAN/GTIN-Datenbank nach dem Namen ab.                                                                                                     |
-| Gruppenname in der Liste             | Gruppierte Produkte werden mit dem Gruppennamen auf die Einkaufsliste gesetzt (Standardeinstellung). Aus: Das erste leere Produkt der Gruppe wird angezeigt.                                                                         |
-| Mindesthaltbarkeitsmanagement        | Rabatt, pro Produkt oder pro Lagerbestand                                                                                                                                                                                            |
-| Datumsformat                         | TT.MM.JJJJ, TT/MM/JJJJ oder JJJJ-MM-TT                                                                                                                                                                                               |
-| Benachrichtigungen                   | Wählen Sie den Adapter, den Empfänger und die gewünschten Nachrichten aus.                                                                                                                                                           |
-| Haltbarkeit automatisch eintragen    | Standardwerte immer, nur im Scannermodus oder nie eingeben                                                                                                                                                                           |
-| Welche Standardwerte                 | Alle Haltbarkeitsdaten der gelagerten Produkte oder nur die Liste der integrierten Trockenwaren                                                                                                                                      |
-| Ablaufwarnung                        | Wie viele Tage vor Ablaufdatum sollte man warnen?                                                                                                                                                                                    |
-| Zutatenprüfung                       | Fehlende Zutaten automatisch zur Einkaufsliste hinzufügen und optional eine Benachrichtigung über die fehlenden Zutaten erhalten.                                                                                                    |
-| Eigene Produktdatenbank              | Wählen Sie aus, ob die Abfrage zuerst, nur oder nie erfolgen soll; fügen Sie einen Datenpunkt, eine Datei oder eine Webadresse (JSON oder CSV) hinzu und ordnen Sie Ihre eigenen Feldnamen zu.                                       |
+| Einstellung                          | Beschreibung                                                                                                                                                                                                                          |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Erscheinungsbild (in der App)        | Design, Akzentfarbe (Standard: Blau), Hintergrundfarbe (Standard: Grau), Transparenz und Unschärfe der Glasteile. Gilt nur für dieses Gerät.                                                                                          |
+| Port-/Bindungsadresse                | Port und Netzwerkschnittstelle des Webservers (Standard: 8120)                                                                                                                                                                        |
+| HTTPS                                | Aktivieren Sie HTTPS und wählen Sie die Zertifikate aus.                                                                                                                                                                              |
+| Zertifikat erstellen                 | Erstellt ein selbstsigniertes Zertifikat für den Hostnamen und die IP-Adressen mit einer Gültigkeit von 825 Tagen. Starten Sie die Instanz anschließend neu.                                                                          |
+| Zertifikate                          | Verwenden Sie Zertifikate von ioBroker oder beispielsweise vom acme-Adapter.                                                                                                                                                          |
+| Zugangsschlüssel                     | Optionaler Schutz für den API-Zugriff, einmal pro Gerät eingegeben                                                                                                                                                                    |
+| Einkaufsliste                        | Aus, Drehbuch, Bringen! oder Bringen! Spezial                                                                                                                                                                                         |
+| Websuche nach unbekannten Produkten  | Fügt dem Produkteditor die Schaltfläche „Im Web suchen“ hinzu (standardmäßig aktiviert). Sie wird nur beim Antippen ausgeführt und sendet nur den Barcode.                                                                            |
+| Token für ean-search.org             | Optionaler Gratis-Token. Damit nutzt die Websuche die offizielle Schnittstelle von ean-search.org und wird nicht nach einigen Suchanfragen blockiert.                                                                                 |
+| Schlüssel für die Open EAN-Datenbank | Optionale kostenlose Abfrage-ID von opengtindb.org. Damit fragt die Websuche auch die Open EAN/GTIN-Datenbank nach dem Namen ab.                                                                                                      |
+| Gruppenname in der Liste             | Gruppierte Produkte werden mit dem Gruppennamen auf die Einkaufsliste gesetzt (Standardeinstellung). Aus: Das erste leere Produkt der Gruppe wird angezeigt.                                                                          |
+| Mindesthaltbarkeitsmanagement        | Rabatt, pro Produkt oder pro Lagerbestand                                                                                                                                                                                             |
+| Datumsformat                         | TT.MM.JJJJ, TT/MM/JJJJ oder JJJJ-MM-TT                                                                                                                                                                                                |
+| Benachrichtigungen                   | Wählen Sie den Adapter, den Empfänger und die gewünschten Nachrichten aus.                                                                                                                                                            |
+| Haltbarkeit automatisch eintragen    | Standardwerte immer, nur im Scannermodus oder nie eingeben                                                                                                                                                                            |
+| Welche Standardwerte                 | Alle Haltbarkeitsdaten der gelagerten Produkte oder nur die Liste der integrierten Trockenwaren                                                                                                                                       |
+| Ablaufwarnung                        | Wie viele Tage vor Ablaufdatum sollte man warnen?                                                                                                                                                                                     |
+| Zutatenprüfung                       | Fehlende Zutaten automatisch zur Einkaufsliste hinzufügen und optional eine Benachrichtigung über die fehlenden Zutaten erhalten.                                                                                                     |
+| Eigene Produktdatenbank              | Wählen Sie aus, ob die Abfrage zuerst, nur oder nie erfolgen soll; fügen Sie einen Datenpunkt, eine Datei oder eine Webadresse (JSON oder CSV) hinzu und ordnen Sie Ihre eigenen Feldnamen zu.                                        |
 | Scannermodus                         | Stellen Sie das Scannergerät, die Zeitintervalle, das Präfix, das Suffix und den QR-Code-Typ ein; "Scans = Menge" erfasst Lagerbestände in Stück pro Scan ohne Lagerort (Standardlagerort für neue Produkte, `SM:OUT` (zum Mitnehmen) |
-| Etiketten                            | Wählen Sie die verfügbaren Etikettentypen und Druckoptionen aus.                                                                                                                                                                     |
-| Erinnerung an die Inventur           | Erinnerung nach einer festgelegten Anzahl von Tagen ohne Inventur                                                                                                                                                                    |
+| Etiketten                            | Wählen Sie die verfügbaren Etikettentypen und Druckoptionen aus.                                                                                                                                                                      |
+| Erinnerung an die Inventur           | Erinnerung nach einer festgelegten Anzahl von Tagen ohne Inventur                                                                                                                                                                     |
 
 ### Haltbar bis
 
@@ -243,9 +251,9 @@ ShelfMate liefert wichtige Informationen und fungiert als ioBroker-Datenpunkt.
 
 | Datenpunkt           | Beschreibung                                                                   |
 | -------------------- | ------------------------------------------------------------------------------ |
-| `shopping.addItem`   | Füge ein Produkt zur Einkaufsliste hinzu (`ack=false`)                        |
+| `shopping.addItem`   | Füge ein Produkt zur Einkaufsliste hinzu (`ack=false`)                         |
 | `shopping.lastItem`  | Skriptmodus: Letztes Element als JSON hinzugefügt (Name, Menge, Einheit, Text) |
-| `check.request`      | Geben Sie eine Zutatenliste zum Überprüfen (`ack=false`)                      |
+| `check.request`      | Geben Sie eine Zutatenliste zum Überprüfen (`ack=false`)                       |
 | `check.result`       | Ergebnis der letzten Zutatenprüfung als JSON                                   |
 | `check.available`    | Zutaten vorrätig                                                               |
 | `check.missing`      | Fehlende Zutaten                                                               |
@@ -254,15 +262,15 @@ ShelfMate liefert wichtige Informationen und fungiert als ioBroker-Datenpunkt.
 
 ### Scannermodus
 
-| Datenpunkt           | Beschreibung                                                                                                         |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `ownDb.data`         | Eigene Produktdatenbank als JSON-Liste; Produkte mit eigenen Barcodes werden automatisch hinzugefügt                 |
+| Datenpunkt           | Beschreibung                                                                                                          |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `ownDb.data`         | Eigene Produktdatenbank als JSON-Liste; Produkte mit eigenen Barcodes werden automatisch hinzugefügt                  |
 | `plu.data`           | Eigene Produktnummern (PLU) als JSON, zum Beispiel `{"4238": "Banane Bio"}` Sie gewinnen gegen die integrierte Liste. |
-| `scanner.active`     | Scannermodus ein- oder ausschalten                                                                                   |
-| `scanner.input`      | Übergeben Sie einen Barcode oder QR-Code (`ack=false`)                                                              |
-| `scanner.lastCode`   | Zuletzt gescannter Code                                                                                              |
-| `scanner.lastAction` | Letzte Aktion eines wiederholten Scans (Regel), als Text                                                             |
-| `scanner.result`     | Ergebnis des letzten Scans                                                                                           |
+| `scanner.active`     | Scannermodus ein- oder ausschalten                                                                                    |
+| `scanner.input`      | Übergeben Sie einen Barcode oder QR-Code (`ack=false`)                                                                |
+| `scanner.lastCode`   | Zuletzt gescannter Code                                                                                               |
+| `scanner.lastAction` | Letzte Aktion eines wiederholten Scans (Regel), als Text                                                              |
+| `scanner.result`     | Ergebnis des letzten Scans                                                                                            |
 
 Beispiel für `scanner.result`:
 
@@ -301,9 +309,15 @@ Es erklärt unter anderem die Web-App, Lagerorte, Produktgruppen, Mindestbestand
 Ideen, Wünsche oder Fehlerberichte sind als [GitHub-Issue](https://github.com/backfisch88/ioBroker.shelfmate/issues) willkommen.
 
 ## Changelog
-### **WORK IN PROGRESS**
-- New: codes made of letters and digits (Amazon FNSKU like X001R86CKT, shop article numbers; 6 to 20 characters) are accepted as product codes; the product is created as "New product" plus the code" to be renamed once, no online search
-- Fixed: labels of scales with a store's own number (for example 2806 for carrots at REWE) are recognised; the product is created as "New product 2806" to be renamed once, the number is remembered
+### 0.7.0 (2026-12-04)
+- New: offers of seven shops (Kaufland, REWE, Lidl, EDEKA, PENNY, HIT, ALDI), store search by postal code, offer pictures
+- New: "Offers" page and view "All offers" with search, filters and shopping-list button (name and note split)
+- New: offer search with and/or, regex and plain text mixed
+- New: offers in the Bring list (note, picture, updates)
+- New: freezer labels (with and without EAN) with a dialog for date and second line
+- Changed: tile view removed, better layout on wide screens and in landscape
+- Fixed: length of Bring notes, counting of scans, many small offer fixes
+- Fixed: adapter timers (repochecker S5005, S5051)
 
 ### 0.6.0 (2026-11-18)
 - New: the action for two scans is configurable (for example two scans = open, three scans = take out); new action "Take out"; one scan stays stock in

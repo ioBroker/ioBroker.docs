@@ -3,12 +3,12 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.eventlist/README.md
 title: ioBroker.eventlist
-hash: if8JP8cQ+85HAv1tSDadJePE9guYw/SREWFxAsnKjE8=
+hash: MjmQUnRpbJ5V7ByrisS+KFrAv5DGaqztkJBkgB+JcyY=
 ---
 ![Логотип](../../../en/adapterref/iobroker.eventlist/admin/eventlist.png)
 
-![Количество установок](http://iobroker.live/badges/eventlist-stable.svg)
-![Версия NPM](http://img.shields.io/npm/v/iobroker.eventlist.svg)
+![Количество установок](https://iobroker.live/badges/eventlist-stable.svg)
+![Версия NPM](https://img.shields.io/npm/v/iobroker.eventlist.svg)
 ![Тестирование и выпуск](https://github.com/ioBroker/iobroker.eventlist/workflows/Test%20and%20Release/badge.svg)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/eventlist/svg-badge.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.eventlist.svg)
@@ -294,18 +294,18 @@ sendTo('eventlist.0', 'journalCsv', { archive: true, level: 'fatal' }, result =>
 
 ### Штаты
 
-| состояние                          |                                                                                 |
-| ---------------------------------- | ------------------------------------------------------------------------------- |
-| `messages.list`                    | Постоянные сообщения, отсортированные и готовые к показу                        |
-| `messages.raw`                     | Те же самые сообщения с их внутренним состоянием сохраняются после перезапуска. |
-| `messages.count`                   | сколько сообщений осталось                                                      |
-| `messages.countFatal` …`countInfo` | одинаковый для каждого уровня                                                   |
-| `messages.unacknowledged`          | Сколько из них никто не упомянул?                                               |
-| `messages.highest`                 | Самый строгий уровень для стояния, пустой, если ничего не стоит                 |
-| `messages.horn`                    | неподтвержденное сообщение от настроенного уровня на стендах                    |
-| `messages.ack`                     | Напишите здесь, чтобы подтвердить получение сообщения, группы или `*`           |
-| `messages.suppress`                | напишите здесь, чтобы подавить, как `target:minutes`                            |
-| `messages.suppressed`              | Что сейчас скрывается и до какого момента                                       |
+| состояние                           |                                                                                 |
+| ----------------------------------- | ------------------------------------------------------------------------------- |
+| `messages.list`                     | Постоянные сообщения, отсортированные и готовые к показу                        |
+| `messages.raw`                      | Те же самые сообщения с их внутренним состоянием сохраняются после перезапуска. |
+| `messages.count`                    | сколько сообщений осталось                                                      |
+| `messages.countFatal` … `countInfo` | одинаковый для каждого уровня                                                   |
+| `messages.unacknowledged`           | Сколько из них никто не упомянул?                                               |
+| `messages.highest`                  | Самый строгий уровень для стояния, пустой, если ничего не стоит                 |
+| `messages.horn`                     | неподтвержденное сообщение от настроенного уровня на стендах                    |
+| `messages.ack`                      | Напишите здесь, чтобы подтвердить получение сообщения, группы или `*`           |
+| `messages.suppress`                 | напишите здесь, чтобы подавить, как `target:minutes`                            |
+| `messages.suppressed`               | Что сейчас скрывается и до какого момента                                       |
 
 При каждом переходе в список событий также записывается обычная запись с указанием уровня, идентификатора сообщения и произошедшего. Таким образом, история остается полной, и все существующие представления, PDF-файл и мессенджеры продолжают работать.
 
@@ -334,6 +334,15 @@ sendTo('eventlist.0', 'journalCsv', { archive: true, level: 'fatal' }, result =>
 
 - **Последнее событие** : плитка с самым новым событием. Щелчок по ней открывает весь список в диалоговом окне. Плитка может содержать только события одного состояния, поэтому каждое устройство может иметь свою собственную плитку.
 - **Сигналы тревоги** : плитка с самым неблагоприятным сигналом тревоги — его класс, текст и значение, цвет уровня, а также количество других сигналов тревоги. Щелчок открывает большое окно с сигналами тревоги и событиями; настройки определяют, что там отображается и подтверждается ли щелчок. `Show` =`Journal` В диалоговом окне отображаются циклы будильника, при необходимости выполняется доступ к архивированным месяцам, и отображаемые данные экспортируются в CSV-файл.
+
+### Веб-компоненты
+
+Те же виды как веб-компоненты (`common.webComponents`, собранные из `src-webcomponents/` в `admin/webcomponents/`), чтобы Aura, vis-2, менеджер устройств, admin и любой другой хост могли их показывать. У каждого есть свой манифест рядом с его модулем; его имя совпадает с именем его нативного виджета, поэтому vis-2 и менеджер устройств предлагают свой виджет там, где он у них есть.
+
+- `<iob-eventlist-events>` (**Events**): список событий в виде таблицы. Настройки: экземпляр, количество строк, ID состояний для фильтрации, какие столбцы показывать и их заголовки.
+- `<iob-eventlist-last-event>` (**Last event**): самое новое событие из списка или из фильтра, по нажатию показывается список в диалоговом окне. Настройки: экземпляр, имя, фильтр, количество строк диалогового окна, значение и длительность.
+- `<iob-eventlist-alarms>` (**Alarms**): в небольшом блоке плитка с самой серьезной действующей тревогой, от 360 × 240 пикселей на счетчиках, действующих тревогах, событиях и журнале тревог (настройка `Layout` может закрепить один из двух). По нажатию на плитку списки показываются в диалоговом окне. Настройки те же, что у виджета vis-2 `Alarms and events`: что показывается, фильтр по уровню, фильтр по ID, столбцы, журнал с его архивными месяцами и экспорт в CSV, а также то, подтверждается ли тревога нажатием на нее.
+- `<iob-eventlist-pdf>` (**PDF**): кнопка, которая создает PDF-файл списка (`triggerPDF`) и открывает его из `/eventlist/report.pdf` (веб) или `/files/eventlist/report.pdf` (admin). Настройки: экземпляр и текст.
 
 ### генерация PDF
 
@@ -442,7 +451,7 @@ sendTo('eventlist.0', 'delete', '2020-10-20T21:00:12.000Z', result => {
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 3.1.0 (2026-12-04)
 * (@GermanBluefox) Added devices widget
 * (@GermanBluefox) Added messages with levels, coming and going, and acknowledgement
 * (@GermanBluefox) Added delays, hysteresis, groups, flapping protection, suppression and horn for the messages
@@ -478,6 +487,11 @@ sendTo('eventlist.0', 'delete', '2020-10-20T21:00:12.000Z', result => {
 * (@GermanBluefox) Translated the whole GUI into all eleven languages, the words of the messages included
 * (@GermanBluefox) Fixed: a click into the first rows of the event list opened the dialog of a toolbar button instead of selecting the row. The text of the button had a line box of 336 pixels and hung invisibly over the table
 * (@GermanBluefox) Fixed the alarm mode, that was switched off by every restart
+* (@GermanBluefox) Added web components for Aura and other hosts (`common.webComponents`): `<iob-eventlist-events>`, `<iob-eventlist-last-event>`, `<iob-eventlist-alarms>` and `<iob-eventlist-pdf>`
+* (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
+* (@GermanBluefox) An alarm that waits for its acknowledgement flashes its level, as in a control room: the chip changes every half second between filled and framed, all of them in step, in `<iob-eventlist-alarms>`, in the vis-2 widget and in the widget of the device manager. Who asked the system for less motion gets a frame inside the chip instead
+* (@GermanBluefox) The counter strip above the alarms says how many warnings stand as well, between `active` and `events`, in `<iob-eventlist-alarms>`, in the vis-2 widget and in the widget of the device manager - as the tab of the admin did already
+* (@GermanBluefox) Updated packages
 
 ### 3.0.0 (2026-09-04)
 * (@GermanBluefox) Updated packages
@@ -496,90 +510,6 @@ sendTo('eventlist.0', 'delete', '2020-10-20T21:00:12.000Z', result => {
 ### 2.0.0 (2023-10-12)
 * (bluefox) Caught errors by subscribe
 * (bluefox) Minimum node.js version is 16
-
-### 1.2.4 (2023-05-17)
-* (bluefox) Just the packages were updated
-
-### 1.2.3 (2023-03-16)
-* (bluefox) Corrected the edit of the event sources
-* (bluefox) Added possibility to use default texts for string values like for booleans
-
-### 1.2.2 (2022-12-27)
-* (bluefox) Corrected web page loading in web adapter
-
-### 1.2.1 (2022-12-23)
-* (bluefox) Updated GUI packages
-
-### 1.2.0 (2022-11-12)
-* (bluefox) Fixed error with edit of the state settings
-* (bluefox) Added possibility to use default texts for string values like for booleans
-
-### 1.1.1 (2022-10-12)
-* (bluefox) Fixed icons of devices
-* (bluefox) Migrated GUI to `mui5`
-* (bluefox) Allowed the editing of list name
-* (Hirsch-DE) corrected events without a unit
-
-### 1.0.1 (2022-06-22)
-* (bluefox) Added preparations for ioBroker cloud
-
-### 1.0.0 (2022-06-20)
-* (bluefox) Allowed working behind reverse proxy
-
-### 0.5.5 (2022-04-23)
-* (Apollon77) Fix a crash issue
-* (Apollon77) Add Sentry also for the Node.js part
-
-### 0.5.4 (2022-02-14)
-* (bluefox) Corrected the image paths
-
-### 0.5.3 (2022-02-13)
-* (bluefox) Corrected the error with "changes only" option
-* (bluefox) Added possibility to use icons with custom events
-
-### 0.4.4 (2021-06-24)
-* (bluefox) Corrected the warning for js-controller 3.x
-
-### 0.4.3 (2021-04-19)
-* (bluefox) Added the support for Admin5
-
-### 0.4.2 (2020-12-05)
-* (bluefox) Added possibility to add multiple states
-* (bluefox) Moved the duration to the previous state
-* (bluefox) Support for multiple instances
-
-### 0.4.0 (2020-11-10)
-* (bluefox) Added setting of even/odd background for widget
-* (bluefox) Added filter
-
-### 0.2.9 (2020-10-20)
-* (bluefox) Corrected error in GUI by disabling of state
-* (bluefox) Implemented the deletion of events from the event list
-
-### 0.2.8 (2020-10-14)
-* (bluefox) Corrected error in pdf settings  
-* (bluefox) Implemented the recalculation of the relative time every 10 seconds
-
-### 0.2.6 (2020-09-25)
-* (bluefox) Corrected error in pdf creation
-
-### 0.2.5 (2020-09-24)
-* (bluefox) Extended icon selector
-
-### 0.2.1 (2020-09-21)
-* (bluefox) Vis-widget was corrected
-
-### 0.1.3 (2020-09-15)
-* (bluefox) Implemented the alarm mode and messengers
-
-### 0.0.3 (2020-09-08)
-* (bluefox) Objects with states are supported now
-
-### 0.0.2 (2020-09-07)
-* (bluefox) initial commit
-
-### 0.0.1
-* (bluefox) initial release
 
 ## License
 MIT License

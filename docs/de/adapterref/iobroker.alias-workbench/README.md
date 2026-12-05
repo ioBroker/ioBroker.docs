@@ -4,291 +4,298 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.alias-workbench/README.md
 title: ioBroker.alias-workbench
-hash: HeinIPgQQkil890GRVeQHCHWeUkbuecf7IWbFlJ6D7g=
+hash: L2FFV8vHUvwu1pgGBykC66YE+oLyvswMHz9xEzojdtM=
 ---
 <img src="admin/alias-workbench.png" width="80" align="right" alt="logo">
 
-# IoBroker.alias-workbench
-Erstellt Aliase auf komfortable Weise - Geräte, die vis, Alexa und der Device-Adapter verstehen. Vorlagen erledigen die Arbeit: mitgelieferte für HomeMatic und Tasmota, eigene für alles andere. Für Tasmota wird außerdem der Pfad zum Gerät geprüft: fehlende Befehlspunkte, deaktiviertes Publizieren, verzögerte Rückmeldung.
+# ioBroker.alias-workbench
 
-*(Diese Anleitung auf Deutsch: [README_de.md](/#/docs/adapterref/iobroker.alias-workbench/README_de.md).)*
+Für alle, die Aliase verwenden – egal, von welchem Adapter das Gerät stammt:
+HomeMatic, Tasmota, Zigbee, Shelly, Matter oder jedes andere. Die Werkbank erstellt
+Aliase so, dass vis, Alexa und der Geräte-Adapter sie verstehen, und zeigt während
+des Aufbaus an, ob sie brauchbar sind. Fertige Vorlagen werden für HomeMatic und
+Tasmota mitgeliefert; für jedes andere Gerät erstellen Sie die Vorlage einmal selbst
+und speichern sie als eigene Vorlage. Bei Tasmota prüft sie außerdem den Weg zum
+Gerät: fehlende Befehlspunkte, deaktiviertes Publizieren, verzögerte Rückmeldungen.
+
+_(Diese Anleitung auf Deutsch: [README\_de.md](/#/docs/adapterref/iobroker.alias-workbench/README_de.md).)_
 
 ---
 
 ## Warum
-Ein Alias ist schnell erstellt und sieht danach immer gut aus. Ob er taugt, entscheiden Dinge, die Sie **nicht sehen** können:
 
-- ob die **Rollen** so gewählt sind, dass der Type-Detector ein Gerät erkennt
-- ob die **Quelle** überhaupt existiert und einen Wert enthält
-- ob die **read-Funktion** eine Zahl oder `undefined` zurückgibt
+Ein Alias ist schnell erstellt und sieht danach immer in Ordnung aus. Ob er
+brauchbar ist, entscheiden Dinge, die Sie **nicht sehen** können:
+
+- ob die **Rollen** so gewählt sind, dass der Typ-Detektor ein Gerät erkennt
+- ob die **Quelle** überhaupt existiert und einen Wert liefert
+- ob die **Lesefunktion** eine Zahl oder `undefined` zurückgibt
 - ob der **Schreibpfad** funktioniert
 
-Ein Tool, das nur Datenpunkte verknüpft, hilft bei keinem davon. Dieser Adapter zeigt alle vier bereits während des Aufbauens an, nicht erst Stunden später im Log.
+Ein Werkzeug, das nur Datenpunkte verknüpft, hilft bei keinem dieser Punkte.
+Dieser Adapter zeigt alle vier schon während des Aufbaus an, nicht erst Stunden
+später im Log.
 
 ### Warum ein Admin-Tab und keine Einstellungsseite
-Der Workbench ist ein <b>Admin-Tab</b> (`adminTab` in `io-package.json`) und läuft ohne Adapter-Prozess (`mode: none`). Das ist bewusst so gewählt: Er ist ein interaktiver Editor mit einem Objektbaum links, dem Entwurf mit Live-Werten rechts, einem Probelauf, bevor etwas geschrieben wird, einem Quellenwechsel und einem Vorlagenblatt. Nichts davon passt in eine jsonConfig-Seite, die für Einstellungen gedacht ist.
-Die eigentlichen Einstellungen der Instanz liegen dagegen auf einer normalen jsonConfig-Seite (`adminUI.config: "json"`, vier Schalter, in alle elf Sprachen übersetzt). Ohne Prozess belegt der Adapter keinen Speicher, solange niemand den Tab geöffnet hat.
 
-## Funktionsumfang
+Die Werkbank ist ein **Admin-Tab** (`adminTab` in `io-package.json`) und läuft
+ohne Adapterprozess (`mode: none`). Das ist bewusst so gewählt: Sie ist ein
+interaktiver Editor – links ein Objektbaum, rechts der Entwurf mit Live-Werten,
+ein Probelauf, bevor etwas geschrieben wird, ein Quellentausch, ein Vorlagenblatt.
+Dafür taugt keine jsonConfig-Seite, die für Einstellungen gebaut ist. Die eigentlichen
+Einstellungen der Instanz liegen dagegen auf einer normalen jsonConfig-Seite
+(`adminUI.config: "json"`, in alle elf Sprachen übersetzt). Ohne Prozess verbraucht der Adapter keinen
+Speicher, solange niemand den Tab geöffnet hat.
+
+## Was es tut
+
 ![Die Werkbank mit ausgewähltem Gerät](https://raw.githubusercontent.com/RicardoHipp/ioBroker.alias-workbench/main/docs/01-device.png)
 
-Eine Tasmota-Steckdose im Objektbaum ausgewählt: was der Detektor daraus macht, welche Vorlage sich durchgesetzt hat und welche Datenpunkte es gibt, jeweils mit dem Wert, den sie aktuell zurückgeben.
+_Eine Tasmota-Steckdose im Baum ausgewählt: was der Detektor daraus macht, welche Vorlage gewonnen hat und jeder Datenpunkt mit dem Wert, den er jetzt liefert._
 
-**Live-Detektor-Bericht.** Der echte `@iobroker/type-detector` läuft gegen einen Entwurf Ihres Alias, während Sie ihn bearbeiten. Ändern Sie eine Rolle, ändert sich der Bericht entsprechend. Sie sehen sofort, ob Sie ein Gerät gebaut oder nur eine Ansammlung loser Werte erstellt haben, und welche Muster-Slots belegt und welche noch frei sind.
+**Das Wesentliche zuerst, alles Weitere auf Wunsch.** Nach einem Klick auf ein Gerät
+zeigt die Werkbank zunächst eine kurze Ansicht: als was das Gerät erkannt wurde,
+Raum, Funktion, Ort und Name, eine Ampel aus den Prüfungen und eine Vorschau, wie der
+Alias im Objektbrowser aussehen wird. Passt alles, ist der nächste Klick "Alias erstellen".
+Für weitere Einstellungen wechseln Sie oben rechts zu **Detail** – dort steht alles,
+was unten beschrieben wird. In welcher Ansicht ein Gerät öffnet, legt die Einstellung
+_Bei Auswahl eines Geräts anzeigen_ fest.
 
-**Vorschau der Live-Werte.** Jeder Datenpunkt zeigt, was seine Lesefunktion *jetzt gerade* zurückgibt, neben dem Rohwert der Quelle. Eine Formel, die `undefined` liefert oder einen Fehler auslöst, ist sichtbar, bevor etwas geschrieben wird.
+**Live-Bericht des Detektors.** Der echte `@iobroker/type-detector` läuft gegen einen
+Entwurf Ihres Alias, während Sie ihn bearbeiten. Ändern Sie eine Rolle, ändert sich der
+Bericht mit – Sie sehen sofort, ob Sie ein Gerät gebaut haben oder einen Haufen loser
+Werte, welche Mustersteckplätze belegt sind und welche noch frei sind.
 
-![Eine Datenpunkt-Zeile wurde geöffnet](https://raw.githubusercontent.com/RicardoHipp/ioBroker.alias-workbench/main/docs/03-datapoint.png)
+**Live-Wertvorschau.** Jeder Datenpunkt zeigt, was seine Lesefunktion _jetzt gerade_
+zurückgibt, neben dem Rohwert der Quelle. Eine Formel, die `undefined` ergibt oder
+einen Fehler wirft, ist sichtbar, bevor etwas geschrieben wird.
 
-*Eine Zeile wird geöffnet: woher sie liest, welches JSON-Feld, die Lesefunktion, die Rolle - und der Musterplatz, den diese Rolle ausfüllt.*
+![Eine geöffnete Datenpunktzeile](https://raw.githubusercontent.com/RicardoHipp/ioBroker.alias-workbench/main/docs/03-datapoint.png)
 
-**JSON wird ohne eigene Formel entpackt.** Viele Geräte liefern ihre Messwerte nicht als einzelne Datenpunkte, sondern als ein einziges JSON - ein Tasmota packt alles in `tele/SENSOR`. Wo die Workbench in einer Quelle gültiges JSON findet, zerlegt sie es und bietet dessen Felder in einer Auswahlliste an: `ENERGY.Power`, `ENERGY.Total`, `Wifi.Signal`. Ein Klick genügt, die passende Formel erscheint von selbst - und zwar in der abgesicherten Form:
+_Eine Zeile geöffnet: woher sie liest, welches JSON-Feld, die Lesefunktion, die Rolle – und der Mustersteckplatz, den diese Rolle füllt._
+
+**JSON wird ohne eigene Formel aufgelöst.** Viele Geräte liefern ihre Messwerte nicht als
+einzelne Datenpunkte, sondern als ein einziges JSON – Tasmota packt alles in
+`tele/SENSOR`. Findet die Werkbank in einer Quelle gültiges JSON, zerlegt sie es und bietet
+seine Felder in einer Auswahlliste an: `ENERGY.Power`, `ENERGY.Total`, `Wifi.Signal`. Ein Klick genügt,
+die passende Formel erscheint von selbst – und in der abgesicherten Form:
 
 ```js
 JSON.parse(val)?.ENERGY?.Power ?? null
 ```
 
-Das `?.` ist kein Beiwerk. `tele/SENSOR` ist ein Auffangbecken, dessen Inhalt sich von Gerät zu Gerät und von Nachricht zu Nachricht unterscheidet. Das bloße `JSON.parse(val).ENERGY.Power` schlägt fehl, sobald `ENERGY` fehlt: Der Alias liefert dann überhaupt nichts, und die Steuerung schreibt eine Warnung in das Protokoll.
-Mit `?.` ist das Ergebnis schlicht `null`. Und wenn das Feld `0` ist, erhalten Sie `0` und nicht "kein Wert": `??` greift nur bei `null` und `undefined` ein.
+Das `?.` ist keine Dekoration. `tele/SENSOR` ist ein Sammelbehälter, dessen Inhalt
+von Gerät zu Gerät und von Nachricht zu Nachricht variiert; der nackte
+`JSON.parse(val).ENERGY.Power`-Zugriff schlägt fehl, sobald `ENERGY` fehlt – der Alias liefert dann gar
+nichts, und die Steuerung schreibt eine Warnung ins Log. Mit `?.` ist das Ergebnis
+schlicht `null`. Und ist das Feld `0`, erhalten Sie `0`, nicht "kein Wert":
+`??` greift nur bei `null` und `undefined`.
 
-Es funktioniert in beide Richtungen. Wenn eine Zeile bereits eine Formel enthält, liest die Workbench sie aus und zeigt das Feld an, das sie meint, statt "custom formula" - auch bei der einfachen Schreibweise ohne `?.`. Nur etwas, das tatsächlich mehr tut, als auf ein Feld zuzugreifen (`JSON.parse(val)?.POWER === "ON"`), bleibt eine "custom formula" und wird nicht verändert. Was Sie selbst geschrieben haben, bleibt außerdem erhalten: Wenn Ihre Formel von der abweicht, die die Vorlage vorschlägt, zeigt die Zeile das an. Geändert wird sie nur, wenn Sie es ausdrücklich verlangen.
+Das funktioniert in beide Richtungen. Trägt eine Zeile bereits eine Formel, liest die
+Werkbank sie zurück und zeigt das gemeinte Feld an, statt "eigene Formel" – auch in der
+nackten Schreibweise ohne `?.`. Nur was wirklich mehr tut als einen Feldzugriff
+(`JSON.parse(val)?.POWER === "ON"`), bleibt eine eigene Formel und wird nicht angefasst. Und was Sie selbst
+geschrieben haben, bleibt erhalten: Weicht Ihre Formel von der ab, die die Vorlage vorschlägt,
+weist die Zeile darauf hin – geändert wird sie nur auf Ihren Wunsch.
 
-**Rolle, Raum und Funktion werden ebenfalls in Ordnung gehalten.** Ein Alias ist mehr als ein Bündel von Datenpunkten, und die Workbench pflegt die drei Dinge, die ein Gerät in ioBroker als Gerät erkennbar machen:
+**Rolle, Raum und Funktion werden ebenfalls in Ordnung gehalten.** Ein Alias ist mehr als
+ein Bündel von Datenpunkten. Die Werkbank pflegt die drei Dinge, die ein Gerät in ioBroker
+als Gerät erkennbar machen:
 
-- **Die Rollen der Punkte** stammen aus der Vorlage oder dem Muster, und sie
+- **Die Rollen der Punkte** stammen aus der Vorlage oder dem Muster und folgen Ihnen, wenn Sie das Muster wechseln. `switch.light` passt nicht zu einem `socket`-SET. Die Rollenauswahl ist nach Mustersteckplatz gruppiert und zeigt an, welchen Steckplatz eine Rolle füllen würde und ob dieser noch frei ist. Wo ein Steckplatz mehrere Schreibweisen akzeptiert, werden alle angeboten: `LOWBAT` akzeptiert ebenso `indicator.lowbat` wie `indicator.maintenance.lowbat`, sodass die Schreibweise, die Ihre eigene Hardware verwendet, darunter ist. Veraltete Schreibweisen werden nicht angeboten.
+- **Die Rolle des Kanals** ist der Gerätetyp selbst (`light`, `blind`, `thermostat`), so wie ihn der Geräteadapter des Admins führt - daran erkennen ihn andere Adapter.
+- **Raum und Funktion** liegen nicht am Objekt, sondern in `enum.rooms.*` und `enum.functions.*`. Der Workbench schlägt beides vor - den Raum aus der Quelle, ihrem Namen oder dem Zielordner, die Funktion aus der Vorlage oder dem erkannten Gerätetyp -, trägt den Alias beim Schreiben dort ein und entfernt ihn wieder, wenn Sie die Zuordnung ändern. Verschieben Sie den Alias, wandert die Zuordnung mit; andere Mitglieder derselben Aufzählung bleiben unberührt.
+- **Und ihre Bilder.** Der Admin liefert fertige Raum- und Funktionsvorlagen mit Icons mit. Wo einer bestehenden Aufzählung keine fehlt - bei aus einer Homematic CCU gespiegelten war das nie der Fall -, ergänzt der Workbench sie. Neben dem Feld sehen Sie vorher, was passieren wird. Siehe [Raum und Funktion](#room-and-function).
 
-Behalten Sie beim Wechsel des Musters im Blick, dass `switch.light` nicht zu einem `socket`-SET passt. Die Rollenauswahl ist nach Musterplatz gruppiert und zeigt an, welchen Platz eine Rolle belegen würde und ob dieser noch frei ist. Akzeptiert ein Platz mehrere Schreibweisen, werden alle angeboten: `LOWBAT` akzeptiert `indicator.lowbat` genauso wie `indicator.maintenance.lowbat` - die Schreibweise Ihrer eigenen Hardware ist also in jedem Fall dabei. Veraltete Schreibweisen werden nicht angezeigt.
+Nichts davon geschieht unbemerkt: Jede dieser Änderungen erscheint im Trockenlauf, bevor etwas geschrieben wird - auch die an Aufzählungen, schließlich handelt es sich dabei um fremde Objekte.
 
-- **Die Rolle des Channels** ist der Gerätetyp selbst (`light`, `blind`,
+**Vorlagen.** Eine Vorlage beschreibt, wie aus einer Gerätequelle ein fertiges Alias-Gerät wird. Vorlagen sind einfache JSON-Dateien, eine pro Vorlage - siehe [Vorlagenformat](#template-format). Sechzehn liefert der Adapter mit: vier für Tasmota, einen einfachen Messpunkt und elf für Homematic - siehe [Was die mitgelieferten Vorlagen abdecken](#what-the-shipped-templates-cover).
 
-`thermostat`), so wie der Geräte-Adapter von admin sie speichert - genau daran erkennen sie andere Adapter.
+**Eigene Vorlagen.** Bauen Sie ein Gerät - von Hand oder durch Anpassen einer mitgelieferten Vorlage - und speichern Sie es als eigene Vorlage. Was sich ableiten lässt, wird abgeleitet; was sich nicht ableiten lässt, wird abgefragt. Bevor etwas gespeichert wird, läuft ein Testlauf der neuen Vorlage gegen jedes Gerät im System und zeigt, auf welche Geräte sie passt, welche Vorlage dort gewinnt und welche Geräte dabei den Besitzer wechseln würden. Siehe [Eigene Vorlagen speichern](#saving-your-own-templates).
 
-- **Raum und Funktion** befinden sich nicht im Objekt selbst, sondern in `enum.rooms.*` und
+**Tasmota und MQTT.** Ein Tasmota-Gerät kommt über den MQTT-Adapter als Satz roher Topics an: `cmnd/`, `stat/`, `tele/` - kein Gerät, nur Datenpunkte. Der Workbench baut daraus nicht nur den Alias, sondern prüft auch den Weg zum Gerät:
 
-`enum.functions.*`. Die Workbench schlägt beides vor - den Raum aus der Quelle, dessen Name oder der Zielordner, sowie die Funktion aus der Vorlage oder der erkannte Gerätetyp - trägt dort beim Schreiben den Alias ein und entfernt ihn wieder, wenn Sie die Zuordnung ändern. Verschieben Sie den Alias, wandert die Zuordnung mit; andere Mitglieder derselben Aufzählung bleiben unberührt.
+- **Fehlende Befehlspunkte.** Ein `cmnd.POWER`, der nicht existiert, wird auf Knopfdruck angelegt - mit dem richtigen Topic und einer passenden Rolle.
+- **Stumme Punkte.** Sie existieren, dürfen aber nicht senden: `publish` ist ausgeschaltet. Ein Alias, der über sie schaltet, tut nichts, und man sieht es nirgends. Der Workbench weist darauf hin und aktiviert das Senden auf Wunsch.
+- **Verzögerte Rückmeldung.** Ohne `SetOption59` meldet Tasmota eine Änderung erst mit der nächsten Telemetrie - der Alias zeigt minutenlang den alten Wert. Der Workbench fragt das Gerät ab und schaltet die Einstellung ein.
+- **Befehle abfragen.** Ist die Befehlsliste eines Geräts unbekannt, fragt der Workbench das Gerät (Status 11). Eine reine Abfrage, die nichts schaltet und nichts ändert.
 
-- **Und ihre Bilder.** Der Admin liefert fertige Raum- und Funktionsvorlagen
+**Bekannte Ausnahme: Schreiben in den Namensraum des MQTT-Adapters.** Normalerweise schreibt der Workbench nur nach `alias.*` und `enum.*`. Die Tasmota-Helfer sind die einzige Ausnahme. Das Anlegen eines Sendepunkts, das Aktivieren des Sendens, das Abfragen des Geräts und SetOption59 brauchen einen `cmnd`-Datenpunkt unter `mqtt-client.0.…`, und der Workbench legt ihn dort an oder ändert ihn. Das ist **standardmäßig deaktiviert**. Aktiviert wird es in den Instanzeinstellungen (_Anlegen und Ändern von Datenpunkten im MQTT-Adapter erlauben_). Ohne diese Option zeigt der Workbench, was zu tun wäre, und schreibt nichts außerhalb seines eigenen Namensraums.
 
-Vorlagen mit Icons. Wo eine vorhandene Enumeration keine hat - solche, die von einer Homematic CCU gespiegelt wurden, haben nie welche - füllt die Workbench sie aus. Neben dem Feld sehen Sie vorab, was passieren wird. Siehe [Raum und Funktion](#room-and-function).
+Wenn Sie Ihre Tasmota-Geräte so anbinden, brauchen Sie für den Gerätaufbau keinen separaten Adapter: MQTT liefert die Daten, der Workbench macht daraus Geräte.
 
-Nichts davon geschieht im Verborgenen: Jede dieser Änderungen erscheint im Testlauf, bevor etwas geschrieben wird - auch die an Aufzählungen, die schließlich Objekte anderer Personen sind.
+**Geräte mit mehreren Ausgängen.** Eine Steckdosenleiste oder ein Ventilblock hat `POWER1`, `POWER2`, … Da ein `socket`-Muster genau einen `SET` hat, wird jeder Ausgang zu einem eigenen Kanal, gruppiert unter einem gemeinsamen Ordner. Die Ausgangsnummern werden aus dem gelesen, was tatsächlich existiert - Lücken sind erlaubt.
 
-**Templates.** Ein Template beschreibt, wie aus einer Gerätequelle ein fertiges Alias-Gerät wird. Templates sind einfache JSON-Dateien, eine pro Template - siehe [Template-Format](#template-format). Sechzehn werden mit dem Adapter mitgeliefert: vier für Tasmota, einen einfachen Messpunkt und elf für Homematic - siehe [Was die mitgelieferten Vorlagen abdecken](#what-the-shipped-templates-cover).
+**Verschieben, umbenennen, Quelle tauschen.** Eine ID lässt sich im Objektspeicher nicht ändern, deshalb heißt Verschieben immer: neu anlegen, Aufzählungszuordnungen verschieben, altes löschen - in dieser Reihenfolge, damit ein Fehler zwei Aliase zurücklässt statt keinen. Das Tauschen der Quelle lässt den Alias unverändert und zeigt ihn nur neu auf die Quelle, was Sie wollen, wenn ein Gerät ausgefallen ist. Siehe [Quelle tauschen](#swapping-a-source).
 
-**Eigene Vorlagen.** Erstellen Sie ein Gerät - von Hand oder durch Anpassung einer mitgelieferten Vorlage - und speichern Sie es als eigene Vorlage. Was sich ableiten lässt, wird abgeleitet; was nicht abgeleitet werden kann, wird abgefragt. Bevor etwas gespeichert wird, läuft ein Probelauf: Die neue Vorlage wird gegen alle Geräte im System geprüft und zeigt, auf welche Geräte sie passt, welche Vorlage dort gewinnt und welche Geräte den Besitzer wechseln würden. Siehe [Eigene Vorlagen speichern](#saving-your-own-templates).
+**Wer verweist auf diesen Alias?** Bei einem bestehenden Alias durchsucht das Feld **Verwendet in** auf Klick nach seiner ID und der ID seiner Quelle: in Skripten, Aufzählungen, den Einträgen am Datenpunkt selbst (`common.custom`, etwa Historie oder Sprachassistenten), allen geladenen Objekten und den Dateien von Instanzordnern wie `vis.0` und `vis-2.0`. Beim Verschieben und Entfernen nennt der Workbench die Skripte, die den Alias verwenden, bevor etwas geschieht.
 
-**Tasmota und MQTT.** Ein Tasmota-Gerät wird über den MQTT-Adapter als Gruppe roher Topics bereitgestellt: `cmnd/`, `stat/`, `tele/` - kein Gerät, nur Datenpunkte. Die Workbench erstellt daraus nicht nur den Alias, sondern prüft zusätzlich auch den Pfad zum Gerät:
+**Fehlende Plätze erraten.** Ein Gerät, das auf kein Muster passt, ist oft kein unbekanntes Gerät - es fehlt lediglich eine Rolle. **Fehlende Plätze erraten** setzt Rollen im Entwurf und lässt den Erkenner erneut entscheiden. Es läuft nur auf diesen Knopf, nie bei der normalen Erkennung, jede geratene Zeile ist markiert, und solange eine geratene Zuordnung unentschieden ist, bleiben die Schreibknöpfe gesperrt. Nicht zu entscheiden gilt nicht mehr stillschweigend als Ja.
 
-- **Fehlende Befehlspunkte.** Ein `cmnd.POWER`, der nicht existiert, wird angelegt unter
+![Der Trockenlauf](https://raw.githubusercontent.com/RicardoHipp/ioBroker.alias-workbench/main/docs/02-dry-run.png)
 
-per Knopfdruck - mit dem richtigen Thema und einer passenden Rolle.
+_Der Trockenlauf, bevor etwas geschrieben wird: elf Objekte, zehn neu, eines würde überschrieben - jeweils mit Ziel und Quelle._
 
-- **Stumme Punkte.** Diese existieren, dürfen aber nicht senden: `publish` ist
-
-aus. Ein Alias, der über sie schaltet, bewirkt nichts, und davon ist nichts zu sehen. Die Workbench weist darauf hin und aktiviert es auf Anfrage.
-
-- **Verzögerte Rückmeldung.** Ohne `SetOption59` meldet Tasmota eine Änderung nur
-
-mit der nächsten Telemetrie - der Alias zeigt noch minutenlang den alten Wert an. Die Workbench fragt das Gerät ab und schaltet die Einstellung ein.
-
-- **Abfrage der Befehle.** Ist die Befehlsliste eines Geräts unbekannt, erfolgt eine Abfrage
-
-das Gerät (Status 11). Eine einfache Abfrage, die nichts schaltet und nichts verändert.
-
-**Bekannte Ausnahme: Schreiben in den Namensraum des MQTT-Adapters.** Normalerweise schreibt die Workbench nur in `alias.*` und `enum.*`. Die Tasmota-Hilfsfunktionen sind die einzige Ausnahme. Das Anlegen eines Sendepunkts, das Aktivieren des Sendens, das Abfragen des Geräts und SetOption59 benötigen alle einen Datenpunkt `cmnd` unter `mqtt-client.0.…`, und die Workbench legt ihn dort an oder ändert ihn. Diese Option ist **standardmäßig deaktiviert**. Sie wird in den Instanzeinstellungen aktiviert (*Erstellen und Ändern von Datenpunkten im MQTT-Adapter erlauben*). Ohne sie zeigt die Workbench an, was zu tun wäre, und schreibt nichts außerhalb des eigenen Namensraums.
-
-Binden Sie Ihre Tasmota-Geräte auf diese Weise ein, dann benötigen Sie für die Gerätestruktur keinen separaten Adapter: MQTT liefert die Daten, und die Workbench wandelt sie in Geräte um.
-
-**Geräte mit mehreren Ausgängen.** Eine Steckdosenleiste oder ein Ventilmanifold hat `POWER1`, `POWER2`, … Da ein Muster `socket` genau einen `SET` hat, wird jeder Ausgang zu einem eigenen Kanal, der unter einem gemeinsamen Ordner gruppiert wird. Die Ausgangsnummern werden anhand dessen ermittelt, was tatsächlich vorhanden ist - Lücken sind erlaubt.
-
-**Verschieben, umbenennen, Quelle tauschen.** Eine ID kann im Objektspeicher nicht geändert werden. Verschieben heißt deshalb immer: neues Objekt anlegen, die Enum-Zugehörigkeiten übertragen, altes Objekt löschen. Diese Reihenfolge sorgt dafür, dass bei einem Fehler zwei Aliase statt keines übrig bleiben. Beim Tauschen der Quelle bleibt der Alias unverändert und verweist nur neu, was Sie wollen, wenn ein Gerät ausfällt. Siehe [Austauschen einer Quelle](#swapping-a-source).
-
-**Fehlende Stellen erraten.** Ein Gerät, das zu keinem Muster passt, ist oft kein unbekanntes Gerät - es fehlt lediglich eine Rolle. **Fehlende Stellen erraten** setzt Rollen im Entwurf und lässt den Detektor erneut entscheiden. Dies läuft nur bei Betätigung dieser Schaltfläche, niemals während der normalen Erkennung. Jede erratene Zeile wird markiert, und solange eine Vermutung unentschieden ist, bleiben die Schreib-Schaltflächen gesperrt. Nicht zu entscheiden gilt nicht mehr stillschweigend als Ja.
-
-![Der Testlauf](https://raw.githubusercontent.com/RicardoHipp/ioBroker.alias-workbench/main/docs/02-dry-run.png)
-
-*Der Probelauf vor dem Schreiben: elf Objekte, davon zehn neu, eines würde überschrieben - jeweils mit Ziel und Quelle.*
-
-**Ohne Probelauf wird nichts geschrieben.** Der Probelauf listet jedes Objekt auf, das erstellt, geändert oder entfernt würde, als vollständiges JSON. Für alles, was sich ändert, stellt er **Vorher und Nachher nebeneinander** dar, Zeile für Zeile, damit Sie sehen, *was* sich ändert, statt nur, *dass* sich etwas ändert. Die Reihenfolge der Felder und abschließende Kommas werden zuerst normalisiert, sonst leuchten fast alle Zeilen ohne Grund auf. Erst danach kann geschrieben werden. Existiert eine Quelle nicht, wird das Schreiben blockiert: Der js-controller merkt sich eine fehlende Quelle dauerhaft, und nur das Löschen und Neuanlegen des Objekts behebt dies.
+**Nichts wird ohne Testlauf geschrieben.** Der Testlauf listet jedes Objekt auf, das angelegt, geändert oder entfernt würde, als vollständiges JSON. Bei allem, was sich ändert, werden **Vorher und Nachher nebeneinander** dargestellt, Zeile gegen Zeile, sodass Sie sehen, _was_ sich ändert und nicht nur, _dass_ sich etwas ändert. Reihenfolge der Felder und nachgestellte Kommas werden zuerst normalisiert, sonst würden ohne Grund halb so viele Zeilen markiert. Erst danach können Sie schreiben. Existiert eine Quelle nicht, wird das Schreiben blockiert: Der js-controller merkt sich eine fehlende Quelle dauerhaft, und nur das Löschen und Neuanlegen des Objekts behebt das.
 
 ## Status
+
 ![Die Prüfungen](https://raw.githubusercontent.com/RicardoHipp/ioBroker.alias-workbench/main/docs/06-checks.png)
 
-Die Prüfungen laufen nebenher und verändern nichts. Hier schlägt eine davon fehl: Der Alias würde fertig aussehen, aber sein Schalter könnte nicht senden - das Veröffentlichen ist am MQTT-Befehlspunkt deaktiviert.
+_Die Prüfungen laufen parallel und verändern nichts. Hier schlägt eine davon fehl: Der Alias würde fertig aussehen, aber sein Schalter könnte nicht senden, weil das Veröffentlichen am MQTT-Befehlspunkt deaktiviert ist._
 
-Frühes Stadium. Verwendbar, aber noch nicht fertig.
-
-- Funktioniert als Admin-Tab; der Adapter selbst startet keinen Prozess (`mode: none`).
-
-Die Instanz existiert nur, um die Einstellungen zu tragen.
-
-- Oberfläche in allen elf Admin-Sprachen, jeweils 712 Schlüssel - ein Wörterbuch unter
-
-`admin/i18n/`, gemeinsam genutzt vom Tab und der Einstellungsseite. Eine unbekannte Sprache greift auf Englisch zurück
-
-- 16 mitgelieferte Vorlagen: elf Homematic, vier Tasmota, ein einfacher Messpunkt
-- **Fehlend:** „wer verwendet diesen Alias“ - vis-Views, Alexa- und Google-Namen können das nicht
-
-von hier aus durchsucht werden, daher warnt Sie ein Umbenennen, anstatt so zu tun, als sei die Suche vollständig. Das Exportieren einer Vorlage in eine Datei und das anschließende Einlesen funktioniert, ist aber der am wenigsten getestete Weg.
+- Die Anwendung läuft als Admin-Tab; der Adapter selbst startet keinen Prozess (`mode: none`). Die Instanz existiert nur, um die Einstellungen zu speichern.
+- Die Oberfläche ist in allen elf Admin-Sprachen verfügbar, mit einem einzigen Wörterbuch unter `admin/i18n/`, das vom Tab und von der Einstellungsseite gemeinsam genutzt wird. Eine unbekannte Sprache fällt auf Englisch zurück.
+- 16 mitgelieferte Vorlagen: elf für Homematic, vier für Tasmota und eine einfache Messstelle. Geräte anderer Adapter werden auch ohne Vorlage anhand ihrer Rollen erkannt; mit einer eigenen Vorlage ist das nächste Gerät derselben Art mit einem Klick angelegt.
+- **Grenzen der Suche "Referenziert in":** Datenpunktwerte werden nicht durchsucht (zum Beispiel eine als JSON gespeicherte Konfiguration), und IDs, die im Code zusammengesetzt werden (`'alias.0.' + room + '.Light'`), können durch keine Textsuche gefunden werden. Das Feld weist selbst darauf hin.
 
 ## Installation
-Öffnen Sie den ioBroker-Admin, wechseln Sie zu **Adapter**, suchen Sie nach **Alias Workbench** und legen Sie eine Instanz an. Laden Sie anschließend den Admin neu und wählen Sie im linken Menü **Alias Workbench** aus.
+
+Öffnen Sie die ioBroker-Admin-Oberfläche, gehen Sie zu **Adapter**, suchen Sie nach **Alias Workbench** und legen Sie eine Instanz an. Laden Sie danach die Admin-Oberfläche neu und wählen Sie **Alias Workbench** im linken Menü.
 
 ## Warum der Baum Geräte anzeigt, die nicht existieren
-Bei MQTT erstellt ioBroker nur Objekte für die Datenpunkte selbst. Ein Topic wie `SmartHome/Bastelzimmer/Gartenpumpe/stat/POWER` erzeugt ein Objekt für `stat.POWER` - die Ebene `Gartenpumpe` ist nur Teil eines Namens, kein Objekt.
 
-Der Type-Detector sucht jedoch nach einem `channel` oder `device`, unter dem er Datenpunkte gruppieren kann. Er findet keinen, daher erkennt er kein Gerät, und Alexa, Matter und Material haben nichts, woran sie sich anhängen könnten.
+Bei MQTT legt ioBroker nur Objekte für die Datenpunkte selbst an. Ein Topic wie `SmartHome/Bastelzimmer/Gartenpumpe/stat/POWER` erzeugt ein einziges Objekt für `stat.POWER` - die Ebene `Gartenpumpe` ist nur ein Teil des Namens, kein Objekt.
 
-Diese Lücke schließt der Alias: `alias.0.…Gartenpumpe` ist ein echter Channel mit passenden Rollen darunter. Die Workbench erlaubt es daher, einen solchen nicht existierenden Knoten im Baum auszuwählen und daraus ein Gerät aufzubauen.
+Der Typ-Detektor sucht jedoch nach einem `channel` oder `device`, unter dem er Datenpunkte gruppieren kann. Er findet keines und erkennt daher kein Gerät, sodass Alexa, Matter und Material nichts haben, woran sie sich anhängen können.
 
-## Welchen Beitrag ein bestehender Alias leistet
-![Ein vorhandener Alias im Bearbeitungsmodus](https://raw.githubusercontent.com/RicardoHipp/ioBroker.alias-workbench/main/docs/05-alias.png)
+Diese Lücke füllt der Alias: `alias.0.…Gartenpumpe` ist ein echter Kanal mit passenden Rollen darunter. Die Workbench erlaubt es Ihnen daher, einen nicht existierenden Knoten im Baum auszuwählen und daraus ein Gerät aufzubauen.
 
-*Ein Alias, der bereits existiert. Seine eigenen Rollen und Formeln haben Vorrang vor der Vorlage, die freien Slots des Lichtmusters sind unten aufgeführt, und die drei Verwaltungsschaltflächen erscheinen nur in diesem Modus.*
+## Was ein bestehender Alias beisteuert
 
-Wählen Sie eine Quelle, die bereits einen Alias hat, dann gewinnt der Alias. Rolle, Typ, Einheit, Wertliste, Beschriftung, Formeln, beide Quellen und die Ticks werden aus dem Gespeicherten übernommen - in **beiden** Ansichten, "create alias" und "edit alias".
+![Ein bestehender Alias im Bearbeitungsmodus](https://raw.githubusercontent.com/RicardoHipp/ioBroker.alias-workbench/main/docs/05-alias.png)
 
-Zuvor hatte dieselbe Zeile je nach Registerkarte eine unterschiedliche Rolle, und das Aktualisieren wirkte sich in jeder Registerkarte anders aus. Jetzt bewirkt das Aktualisieren für sich allein nichts mehr.
+_Ein Alias, der bereits existiert. Seine eigenen Rollen und Formeln haben Vorrang vor der Vorlage, die freien Steckplätze des Lichtmusters sind unten aufgelistet, und die drei Verwaltungsschaltflächen erscheinen nur in diesem Modus._
 
-Wenn die Vorlage etwas anderes verlangt, weist die Zeile darauf hin - *"Template: sensor.window"* - und eine Schaltfläche über der Liste bietet an, sie anzuwenden. Das ist ein Klick, niemals eine Nebenwirkung. Die Beschriftung ist davon ausgenommen: Der Anzeigename gehört demjenigen, der ihn eingegeben hat.
+Wählen Sie eine Quelle, die bereits einen Alias hat, gewinnt der Alias. Rolle, Typ, Einheit, Werteliste, Beschriftung, Formeln, beide Quellen und die Häkchen stammen aus dem Gespeicherten - und zwar in **beiden** Ansichten, "Alias anlegen" und "Alias bearbeiten".
 
-## Austauschen einer Quelle
-Ein Gerät geht kaputt und wird ersetzt. Der Alias soll genau so bleiben, wie er ist - gleiche ID, gleiche Aufzeichnung, gleicher Raum und gleiche Funktion - und nur auf ein anderes Ziel verweisen. **Quelle tauschen…** erledigt das und ändert nur `common.alias.id` pro Datenpunkt sowie `native.quelle` am Kanal.
+Früher trug dieselbe Zeile je nach Tab eine andere Rolle, und das Aktualisieren wirkte in jedem Tab anders. Jetzt ändert das Aktualisieren für sich allein nichts.
 
-Jeder Datenpunkt wird in drei Schritten abgeglichen, und der Dialog zeigt an, welcher Schritt verwendet wurde:
+Verlangt die Vorlage etwas anderes, zeigt die Zeile das an - _"Vorlage: sensor.window"_ - und eine Schaltfläche oberhalb der Liste bietet an, die Vorlage anzuwenden. Das ist ein Klick, niemals eine Nebenwirkung. Die Beschriftung ist davon ausgenommen: Der Anzeigename gehört dem, der ihn eingegeben hat.
 
-1. **gleicher relativer Pfad** unter dem neuen Gerät - `…ABC.1.STATE` → `…XYZ.1.STATE`
-2. **über die Vorlagenzeile** - findet `LOWBAT` auf einem Gerät, das es so schreibt
+## Eine Quelle austauschen
 
-`LOWBAT`, wo die alte Version `LOW_BAT` lautete
+Ein Gerät geht kaputt und wird ersetzt. Der Alias soll dabei genau so bleiben, wie er ist - gleiche ID, gleiche Aufzeichnung, gleicher Raum und gleiche Funktion - und nur auf eine andere Stelle verweisen. **Quelle tauschen…** erledigt genau das und ändert nur `common.alias.id` pro Datenpunkt sowie `native.quelle` am Kanal.
 
-3. **guessed** aus Name oder Rolle abgeleitet - bewusst schwach gehalten und als **guessed** gekennzeichnet, damit
+Jeder Datenpunkt wird in drei Schritten zugeordnet, und der Dialog zeigt an, welcher Schritt verwendet wurde:
 
-Sie prüfen es.
+1. **gleicher relativer Pfad** unterhalb des neuen Geräts - `…ABC.1.STATE` → `…XYZ.1.STATE`
+2. **über die Vorlagenzeile** - findet `LOWBAT` auf einem Gerät, das es als `LOWBAT` schreibt, wo das alte `LOW_BAT` sagte
+3. **geraten** anhand von Name oder Rolle - bewusst schwach, und als **geraten** markiert, damit Sie es prüfen
 
-Zeilen ohne jede Übereinstimmung werden rot markiert und bieten eine Checkbox an: *diesen Punkt beim Tauschen entfernen*. Bleibt sie unangekreuzt, bleibt der Punkt erhalten und zeigt weiterhin auf die alte Quelle - das ist zulässig, aber sichtbar.
+Zeilen ganz ohne Treffer werden rot und bieten ein Kontrollkästchen an: _diesen Punkt beim Tauschen entfernen_. Lassen Sie es unangekreuzt, bleibt der Punkt bestehen und zeigt weiterhin auf die alte Quelle - erlaubt, aber sichtbar.
 
-Zwei Dinge behandelt der Dialog besonders sorgfältig. Er nennt die alte Quelle auch dann, wenn das Gerät <b>nicht mehr vorhanden</b> ist, denn das ist der Normalfall bei „Gerät defekt". Und er warnt dort, wo die neue Quelle anders misst: <i>"Achtung: ACTUAL: value range 0..100 → 0..255"</i>. Der Alias behält seine Formeln bei. Zählt das neue Gerät anders, sind die Zahlen danach falsch, und nichts anderes würde Sie darauf aufmerksam machen.
+Zwei Dinge prüft der Dialog besonders sorgfältig. Er nennt die alte Quelle auch dann, wenn das Gerät **nicht mehr vorhanden** ist - das ist der Normalfall bei "Gerät defekt". Und er warnt, wenn die neue Quelle anders misst: _"Achtung: ACTUAL: Wertebereich 0..100 → 0..255"_. Der Alias behält seine Formeln; zählt das neue Gerät anders, stimmen die Zahlen danach nicht mehr, und sonst würde Sie nichts darauf hinweisen.
 
 ## Raum und Funktion
-Beide liegen in `enum.rooms.*` / `enum.functions.*`, nicht auf dem Objekt - damit ist dies die einzige Stelle, an der die Workbench außerhalb von `alias.` schreibt. Außerhalb dieses Namensraums wird nichts anderes jemals verändert.
 
-Der Vorschlag ergibt sich aus folgenden Angaben, in dieser Reihenfolge: dem Raum, der bereits der Quelle oder einem ihrer Kanäle zugeordnet ist, dem Gerätenamen (`FK_Max_Spielzimmer` → `Max_Spielzimmer`) und dem Zielordner. Die Funktion stammt aus dem Feld `enumFunction` der Vorlage oder, wenn die Vorlage kein solches Feld hat, aus dem erkannten Typ.
+Beides liegt in `enum.rooms.*` / `enum.functions.*`, nicht am Objekt - deshalb schreibt die Workbench an dieser einen Stelle außerhalb von `alias.`. Alles andere außerhalb dieses Namensraums wird niemals angefasst.
 
-Der Admin liefert 62 Funktions- und 58 Raumvorlagen aus, jeweils mit einem Bild. Die Workbench kopiert sie nicht, sondern liest sie zur Laufzeit direkt aus dem eigenen Paket des Admins aus. Dadurch gibt es nie zwei Listen, die mit der Zeit auseinanderdriften. Schlägt das fehl, zeigt das Feld stillschweigend nur die vorhandenen Einträge an und vermerkt dies in der letzten Zeile, anstatt ohne ersichtlichen Grund leer zu wirken.
+Der Vorschlag stammt der Reihe nach von: dem Raum, der bereits an der Quelle oder einem ihrer Kanäle hinterlegt ist, dem Gerätenamen (`FK_Max_Spielzimmer` → `Max_Spielzimmer`), dem Zielordner. Die Funktion kommt aus dem Feld `enumFunction` der Vorlage oder, wenn die Vorlage keines hat, aus dem erkannten Typ.
 
-**Das Bild wird vor dem Schreiben angezeigt.** Neben jedem der beiden Felder steht das Bild des gewählten Enums: ausgefüllt, wenn bereits einer gespeichert ist, verblasst mit einer kleinen Ecke **neu**, wenn die Workbench beim Schreiben einen hinzufügen würde, und gar nichts, wenn der Katalog den Namen nicht kennt oder der Schalter ausgeschaltet ist. So ist die Einstellungsseite direkt in der Zeile sichtbar, anstatt sie aus einem Probelauf erraten zu müssen.
+Der Admin liefert 62 Funktions- und 58 Raumvorlagen, jeweils mit Bild. Die Workbench kopiert sie nicht; sie liest sie zur Laufzeit aus dem eigenen Bundle des Admins aus, sodass nie zwei Listen auseinanderlaufen. Schlägt das fehl, zeigt das Feld stillschweigend nur das an, was tatsächlich vorhanden ist, und vermerkt dies in der letzten Zeile, statt ohne ersichtlichen Grund leer zu wirken.
+
+**Das Bild wird angezeigt, bevor es geschrieben wird.** Neben jedem der beiden Felder steht das Bild der gewählten Aufzählung: ausgefüllt, wenn bereits eines gespeichert ist, verblasst mit einer kleinen Ecke **neu**, wenn die Werkbank beim Schreiben eines hinzufügen würde, und gar nichts, wenn der Katalog den Namen nicht kennt oder der Schalter ausgeschaltet ist. Die Einstellungsseite ist so direkt in der Zeile sichtbar, statt aus einem Probelauf erraten werden zu müssen.
 
 ## Einstellungen
-Die Instanz hat keinen Prozess; ihre Einstellungen bestimmen nur, wie die Workbench schreibt.
-Vier Schalter, alle standardmäßig aktiviert - und falls `native` vollständig fehlt, gelten dieselben Standardwerte, anstatt dass alles als deaktiviert gilt:
 
-| Schalter | Funktion |
-|---|---|
-| `ikonRaeume` | fehlendes Bild zu einem **Raum** hinzufügen |
-| `ikonErsetzen` | Ersetzen Sie auch einen Eintrag, der kein Bild ist. Die Standardräume von ioBroker enthalten `icon: "Bedroom"` - ein bloßes Wort, das als defektes Kästchen dargestellt wird |
-| `vorlagenVomAdmin` | Raum- und Funktionsvorlagen des Admins überhaupt anbieten |
-| `vorlagenVomAdmin` | überhaupt die Raum- und Funktionsvorlagen des Admins anbieten |
+Die Instanz hat keinen Prozess; ihre Einstellungen bestimmen nur, wie die Werkbank schreibt. Vier Schalter, alle standardmäßig eingeschaltet - und wenn `native` völlig fehlt, gelten dieselben Standardwerte, statt dass alles als ausgeschaltet zählt:
 
-Die Registerkarte liest sie **einmal beim Laden** ein. Nach dem Speichern laden Sie die Registerkarte neu.
+| Schalten           | Was es tut                                                                                                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ikonRaeume`       | ein fehlendes Bild zu einem **Raum** hinzufügen                                                                                                                          |
+| `ikonFunktionen`   | dasselbe für eine **Funktion**                                                                                                                                           |
+| `ikonErsetzen`     | auch einen Eintrag ersetzen, der kein Bild ist. Die Standardräume von ioBroker enthalten `icon: "Bedroom"` - ein bloßes Wort, das als defektes Kästchen dargestellt wird |
+| `vorlagenVomAdmin` | die Raum- und Funktionsvorlagen des Admins überhaupt anbieten                                                                                                            |
+
+Der Tab liest sie **einmal beim Laden**. Nach dem Speichern laden Sie den Tab neu.
 
 ## Was die mitgelieferten Vorlagen abdecken
-Der Adapter bringt sechzehn Vorlagen mit. Vier für Tasmota, einen einfachen Messpunkt - und elf für Homematic, wo das Interessante nicht ist, dass eine Vorlage passt, sondern dass die **richtige** passt. Die Geräte sehen sich in den Daten ähnlich; was sie unterscheidet, ist jeweils ein einzelner Datenpunkt:
 
-| Unterscheidbar an | Welches ist welches |
-|---|---|
-| `1.WORKING` | Schaltaktor, kein Fensterkontakt - beide haben `1.STATE` |
-| `1.LEVEL_REAL` gegenüber `1.STOP` | Dimmer gegenüber Rollladen - beide haben `1.LEVEL` |
-| `1.ERROR` | klassischer Fensterkontakt vs. HmIP, der aus einer Zahl einen Booleanwert berechnet |
-| `0.SABOTAGE` | erforderlich für den HmIP-Kontakt. Ohne diese Angabe passten `1.STATE` + `0.LOW_BAT` auf zwölf Geräte, acht davon Aktoren |
-| `1.LEVEL` / `1.HUMIDITY` / `4.SECTION` | Heizkörperventil vs. Wandthermostat vs. Heizgruppe |
-| `1.TEMPERATURE` vs `1.ACTUAL_TEMPERATURE` | ein einfacher Sensor vs etwas, das zusätzlich einen Wert setzt |
-| `1.TEMPERATURE` vs. `1.ACTUAL_TEMPERATURE` | ein reiner Sensor vs. etwas, das zusätzlich einen Wert setzt |
+Der Adapter bringt sechzehn Vorlagen mit. Vier für Tasmota, einen für einen einfachen Messpunkt - und elf für Homematic, wo das Interessante nicht ist, dass eine Vorlage passt, sondern dass die **richtige** passt. Die Geräte sehen in den Daten ähnlich aus; was sie unterscheidet, ist jeweils ein einziger Datenpunkt:
 
-Die eigenen Empfänger der CCU - `HM-RCV-50`, `HmIP-RCV-50`, `RPI-RF-MOD` - passen absichtlich auf nichts. Fünfzig blanke `LEVEL`-Kanäle sind kein Gerät.
+| Unterschieden nach                               | Was ist was                                                                                                      |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `1.WORKING`                                      | Schaltaktor, kein Fensterkontakt - beide haben `1.STATE`                                                         |
+| `2.STATE`                                        | Mehrkanal-Aktor; die Einkanal-Vorlage lehnt ab, wenn dieser vorhanden ist                                        |
+| `1.LEVEL_REAL` gegenüber `1.STOP`                | Dimmer gegenüber Rollladen - beide haben `1.LEVEL`                                                               |
+| `1.ERROR`                                        | klassischer Fensterkontakt gegenüber HmIP, der einen booleschen Wert aus einer Zahl berechnet                    |
+| `0.SABOTAGE`                                     | für den HmIP-Kontakt erforderlich. Ohne ihn passten `1.STATE` + `0.LOW_BAT` auf zwölf Geräte, acht davon Aktoren |
+| `1.LEVEL` / `1.HUMIDITY` / `4.SECTION`           | Heizkörperventil gegenüber Wandthermostat gegenüber Heizgruppe                                                   |
+| `1.TEMPERATURE` gegenüber `1.ACTUAL_TEMPERATURE` | ein einfacher Sensor gegenüber einem, der außerdem einen Wert setzt                                              |
 
-Wenn eine Vorlage abgelehnt wird, nennt der Picker den Grund: *"1.LEVEL missing"*, nicht *"does not fit"*. Ein Grund, auf den Sie nicht reagieren können, ist kein Grund.
+Die eigenen Empfänger der CCU - `HM-RCV-50`, `HmIP-RCV-50`, `RPI-RF-MOD` - passen absichtlich auf nichts. Fünfzig nackte `LEVEL`-Kanäle sind kein Gerät.
 
-**Zur Verbrauchsrolle.** Vier Vorlagen (`messpunkt`, `tasmota-lampe`, `tasmota-mehrfach`, `tasmota-steckdose`) weisen der Zeile `CONSUMPTION` die Rolle `value.energy.consumed` zu. Das ist die richtige: Die Einheit ist Wh, also **Energie** und nicht Leistung, daher gehört sie unter `value.energy.*` und nicht zu den Watt in `value.power.*`. Genau deshalb ist `value.power.consumption` im ioBroker [Liste der Datenpunkt-Rollen](https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/dev/stateroles.md) durchgestrichen.
+Wird eine Vorlage abgelehnt, nennt die Auswahl den Grund: _"1.LEVEL fehlt"_, nicht _"passt nicht"_. Ein Grund, auf den Sie nicht reagieren können, ist kein Grund.
 
-Bis einschließlich `@iobroker/type-detector` 6.0.2 gab es ohnehin keine Wahl: Das Muster `consumption` erkannte `CONSUMPTION` nur mit der durchgestrichenen Rolle, und ein Datenpunkt mit der korrekten Rolle fiel stillschweigend aus dem erkannten Gerät heraus. Gemeldet als [Issue 334](https://github.com/ioBroker/ioBroker.type-detector/issues/334), behoben in PR 339, und seit 6.0.3 akzeptiert die Stelle beide (`/^value\.(energy\.consumed|power\.consumption)$/`).
+**Zur Rolle Verbrauch.** Vier Vorlagen (`messpunkt`, `tasmota-lampe`, `tasmota-mehrfach`, `tasmota-steckdose`) geben der Zeile `CONSUMPTION` die Rolle `value.energy.consumed`. Das ist die richtige: Die Einheit ist Wh, also **Energie** und nicht Leistung, und gehört daher unter `value.energy.*` statt zu den Watt in `value.power.*`. Genau deshalb ist `value.power.consumption` in der [Liste der Zustandsrollen](https://github.com/ioBroker/ioBroker.docs/blob/master/docs/en/dev/stateroles.md) von ioBroker durchgestrichen.
 
-**Einen Alias mit einem älteren Detektor zu lesen, verfehlt seinen Zweck.** Betroffen ist nicht die Workbench, sondern jeder Adapter, der den Alias liest. Jeder bringt dabei seine **eigene** Detektorversion mit, manche über npm, manche fest in sein Frontend eingebaut, wo kein `package.json` sie verrät. Gemessen an einem Live-System am 14.10.2026:
+Bis `@iobroker/type-detector` 6.0.2 gab es ohnehin keine Wahl: Das Muster `consumption` erkannte `CONSUMPTION` nur mit der durchgestrichenen Rolle, und ein Punkt mit der korrekten fiel stillschweigend aus dem erkannten Gerät heraus. Gemeldet als [Issue 334](https://github.com/ioBroker/ioBroker.type-detector/issues/334), behoben in PR 339; seit 6.0.3 akzeptiert die Stelle beides (`/^value\.(energy\.consumed|power\.consumption)$/`).
 
-| Leser | Version | akzeptiert `value.energy.consumed`? |
-| `iobroker.admin`, Geräte-Manager | in ein Frontend-Asset eingebettet | nein - das Bundle enthält nur `value\.power\.consumption` |
-| `iobroker.devices` | in ein Frontend-Asset eingebettet | nein, ebenso |
-| `iobroker.matter` | 5.0.15 über npm | nein, `/^value\.power\.consumption$/` |
-| `@iobroker/mcp-server` | 6.0.1 über npm | nein, gleiche Zeile |
-| `iobroker.hm-rpc` | 4.6.4, oberste Ebene | nein - aber es liest Aliase nicht |
-| `iobroker.hm-rpc` | 4.6.4, oberste Ebene | nein - aber es liest keine Aliase |
+**Wer einen solchen Alias mit einem älteren Detektor liest, verliert den Punkt.** Betroffen ist nicht die Werkbank, sondern jeder Adapter, der den Alias liest - und jeder bringt seine **eigene** Detektorversion mit, manche über npm, manche in sein Frontend eingebacken, wo kein `package.json` sie verrät. Gemessen an einem Live-System am 14.10.2026:
 
-Dies wurde am Muster selbst gemessen und nicht an einer Versionsnummer: In beiden fertig erstellten Bundles taucht `energy.consumed` nirgends auf. Die Auswertung fehlt dort daher, bis der Lese-Adapter nachzieht. Bestehende Aliase mit der alten Rolle werden überall weiterhin erkannt, der Ausdruck akzeptiert sie also weiterhin. In jeder der vier Zeilen steht der Grund in einem Feld `_role`.
+| Leser                              | Version                           | akzeptiert `value.energy.consumed`?                       |
+| ---------------------------------- | --------------------------------- | --------------------------------------------------------- |
+| `iobroker.admin`, Geräteverwaltung | in ein Frontend-Asset eingebacken | nein - das Bundle enthält nur `value\.power\.consumption` |
+| `iobroker.devices`                 | in ein Frontend-Asset eingebacken | nein, ebenso                                              |
+| `iobroker.matter`                  | 5.0.15 über npm                   | nein, `/^value\.power\.consumption$/`                     |
+| `@iobroker/mcp-server`             | 6.0.1 über npm                    | nein, gleiche Linie                                       |
+| `iobroker.hm-rpc`                  | 4.6.4, oberste Ebene              | nein - liest aber keine Aliase                            |
+
+Gemessen wurde am Muster selbst und nicht an einer Versionsnummer: In beiden eingebackenen Bundles erscheint `energy.consumed` nirgends. Der Verbrauch fehlt dort also, bis der lesende Adapter nachzieht. Bestehende Aliase mit der alten Rolle bleiben überall erkannt, der Ausdruck akzeptiert sie weiterhin. Jede der vier Zeilen nennt den Grund in einem Feld `_role`.
 
 ### Rollenwissen neben den Zeilen
-Eine Vorlage kann `extraPoints` enthalten: Rollen für Datenpunkte, die keine eigene Zeile erhalten. Ohne diese Angabe zeigte "alle Datenpunkte des Geräts" bei den meisten Zeilen <i>keine Rolle</i> an, weil hm-rpc das Feld einfach leer lässt. Eine Wildcard `*.NAME` gilt pro Kanal, sodass `2.LEVEL` und `3.RAMP_TIME` abgedeckt sind, ohne dass jeder Kanal einzeln aufgeführt werden muss. Es ändert nichts daran, welche Vorlage gewinnt - nur die Rohzeilen werden angereichert.
+
+Eine Vorlage kann `extraPoints` enthalten: Rollen für Datenpunkte, die keine eigene Zeile bekommen. Ohne sie zeigte "alle Datenpunkte des Geräts" bei den meisten Zeilen _keine Rolle_, weil hm-rpc das Feld einfach leer lässt. Ein `*.NAME`-Platzhalter wirkt pro Kanal, sodass `2.LEVEL` und `3.RAMP_TIME` abgedeckt sind, ohne jeden Kanal einzeln aufzulisten. Das ändert nichts daran, welche Vorlage gewinnt - angereichert werden nur die Rohzeilen.
 
 ## Eigene Vorlagen speichern
-Die Schaltfläche **Als Vorlage speichern …** verwandelt das gerade betrachtete Gerät wieder in eine Vorlage. Pfade werden relativ zum Gerät, `JSON.parse(val).ENERGY.Power` wird wieder zu `jsonField: "ENERGY.Power"`, und Rollen, Einheiten und Formeln bleiben erhalten.
 
-Was eine Vorlage allein nicht wissen kann, ist, welche Datenpunkte ein Gerät zu genau diesem Gerätetyp machen. Dabei handelt es sich um eine Aussage über alle zukünftigen Geräte, daher fragt der Dialog:
+Die Schaltfläche **Als Vorlage speichern …** macht das gerade betrachtete Gerät wieder zu einer Vorlage. Pfade werden relativ zum Gerät, `JSON.parse(val).ENERGY.Power` wird wieder zu `jsonField: "ENERGY.Power"`, und Rollen, Einheiten und Formeln bleiben erhalten.
 
-- **Erforderliche Datenpunkte** - vorgeschlagen (alles mit einem Schreibpfad wird benötigt durch
+Was eine Vorlage von sich aus nicht wissen kann, ist, **welche Datenpunkte ein Gerät zu genau dieser Art von Gerät machen**. Das ist eine Aussage über alle künftigen Geräte, deshalb fragt der Dialog nach:
 
-default), von Ihnen mit einem Häkchen pro Zeile entschieden. Jeder zusätzlich geforderte Punkt macht die Vorlage gleichzeitig präziser, aber auch brüchiger.
+- **erforderliche Datenpunkte** - vorgeschlagen (alles mit einem Schreibpfad ist standardmäßig erforderlich), von Ihnen mit einem Häkchen pro Zeile entschieden. Jeder zusätzliche erforderliche Punkt macht die Vorlage genauer und zugleich spröder.
+- **Inhaltsprüfungen** - werden überall vorgeschlagen, wo ein JSON-Feld gelesen wird. Genau das unterscheidet "Steckdose" von "Steckdose mit Messung", daher werden sie angeboten, aber nicht angehakt.
+- **Namenshinweis** - wird nie abgeleitet. Ein Namenshinweis dient ausschließlich dazu, Gleichstände zwischen Vorlagen aufzulösen, die gleich gut passen; MQTT kann eine Lampe nicht von einem PC unterscheiden.
+- **Mehrere Ausgänge** - ein Haken plus die Nummer, die diesen Ausgang kennzeichnet. `stat.POWER1` wird dann zu `stat.POWER%N%`; ersetzt wird nur am Ende eines Pfadsegments, damit `ENERGY.Power` unverändert bleibt. Verweist der Entwurf noch auf die anderen Ausgänge, weist der Dialog darauf hin: Eine solche Vorlage würde dann nur genau auf dieses eine Gerät passen.
+- **Darf nicht existieren** - Datenpunkte, deren Vorhandensein die Vorlage ausschließt.
 
-- **Inhaltsprüfungen** - überall dort vorgeschlagen, wo ein JSON-Feld gelesen wird. Das ist, was
+Anschließend zeigt der Probelauf, was die Erkennung tatsächlich erfasst, bevor etwas gespeichert wird.
 
-unterscheidet "socket" von "socket with metering", daher wird es angeboten, aber nicht angehakt.
+### Vorlagen verwalten
 
-- **Namenshinweis** - wird nie abgeleitet. Er dient nur dazu, Gleichstände zwischen passenden Vorlagen aufzulösen.
+Die dritte Ansicht neben **Quellen** und **Aliasen** ist **Vorlagen**: Dort sehen Sie jede Vorlage mit ihrer Erkennung, ihren Datenpunkten, einem dauerhaften Probelauf und dem rohen JSON. Alles, was eine eigene Vorlage betrifft, lässt sich dort ändern: Name, Rang, Namenshinweis, die erforderlichen und die ausgeschlossenen Datenpunkte sowie jeder einzelne Datenpunkt selbst - ein Klick auf eine Zeile öffnet dessen Rolle, Typ, Einheit, Pfade, Formeln und Markierungen. Datenpunkte lassen sich hinzufügen und entfernen. Der Probelauf darunter reagiert auf jede Änderung, sodass Sie sehen, welche Auswirkung eine Bearbeitung auf die Erkennung hat, bevor Sie speichern.
 
-genauso gut; MQTT kann eine Lampe nicht von einem PC unterscheiden.
+Mitgelieferte Vorlagen lassen sich nicht bearbeiten - so bleiben sie immer in dem Zustand, in dem sie ausgeliefert wurden. _Bearbeitbare Kopie erstellen_ legt Ihnen eine Kopie unter derselben ID an, die das Original überdeckt; löschen Sie diese Kopie, erscheint die mitgelieferte Vorlage wieder. _Duplizieren_ bei einer eigenen Vorlage vergibt ihr eine neue ID, für eine Variante, die neben dem Original steht, statt es zu ersetzen.
 
-- **mehrere Ausgänge** - ein Häkchen plus die Nummer, die diesen Ausgang identifiziert.
+Der Import akzeptiert eine Vorlage pro Datei, und zwar exakt im Format unter `admin/vorlagen/`. Beim Import wird nichts gespeichert: Die Datei erscheint zunächst als Vorschau, mit einer Zeile, die angibt, was das Speichern bewirken würde - anlegen, die eigene Version ersetzen oder eine mitgelieferte überdecken.
 
-`stat.POWER1` wird dann zu `stat.POWER%N%` und nur am Ende eines Pfadsegments ersetzt, sodass `ENERGY.Power` unverändert bleibt. Wenn der Entwurf noch auf die anderen Ausgaben verweist, weist der Dialog darauf hin: Eine solche Vorlage würde immer nur zu diesem einen Gerät passen.
-
-- **darf nicht existieren** - Datenpunkte, deren Vorhandensein die Vorlage ausschließt.
-
-Dann zeigt der Testlauf, was die Erkennung tatsächlich erfasst, bevor etwas gespeichert wird.
-
-### Verwaltung
-Die dritte Ansicht neben **Sources** und **Aliases** ist **Templates**: Hier finden Sie jede Vorlage mit ihrer Erkennung, ihren Datenpunkten, einem dauerhaft verfügbaren Test und dem rohen JSON. Alles, was eine Ihrer Vorlagen betrifft, lässt sich dort ändern: Name, Rang, Namenshinweis, die erforderlichen und verbotenen Datenpunkte sowie jeder einzelne Datenpunkt selbst. Ein Klick auf eine Zeile öffnet dessen Rolle, Typ, Einheit, Pfade, Formeln und Flags. Datenpunkte lassen sich hinzufügen und entfernen. Der Test unten reagiert auf jede Änderung, sodass Sie vor dem Speichern sehen, welche Auswirkung eine Bearbeitung auf die Erkennung hat.
-
-Ausgelieferte Vorlagen können nicht bearbeitet werden - so bleiben sie immer in dem Zustand, in dem sie ausgeliefert wurden. *Editierbare Kopie erstellen* legt eine Kopie mit derselben ID an, die das Original überdeckt. Wird diese Kopie gelöscht, erscheint die ausgelieferte Vorlage wieder.
-*Duplizieren* bei einer eigenen Vorlage vergibt eine neue ID. So entsteht eine Variante, die neben dem Original steht, statt es zu ersetzen.
-
-Der Import akzeptiert pro Datei genau eine Vorlage, und zwar in exakt dem Format unter `admin/vorlagen/`. Beim Import wird nichts gespeichert: Die Datei erscheint zunächst als Vorschau, mit einer Zeile, die angibt, was das Speichern bewirken würde: eine Vorlage anlegen, Ihre eigene Version ersetzen oder eine mitgelieferte Vorlage überschatten.
-
-Ihre Vorlagen liegen in `native.vorlagen` des Instanz-Objekts, sodass sie `iobroker upload` und Adapter-Updates überstehen und Teil eines Backitup-Backups sind. Eine eigene Vorlage mit derselben `id` wie eine mitgelieferte überdeckt diese. Speicher- und Austauschformat sind dasselbe JSON, daher kann eine gut gelungene Vorlage unverändert in das Paket übernommen werden.
+Ihre Vorlagen liegen in `native.vorlagen` des Objekts der Instanz, sodass sie `iobroker upload` und Adapter-Updates überdauern und Teil eines Backitup-Backups sind. Hat eine eigene Vorlage dieselbe `id` wie eine mitgelieferte, überdeckt sie diese. Speicher- und Austauschformat sind dasselbe JSON, daher kann eine gelungene Vorlage unverändert in das Paket übernommen werden.
 
 ### Wie eine Vorlage ausgewählt wird
-Wenn mehrere Vorlagen passen, wird der Gewinner in folgender Reihenfolge ermittelt:
 
-1. **wie viele Datenpunkte die Vorlage tatsächlich verifiziert hat** - benötigte Punkte, pro
+Passen mehrere Vorlagen, entscheidet folgende Reihenfolge über den Sieger:
 
-Ausgabe für Geräte mit mehreren Ausgängen, plus Inhaltsprüfungen, die den Wert true ergaben
+1. **wie viele Datenpunkte die Vorlage tatsächlich verifiziert hat** - erforderliche Punkte, bei Geräten mit mehreren Ausgängen je Ausgang, plus Inhaltsprüfungen, die positiv ausfielen
+2. **der Namenshinweis**, bei Übereinstimmung
+3. **eine eigene Vorlage** vor einer mitgelieferten
+4. ** `priority` **, damit dasselbe Gerät immer auf die gleiche Weise erkannt wird
 
-2. **der Namenshinweis**, falls er zutrifft
-3. **eigene Vorlage** statt einer mitgelieferten
-4. ** `priority` **, damit dasselbe Gerät immer auf dieselbe Weise erkannt wird
+Die Reihenfolge ist wichtig. Dass zuerst die Belege gezählt werden, verhindert, dass eine absichtlich erstellte Vorlage gegen eine mitgelieferte verliert, deren Stichwort zufällig im Gerätenamen vorkommt.
 
-Die Reihenfolge ist wichtig. Wenn Sie zuerst die Belege zählen, verliert eine bewusst erstellte Vorlage nicht gegen eine ausgelieferte, deren Wort zufällig im Gerätenamen vorkommt.
+Beachten Sie, was Schritt 3 für Aktualisierungen bedeutet: Eine eigene Vorlage **kann von einer mitgelieferten Vorlage bei `priority` nicht überholt werden**. Dieser Schritt steht in der Reihenfolge über `priority`, sodass keine künftige Version dieses Adapters einer Vorlage, die Sie erstellt haben, ein Gerät unbemerkt wegnehmen kann. `priority` entscheidet nur bei Gleichstand zwischen Vorlagen derselben Herkunft. Deshalb wird eine neue eigene Vorlage auch nur innerhalb der eigenen Vorlagen nummeriert; die mitgelieferten Nummern werden dabei vollständig ignoriert.
 
-Beachten Sie, was Schritt 3 für Aktualisierungen bedeutet: Eine Ihrer Vorlagen kann bei `priority` nicht von einer mitgelieferten Vorlage verdrängt werden. Dieser Schritt steht in der Reihenfolge über `priority`, sodass keine künftige Version dieses Adapters einer von Ihnen erstellten Vorlage unbemerkt ein Gerät wegnehmen kann. `priority` entscheidet nur bei Gleichstand zwischen Vorlagen derselben Herkunft. Deshalb wird eine neue Vorlage von Ihnen aus Ihren eigenen Vorlagen nummeriert und die mitgelieferten Nummern werden vollständig ignoriert.
+Eine mitgelieferte Vorlage kann bei Schritt 1 trotzdem gewinnen, indem sie streng mehr Datenpunkte verifiziert. Das ist beabsichtigt: Mehr Belege sollen gewinnen. Es betrifft nur Geräte, die Sie noch nicht angelegt haben, denn ein fertiggestellter Alias speichert die Vorlage, aus der er stammt, und behält sie bei.
 
-Eine mitgelieferte Vorlage kann bei Schritt 1 trotzdem gewinnen, indem sie mehr Datenpunkte verifiziert. Das ist beabsichtigt - mehr Nachweise sollten gewinnen - und betrifft nur Geräte, die Sie noch nicht angelegt haben: Ein fertiggestellter Alias vermerkt die Vorlage, aus der er stammt, und behält sie bei.
+## Was eine Vorlage standardmäßig anhakt
 
-## Was ein Template standardmäßig ankreuzt
-Ob ein Datenpunkt einen Slot im Type-Detector-Muster hat, ist **nicht** das Kriterium. Das entscheidet nur, *wo* der Punkt landet: innerhalb des Geräts oder in einem separaten Info-Gerät. Es sagt nichts darüber aus, ob ihn jemand braucht. Das `thermostat`-Muster hat 24 Slots, `socket` hat 14. Alles, was jemals in einem solchen Gerät stehen könnte, ist dort aufgelistet, bis hin zu Frequenz und Scheinleistung.
+Ob ein Datenpunkt einen Platz im Typerkennungs-Muster hat, ist **nicht** das Kriterium. Das entscheidet nur, _wo_ der Punkt landet: innerhalb des Geräts oder in einem separaten Info-Gerät. Ob jemand ihn braucht, sagt es nichts aus. Das Muster `thermostat` hat 24 Plätze, `socket` hat 14; dort ist alles aufgeführt, was jemals in einem solchen Gerät stehen könnte, bis hin zu Frequenz und Scheinleistung.
 
-Das Kriterium ist der Zweck: **Markieren Sie, was Sie benötigen, um das Gerät zu bedienen und um zu erkennen, wenn etwas nicht stimmt.** Sollwert, Istwert und die Signale, die auf einen Fehler hinweisen - `LOWBAT`, `UNREACH`.
+Das Kriterium ist der Zweck: **Haken Sie an, was Sie zum Betrieb des Geräts brauchen und um zu bemerken, wenn etwas nicht stimmt.** Sollwert, Istwert und die Signale, die einen Ausfall ankündigen: `LOWBAT`, `UNREACH`.
 
-Nicht angehakt lassen: Diagnosen. Signalstärke, Betriebszeit, Anlaufzeiten, Sperrflags. Sie setzen diese Haken, wenn Sie einem Problem nachgehen.
+Nicht angehakt werden Diagnosewerte: Signalstärke, Betriebszeit, Rampenzeiten, Sperrmarkierungen. Diese haken Sie an, wenn Sie einem Problem nachgehen.
 
-Die Batteriespannung gehört eigentlich in die erste Gruppe - sie sinkt über Wochen hinweg sichtbar ab, während `LOW_BAT` erst umspringt, wenn der Wechsel bereits fällig ist.
-Sie bleibt trotzdem unangekreuzt, weil der Detektor dafür keinen Platz vorsieht. Muster werden aus zwei gemeinsamen Gruppen zusammengesetzt:
+Die **Batteriespannung** scheint in die erste Gruppe zu gehören: Sie sinkt über Wochen sichtbar, während `LOW_BAT` erst umschaltet, wenn der Wechsel ohnehin fällig ist. Trotzdem bleibt sie unangehakt, weil der Detektor keinen Platz dafür hat. Muster werden aus zwei gemeinsamen Gruppen zusammengesetzt:
 
 ```
 maintenance  WORKING UNREACH LOWBAT MAINTAIN ERROR DIRECTION
@@ -297,24 +304,20 @@ metering     ELECTRIC_POWER CURRENT VOLTAGE CONSUMPTION
              FREQUENCY SPEED POWER            value.voltage   unit V
 ```
 
-`VOLTAGE` steht zwischen Strom und Verbrauch: Es ist die **Netzspannung eines Messgeräts**, nicht die Zellenspannung eines Sensors. Ein Fenstersensor hat überhaupt keine Messgruppe, weshalb er keinen Spannungs-Datenpunkt besitzt. `BATTERY` ist dagegen der Datenpunkt, den er tatsächlich hat, und er steht für einen Prozentwert. Volt in einen der beiden Datenpunkte zu schreiben ist falsch, daher wird der Punkt angeboten und weggelassen.
+`VOLTAGE` steht zwischen Strom und Verbrauch: Es ist die **Netzspannung eines Messgeräts**, nicht die Zellspannung eines Sensors. Ein Fensterkontakt hat keine Messgruppe und damit auch keinen Spannungsplatz; der vorhandene Platz, `BATTERY`, bedeutet einen Prozentwert. Volt in einen der beiden zu schreiben, ist falsch, deshalb wird der Punkt angeboten und weggelassen.
 
-Zwei Dinge setzen das außer Kraft:
+Zwei Dinge setzen diese Regel außer Kraft:
 
-- Ein Punkt, der **dieselbe Quelle** liest wie ein bereits abgehakter, wird nie
-
-Angehakt. Andernfalls steht derselbe Wert zweimal im Alias, und die siebte Prüfung meldet ihn zu Recht. Homematic-Schaltaktoren haben keinen separaten Rückmeldewert - `1.STATE` ist beides -, daher bleibt deren `ON_ACTUAL` ausgeschaltet.
-
-- Wo der Zweck "tick" angibt, das Muster aber **keinen Slot** hat, wägen Sie es ab: der
-
-Der Punkt landet in einem Info-Gerät neben dem echten. Für einen einzelnen Wert lohnt sich das selten, und die Vorlage `note` muss darauf hinweisen. Und prüfen Sie, was ein Slot **bedeutet**, bevor Sie ihn verwenden - ein passender Name ist kein passender Zweck, wie der Spannungsfall oben zeigt.
+- Ein Datenpunkt, der dieselbe **Quelle** liest wie ein bereits angehakter, wird nie angehakt. Andernfalls stünde derselbe Wert zweimal im Alias, und die siebte Prüfung meldet dies zu Recht. Homematic-Schaltaktoren haben keinen separaten Rückmeldewert: `1.STATE` ist beides, daher bleibt bei ihnen `ON_ACTUAL` unangehakt.
+- Wo der Zweck ein Tick verlangt, das Muster aber **keinen Slot** hat, sollten Sie abwägen: Der Punkt landet dann in einem Info-Gerät neben dem richtigen. Bei einem einzelnen Wert lohnt sich das selten, und die Vorlage muss das ausdrücklich sagen: `note`. Prüfen Sie außerdem, was ein Slot **bedeutet**, bevor Sie ihn verwenden. Ein übereinstimmender Name ist nicht gleichbedeutend mit einem übereinstimmenden Zweck, wie der Spannungsfall oben zeigt.
 
 ## Vorlagenformat
+
 ![Ein Vorlagenblatt](https://raw.githubusercontent.com/RicardoHipp/ioBroker.alias-workbench/main/docs/04-template.png)
 
-*Eine mitgelieferte Vorlage, nur lesbar: Kopfzeile, was vorhanden sein muss und was nicht vorhanden sein darf, damit sie passt, sowie ihre Datenpunkte. "Own copy" macht sie bearbeitbar.*
+_Eine mitgelieferte Vorlage, schreibgeschützt: Kopfzeile, was existieren muss und was nicht existieren darf, damit sie passt, sowie ihre Datenpunkte. "Eigene Kopie" macht sie bearbeitbar._
 
-Eine JSON-Datei pro Vorlage unter `admin/vorlagen/`. Beispiel:
+Pro Vorlage eine JSON-Datei unter `admin/vorlagen/`. Beispiel:
 
 ```jsonc
 {
@@ -345,27 +348,28 @@ Eine JSON-Datei pro Vorlage unter `admin/vorlagen/`. Beispiel:
 }
 ```
 
-| Schlüssel | Bedeutung |
-|---|---|
-| `detection.required` | diese Datenpunkte müssen existieren, andernfalls passt die Vorlage nicht |
-| `detection.forbidden` | diese Datenpunkte dürfen **nicht** existieren, andernfalls passt die Vorlage nicht |
-| `detection.nameHint` | entscheidet nur bei einem Gleichstand zwischen Vorlagen, die gleich gut passen |
-| `priority` | letztes Kriterium bei Gleichstand, damit dasselbe Gerät immer auf dieselbe Weise erkannt wird |
-| `optional` | der Datenpunkt wird übersprungen, wenn seine Quelle oder das JSON-Feld fehlt |
-| `offByDefault` | vorgeschlagen, aber nicht angehakt - siehe **Was eine Vorlage standardmäßig anhakt** unten |
-| `jsonField` | erstellt die Lesefunktion `JSON.parse(val).<field>` |
-| `multiple` + `%N%` | ein Gerät pro Ausgang; die Zahlen werden aus dem tatsächlich Vorhandenen ermittelt |
-| `valueList` | Wertliste für den Datenpunkt - Slots wie EFFECT werden ohne eine solche nicht erkannt |
-| `absolute` | `read` ist eine vollständige Objekt-ID, nicht relativ zum Gerät - dasselbe Objekt für jedes Gerät |
-| `caption` | der Anzeigename des Datenpunkts, falls er vom Slot-Namen abweichen soll |
-| `decimals` | Nachkommastellen für die Wertanzeige |
-| `decimals` | Nachkommastellen für die Anzeige des Werts |
+| Schlüssel             | Bedeutung                                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------------------------- |
+| `detection.required`  | Diese Datenpunkte müssen existieren, andernfalls passt die Vorlage nicht                             |
+| `detection.content`   | Der genannte Datenpunkt muss dieses Feld in seinem JSON enthalten                                    |
+| `detection.forbidden` | Diese Datenpunkte dürfen **nicht** existieren, andernfalls passt die Vorlage nicht                   |
+| `detection.nameHint`  | Entscheidet nur zwischen Vorlagen, die gleich gut passen                                             |
+| `priority`            | Letztes Entscheidungskriterium, damit dasselbe Gerät immer auf dieselbe Weise erkannt wird           |
+| `optional`            | Der Zustand wird übersprungen, wenn seine Quelle oder ihr JSON-Feld fehlt                            |
+| `offByDefault`        | Vorgeschlagen, aber nicht geprüft - siehe **Was eine Vorlage standardmäßig ankreuzt** weiter unten   |
+| `jsonField`           | Erzeugt die Lesefunktion `JSON.parse(val).<field>`                                                   |
+| `multiple` + `%N%`    | Ein Gerät pro Ausgang; die Anzahl wird aus dem Vorhandenen ermittelt                                 |
+| `valueList`           | Werteliste für den Datenpunkt - Slots wie EFFECT werden ohne sie nicht erkannt                       |
+| `absolute`            | `read` ist eine vollständige Objekt-ID und nicht relativ zum Gerät - dasselbe Objekt für jedes Gerät |
+| `caption`             | Der Anzeigename des Datenpunkts, falls er sich vom Slot-Namen unterscheiden soll                     |
+| `decimals`            | Nachkommastellen für die Wertanzeige                                                                 |
 
-`forbidden` ist das, was eine Einzel-Steckdose wirklich von einer Steckdose mit mehreren Ausgängen unterscheidet: Der Einzel-Steckdose fehlt `stat.POWER2`. Ein fehlender Datenpunkt zählt bewusst **nicht** als Beleg - andernfalls könnte eine Liste erfundener Ausschlüsse die Bewertung einer Vorlage künstlich aufblähen.
+`forbidden` ist das, was eine einzelne Steckdose wirklich von einer Mehrfach-Steckdose unterscheidet: Die einzelne hat keinen `stat.POWER2`. Ein fehlender Datenpunkt zählt bewusst **nicht** als Nachweis, da sonst eine Liste erfundener Ausschlüsse den Punktestand einer Vorlage künstlich erhöhen könnte.
 
-Datenpunktnamen werden als Fallback groß- und kleinschreibungsunabhängig abgeglichen, weil MQTT die Schreibweise beibehält, die beim Veröffentlichen verwendet wurde: Dieselbe Gerätefamilie sendet `cmnd.POWER` bei dem einen Gerät und `cmnd.power` bei dem nächsten.
+Datenpunktnamen werden als Ausweichlösung ohne Berücksichtigung der Groß- und Kleinschreibung verglichen, weil MQTT die Schreibweise übernimmt, wie sie veröffentlicht wurde. Dieselbe Geräte-Familie sendet `cmnd.POWER` auf dem einen Gerät und `cmnd.power` auf dem nächsten.
 
-## Unter der Haube
+## Hintergrund
+
 ```
 source (e.g. mqtt-client.0.…)
    ↓  a template is matched and applied
@@ -374,39 +378,34 @@ draft in memory  →  object image  →  type-detector  →  report
 alias.0.<folder>.<device>          channel + states with common.alias
 ```
 
-Der Entwurf berührt niemals die Objektdatenbank. Der Detektor arbeitet mit einem Abbild des Entwurfs, weshalb der Bericht sofort reagiert und beim Experimentieren nichts kaputtgehen kann.
+Der Entwurf verändert die Objektdatenbank nie. Der Detektor läuft gegen ein Abbild des Entwurfs, weshalb der Bericht sofort reagiert und beim Experimentieren nichts kaputtgehen kann.
 
-Der type-detector ist eine echte npm-Abhängigkeit, die mit esbuild für den Browser gebündelt wird. Er wird niemals in das Quellverzeichnis kopiert - eine eingefrorene Kopie, die von der Bibliothek abweicht, war die größte Schwäche des bisherigen Alias-Managers.
+Der Typ-Detektor ist eine echte npm-Abhängigkeit und wird mit esbuild für den Browser gebündelt. Er wird niemals in den Quellbaum kopiert. Eine eingefrorene Kopie, die von der Bibliothek abweicht, war die größte Schwäche des bisherigen Alias-Managers.
 
 ## Entwicklung
-Installieren Sie nach dem Klonen die Abhängigkeiten wie bei jedem Node-Projekt üblich und führen Sie anschließend das Build-Skript aus:
+
+Nach dem Klonen laden Sie die Abhängigkeiten wie bei jedem Node-Projekt üblich, und führen danach das Build-Skript aus:
 
 ```bash
 npm run build      # bundles @iobroker/type-detector into admin/detector.js
 ```
 
-`npm run build` berührt **nur** das Detektor-Bundle. Die eigenen Module des Tabs werden unverändert ausgeliefert. Ein Modul zu bearbeiten und den Tab neu zu laden ist der gesamte Zyklus. Auf einer laufenden Installation zwischenspeichert der admin Adapter-Dateien, daher ist `iobroker upload alias-workbench` nach dem Kopieren nötig, damit der Browser die Änderung sieht.
+`npm run build` betrifft **nur** das Detektor-Bundle. Die Module des Tabs werden unverändert ausgeliefert. Ein Modul bearbeiten und den Tab neu laden - mehr braucht es für den Zyklus nicht. Auf einer laufenden Installation cacht der Admin Adapterdateien, daher ist `iobroker upload
+alias-workbench` nach dem Kopieren nötig, damit der Browser die Änderung sieht.
 
-Es gibt ein einziges Wörterbuch, `admin/i18n/`, für alle elf Sprachen. Der Admin lädt es für die Einstellungsseite (`jsonConfig` mit `"i18n": true`). Der Tab lädt dieselben Dateien aus `admin/js/sprache.js`. Eine Sprache, die nicht in der Liste steht, fällt auf Englisch zurück. Achten Sie auf Zeichenketten, die direkt in `admin/tab.html` geschrieben sind: Sie werden zur Laufzeit ersetzt, und eine, die niemand angebunden hat, bleibt in allen Sprachen unbemerkt auf Englisch stehen.
+Es gibt ein einziges Wörterbuch, `admin/i18n/`, mit allen elf Sprachen. Der Admin lädt es für die Einstellungsseite (`jsonConfig` mit `"i18n": true`). Der Tab lädt dieselben Dateien aus `admin/js/sprache.js`. Eine Sprache, die nicht in der Liste steht, fällt auf Englisch zurück. Achten Sie auf Zeichenketten, die direkt in `admin/tab.html` stehen: Sie werden zur Laufzeit ersetzt, und eine, die niemand angebunden hat, bleibt in allen Sprachen unbemerkt auf Englisch.
 
-Der Tab besteht aus **30 ES-Modulen** unter `admin/js/`, die der Browser als Module lädt. Es gibt dafür keinen Build-Schritt, und das Styling liegt in einer einzigen Datei, `admin/css/werkbank.css`. Da eine Modulgrenze auf falsche Weise überschritten werden kann, die der Browser erst zur Laufzeit bemerkt, prüft `npm test` vor jedem Commit, dass sich weiterhin alles bündeln lässt, dass jeder Bezeichner deklariert oder importiert ist und dass alle elf Sprachdateien dieselben Schlüssel enthalten.
+Der Tab besteht aus **34 ES-Modulen** unter `admin/js/`, die der Browser als Module lädt. Dafür gibt es keinen Build-Schritt. Das gesamte Styling liegt in einer einzigen Datei, `admin/css/werkbank.css`. Da eine Modulgrenze falsch überschritten werden kann, und der Browser das erst zur Laufzeit bemerkt, prüft `npm test` vor jedem Commit, dass alles noch gebündelt wird, dass jeder Bezeichner deklariert oder importiert ist und dass alle elf Sprachdateien dieselben Schlüssel enthalten.
 
 ## Hintergrund
-- [@iobroker/type-detector](https://github.com/ioBroker/ioBroker.type-detector) -
 
-entscheidet, was als Gerät zählt, anhand von Rollen statt Namen
-
-- [Tasmota](https://tasmota.github.io/docs/) - die Gerätefamilie, die ausgeliefert
-
-Vorlagen-Cover
-
-- [ioBroker-Aliase](https://github.com/ioBroker/ioBroker.docs) - Aliase sind ein
-
-Kernfunktion des js-controllers, nicht eines Adapters
+- [@iobroker/type-detector](https://github.com/ioBroker/ioBroker.type-detector) - entscheidet, was als Gerät zählt, anhand von Rollen statt Namen
+- [Tasmota](https://tasmota.github.io/docs/) - die Geräte-Familie, die die mitgelieferten Vorlagen abdecken
+- [ioBroker-Aliase](https://github.com/ioBroker/ioBroker.docs) - Aliase sind ein Kernmerkmal des js-controllers, nicht eines einzelnen Adapters
 
 ## Changelog
 
-### **WORK IN PROGRESS**
+### 0.15.0 (2026-12-03)
 * **A short view on the right — the first impression no longer overwhelms.** After clicking a device, the workbench now shows a summary by default: what it recognised the device as, room, function, place and name (the same fields as before), a traffic light from the checks, and a preview of how the alias will look in the object browser — new rows green, changed ones orange, removed ones struck through, with the device's current values. If everything fits, "Create alias" right below the preview is all that is left; next to it are "Checks" and "I need to set more". Template box, pattern choice, MQTT card and the row list are still there: the switch **Short | Detail** at the top right shows today's view unchanged.
 * **Rows a check is about are marked.** In the detailed view, a row named by a check now carries a sign in front of its name — red ✕ for an error, orange ! for a hint, the text of the check as tooltip; a click opens the row. Before, you only saw it in the "Checks" dialog and had to look for the row. The traffic light of the short view also shows what the MQTT card reports in its header (offline, send points missing, delayed feedback).
 * **"N send points missing" only where the alias needs them.** The yellow chip in the header of the MQTT card counted every command the device knows and that has no point yet — `Sleep`, `SleepMode` … —, so it stood at almost every Tasmota although hardly anyone needs them. Now it only counts missing send points a ticked row of the alias wants to write to. The expanded card and the dialog still list all of them. The same goes for "N cannot send": only send points the alias writes to count.
@@ -557,26 +556,6 @@ Kernfunktion des js-controllers, nicht eines Adapters
 * JSON fields with a dot in their name can be selected.
 
 All changes in detail, with cause and measurement: [docs/changes-detailed.md](/#/docs/adapterref/iobroker.alias-workbench/docs/changes-detailed.md).
-
-### 0.9.12 (2026-09-18)
-* The small **type badges in the tree** (DEV, CHA, FOL …) now all have the same width. A node without an object of its own shows just a dot there, and its badge was narrower — its name fell out of line.
-* **“Move …” did nothing on some aliases.** Creating alias points by hand in the admin often yields an alias without its own channel object — the node shows in the tree but is not an object itself. The workbench displayed the “Move …” button there, but clicking it opened no dialog and said nothing. Such an alias is now moved exactly like one with a channel; a missing channel is not created along the way.
-* **No German left in the English interface.** Three places were hard-wired German: the type badge in the detail row (“Zahl”), the “Datenpunkt” field next to “writes to” and the screen-reader label of the tick boxes (“SET anlegen”). The fixed default texts in `tab.html` are now English — before, 44 German texts were only translated at runtime. The two browser-console messages are English now as well.
-* The tab's **menu entry** now has the adapter's name in all eleven admin languages. Before, it existed in German and English only, and every other language showed “Alias Workbench”.
-* **Why `value.power.consumption`** — four shipped templates give consumption this role, which the ioBroker roles list marks as deprecated. That is deliberate: the type-detector 6.0.x recognises consumption only with exactly this role. The reason is now written into every affected template (field `_rolle`) and into the README. The README also explains why the workbench is an admin tab rather than a settings page.
-* **The object count in the header grew the longer the tab stayed open.** Only devices, channels, folders and states are meant to be counted — and only those are loaded. When following changes, however, the workbench took in every changed object type: after switching the system language, `system.config` sat in its store and the count read 3146 instead of 3145, likewise after every saved instance setting or adapter update. Following changes now applies the same rule as loading.
-* **Values from another node did not update at a source.** When you select a source that already has an alias, the list also shows that alias’s rows — and they often read from somewhere else. The electricity meter shows three rows “from Solar.Netz”: import, smoothed import and house consumption. Their value was fetched once on selection and then froze; it stayed at 428 W for hours while the system reported 22 W. Only the selected node was subscribed; the rows’ sources were only added in “Edit alias” mode. The workbench now subscribes to everything it displays — including a source you point a row to by hand in the detail view. The header accordingly shows two subscriptions instead of one on the electricity meter.
-* The legend above the list claimed **“The light pattern does not apply right now: SET requires boolean, number is set. That is why no row has a place.”** — on a device whose SET row carries `switch.light`/`boolean` and is perfectly fine. The culprit was `0_AES_KEY`: hm-rpc gives it the role `state` and the type `number`, and `state` is allowed on the light pattern’s SET place. The check asks per row “your role would fit a place, your type does not” — it never looks at who ended up holding the place, and the message then printed the PLACE instead of the row it was about. The sentence was wrong at the end too: five rows did have a place. The type reason now only applies when the named place really did stay empty; otherwise the ordinary legend is back, and every placeless row is tinted instead of just one. The case the message was built for — SET itself in the wrong type, place stays empty — is unchanged.
-* Rows carried **“differs from the template”** where no template was in force at all — and flagged the better value while doing so. What was really compared was the raw draft, that is the bare role of the source point: on a switch actuator, after “— no template —”, `SET` showed the badge and below it “The template wants: **switch**”, while the alias holds `switch.light`, which even fits the `light` pattern. Same on `UNREACH`, where `indicator.maintenance.unreach` counted as the deviation and `indicator.unreach` as the target. And it was not only the dismissed case: on a device for which a template is **never** found, the same badge appeared. The rule now: with no template in force — dismissed or never found — no template value is recorded, so the badge, the detail line, the `←` button and the **template** filter button all drop out. Rows keep what the alias holds; that is the stock rule and has nothing to do with templates. With a template everything stays as it was — a real deviation is still shown.
-* With **“— no template —”** the **output** picker stayed on screen if you came from the multi-output template — coming via any other template it was gone. Two routes, two answers on the same device. Worse: using the leftover picker brought the dismissed template **silently back** (measured: after switching to `Licht_Esstisch` the field read “HomeMatic switch actuator with several outputs” again). An output does not belong to the device but to the template’s `mehrfach` block — without it there is no placeholder and so nothing to choose; of 17 bundled templates exactly two carry such a block. The raw draft no longer inherits it, and the channels go through “one sub-folder per channel” instead. **And everything is ticked now.** The raw draft used to tick whatever had a place in the detected pattern; on two **identical** channels the detector picked one of them — the second — so `Licht_Esstisch` stood ticked and `Licht_Bar` empty. Which one it picks is chance, and guessing is not the job of a draft without a template: dropping the template means picking the points yourself.
-* The expander in the template box read **“Why this template +”** and always wanted the right-hand edge. With a long name and two badges — “HomeMatic roller shutter actuator”, chosen by hand, forced — it no longer found room there and took **a line of its own**; the box grew without anything having been added. It is now a **question mark**, with the sentence in the tooltip. What was left out stays visible as a short badge (`4 WITHOUT SOURCE`) — nobody should have to go looking for the fact that points are missing — and the sentence behind it now reads “4 left out because the source is missing” instead of “Left out because the source is missing: 4”. The header no longer wraps at all: room is made by the template name, which is shortened and shown in full in its tooltip; the id stays put, because `hm-rollladen…` is no longer an id. Expanded, the question mark is filled.
-* **A push-button is not simply any write-only point.** The workbench left the read source empty on every row whose source carried `read: false`. But HomeMatic uses that flag for two different things, counted across every device in the house: for a button press (`PRESS_SHORT` 100 points, `RAMP_STOP` 3, `STOP` 1, `OLD_LEVEL` 3 — all with `native.TYPE: ACTION`) **and** for a setting that stays put (`ON_TIME` 20 points, `RAMP_TIME` 3 — `TYPE: FLOAT`). That is why the living-room dimmer showed “never changes” on `ON_TIME` with an empty “reads from” field — on a value in seconds that one does set at the source now and then. Measured: an alias put on `1.ON_TIME`, the source set to 30 directly, and the alias showed 30. So `read: false` does not block reading. The read source is now left empty only where a button press is really meant: `native.TYPE: ACTION`, or a role starting with `button`. `OLD_LEVEL` is the case where the role is not enough — it is called `value.dimmer`.
-* **“— no template —”** is now in the template picker. Once the workbench had detected a template it could only be swapped for another one, never dropped: the first entry of the list was a mere heading with an empty value, and the branch bailed out on an empty value. Anyone wanting to create all points of a device without a template’s defaults had no way to get there. The choice now rebuilds the draft without any template — ticked is whatever has a place in the detected pattern — and target, folder, name, room and function stay as they were.
-* The mark on a row whose source only writes read **“reports nothing”**. That sounded like a fault — as if the device were mute. What is meant is different: the value stays where it was written and never reports back by itself. It now reads **“never changes”**, and the same in the “target does not read” check.
-* **“One sub-folder per channel”** — the button next to “create as one device” serves a different purpose, and nothing said so: it **mirrors the folder structure of the source**. A container for the device, one channel each below it, the states below those. **The ticks now decide what appears**: one sub-folder for every channel that contributes at least one ticked row, holding exactly those rows. Before, the path built a fresh draft per channel and ticked whatever that channel’s pattern offered — things appeared that nobody had chosen (on the test device the maintenance channel got three points instead of the two ticked ones), and channels with nothing chosen were created all the same. Edits made by hand on a row — role, type, unit, formula, caption — now travel with it. **Information channels count too**: they used to be dropped, so the button said “3 of them” while six channels stood in the tree next to it — and clicking `general` on its own has long given a draft (“Information ✓ 7/14 filled”) that could be created. **The maintenance channel gets its own folder** instead of being copied into every output: `UNREACH` exists only in channel 0 of the dimmer, so that is where it belongs; whoever wants it with the light takes “create as one device”. The copying had produced nonsense — 206 raw data points of a lawn mower in each of four drafts, the three meter phases of a Shelly SHEM-3 counted as “shared” instead of as channels of their own. **Virtual channels drop out by themselves**: on a HomeMatic dimmer nothing is ticked in the two `VIRTUAL_DIMMER` channels, so nothing is created there. **States directly on the device** stay in the container, which is then created as a channel instead of a folder. **And the hint is right again**: it computed `targetFolder + channel` while writing uses `targetFolder + device + channel` — on the dishwasher it promised `alias.0.Commands` and created `alias.0.Dishwasher.Commands`, on the living-room dimmer it read `alias.0.1`, `alias.0.2`, `alias.0.3`. It now names the id, the number of ticked points and the detected type. The label says so too: “one sub-folder per channel, N of them …” instead of “one device per channel”
-* On a **multi-output device** the draft adopted the ticks of a foreign alias. The workbench asked "is there already an alias for this device?" and answered with the one that reads **most often** from it. On Ricardo's power strip that is the consumption alias with six points from `tele.SENSOR` — it beat `RF1000` with two points from `stat.POWER1`. Output 1 then showed ELECTRIC_POWER and CONSUMPTION ticked, SET unticked, and the pattern field reported **"✕ SET missing"** on a device with a working SET. The majority rule is right for a single-output device and the wrong question for a multi-output one. The right question is: **does this alias belong to the output currently selected?** That is not guessed from names but asked of the template — which of its paths carry the placeholder? Exactly those tell the outputs apart (`stat.POWER%N%`, `cmnd.POWER%N%`); everything else (`tele.SENSOR`, `tele.LWT`) is shared. This also removes the trap from I31: `tele.INFO2` does carry a two, but no placeholder. For output 1 the bare `cmnd.POWER` counts as well — with Tasmota, POWER without a number is a second name for POWER1, measured at the device: a query to `cmnd/POWER` is answered with `{"POWER1":"ON"}`, and a topic `stat/POWER` does not exist. **The bug only hit the first glance**: coming through the tree brought the wrong stock, switching the output asked nothing at all and the template defaults won — the same output looked different depending on how you got there. All three paths now ask the same question. Single-output devices never enter the new branch by construction; without the new argument `aliasFuer` behaves line for line as before.
-* **The target line now follows the same alias.** On a multi-output device it always showed the output number — `alias.0.Bastelzimmer.Steckdosenleiste.POWER1`, an ID that does not exist — and reported "will be created", while `RF1000` stood right next to it. Clicking would have put a second alias beside the existing ones. The source said: "the workbench cannot know what the individual output is called." That held as long as it could only ask about the device. The target line now points at `…Steckdosenleiste.RF1000` with the badge "already exists", and "update alias" hits it. Where no alias exists for the output yet — the garden valve island — the proposal from the output number stays, and so does "will be created".
-* The **SetOption59** note appeared on every Tasmota device, including where it has no effect. It claimed an alias would show "the old value for minutes after switching" — but on the power strip not a single row reads from `tele/STATE`; they all read from `stat.POWERn`, which the device sends immediately on every command (measured: 1.07 s). "For minutes" also assumed the Tasmota default of 300 seconds; on that strip it is ten (measured: `tele/STATE` every ten seconds). The block now only appears when a row really reads from `tele/…` **and** writes to `cmnd/…`, names those rows, and reads the interval from `TelePeriod`; if it is not in the telegram the text says "on the telemetry cycle" instead of inventing a number. The same applies to the chip in the header. And the check "feedback is immediate" no longer reports "all fine" where there was nothing to check, but **"no row affected — all read from stat/…"** with a grey dot instead of a tick. Card and check ask the same function and can no longer drift apart.
 
 Older entries: CHANGELOG_OLD.md.
 

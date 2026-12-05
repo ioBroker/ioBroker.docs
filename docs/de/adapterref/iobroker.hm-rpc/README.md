@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.hm-rpc/README.md
 title: ioBroker HomeMatic RPC-Adapter
-hash: IpZlXQg1HTByrubNk84J5Ur0ds1Ptd3kBkBeSEsrswU=
+hash: 7D8XOemGbGbO7FleQzfAPrK6g10QUFvOO4VWRy7VweE=
 ---
 ![Logo](../../../en/adapterref/iobroker.hm-rpc/admin/homematic.png)
 
@@ -317,7 +317,15 @@ Um alle Geräteabbilder zu aktualisieren, führen Sie folgenden Befehl aus:
 npm run update-images
 ```
 
+<!--
+	Placeholder for the next version (at the beginning of the line):
+	### **WORK IN PROGRESS**
+-->
+
 ## Changelog
+### 4.3.3 (2026-12-03)
+- (@GermanBluefox) Every state the type-detector does not use for a device (e.g. `DUTY_CYCLE`, `CONFIG_PENDING`, `ON_TIME`, `info.connection`) gets `common.expert`, so admin shows it only in expert mode. The states of existing installations are updated at start
+
 ### 4.3.2 (2026-11-24)
 - (@hobbyquaker) openccu-lite: the rooms and functions of the system get the enum ids hm-rega gives them (`enum.rooms.Living Room` instead of `enum.rooms.living-room`), so the enums of a CCU with hm-rega are carried on after the move; enums the adapter does not manage (rooms made in ioBroker) are no longer emptied. Enums an earlier version created with the old ids are removed when nothing else is in them
 - (@hobbyquaker) openccu-lite: an enum the adapter created that is no longer a room or function of the system and stays because another adapter has members in it (also one with the ids of 4.3.0/4.3.1) is named in the log, so it can be deleted by hand
@@ -332,16 +340,9 @@ npm run update-images
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (@hobbyquaker) New daemon `openccu-lite`: connects an interface of an [openccu-lite](https://github.com/openccu-lite/openccu-lite) system through its lite-rpc (requests with a token, events as a stream - no callback server). The pairing runs from the instance settings: press "Pair", approve the six-digit code on the Status page of the system, the token and the certificate fingerprint are stored by themselves. The names of the devices, channels and states, the rooms and functions come from the system's metadata and follow its changes live
 - (@gcaruso73) New option "Suppress interim levels of moving channels": the LEVEL of the acknowledgement of a dimmer or blind (`WORKING = true` / `PROCESS = NOT_STABLE`) is not written, so the state no longer jumps to the start value of the ramp before the final value arrives
-<!--
-	Placeholder for the next version (at the beginning of the line):
-	### **WORK IN PROGRESS**
--->
 
 ### 4.2.4 (2026-10-22)
 * (@GermanBluefox) Do not re-register every 5 minutes if events with an outdated interface id keep arriving (#1542)
-
-### 4.2.3 (2026-10-19)
-* (@GermanBluefox) After an unclean stop, the CCU kept sending the events with the old interface ID and they were discarded silently. The adapter now removes an old registration before it registers, and registers again with a warning if events with an old ID of this instance arrive (#1542)
 
 ### Older changelog
 [here](/#/docs/adapterref/iobroker.hm-rpc/OLD_CHANGELOG.md)

@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.onvif/README.md
 title: ioBroker.onvif
-hash: VBJcdA3rn0CmbPhZ/FGMbXa6x5dVeq2SnDHgh+7HtMk=
+hash: /dmoQU9FYRERhXOfA1uX2EHSjtQI9ClLaqHjWUVUl1E=
 ---
 ![Logo](../../../en/adapterref/iobroker.onvif/admin/onvif.png)
 
@@ -13,7 +13,7 @@ hash: VBJcdA3rn0CmbPhZ/FGMbXa6x5dVeq2SnDHgh+7HtMk=
 ![Anzahl der Installationen](https://iobroker.live/badges/onvif-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/onvif-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.onvif.png?downloads=true)
-![Test und Freigabe](https://github.com/iobroker-community-adapters/ioBroker.onvif/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/iobroker-community-adapters/ioBroker.onvif/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.onvif
 
@@ -43,6 +43,18 @@ Falls die automatische Erkennung nicht funktioniert, können Kameras manuell ges
 
 Kameras, deren IP-Adresse in der Einstellung „Kameras mit diesen IPs ignorieren“ (kommagetrennt) eingetragen ist, werden vom Adapter nicht kontaktiert. Dies gilt für die automatische Erkennung, die manuelle Suche und bereits unter „Objekte“ erstellte Kameras.
 
+### Zugangsdaten und Passwörter
+
+Anstatt Benutzer und Passwort einzutippen, können Sie in den Einstellungen einen Zugang aus dem zentralen Zugangsspeicher von admin auswählen (Einstellungen → Zugangsdaten, admin 7.9.0 oder neuer). Ein Zugang mit Login und Passwort liefert beides; ein Zugang mit nur einem Schlüssel liefert das Passwort, der Benutzer wird aus den Einstellungen übernommen. Eine über einen Zugang gefundene Kamera speichert nur ihre ID, daher wird ein geändertes Passwort von allen diesen Kameras verwendet: Die Instanz wird neu gestartet, wenn sich ein verwendeter Zugang ändert.
+
+Alle Passwörter werden verschlüsselt gespeichert: das der Einstellungen (als `pass`) und das jeder Kamera (im Native-Bereich ihres Geräts). Die Klartext-Passwörter von Version 1.x werden beim ersten Start verschlüsselt: Die Instanz wird dabei einmal neu gestartet. Die Stream-URLs im Native-Bereich einer Kamera enthalten kein Passwort mehr; der Adapter ergänzt es, wenn ffmpeg sie verwendet.
+
+### Gerätemanager
+
+Der Reiter "Kameras" der Einstellungen (und der Geräte-Manager von admin) zeigt alle Kameras: ein aktuelles Bild auf der Karte jeder verbundenen Kamera (Kameras ohne Snapshot-URL holen es mit ffmpeg, daher nur auf Anforderung), und in den Details eine Live-Ansicht (ein Bild nach dem anderen) mit den Stream-URLs ohne Passwort, z. B. für go2rtc. Dort können Sie außerdem Kameras suchen, eine Kamera über ihre IP-Adresse hinzufügen, Benutzer und Passwort (oder den Zugang) einer Kamera ändern, deren Informationen erneut auslesen und sie löschen.
+
+Für eine PTZ-Kamera bietet die Live-Ansicht Steuerelemente: Pfeile (gedrückt halten, auch die Pfeiltasten), Zoom, Geschwindigkeit, die Grundposition und die Voreinstellungen der Kamera. Die Grundposition entfällt, wenn die Kamera meldet, keine zu haben (z. B. Reolink).
+
 ## Staaten
 
 onvif.0.IP\_PORT.events Ereignisse der Kamera, z. B. Bewegungserkennung. Manchmal muss das Ereignis ausgelöst werden, um es anzuzeigen.
@@ -61,9 +73,21 @@ onvif.0.IP\_PORT.remote.Refresh Aktualisiere die Informationsdaten
 
 onvif.0.IP\_PORT.remote.gotoHomePosition PTZ-Kamera in die Ausgangsposition bringen
 
-onvif.0.IP\_PORT.remote.gotoPreset PTZ-Kamera-Voreinstellungsnummer auswählen
+onvif.0.IP\_PORT.remote.gotoPreset Wählt die Voreinstellungsnummer einer PTZ-Kamera (die Voreinstellungen der Kamera werden als Werte angeboten)
 
 onvif.0.IP\_PORT.remote.snapshot Speichert Snapshot unter onvif.0.IP\_PORT.snapshot
+
+Nur für PTZ-Kameras:
+
+onvif.0.IP\_PORT.remote.ptzLeft, ptzRight, ptzUp, ptzDown, ptzZoomIn, ptzZoomOut Bewegt die Kamera um einen Schritt (Schaltfläche)
+
+onvif.0.IP\_PORT.remote.ptzSpeed Geschwindigkeit eines Schritts, 0,05 bis 1 (Standard 0,5)
+
+onvif.0.IP\_PORT.remote.ptzStep Dauer eines Schritts in ms, 100 bis 5000 (Standard 500)
+
+onvif.0.IP\_PORT.remote.ptzStop Beendet eine Bewegung
+
+onvif.0.IP\_PORT.remote.ptzSetPreset Speichert die aktuelle Position als neue Voreinstellung mit dem hier eingetragenen Namen
 
 ## Nachricht
 
@@ -84,6 +108,24 @@ sendTo('onvif.0', 'snapshot', '192_168_178_100_80', (result) => {
 ```
 
 Das Bild ist ein Buffer, der in einem Skript als `{ type: 'Buffer', data: [...] }` (`Buffer.from(result.data)` Die Nachricht "getSnapshot" mit `{ id: '192_168_178_100_80' }` Antworten `{ img: { rawImage } }` mit demselben Puffer; mit `{ id: '192_168_178_100_80', base64: true }` Es beantwortet `{ img: { base64 } }`, das JPEG als Base64-Zeichenkette.
+
+Die Nachricht "getSnapshotDataUrl" antwortet mit `{ id: '192_168_178_100_80' }` immer: dem Bild als `data:image/jpeg;base64,...`, oder `''`, falls keines vorhanden ist (wird vom Geräte-Manager verwendet).
+
+Die Nachricht "ptz" bewegt eine PTZ-Kamera und antwortet immer mit `{ result }` oder `{ error }`:
+
+```javascript
+// move to the right at half speed for 2 seconds (at most 10 s; "stop" ends it earlier)
+sendTo('onvif.0', 'ptz', { id: '192_168_178_100_80', action: 'move', x: 0.5, y: 0, zoom: 0, time: 2000 });
+sendTo('onvif.0', 'ptz', { id: '192_168_178_100_80', action: 'stop' });
+// the presets: { result: [{ token: '1', name: 'Gate' }, ...], home: true } - home: false if the camera has no home
+// position (its PTZ nodes say so); "home" is refused then
+sendTo('onvif.0', 'ptz', { id: '192_168_178_100_80', action: 'presets' }, (result) => log(result));
+sendTo('onvif.0', 'ptz', { id: '192_168_178_100_80', action: 'preset', preset: '1' });
+sendTo('onvif.0', 'ptz', { id: '192_168_178_100_80', action: 'home' });
+sendTo('onvif.0', 'ptz', { id: '192_168_178_100_80', action: 'setPreset', name: 'Gate' });
+```
+
+`x` schwenkt (> 0 nach rechts), `y` neigt (> 0 nach oben), `zoom` > 0 zoomt hinein; jeweils von -1 bis 1. Eine Bewegung stoppt von selbst, wenn `time` abgelaufen ist, sodass ein verlorener "stop"-Befehl die Kamera nicht bis zu ihrem Endanschlag fährt.
 
 Die Meldung "Hilfe" (`sendTo('onvif.0', 'help', {}, result => ...)`) Antworten `{ help, commands }`: eine Beschreibung aller Nachrichten und Zustände für KI-Agenten (z. B. ioBroker.pi-agent) und Skriptautoren sowie die Liste aller Befehle, jeweils mit `write: true` wenn es über die reine Informationsrückgabe hinausgehende Auswirkungen hat.
 
@@ -176,7 +218,7 @@ Wählen Sie anschließend ein HTML-Objekt in der Ansicht aus. Geben Sie dann im 
 
 <img src="html.png" height="150">
 
-## **Wenn mehrere Datenströme hinzugefügt werden sollen, `webrtc-url` Und `webrtc-video` In HTML und Skript muss die ID durch eine neue ID ersetzt werden, z. B. `webrtc-url2` Und `webrtc-video2` **
+## **Wenn mehrere Streams hinzugefügt werden sollen, müssen `webrtc-url` und `webrtc-video` in HTML und Skript durch eine neue ID ersetzt werden, z. B. `webrtc-url2` und `webrtc-video2` **
 
 ```html
 <input
@@ -260,11 +302,27 @@ Alternativ können Sie die Kameraübersicht auch als iFrame einfügen: Fügen Si
 
 Falls die Kamera keine Snapshot-Funktion besitzt, erstellt ffmpeg einen Snapshot aus dem RTSP-Stream.
 
+## Web-Komponente "ONVIF-Kamera" (vis-2, Geräte, Aura)
+
+Der Adapter stellt die Web-Komponente `<iob-onvif-camera>` (`common.webComponents`) bereit: Die Hosts der ioBroker-Web-Komponenten (vis-2, Geräte, Aura, admin) bieten sie in ihrer Palette an. Sie zeigt das Bild einer Kamera, ein Bild nach dem anderen: Das nächste wird "Abfrageintervall" ms nach dem Eintreffen des letzten angefordert (Standard 3000 ms; ein Bild einer 4K-Kamera ist etwa 1 MB groß), und nur, solange das Element sichtbar ist. Ein Klick öffnet das Bild groß in einem Dialog (Standard alle 300 ms).
+
+Für eine PTZ-Kamera (eine mit den Datenpunkten `remote.ptz*`) gibt es PTZ-Steuerelemente: Pfeile (gedrückt halten; auf dem fokussierten Bild auch die Pfeiltasten, `+`, `-` und `Home`), Zoom, Grundposition und die Voreinstellungen der Kamera; der Dialog hat außerdem einen Geschwindigkeitsregler. Sie senden die Nachricht "ptz": Eine Bewegung dauert 1 s und wird erneuert, solange ein Steuerelement gehalten wird, sodass die Kamera von selbst anhält, wenn die Seite geschlossen wird. "PTZ-Steuerelemente auf dem Bild" schaltet sie im Element ab; in einem kleinen Element (weniger als 160 × 120 px) sind sie ausgeblendet; der Dialog zeigt sie immer. Im Bearbeitungsmodus des Hosts wird nichts gesendet.
+
+Einstellungen: Kamera (das Gerät `onvif.0.IP_PORT`), Name, PTZ-Steuerelemente auf dem Bild, Abfrageintervall, Abfrageintervall im Dialog. Die Bilder kommen mit der Nachricht `getSnapshotDataUrl` über die Verbindung des Hosts (Web oder admin): Der Browser benötigt weder das Passwort noch den Port der Kamera.
+
+Die Quellen befinden sich in `src-webcomponents/`; `npm run build:wc` baut sie nach `admin/webcomponents/`.
+
 ## Snapshot-Server in die Visualisierung einbeziehen
 
 Der Adapter bietet einen Snapshot-Server ohne Passwort. Aktivieren Sie den Server in den Instanzeinstellungen, um den aktuellen Snapshot [unter http://iobrokerIp:8095/CAMERAIP\_PORT](http://iobrokerIp:8095/CAMERAIP_PORT) abzurufen, z. B. <http://192.168.0.1:8095/192_168_0_1_80> .
 
+"Server-Bindungsadresse" beschränkt den Server auf eine Adresse des ioBroker-Hosts, z. B. `127.0.0.1` für einen Proxy auf demselben Rechner; `0.0.0.0` (Standard) lauscht auf allen IPv4-Adressen. Mit js-controller 8 wird der Port in den genutzten Ressourcen des Hosts aufgeführt, sodass andere Instanzen ihn nicht belegen, und es wird eine Warnung protokolliert, wenn eine andere Instanz denselben Port bereits angemeldet hat.
+
 Fügen Sie ein Bild-Widget in die Ansicht ein, geben Sie die URL als Quelle an und wählen Sie eine Aktualisierungszeit aus.
+
+## Snapshots über den Web-Adapter
+
+Anstatt des eigenen Servers (oder zusätzlich dazu) können die Snapshots auch von einer Instanz des Web-Adapters bereitgestellt werden: Wählen Sie dazu in den Instanzeinstellungen "Web-Instanz" (oder "alle") aus. Der Snapshot ist dann unter `http(s)://iobrokerIp:8082/onvif.0/CAMERAIP_PORT` erreichbar, z. B. <https://192.168.0.1:8082/onvif.0/192_168_0_1_80> - über den Port von Web, mit dessen HTTPS und, falls für Web eine Authentifizierung aktiviert ist, erst nach dessen Anmeldung. Ein eigener Port ist nicht erforderlich. Die Web-Instanz fordert für jedes Bild bei der onvif-Instanz über die Nachricht `getSnapshotDataUrl` an, sodass dies auch dann funktioniert, wenn onvif auf einem anderen Host läuft (der Adapter muss ebenfalls auf dem Host von Web installiert sein).
 
 ## Snapshot in die Visualisierung einbeziehen
 
@@ -306,15 +364,32 @@ on('onvif.0.192_168_178_100_80.events.RuleEngine/CellMotionDetector/Motion', (ob
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.0.0 (2026-12-03)
 - (copilot) Adapter requires node.js >= 22.19.0 now
-
+- (GermanBluefox) Breaking: requires admin 7.9.0 or newer
+- (GermanBluefox) User and password can be taken from a credential of the central credential storage of admin (Settings → Credentials)
+- (GermanBluefox) All passwords are stored encrypted now, also the ones of the cameras and in their stream URLs; existing ones are migrated at the first start
+- (GermanBluefox) Added the device manager, also as the tab "Cameras" in the settings: pictures of the cameras, live view, add, change the login and delete cameras
+- (GermanBluefox) Added the message "getSnapshotDataUrl"
+- (GermanBluefox) Added the setting "Server bind address" for the snapshot server (default `0.0.0.0`)
+- (GermanBluefox) The port of the snapshot server is reported to the used resources of js-controller 8
+- (GermanBluefox) Added a web extension: the snapshots can be served by the web adapter, with its HTTPS and login
+- (GermanBluefox) New layout of the settings: tabs "Discovery", "Snapshots" and "Cameras"; "high resolution" applies to all snapshots and is always shown
+- (GermanBluefox) A camera that refuses the login is no longer asked every 30 seconds, which kept Reolink cameras locked: the next try is after 5 minutes, then after up to an hour. Snapshots are not requested meanwhile; discovery and manual search no longer add such a camera
+- (GermanBluefox) A camera password that cannot be decrypted is no longer overwritten with an empty one
+- (GermanBluefox) PTZ: controls in the live view of the device manager, the message "ptz" and the states `remote.ptzLeft` ... `remote.ptzZoomOut`, `remote.ptzStop`, `remote.ptzSpeed`, `remote.ptzStep` and `remote.ptzSetPreset`; `remote.gotoPreset` offers the presets of the camera; a camera without a home position (e.g. Reolink) gets no home button
+- (GermanBluefox) Added the web component "ONVIF camera" for vis-2, devices and Aura: the picture of a camera, big on a click, with PTZ controls for a PTZ camera
+- (GermanBluefox) A failed snapshot is logged with its reason (e.g. "Request timeout for 7000 ms") instead of the whole request
 - (rug1024) Fixed HTTP 500 for concurrent snapshot requests to the same camera
 - (GermanBluefox) Added ignore list for camera IPs (#391)
 - (GermanBluefox) Fixed warning about missing connection object (#391)
 - (GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
+- (GermanBluefox) Fixed a crash on a remote command when the camera is not connected
+- (GermanBluefox) Translated the remaining labels in the settings and updated the CI check action
 - (GermanBluefox) Fixed: writing `remote.refresh` (as the README called it) now reads the infos again like `remote.Refresh`
 - (GermanBluefox) Added the option `base64: true` to the message "getSnapshot": the picture comes as a base64 string instead of a serialized Buffer
+- (GermanBluefox) The adapter was refactored to TypeScript and the settings use translation files. Because the code is compiled now, the adapter can only be installed from npm, not from GitHub
+- (GermanBluefox) Fixed a crash of the adapter when the port of the snapshot server is already in use: it is logged now
 
 ### 1.1.9 (2026-09-13)
 
@@ -336,21 +411,6 @@ on('onvif.0.192_168_178_100_80.events.RuleEngine/CellMotionDetector/Motion', (ob
 - (TA2k) Faster reconnect after a camera reboot (detection in ~30-50s instead of ~4min)
 - (TA2k) Connection state now reflects the real reconnect instead of flipping back to true too early
 - (TA2k) Throttled the repeated event error log messages during a reboot
-
-### 1.1.5 (2026-08-06)
-
-- (copilot) Adapter requires node.js >= 22 now
-- (copilot) Adapter requires admin >= 7.7.22 now
-- (copilot) Adapter requires js-controller >= 6.0.11 now
-
-### 1.1.4 (2024-05-27)
-
-- update onvif lib to support newer TAPO cameras
-- (mcm1957) Adapter requires nodejs >=18 now.
-
-### 1.1.3 (2024-03-15)
-
-- Allow non number PTZ presets
 
 ## License
 

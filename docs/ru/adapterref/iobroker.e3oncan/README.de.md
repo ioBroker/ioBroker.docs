@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.e3oncan/README.de.md
 title: ioBroker.e3oncan
-hash: +jiTlW6x/UKkgA6u2mE2aOpHqX9wo35QaHKxbGL6J40=
+hash: guK+VHuSFFWlp3jNeJUl7CNNFycWFxX5nCygHelrFTA=
 ---
 ![Логотип](../../../en/adapterref/iobroker.e3oncan/admin/e3oncan_small.png)
 
@@ -26,6 +26,7 @@ hash: +jiTlW6x/UKkgA6u2mE2aOpHqX9wo35QaHKxbGL6J40=
 ## Inhaltsverzeichnis
 
 - [Übersicht](#übersicht)
+- [Что нового в v1.5.0](#was-ist-neu-in-v150)
 - [Что нового в v1.4.0](#was-ist-neu-in-v140)
 - [Что нового в версии 1.3.0](#was-ist-neu-in-v130)
 - [Что нового в версии 1.2.0?](#was-ist-neu-in-v120)
@@ -36,6 +37,7 @@ hash: +jiTlW6x/UKkgA6u2mE2aOpHqX9wo35QaHKxbGL6J40=
   - [Schritt 2 – Gerätescan und Energiezähler-Erkennung](#schritt-2--gerätescan-und-energiezähler-erkennung)
   - [Schritt 3 – Datenpunktscan](#schritt-3--datenpunktscan)
   - [Шритт 4 – Zuweisungen und Zeitpläne](#schritt-4--zuweisungen-und-zeitpläne)
+- [Bus-Guard](#bus-guard)
 - [Анализ топологии шины и профиль установки](#bus-topologie-analyse-und-anlagenprofil)
 - [e3oncan Страница с точками данных](#e3oncan-datenpunkte-seite)
 - [Читать пункты данных](#datenpunkte-lesen)
@@ -65,6 +67,14 @@ Viessmann-Geräte der E3-Serie (One Base Ökosystem) tauschen über den CAN-Bus 
 Welche Modi verfügbar sind, hängt von der Geräteconfiguration ab. Подробнее читайте в [обсуждениях по теме топологии](https://github.com/MyHomeMyData/ioBroker.e3oncan/discussions/34) . Anwendungsbeispiele sind in der [Diskussion zu Anwendungsfällen](https://github.com/MyHomeMyData/ioBroker.e3oncan/discussions/35) zu finden.
 
 > Wichtige Teile dieses Adapters basieren auf dem [open3e](https://github.com/open3e) -Projekt. Базовая реализация Python только для сбора с MQTT находится на панели [E3onCAN](https://github.com/MyHomeMyData/E3onCAN) .
+
+---
+
+## Что нового в v1.5.0
+
+- **Bus-Guard:** Адаптер не отправляет запросы, пока другое устройство программирует блок управления (ввод в эксплуатацию, обновление ПО), например, на внутренней шине CAN Vitocal 200-A ie. Функция работает так же, как в open3e и open3e-esp32. По умолчанию она включена; состояние отображается в `info.busguard`, настройки находятся на вкладке **CAN Adapter**. При использовании шлюза отображается и используется собственный Bus-Guard шлюза. См. [Bus-Guard](#bus-guard).
+- **Названия отопительных контуров** (DID 627–634) декодируются в любой длине до 40 байт, в том числе после переименования в ViCare, и могут быть записаны. На некоторых устройствах (например, Vitodens) эти названия ранее сохранялись как необработанные точки данных `06xx_DeviceSpecific`. При запуске адаптера они переводятся в `06xx_CentralHeating…CircuitName` - **пожалуйста, проверьте скрипты, которые используют старые названия**. Подробности см. в [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#work-in-progress).
+- Другие изменения см. в [Changelog](#changelog).
 
 ---
 
@@ -215,6 +225,25 @@ Die empfohlene Vorgehensweise zum Konfigurieren von Leseintervallen und gerätei
 Если вы используете Gerätescan E380 или E3100CB-Energiezähler, вы можете использовать эту карту для **e3oncan Datenpunkte** - Seite. Das Sammeln mit dem **Collect** -Schalter auf der Karte aktivieren. Im Feld **Verzögerung (s)** das Mindestintervall zwischen Wertaktualisierungen в ioBroker einstellen. Der Standardwert von 5 Sekunden ist empfohlen — Energiezähler übertragen mehr als 20 Werte pro Sekunde, und ein Wert von 0 würde ioBroker stark belasten.
 
 **Speichern & Schließen** Drücken, Wenn Fertig. Den Objektbaum prüfen, ob Daten gesammelt werden.
+
+---
+
+## Bus-Guard
+
+Идентификатор UDS-запроса в шине CAN указывает, какое устройство адресуется, но не то, кто отправляет запрос. На внутренней шине CAN некоторых устройств (например, Vitocal 200-A ie) регулятор установки сам обменивается сообщениями UDS с другими блоками. При вводе в эксплуатацию и обновлении ПО он открывает сеансы, запускает процедуры, сбрасывает блоки и загружает на них данные. Запрос адаптера в середине такой передачи попадает к тому же получателю и может нарушить её.
+
+Bus-Guard отслеживает все диагностические сообщения на шине UDS (CAN ID `0x680`–`0x6FF`) и удерживает адаптер в покое:
+
+- **Программирование блока управления** (смена сеанса, сброс, процедура, загрузка другим устройством): ничего не отправляется, пока шина не будет свободна от таких сообщений в течение **времени блокировки** (по умолчанию 10 минут). Каждое новое сообщение такого рода продлевает блокировку. Циклические опросы пропускаются, а не наверстываются. Операции записи отклоняются с предупреждением в журнале. Сканирование устройств или точек данных прерывается; список устройств и точки данных последнего полного сканирования остаются без изменений.
+- **Обычные запросы другого устройства**: прежде чем адаптер отправит запрос тому же устройству, он ждёт паузу в 150 мс, но не более 1,5 с.
+
+Bus-Guard по умолчанию включён, в том числе на внешней шине, где он обычно никогда не срабатывает. Его можно отключить и изменить время блокировки на вкладке **CAN Adapter**. После запуска адаптера он прослушивает шину 2 с, прежде чем отправить первый запрос; перед сканированием он должен прослушивать шину не менее 10 с. Блокировка сохраняется при перезапуске адаптера.
+
+Состояние отображается в `info.busguard`: `state` (`free`/`hold`), сервис и CAN ID, которые вызвали блокировку (`sid`, `id`), `since`, `until`, `remaining` и счётчики. С помощью `info.busguard.release` можно досрочно снять блокировку, если известно, что ввод в эксплуатацию завершён. Следующее сообщение программирования запускает новую блокировку.
+
+При использовании **шлюза open3e-esp32** шину защищает собственный Bus-Guard шлюза. Адаптер показывает его состояние в `info.busguard` и передаёт `release` шлюзу. Запросы, отклонённые шлюзом, обрабатываются так же, как описано выше.
+
+Bus-Guard такой же, как в open3e и open3e-esp32 (та же классификация и параметры). Одно отличие: адаптер ждёт паузы только после обмена с тем устройством, к которому он обращается следующим, поскольку опрашивает несколько устройств параллельно. Даже при наличии Bus-Guard рекомендуется останавливать адаптер во время ввода в эксплуатацию или обновления ПО: Bus-Guard не может предвидеть первое сообщение такого процесса.
 
 ---
 

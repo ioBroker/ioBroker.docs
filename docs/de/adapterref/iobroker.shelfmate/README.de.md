@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.shelfmate/README.de.md
 title: ioBroker.shelfmate
-hash: TRNP5Y29td0vKpUAEKSV5kpbNtgvtsZaD98vqlKTA6c=
+hash: 3erDvJ6zqfAmcielgm3hi4UgAJ3V6lVi88PRyZGIpYE=
 ---
 <p align="center">
   <img src="admin/shelfmate.png" alt="ShelfMate" width="160">
@@ -83,7 +83,7 @@ Fehlende Zutaten lassen sich direkt auf die Einkaufsliste setzen. Was bereits vo
 - Barcodes mit der Smartphone-Kamera oder einem Scanner erfassen
 - QR-Codes für Lagerorte erstellen und drucken
 - EAN- und QR-Etiketten in eigenen Größen drucken, zum Beispiel 50 × 30 mm
-- Etiketten für Regale, Boxen, Gefrierfach (mit freier Textzeile, zum Beispiel dem Gewicht) und geöffnete Produkte; Ein EAN-Etikett und ein Gefrier-Etikett mit EAN und Einfrierdatum lassen sich auch auf der Produktseite drucken
+- Etiketten für Regale, Boxen, Gefrierfach (mit freier Textzeile, zum Beispiel dem Gewicht) und geöffnete Produkte; ein EAN-Etikett und ein Gefrier-Etikett mit EAN und Einfrierdatum lassen sich auch auf der Produktseite drucken; ein Fenster erlaubt, das Einfrierdatum (standardmäßig heute) und die zweite Zeile zu ändern
 - Code-Bibliothek: eigene Codes speichern, als Etikett drucken und wählen, welche Steuer-Codes ins PDF kommen
 - Einstellen, welche Etiketten in der App angeboten werden
 - Zählmodus: Jeder Scan lagert ohne Lagerort ein Stück ein, drei Scans sind drei Stück
@@ -92,6 +92,14 @@ Fehlende Zutaten lassen sich direkt auf die Einkaufsliste setzen. Was bereits vo
 - Mehrfaches Scannen löst frei wählbare Aktionen aus (am letzten Lagerort einlagern, als leer markieren, auf die Einkaufsliste setzen und mehr)
 - Unbekannte Barcodes werden im Scanner-Modus automatisch angelegt (Daten von Open Food Facts) und bei fehlenden Daten zur Ergänzung vorgemerkt
 - Erfinden Sie eine Produktliste oder einen Scanner
+
+### Angebote
+
+- Liest die Angebote von Kaufland, REWE, Lidl, EDEKA, PENNY, HIT und ALDI selbst (öffentliche Seiten; REWE über die Schnittstelle der REWE-App mit eigenem Zertifikat oder ohne Zertifikat über den Abholmarkt); Märkte werden per Postleitzahl gefunden
+- Zeigt die Angebote deiner Produkte in der Übersicht, auf der Aufgabenseite und in den Produktdetails; jedes Produkt hat seine eigene Suche (Wörter, und/oder, Regex, Packungsgröße)
+- Ansicht „Alle Angebote“ mit Suche und Filtern für Shop, Kategorie und Start
+- Einkaufslisten-Knopf für Angebote: Produktname und Notiz (Marke, Bezeichnung, Shop, Preis) werden getrennt, das Angebotsbild geht ebenfalls zu Bring
+- Optionale Verknüpfung mit den Angebots-Skripten (REWE, Kaufland) für bestehende Setups
 
 ### Übersicht und Benachrichtigungen
 
@@ -156,26 +164,26 @@ Eine ausführliche Beschreibung findest du in der [Anleitung](https://github.com
 
 Die wichtigsten Funktionen lassen sich direkt in der Adapterkonfiguration anpassen.
 
-| Einstellung              | Beschreibung                                                                                                                                                                                     |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Darstellung (in der App) | Design, Akzentfarbe (Standard: Blau), Hintergrundfarbe (Standard: Grau), Transparenz und Unschärfe der gläsernen Teile. Gilt nur für dieses Gerät                                                |
-| Port / Bind-Adresse      | Port und Netzwerkschnittstelle des Webservers (Standard: 8120)                                                                                                                                   |
-| HTTPS                    | HTTPS aktivieren und Zertifikate auswählen                                                                                                                                                       |
-| Zertifikat erstellen     | Erstellt ein selbstsigniertes Zertifikat für Hostnamen und IP-Adressen, gültig für 825 Tage. Danach wird die Instanz neu gestartet                                                               |
-| Zertifikate              | Zertifikate aus ioBroker oder zum Beispiel vom acme-Adapter verwenden                                                                                                                            |
-| Zugriffsschlüssel        | Optionaler Schutz für den API-Zugriff, einmalige Eingabe pro Gerät                                                                                                                               |
-| Einkaufsliste            | Aus, Script, Bring! oder Bring! Spezial                                                                                                                                                          |
-| MHD-Verwaltung           | Aus, pro Produkt oder pro Einlagerung                                                                                                                                                            |
-| Datumsformat             | TT.MM.JJJJ, TT/MM/JJJJ oder JJJJ-MM-TT                                                                                                                                                           |
-| Benachrichtigungen       | Adapter, Empfänger und gewünschte Meldungen auswählen                                                                                                                                            |
-| Automatische Haltbarkeit | Standardwerte immer, nur im Scanner-Modus oder nicht eingeben                                                                                                                                    |
-| Standardwerte verwenden  | Alle hinterlegten Haltbarkeiten oder nur die eingebaute Trockenwarenliste                                                                                                                        |
-| Ablaufwarnung            | Festlegen, wie viele Tage vor Ablauf gewarnt wird                                                                                                                                                |
-| Zutatenprüfung           | Fehlende Zutaten automatisch auf die Einkaufsliste setzen und optional eine Nachricht über Zutaten bekommen, die nicht auf die Liste kamen                                                       |
-| Eigene Produktdatenbank  | Festlegen, ob sie zuerst, allein oder gar nicht gefragt wird; Datenpunkt, Datei oder Netzwerk-Adresse (JSON oder CSV) angeben und eigene Feldnamen zuordnen                                      |
+| Einstellung              | Beschreibung                                                                                                                                                                                      |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Darstellung (in der App) | Design, Akzentfarbe (Standard: Blau), Hintergrundfarbe (Standard: Grau), Transparenz und Unschärfe der gläsernen Teile. Gilt nur für dieses Gerät                                                 |
+| Port / Bind-Adresse      | Port und Netzwerkschnittstelle des Webservers (Standard: 8120)                                                                                                                                    |
+| HTTPS                    | HTTPS aktivieren und Zertifikate auswählen                                                                                                                                                        |
+| Zertifikat erstellen     | Erstellt ein selbstsigniertes Zertifikat für Hostnamen und IP-Adressen, gültig für 825 Tage. Danach wird die Instanz neu gestartet                                                                |
+| Zertifikate              | Zertifikate aus ioBroker oder zum Beispiel vom acme-Adapter verwenden                                                                                                                             |
+| Zugriffsschlüssel        | Optionaler Schutz für den API-Zugriff, einmalige Eingabe pro Gerät                                                                                                                                |
+| Einkaufsliste            | Aus, Script, Bring! oder Bring! Spezial                                                                                                                                                           |
+| MHD-Verwaltung           | Aus, pro Produkt oder pro Einlagerung                                                                                                                                                             |
+| Datumsformat             | TT.MM.JJJJ, TT/MM/JJJJ oder JJJJ-MM-TT                                                                                                                                                            |
+| Benachrichtigungen       | Adapter, Empfänger und gewünschte Meldungen auswählen                                                                                                                                             |
+| Automatische Haltbarkeit | Standardwerte immer, nur im Scanner-Modus oder nicht eingeben                                                                                                                                     |
+| Standardwerte verwenden  | Alle hinterlegten Haltbarkeiten oder nur die eingebaute Trockenwarenliste                                                                                                                         |
+| Ablaufwarnung            | Festlegen, wie viele Tage vor Ablauf gewarnt wird                                                                                                                                                 |
+| Zutatenprüfung           | Fehlende Zutaten automatisch auf die Einkaufsliste setzen und optional eine Nachricht über Zutaten bekommen, die nicht auf die Liste kamen                                                        |
+| Eigene Produktdatenbank  | Festlegen, ob sie zuerst, allein oder gar nicht gefragt wird; Datenpunkt, Datei oder Netzwerk-Adresse (JSON oder CSV) angeben und eigene Feldnamen zuordnen                                       |
 | Scanner-Modus            | Scanner-Gerät, Zeitabstände, Präfix, Suffix und QR-Code-Art einstellen; „Scans = Menge“ lagert pro Scan ein Stück ohne Lagerort ein (Standard-Lagerort für neue Produkte, `SM:OUT` zum Entnehmen) |
-| Verpackungen             | Verfügbare Etikettentypen und Druckoptionen auswählen                                                                                                                                            |
-| Inventur-Erinnerung      | Erinnerung nach einer festgelegten Anzahl von Tagen ohne Inventur                                                                                                                                |
+| Verpackungen             | Verfügbare Etikettentypen und Druckoptionen auswählen                                                                                                                                             |
+| Inventur-Erinnerung      | Erinnerung nach einer festgelegten Anzahl von Tagen ohne Inventur                                                                                                                                 |
 
 ### Mindesthaltbarkeit
 
@@ -241,13 +249,13 @@ ShelfMate stellt wichtige Informationen und Funktionen als ioBroker-Datenpunkte 
 
 | Datenpunkt           | Beschreibung                                                                      |
 | -------------------- | --------------------------------------------------------------------------------- |
-| `shopping.addItem`   | Produkt zur Einkaufsliste hinzufügen (`ack=false`)                               |
+| `shopping.addItem`   | Produkt zur Einkaufsliste hinzufügen (`ack=false`)                                |
 | `shopping.lastItem`  | Script-Modus: zuletzt hinzugefügter Artikel als JSON (Name, Menge, Einheit, Text) |
-| `check.request`      | Zutatenliste zur Prüfung übergeben (`ack=false`)                                 |
+| `check.request`      | Zutatenliste zur Prüfung übergeben (`ack=false`)                                  |
 | `check.result`       | Ergebnis der letzten Zutaten-Prüfung als JSON                                     |
 | `check.available`    | Vorhandene Zutaten                                                                |
 | `check.missing`      | Fehlende Zutaten                                                                  |
-| `check.allAvailable` | `true`, wenn alle Zutaten vorhanden sind                                         |
+| `check.allAvailable` | `true`, wenn alle Zutaten vorhanden sind                                          |
 | `check.addMissing`   | Fehlende Zutaten auf die Einkaufsliste setzen                                     |
 
 ### Scanner-Modus
@@ -257,7 +265,7 @@ ShelfMate stellt wichtige Informationen und Funktionen als ioBroker-Datenpunkte 
 | `ownDb.data`         | Eigene Produktdatenbank als JSON-Liste; Produkte mit eigenen Barcodes werden automatisch ergänzt               |
 | `plu.data`           | Eigene Warennummern (PLU) als JSON, zum Beispiel `{"4238": "Banane Bio"}`; Sie gehen der eingebauten Liste vor |
 | `scanner.active`     | Scanner-Modus ein- oder ausschalten                                                                            |
-| `scanner.input`      | Barcode oder QR-Code übergeben (`ack=false`)                                                                  |
+| `scanner.input`      | Barcode oder QR-Code übergeben (`ack=false`)                                                                   |
 | `scanner.lastCode`   | Zuletzt gescannter Code                                                                                        |
 | `scanner.lastAction` | Letzte Aktion eines mehrfachen Scans (Regel) als Text                                                          |
 | `scanner.result`     | Ergebnis des letzten Scans                                                                                     |
