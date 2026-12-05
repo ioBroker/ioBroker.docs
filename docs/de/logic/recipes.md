@@ -1,6 +1,6 @@
 ---
 title:       "Rezepte"
-lastChanged: "04.12.2026"
+lastChanged: "05.12.2026"
 ---
 
 # Rezepte: fertige Automationen
@@ -57,6 +57,11 @@ Blöcke oder, bei einem Rezept in JavaScript oder TypeScript, des Codes.
 
 <img src="media/rezepte_waehlen.webp" width="900" alt="Die Liste der Rezepte mit Beschreibung und Vorschau" />
 
+Bei einem Rezept in JavaScript oder TypeScript steht in der Vorschau noch der
+Name der Eingabe, wo später das eigene Gerät steht.
+
+<img src="media/rezepte_code.webp" width="900" alt="Ein Rezept in TypeScript mit dem Code in der Vorschau" />
+
 ### 2. Geräte zuordnen
 
 Für eine Geräte-Eingabe bietet die Liste nur passende Geräte an, nach Räumen
@@ -98,8 +103,10 @@ zeigt, aus welchem Rezept und welcher Version es stammt.
 
 Im Objekt des Skripts merkt sich der Editor unter `common.recipe`, woraus es
 entstanden ist: Name und Version des Rezepts, die IDs der gewählten Geräte, die
-eingestellten Werte und eine Prüfsumme (SHA-256) des erzeugten Codes. An der
-Prüfsumme erkennt er später, ob das Skript von Hand geändert wurde.
+eingestellten Werte und eine Prüfsumme (SHA-256) des erzeugten Codes: bei
+Blockly des JavaScripts aus den Blöcken, bei JavaScript und TypeScript des
+ganzen Skripts. An der Prüfsumme erkennt er später, ob das Skript von Hand
+geändert wurde.
 
 ## Updates
 
@@ -134,7 +141,7 @@ Bisher enthält der Katalog diese Rezepte, die ersten acht in Blockly:
 | Waschmaschine ist fertig | Meldet, wenn die Leistung nach dem Waschen eine Weile unter einer Schwelle bleibt. |
 | Einschalten bei PV-Überschuss | Schaltet eine Steckdose ein, wenn die Photovoltaik genug einspeist, und wieder aus, wenn der Überschuss fehlt. Schaltet nur aus, was es selbst eingeschaltet hat, und bemerkt, wenn jemand die Steckdose von Hand ausschaltet. |
 | Wassermelder | Warnt bei Wasser und schaltet auf Wunsch Steckdosen ab, etwa von Waschmaschine oder Pumpe. |
-| Durchschnittstemperatur | Schreibt den Durchschnitt mehrerer Temperatursensoren in einen Datenpunkt, sobald sich einer davon ändert. Sensoren ohne Wert zählen nicht mit. In TypeScript geschrieben, braucht javascript 10.7.0. |
+| Durchschnittstemperatur | Schreibt den Durchschnitt mehrerer Temperatursensoren in einen Datenpunkt, zum Beispiel unter `0_userdata.0`, sobald sich einer davon ändert. Thermostate zählen mit ihrer gemessenen Temperatur, Sensoren ohne Wert zählen nicht mit. In TypeScript geschrieben, braucht javascript 10.7.0. |
 
 Meldungen schreiben die Rezepte ins Log und, wenn ein Datenpunkt angegeben ist,
 auch dorthin, zum Beispiel nach `telegram.0.communicate.response`. So kommt die
@@ -164,6 +171,21 @@ ein Schalter zu `true` oder `false`. Ein solches Rezept besteht aus zwei Dateien
 die einzeln heruntergeladen werden: `<id>.json` mit Texten und Eingaben und
 `<id>.js` oder `<id>.ts` mit dem Code.
 
+<img src="media/rezepte_export_code.webp" width="900" alt="Ein TypeScript-Skript als Rezept exportieren, mit zwei Dateien zum Herunterladen" />
+
+Wer den Code danach von Hand anpasst, schreibt einen Platzhalter deshalb ohne
+Anführungszeichen:
+
+```js
+const motion = {{motion.ACTUAL}};   // wird zu: const motion = "hm-rpc.0.ABC.1.STATE";
+const delay = {{delay}} * 1000;     // wird zu: const delay = 120 * 1000;
+```
+
+`'{{motion.ACTUAL}}'` oder ein Platzhalter in einem Template-String ergäbe einen
+Text mit Anführungszeichen darin, die Prüfung des Katalogs lehnt das ab. Alle
+Platzhalter beschreibt die
+[README des Katalogs](https://github.com/ioBroker/ioBroker.recipes#platzhalter).
+
 In den Katalog kommt das Rezept über einen Pull Request mit dieser Datei, bei
 JavaScript und TypeScript mit beiden Dateien. Wie
 das geht, beschreibt die
@@ -190,6 +212,8 @@ Damit ein Rezept auch bei anderen läuft, gelten ein paar Regeln:
 
 Vieles davon prüft der Katalog nach dem Öffnen des Pull Requests automatisch,
 bei JavaScript und TypeScript auch die Syntax des fertig ausgefüllten Codes.
+Die Typen eines TypeScript-Rezepts prüft er nicht, das zeigt erst der Test in
+ioBroker.
 Den Rest sieht sich ein Maintainer an: ob das Rezept mit allen erlaubten
 Gerätetypen funktioniert, nur tut, was die Beschreibung sagt, keine
 Endlosschleifen oder sich stapelnden Timer enthält und allgemein genug für alle
@@ -213,7 +237,8 @@ nutzen, bekommen das Update dann wie oben beschrieben angeboten.
   speichert die zuletzt geladene Fassung. Ist der Katalog nicht erreichbar,
   zeigt der Editor diese Fassung.
 * **Versionen:** Rezepte, die eine neuere Version des javascript-Adapters
-  brauchen, werden ausgeblendet.
+  brauchen, werden ausgeblendet. Vor 10.7.0 sind das alle Rezepte in
+  JavaScript und TypeScript.
 
 Die ausführliche Beschreibung steht in der Dokumentation des Adapters:
 [Rezepte: fertige Automationen](https://github.com/ioBroker/ioBroker.javascript/blob/master/docs/de/recipes.md).
