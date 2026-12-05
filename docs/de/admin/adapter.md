@@ -1,6 +1,6 @@
 ---
 title:       "Adapter"
-lastChanged: "10.09.2026"
+lastChanged: "05.12.2026"
 ---
 
 # Reiter Adapter
@@ -89,7 +89,9 @@ Der Knopf mit dem Octocat öffnet einen Dialog mit vier Wegen:
 
 <img src="media/admin_adapter_eigene_quelle.png" alt="Der Dialog zum Installieren aus eigener Quelle" width="820" />
 
-* **Von npm**: eine Beta- oder Latest-Version direkt aus npm.
+* **Von npm**: eine Beta- oder Latest-Version direkt aus npm. Das ist der
+  empfohlene Weg. Ab Admin 8.3.17 gehen auch Adapter, die in keinem Repository
+  stehen; der Admin prüft vorher, ob es das Paket auf npm gibt.
 * **Von GitHub**: die neueste Vorabversion aus dem Repository des Entwicklers.
 * **Benutzerdefiniert**: eine beliebige URL.
 * **Aus Datei**: ein lokal vorliegendes Paket.
@@ -109,6 +111,12 @@ voraussetzen. Ist sie nicht da, zeigt der Update-Dialog die Abhängigkeit in Rot
 und das Update wird nicht ausgeführt. Der Weg ist dann: erst das Vorausgesetzte
 aktualisieren, dann den Adapter. In einer Anlage mit mehreren Hosts gilt das für
 jeden Host, auf dem eine Instanz läuft.
+
+Dasselbe gilt für Node.js: Ab Admin 8.3.17 startet die Installation nicht, wenn
+der Adapter eine neuere Node.js-Version braucht, als der Host hat. Der Admin
+nennt dann die nötige Version. Was der Update-Dialog sonst noch anbietet, etwa
+ein Backup vorher, steht unter
+[Adapter aktualisieren](/docs/install/updateadapter.md).
 
 ## Geräte und Dienste finden
 
