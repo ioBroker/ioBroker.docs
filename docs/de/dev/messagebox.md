@@ -1,6 +1,6 @@
 ---
 title:       "Nachrichten zwischen Instanzen"
-lastChanged: "08.09.2026"
+lastChanged: "05.12.2026"
 ---
 
 # Nachrichten zwischen Instanzen
@@ -126,6 +126,20 @@ saubere Weg, wenn die Prüfung Wissen braucht, das nur der Adaptercode hat.
 !> Die Instanz muss dafür **laufen**. Eine gestoppte Instanz hat kein
 Nachrichtenfach, das jemand bedient. Die Konfigurationsoberfläche sollte das
 abfangen und eine verständliche Meldung zeigen, statt in eine Frist zu laufen.
+
+## Die eigenen Befehle beschreiben: `help`
+
+Welche Befehle ein Adapter versteht, mit welchen Angaben und welcher Antwort,
+steht bisher nur in seiner Readme. Ein KI-Agent wie pi-agent oder der
+MCP-Server kann das nicht nachschlagen, er rät. Deshalb beantwortet ein Adapter
+die Nachricht `help` mit einer Beschreibung aller seiner Befehle und meldet das
+in der `io-package.json` mit `common.supportedMessages.help: true` an. Wie die
+Antwort aussieht, steht unter
+[Die Nachricht help für KI-Agenten](/docs/dev/adapterhelp.md).
+
+Adapter derselben Art (Messenger, Kameras, Mediaplayer, Bildschirme …) sollten
+außerdem dieselben Befehle mit denselben Namen anbieten. Der Katalog dazu:
+[Gemeinsame Befehle](/docs/dev/sharedcommands.md).
 
 ## An den Host statt an eine Instanz
 

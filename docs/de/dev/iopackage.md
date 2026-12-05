@@ -1,6 +1,6 @@
 ---
 title:       "io-package.json"
-lastChanged: "08.09.2026"
+lastChanged: "05.12.2026"
 ---
 
 # Die Datei io-package.json
@@ -152,6 +152,13 @@ eine Verbindung aufbaut, sollte diesen Zustand führen.
 `common.messagebox: true` legt für jede Instanz ein Nachrichtenfach an. Ohne
 diesen Eintrag kommt kein `sendTo` an. Siehe
 [Nachrichten zwischen Instanzen](/docs/dev/messagebox.md).
+
+Neuere Adapter schreiben stattdessen `common.supportedMessages`, ein Objekt mit
+den Nachrichten, die sie verstehen, zum Beispiel `"help": true` für die
+Beschreibung der eigenen Befehle (siehe
+[Die Nachricht help für KI-Agenten](/docs/dev/adapterhelp.md)). Sobald
+`supportedMessages` ein Objekt ist, liest der js-controller `messagebox` nicht
+mehr; das Nachrichtenfach entsteht, sobald ein Eintrag darin nicht `false` ist.
 
 ## Übersetzungen
 

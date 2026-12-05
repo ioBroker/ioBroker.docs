@@ -156,6 +156,8 @@
   * [en:io-package.json;de:io-package.json;ru:io-package.json;zh-cn:io-package.json](dev/iopackage)
   * [en:Security;de:Sicherheit;ru:Безопасность;zh-cn:安全](dev/adaptersecurity)
   * [en:Messages;de:Nachrichten;ru:Сообщения;zh-cn:消息](dev/messagebox)
+    * [en:help for AI agents;de:help für KI-Agenten;ru:help для ИИ-агентов;zh-cn:面向 AI 智能体的 help](dev/adapterhelp)
+    * [en:Shared commands;de:Gemeinsame Befehle;ru:Общие команды;zh-cn:通用命令](dev/sharedcommands)
   * [en:Notifications;de:Benachrichtigungen;ru:Уведомления;zh-cn:通知](dev/notifications)
   * [en:Storing files;de:Dateien speichern;ru:Хранение файлов;zh-cn:文件存储](dev/filestorage)
   * [en:Log transporter;de:Log-Transporter;ru:Транспорт логов;zh-cn:日志传输](dev/logging)
