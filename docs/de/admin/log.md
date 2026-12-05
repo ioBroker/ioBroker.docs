@@ -1,6 +1,6 @@
 ---
 title:       "Protokolle"
-lastChanged: "07.09.2026"
+lastChanged: "05.12.2026"
 ---
 
 # Reiter Protokolle
@@ -31,8 +31,12 @@ daneben nennt die Anzahl.
 
 Rechts daneben steht der Host. In einem
 [Multihost-System](/docs/config/multihost.md)
-wird dort umgeschaltet. Angezeigt werden immer nur die Meldungen des
-ausgewählten Hosts.
+wird dort umgeschaltet. Ab Admin 8.3.16 gibt es dort auch **Alle Hosts**: Dann
+stehen die Meldungen aller Hosts zusammen in einer Liste.
+
+Ab Admin 8.0.15 gibt es außerdem einen Knopf, der die gerade angezeigten
+Einträge als Textdatei **exportiert**, also genau das, was nach dem Filtern
+übrig bleibt.
 
 ## Die Liste
 
@@ -57,6 +61,36 @@ Die Stufe wird je Instanz im Reiter
 [Instanzen](/docs/admin/instances.md)
 eingestellt, die Vorgabe für neue Instanzen in den
 [Systemeinstellungen](/docs/admin/settings.md).
+
+## In den Logdateien suchen
+
+Ab **Admin 8.0.15** durchsucht der Reiter nicht nur das, was gerade auf dem
+Bildschirm steht, sondern die Logdateien des gewählten Hosts, auch die älteren,
+rotierten und mit gzip gepackten Dateien.
+
+* **Tippen** in das Feld für die Nachricht filtert wie bisher nur die
+  angezeigten Einträge.
+* **Enter** sucht mit diesem Text in den Logdateien. Dabei gelten alle Filter
+  der Tabelle, also auch Quelle und Log-Stufe.
+* Die **Zeitspalte** legt den Bereich fest: von den neuesten Einträgen bis zu
+  30 Tagen zurück.
+
+Neue Meldungen kommen während der Suche weiter live dazu. Mehrzeilige Einträge
+wie Stacktraces bleiben zusammen. Die Suche beruht auf dem Adapter
+[logsearch](https://github.com/disaster123/ioBroker.logsearch) von disaster123.
+
+?> Für die Suche in den Dateien braucht der Benutzer das Recht `execute`. Wie
+weit sie zurückreicht, hängt auch davon ab, wie viele Tage der Host seine
+Logdateien aufbewahrt.
+
+## Gelesene Fehler
+
+Ab **Admin 8.3.26** lassen sich Fehler und Warnungen als gelesen markieren. Die
+Zähler am Menüpunkt und in der Werkzeugleiste zählen danach nur noch neue
+Meldungen. So fällt sofort auf, wenn nach einer bekannten Meldung eine neue
+dazukommt.
+
+## Lange Meldungen
 
 !> In der Liste werden lange Zeilen abgeschnitten. Wer einer Meldung wirklich
 auf den Grund gehen will, lädt die Protokolldatei herunter und sieht dort nach.
