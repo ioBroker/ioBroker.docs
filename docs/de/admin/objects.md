@@ -1,6 +1,6 @@
 ---
 title:       "Objekte"
-lastChanged: "07.09.2026"
+lastChanged: "05.12.2026"
 ---
 
 # Reiter Objekte
@@ -99,7 +99,35 @@ Namespaces der Adapter werden bei deren nächstem Start überschrieben.
 2. Der **Bleistift** öffnet den Objekteditor mit allen Eigenschaften. Änderungen hier
    wirken sofort. Nur benutzen, wenn klar ist, was sie bewirken.
 3. Der **Mülleimer** löscht das Objekt und alles, was in der Hierarchie darunter liegt.
-   Vorher erscheint eine Sicherheitsabfrage.
+   Vorher erscheint eine Sicherheitsabfrage. Objekte eines Adapters lassen sich nur
+   im Expertenmodus löschen: Ohne ihn fehlt der Mülleimer, und auch der Eintrag im
+   Kontextmenü und die Taste `Entf` wirken nicht. Ein solches Objekt legt der
+   Adapter beim nächsten Start ohnehin neu an, und ohne es arbeitet er womöglich
+   nicht mehr richtig. Eigene Objekte unter `0_userdata.0` und `alias.0` lassen
+   sich weiterhin immer löschen.
 4. Das **Zahnrad** öffnet die *Benutzerdefinierten Einstellungen*. Dort wird festgelegt,
    ob und wie der Datenpunkt aufgezeichnet wird. Es erscheint nur, wenn mindestens eine
    Instanz von history, InfluxDB oder SQL installiert ist.
+
+## Das Kontextmenü
+
+Ein Rechtsklick auf eine Zeile öffnet ein Menü mit den Aktionen für dieses
+Objekt, direkt an der Stelle des Mauszeigers. Ein paar Einträge braucht man
+ständig:
+
+* **Name bearbeiten** (`Alt+9`) ändert den Namen eines Objekts, auch ohne
+  Expertenmodus. Ist der Name übersetzt, ändert sich nur die Sprache der
+  Oberfläche, die anderen Sprachen bleiben.
+* **Raum bearbeiten** und **Funktion bearbeiten** ordnen das Objekt einer
+  [Kategorie](/docs/admin/enums.md) zu.
+* **Umbenennen** und **Kopieren** verschieben ein Objekt an eine andere ID oder
+  legen eine Kopie an.
+* Neue Zustände, Kanäle und Geräte lassen sich unterhalb des gewählten Objekts
+  anlegen, wie mit Symbol **8** der Werkzeugleiste.
+
+Welche Einträge erscheinen, hängt vom Objekt und vom Expertenmodus ab.
+
+?> `Strg+Enter` bestätigt die Dialoge der Objektliste, etwa *Wert schreiben*,
+*Objekt bearbeiten*, die Rolle, den Alias, ein neues Objekt oder die
+benutzerdefinierten Einstellungen. Der Hinweis darauf steht im Tooltip des
+jeweiligen Knopfs.
