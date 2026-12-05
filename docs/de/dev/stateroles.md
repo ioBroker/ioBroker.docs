@@ -1,7 +1,7 @@
 ---
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/dev/stateroles.md
 title: Zustandsrollen
-lastChanged: "04.12.2026"
+lastChanged: "05.12.2026"
 ---
 # Zustandsrollen
 Objekte des Typs `state` benötigen eine Eigenschaft `common.role`, die auf eine der unten definierten Rollen gesetzt ist.
@@ -558,6 +558,37 @@ Rollen einer Kamera (Gerätetyp `camera`):
 * `switch.camera.autowhitebalance` - Automatischen Weißabgleich ein-/ausschalten
 * `switch.camera.brightness` - Helligkeitskorrektur ein/aus
 * `switch.camera.nightmode` - Nachtmodus ein-/ausschalten
+
+Weitere Rollen einer Kamera, z. B. einer Matter-Kamera (alle optional):
+
+* `switch.camera.privacy` - Privatsphäre-Modus ein/aus: solange er an ist, gibt es keinen Livestream
+* `switch.camera.privacy.recording` - Privatsphäre-Modus für Aufnahmen und Schnappschüsse ein/aus
+* `indicator.camera.privacy` - der Hardware-Schalter oder die Abdeckung für die Privatsphäre der Kamera ist an (`common.write=false`)
+* `level.camera.nightvision` - Nachtsicht (`common.states`: `0` - aus, `1` - an, `2` - automatisch)
+* `level.camera.nightvision.illumination` - Infrarot-Beleuchtung für die Nachtsicht (`common.states`: `0` - aus, `1` - an, `2` - automatisch)
+* `switch.camera.hdr` - HDR ein/aus
+* `level.camera.rotation` - Drehung des Bildes in °
+* `switch.camera.flip.horizontal` - Bild horizontal spiegeln
+* `switch.camera.flip.vertical` - Bild vertikal spiegeln
+* `value.camera.framerate` - aktuelle Bildrate in fps (`common.write=false`)
+* `switch.camera.speaker.mute` - Lautsprecher stumm
+* `level.camera.speaker.volume` - Lautstärke des Lautsprechers
+* `switch.camera.microphone.mute` - Mikrofon stumm
+* `level.camera.microphone.volume` - Lautstärke des Mikrofons
+* `switch.camera.microphone.agc` - automatische Verstärkungsregelung des Mikrofons ein/aus
+* `switch.camera.led` - Status-LED der Kamera ein/aus
+* `level.camera.led.brightness` - Helligkeit der Status-LED (`common.states`: `0` - automatisch, `1` - niedrig, `2` - mittel, `3` - hoch)
+* `switch.camera.recording.video` - Videoaufnahme auf den Speicher der Kamera ein/aus
+* `switch.camera.recording.snapshot` - Aufnahme von Schnappschüssen auf den Speicher der Kamera ein/aus
+* `level.camera.pan` - Schwenkposition in °
+* `level.camera.tilt` - Neigeposition in °
+* `level.camera.zoom` - Zoom
+* `level.camera.preset` - fährt die Kamera an eine gespeicherte Position (`common.states` listet die Positionen)
+* `sensor.motion.zone` - Bewegung in einer Zone der Kamera; eine Kamera kann mehrere davon haben (`common.write=false`)
+* `button.press.doorbell` - der Klingelknopf wurde gedrückt (`common.write=false`)
+* `button.camera.snapshot` - nimmt einen Schnappschuss auf; `link.camera` zeigt danach auf das neue Bild
+
+Die Bewegung der ganzen Kamera ist `sensor.motion` und damit zugleich ein eigener Bewegungsmelder. `indicator.working` zeigt, dass sich die Kamera bewegt.
 
 Rolle eines Bildes (Gerätetyp `image`):
 

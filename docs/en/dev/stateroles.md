@@ -1,7 +1,7 @@
 ---
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/dev/stateroles.md
 title: State roles
-lastChanged: "04.12.2026"
+lastChanged: "05.12.2026"
 ---
 
 # State roles
@@ -562,6 +562,37 @@ Roles of a camera (device type `camera`):
 * `switch.camera.autowhitebalance` - automatic white balance on/off
 * `switch.camera.brightness` - brightness correction on/off
 * `switch.camera.nightmode` - night mode on/off
+
+Further roles of a camera, e.g. of a Matter camera (all optional):
+
+* `switch.camera.privacy` - privacy mode on/off: no live stream while on
+* `switch.camera.privacy.recording` - privacy mode for recordings and snapshots on/off
+* `indicator.camera.privacy` - the physical privacy switch or shutter of the camera is on (`common.write=false`)
+* `level.camera.nightvision` - night vision (`common.states`: `0` - off, `1` - on, `2` - auto)
+* `level.camera.nightvision.illumination` - infrared illumination for night vision (`common.states`: `0` - off, `1` - on, `2` - auto)
+* `switch.camera.hdr` - HDR on/off
+* `level.camera.rotation` - rotation of the image in °
+* `switch.camera.flip.horizontal` - mirror the image horizontally
+* `switch.camera.flip.vertical` - flip the image vertically
+* `value.camera.framerate` - current frame rate in fps (`common.write=false`)
+* `switch.camera.speaker.mute` - speaker muted
+* `level.camera.speaker.volume` - speaker volume
+* `switch.camera.microphone.mute` - microphone muted
+* `level.camera.microphone.volume` - microphone volume
+* `switch.camera.microphone.agc` - automatic gain control of the microphone on/off
+* `switch.camera.led` - status light of the camera on/off
+* `level.camera.led.brightness` - brightness of the status light (`common.states`: `0` - auto, `1` - low, `2` - medium, `3` - high)
+* `switch.camera.recording.video` - recording of video to the storage of the camera on/off
+* `switch.camera.recording.snapshot` - recording of snapshots to the storage of the camera on/off
+* `level.camera.pan` - pan position in °
+* `level.camera.tilt` - tilt position in °
+* `level.camera.zoom` - zoom
+* `level.camera.preset` - moves the camera to a saved position (`common.states` lists the positions)
+* `sensor.motion.zone` - motion in one zone of the camera; a camera can have several of them (`common.write=false`)
+* `button.press.doorbell` - the doorbell button was pressed (`common.write=false`)
+* `button.camera.snapshot` - takes a snapshot; `link.camera` then points to the new image
+
+The motion of the whole camera is `sensor.motion`, so it is a motion sensor of its own as well. `indicator.working` shows that the camera is moving.
 
 Role of an image (device type `image`):
 
