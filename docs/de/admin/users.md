@@ -1,6 +1,6 @@
 ---
 title:       "Benutzer"
-lastChanged: "10.09.2026"
+lastChanged: "05.12.2026"
 ---
 
 # Reiter Benutzer
@@ -32,6 +32,17 @@ Web-Adaptern.
 Welche Rechte **neu angelegte** Objekte bekommen, steht in den
 [Systemeinstellungen](/docs/admin/settings.md)
 unter *Standard ACL*.
+
+## Zwei-Faktor-Anmeldung und Single Sign-on
+
+Im Dialog eines Benutzers sieht ein Administrator auch, ob dieser die
+Zwei-Faktor-Anmeldung eingeschaltet hat, und kann sie dort wieder abschalten,
+zum Beispiel nach einem verlorenen Telefon. Einschalten kann sie nur jeder
+Benutzer für sich selbst, über das Menü seines Benutzernamens unten links.
+
+Ebenfalls im Dialog des Benutzers wird eine Identität für Single Sign-on mit dem
+Benutzer verknüpft oder wieder gelöst. Beides beschreibt die Seite
+[Authentifizierung](/docs/config/login.md).
 
 ## Wie lange eine Anmeldung gilt
 
