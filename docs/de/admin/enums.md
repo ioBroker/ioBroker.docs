@@ -1,6 +1,6 @@
 ---
 title:       "Kategorien"
-lastChanged: "04.12.2026"
+lastChanged: "05.12.2026"
 ---
 
 # Reiter Kategorien
@@ -99,8 +99,53 @@ Räume und Funktionen stehen fertige Vorschläge als Kacheln bereit, angehakt un
 mit *Bereits vorhanden* beschriftet sind die, die es schon gibt. Was fehlt, wird
 angeklickt, eigene Namen kommen über **Benutzerdefiniert** dazu.
 
+Etagen sind optional. Für eine Wohnung lässt man sie weg, in einem Haus ist jede
+Etage selbst ein Raum, der die Räume dieser Etage enthält. Der Knopf unten rechts
+heißt **Anlegen und weiter**, solange etwas Neues ausgewählt ist, sonst nur
+**Weiter**. Daran sieht man, ob ein Schritt etwas verändert.
+
 ?> Vorhandene Räume und Funktionen bleiben unverändert, der Assistent legt nur an
 und ordnet zu. Er eignet sich deshalb auch für eine Anlage, die schon läuft.
+
+### Schritt 4: Geräte zuordnen
+
+Hier passiert die eigentliche Arbeit. Der Schritt zeigt die Geräte und Kanäle
+als Tabelle. Darüber stehen ein Suchfeld für Namen, eine Auswahl der Instanz und
+die drei Reiter **Alle**, **Ohne Raum** und **Ohne Funktion**, jeweils mit der
+Anzahl. Ein Schalter rechts blendet Objekte aus, denen ohnehin nichts
+zuzuordnen ist.
+
+<img src="media/admin_kategorien_assistent_geraete.webp" alt="Schritt 4 des Assistenten: Tabelle der Geräte mit Raum, Funktion und erkanntem Typ" width="900" />
+
+Die Spalte **Erkannter Typ** zeigt, was die Typerkennung aus dem Objekt gelesen
+hat, etwa Dimmer, Bewegungsmelder oder Jalousie. Dazu schlägt der Assistent die
+passende Funktion vor, blau dargestellt. Ein Klick übernimmt sie. Hat das
+übergeordnete Gerät schon einen Raum, wird derselbe Raum für seine Kanäle
+vorgeschlagen.
+
+Sobald Zeilen angekreuzt sind, erscheint über der Tabelle eine Leiste mit
+**Raum setzen**, **Funktion setzen** und **Vorschläge übernehmen**. Damit geht
+es am schnellsten:
+
+1. Den Raum ins Suchfeld tippen, wenn er in den IDs vorkommt, zum Beispiel
+   „Küche“, in der Kopfzeile alles ankreuzen und **Raum setzen**.
+2. Danach den Filter leeren, alles ankreuzen und **Vorschläge übernehmen**.
+   Vorher kurz über die Spalte *Erkannter Typ* schauen, denn die Erkennung ist
+   gut, aber nicht unfehlbar.
+
+<img src="media/admin_kategorien_assistent_auswahl.webp" alt="Mehrfachauswahl im Assistenten mit den Aktionen Raum setzen, Funktion setzen und Vorschläge übernehmen" width="900" />
+
+Alternativ arbeitet man die Reiter **Ohne Raum** und **Ohne Funktion** leer
+oder nimmt sich eine Instanz nach der anderen vor.
+
+!> **Der Assistent speichert sofort.** Jede Zuordnung ist geschrieben, sobald
+sie gesetzt ist. Es gibt keinen Speichern-Knopf am Ende, und **Abbrechen**
+schließt nur das Fenster, ohne etwas zurückzunehmen. Ein versehentlich gesetzter
+Raum lässt sich jederzeit korrigieren, im Assistenten oder oben unter
+[Zuordnung](#zuordnung).
+
+Der fünfte Schritt, **Übersicht**, fasst zusammen, was angelegt wurde und wie
+viele Objekte jetzt Raum und Funktion haben.
 
 ?> Zuordnen lässt sich ein Datenpunkt auch direkt im Reiter
 [Objekte](/docs/admin/objects.md) über die
