@@ -1,6 +1,6 @@
 ---
 title:       "Widgetsätze"
-lastChanged: "04.12.2026"
+lastChanged: "05.12.2026"
 ---
 
 # Widgetsätze
@@ -34,6 +34,13 @@ Vorschaubilder, die auch in der Palette des Editors zu sehen sind.
 !> Sparsam bleiben. Jeder installierte Satz wird beim Öffnen einer Seite
 mitgeladen. Ein Dutzend Sätze für drei benutzte Bausteine macht die
 Visualisierung spürbar langsamer, besonders auf einem Wandtablet.
+
+!> **vis-2 2.20 und React 19.** vis-2 2.20 läuft mit React 19 und lädt nur
+Widgetsätze, die dafür gebaut sind. Ältere überspringt es und nennt sie beim
+Öffnen in einem Dialog. Viele Sätze sind deshalb im November 2026 mit einer
+neuen Hauptversion erschienen, die umgekehrt vis-2 ab 2.20 braucht, zum Beispiel
+material 2.0, energy 3.0, gauges 3.0, collection 3.1 und jsontemplate 5.0.
+vis-2 und die Widgetsätze also immer zusammen aktualisieren.
 
 ## Was vis-2 schon mitbringt
 

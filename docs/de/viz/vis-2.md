@@ -1,6 +1,6 @@
 ---
 title:       "vis-2"
-lastChanged: "29.10.2026"
+lastChanged: "05.12.2026"
 ---
 
 # vis-2
@@ -68,6 +68,27 @@ Ein bestimmtes Projekt und eine bestimmte Seite erreicht man mit
 als Verknüpfung auf den Startbildschirm legen. Sie öffnet dann genau das Projekt
 und die Seite, aus der sie angelegt wurde, und sieht fast aus wie eine eigene App.
 
+### Update auf 2.20
+
+Seit Ende November 2026 steht vis-2 2.20 auch im `stable`. Vor dem Update sind
+drei Dinge wichtig:
+
+* **Widgetsätze mit aktualisieren.** vis-2 2.20 läuft mit React 19. Widgetsätze,
+  die noch für ein älteres React gebaut sind, lädt vis-2 nicht. Es überspringt
+  sie und nennt sie in einem Dialog. Deshalb die Widgetsätze **zusammen mit
+  vis-2** aktualisieren. Die aktuellen Fassungen der verbreiteten Sätze, etwa
+  material, energy, inventwo, gauges, collection und jsontemplate, brauchen
+  ihrerseits vis-2 ab 2.20. Mehr dazu unter [Widgetsätze](/docs/viz/widgetsets.md).
+* **vis-inventwo.** Die alten vis-1-Widgets von vis-inventwo („i-vis-…“) laufen
+  in vis-2 nicht mehr. Wer sie noch nutzt, stellt auf
+  [vis-2-widgets-inventwo](/docs/viz/widgets-inventwo.md) um.
+* **Mindestens 2.20.13.** Mit 2.20.9 blieb bei manchen der Editor schwarz. Wer
+  das hat, aktualisiert einfach weiter.
+
+Wer selbst Skripte im HTML der Widgets „HTML“, „HTML navigation“ oder „Link“
+hat: Sie laufen wie in vis 1 wieder bei jeder Wertänderung. Wer darin einen
+Timer startet, muss den vorherigen selbst beenden.
+
 ## Der Editor
 
 <img src="media/vis2_editor.webp" width="900" alt="Der Editor von vis-2 mit Werkzeugleiste, Palette, Arbeitsfläche, Attributen und Assistent, die Bereiche sind mit 1 bis 5 nummeriert" />
@@ -126,6 +147,9 @@ Einige Einstellungen, die man kennen sollte:
 * **Höhe der Anwendungsleiste**: zwischen 24 und 120 Pixel, pro Seite oder für
   das ganze Projekt.
 
+Das Menü kann ein eigenes Logo tragen. Passen nicht alle Einträge hinein,
+sammelt ein Knopf **Mehr** den Rest.
+
 Wie das Menü aussieht, lässt sich unter **Einstell. → Navigationsmenü** für alle
 Seiten auf einmal festlegen. Eine Seite darf weiterhin etwas anderes sagen;
 alles, was sie leer lässt, kommt aus den Projekteinstellungen.
@@ -181,8 +205,25 @@ Wählt man den Datenpunkt eines Geräts aus, übernimmt das Widget, was das Obje
 schon weiß: Name, Einheit, Grenzen und das Symbol des Kanals. Abtippen muss man
 davon nichts.
 
+Seit November 2026 bringt vis-2 außerdem die Widgets **Energiefluss** und
+**Statuszähler** mit, dazu den Sensor **Person** für die Anwesenheit.
+
 Die klassischen Sätze aus vis 1 lassen sich ebenfalls verwenden. Sie sehen dort
 allerdings aus wie in vis 1 und folgen nicht dem Thema von vis-2.
+
+### Web-Komponenten anderer Adapter
+
+Manche Adapter bringen **Web-Komponenten** mit: fertige Bausteine, die in vis-2,
+vis 1, im [Devices-Adapter](/docs/viz/devices.md) und in Aura gleichermaßen
+funktionieren. vis-2 zeigt sie in der Palette wie jedes andere Widget an.
+Beispiele sind das Energiefluss-Diagramm von flow, Livestream und Schnappschuss
+von cameras, der Chat und die Live-Ansicht der Sprachsatelliten von
+[assistant](/docs/cloud/voice.md) und das Mikrofon von voice, das auf das
+Aktivierungswort hört. Eine Übersicht mit Bildern steht im Forum im Thread
+[Web-Komponenten in Aura](https://forum.iobroker.net/topic/85793).
+
+?> Widgets von Adaptern, die auf einem anderen Host als vis-2 installiert sind,
+gibt es ab js-controller 8.
 
 ### Geräte auf einmal hinzufügen
 
@@ -206,6 +247,12 @@ Koordinaten. Dieselbe Wirkung hat es, die Position eines einzelnen Widgets auf
 **relativ** zu stellen.
 
 <img src="media/vis2_responsiv.webp" width="900" alt="Dieselbe Seite mit Abschnitten links am Bildschirm in drei Spalten und rechts auf dem Telefon untereinander" />
+
+Ein Abschnitt kann auch nur aus einer Überschrift bestehen, um eine Seite zu
+gliedern. Abschnitte lassen sich kopieren und exportieren, ganze Seiten direkt
+aus der Werkzeugleiste exportieren und wieder einlesen. Jedes Thema darf
+außerdem einen eigenen Hintergrund haben, etwa einen hellen für Modern Light und
+einen dunklen für Modern Dark.
 
 ## Bindungen
 
