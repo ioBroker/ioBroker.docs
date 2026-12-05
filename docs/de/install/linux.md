@@ -1,6 +1,6 @@
 ---
 title:       "Linux"
-lastChanged: "08.09.2026"
+lastChanged: "05.12.2026"
 ---
 
 # ioBroker unter Linux installieren
@@ -54,22 +54,24 @@ curl -sLf https://iobroker.net/install.sh | bash -
 
 Fehlt `curl`, wird es vorher nachinstalliert: `sudo apt install curl`.
 
-Das Skript arbeitet in vier sichtbaren Schritten und braucht je nach Gerät ein
-paar Minuten:
+Seit Ende Oktober 2026 zeigt das Skript eine Oberfläche im Terminal: einen
+Startbildschirm mit Informationen zum System, eine Fortschrittsanzeige mit allen
+Schritten und am Ende eine Zusammenfassung mit der Adresse des Admin. Je nach
+Gerät dauert das ein paar Minuten.
 
-```
-Installing prerequisites (1/4)
-Creating ioBroker user and directory (2/4)
-Installing ioBroker (3/4)
-Finalizing installation (4/4)
-```
+<img src="media/installer_oberflaeche.webp" width="800" alt="Die Oberfläche des Installationsskripts im Terminal" />
 
-Am Ende steht:
+Auf dem Startbildschirm genügt **Enter**, die Voreinstellungen passen für fast
+alle. Wahlweise lassen sich dort Redis als Datenbank und der Verzicht auf den
+automatischen Start wählen. Was das Skript im Einzelnen tut, schreibt es in die
+Datei `~/iobroker-install.log`. Geht etwas schief, ist genau diese Datei das,
+was im [Forum](https://forum.iobroker.net) weiterhilft.
 
-```
-ioBroker was installed successfully
-Open http://localhost:8081 in a browser and start configuring!
-```
+?> Wer lieber die frühere, reine Textausgabe sehen möchte, startet das Skript
+mit `--classic`:
+`curl -sLf https://iobroker.net/install.sh | bash -s -- --classic`.
+Ohne Terminal, etwa in einem automatischen Ablauf, nimmt das Skript diese
+Ausgabe von selbst.
 
 **3. Die Oberfläche aufrufen.** Vom eigenen Rechner aus unter
 `http://<adresse-des-servers>:8081`. Die Adresse ist die des ioBroker-Rechners,

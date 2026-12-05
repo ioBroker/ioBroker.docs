@@ -1,6 +1,6 @@
 ---
 title:       "Installation Fixer"
-lastChanged: "08.09.2026"
+lastChanged: "05.12.2026"
 ---
 
 # Rechteprobleme beheben
@@ -18,8 +18,20 @@ Der **Fixer** stellt diese Rechte wieder her.
 curl -sLf https://iobroker.net/fix.sh | bash -
 ```
 
+Auf einer bestehenden Installation geht es kürzer mit:
+
+```bash
+iob fix
+```
+
 Das Skript wird wie das Installationsskript von GitHub geladen und ist damit
 immer auf dem aktuellen Stand.
+
+Seit Ende Oktober 2026 zeigt der Fixer eine Oberfläche im Terminal mit einer
+Fortschrittsanzeige und Dialogen für seine Fragen. Normalerweise genügt jeweils
+**Enter**, die Voreinstellungen passen. Die vollständige Ausgabe steht danach in
+`~/iobroker-fix.log`. Diese Datei hilft im Forum, wenn etwas nicht klappt. Die
+frühere, reine Textausgabe gibt es mit `iob fix --classic`.
 
 ## Wann er hilft
 
@@ -55,6 +67,11 @@ Verzeichnis, aus dem heraus man ihn aufruft, ist gleichgültig; der Fixer
 erwartet die Installation in `/opt/iobroker`.
 
 Er gilt für alle Linux-Systeme. Windows deckt er nicht ab.
+
+?> **Docker braucht ioBroker nicht.** Der Befehl `iob docker` zeigt, ob Docker
+installiert ist und läuft und ob ioBroker darauf zugreifen darf, und installiert
+es auf Wunsch. Nötig ist das nur für einige wenige Adapter, etwa frigate oder
+influxdb, die anbieten, ihre Software gleich als Container mitzuinstallieren.
 
 !> **Unter Docker nicht anwenden.** Im Container läuft ohnehin alles als `root`,
 die Rechte sind dort anders gedacht, und der Fixer kann mehr zerstören als
