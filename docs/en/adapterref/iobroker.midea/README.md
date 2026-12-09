@@ -202,6 +202,9 @@ device ids so the implementation can be diagnosed from logs alone.
 <!-- 
   Placeholder for next versions. Do NOT remove. 
 -->
+### **WORK IN PROGRESS**
+- New: Instance option "Beep on commands" (default on). When unchecked, commands to air conditioners and dehumidifiers are sent without the acknowledgement beep (#384).
+
 ### 1.9.0 (2026-08-09)
 - Neu: Selbstreinigung der Klimaanlage lässt sich per Adapter starten (Datenpunkt `selfClean`, entspricht "Selbstreinigung" in der MSmartHome App). Ein laufender Reinigungszyklus wird unter `selfCleanActive` angezeigt.
 - Neu: Weitere Klima-Schalter nutzbar gemacht: Ionisator (`anion`), Signalton (`sound`), Jet-/Flash-Kühlung (`jetCool`), Wind-Rundum (`cascade`), iECO-Sparmodus (`presetIeco`) und Lüfterstufen-Feinwahl (`rateSelect`).

@@ -123,7 +123,7 @@ The **Content type** setting (in the **Common** group) defines what is shown ins
 
 ## Analog clock
 
-**Use for:** Dashboard clock tiles showing the current local time.
+**Use for:** Dashboard clock tiles showing the current time.
 
 **How it works:** A live analog clock is rendered inside the tile and updates every second. No datapoint connection is needed.
 
@@ -136,6 +136,7 @@ The **Content type** setting (in the **Common** group) defines what is shown ins
 | Setting | What it does |
 |---------|-------------|
 | **Design** | Face style: **Classic** (numbers + long ticks), **Modern** (minimalist ticks), **Minimal** (very clean, no numbers), **Dashes** (tick marks only), **Custom** (configure ticks and numbers manually). |
+| **Time zone** | IANA name such as `Europe/Berlin`. Empty = time zone of the browser. |
 | **Face color** | Color of the clock face elements (ticks, numbers). |
 | **Background color** | Fill color behind the clock face. |
 
@@ -166,6 +167,42 @@ The **Content type** setting (in the **Common** group) defines what is shown ins
 | **Show** | Whether this hand is visible. |
 | **Design** | Hand style: **Classic** (standard tapered hand), **Modern** (thin rectangular hand), **Arrow** (arrow-head shape). |
 | **Color** | Color of this hand. |
+
+---
+
+## Digital clock
+
+**Use for:** Dashboard clock tiles with the time as digits — as plain text or as a flip clock.
+
+**How it works:** The clock fills the free space of the tile and scales with it. No datapoint connection is needed.
+
+**Settings (in the "Widget content - Digital clock" group):**
+
+| Setting | What it does |
+|---------|-------------|
+| **Design** | **Text** or **Flip clock** (digits on cards that flip over when they change). |
+| **Time zone** | IANA name such as `Europe/Berlin` or `America/New_York`; pick it from the list or type it. Empty (or unknown) = time zone of the browser. |
+| **Hour format** | **24 hours** or **12 hours**. |
+| **Show AM/PM** | *(12 hours only)* Shows AM or PM behind the time. |
+| **Leading zero** | `09:05` instead of `9:05`. |
+| **Show seconds** | Adds the seconds. |
+| **Smaller seconds** | Draws the seconds smaller than hours and minutes. |
+| **Blinking colon** | The colon dims every other second. |
+| **Date** | Optional date line: numeric, short, long, weekday with date or short weekday. It is written in the language of ioBroker. |
+| **Date position / Date size** | Above or below the time; size relative to the time. |
+| **Size (%)** | How much of the free space the clock uses. |
+| **Color** | Color of the clock. Empty = the text color of the current state (flip clock: light digits). |
+
+**Flip clock only:**
+
+| Setting | What it does |
+|---------|-------------|
+| **Card color** | Color or gradient of the cards and the color of the colons. |
+| **Cards** | One card per number (hours, minutes, seconds) or one per digit. |
+| **Corner radius** | Rounding of the cards. |
+| **Flip duration (ms)** | Duration of the animation, `0` turns it off. |
+
+The font follows the CSS font settings of the widget (e.g. `font-family`, `font-weight`); the size comes from **Size (%)**.
 
 ---
 

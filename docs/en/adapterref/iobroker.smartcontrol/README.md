@@ -46,8 +46,7 @@ Additionally, you can access most of these instructions below:
 * [**Zones**](/#/docs/adapterref/iobroker.smartcontrol/admin/doc-md/table-zones_en.md) - for German, [click here (Deutsch)](/#/docs/adapterref/iobroker.smartcontrol/admin/doc-md/table-zones_de.md)
 * [**Execution Settings**](/#/docs/adapterref/iobroker.smartcontrol/admin/doc-md/table-execution_en.md) - for German, [click here (Deutsch)](/#/docs/adapterref/iobroker.smartcontrol/admin/doc-md/table-execution_de.md)
 
-### Screenshots of adapter options (17-Sep-2020)
-Please note that these screenshots are snapshots, providing an overview of the adapter options only, and do not reflect the latest adapter options.
+### Screenshots of adapter options (jsonConfig, Dec 2026)
 
 ![SmartControl Options](admin/img/option-screenshots/tab-start.png)
 
@@ -83,10 +82,28 @@ We welcome contributions and collaboration from the community to continue enhanc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 2.2.2 (2026-12-09)
+- (crunchip77) Admin: zone sections stay open after editing a zone name; text fields are saved when leaving the field (#391)
 
-### **WORK IN PROGRESS**
+### 2.2.1 (2026-12-06)
+- (crunchip77) Admin: zone sections stay open and the cursor stays in place while typing (#388)
+- (GermanBluefox) Admin: custom components and the trigger ACK options are translated into all languages
+- (GermanBluefox) Removed the unused lib/tools.js
+
+### 2.2.0 (2026-12-05)
+- (GermanBluefox) Updated packages (axios, cron-parser 5 and others)
+- (crunchip77) Admin: jsonConfig UI (replaces Materialize `index_m`) with verifyConfig gate (addresses #309)
+- (crunchip77) Zone target overwrite: accept legacy string values at runtime (`"95"` or `{ val, delay }`)
 - (crunchip77) Document that trigger names can use dots as group folders in zones (addresses #22)
 - (crunchip77) Optional recheck of trigger and zone conditions after zone on-delay (addresses #4)
+- (GermanBluefox) Help: tip how to send notifications via messenger states (fixes #6)
+- (GermanBluefox) Added Ukrainian (uk) translations for io-package.json and admin (#368)
+- (crunchip77) Admin: recheck-after-delay column as icon with tooltip; i18n and German label from #370 review
+- (GermanBluefox) Admin UI (src-admin): updated packages (React 19.3, MUI 9.6, json-config 10, marked 18) and rebuilt the bundle
+- (GermanBluefox) Repository checker: test packages now come from @iobroker/testing, added @iobroker/adapter-dev and .vscode/settings.json
+- (GermanBluefox) Timers use adapter.setTimeout()/clearTimeout(), so they are cleared when the instance stops
+- (GermanBluefox) Admin translations moved to the short i18n format (admin/i18n/{lang}.json)
+- (GermanBluefox) Admin: the settings use the full height of the page (measured instead of a fixed offset)
 
 ### 2.1.0 (2026-11-29)
 - (crunchip77) Accept valid 5-field cron triggers like `0 15 * * 1-5` again (fixes #281)
@@ -111,18 +128,6 @@ We welcome contributions and collaboration from the community to continue enhanc
 * (inkade) updated readme
 * (bluefox) supported only node 16 or higher
 * (bluefox) updated packages
-
-### 1.3.2 (2022-11-25)
-* (oelison) #19 problem with any web request solved
-* (oelison) #18 my contact added
-
-### 1.3.1 (2022-10-20)
-* (simatec) (oelison) dark mode fix #5
-* (oelison) log info type error #16
-
-### 1.3.0 (2022-10-14)
-* (oelison) remove errors and warnings ocured during deploy
-* (oelison) comment for zones added
 
 ## License
 MIT License

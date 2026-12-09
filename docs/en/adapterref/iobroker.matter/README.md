@@ -190,11 +190,15 @@ Tests are located in the `test/` directory and use ts-node for direct TypeScript
 
 ## Changelog
 ### **WORK IN PROGRESS**
+* (@GermanBluefox) Added live view, talkback (needs HTTPS or localhost) and snapshots of Matter cameras in the admin (controller)
+* (@GermanBluefox) Added states for Matter cameras (controller): settings, pan/tilt/zoom, motion per zone, the audio doorbell button and snapshots stored as files
+* (@GermanBluefox) **Behavior change:** The camera, doorbell button and light of a video doorbell, the camera and light of a floodlight camera, and the call button of an intercom are now devices of their own
 * (@Apollon77) **IMPORTANT:** Node.js 22.19.0 or newer is required
 * (@Apollon77) **IMPORTANT:** Pairing now checks the device attestation against the DCL (with a bundled copy for use without network) and refuses a device that fails. Devices with a test certificate need the setting "Allow test devices and custom/unofficial OTA updates" (renamed). The controller contacts the production and test DCL at start and once a day. Already paired devices are not affected
 * (@Apollon77) **IMPORTANT:** The files matter.js downloads move to `matter.<instance>.cache` and hand-imported OTA images to `matter.<instance>.custom-ota` on the first start. A folder that cannot be moved is logged and has to be moved by hand
 * (@Apollon77) **IMPORTANT:** Fixed the type detection retry without the configured type, which never worked. A device whose states describe another type is now logged as a type mismatch, so check the log after updating
 * (@GermanBluefox) Fixed bridges losing all devices above 5 when iobroker.pro is not reachable at start, for example after a power outage. The last verified subscription is checked offline, and without one the license is checked again in the background
+* (@tarikweiss/@Apollon77) Fixed a long press of a Matter button also setting `PRESS`, and `PRESS_LONG` being set several times per long press (controller). **Behavior change:** on a button with long-press detection, `PRESS` is set when the button is released, or when its multi-press is complete
 * (@Apollon77) Fixed a bridge that is not paired yet restarting on port 5540, the port of the default bridge, when its devices change
 * (@Apollon77) Fans, air purifiers and air conditioners exposed to Matter: the fan modes follow the speed steps the `SPEED` state lists. **Behavior change:** a fan with only `MEDIUM` and `HIGH` shows `MEDIUM` as `Low`. See "Fan speed steps" in the Device Mapping Notes
 * (@Apollon77) Fans, air purifiers and air conditioners exposed to Matter: only the fan modes and swing directions the device states list are offered; others are refused with an error
@@ -213,6 +217,9 @@ Tests are located in the `test/` directory and use ts-node for direct TypeScript
 * (@Apollon77) Matter levels are converted the same way for lights, speakers and pumps. Fixed Matter level 1 becoming 0 % (which turned dimmers off) and pump levels reported at the wrong scale
 * (@Apollon77) Ensure power (or mute) and level of lights, speakers and pumps work together in both directions: level 0 turns the device off, switching on restores the last level, and a speaker volume of 0 mutes
 * (@Apollon77) Fixed bridged lights staying on when a level command with on/off dims them to the minimum level
+* (@Apollon77) Translated missing texts of the admin UI and the Device Manager (detail, connection status and software update dialogs) into all languages; Battery Saver Mode intervals use the time units of each language
+* (@Apollon77) Updated matter.js to 0.18.2-alpha.0-20261204-cadd436a9
+* (@Apollon77) Fixed scenes on colour lights not restoring the xy colour and colour temperature; they now change over the scene's transition time
 * (@Apollon77) Updated the Thread and WiFi network graphs from matterjs-server: the graphs no longer keep rotating, dense Thread meshes spread apart, Thread roles use the Thread 1.4 names, and an external Thread device confirmed by Border Router diagnostics stays visible
 * (@Apollon77) Fixed pairing a device failing with "Thread operational dataset must not be empty" after the Thread dataset was cleared in the settings
 * (@Apollon77) Fixed a controller node failing completely when one of its endpoints reports no Descriptor data

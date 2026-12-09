@@ -284,7 +284,7 @@ Based on the [Navimow SDK](https://github.com/segwaynavimow/navimow-sdk) and [Na
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.2.0 (2026-12-07)
 
 - (typhosj) A refused authorization code and a stored token without access token now say what to do: open the login link again, log in and paste the new URL
 - (typhosj) The settings page refuses a pasted URL without `?code=` and shows whether the instance is connected
@@ -355,11 +355,6 @@ Based on the [Navimow SDK](https://github.com/segwaynavimow/navimow-sdk) and [Na
 - (TA2k) Read the battery level from `capacityRemaining` again
 - (typhosj) HTTP polling defaults to 5 minutes and can be switched off with 0; the admin UI checks the range
 - (typhosj) Fix the findings of the ioBroker repository checker (#11)
-
-### 1.0.2 (2026-04-04)
-
-- (TA2k) Add MQTT location topic with real-time position tracking
-- (TA2k) Generic MQTT topic handling via wildcard subscription
 
 Older entries are in CHANGELOG_OLD.md.
 

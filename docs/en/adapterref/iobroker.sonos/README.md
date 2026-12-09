@@ -187,6 +187,14 @@ its first speaker.
 
 In admin the page also appears as a tile on the overview, next to the tiles of the other adapters.
 
+## Reachability
+Every speaker is checked every 30 seconds whether it accepts a connection. Two states show the result:
+* **`alive`**: `true` while the speaker is reachable (role `indicator.reachable`)
+* **`unreach`**: the inverse of `alive`, `true` while the speaker is not reachable (role `indicator.maintenance.unreach`).
+  The type-detector reads this one for the devices and dashboards; it has deprecated `indicator.reachable`
+
+`alive` turns `false` only after two failed checks in a row, so that one lost packet on Wi-Fi does not flip it.
+
 ## Handling of groups
 * States for handling SONOS groups:
    * **`coordinator`**: set/get the coordinator, so the SONOS device which is the master and coordinating the group. It requires the IP address (channel name) of the SONOS device to be the coordinator, but with underscore `_` instead of dot `.`, so use for example `192_168_0_100` for IP address `192.168.0.100`. If the device does not belong to any group, then the value is equal to the own channel name (IP).
@@ -478,11 +486,13 @@ adapter to get a working state back.
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### 4.8.1 (2026-11-23)
-* (@GermanBluefox) Updated `@iobroker/testing` to 6.3.3: the integration tests stop the adapter again with js-controller 8.0.0-alpha.23 and newer, which blocked the release of 4.8.0
+### 4.9.0 (2026-12-05)
+* (@GermanBluefox) Added the state `unreach` (role `indicator.maintenance.unreach`), the inverse of `alive`: the type-detector reads `unreach` for every device type and has deprecated `indicator.reachable`, which it still reads only for media players. `alive` stays as it is
+* (@GermanBluefox) Fixed Spotify playlists and albums from `media_browse` failing with HTTP 500: they are played via the queue now and use the account serial that the speakers report (#458)
 
-### 4.8.0 (2026-11-23)
+### 4.8.1 (2026-11-23)
 * (@GermanBluefox) Added the standard commands of the shared catalog: media.getPlayers, media.getMedia, media.play, speech.playSound
+* (@GermanBluefox) Updated `@iobroker/testing` to 6.3.3: the integration tests stop the adapter again with js-controller 8.0.0-alpha.23 and newer, which blocked the release of 4.8.0
 
 ### 4.7.0 (2026-11-19)
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`

@@ -65,6 +65,11 @@ Features are limited by the [official API features](https://lametric-documentati
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+* (@hwiedermann) Log "Device not reachable" at debug level on repeated failures while the device stays offline (#397)
+* (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
+
 ### 6.1.0 (2026-12-01)
 
 * (ioBroker-Bot) Adapter requires admin >= 7.8.23 now

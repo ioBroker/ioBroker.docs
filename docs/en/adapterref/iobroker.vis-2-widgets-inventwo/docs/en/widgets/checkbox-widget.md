@@ -27,8 +27,8 @@ The Checkbox Widget displays a standard checkbox that toggles a datapoint betwee
 | Setting | What it does |
 |---------|-------------|
 | **Object ID** | The datapoint this checkbox reads from and writes to. |
-| **Value true** | Written to the datapoint when the checkbox is checked. Leave empty to use `true`. |
-| **Value false** | Written to the datapoint when the checkbox is unchecked. Leave empty to use `false`. |
+| **Value true** | Written to the datapoint when the checkbox is checked. Empty: `true` for boolean datapoints, empty text for string datapoints, otherwise nothing is written. |
+| **Value false** | Written to the datapoint when the checkbox is unchecked. Empty: `false` for boolean datapoints, empty text for string datapoints, otherwise nothing is written. |
 | **Text false** | Label shown when the checkbox is unchecked. Leave empty for no label. |
 | **Text true** | Label shown when the checkbox is checked. Leave empty for no label. |
 | **Text position** | Where the label appears: **End** (right, default), **Start** (left), **Top**, or **Bottom**. |

@@ -457,7 +457,7 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.5.0 (2026-12-05)
 * (MyHomeMyData) Names of heating circuits (DIDs 627–634) are decoded in any length up to 40 bytes, also after renaming in ViCare. So far, such names were stored as raw `DeviceSpecific` data points on some devices (e.g. Vitodens). Devices with fixed length (40 bytes) keep it, values are padded when writing. Existing installations are switched on adapter start: states `06xx_DeviceSpecific` are replaced by `06xx_CentralHeating…CircuitName` - pls. check scripts using the old names. Details see [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#work-in-progress)
 * (MyHomeMyData) Data point scan removes outdated variant definitions of a device when the device matches the common definition
 * (MyHomeMyData) Data points with variable length are not written using service 0x77
@@ -495,9 +495,6 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
 
 ### 1.1.3 (2026-09-11)
 * (MyHomeMyData) Fixed CAN connection dropping unexpectedly and never recovering on a healthy bus (updated `socketcan` to 4.3.1, which stops treating a recoverable socket error the same as a real disconnect). Refer to issue #255.
-
-### 1.1.2 (2026-07-16)
-* (MyHomeMyData) Fixed missing update of meta data (unit, description) when user changes device specific data point definition
 
 ### Older versions
 

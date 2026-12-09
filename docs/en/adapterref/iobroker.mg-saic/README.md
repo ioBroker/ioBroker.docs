@@ -157,9 +157,9 @@ The adapter is published on npm and available from ioBroker's Stable adapter rep
 </a>
 
 ## Changelog
+### 0.6.0 (2026-12-05)
 
-### **WORK IN PROGRESS**
-
+- (Voodoo2man) Updated development dependencies, rebuilt Admin assets, and restored the Admin TypeScript build.
 - (Voodoo2man) Added validated SoC and battery-pack DC reporting, clarified the realtime DC charging power label, and kept missing voltage and invalid charging current readings empty.
 - (Voodoo2man) Added per-vehicle gross/net capacity settings and responsive Admin profile selection with a normal capacity-save flow.
 - (Voodoo2man) Removed the legacy `batteryCapacityOverride`, `totalBatteryCapacity`, and `batteryCapacitySource` states; migrated eligible net overrides to `batteryCapacityNetOverride`, so scripts must use the canonical capacity IDs.
@@ -179,10 +179,6 @@ The adapter is published on npm and available from ioBroker's Stable adapter rep
 ### 0.2.0 (2026-11-28)
 
 - (Voodoo2man) Moved iSmart credentials to ioBroker's credential store; existing users must create a new Login/Password credential and re-enter their login details.
-
-### 0.1.4 (2026-11-11)
-
-- (Voodoo2man) Corrected command-response validation, status values, charging-field handling, vehicle ID reuse, and cloud polling intervals; removed the non-informative vehicle name state.
 
 Older changelog entries are available in CHANGELOG_OLD.md.
 

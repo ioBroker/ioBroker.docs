@@ -45,6 +45,9 @@ German ioBroker forum: https://forum.iobroker.net/topic/45862/neuer-adapter-ems-
 
 ## Changelog
 
+### **WORK IN PROGRESS**
+* The port of the syslog server is reported to js-controller 8, which warns when a port is used twice
+
 ### 7.0.9 (2026-11-13)
 * Update for ems-esp 3.10.x
 * dependabot updates

@@ -268,9 +268,11 @@ Sollen die Rolläden anhand eines Helligkeitssensors autom. gefahren werden, wir
 Die Aktivierung erfolgt anschließend für jeden Rollladen individuell unter [Haupteinstellungen Rollladen](#haupteinstellungen-rollladen) 
 beim Punkt **Art der Steuerung für schließen (bzw. öffnen) des Rollladens**, indem dort der Eintrag "Helligkeitssensor" ausgewählt wird.
 
-**Helligkeitswert für das schließen mit Helligkeitssensor** *Helligkeitswert, ab dem die Rolläden geschlossen werden sollen.*
+**Helligkeitswert für das schließen mit Helligkeitssensor** *Helligkeitswert, ab dem die Rolläden geschlossen werden sollen. Standardwert für neue Rollläden und für Rollläden ohne eigenen Wert.*
 
-**Helligkeitswert für das öffnen mit Helligkeitssensor** *Helligkeitswert, ab dem die Rolläden geöffnet werden sollen*
+**Helligkeitswert für das öffnen mit Helligkeitssensor** *Helligkeitswert, ab dem die Rolläden geöffnet werden sollen. Standardwert für neue Rollläden und für Rollläden ohne eigenen Wert.*
+
+**Globale Werte auf alle Rollläden übertragen** *Setzt die Helligkeitswerte für das Schließen und Öffnen aller Rollläden auf die beiden Werte oben. Eigene Werte der Rollläden werden dabei überschrieben. Die Änderung wird erst mit dem Speichern der Konfiguration übernommen.*
 
 **Objekt-ID des Helligkeitssensors** *Der Verweis auf den Helligkeitssensor, z.B. von einer Wetterstation oder von einem Bewegungsmelder im Außenbereich oder separaten Helligkeitssensor*
 
@@ -469,7 +471,10 @@ Steht dieser auf false wird der Rollladen **nicht** automatisch gefahren.*
 * **Golden Hour:** *Der Rollläden fährt zur Golden Hour, die je nach Breitengrad und Jahreszeit ca. 1 Stunde
 vor Sonnenuntergang bzw. nach Sonnenaufgang ist.*
 
-* **Helligkeitssensor:** *Der Rollladen fährt ausschließlich nach dem Helligkeitssensor, der unter [Einstellungen Helligkeitssensor](#einstellungen-helligkeitssensor) eingestellt wird.*
+* **Helligkeitssensor:** *Der Rollladen fährt ausschließlich nach dem Helligkeitssensor, der unter [Einstellungen Helligkeitssensor](#einstellungen-helligkeitssensor) eingestellt wird.
+Der Helligkeitswert für das Schließen bzw. Öffnen kann für jeden Rollladen einzeln eingestellt werden; die Felder erscheinen direkt unter der Art der Steuerung, sobald dort "Helligkeitssensor" ausgewählt ist.
+So kann z.B. ein Rollladen zur Straße früher schließen als einer zum Garten. Ein leeres Feld verwendet den Wert aus den Einstellungen Helligkeitssensor.
+Beim Update auf diese Version werden die bisherigen globalen Werte in alle vorhandenen Rollläden übernommen, die Rollläden fahren also wie bisher.*
 
 * **nur manueller Betrieb:** *Der Rollladen kann nur manuell in die ausgewählte Richtung bewegt werden.
 :point_right: Über die Buttons unter ```shuttercontrol.0.control``` ist keine Bewegung möglich.  
@@ -921,6 +926,9 @@ _[Zurück zum Anfang](#dokumentation-und-anleitung-für-shuttercontrol)_
 
 ## Changelog
 <!-- ### __WORK IN PROGRESS__ -->
+### __WORK IN PROGRESS__
+* (simatec) The brightness values for closing and opening with the brightness sensor can be set per shutter in the shutter settings; on the update the global values are taken over into all existing shutters, so they drive as before. A button in the brightness sensor settings applies the global values to all shutters (#832)
+
 ### 3.0.2 (2026-12-03)
 * (Schimi1983) The sun position is calculated right at the start, so temperature and light changes are handled immediately instead of only after the first 5-minute calculation (#970)
 * (Schimi1983) Object names in all adapter languages, `shutters` is a folder now and gets the missing `autoState` / `autoLevel` channels (existing objects are updated on the next start, IDs stay the same) (#972)

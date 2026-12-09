@@ -1,10 +1,10 @@
 ---
 title: Recipes
-lastChanged: 04.12.2026
+lastChanged: 05.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/logic/recipes.md
-hash: ezWcMsC1o7+F2qdVUmFEbHhngcSXTIRZMzfM/GEMut8=
+hash: MOfLFbMomb5En3XRbblpBAlf965xxmVZWeJdAjfn67w=
 ---
 # Recipes: ready-made automations
 
@@ -32,6 +32,10 @@ On the left is the list of recipes with a search field and tags such as _light_,
 
 <img src="media/rezepte_waehlen.webp" width="900" alt="Die Liste der Rezepte mit Beschreibung und Vorschau" />
 
+When you create a recipe in JavaScript or TypeScript, the preview still shows the name of the input where your own device will be later.
+
+<img src="media/rezepte_code.webp" width="900" alt="Ein Rezept in TypeScript mit dem Code in der Vorschau" />
+
 ### 2. Assign devices
 
 For a device input, the list only offers matching devices, sorted by room. They are recognized by the roles of their states, just as in the other device lists in ioBroker. For the recipe _Light on motion_, the lamps list therefore only shows lamps and dimmers, and the motion sensor list only shows motion sensors. Each device is shown with its type next to it.
@@ -56,7 +60,7 @@ The script looks like any other script of its language. A note above it shows wh
 
 <img src="media/rezepte_skript.webp" width="900" alt="Ein aus einem Rezept angelegtes Blockly-Skript mit Hinweis auf das Rezept" />
 
-In the script's object, the editor records under `common.recipe` where it came from: name and version of the recipe, the IDs of the selected devices, the values that were set, and a checksum (SHA-256) of the generated code. Using this checksum, it can later detect whether the script was changed by hand.
+In the script's object, the editor keeps track of where it came from under `common.recipe`: the name and version of the recipe, the IDs of the selected devices, the values that were set, and a checksum (SHA-256) of the generated code. For Blockly, the checksum is of the JavaScript generated from the blocks; for JavaScript and TypeScript, it is of the entire script. Later, the checksum lets the editor detect whether the script has been changed by hand.
 
 ## Updates
 
@@ -74,17 +78,17 @@ The update regenerates the script with the saved settings. The devices therefore
 
 So far, the catalog contains these recipes; the first eight are in Blockly:
 
-| Recipe                                | What it does                                                                                                                                                                                                                    |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Light on motion                       | Switches lamps on when motion is detected and off again after a waiting time without motion, optionally only in darkness. Only what the recipe itself switched on is switched off.                                              |
-| Stairwell light                       | A push button switches the lamps on for a set time; pressing it again restarts the time.                                                                                                                                        |
-| Roller shutters by sun                | Opens in the morning with the sun, but not before a set time, and closes in the evening at sunset.                                                                                                                              |
-| Heating reduced when a window is open | Lowers the target temperature when a window or door has been open for too long, and then restores the previous temperature.                                                                                                     |
-| Window open too long                  | Reports every window and door that has been open longer than the set time. A tilted window counts as open.                                                                                                                      |
-| Washing machine is finished           | Notifies when the performance stays below a threshold for a while after washing.                                                                                                                                                |
-| Switch on with PV surplus             | Switches a socket on when the photovoltaic system feeds in enough power, and off again when the surplus is missing. It only switches off what it has switched on itself, and notices when someone turns the socket off by hand. |
-| Water detector                        | Warns about water and, if desired, switches off sockets, for example of a washing machine or pump.                                                                                                                              |
-| Average temperature                   | Writes the average of several temperature sensors into a state as soon as one of them changes. Sensors without a value are not counted. Written in TypeScript, it requires javascript 10.7.0.                                   |
+| Recipe                                | What it does                                                                                                                                                                                                                                                                       |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Light on motion                       | Switches lamps on when motion is detected and off again after a waiting time without motion, optionally only in darkness. Only what the recipe itself switched on is switched off.                                                                                                 |
+| Stairwell light                       | A push button switches the lamps on for a set time; pressing it again restarts the time.                                                                                                                                                                                           |
+| Roller shutters by sun                | Opens in the morning with the sun, but not before a set time, and closes in the evening at sunset.                                                                                                                                                                                 |
+| Heating reduced when a window is open | Lowers the target temperature when a window or door has been open for too long, and then restores the previous temperature.                                                                                                                                                        |
+| Window open too long                  | Reports every window and door that has been open longer than the set time. A tilted window counts as open.                                                                                                                                                                         |
+| Washing machine is finished           | Notifies when the performance stays below a threshold for a while after washing.                                                                                                                                                                                                   |
+| Switch on with PV surplus             | Switches a socket on when the photovoltaic system feeds in enough power, and off again when the surplus is missing. It only switches off what it has switched on itself, and notices when someone turns the socket off by hand.                                                    |
+| Water detector                        | Warns about water and, if desired, switches off sockets, for example of a washing machine or pump.                                                                                                                                                                                 |
+| Average temperature                   | It writes the average of several temperature sensors to a state, for example under `0_userdata.0`, whenever one of them changes. Thermostats count with their measured temperature; sensors without a value are not counted. Written in TypeScript, it requires javascript 10.7.0. |
 
 Messages write the recipes to the log and, if a state is specified, also there, for example to `telegram.0.communicate.response`. This way the message goes straight to the phone.
 
@@ -98,6 +102,17 @@ The dialog lists all states that the script uses. For each one it is decided whe
 
 For JavaScript and TypeScript, the export searches for IDs in text in quotation marks (`'...'` or `"..."`), not in comments. A selected ID is replaced by a placeholder, including its quotation marks. When the recipe is created, each placeholder in the code becomes a complete value again: an ID becomes a text with quotation marks (`"hm-rpc.0.ABC.1.STATE"`), a number becomes a number, a switch becomes `true` or `false`. Such a recipe consists of two files, which are downloaded individually: `<id>.json` with texts and inputs, and `<id>.js` or `<id>.ts` with the code.
 
+<img src="media/rezepte_export_code.webp" width="900" alt="Ein TypeScript-Skript als Rezept exportieren, mit zwei Dateien zum Herunterladen" />
+
+Therefore, anyone who adjusts the code by hand afterwards should write a placeholder without quotation marks:
+
+```js
+const motion = {{motion.ACTUAL}};   // wird zu: const motion = "hm-rpc.0.ABC.1.STATE";
+const delay = {{delay}} * 1000;     // wird zu: const delay = 120 * 1000;
+```
+
+`'{{motion.ACTUAL}}'` or a placeholder inside a template string would produce text with quotation marks in it, which the catalog check rejects. The [README of the catalog](https://github.com/ioBroker/ioBroker.recipes#platzhalter) describes all placeholders.
+
 The recipe gets into the catalog via a pull request with this file; for JavaScript and TypeScript, with both files. How this works is described in the [CONTRIBUTING.md of the catalog](https://github.com/ioBroker/ioBroker.recipes/blob/main/CONTRIBUTING.md#deutsch). A GitHub account is required for this. The recipes in the catalog are under the MIT license.
 
 For a recipe to also work for others, a few rules apply:
@@ -109,7 +124,8 @@ For a recipe to also work for others, a few rules apply:
 - Values are read with _Take state value_, not with _Value of object ID_. The latter fails if the javascript instance does not subscribe to all states at startup. In code this corresponds to `await getStateAsync(id)` or `getState(id, callback)`, not `getState(id).val`.
 - In a Blockly recipe, blocks with free code, i.e. `exec` and functions with their own JavaScript, are not allowed. Anyone who needs code writes the recipe in JavaScript or TypeScript.
 
-The catalog checks much of this automatically after the pull request is opened, for JavaScript and TypeScript also the syntax of the fully filled-in code. The rest is reviewed by a maintainer: whether the recipe works with all permitted device types, only does what the description says, contains no endless loops or stacking timers, and is general enough for everyone. The pull request should state which devices it was tested with.
+The catalog checks much of this automatically after the pull request is opened, and for JavaScript and TypeScript also the syntax of the completed code. It does not check the types of a TypeScript recipe; that only becomes visible in the test in ioBroker.
+A maintainer reviews the rest: whether the recipe works with all permitted device types, whether it only does what the description says, whether it contains no endless loops or accumulating timers, and whether it is general enough for everyone. The pull request should state which devices were used for testing.
 
 JavaScript and TypeScript may use every function of the script API; none is forbidden. Therefore the maintainer reads the code: it must be readable, i.e. not minified and not loaded or assembled only at runtime. Commands with `exec`, file access and requests to other servers belong in it only if the description says why.
 
@@ -119,6 +135,6 @@ Anyone who improves an existing recipe increases its version. Everyone who uses 
 
 - **Catalog:** The address is in the settings of the javascript instance under **Recipe catalog**. Empty means the official catalog. The address of another catalog can also be entered here.
 - **Without internet:** The adapter keeps the catalog in memory for one hour and saves the last loaded version. If the catalog cannot be reached, the editor shows this version.
-- **Versions:** Recipes that require a newer version of the javascript adapter are hidden.
+- **Versions:** Recipes that require a newer version of the javascript adapter are hidden. Before 10.7.0, this applies to all recipes in JavaScript and TypeScript.
 
 The detailed description is in the adapter's documentation: [Recipes: ready-made automations](https://github.com/ioBroker/ioBroker.javascript/blob/master/docs/de/recipes.md).

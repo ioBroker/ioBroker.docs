@@ -260,13 +260,13 @@ Läuft die Instanz nicht, sagt der Tab das, statt zu warten. Häng die Datei an 
 
 ## Changelog
 
-### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22.19.0 now
-
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 3.4.0 (2026-12-05)
+- (@GermanBluefox) The UDP push port 41100 is reported to js-controller 8 as UDP port, which warns when a port is used twice. Before, js-controller 8 listed it as TCP port
+- (copilot) Adapter requires node.js >= 22.19.0 now
 
 ### 3.3.0 (2026-10-14)
 
@@ -311,10 +311,6 @@ Läuft die Instanz nicht, sagt der Tab das, statt zu warten. Häng die Datei an 
 ### 3.1.2 (2026-09-30)
 
 - (krobipd) Fixed: The sleep timer lists the receiver's own values again (Off, 30 min …) instead of MusicCast's minutes, so a picked value is one the receiver accepts
-
-### 3.1.1 (2026-09-30)
-
-- (krobipd) Fixed: A receiver that replaces another at the same address is asked again whether zones 2 and 3 have an on-screen remote, instead of inheriting the old answer
 
 ## License
 

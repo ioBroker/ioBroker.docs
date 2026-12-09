@@ -121,7 +121,9 @@ Communication is authenticated in both directions:
 - **Adapter → device** (status poll, reboot, touch ring): HTTP Basic Auth using the
   configured Admin User / Admin Password.
 - **Device → adapter** (match/ring webhooks): a shared **webhook token**. The token is
-  auto-generated on first start and shown in the instance settings. Requests without a
+  auto-generated on first start and shown in the instance settings. You can enter your
+  own token (at least 16 characters) or clear the field and save for a new random one;
+  after a change, update the webhook URLs in the device. Requests without a
   valid token (via `token` query parameter or `X-Auth-Token` header) are rejected with
   HTTP 401. Optionally, enable *"Accept webhooks only from the device IP"* to also reject
   requests from any other host.
@@ -358,6 +360,17 @@ commands and states and a list of the commands with whether they change somethin
 `sendTo('fingerprint.0', 'help', {}, answer => log(answer.help))` → `{help, commands: [{command, write}]}`.
 AI agents such as ioBroker.pi-agent read it before they use the adapter.
 
+It also answers two commands of the shared command catalog of
+[ioBroker.assistant](https://github.com/ioBroker/ioBroker.assistant/blob/main/HELP.md) (family `device`), marked
+with `standard` in the help answer, so assistants and scripts can treat it like other adapters with backups:
+
+- `device.startBackup` — a backup like `backupFingerprints`; answers `{ok: true, result, name, ts, count}`, or
+  `{ok: true, pending: true}` after 15 seconds while the backup goes on (the outcome then lands in `info.lastResult`)
+- `device.getBackups` — `{backups: [{name, ts, size, storage, kind, file}]}`, newest first
+
+Failures answer `{error, reason}` (`NOT_CONNECTED`, `TIMEOUT`, …), an unknown command `reason: 'NOT_SUPPORTED'`.
+The adapter's own commands keep their answers.
+
 ## States
 
 | State | Type | Description |
@@ -410,6 +423,14 @@ AI agents such as ioBroker.pi-agent read it before they use the adapter.
 - **Enroll from adapter, LED ring, `info.wifiRssi`** require **v0.9.4**.
 
 ## Changelog
+
+### 0.8.6
+
+- Shared command catalog of ioBroker.assistant (family `device`): `device.startBackup` and `device.getBackups`, marked with `standard` in `help`; an unknown command is answered with `reason: 'NOT_SUPPORTED'`
+
+### 0.8.5
+
+- The webhook token can be edited again: enter your own (at least 16 characters) or clear the field and save for a new random one (issue #19)
 
 ### 0.8.4
 

@@ -122,6 +122,12 @@ zum Beispiel
 Mit der Option **Verfügbare Updates abfragen** liest der Adapter die verfügbaren Paket-Updates (apt) jedes Nodes, der online ist.
 Das geschieht in der ersten Abfrage nach dem Start und danach im eingestellten Intervall (Standard 60 Minuten, mindestens 10 Minuten).
 
+Die separate Option **Auf neue Kernel-Versionen prüfen** prüft alle Nodes beim Start und danach alle 60 Minuten.
+`info.newUpdate` enthält die verfügbare Proxmox-Kernel-Paketversion oder eine leere Zeichenkette, wenn kein Update
+verfügbar ist. Bei unterschiedlichen Versionen werden diese durch Kommas getrennt. Ist ein Node offline oder schlägt
+eine Anfrage fehl, bleibt der letzte Wert erhalten. Das Abschalten der Option leert den Wert.
+Die Prüfung benötigt `Sys.Audit` und liest die vorhandene Paketliste, ohne sie zu aktualisieren oder Updates zu installieren.
+
 | State | Beschreibung |
 | --- | --- |
 | `node_<name>.updates.count` | Anzahl der verfügbaren Updates |
@@ -172,6 +178,7 @@ Erscheinen die neuen Widgets nach einem Update des Adapters nicht, hilft `iobrok
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (copilot) Added an optional hourly check for available kernel updates in `info.newUpdate`
 - (bluefox) Added the detection of available package updates of the nodes (`node_<name>.updates`)
 - (bluefox) Added the vis-2 widget "Proxmox node" with the available updates and a button to refresh them
 - (bluefox) Added the widgets "Proxmox VM or container" and "Proxmox node" for the devices adapter and as web components for Aura and other UIs

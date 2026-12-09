@@ -57,6 +57,9 @@ If checked, the adapter also sends an output once it changes.
 
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The used UDP port is reported to js-controller 8, which warns when a port is used twice. Before, js-controller 8 listed it as a TCP port
+
 ### 1.3.2 (2026-11-05)
 * fix timeout detector
 * update dependencies

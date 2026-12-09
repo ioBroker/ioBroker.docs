@@ -71,6 +71,12 @@ cloud itself delivers (`lastSeen` or similar) with **Value change** instead.
 After Staleguard starts, every watched state gets its full deadline before it can be reported, so a
 host reboot does not cause a burst of alarms for states that were already old.
 
+A state without a value is silent like any other: a value that expired (`expire`) or a state that
+was never written is reported one deadline after the last sign of life Staleguard saw since its
+start, or one deadline after its start if it saw none. The silence in that notification is then
+counted from that point and can be longer in reality. Only a deleted object counts as a watch
+problem.
+
 ### Notifications
 
 Staleguard raises ioBroker notifications in the scope `staleguard`. They appear in the admin
@@ -81,7 +87,7 @@ forwards them to Telegram, e-mail and other messengers. Staleguard contains no d
 |---|---|---|
 | State silent | alert | a state missed its deadline; the last restart attempt did not help |
 | State back | info | a silent state is sending again |
-| Watch problem | notify | the state does not exist or has no value, a setting is invalid, a restart failed |
+| Watch problem | notify | the watched object was deleted, a setting is invalid, a restart failed |
 
 A state is reported once when it goes silent and once when it comes back, not on every check. All
 states that change in the same check share one notification per category, so a failed gateway with
@@ -122,7 +128,7 @@ that is what you want.
 | `staleguard.0.summary.stale` | number | number of silent states |
 | `staleguard.0.summary.list` | JSON | `[{id, name, status, since}]` of all watches |
 | `staleguard.0.watches.<id>.stale` | boolean | `true` = silent |
-| `staleguard.0.watches.<id>.status` | string | `ok`, `stale` or `missing` |
+| `staleguard.0.watches.<id>.status` | string | `ok`, `stale` or `missing` (the watched object was deleted) |
 | `staleguard.0.watches.<id>.since` | number | time of the last status change |
 | `staleguard.0.watches.<id>.restarts` | number | restart attempts in the current outage |
 
@@ -143,7 +149,9 @@ is disabled, its channel is removed.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.2.0 (2026-12-07)
+* (typhosj) A watched state without a value, for example one that expired, now counts as silent after its deadline; "missing" only means the watched object was deleted
+* (typhosj) Watches that showed "missing" while their object exists turn silent one deadline after the update and send a notification once; this is intended
 * (typhosj) The restart setting warns that a restart affects the whole instance, e.g. every script of `javascript.0`
 * (typhosj) README: set the deadline of a schedule-mode adapter well above its schedule interval
 

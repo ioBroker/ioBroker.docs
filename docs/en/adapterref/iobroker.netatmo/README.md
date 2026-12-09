@@ -59,7 +59,7 @@ You find all data in the objects tab under `netatmo.0`, sorted by home and devic
 * Each device shows its status in the folder `info`, see [Device status](#device-status).
 * **Doorbell:** `ring` becomes `true` when somebody rings (also when nobody answers) and goes back to `false` after 60 seconds. `incoming_call`, `missed_call` and `accepted_call` show time and snapshot picture of the last call. Netatmo sends these messages with a delay of a few seconds up to about 2 minutes, and it does not always report an answered call.
 * **Cameras:** each known person has `atHome` (`true` when at home) and `last_seen`; when a camera sees a known person, `atHome` changes immediately (with the iot adapter). The last event of each camera is in `LastEventData.<camera>`: `type` 1 = human, 2 = animal, 3 = vehicle, 4 = big movement and 5 = small movement of a door/window sensor, 6 = door/window opened, 7 = siren.
-* **Picture links:** the links in `snapshot_url` and `vignette_url` (doorbell and cameras) are only valid for a few hours, Netatmo sets this time. Afterwards the link no longer opens. Use them right away, for example to send the picture by Telegram when somebody rings; they are not suited as a permanent picture in a visualization.
+* **Pictures:** the links in `snapshot_url` and `vignette_url` (doorbell and cameras) are only valid for a few hours, Netatmo sets this time. That is why the adapter stores the picture of every ring and camera event right away, see [Stored pictures](#stored-pictures).
 * **Smoke and CO alarm:** the latest alarms are also taken over with every update, so they show up without the iot adapter too, just a few minutes later.
 * **Roller shutters:** set `targetPosition` (0–100 %, `-1` = stop, `-2` = jalousie mode for shutters with tiltable slats) or use the buttons `open`, `close` and `stop`. Netatmo does not report position changes made with the remote or the Netatmo app immediately; they show up with the next update.
 
@@ -77,6 +77,20 @@ The adapter counts every request, including switching (e.g. shutters, camera mon
 Doorbell rings, persons and alarms are not affected when you use the iot adapter: they arrive immediately as realtime events.
 
 The current values are in the states `info.requests.lastHour` (requests in the last hour), `info.requests.limit` (at most used by the adapter) and `info.requests.plan` (current update intervals).
+
+### Stored pictures
+
+For the doorbell and the cameras, the adapter downloads the picture of each ring and camera event and keeps it in the ioBroker files. In the folder `pictures` of the device you find:
+
+* `last`: link to the newest picture of this device
+* one state per event type (for example `incoming_call`, `missed_call`, `human`, `animal`, `vehicle`): link to the newest picture of this type
+* `<type>_list` (only when more than one picture is kept): list of the stored pictures with time and link
+
+The links start with `/netatmo.0/…` and can be used directly in vis and vis-2 (image widget). In the browser they open with the web adapter, for example `http://<ioBroker>:8082/netatmo.0/…`.
+
+In the configuration (tab "Realtime events") you set how many pictures are kept per device and event type: 1 = only the newest (default), up to 50, 0 = do not store pictures. The oldest pictures are deleted automatically. Many pictures need space in the ioBroker files and in the backup.
+
+The button "Delete stored pictures" in the same tab removes all pictures of the instance at once, for example to free space.
 
 ### Device status
 
@@ -115,6 +129,10 @@ The `homeId` is the name of the top folder of your home in the objects tab, the 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 4.5.0 (2026-12-09)
+* (@Schimi1983) Doorbell and cameras: the picture of each ring and camera event is stored in the ioBroker files (links from Netatmo expire after a few hours); number of pictures per device and event type adjustable, links in the folder `pictures` of the device (#312)
+* (@Schimi1983) Outdoor cameras (Presence): the sub-events of the event history (`Presence.event-*`) are filled again from the current Netatmo answer, with time, message and picture links per sub-event; the camera of an event is stored again (#178)
+
 ### 4.4.1 (2026-12-03)
 * (@Schimi1983) README: test badge shows the master branch, translation badge removed (the adapter is not translated on Weblate)
 * (@Schimi1983) README: picture links of doorbell and cameras are only valid for a few hours
@@ -133,9 +151,6 @@ The `homeId` is the name of the top folder of your home in the objects tab, the 
 * (@Schimi1983) Requests to Netatmo use the fetch built into Node.js instead of the deprecated package `request`, with a timeout of 60 seconds
 * (@Schimi1983) Timers via the adapter (cleared automatically when the adapter stops)
 * (@Schimi1983) Maintenance: package-lock.json committed, translations in the short format (`admin/i18n/<lang>.json`), tsconfig.json, VS Code settings, `@types/node`, release-script plugin manual-review, Dependabot with random schedule; macOS tests only with Node.js 24 (GitHub often cancels macOS jobs, which skipped the deploy)
-
-### 4.2.1 (2026-12-02)
-* (@Schimi1983) README and configuration: "access data" used consistently, cameras (persons at home, event types) described
 
 Older changes: CHANGELOG_OLD.md
 

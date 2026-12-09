@@ -92,6 +92,22 @@ If you manually switch on one light, the value of the `scene.allLightInBath` wil
 
 Delays can be used in the **group** too, but the states with delay are not participated in calculations of the current value of **group**.
 
+With the option "Reverse order on FALSE" (visible only if "Set value if false" is enabled), the members are switched off in the reverse order: the delays are mirrored, so the member with the largest delay is set first and the members without a delay are set last, with the same gaps between them.
+E.g., members with the delays 0, 1500, 3000 and 5500 ms are set on FALSE after 5500, 4000, 2500 and 0 ms.
+
+With the option "Toggle TRUE/FALSE" of the trigger for TRUE, every trigger switches the **group** to the opposite value: to **true** if it is **false** or **uncertain**, otherwise to **false**.
+So one button that sends only one value (e.g. `1`) can switch the lights on and off. Do not use the same condition in the trigger for FALSE, or the group goes to **true** and directly back to **false**.
+
+## Tolerance
+For number states, a member can have a tolerance (an absolute value, not percent): the member has its desired value if the actual value differs from the setpoint by at most the tolerance.
+The direction of the tolerance can be selected in front of the field:
+- `±` (default) - above and below the setpoint
+- `↑` - only above the setpoint, e.g. setpoint 80 with tolerance 20 accepts 80…100
+- `↓` - only below the setpoint, e.g. setpoint 50 with tolerance 30 accepts 20…50
+
+The tolerance is used for the value of the scene and for the option "Do not overwrite state if it has the required value".
+E.g., a scene "Darken" sets a blind to 80 %, tolerance 20 only above, with "Do not overwrite": a blind at 100 % stays where it is, a blind at 50 % goes to 80 %.
+
 ## Virtual groups
 **Virtual groups** are like virtual channels and like groups, but can have any kind of values: numbers, strings, and so on. 
 You can create a virtual group to control all shutters in the living room. 
@@ -189,6 +205,17 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 5.6.0 (2026-12-05)
+* (@GermanBluefox) The option "Do not overwrite state if it has the required value" uses the tolerance of the member now, like the value of the scene (#334)
+* (@GermanBluefox) Added the direction of the tolerance: above and below (default), only above or only below the setpoint (#334)
+* (@GermanBluefox) Added the option "Toggle TRUE/FALSE" for the trigger of TRUE: every trigger switches the scene to the opposite value, e.g. for a button that sends only one value (#388)
+
+### 5.5.0 (2026-12-05)
+* (@GermanBluefox) Added the option to reverse the order and the delays of the members, when the scene is set to FALSE (#446)
+* (@lizardking) A failed write to a scene member (e.g. an alias without a target) is logged as a warning and does not crash the adapter anymore (#387)
+* (@GermanBluefox) Updated packages (`@iobroker/testing` 6.3.4, `@iobroker/legacy-testing` 4.0.2, `@iobroker/type-detector` 6.2.0, MUI 9.6, vite 8.4, `@iobroker/web-components` 0.8 in the web component)
+* (@GermanBluefox) Dependabot also watches `src-webcomponents`
+
 ### 5.4.0 (2026-11-19)
 * (@GermanBluefox) Added the message "help": a description of all messages and of the scene states for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
@@ -206,16 +233,6 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
 * (@GermanBluefox) Updated "@iobroker/testing" to 6.3.1 and removed the direct "mocha" dependency
 * (@GermanBluefox) A running scene can be stopped by writing "stop" into the scene state or with the message "stop". All delayed commands of the scene are cancelled (#42)
 * (@GermanBluefox) Added the name filter (regular expression) for members from categories, e.g., to take only some lamps of a room (#457)
-
-### 5.1.0 (2026-09-03)
-* (@GermanBluefox) Added the option "Only on change" for the triggers, so a state that is written again with the same value does not activate the scene anymore. It is enabled by default and can be switched off for every trigger
-* (@GermanBluefox) The trigger value is now selected from a list if the trigger state is boolean or has "common.states"
-* (@GermanBluefox) Added the loop protection: if a scene is activated too often in a short time, it will be disabled automatically
-
-### 5.0.2 (2026-08-08)
-* (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
-* (@SimonFischer04) Corrected the virtual group aggregation for the "any" mode
-* (@SimonFischer04) Added "sum" as a virtual group function
 
 ## License
 The MIT License (MIT)

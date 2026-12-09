@@ -1,10 +1,10 @@
 ---
 title: Alexa Smart Home Skill
-lastChanged: 04.12.2026
+lastChanged: 05.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/cloud/alexasmart.md
-hash: +g2b6weR7q/eeyrmLKDXzxeAMW/RZ7XLX1oVVMt2XW0=
+hash: SylZiE3Nwl94ZFW2swZC9y4CBXWhOVtPCzY0KrUdM2Y=
 ---
 # The Alexa Smart Home Skill
 
@@ -29,6 +29,18 @@ Both can be operated simultaneously and complement each other: the smart home sk
 ## Furnish
 
 The smart home skill is part of the [IoT adapter](/docs/cloud/iot.md) . The complete process is described there: Create an account at ioBroker.pro, set up an instance, check the connection, activate the skill in the Alexa app and link it to the account. Then start the device search in the Alexa app.
+
+In the Alexa app, the skill is called
+[**ioBroker.assistant**](https://www.amazon.de/ioBroker-ioBroker-assistant/dp/B0FJHBXDZ4).
+
+!> **Switching from the old skill.** The earlier skill `iobroker.iot` was discontinued at the end of
+2025\. If you still have it in the Alexa app, enable ioBroker.assistant instead.
+Devices and routines cannot be transferred this way: after switching, restart
+device discovery in the Alexa app, sort the devices back into groups, and set up
+every routine with ioBroker devices again. Delete old entries in the Alexa app
+that no longer respond.
+
+?> From **iot 7.1.6**, the adapter reports roller shutters as true roller shutters, so "Alexa, open the roller shutter" works as expected. For this to take effect, Alexa must discover the devices again, and existing routines that include roller shutters must be edited once: remove the roller shutter from the routine, add it back, and save.
 
 ## Which devices does Alexa see?
 

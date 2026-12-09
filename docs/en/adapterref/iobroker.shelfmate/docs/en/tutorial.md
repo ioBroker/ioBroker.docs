@@ -224,7 +224,7 @@ In the product editor you find "Reload from Open Food Facts" at the very bottom.
 
 If you create a product yourself (Tasks → Create new product) and enter the barcode at the top, the button "Search product data" appears. It asks all sources like the scanner does, in the order of the adapter settings (Open Food Facts and its sister databases, dm, the book catalogues, the pharmacy shops), and goes to the web only last.
 
-If none of these databases knows a barcode, the product is new and is listed under Tasks → Edit new products. As the databases were asked for it already, the "Search the web" button in the editor of that product only searches the web. It works step by step and stops at the first sure hit: first it asks the official MCP service of dm (free, no key) for name, brand and pictures. Then come the barcode databases ean-suche.net (free, at most 50 lookups per hour, also hands out the picture of its product page), ean-search.org and, if a key is entered, Open EAN (opengtindb.org). The website of ean-search.org blocks you after a few lookups; with a free token in the adapter settings, ShelfMate uses its official interface instead, and asks it first. Last it searches the barcode on the web, the way I would by hand: on DuckDuckGo and Bing with `ean "<barcode>" <country>`, where the country follows from the barcode prefix (400–440 is Germany), then with the number alone. A hit on rossmann.de counts when its address ends with the barcode, as Rossmann closes its pages to scripts, and the name then comes from the search result. Pages of other countries (a Polish shop of the same brand, say) are ignored. If the sources only know the name, it looks for pictures of that name in the image search of DuckDuckGo and Bing, where only hits whose title contains at least two words of the product name count. The message names the source, and you should check the data before saving. A hit of the web search only counts if the page or the search result really shows the barcode; otherwise the product stays unchanged. A grey line below the button shows which steps ran. This never runs on its own, only when you tap the button, and only the barcode is sent. To search only for a picture, use "Find images" next to the image: it asks the open databases first and only if they have nothing, the web. For a product whose data does not come from such a database, "Update data from the web" at the bottom of the editor searches again and fills the fields (nothing is saved until you tap save). If a search finds nothing, "Technical details" at the very bottom holds a short log you can copy into a bug report. If several new products are waiting under Tasks → Edit new products, "Search all on the web" searches them one after the other and shows the progress. An overview then lists all matches with name, brand, size, picture and source. Untick wrong matches and tap "Apply selected". Only the ticked products are saved; the others stay unchanged in the list. You can turn the web search off in the adapter settings.
+If none of these databases knows a barcode, the product is new and is listed under Tasks → Edit new products. As the databases were asked for it already, the "Search the web" button in the editor of that product only searches the web. It works step by step and stops at the first sure hit: first it asks the official MCP service of dm (free, no key) for name, brand and pictures. Then come the barcode databases ean-suche.net (free, at most 50 lookups per hour, also hands out the picture of its product page), ean-search.org (its website blocks you after a few lookups). Last it searches the barcode on the web, the way I would by hand: on DuckDuckGo and Bing with `ean "<barcode>" <country>`, where the country follows from the barcode prefix (400–440 is Germany), then with the number alone. A hit on rossmann.de counts when its address ends with the barcode, as Rossmann closes its pages to scripts, and the name then comes from the search result. Pages of other countries (a Polish shop of the same brand, say) are ignored. If the sources only know the name, it looks for pictures of that name in the image search of DuckDuckGo and Bing, where only hits whose title contains at least two words of the product name count. The message names the source, and you should check the data before saving. A hit of the web search only counts if the page or the search result really shows the barcode; otherwise the product stays unchanged. A grey line below the button shows which steps ran. This never runs on its own, only when you tap the button, and only the barcode is sent. To search only for a picture, use "Find images" next to the image: it asks the open databases first and only if they have nothing, the web. For a product whose data does not come from such a database, "Update data from the web" at the bottom of the editor searches again and fills the fields (nothing is saved until you tap save). If a search finds nothing, "Technical details" at the very bottom holds a short log you can copy into a bug report. If several new products are waiting under Tasks → Edit new products, "Search all on the web" searches them one after the other and shows the progress. An overview then lists all matches with name, brand, size, picture and source. Untick wrong matches and tap "Apply selected". Only the ticked products are saved; the others stay unchanged in the list. You can turn the web search off in the adapter settings.
 
 These details are refreshed:
 
@@ -458,10 +458,10 @@ The selection is kept when you change the search, so you can collect products fr
 
 ### Writing the missing amount
 
-With the option "Write the missing amount to the list" (Bring! special and script mode), ShelfMate also writes how many are missing. Example: minimum stock 5 for flour.
+With the option "Write the missing amount to the list" (Bring! with "Add up quantities" and script mode), ShelfMate also writes how many are missing. Example: minimum stock 5 for flour.
 
 - The stock falls to 5: the list gets `Flour, 1`.
-- The stock falls further to 3: only the difference is added. With Bring! special the entry becomes `Flour, 3`. In script mode your script gets `Flour, 2` and adds the amount itself.
+- The stock falls further to 3: only the difference is added. With Bring! and "Add up quantities" the entry becomes `Flour, 3`. In script mode your script gets `Flour, 2` and adds the amount itself.
 - The stock falls from 8 straight to 3: the list gets `Flour, 2`.
 
 ---
@@ -601,41 +601,30 @@ Alternatively your script reads the data point `shopping.lastItem`. It holds the
 
 `quantity` is a number or `null`, `unit` is empty when there was no unit. The data point is only filled in script mode.
 
+For an offer from the shopping cart, `shopping.lastItem` holds more, the same that Bring! gets: `note` (the full note, e.g. `gemischt · REWE 2,49 €`), `labels` (`discounted`, `urgent`), `offers` (shop, product, price, dates) and `image` (link of the picture, when "Pass on the offer picture" is on). With "Send the note to the script" the text in the add data point is `Name, note`. Your script does the rest.
+
 For removing items you can set one more data point. The item name is written there with `ack=false` as well.
 
 Only with this data point do removing via the check mark in the app and automatic removal after refilling work.
 
 ### Bring!
 
-ShelfMate can work directly with the Bring! adapter.
+ShelfMate logs in to Bring! itself, you do not need a Bring! adapter. Enter your Bring! e-mail and password in the settings (the password is stored encrypted) and, optionally, the name of the list. Without a list name the first list of the account is used. If you sign in to Bring! with Google or Apple, you need a Bring! password of your own for this.
 
-The available lists are detected automatically. Alternatively you can enter the channel by hand, for example:
+ShelfMate reads the list regularly and enters new products directly. Ticking off and removing in the app work as well.
 
-```
-bring.0.<list-id>
-```
+Two checkboxes decide what ShelfMate does:
 
-ShelfMate reads the list content through `<Liste>.content` and adds new products through `<Liste>.saveItem`.
+- **Add up quantities:** If an item is already on the list, ShelfMate adds the quantity or variant to the note. With the checkbox off, an item goes on the list only once, with the note it came with.
+- **Put the offer picture on the Bring! list:** The picture of the offer goes to Bring! directly. No folder is needed.
 
-Products that are already on the list are not entered again.
-
-For an entry with a comma, only the item name before the first comma is used.
-
-### Bring! special
-
-This mode also takes quantities and variants into account.
-
-Examples:
+Examples for "Add up quantities":
 
 - `Mehl` → `Mehl, 2` → `Mehl, 3`
 - `Feta, 200g` and then `Feta, Kräuter` give **one** entry: `Feta, Kräuter, 200g`. So you can see: one feta with 200 g and one feta as the herb variant
 - If another `Feta, Kräuter` is added, the entry reads `Feta, Kräuter 2, 200g`
 
-So existing items are not simply skipped. Instead, ShelfMate raises the quantity or adds the variant.
-
-The entries are processed one after the other. The next item is only passed on once the Bring! adapter has updated its list.
-
-This is especially helpful for the ingredient check.
+So existing items are not simply skipped. Instead, ShelfMate raises the quantity or adds the variant. This is especially helpful for the ingredient check.
 
 ### Data point shopping.addItem
 
@@ -645,7 +634,7 @@ The currently selected shopping list mode is always used.
 
 ### Removing products automatically
 
-With Bring!, Bring! special and script with a remove data point set up, there are two independent options:
+With Bring! and script with a remove data point set up, there are two independent options:
 
 **Take off the list when refilled**
 
@@ -661,7 +650,7 @@ If the function is turned off, only the mark in ShelfMate disappears.
 
 On by default.
 
-Only items that are really on the list are removed. With Bring! the removal goes through `<Liste>.removeItem`.
+Only items that are really on the list are removed. With Bring! the item is taken off the list directly.
 
 ---
 
@@ -740,7 +729,7 @@ With `check.addMissing` you can put the missing ingredients on the shopping list
 
 Alternatively, turn on "Put missing ingredients on the shopping list" in the adapter settings. Then they are passed on automatically after every check.
 
-Bring! special also takes quantities and variants into account, while the other modes pass on only the item name.
+Bring! with "Add up quantities" also takes quantities and variants into account, while script mode passes on only the item name.
 
 To keep an eye on the check, turn on "Report ingredients that were not put on the list". After every check you then get a message through your notification adapter, for example:
 
@@ -1261,13 +1250,13 @@ Instead of my scripts, ShelfMate can read the offers of the stores itself. Each 
 
 1. Open the settings of the instance and go to the section "Offers".
    Tip: enter your postal code at "Postal code for the store search", right above the store number. The field below then offers the stores nearby. I can still type the number by hand. REWE lists only markets with a pick-up service, and Lidl has no search yet.
-2. For ALDI switch on "Read the ALDI offers". ALDI SÜD and ALDI Nord are two companies, I show them together as "ALDI". The field above takes a postal code and offers the ALDI SÜD and ALDI Nord stores within 15 km; the store is saved as `S-…` (SÜD) or `N-…` (Nord), and you can mix both. No login is needed. After the choice a field for another store appears, three at most. ALDI SÜD names only the day an offer starts, so I assume that it ends on the Saturday of that week (the offers are read for every day from Monday to Saturday of this and the next week, a read takes about a minute per store). ALDI Nord names start and end of every offer and has the same offers in all stores. The pages of ALDI are not an official interface and can change.
-3. For EDEKA switch on "Read the EDEKA offers" and enter the number of your market as the EDEKA market search knows it, for example `54321`. No login is needed. After the choice a field for another market appears, three at most in total. A chosen market only changes when you delete it, not through a new postal code. This interface (the web interface of edeka.de) is unofficial too and can change.
-4. For HIT switch on "Read the HIT offers". The field above takes a postal code and offers the HIT markets nearby; when no market has this postal code, I use the first three or two digits. You can also enter the name of your market by hand, for example `langen` from `hit.de/maerkte/langen/angebote`, or paste the whole address. No login is needed. After the choice a field for another market appears, three at most. Every offer has its own start and end date. I show the HIT app price as the card price. The pages of hit.de are not an official interface and can change.
-5. For Kaufland switch on "Read the Kaufland offers" and enter the number of your store, for example `DE1234`. No login is needed. After the choice a field for another store appears, three at most in total.
-6. For Lidl switch on "Read the Lidl offers" and enter the number of your store, for example `DE1234`. No login is needed. The field above takes a postal code and offers the stores nearby. After the choice a field for another store appears, three at most in total. The interface of Lidl (the one of the Lidl Plus app) is unofficial too and can change.
-7. For PENNY switch on "Read the PENNY offers" and enter the number of your market, for example `230009`. No login is needed. The field above takes a postal code and offers the markets nearby. After the choice a field for another market appears, three at most in total. Markets of the same selling region have the same offers and are read only once. The pages of penny.de are not an official interface and can change.
-8. For REWE switch on "Read the REWE offers" and enter the number of your market, for example `123456` (more markets, three at most in total, are chosen in the fields below), and paste the text of the certificate and of the key (PEM, including the lines with BEGIN and END) into the two fields. ShelfMate stores both encrypted. ShelfMate does not provide a certificate, I get it myself (see "Get the REWE certificate" below). The offers come from the interface of the REWE app (the mobile API of REWE). The interface of REWE is unofficial and can stop working at any time.
+2. For ALDI switch on "Read the ALDI offers". ALDI SÜD and ALDI Nord are two companies, I show them together as "ALDI". The field above takes a postal code and offers the ALDI SÜD and ALDI Nord stores within 15 km; the store is saved as `S-…` (SÜD) or `N-…` (Nord), and you can mix both. No login is needed. Tick up to three stores in the list. With more than one, every offer in "All offers" shows which of them have it. ALDI SÜD names only the day an offer starts, so I assume that it ends on the Saturday of that week (the offers are read for every day from Monday to Saturday of this and the next week, a read takes about a minute per store). ALDI Nord names start and end of every offer and has the same offers in all stores. The pages of ALDI are not an official interface and can change.
+3. For EDEKA switch on "Read the EDEKA offers", enter your postal code and choose your market. Its number is the one in the address of the market page, for example `042168` in `edeka.de/maerkte/042168/angebote/`. No login is needed. Tick up to three markets in the list. With more than one, every offer in "All offers" shows which of them have it. ShelfMate reads the offer page, which can change at any time.
+4. For HIT switch on "Read the HIT offers". The field above takes a postal code and offers the HIT markets nearby; when no market has this postal code, I use the first three or two digits. You can also enter the name of your market by hand, for example `langen` from `hit.de/maerkte/langen/angebote`, or paste the whole address. No login is needed. Tick up to three markets in the list. With more than one, every offer in "All offers" shows which of them have it. Every offer has its own start and end date. I show the HIT app price as the card price. The pages of hit.de are not an official interface and can change.
+5. For Kaufland switch on "Read the Kaufland offers" and enter the number of your store, for example `DE1234`. No login is needed. Tick up to three stores in the list. With more than one, every offer in "All offers" shows which of them have it.
+6. For Lidl switch on "Read the Lidl offers" and enter the number of your store, for example `DE1234`. No login is needed. The field above takes a postal code and offers the stores nearby. Tick up to three stores in the list. With more than one, every offer in "All offers" shows which of them have it. The interface of Lidl (the one of the Lidl Plus app) is unofficial too and can change.
+7. For PENNY switch on "Read the PENNY offers" and enter the number of your market, for example `230009`. No login is needed. The field above takes a postal code and offers the markets nearby. Tick up to three markets in the list. With more than one, every offer in "All offers" shows which of them have it. Markets of the same selling region have the same offers and are read only once. The pages of penny.de are not an official interface and can change.
+8. For REWE switch on "Read the REWE offers" and enter the number of your market, for example `123456` (tick up to three markets in the list), and paste the text of the certificate and of the key (PEM, including the lines with BEGIN and END) into the two fields. ShelfMate stores both encrypted. ShelfMate does not provide a certificate, I get it myself (see "Get the REWE certificate" below). The offers come from the interface of the REWE app (the mobile API of REWE). The interface of REWE is unofficial and can stop working at any time.
    Alternatively without a certificate: choose "Pickup shop only" at "REWE source" and enter the number and the postcode of your market. ShelfMate then reads the pickup offers of the REWE shop for your market, only the first market is read. That is many more offers than in the leaflet, but they are shop prices that can differ from the price in the store, and the interface names only the end of an offer, not its start. So a pickup offer counts as current until its end, I do not invent a start, and there is no "next week". The offers show up as their own shop "REWE Pickup". With "Both" the certificate comes first: every offer of the certificate stays unchanged with its store price, the pickup shop only adds offers that are surely missing there. When in doubt I leave the pickup offer out. ShelfMate reads the shop once a day with pauses between the pages (about a minute) and leaves it alone for a while after a block (HTTP 403 or 429). The interface is unofficial and can stop working at any time.
 9. Save.
 
@@ -1366,7 +1355,7 @@ In the "Offers" task list every product has a shopping cart. One tap puts the pr
 `Barilla · REWE 0,88 € bis 21.11.`
 
 - Your own note comes first, then the offers, separated by ` · `. With several stores, the cheaper one is named first ("REWE, Kaufland Angebot ...", with Lidl and EDEKA for example "Lidl, REWE, Kaufland, EDEKA Angebot ...").
-- An offer that starts later is put in front with the weekday: `ab Do. 26.11.: REWE 0,79 € bis Sa. 28.11.`. A Thursday offer also sets the label "urgent".
+- An offer that starts later is put in front with the weekday: `ab Do. 26.11.: REWE 0,79 € bis Sa. 28.11.`. A Thursday offer also sets the label "urgent"; for an offer that starts later it goes away on the day the offer starts.
 - The label "discounted" is set while an offer runs.
 - The normal cart in the overview (and the automatic entry at minimum stock) writes the note too when there are offers.
 
@@ -1375,7 +1364,7 @@ In "All offers" every offer has a shopping cart as well. The name is split: a br
 - The items on the list are updated hourly and when new offers arrive. Your own note stays.
 - An item you ticked off never comes back: ShelfMate only changes items that are still on the list.
 
-This replaces the BringManager script. Switch it off so nothing is written twice. It needs the Bring adapter with `saveItem` (JSON) and `saveItemImage`, mode "Bring" or "Bring! Spezial". The settings have "Offer picture in Bring" and the folder for smaller pictures (the Bring adapter must be allowed to read it).
+This replaces the BringManager script. Switch it off so nothing is written twice. It needs the mode "Bring! directly". The settings have "Put the offer picture on the Bring! list".
 
 ### Preview
 

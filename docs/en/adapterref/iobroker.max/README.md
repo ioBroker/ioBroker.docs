@@ -198,6 +198,34 @@ notification-manager can try the next messenger.
 answers in English, for AI agents (e.g. ioBroker.pi-agent) and script authors; `commands` lists every command with
 `write` (`true` when it sends, changes or deletes something). It works also while the bot is not running.
 
+### Shared message commands (catalog of ioBroker.assistant)
+
+Besides its own commands the adapter answers the shared commands of the `message` family of the
+[ioBroker.assistant catalog](https://github.com/ioBroker/ioBroker.assistant/blob/main/HELP.md), so that agents,
+scripts and the assistant can treat every messenger alike. They are listed in the answer of `help` with
+`standard: 'message.<command>'`. The old commands (`send`, `ask`, `editMessage`, `deleteMessage`) keep their answers.
+
+| Command | Message | Answer |
+| --- | --- | --- |
+| `message.getRecipients` | `{}` | `{ recipients: [{ id, name, kind: 'user' \| 'group', default? }] }` |
+| `message.send` | `{ text, recipient?, title?, file?, files?, priority?, format? }` | `{ ok: true, sent: 1, id }` |
+| `message.ask` | `{ text, answers?, recipient?, timeoutSec? }` | `{ answer, index?, from, id }` or `{ timeout: true }` |
+| `message.edit` | `{ id, text }` | `{ ok: true, id }` |
+| `message.delete` | `{ id }` | `{ ok: true, id }` |
+
+- `recipient`: the id or the name of a known user or group chat (case-insensitive, an exact name wins over a partial
+  one). Without it the default recipient is used: the only user in **Allowed User IDs**, or the only known recipient.
+- `file` / `files`: a data URL, `{ data: '<base64>', contentType, fileName? }`, `iobfile://<adapter>.<n>/<path>` or
+  an http(s) URL. A path on the ioBroker host is not taken here (`send` takes it).
+- `title` is shown in bold above the text; `priority: 'low'` sends without sound.
+- `message.ask` without `answers` waits for the next text message of the recipient.
+- Failures answer `{ error, reason }` with `reason` `NOT_CONNECTED`, `NOT_FOUND` / `AMBIGUOUS` (with `candidates`),
+  `BAD_REQUEST` or `NOT_SUPPORTED`.
+
+```js
+const res = await sendToAsync('max.0', 'message.send', { recipient: 'Anna', text: 'Dinner is ready' });
+```
+
 ### Blockly
 
 The adapter adds two blocks to the category **sendTo** of the JavaScript adapter:
@@ -496,7 +524,7 @@ sendTo('max.0', 'send', { chatId: -987654321, text: 'Test' }, res => {
 | --- | --- | --- |
 | no answer at all | adapter version below 0.1.6 (no `messagebox`), or the instance is not running | update the adapter, check that `max.0` is running |
 | `No text or attachment given` | neither `text` nor `image` / `video` / `audio` / `file` given (a `keyboard` alone is not enough) | add a text |
-| `Unknown command: …` | `sendTo('max.0', '<command>', …)` with a command other than `send`, `editMessage`, `deleteMessage`, `ask`, `answerCallback`, `sendNotification` or `help` | use one of these commands |
+| `Unknown command: …` | `sendTo('max.0', '<command>', …)` with a command other than `send`, `editMessage`, `deleteMessage`, `ask`, `answerCallback`, `sendNotification`, `help` or one of the `message.*` commands | use one of these commands |
 | `Bot not initialized` | the bot is not running: no token, or the token was rejected at start | check the log of `max.0` at start |
 | `sendToAllUsers is disabled` | a broadcast (no `userId` / `chatId`, or plain text in `message.send`) while **Send to all known users** is off | enable the option or give `userId` / `chatId`. Adapter versions below 0.1.9 do not know `chatId` and treat such a call as a broadcast |
 | `No known users` | broadcast, but no user has written to the bot yet (or none is in **Allowed User IDs**) | let the users press **Start** in the bot |
@@ -558,7 +586,12 @@ logged as `Message from <userId> in chat <chatId>: …`.
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
-- (sadam6752-tech) `@iobroker/testing` 6.3.2 (repository checker W0037)
+
+### 0.3.0 (2026-12-08)
+- (sadam6752-tech) Shared commands of the ioBroker.assistant catalog (family `message`): `message.send`,
+  `message.ask`, `message.edit`, `message.delete` and `message.getRecipients`, marked with `standard` in `help`;
+  the old commands keep their answers. Unknown commands answer with `reason: 'NOT_SUPPORTED'`
+- (sadam6752-tech) `@iobroker/testing` 6.3.4 (repository checker W0037)
 
 ### 0.2.2 (2026-11-20)
 - (@GermanBluefox) Added the message `help`: a description of all messages for AI agents (e.g. pi-agent), and
@@ -588,14 +621,6 @@ logged as `Message from <userId> in chat <chatId>: …`.
 - (sadam6752-tech) A message without text (e.g. a pure voice message) no longer writes empty text into
   `communicate.request`, `message.received` and `users.<userId>.last_message`
 - (sadam6752-tech) Debug log of the attachment types of incoming messages
-
-### 0.1.12 (2026-10-13)
-- (sadam6752-tech) The bot token is stored encrypted (`encryptedNative`, checker W1074). A token stored as plain text by
-  an earlier version is moved into encrypted storage automatically on the first start (one restart); the stored plain
-  text value is used for that, so the token does not have to be entered again
-- (sadam6752-tech) Integration test with a real js-controller for the migration of the token
-
-Older changelog entries can be found in CHANGELOG_OLD.md.
 
 ## License
 

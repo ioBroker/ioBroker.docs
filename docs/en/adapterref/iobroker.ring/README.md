@@ -92,6 +92,11 @@ Install this adapter using ioBroker repositories.
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 7.3.0 (2026-12-05)
+- (GermanBluefox) Added support for device type `cocoa_doorbell_v6` (Battery Doorbell Pro 2nd Gen). Its objects are created under `cocoa_<id>` now instead of `unknown_<id>`; the old `unknown_<id>` objects can be deleted (#1074)
+- (bluefox) Dependencies have been updated (sharp 0.35.6; in the admin tab MUI 9.6, gui-components 10.4.10)
+- (bluefox) The devices are shown in the device manager of the admin now: locations with their mode, cameras with connection, battery and WiFi status, buttons for snapshot, HD snapshot and video, switches for light and siren, intercoms with "open door". The details show the last snapshots
+
 ### 7.2.0 (2026-11-28)
 - (bluefox) `ring-client-api` is required as `^15.0.0-beta.0` now instead of exactly `15.0.0-beta.0`, so the stable 15.x is used as soon as it is released
 - (bluefox) Dependencies have been updated (suncalc 2.1; in the admin tab React 19.3, MUI 9.5, gui-components 10.4)

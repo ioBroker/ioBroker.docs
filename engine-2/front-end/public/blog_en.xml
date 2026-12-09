@@ -3,12 +3,22 @@
         <title><![CDATA[ ioBroker Blog ]]></title>
         <description><![CDATA[News, announcements and ideas about ioBroker]]></description>
         <link>https://www.iobroker.com/blog</link>
-        <lastBuildDate>Fri, 04 Dec 2026 06:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 10 Dec 2026 06:00:00 GMT</lastBuildDate>
         <ttl>1440</ttl>
+        <item>
+            <title><![CDATA[New prices and Christmas promotion 2026: up to 25% discount 🎄]]></title>
+            <description><![CDATA[
+                <p>From **10.12.2026 at 9:00 a.m.**, new prices apply to remote access, the smart assistant and the adapter licenses for vis-2.\nThe JägerDesign widgets and the KNX licenses keep their current price. To kick things off, there is a Christmas promotion: until **10.01.2027 at 11:59 p.m.**, you get **up to 25% off**, including on JägerDesign and KNX.\nAlso new: the **annual subscription via PayPal**. If you take out remote access or the assistant as a subscription during the promotion, you keep the Christmas price with every renewal.</p>
+            ]]></description>
+            <link>https://www.iobroker.com/blog/2026_12_10</link>
+            <guid isPermaLink="true">https://www.iobroker.com/blog/2026_12_10</guid>
+            <dc:creator><![CDATA[ ioBroker ]]></dc:creator>
+            <pubDate>Thu, 10 Dec 2026 06:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[Recipes in the javascript adapter: ready-made automations with your own devices]]></title>
             <description><![CDATA[
-                <p>Light on motion, heating down while a window is open, a message when the washing machine is done:\nalmost everyone builds automations like these sooner or later. Until now that meant copying an\nexample from the forum and replacing the object IDs in every block with your own. With the\n**recipes** in the script editor of the javascript adapter it works differently: you pick a\nready-made automation, assign your devices, and the editor creates a finished script from it. You\ndon't need to program for this, neither in JavaScript nor in Blockly.</p>
+                <p>Light on motion, heating down while a window is open, a message when the washing machine is done:\nalmost everyone builds automations like these sooner or later. Until now that meant copying an\nexample from the forum and replacing all object IDs in it with your own. With the **recipes** in the\nscript editor of the javascript adapter it works differently: you pick a ready-made automation,\nassign your devices, and the editor creates a finished script from it. You don't need to program for\nthis, neither in JavaScript nor in Blockly.</p>
             ]]></description>
             <link>https://www.iobroker.com/blog/2026_12_04</link>
             <guid isPermaLink="true">https://www.iobroker.com/blog/2026_12_04</guid>

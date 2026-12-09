@@ -1,10 +1,10 @@
 ---
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/dev/stateroles.md
 title: Государственные роли
-lastChanged: 04.12.2026
+lastChanged: 05.12.2026
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
-hash: 3BhHtKaUSzn9cMQlpHGFKhw64Q/aqJPuITgtf5EKEt8=
+hash: iINp4f/9NLWvI1Fs4Y6Wz3d7xPdGLWS+OyJrw2Dw+KY=
 ---
 # Государственные роли
 
@@ -581,6 +581,37 @@ hash: 3BhHtKaUSzn9cMQlpHGFKhw64Q/aqJPuITgtf5EKEt8=
 - `switch.camera.autowhitebalance` - автоматический баланс белого вкл./выкл.
 - `switch.camera.brightness` - коррекция яркости вкл./выкл.
 - `switch.camera.nightmode` - ночной режим вкл./выкл.
+
+Дополнительные функции камеры, например, камеры Matter (все необязательные):
+
+- `switch.camera.privacy` - режим приватности вкл./выкл.: при включении прямая трансляция недоступна
+- `switch.camera.privacy.recording` - режим приватности для записей и снимков вкл./выкл.
+- `indicator.camera.privacy` - физический переключатель приватности или шторка камеры включены (`common.write=false`)
+- `level.camera.nightvision` - ночное видение (`common.states`: `0` - выкл., `1` - вкл., `2` - авто)
+- `level.camera.nightvision.illumination` - инфракрасная подсветка для ночного видения (`common.states`: `0` - выкл., `1` - вкл., `2` - авто)
+- `switch.camera.hdr` - HDR вкл./выкл.
+- `level.camera.rotation` - поворот изображения в °
+- `switch.camera.flip.horizontal` - зеркальное отражение изображения по горизонтали
+- `switch.camera.flip.vertical` - переворот изображения по вертикали
+- `value.camera.framerate` - текущая частота кадров в fps (`common.write=false`)
+- `switch.camera.speaker.mute` - динамик отключен
+- `level.camera.speaker.volume` - громкость динамика
+- `switch.camera.microphone.mute` - микрофон отключен
+- `level.camera.microphone.volume` - громкость микрофона
+- `switch.camera.microphone.agc` - автоматическая регулировка усиления микрофона вкл./выкл.
+- `switch.camera.led` - индикатор состояния камеры вкл./выкл.
+- `level.camera.led.brightness` - яркость индикатора состояния (`common.states`: `0` - авто, `1` - низкая, `2` - средняя, `3` - высокая)
+- `switch.camera.recording.video` - запись видео в память камеры вкл./выкл.
+- `switch.camera.recording.snapshot` - запись снимков в память камеры вкл./выкл.
+- `level.camera.pan` - положение по горизонтали (панорамирование) в °
+- `level.camera.tilt` - положение по вертикали (наклон) в °
+- `level.camera.zoom` - масштаб (зум)
+- `level.camera.preset` - перемещает камеру в сохранённое положение (`common.states` содержит список положений)
+- `sensor.motion.zone` - движение в одной зоне камеры; у камеры может быть несколько таких зон (`common.write=false`)
+- `button.press.doorbell` - нажата кнопка звонка (`common.write=false`)
+- `button.camera.snapshot` - делает снимок; `link.camera` затем указывает на новое изображение
+
+Движение всей камеры имеет значение `sensor.motion`, поэтому она также является самостоятельным датчиком движения. `indicator.working` показывает, что камера движется.
 
 Роль изображения (тип устройства `image`):
 

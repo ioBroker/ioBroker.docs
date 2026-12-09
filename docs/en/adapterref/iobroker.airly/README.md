@@ -3,6 +3,9 @@
 Adapter reading air quality data (PM2.5, PM10, CAQI index) for your location
 from [Airly](https://airly.org).
 
+This adapter is available in the official ioBroker **stable** repository, so it
+can be installed directly from the Adapters tab in the admin UI.
+
 ## Configuration
 
 | Setting          | Meaning                                                          |

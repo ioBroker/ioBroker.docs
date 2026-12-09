@@ -1,5 +1,5 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.bambulab/README.md":{"title":{"en":"ioBroker.bambulab"},"content":"en/adapterref/iobroker.bambulab/README.md"},"en/adapterref/iobroker.bambulab/docs/CLOUD.md":{"title":{"en":"Cloud-Verbindung (Fork / geplanter Upstream)"},"content":"en/adapterref/iobroker.bambulab/docs/CLOUD.md"},"en/adapterref/iobroker.bambulab/DEV.md":{"title":{"en":"Entwicklung (Fork Cloud)"},"content":"en/adapterref/iobroker.bambulab/DEV.md"},"en/adapterref/iobroker.bambulab/MAINTAINER_HANDOFF.md":{"title":{"en":"Nachricht an Maintainer (Issue #186) – zum Kopieren"},"content":"en/adapterref/iobroker.bambulab/MAINTAINER_HANDOFF.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.bambulab/README.md":{"title":{"en":"ioBroker.bambulab"},"content":"en/adapterref/iobroker.bambulab/README.md"},"en/adapterref/iobroker.bambulab/docs/en/README.md":{"title":{"en":"Bambu Lab – Documentation"},"content":"en/adapterref/iobroker.bambulab/docs/en/README.md"},"en/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/02.drucker-vorbereiten.md":{"title":{"en":"Prepare the printer"},"content":"en/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/02.drucker-vorbereiten.md"},"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/02.bambu-cloud.md":{"title":{"en":"Use the Bambu Cloud"},"content":"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/02.bambu-cloud.md"},"en/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/01.voraussetzungen-installation-update.md":{"title":{"en":"Requirements, installation and update"},"content":"en/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/01.voraussetzungen-installation-update.md"},"en/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/03.erster-drucker.md":{"title":{"en":"Set up your first printer"},"content":"en/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/03.erster-drucker.md"},"en/adapterref/iobroker.bambulab/docs/en/03.referenz/04.steuerbefehle.md":{"title":{"en":"Control commands and fans"},"content":"en/adapterref/iobroker.bambulab/docs/en/03.referenz/04.steuerbefehle.md"},"en/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/README.md":{"title":{"en":"Getting started"},"content":"en/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/README.md"},"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/README.md":{"title":{"en":"Guides"},"content":"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/README.md"},"en/adapterref/iobroker.bambulab/docs/en/03.referenz/README.md":{"title":{"en":"Reference"},"content":"en/adapterref/iobroker.bambulab/docs/en/03.referenz/README.md"},"en/adapterref/iobroker.bambulab/docs/en/04.fehlerbehebung/README.md":{"title":{"en":"Troubleshooting"},"content":"en/adapterref/iobroker.bambulab/docs/en/04.fehlerbehebung/README.md"},"en/adapterref/iobroker.bambulab/docs/en/05.hintergrund/README.md":{"title":{"en":"Background"},"content":"en/adapterref/iobroker.bambulab/docs/en/05.hintergrund/README.md"},"en/adapterref/iobroker.bambulab/docs/en/04.fehlerbehebung/01.verbindung.md":{"title":{"en":"Connection and login"},"content":"en/adapterref/iobroker.bambulab/docs/en/04.fehlerbehebung/01.verbindung.md"},"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/01.drucker-verwalten.md":{"title":{"en":"Manage printers in the device manager"},"content":"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/01.drucker-verwalten.md"},"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/06.drucker-steuern.md":{"title":{"en":"Control the printer"},"content":"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/06.drucker-steuern.md"},"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/03.last-und-instanz.md":{"title":{"en":"Reduce load and control the instance"},"content":"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/03.last-und-instanz.md"},"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/04.benachrichtigungen-und-automatik.md":{"title":{"en":"Notifications and automation"},"content":"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/04.benachrichtigungen-und-automatik.md"},"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/05.anzeige-in-vis.md":{"title":{"en":"Show in VIS"},"content":"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/05.anzeige-in-vis.md"},"en/adapterref/iobroker.bambulab/docs/en/03.referenz/01.einstellungen.md":{"title":{"en":"Instance settings"},"content":"en/adapterref/iobroker.bambulab/docs/en/03.referenz/01.einstellungen.md"},"en/adapterref/iobroker.bambulab/docs/en/03.referenz/02.druckstatus-datenpunkte.md":{"title":{"en":"States for print status, times and temperatures"},"content":"en/adapterref/iobroker.bambulab/docs/en/03.referenz/02.druckstatus-datenpunkte.md"},"en/adapterref/iobroker.bambulab/docs/en/03.referenz/03.ams-datenpunkte.md":{"title":{"en":"AMS states"},"content":"en/adapterref/iobroker.bambulab/docs/en/03.referenz/03.ams-datenpunkte.md"},"en/adapterref/iobroker.bambulab/docs/en/04.fehlerbehebung/02.log-meldungen.md":{"title":{"en":"Log messages"},"content":"en/adapterref/iobroker.bambulab/docs/en/04.fehlerbehebung/02.log-meldungen.md"},"en/adapterref/iobroker.bambulab/docs/en/04.fehlerbehebung/03.daten-und-befehle.md":{"title":{"en":"Missing data or commands without effect"},"content":"en/adapterref/iobroker.bambulab/docs/en/04.fehlerbehebung/03.daten-und-befehle.md"},"en/adapterref/iobroker.bambulab/docs/en/05.hintergrund/01.wie-der-adapter-arbeitet.md":{"title":{"en":"How the adapter works"},"content":"en/adapterref/iobroker.bambulab/docs/en/05.hintergrund/01.wie-der-adapter-arbeitet.md"}}}
 ---
 <img src="admin/bambulab.png" alt="Logo" width="200"/>
 
@@ -14,102 +14,108 @@ chapters: {"pages":{"en/adapterref/iobroker.bambulab/README.md":{"title":{"en":"
 
 **Tests:** ![Test and Release](https://github.com/DrozmotiX/ioBroker.bambulab/workflows/Test%20and%20Release/badge.svg)
 
-## Bambulab 3D-Printing adapter for ioBroker
+## Bambu Lab 3D printers in ioBroker
 
-## Getting started
+Connects your Bambu Lab printers to ioBroker over MQTT, locally in your network or through the Bambu Cloud. Follow every print live, react to errors and control the printer from scripts, Blockly or your visualisation.
 
-With credits to [kmxak](https://forum.iobroker.net/user/kmxak), [djalexz](https://forum.iobroker.net/user/djalexz), all other involved and inspired by [this forum thread](https://forum.iobroker.net/topic/61585/bambu-lab-3d-drucker-mqtt-integration)
-this adapter integrates Bambulab 3D-Printers into ioBroker.
+> 📖 **Documentation:** [English](/#/docs/adapterref/iobroker.bambulab/docs/en/README.md) · [Deutsch](https://github.com/DrozmotiX/ioBroker.bambulab/blob/main/docs/de/README.md) – setup, Bambu Cloud, states, commands and troubleshooting. This page gives the overview.
 
-Choose **connection mode** in the adapter admin:
+## Features
 
-### LAN (default)
+- 🖨️ **Several printers in one instance**, added and managed in the ioBroker device manager
+- 🏠 **Local LAN connection** by default: no cloud needed, full control, data stays in your network
+- ☁️ **Optional Bambu Cloud** connection with email code login, when the printer is not reachable locally
+- 📊 **Live print status**: progress, layer, remaining and finish time, stage, temperatures, fans, speed
+- 🧵 **AMS support**: filament type, colour and remaining amount per slot, humidity and drying
+- ⚠️ **HMS error messages** with descriptions in your language and a link to the Bambu wiki
+- 🎛️ **Control**: pause, resume, stop, lights, fans, temperatures, speed level and custom G-code, with a safety lock for movement commands while printing
+- ⚡ **Light on resources**: merged reports, shared translation cache, quiet logs
 
-Provide printer **IP address**, **LAN access code** (API token), **serial number**, and **model**.  
-Required for **full control** (fans, temperatures, G-code). On **H2D**, enable **developer mode (3D print)** on the printer when using third-party control over LAN.
+## Quick start
 
-Credentials are stored locally and not shared with third parties.
+1. Install the adapter and open the instance settings.
+2. Find the **IP address**, **access code** and **serial number** on the printer display under **Settings → Network** ([where exactly](/#/docs/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/02.drucker-vorbereiten.md#printer-s-access-code)).
+3. Tab **Printers** → **Add printer**: enter serial number, model, connection mode LAN, IP address and access code.
+4. Save. The printer card turns online and the states appear below `bambulab.0.<serial number>`.
 
-### Cloud (optional, Bambu account)
-
-Uses the same cloud MQTT broker as the Bambu app / Home Assistant ([issue #186](https://github.com/DrozmotiX/ioBroker.bambulab/issues/186)):
-
-- **Email code login** (Google/OAuth-friendly); token stored under the adapter instance data directory.
-- **Default remains LAN** for new instances.
-- **Cloud** = mainly **monitoring** and **limited control** (e.g. chamber LED). On **H2D**, firmware often **rejects** remote `print.*` (fans, pause, G-code); see state `info.cloudPrintControlBlocked`.
-- Details: [`docs/CLOUD.md`](/#/docs/adapterref/iobroker.bambulab/docs/CLOUD.md) (German/English).
-
-## Finding the API Token and Serial Number
-
-The location of the API token and serial number depends on your printer model:
-
-### A1/A1 mini Series
-1. Navigate to **Settings** → **Network** on your printer display
-2. Enable **"LAN Mode Only"** (nur Lan-Modus)
-3. Once enabled, IP address, access token, and serial number will be displayed
-
-### P1S Series  
-1. Navigate to **Settings** → **Network** on your printer display
-2. The access token is directly visible in network settings (no LAN mode required)
-3. Serial number can be found in the same menu or in device information
-
-### X1/X1C Series
-1. Navigate to **Settings** → **Network** on your printer display  
-2. The access token is directly visible in network settings
-3. Serial number can be found in the same menu or in device information
-
-**Note:** You must select your Printer model correctly in the adapter settings. X1 and H2 series push messages after the initial request, while P1x series needs to request by interval setting (default every 5 seconds).
+Cloud instead of LAN: **[Bambu Cloud](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/02.bambu-cloud.md)**. Coming from an older version: **[Update from 0.4.x or 0.5.x](/#/docs/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/01.voraussetzungen-installation-update.md#run-version-0-4-x)**.
 
 ## Supported models
-| Printer-Model | Status                  |
-|---------------|-------------------------|
-| AMS           | :white_check_mark:      |
-| A1            | :white_check_mark:      |
-| H2C           | :white_check_mark:      |
-| P1p           | :white_check_mark:      |
-| P1s           | :white_check_mark:      |
-| X1            | :white_check_mark:      |
+| Printer-Model | Model in the device manager | Status                  |
+|---------------|-----------------------------|-------------------------|
+| AMS           | –                           | :white_check_mark:      |
+| A1            | A1-Series                   | :white_check_mark:      |
+| H2C           | H2C-Series                  | :white_check_mark:      |
+| H2D           | H2D-Series                  | :white_check_mark:      |
+| H3C           | H3C-Series                  | :white_check_mark: new, feedback welcome |
+| P1p           | P1-Series                   | :white_check_mark:      |
+| P1s           | P1-Series                   | :white_check_mark:      |
+| P2S           | P2S-Series                  | :white_check_mark: new, feedback welcome |
+| X1            | X1-Series                   | :white_check_mark:      |
+| X2D           | X2D-Series                  | :white_check_mark: new, feedback welcome |
 
-## Supported commands
-| Command            | X1C                 | X1                  | P1P                      | P1S                      | A1                       |
-|--------------------|---------------------|---------------------|--------------------------|--------------------------|--------------------------|
-| Custom g-code      | :white_check_mark:  | :white_check_mark:  | :white_check_mark:       | :white_check_mark:       | :white_check_mark:       |
-| Pause              | :white_check_mark:  | :white_check_mark:  | :white_check_mark:       | :white_check_mark:       | :white_check_mark:       |
-| Resume             | :white_check_mark:  | :white_check_mark:  | :white_check_mark:       | :white_check_mark:       | :white_check_mark:       |
-| Stop               | :white_check_mark:  | :white_check_mark:  | :white_check_mark:       | :white_check_mark:       | :white_check_mark:       |
-| Fan-Aux            | :white_check_mark:  | :white_check_mark:  | :interrobang: if present | :white_check_mark:       | :x: No hardware support  |
-| Fan-Chamber        | :white_check_mark:  | :white_check_mark:  | :interrobang: if present | :white_check_mark:       | :x: No hardware support  |
-| Fan-ToolHead       | :white_check_mark:  | :white_check_mark:  | :interrobang: if present | :white_check_mark:       | :white_check_mark:       |
-| Light-Chamber      | :white_check_mark:  | :white_check_mark:  | :interrobang: if present | :white_check_mark:       | :white_check_mark:       |
-| Light-Logo         | :white_check_mark:  | :white_check_mark:  | :x: No hardware support  | :x: No hardware support  | :x: No hardware support  |
-| Temperature-Bed    | :white_check_mark:  | :white_check_mark:  | :white_check_mark:       | :white_check_mark:       | :white_check_mark:       |
-| Temperature-Nozzle | :white_check_mark:  | :white_check_mark:  | :white_check_mark:       | :white_check_mark:       | :white_check_mark:       |
-| Speed Level        | :white_check_mark:  | :white_check_mark:  | :white_check_mark:       | :white_check_mark:       | :white_check_mark:       |
+Polling and model selection: [Which model do I select?](/#/docs/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/03.erster-drucker.md#printers-supported-model-select)
 
-## To-Do
-[ ] Restructure/complete current control states in control folder
-[ ] Optimize state attributes definitions  
+Commands: [Control commands and fans](/#/docs/adapterref/iobroker.bambulab/docs/en/03.referenz/04.steuerbefehle.md).
+
+## Credits
+
+With credits to [kmxak](https://forum.iobroker.net/user/kmxak), [djalexz](https://forum.iobroker.net/user/djalexz) and everyone involved in [this forum thread](https://forum.iobroker.net/topic/61585/bambu-lab-3d-drucker-mqtt-integration), which inspired this adapter. Questions and help: same forum thread · Bugs and feature requests: [GitHub issues](https://github.com/DrozmotiX/ioBroker.bambulab/issues)
 
 ## Support me
 If you like my work, please consider a personal donation  
 (this is a personal Donate link for DutchmanNL, no relation to the ioBroker Project !)  
 [![Donate](https://raw.githubusercontent.com/DrozmotiX/ioBroker.sourceanalytix/master/admin/button.png)](http://paypal.me/DutchmanNL)
 
-## What is Sentry.io and what is reported to the servers of that company?
-Sentry.io is a service for developers to get an overview about errors from their applications. And exactly this is implemented in this adapter.
-
-When the adapter crashes or any other Code error happens,
-this error message that also appears in the ioBroker log is submitted to Sentry.
-When you allow iobroker GmbH to collect diagnostic data, then also your installation ID
-(this is just a unique ID **without** any additional infos about you, email, name or such) is included.
-This allows Sentry to group errors and show how many unique users are affected by such an error.
-All of this helps me to provide error-free adapters that basically never crash.
-
 ## Changelog
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
+### __WORK IN PROGRESS__
+* (DutchmanNL) Fixed: the cloud lock `info.cloudPrintControlBlocked` was also set in LAN mode and by failed commands of other clients (Bambu Studio, app). It is now only set in cloud mode, released when the firmware flag is gone and checked again on every new cloud connection
+* (DutchmanNL) Fixed: commands were published on the topic with the serial number as entered; a lower-case serial number broke all commands. Subscribe and publish both use the upper-case serial number now
+* (DutchmanNL) Fixed: H2D nozzle temperatures sent as packed value were divided by a wrong factor, they are now decoded like the dual-nozzle states (current low word, target high word)
+* (DutchmanNL) Fixed: a cloud access token entered in the instance settings is used instead of an older token stored in `cloud-credentials.json`
+* (DutchmanNL) Fixed: the first cloud printer added in the device manager works without restarting the instance (button `control.cloudRequestEmailCode`, stored token)
+* (DutchmanNL) Cloud settings: the e-mail verification code field is also shown for the password login, Bambu can ask for a code there as well
+* (DutchmanNL) Settings: message buffer accepts 0 (process every report at once), help texts corrected; translations of the Bambu Cloud tab added for all languages, unused translations removed
+* (DutchmanNL) Log messages and state names of the cloud connection are in English now
+* (DutchmanNL) New: `finishTimeLocal`, expected finish time as local time `HH:mm` (#316)
+* (DutchmanNL) New: active filament as states `ams.active_tray`, `ams.active_filament_type` and `ams.active_filament_color`, e.g. to switch on an air purifier for ABS/ASA (#224)
+* (DutchmanNL) Fixed: reports without `stg_cur` (A1, P1, H2D send only changes) no longer reset the printer state and `finishTime`, so the G-code block stays active during the whole print (#301)
+* (DutchmanNL) Fixed: `mc_remaining_time` above 60 hours, the value is minutes and hours are no longer cut off (#309)
+* (DutchmanNL) Fixed: `doorOpen` reads the door bit (X1 `home_flag`, H2 `stat`) instead of two fixed values; P1 and A1 have no door sensor (#307)
+* (DutchmanNL) Fixed: A1 and printers without or with an unknown model are polled in the set interval, old model values `X1`/`P1` are migrated, unknown values are logged (#299)
+* (DutchmanNL) New: warning with checklist when the printer sends no data after connecting, own error for a rejected access code, the printer then counts as not connected (#298)
+* (DutchmanNL) Fixed: a connection closed without error (printer off, WLAN lost) sets the printer offline with one warning (#297)
+* (DutchmanNL) Fixed: `hms.hmsErrorCount` and `hms.hmsErrors` show the active errors, reports without HMS list no longer clear them (#303)
+* (DutchmanNL) Commands: buttons only react to `true`, commands are confirmed with `ack=true`, warning when the printer is not connected (#305)
+* (DutchmanNL) Fans: values limited to 0–100 % and rounded to 10 % steps, invalid values rejected; reported fan steps (0–15) converted correctly, 60 % is no longer shown as 70 % (#304)
+* (DutchmanNL) Custom G-code: every line is checked, `G2`, `G3` and `G92` are blocked during a print as well; invalid temperature values are rejected (#311)
+* (DutchmanNL) New user documentation in German and English (`docs/de`, `docs/en`), built from the questions in the forum and the issues. It replaces `docs/setup.md`, `docs/commands.md` and `docs/upgrade.md`
+* (DutchmanNL) Fixed: a truncated or invalid MQTT message no longer causes an unhandled error, it is logged and skipped (#306)
+* (DutchmanNL) README and admin texts consistently say "access code" like the printer display, stale "Access Token" translations removed (#312)
+* (DutchmanNL) README rewritten as a short overview, details moved to the new documentation in `docs/` (setup, commands, upgrading)
+* (DutchmanNL) README: outdated Sentry section removed, the adapter does not use Sentry (#314)
+* (DutchmanNL) German adapter name starts with "Bambulab" for alphabetical sorting (#270)
+* (DutchmanNL) Adapter logo is now a real PNG file (#286)
+* (DutchmanNL) State name of `cur_state_code` corrected (#308)
+* (DutchmanNL) Fixed: printers upgraded from 0.4.x received no data, because the serial number was still stored encrypted. It is now migrated to plain text on the first start (#320)
+* (DutchmanNL) Compact mode disabled: several instances in one process shared the MQTT connection and timers (#321)
+* (DutchmanNL) New models P2S, X2D and H3C in the device manager. The P2S connects again: the LAN connection is limited to TLS 1.2, because P2S firmware 01.02 never answers TLS 1.3 (#275, #258, #322)
+* (DutchmanNL) Stage codes 22–82 of newer firmware translated (e.g. 39 = Calibrating nozzle offset), 255 is shown as Idle; state attribute definitions for H3C/X2D/P2S fields added (#322)
+* (DutchmanNL) Fixed: G-code and homing were blocked on idle P1 printers, which report stage 255 when idle; the finish time was calculated while idle
+* (DutchmanNL) New: several printers in one instance. Printers are added, changed and deleted in the new tab "Printers" (device manager), the access code is stored encrypted in the device object. The printer of the instance settings is moved there automatically, state IDs stay the same (#56)
+* (DutchmanNL) New: state `<serial>.info.online` per printer, `info.connection` is true while all printers are connected. `info.cloudPrintControlBlocked` and `info.mqttPrintFun` moved below the printer (#56)
+* (DutchmanNL) Instance settings split into the tabs Printers, Settings and Bambu Cloud, the unused field "Upload g-code file" was removed (#313). Requires admin 7.8.20 or newer
+* (DutchmanNL) Internal: connection, timers and report processing moved into one object per printer (`lib/printer.js`), first step towards several printers in one instance (#56). No change in states or settings
+* (ioBroker-Bot) Dependency @iobroker/testing updated to 6.3.4 (#324)
+* (Mopemaster) Reconnect reliably after a lost connection: no crash when a command is sent without connection, connection watchdog, reconnectPeriod 30 s instead of 30 ms, correct timer cleanup on unload (#297, #310)
+* (Mopemaster) Message buffer merges buffered reports instead of dropping them, so delta values (progress, layer, status) stay current; status changes are processed immediately (#300)
+* (Mopemaster) HMS translations cached once per system instead of a 400 KB state per instance, English fallback for untranslated codes, phantom code HMS_1000_0010_0000 removed (#303)
+* (Mopemaster) Less log spam and CPU: no LED/print warnings for commands of other clients, no debug strings built when debug logging is off
+
 ### 0.5.0 (2026-11-25)
 * (crunchip77) Optional Bambu Cloud MQTT connection: email code login, credentials stored per adapter instance, LAN (printer IP + access code) stays the default. See `docs/CLOUD.md` for limits (#186, #294)
 * (crunchip77) H2D: cloud vs. LAN behaviour tested and documented, new state `info.cloudPrintControlBlocked` when the firmware rejects remote print commands (#294)
@@ -135,23 +141,7 @@ All of this helps me to provide error-free adapters that basically never crash.
 * (DutchmanNL & Copilot) Add missing state attribute definitions for HD2 printer during printing (height, platform, tool, mapping). Fixes #194
 * (DutchmanNL & Copilot) Fix repository checker issues: update devDependencies to latest versions and correct news entries
 
-### 0.4.1 (2025-09-13)
-* (DutchmanNL & Copilot) Fix HMS error code translations timeout error handling (#183)
-* (DutchmanNL & Copilot) Block dangerous G-code commands during printing for safety (#185)
-* (DutchmanNL & Copilot) Fix P1S fan speed display issues - double conversion and incorrect mapping (#184)
-* (DutchmanNL & Copilot) Add comprehensive API token location documentation for all Bambulab printer models (#182)
-
-### 0.4.0 (2025-09-13)
-* (DutchmanNL) Add missing state definitions to resolve adapter warnings (#181)
-* (DutchmanNL) Empty finishTime and avoid time calculation when not printing (#179)
-* (DutchmanNL) Fix MQTT reconnection to prevent maximum call stack size exceeded error (#177)
-
-### 0.3.5 (2025-09-13)
-* (DutchmanNL & Copilot) Fix several type mismatches #143 #139 #130
-* (DutchmanNL) Updated missing definitions for full MQTT API incl H2D
-* (DutchmanNL & Copilot) Fix repository checker issues and improve admin UI compatibility
-
-Older changes can be found at CHANGELOG_OLD.md.
+Older changes: CHANGELOG_OLD.md
 
 ## License
 MIT License

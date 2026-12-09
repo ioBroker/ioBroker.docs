@@ -1,27 +1,44 @@
 ---
 chapters: {"pages":{"en/adapterref/iobroker.smartcontrol/README.md":{"title":{"en":"ioBroker.smartcontrol"},"content":"en/adapterref/iobroker.smartcontrol/README.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/start_en.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/start_en.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/start_de.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/start_de.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-target-devices_en.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-target-devices_en.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-target-devices_de.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-target-devices_de.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-conditions_en.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-conditions_en.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-conditions_de.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-conditions_de.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-motion_en.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-motion_en.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-motion_de.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-motion_de.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-devices_en.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-devices_en.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-devices_de.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-devices_de.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-times_en.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-times_en.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-times_de.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-times_de.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-zones_en.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-zones_en.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-zones_de.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-zones_de.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-execution_en.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-execution_en.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-execution_de.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-execution_de.md"}}}
 ---
-Here you can enter your motion sensors. You can also optionally define brightness states and according thresholds.
+Enter your motion sensors here. Optionally add brightness (Lux) and linked triggers (e.g. a wall switch).
 
-| Column | Mandatory | Description |
-|----------|:------------:|-------|
-| ![image](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/blob/master/admin/doc-md/img/check_box-24px.svg?raw=true) |  Yes   | Enables/disables this table row. If not activated, this table row is ignored by the adapter. In the Adapter Options, under 'FURTHER OPTIONS > Input Validation', you can set that even disabled rows are checked for validity. |
-| Name of motion sensor | Yes | Any name for the motion sensor.<br><br>**Tip:** Use dots as separators to group names, e.g. by rooms: `Livingroom.PIR`, `Hallway.PIR`. In "4. ZONES" the trigger picker then shows folders: "Livingroom > PIR", etc.
-| State of motion sensor | Yes | State of the motion sensor. It is expected that this state is boolean, so set to `true` when there is movement and to `false` when there is no movement, which is the case with almost all motion sensors. If your motion sensor states are different, please use aliases. See [forum discussion](https://forum.iobroker.net/post/492267). |
-| Sec | No | After this number of seconds (and no further motion detected in the meantime), the target devices will be turned off.<br>To disable: Leave blank or set to 0.<br>Further info: As soon as the motion sensor states is set to `false`, i.e. no more motion is detected any longer, a timer starts with the seconds specified here. After these seconds have elapsed, the target devices defined in the respective zone(s) will be switched off. If a new motion occurs (motion sensor state to `true`) while the timer is running, the timer will be cleared and the target devices will remain on.<br>Several motion sensors in the same zone share **one** off timer: it starts only when **no** sensor of the zone still reports motion, and it is restarted on each later `false`. Lights therefore go off only after the configured time since the **last** motion in the zone.<br>If sensors of one zone have different "Sec" values, the duration of the sensor that last reported no motion is used.
-| (icon: timer off) | No | If this option is enabled, no off timer will be set for the target devices that were already on. Use case: [see forum post](https://forum.iobroker.net/post/433871).|
+Column titles in the table and in this help are the same.
 
-### Optional: Brightness (Lux)
+| Column | Required | Description |
+|--------|:--------:|-------------|
+| Active | Yes | Enables/disables the row. If off, the adapter ignores it. Under **Further options → Input validation** you can also validate inactive rows. |
+| Name of motion sensor | Yes | Any name.<br><br>**Tip:** Use dots to group, e.g. by room: `Livingroom.PIR`, `Hallway.PIR`. In **4. Zones** triggers then appear grouped: “Livingroom” / “Hallway”. |
+| Motion datapoint | Yes | Motion sensor state. Expected: `true` on motion, `false` when idle (almost all sensors). If yours differs, use an alias. See [forum](https://forum.iobroker.net/post/492267). |
+| Sec | No | After this many seconds **without further motion**, targets switch off.<br>Disable: empty or `0`.<br><br>When the sensor goes `false`, a timer starts. Only after it elapses do zone targets go off. New motion (`true`) while the timer runs clears it; targets stay on.<br><br>Several sensors in the **same zone** share **one** off-timer: it starts only when **no** sensor of the zone still sees motion, and restarts on every later `false`. Lights go off only after the configured time since the **last** motion.<br>If sensors have different “Sec” values, the sensor that last went `false` wins. |
+| Not if already on | No | If on, **no** off-timer is set for targets that were **already on**. Use case: [forum](https://forum.iobroker.net/post/433871). |
 
-| Column | Mandatory | Description |
-|----------|:------------:|-------|
-| State of brightness | No | state that reflects the current brightness.|
-| Threshold | No | Threshold value for the brightness. If the current brightness of 'State of brightness' is greater than this number, the motion is ignored.<br>Please also note the option *Do not verify brightness if zone is on* under 'FURTHER OPTIONS > Motion sensors'.|
+## Optional: Brightness (Lux)
 
-### Optional: Linked devices
+Two columns in the same table, to the right of the sensor fields:
 
-| Column | Mandatory | Description |
-|----------|:------------:|-------|
-| Linked triggers | No | Here you can select "Other triggers"; these will trigger the corresponding zone in the same way as the motion sensor.<br>Create the trigger under "Other triggers" in the table below, and add this new trigger in "Motion sensor" under "Linked triggers". <br><br>*Example use-case:* When a wall switch is turned on, the light should go off after x seconds, provided there is no movement (example: a corridor with a smart wall switch, and a motion sensor in the corridor). If there is motion, the timer of the wall switch is deleted and the motion sensor timer takes effect.<br><br>**Note:** If you have just created "Other triggers" and they do not appear here immediately, switch to another tab and back again to this tab (or save and close the adapter instance and open it again).|
-| Sec | No | For "Linked triggers": Enter the number of seconds after which the zone will switch off if no motion detected and if a "Linked trigger" has triggered the switch on. <br>*Note:* You can set this number of seconds separately here (and the adapter will not take the "Sec" from above), because this number of seconds from above only takes effect when the motion sensor detects no more motion, and this takes 2 minutes for Xiaomi devices, for example. So you can set a different time here.
-| ✖ | No | For "Linked triggers": If activated, the zone is turned on only by "Linked triggers" (e.g. wall switches), but never by the motion sensor. This means that the device is not switched on when there is motion detected. But if the zone is switched on by a wall switch (set in "Linked devices") and there is a motion detected before switching off, the zone will be switched off as soon as there is no more motion. See [Issue #42](https://github.com/Mic-M/ioBroker.smartcontrol/issues/42) for details.
+| Column | Required | Description |
+|--------|:--------:|-------------|
+| Brightness (Lux) | No | State with **current brightness** (lux). Empty = brightness is ignored. |
+| Threshold | No | If current brightness is **greater** than this number, motion is **ignored** (no switch-on).<br><br>If the sensor turns lights on, brightness often rises above the threshold — then no further motion would be seen. That is why **Further options → Motion sensors** has **Do not verify brightness if zone is on**. |
+
+## Optional: Linked triggers
+
+A **wall switch** can drive the same zone as the motion sensor, including the off-timer.
+
+Steps:
+
+1. Create the switch under **Other triggers** (table below).
+2. Tick that name under **Linked triggers** here.
+
+The switch then fires the zone **the same way** as the sensor.
+
+*Example:* Hallway with a smart wall switch and PIR. Light on via switch → off after x seconds **if there is no motion**. If there is motion, the switch timer is cleared and the **motion-sensor timer** takes over.
+
+**Note:** A newly created “other trigger” may not show here immediately: switch tab and back (or save, close, reopen).
+
+| Column | Required | Description |
+|--------|:--------:|-------------|
+| Linked triggers | No | “Other triggers” that start this zone with motion logic. |
+| Sec (second Sec column, next to linked triggers) | No | Off time **when a linked trigger** switched on — **not** the sensor “Sec” above.<br><br>Why extra? Sensor “Sec” only starts when the PIR goes `false`. On some devices (e.g. Xiaomi) that takes ~2 minutes. For the switch you often want a shorter time. |
+| Ignore motion on | No | Switch **on** only via linked triggers (wall switch), **never** via the PIR. Motion does not turn lights on. If switched on by the switch and motion follows, it stays on until no motion — then the off-timer runs. See [issue #42](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/issues/42). |

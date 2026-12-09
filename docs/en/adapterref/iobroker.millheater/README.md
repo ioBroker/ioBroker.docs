@@ -1,3 +1,6 @@
+---
+chapters: {"pages":{"en/adapterref/iobroker.millheater/README.md":{"title":{"en":"ioBroker.millheater"},"content":"en/adapterref/iobroker.millheater/README.md"},"en/adapterref/iobroker.millheater/vis-templates/README.md":{"title":{"en":"vis templates for ioBroker.millheater"},"content":"en/adapterref/iobroker.millheater/vis-templates/README.md"}}}
+---
 ![Logo](admin/millheater.png)
 
 # ioBroker.millheater
@@ -24,33 +27,37 @@ The adapter currently supports Millheat heater generation 3.
 
 ## Features
 
+- Additional mode control for Wi-Fi sockets
+- Automatic detection of the connected device type
+- Child lock and commercial lock control
+- Connection status for each device
+- Device cards in the admin's device manager for daily operation
+- Device-specific power control for oil and panel heaters
 - Local communication with Mill devices; no cloud connection required
 - Manage multiple Mill devices in one adapter instance
-- Support for convection, oil and panel heaters, and Wi-Fi sockets
-- Automatic detection of the connected device type
-- Recognition of devices by their MAC address, even after an IP address change
-- Separate status and control for each device
-- Reading room temperature, heating power and device status
-- Setting the target temperature and operating mode
-- Reading and changing temperature calibration and temperature presets
-- Device-specific power control for oil and panel heaters
-- Additional mode control for Wi-Fi sockets
-- Child lock and commercial lock control
 - Open-window detection settings
-- Predictive heating settings
-- PID controller settings for panel heaters
-- Vacation mode and time-zone settings
-- Separate fast and slow polling intervals
 - Optional polling while a heater is switched off
-- Connection status for each device
+- PID controller settings for panel heaters
+- Predictive heating settings
+- Reading and changing temperature calibration and temperature presets
+- Reading and editing weekly programs and one-time timers
+- Reading room temperature, Wi-Fi socket humidity, heating power and device status
+- Recognition of devices by their MAC address, even after an IP address change
+- Selectable PID or Slow PID controller type for panel and storage heaters
+- Separate fast and slow polling intervals
+- Separate status and control for each device
+- Setting the target temperature and operating mode
 - Suitable for external automation, including PV surplus control
+- Support for convection, oil, panel and storage heaters, and Wi-Fi sockets
+- Vacation mode and time-zone settings
+- Widgets and ready-made views for vis 1
 
 ## Requirements
 
 - ioBroker
+- Node.js 22 or newer, subject to the requirements of the installed ioBroker version
 - Supported Mill Generation 3 devices with an available local API
 - The Mill devices and ioBroker must be reachable over the local network
-- Node.js 22 or newer, subject to the requirements of the installed ioBroker version
 
 ## Configuration
 
@@ -60,13 +67,14 @@ Use a fixed IP address, a DHCP reservation or a hostname that reliably resolves 
 
 ### Configuration parameters
 
-| Parameter | Description | Default |
+| Admin setting | Description | Default |
 | --- | --- | ---: |
-| Device address | IP address or hostname of each Mill device | — |
-| HTTP timeout | Maximum time to wait for an API response, in seconds | 5 |
-| Fast polling interval | Update interval for frequently changing values, in seconds | 30 |
-| Slow polling interval | Update interval for settings and less frequently changing values, in seconds | 86400 |
-| `pollWhenOff` | Continue polling while a heater is switched off | Enabled |
+| Name | Optional name used to identify the device in ioBroker | — |
+| IP address or hostname | Network address used to communicate with the Mill device | — |
+| Poll when device is switched off | Continue polling while the device is switched off | Enabled |
+| HTTP timeout | Maximum time to wait for a local API response, in seconds | 5 |
+| Polling interval 1 | Fast polling interval for frequently changing values, in seconds | 30 |
+| Polling interval 2 | Slow polling interval for settings and less frequently changing values, in seconds | 86400 |
 
 The timeout and polling intervals must be whole numbers. The adapter checks the values in the Admin interface and again when it starts:
 
@@ -90,9 +98,14 @@ The adapter supports the following Mill Generation 3 device types:
 - Convection heaters
 - Oil heaters
 - Panel heaters
+- Storage heaters
 - Wi-Fi sockets
 
 The adapter detects the device type from information reported by the Mill API and provides the corresponding device-specific settings where applicable.
+
+### Convection heaters
+
+Convection heaters provide the common temperature, status and settings supported by the device. They do not have the additional oil, panel or socket controls listed above.
 
 ### Oil heaters
 
@@ -110,15 +123,15 @@ The setting controls the selected percentage of the heater's nominal power and c
 
 Panel heaters provide the writable state `settings.limited_heating_power`. It accepts integer values from `10` to `100` and limits the maximum available heating power as a percentage.
 
-Panel heaters also provide additional settings for their PID temperature controller; these are described in the data point overview below.
+Panel heaters also provide additional settings for their PID temperature controller; these are described in the data point overview below. The writable state `settings.controller_type` lets you select **PID** or **Slow PID**.
+
+### Storage heaters
+
+Storage heaters also provide `settings.controller_type` to select **PID** or **Slow PID**. They do not have the panel-specific power limit or PID parameter settings.
 
 ### Wi-Fi sockets
 
-Wi-Fi sockets provide the writable state `settings.additional_mode`. It accepts integer values from `0` to `4` and selects one of the additional socket modes supported by the device.
-
-### Convection heaters
-
-Convection heaters provide the common temperature, status and settings supported by the device. They do not have the additional oil, panel or socket controls listed above.
+Wi-Fi sockets provide the writable state `settings.additional_mode`. It accepts integer values from `0` to `4` and selects one of the additional socket modes supported by the device. The read-only state `control-status.humidity` reports the relative humidity measured by the socket, in percent.
 
 ## Operating modes and temperature
 
@@ -126,16 +139,16 @@ The `control-status.operation_mode` state shows the current operating mode and c
 
 | Value | Description |
 | --- | --- |
+| `Control individually` | The heater follows the target temperature set by ioBroker without using timers or the weekly program. |
+| `Independent device` | The heater operates independently of the weekly program and can use timers. |
 | `Off` | The device is switched off. |
 | `Weekly program` | The heater follows its weekly schedule. |
-| `Independent device` | The heater operates independently of the weekly program and can use timers. |
-| `Control individually` | The heater follows the target temperature set by ioBroker without using timers or the weekly program. |
 
 For control by ioBroker, especially for PV surplus automation, use **`Control individually`**. This prevents the weekly program or timers from changing the target temperature managed by your automation.
 
 The target temperature is set through `control-status.set_temperature`. Values from 5 °C to 35 °C are accepted. The target temperature can also be changed while the heater is switched off. Depending on the device, the new value may not be reported back by the heater until it is switched on again.
 
-The states `settings.temperature.comfort`, `settings.temperature.sleep` and `settings.temperature.away` configure the stored Comfort, Sleep and Away temperature presets. They accept 5 °C to 35 °C and do not directly change the current target temperature.
+Temperature presets, the weekly program and one-time timers are described with their data points below.
 
 ## Device identification
 
@@ -159,56 +172,64 @@ millheater.0
 ├── info
 │   └── connection
 └── <device MAC address>
-    ├── info
-    │   ├── connection
-    │   ├── name
-    │   ├── host
-    │   └── deviceType
-    ├── status
-    │   ├── name
-    │   ├── custom_name
-    │   ├── version
-    │   ├── operation_key
-    │   └── mac_address
     ├── control-status
     │   ├── ambient_temperature
     │   ├── connected_to_cloud
     │   ├── control_signal
     │   ├── current_power
+    │   ├── humidity                         (Wi-Fi socket)
     │   ├── lock_active
     │   ├── open_window_active_now
     │   ├── operation_mode
     │   ├── raw_ambient_temperature
     │   ├── set_temperature
     │   └── switched_on
+    ├── info
+    │   ├── connection
+    │   ├── deviceType
+    │   ├── host
+    │   └── name
     ├── settings
-    │   ├── additional_mode                 (Wi-Fi socket)
-    │   ├── child_lock
-    │   ├── commercial_lock
-    │   ├── heating_level_percentage        (oil heater)
-    │   ├── limited_heating_power           (panel heater)
+    │   ├── non_repeatable_timers
+    │   │   ├── active
+    │   │   └── timers
     │   ├── open_window
-    │   │   ├── enabled
     │   │   ├── drop_temperature_threshold
     │   │   ├── drop_time_range
+    │   │   ├── enabled
     │   │   ├── increase_temperature_threshold
     │   │   ├── increase_time_range
     │   │   └── max_time
     │   ├── pid_parameters                  (panel heater)
-    │   │   ├── kp
-    │   │   ├── ki
     │   │   ├── kd
     │   │   ├── kd_filter_N
+    │   │   ├── ki
+    │   │   ├── kp
     │   │   └── windup_limit_percentage
-    │   ├── predictive_heating_type
     │   ├── temperature
+    │   │   ├── away
     │   │   ├── comfort
-    │   │   ├── sleep
-    │   │   └── away
-    │   ├── temperature_calibration_offset
-    │   └── vacation_mode
-    │       ├── period
-    │       └── reset
+    │   │   └── sleep
+    │   ├── vacation_mode
+    │   │   ├── period
+    │   │   └── reset
+    │   ├── weekly_program
+    │   │   ├── active
+    │   │   └── timers
+    │   ├── additional_mode                 (Wi-Fi socket)
+    │   ├── child_lock
+    │   ├── commercial_lock
+    │   ├── controller_type                 (panel/storage heater)
+    │   ├── heating_level_percentage        (oil heater)
+    │   ├── limited_heating_power           (panel heater)
+    │   ├── predictive_heating_type
+    │   └── temperature_calibration_offset
+    ├── status
+    │   ├── custom_name
+    │   ├── mac_address
+    │   ├── name
+    │   ├── operation_key
+    │   └── version
     └── system
         ├── cloud_communication
         ├── reboot
@@ -217,59 +238,43 @@ millheater.0
 
 The instance-level state `millheater.0.info.connection` is `true` when at least one configured device is connected. Each device also has its own `info.connection` state.
 
-### Device information – `info`
-
-| State | Description |
-| --- | --- |
-| `connection` | Connection to the heater's local API; independent of whether the heater is switched on |
-| `name` | Name configured for this device in the adapter |
-| `host` | Configured IP address or hostname |
-| `deviceType` | Detected type: `Oil`, `Panel`, `Wi-Fi Socket`, `Convection` or `Unknown` |
-
-### Device status – `status`
-
-| State | Description | Read | Write |
-| --- | --- | :---: | :---: |
-| `name` | Model name reported by the heater | ✓ | |
-| `custom_name` | Custom name stored on the heater | ✓ | ✓ |
-| `version` | Version information reported by the heater | ✓ | |
-| `operation_key` | Operation key reported by the heater | ✓ | |
-| `mac_address` | MAC address used to identify the heater | ✓ | |
-
-The custom name can be changed through `status.custom_name`. It must contain 1 to 32 characters; leading and trailing spaces are removed.
-
 ### Current values – `control-status`
 
 | State | Description | Unit | Read | Write |
 | --- | --- | --- | :---: | :---: |
 | `ambient_temperature` | Current room temperature including the calibration offset | °C | ✓ | |
-| `raw_ambient_temperature` | Room temperature without the calibration offset | °C | ✓ | |
 | `connected_to_cloud` | Whether the heater is currently connected to the Mill cloud | | ✓ | |
 | `control_signal` | Current controller output | % | ✓ | |
 | `current_power` | Current heating power | W | ✓ | |
+| `humidity` | Relative humidity reported by Wi-Fi sockets | % | ✓ | |
 | `lock_active` | Lock status reported by the heater | | ✓ | |
 | `open_window_active_now` | Current open-window detection status | | ✓ | |
 | `operation_mode` | Current operating mode | | ✓ | ✓ |
+| `raw_ambient_temperature` | Room temperature without the calibration offset | °C | ✓ | |
 | `set_temperature` | Current target temperature | °C | ✓ | ✓ |
 | `switched_on` | Whether the heater is switched on | | ✓ | |
 
-### General settings – `settings`
+### Device information – `info`
 
-| State | Description | Values | Read | Write |
-| --- | --- | --- | :---: | :---: |
-| `child_lock` | Enable or disable the child lock | `true` / `false` | ✓ | ✓ |
-| `commercial_lock` | Enable or disable the commercial lock | `true` / `false` | ✓ | ✓ |
-| `predictive_heating_type` | Select predictive heating behaviour | `Off`, `Simple`, `Advanced` | ✓ | ✓ |
-| `temperature_calibration_offset` | Adjust the measured room temperature | -30 to +30 °C | ✓ | ✓ |
-| `temperature.comfort` | Stored Comfort temperature preset | 5–35 °C | ✓ | ✓ |
-| `temperature.sleep` | Stored Sleep temperature preset | 5–35 °C | ✓ | ✓ |
-| `temperature.away` | Stored Away temperature preset | 5–35 °C | ✓ | ✓ |
+| State | Description |
+| --- | --- |
+| `connection` | Connection to the heater's local API; independent of whether the heater is switched on |
+| `deviceType` | Detected type: `Convection`, `Oil`, `Panel`, `Storage`, `Unknown` or `Wi-Fi Socket` |
+| `host` | Configured IP address or hostname |
+| `name` | Name configured for this device in the adapter |
 
-Predictive heating determines how the heater prepares for a scheduled temperature change:
+### One-time timers – `settings.non_repeatable_timers`
 
-- **Off:** The temperature changes at the scheduled time.
-- **Simple:** The heater starts warming up earlier using a fixed lead time per degree.
-- **Advanced:** The heater estimates the required lead time from its learned room behaviour.
+The read-only `active` state indicates whether one-time timers are active. The writable `timers` state contains a JSON array with a date/time and a type for each timer:
+
+```json
+[
+  { "time": "15.01.2027 06:00", "type": "Normal" },
+  { "time": "15.01.2027 22:00", "type": "Off" }
+]
+```
+
+Use the local date/time format `DD.MM.YYYY HH:mm` in the ioBroker host's time zone. The accepted types are `AlwaysHeating`, `Normal` and `Off`. Up to 84 one-time timers are supported; each date/time must be unique. Writing the array replaces the timer list; write `[]` to clear it. One-time timers are used in **`Independent device`** mode.
 
 ### Open-window detection – `settings.open_window`
 
@@ -277,9 +282,9 @@ These settings control the heater's open-window detection. Its current status is
 
 | State | Description | Unit | Read | Write |
 | --- | --- | --- | :---: | :---: |
-| `enabled` | Enable or disable open-window detection | | ✓ | ✓ |
 | `drop_temperature_threshold` | Temperature drop required to detect an open window | °C | ✓ | ✓ |
 | `drop_time_range` | Period in which the temperature drop is evaluated | seconds | ✓ | ✓ |
+| `enabled` | Enable or disable open-window detection | | ✓ | ✓ |
 | `increase_temperature_threshold` | Temperature increase used by the detection function | °C | ✓ | ✓ |
 | `increase_time_range` | Period in which the temperature increase is evaluated | seconds | ✓ | ✓ |
 | `max_time` | Maximum duration of an open-window detection event | seconds | ✓ | ✓ |
@@ -292,13 +297,23 @@ Panel heaters provide access to the PID controller settings. Changing PID parame
 
 | State | Description | Accepted values | Read | Write |
 | --- | --- | --- | :---: | :---: |
-| `kp` | Proportional gain | Finite number ≥ 0 | ✓ | ✓ |
-| `ki` | Integral gain | Finite number ≥ 0 | ✓ | ✓ |
 | `kd` | Derivative gain | Finite number ≥ 0 | ✓ | ✓ |
 | `kd_filter_N` | Derivative filter parameter | Finite number ≥ 0 | ✓ | ✓ |
+| `ki` | Integral gain | Finite number ≥ 0 | ✓ | ✓ |
+| `kp` | Proportional gain | Finite number ≥ 0 | ✓ | ✓ |
 | `windup_limit_percentage` | Limit for the integral part | 0–100 % | ✓ | ✓ |
 
 Change these values only if you understand their effect on temperature control. Mill does not publish upper limits for the first four parameters; the adapter therefore checks that they are finite and non-negative but does not impose an additional maximum.
+
+### Temperature presets – `settings.temperature`
+
+The `away`, `comfort` and `sleep` states configure the stored Away, Comfort and Sleep temperature presets. They accept 5 °C to 35 °C and do not directly change the current target temperature.
+
+| State | Description | Values | Read | Write |
+| --- | --- | --- | :---: | :---: |
+| `away` | Stored Away temperature preset | 5–35 °C | ✓ | ✓ |
+| `comfort` | Stored Comfort temperature preset | 5–35 °C | ✓ | ✓ |
+| `sleep` | Stored Sleep temperature preset | 5–35 °C | ✓ | ✓ |
 
 ### Vacation mode – `settings.vacation_mode`
 
@@ -312,6 +327,51 @@ The `period` state contains the start and end of the vacation period as a JSON s
 ```
 
 Either date can be `null` when it is not required. When both dates are set, the end must be later than the start. To clear both dates, write `true` to `settings.vacation_mode.reset`. The reset state returns to `false` after the command.
+
+### Weekly program – `settings.weekly_program`
+
+The read-only `active` state indicates whether the weekly program is active. The writable `timers` state contains the switching points as a JSON array. Each entry has a weekday (`Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat` or `Sun`), a time in `HH:mm` format and a type:
+
+```json
+[
+  { "day": "Mon", "time": "06:00", "type": "Comfort" },
+  { "day": "Mon", "time": "22:00", "type": "Sleep" },
+  { "day": "Sat", "time": "08:00", "type": "Normal" }
+]
+```
+
+The accepted types are `AlwaysHeating`, `Away`, `Comfort`, `Normal`, `Off` and `Sleep`. Up to 84 switching points (12 per day) are supported. A weekday/time combination must be unique. Writing the array replaces the weekly program; write `[]` to clear it. To activate the schedule on the heater, select **`Weekly program`** as the operating mode.
+
+### General settings – `settings`
+
+| State | Description | Values | Read | Write |
+| --- | --- | --- | :---: | :---: |
+| `additional_mode` | Select an additional operating mode (Wi-Fi socket) | 0–4 | ✓ | ✓ |
+| `child_lock` | Enable or disable the child lock | `true` / `false` | ✓ | ✓ |
+| `commercial_lock` | Enable or disable the commercial lock | `true` / `false` | ✓ | ✓ |
+| `controller_type` | Select the temperature controller (panel/storage heater) | `pid` (PID), `hysteresis_or_slow_pid` (Slow PID) | ✓ | ✓ |
+| `heating_level_percentage` | Set the heating level (oil heater) | 40, 60, 100 % | ✓ | ✓ |
+| `limited_heating_power` | Limit the maximum heating power (panel heater) | 10–100 % | ✓ | ✓ |
+| `predictive_heating_type` | Select predictive heating behaviour | `Off`, `Simple`, `Advanced` | ✓ | ✓ |
+| `temperature_calibration_offset` | Adjust the measured room temperature | -30 to +30 °C | ✓ | ✓ |
+
+Predictive heating determines how the heater prepares for a scheduled temperature change:
+
+- **Off:** The temperature changes at the scheduled time.
+- **Simple:** The heater starts warming up earlier using a fixed lead time per degree.
+- **Advanced:** The heater estimates the required lead time from its learned room behaviour.
+
+### Device status – `status`
+
+| State | Description | Read | Write |
+| --- | --- | :---: | :---: |
+| `custom_name` | Custom name stored on the heater | ✓ | ✓ |
+| `mac_address` | MAC address used to identify the heater | ✓ | |
+| `name` | Model name reported by the heater | ✓ | |
+| `operation_key` | Operation key reported by the heater | ✓ | |
+| `version` | Version information reported by the heater | ✓ | |
+
+The custom name can be changed through `status.custom_name`. It must contain 1 to 32 characters; leading and trailing spaces are removed.
 
 ### System functions – `system`
 
@@ -329,6 +389,31 @@ The time-zone offset is entered in whole minutes. It represents the difference b
 - `false`: Cloud communication is disabled.
 
 A heater reboot is required for a change to take effect. Use `system.reboot` to restart the heater control MCU. The adapter does not restart the heater automatically when cloud communication is changed. This setting does **not** disable the local connection between ioBroker and the heater. The actual cloud connection is shown separately in `control-status.connected_to_cloud`.
+
+## Device manager
+
+Every configured device has a card in the device manager of the admin (tab *Devices*, admin 7.6.20 or newer). The cards are meant for the daily operation only; adding or removing devices and all settings stay in the instance settings and in the object tree.
+
+- **Status line:** reachability (`info.connection`), fault report (`status.operation_key`, shown as a warning when not empty), an on/off toggle, a heating indicator and the open-window state.
+- **On/off:** a click asks for confirmation and writes `control-status.operation_mode`. Switching off sets `Off`; switching on restores the last thermostat mode (`Control individually`, `Weekly program` or `Independent device`), default `Control individually`. The adapter keeps this mode in `native.lastThermostatMode` of the device object, so it survives a restart; the object is only written when the mode changes.
+- **Heating:** derived from `control-status.control_signal` (> 0 % = heating), because `control-status.switched_on` does not reflect the relay of a Wi-Fi socket in thermostat mode.
+- **Values and controls:** room temperature, operation mode (select), target temperature, heating power. The target temperature slider writes `control-status.set_temperature` and is shown in `Control individually` only, because only there the target shown is the temperature the slider sets. In `Off` the device reports 0 °C as set temperature; the card hides the target then.
+
+All controls write the same states as a user or a script (ack = false), so the adapter's validation applies unchanged.
+
+## vis widgets
+
+The adapter brings a widget set *millheater* for **vis 1** (`iobroker.vis` 1.x): device card, phone card, room
+temperature with target and − / +, values, operation mode, device title, today's operation of several devices, total
+power and a history chart. Every widget needs only the device object (`millheater.0.<mac>`) and finds its data points
+itself. Ready-made views for tablet and phone are in [`vis-templates/`](/#/docs/adapterref/iobroker.millheater/vis-templates/README.md).
+
+- **On/off** writes `control-status.operation_mode`: off = `Off`, on = the last thermostat mode seen in this browser
+  (default `Control individually`), never permanent heating.
+- **Target − / +** writes `control-status.set_temperature` and is enabled in `Control individually` only.
+- **Heating** is derived from `control-status.control_signal` (> 0 % = heating).
+
+vis 2 is not supported yet.
 
 ## Using the adapter for automations
 
@@ -364,10 +449,10 @@ This avoids unnecessary database writes and state change events when a value has
 
 The adapter follows these principles:
 
-- Device values are only written when their values change.
-- Successfully processed write commands are acknowledged immediately using `ack = true`.
 - Connection status updates are only written when the connection state changes.
+- Device values are only written when their values change.
 - Invalid or missing API values never overwrite existing states.
+- Successfully processed write commands are acknowledged immediately using `ack = true`.
 
 ## Local API
 
@@ -376,36 +461,40 @@ The adapter communicates directly with Mill devices through their local HTTP API
 The availability of individual functions depends on the heater type and firmware.
 
 ## Changelog
+### 0.5.0
+- (@webbummler) Add storage heater support and selectable PID or Slow PID temperature control for panel and storage heaters.
+- (@webbummler) Add support for reading and editing weekly programs and one-time timers.
+- (@webbummler) Show relative humidity reported by Wi-Fi sockets.
+
+### 0.4.0
+- (@SmarthomeElektroniker) Add vis 1 widgets (set millheater) and ready-made vis views in vis-templates.
+
+### 0.3.1
+
+- (@SmarthomeElektroniker) Device Manager: derive the heating indicator per device type. Oil heaters show heating (current power > 0) and the set heating level instead of the control signal, which stays at 100 % there.
+- (@SmarthomeElektroniker) Accept both `value` and `heating_level_percentage` when reading the oil heater power level.
+- (@SmarthomeElektroniker) Treat the time-zone offset as optional: if a firmware does not support it or fails to answer (e.g. HTTP 503 from firmware 0x260422), it is logged once and no longer polled until the firmware changes; the device stays online.
+- (@SmarthomeElektroniker) Fix an additional error log entry for every failed API request.
+- (@webbummler) Update project dependencies.
+
+### 0.3.0
+
+- (@SmarthomeElektroniker) Add Device Manager cards for everyday operation: device status, on/off control, heating indicator, operating mode, target temperature and heating power.
+
 ### 0.2.5
 
-- Add child-lock, commercial-lock and cloud-communication controls.
-- Add open-window detection and predictive heating configuration.
-- Add Comfort, Sleep and Away temperature presets.
-- Add PID controller settings for panel heaters.
-- Add time-zone offset and vacation-period settings.
-- Extend device information and status data points.
-- Improve device management, communication reliability and data cleanup.
-- Update project dependencies.
+- (@webbummler) Add child-lock, commercial-lock and cloud-communication controls.
+- (@webbummler) Add open-window detection and predictive heating configuration.
+- (@webbummler) Add Comfort, Sleep and Away temperature presets.
+- (@webbummler) Add PID controller settings for panel heaters.
+- (@webbummler) Add time-zone offset and vacation-period settings.
+- (@webbummler) Extend device information and status data points.
+- (@webbummler) Improve device management, communication reliability and data cleanup.
+- (@webbummler) Update project dependencies.
 
 ### 0.2.4
 
 - Device custom names can now be changed directly via ioBroker. Input validation ensures names contain 1–32 characters.
-
-### 0.2.3
-
-- Improve security and reliability of API communication and logging.
-- Improve device identification and replacement handling, including after adapter restarts.
-- Improve management of historical device data while protecting active devices and their existing values.
-- Ensure consistent handling of the operating mode reported by the Mill API.
-- Extend integration tests for security, reliability and device management.
-
-### 0.2.2
-
-- Improve API security and reliability: external response data is sanitized before logging, response sizes and total request durations are limited, and pending state changes are capped at 10 per device.
-
-### 0.2.1
-
-- Update dependencies.
 
 Older changelogs can be found in CHANGELOG_OLD.md.
 

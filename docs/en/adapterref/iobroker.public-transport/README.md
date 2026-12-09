@@ -39,6 +39,12 @@ The queries themselves are built with open-source clients: [hafas-client](https:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 1.6.0 (2026-12-06)
+* (tt-tom17) station search: new "Nearby" tab - find stops around a point on a map instead of typing a stop name
+* (tt-tom17) station search: the map accepts a click to set the centre, carries a place search and is pre-filled with the location from the ioBroker system settings; the radius is adjustable and every result shows its distance
+* (tt-tom17) the radius search works with all four services (HAFAS, MOTIS, EFA and TRIAS)
+* (tt-tom17) dependencies updated
+
 ### 1.5.1 (2026-11-14)
 * (tt-tom17) Fix: TRIAS no longer logs an error when no departure lies within the time window (quiet stops at night) - the server answers "-100" for an empty window
 * (tt-tom17) dependencies updated
@@ -61,9 +67,6 @@ The queries themselves are built with open-source clients: [hafas-client](https:
 
 ### 1.3.1 (2026-09-10)
 * (tt-tom17) journey delay data points are now `null` instead of `-1` when the backend delivers no realtime data for that trip
-
-### 1.3.0 (2026-09-02)
-* (tt-tom17) added TRIAS as a new backend with MobiData BW (Baden-Württemberg) as the first network
 
 ## License
 MIT License

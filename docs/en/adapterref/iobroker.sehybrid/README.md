@@ -273,6 +273,9 @@ Please report issues at [GitHub Issues](https://github.com/heresiarch/ioBroker.s
 Developers: see [README_dev.md](/#/docs/adapterref/iobroker.sehybrid/README_dev.md) for build, test and release instructions.
 
 ## Changelog
+### 1.1.5 (2026-12-09)
+* bump dependencies
+
 ### 1.1.4 (2026-11-09)
 * fix GH workflows
 
@@ -285,11 +288,6 @@ fix: tolerate rejected meter presence read on meterless inverters
 
 ### 1.1.1 (2026-10-15)
 * fix size attributes
-
-### 1.1.0 (2026-10-15)
-* jsonConfig Migration for Admin UI
-* fix Readme.md
-* fix JSDoc warnings
 
 ## License
 

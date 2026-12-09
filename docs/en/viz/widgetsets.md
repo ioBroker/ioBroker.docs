@@ -1,10 +1,10 @@
 ---
 title: Widget sets
-lastChanged: 04.12.2026
+lastChanged: 05.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/viz/widgetsets.md
-hash: LT0vdnyTm/MhEczaPJfmlsanol0xmFtGrmJHp5MT1v0=
+hash: PnwcmhYcEy1czyb3FZm2CFcfIQWWO9pZ2aw9t7pFIY8=
 ---
 # Widget sets
 
@@ -19,6 +19,8 @@ Widget sets do not create data points and do not run continuously. They only del
 The images on this page are taken from the adapters themselves. They are the same preview images that are also visible in the editor's palette.
 
 Be economical! Every installed set is loaded when a page is opened. A dozen sets for just three used building blocks will noticeably slow down the visualization, especially on a wall-mounted tablet.
+
+!> **vis-2 2.20 and React 19.** vis-2 2.20 runs with React 19 and only loads widget sets that are built for it. Older ones are skipped, and it names them in a dialog when opened. Many sets have therefore been released in November 2026 with a new major version, which in turn requires vis-2 2.20 or later, for example material 2.0, energy 3.0, gauges 3.0, collection 3.1 and jsontemplate 5.0. Always update vis-2 and the widget sets together.
 
 ## What vis-2 already brings
 

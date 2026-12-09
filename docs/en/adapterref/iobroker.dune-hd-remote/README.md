@@ -117,10 +117,26 @@ Requires the **dune-notify** PHP plugin installed on the player (see `dune-notif
 | `notify.hide` | boolean | Hide current notification |
 | `notify.lastResult` | string | Result of last notification request |
 
+## Messages (sendTo)
+
+The adapter describes itself to AI agents and scripts: `sendTo('dune-hd-remote.0', 'help', {})` answers
+`{help, commands}`. It also implements the shared TV commands of the ioBroker command catalog:
+
+| Command | Message | Answer |
+| --- | --- | --- |
+| `tv.remote` | `{key, device?}` - `up`, `down`, `left`, `right`, `ok`, `back`, `home`, `menu`, `play`, `pause`, `volumeUp`, `volumeDown`, `mute`, `0`-`9` and a few Dune keys (`stop`, `next`, `previous`, `rewind`, `forward`, `info`, `audio`, `subtitle`, `popupMenu`, `power`) | `{ok: true, key}` |
+| `tv.power` | `{on: true \| false, device?}` | `{ok: true, on}` |
+
+Errors are answered as `{error, reason}` with `NOT_CONNECTED`, `TIMEOUT`, `BAD_REQUEST` or `NOT_SUPPORTED`
+(for example `channelUp`, or `tv.getApps`, which the player does not offer over its IP control).
+
 ## Changelog
 
 ### **WORK IN PROGRESS**
-- `@iobroker/testing` 6.3.2 (repository checker W0037)
+
+### 1.3.0
+- New: the adapter describes itself to AI agents (`help` message) and answers the shared commands `tv.remote` and `tv.power`
+- `@iobroker/testing` 6.3.4 (repository checker W0037)
 
 ### 1.2.14
 - The port of the PWA remote is declared in the used resources registry of js-controller (js-controller 8 and newer), and a warning is logged when another instance already uses it; nothing changes on older controllers
@@ -137,9 +153,6 @@ Requires the **dune-notify** PHP plugin installed on the player (see `dune-notif
 - Create the object tree also when no player IP is configured yet
 - README: badge block, changelog trimmed to the last five versions
 - Update transitive dependencies in the lock file (`npm audit fix`)
-
-### 1.2.10
-- Fix the "Test Connection" button: enable messagebox, use the current form values (useNative) and the same status request as the polling
 
 For older changelog entries see CHANGELOG_OLD.md.
 

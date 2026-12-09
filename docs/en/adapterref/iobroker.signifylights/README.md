@@ -73,19 +73,31 @@ be distinguished from fresh replies to a later request with identical metadata;
 this inherent limitation also applies after retries and adapter restarts.
 
 Traffic from an expected source IP/port establishes endpoint reachability for
-pending requests on that endpoint, separately from method-specific receipt
-tracking. A reply for one method does not claim correlation with unrelated methods,
-but their exhaustion will not mark a device offline after traffic was received.
-Malformed traffic is also reachability evidence, not a successful response.
-Unexpected source ports are ignored without refreshing reachability (known protocol
-ports 38899/38900 and explicitly pending destinations are accepted). True silence
-retains the existing retry and offline behavior.
+pending requests already sent on the current address assignment, separately from
+method-specific receipt tracking. Unmatched and malformed traffic from that
+endpoint can establish reachability while the requests remain pending. A change
+of address or ownership clears the previous assignment's reachability evidence.
+The source-port guard recognizes WiZ ports 38899 and 38900 and explicitly pending
+destinations. Command replies still have to match their request. The adapter
+silently ignores exact `test` connectivity probes and treats `firstBeat` as a
+passive announcement.
+A `syncPilot` push from an unexpected port can update reported state when its IP
+and MAC match the current address assignment. The adapter learns the MAC from a
+successful, correlated `getPilot` or `getSystemConfig` reply. A change of address
+or ownership clears the learned MAC until an ordinary read succeeds on the new
+assignment. Matching the IP and MAC from unsigned UDP provides only a plausibility
+check. Legacy replies with identical wire metadata can still be indistinguishable
+after a move or restart. An accepted off-port push leaves reachability and pending
+requests untouched and receives no acknowledgement.
+Dropped traffic from unexpected ports is logged at debug level with a rate limit
+and safe packet metadata. True silence retains the existing retry and offline behavior.
 
 ## Changelog
 ### **WORK IN PROGRESS**
 - (disaster123) Added optional HMAC-signed local control for newer WiZ firmware, with protected signing keys and per-device home selection.
 - (disaster123) Improved UDP response diagnostics and handling of device rejections, missing request IDs and false offline states.
 - (disaster123) Added ordered signed writes and state readback, including switching between white and RGB modes using individual color channels.
+- (disaster123) Reduced WiZ startup log noise and accepted validated status pushes from unexpected UDP ports. (#153)
 
 ### 1.0.2 (2026-09-13)
 - (disaster123) Hue changes now preserve the current saturation and brightness.

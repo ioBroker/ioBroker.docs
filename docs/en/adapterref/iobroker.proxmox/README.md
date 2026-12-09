@@ -39,6 +39,14 @@ Permissions of the Proxmox user on `/nodes/<name>`: `Sys.Audit` for reading, `Sy
 
 Only the updates of the Proxmox host are detected. What is installed inside a container or a VM is not available through the Proxmox API.
 
+### Kernel updates
+
+The separate option **Check for new kernel versions** checks all nodes on startup and every 60 minutes.
+`info.newUpdate` contains the available Proxmox kernel package version, or an empty string if none is available.
+If nodes report different versions, they are listed separated by commas. If a node is offline or a request fails,
+the last value is retained. Disabling the option clears the value.
+The check requires `Sys.Audit` and reads the existing package index; it does not refresh it or install updates.
+
 ## vis-2 widget
 
 The widget set "Proxmox" contains a widget for one VM or container. Select the machine from the list. The widget shows the state, uptime, CPU and RAM, and has buttons to start and stop the machine.
@@ -76,6 +84,7 @@ After an update of the adapter, run `iobroker upload proxmox` if the new widgets
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (copilot) Added an optional hourly check for available kernel updates in `info.newUpdate`
 - (bluefox) Added the detection of available package updates of the nodes (`node_<name>.updates`)
 - (bluefox) Added the vis-2 widget "Proxmox node" with the available updates and a button to refresh them
 - (bluefox) Added the widgets "Proxmox VM or container" and "Proxmox node" for the devices adapter and as web components for Aura and other UIs

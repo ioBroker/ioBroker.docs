@@ -65,6 +65,8 @@ The application secret is stored as an encrypted and protected native setting by
 
 Short intervals create more cloud requests. Use the longest interval that is suitable for the automation and observe the limits of the Alpha ESS Open API.
 
+Polling intervals are pauses after a group's request and state processing have completed. Slow cloud responses or database operations therefore increase the time between updates.
+
 ## Data points
 
 Enabled and supported data groups appear below `alpha-ess.<instance>`:
@@ -105,6 +107,10 @@ The `q` attribute shows whether a value is current:
 
 `info.connection` is `true` after a successful API response and `false` when communication fails.
 
+The watchdog checks progress every minute. A state becomes overdue after its configured interval plus 20 seconds. Quality changes are coordinated with polling writes so that the watchdog cannot restore an older value. Each overdue state produces one warning after its quality changes to `0x01`, followed by a recovery message when updates resume.
+
+Long-running polling groups are reported separately, including their processing phase. If a running group makes no progress, or an individual state operation remains pending, for more than five minutes, the watchdog reports the stall once and continues waiting. This also covers a group's first poll before any values have been received. Processing continues when those operations finish. After one hour without progress, the watchdog may request an adapter restart, at most once per hour. The last automatic restart timestamp is saved in `watchdog-restart.json` in the instance's local data directory, independently of the ioBroker database, so the limit survives process restarts. If this timestamp cannot be read or saved safely, automatic recovery is disabled for that process and an error is logged. Replacement polls are never launched while old operations are pending.
+
 ## Troubleshooting
 
 - **No states are created:** Confirm that the data group is enabled and check the debug log. Some Alpha ESS systems do not support every endpoint.
@@ -126,6 +132,16 @@ When reporting a problem, include the adapter version, Node.js and js-controller
 **All product and company names or logos are trademarks™ or registered® trademarks of their respective holders. Use of them does not imply any affiliation with or endorsement by them or any associated subsidiaries! This personal project is maintained in spare time and has no business goal.**
 
 ## Changelog
+### 4.4.0 (2026-12-07)
+
+- (Gaspode) Hardened shutdown for slow or closed database connections with a shared 500 ms time budget and exactly one unload callback; prevented further writes after shutdown and repeated DB-closed errors while preserving best-effort `0x12` quality updates
+
+### 4.3.0 (2026-12-06)
+
+- (Gaspode) Fixed misleading watchdog warnings and competing state writes during slow database operations
+- (Gaspode) Added polling progress monitoring and recovery after one hour without progress, with automatic restarts limited to once per hour across process restarts
+- (Gaspode) Added `Recent.Battery_power` for API attribute `pbat`
+
 ### 4.2.1 (2026-11-30)
 
 - (Gaspode) Migrated translation files to the short i18n format
@@ -141,14 +157,6 @@ When reporting a problem, include the adapter version, Node.js and js-controller
 ### 4.1.0 (2026-02-14)
 
 - (Gaspode) Read and write Household Current (originally described as wallbox current)
-
-### 4.0.0 (2025-11-01)
-
-- (Gaspode) Update dependencies, Node.js version 20 or later is now required
-
-### 3.0.1 (2024-12-22)
-
-- (Gaspode) Optimizations of reading pseudo-realtime power data for slow systems
 
 For older changes, see CHANGELOG_OLD.md.
 

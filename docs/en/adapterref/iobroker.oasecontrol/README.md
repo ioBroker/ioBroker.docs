@@ -65,6 +65,6 @@ serial-number = < device serial number >
 * NPM release
 
 ## License
-[MIT license]: ./LICENSE
+[MIT license](https://github.com/mr-suw/ioBroker.oasecontrol/blob/main/LICENSE)
 
 Copyright (c) 2026 mrsuw mrsuw@icloud.com

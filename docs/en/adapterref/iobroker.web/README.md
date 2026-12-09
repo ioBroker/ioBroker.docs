@@ -373,6 +373,12 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 10.0.2 (2026-12-05)
+* (@GermanBluefox) Fixed: long requests over the socket, such as the export of a large vis-2 project, ended after 30 seconds with "timeout", and the export stopped without a message. The server now reports every 5 seconds the requests that are still being worked on, and the browser keeps waiting for them, up to 10 minutes (ws-server-library 5.1.0, ioBroker/ioBroker.vis-2#760)
+
+### 10.0.1 (2026-12-05)
+* (@GermanBluefox) Fixed: vis-2 and other pages stayed on their loading screen in Safari before 16.4 (iPads and iPhones with iOS/iPadOS 15 and older) since 10.0.0. The delivered socket client `socket.io.js` contained a class static block, which these browsers cannot parse (ws-server-library 5.0.12, #750)
+
 ### 10.0.0 (2026-12-02)
 * (@GermanBluefox) Breaking change: socket.io is no longer supported. The socket is always the integrated one with pure web sockets (or none); the choice of socket.io, of a ws or socketio instance and the settings *Force Web-Sockets*, *Ping interval* and *Ping timeout* are removed. An instance set to another socket uses the integrated one and warns in the log
 * (@GermanBluefox) The permissive CORS headers that came with the socket of another instance are gone; CORS is set in the tab *CORS* (and still in the log level debug)
@@ -384,15 +390,6 @@ This is off by default. When enabled:
 * (@AlanSRU) Added the settings *Ping interval* and *Ping timeout* of the integrated socket.io (defaults unchanged: 120000/30000 ms), see ioBroker/socketio-package#25
 * (@GermanBluefox) Removed the unused service worker code of the frontends (`process.env` in the browser)
 * (@GermanBluefox) Updated packages
-
-### 9.7.1 (2026-11-30)
-* (@GermanBluefox) Fixed: web did not start with "Cannot find module 'passport'" (#737)
-* (@GermanBluefox) Improved authentication
-* (@GermanBluefox) Updated packages
-
-### 9.7.0 (2026-11-15)
-* (@GermanBluefox) Two-factor authentication with an authenticator app: the login page asks for the code after the password, users with it cannot log in with the password alone (basic authentication, socket)
-* (@GermanBluefox) Updated `@iobroker/webserver` to 3.5.0 and `@iobroker/socket-classes` to 2.11.0 (two-factor authentication)
 
 ## License
 The MIT License (MIT)

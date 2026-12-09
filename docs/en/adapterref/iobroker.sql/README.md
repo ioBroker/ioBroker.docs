@@ -20,13 +20,14 @@ and use it in scripts. It supports SQLite, MySQL/MariaDB, PostgreSQL and Microso
    - **Your own database server** (MySQL/MariaDB, PostgreSQL, MS SQL, also one at your web host): create a
      user for ioBroker (see [Database installation tips](#database-installation-tips)) and enter host,
      user and password.
-2. Press **Test connection**, then save. The adapter creates the database and its tables itself.
+2. Press **Test connection**, then save. The adapter creates the database and its tables itself
+   (details: [Connection Settings](#connection-settings)).
 3. **Turn on logging for a datapoint**: in the admin go to *Objects*, click the gear icon at the end of
    the row of the datapoint, open the section of *sql.0*, switch on *Enabled* and save. The settings on
-   the *Default settings* tab of the instance are pre-filled there.
+   the *Default settings* tab of the instance are pre-filled there (see [Default Settings](#default-settings)).
 4. **Look at the data**: the same gear icon shows the stored values as table and chart, the *Data browser*
-   tab of the instance lists all of them, and charts in vis (e.g. with the Flot or eCharts adapter) read
-   them from here.
+   tab of the instance lists all of them (see [Data browser and export](#data-browser-and-export)), and
+   charts in vis (e.g. with the Flot or eCharts adapter) read them from here.
 
 Every setting has a short explanation below its field. The sections below describe them in more detail.
 
@@ -44,7 +45,9 @@ Every setting has a short explanation below its field. The sections below descri
 - **Allow parallel requests**: Allow simultaneous SQL requests to DB.
 - **Statistics tab**: lists every ID in the database with its storage type, status (logged / logging off / state deleted), number of values, estimated size and the covered time range. The **Clean up** button first shows what would be deleted and removes it only after confirmation. States that still exist but merely have logging switched off are excluded unless you tick the checkbox, because their history is still reachable and may be wanted.
 - **Do not create database**: Activate this option if a database already created (e.g. by administrator) and the ioBroker-user does not have enough rights to create a DB.
+- **Write window (ms)**: PostgreSQL only, 0 by default. 0 writes every value at once, as before. With e.g. 500, the values of all datapoints are collected for 500 ms and written in one transaction, so 70 values per second cost 2 commits instead of 70: much less disk I/O and wear. With a window, a datapoint whose "Values kept in RAM per datapoint" is 0 also waits for the window; it is written earlier when it has more values than that setting (if above 0) or 500 values. Reads see the collected values, and a normal stop writes them; if the adapter or the host crashes, the values of up to one window are lost. If the transaction fails, every datapoint is written on its own as without the window. The window is at least 100 ms and at most 60000 ms (one minute); a smaller or larger value is raised or lowered to that.
 - **Relax PostgreSQL commit durability**: PostgreSQL only, off by default. Runs the adapter's own connections with `synchronous_commit=off`, so a commit no longer waits until the write-ahead log is flushed to disk. This strongly reduces disk I/O and wear, e.g. on SD cards and consumer SSDs. If the PostgreSQL server crashes, the values stored in the last few hundred milliseconds can be lost; unlike `fsync=off` this setting cannot corrupt the database. Other clients of the same server are not affected.
+- **Aggregate in PostgreSQL**: PostgreSQL only, off by default. A `getHistory` of one numeric datapoint with the aggregate `min`, `max`, `minmax`, `average` or `total` lets the database do the heavy part: per interval it sends only the first, the last, the smallest and the largest value, or the sum and the number of the values. The adapter calculates the answer from these as before, so the result is the same; a chart over a long range no longer moves every stored value to the adapter. The other aggregates are calculated by the adapter as before.
 
 ## Default Settings
 - **Debounce Time** - Protection against unstable values to make sure that only stable values are logged when the value did not change in the defined amount of Milliseconds. ATTENTION: If values change more often than this setting effectively, no value will be logged (because any value is unstable)
@@ -78,6 +81,21 @@ To convert existing tables: stop the SQL instance and make a backup of the datab
 ALTER TABLE [iobroker].dbo.datapoints ALTER COLUMN name nvarchar(255) COLLATE Latin1_General_100_CS_AS_SC;
 ALTER TABLE [iobroker].dbo.sources ALTER COLUMN name nvarchar(255) COLLATE Latin1_General_100_CS_AS_SC;
 ALTER TABLE [iobroker].dbo.ts_string ALTER COLUMN val nvarchar(max);
+```
+
+Numbers: tables that the adapter creates now store numbers with about 15 digits. Older tables keep about 7 digits, e.g. a meter reading of `12345.678` comes back as `12345.677734375`. Existing tables are not changed automatically. To convert them: stop the SQL instance, make a backup of the database and run these commands (replace `iobroker` with the name of your database). They rewrite both tables, which takes a while and blocks the tables on a large database. **Values that are already stored stay rounded** (e.g. still `12345.677734375`); only values written after the conversion keep all digits.
+
+```sql
+ALTER TABLE [iobroker].dbo.ts_number ALTER COLUMN val FLOAT;
+ALTER TABLE [iobroker].dbo.ts_counter ALTER COLUMN val FLOAT;
+```
+
+### PostgreSQL:
+Numbers: tables that the adapter creates now store numbers with about 15 digits. Older tables keep about 7 digits, e.g. a meter reading of `1234567.89` comes back as `1234567.9`. Existing tables are not changed automatically. To convert them: stop the SQL instance, make a backup of the database, connect to the database of the adapter and run these commands (PostgreSQL 12 or newer). They rewrite both tables, which takes a while and blocks the tables on a large database. **Values that are already stored stay rounded** (e.g. still `1234567.9`); only values written after the conversion keep all digits. The commands convert via text on purpose: a plain `ALTER COLUMN val TYPE DOUBLE PRECISION` would show the stored values with their binary digits, e.g. `12345.678` as `12345.677734375`.
+
+```sql
+ALTER TABLE ts_number ALTER COLUMN val TYPE DOUBLE PRECISION USING val::text::double precision;
+ALTER TABLE ts_counter ALTER COLUMN val TYPE DOUBLE PRECISION USING val::text::double precision;
 ```
 
 ### SQLite:
@@ -691,6 +709,17 @@ cd src-admin && npm start   # development server on http://localhost:4173
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@DutchmanNL) PostgreSQL: new opt-in setting "Aggregate in PostgreSQL". A `getHistory` of one numeric datapoint with `min`, `max`, `minmax`, `average` or `total` gets per interval only the values that decide it, or their sum and number, from the database instead of every stored value. The answer stays the same (#516)
+* (@DutchmanNL) PostgreSQL: new opt-in setting "Write window (ms)" collects the values of all datapoints for that time and writes them in one transaction instead of one per value, which strongly reduces commits and disk I/O. 0 (the default) keeps the current behaviour (#516)
+
+### 4.8.4 (2026-12-08)
+* (@Schimi1983) With *log changes only*, a relog interval and a block time, a change back to the previous value after a relog is no longer lost; a counter no longer reports a wrong type while the type of a new datapoint is not known yet (#587)
+
+### 4.8.3 (2026-12-06)
+* (@GermanBluefox) Updated packages: the database drivers `mssql` 12.8 and `mysql2` 3.26, `@iobroker/plugin-docker` 1.4, and the libraries of the data browser in the settings
+* (@Schimi1983) PostgreSQL and MS SQL: new tables store numbers with about 15 digits instead of 7 (`DOUBLE PRECISION` / `FLOAT` instead of `REAL`), so meter readings are no longer rounded; the README explains how to convert existing tables (#587)
+
 ### 4.8.2 (2026-12-04)
 * (@GermanBluefox) js-controller 8 no longer lists the port of the database server as a port used by the instance: the adapter only connects to it. Listed are the ports of the MySQL and phpMyAdmin containers, if they are enabled
 * (@Schimi1983) Settings: every setting has a short explanation below its field; the README starts with a short guide for beginners. Port limit 65535, a `getHistory` for a datapoint that was never logged no longer logs a warning (#587)
@@ -704,13 +733,6 @@ cd src-admin && npm start   # development server on http://localhost:4173
 * (@DutchmanNL) PostgreSQL: an aggregated `getHistory` of one datapoint reads the rows in batches of 2000 (pg-cursor) and aggregates them batch by batch, instead of holding the whole range in memory first. The answer stays the same; without pg-cursor, with pg-native, and for `integralTotal` the values are read as before (#516)
 * (@Schimi1983) MS SQL: new tables store names and string values as Unicode (`nvarchar`, `N'...'`), so Cyrillic letters or emojis no longer become `?`, and the names compare case-sensitively. The database name is put in brackets, so a name like `io-broker` works. Existing tables are not changed; the README explains how to convert them (#588)
 * (@Schimi1983) Faster start with many datapoints: the first value of each datapoint no longer waits 50 ms in the type lookup, and debug texts with the value are only built when debug logging is on (#587)
-
-### 4.7.0 (2026-11-23)
-* (@GermanBluefox) Fixed: getHistory checks the range of `percentile` (0-100) and `quantile` (0-1) only for these aggregates (misplaced parentheses in the check)
-* (@GermanBluefox) Added the standard commands of the shared catalog: history.aggregate (one number for a period: min, max, avg, sum, count, delta, first, last, integral, duration) and history.lastChange; getHistory is marked as history.getHistory
-
-### 4.6.0 (2026-11-19)
-* (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
 
 ## License
 

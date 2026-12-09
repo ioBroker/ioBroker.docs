@@ -140,7 +140,7 @@ When you add a state, vis-2 enters default colors into it (background `rgb(69,86
 
 | Widget | Controlled design fields |
 |---|---|
-| Universal | Background, content and text color, border (color, width, style), corners, outer shadow, click feedback, dialog (background, title, close button, corners), analog clock colors, states (see above) |
+| Universal | Background, content and text color, border (color, width, style), corners, outer shadow, click feedback, dialog (background, title, close button, corners), analog clock colors, flip clock colors, states (see above) |
 | Slider | Track, active track, thumb, shadow colors |
 | Radial Slider | Track, active track, thumb, shadow colors, value, needle, label and scale colors |
 | Switch | Track off/on, thumb, shadow colors |

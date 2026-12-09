@@ -19,7 +19,7 @@ Manufacturer: [Nubert electronic GmbH](https://www.nubert.de/).
 
 | State | Type | Description |
 |---|---|---|
-| `power` | boolean, rw | on (`true`) / standby (`false`) |
+| `power` | boolean, rw | on (`true`) / standby (`false`); switching off wakes the sub first (see below) |
 | `level` | number, rw | level in dB, −15 … +6 |
 | `lowpass` | number, rw | low-pass frequency in Hz, 35 … 140 (5 Hz steps) |
 | `phase180` | boolean, rw | phase 0° / 180° |
@@ -32,6 +32,8 @@ Manufacturer: [Nubert electronic GmbH](https://www.nubert.de/).
 | `raw` | string, rw | send raw hex bytes (experts only) |
 | `info.connection` | boolean, ro | sub reachable (last connect succeeded) – instance status green/red |
 | `bleConnected` | boolean, ro | BLE link open right now (only for a few seconds per command) |
+
+**Switching off with auto power:** after about 20 min without input signal the sub goes to sleep. In sleep it ignores a switch-off (it confirms it, but plays again with the next signal) and reports the same status as "off". The adapter therefore switches the sub on first and off about 3 s later, unless its own last command already switched it off. The LED lights up briefly.
 
 The sub accepts **only one BLE connection**. The adapter connects on demand and disconnects a few
 seconds after the last activity, so the X-Remote app can still be used in between.
@@ -111,6 +113,9 @@ projects [nubertctl](https://github.com/trougnouf/nubertctl) and
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.4.8 (2026-12-05)
+- Switching off now also works when the sub is asleep (auto power, no signal): the adapter wakes it first, then switches it off
+
 ### 0.4.7 (2026-11-30)
 - New states `input` (AUX / Wireless), `autoPower` and `led` (normal / auto dim / auto off)
 - Status read-back now also covers input, auto power and LED mode

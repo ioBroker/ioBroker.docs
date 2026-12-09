@@ -198,6 +198,9 @@ The complete list is in [lib/idmap.js](https://github.com/AlPi-BRV/ioBroker.viol
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (@GermanBluefox) The used port of the pool display is reported to js-controller 8, which warns when a port is used twice
+
 ### 0.8.0 (2026-11-07)
 - **Breaking change – English object IDs** (requested by the ioBroker review): all data points now have English IDs, e.g. `wasser.chlor` → `water.chlorine`, `pumpe.schalten` → `pump.switch`, `meldungen.quittieren` → `messages.acknowledge`. Existing data points are moved automatically on the first start: last value and history settings (`common.custom`) are taken over, the old objects are deleted. Older history data stays stored under the old IDs. **Please adapt your scripts and visualizations** – see [Upgrade to 0.8.0](#upgrade-to-080-english-ids)
 - States of other adapters (heat pump power, virtual relays) are only taken over when acknowledged (`ack = true`)

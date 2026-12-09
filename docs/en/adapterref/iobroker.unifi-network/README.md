@@ -118,7 +118,7 @@ Fixtures are stored in `test/fixtures/local/` and are git-ignored, as they conta
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.7.0 (2026-12-09)
 - (Scrounger) Network >= 11.x types adopted
 - (Scrounger) dependencies updated
 
@@ -140,16 +140,6 @@ Fixtures are stored in `test/fixtures/local/` and are git-ignored, as they conta
 - (Scrounger) bug fixes found by adapter checker
 - (Scrounger) bug fixes
 - (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
-
-### 1.6.0 (2026-11-17)
-
-- (Scrounger) enable / disable ports added #150
-- (Scrounger) momment replaced with day.js
-- (Scrounger) dependencies updated #116
-- (Scrounger) revert bug fix for expired token #124
-- (Scrounger) channel / device name undefined bug fix #116
-- (Scrounger) vpn client handling optimized
-- (Scrounger) event messages improved #122 #115
 
 ## License
 

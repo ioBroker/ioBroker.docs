@@ -66,6 +66,11 @@ This channel contains system data about the hardware and firmware as well as run
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+
+- Security vulnerabilities fixed
+- Dependencies updated
+
 ### 0.0.18 (2026-10-14)
 
 - Fixed issues from adapter checker
@@ -91,6 +96,9 @@ This channel contains system data about the hardware and firmware as well as run
 - Added missing JSDoc comments
 - (copilot) Adapter requires node.js >= 22 now
 - Warning [W5039] fixed
+
+### Older Versions
+For older changelog entries see CHANGELOG_OLD.md
 
 ## License
 

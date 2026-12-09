@@ -30,7 +30,7 @@ As i know for now, the protocol covers a whole family of projectos.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.1.4 (2026-12-06)
 - (copilot) Adapter requires node.js >= 22 now
 * (Bannsaenger) updated dependencies and issues from repository checker
 
@@ -49,9 +49,6 @@ As i know for now, the protocol covers a whole family of projectos.
 * (Bannsaenger) instance config and object database handling prepared for >= admin5
 * (Bannsaenger) json Config
 * (Bannsaenger) add errorHandler
-
-### 0.0.2
-* (Bannsaenger) prepared for checkin to iobroker.latest
 
 ## License
 MIT License

@@ -171,6 +171,26 @@ So the path of any release is: `-nextN` test build → **Latest** (published, on
 
 _Older releases: see CHANGELOG_OLD.md._
 
+### 1.18.3 (2026-12-06)
+Release v1.18.3
+
+### 1.18.2 (2026-12-06)
+- 🌟 **New feature:** Timer - collapsed timers show the next switching and the target state in their header; existing collapsed timers get these header entries once, new ones on creation, and the header editor offers "Insert switching status" ([#1075](https://github.com/hdering/ioBroker.aura/issues/1075))
+- 🌟 **New feature:** Calendar - the font size slider under Look shows the resulting size in px
+
+### 1.18.1 (2026-12-05)
+- 🐛 **Bug fix:** Energy flow (evcc) - the energy bar now shows every loadpoint of the evcc instance, also those beyond the configured loadpoint count (e.g. heating rods)
+- 🌟 **New feature:** Energy flow (evcc) - energy bar: loadpoints are grouped under one bracket like in evcc (can be switched off)
+- 🌟 **New feature:** Energy flow (evcc) - energy bar: metered consumers (e.g. smart plugs) get their own bracket and are taken out of the house consumption
+- 🌟 **New feature:** Energy flow (evcc) - energy bar: consumers can be imported from the power datapoints ioBroker already has (smart plugs etc.), with name, room and a matching icon
+
+### 1.18.0 (2026-12-05)
+- 🌟 **New feature:** Status overview - firmware updates: HomeMatic IP FIRMWARE_UPDATE_STATE is recognised ("Update available", "Transferring", "Updating"), one row per device instead of two next to UPDATE_PENDING, and a new row button template "Shelly: start firmware update"; row buttons can be limited to datapoints matching a pattern ([#1070](https://github.com/hdering/ioBroker.aura/issues/1070))
+- 🌟 **New feature:** Image widget - the fixed image URL now serves as default picture while the datapoint is empty or its picture fails to load; an empty datapoint without URL says "datapoint empty" instead of "not configured" ([#1071](https://github.com/hdering/ioBroker.aura/issues/1071))
+- 🐛 **Bug fix:** Conditions - a widget hidden with "Reflow" keeps its state when it shows again on the desktop grid: HTML and iFrame widgets no longer reload their page with an empty card in between, charts and other widgets are not rebuilt ([#1072](https://github.com/hdering/ioBroker.aura/issues/1072))
+- 🌟 **New feature:** Time switch - shows what it switches: the current value of the target datapoint in the header (On/Off, number with unit, "2/3 on" for several targets, a hand when it was changed manually after the last switching), the last and the next switching in the status line, and a marker on the event that switched last / switches next; new options `showTargetState`, `showLastRun`, `showNextRun`, adapter states `timers.<id>.lastRun` / `nextRun` ([#1073](https://github.com/hdering/ioBroker.aura/issues/1073))
+- 🌟 **New feature:** Status symbols - an own status symbol can now be active by a condition over several datapoints (e.g. valve open AND pump on) instead of one datapoint value; AND/OR and brackets like in conditions, and a symbol may work without its own datapoint ([#1074](https://github.com/hdering/ioBroker.aura/issues/1074))
+
 ### 1.17.0 (2026-12-04)
 - 🐛 **Bug fix:** Section menu - the open drawer sometimes showed the global theme instead of the layout's own light/dark design ([#1067](https://github.com/hdering/ioBroker.aura/issues/1067))
 - 🐛 **Bug fix:** Announcements - output to a Sonos speaker (`sonos.N.root.<IP>.tts`) now plays: Sonos only plays audio files, so Aura sends it the URL of an MP3 of the online voice instead of the text ([#1068](https://github.com/hdering/ioBroker.aura/issues/1068))

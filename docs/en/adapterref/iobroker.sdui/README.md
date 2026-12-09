@@ -129,6 +129,24 @@ points may be available depending on the SDUI response.
 
 Use control states only for their documented actions.
 
+## JSON timetable fields
+
+The simplified timetable, substitution and cancellation JSON states use the following field names. Raw JSON states have a different structure:
+
+| Field | Meaning |
+|---|---|
+| `datum` | Lesson date |
+| `stunde` | Lesson period |
+| `beginn` | Start time |
+| `ende` | End time |
+| `fach` | Subject |
+| `lehrer` | Teacher |
+| `raum` | Room |
+| `status` | Lesson status |
+
+These German field names are retained for backward compatibility
+with existing VIS views, Blockly scripts and JavaScript automations.
+
 ## Privacy and security
 
 This adapter connects to SDUI using the configured account.
@@ -149,6 +167,12 @@ public source repository.
 Developer instructions are available in [DEVELOPMENT.md](/#/docs/adapterref/iobroker.sdui/DEVELOPMENT.md).
 
 ## Changelog
+
+### 0.6.31
+
+- Removed temporary login and JWT diagnostics.
+- Removed internal historical holiday diagnostics.
+- Improved README formatting and development documentation.
 
 ### 0.6.30
 

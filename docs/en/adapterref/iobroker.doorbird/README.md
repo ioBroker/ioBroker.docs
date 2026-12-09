@@ -94,9 +94,9 @@ onFile('doorbird.0', 'TakeSnapshot_1.jpg', true, (id, fileName, size, fileData, 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 3.2.0 (2026-12-05)
+- (@GermanBluefox) The used port is reported to js-controller 8, which warns when a port is used twice
 - (copilot) Adapter requires node.js >= 22.19.0 now
-- (copilot) Adapter requires node.js >= 22 now
 
 ### 3.1.0 (2026-02-24)
 - (copilot) **CI/CD**: Migrated to ESLint 9 with @iobroker/eslint-config standard configuration
@@ -117,11 +117,6 @@ NodeJS >= 20.x and js-controller >= 6 is required
 ### 1.7.0 (2024-08-23)
 
 - (Schmakus) Dependencies have been updated
-
-### 1.6.0 (2024-07-02)
-
-- (mcm1957) Adapter requires node.js >= 18 and Admin >=6 now
-- (mcm1957) Dependencies have been updated
 
 ## License
 

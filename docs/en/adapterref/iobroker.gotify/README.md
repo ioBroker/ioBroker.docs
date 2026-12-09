@@ -9,7 +9,7 @@
 
 [![NPM](https://nodei.co/npm/iobroker.gotify.png?downloads=true)](https://nodei.co/npm/iobroker.gotify/)
 
-**Tests:** ![Test and Release](https://github.com/ThomasPohl/ioBroker.gotify/workflows/Test%20and%20Release/badge.svg)
+**Tests:** [![Test and Release](https://github.com/ThomasPohl/ioBroker.gotify/actions/workflows/test-and-release.yml/badge.svg)](https://github.com/ThomasPohl/ioBroker.gotify/actions/workflows/test-and-release.yml)
 
 ## gotify adapter for ioBroker
 
@@ -21,6 +21,15 @@ Send push notifications from [ioBroker](https://iobroker.net/) to [Gotify](https
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+
+- (Thomas Pohl) Blockly now sends the priority "minimum" (0) instead of falling back to the application default
+- (Thomas Pohl) Notification-manager messages no longer contain leading whitespace
+- (Thomas Pohl) The token is shown as a password field in the instance settings
+- (Thomas Pohl) Documentation updated
+- (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
+
 ### 0.6.1 (2026-10-25)
 
 - (Thomas Pohl) Fix Blockly generator registration for compatibility with current Blockly versions
@@ -47,36 +56,42 @@ Send push notifications from [ioBroker](https://iobroker.net/) to [Gotify](https
 - (Thomas Pohl) The token is stored now encrypted
 - (Thomas Pohl) node.js 22 is supported
 
+## Requirements
+
+- Node.js >= 22
+- js-controller >= 6.0.11
+- Admin >= 7.6.20
+- A running [Gotify server](https://gotify.net/docs/install)
+
 ## Installation
 
-### Preparation
+### Preparation in Gotify
 
-- Login with you user in gotify
+- Log in to the Gotify web interface with your user
 - Create an application for ioBroker
-- Note the token of your new application
+- Note the token of the new application
   ![new application](img/newApplication.png)
 
 ### In ioBroker
 
-- Goto Adapter
-- Click on github-cat-icon
-- Go to Custom tab
-- Enter https://github.com/ThomasPohl/ioBroker.gotify
-- Install
-- Create a new instance for the gotify-adapter
-- Enter the Url auf you installation
-- Add the previously created token
+- Open the adapter list in the ioBroker admin and install the **gotify** adapter
+- Create a new instance of the adapter
+- Enter the URL of your Gotify server, e.g. `http://gotify.example.com:8080`
+- Enter the token of the previously created application
+
+The token is stored encrypted.
 
 ## Usage
 
 ### Blockly
 
-To send messages using blockly. Just add the gotify block to your script:
+To send messages using Blockly, add the gotify block to your script:
 ![Blockly](img/gotify.blockly.png)
 
-If yoou choose Markdown as format you can use [Markdown](https://guides.github.com/features/mastering-markdown/) to format your messages.
+The block lets you choose the instance, the format, the priority and an optional title.
+If you choose Markdown as format, you can use [Markdown](https://guides.github.com/features/mastering-markdown/) to format your messages.
 
-### Javascript
+### JavaScript
 
 Send a simple message using the default token:
 
@@ -87,7 +102,7 @@ sendTo('gotify.0', 'send', {
 });
 ```
 
-Send a message with a custom token (overrides the configured default token):
+Send a message with a custom token (overrides the configured default token, JavaScript only):
 
 ```javascript
 sendTo('gotify.0', 'send', {
@@ -99,14 +114,58 @@ sendTo('gotify.0', 'send', {
 });
 ```
 
+Parameters of the `send` command:
+
+| Parameter     | Required | Description                                                                       |
+| ------------- | -------- | --------------------------------------------------------------------------------- |
+| `message`     | yes      | Text of the notification                                                          |
+| `title`       | no       | Title of the notification. Gotify uses the application name if omitted            |
+| `priority`    | no       | 0 to 10. Gotify uses the default priority of the application if omitted           |
+| `contentType` | no       | `text/plain` (default) or `text/markdown`                                         |
+| `token`       | no       | Token of another Gotify application. Overrides the token of the instance settings |
+
+Blockly offers the priorities minimum (0), low (1), default (4), high (8) and critical (10).
+How a priority is shown depends on the client. In the Android app, 0 creates no notification, 1-3 a silent one,
+4-7 one with sound and 8-10 one that also pops up.
+
+If you pass a callback, the adapter answers with `{ sent: true }` or `{ sent: false }`:
+
+```javascript
+sendTo('gotify.0', 'send', { message: 'Hello' }, result => {
+    if (!result.sent) {
+        log(`Gotify failed: ${getState('gotify.0.info.lastError').val}`, 'warn');
+    }
+});
+```
+
+### Notification manager
+
+The adapter supports the ioBroker notification manager. Select a gotify instance in the notification manager to
+receive system notifications (e.g. low disk space) on your phone. The severity is mapped to a Gotify priority:
+`notify` = 1, `info` = 4, `alert` = 10.
+
+### Messages for scripts and AI agents
+
+`sendTo('gotify.0', 'help', {})` answers `{ help, commands }`: `help` describes the commands with their parameters
+in English, for AI agents (e.g. ioBroker.pi-agent) and script authors; `commands` lists every command with `write`
+(`true` when it sends something).
+
+## States
+
+| State              | Description                                                                                                |
+| ------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `info.connection`  | `true` if the Gotify server was reachable on startup or the last message was sent                          |
+| `info.lastSuccess` | Timestamp of the last successfully sent message                                                            |
+| `info.lastError`   | Reason of the last failure, e.g. `HTTP 401` (wrong token) or `ECONNREFUSED`; empty after a successful send |
+
 ## Communication
 
-The following diagramm illustrates how ioBroker sends push notifications to your smartphone.
+The following diagram illustrates how ioBroker sends push notifications to your smartphone.
 ![Communication diagram](img/iobroker.gotify-communication.png)
 
-Both the ioBroker and the smartphone app connect to the gotify server using REST. The mobile app keeps an open websocket to the gotify server to be able to receive new notification.
+Both the ioBroker and the smartphone app connect to the gotify server using REST. The mobile app keeps an open websocket to the gotify server to be able to receive new notifications.
 
-When the ioBroker-adapter wants to push a notification it send a POST request to the Gotify server. The gotify server takes care of pushing the notification to the client.
+When the ioBroker-adapter wants to push a notification it sends a POST request to the Gotify server. The gotify server takes care of pushing the notification to the client.
 
 ## License
 

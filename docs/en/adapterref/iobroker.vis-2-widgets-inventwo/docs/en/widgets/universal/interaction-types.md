@@ -9,6 +9,20 @@ The **Type** setting in the **Common** group defines what happens when a user cl
 
 ---
 
+## Empty value fields
+
+For **Switch**, **Button** and **View in dialog**, **Value true**, **Value false** and the **Value** of a state may stay empty. What applies then depends on the type of the datapoint:
+
+| Datapoint | Empty **Value true** / **Value** of a state | Empty **Value false** |
+|-----------|---------------------------------------------|-----------------------|
+| Boolean | `true` | `false` |
+| String | empty text | empty text |
+| Number and others | nothing is written | nothing is written |
+
+The display follows this too: a state without a **Value** (with an empty **Value true**) is active for a boolean datapoint while it is `true`. If a state with a configured value matches at the same time, that one takes precedence. This only applies to the comparison **equal**.
+
+---
+
 ## Switch
 
 **Use for:** Toggling a datapoint between two values — on/off, open/closed, auto/manual, or any other pair.
@@ -33,7 +47,7 @@ The **Type** setting in the **Common** group defines what happens when a user cl
 **Settings:**
 - **Object ID** — The datapoint to write to.
 - **Value true** — The value written on click.
-- **Reset value after (ms)** — Writes **Value false** to the datapoint after this time in milliseconds (`false` if **Value false** is empty). `0` disables it. Use it for datapoints that do not reset themselves, e.g. a trigger that must go back to `false` after one second. Not available together with **Hold value**.
+- **Reset value after (ms)** — After this time in milliseconds, writes back the value the datapoint had before the click, e.g. to return a dimmer to its previous brightness. Clicking again while the time is running restarts it and keeps the remembered value. `0` disables it. Not available together with **Hold value**.
 - **Hold value** — When enabled, the value is written when the button is pressed down and the datapoint is restored to its previous value when the button is released. This creates a "hold to activate" behavior (e.g. for as-long-as-pressed actions).
 
   > **Touchscreens:** Only with **Hold value** enabled does the widget block touch gestures (scrolling, zooming), so the browser does not cancel the hold. In all other cases the page can be scrolled and zoomed with a finger over the widget; a swipe gesture does not trigger an action.
@@ -85,7 +99,7 @@ The **Type** setting in the **Common** group defines what happens when a user cl
 |---------|-------------|
 | **Dialog fullscreen** | Stretches the dialog to fill the entire screen. |
 | **Close on click outside** | Clicking anywhere outside the dialog closes it. (Not available in fullscreen mode.) |
-| **Set value false on close** | When the dialog is closed locally (close button, click outside / Escape, *Close after x seconds*), *Value false* is written to the object ID — but only if it still holds *Value true*. Values set by scripts are never overwritten. If *Value false* is empty, `false` is written. |
+| **Set value false on close** | When the dialog is closed locally (close button, click outside / Escape, *Close after x seconds*), *Value false* is written to the object ID — but only if it still holds *Value true*. Values set by scripts are never overwritten. For an empty *Value false* see [Empty value fields](#empty-value-fields). |
 | **Dialog width** | Width of the dialog in pixels. |
 | **Dialog height** | Height of the dialog in pixels. |
 | **Padding** | Space between the dialog border and the embedded view inside it. |

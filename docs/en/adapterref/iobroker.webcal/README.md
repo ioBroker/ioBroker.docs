@@ -204,6 +204,12 @@ This project uses the following components:
   ### **WORK IN PROGRESS**
   * ()
 -->
+### **WORK IN PROGRESS**
+- (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
+- (iobroker-bot) Adapter requires node.js >= 22 now.
+* (dirkhe) fix dependecies
+* (dirkhe) add some translations
+
 ### 1.5.1 (2026-12-03)
   * (dirkhe) changed NPM Security
   * (dirkhe) fix linting
@@ -323,7 +329,7 @@ This project uses the following components:
 ## License
 MIT License
 
-Copyright (c) 2026 dirkhe 
+Copyright (c) 2025-2026 dirkhe@dummy.gitlab.com 
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

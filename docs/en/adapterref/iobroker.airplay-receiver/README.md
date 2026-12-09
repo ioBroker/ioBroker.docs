@@ -62,7 +62,7 @@ that the play URL state selects. Type a value to override the preset, or `-` for
 | Stop state     | State written to stop the player                                                                         |
 | Stop value     | Value written to the stop state (`stop`, `true`, a number …); a stop state of its own defaults to `true` |
 | Volume state   | Volume of the player; the value is scaled to its `min` … `max` (0 … 1 without a max)                     |
-| Title state    | Text state for "Artist – Title"                                                                          |
+| Title state    | Text state for "Artist – Title"; `-` for a satellite without a display (e.g. an Echo Dot)                |
 | RTSP port      | 0 = any free port (announced via mDNS); set a fixed port only for a firewall rule                        |
 
 | Preset (play URL state)                              | Stream              | Stop                          | Volume                             | Title                             |
@@ -107,14 +107,23 @@ The tab **Devices** shows a card per running speaker (Device Manager of the admi
   ioBroker.assistant),
 - a slider for the volume of the player (0–100 % of its own range) when the speaker has a volume state,
 - the action _End the AirPlay session_: the sender is disconnected and the player stopped,
+- for a speaker of the automatic search (the speaker table is empty): _Take the found speakers into the speaker table_,
+  which writes a row for every found speaker (one row ends the search, so all of them are taken along),
 - the details: AirPlay name, RTSP port, audio from the sender, stream to the player, stream URL and the states of the
   player.
 
 The instance action _Find players_ lists the players of ioBroker.assistant and ioBroker.satellite-display that are not
-in the speaker table yet. A satellite that both adapters know (the same address in `native.esphome` of ioBroker.assistant
-and `native.host` of ioBroker.satellite-display) is one device: its two play URL states are shown on one line, and it
-is listed apart, needing no row, when a speaker already plays on it through the other adapter. Speakers are still
-added, removed and changed in the tab Speakers.
+in the speaker table yet, each with a checkbox; the ticked ones get a row after a confirmation (one per device). A
+satellite that both adapters know (the same address in `native.esphome` of ioBroker.assistant and `native.host` of
+ioBroker.satellite-display) is one device: a line says so above its two play URL states, and it is listed apart,
+needing no row, when a speaker already plays on it through the other adapter. A new row has only the name of the
+device and its play URL state; the preset fills the rest, and a player without a title state gets `-` there. The
+instance restarts with the new rows: close the settings without saving and open them again. Speakers are changed and
+removed in the tab Speakers.
+
+A satellite without a display (an Echo Dot, for example) has no `controls.media_title`. When the title state comes from
+the preset and does not exist, the speaker starts without a title and the log says so once as info; `-` in the title
+state of its row says it on purpose.
 
 When a state of a player is missing, the log warns once per state, and nothing is written there until it exists
 again (instead of a warning "has no existing object" for every play, stop and volume change).
@@ -201,6 +210,13 @@ not affiliated with Apple.
     ### **WORK IN PROGRESS**
 -->
 
+### 0.1.7 (2026-12-09)
+
+- (sadam6752-tech) Tab Devices: players are taken into the speaker table with one click; "Find players" has a
+  checkbox per player, and a speaker of the automatic search has "Take the found speakers into the speaker table"
+- (sadam6752-tech) A satellite without a display (e.g. an Echo Dot) no longer warns at every start: a preset title
+  state that does not exist is switched off, and the settings explain `-` in the title state
+
 ### 0.1.6 (2026-11-25)
 
 - (sadam6752-tech) Answers the message `help` (`common.supportedMessages.help`): AI agents such as ioBroker.pi-agent
@@ -230,13 +246,6 @@ not affiliated with Apple.
 - (sadam6752-tech) The state `connected` of a speaker has the role `indicator` (`indicator.connected` is meant for the
   instance only); the stream choice _Auto_ is translated; the message command `listPlayers` of 0.0.x is removed
 - (sadam6752-tech) A stop while the adapter is still starting no longer logs "Cannot open the HTTP port"
-
-### 0.1.2 (2026-11-10)
-
-- (sadam6752-tech) Preset for the tile panels of ioBroker.satellite-display: the `media.url` state fills stop,
-  volume (0 … 100 %), title (48 bytes) and a FLAC 48 kHz mono stream by itself
-- (sadam6752-tech) The stream is sent without chunked encoding, like an internet radio: an ESPHome player (ESP-IDF
-  HTTP client) hung when it stopped the endless chunked stream; starting and switching are faster now
 
 Older changes: CHANGELOG_OLD.md
 

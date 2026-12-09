@@ -188,6 +188,7 @@ Which comfort commands actually appear depends on the detected vehicle model —
 ## Changelog
 
 ### **WORK IN PROGRESS**
+- (backfisch88) New: charging chip in the dashboard shows the expected finish time
 
 ### 0.9.1 (2026-11-21)
 - (backfisch88) Fix: certificate and key fields in the adapter settings were not editable

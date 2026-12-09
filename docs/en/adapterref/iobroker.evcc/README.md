@@ -76,7 +76,7 @@ If evcc controls your home battery, ioBroker can set its mode with `control.batt
 |---|---|
 | `off` | evcc controls the battery itself (default) |
 | `normal` | normal operation |
-| `hold` | the battery is not discharged |
+| `holddischarge` | the battery is not discharged (until evcc 0.319 called `hold` – both names work) |
 | `charge` | the battery is charged from the grid |
 | `holdcharge` | the battery is not charged |
 | `discharge` | the battery is discharged to the grid |
@@ -109,6 +109,7 @@ Set `time` and `soc`/`energy` first, then `active = true`. The same works per ve
 - **Values evcc does not report anymore** (e.g. the remaining charging time after charging) are set to empty (`null`).
 - **Scripts from older versions:** since evcc 0.316 `loadpoint.X.status.mode` shows `smart` instead of `pv` / `minpv`.
   Use `loadpoint.X.control.pvControl` to tell the modes apart.
+- `loadpoint.X.status.last24h` / `.last7d` (evcc 0.320 and newer): charged energy of the last 24 hours / 7 days in Wh (`energy`, of it `pvEnergy` from solar and `batteryEnergy` from the home battery) and its cost (`price`, `pricePerKWh`). They replace `last24hEnergy` / `last7dEnergy`.
 - `loadpoint.X.status.planActive` comes from evcc and means "charging according to plan right now", not "a plan is set".
 
 ## Changelog
@@ -116,7 +117,9 @@ Set `time` and `soc`/`energy` first, then `active = true`. The same works per ve
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.3.4 (2026-12-05)
+* (Schimi1983) new: evcc 0.320 statistics `loadpoint.X.status.last24h` / `last7d` as single values with units (energy, solar and battery share, cost) instead of JSON text; the old `last24hEnergy` / `last7dEnergy` are removed
+* (Schimi1983) fix: evcc 0.320 renamed the battery mode `hold` to `holddischarge` – `control.batteryMode` now uses `holddischarge`, `hold` still works and older evcc versions keep working
 * (Schimi1983) live values: the adapter uses evcc's live connection (WebSocket) instead of reading everything every 60 s; polling stays as fallback
 * (Schimi1983) only changed values are written (much less load on the ioBroker databases)
 
@@ -160,9 +163,6 @@ Set `time` and `soc`/`energy` first, then `active = true`. The same works per ve
 * (Schimi1983) support evcc 0.316 mode redesign: new `control.smart` and `control.alwaysCharge`, `pvControl` reflects the evcc mode
 * (Schimi1983) fix: request timeout was sent as POST body and never applied
 * (arteck) Dependencies have been updated
-
-### 0.2.10 (2026-07-15)
-* (arteck) add configurable weather forcast grid
 
 ## License
 MIT License

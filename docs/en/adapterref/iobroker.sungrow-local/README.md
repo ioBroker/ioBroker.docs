@@ -182,6 +182,11 @@ On the tab *Registers* registers that do not fit are greyed with the reason ("do
 SG: total yield `35144` (0.1 kWh) instead of `35004` (1 kWh on SG), grid frequency `35148` (0.01 Hz), meter
 `35083`, load `35091`. The cards and the overview tiles use the SG addresses (PV 5017, AC 5031, grid 5083, house 5091).
 
+> **SG users with statistics on the old total yield:** if a history, InfluxDB/SQL or SourceAnalytix setting was
+> attached to `35004_…` (total yield), it does not move on by itself – the yield is now in the new state `35144_…`.
+> Move the setting to the new state and, to continue the recorded data, use the `aliasId` option of the history
+> adapter or transfer the values in SourceAnalytix. Hybrid inverters (SH series) keep `35004` unchanged.
+
 **Your choice wins:** family, battery, smart meter and wallbox can be set by hand (settings `deviceFamily`,
 `deviceBattery`, `deviceMeter`, `deviceWallbox`, default `auto`). The adapter never changes them; when they differ
 from the detection, the section and the log say so.
@@ -408,6 +413,9 @@ requests, late answers, total failure and connection loss.
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- README: note for SG users whose statistics (history, InfluxDB/SQL, SourceAnalytix) were attached to the old total
+  yield `35004` – the value is now in `35144`. Thanks to Alex1808 for the hint.
 ### 0.7.2 (2026-12-04)
 
 - **Log – ticked but not polled registers are named:** ticked registers that are not polled for the detected

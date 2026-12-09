@@ -122,36 +122,37 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
 ### **WORK IN PROGRESS**
 
 - (HombachC) updated @iobroker/testing to 6.3.4
+- (HombachC) updated dependencies
 
 ### 3.1.1 (2026-11-11)
 
 - (HombachC) added optional TeslaFi encoding for data requests (#45)
-- (hombach) updated ioBroker/testing
-- (hombach) updated dependencies
-- (hombach) updated axios
+- (HombachC) updated ioBroker/testing
+- (HombachC) updated dependencies
+- (HombachC) updated axios
 
 ### 3.1.0 (2026-10-11)
 
-- (hombach) added geofence presence/enter/leave with away- and motion-gates (#325)
-- (hombach) fixed speed unit: `vehicle-state.speed` is now labeled mph and a new `vehicle-state.speed_km` (km/h) was added
-- (hombach) geofence: harden against invalid config values, non-numeric speed and colliding/duplicate location names
-- (hombach) speed unit label is now also corrected on existing installations
-- (hombach) switch to iobroker testing 6.x
-- (hombach) updated dependencies
+- (HombachC) added geofence presence/enter/leave with away- and motion-gates (#325)
+- (HombachC) fixed speed unit: `vehicle-state.speed` is now labeled mph and a new `vehicle-state.speed_km` (km/h) was added
+- (HombachC) geofence: harden against invalid config values, non-numeric speed and colliding/duplicate location names
+- (HombachC) speed unit label is now also corrected on existing installations
+- (HombachC) switch to iobroker testing 6.x
+- (HombachC) updated dependencies
 
 ### 3.0.4 (2026-08-10)
 
-- (hombach) projectUtils: use extendObject instead of setObject in forceMode so user customizations survive restarts
-- (hombach) updated dependencies
+- (HombachC) projectUtils: use extendObject instead of setObject in forceMode so user customizations survive restarts
+- (HombachC) updated dependencies
 
 ### 3.0.3 (2026-07-05)
 
-- (hombach) removed unneeded test devDependencies (chai, sinon-chai, proxyquire) and switched tests to Node.js assert
-- (hombach) updated axios
+- (HombachC) removed unneeded test devDependencies (chai, sinon-chai, proxyquire) and switched tests to Node.js assert
+- (HombachC) updated axios
 
 ### 3.0.2 (2026-06-19)
 
-- (hombach) fixed warnings by adapter checker
+- (HombachC) fixed warnings by adapter checker
 
 ## License
 

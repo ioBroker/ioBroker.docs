@@ -63,7 +63,9 @@ after switching modes. For setup, compatibility, and troubleshooting, see the
 `<chargerId>.status.chargerOpMode` shows the current charging state. The Admin
 object browser marks chargers online or offline using
 `<chargerId>.status.isOnline` in Cloud mode or
-`<chargerId>.info.bluetoothConnection` in Bluetooth mode.
+`<chargerId>.info.bluetoothConnection` in Bluetooth mode. Cloud mode also exposes
+`<chargerId>.status.unreach` as the inverse of `isOnline` (`true` when the charger
+is offline or unreachable).
 
 | Value | State |
 | ---: | --- |
@@ -108,6 +110,9 @@ This adapter would not have been possible without the great work of @Newan (http
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (Voodoo2man) Added a Cloud-only indicator for chargers that are offline or unreachable.
+
 ### 4.2.0 (2026-11-29)
 - (Voodoo2man) Updated the ioBroker testing dependency to 6.3.4.
 - (Voodoo2man) Added automatic Linux BlueZ pairing for configured chargers, including after a configuration restore, and removed their bonds when deleted.

@@ -220,6 +220,100 @@ Example:
 ```
 http://<web-ip>:8082/puppeteer/?url=http://homeassistant.local:8123/lovelace/0&waitUntil=load&waitForSelector=hui-view&waitForTimeout=300
 ```
+## E-Paper profiles
+Battery powered e-paper displays (e.g. an ESP32 with a 7.5" panel) should not stay awake for several seconds while
+a vis-2 view is being built. With E-Paper profiles the adapter renders the pages **in advance** on a schedule and
+keeps the images in its file storage; the display only downloads the finished image and goes back to sleep.
+
+Configure the profiles in the instance settings, tab **E-Paper**:
+
+| Setting               | Meaning                                                                                                   |
+|-----------------------|-----------------------------------------------------------------------------------------------------------|
+| Active                | Inactive profiles are not rendered, but keep their objects and their last image                           |
+| Name                  | Letters, digits, `_` and `-`. Part of the link and of the object IDs                                      |
+| URL of the page       | Absolute http(s) URL, e.g. `http://192.168.1.2:8082/vis-2/?main#EPaper`. Opened by the adapter's own browser, so it must be reachable from the ioBroker host without a login |
+| Width / Height        | Size of the display in pixels: the image has exactly this size                                            |
+| Format                | PNG or JPEG (with quality)                                                                                |
+| Page loaded at        | `load` for vis, vis-2, Lovelace and Grafana (see [Tips](#tips-for-live-data-dashboards-vis--vis-2--lovelace--grafana)) |
+| Wait for selector     | Optional CSS selector that only exists once the data is rendered                                          |
+| Additional wait (ms)  | Time for widgets and charts to finish drawing, after the page and the selector are there                  |
+| Schedule              | Every _n_ minutes, or a CRON pattern, e.g. `*/10 6-22 * * *` (every 10 minutes from 6:00 to 22:50)        |
+| URL of the image      | Shown, not set: the link the display downloads the image from, with a button to copy it into the firmware. Follows the name and the format while you type; shown while the instance is running |
+
+Above the profiles, **Address of the web server for the displays** is optional. Empty, the address is taken from the
+web instance (`webInstance`; with "all", a running http instance is preferred, since an ESP32 fetches http with much
+less effort) and from the addresses of its host, private LAN addresses first. Enter it, e.g. `http://192.168.1.2:8082`,
+if ioBroker runs in Docker or behind a reverse proxy and the displays reach it under another address.
+
+Every profile is rendered once when the adapter starts and then on its schedule. As the rendering happens in the
+background, generous wait times cost the display nothing.
+
+### Getting the image
+The web extension (see above) serves the images. The settings dialog shows the complete link of every profile, the
+state `url` holds it too, and the log names it when the adapter starts:
+
+```
+http://<web-ip>:8082/puppeteer/epaper/<name>.png    (or .jpg, or without extension)
+http://<web-ip>:8082/puppeteer/epaper/              list of the active profiles with their links
+```
+
+The image is answered at once from the storage — nothing is rendered on request. The response carries:
+
+- `ETag` — send it back in `If-None-Match` and you get `304 Not Modified` as long as the image did not change: the
+  display can skip the slow and power hungry refresh of the panel.
+- `X-Next-Update` — seconds until the next image is expected (next scheduled render plus the duration of the last
+  one), i.e. how long the display can sleep. Missing if the adapter does not run.
+- `Cache-Control: no-cache`
+
+If authentication is enabled in the web instance, the display has to log in as for any other link of that instance.
+
+### States
+For every profile the adapter creates `puppeteer.0.epaper.<name>.*`:
+
+| State        | Meaning                                                       |
+|--------------|---------------------------------------------------------------|
+| `url`        | Link of the image for the display                             |
+| `render`     | Button: render now, e.g. from a script when a value changes   |
+| `lastRender` | Time of the last successful render                            |
+| `nextRender` | Time of the next scheduled render                             |
+| `duration`   | Duration of the last render in ms                             |
+| `error`      | Error of the last render, empty if it succeeded               |
+
+An unchanged image is not written again, which spares the SD card of a Raspberry Pi.
+
+### Example: ESP32 (Arduino)
+```cpp
+#include <WiFi.h>
+#include <HTTPClient.h>
+
+RTC_DATA_ATTR char etag[48] = "";  // survives deep sleep
+
+void setup() {
+    WiFi.begin("ssid", "password");
+    while (WiFi.status() != WL_CONNECTED) delay(100);
+
+    HTTPClient http;
+    http.begin("http://192.168.1.2:8082/puppeteer/epaper/kitchen.png");
+    const char *headers[] = {"ETag", "X-Next-Update"};
+    http.collectHeaders(headers, 2);
+    if (etag[0]) http.addHeader("If-None-Match", etag);
+
+    int code = http.GET();
+    if (code == 200) {
+        // draw http.getStream() on the panel, e.g. with a PNG decoder and GxEPD2
+        strlcpy(etag, http.header("ETag").c_str(), sizeof(etag));
+    }
+    // 304: the picture on the panel is still current, no refresh needed
+    uint32_t seconds = http.header("X-Next-Update").toInt();
+    http.end();
+
+    esp_sleep_enable_timer_wakeup((uint64_t)(seconds ? seconds + 5 : 900) * 1000000ULL);
+    esp_deep_sleep_start();
+}
+
+void loop() {}
+```
+
 ## Credits
 This adapter would not have been possible without the great work of @foxriver67 (https://github.com/foxriver76), who created pre previous releases of this adapter.
 
@@ -228,6 +322,13 @@ This adapter would not have been possible without the great work of @foxriver67 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.2.0 (2026-12-06)
+- (@GermanBluefox) Added E-Paper profiles: pages (e.g. vis-2 views) are rendered in advance on an interval or CRON schedule and served by the web extension at once, with ETag/304 and a hint when the next image is due. The settings show the link of every image, ready to copy
+
+### 1.1.3 (2026-12-06)
+- (@GermanBluefox) Updated puppeteer to 26.0.0 (Chrome 158)
+- (@GermanBluefox) Updated dependencies
+
 ### 1.1.2 (2026-11-05)
 - (@GermanBluefox) ioBroker.web can stop the web extension and start it again with new settings instead of restarting itself (`supportsHotReload`, with a version of web that supports it)
 
@@ -241,16 +342,6 @@ This adapter would not have been possible without the great work of @foxriver67 
 * (@GermanBluefox) Added the option to limit the simultaneous renders to avoid overload of the system
 * (@GermanBluefox) Fixed renderer-process leak when navigation or screenshot threw — pages are now always closed
 * (@GermanBluefox) Added per-request `waitUntil` and `navigationTimeout` parameters (message API + web server) to support live-data dashboards (vis, Lovelace, Grafana) without hitting the network-idle timeout
-
-### 1.0.0 (2026-09-10)
-- (iobroker-bot) Adapter requires node.js >= 22 now.
-- (copilot) Adapter requires js-controller >= 6.0.11 now
-- (copilot) Adapter requires admin >= 7.7.22 now
-- (mcm1957) Adapter has been migrated to iobroker-community-adapters organisation
-
-### 0.4.0 (2024-09-17)
-* (@foxriver76) updated puppeteer dependency
-* (@foxriver76) allowed specifying an external browser for puppeteer
 
 ## License
 MIT License

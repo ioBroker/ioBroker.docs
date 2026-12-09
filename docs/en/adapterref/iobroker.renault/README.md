@@ -193,9 +193,9 @@ above; the adapter does not create it, and removes it if an older version had cr
   ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 1.1.1 (2026-12-07)
 
-- The buttons refreshBattery, refreshClimate and refreshLocation no longer fail now and then with "Timeout (-1) is smaller than 0".
+- The buttons that read the battery, climate control or location status no longer fail now and then with a timeout error.
 
 ### 1.1.0 (2026-10-22)
 
@@ -248,10 +248,6 @@ above; the adapter does not create it, and removes it if an older version had cr
 ### 0.0.24
 
 - (TA2k) add Alpine support: brand selection (Alpine accounts use the same Renault Gigya/Kamereon tenant, only product/account type MYALPINE differs)
-
-### 0.0.23
-
-- (TA2k) align API headers with My Renault Android app, drop EOL Node 18/20, migrate admin UI to jsonConfig
 
 ## License
 

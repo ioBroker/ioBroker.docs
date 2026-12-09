@@ -31,10 +31,10 @@ Actually only finger hash is supported. To help to decode more data from device 
 <!--
 	### **WORK IN PROGRESS**
 -->
-
-### **WORK IN PROGRESS**
+### 1.3.0 (2026-12-05)
 - (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
 * (GermanBluefox) Migrated deploy to npm Trusted Publishing using ioBroker/testing-action-deploy (#63)
+* (GermanBluefox) The used UDP port and the serial port are reported to js-controller 8, which warns when a port is used twice
 
 ### 1.2.3 (2022-11-22)
 * (bluefox) Added `net` protocol support
@@ -49,9 +49,6 @@ Actually only finger hash is supported. To help to decode more data from device 
 
 ### 0.2.1
 * (bluefox) tests were added
-
-### 0.1.0
-* (bluefox) initial release
 
 ## License
 

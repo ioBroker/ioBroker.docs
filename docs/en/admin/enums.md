@@ -1,10 +1,10 @@
 ---
 title: Categories
-lastChanged: 04.12.2026
+lastChanged: 05.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/admin/enums.md
-hash: 9eftFea0OZtlqA6qxuvMlwLmTZCOC6e2M/nk00I0bKA=
+hash: 7hRDe6ZFiyT7oN1iry7qDR0rlKaMKY5tTOVaJDtWBnA=
 ---
 # Tab Categories
 
@@ -75,7 +75,30 @@ The fastest way to a fully maintained system is via **"No space"** and **"No fun
 
 The assistant sets up rooms and functions in five steps: **Floors** , **Rooms** , **Functions** , **Assign Devices** , **Overview** . In the Rooms and Functions steps, pre-made suggestions are available as tiles; those that already exist are checked and labeled _"Already Existing_ ." Missing items can be selected, and custom names can be added via **"Custom** ."
 
+Floors are optional. For an apartment you leave them out. In a house, each floor is itself a room that contains the rooms on that floor. The button at the bottom right is labeled **Create and continue** as long as something new is selected, otherwise just **Continue**. That tells you whether a step changes anything.
+
 Existing rooms and functions remain unchanged; the assistant simply creates and assigns them. Therefore, it is also suitable for systems that are already running.
+
+### Step 4: Assign devices
+
+This is where the real work happens. The step shows the devices and channels as a table. Above it are a search field for names, a selection of the instance, and the three tabs **All**, **Without room** and **Without function**, each with a count. A switch on the right hides objects that have nothing to assign anyway.
+
+<img src="media/admin_kategorien_assistent_geraete.webp" alt="Schritt 4 des Assistenten: Tabelle der Geräte mit Raum, Funktion und erkanntem Typ" width="900" />
+
+The **Detected type** column shows what type detection read from the object, for example dimmer, motion detector or blind. The assistant also suggests the matching function, shown in blue. A click applies it. If the parent device already has a room, the same room is suggested for its channels.
+
+As soon as rows are checked, a bar appears above the table with **Set room**, **Set function** and **Apply suggestions**. This is the fastest way:
+
+1. Type the room into the search field if it appears in the IDs, for example "Kitchen", check everything in the header row, and click **Set room**.
+2. Then clear the filter, check everything and click **Apply suggestions**. Before that, take a quick look at the _Detected type_ column, because the detection is good but not infallible.
+
+<img src="media/admin_kategorien_assistent_auswahl.webp" alt="Mehrfachauswahl im Assistenten mit den Aktionen Raum setzen, Funktion setzen und Vorschläge übernehmen" width="900" />
+
+Alternatively, work through the **Without room** and **Without function** tabs until they are empty, or take one instance at a time.
+
+!> **The assistant saves immediately.** Each assignment is written as soon as it is set. There is no Save button at the end, and **Cancel** only closes the window without undoing anything. An accidentally set room can be corrected at any time, either in the assistant or under [Assignment](#zuordnung) at the top.
+
+The fifth step, **Overview**, summarizes what was created and how many objects now have a room and a function.
 
 A data point can also be assigned directly in the [Objects](/docs/admin/objects.md) tab via the _Space_ and _Function_ columns. All methods modify the same objects.
 

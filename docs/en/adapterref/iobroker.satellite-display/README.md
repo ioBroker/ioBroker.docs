@@ -288,6 +288,32 @@ names what to ask the user (which satellite, which page when all are full).
 A change is saved in the settings of the instance, which then restarts and sends the tiles (a few seconds). In
 ioBroker.pi-agent the instance needs "Write allowed" in the write permissions.
 
+### Showing something for a moment (`screen.*`)
+
+The adapter also follows the `screen` family of the
+[shared command catalog](https://github.com/ioBroker/ioBroker.assistant/blob/main/HELP.md): `help` marks these
+commands with `standard`, so an agent such as ioBroker.assistant finds them ("show the front door camera on the
+hall tablet"). They put an overlay over the tiles; nothing is saved and the adapter does not restart.
+
+| Command             | Message                                                | Does                                                                                                       |
+| ------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `screen.getScreens` | –                                                      | `{screens: [{id, name, type, room?, connected, kinds, ask}]}`: what each display can show now              |
+| `screen.show`       | `{screen?, room?, kind, title?, seconds?, ...}`        | shows `text`, `image`, `camera` or `chart` for `seconds` (30, 0 = until `screen.hide`); answers once shown |
+| `screen.hide`       | `{screen?, id?}`                                       | takes a show (by its `id`) or every show of a display away                                                 |
+| `screen.ask`        | `{screen?, room?, title?, text, answers, timeoutSec?}` | a question with up to 4 buttons; answers `{answer, index, screen}` or `{timeout: true}`                    |
+
+- `text`: `text`, `severity` (`info`, `warning`, `alert`), `icon`.
+- `image`: `image` as a data URL, as `{data, contentType}`, as base64 with `contentType`, as `iobfile://<adapter>/<path>`
+  or as an http(s) address.
+- `camera`: `camera` = the name of a camera tile of a tablet, or a camera of a camera adapter that marks
+  `camera.snapshot` in its `help` (with `instance`); `interval` = seconds between pictures, 0 = live; or `url`.
+- `chart`: `ids` (up to 4 states) and `hours`, `preset` (`hour`, `day`, `today`, `yesterday`, `week`, `month`) or
+  `start`/`end`; it needs the history adapter of the settings.
+
+Tablets show all four kinds and questions (after the web app was reloaded once). A satellite shows nothing yet: its
+firmware needs the actions `overlay_text`, `overlay_ask` and `overlay_hide` first. Failures answer
+`{error, reason}` with `NOT_FOUND` (and `candidates`), `AMBIGUOUS`, `NOT_CONNECTED`, `NOT_SUPPORTED` or `BAD_REQUEST`.
+
 ## States
 
 | State                                                           | Meaning                                                                                                     |
@@ -341,8 +367,10 @@ Older changes: CHANGELOG_OLD.md
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 0.5.0 (2026-12-08)
 
+- (sadam6752-tech) Screen commands of the shared command catalog: `screen.getScreens`, `screen.show` (text, picture,
+  camera, chart), `screen.hide` and `screen.ask` show an overlay on a tablet for a while, without a restart
 - (sadam6752-tech) The save after a pairing waits with `this.delay()` of the adapter instead of an own timer promise;
   repository checker S5051
 
@@ -389,12 +417,6 @@ Older changes: CHANGELOG_OLD.md
   fetched by the adapter, so the address with its password stays in ioBroker); two more sizes on a tablet, 3 × 2 and
   4 × 3
 - (GermanBluefox) Tablet web app: a tap on a page dot in the bar goes to that page
-
-### 0.4.0 (2026-11-16)
-
-- (sadam6752-tech) New tab Devices with the ioBroker Device Manager: every satellite and tablet as a card with its
-  connection, screen lock, brightness and volume, "Send the tiles again", and for a tablet the link with the QR code
-  and "New link"; the details show grid, pages and tiles, the bar above the cards the links of all tablets
 
 ## License
 

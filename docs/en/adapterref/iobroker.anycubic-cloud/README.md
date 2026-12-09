@@ -55,13 +55,20 @@ does the work. It is not part of the npm package, download it from GitHub.
    a dump file: Task Manager, tab "Details", right-click `AnycubicSlicerNext.exe`, "Create dump file".
    Run the script again, it finds the file in `%TEMP%`.
 4. The token is copied to the clipboard. Paste it into the instance settings.
+5. Delete the dump file afterwards, it contains your slicer login.
 
-The script only reads files and sends nothing over the network. It is not signed, so Windows may ask
+The script reads large dump files (several GB) block by block. It only reads files and sends nothing over the network. It is not signed, so Windows may ask
 for confirmation (`Unblock-File .\get-token.ps1` or "More info, Run anyway").
 
 Without the script: older slicer versions keep the token in plain text in
 `%APPDATA%\AnycubicSlicerNext\AnycubicSlicerNext.conf` (`anycubic_cloud.access_token`). In a dump file
 the token is a long string starting with `eyJ` and containing two dots.
+
+### Token rejected
+
+Anycubic can invalidate tokens before they expire (happened in December 2026, probably after a certificate change). The
+log then shows `token exchange rejected` and `info.status` is `token rejected`; `info.tokenExpiring` is set
+as well. Log in to the slicer (a current version) and get a fresh token as described above.
 
 ## States
 
@@ -97,6 +104,13 @@ The ACE temperature and humidity are taken from MQTT only: the REST response rep
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.8 (2026-12-06)
+
+- (hwiedermann) Kobra X: the ACE 2 Pro is read instead of the channels built into the print head (#43)
+- (hwiedermann) Target temperatures are no longer cleared by messages that do not contain them (reported for Kobra 3 V2)
+- (hwiedermann) A token rejected by the cloud is reported clearly (log error, `info.status` = `token rejected`, `info.tokenExpiring`), also while running: after 15 min without MQTT connection the login is checked
+- (hwiedermann) `tools/get-token.ps1` reads large dump files block by block instead of running out of memory, and picks the complete token if a dump holds cut-off copies
+
 ### 0.3.7 (2026-10-31)
 
 - (hwiedermann) Printer IDs from the cloud are restricted to letters, digits, `-` and `_`, every other character becomes `_`
@@ -115,10 +129,6 @@ The ACE temperature and humidity are taken from MQTT only: the REST response rep
 
 - (hwiedermann) ACE temperature no longer drops to a fixed cloud value (e.g. 30 °C) with every REST resync, only MQTT reports the real value
 - (hwiedermann) Printer is shown online again right after waking up from sleep (`lastWill/onlineReport` with state `online`)
-
-### 0.3.3 (2026-10-05)
-
-- (hwiedermann) Name and role of existing objects are updated on start, not only when a new value arrives
 
 ## License
 

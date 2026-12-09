@@ -106,45 +106,50 @@ _This project is not affiliated with Alpha Innotec, Novelan, ait-deutschland Gmb
 //### **WORK IN PROGRESS**
 
 ## Changelog
-### 2.1.3 (2026-12-04)
+### 2.3.4 (2026-12-08)
 
-- Moved the Beginner/Expert mode toggle (`expert_mode`, default `false`) and `Validate configuration & sensors` button into a top toolbar at the top of the _Connection_ tab, and added a dedicated validation button inside the PV panel
-- Improved PV surplus configuration and widget options: fixed labels for separate grid import (`pv_grid_import_dp`) and battery discharge (`pv_battery_discharge_dp`), added visibility toggles (`pv_grid_separate_import`, `pv_battery_separate_discharge`), added an optional display-only current PV generation datapoint (`pv_production_dp`, `pv_production_unit`), and made `<luxtronik-pv-cockpit>` tiles optional while auto-hiding unconfigured sensors
-- Fixed configuration validator checks (`src/configValidator.ts`): checked `Holding 5` (`sync_modbus_holding_5`) instead of non-existent `Holding 10` for hot water / cycle optimization EEPROM warnings, and added a wattage threshold (`ignoreStaleBelowWatts`) so constant low standby power values (e.g. `0.02 kW` when compressor is idle) do not trigger false stale warnings
-- Fixed Snapshot vs. Live separation in Heating Circuits balancing (`src/heatingCircuitManager.ts`, `admin/webcomponents/luxtronik-heating-circuits.js`): persisted complete frozen snapshot values alongside separate live deviations and statuses, and added explanatory hover tooltips
-- Updated `<luxtronik-cycle-timeline>` (`admin/webcomponents/luxtronik-cycle-timeline.js`) to use a transparent card background matching the other `@iobroker/web-components` widgets, and added startup log output for `operation_mode: 'simulation'` in `src/main.ts`
-- Fixed repository checker findings (`[E1144]`, `[W0063]`, `[W2004]`, `[W5507]`, `[W5611]`) across `io-package.json`, `package.json`, and `src/scripts/generateConfig.ts`
+- Fixed `<luxtronik-cycle-timeline>` (`admin/webcomponents/luxtronik-cycle-timeline.js`):
 
-### 2.1.2 (2026-12-04)
+### 2.3.3 (2026-12-08)
 
-- Fix Checkbox, include_zwe_in_heating_energy
+- Fixed `info.lastUpdate` state type mismatch in `src/main.ts` by writing a formatted timestamp string instead of a numeric Unix timestamp
+- Enhanced `<luxtronik-history-chart>` (`admin/webcomponents/luxtronik-history-chart.js` / `.json`): added configurable colors and opacity/alpha per line, area fill, and operating mode/ZIP band, added Cooling (`bm_kl`, `modeCode: 7`) support in the legend, live header, and tooltip, switched the card background to transparent, and improved history loading performance (`limit: 2000`, reduced `minmax` buckets, cached history instance, non-blocking `_fetchSeq`, lazy-loaded hidden series)
+- Fixed `<luxtronik-cycle-timeline>` (`admin/webcomponents/luxtronik-cycle-timeline.js`): moved timeframe, tooltip, and decision-log event listeners into `_collectRefs()`, resolved the initial-load `settings`-before-`socket` race condition across both history widgets, and verified `common.custom` history configuration before displaying logging warnings during idle periods
 
-### 2.1.1 (2026-12-04)
+### 2.3.2 (2026-12-08)
 
-- Improved Admin UI layout (`src/scripts/generateConfig.ts`, `io-package.json`): moved the Beginner/Expert mode toggle (`expert_mode`, default `false`) and a prominent `Validate configuration & sensors` button into a top toolbar at the top of the _Connection_ tab, and added a dedicated validation button inside the PV panel
-- Improved PV surplus configuration (`src/scripts/generateConfig.ts`, `src/pvManager.ts`): fixed German/English labels for separate grid import (`pv_grid_import_dp`) and battery discharge (`pv_battery_discharge_dp`), gated both fields behind explicit checkboxes (`pv_grid_separate_import`, `pv_battery_separate_discharge`) for cleaner bidirectional meter setups, and added an optional display-only current PV generation datapoint (`pv_production_dp`, `pv_production_unit`)
-- Fixed configuration validator (`src/configValidator.ts`): corrected the false-positive native EEPROM warning for hot water / cycle optimization to check Modbus `Holding 5` (`sync_modbus_holding_5`) instead of non-existent `Holding 10`, suppressed false stale-sensor warnings for `0 W` heat pump power during compressor idle, and added validation/SVG preview support for `pv_production_dp`
-- Fixed Snapshot vs. Live separation in Heating Circuits balancing (`src/heatingCircuitManager.ts`, `admin/webcomponents/luxtronik-heating-circuits.js`): persisted complete frozen snapshot values (WP supply/return, manifold supply/avg return, total flow, circuit averages/max-diff) alongside separate live deviations and statuses so switching between **Snapshot** and **Live** cleanly updates all tiles, manifolds, and circuits, and added explanatory hover tooltips
-- Updated `<luxtronik-pv-cockpit>` (`admin/webcomponents/luxtronik-pv-cockpit.js`, `.json`): added optional current PV generation tile, automatically hid unconfigured optional sensors (PV generation, battery, WP power), and made all cockpit tiles/sections individually toggleable in the widget settings
-- Updated `<luxtronik-cycle-timeline>` (`admin/webcomponents/luxtronik-cycle-timeline.js`): switched card styling to a transparent background matching all other `@iobroker/web-components` widgets across light and dark themes
-- Added dedicated startup log output for `operation_mode: 'simulation'` in `src/main.ts`
+_Bug Fixes & Performance (`<luxtronik-history-chart>` & `<luxtronik-cycle-timeline>`)_
 
-### 2.1.0 (2026-12-04)
+- **Fixed unresponsive controls in `<luxtronik-cycle-timeline>`:** Moved event listener binding for timeframe buttons (`1h`–`24h`), hover tooltip, and decision log toggle/filters from `_renderBase()` into `_collectRefs()` so DOM refs are initialized before listeners attach.
+- **Faster history loading in `<luxtronik-history-chart>` & `<luxtronik-cycle-timeline>`:**
+    - Added `limit: 2000` to `getHistory()` queries and reduced `minmax` bucket counts (`160`–`240`) for noticeably faster SQL/InfluxDB/History responses.
+    - Replaced the blocking `_isFetching` lock with a request sequence counter (`_fetchSeq`) so timeframe switches are never dropped while a previous query is still in flight.
+    - Cached the auto-detected history instance per adapter prefix instead of calling `getObject()` on every refresh.
+    - Skipped querying hidden series in `<luxtronik-history-chart>` and fetch them on demand when re-enabled via the legend.
+- **Fixed initial-load race condition (`settings` before `socket`):** Overrode `set socket()` and guarded `_updateView()` until `this.socket` is available so both widgets load automatically on first render instead of sticking on `"Bitte Adapter-Instanz auswählen"` until a timeframe button is clicked.
+- **Accurate idle-period status in `<luxtronik-cycle-timeline>`:** Verified `common.custom` history configuration via `getObject()` when `0` history points return, displaying `"Keine Zustandsänderungen im Zeitraum"` instead of a false logging warning during pure idle windows.
 
-- Added new `@iobroker/web-components` PV Surplus Cockpit (`<luxtronik-pv-cockpit>`) backed by the new virtual state `Information.17_PV_Surplus.pv_status_json` (`src/pvManager.ts`, `src/mapping/info.ts`), displaying live Grid/Battery/WP power flow, calculated surplus, thresholds with countdown timers, base vs. boost setpoints, sensor freshness, sunset/night lock status, and plain-text explanations
-- Added configuration validator & live PV sign/unit preview (`src/configValidator.ts`, `src/main.ts`, `src/scripts/generateConfig.ts`): new `validateConfig` button checks foreign sensor existence, types, units, freshness, threshold/voltage plausibility, custom naming collisions, and native EEPROM write usage; new `getPvPreview` (`imageSendTo`) renders a live SVG balance preview directly in the PV panel
-- Added decision & simulation log (`src/decisionLogger.ts`, `Information.08_OperatingState.decision_log_json`) and central Simulation / Dry-Run mode (`operation_mode: "simulation"`): evaluates all automation rules on live telemetry while centrally blocking and logging TCP/EEPROM (`src/rawFunctions.ts`), Modbus TCP (`src/modbusManager.ts`), external relay/ZIP (`src/zipManager.ts`), and `syncConfigValue` (`src/main.ts`) hardware writes; integrated an interactive, filterable decision log panel into `<luxtronik-cycle-timeline>`
-- Added time-weighted electricity & heat cost calculation (`src/costManager.ts`, `src/copManager.ts`, `Information.16_Efficiency.Costs.*`) supporting fixed tariffs, dynamic external price datapoints (e.g. Tibber/aWATTar in `€/kWh` or `ct/kWh`), and optional foregone PV feed-in tariff valuation; extended `<luxtronik-cop-cockpit>` with Today/Month/Year electricity costs, `ct/kWh` heat costs, and Heating vs. Hot Water comparison
-- Added Beginner / Expert view toggle (`expert_mode` in `io-package.json` and `src/scripts/generateConfig.ts`) hiding advanced registers, protection timers, factors, and custom values by default while keeping operating mode and safety warnings always visible
-- Expanded the Mocha regression test suite in `src/main.test.ts` to cover `pv_status_json`, configuration validation, PV live SVG preview, decision logging & deduplication, central Simulation Mode hardware write blocking, and time-weighted cost calculation
+### 2.3.1 (2026-12-07)
 
-### 2.0.1 (2026-12-03)
+- **Hardened `<luxtronik-schedule-radar>` (`admin/webcomponents/luxtronik-schedule-radar.js`):** Added null/undefined guards on DOM element references (`clock`, `meta_*`, `state_*`, `now_*`, `blocks_*`, `slots_*`), replaced `parseFloat()`/`isNaN()` in `_toMinutes()` with strict finite number validation, and switched timeline block updates to `DocumentFragment` + `replaceChildren()` with `globalThis` timer management.
+- **Hardened `<luxtronik-status-card>` (`admin/webcomponents/luxtronik-status-card.js`):** Added `this._connected` guards on asynchronous `getState()` and `subscribeState` callbacks so detached components cannot trigger late UI updates, added null guards on `this._refs.*` elements, and enforced strict finite number parsing in `_toNum()`.
 
-- Hardened ZIP shutoff handling and timer safety in `src/zipManager.ts`: prevented state-change feedback loops on failed stops by always acknowledging `Activate_Zip` (`ack: true`), keeping unconfirmed stops visible via `Virtual_ZIP_Status = true`, and scheduling bounded backoff retries (max. 3 attempts: 5 s / 10 s / 15 s); guaranteed automatic shutoff timers independently of database/display state writes (`Virtual_ZIP_Remaining_Time`) and replaced existing timers only after scheduling the new timer
-- Fixed concurrent PV evaluations and Compact-Mode instance isolation in `src/pvManager.ts`, `src/actionHandlers.ts`, `src/logger.ts`, and `src/main.ts`: concurrent `evaluatePvBoost()` and `deactivateBoost()` calls now await the actual pending hardware operation and propagate its result or error; moved all PV runtime state, timers, and sensor caches into per-instance `WeakMap` storage (`isPvBoostActive(adapter)`, `isPvWaitingForCycleEnd(adapter)`) and refactored `logger.ts` with per-instance `WeakMap` + `AsyncLocalStorage` contexts (`runWithLoggerContext`, `unregisterLogger`)
-- Unified custom datapoint validation in `src/objectManager.ts`, `src/virtualStates.ts`, and `src/main.ts`: introduced shared `getValidatedCustomStates()` across object creation, cleanup, polling (`updateCustomStates`), and write handling so colliding custom names (e.g. `WW Vorlauf` vs. `WW_Vorlauf`) can no longer overwrite the accepted value during polling
-- Added temporal event debouncing (300 ms window, 1000 ms max wait) for rapid foreign heating circuit sensor updates in `src/heatingCircuitManager.ts` with `dispose()` timer cleanup in `onUnload()`, while keeping `init()` and `onHeatpumpPoll()` immediate
-- Expanded the Mocha regression test suite in `src/main.test.ts` (and enabled `"mocha"` types in `tsconfig.json`) to cover ZIP feedback-loop protection, DB-error-resilient shutoff timers, parallel PV evaluation promises, custom collision protection during polling, two-instance Compact-Mode isolation (PV & logger), and heating circuit debouncing
+### 2.3.0 (2026-12-07)
+
+_New Features & Refactoring_
+
+- Added **ioBroker MCP `sendTo('help')` support** (`src/help.ts`, `src/main.ts`, `io-package.json` `common.supportedMessages.help: true`) returning structured `{ help, commands }` metadata with read/write flags and unit tests (`src/help.test.ts`), plus an explicit error response for unknown `sendTo` commands
+
+* **Build-Time Mapping Validator (`src/mappingValidator.ts`):** Automatically checks all state mappings during `generateConfig.ts` for duplicate state keys, colliding `luxWriteId` entries per `dataSource`, duplicate Modbus registers/`configKey` bindings, placeholder IDs (`>= 9000`), read-only `level` roles, missing scaling factors, and missing German translations.
+* **Dedicated `<luxtronik-pv-cockpit>` Widget:** Replaced the accidental `<luxtronik-cop-cockpit>` duplicate with a dedicated PV Surplus Cockpit Web Component (`luxtronik-pv-cockpit.js`).
+* **Interactive Series Selection & Smooth Tooltip in `<luxtronik-history-chart>`:** Added individually toggleable series/bands via the clickable legend and optional `settings.visibleSeries`, plus `requestAnimationFrame`-throttled hover redraws with tooltip.
+* **Timer Table Generator (`src/mapping/tablesSettings.ts`):** Refactored the repetitive 5-slot DHW (`406..505`) and circulation (`507..606`) timer definitions into a type-safe `buildFiveSlotTimerEntries()` helper.
+
+_Bug Fixes & Improvements_
+
+- **Mapping Cleanup (`src/mapping/settings.ts`, `src/mapping/info.ts`):** Removed duplicate entries (`flow_in_temp_max_allowed`, `energy_pool_input`, duplicate Modbus Holding 5 binding on `warmwater_temperature`) and changed read-only ventilation stages from `role: 'level'` to `role: 'value'`.
+- **Config Generator & i18n (`src/scripts/generateConfig.ts`, `admin/i18n/`):** Merged datapoint and Modbus generation into a single pass, added full `{ en, de }` labels for `heatingCircuitsPanel`, completed the English `objectsPanel` info text, and added missing i18n keys.
+- **Web Components Hardening (`admin/webcomponents/*.js`):** Added `_connected` guards for async `getState()`/`subscribeState` callbacks, strict finite number parsing (`_toNum`), shared `_parseJson()`, DOM-ref null guards, `DocumentFragment`/`replaceChildren()` updates, proper `ResizeObserver`/timer cleanup, and fixed the duplicate `_renderTimeline()` call and `null`/`""` -> `0` (Heating) misparsing in `<luxtronik-cycle-timeline>`.
 
 ## License
 

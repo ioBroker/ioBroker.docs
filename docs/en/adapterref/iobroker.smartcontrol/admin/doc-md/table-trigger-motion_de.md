@@ -1,27 +1,44 @@
 ---
 chapters: {"pages":{"en/adapterref/iobroker.smartcontrol/README.md":{"title":{"en":"ioBroker.smartcontrol"},"content":"en/adapterref/iobroker.smartcontrol/README.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/start_en.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/start_en.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/start_de.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/start_de.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-target-devices_en.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-target-devices_en.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-target-devices_de.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-target-devices_de.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-conditions_en.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-conditions_en.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-conditions_de.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-conditions_de.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-motion_en.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-motion_en.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-motion_de.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-motion_de.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-devices_en.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-devices_en.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-devices_de.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-devices_de.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-times_en.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-times_en.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-times_de.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-trigger-times_de.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-zones_en.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-zones_en.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-zones_de.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-zones_de.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-execution_en.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-execution_en.md"},"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-execution_de.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.smartcontrol/admin/doc-md/table-execution_de.md"}}}
 ---
-Hier erfasst du deine Bewegungsmelder. Du kannst optional auch noch Helligkeits-Datenpunkte und Grenzwerte für diese festlegen.
+Hier erfasst du deine Bewegungsmelder. Optional kannst du Helligkeit (Lux) und verknüpfte Auslöser (z. B. Wandschalter) dazunehmen.
 
-| Spalte   |  Pflichtfeld |  Beschreibung |
-|----------|:------------:|-------|
-| ![image](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/blob/master/admin/doc-md/img/check_box-24px.svg?raw=true) |  Ja          | Aktiviert/Deaktiviert diese Tabellenzeile. Falls nicht aktiviert, wird diese Tabellenzeile vom Adapter nicht beachtet. In den Adapter-Optionen, unter 'WEITERE OPTIONEN > Eingabe-Validierung' kannst du übrigens einstellen, dass auch deaktivierte Zeilen auf Gültigkeit geprüft werden. |
-| Name für Bewegungsmelder | Ja | Beliebiger Name für den Bewegungsmelder.<br><br>**Tipp** Nimm Punkte als Trenner und organisiere die Unterpunkte z.B. nach Räumen, z.B. `Wohnzimmer.PIR`, `Flur.PIR`. In "4. ZONEN" werden die Auslöser dann als Ordner angezeigt: "Wohnzimmer > PIR", etc.|
-| Datenpunkt Bewegungsmelder | Ja | Datenpunkt des Bewegungsmelders. Es wird erwartet, dass dieser bei Bewegung auf `true` geht, und bei keiner Bewegung mehr auf `false`, dies ist nahezu bei allen Bewegungsmeldern so der Fall. Falls sich dein Bewegungsmelder-Datenpunkt anders verhält, so verwende bitte Alias. Siehe [Forum-Diskussion](https://forum.iobroker.net/post/492267). |
-| Sek | Nein | Nach dieser Anzahl an Sekunden (und keiner weiteren zwischendurch erkannten Bewegung) werden die Zielgeräte ausgeschaltet.<br>Zum deaktivieren: Leer lassen oder 0 setzen.<br>Detail-Info: Sobald der Bewegungsmelder-Datenpunkt auf `false` geht, also keine Bewegung mehr erkannt wird, startet ein Timer mit den hier angegebenen Sekunden. Erst nach Ablauf dieser Sekunden werden die in der jeweiligen Zone definierten Zielgeräte ausgeschaltet. Erfolgt eine neue Bewegung (Bewegungsmelder-Datenpunkt auf `true`) während der Timer läuft, wird der Timer gelöscht und die Zielgeräte bleiben an.<br>Mehrere Bewegungsmelder in derselben Zone teilen sich **einen** Aus-Timer: Er startet erst, wenn **kein** Melder der Zone mehr Bewegung erkennt, und wird bei jedem späteren `false` neu gesetzt. So geht das Licht erst aus, nachdem seit der **letzten** Bewegung die hier eingestellte Zeit vergangen ist.<br>Haben die Melder einer Zone unterschiedliche „Sek“-Werte, gilt die Zeit des Melders, der zuletzt auf `false` gegangen ist.|
-| (Symbol: Timer aus) | Nein | Wenn diese Option aktiviert ist, wird kein Ausschalt-Timer für die Zielgeräte gesetzt, die bereits an waren. Use Case: [siehe Forum-Beitrag](https://forum.iobroker.net/post/433871).|
+Die Spaltennamen in der Tabelle und in dieser Hilfe sind dieselben.
 
-### Optional: Helligkeit (Lux)
+| Spalte | Pflicht | Beschreibung |
+|--------|:-------:|--------------|
+| Aktiv | Ja | Aktiviert/deaktiviert diese Zeile. Ist sie aus, ignoriert der Adapter sie. Unter **Weitere Optionen → Eingabe-Validierung** kannst du einstellen, dass auch deaktivierte Zeilen geprüft werden. |
+| Name des Melders | Ja | Beliebiger Name.<br><br>**Tipp:** Punkte als Trenner, z. B. nach Räumen: `Wohnzimmer.PIR`, `Flur.PIR`. In **4. Zonen** erscheinen die Auslöser dann gruppiert: „Wohnzimmer“ / „Flur“. |
+| Datenpunkt Melder | Ja | Datenpunkt des Bewegungsmelders. Erwartet wird: bei Bewegung `true`, ohne Bewegung `false` (so bei fast allen Meldern). Verhält sich der Datenpunkt anders, bitte Alias verwenden. Siehe [Forum-Diskussion](https://forum.iobroker.net/post/492267). |
+| Sek | Nein | Nach dieser Anzahl Sekunden **ohne weitere Bewegung** werden die Zielgeräte ausgeschaltet.<br>Deaktivieren: leer lassen oder `0`.<br><br>Sobald der Melder auf `false` geht, startet ein Timer mit diesen Sekunden. Erst danach gehen die Ziele der Zone aus. Kommt zwischendurch wieder Bewegung (`true`), wird der Timer gelöscht, die Ziele bleiben an.<br><br>Mehrere Melder in **derselben Zone** teilen sich **einen** Aus-Timer: Er startet erst, wenn **kein** Melder der Zone mehr Bewegung erkennt, und wird bei jedem späteren `false` neu gesetzt. Das Licht geht also erst aus, nachdem seit der **letzten** Bewegung die hier eingestellte Zeit vergangen ist.<br>Haben die Melder unterschiedliche „Sek“-Werte, gilt die Zeit des Melders, der zuletzt auf `false` gegangen ist. |
+| Nicht wenn schon an | Nein | Wenn aktiviert, wird **kein** Ausschalt-Timer für Zielgeräte gesetzt, die **bereits an** waren. Anwendungsfall: [Forum-Beitrag](https://forum.iobroker.net/post/433871). |
 
-| Spalte   |  Pflichtfeld |  Beschreibung |
-|----------|:------------:|-------|
-| Datenpunkt Helligkeit | Nein | Datenpunkt, der die aktuelle Helligkeit widergibt.|
-| Grenze | Nein | Grenzwert für die Helligkeit. Falls die aktuelle Helligkeit von 'Datenpunkt Helligkeit' größer als diese Zahl ist, wird die Bewegung ignoriert.<br>Bitte beachte hierzu auch die Option *Helligkeit (Bri) nicht prüfen falls Zone an* unter 'WEITERE OPTIONEN > Bewegungsmelder'.|
+## Optional: Helligkeit (Lux)
 
-### Optional: Verknüpfte Auslöser
+Zwei Spalten in derselben Tabelle, rechts neben den Melder-Feldern:
 
-| Spalte   |  Pflichtfeld |  Beschreibung |
-|----------|:------------:|-------|
-| Verknüpfte Auslöser | Nein | Hier kannst du "Andere Auslöser" auswählen, diese lösen dann die entsprechende Zone ebenso aus, wie der Bewegungsmelder.<br>Den Auslöser legst du dazu unter "Andere Auslöser" in der Tabelle unten an, und fügst diesen neuen Auslöser in "Bewegungsmelder" unter "Verknüpfte Auslöser" hinzu.<br><br>*Beispiel-Use-Case:* Wenn der Wandschalter eingeschaltet wird, soll das Licht nach x Sekunden wieder ausgehen, sofern es keine Bewegung gibt (Beispiel: Ein Flur mit smartem Wandschalter, sowie Bewegungsmelder im Flur). Gibt es eine Bewegung, wird der Timer für den Wandschalter gelöscht und der Bewegungsmelder-Timer tritt in Kraft.<br><br>**Hinweis:** Falls du "Andere Auslöser" frisch angelegt hast und diese hier nicht gleich erscheinen, wechsle kurz zu einem anderen Reiter und wieder zurück (oder speichere und schließe die Adapter-Instanz und öffne sie erneut).|
-| Sek | Nein | Für "Verknüpfte Auslöser": Trage hier die Anzahl an Sekunden ein, nach denen ohne registrierter Bewegung ausgeschaltet wird, wenn ein "Verknüpfter Auslöser" das Einschalten getriggert hat. <br>*Hinweis:* Diese Anzahl an Sekunden kannst du hier separat einstellen (und es wird nicht "Sek" von oben genommen), weil diese Anzahl an Sekunden von oben erst dann greift, wenn der Bewegungsmelder keine Bewegung mehr erkennt, und dies dauert z.B. bei Xiaomi 2 Minuten. Daher kannst du hier eine unterschiedliche Zeit einstellen.
-| ✖ | Nein | Für "Verknüpfte Auslöser": Wenn aktiviert, erfolgt das Einschalten ausschließlich durch "Verknüpfte Auslöser" (z.B. Wandschalter), aber nie durch den Bewegungsmelder. Das heißt, bei Bewegung wird nicht eingeschaltet. Wird aber etwa per Wandschalter (in "Verknüpfte Auslöser") eingeschaltet, und erfolgt vor dem Ausschalten eine Bewegung, wird erst ausgeschaltet, sobald keine Bewegung mehr. Siehe [Issue #42](https://github.com/Mic-M/ioBroker.smartcontrol/issues/42) für Details.|
+| Spalte | Pflicht | Beschreibung |
+|--------|:-------:|--------------|
+| Helligkeit (Lux) | Nein | Datenpunkt, der die **aktuelle Helligkeit** liefert (Lux). Leer = Helligkeit wird nicht berücksichtigt. |
+| Grenze | Nein | Schwellwert. Ist die aktuelle Helligkeit **größer** als diese Zahl, wird die Bewegung **ignoriert** (kein Einschalten).<br><br>Praxis: Schaltet der Melder Licht, steigt die Helligkeit oft über die Grenze — dann würde keine weitere Bewegung mehr erkannt. Deshalb gibt es unter **Weitere Optionen → Bewegungsmelder** die Option **Helligkeit (Bri) nicht prüfen falls Zone an**. |
+
+## Optional: Verknüpfte Auslöser
+
+Damit kann z. B. ein **Wandschalter** dieselbe Zone steuern wie der Bewegungsmelder, inklusive Aus-Timer.
+
+Ablauf:
+
+1. Unter **Andere Auslöser** (Tabelle darunter) den Schalter anlegen.
+2. Hier bei **Verknüpfte Auslöser** diesen Namen anhaken.
+
+Dann löst der Schalter die Zone **genauso** aus wie der Melder.
+
+*Beispiel:* Flur mit smartem Wandschalter und PIR. Licht per Schalter an → nach x Sekunden wieder aus, **wenn keine Bewegung**. Gibt es Bewegung, wird der Schalter-Timer gelöscht und der **Bewegungsmelder-Timer** übernimmt.
+
+**Hinweis:** Erscheint ein frisch angelegter „Anderer Auslöser“ hier nicht sofort: anderen Reiter anklicken und zurück (oder speichern, schließen, Instanz neu öffnen).
+
+| Spalte | Pflicht | Beschreibung |
+|--------|:-------:|--------------|
+| Verknüpfte Auslöser | Nein | Auswahl der „Anderen Auslöser“, die diese Zone mit Melder-Logik starten. |
+| Sek (zweite Sek-Spalte, bei den verknüpften Auslösern) | Nein | Aus-Zeit, **wenn ein verknüpfter Auslöser** eingeschaltet hat — **nicht** die „Sek“ vom Melder oben.<br><br>Warum extra? Die Melder-„Sek“ greifen erst, wenn der PIR auf `false` geht. Bei manchen Geräten (z. B. Xiaomi) dauert das ~2 Minuten. Für den Schalter will man oft eine kürzere Zeit. |
+| Bewegung-AN ignorieren | Nein | Einschalten **nur** über verknüpfte Auslöser (Wandschalter), **nie** durch den Bewegungsmelder. Bewegung schaltet also nicht an. Wurde aber per Schalter eingeschaltet und es kommt Bewegung, bleibt an, bis keine Bewegung mehr — dann greift der Aus-Timer. Details: [Issue #42](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/issues/42). |

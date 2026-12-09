@@ -117,6 +117,10 @@ See [DEVELOPMENT.md](/#/docs/adapterref/iobroker.toshiba-ac/DEVELOPMENT.md).
     ### **WORK IN PROGRESS**
 -->
 
+### 0.2.4 (2026-12-07)
+
+- (Exc3pt10n) Security updates of dependencies (`ws`, `node-forge`, `cross-spawn`) found by `npm audit`. No functional changes
+
 ### 0.2.3 (2026-11-28)
 
 - (Exc3pt10n) Maintenance release without functional changes: a variable in the HTTP client was renamed because the ioBroker repository checker took it for an own wait function (W5051)

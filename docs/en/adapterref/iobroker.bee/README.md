@@ -93,6 +93,19 @@ From the asset detail a technician (permission `operate`) can start, stop and re
   Needs Linux, ioBroker as systemd service, sudo without password for `systemd-run` and a single host; the agent offers the command only then. The output of the script is in `restore.log` in the data folder of the instance.
 - Nothing of this while a job (update) is running, and one command at a time.
 - Log files: the agent lists the files in the directories of the file transports of `iobroker.json` (`iobroker-data/iobroker.json`, found as js-controller finds it; without a file transport `log` below the ioBroker directory; only `*.log` and `*.gz`, no symbolic links like `iobroker.current.log`), and on request uploads one of them to its own server, compressed with gzip (a `.gz` file as it is), with the one-time ticket of the request and at most 50 MB compressed. The upload URL must belong to the server of the enrollment or the broker. This works also during a job, one upload at a time.
+- Configuration of an instance (command `config`, since 0.12.0): for links where admin is too slow. The portal reads the instance object once (without `ts`, `from` and `user`) and keeps it; the person edits it there, and only the changes come back, each with the value the portal saw. The agent refuses all of them if one of these values is no longer what is on the device, or if a change goes outside `common` and `native` or to the name, version or origin of the instance. Secrets (`encryptedNative` and `protectedNative`, also in tables) never leave the device: the portal gets a mask that names where the secret is, and a mask that comes back becomes the stored secret again, even if its row of a table moved. A new value of `encryptedNative` is encrypted with the system secret, as admin does it. The agent reads the object through the view of the instances, since `getForeignObject` leaves out `protectedNative` and a write of that would delete the secrets. js-controller restarts the instance after the write. The settings of `bee` itself are the consent of the owner: the portal can read them, never change them. Reading works also during a job; writing not, and one command at a time.
+
+### Slow links: measuring often, sending rarely
+
+Since 0.12.0. In the portal the fleet manager sets per asset how it is connected (*Verbindungsart*: normal, Mobilfunk, Funk) and with it how often the agent measures each group of values and how often it sends them; the portal proposes values per kind and they can be changed. They come with the desired state. Without them the agent behaves as before: a heartbeat at the interval of the instance (tab *Advanced*), no samples.
+
+- **Measuring.** Every group (system: uptime, load, CPU since the sample before, free memory, errors in the log since the sample before; disk: free space, writes to the SD card; temperature; position; signal; own values) has its own interval. The agent measures a group at whole multiples of its interval on its clock (every 15 min: at :00, :15, :30, :45), so the groups fall on the same times. A new position is kept only after a move of the distance set in the portal; the first one always.
+- **Keeping.** The samples are kept in `samples.jsonl` in the data folder, also across a restart and while the link is down: one line appended per sample time (at most one a minute) and per message sent, the file written anew only once most of its lines are history (SD cards). At most 20 000 times are kept; the oldest go first and the next message says how many were lost.
+- **Sending.** Every *send* interval (also on whole multiples on the clock) the state message carries the samples since the one before, column by column with the decimals of each field and gzip-compressed, at most 1440 times per message: after a long time offline several messages one after the other. A sample leaves the file only once the broker acknowledged the message (QoS 1); a message that does not arrive is sent again with the next one. On connect the agent sends the values of now and the samples that are due (those up to the last send time); the rest waits for the next send time. Alerts of the monitoring rules, results, replies and the inventory go at once as before.
+- **What the owner decides.** The position (tab *Position*) and the own values (tab *Own values*) are recorded only while the owner allows them in the instance: a position or a value measured before and switched off since is no longer sent. The inventory tells the fleet management which own values there are (key, name, unit), whether the position is allowed, whether a signal state is set, and which settings the agent follows now.
+- **Own values.** A table of states (e.g. the voltage of a battery, the level of a tank) with name, unit, decimals (2 by default) and key: the key names the value in the fleet management and is made from the name if empty; keep it when renaming, so that the history stays together. Numbers only, `true` and `false` count as 1 and 0, anything else as no value. At most 20.
+- **Traffic.** Every state message (with and without the settings) reports the bytes since the message before: those of the agent itself, counted on its TCP connections (MQTT including TLS handshakes and records, the tunnels of the remote access, the uploads and downloads of logs, backups and packages; not the headers of TCP and IP), and on Linux those of the whole system from `/proc/net/dev` without `lo`, `docker*`, `veth*`, `br-*` and `virbr*`. A counter that went back (a reboot, an interface made anew) gives no value of the system for that period. The counters start again only when the message went out.
+- **Keepalive and TLS.** The keepalive of MQTT in the settings replaces the one of the instance; when it changes, the agent disconnects regularly once the messages in flight are acknowledged and connects again (messages meanwhile wait). On a reconnect the agent offers the TLS session of the connection before (kept in memory only), so the handshake needs no certificates: a few hundred bytes instead of a few kilobytes, if the broker keeps its sessions long enough. Its own HTTPS requests reuse their TLS sessions the same way.
 
 ## Configuration
 
@@ -104,10 +117,11 @@ From the asset detail a technician (permission `operate`) can start, stop and re
 | | conditions | table of `state operator value`, e.g. `victron.0.soc >= 50`, `modem.0.roaming == false`, `presence.0.home == false` |
 | | minimum free space | for download, unpacking and backup |
 | Monitoring | rules | table of label, state, "reports when" (`<`, `<=`, `>`, `>=`, `==`, `!=` or "no update for (min)"), value, severity and delay, e.g. `victron.0.voltage < 11,5`, warning, 60 s: the fleet management shows a deviation while the condition holds longer than the delay, and notifies as set there |
-| Advanced | heartbeat, check interval, MQTT keepalive | trade-off between reaction time and mobile data |
+| Own values | values | table of name, state, unit, decimals and key (empty by default): values of this system the fleet management records and shows in the portal, only while listed here and only as often as the portal sets it for the kind of link, see above |
+| Advanced | heartbeat, check interval, MQTT keepalive | trade-off between reaction time and mobile data; heartbeat and keepalive apply while the portal sets nothing for the kind of link of the asset, see above |
 | | observation after update, start timeout | verification of a rollout |
 | | backup before every update | only disable for tests |
-| Position | position for the fleet management | off by default. *From the system settings*: latitude and longitude of ioBroker (a fixed place). *From states*: read with every heartbeat, e.g. of a router with GPS; the latitude and the longitude in two states, or both in one (`48.1374, 11.5755`, JSON `{"lat", "lon"}`, GeoJSON). The fleet management shows the asset on a map and keeps each position as long as the other operating values (30 days by default) for the route. Switched off again, it deletes the position and the route with the next heartbeat; a GPS without fix keeps the last position |
+| Position | position for the fleet management | off by default. *From the system settings*: latitude and longitude of ioBroker (a fixed place). *From states*: read with every heartbeat, e.g. of a router with GPS; the latitude and the longitude in two states, or both in one (`48.1374, 11.5755`, JSON `{"lat", "lon"}`, GeoJSON). The fleet management shows the asset on a map and keeps each position as long as the other operating values (30 days by default) for the route. Switched off again, it deletes the position and the route with the next heartbeat, and positions measured but not sent yet are not sent; a GPS without fix keeps the last position. With settings of the portal for the kind of link, positions are measured as often as set there, see above |
 | Remote access | allow admin, allow vis-2 | whether the fleet manager may open the interface remotely (both allowed by default) |
 | | allow the console | a shell on this system for the fleet manager (off by default, Linux only) |
 | | allow ETS to reach the KNX gateway, KNX/IP gateway, connection | KNX for ETS (off by default), see above; the gateway as IP or host with `:port`, empty: from the adapter knx or openknx |
@@ -128,7 +142,7 @@ From the asset detail a technician (permission `operate`) can start, stop and re
 | `control.refresh`, `control.check` | buttons: send inventory, check desired state now |
 | `info.remoteAccess`, `info.remoteAccessBy` | remote access or AI access running now, and by whom with which purpose (`keiner` if none; scripts should use `info.remoteAccess`) |
 
-Files in `iobroker-data/bee.0/`: `device.json` (certificate and key, mode 0600), `desired.json`, `job.json`, `runner.json`, `runner.log` (complete CLI output of all jobs), `tunnels.json` (running remote access sessions, resumed after a restart), and for an update of Node.js `node-update.sh` (copy of the script), `node-status.json`, `node-verdict.json` and `node-update.log` (complete output of the script).
+Files in `iobroker-data/bee.0/`: `device.json` (certificate and key, mode 0600), `desired.json`, `job.json`, `runner.json`, `runner.log` (complete CLI output of all jobs), `tunnels.json` (running remote access sessions, resumed after a restart), `samples.jsonl` (samples not sent yet, see above), and for an update of Node.js `node-update.sh` (copy of the script), `node-status.json`, `node-verdict.json` and `node-update.log` (complete output of the script).
 
 ## Not in this version
 
@@ -149,6 +163,15 @@ npm test          # unit tests of planner, preflight and diff
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.12.0 (2026-12-06)
+
+- A profile may keep or remove the adapters that are not in it (desired state `others`): the agent then no longer reports them as installed by the owner
+- The fleet management can read and change the configuration of instances (command `config`), for links where admin is too slow: secrets stay on the device, and the settings of bee only the owner changes
+- Slow links: the agent measures as often and sends as rarely as the portal sets it for the kind of link of the asset (normal, mobile, radio), keeps the samples in a file until the broker has them and sends them packed; without these settings nothing changes
+- Own values: states of the owner (tab Own values) the fleet management records and shows in the portal
+- Every state message reports the bytes of the agent and of the system since the one before
+- MQTT reconnects resume the TLS session (short handshake), and a new keepalive from the portal reconnects without losing a message
 
 ### 0.11.0 (2026-11-29)
 
@@ -173,11 +196,6 @@ npm test          # unit tests of planner, preflight and diff
 ### 0.6.0 (2026-11-27)
 
 - Web interfaces in the network: a table of name and `IP:port` in the tab *Remote access*; the fleet management opens each device by its name in the browser, through the tunnel, and only the addresses of this table (private addresses or this system)
-
-### 0.5.3 (2026-11-27)
-
-- Requires Node.js 22.19 or newer, as the MCP server of ioBroker does
-- Maintenance window: start and end on a line of their own on narrow screens
 
 ## License
 

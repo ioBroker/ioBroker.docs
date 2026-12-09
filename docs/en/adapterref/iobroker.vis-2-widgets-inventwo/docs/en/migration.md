@@ -65,7 +65,8 @@ To get them back, select the original project under **Original vis-1 project (op
 | Universal — State | Universal Widget, type *Button* | check value and click behaviour; a reset time is taken over as *Reset value after (ms)* |
 | Universal — Increase/decrease value | Universal Widget, type *Increase/decrease value* | check step value |
 | Universal — HTTP | Universal Widget, type *Send HTTP request / Open URL* | check URL |
-| Universal with analog clock | Universal Widget, content *Analog clock* | check clock face, time zone is not taken over |
+| Universal with analog clock | Universal Widget, content *Analog clock* | check clock face |
+| Universal with digital clock | Universal Widget, content *Digital clock* | check size and look |
 | Multi | Universal Widget with several states | check conditions and look of the states |
 | Switch, Switch small | Universal Widget, type *Switch* | complete |
 | Background, Background small | Universal Widget, type *Read only* | complete |
@@ -88,6 +89,6 @@ Colors (including the hover colors for background, border and shadows; for the r
 
 The color sliders (`i-vis-slider-color-hor`, `i-vis-slider-color-vert`) have no counterpart. They stay unchanged and are listed under **Widgets without conversion**.
 
-Not available in VIS 2 and therefore dropped: the digital clock, the separate datapoint for closing a dialog, the matrix arrangement of radio buttons, thresholds per table cell, the rotation of sliders.
+Not available in VIS 2 and therefore dropped: the separate datapoint for closing a dialog, the matrix arrangement of radio buttons, thresholds per table cell, the rotation of sliders.
 
 A dialog can still be closed by datapoint in VIS 2: it follows the **Object ID** of the widget and is open only while that datapoint holds **Value true** (see [Interaction types](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md#view-in-dialog)). Only the additional close datapoint of vis-1 has no counterpart.

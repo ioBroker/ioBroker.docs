@@ -399,6 +399,11 @@ Reverse-Engineering-Arbeit der Projekte `MieleRESTServer` (akappner),
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.7.3 (2026-12-06)
+- (SmarthomeElektroniker) Programmphasen, die in keiner bekannten Tabelle stehen, meldet der Adapter jetzt einmal je Gerät und Wert im Log (info), z. B. 11000, die der Trockner TE100CWP vom Einschalten bis zum Programmende meldet. Der Rohwert bleibt in `state.programPhase`, der Text lautet „Phase 11000“ – einen Namen erfindet der Adapter nicht. Wer weiß, was sein Gerät in so einer Phase anzeigt, meldet es gern. Danke an Merlin123
+- (SmarthomeElektroniker) Phasentabellen nach Home Assistant ergänzt: Trockner 525 (Hygienetrocknen), Waschmaschine 11052 (pausiert) und 11053 (abgebrochen), samt deutschen Namen und den Übersetzungen für die Gerätekarten
+- (SmarthomeElektroniker) Datenschutz: info-, Warn- und Fehlerzeilen im Log enthalten die volle Seriennummer nicht mehr – nur noch Modell und die letzten vier Stellen („TE100CWP …1746“), wie die Debug-Zeilen seit 0.7.0. Das gilt auch für Seriennummern in Fehlermeldungen und Objekt-IDs und für die lange Fabrikationsnummer, die manche Geräte an TechType hängen. Die Datenpunkt-IDs behalten die volle Seriennummer. Danke an Merlin123
+
 ### 0.7.2 (2026-12-04)
 - (GermanBluefox) Die TCP-Ports des Push-Empfängers (`pushPort`, nur bei eingeschaltetem Push) und des Miele-Zeitdienstes (`timeServerPort`/`timeServerBind`, nur wenn er eingeschaltet ist) werden an den js-controller 8 gemeldet, sobald sie lauschen (`common.declareUsedResources`). Der js-controller führt sie je Host auf und warnt, wenn ein Port doppelt belegt ist; ältere js-controller-Versionen sind nicht betroffen
 

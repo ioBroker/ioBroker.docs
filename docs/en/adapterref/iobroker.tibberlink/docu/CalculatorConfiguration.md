@@ -1,55 +1,44 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.tibberlink/README.md":{"title":{"en":"ioBroker.tibberlink"},"content":"en/adapterref/iobroker.tibberlink/README.md"},"en/adapterref/iobroker.tibberlink/docu/CalculatorConfiguration.md":{"title":{"en":"Calculator Configuration"},"content":"en/adapterref/iobroker.tibberlink/docu/CalculatorConfiguration.md"},"en/adapterref/iobroker.tibberlink/docu/GraphOutput.md":{"title":{"en":"Graph Output Configuration"},"content":"en/adapterref/iobroker.tibberlink/docu/GraphOutput.md"},"en/adapterref/iobroker.tibberlink/docu/VehiclesAndChargers.md":{"title":{"en":"Vehicles & Chargers Configuration"},"content":"en/adapterref/iobroker.tibberlink/docu/VehiclesAndChargers.md"},"en/adapterref/iobroker.tibberlink/docu/LocalPulse.md":{"title":{"en":"Direct local poll of Pulse data"},"content":"en/adapterref/iobroker.tibberlink/docu/LocalPulse.md"},"en/adapterref/iobroker.tibberlink/docu/TemplateFlexChart01.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.tibberlink/docu/TemplateFlexChart01.md"},"en/adapterref/iobroker.tibberlink/info/TibberDataAPI.md":{"title":{"en":"Tibber Data API — research notes"},"content":"en/adapterref/iobroker.tibberlink/info/TibberDataAPI.md"},"en/adapterref/iobroker.tibberlink/info/PulseMeterModes.md":{"title":{"en":"Tibber Pulse — supported meter modes"},"content":"en/adapterref/iobroker.tibberlink/info/PulseMeterModes.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.tibberlink/README.md":{"title":{"en":"ioBroker.tibberlink"},"content":"en/adapterref/iobroker.tibberlink/README.md"},"en/adapterref/iobroker.tibberlink/docu/CalculatorConfiguration.md":{"title":{"en":"Calculator Configuration"},"content":"en/adapterref/iobroker.tibberlink/docu/CalculatorConfiguration.md"},"en/adapterref/iobroker.tibberlink/docu/GraphOutput.md":{"title":{"en":"Graph Output Configuration"},"content":"en/adapterref/iobroker.tibberlink/docu/GraphOutput.md"},"en/adapterref/iobroker.tibberlink/docu/VehiclesAndChargers.md":{"title":{"en":"Vehicles & Chargers Configuration"},"content":"en/adapterref/iobroker.tibberlink/docu/VehiclesAndChargers.md"},"en/adapterref/iobroker.tibberlink/docu/LocalPulse.md":{"title":{"en":"Direct local poll of Pulse data"},"content":"en/adapterref/iobroker.tibberlink/docu/LocalPulse.md"},"en/adapterref/iobroker.tibberlink/docu/TemplateFlexChart01.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.tibberlink/docu/TemplateFlexChart01.md"},"en/adapterref/iobroker.tibberlink/docu/TemplateFlexChart02.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.tibberlink/docu/TemplateFlexChart02.md"},"en/adapterref/iobroker.tibberlink/info/TibberDataAPI.md":{"title":{"en":"Tibber Data API — research notes"},"content":"en/adapterref/iobroker.tibberlink/info/TibberDataAPI.md"},"en/adapterref/iobroker.tibberlink/info/PulseMeterModes.md":{"title":{"en":"Tibber Pulse — supported meter modes"},"content":"en/adapterref/iobroker.tibberlink/info/PulseMeterModes.md"}}}
 ---
 # Calculator Configuration
 
 _Part of the [ioBroker.tibberlink documentation](/#/adapters/tibberlink)._
 
-- Now that the Tibber connection is up and running, you can also leverage the Calculator to incorporate additional automation features into the TibberLink adapter.
-- The Calculator operates using channels, with each channel linked to a selected home.
-- These states are designed to serve as external, dynamic inputs for TibberLink, allowing you to, for example, adjust the marginal cost ("TriggerPrice") from an external source or enable the calculator channel ("Active").
-- These channels have to be activated or deactivated based on corresponding states.
-- The states of a calculator channel are positioned adjacent to the home states and named according to the channel number. The channel name entered in the admin screen is displayed here to help identify your configurations.  
+The Calculator adds price-based automation on top of the Tibber connection. Each channel is linked to one home and can switch one or two output states from current and upcoming prices (today and, once published, tomorrow).
+
+- Channels are switched on or off with the `Active` state. Other inputs such as `TriggerPrice` or `AmountHours` can also be written from outside the adapter.
+- Channel states sit next to the home states and are named by channel number. The name entered in the admin screen is shown there to help identify the channel.  
   <img src="calculatorStates.png" width="938" alt="Calculator States">
-- The behavior of each channel is determined by its type: "best cost (LTF)", "best single hours (LTF)", "best hours block (LTF)" or "smart battery buffer".
-- Each channel populates one or two external states as output, which have to be selected in the settings tab. For instance, this state might be "0_userdata.0.example_state" or any other writeable external state.
-- If no external output state is selected, an internal state within the channel's range will be created.
-- The values to be written to the output state can be defined in "value YES" and "value NO," e.g., "true" for boolean states or a number or text to be written.
-- Outputs:
-    - "Best cost": Utilizes the "TriggerPrice" state as input, producing a "YES" output every hour when the current Tibber energy cost is below the trigger price.
-    - "Best single hours": Generates a "YES" output during the least expensive hours, with the number defined in the "AmountHours" state.  
-      Optionally, enable "Include price ties at the boundary" in the channel settings: after selecting "AmountHours" slots, all following slots that share the same price as the last selected (boundary) slot are switched ON as well. This lets you cover a whole price plateau — e.g. all 0-cent quarter-hours during a low-price phase — instead of cutting it off at the configured amount. Disabled by default, so existing channels keep their exact "AmountHours" behavior.
-    - "Best hours block": Outputs "YES" during the most cost-effective block of hours, with the number of hours specified in the "AmountHours" state.  
-      Additionally, the average total cost in the determined block is written to a state "AverageTotalCost" nearby the input states of this channel. Also start and end hour of the block is written to "BlockStartFullHour" and "BlockEndFullHour" as a result of the calculation.
-    - "Best percentage": Outputs "YES" during the least expensive hour and any other hours where the price falls within the percentage range specified in the "Percentage" settings state.
-    - "Best cost LTF": "Best cost" within a Limited Time Frame (LTF).
-    - "Best single hours LTF": "Best single hours" within a Limited Time Frame (LTF).
-    - "Best hours block LTF": "Best hours block" within a Limited Time Frame (LTF).
-    - "Best percentage LTF": "Best percentage" within a Limited Time Frame (LTF).
-    - "Smart Battery Buffer":
-        - The "EfficiencyLoss" parameter defines the efficiency loss of the battery system. Its value ranges from 0 to 1, where 0 means no efficiency loss and 1 represents complete energy loss. For example, a value of 0.25 indicates a 25% efficiency loss per charge/discharge cycle.
-        - The "AmountHours" parameter specifies the maximum number of hours the system may use for battery charging, rounded to quarter hours. Important: this is an upper limit, not a guaranteed number of hours. The actual number of charging timeslots is determined dynamically based on energy prices and the efficiency loss. Only timeslots where charging is economically worthwhile (i.e., price is sufficiently below the most expensive slot, considering EfficiencyLoss) will be selected.
-        - The calculator works as follows:
-            - Cheap timeslots: Battery charging is enabled (value YES) and feed into the home energy system is disabled (value 2 NO). These are the slots with the lowest prices that pass the efficiency filter, up to AmountHours.
-            - Expensive timeslots: Battery charging is disabled (value NO) and feed into the home energy system is enabled (value 2 YES). These slots have the highest prices, above the dynamically calculated threshold based on the cheapest timeslot prices and efficiency loss.
-            - Normal timeslots: Where charging is not economically viable, both outputs are disabled.
-        - This approach ensures that the battery is only used when it is economically beneficial, rather than strictly adhering to a fixed number of hours.
-- LTF channels: These operate similarly to standard channels but are active only within a time frame defined by the 'StartTime' and 'StopTime' state objects. After 'StopTime,' the channel automatically deactivates. 'StartTime' and 'StopTime' can span two calendar days, as Tibber does not provide data beyond a 48-hour window. Both states require a date-time string in ISO-8601 format with a timezone offset, e.g., '2024-12-24T18:00:00.000+01:00'. Additionally, the LTF channels feature a new state parameter called 'RepeatDays,' which defaults to 0. When 'RepeatDays' is set to a positive integer, the channel will repeat its cycle by incrementing both 'StartTime' and 'StopTime' by the specified number of days after 'StopTime' is reached. For example, set 'RepeatDays' to 1 for daily repetition.
+- Choose a type in the settings. Available types: **best cost**, **best single hours**, **best hours block**, **best percentage**, **smart battery buffer**, and a Limited Time Frame (LTF) variant of each.
+- Select the output state(s) in the settings tab, for example `0_userdata.0.example_state`. If none is selected, the adapter creates an internal state in the channel folder.
+- The values written to the output are set in "value YES" and "value NO" (boolean, number or text). The calculator is re-evaluated on every 15-minute price slot. An output is only written when its value changes or the last command was not confirmed by the device. If a device needs the command again on every run (keep-alive), enable **Resend outputs on every run** in the calculator settings.
+
+## Outputs
+
+- **Best cost:** Uses `TriggerPrice`. Writes YES in each 15-minute slot whose current Tibber energy cost is below that price.
+- **Best single hours:** Writes YES during the cheapest slots. The length is set in `AmountHours` (hours, resolution 0.25 = 15 minutes).  
+  Optionally enable **Include price ties at the boundary** in the channel settings: after selecting `AmountHours` slots, all following slots that share the same price as the last selected (boundary) slot are switched ON as well. This covers a whole price plateau — for example all 0-cent quarter-hours — instead of cutting it off at the configured amount. Disabled by default, so existing channels keep their exact `AmountHours` behaviour.
+- **Best hours block:** Writes YES during the cheapest contiguous block whose length is set in `AmountHours`. The average total cost of that block is written to `AverageTotalCost`. Start and end are written to `BlockStartFullHour` / `BlockEndFullHour` (hour labels such as `"14"` or `"-"`) and to `BlockStart` / `BlockEnd` (date-time).
+- **Best percentage:** Writes YES in the cheapest slot and in any other slot whose price is within the range set in `Percentage`.
+- **Smart Battery Buffer:**
+    - `EfficiencyLoss` is the battery round-trip loss as a value from 0 to 1 (not a percentage). `0.25` means 25% loss. Values outside 0…1 are clamped and a warning is logged.
+    - `AmountHours` is an **upper limit** for charging time, rounded to quarter hours — not a guaranteed number of hours. Only slots that are cheap enough relative to the expensive slots, after `EfficiencyLoss`, are selected.
+    - Cheap slots: charging ON (value YES), feed into the home OFF (value 2 NO).
+    - Expensive slots above the dynamic threshold: charging OFF (value NO), feed ON (value 2 YES).
+    - All other slots: both outputs OFF.
+- **LTF types** (`… LTF`, including **smart battery buffer LTF**): Same logic as the matching standard type, but only inside the window given by `StartTime` and `StopTime`. After `StopTime` the channel deactivates itself. The window can span two calendar days; Tibber prices cover at most about 48 hours. Both states need an ISO-8601 date-time with timezone offset, e.g. `2024-12-24T18:00:00.000+01:00`. `RepeatDays` (default 0) repeats the window: if it is a positive integer, `StartTime` and `StopTime` are shifted by that many days after `StopTime` is reached. Use `1` for a daily repeat.
 
 ## Hints
 
-### Inverse Usage
+### Inverse usage
 
-To obtain, for example, peak hours instead of optimal hours, simply invert the usage and parameters:
+To get peak hours instead of cheap hours, invert the YES/NO values (and, for best single hours, the hour count):
 
 <img src="calculatorStatesInverse.png" width="938" alt="Calculator States Inverse">
 
-By swapping true <-> false, you will receive a true at a low cost in the first line and a true at a high cost in the second line (channel names are just examples and can be freely chosen).
+Swapping true ↔ false gives a true at low cost on the first channel and a true at high cost on the second (names are examples). For peak single hours, also change the hour count: 5 cheap hours become `24 - 5 = 19`, so you get true during the 5 peak hours.
 
-Attention: For peak single hours, such as in the example, you also need to adjust the number of hours. Original: 5 -> Inverse (24-5) = 19 -> You will obtain a 'true' output during the 5 peak hours.
+### LTF time scope
 
-### LTF channels
-
-The calculation is performed for "multiday" data. As we only have information for "today" and "tomorrow" (available after approximately 13:00), the time scope covers up to 48 hours, though typically around 35 hours immediately after the 13:00 price update. However, it's crucial to be mindful of this behavior because the calculated result may/will change around 13:00 when new data for tomorrow's prices becomes available.
-
-To observe this dynamic change in the time scope for a standard channel, you may opt for a Limited Time Frame (LTF) spanning several years. This is particularly useful for the "Best Single Hours LTF" scenario.
+Calculation uses "today" plus "tomorrow" once those prices are published (usually around 13:00, first fetched shortly after 13:01). The window is then up to 48 hours, often around 35 hours just after the update. Results can change at that moment when tomorrow's prices arrive. To watch this on a "standard" channel, you can use an LTF that spans several years (useful especially for "best single hours LTF").

@@ -266,9 +266,11 @@ If the shutters are to be moved automatically using a brightness sensor, this is
 Activation is then carried out individually for each shutter under [Main shutter settings](#main-shutter-settings). 
 under **Type of control for closing (or opening) the roller shutter** by selecting the entry "Brightness sensor".
 
-**Brightness value for closing with brightness sensor** *Brightness value from which the shutters are to be closed.
+**Brightness value for closing with brightness sensor** *Brightness value from which the shutters are to be closed. Default for new shutters and for shutters without own value.*
 
-**Brightness value for opening with brightness sensor** *Brightness value from which the shutters are to be opened*.
+**Brightness value for opening with brightness sensor** *Brightness value from which the shutters are to be opened. Default for new shutters and for shutters without own value.*
+
+**Apply global values to all shutters** *Sets the brightness values for closing and opening of all shutters to the two values above. Own values of the shutters are overwritten. The change is applied when the configuration is saved.*
 
 **Object ID of brightness sensor** *The reference to the brightness sensor, e.g. from a weather station or from an outdoor motion sensor or separate brightness sensor.
 
@@ -467,7 +469,10 @@ If this is set to false, the roller shutter is **not** moved automatically.*
 * **Golden Hour:** *The roller shutter moves at Golden Hour, which, depending on latitude and time of year, is approx. 1 hour
 before sunset or after sunrise.*
 
-* **Brightness sensor:** *The roller shutter only moves according to the brightness sensor, which is set under [Brightness sensor settings](#brightness-sensor-settings).*
+* **Brightness sensor:** *The roller shutter only moves according to the brightness sensor, which is set under [Brightness sensor settings](#brightness-sensor-settings).
+The brightness values for closing and opening can be set for each shutter; the fields appear right below the type of control as soon as "Brightness sensor" is selected there.
+This way a shutter facing the street can close earlier than one facing the garden. An empty field uses the value of the brightness sensor settings.
+On the update to this version the previous global values are taken over into all existing shutters, so they drive as before.*
 
 * **Manual operation only:** *The roller shutter can only be moved manually in the selected direction.
 :point_right: No movement is possible via the buttons under ```shuttercontrol.0.control```.  
@@ -920,6 +925,9 @@ _[Back to top](#documentation-and-instructions-for-shuttercontrol)_
 
 ## Changelog
 <!-- ### __WORK IN PROGRESS__ -->
+### __WORK IN PROGRESS__
+* (simatec) The brightness values for closing and opening with the brightness sensor can be set per shutter in the shutter settings; on the update the global values are taken over into all existing shutters, so they drive as before. A button in the brightness sensor settings applies the global values to all shutters (#832)
+
 ### 3.0.2 (2026-12-03)
 * (Schimi1983) The sun position is calculated right at the start, so temperature and light changes are handled immediately instead of only after the first 5-minute calculation (#970)
 * (Schimi1983) Object names in all adapter languages, `shutters` is a folder now and gets the missing `autoState` / `autoLevel` channels (existing objects are updated on the next start, IDs stay the same) (#972)

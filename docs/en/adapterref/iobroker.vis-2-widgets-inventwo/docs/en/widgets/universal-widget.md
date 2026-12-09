@@ -15,7 +15,7 @@ The Universal Widget is the most versatile widget in the inventwo set. It combin
 - Button that opens a detail view in a dialog overlay
 - Read-only status tile showing a device state with custom icons
 - RGB color picker embedded in a tile
-- Analog clock tile on your dashboard
+- Analog, digital or flip clock tile on your dashboard
 - Plus/minus increment buttons
 
 ---
@@ -47,7 +47,7 @@ The Universal Widget supports multiple visual states. Each state is triggered wh
 The **Default state** (State 1) is always shown when no other state condition matches, or when no OID is bound.
 
 ### Content Type
-What is rendered inside the tile. Options: Icon, Image, Text/HTML, View in widget, Color picker, Analog clock. → [Detailed explanation](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md)
+What is rendered inside the tile. Options: Icon, Image, Text/HTML, View in widget, Color picker, Analog clock, Digital clock. → [Detailed explanation](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md)
 
 ### From Widget (style reuse)
 Most style groups have a **From widget** field. Select another Universal Widget and all settings from that group are copied from it. This is how you keep many tiles visually consistent without configuring each one individually.
@@ -63,7 +63,7 @@ In the group **inventwo - Theme** you couple a tile to a theme: background, colo
 ## Detail Pages
 
 - [Interaction Types](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md) — Switch, Button, Nav, Dialog, HTTP, and more
-- [Content Types](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md) — Icon, Image, HTML, View in widget, Color picker, Analog clock
+- [Content Types](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md) — Icon, Image, HTML, View in widget, Color picker, Analog clock, Digital clock
 - [Styling and Shapes](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md) — All style groups, shapes, click feedback, hover
 - [Presets](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/design-presets.md) — Copy, save, apply, export and import the design of a tile
 - [Themes](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/themes.md) — couple the design of this widget to a shared theme (colors, corners, border, shadow, font)

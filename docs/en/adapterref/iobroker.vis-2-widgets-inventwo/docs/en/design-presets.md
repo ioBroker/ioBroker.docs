@@ -138,7 +138,7 @@ In general: datapoints, values, texts, icons, images, views and actions are **ne
 | Default colors and state colors per state number, content size and mirroring per state | Texts, icons, images |
 | Hover and click feedback (colors, duration) | Views, actions, passwords/PINs |
 | Content position, size, rotation, mirroring, image fit | Content type |
-| Look of the analog clock, the color picker and the dialog (size, position, background, title, close button, corners) | Content of the dialog (view) |
+| Look of the clocks, the color picker and the dialog (size, position, background, title, close button, corners) | Content of the dialog (view) |
 | Layout of separated buttons (direction, size, spacing) | |
 
 ### Slider

@@ -171,28 +171,27 @@ WEB_ADDR=192.168.171.49 ./device-tester -p 4815 -c cert.pem -k key.pem
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.5.1 (2026-12-08)
+
+- fix: reconnect to the gRPC server after a successful (re)start. A stale shutdown flag suppressed all reconnect scheduling (#94)
+
+### 1.5.0 (2026-12-07)
+
+- bump eebus-grpc container to 2.1.0
+
+### 1.4.1 (2026-12-07)
+
+- bump eebus-grpc container to 2.0.5
+
+### 1.4.0 (2026-12-07)
+
+- (@GermanBluefox) With the Docker container enabled, its ports (gRPC 50051 and the EEBUS service port) are reported to js-controller 8, which warns when a port is used twice
+- bump dependencies
+
 ### 1.3.4 (2026-11-16)
 
 - fix(lpc,lpp): reconnect to the gRPC server when the CS-LPC/CS-LPP event streams drop (#94)
 - bump @iobroker/testing to 6.3.2
-
-### 1.3.3 (2026-11-12)
-
-- bump container image to ghcr.io/fernetmenta/eebus-grpc:v2.0.4 (now really)
-
-### 1.3.2 (2026-11-12)
-
-- fix(lpc,lpp): discard out-of-order limit read responses
-- bump container image to ghcr.io/fernetmenta/eebus-grpc:v2.0.4
-
-### 1.3.1 (2026-11-05)
-
-- bump container image to ghcr.io/fernetmenta/eebus-grpc:v2.0.3
-
-### 1.3.0 (2026-11-02)
-
-- Update dependencies
-- allow to configure a Docker API. enabls use of rootless podman
 
 ## License
 

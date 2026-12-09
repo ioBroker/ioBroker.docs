@@ -28,8 +28,8 @@ The Switch Widget displays a classic toggle switch that turns a datapoint on or 
 | Setting | What it does |
 |---------|-------------|
 | **Object ID** | The datapoint this switch reads from and writes to. |
-| **Value true** | The value that is written when the switch is turned on. Leave empty to use `true`. |
-| **Value false** | The value that is written when the switch is turned off. Leave empty to use `false`. |
+| **Value true** | The value that is written when the switch is turned on. Empty: `true` for boolean datapoints, empty text for string datapoints, otherwise nothing is written. |
+| **Value false** | The value that is written when the switch is turned off. Empty: `false` for boolean datapoints, empty text for string datapoints, otherwise nothing is written. |
 | **Text false** | Label shown next to the switch when it is off. Leave empty for no label. |
 | **Text true** | Label shown next to the switch when it is on. Leave empty for no label. |
 | **Text position** | Where the label appears relative to the switch: **End** (right), **Start** (left), **Top**, or **Bottom**. Default is **End**. |

@@ -141,7 +141,7 @@ When the adapter crashes or another Code error happens, this error message that 
     Placeholder for the next version (at the beginning of the line):
     ### __WORK IN PROGRESS__
 -->
-### __WORK IN PROGRESS__
+### 0.12.0 (2026-12-07)
 * (DutchmanNL) **FIXED**: `_info.time` is a read-only text again, the command `time` stays a writable number ([#956](https://github.com/DrozmotiX/ioBroker.wled/issues/956))
 * (DutchmanNL) **FIXED**: Effect parameters `c1`, `c2` (0–255) and `c3` (0–31) are numbers ([#957](https://github.com/DrozmotiX/ioBroker.wled/issues/957))
 * (DutchmanNL) **FIXED**: `addSegment` keeps the white channel of `[r,g,b,w]` colours ([#958](https://github.com/DrozmotiX/ioBroker.wled/issues/958))
@@ -152,6 +152,13 @@ When the adapter crashes or another Code error happens, this error message that 
 * (DutchmanNL) **FIXED**: `nl.on` and `seg.<id>.on` have the role `switch`, only the device `on` keeps `switch.light` ([#963](https://github.com/DrozmotiX/ioBroker.wled/issues/963))
 * (DutchmanNL) **FIXED**: Help texts for polling interval, retry attempts and auto discovery in the instance settings ([#964](https://github.com/DrozmotiX/ioBroker.wled/issues/964))
 * (DutchmanNL) **FIXED**: The delete confirmation in the Config manager shows the device name with the MAC ([#965](https://github.com/DrozmotiX/ioBroker.wled/issues/965))
+* (DutchmanNL) **FIXED**: A device that is switched off logs the websocket error only once per outage as a warning instead of an error on every attempt ([#981](https://github.com/DrozmotiX/ioBroker.wled/issues/981))
+* (DutchmanNL) **FIXED**: The effect options `seg.<id>.o1` to `o3` and the nightlight mode `nl.mode` can be written ([#982](https://github.com/DrozmotiX/ioBroker.wled/issues/982))
+* (DutchmanNL) **FIXED**: The UDP sync groups `udpn.sgrp` and `udpn.rgrp` can be written, with WLED 0.15 and newer `rgrp` switches reception ([#983](https://github.com/DrozmotiX/ioBroker.wled/issues/983))
+* (arteck) **NEW**: "Max retry attempts" = 0 keeps retrying an offline device without limit (backoff up to one hour) and reconnects it at once when Bonjour finds it again ([#968](https://github.com/DrozmotiX/ioBroker.wled/pull/968))
+* (DutchmanNL) **FIXED**: Device overview and all help texts of the settings page translated into all 11 languages ([#949](https://github.com/DrozmotiX/ioBroker.wled/issues/949))
+* (DutchmanNL) **UPDATE**: Dependencies updated, Dependabot also covers src-admin, admin/i18n in short format ([#949](https://github.com/DrozmotiX/ioBroker.wled/issues/949))
+* (DutchmanNL) **UPDATE**: Own colour conversion instead of `rgb-hex` and `hex-rgb`, whose new versions are ESM only; Dependabot bundles minor and patch updates
 
 ### 0.10.0 (2026-11-14)
 * (DutchmanNL) **NEW**: Rebuilt instance settings (JSON config): device overview with online status, firmware and link to WLED, add devices by IP or host name with checks, search devices, delete with confirmation, light and dark theme ([#266](https://github.com/DrozmotiX/ioBroker.wled/issues/266))
@@ -219,11 +226,6 @@ When the adapter crashes or another Code error happens, this error message that 
 * (DutchmanNL) **ENHANCED**: Reduced code complexity by extracting validation helpers to separate module (lib/validation.js) #777
 * (DutchmanNL) **TESTING**: Added comprehensive unit tests for validation helpers (49 test cases covering edge cases and error handling)
 * (DutchmanNL) **CI/CD**: Fixed automated deployment failure by removing unused build step for JavaScript-only adapter
-
-### 0.8.0 (2026-02-15)
-* (ticaki) allow sending of raw json from state
-* (DutchmanNL) **FIXED**: Implement proper Bonjour browser cleanup in onUnload() to prevent resource leaks
-* (DutchmanNL) **CI/CD**: Migrated deployment workflow to NPM Trusted Publishing (OIDC) for enhanced security
 
 ## For Developers
 

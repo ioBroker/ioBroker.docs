@@ -28,9 +28,13 @@ There a two acepted commands:
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.9.3 (2026-12-05)
+* (Bannsaenger) updated tsconfig node22 dependency
+
+### 0.9.2 (2026-12-05)
 * (Bannsaenger) fixed preserve names while database creation
 * (Bannsaenger) updated dependencies and issues from repository checker
+* (@GermanBluefox) The used UDP port is reported to js-controller 8, which warns when a port is used twice. Before, js-controller 8 listed it as a TCP port
 
 ### 0.9.1 (2026-08-22)
 * (Bannsaenger) updated dependencies and issues from repository checker
@@ -46,13 +50,6 @@ There a two acepted commands:
 ### 0.8.3 (2025-10-24)
 * (Bannsaenger) updated dependencies and issues from repository checker
 * (Bannsaenger) migrate to NPM Trusted Publishing
-
-### 0.8.2 (2025-09-05)
-* (Bannsaenger) updated dependencies and issues from repository checker
-
-### 0.8.1 (2025-05-21)
-* (Bannsaenger) node 22 in deploy script
-* (Bannsaenger) do not send updates when lock feature is in blank mode
 
 ## License
 MIT License

@@ -249,6 +249,10 @@ and include only relevant, non-sensitive log messages when asking for help.
 </a>
 
 ## Changelog
+### **WORK IN PROGRESS**
+
+- (@Voodoo2man) Added responsive layouts to all WebUntis admin configuration fields.
+
 ### 0.4.2 (2026-12-01)
 
 - (Voodoo2man) Retried transient absence refresh failures before warning and retained previous data after repeated failures.

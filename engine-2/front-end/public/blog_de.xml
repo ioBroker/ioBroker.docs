@@ -3,12 +3,22 @@
         <title><![CDATA[ ioBroker Blog ]]></title>
         <description><![CDATA[Neuigkeiten, Ankündigungen und Ideen zu ioBroker]]></description>
         <link>https://www.iobroker.com/blog</link>
-        <lastBuildDate>Fri, 04 Dec 2026 06:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 10 Dec 2026 06:00:00 GMT</lastBuildDate>
         <ttl>1440</ttl>
+        <item>
+            <title><![CDATA[Neue Preise und Weihnachtsaktion 2026: bis zu 25 % Rabatt 🎄]]></title>
+            <description><![CDATA[
+                <p>Ab dem **10.12.2026 um 9:00 Uhr** gelten für den Fernzugriff, den Smart-Assistenten und die Adapterlizenzen für vis-2 neue Preise.\nDie JägerDesign-Widgets und die KNX-Lizenzen behalten ihren Preis. Zum Start gibt es gleich die Weihnachtsaktion: Bis zum **10.01.2027 um 23:59 Uhr** bekommt ihr **bis zu 25 % Rabatt**, auch auf JägerDesign und KNX.\nAußerdem neu: das **Jahresabo über PayPal**. Wer den Fernzugriff oder den Assistenten in der Aktion als Abo abschließt, behält den Weihnachtspreis bei jeder Verlängerung.</p>
+            ]]></description>
+            <link>https://www.iobroker.com/blog/2026_12_10</link>
+            <guid isPermaLink="true">https://www.iobroker.com/blog/2026_12_10</guid>
+            <dc:creator><![CDATA[ ioBroker ]]></dc:creator>
+            <pubDate>Thu, 10 Dec 2026 06:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[Rezepte im javascript-Adapter: fertige Automationen mit den eigenen Geräten]]></title>
             <description><![CDATA[
-                <p>Licht bei Bewegung, Heizung runter bei offenem Fenster, eine Nachricht, wenn die Waschmaschine fertig ist: Solche Automationen baut fast jeder irgendwann. Bisher hieß das, ein Beispiel aus dem Forum zu kopieren und in jedem Baustein die Objekt-IDs gegen die eigenen zu tauschen. Mit den **Rezepten** im Skript-Editor des javascript-Adapters geht das jetzt anders: Ihr wählt eine fertige Automation aus, ordnet eure Geräte zu, und der Editor legt daraus ein fertiges Skript an. Programmieren müsst ihr dafür nicht, weder in JavaScript noch in Blockly.</p>
+                <p>Licht bei Bewegung, Heizung runter bei offenem Fenster, eine Nachricht, wenn die Waschmaschine fertig ist: Solche Automationen baut fast jeder irgendwann. Bisher hieß das, ein Beispiel aus dem Forum zu kopieren und darin alle Objekt-IDs gegen die eigenen zu tauschen. Mit den **Rezepten** im Skript-Editor des javascript-Adapters geht das jetzt anders: Ihr wählt eine fertige Automation aus, ordnet eure Geräte zu, und der Editor legt daraus ein fertiges Skript an. Programmieren müsst ihr dafür nicht, weder in JavaScript noch in Blockly.</p>
             ]]></description>
             <link>https://www.iobroker.com/blog/2026_12_04</link>
             <guid isPermaLink="true">https://www.iobroker.com/blog/2026_12_04</guid>

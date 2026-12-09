@@ -595,7 +595,7 @@ Sieht es nach einem Fehler aus, bitte ein Issue auf [GitHub](https://github.com/
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.16.7 (2026-12-07)
 - Dependency Updates
 
 ### 2.16.6 (2026-11-11)
@@ -621,9 +621,6 @@ Sieht es nach einem Fehler aus, bitte ein Issue auf [GitHub](https://github.com/
 
 ### 2.16.3 (2026-10-27)
 - dependency updates
-
-### 2.16.2 (2026-10-26)
-- fixed bogus readme
 
 ### Former Updates
 

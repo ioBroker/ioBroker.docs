@@ -95,6 +95,10 @@ In a **send** list you can set the values in the database to transmit the data t
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.0.7 (2026-12-05)
+- (@GermanBluefox) The used UDP port is reported to js-controller 8, which warns when a port is used twice. Before, js-controller 8 listed it as a TCP port
+- (Bannsaenger) updated dependencies
+
 ### 0.0.6 (2026-08-31)
 - (Bannsaenger) fixed last errors from code review
 
@@ -107,9 +111,6 @@ In a **send** list you can set the values in the database to transmit the data t
 
 ### 0.0.3 (2026-06-16)
 - (Bannsaenger) fixed errors for check in to repository
-
-### 0.0.2 (2026-05-15)
-- (Bannsaenger) add initial documentation
 
 ## License
 

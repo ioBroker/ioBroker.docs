@@ -276,6 +276,15 @@ It shows a preview first, can write the result into a new project or back up the
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 3.3.0 (2026-12-08)
+- Instance settings: fixed the missing texts on the vis-1 migration page (translation keys were shown instead, since 3.0.0)
+- Universal: new content type "Digital clock" as text or flip clock, with time zone, 12/24 hours, seconds, date line and automatic scaling to the tile
+- Universal: the analog clock has a time zone setting
+- Migration: vis-1 digital clocks are converted to the new digital clock, the time zone of vis-1 clocks is taken over
+- Universal: "Reset value after (ms)" now writes back the value the datapoint had before the click instead of "Value false"
+- Universal: a newly added switch or button now works with a boolean datapoint without filling in "Value true" / "Value false"; empty value fields (also the value of a state) mean `true` / `false` for boolean datapoints and an empty text for string datapoints, for other types (e.g. numbers) nothing is written
+- Switch and Checkbox: the same rule applies; a value field that was filled in and cleared again no longer writes an invalid value, and empty fields no longer write `true` / `false` to string or number datapoints
+
 ### 3.2.0 (2026-12-03)
 - Themes: a single Universal button with several states now applies the theme to all states (background, icon, text, border and shadow color, like the active state); before, only a button with exactly one state was themed
 - Dropdown: the corners no longer become rounded while the dropdown has focus (e.g. on iOS after tapping it); the configured border radius is now also used in the focused state
@@ -301,9 +310,6 @@ It shows a preview first, can write the result into a new project or back up the
 - Built-in presets for all widget types (one per form, e.g. Card, Tile, Segmented Buttons, Hexagon, Thermostat, Needle Gauge, Striped Table), read-only; templates also set up the widget and its size: Analog Clock, Minimal Clock, Color Wheel, White Tone, Plus/Minus Buttons, Popup Tile, Shutter, Half Gauge, Progress Ring, Dimmer Ring, Vertical Ticker, Agenda
 - Universal and Table: the border style "outset" can be selected again (the option set "inset" before)
 - Marquee, Table and Universal widgets: subscriptions are cleaned up correctly when the widget is removed
-
-### 2.4.1 (2026-11-25)
-- Dropdown Widget: the opened option list looked different on Safari/iPadOS (rounded, inset and blue selected item); items now span the full width with square corners and use the configured highlight color
 
 ## Older changes
 Can be found in CHANGELOG_OLD.md

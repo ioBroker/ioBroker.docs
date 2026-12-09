@@ -1,10 +1,10 @@
 ---
 title: adapter
-lastChanged: 10.09.2026
+lastChanged: 05.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/admin/adapter.md
-hash: txxeaJ+DGHuJ25aeslmDwswXl/F5+hIAv2vV/cKPVG0=
+hash: KN9oadEcdPrXz2XDh5KRdRZ0LpTYMuWvdXmPoPn23x4=
 ---
 # Rider Adapter
 
@@ -74,7 +74,9 @@ The button with the Octocat opens a dialog with four options:
 
 <img src="media/admin_adapter_eigene_quelle.png" alt="Der Dialog zum Installieren aus eigener Quelle" width="820" />
 
-- **From npm** : a beta or latest version directly from npm.
+- **From npm**: a beta or latest version directly from npm. This is the
+  recommended way. From Admin 8.3.17 onward, adapters that are not in any repository
+  can also be installed; the Admin first checks whether the package exists on npm.
 - **From GitHub** : the latest preview version from the developer's repository.
 - **Custom** : any URL.
 - **From file** : a locally stored package.
@@ -86,6 +88,11 @@ The option _to create an instance if one does not already exist_ is selected by 
 ## If an update is rejected
 
 An adapter may require a specific version of the Admin or JS Controller. If this version is missing, the update dialog displays the dependency in red, and the update will not be performed. The correct procedure is then: first update the required component, then the adapter. In a system with multiple hosts, this applies to each host running an instance.
+
+The same applies to Node.js: from Admin 8.3.17 onward, the installation will not start if
+the adapter requires a newer Node.js version than the host has. The Admin
+then names the required version. For what else the update dialog offers, such as a backup beforehand, see
+[Updating adapters](/docs/install/updateadapter.md).
 
 ## Devices and services find
 

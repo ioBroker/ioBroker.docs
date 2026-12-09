@@ -11,6 +11,8 @@
 > [!IMPORTANT]
 > This adapter cannot be installed from GitHub. Install it from the adapter list in ioBroker Admin.
 
+**🇩🇪 Deutsche Anleitung: [docs/de/README.md](https://github.com/iobroker-community-adapters/ioBroker.emby/blob/master/docs/de/README.md)**
+
 Connects ioBroker to your [Emby](https://emby.media) media server. You see in ioBroker what is playing on your Emby apps (TV, phone, tablet, web browser) and can control them, for example:
 
 - show the title and poster of the current film or episode in your visualisation,
@@ -28,7 +30,7 @@ Connects ioBroker to your [Emby](https://emby.media) media server. You see in io
    - *API key*: paste the key from step 2.
    - Save and close. The instance turns green as soon as it is connected to the server.
 4. **Open an Emby app** (TV, phone, browser) and start something. Within a few seconds a folder with the name of the device appears in the object tree under `emby.0`. Emby only reports apps that are open, so every device appears the first time it is used.
-5. **Use the objects** in your visualisation or scripts: what is playing is under `media`, the buttons and settings for controlling the device under `command` (see [Objects](#objects)).
+5. **Use the objects** in your visualisation or scripts: what is playing is under `media`, the buttons and settings for controlling the device under `command` (see [Everyday use](#everyday-use) and [Objects](#objects)).
 
 Requirements: Emby Server (tested with 4.10) that ioBroker can reach, Node.js 22.19 or newer, js-controller 6.0.11 or newer, Admin 7.7.22 or newer.
 
@@ -57,6 +59,33 @@ Every Emby app gets its own folder under `emby.0`. The folder name is derived fr
 
 Up to version 2.x the folder names were the Emby session IDs, which change when an app reconnects. From 3.0.0 on they are derived from the device ID. Existing objects are moved automatically on the first start (version 2.x) or as soon as the app is used again (version 1.3.0), including values, history settings and room/function assignments. Scripts, visualisations and aliases that use the old IDs have to be adjusted; the log shows `Migrated objects of "…" from <old id> to <new id>` for every device. History data already recorded stays under the old IDs.
 
+## Everyday use
+
+### Start something
+
+Write the name into the matching field below `emby.0.<device>.command`. Upper and lower case do not matter, the Emby item id works as well.
+
+| You want … | Field | Example |
+| --- | --- | --- |
+| a film, a series, an episode or a song | `playTitle` | `Home Alone` |
+| a playlist | `playPlaylist` | selection list – or write the name |
+| an album | `playAlbum` | `Thriller` |
+| all songs of an artist | `playArtist` | `Michael Jackson` |
+| any of these shuffled | `playShuffled` | name of a playlist, album, artist or series |
+
+- **Order:** playlists play the way you created them in Emby, albums by track number, the songs of an artist album by album. A series starts with its first episode.
+- **`playTitle` finds everything** – albums, artists and playlists too. If a song has the same name as its album, it may pick the song. Use `playAlbum` then.
+- **`playShuffled` is not a switch:** the field starts the list once in random order. For the normal order, start again with `playPlaylist` or `playAlbum`.
+- **Choosing a playlist:** `playPlaylist` offers all playlists of your server as a list, so you can use it directly as a drop-down in VIS. A new playlist shows up in the list within 10 minutes; by its name you can start it right away.
+- The fields only exist for devices that can be remote controlled, and need the API key.
+
+### While something is playing
+
+- **Buttons:** set `command.toggleplay`, `pause`, `play`, `stop`, `next`, `previous` to `true`. `forward` jumps 30 s ahead, `rewind` 10 s back.
+- **Jump:** set `command.seek` to a percentage, e.g. `50` for the middle. The position and `media.elapsed` count on every second while something plays.
+- **Volume:** `command.volume` (percent) – or the buttons `volumeUp`, `volumeDown`, `togglemute`.
+- **Repeat and shuffle:** `media.repeat` (`0` off, `1` all, `2` one) and `media.shuffle` for the current list. Only apps that report these functions get the fields.
+
 ## Objects
 
 The tables are a reference for scripts and visualisations. `x` stands for the folder of a device.
@@ -71,6 +100,9 @@ The tables are a reference for scripts and visualisations. `x` stands for the fo
 | server.updateAvailable | `true` if a server update is available |
 | server.restartPending | `true` if the server has to be restarted (e.g. after a plugin update) |
 | server.refreshLibrary | Button: scans all libraries |
+| server.activeDevices | Number of devices connected to the server |
+| server.playingDevices | Number of devices playing right now |
+| server.playlists | All playlists of the server (JSON list with id, name and number of entries) |
 
 The server states are read every 10 minutes and need the API key.
 
@@ -98,7 +130,7 @@ The server states are read every 10 minutes and need the API key.
 | x.media.seriesName | Name of the series | Only for episodes, otherwise empty |
 | x.media.seasonName | Name of the season | Only for episodes, otherwise empty |
 | x.media.endtime | Expected end of playback | `HH:MM` |
-| x.media.elapsed | Playback position in seconds | `null` if unknown. Emby reports the position only on changes (start, pause, seek) and with the session poll |
+| x.media.elapsed | Playback position in seconds | `null` if unknown. Counts on every second while playing |
 | x.media.duration | Duration of the item in seconds | `null` if unknown |
 | x.media.rating | Community rating | `null` if unknown |
 | x.media.agerating | Official age rating |  |
@@ -108,6 +140,12 @@ The server states are read every 10 minutes and need the API key.
 | x.media.backdropimage | Backdrop image tags (comma separated) |  |
 | x.media.ratio | Aspect ratio of the primary image | `null` if unknown |
 | x.media.isMuted | Client is muted | Not all clients report this |
+| x.media.artist | Artist of the song | Only for music, otherwise empty |
+| x.media.album | Album of the song | Only for music with an album tag, otherwise empty |
+| x.media.episode | Episode number | Only for episodes |
+| x.media.itemId | Emby id of the item | Can be written to `command.playTitle` to start the same item again |
+| x.media.repeat | Repeat | `0` off, `1` all, `2` one. Writable, only for apps that support it |
+| x.media.shuffle | Shuffle the current list | Writable, only for apps that support it |
 
 ### Posters
 
@@ -129,7 +167,14 @@ Only created for clients that support remote control, and only for commands the 
 | x.command.stop | Stop playback | Button |
 | x.command.next | Next item (episode, track) | Button |
 | x.command.previous | Previous item | Button. The iOS app goes back reliably only after the item has played for a few minutes (see [Tested clients](#tested-clients)) |
-| x.command.seek | Playback position in % | Also shows the current position; write a value 0-100 to jump there |
+| x.command.seek | Playback position in % | Also shows the current position (counts on while playing); write a value 0-100 to jump there |
+| x.command.forward | Skip 30 s forward | Button |
+| x.command.rewind | Skip 10 s back | Button |
+| x.command.playTitle | Play a film, series, episode or song | Name or item id, see [Start something](#start-something) |
+| x.command.playPlaylist | Play a playlist | Name or item id; offers the playlists of the server as selection |
+| x.command.playAlbum | Play an album | Name or item id |
+| x.command.playArtist | Play all songs of an artist | Name or item id |
+| x.command.playShuffled | Play a playlist, album, artist or series in random order | Name or item id |
 | x.command.generalCommand | Send any general command of the Emby API | JSON, e.g. `{"Name": "SetSubtitleStreamIndex", "Arguments": {"Index": 2}}`. The names the client supports are in `info.supportedCommands` |
 | x.command.mute | Mute | Button |
 | x.command.unmute | Unmute | Button |
@@ -137,6 +182,8 @@ Only created for clients that support remote control, and only for commands the 
 | x.command.goHome | Go to the home screen | Button |
 | x.command.goToSearch | Open the search | Button |
 | x.command.back | Navigate back | Button |
+| x.command.volumeUp | Louder | Button, only for apps that support it |
+| x.command.volumeDown | Quieter | Button, only for apps that support it |
 | x.command.volume | Volume 0-100 | Also shows the current volume reported by the client. The Android TV apps do not change the volume (see [Tested clients](#tested-clients)) |
 | x.command.message | Show a short message | Text. The apps show it only for about 2-3 seconds. For important messages use `command.dialog` |
 | x.command.dialog | Show a dialog that stays until it is closed | `Header\|Text`, without `\|` the header is "ioBroker" |
@@ -182,6 +229,9 @@ Web browsers may block playback that is started without a click in the tab (auto
 | Volume and mute have no effect on the TV | The Emby apps for Android TV (NVIDIA Shield, Fire TV) ignore these commands, see [Tested clients](#tested-clients). |
 | A message disappears after 2-3 seconds | That is decided by the app. Use `command.dialog` or `sendTo` without `timeoutMs`, see [Messages from scripts](#messages-from-scripts-sendto). |
 | `media.state` jumps to `idle` between two episodes | Increase *Delay before "paused" / "idle"*. |
+| Log: `nothing found for "…"` | Check the spelling, or start the item by its id (`media.itemId` of a device that played it, or the number at the end of the item's address in the Emby web interface). Albums are only found if the songs have album tags. |
+| Started in the Emby web interface, but it stays paused | Browsers only play sound after a click on the page. Click once in the Emby tab (or press play there), then the commands work. |
+| `media.elapsed` / `command.seek` lag behind or `forward` does nothing in the web interface | While the web interface converts music, it reports no position and cannot jump. The adapter then counts the time from when it sees the playback start. |
 | Old devices pile up | Delete them in Emby (*Settings > Devices*) or set *Remove inactive devices after (days)*. |
 
 ## Credits
@@ -194,6 +244,14 @@ This adapter would not have been possible without the great work of @thewhobox <
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 3.2.0 (2026-12-05)
+- (Schimi1983) Start something on a device by name or id: commands playTitle, playPlaylist (with selection list), playAlbum, playArtist and playShuffled; new state server.playlists
+- (Schimi1983) Playback position (media.elapsed, command.seek) counts on every second while playing
+- (Schimi1983) New states media.repeat and media.shuffle (writable), media.artist, media.album, media.episode, media.itemId, server.activeDevices and server.playingDevices; new buttons volumeUp, volumeDown, forward (30 s) and rewind (10 s), sent as a jump because the Emby apps ignore the fast-forward command
+- (Schimi1983) Object names in all 11 languages, corrected description texts (nl, pl, uk)
+- (Schimi1983) After a lost connection the adapter reconnects after 5 s (doubled up to 60 s) and logs only the first failure as warning
+- (Schimi1983) German manual in docs/de/README.md
+
 ### 3.1.2 (2026-11-17)
 - (Schimi1983) Repository checker suggestions: @iobroker/testing updated to 6.3.2, .vscode/settings.json with JSON schemas added
 - (Schimi1983) README rewritten for users without technical background (quick start, settings with recommendations, problem solving); texts of the settings page made clearer in all languages
@@ -212,31 +270,6 @@ This adapter would not have been possible without the great work of @thewhobox <
 - (Schimi1983) New states info.deviceId and info.sessionId; several sessions of one client (e.g. browser tabs) are shown as one device
 - (Schimi1983) Objects that older versions created for ioBroker connections (other instances, version 1.3.0) are removed and no longer created
 - (Schimi1983) Integration test against a mock Emby server added
-
-### 2.0.0 (2026-10-29)
-- (copilot) Adapter requires node.js >= 22.19.0 now
-- (Schimi1983) Connection is re-established after the server closes it (e.g. server restart), KeepAlive is sent, info.connection reflects the real state
-- (Schimi1983) Only "Sessions" messages are processed as sessions, invalid messages no longer cause errors
-- (Schimi1983) Fixed command.volume (always failed), command.unmute is created for clients reporting "Unmute"
-- (Schimi1983) Messages and dialogs with quotes or line breaks work now
-- (Schimi1983) Commands use https if SSL is enabled, API key is sent as header and no longer logged
-- (Schimi1983) API key is stored encrypted, an existing key is converted automatically (one restart)
-- (Schimi1983) New states info.online and info.lastActivity per session; sessions that disappear are reset to idle
-- (Schimi1983) Current sessions are read via REST right after connecting, the server pushes them only on the next change
-- (Schimi1983) Sessions are polled every 60 s (configurable) to keep info.lastActivity current
-- (Schimi1983) Optional cleanup: objects of clients deleted in Emby (default on) or inactive for a configurable number of days (default off) are removed
-- (Schimi1983) Object types of buttons fixed, empty numbers are written as null, states are only written on change
-- (Schimi1983) Dependencies "request" and "websocket" replaced by native fetch and WebSocket
-- (Schimi1983) API key is entered in a password field
-- (Schimi1983) The adapter no longer shows up as its own device, it connects with a device ID per instance
-- (Schimi1983) Objects of an old session are removed when the same client connects with a new session ID
-- (Schimi1983) Command states are created as soon as a client reports remote control support, not only on adapter start
-- (Schimi1983) Device names follow the display name set in the Emby dashboard; REST calls use the adapter's device ID so they do not appear as an extra client
-- (Schimi1983) README updated: configuration, all objects, broken CodeQL badge removed
-- (Schimi1983) Admin UI migrated to jsonConfig (based on #275), API key is entered in a password field, short-form i18n files
-- (GermanBluefox) Dependencies updated (@iobroker/adapter-core 3.4.3)
-- (GermanBluefox) Package content defined via "files" in package.json, tsconfig added for type checking
-- (GermanBluefox) The adapter was refactored to TypeScript
 
 ## License
 

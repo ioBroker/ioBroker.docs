@@ -1,10 +1,10 @@
 ---
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/cloud/app.md
 title: Приложение (для Android и iOS)
-lastChanged: 16.09.2026
+lastChanged: 05.12.2026
 translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
-hash: B5dr+tPzqh2KCoQSSAq45N8RY7ORYrMQ6TG5fvtHhQM=
+hash: p7G2QI+q2c5ICpdiWLtPEFQoLOCNFPEjf5YBFu+qMqo=
 ---
 # Официальное приложение
 
@@ -13,12 +13,22 @@ hash: B5dr+tPzqh2KCoQSSAq45N8RY7ORYrMQ6TG5fvtHhQM=
 - [Android](https://play.google.com/store/apps/details?id=com.iobroker.visu)
 - [iOS](https://apps.apple.com/de/app/iobroker-visu/id1673095774)
 
+Оба называются **ioBroker Visu**. Для iPhone с октября 2026 года доступна новая нативная версия, которая заменяет прежнее приложение для iOS.
+
 ## Что может делать приложение
 
 - Отображение и управление собственным интерфейсом в полноэкранном режиме: vis-2, vis, Lovelace и некоторые более старые визуализации.
 - Передайте в ioBroker данные об устройстве, например, об уровне заряда батареи.
 
-Инструкции по настройке можно найти в [приложении Visu](/docs/viz/app.md) .
+## Подключение к ioBroker
+
+Интерфейс [адаптера Devices](/docs/viz/devices.md) можно перенести в приложение с помощью **QR-кода**: адаптер показывает код, а приложение его сканирует. Как это выглядит, показано в видео [Автоматическая визуализация с адаптером Devices](https://youtu.be/C-e8j8NHdi0).
+
+Настройки более старого приложения для Android, например адреса для дома и для поездок, распознавание речи и уведомления о заряде аккумулятора, описаны на странице [Visu App](/docs/viz/app.md).
+
+## Сообщить об ошибке
+
+Ошибки и пожелания по приложению относятся к задачам (issue) в репозитории [ioBroker/Android-And-iPhone-Apps](https://github.com/ioBroker/Android-And-iPhone-Apps). Опыт работы с приложением для iPhone собирается в [тестовой ветке на форуме](https://forum.iobroker.net/topic/84963/iobroker-visu-iphone-native-app).
 
 ## Доступ из дома и в дороге
 

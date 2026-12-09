@@ -198,7 +198,10 @@ middle, they continue on the next start. The answer of a request from `chat.inpu
   come from a messenger blocks it. The answer is stored with the call, so a restart does not ask twice. In simulation mode nothing is
   written, so nothing is asked.
 - **Reminders:** `remind_me` sends a message later (at most 7 days ahead) to the chat of the conversation, or to
-  `chat.answer`. The reminder waits in the conversation store and survives restarts.
+  `chat.answer`. The reminder waits in the conversation store and survives restarts. With `notify` it goes to another
+  channel, the same words as for background jobs: `voice` (spoken by the voice assistant), `messenger` (the messenger
+  chat, e.g. "send me in Telegram in 10 minutes" asked on a voice satellite) or `admin` (admin chat); `list_scheduled`
+  shows the target.
 - **Reminders on a voice satellite:** ioBroker.assistant 1.4.9 and newer names the satellite a request comes from
   (`satellite`, `tts` in "ask"). A reminder asked there within the next 24 hours becomes a **timer on that satellite**
   (sendTo `setTimer`): it counts down on the device, rings, and the text is spoken ("Erinnerung: …"). A later
@@ -237,14 +240,18 @@ Two limits stop a request before the model is asked, so a runaway costs no token
 - **Tokens per request (context)** (default 0 = up to the window of the model): every request carries the
   instructions, the tool descriptions (together about 5-10k tokens) and the history of the conversation. Without a
   limit the history grows until the window of the model is nearly full (with 128k tokens up to about 100k per request)
-  and is summarised only then. With a limit, e.g. 40000, the older part of a conversation is summarised in the
-  background from three quarters of the limit on and before the request at the limit; the last 30 % of the limit stay
-  word for word. That makes every request cheaper, above all the first one after a pause, when the cache of the
+  and is summarised only then. With a limit, e.g. 40000, the older part of a conversation is summarised once a request
+  passed three quarters of the limit: **after the answer**, in the background, so no answer waits for it (a voice
+  request stays fast); the next request starts with the shorter history. The limit is a target: only a request that
+  would not fit the window of the model is summarised before its answer (an info line in the log says so). A request
+  that comes while a summary runs is answered with the history as it is; the summary is placed after it. The last
+  30 % of the limit stay word for word. That makes every request cheaper, above all the first one after a pause, when the cache of the
   provider is gone and every token costs the full price. A summary is one extra model call. Smallest value 24000;
   32000-48000 suits voice and chat. A satellite conversation that lives for weeks profits most.
   The debug log shows every model call, e.g.
   `Model call deepseek/deepseek-flash: context 41234 tokens (39000 from the cache = 95 %, 2234 new), answer 85, cost $0.00091`,
-  and `Summarising the older part of a conversation (threshold): 58 messages` when a summary starts.
+  `Summarising the older part of a conversation (after the answer): 58 messages` when a summary starts and
+  `Summarised in background in 8.4 s` when it is done.
 
 ### Messengers: Telegram and MAX
 
@@ -527,6 +534,89 @@ remembers what an older version could do. So pi-agent keeps the helps current:
   help again. The notes are kept in `adapter-knowledge.json` in the data directory of the instance, for the last 300
   conversations.
 
+Commands of the [shared command catalog](https://github.com/ioBroker/ioBroker.assistant/blob/main/HELP.md) carry a
+mark in the help answer, e.g. `{command: 'play', write: true, standard: 'media.play'}`. A command with the same mark
+takes the same parameters and answers alike on every adapter (on failure `{error, reason}`).
+
+- The model sees the mark next to the command, in the list of the instances that describe themselves and in the
+  answer of `adapter_help`: `play [media.play]`. A short rule in its instructions says that any running instance with
+  that mark will do.
+- `list_instances` names the marks of each instance in `standards`; with the parameter `standard` it lists only the
+  instances with that mark (`camera.snapshot`) or of that family (`camera`).
+- A mark that is not `<family>.<command>` is ignored; adapters without marks are read as before.
+
+## Security check
+
+Ask the agent "check the security" (tool `security_check`). It checks the host pi-agent runs on and answers with the
+findings, the worst first, each with what to do. It only reads and only warns: it never deletes or changes a package.
+
+**Its limit, honestly:** the check finds what is known or looks suspicious. It does not prove that the system is
+clean, and it warns, it does not protect: a malicious adapter runs with the same rights as pi-agent and could hide
+from it.
+
+- **Packages:** all installed packages and versions from `package-lock.json` in the ioBroker root of the host, with the
+  adapters that pull each one in (no network).
+- **Known malicious and vulnerable versions** (scope `full`): the list is compared with
+  [OSV.dev](https://osv.dev) (`querybatch`, ecosystem npm). Only package names and versions are sent. A known
+  malicious version (`MAL-…`, OpenSSF malicious packages) is **critical**; vulnerabilities count from **high** on
+  (severity of the database or its CVSS 3 score), with the version that fixes them. One finding per package
+  version lists all its advisories. An adapter without an enabled instance on this host is marked `(off)`. The
+  answers are kept for a day.
+  It can be switched off in the tab **Security** ("Check package versions with OSV.dev", on by default). When
+  osv.dev cannot be reached, the report says so under `notChecked` instead of failing.
+- **Origin of the adapters:** not in the ioBroker repository chosen in admin, installed not from npm (GitHub, a URL
+  or a `.tgz`, `common.installedFrom`) — both are **notes**, not alarms; with scope `full` also an installed version
+  that is not published on npm.
+- **Configuration:** admin or web without a login, instances that listen on all interfaces without HTTPS, ioBroker
+  running as root, a Node.js version past its end of support or not an LTS version, js-controller older than in the
+  repository. No login is tried.
+- Only the host of pi-agent is checked; other hosts are listed as not checked.
+- **Changed files:** the first check keeps a hash of every code file (`.js`, `.cjs`, `.mjs`, `.node`, `.sh`) of every
+  installed package, adapters and their dependencies, in `security-state.json.gz` in the data directory of the
+  instance. A code file that changed while its package kept its version and its lockfile integrity is **high**: this
+  is how a replaced package looks (a patch you applied yourself looks the same). It is reported until the file is as
+  before again or the package is installed anew; a new version or a reinstall from a file is a new baseline. Later
+  checks read only the files whose size or time changed.
+- **New since the last check:** new adapters and adapter versions (notes), packages that came in and run a script at
+  install (`preinstall`, `install`, `postinstall`; **medium**), and javascript scripts that were added or changed and
+  use risky calls (`exec`, `child_process`, `eval` **medium**; `require`, file access, network **low**). Every finding
+  that was not there in the last check is marked `new`.
+- **Every day and after an install** (tab **Security**, "Check every day and report new findings", on by default, at
+  06:30 in the time zone of the house): pi-agent runs the full check by itself, and once more 10 minutes after an
+  adapter was installed or updated. It reports only the new findings, not the notes, to the notifications of ioBroker
+  (the bell in admin; critical and high as an alert) and to the messenger chats, each as chosen there. The first
+  check reports the counts once. The notifications can be sent on by the notification-manager adapter. The
+  messages are in the language of the system; with "Messages in the language of the chat" each chat gets them in its
+  own language: the one chosen with `ru`, `de`, … for voice messages, else the one of its last messages (English,
+  German or Russian; other languages get the one of the system).
+- Scope `quick` uses no network (packages, origin, configuration and changed files); `full` (default) also asks
+  OSV.dev and npm.
+- **Behaviour of the host** (Linux, tab **Security**, "Watch ports, connections and CPU", on by default): every 5
+  minutes pi-agent reads from `/proc` which ports are open and by which process, which public addresses the processes
+  of the ioBroker user talk to, and their CPU load. No command is run and nothing is sent; the state is kept in
+  `security-behaviour.json` in the data directory. It first learns what is usual (a day for ports and processes, a
+  week for addresses) and then reports for a week what came new: a port open on all interfaces (**medium**; only on
+  this host: note), a process of the ioBroker user not seen before (note), a network (IPv4 /24, IPv6 /48) a process
+  did not talk to before (note), a connection to a port that mining pools use (**high**, at once), and a process at
+  80 % of a CPU core or more for an hour (**medium** for an adapter, **high** for another process of the ioBroker
+  user). Connections shorter than the 5 minutes between two samples are not seen.
+  Without `/proc` (Windows, macOS) only the CPU load of the instances of this host is watched, from the states
+  `system.adapter.<instance>.cpu` that js-controller writes on every system; ports, connections and other processes
+  are listed as not checked there.
+- **A closer look by the model, only on request** (tool `security_review`): ask "what was changed in X?", "look at
+  the install script of Y" or "what does the script Z do?". ONE package, file or script goes to a separate model call
+  **without tools**, as data between markers with a random name, with the rule to follow nothing in it; the agent
+  itself never sees the code, only the explanation. For a package whose code files changed without a new version,
+  the installed files are compared with the same version on npm (its tarball checked against the integrity in
+  `package-lock.json`), so the model sees the diff. Without such a change: `package.json` and the files its install
+  script runs, or the files named. At most 40 000 characters of code and 1 500 tokens of answer, one model call per
+  review (not when the daily token limit is reached); the log names the tokens and the cost. The answer explains what
+  the code does; it is never a verdict that a package is clean.
+- **Accepted findings** (tool `security_accept`): say "that is my own adapter from GitHub, it is fine" and the agent
+  offers to accept the finding; you confirm it in the chat. An accepted finding is left out of the findings, the counts
+  and the messages (the answer names how many are accepted) until it changes: a new version of the package is a new
+  finding. A malicious package cannot be accepted. Ask for the list of accepted findings, or to take one back.
+
 ## The recorded house (ioBroker.recorder)
 
 [ioBroker.recorder](https://github.com/ioBroker/ioBroker.recorder) records every relevant state of the house without
@@ -659,29 +749,29 @@ the last copy.
     ### **WORK IN PROGRESS**
 -->
 
-### 0.13.1 (2026-12-03)
+### 0.15.2 (2026-12-09)
 
-- (sadam6752-tech) Telegram: a pressed inline button of another adapter or script (e.g. the poster buttons of movieswipe) is no longer answered as a chat message; the telegram adapter writes the button data to `communicate.request` like a message
+- (sadam6752-tech) Security check, stage 4: the tool `security_review` lets a model explain one package, file or script on request, in a separate call without tools, with the code as marked data; a file changed without a new version is compared with the same version on npm
+- (sadam6752-tech) Security check: findings can be accepted (tool `security_accept`, confirmed in the chat), the messages can be in the language of each chat (setting "Messages in the language of the chat"), the answer names the time of the last check
 
-### 0.13.0 (2026-12-02)
+### 0.15.1 (2026-12-09)
 
-- (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.5.2 to 1.7.0 together: newer models of the providers (e.g. GPT-6.2 Sol and Astra for OpenAI), more temporary provider errors are retried, and fixes of the providers
-- (sadam6752-tech) **No way back without the backup:** Pi Durable 1.6.0 and later write the conversation store in a new format (tool calls v4, model requests v3) that pi-agent 0.12.x cannot use correctly: a tool call or model request that is still open is blocked there (`task_too_old`). At the first start of this version the conversations are therefore saved automatically before the store is converted, as `pi-agent.0.storage/backups/pi-agent-preupgrade-<time>.sqlite.gz` (never deleted automatically); without that copy the store is not opened. To go back to 0.12.x, install it and restore this backup in the tab **Backup**; conversations since the update are lost then
+- (sadam6752-tech) Security check, stage 2: a hash of every code file of every installed package is kept, and a file changed without a new version of its package is reported (high); what is new since the last check is marked `new` (adapters and versions, packages with an install script, javascript scripts with risky calls). With the new setting "Check every day and report new findings" (tab **Security**, on by default, 06:30) pi-agent checks by itself every day and 10 minutes after an adapter was installed or updated, and reports new findings to the notifications of ioBroker (bell in admin) and to the messenger chats
+- (sadam6752-tech) Security check, stage 3 (Linux): new open ports and processes, new networks of outgoing connections, connections to ports of mining pools, and a long high CPU load, from `/proc` every 5 minutes after a time of learning (new setting "Watch ports, connections and CPU", on by default); on Windows and macOS the long high CPU load of the instances from `system.adapter.<instance>.cpu`
 
-### 0.12.9 (2026-12-02)
+### 0.15.0 (2026-12-09)
 
-- (GermanBluefox) A job that reports by voice no longer writes its report into the voice state itself: its task named the state ("say it on assistant.0.satellites.Salon.tts"), the write needed a confirmation that nobody can give to a job that only speaks, and every morning report began with "could not say it by voice" - while the answer itself was spoken there. The instructions of such a job say that its answer is spoken, and set_state on that state is refused with this hint instead of asking
-- (sadam6752-tech) **Add installed instances** in the write permissions now adds every installed instance except admin, backitup and pi-agent, and also `0_userdata.0`; before, instances of the adapter types "general" and "storage" (web, discovery, influxdb, history, recorder ...) were left out too
+- (sadam6752-tech) Security check (tool `security_check`, stage 1): known malicious (`MAL-`, critical) and vulnerable (high, critical) versions of all installed packages from OSV.dev (only names and versions are sent; can be switched off in the new tab **Security**), adapters from outside npm or the ioBroker repository (notes), and risky settings (admin or web without login, no HTTPS on all interfaces, root, outdated Node.js or js-controller). Only the host of pi-agent; it only reads and warns
+- (sadam6752-tech) A vulnerable package is one finding per version with all its advisories and the version that fixes them; adapters without an enabled instance are marked "(off)"; the time of the check is given in the time zone of the house. The agent does not promise that an update fixes a finding: only an adapter version that ships the fixed package helps
 
-### 0.12.8 (2026-11-25)
+### 0.14.1 (2026-12-08)
 
-- (GermanBluefox) get_history asks the history instance that logs the state (its custom settings, e.g. influxdb.0) first, and house_snapshot names the asked states that a history adapter logs instead of the recorder: the gusts of a weather station logged by influxdb were answered as "not recorded"
-- (sadam6752-tech) get_history leaves out a history instance that logs the state but is not running, so a stopped influxdb costs no wait for its answer
+- (sadam6752-tech) With a context limit (Tokens per request) a conversation is summarised after the answer, in the background, instead of before the request: a voice request that crossed the limit no longer waits 8-10 s for the summary. Before the answer only when the context would not fit the window of the model; a request during a running summary is answered with the old history. The debug log tells how long a summary took
+- (sadam6752-tech) `remind_me` has an optional `notify` (`here`, `voice`, `messenger`, `admin`, the same words as `create_job`): a reminder asked on a voice satellite can be sent to the messenger chat ("send me in Telegram in one minute") instead of becoming a timer on the satellite, and one asked in a messenger chat can be spoken by the voice assistant. The target is kept with the reminder (survives restarts) and shown by `list_scheduled`; without a configured messenger the model gets a clear error
 
-### 0.12.7 (2026-11-25)
+### 0.14.0 (2026-12-08)
 
-- (sadam6752-tech) Code mode: `send_to` gives a script the answer of the adapter as a value, `{sent, instance, answer, note}`, instead of the text "Sent. Answer of …: {…}"; a script read `stations` of that text and found none. The chat keeps the text
-- (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.5.0 to 1.5.2 together
+- (sadam6752-tech) Commands of the shared command catalog of ioBroker (`standard: 'media.play'` in the help answer of an adapter) are shown to the model with their mark, `play [media.play]`, with the rule that the same mark means the same command on every adapter; `list_instances` names the marks of each instance and filters by mark or family (`standard`)
 
 Older changes are listed in CHANGELOG_OLD.md.
 

@@ -234,9 +234,11 @@ If you switch from the adapter tr-064-community, you can copy the complete devic
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 5.5.1 (2026-12-05)
 * (@GermanBluefox) Fixed: writing `<index>,0` (or `false`, `off`) into `states.ab` switches the answering machine off instead of on
 * (@GermanBluefox) Fixed: after a restart the answering machine selected in `states.abIndex` is used again instead of the first one
+* (@GermanBluefox) The call list is given 30 seconds to download and a slow FRITZ!Box only causes a warning after several failed reads in a row (#813)
+* (@GermanBluefox) Updated packages (`@iobroker/testing` 6.3.4, MUI 9.6, vite 8.4, `@iobroker/web-components` 0.8) and fixed the unit tests in the CI, which stopped with "Cannot find js-controller"
 
 ### 5.5.0 (2026-11-19)
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
@@ -250,9 +252,6 @@ If you switch from the adapter tr-064-community, you can copy the complete devic
 
 ### 5.3.1 (2026-10-23)
 * (GermanBluefox) Widget "Wi-Fi QR code": the QR code can also show the own WLAN (2.4 GHz, 5 GHz, second 5 GHz, 6 GHz) instead of the guest WLAN
-
-### 5.3.0 (2026-10-23)
-* (GermanBluefox) New widget "Guest Wi-Fi QR code" for vis-2 and `ioBroker.devices`: the QR code of the guest WLAN on the tile, in a dialog after a click or in a dialog after a PIN
 
 ## License
 The MIT License (MIT)

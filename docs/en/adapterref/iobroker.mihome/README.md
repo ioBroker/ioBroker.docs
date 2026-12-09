@@ -165,6 +165,9 @@ The following list does not claim to be complete:
 -->
 
 ## Changelog
+### 2.0.3 (2026-12-05)
+* (@GermanBluefox) The used UDP port is reported to js-controller 8, which warns when a port is used twice
+
 ### 2.0.2 (2026-11-21)
 * (@GermanBluefox) Raised the minimal admin version to 7.6.17
 * (@GermanBluefox) Added Ukrainian translations
@@ -182,9 +185,6 @@ The following list does not claim to be complete:
 * (drtsb) Added two new aqara devices and some missing icons
 * (VLGorskij) fixed the error messages for some states
 * (Apollon77) Catch some errors reported by Sentry and users
-
-### 1.3.7 (2021-01-22)
-* (Apollon77) Prevent a crash case (Sentry IOBROKER-MIHOME-A)
 
 ## License
 The MIT License (MIT)

@@ -160,6 +160,9 @@ The adapter automatically repairs known Tesla firmware JSON defects (bare `nan` 
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 1.3.6 (2026-12-07)
+- Dependency updates
+
 ### 1.3.5 (2026-11-10)
 - Dependency updates
 
@@ -171,9 +174,6 @@ The adapter automatically repairs known Tesla firmware JSON defects (bare `nan` 
 - Dependency updates
 
 ### 1.3.2 (2026-09-04)
-- Dependency updates
-
-### 1.3.1 (2026-08-14)
 - Dependency updates
 
 ## License

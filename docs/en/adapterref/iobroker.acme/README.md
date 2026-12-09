@@ -118,6 +118,8 @@ The values are public by design - they are served over plain HTTP to anyone who 
 
 Various DNS-01 challenge plugins are implemented for popular domain hosting platforms.
 
+For Hostinger, create an API token in hPanel under API and enter it in the DNS-01 token field.
+
 #### References
 
 See [AMCS.js](https://www.npmjs.com/package/acme) for more details.
@@ -128,9 +130,13 @@ See [AMCS.js](https://www.npmjs.com/package/acme) for more details.
 -->
 
 ## Changelog
-
 ### **WORK IN PROGRESS**
+- (@GermanBluefox) Added DNS-01 support for Hostinger (#438)
+
+### 5.1.0 (2026-12-05)
+- (@GermanBluefox) The port of the own HTTP-01 challenge server is reported to the used resources registry of js-controller 8 as a port the instance possibly occupies (`common.declareUsedResources: true`)
 - (copilot) Adapter requires node.js >= 22.19.0 now
+
 ### 5.0.2 (2026-09-08)
 - (@GermanBluefox) HTTP-01 challenges are now published in `acme.<instance>.info.httpChallenges` so `web`/`admin` can serve them; adapters on port 80 are only stopped when nothing answers there (#85)
 - (@GermanBluefox) Added the "HTTP-01 challenge delivery" setting to choose between automatic, an own challenge server, and an external responder
@@ -154,12 +160,6 @@ See [AMCS.js](https://www.npmjs.com/package/acme) for more details.
 ### 3.0.2 (2026-03-10)
 - (@GermanBluefox) Correcting configuration dialog
 - (@GermanBluefox) Added tests for the GUI component
-
-### 3.0.0 (2026-03-05)
-- (lubepi) BREAKING: DNS-01 credentials are encrypted now. You might have to reenter them once after upgrading the aadapter. 
-- (copilot) Adapter requires admin >= 7.7.22 now
-- (lubepi) Added support for Netcup DNS-01 challenge 
-- (@GermanBluefox) Optimisations on log output and error handling
 
 ## License
 

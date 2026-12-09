@@ -147,6 +147,12 @@ A card with an RSS feed: image, headline and teaser per entry, scrollable. The f
 
 A media player card: title, artist, cover, play/pause, previous/next, shuffle, mute, a volume slider and the elapsed/total time bar. Every element is bound to its own object, so the widget works with any player adapter — Sonos, Squeezebox, Alexa and so on. Elements whose object is left empty are not shown.
 
+## About the JAEGER design
+The JAEGER design was developed by Dr.-Ing. Marc Jäger, [JAEGER Wohn- & Gebäudeintelligenz](https://www.jwgi.de/), an engineering office for electrical planning and smart home system integration. Examples from real projects and the latest changes (in German):
+
+- [Smart home visualisation in JAEGER design](https://www.jwgi.de/systemintegration/visualisierung/)
+- [What's new in the vis-2 widgets](https://www.jwgi.de/wissen/jaeger-design-iobroker-vis-2-widgets-neuerungen/)
+
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**

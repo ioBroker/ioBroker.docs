@@ -297,6 +297,15 @@ If you move a channel to a different group, disable a Shelly channel, or delete 
 
 ## Changelog
 
+### 0.10.4 (2026-12-09)
+- Fix: MQTT now reconnects automatically after the Victron GX broker briefly refuses the connection (Not authorized) following a restart or update of the GX
+
+### 0.10.3 (2026-12-08)
+- Fix: CAN-bus BMS batteries without serial (e.g. Pylontech) are now created; battery SOH, charge limits and more alarms added; derived values (cell min/max, total power, active phase) are only written on change; Modbus reconnects automatically after the GX was restarted
+
+### 0.10.2 (2026-12-08)
+- Update mqtt to 5.16.1 and dev dependencies (@iobroker/testing 6.3.4, @types/node 22.20.5); repository cleanup.
+
 ### 0.10.1 (2026-10-07)
 - Fix: orphan cleanup no longer deletes active device folders when one serial is exposed by several services (e.g. Shelly as switch + acload) and clears stale caches after deletions (fixes repeated 'has no existing object' warnings). The sweep now waits until all device commits have settled. Update mqtt to 5.16.0 (security fixes) and @iobroker/testing to 6.2.2, add Node.js 26 to the CI matrix.
 

@@ -159,17 +159,26 @@ The buzzer command follows Tasmota's format: `tone,duration,count,frequency`
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
-- (ticaki) TFT 6.2.0 is now the stable version (eu, us-l, us-p)
+- (ticaki) icon fields of page items and screensaver items (incl. MR icons) can use a datapoint - its value (icon name or text) is shown and a change redraws; a font suffix `¬<id>` at the end of the value overrides the font size
+
+### 2.9.0 (2026-12-06)
+- (ticaki) new page item kind "list" for grid pages, cardEntities and cardSchedule: one read-only item per matching state, labelled with the name of its device - battery overview (value.battery / lowbat) or states of chosen roles; rooms "-all-" (default), chosen rooms or none (no room restriction, narrow it with the path filter); filter by min/max, max. count and path, sorted and filtered when the page opens
+- (ticaki) page item dialog: the kind is chosen with the tabs Standard | Special and a selection (device with details, Alexa timer, list)
+- (ticaki) device with details: masks for icloud, matter, sonos, alexa2, homepilot20, nuki-extended, tuya and wled - a matter device is the folder of its node, homepilot20 takes the device name from the state `name`, alexa2 has separate masks for Echo and smart home devices
+- (ticaki) cardThermo2: the heating circuit of an item is respected for state, navigation, raw and device items and for empty slots - before they showed up for every circuit and caused extra pages
+- (ticaki) screensaver: indicators, favorite and left items no longer send texts the display does not show - fewer display updates
+
+### 2.8.0 (2026-12-04)
 - (ticaki) screensaver items: the date format "Custom (JSON)" can now be selected, works without expert mode and reports invalid input
 - (ticaki) adapter crash fixed when several panels changed pages at the same time
-- (ticaki) memory leak fixed: removed pages were kept in an internal list after every page change
-- (ticaki) less CPU load on value updates
 - (ticaki) web panel: heating circuits of cardThermo2 can be selected
 - (ticaki) web panel: tapping the mode text of cardThermo2 no longer sets the maximum temperature
 - (ticaki) cardThermo2: headline of a circuit with a multilingual channel name
 - (ticaki) cardThermo2: automatic items of a circuit no longer appear under the previous circuit after a circuit made of single states
 - (@GermanBluefox) the used ports (MQTT server, web panels) are reported to js-controller 8, which warns when a port is used twice
 - (ticaki) cardThermo2: default heating circuit per page, a page link can open another circuit
+- (ticaki) screensaver: values computed by a read function (e.g. date calculations) are now refreshed at least every hour
+- (ticaki) optimizations
 
 ### 2.7.1 (2026-11-30)
 - (ticaki) much faster adapter start, especially with many objects and several panels
@@ -209,30 +218,6 @@ The buzzer command follows Tasmota's format: `tone,duration,count,frequency`
 - (ticaki) Alexa timer: the screensaver can show the timers of an Echo device (alexa2) instead of the clock (new source "Alexa timer (alexa2)" in the time dialog), and page items get the kind "Alexa timer" - shows the running or ringing timer, starts a timer by text command and stops the shown one; needs the alexa2 option "Automatically query activity on device interaction"
 - (ticaki) Alexa timer page item: can show an alarm of the Echo device instead ("Show: Alarm") - the next active alarm or a specific one as HH:MM with On/Off, the time of a specific alarm can be changed while it is off
 - (ticaki) page item dialog: a channel without states whose role needs no data points (e.g. level.timer = internal timer) is no longer marked as faulty - "Apply" instead of "Details..." - and the adapter no longer logs "Dont finds states" warnings for it
-
-### 2.5.1 (2026-11-21)
-- (ticaki) the panel's own states `cmd.power1`, `cmd.power2` and the new button `cmd.TasmotaRestart` can be selected as data points (e.g. screensaver indicator) - they show and switch the relays / restart Tasmota
-- (ticaki) fixed the wrong translations of the state name `safeboot` (fr, es, pt, ru, uk)
-
-### 2.5.0 (2026-11-21)
-- (ticaki) beta TFT 6.2.0, notification popup: new option `largeIcon` - big icon, one text line and up to two icon buttons (`buttonLeftIcon`/`buttonRightIcon`); older TFTs show the classic popup, without `largeIcon` nothing changes; the admin icon tab can filter these icons; `cmd.pagePopup.textSize` lists the available fonts and also accepts 0 and 8 (96 px clock font)
-- (ticaki) screensaver: the long press of an indicator is sent when the finger is lifted (TFT 6.2.0 and web panel), after 500 ms the clock blinks yellow/green as a sign to let go; only indicators with a long press action detect it, new long press option "only trigger the state" - **note:** whoever used `buttons.indicatorLong-N` without a long press action must choose this option with TFT 6.2.0
-- (ticaki) screensaver: new state `cmd.screenSaver.clockBlink` and sendTo `screensaverClockBlink` let the clock blink red/white until switched off (TFT 6.2.0 and web panel)
-- (ticaki) screensaver: the info icon next to the clock can be tapped (TFT 6.2.0 and web panel) - timer and firmware icons explain themselves in a popup, the own info icon writes `buttons.infoIcon` and shows the new text `cmd.screenSaver.infoText` (font: `cmd.screenSaver.infoTextFont`); the own icon now takes precedence over the development firmware icon
-- (ticaki) screensaver notifications: background area with three new colors in the color theme (headline, text, background) and new option "background blinks" with a second color (TFT 6.2.0 and web panel); a change of prefix, unit, suffix or icon states updates them, new content is sent at most every 30 s, a notification tapped away stays hidden until the screensaver shows again
-- (ticaki) screensaver: with standby brightness 0 the first press on an indicator only wakes the display
-- (ticaki) navigation: a locked (hidden) page shows a popup "page locked" instead of silently doing nothing, arrows and swipes go on from the page shown over the simple target; admin marks hidden pages with a closed eye
-- (ticaki) navigation: reaching the long press of an arrow (0.5 s) lets heading and arrows blink yellow/green (TFT 6.2.0 and web panel, the web panel now knows the long press of the arrows too); cardThermo2 no longer repeats a held arrow, cardEntities and cardThermo2 no longer send an empty arrow press when the page loads
-- (ticaki) hardware buttons: new mode "navigation" with target next/prev/home/parent - acts like the matching arrow of the page shown, an open popup is closed first, the screensaver is never left
-- (ticaki) TFT 6.2.0: faster acknowledgement of large messages, no hanging display (0x24) after fast message sequences, more free page RAM for further features; messages bigger than the display can receive (1017 bytes) are dropped with an error log instead of hanging the display
-- (ticaki) charts: a line chart with too many points (e.g. 24 h) is thinned out instead of staying black; the bar chart of the web panel follows the axis logic of the HMI #925
-- (ticaki) web panel: shows only what the panel can by default (new option for web panel extensions), cuts long texts at the field border like the panel, a touch of the screensaver clears the notification like on the panel
-- (ticaki) web panel clone: big icons no longer overwrite the info states of the hardware panel, the hardware buttons switch the target state only once
-- (ticaki) states `cmd.pagePopup.activate`, `cmd.buttons.left`/`right` and `cmd.screenSaver.activate`: every write without ack triggers them, afterwards they are set back to `false`; `cmd.goToNavigationPoint` queues values written during a page change and executes only the newest
-- (ticaki) adapter start no longer restarts a Tasmota that is flashing a TFT
-- (tt-tom17) admin translations: 36 missing keys added to all nine translated languages (cardPower editor, navigation tabs, Tasmota tools, channel dialog), language files revised
-- (ticaki) admin translations: remaining labels of the instance settings translated, outdated texts updated, own keys so that state values shown on the panel (e.g. `true`, `sunny`) are not translated by accident; vacuum status texts corrected - fixed #928
-- (ticaki) admin: small fixes (frame of the color theme select, long press hint for TFT 6.2.0)
 
 ## License
 

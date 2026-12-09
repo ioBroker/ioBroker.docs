@@ -48,7 +48,7 @@ When a printer is switched off or temporarily unreachable, the adapter marks it 
 
 Each printer has `status`, `supplies`, `counters`, and `details` channels.
 
-- **Status:** `online` is always available; model, message, and numeric state are published when supported. An unreachable printer has state `0` (`off`), and its last readings are retained while offline. Model values use the complete `printer-make-and-model`; messages use English IPP reason/state labels.
+- **Status:** `status.unreach` is the connection indicator (`true` when offline, `false` when reachable; role `indicator.maintenance.unreach`). The existing `status.online` state remains alongside it for compatibility and is planned for removal. Model, message, and numeric state are published when supported. An unreachable printer has state `0` (`off`), and its last readings are retained while offline. Model values use the complete `printer-make-and-model`; messages use English IPP reason/state labels.
 - **Supplies:** Toner and ink levels use IPP `marker-levels` directly as percentages. Display names use recognized marker type/color labels or fall back to `Supply N`.
 - **Counters:** `pages_completed`, `impressions_completed`, and `media_sheets_completed` are created only when reported. Missing counter and detail values are cleared after a successful poll, including after a restart.
 - **Details:** Returned scalar numeric, boolean, and string attributes not already represented elsewhere are exposed, except attributes the adapter explicitly excludes (such as capability/default fields and raw marker values); arrays and objects are omitted. IDs derive from attribute names and may change for non-canonical names or collisions.
@@ -62,6 +62,10 @@ Each printer has `status`, `supplies`, `counters`, and `details` channels.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Voodoo2man) Added the `unreach` state with the new `indicator.maintenance.unreach` role alongside `online`.
+
 ### 0.4.1 (2026-11-25)
 
 - (Voodoo2man) Improved discovery across IPv4 addresses and scoped IPv6 interfaces, matched DNS-SD names case-insensitively, and combined split mDNS service records with diagnostics.

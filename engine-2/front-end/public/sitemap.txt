@@ -53,6 +53,7 @@ https://www.iobroker.com/blog/2026_11_04
 https://www.iobroker.com/blog/2026_11_30
 https://www.iobroker.com/blog/2026_12_02
 https://www.iobroker.com/blog/2026_12_04
+https://www.iobroker.com/blog/2026_12_10
 https://www.iobroker.com/docs/about/brand.md
 https://www.iobroker.com/docs/about/story.md
 https://www.iobroker.com/docs/admin/adapter.md
@@ -111,6 +112,7 @@ https://www.iobroker.com/docs/dev/adapterdev.md
 https://www.iobroker.com/docs/dev/adapterdocs.md
 https://www.iobroker.com/docs/dev/adapterdocstyleguide.md
 https://www.iobroker.com/docs/dev/adapterdoctemplate.md
+https://www.iobroker.com/docs/dev/adapterhelp.md
 https://www.iobroker.com/docs/dev/adapterjsonconfig.md
 https://www.iobroker.com/docs/dev/adapternpm.md
 https://www.iobroker.com/docs/dev/adapterpublish.md
@@ -131,6 +133,7 @@ https://www.iobroker.com/docs/dev/logging.md
 https://www.iobroker.com/docs/dev/messagebox.md
 https://www.iobroker.com/docs/dev/notifications.md
 https://www.iobroker.com/docs/dev/objectsschema.md
+https://www.iobroker.com/docs/dev/sharedcommands.md
 https://www.iobroker.com/docs/dev/stateroles.md
 https://www.iobroker.com/docs/dev/styleguideui.md
 https://www.iobroker.com/docs/dev/vscode.md
@@ -647,6 +650,7 @@ https://www.iobroker.com/adapters/micronova
 https://www.iobroker.com/adapters/midas-aquatemp
 https://www.iobroker.com/adapters/midea
 https://www.iobroker.com/adapters/miele
+https://www.iobroker.com/adapters/miele-cloud
 https://www.iobroker.com/adapters/miele-local
 https://www.iobroker.com/adapters/mielecloudservice
 https://www.iobroker.com/adapters/mihome
