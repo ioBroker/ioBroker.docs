@@ -1,4 +1,4 @@
-import { makeStyles } from '../../../../theme';
+import { darkTheme, makeStyles } from '../../../../theme';
 
 /**
  * The note and the pair of donation buttons below it share one width, so both blocks
@@ -211,10 +211,10 @@ export const useStyles = makeStyles()(theme => ({
      * why the mark stands smaller than it used to (470 px).
      */
     heroLogo: {
+        // the box of the wordmark: the picture fills it, the Christmas cap is set onto it
+        position: 'relative',
         width: '100%',
         maxWidth: '400px',
-        // the picture carries its size as an attribute now, so that the room for it is reserved
-        // before it arrives - without this the attribute would also set the height and stretch it
         height: 'auto',
         marginTop: '-12px',
         [theme.breakpoints.down('md')]: {
@@ -229,6 +229,143 @@ export const useStyles = makeStyles()(theme => ({
          */
         [theme.breakpoints.down('sm')]: {
             maxWidth: '85%',
+        },
+    },
+    heroLogoImage: {
+        display: 'block',
+        width: '100%',
+        // the picture carries its size as an attribute now, so that the room for it is reserved
+        // before it arrives - without this the attribute would also set the height and stretch it
+        height: 'auto',
+    },
+    /**
+     * The Christmas cap on the "i" of the wordmark. Everything in percent of the wordmark, so the cap
+     * stays on the dot at every size the mark is drawn in: the dot sits at 2.7 % of the width and
+     * 9.8 % of the height, the brim of the cap at 47 % / 83 % of the cap.
+     */
+    heroLogoHat: {
+        position: 'absolute',
+        width: '8.5%',
+        height: 'auto',
+        left: '-1.3%',
+        top: '-11%',
+        transform: 'rotate(14deg)',
+        transformOrigin: '47% 83%',
+        pointerEvents: 'none',
+    },
+    /**
+     * The Christmas sale, a pill above the claim: a label in the colour of the install button, the
+     * offer, and how long it runs. The banner is dark in both themes, hence `darkTheme` throughout.
+     * It stands on its own width and never widens the claim block below it.
+     */
+    saleBadge: {
+        alignSelf: 'flex-start',
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '12px',
+        maxWidth: '100%',
+        minHeight: darkTheme.custom.control.compactHeight,
+        marginBottom: '28px',
+        padding: '4px 16px 4px 4px',
+        boxSizing: 'border-box',
+        borderRadius: darkTheme.custom.radius.pill,
+        backgroundColor: darkTheme.custom.surfaces.surface,
+        boxShadow: `inset 0 0 0 1px ${darkTheme.custom.hairlineStrong}`,
+        color: darkTheme.palette.text.primary,
+        textDecoration: 'none',
+        fontFamily: theme.typography.fontFamily,
+        ...theme.custom.reading.small,
+        transition: 'background-color 0.2s ease, box-shadow 0.2s ease',
+        '&:hover': {
+            backgroundColor: darkTheme.custom.surfaces.raised,
+        },
+        '&:hover .sale-arrow': {
+            transform: 'translateX(3px)',
+        },
+        '&:focus-visible': {
+            outline: 'none',
+            boxShadow: darkTheme.custom.focusRing,
+        },
+        [theme.breakpoints.down('md')]: {
+            marginBottom: '20px',
+        },
+        [theme.breakpoints.down('sm')]: {
+            gap: '8px',
+            marginBottom: '12px',
+            padding: '3px 12px 3px 3px',
+        },
+    },
+    saleLabel: {
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '6px',
+        flexShrink: 0,
+        height: 28,
+        padding: '0 12px 0 9px',
+        borderRadius: darkTheme.custom.radius.pill,
+        backgroundColor: darkTheme.palette.secondary.main,
+        color: darkTheme.palette.secondary.contrastText,
+        fontFamily: theme.typography.h1.fontFamily,
+        ...theme.custom.reading.caption,
+        lineHeight: 1,
+        letterSpacing: '0.02em',
+        textTransform: 'uppercase',
+        whiteSpace: 'nowrap',
+        [theme.breakpoints.down('sm')]: {
+            height: 26,
+            padding: '0 10px 0 8px',
+        },
+        // below 370 px the label alone is half the pill: the crystal goes, the word stays
+        [theme.breakpoints.down(370)]: {
+            padding: '0 10px',
+            '& svg': {
+                display: 'none',
+            },
+        },
+    },
+    saleText: {
+        display: 'inline-flex',
+        flexWrap: 'wrap',
+        columnGap: '8px',
+        lineHeight: 1.3,
+    },
+    saleOffer: {
+        [theme.breakpoints.down('sm')]: {
+            display: 'none',
+        },
+    },
+    /** on a phone the pill has to stay one line, so the offer is said shorter there */
+    saleOfferShort: {
+        display: 'none',
+        [theme.breakpoints.down('sm')]: {
+            display: 'inline',
+            whiteSpace: 'nowrap',
+        },
+    },
+    /** how long the sale runs - a step back behind the offer */
+    saleWhen: {
+        color: darkTheme.custom.textMuted,
+        '&::before': {
+            content: '"·"',
+            marginRight: '8px',
+        },
+        // on a phone the pill has to stay one line: the date is in the post and on the licenses
+        [theme.breakpoints.down('sm')]: {
+            display: 'none',
+        },
+    },
+    saleArrow: {
+        display: 'inline-flex',
+        flexShrink: 0,
+        color: darkTheme.palette.primary.main,
+        // the arrow of the kit points up; turned to the right it says "leads somewhere"
+        '& svg': {
+            transform: 'rotate(90deg)',
+        },
+        transition: 'transform 0.2s ease',
+        // the pill as a whole is what is tapped; on the narrowest phones its room goes to the words
+        [theme.breakpoints.down(370)]: {
+            display: 'none',
         },
     },
     // the claim sets the width, the button below picks it up exactly
@@ -582,6 +719,16 @@ export const useStyles = makeStyles()(theme => ({
         // otherwise only a strip of it remains.
         [theme.breakpoints.between('sm', 'md')]: {
             minHeight: 'clamp(120px, 22svh, 320px)',
+        },
+    },
+    /**
+     * While the sale pill stands above the claim, the picture gives its height back on a phone: the
+     * pill takes 48 px of a banner that is balanced to end at the fold, and the picture is the one
+     * part of it that can lose height without losing meaning.
+     */
+    smallHousesImageWrapperSale: {
+        [theme.breakpoints.down('sm')]: {
+            minHeight: 'clamp(80px, calc(21svh - 48px), 142px)',
         },
     },
     smallHousesImage: {

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96">
+    <!-- the cap: up from the brim on the left, over the crown, the tip hanging down on the right -->
+    <path d="M14 74C18 42 38 13 68 10C90 8 106 22 108 46L97 48C95 36 87 30 79 32C87 45 93 59 98 74Z"
+          fill="#D42A3C"/>
+    <!-- the side under the fold lies in the shade -->
+    <path d="M79 32C87 45 93 59 98 74L85 74C83 59 79 46 71 35Z"
+          fill="#A51D2C"/>
+    <!-- light on the crown -->
+    <path d="M26 66C30 44 44 24 62 18C48 28 38 46 34 66Z"
+          fill="#E8505F"/>
+    <!-- the bobble; the fur has a thin edge, so it still stands out on a white bar -->
+    <circle cx="104" cy="52" r="12" fill="#FFFFFF" stroke="#C3D2E2" stroke-width="3"/>
+    <circle cx="106" cy="56" r="7" fill="#E3EBF3"/>
+    <!-- the fur brim -->
+    <rect x="4" y="68" width="104" height="24" rx="12" fill="#FFFFFF" stroke="#C3D2E2" stroke-width="3"/>
+    <path d="M8 84C30 90 82 90 104 84C103 89 99 92 96 92H16C12 92 9 89 8 84Z" fill="#DCE6F0"/>
+</svg>

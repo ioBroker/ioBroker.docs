@@ -200,6 +200,13 @@
             "trustAdaptersStrong": "800+",
             "trustLocalStrong": "local"
         },
+        "sale": {
+            "label": "Christmas sale",
+            "offer": "Up to 25% off licenses",
+            "offerShort": "Up to 25% off",
+            "running": "until 10 January 2027",
+            "upcoming": "from 10 December, 9:00 CET"
+        },
         "history": {
             "button": "IOBROKER HISTORY",
             "slogan_for": "PASSION",

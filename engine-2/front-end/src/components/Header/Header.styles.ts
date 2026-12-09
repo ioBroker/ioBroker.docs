@@ -40,10 +40,32 @@ export const useHeaderStyles = makeStyles<{ dark: boolean }>()((theme, { dark })
             // the 32 px mark alone was a small target on a phone
             [theme.breakpoints.down(768)]: { minWidth: 44, minHeight: 44 },
         },
+        /** the box of the mark, so the Christmas cap can be set onto it */
+        logoMark: {
+            position: 'relative' as const,
+            display: 'flex',
+            width: 32,
+            height: 32,
+        },
         logo: {
             width: 32,
             height: 32,
             cursor: 'pointer',
+        },
+        /**
+         * The Christmas cap, tilted onto the top of the ring: the fur brim lies over the dot of the
+         * "i", the tip hangs down to the right. It reaches 10 px above the mark - the bar is 64 px
+         * high and the mark sits in its middle, so there is room for it.
+         */
+        santaHat: {
+            position: 'absolute' as const,
+            width: 26,
+            height: 'auto',
+            left: 4,
+            top: -11,
+            transform: 'rotate(14deg)',
+            transformOrigin: '47% 83%',
+            pointerEvents: 'none' as const,
         },
         searchBox: {
             display: 'flex',

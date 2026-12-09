@@ -10,6 +10,12 @@ import SmallHousesGroup from '../../../../assets/img/Houses-small.webp';
 import { SupportModal } from '../../../../components/SupportModal/SupportModal';
 import { CustomButton } from '../../../../components/Button/Button';
 import { I18n } from '../../../../utils/i18n';
+import santaHat from '../../../../assets/img/santaHat.svg';
+import { Snowfall } from '../../../../components/Snowfall/Snowfall';
+import SnowflakeIcon from '../../../../components/icons/SnowflakeIcon';
+import ArrowIcon from '../../../../components/icons/ArrowIcon';
+import { CHRISTMAS_SALE, getSalePhase, isChristmasTime } from '../../../../utils/season';
+import { getLink, LICENSES_LINK } from '../../../../config/api';
 
 interface HeroSectionProps {
     sectionRef?: RefObject<HTMLElement | null>;
@@ -19,6 +25,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ sectionRef }) => {
     const { classes } = useStyles();
     const navigate = useNavigate();
     const [supportModalOpen, setSupportModalOpen] = useState(false);
+    const christmas = isChristmasTime();
+    const salePhase = getSalePhase();
 
     return (
         <Box
@@ -28,6 +36,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ sectionRef }) => {
         >
             <Box className={classes.heroBackgroundImage} />
             <Box className={classes.heroBackgroundImageOverlay} />
+            {christmas && <Snowfall />}
             <Box className={classes.heroContentWrapper}>
                 <Box className={`${classes.container} ${classes.heroContent}`}>
                     <Box className={classes.heroLeft}>
@@ -41,14 +50,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ sectionRef }) => {
                             the houses; the browser reserves the room in that ratio and draws the
                             page once.
                         */}
-                        <img
-                            src={logo}
-                            alt="ioBroker Logo"
-                            width={470}
-                            height={119}
-                            className={classes.heroLogo}
-                        />
-                        <Box className={classes.smallHousesImageWrapper}>
+                        <Box className={classes.heroLogo}>
+                            <img
+                                src={logo}
+                                alt="ioBroker Logo"
+                                width={470}
+                                height={119}
+                                className={classes.heroLogoImage}
+                            />
+                            {/* at Christmas the "i" of the wordmark wears a cap, see `utils/season.ts` */}
+                            {christmas && (
+                                <img
+                                    src={santaHat}
+                                    alt=""
+                                    className={classes.heroLogoHat}
+                                />
+                            )}
+                        </Box>
+                        <Box
+                            className={`${classes.smallHousesImageWrapper} ${salePhase ? classes.smallHousesImageWrapperSale : ''}`}
+                        >
                             <img
                                 src={SmallHousesGroup}
                                 alt="Houses"
@@ -65,6 +86,32 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ sectionRef }) => {
                             but it answers none of those questions.
                         */}
                         <Box className={classes.heroClaim}>
+                            {/*
+                                The Christmas sale, right above the claim, where the eye starts. While it
+                                is only announced, it leads to the post that explains it; once it runs,
+                                to the licenses with their Christmas prices. After its end it is gone by
+                                itself (`utils/season.ts`).
+                            */}
+                            {salePhase && (
+                                <Box
+                                    component="a"
+                                    href={salePhase === 'running' ? getLink(LICENSES_LINK) : CHRISTMAS_SALE.post}
+                                    className={classes.saleBadge}
+                                >
+                                    <span className={classes.saleLabel}>
+                                        <SnowflakeIcon style={{ width: 14, height: 14 }} />
+                                        {I18n.t('home.sale.label')}
+                                    </span>
+                                    <span className={classes.saleText}>
+                                        <span className={classes.saleOffer}>{I18n.t('home.sale.offer')}</span>
+                                        <span className={classes.saleOfferShort}>{I18n.t('home.sale.offerShort')}</span>
+                                        <span className={classes.saleWhen}>{I18n.t(`home.sale.${salePhase}`)}</span>
+                                    </span>
+                                    <span className={`${classes.saleArrow} sale-arrow`}>
+                                        <ArrowIcon />
+                                    </span>
+                                </Box>
+                            )}
                             {/* the claim is the H1 of the page: one heading, the page's subject */}
                             <Typography
                                 component="h1"

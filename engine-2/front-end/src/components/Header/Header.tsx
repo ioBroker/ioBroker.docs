@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Select, MenuItem, IconButton, Box, Menu, ListItemIcon, ListItemText, Tooltip } from '@mui/material';
 import logo from '../../assets/img/logo_net_small.svg';
+import santaHat from '../../assets/img/santaHat.svg';
 import GitHubIcon from '../icons/GitHubIcon';
 import MenuIcon from '../icons/MenuIcon';
 import PersonIcon from '../icons/PersonIcon';
@@ -25,6 +26,7 @@ import {
 import { logout } from '../../config/auth';
 import { EXTERNAL_LINKS } from '../../config/links';
 import { useNewBlogPost } from '../../utils/blogNews';
+import { isChristmasTime } from '../../utils/season';
 
 export interface HeaderProps {
     selected: string;
@@ -131,11 +133,24 @@ export const Header = ({ selected, noSearch, onLanguageUpdate, loggedIn, dark }:
                 href={getLink(HOME_LINK)}
                 className={classes.logoLink}
             >
-                <img
-                    src={logo}
-                    className={classes.logo}
-                    alt="logo"
-                />
+                <Box
+                    component="span"
+                    className={classes.logoMark}
+                >
+                    <img
+                        src={logo}
+                        className={classes.logo}
+                        alt="logo"
+                    />
+                    {/* from 1 December to Epiphany the logo wears a cap - see `utils/season.ts` */}
+                    {isChristmasTime() && (
+                        <img
+                            src={santaHat}
+                            className={classes.santaHat}
+                            alt=""
+                        />
+                    )}
+                </Box>
             </Box>
 
             {!noSearch && (

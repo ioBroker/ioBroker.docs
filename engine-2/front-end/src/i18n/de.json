@@ -200,6 +200,13 @@
             "trustAdaptersStrong": "800+",
             "trustLocalStrong": "lokal"
         },
+        "sale": {
+            "label": "Weihnachtsaktion",
+            "offer": "Bis zu 25 % Rabatt auf Lizenzen",
+            "offerShort": "Bis zu −25 %",
+            "running": "nur bis 10.01.2027",
+            "upcoming": "ab 10.12., 9:00 Uhr"
+        },
         "history": {
             "button": "IOBROKER GESCHICHTE",
             "slogan_for": "BEGEISTERUNG",

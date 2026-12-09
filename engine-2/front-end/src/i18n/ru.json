@@ -200,6 +200,13 @@
             "trustAdaptersStrong": "800+",
             "trustLocalStrong": "локально"
         },
+        "sale": {
+            "label": "Рождественская акция",
+            "offer": "Скидка до 25 % на лицензии",
+            "offerShort": "До −25 %",
+            "running": "до 10.01.2027",
+            "upcoming": "с 10.12, 9:00 (CET)"
+        },
         "history": {
             "button": "История IOBROKER",
             "slogan_for": "СТРАСТЬ",
