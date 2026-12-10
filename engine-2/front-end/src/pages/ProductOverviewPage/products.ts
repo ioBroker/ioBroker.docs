@@ -98,6 +98,22 @@ export function parseAction(product: ApiProduct): { end: Date | null; normalPric
     return { end: date && !isNaN(date.getTime()) ? date : null, normalPrice };
 }
 
+/**
+ * How much cheaper the campaign is than the normal price, e.g. `-18 %` - `null` where it is not
+ * cheaper. Rounded down, so the page never promises a cent more than the customer saves.
+ */
+export function discountLabel(price: number, normalPrice: number | null, language: string): string | null {
+    if (!normalPrice || !(price < normalPrice)) {
+        return null;
+    }
+    // the small addition keeps an exact 25 % from becoming 24 % by the float error of the division
+    const percent = Math.floor((1 - price / normalPrice) * 100 + 1e-6);
+
+    return percent > 0
+        ? (-percent / 100).toLocaleString(language === 'en' ? 'en-GB' : language, { style: 'percent' })
+        : null;
+}
+
 /** A campaign that has run out is not sold any more, even though the API still delivers the row */
 export function isOffered(product: ApiProduct): boolean {
     const { end } = parseAction(product);

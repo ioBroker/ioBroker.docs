@@ -6,13 +6,14 @@ import ArrowIconSvg from '../../assets/img/arrowIcon.svg';
 import { sectionHeadingSx, useStyles } from './ProductOverviewPage.styles';
 import { SectionTitle } from '../../components/SectionTitle/SectionTitle';
 import { I18n } from '../../utils/i18n';
-import ProductCard, { type CardFeature, type CardOption } from './ProductCard';
+import ProductCard, { type CardFeature, type CardOption, type ProductCardProps } from './ProductCard';
 import FaqSection, { type FaqGroup } from './FaqSection';
 import LinkedText from './LinkedText';
 import {
     DURATION_LABEL,
     UNLIMITED_DATAPOINTS,
     type ApiProduct,
+    discountLabel,
     fetchProducts,
     findByPrefix,
     findProduct,
@@ -158,10 +159,10 @@ const ProductOverviewPage = (): React.ReactNode => {
         }));
 
     /**
-     * What a card says about a running campaign: until when it lasts, and what the product costs
-     * again afterwards. Nothing is shown for a product that is not on offer.
+     * What a card says about a running campaign: until when it lasts, what the product costs again
+     * afterwards and how much that saves. Nothing is shown for a product that is not on offer.
      */
-    const campaignOf = (product: ApiProduct | undefined): { until: string; normalLabel?: string } | undefined => {
+    const campaignOf = (product: ApiProduct | undefined): ProductCardProps['campaign'] => {
         if (!product) {
             return undefined;
         }
@@ -172,6 +173,7 @@ const ProductOverviewPage = (): React.ReactNode => {
         return {
             until: t('campaign', end.toLocaleDateString(language)),
             normalLabel: normalPrice ? price(normalPrice) : undefined,
+            discount: discountLabel(product.price, normalPrice, language) ?? undefined,
         };
     };
 
