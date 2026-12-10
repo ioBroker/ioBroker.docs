@@ -65,6 +65,7 @@ function structuredData(
             name: 'ioBroker',
             url: `${origin}/`,
             logo: `${origin}/brand/iobroker-bildmarke-512.png`,
+            image: picture,
             description,
             sameAs: [
                 'https://github.com/ioBroker',
@@ -412,6 +413,7 @@ export function describePage(pathname: string, lang: Languages, publicDir: strin
         kind: 'plain',
         title: text(PLAIN_PAGES[route], lang) || 'ioBroker',
         description: text(PLAIN_DESCRIPTIONS[route], lang),
+        ...(route === '/' ? { image: homeImage(lang), imageWide: true } : {}),
     };
 }
 
@@ -733,6 +735,19 @@ const OG_LOCALES: Record<Languages, string> = { de: 'de_DE', en: 'en_GB', ru: 'r
  */
 const DEFAULT_IMAGE = '/og-default-2026-09.png';
 
+/**
+ * The picture of the home page, one per language: the headline of the hero section on a dark card
+ * with the logo and a vis-2 tablet, 1200 by 630.
+ *
+ * Until 10.12.2026 the home page had only the default card with the bare logo, and Google took the
+ * houses of the hero section for its previews instead - a transparent picture that looks washed out
+ * on a white result page. `og:image` is only a hint to Google; a card that shows the product makes it
+ * more likely that Google takes it. Named after the month it was drawn in, like `DEFAULT_IMAGE`.
+ */
+export function homeImage(lang: Languages): string {
+    return `/og-home-2026-12-${lang}.jpg`;
+}
+
 export interface RenderRequest {
     /** the contents of index.html */
     shell: string;
@@ -843,9 +858,14 @@ export function renderPage(request: RenderRequest): RenderResult {
      */
     const head = [
         description ? `<meta data-prerender name="description" content="${escapeHtml(description)}">` : '',
+        /*
+         * `max-image-preview:large` lets Google show the picture of a page as a large preview - in
+         * the AI overviews and in Discover - and not only as a thumbnail. Since 10.12.2026.
+         */
         indexable
             ? `<link data-prerender rel="canonical" href="${escapeHtml(canonical)}">`
             : '<meta data-prerender name="robots" content="noindex, follow">',
+        indexable ? '<meta data-prerender name="robots" content="max-image-preview:large">' : '',
         // the same page in the other languages, and the one to take when none of them fits
         ...(indexable
             ? [

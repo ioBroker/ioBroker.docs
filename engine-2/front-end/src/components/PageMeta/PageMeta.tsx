@@ -109,12 +109,11 @@ export default function PageMeta({
                     content={description}
                 />
             )}
-            {noindex ? (
-                <meta
-                    name="robots"
-                    content="noindex, follow"
-                />
-            ) : null}
+            {/* the same as the server writes: large previews allowed wherever the page may be indexed */}
+            <meta
+                name="robots"
+                content={noindex ? 'noindex, follow' : 'max-image-preview:large'}
+            />
             {!!canonical && (
                 <link
                     rel="canonical"

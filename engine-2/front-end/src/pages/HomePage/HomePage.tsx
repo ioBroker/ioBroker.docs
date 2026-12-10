@@ -22,6 +22,9 @@ export const HomePage: React.FC = () => {
             <PageMeta
                 title={I18n.t('seo.home.title')}
                 description={I18n.t('seo.home.description')}
+                // the same file the server names (`homeImage` in `src/lib/prerender.ts`)
+                image={`/og-home-2026-12-${I18n.getLanguage()}.jpg`}
+                imageWide
             />
             <HeroSection sectionRef={sectionRef} />
             <Divider
