@@ -394,6 +394,9 @@ IOB_URL=http://192.168.178.45:8082 npm run start  # an ioBroker on another machi
     ### **WORK IN PROGRESS**
 -->
 ## Changelog
+### 2.20.18 (2026-12-11)
+* (@GermanBluefox) admin shows where the views use states (message `getStateUsages`); its links open the editor at the widget
+
 ### 2.20.17 (2026-12-06)
 * (@GermanBluefox) The meter gauge (`tplJqplotGauge`) is laid out as the jqPlot widget did it again. Since it is drawn as SVG, it scaled a drawing of 460x280 into the widget: radii set in px, such as those of the colored bands, shrank with a smaller widget, so it looked like a small gauge inside a big one, and the title was written into the ring with `<br>` shown as text. The gauge is drawn in px of the real size now, with the title as HTML above it; the ticks run from min to max with small ticks between them, and the faint shadow of jqPlot is back (a shadow transparency of 0 turns it off)
 * (@GermanBluefox) The label of an input field (`tplValueInput`) with the look `outlined` - the one of every field that has no look set - is no longer cut off at the top, whatever the height of the widget. The look `filled` can be selected; the list offered `standard` twice
@@ -413,9 +416,6 @@ IOB_URL=http://192.168.178.45:8082 npm run start  # an ioBroker on another machi
 ### 2.20.14 (2026-12-01)
 * (@GermanBluefox) A view in a jQui dialog, in tabs or in "View in widget" keeps the colors and the theme of a surrounding layout such as jaeger-design. Until now such a view used the standard theme of the project, so Material switches in a popup showed the standard blue instead of the theme color
 * (@GermanBluefox) Standard widget "List": every row can set its decimals. Until now a number was always rounded to one place, so a cell voltage of 3.015 V was shown as 3.0 V (#753)
-
-### 2.20.13 (2026-11-28)
-* (@GermanBluefox) The version 2.20.12 was not published, because its build failed in the type check; its changes come with this version
 
 ## License
  Copyright (c) 2021-2026 Denis Haev, https://github.com/GermanBluefox <dogafox@gmail.com>,

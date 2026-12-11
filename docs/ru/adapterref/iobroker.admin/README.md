@@ -174,10 +174,17 @@ IP-адрес с которого доступен драйвер (поддер�
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (@GermanBluefox) Shows where states and objects are used (tab "Usage", markers and filter in the objects tab, warning before deleting)
+- (@GermanBluefox) Sentry no longer sends a session on every page load (session tracking off, only errors are reported)
+
+### 8.3.27 (2026-12-10)
 - (@GermanBluefox) Symbol in the menu while an AI client accesses ioBroker over MCP (#3783)
 - (@GermanBluefox) No backup hint in Docker if BackItUp is not installed
+- (@GermanBluefox) Warn and require confirmation when installing a listed adapter from a different GitHub repository (fork) (#3774)
 - (@GermanBluefox) Booleans show the texts of `common.states` with the keys "0"/"1" in the objects tab and in the value editor (#3771, #3772)
 - (@GermanBluefox) Fixed German translation of "Create a copy" (#3788)
+- (@ofri-peretz) Log search: a compressed log file that disappears while it is read no longer crashes the adapter
+- (@GermanBluefox) Role `indicator.maintenance.unreach` in the object editor (#3792)
 
 ### 8.3.26 (2026-12-04)
 - (@GermanBluefox) Audit log: icons of the adapters and users
@@ -205,9 +212,6 @@ IP-адрес с которого доступен драйвер (поддер�
 - (@oweitman) Object edit dialog: a dialog edits `common.states` of number, string and boolean states, checked against `min`, `max` and `step` (#3770)
 - (@GermanBluefox) Improved authentication
 - (@GermanBluefox) New tab "Audit log": installed, updated and deleted adapters and instances and their changed settings, from the js-controller with audit log (#3775)
-
-### 8.3.22 (2026-11-29)
-- (@GermanBluefox) Updated `@iobroker/legacy-testing` to 4.0.2: the GUI tests work again with js-controller 8 (8.3.20 and 8.3.21 were not published because of the tests)
 
 ## License
 

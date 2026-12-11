@@ -39,6 +39,9 @@ The **mitsubishi-local-control** adapter integrates Mitsubishi Electric air cond
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 2.0.1 (2026-12-10)
+
+- (Black-Thunder) Added an `unreachable` state per device for ioBroker type detection (#147).
 
 ### 2.0.0 (2026-10-02)
 
@@ -57,10 +60,6 @@ The **mitsubishi-local-control** adapter integrates Mitsubishi Electric air cond
 ### 1.0.4 (2026-01-11)
 
 - (Black-Thunder) Dependencies were updated
-
-### 1.0.3 (2025-12-29)
-
-- (Black-Thunder) Cleaned up some code
 
 ## Acknowledgements
 

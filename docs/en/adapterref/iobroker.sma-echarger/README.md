@@ -60,6 +60,9 @@ This adapter connects your [**SMA eCharger**](https://www.sma.de/produkte/ladelo
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.5.3 (2026-12-10)
+* (SpongeTroN86) Updated `Control.inverterMaxPower` (`Parameter.Inverter.WMax`) value range to support negative values (down to `-11000` W / `-1380` W) required since SMA eCharger firmware `2.7.33.R`
+
 ### 0.5.2 (2026-11-29)
 * (SpongeTroN86) Fixed integration test setup by updating `@iobroker/testing` / setting `JS_CONTROLLER_VERSION`
 * (SpongeTroN86) Sanitized parameter object IDs strictly to `[a-zA-Z0-9_-]` per segment while preserving channel hierarchy

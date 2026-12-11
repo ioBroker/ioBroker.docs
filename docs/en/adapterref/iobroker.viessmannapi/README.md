@@ -16,91 +16,93 @@
 
 Adapter for Viessmannapi
 
-**Man benötigt eine ClientID von der Viessmann API**
-https://app.developer.viessmann-climatesolutions.com/ besuchen und eine Client ID mit diesen Optionen erstellen:
+**This adapter uses Sentry libraries to automatically report exceptions and code errors to the developers.** For more details and for information how to disable the error reporting see [Sentry-Plugin Documentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)! Sentry reporting is used starting with js-controller 3.0.
+
+**A client ID for the Viessmann API is required**
+Visit https://app.developer.viessmann-climatesolutions.com/ and create a client ID with these options:
 
 Name: iobroker
 
-**Google reCAPTCHA deaktivieren**
+**Disable Google reCAPTCHA**
 
 URI: http://localhost:4200/
 
-Die Client ID in die Einstellungen kopieren
+Copy the client ID into the adapter settings
 
-**Außentemperatur findet sich z.B. hier:
+**The outside temperature can be found e.g. here:
 viessmannapi.0.XXXXX.0.features.heating.sensors.temperature.outside.properties.value.value**
 
-**Remote Befehle sind möglich unter
+**Remote commands are available under
 viessmannapi.0.XXXXX.0.features.heating.dhw.temperature.main.commands.setTargetTemperature.setValue**
 
-**Kompatibilitätsliste**:
+**Compatibility list**:
 https://documentation.viessmann.com/static/compatibility
 
-**Regelungen für Wand- oder Kompaktgeräte**
+**Controllers for wall-mounted or compact units**
 
-Vitotronic 200, Typ HO1, HO1A, HO1B, HO1D, HO2B, HO2C
-Vitotronic 200 RF, Typ HO1C, HO1E
+Vitotronic 200, type HO1, HO1A, HO1B, HO1D, HO2B, HO2C
+Vitotronic 200 RF, type HO1C, HO1E
 
-**Regelungen für bodenstehende Heizkessel**
+**Controllers for floor-standing boilers**
 
-Vitotronic 200, Typ KO1B, KO2B, KW6, KW6A, KW6B, KW1, KW2, KW4, KW5
-Vitotronic 300, Typ KW3
+Vitotronic 200, type KO1B, KO2B, KW6, KW6A, KW6B, KW1, KW2, KW4, KW5
+Vitotronic 300, type KW3
 
-**Regelungen für Wärmepumpen und Hybridgeräte**
+**Controllers for heat pumps and hybrid units**
 
-Vitotronic 200, Typ WO1A, WO1B, WO1C
+Vitotronic 200, type WO1A, WO1B, WO1C
 
-**Regelungen für Festbrennstoffkessel**
+**Controllers for solid fuel boilers**
 
-Vitoligno 200-S mit Ecotronic (ab Softwarestand 2.03)
-Vitoligno 250-S mit Ecotronic (ab Softwarestand 2.00)
-Vitoligno 300-C mit Ecotronic (ab Softwarestand 2.12)
-Vitoligno 300-P mit Vitotronic 200 FO1
-Vitoligno 300-S mit Ecotronic (ab Softwarestand 2.04)
+Vitoligno 200-S with Ecotronic (from software version 2.03)
+Vitoligno 250-S with Ecotronic (from software version 2.00)
+Vitoligno 300-C with Ecotronic (from software version 2.12)
+Vitoligno 300-P with Vitotronic 200 FO1
+Vitoligno 300-S with Ecotronic (from software version 2.04)
 
-**Liste aller Datenpunkte:
+**List of all data points:
 https://documentation.viessmann.com/static/iot/data-points**
 
-**Frage zu fehlende Datenpunkte bitte direkt an Viessmann
+**Please ask questions about missing data points directly at Viessmann
 https://www.viessmann-community.com/t5/The-Viessmann-API/bd-p/dev-viessmann-api**
 
-Beispiele:
+Examples:
 
 ```
-Vorlauftemperatur:
+Supply temperature:
 viessmannapi.0.XXXX.features.heating.circuits.0.sensors.temperature.supply.properties.value.value,
 
-Anzahl Zündungen:
+Number of burner starts:
 viessmannapi.0.XXXXX.features.heating.burners.0.statistics.properties.starts.value
 
-Betriebsstunden
+Operating hours
 viessmannapi.0.XXXXX.features.heating.burners.0.statistics.properties.hours.value
 
-Kesseltemperatur
+Boiler temperature
 viessmannapi.0.XXXXX.features.heating.boiler.sensors.temperature.main.properties.unit.value
 
-Kompressor aktiv:		viessmannapi.0.xxx.0.features.heating.compressors.0.properties.active.value
-Heizkreispumpe aktiv:		viessmannapi.0.xxx.0.features.heating.circuits.1.circulation.pump.properties.status.value
-Warmwasserbereitung:		viessmannapi.0.xxx.0.features.heating.dhw.charging.properties.active.value
-Heizungsmodus:			viessmannapi.0.xxx.0.features.heating.circuits.1.operating.modes.active.properties.value.value
-Heizprogramm:			viessmannapi.0.xxx.0.features.heating.circuits.1.operating.programs.active.properties.value.value
-Temperatur Heizprogramm normal:	viessmannapi.0.xxx.0.features.heating.circuits.1.operating.programs.normal.properties.temperature.value
-Temperatur Heizprogramm reduz.:	viessmannapi.0.xxx.0.features.heating.circuits.1.operating.programs.reduced.properties.temperature.value
-Warmwasser Soll Temperatur:	viessmannapi.0.xxx.0.features.heating.dhw.temperature.properties.value.value
-Warmwasser Ist Temperatur:	viessmannapi.0.xxx.0.features.heating.dhw.sensors.temperature.dhwCylinder.properties.value.value
-Temperatur Außensensor:		viessmannapi.0.xxx.0.features.heating.sensors.temperature.outside.properties.value.value
-Statistik Kompressor Starts:	viessmannapi.0.xxx.0.features.heating.compressors.0.statistics.properties.starts.value
-Statistik Kompressor Stunden:	viessmannapi.0.xxx.0.features.heating.compressors.0.statistics.properties.hours.value
-Temperatursensoren der Heizkreise:   viessmannapi.0.xxxxxxx.0.features.heating.circuits.0.sensors.temperature.supply.properties.value.value
+Compressor active:		viessmannapi.0.xxx.0.features.heating.compressors.0.properties.active.value
+Heating circuit pump active:	viessmannapi.0.xxx.0.features.heating.circuits.1.circulation.pump.properties.status.value
+Hot water charging:		viessmannapi.0.xxx.0.features.heating.dhw.charging.properties.active.value
+Heating mode:			viessmannapi.0.xxx.0.features.heating.circuits.1.operating.modes.active.properties.value.value
+Heating program:		viessmannapi.0.xxx.0.features.heating.circuits.1.operating.programs.active.properties.value.value
+Temperature program normal:	viessmannapi.0.xxx.0.features.heating.circuits.1.operating.programs.normal.properties.temperature.value
+Temperature program reduced:	viessmannapi.0.xxx.0.features.heating.circuits.1.operating.programs.reduced.properties.temperature.value
+Hot water target temperature:	viessmannapi.0.xxx.0.features.heating.dhw.temperature.properties.value.value
+Hot water actual temperature:	viessmannapi.0.xxx.0.features.heating.dhw.sensors.temperature.dhwCylinder.properties.value.value
+Outside temperature sensor:	viessmannapi.0.xxx.0.features.heating.sensors.temperature.outside.properties.value.value
+Statistics compressor starts:	viessmannapi.0.xxx.0.features.heating.compressors.0.statistics.properties.starts.value
+Statistics compressor hours:	viessmannapi.0.xxx.0.features.heating.compressors.0.statistics.properties.hours.value
+Temperature sensors of the heating circuits:   viessmannapi.0.xxxxxxx.0.features.heating.circuits.0.sensors.temperature.supply.properties.value.value
 
-Primärkreis Vorlauftemperatur:		viessmann.0.xxx.0.features.heating.primaryCircuit.sensors.temperature.supply.properties.value.value
-Sekundärkreis Vorlauftemperatur:	viessmann.0.xxx.0.features.heating.secondaryCircuit.sensors.temperature.supply.properties.value.value
-Sekundärkreis Rücklauftemperatur:	viessmann.0.xxx.0.features.heating.secondaryCircuit.sensors.temperature.return.properties.value.value
+Primary circuit supply temperature:	viessmann.0.xxx.0.features.heating.primaryCircuit.sensors.temperature.supply.properties.value.value
+Secondary circuit supply temperature:	viessmann.0.xxx.0.features.heating.secondaryCircuit.sensors.temperature.supply.properties.value.value
+Secondary circuit return temperature:	viessmann.0.xxx.0.features.heating.secondaryCircuit.sensors.temperature.return.properties.value.value
 ?					viessmann.0.xxx.0.features.heating.sensors.temperature.return.properties.value.value
 
 ```
 
-**Beispiel zum setzen eines Schedule:**
+**Example for setting a schedule:**
 
 ```
 var standard = '{"mon":[{"start":"00:00","end":"24:00","mode":"standard","position":0}],"tue":[{"start":"00:00","end":"24:00","mode":"standard","position":0}],\
@@ -111,24 +113,24 @@ var standard = '{"mon":[{"start":"00:00","end":"24:00","mode":"standard","positi
 setState("viessmannapi.0.xxxxxxx.0.features.ventilation.schedule.commands.setSchedule.setValue", JSON.parse(standard));
 ```
 
-## Anzahl der Datenpunkte reduzieren
+## Reduce the number of data points
 
-Die Viessmann API liefert sehr viele Datenpunkte. In den Instanzeinstellungen lässt sich die Anzahl auf der Seite "Datenpunkte" reduzieren.
-Alle Optionen sind standardmäßig aus, ohne sie verhält sich der Adapter wie bisher. Die Pfade der verbleibenden Datenpunkte ändern sich nicht.
+The Viessmann API delivers a lot of data points. In the instance settings their number can be reduced on the page "Data points".
+All options are off by default; without them the adapter behaves as before. The paths of the remaining data points do not change.
 
-| Einstellung | Wirkung |
+| Setting | Effect |
 | --- | --- |
-| Nur diese Features (Erlaubnisliste) | Nur die genannten Features werden angelegt und aktualisiert, z.B. `heating.dhw.*, heating.circuits.0.*` |
-| Diese Features nicht (Ausschlussliste) | Die genannten Features werden nicht angelegt und aktualisiert, z.B. `device.messages.*` |
-| Nur Werte und Befehle (keine Metadaten) | Keine Datenpunkte für Metadaten: `feature`, `gatewayId`, `deviceId`, `apiVersion`, `isEnabled`, `isReady`, `uri` je Feature, `type` je Eigenschaft, `name` und `params` je Befehl. Werte (`properties`), `timestamp` und Befehle (`uri`, `isExecutable`, `setValue`) bleiben erhalten |
-| Gateway-Ereignisse nicht abrufen | Der Ordner `events` wird nicht mehr abgerufen |
-| Ausgefilterte Datenpunkte beim Adapterstart löschen | Löscht beim Start des Adapters die bereits vorhandenen Objekte, die durch die Einstellungen oben ausgeschlossen sind. Das gilt auch für die Features der Geräte, die nicht in der Geräte-Erlaubnisliste stehen, und für `events`. Objekte mit eigenen Einstellungen (z.B. History) werden nie gelöscht |
+| Only these features (allowlist) | Only the listed features are created and updated, e.g. `heating.dhw.*, heating.circuits.0.*` |
+| Not these features (blocklist) | The listed features are not created and updated, e.g. `device.messages.*` |
+| Only values and commands (no metadata) | No data points for metadata: `feature`, `gatewayId`, `deviceId`, `apiVersion`, `isEnabled`, `isReady`, `uri` per feature, `type` per property, `name` and `params` per command. Values (`properties`), `timestamp` and commands (`uri`, `isExecutable`, `setValue`) are kept |
+| Do not fetch gateway events | The folder `events` is no longer fetched |
+| Delete filtered data points at adapter start | At adapter start, deletes the existing objects that the settings above exclude. This also applies to the features of devices that are not in the device allowlist, and to `events`. Objects with own settings (e.g. history) are never deleted |
 
-Hinweise:
+Notes:
 
-- In beiden Listen ist `*` nur am Ende erlaubt: `heating.dhw.*` trifft `heating.dhw` und alles darunter. Ohne `*` muss der Name exakt stimmen.
-- Ohne die Lösch-Option bleiben ausgefilterte Datenpunkte mit ihrem letzten Wert stehen und werden nicht mehr aktualisiert.
-- Wird eine Option wieder abgeschaltet, legt der Adapter die Datenpunkte beim nächsten Start wieder an.
+- In both lists `*` is only allowed at the end: `heating.dhw.*` matches `heating.dhw` and everything below it. Without `*` the name must match exactly.
+- Without the delete option, filtered data points stay with their last value and are no longer updated.
+- If an option is switched off again, the adapter creates the data points again at its next start.
 
 ## Changelog
 ### **WORK IN PROGRESS**
@@ -166,6 +168,10 @@ Hinweise:
 
 - Update to new viessmann api
 
+### 2.4.0
+
+- Add allow list to prevent rate limit with ViCare Einzelraumsteuerung
+
 ### 2.3.2
 
 - (TA2k) Fix Login flow
@@ -174,7 +180,7 @@ Hinweise:
 
 MIT License
 
-Copyright (c) 2023-2030 TA2k <tombox2020@gmail.com>
+Copyright (c) 2023-2026 TA2k <tombox2020@gmail.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

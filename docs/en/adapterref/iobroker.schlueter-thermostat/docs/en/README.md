@@ -145,7 +145,7 @@ Per thermostat: `groups.<group>.thermostats.<thermostat>`
 
 | Area | States |
 | --- | --- |
-| Status | `online`, `heating`, `connection` (cloud / relay / local), `regulationMode`, `thermostatName`, `softwareVersion` |
+| Status | `online`, `unreachable` (inverse of `online`), `heating`, `connection` (cloud / relay / local), `regulationMode`, `thermostatName`, `softwareVersion` |
 | Temperatures | `temperature.room`, `temperature.floor` |
 | Setpoints | `setpoint.active`, `setpoint.manual`, `setpoint.comfort`, `setpoint.frostProtection` |
 | End times | `endTime.comfort`, `endTime.boost` (thermostat-local time) |

@@ -72,6 +72,11 @@ A live picture of your plant on a web page, drawn from the values the adapter re
     ### **WORK IN PROGRESS**
 -->
 
+### **WORK IN PROGRESS**
+
+- (SeaSpotter) new states `info.unreachable` and `web.unreachable` (role `indicator.maintenance.unreach`), always the inverse of `info.connection` and `web.connected`, so that vis and iot recognise the heat pump or the web interface as offline; the existing states stay
+- (SeaSpotter) dependencies: modbus-connect 5.0.9, @iobroker/types 8, @types/node 24.19.5
+
 ### 0.2.4 (2026-12-03)
 
 - (SeaSpotter) statistics: compressors the unit does not have no longer get states (before, `stats.runtime.compressor2` to `4` were created with constant zeros on every unit); a compressor appears once its status register answers, states of absent ones are removed with "remove inactive states" switched on

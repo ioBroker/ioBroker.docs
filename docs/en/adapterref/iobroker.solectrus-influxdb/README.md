@@ -68,7 +68,7 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.3.3 (2026-12-10)
 * (patricknitsch) Agents (MCP, e.g. pi-agent) can ask the adapter for help: it describes its sensor values, states and commands
 * (patricknitsch) Updated test dependencies so that the automatic tests run again (refers to #278)
 
@@ -87,9 +87,6 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 ### 2.2.2 (2026-10-19)
 * (patricknitsch) Backups can now also be stored on a WebDAV server (e.g. Nextcloud) and restored from there
 * (patricknitsch) Update Dependencies
-
-### 2.2.1 (2026-10-13)
-* (patricknitsch) Release without function. Deploying for 2.2.0 failed.
 
 **Older changelog entries can be found in CHANGELOG_OLD.md.**
 

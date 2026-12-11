@@ -165,6 +165,13 @@ published package.
 
 ## Changelog
 
+### 0.2.17
+
+- Polling now writes state objects only when their definitions change. History adapters such as SQL can log changes only, even when the same value is polled repeatedly.
+- State values still update on every poll. If you delete a state object manually, restarting the adapter recreates it.
+- Updated `@iobroker/adapter-core` to 3.4.3 and `@iobroker/testing` to 6.3.4. CI now also tests Node.js 26.
+- Updated the Dependabot auto-merge workflow and included the upstream license notice in the npm package.
+
 ### 0.2.16
 
 - Translated the new admin configuration help texts for repository checks.
@@ -303,7 +310,7 @@ Older changelog entries may be moved to CHANGELOG_OLD.md.
 
 MIT.
 
-Copyright (c) 2026 dude2k <gh@mr-mailer.de>.
+Copyright (c) 2026 dude2k <7114997+dude2k@users.noreply.github.com>.
 
 See [LICENSE](https://github.com/dude2k/ioBroker.fairland/blob/main/LICENSE) for details and [THIRD_PARTY_NOTICES.md](/#/docs/adapterref/iobroker.fairland/THIRD_PARTY_NOTICES.md)
 for the license and attribution of portions derived from ha-fairland by @siedi.

@@ -129,6 +129,15 @@ The `homeId` is the name of the top folder of your home in the objects tab, the 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 4.6.0 (2026-12-09)
+* (@Schimi1983) Maintenance: release builds no longer wait for a macOS test runner
+* (@Schimi1983) The adapter runs in compact mode again: each instance keeps its own data, so several instances can share one process (#313)
+* (@Schimi1983) The adapter is now written in TypeScript. Objects, states and settings stay the same; nothing to do after the update
+* (@Schimi1983) Home Coach without location data, shutters/CO alarms without rooms and realtime events without device ID no longer stop the update with an error
+* (@Schimi1983) Cameras: errors of `setAway`/`setHome` (sendTo) are now returned to the script instead of no answer
+* (@Schimi1983) The message after deleting the stored pictures is shown in German on German systems
+* (@Schimi1983) Dependencies `moment` and `dewpoint` removed (dew point calculated by the adapter itself, same formula)
+
 ### 4.5.0 (2026-12-09)
 * (@Schimi1983) Doorbell and cameras: the picture of each ring and camera event is stored in the ioBroker files (links from Netatmo expire after a few hours); number of pictures per device and event type adjustable, links in the folder `pictures` of the device (#312)
 * (@Schimi1983) Outdoor cameras (Presence): the sub-events of the event history (`Presence.event-*`) are filled again from the current Netatmo answer, with time, message and picture links per sub-event; the camera of an event is stored again (#178)
@@ -145,12 +154,6 @@ The `homeId` is the name of the top folder of your home in the objects tab, the 
 
 ### 4.3.1 (2026-12-02)
 * (@Schimi1983) Netatmo library uses only the timers of the adapter; README links the older changelog
-
-### 4.3.0 (2026-12-02)
-* (@Schimi1983) The client secret is stored encrypted; an existing secret is encrypted automatically at the first start. Username and password of the old login (switched off by Netatmo in 2022) are removed from the configuration
-* (@Schimi1983) Requests to Netatmo use the fetch built into Node.js instead of the deprecated package `request`, with a timeout of 60 seconds
-* (@Schimi1983) Timers via the adapter (cleared automatically when the adapter stops)
-* (@Schimi1983) Maintenance: package-lock.json committed, translations in the short format (`admin/i18n/<lang>.json`), tsconfig.json, VS Code settings, `@types/node`, release-script plugin manual-review, Dependabot with random schedule; macOS tests only with Node.js 24 (GitHub often cancels macOS jobs, which skipped the deploy)
 
 Older changes: CHANGELOG_OLD.md
 

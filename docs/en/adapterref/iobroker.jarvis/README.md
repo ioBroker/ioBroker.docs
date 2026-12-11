@@ -21,31 +21,36 @@ jarvis - just another remarkable vis
 
 ## Changelog
 
-### v4.0.0-alpha.27 (2026-12-09)
+### v4.0.0-alpha.32 (2026-12-10)
 No changelog available for this release.
 
-### v4.0.0-alpha.26 (2026-12-09)
-No changelog available for this release.
+### v4.0.0-alpha.31 (2026-12-10)
 
-### v4.0.0-alpha.25 (2026-12-09)
+#### Features added (4 changes)
+- added `Passwort Authentifizierung kann nicht aktiviert werden ohne SSL` (`System: Login`, [#2850](https://github.com/Zefau/ioBroker.jarvis/issues/2850))
+- added `Parameter "notEqual" im json` (`pro`, `binding :link:`, [#2249](https://github.com/Zefau/ioBroker.jarvis/issues/2249))
+- added `Update documentation` (`documentation :blue_book:`, [#504](https://github.com/Zefau/ioBroker.jarvis/issues/504))
+- added `Update documentation` (`documentation :blue_book:`, [#261](https://github.com/Zefau/ioBroker.jarvis/issues/261))
 
-#### HIGHLIGHTS of this Release (2 changes)
-- added `Tabs oder Seiten ausblenden` ([#1249](https://github.com/Zefau/ioBroker.jarvis/issues/1249))
-- added `ButtonAction with PIN support` (`pro`, [#84](https://github.com/Zefau/ioBroker.jarvis/issues/84))
+### v4.0.0-alpha.30 (2026-12-09)
 
-### v4.0.0-alpha.24 (2026-12-09)
+#### Features added (3 changes)
+- added `Datenpunkt Stil basierend auf Ack flag` (`pro`, `binding :link:`, [#2860](https://github.com/Zefau/ioBroker.jarvis/issues/2860))
+- added `Binding für CustomTextBody einführen` (`pro`, `binding :link:`, `Component: CustomTextBody`, [#2564](https://github.com/Zefau/ioBroker.jarvis/issues/2564))
+- added `Text als Body Datenpunkt darstellen` (`binding :link:`, `Component: CustomTextBody`, [#1078](https://github.com/Zefau/ioBroker.jarvis/issues/1078))
+
+### v4.0.0-alpha.29 (2026-12-09)
+
+#### HIGHLIGHTS of this Release (1 changes)
+- added `Button Confirmation pop up` (`Component: ButtonAction`, [#2382](https://github.com/Zefau/ioBroker.jarvis/issues/2382))
 
 #### Features added (1 changes)
-- added `add option to secure page / tab via PIN or password` (`pro`, [#965](https://github.com/Zefau/ioBroker.jarvis/issues/965))
+- added `v3: InputAction Option Secure Input` (`Component: InputAction`, [#1136](https://github.com/Zefau/ioBroker.jarvis/issues/1136))
 
-### v4.0.0-alpha.23 (2026-12-08)
+### v4.0.0-alpha.28 (2026-12-09)
 
-#### Features added (5 changes)
-- added `[v3.2.0-rc.5] App Umschalten zwischen den Instanzen?` ([#2821](https://github.com/Zefau/ioBroker.jarvis/issues/2821))
-- added `TAB Namen in der Anzeige immer UPPERCASE` ([#2269](https://github.com/Zefau/ioBroker.jarvis/issues/2269))
-- added `Introduce Themes` (`pro`, [#1542](https://github.com/Zefau/ioBroker.jarvis/issues/1542))
-- added `Alternativer Wetteranbieter` (`Module Weather`, [#1137](https://github.com/Zefau/ioBroker.jarvis/issues/1137))
-- added `Add functionality to maintain (custom) functions / eigene Gewerke hinzufügen` (`pro`, [#188](https://github.com/Zefau/ioBroker.jarvis/issues/188))
+#### Features added (1 changes)
+- added `Direkter Sprung von den Widget-Optionen / Module-Konfiguration in das zugehörige Gerät bzw. Geräte-DP` ([#2561](https://github.com/Zefau/ioBroker.jarvis/issues/2561))
 
 ### v3.1.6 (2023-05-22)
 

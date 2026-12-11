@@ -29,6 +29,7 @@ Home Guard vereint eine Alarmanlage und eine Anwesenheitssimulation in einem Ada
 - **PIN** (verschlüsselt gespeichert), auf Wunsch auch zum Scharfschalten; Meldung nach Fehleingaben und Sperre der PIN-Eingabe für einige Minuten gegen Ausprobieren. Optional eine **Bedrohungs-PIN**: wirkt wie die PIN (unscharf schalten, quittieren, scharf schalten), schickt aber still einen Alarm an die Messenger.
 - **Türschloss** (z. B. Nuki) schaltet beim Aufschließen unscharf, **Anwesenheit** (Personen, Handys) schaltet scharf, wenn der Letzte geht, und den Vollschutz unscharf, wenn jemand heimkommt. **Nach dem Unscharfschalten ohne Anwesenheit** endet die Anwesenheitssimulation sofort; wählbar ist, ob sie aus bleibt, bis wieder scharf geschaltet wird (Standard), nach einigen Minuten wieder laufen darf oder sich die Anlage nach einigen Minuten wieder scharf schaltet, wenn die Anwesenheitserkennung weiter niemanden zu Hause sieht.
 - **Benachrichtigungen** direkt an Telegram, E-Mail, Pushover, Pushsafer, Gotify, WhatsApp und Signal (CallMeBot), SMS (gsmsms, seven.io), Discord, MAX, die ioBroker Visu App (iot) und Synology Chat – jeweils im eigenen Format mit den Feldern, die der Messenger braucht; angeboten werden nur installierte Messenger; zusätzlich an den Benachrichtigungsmanager selbst; Alarmmeldung wiederholen bis quittiert; **Sprachausgabe** (z. B. Alexa, SayIt).
+- **Telegram: Kamerabilder, Knöpfe und Alarmpanel im Chat** – IP-Kameras mit Snapshot-URL anlegen (Basic-/Digest-Login, Passwort verschlüsselt gespeichert) und pro Sensor eine Kamera wählen: bei Alarm kommt das Bild dieser Kamera mit der Alarmmeldung, auf Wunsch mehrere hintereinander. Unter der Meldung: **Quittieren**, **Sirene aus** und **Fehlalarm**. Schickst du dem Bot ein Stichwort (z. B. `Alarm`), antwortet das **Alarmpanel** als Menü – Zustand, offene Fenster, Knöpfe zum Scharf- und Unscharfschalten; wo die PIN nötig ist, erscheint ein Ziffernblock, dessen Tasten bei jedem Druck einen neuen Zufallscode tragen – die PIN steht also weder im Chat noch in den Datenpunkten des Telegram-Adapters. Nutzen dürfen es nur die Benutzer und Chats deiner Telegram-Zeilen.
 - **Bei Alarm**: Lampen an oder blinkend (danach wieder wie vorher), Sirenen, beliebige Geräte über eine Aktionstabelle (z. B. Tür abschließen beim Scharfschalten, Rollläden runter, Kameraaufnahme).
 - **Sabotage-Prüfung**: Sensoren, die sich eine einstellbare Zahl Stunden nicht gemeldet haben, werden gemeldet (Batterie leer, Funkproblem).
 - **Anwesenheitssimulation** mit drei Planungsarten: *Dämmerung* (zufällige Zeiten um den Sonnenuntergang, Licht aus um eine feste Zeit, Freitag/Samstag später, kurze Gänge in Flur und Bad), *gelernt* (spielt einen echten Tag aus deinem eigenen Schaltverhalten mit verschobenen Zeiten ab – für einen Werktagsabend irgendeinen Werktag, fürs Wochenende irgendeinen Freitag/Samstag; wahlweise denselben Wochentag, wenn mindestens 3 davon gelernt sind) und *kombiniert* (empfohlen).
@@ -50,6 +51,7 @@ Home Guard vereint eine Alarmanlage und eine Anwesenheitssimulation in einem Ada
 
 - Node.js 22 oder neuer, js-controller 6.0.11 oder neuer, Admin 7.6.20 oder neuer
 - Widget: AURA ab 0.106.0, vis-2 ab 2.20.7 oder eine andere Visualisierung, die Web-Komponenten unterstützt
+- Kamerabilder in Telegram: Telegram-Adapter ab 6.4.0
 - Sprachen: Einstellungen und Widget in allen 11 ioBroker-Sprachen; Nachrichten, Ansagen und Logbuch auf Deutsch (Systemsprache Deutsch) oder Englisch (jede andere Sprache)
 
 ## Einstellungen
@@ -167,6 +169,16 @@ sendTo('home-guard.0', 'testAlarm', { notify: true, lamps: true, sirens: false, 
 sendTo('home-guard.0', 'status', {}, status => log(JSON.stringify(status)));
 ```
 
+## Telegram: Kamerabilder, Knöpfe und Alarmpanel
+
+Alles steht im Reiter *Benachrichtigungen* (im Einrichtungsassistenten auf der Seite „Alarmanlage: Nachrichten“) und erscheint, sobald eine Telegram-Instanz in der Messenger-Tabelle steht.
+
+- **Kameras**: Name, Snapshot-URL (ein einzelnes JPEG-Bild – z. B. Dahua/Amcrest `http://IP/cgi-bin/snapshot.cgi`, Hikvision `http://IP/ISAPI/Streaming/channels/101/picture`, Reolink `http://IP/cgi-bin/api.cgi?cmd=Snap&channel=0&user=…&password=…`, AgentDVR `http://IP:8090/grab.jpg?oid=1`), Benutzer und Passwort. Die Kamera wählst du pro Sensor in der Sensortabelle (Spalte *Kamera*; ein Sensor aus einer Funktion bekommt dafür eine eigene Zeile) oder setzt den Haken *jeder Alarm*. *Testbild laden* prüft eine Kamera und schickt das Bild an Telegram.
+- **Bei Alarm** trägt das erste Bild den Alarmtext und die Knöpfe; mit *Bilder pro Kamera* folgen weitere im eingestellten Abstand, solange der Alarm läuft. Antwortet keine Kamera innerhalb weniger Sekunden, kommt der Alarmtext ohne Bild. Der Testalarm schickt je ein Bild jeder Kamera.
+- **Knöpfe** unter der Alarmmeldung: *Quittieren* (die Anlage bleibt scharf), *Sirene aus* (Sirenen, Lampen und Echos aus – der Alarm läuft weiter, bis er quittiert wird), *Fehlalarm* (quittiert und vermerkt es im Logbuch). Mit „Quittieren nur mit PIN“ erscheint vorher der Ziffernblock.
+- **Alarmpanel im Chat**: Haken setzen und ein Stichwort wählen. Schickst du es (auch als `/alarm`), erscheint das Panel; es gelten dieselben PIN-Regeln wie im Widget (Unscharf mit PIN, Scharf mit PIN, wenn eingestellt). Wer darf: die Benutzer und Chat-IDs der Telegram-Zeilen; eine Zeile ohne beides heißt jeder Benutzer, den die Telegram-Instanz akzeptiert. Im Logbuch steht der Telegram-Benutzer.
+- **Wie sicher ist die PIN im Chat?** Die Tasten des Ziffernblocks senden nie die Ziffer, sondern einen Zufallscode, der bei jedem Druck wechselt – Chatverlauf, `communicate.request` und dessen Verlauf verraten die PIN nicht. Nur wenn im Telegram-Adapter die Option „Rohdaten speichern“ an ist, stehen in den beiden Roh-Datenpunkten `communicate.requestRaw` und `communicate.botSendRaw` zusammen genug, um die Ziffern zuzuordnen; Home Guard weist dann einmal im Log darauf hin. Wer die Rohdaten nicht braucht, lässt die Option einfach aus.
+
 ## Widget (Web-Komponente)
 
 Nach der Installation steht das „Home Guard Panel“ in der Widget-Liste von AURA, vis-2 und jeder anderen Visualisierung, die Web-Komponenten unterstützt. Instanz wählen – es zeigt Status, Countdown, Modus-Tasten, PIN-Tastatur, offene Fenster, Schalter für Abend-/Morgenlicht (nur wenn eingerichtet) und Logbuch. **In AURA beim Widget „Klicks“ auf „Komponente“ stellen** (`wcClick: "component"`), sonst kommen die Tasten nicht an. Mit **„Höhe automatisch an Inhalt anpassen“** (AURA, Version nach 1.12.1) wächst die Kachel, wenn das Logbuch oder ein Bereich aufgeklappt wird, und schrumpft beim Zuklappen wieder.
@@ -182,6 +194,13 @@ Changelog und Lizenz: siehe [README.md](https://github.com/ipod86/ioBroker.home-
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (ipod86) hint in the log and the README about the raw data option of the Telegram adapter
+
+### 0.7.0 (2026-12-10)
+* (ipod86) new: IP cameras with snapshot URL – picture of the camera of the triggering sensor with the Telegram alarm message
+* (ipod86) new: buttons under the Telegram alarm message (acknowledge, siren off, false alarm) and the alarm panel as a Telegram menu with PIN keypad
+
 ### 0.6.1 (2026-12-04)
 * (ipod86) improved: alarm logic – PIN, acknowledging, mode changes and the exit/entry delay work more consistently; switching to a weaker mode while armed now needs the PIN
 * (ipod86) improved: more robust after a restart and when single devices do not respond; sirens are switched before the Echo announcement
@@ -209,9 +228,6 @@ Changelog und Lizenz: siehe [README.md](https://github.com/ipod86/ioBroker.home-
 * (ipod86) new: "Test alarm sound" button for every Echo (Echo table and tab Actions & test)
 * (ipod86) fix: Echo alarm sounds really play now (Amazon routine sounds instead of SSML audio); volume is set back afterwards; mostly siren (3× before and after the announcement), rounds follow without a pause, default volume 100, a replacement sound if Amazon removes the chosen one
 * (ipod86) fix: walk test errors logged in English, zh-cn text translated, unused translations removed
-
-### 0.5.2 (2026-11-25)
-* (ipod86) fix: clearer texts in the settings and the setup assistant; hints name the pages as the page list does
 
 Older changelogs are available in CHANGELOG_OLD.md.
 

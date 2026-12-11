@@ -46,6 +46,9 @@ Ideas and Concept came from the Home-Assistant Integration **ha-grohe_smarthome*
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.8.2 (2026-12-10)
+* (patricknitsch) New state `status.unreachable` (role `indicator.maintenance.unreach`) for vis and iot, the inverse of `status.online` (refers to #148)
+
 ### 0.8.1 (2026-12-04)
 * (patricknitsch) Web component: the info dialog uses the width of the dialog (two columns)
 * (patricknitsch) Device Manager and web component: small cards as in the Shelly adapter, every function under its own icon with a small dialog, compact info view
@@ -75,10 +78,6 @@ Ideas and Concept came from the Home-Assistant Integration **ha-grohe_smarthome*
 * (patricknitsch) Sense Guard: withdrawal limit is sent 3 s after the last change instead of on every keystroke
 * (patricknitsch) Sense Guard: fix withdrawal limit and sprinkler values being reset by outdated config from the API right after writing
 * (patricknitsch) Fix total water consumption using the UTC date instead of the local date (wrong day shortly after midnight)
-
-### 0.7.0 (2026-08-05)
-* (patricknitsch) Isolate per-appliance errors during polling so one broken device doesn't abort the whole poll cycle
-* (patricknitsch) Add app-matching remaining filter sensor for Grohe Blue (`remainingFilterApp`)
 
 **Older entries can be found in CHANGELOG_OLD.md.**
 

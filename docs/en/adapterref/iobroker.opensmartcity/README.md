@@ -14,6 +14,9 @@
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Added state `<thingId>.unreachable` with role `indicator.maintenance.unreach` (#176)
+
 ### 0.4.4 (2026-12-03)
 - (@GermanBluefox) Updated packages (axios, MUI, Vite, `@iobroker/gui-components`, `@iobroker/web-components` 0.8 and others)
 

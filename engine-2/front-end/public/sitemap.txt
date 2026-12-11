@@ -261,6 +261,7 @@ https://www.iobroker.com/adapters/anycubic-cloud
 https://www.iobroker.com/adapters/apcups
 https://www.iobroker.com/adapters/apg-info
 https://www.iobroker.com/adapters/apple
+https://www.iobroker.com/adapters/appliance-monitor
 https://www.iobroker.com/adapters/apsystems-ez1
 https://www.iobroker.com/adapters/aquaclean-bridge
 https://www.iobroker.com/adapters/artnet
@@ -296,6 +297,7 @@ https://www.iobroker.com/adapters/bidirectional-counter
 https://www.iobroker.com/adapters/birthdays
 https://www.iobroker.com/adapters/blackmagic-atem
 https://www.iobroker.com/adapters/ble
+https://www.iobroker.com/adapters/ble-gateway
 https://www.iobroker.com/adapters/blebox
 https://www.iobroker.com/adapters/blink
 https://www.iobroker.com/adapters/bluelink
@@ -390,6 +392,7 @@ https://www.iobroker.com/adapters/ecoflow
 https://www.iobroker.com/adapters/ecoflow-mqtt
 https://www.iobroker.com/adapters/ecosense
 https://www.iobroker.com/adapters/ecovacs-deebot
+https://www.iobroker.com/adapters/ecovacs-deebot2
 https://www.iobroker.com/adapters/eebus-go
 https://www.iobroker.com/adapters/egigeozone2
 https://www.iobroker.com/adapters/ekey
@@ -411,13 +414,16 @@ https://www.iobroker.com/adapters/enigma2
 https://www.iobroker.com/adapters/enocean
 https://www.iobroker.com/adapters/enpal
 https://www.iobroker.com/adapters/envertech-pv
+https://www.iobroker.com/adapters/epson-esc-vp21
 https://www.iobroker.com/adapters/epson_ecotank_et_2750
 https://www.iobroker.com/adapters/epson_stylus_px830
 https://www.iobroker.com/adapters/esmobil
 https://www.iobroker.com/adapters/esphome
 https://www.iobroker.com/adapters/espresense
+https://www.iobroker.com/adapters/eufy-next
 https://www.iobroker.com/adapters/eusec
 https://www.iobroker.com/adapters/evcc
+https://www.iobroker.com/adapters/evcc-battery-control
 https://www.iobroker.com/adapters/eventlist
 https://www.iobroker.com/adapters/ewelink
 https://www.iobroker.com/adapters/exchangerates
@@ -670,6 +676,7 @@ https://www.iobroker.com/adapters/mitsubishi-local-control
 https://www.iobroker.com/adapters/mobile
 https://www.iobroker.com/adapters/modbus
 https://www.iobroker.com/adapters/moma
+https://www.iobroker.com/adapters/monsieur-cuisine
 https://www.iobroker.com/adapters/motioneye
 https://www.iobroker.com/adapters/mpd
 https://www.iobroker.com/adapters/mqtt
@@ -800,7 +807,6 @@ https://www.iobroker.com/adapters/pvnode
 https://www.iobroker.com/adapters/pvoutputorg
 https://www.iobroker.com/adapters/pwned-check
 https://www.iobroker.com/adapters/pylontech
-https://www.iobroker.com/adapters/radar-trap
 https://www.iobroker.com/adapters/radar2
 https://www.iobroker.com/adapters/radiohead
 https://www.iobroker.com/adapters/rainbird
@@ -1008,7 +1014,6 @@ https://www.iobroker.com/adapters/vis-2-widgets-icontwo
 https://www.iobroker.com/adapters/vis-2-widgets-inventwo
 https://www.iobroker.com/adapters/vis-2-widgets-jaeger-design
 https://www.iobroker.com/adapters/vis-2-widgets-material
-https://www.iobroker.com/adapters/vis-2-widgets-radar-trap
 https://www.iobroker.com/adapters/vis-2-widgets-sigenergy
 https://www.iobroker.com/adapters/vis-2-widgets-sweethome3d
 https://www.iobroker.com/adapters/vis-2-widgets-technic

@@ -114,10 +114,11 @@ Sources and acknowledgements: see [NOTICE.md](/#/docs/adapterref/iobroker.proxon
 ## Changelog
 ### **WORK IN PROGRESS**
 
-- Sensor names T1 (supply air) and T10 (condenser) swapped: element 0 of register 951 (0x022D) is most likely the condenser, element 8 (0x0194) the supply air (hint from the HESP documentation project markusmauch/proxon-hesp). Existing default mappings are swapped once; history recorded before the update stays under the previous IDs
+- Sensor names T1 (supply air) and T10 (condenser) unchanged: the swap in the 0.7.0 development version was wrong. The central control unit display shows element 0 of register 951 (0x022D) as T1 supply air and element 8 (0x0194) as T10 condenser (checked on two units). Installations that already ran the swap are swapped back once
 - `fans.levelActual` is now read from bits 3–6 of 0x0208 instead of a list of complete status words. It previously stayed empty during defrost and whenever the central control unit requested a lower level (confirmed on three units)
-- New default states (added once to existing installations, see `migration-0.7.0.json` in the instance data directory): `operation.defrostActive` (0x0208 bit 28), `operation.preheaterActive` (0x006C bit 8), `fans.levelRaisedByController` (0x0208 bit 25, level raised because of the condenser temperature), `fans.reductionLowHumidity` and `fans.boostCo2` (0x01F8 bits 10 and 9, written by the central control unit). All are read from telegrams on the bus, nothing is sent
+- New default states (added once to existing installations, see `migration-0.7.0.json` in the instance data directory): `operation.defrostActive` (0x0208 bit 28), `operation.preheaterActive` (0x006C bit 8), `fans.levelRaisedByController` (0x0208 bit 25, level raised because of the supply air temperature T1), `fans.reductionLowHumidity` and `fans.boostCo2` (0x01F8 bits 10 and 9, written by the central control unit). All are read from telegrams on the bus, nothing is sent
 - Parameter names from the official Modbus list (FWT2.0): 0x0104 max. compressor temperature T13, 0x015F bypass minimum fresh air temperature, 0x0126/0x0127 preheater on/off difference (all marked as presumably)
+- (@GermanBluefox) The port of the TCP server and the serial interface are reported to js-controller 8, which warns when they are used twice. In TCP client mode, js-controller 8 no longer lists the port of the gateway as used by the adapter
 
 ### 0.6.2 (2026-11-23)
 

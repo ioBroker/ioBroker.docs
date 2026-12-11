@@ -41,6 +41,7 @@ Home Guard is an alarm system and a presence simulation in one adapter. Both par
 - **PIN** (stored encrypted), optionally also needed for arming; report after wrong entries and lock of the PIN entry for some minutes against trying out. Optional **duress PIN**: works like the PIN (disarm, acknowledge, arm), but sends a silent alarm to the messengers.
 - **Door lock** (e.g. Nuki) disarms when it is opened, **presence** (persons, phones) arms when the last one leaves and disarms full protection when somebody comes home. **After disarming without presence** the presence simulation stops at once; choose whether it stays off until the system is armed again (default), may run again after some minutes, or the system arms itself again after some minutes when the presence detection still says nobody is at home.
 - **Notifications** directly to Telegram, e-mail, Pushover, Pushsafer, Gotify, WhatsApp and Signal (CallMeBot), SMS (gsmsms, seven.io), Discord, MAX, the ioBroker Visu app (iot) and Synology Chat – each in its own format with the fields it needs; only installed messengers are offered; additionally to the notification manager itself; repeating alarm message until acknowledged; **speech output** (e.g. Alexa, SayIt).
+- **Telegram: camera pictures, buttons and alarm panel in the chat** – set up IP cameras with a snapshot URL (Basic/Digest login, password stored encrypted) and choose a camera per sensor: on an alarm the picture of that camera comes with the alarm message, optionally several in a row. Under the message: **Acknowledge**, **Siren off** and **False alarm**. Send a key word (e.g. `Alarm`) to the bot and the **alarm panel** answers as a menu – state, open windows, buttons to arm and disarm; where the PIN is needed a keypad appears whose keys carry a new random code with every press, so the PIN is neither in the chat nor in the states of the Telegram adapter. Only the users and chats of your Telegram rows may use it.
 - **On alarm**: lamps on or blinking (and back as before afterwards), sirens, any states through an actions table – devices, scenes, scripts (e.g. outdoor lights on, lock the door when armed, roller shutters down, camera recording).
 - **Sabotage check**: sensors that have not reported for a set number of hours are reported (empty battery, radio problem).
 - **Presence simulation** with three ways of planning: *dusk* (random times around sunset, lights out around a set time, later on Friday/Saturday, short visits to hall and bath), *learned* (replays a real day learned from your own switching, with shifted times – any weekday for a weekday evening, any Friday/Saturday for the weekend; optionally the same day of the week when at least 3 of them are learned) and *combined* (recommended).
@@ -62,6 +63,7 @@ Home Guard is an alarm system and a presence simulation in one adapter. Both par
 
 - Node.js 22 or newer, js-controller 6.0.11 or newer, admin 7.6.20 or newer
 - Widget: AURA 0.106.0 or newer, vis-2 2.20.7 or newer, or another visualisation that supports web components
+- Camera pictures in Telegram: telegram adapter 6.4.0 or newer
 - Languages: settings and widget in all 11 ioBroker languages; notifications, announcements and the logbook in German (system language German) or English (any other language)
 
 ### Configuration
@@ -179,6 +181,16 @@ sendTo('home-guard.0', 'testAlarm', { notify: true, lamps: true, sirens: false, 
 sendTo('home-guard.0', 'status', {}, status => log(JSON.stringify(status)));
 ```
 
+### Telegram: camera pictures, buttons and alarm panel
+
+Everything is in the tab *Notifications* (in the setup assistant on the page "Alarm system: messages") and appears as soon as a Telegram instance is in the messenger table.
+
+- **Cameras**: name, snapshot URL (one JPEG picture – e.g. Dahua/Amcrest `http://IP/cgi-bin/snapshot.cgi`, Hikvision `http://IP/ISAPI/Streaming/channels/101/picture`, Reolink `http://IP/cgi-bin/api.cgi?cmd=Snap&channel=0&user=…&password=…`, AgentDVR `http://IP:8090/grab.jpg?oid=1`), user and password. Choose the camera per sensor in the sensor table (column *Camera*; a sensor of a function gets a row of its own for this) or tick *every alarm*. *Load test picture* checks a camera and sends the picture to Telegram.
+- **On an alarm** the first picture carries the alarm text and the buttons; with *Pictures per camera* more follow at the set interval while the alarm runs. If no camera answers within a few seconds, the alarm text comes without a picture. The test alarm sends one picture of every camera.
+- **Buttons** under the alarm message: *Acknowledge* (the system stays armed), *Siren off* (sirens, lamps and Echos off – the alarm goes on until it is acknowledged), *False alarm* (acknowledges and notes it in the logbook). With "Acknowledge only with the PIN" a PIN keypad appears first.
+- **Alarm panel in the chat**: tick it and choose a key word. Sending it (also as `/alarm`) shows the panel; the same PIN rules as in the widget apply (disarm with PIN, arm with PIN when set). Who may use it: the users and chat IDs of the Telegram rows; a row without both means every user the Telegram instance accepts. The logbook names the Telegram user.
+- **How safe is the PIN in the chat?** The keypad keys never send the digit, but a random code that changes with every press – the chat history, `communicate.request` and its history show nothing that reveals the PIN. Only if the option "store raw requests" of the Telegram adapter is on, the raw states `communicate.requestRaw` and `communicate.botSendRaw` together contain enough to put the digits together; Home Guard mentions this once in the log. If you do not need the raw data, simply leave that option off.
+
 ### Widget (web component)
 
 After the installation, the "Home Guard panel" is in the widget list of AURA, vis-2 and every other visualisation that supports web components. Choose the instance; it shows status, countdown, mode buttons, PIN keypad, open windows, switches for the evening/morning light (only when set up) and logbook. **In AURA set "Clicks" of the widget to "component"** (`wcClick: "component"`), otherwise the buttons get no clicks. With **"Fit height to content"** (AURA, version after 1.12.1) the tile grows when the logbook or a section is opened and shrinks again when it is closed.
@@ -192,6 +204,13 @@ Home Guard is a home automation helper, not a certified alarm system. It depends
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (ipod86) hint in the log and the README about the raw data option of the Telegram adapter
+
+### 0.7.0 (2026-12-10)
+* (ipod86) new: IP cameras with snapshot URL – picture of the camera of the triggering sensor with the Telegram alarm message
+* (ipod86) new: buttons under the Telegram alarm message (acknowledge, siren off, false alarm) and the alarm panel as a Telegram menu with PIN keypad
+
 ### 0.6.1 (2026-12-04)
 * (ipod86) improved: alarm logic – PIN, acknowledging, mode changes and the exit/entry delay work more consistently; switching to a weaker mode while armed now needs the PIN
 * (ipod86) improved: more robust after a restart and when single devices do not respond; sirens are switched before the Echo announcement
@@ -219,9 +238,6 @@ Home Guard is a home automation helper, not a certified alarm system. It depends
 * (ipod86) new: "Test alarm sound" button for every Echo (Echo table and tab Actions & test)
 * (ipod86) fix: Echo alarm sounds really play now (Amazon routine sounds instead of SSML audio); volume is set back afterwards; mostly siren (3× before and after the announcement), rounds follow without a pause, default volume 100, a replacement sound if Amazon removes the chosen one
 * (ipod86) fix: walk test errors logged in English, zh-cn text translated, unused translations removed
-
-### 0.5.2 (2026-11-25)
-* (ipod86) fix: clearer texts in the settings and the setup assistant; hints name the pages as the page list does
 
 Older changelogs are available in CHANGELOG_OLD.md.
 

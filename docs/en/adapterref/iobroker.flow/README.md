@@ -61,6 +61,18 @@ that move faster the more power there is.
   half, fed from both ends the two flows meet somewhere in the middle and that pipe carries nothing.
   What a person reading the picture would say — which tank feeds the tap and which branch is shut off —
   the diagram now says by itself.
+- **Heating plans: supply and return.** In a heat diagram a connection is a pair of pipes — the supply
+  warm, the return cold, the dots running out on the one and back on the other, both bending
+  around the same corners. A hot water tank or a buffer is drawn in its layers, red at the top and
+  blue at the bottom, from the temperatures of its sensors (or the tank's own value); a radiator
+  without a box takes the same colours in its symbol. The temperatures can stand beside an element
+  instead of inside it — "45,0 °C · Target 50 °C · Circulation off" above the tank — and a caption
+  can be a legend entry ("— Supply") or a status tag ("● Heating"). The heating plan template is an
+  air-source heat pump with a hydraulic station and three-way valve, hot water, a buffer, a floor
+  heating circuit behind a mixer and pump, radiators upstairs and the outdoor temperature; the
+  ventilation template is a unit with heat recovery and its four air streams. Symbols for it: heat
+  pump outdoor unit, hot water tank, heating coil, heat exchanger, ventilation with heat recovery,
+  thermometer, column radiator, floor heating, three-way and mixing valve, circulation pump.
 - **A caption that says something.** The text of a caption may carry placeholders: `{{ val }}` is the
   value of a state, `{{ ts }}` when it was last written ("5 minutes ago"), `{{ unit }}` its unit, and
   `{{ 0_userdata.0.x.val }}` any other state. It may compute as well: `{{ val * 10 }}`.
@@ -70,7 +82,7 @@ that move faster the more power there is.
   power, battery and heat store, grid, meter, wallbox and car, heat pump, radiator, electric heater,
   air conditioner, ventilation, fan, water pump, water heater, washing machine, dishwasher, tumble
   dryer, fridge, freezer, oven, cooktop, microwave, coffee machine, TV, server, pool, light — plus
-  "all consumers" for the sum of a house. For water: well, rain, cistern, pipe, water meter, flow
+  "all consumers" for the sum of a house. For heating: see above. For water: well, rain, cistern, pipe, water meter, flow
   sensor, valve, filter, pump, sprinkler, shower, basin, tap and pond. Any image of your own works too (URL or data
   URI). Two of them show a level rather than a fixed mark — the battery its charge, the **tank** what
   is in it, water rising past the scale on its wall.
@@ -106,7 +118,8 @@ that move faster the more power there is.
   battery reporting kW and an inverter reporting W sit side by side without configuration: both are
   shown correctly, a node that adds them up adds watts to watts, and the dots move at the same speed
   for the same power. A unit set on the node or connection still wins.
-- **Templates to start from.** PV + grid + house, with a battery, plus a wallbox or a heat pump. Pick
+- **Templates to start from.** PV + grid + house, with a battery, plus a wallbox or a heat pump; a
+  heating plan and a ventilation unit with heat recovery. Pick
   one and you only have to fill in the state ids. `examples/` has complete diagrams of real
   installations to import and adapt.
 - **A node works out its own value** from the lines that meet it, so the classic four-box diagram
@@ -321,6 +334,13 @@ translated yet" where a copy of the English would claim otherwise. Contributions
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.1 (2026-12-11)
+* (@GermanBluefox) The changes of 0.3.0, which never reached npm: a test failed on the build server because it depended on the language of the machine running it
+
+### 0.3.0 (2026-12-11)
+* (@GermanBluefox) Heating plans: a connection of a heat diagram is a pair of pipes, supply and return, with their own colours and dots running both ways; hot water tanks and buffers are drawn in temperature layers; values and extra values can stand beside an element; captions can be a legend entry or a status tag and have several lines; new symbols (heat pump outdoor unit, hot water tank, coil, heat exchanger, ventilation with heat recovery, thermometer, column radiator, floor heating, three-way and mixing valve, circulation pump) and two new templates, a heating plan and a ventilation unit
+* (@GermanBluefox) A rule "= 0" also matches a switch that reports `false`, so a pump that is off turns grey
+
 ### 0.2.2 (2026-12-05)
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
 * (@GermanBluefox) A house without a state of its own counts the consumers connected behind it as part of its consumption and shows at least their sum, instead of the 0 W left over once every consumer has a meter (e.g. the house in the middle of an assistant's diagram); the designer says under an empty source what the node shows instead
@@ -333,13 +353,6 @@ translated yet" where a copy of the English would claim otherwise. Contributions
 * (@GermanBluefox) Added the web component `<iob-flow-diagram>` (`common.webComponents`)
 * (@GermanBluefox) The web component takes the colors of its host for text, nodes and lines, like the vis-2 widget (`@iobroker/web-components` 0.5.0)
 * (@GermanBluefox) The web component shows its hint "choose a diagram" when the setting names no stored diagram (e.g. `12V` instead of `flow.0.diagrams.12v`), instead of staying empty
-
-### 0.1.0 (2026-10-09)
-* (@GermanBluefox) Corrections devices widget
-
-### 0.0.2 (2026-10-03)
-
-* (@GermanBluefox) Corrections for publication
 
 ## License
 

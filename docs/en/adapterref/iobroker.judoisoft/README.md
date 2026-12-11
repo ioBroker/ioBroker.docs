@@ -15,20 +15,20 @@ A small excerpt just of the command options:
 
 ![möglichkeiten](https://github.com/arteck/iobroker.judoisoft/blob/master/doku/datenpunkte.png)
 
-Settings available:
+### Configure devices
 
-![möglichkeiten](https://github.com/arteck/iobroker.judoisoft/blob/master/doku/settings.png)
+On the first start after an upgrade, the adapter imports the existing settings into Device Manager as **Default device**. Edit that device in Device Manager. Its states use their existing IDs, such as `judoisoft.0.Date` in REST API mode.
 
-For devices with the new JUDO connectivity module, enable `REST API (connectivity module)` in instance settings.
-This uses the local interface `http://<ip>/api/rest/...` (Basic Auth).
-(default username/password is 'admin' / 'Connectivity')
+With the instance running, open the adapter settings to access Device Manager. Choose **Add device** and set a stable device ID, such as `workshop`, to create objects like `judoisoft.0.workshop.Date`. Device Manager requires ioBroker Admin 7.8.20 or newer.
 
-Cloud login takes precedence: when it is enabled, the REST API option is hidden and ignored.
+Each device has its own polling interval and credentials. For a local device, enter its IP address or host name. Enable **REST API** for the new JUDO connectivity module, which uses Basic Auth at `http://<ip>/api/rest/...` and defaults to `admin` / `Connectivity`. For cloud devices, enable **Cloud login** and enter the zero-based device index in your cloud account. Cloud login takes precedence when both options are enabled.
+
+`judoisoft.0.info.connection` follows the default device when configured. Otherwise, it reports whether any device is connected. Each additional device reports its own connection at `judoisoft.0.<device>.info.connection`.
 
 ### MCP and agent help
 
 The adapter advertises `common.supportedMessages.help`. Agents such as pi-agent can use `adapter_help` to discover the
-instance's telemetry and controls for its configured connection mode. Scripts can query the same help over the
+state paths, telemetry, and controls for each configured device. Scripts can query the same help over the
 ioBroker message bus. Replace `judoisoft.0` with the instance you want to query.
 
 ```javascript
@@ -39,6 +39,13 @@ The read-only reply contains a `help` string and a `commands` array with `{ comm
 Device controls use state writes with `ack: false`.
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+
+- Manage multiple JUDO devices in one instance through ioBroker Device Manager. Each device has its own cloud, local, or REST API connection settings and polling interval.
+- Import existing settings automatically as an editable default device. It keeps root-level IDs such as `judoisoft.0.Date`. Additional devices use IDs such as `judoisoft.0.workshop.Date`.
+- Require ioBroker Admin 7.8.20 or newer.
+
 ### 1.1.7 (2026-09-09)
 - try fix release
 - Add Node.js 26 to CI test matrix - #218

@@ -111,6 +111,7 @@ The server states are read every 10 minutes and need the API key.
 | Object | Description | Info |
 | ------------- | ------------- | ------------- |
 | x.info.online | Session is currently reported by the server | `false` after the client was closed or switched off |
+| x.info.unreachable | Opposite of `info.online` | `true` while the client is switched off. Used by visualisations and voice assistants to show the device as offline |
 | x.info.deviceId | Emby device ID of the client | |
 | x.info.sessionId | Current Emby session ID | Changes when the client reconnects |
 | x.info.deviceName | Name of the device |  |
@@ -244,6 +245,9 @@ This adapter would not have been possible without the great work of @thewhobox <
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 3.3.0 (2026-12-09)
+- (Schimi1983) New state info.unreachable per device (opposite of info.online, role indicator.maintenance.unreach), so visualisations and voice assistants detect offline devices
+
 ### 3.2.0 (2026-12-05)
 - (Schimi1983) Start something on a device by name or id: commands playTitle, playPlaylist (with selection list), playAlbum, playArtist and playShuffled; new state server.playlists
 - (Schimi1983) Playback position (media.elapsed, command.seek) counts on every second while playing
@@ -264,12 +268,6 @@ This adapter would not have been possible without the great work of @thewhobox <
 - (Schimi1983) New commands stop, next, previous, seek (in %) and generalCommand; new states media.elapsed and media.duration
 - (Schimi1983) New server states (name, version, update available, restart pending) and button to scan all libraries
 - (Schimi1983) Messages can be sent from scripts with sendTo('emby.0', 'message', {...})
-
-### 3.0.0 (2026-10-29)
-- (Schimi1983) **BREAKING:** Clients are identified by the Emby device ID instead of the session ID, so the object IDs no longer change when a client reconnects. Existing objects including values, history settings and room/function assignments are migrated automatically; scripts and visualisations using the old IDs have to be adjusted (see README)
-- (Schimi1983) New states info.deviceId and info.sessionId; several sessions of one client (e.g. browser tabs) are shown as one device
-- (Schimi1983) Objects that older versions created for ioBroker connections (other instances, version 1.3.0) are removed and no longer created
-- (Schimi1983) Integration test against a mock Emby server added
 
 ## License
 

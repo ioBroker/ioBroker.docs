@@ -69,6 +69,15 @@ This adapter uses the open source EEBUS implementation of enbility, see https://
 
 Configure the connection to the gRPC server on the BaseConfig tab of the admin UI and save the configuration. If the adapter can connect to the gRPC server it will show a list of discovered EEBUS devices in a table on this tab. Serial number can be anything you like, it is the serial number of your custom energy manager, which can be seen by the controlbox. Do not change after you have paired with a control box. Default heartbeat timeout of 30 seconds should be good for most (if not all) cases.
 
+#### Remote Docker hosts and security
+The Docker API URL may point to a Docker host other than the one running ioBroker. In that case the adapter manages the container there, but the gRPC target is no longer implied. Three addresses are involved:
+- **Docker API URL**: where the adapter manages the container.
+- **gRPC Endpoint**: where ioBroker connects to the sidecar. For a local Docker host it is fixed to `127.0.0.1:50051`. For a remote host you must enter an address of that host that ioBroker can reach, e.g. `192.168.1.20:50051`.
+- **gRPC Bind Address** (`dockerGrpcBind`, remote hosts only, default `127.0.0.1`): the IPv4 address of the interface the sidecar listens on (IPv6 and host names are not supported; invalid values stop the managed container from starting). Set `0.0.0.0` or the host's interface address, otherwise the sidecar is only reachable on the remote host's loopback. For a local Docker host a stored non-loopback value is reset to `127.0.0.1`. A Docker API URL with any non-loopback address (including ioBroker's own LAN address) counts as remote. The sidecar always listens on port 50051, so use that port in the gRPC endpoint.
+
+The ports of a container on a remote host are not reported to js-controller (`declareUsedResources`) as used on the ioBroker host. Local installations keep the loopback default and are not affected.
+
+**Security:** The Docker HTTP API (port 2375) is unencrypted and unauthenticated; anyone who can reach it has root-equivalent control of the host. The gRPC port is also unencrypted and unauthenticated; binding it to a non-loopback address exposes it to every host on that network. Use the HTTPS Docker API with client certificates (TLS), run it only in a trusted network, and restrict access to both ports with a firewall to the ioBroker host.
 #### Use Case Activation
 
 On the Base Config tab you can enable or disable the LPC and LPP use cases independently:
@@ -171,6 +180,10 @@ WEB_ADDR=192.168.171.49 ./device-tester -p 4815 -c cert.pem -k key.pem
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.5.2 (2026-12-10)
+- fix: support managed containers on remote Docker hosts with an explicit gRPC endpoint and bind address; remote ports are no longer registered as used locally; document security concerns (#112)
+- update dependencies
+
 ### 1.5.1 (2026-12-08)
 
 - fix: reconnect to the gRPC server after a successful (re)start. A stale shutdown flag suppressed all reconnect scheduling (#94)
@@ -185,13 +198,8 @@ WEB_ADDR=192.168.171.49 ./device-tester -p 4815 -c cert.pem -k key.pem
 
 ### 1.4.0 (2026-12-07)
 
-- (@GermanBluefox) With the Docker container enabled, its ports (gRPC 50051 and the EEBUS service port) are reported to js-controller 8, which warns when a port is used twice
+- (@GermanBluefox) With the Docker container enabled, its ports (gRPC 50051 and the EEBUS service port) are reported to js-controller 8, which warns when a port is used twice. Not reported if the Docker host is remote
 - bump dependencies
-
-### 1.3.4 (2026-11-16)
-
-- fix(lpc,lpp): reconnect to the gRPC server when the CS-LPC/CS-LPP event streams drop (#94)
-- bump @iobroker/testing to 6.3.2
 
 ## License
 

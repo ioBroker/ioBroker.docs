@@ -218,8 +218,15 @@ You can debug view charts locally with:
   -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 6.6.3 (2026-12-11)
+* (@GermanBluefox) Sentry no longer sends a session on every page load (only errors are reported)
+
+### 6.6.2 (2026-12-11)
+* (@GermanBluefox) Contains the changes of 6.6.1, which was not published
+
+### 6.6.1 (2026-12-11)
 * (@GermanBluefox) Live update does not start a new read while the previous one is still running (#1325)
+* (@GermanBluefox) admin shows where the charts use states (message `getStateUsages`)
 
 ### 6.6.0 (2026-11-23)
 * (@GermanBluefox) The answer of `send` also carries `contentType` and, with `fileName`, `file` (the fields for pictures of the shared catalog of ioBroker.assistant); `data` stays a data URL
@@ -230,18 +237,6 @@ You can debug view charts locally with:
 - (@GermanBluefox) Fixed: the message "send" with renderer "pdf" now answers with the PDF instead of never answering; a failure while rendering or writing `fileOnDisk` is answered as an error as well
 - (@GermanBluefox) Fixed: the message "send" now answers errors with their text instead of an empty object
 - (@GermanBluefox) Fixed: the message "send" with an unknown preset now answers with an error instead of no answer at all
-
-### 6.5.0 (2026-11-19)
-- (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
-
-### 6.4.1 (2026-11-17)
-- (@GermanBluefox) Fixed the build with echarts-for-react 3.1.0: version 6.4.0 failed to build and was not published, this version contains its changes
-
-### 6.4.0 (2026-11-17)
-- (@GermanBluefox) A chart can show an arrow at each side that moves the time range by its own length: a week back for "7 days", the month before for "this month". After a click into the chart the arrow keys ← and → do the same. The option "Show arrows for the previous and next period" is in the time settings of the preset; it works for lines and for bars, which stay on their raster of days, weeks or months. Stepping forward back to the present brings the live update back
-- (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
-- (@GermanBluefox) Updated packages
-- (@GermanBluefox) The editor lists the states of a running history instance from its answer to `getEnabledDPs` and no longer only from `common.custom`, so the states that the recorder selects by itself appear as well
 
 ## License
 

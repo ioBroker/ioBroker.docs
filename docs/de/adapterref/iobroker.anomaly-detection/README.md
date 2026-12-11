@@ -359,6 +359,10 @@ If you find this adapter useful, you can support its development with a donation
 </a>
 
 ## Changelog
+### **WORK IN PROGRESS**
+
+- (Voodoo2man) Updated Admin dependencies.
+
 ### 0.5.1 (2026-10-26)
 
 - (Voodoo2man) Improved history chart coverage across the selected period while preserving short peaks and dips.

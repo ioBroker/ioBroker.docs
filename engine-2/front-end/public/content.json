@@ -251,7 +251,7 @@
             "ioBroker": {
               "title": {
                 "en": "ioBroker",
-                "de": "ioBroker",
+                "de": "ioBroker updaten",
                 "ru": "IoBroker"
               },
               "content": "install/updateself.md"
@@ -267,7 +267,7 @@
             "Node.js & npm": {
               "title": {
                 "en": "Node.js & npm",
-                "de": "Update NodeJS",
+                "de": "Node.js updaten",
                 "ru": "Обновите NodeJS"
               },
               "content": "install/updatenode.md"
@@ -1014,7 +1014,7 @@
         "Data storage with Redis": {
           "title": {
             "en": "Data storage with Redis",
-            "de": "Die Redis-Datenbank für IoBroker",
+            "de": "Die Redis-Datenbank für ioBroker",
             "ru": "Redis"
           },
           "content": "config/redis.md"

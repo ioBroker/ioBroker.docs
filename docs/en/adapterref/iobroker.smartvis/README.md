@@ -74,6 +74,11 @@ See [DEVELOPMENT.md](/#/docs/adapterref/iobroker.smartvis/DEVELOPMENT.md).
     ### **WORK IN PROGRESS**
 -->
 
+### 0.20.2 (2026-12-09)
+
+- (Exc3pt10n) Battery cameras of eufy-next show their signal strength also from `camera.wifiRssi` (the Wi-Fi signal cameras report; `link.rssi` is only reported by sensors, keypads and locks); negative values as dBm with strong/medium/weak, others as reported
+- (Exc3pt10n) Customizations follow devices whose adapter rewrites their object ids to ASCII (e.g. philips-hue 0.2.0: `Küche` → `Kueche`): name, room, favourite, hidden and order are moved to the new id after the next detection, for every end device
+
 ### 0.20.1 (2026-12-03)
 
 - (Exc3pt10n) eufy-next ≥ 0.7.0: the camera light is switched with `light.spotlightEnabled` again (`light.isOn` became read-only, so the light switch had disappeared); older versions keep using `light.isOn`

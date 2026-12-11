@@ -28,7 +28,7 @@ respective owners and are used here only to name the cameras the widgets work wi
 The dialog of the event popup and the snapshot takes its title, size, colours and font from the
 "Dialog" attribute group.
 
-In every widget, pick the camera channel (`eusec.0.<station>.cameras.<camera>`) as "Camera"; all
+In every widget, pick the camera (`eusec.0.<station>.cameras.<camera>`) as "Camera"; all
 states are found from there.
 
 ## What depends on the eusec version
@@ -70,8 +70,9 @@ All widgets and their settings stay as they are.
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 1.1.0 (2026-12-10)
 
+- (typhosj) The object dialog of the "Camera" attribute lists the cameras. It offered only channels, but eusec creates each camera as a device, so no camera could be picked (reported in the forum)
 - (typhosj) New attribute "While the stream loads": shows a loading animation instead of the last event picture until the livestream plays; it stands still when the system asks for reduced motion
 - (typhosj) The event popup also opens for a trigger that turned true while the page had lost its connection, for example under the screensaver of a kiosk tablet
 - (typhosj) After a lost connection, the live view and the snapshot pick up what changed meanwhile (a new event picture, a stream that ended, eusec stopping or starting) instead of waiting for the next change

@@ -124,6 +124,7 @@ Danach steuert das Gast-Konto die Sauna dauerhaft und zuverlässig an!
 | `info.heatingAnomalyDesc` | string | `text` | Nur Lesen | Klartext-Diagnose und empfohlene Prüfschritte für Visualisierungen oder Benachrichtigungen. |
 | `estimatedHeatingTimeRemaining` | number | `value.interval` | Nur Lesen | Geschätzte verbleibende Aufheizzeit in Minuten bis zur Zieltemperatur (`min`). |
 | `online` | boolean | `indicator.reachable` | Nur Lesen | Verbindungsstatus der Steuereinheit zur Cloud. |
+| `unreach` | boolean | `indicator.maintenance.unreach` | Nur Lesen | Invertierter Erreichbarkeitsstatus (`true` wenn offline) für ioBroker type-detector / Matter / IoT. |
 | `doorSafety` | boolean | `indicator.safety` | Nur Lesen | Status der Türsicherung (z. B. `true`, wenn die Tür sicher geschlossen ist). |
 | `remoteControl` | boolean | `indicator` | Nur Lesen | Status der Fernstart-Bereitschaft. Wenn `false`, ist das Starten des Ofens aus der Ferne (über den Adapter) blockiert. |
 | `errorMsg` | string | `text` | Nur Lesen | Aktuelle Fehlermeldungen oder Statustexte des Ofens. |
@@ -238,6 +239,9 @@ on({ id: 'harvia-fenix.0.info.heatingAnomaly', change: 'ne', val: true }, functi
 ## Änderungsprotokoll (Changelog)
 
 ### **WORK IN PROGRESS**
+
+### 1.3.0 (2026-12-10)
+* (meistermopper) Datenpunkt unreach (indicator.maintenance.unreach) ergänzt (#108)
 * (meistermopper) Dependency-Overrides für Dependabot-Alerts aktualisiert
 * (meistermopper) node-forge Override auf ^1.4.3 aktualisiert (Dependabot)
 * (meistermopper) Weblate-Badge in README ergänzt und deutsche i18n synchronisiert
@@ -260,12 +264,6 @@ on({ id: 'harvia-fenix.0.info.heatingAnomaly', change: 'ne', val: true }, functi
 ### 1.1.1 (2026-09-21)
 * (meistermopper) Flackern von remoteControl bei Push-Messwert-Updates behoben
 * (meistermopper) Standard-Zuordnung fuer activeProfile (0=mild, 1=cozy, 2=hot) dokumentiert
-
-### 1.1.0 (2026-09-17)
-* (meistermopper) Events & Safety Hub mit eigenem events-Channel und Datenpunkten
-* (meistermopper) Sicherheits-Erkennung, Alarm-Indikatoren und Ereignisverlauf hinzugefügt
-* (meistermopper) Endpunkt activeProfile auf PATCH /devices/profile korrigiert
-* (meistermopper) Saunaprofile (profiles, activeProfile) in Dokumentation erlaeutert
 
 ---
 

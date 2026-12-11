@@ -30,6 +30,7 @@ In this case, by opening of http://IP it will be immediately redirected to a spe
 ## Changelog
 ### **WORK IN PROGRESS**
 -   (@GermanBluefox) Copy mf-manifest.json for admin 8 custom component check (#153)
+-   (@GermanBluefox) Sentry no longer sends a session on every page load (only errors are reported)
 
 ### 2.0.1 (2026-08-27)
 -   (@GermanBluefox) Added the option to answer ACME HTTP-01 challenges of the acme adapter

@@ -13,6 +13,7 @@
 ## Overview
 
 Adapter to request game data for soccer or other games form `openligadb.de`
+This adapter includes widgets that work in vis-1/2 as well as in aura.
 
 ## Configuration
 
@@ -22,14 +23,17 @@ Please visit `openligadb.de` for available leagues,seasons and shortcuts
 If a season is spread over two years, please enter only the start year.
 
 Example data for 1. German Bundliga is
-`shortcut = bl1 season = 2023`
+`shortcut = bl1 season = 2026`
 
 If you saved and closed the configuration, a short while after this there must
 be new datapoints for your league and season.
 
 ## Widgets
 
-Actually there are 5 widgets available. Please enter openligadb in the widget filter
+Actually there are 5 widgets available. Please enter openligadb in the widget filter.
+In Aura, only the Web Components widgets are available.
+In vis-1, both standard widgets and Web Components widgets are available.
+The Web Components are each identified by a "wc" suffix.
 
 ### Table 4
 
@@ -52,15 +56,28 @@ This is the classic table view. The table contains several columns.
 | allmatches                          |                       | Select the data point `allmatches`. (Note: In the legacy widget, `table` was used instead.) This data point is created during configuration after a league/season has been successfully set up. It contains all match data for the selected league/season in JSON format. All table views (modes) are derived from this dataset.           |
 | currgameday                         |                       | Select the data point `currgameday`. This data point is created during configuration after a league/season has been successfully set up. Its value is calculated by the adapter based on the current date. The matchday switches at the midpoint between the last match of the previous matchday and the first match of the next matchday. |
 | mode                                |                       | Defines the table view mode. Available options: Total (`1total`), Home (`2home`), Away (`3away`), First half (`4round1`), Second half (`5round2`).                                                                                                                                                                                         |
-| mode_binding                        |                       | Alternative to `mode`, intended for dynamic control via binding. Accepts the same values as `mode`. If a valid value is provided, it overrides the `mode` attribute. Typically, this field can remain empty.                                                                                                                               |
+| mode_binding                        |                       | Alternative to `mode`, intended for dynamic control via binding. Accepts the same values as `mode`. If a valid value is provided, it overrides the `mode` attribute. Typically, this field can remain empty. In aura you can select a datapoint. In vis1/2 it is possible to use a local_ datapoint.                                       |
 | maxicon                             |                       | Maximum size of the team icon (applies to both width and height).                                                                                                                                                                                                                                                                          |
 | shortname                           |                       | Displays the team short name instead of the full team name, if available in the dataset.                                                                                                                                                                                                                                                   |
 | sowtrend                            |                       | Displays the team trend (e.g. recent performance) if available.                                                                                                                                                                                                                                                                            |
-| highlight                           |                       | Highlights teams whose names match the provided terms. Multiple terms can be separated by semicolons (`;`). Matches are wrapped in `<b>` tags. Additional styling can be applied via the CSS class `favorite` or by defining custom classes per highlight (see corresponding documentation section).                                       |
+| highlight                           |                       | Highlights teams whose names match the provided terms. Multiple terms can be separated by semicolons (`;`). Matches are wrapped in `<b>` tags. Additional styling can be applied via the CSS class `favorite` or by defining custom classes per highlight (see [highlight formatting](#individual-formatting-the-highlights) ).            |
 | filter                              |                       | Filters the table by team names. Multiple filter terms can be separated by semicolons (`;`).                                                                                                                                                                                                                                               |
 | iconup,icondn,iconst                | Attribute group icons | Defines custom icons for trend indicators (up, down, stable).                                                                                                                                                                                                                                                                              |
 | showgameday in der Attributgruppe   | Advanced settings     | Allows overriding the automatically calculated matchday by specifying a fixed matchday.                                                                                                                                                                                                                                                    |
 | lastgamecount in der Attributgruppe | Advanced settings     | Limits the table calculation to a specific number of recent matchdays relative to the displayed matchday (`currgameday` or `showgameday`). Example: `showgameday` = 10 and `lastgamecount` = 5 → only matchdays 6–10 are considered.                                                                                                       |
+
+**Remarks for Aura:**
+
+Currently, the web components in Aura and Vis do not include a file selection
+dialog. Consequently, the path name must be entered manually.
+
+To enable scrolling within the component, the "Click on the component"
+setting must be set to "Component".
+
+**Applies only to web components:**
+
+The fields for icons also accept HTTP(S) links, base64-encoded images,
+or raw SVG code.
 
 ### Games of Gameday v2
 
@@ -69,8 +86,29 @@ This is the classic table view. The table contains several columns.
 This widget displays the matchday. Depending on the settings,
 it can always show the current matchday, the matchday relative to the
 current matchday, or a specific matchday.
-
 Furthermore, the number of matchdays displayed can also be set.
+
+#### Attribute Game of Gamedays
+
+| Attribute        | Group             | Description                                                                                                                                                                                                                                                                                                                                                                                            |
+| ---------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| allmatches       |                   | A datapoint named **allmatches** must be selected here. This datapoint is created after configuring the league/season, provided the configuration is valid. It contains all matches and results of a league/season in JSON format. If a matchday takes place today, the date (**todaygameheader**) and the corresponding match (**todaygame**) are assigned CSS classes.                               |
+| currgameday      |                   | A datapoint named **currgameday** must be selected here. This datapoint is created after configuring the league/season, provided the configuration is valid. Its value is calculated by the adapter based on the current date. The current matchday switches halfway between the last match of the previous matchday and the first match of the next matchday.                                         |
+| maxicon          |                   | Maximum size of the team icon in either x or y direction.                                                                                                                                                                                                                                                                                                                                              |
+| shortname        |                   | Displays the short name instead of the team name, if available in the provided data.                                                                                                                                                                                                                                                                                                                   |
+| showgoals        |                   | Displays information about goal scorers.                                                                                                                                                                                                                                                                                                                                                               |
+| highlight        |                   | One or more terms can be entered here, separated by semicolons (;), to be highlighted. The search is performed only within team names. Matching names are wrapped with HTML `<b>` tags. More detailed formatting can be applied via the CSS class **"favorite"**. Additionally, a custom CSS class can be defined per highlight. (see [highlight formatting](#individual-formatting-the-highlights) ). |
+| showgameday      | Advanced Settings | If this field is empty, the current matchday is always displayed. If a positive number is entered, the specified matchday is shown (if available). If a negative number is entered, the matchday is displayed relative to the current one (e.g., -1 corresponds to the previous matchday).                                                                                                             |
+| showgamedaycount | Advanced Settings | Usually this field remains empty or contains 1, meaning exactly one matchday is shown. If another number is entered, that number of matchdays will be displayed, starting from the setting defined in **showgameday**.                                                                                                                                                                                 |
+| showweekday      | Advanced Settings | Optionally displays the weekday before the date.                                                                                                                                                                                                                                                                                                                                                       |
+
+**Remarks for Aura:**
+
+To enable scrolling within the component, the "Click on the component"
+setting must be set to "Component".
+
+#### Custom CSS styling for Games of Gameday
+
 Certain elements of the display have been tagged with **CSS classes**,
 for which a specific format can then be defined as desired:
 
@@ -80,8 +118,6 @@ for which a specific format can then be defined as desired:
 | favorite        | Team name                   | Allows custom formatting of the team name.                                                                                                              |
 | todaygame       | Entire match row            | Applied when the match takes place on the current day.                                                                                                  |
 | todaygameheader | Matchday header (date/time) | Applied when the matchday date corresponds to the current day.                                                                                          |
-
-#### Examples of CSS Classes
 
 ##### Example: Display Header for a Matchday (General Date)
 
@@ -115,20 +151,6 @@ for which a specific format can then be defined as desired:
 }
 ```
 
-#### Attribute Game of Gamedays
-
-| Attribute        | Group             | Description                                                                                                                                                                                                                                                                                                                                                              |
-| ---------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| allmatches       |                   | A datapoint named **allmatches** must be selected here. This datapoint is created after configuring the league/season, provided the configuration is valid. It contains all matches and results of a league/season in JSON format. If a matchday takes place today, the date (**todaygameheader**) and the corresponding match (**todaygame**) are assigned CSS classes. |
-| currgameday      |                   | A datapoint named **currgameday** must be selected here. This datapoint is created after configuring the league/season, provided the configuration is valid. Its value is calculated by the adapter based on the current date. The current matchday switches halfway between the last match of the previous matchday and the first match of the next matchday.           |
-| maxicon          |                   | Maximum size of the team icon in either x or y direction.                                                                                                                                                                                                                                                                                                                |
-| shortname        |                   | Displays the short name instead of the team name, if available in the provided data.                                                                                                                                                                                                                                                                                     |
-| showgoals        |                   | Displays information about goal scorers.                                                                                                                                                                                                                                                                                                                                 |
-| highlight        |                   | One or more terms can be entered here, separated by semicolons (;), to be highlighted. The search is performed only within team names. Matching names are wrapped with HTML `<b>` tags. More detailed formatting can be applied via the CSS class **"favorite"**. Additionally, a custom CSS class can be defined per highlight. See chapter "todo".                     |
-| showgameday      | Advanced Settings | If this field is empty, the current matchday is always displayed. If a positive number is entered, the specified matchday is shown (if available). If a negative number is entered, the matchday is displayed relative to the current one (e.g., -1 corresponds to the previous matchday).                                                                               |
-| showgamedaycount | Advanced Settings | Usually this field remains empty or contains 1, meaning exactly one matchday is shown. If another number is entered, that number of matchdays will be displayed, starting from the setting defined in **showgameday**.                                                                                                                                                   |
-| showweekday      | Advanced Settings | Optionally displays the weekday before the date.                                                                                                                                                                                                                                                                                                                         |
-
 ##### Examples
 
 ###### Examples of binding in the attribute showgameday
@@ -158,18 +180,6 @@ where the following settings can be configured.
 If the match is today, the respective match (todaygame)
 will be tagged with CSS classes.
 
-#### Example
-
-```css
-.todaygame {
-    color: red;
-}
-
-.todaygameheader {
-    color: yellow;
-}
-```
-
 #### Attribute
 
 | Attribute        | Group   | Description                                                                                                                                                                                                                                                                                                                                                    |
@@ -185,7 +195,24 @@ will be tagged with CSS classes.
 | showgamedaycount | League  | Defines how many matchdays should be displayed. If left empty, all remaining matchdays are shown (max. 9999 matchdays). If a number is entered, matches for that number of matchdays are displayed, starting from the setting defined in **showgameday**.                                                                                                      |
 | shortname        | League  | Displays the short name instead of the team name, if available in the provided data.                                                                                                                                                                                                                                                                           |
 | abbreviation     | League  | Abbreviation to be displayed for this league, if **showabbreviation** is enabled.                                                                                                                                                                                                                                                                              |
-| highlight        | League  | One or more terms can be entered here, separated by semicolons (;), to identify favorite teams. The search is performed only within team names. Unlike other widgets, no special visual highlighting is applied here.                                                                                                                                          |
+| highlight        | League  | One or more terms can be entered here, separated by semicolons (;), to identify favorite teams. The search is performed only within team names. More detailed formatting can be applied via the CSS class **"favorite"**. Additionally, a custom CSS class can be defined per highlight. (see [highlight formatting](#individual-formatting-the-highlights) ). |
+
+**Remarks for Aura:**
+
+To enable scrolling within the component, the "Click on the component"
+setting must be set to "Component".
+
+#### Custom CSS styling for Games of favorite clubs
+
+```css
+.todaygame {
+    color: red;
+}
+
+.todaygameheader {
+    color: yellow;
+}
+```
 
 #### Game of Favorite Clubs Examples
 
@@ -209,6 +236,25 @@ when using binding in edit mode, the current match day is always displayed.
 
 This widget displays all matches and results as a pivot table.
 
+#### Attribute Pivot Table
+
+| Attribute          | Group   | Description                                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------------ | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| allmatches         | General | A datapoint named **allmatches** must be selected here. This datapoint is created after configuring the league/season, provided the configuration is valid. It contains all matches and results of a league/season in JSON format.                                                                                                                                                                     |
+| currgameday        | General | A datapoint named **currgameday** must be selected here. This datapoint is created after configuring the league/season, provided the configuration is valid. Its value is calculated by the adapter based on the current date. The current matchday switches halfway between the last match of the previous matchday and the first match of the next matchday.                                         |
+| maxicon            |         | Maximum size of the team icon in either x or y direction.                                                                                                                                                                                                                                                                                                                                              |
+| sort4e             |         | Defines the sorting criteria to be applied.                                                                                                                                                                                                                                                                                                                                                            |
+| shortname          |         | Displays the short name instead of the team name, if available in the provided data.                                                                                                                                                                                                                                                                                                                   |
+| highlight at start |         | Displays highlighted teams at the beginning of the table.                                                                                                                                                                                                                                                                                                                                              |
+| highlight          |         | One or more terms can be entered here, separated by semicolons (;), to be highlighted. The search is performed only within team names. Matching names are wrapped with HTML `<b>` tags. More detailed formatting can be applied via the CSS class **"favorite"**. Additionally, a custom CSS class can be defined per highlight. (see [highlight formatting](#individual-formatting-the-highlights) ). |
+
+**Remarks for Aura:**
+
+To enable scrolling within the component, the "Click on the component"
+setting must be set to "Component".
+
+#### Custom CSS styling for Pivot table
+
 | CSS Class | Affects which element                 | Example |
 | --------- | ------------------------------------- | ------- |
 | favorite  | Team names selected via **highlight** |         |
@@ -223,31 +269,47 @@ This widget displays all matches and results as a pivot table.
 }
 ```
 
-#### Attribute Pivot Table
-
-| Attribute          | Group   | Description                                                                                                                                                                                                                                                                                                                                                    |
-| ------------------ | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| allmatches         | General | A datapoint named **allmatches** must be selected here. This datapoint is created after configuring the league/season, provided the configuration is valid. It contains all matches and results of a league/season in JSON format.                                                                                                                             |
-| currgameday        | General | A datapoint named **currgameday** must be selected here. This datapoint is created after configuring the league/season, provided the configuration is valid. Its value is calculated by the adapter based on the current date. The current matchday switches halfway between the last match of the previous matchday and the first match of the next matchday. |
-| maxicon            |         | Maximum size of the team icon in either x or y direction.                                                                                                                                                                                                                                                                                                      |
-| sort4e             |         | Defines the sorting criteria to be applied.                                                                                                                                                                                                                                                                                                                    |
-| shortname          |         | Displays the short name instead of the team name, if available in the provided data.                                                                                                                                                                                                                                                                           |
-| highlight at start |         | Displays highlighted teams at the beginning of the table.                                                                                                                                                                                                                                                                                                      |
-| highlight          |         | One or more terms can be entered here, separated by semicolons (;), to be highlighted. The search is performed only within team names. Matching names are wrapped with HTML `<b>` tags. More detailed formatting can be applied via the CSS class **"favorite"**.                                                                                              |
-
 ### Goal getters 2
 
 This widget displays all the top scorers.
 
 #### Attribute Goal getters
 
-| Attribute     | Group   | Description                                                                                                                                                                                                                                                         |
-| ------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| goalgetters   | General | A datapoint named **goalgetters** must be selected here. This datapoint is created after configuring the league/season, provided the configuration is valid. It contains all top scorers of the current season.                                                     |
-| maxcount      |         | Limits the number of goal scorers to be displayed.                                                                                                                                                                                                                  |
-| sortorder     |         | Defines the sorting order.                                                                                                                                                                                                                                          |
-| onlyhighlight |         | Displays only entries matching the highlight filter.                                                                                                                                                                                                                |
-| highlight     |         | One or more terms can be entered here, separated by semicolons (;), to be highlighted. The search is performed only within player names. Matching names are wrapped with HTML `<b>` tags. More detailed formatting can be applied via the CSS class **"favorite"**. |
+| Attribute     | Group   | Description                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| goalgetters   | General | A datapoint named **goalgetters** must be selected here. This datapoint is created after configuring the league/season, provided the configuration is valid. It contains all top scorers of the current season.                                                                                                                                                                                          |
+| maxcount      |         | Limits the number of goal scorers to be displayed.                                                                                                                                                                                                                                                                                                                                                       |
+| sortorder     |         | Defines the sorting order.                                                                                                                                                                                                                                                                                                                                                                               |
+| onlyhighlight |         | Displays only entries matching the highlight filter.                                                                                                                                                                                                                                                                                                                                                     |
+| highlight     |         | One or more terms can be entered here, separated by semicolons (;), to be highlighted. The search is performed only within player names. Matching names are wrapped with HTML `<b>` tags. More detailed formatting can be applied via the CSS class **"favorite"**. Additionally, a custom CSS class can be defined per highlight. (see [highlight formatting](#individual-formatting-the-highlights) ). |
+
+**Remarks for Aura:**
+
+To enable scrolling within the component, the "Click on the component"
+setting must be set to "Component".
+
+### Extra Information for the widgets
+
+#### Individual formatting the highlights
+
+In the `highlight` field, you can specify various teams and custom CSS class names.
+
+```text
+vfb[cssvfb];bayern[cssbayern]
+```
+
+Then define this in the vis CSS tab. Note the CSS class names found
+within the angle brackets of the filter. The same rules work for VIS-1 and
+the Web Component:
+
+```css
+.oldb-tt .cssvfb {
+    color: red;
+}
+.oldb-tt .cssbayern {
+    color: yellow;
+}
+```
 
 ## Recipes for Reuse
 
@@ -271,6 +333,9 @@ This widget displays all the top scorers.
 9. Open the vis runtime and test the setup.
 10. Once everything works, place the widgets exactly on top of each other
     so that they appear as a single widget.
+
+This procedure is primarily applicable to vis. It has not been tested
+in detail for aura.
 
 ### Scrolling (marquee) effect for a widget row
 
@@ -304,7 +369,7 @@ Expand
 }
 ```
 
-### Spieltag über +/- Buttons steuern, sowie direkte Auswahl per Listbox
+### Control the matchday via +/- buttons, or select it directly using a list box
 
 ![Controlbuttons](/widgets/openligadb/img/controlbuttons.png)
 
@@ -388,7 +453,7 @@ All quotation marks (single and double) must be entered exactly as shown.
     {a:openligadb.0.bl1.2024.currgameday;vis.binds["openligadb"].checkTodayFavorite('openligadb.0.bl1.2024.allmatches','bayern')?'ja':'nein'}
 ```
 
-#### Bedeutung der Parameter
+#### Meaning of the parameters
 
 ```text
 <table><tbody><tr><td>oid</td><td>An arbitrary data point that triggers the update. It is recommended to choose, for example, currgameday,<br>as this is updated simultaneously with allmatches.</td></tr><tr><td>oid_allmatches</td><td>Name of an allmatches data point for the respective league/season.</td></tr><tr><td>clubsuche</td><td>One or more names (can also be partial names), separated by commas (,). Please note:<br>This field corresponds to the highlight field in the widgets. Multiple search terms only need to be separated by commas here, not by semicolons as in the widgets.</td></tr></tbody></table>
@@ -455,6 +520,10 @@ sendTo(
   Placeholder for the next version (at the beginning of the line):
    ### **WORK IN PROGRESS**
 -->
+### 2.0.0 (2026-12-10)
+
+- add webcomponents for aura
+
 ### 1.9.5 (2026-11-16)
 
 - remove 27.x from test matrix
@@ -557,18 +626,11 @@ sendTo(
 - fix double qoutes
 - remove files from eslint check
 
-### 1.4.1 (2024-06-01)
-
-- update package and io-broker files
-- fix problems with vis2
-- remove vis as a
-
-
 ## License
 
 MIT License
 
-Copyright (c) 2025-2026 oweitman@gmx.de
+Copyright (c) 2025-2026 <oweitman@gmx.de>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

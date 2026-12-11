@@ -128,6 +128,61 @@ state of its row says it on purpose.
 When a state of a player is missing, the log warns once per state, and nothing is written there until it exists
 again (instead of a warning "has no existing object" for every play, stop and volume change).
 
+### AirPlay outputs
+
+The opposite direction: an AirPlay speaker of the network (an AV receiver, an AirPort Express, a speaker with AirPlay)
+becomes a player for ioBroker. A URL written to `airplay-receiver.0.outputs.<name>.url` plays there; ffmpeg fetches
+the stream, decodes it to PCM (44.1 kHz, 16 bit, stereo) and the adapter sends it as ALAC over AirPlay. Other
+adapters can use the output like any player with role `media.url` (in ioBroker.webradio choose the state in its
+settings table).
+
+| State (below `outputs.<name>`) | Meaning                                                    |
+| ------------------------------ | ---------------------------------------------------------- |
+| `url`                          | URL to play (write it, `ack: false`); an empty value stops |
+| `volume`                       | Volume of the speaker, 0–100 %                             |
+| `stop`                         | Button: stops                                              |
+| `playing`                      | It plays now                                               |
+| `found`                        | The speaker is found in the network (mDNS `_raop._tcp`)    |
+
+Set up the outputs in the tab **AirPlay outputs** (one row per speaker, the list offers the speakers found in the
+network), or tick them under _Find AirPlay speakers_ in the tab **Devices**, where every output also has a card with
+its volume and a stop button. The receivers of this adapter are left out of the list, or a stream would play into
+itself.
+
+AirPlay 1 speakers (e.g. Onkyo and Pioneer AV receivers) play over AirPlay 1. A speaker that turns AirPlay 1 down
+(ANNOUNCE 403, e.g. a JBL BAR or an Apple TV) is paired the way an iPhone does it without a PIN (transient pairing)
+and gets the stream over AirPlay 2 (encrypted RTSP, ChaCha20-Poly1305 audio); the adapter remembers such a speaker
+until it restarts. If an AirPlay 2 speaker stops by itself (a JBL BAR does after some time), the output reconnects,
+at most once a minute.
+
+- An Apple TV, a HomePod or a Mac plays only when its AirPlay access is set to "Everyone" (Apple TV: Settings →
+  AirPlay and HomeKit → Allow Access; Mac: Allow AirPlay for); otherwise the log says
+  `pair-setup: 470 Connection Authorization Required`.
+- A speaker with a password (`pw=true`) or a PIN is not supported.
+- **Groups (multiroom):** in the tab **AirPlay outputs**, a group names two or more outputs. It gets the same states
+  below `outputs.<group>` and plays one stream on all its speakers in sync: one ffmpeg, one clock, every frame with
+  the same RTP time to every speaker, each playing it after its own fixed delay of about 2 s (AirPlay 1 and
+  AirPlay 2 speakers can be mixed). A speaker that is lost or stops by itself joins again at the running point; a
+  speaker that is not found is left out and the others play. A speaker plays one thing at a time: when a group
+  starts, its outputs stop; an output used on its own leaves the group, which plays on.
+- **Same URL in sync (no group needed):** an output that gets the URL another output plays already joins that stream
+  and plays in sync with it, starting at the running point; each speaker keeps its own volume and delay. So a player
+  such as webradio adds a speaker to what plays by writing the same URL to its output, and takes it out with an empty
+  url; the others play on. The option **Outputs with the same URL play in sync** in the tab AirPlay outputs (on by
+  default) switches this off: then every output plays its own stream.
+- **Volume in a group:** the volume of the group sets all its speakers together; the volume of a member output is its
+  share of it: speaker volume = group volume × output volume / 100. Set e.g. the louder speaker's output to 60 % and
+  the other to 100 %, then the group slider moves both while they stay balanced; the slider on a member's card
+  changes that speaker alone, also while the group plays. Played on its own, an output uses its volume as usual.
+- **Bringing a group together:** every speaker adds a delay of its own (DSP of an AV receiver, buffer of a soundbar)
+  that the protocol does not tell exactly, so speakers of different makes can be tens to a few hundred milliseconds
+  apart, AirPlay 1 and AirPlay 2 speakers in particular. The column _Delay (ms)_ of an output makes it play that much
+  later (-500 … 2000 ms): set it by ear for the speaker that plays first. Where speakers report their latency in the
+  RECORD answer (`Audio-Latency`), a group evens it out by itself.
+
+The web stream is fetched by the adapter itself and handed to ffmpeg through a pipe: the static ffmpeg builds crash on
+some Linux hosts as soon as they open a URL on their own.
+
 ## What happens
 
 1. The adapter announces `_raop._tcp` for every speaker. The name on the iPhone is the AirPlay name.
@@ -200,8 +255,9 @@ affected.
 
 The protocol code is written for this adapter from public protocol descriptions. The AirPort Express RSA key in
 `lib/airport-key.js` has been public since 2011 and is used by every open AirPlay 1 receiver; projects such as
-shairport-sync and nodetunes served as protocol reference only. AirPlay is a trademark of Apple Inc.; this adapter is
-not affiliated with Apple.
+shairport-sync and nodetunes served as protocol reference only. The sender of the AirPlay outputs
+(`lib/raop-sender.js`, `lib/airplay-output.js`) is ported from All2Play Audio, a Windows/Linux AirPlay sender by the
+same author under the MIT license. AirPlay is a trademark of Apple Inc.; this adapter is not affiliated with Apple.
 
 ## Changelog
 
@@ -210,44 +266,44 @@ not affiliated with Apple.
     ### **WORK IN PROGRESS**
 -->
 
+### 0.3.1 (2026-12-10)
+
+- (sadam6752-tech) Same URL in sync: writing the URL again to an output whose speaker dropped out of the stream
+  connects it at once (before, it waited 10–30 s for the next try and the write did nothing)
+
+### 0.3.0 (2026-12-10)
+
+- (sadam6752-tech) Groups of AirPlay outputs (multiroom): one stream on several AirPlay speakers in sync, with the same
+  states as an output; a lost speaker joins again at the running point, an output used on its own leaves the group
+- (sadam6752-tech) Delay (ms) per output to bring the speakers of a group together by ear; a latency the speakers
+  report (Audio-Latency) is evened out by itself
+- (sadam6752-tech) In a group, the volume of each member output is its share of the group volume, so speakers of
+  different loudness can be evened out
+- (sadam6752-tech) Outputs that get the same URL play one stream in sync, without a group: a speaker joins what plays
+  at the running point and keeps its own volume (option "Outputs with the same URL play in sync", on by default)
+
+### 0.2.1 (2026-12-10)
+
+- (sadam6752-tech) AirPlay outputs: switching to a new URL while one plays no longer clears the url state (webradio
+  took the output for stopped and its stop button did nothing); the url state shows the URL that plays
+- (sadam6752-tech) No warning "setTimeout called, but adapter is shutting down" when the adapter stops while an output
+  plays
+
+### 0.2.0 (2026-12-10)
+
+- (sadam6752-tech) AirPlay outputs: a URL written to `outputs.<name>.url` plays on an AirPlay speaker of the network,
+  over AirPlay 1 (AV receiver, AirPort Express) or AirPlay 2 (transient pairing, e.g. JBL BAR, Apple TV with access
+  "Everyone"); volume, stop, playing and found states, a tab for the output table, cards and "Find AirPlay speakers"
+  in the tab Devices; the receivers of this adapter are left out
+- (sadam6752-tech) A web stream for an output is fetched by the adapter and handed to ffmpeg through a pipe (the static
+  ffmpeg crashed on some Linux hosts when it opened a URL itself); a live stream that breaks off is fetched again
+
 ### 0.1.7 (2026-12-09)
 
 - (sadam6752-tech) Tab Devices: players are taken into the speaker table with one click; "Find players" has a
   checkbox per player, and a speaker of the automatic search has "Take the found speakers into the speaker table"
 - (sadam6752-tech) A satellite without a display (e.g. an Echo Dot) no longer warns at every start: a preset title
   state that does not exist is switched off, and the settings explain `-` in the title state
-
-### 0.1.6 (2026-11-25)
-
-- (sadam6752-tech) Answers the message `help` (`common.supportedMessages.help`): AI agents such as ioBroker.pi-agent
-  learn what the adapter does and which states tell what plays
-- (sadam6752-tech) New tab Devices (Device Manager): a card per speaker with playing or idle, the sender and its audio
-  format, the player it plays on, its volume and "End the AirPlay session"; the instance action "Find players" lists
-  the players of ioBroker.assistant and ioBroker.satellite-display that are not in the table yet, one device (same
-  address in both adapters) on one line
-- (sadam6752-tech) A state of a player that no longer exists (e.g. a deleted satellite) is warned once in the log and
-  marked on its card, instead of a warning for every write
-
-### 0.1.5 (2026-11-18)
-
-- (sadam6752-tech) A network outage writes one mDNS warning instead of one per packet (25 in 18 s when the router
-  restarted); the repeats are counted, and one info line says when mDNS works again
-
-### 0.1.4 (2026-11-16)
-
-- (sadam6752-tech) The objects of a removed speaker are kept when one of its states has History, InfluxDB, SQL or
-  other custom settings; the log names them, and the settings say so
-- (sadam6752-tech) The README links the older changes in CHANGELOG_OLD.md
-
-### 0.1.3 (2026-11-13)
-
-- (sadam6752-tech) No gap of silence in the music after the process stood still for a moment (e.g. a slow start of
-  ffmpeg): the packets that wait in the socket come first; this also made a test fail now and then
-- (sadam6752-tech) The state `connected` of a speaker has the role `indicator` (`indicator.connected` is meant for the
-  instance only); the stream choice _Auto_ is translated; the message command `listPlayers` of 0.0.x is removed
-- (sadam6752-tech) A stop while the adapter is still starting no longer logs "Cannot open the HTTP port"
-
-Older changes: CHANGELOG_OLD.md
 
 ## License
 

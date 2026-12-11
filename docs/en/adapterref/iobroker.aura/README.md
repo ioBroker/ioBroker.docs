@@ -171,6 +171,36 @@ So the path of any release is: `-nextN` test build → **Latest** (published, on
 
 _Older releases: see CHANGELOG_OLD.md._
 
+### 1.21.0 (2026-12-10)
+- 🌟 **New feature:** New door lock widget – shows locked / unlocked / open / moving / jammed and offers lock, unlock and open (with confirmation before opening); presets for Matter and ioBroker type-detector locks, Homematic IP HmIP-DLD, Homematic Keymatic, Nuki via nuki-local and NukiHub/MQTT, plus custom values; own icon and color per state; "Detect device" fills in all datapoints ([#1092](https://github.com/hdering/ioBroker.aura/issues/1092))
+
+### 1.20.1 (2026-12-10)
+- 🐛 **Bug fix:** Web components from the repository, adapter update offers and Aura's own update check work again with js-controller 8, which keeps the repository content in a file instead of system.repositories
+- 🌟 **New feature:** Chart, Room climate - new option `showMinMaxAsValue` shows the lowest and highest value of the selected time range as numbers; the room climate custom layout gets a matching `minmax` field
+- 🌟 **New feature:** List, Dynamic list - font size of the row name and the row value, list-wide (`labelFontSize`, `valueFontSize`) and per row (`fontSize`, `valueFontSize`); the row setting wins
+
+### 1.20.0 (2026-12-10)
+- 🌟 **New feature:** Editor - find & replace datapoints across all widgets: one id or a whole folder (`alias.0.livingroom` → `alias.0.living`), with a preview, per-match selection, a warning for ids that do not exist yet and a single undo step; also available from the overview's missing-datapoints card and as the MCP tool `aura_replace_datapoint` ([#681](https://github.com/hdering/ioBroker.aura/issues/681))
+- 🐛 **Bug fix:** Overview - the check for widgets pointing to missing datapoints now also covers list rows, chart series and `dp` fields ([#681](https://github.com/hdering/ioBroker.aura/issues/681))
+
+### 1.19.1 (2026-12-10)
+- 🌟 **New feature:** Settings - new grid option "Every tab fills the width": with the fluid grid on design width Auto, each tab stretches to the full window width on its own, instead of narrower tabs keeping a gap on the right ([#1095](https://github.com/hdering/ioBroker.aura/issues/1095))
+
+### 1.19.0 (2026-12-10)
+- 🌟 **New feature:** Fill level - charge, discharge and connection status can match an exact value ("equals ..."), e.g. a status datapoint where 1 = charging and 2 = not charging
+- 🐛 **Bug fix:** Admin login behind the web adapter with authentication (Basic, login page, OAuth/OIDC) no longer loops back to the PIN prompt - the session token now travels in its own `X-Aura-Token` header instead of `Authorization` ([#1082](https://github.com/hdering/ioBroker.aura/issues/1082))
+- 🌟 **New feature:** Widgets - own CSS class names per widget (Edit → Advanced → "Own CSS classes"), several separated by spaces, to target one or several widgets from custom CSS ([#1083](https://github.com/hdering/ioBroker.aura/issues/1083))
+- 🌟 **New feature:** CSS & JS - code editor with syntax highlighting, live syntax check (errors underlined in red), bracket matching, search & replace and suggestions for Aura CSS classes, theme variables, own widget classes and the window.aura API; "Format" button (Shift+Alt+F) tidies and indents the code ([#1084](https://github.com/hdering/ioBroker.aura/issues/1084))
+- 🐛 **Bug fix:** Editor - resizing or moving the lowest widget at the bottom of the page no longer makes the page jump and the widget shrink further than the mouse moved ([#1085](https://github.com/hdering/ioBroker.aura/issues/1085))
+- 🌟 **New feature:** Editor - widget size can be entered in grid cells (Edit → Advanced → width / height, with − / + buttons); widgets that would be covered move down, fields that a setting controls (content auto-height, mirror "Same size as source", folded widget) are greyed out with the reason ([#1086](https://github.com/hdering/ioBroker.aura/issues/1086))
+- 🐛 **Bug fix:** Lists - name tokens like `{{parentname}}` no longer stay unresolved after the connection dropped (e.g. phone waking up); names that could not be read are fetched again on reconnect ([#1088](https://github.com/hdering/ioBroker.aura/issues/1088))
+- 🌟 **New feature:** PIN protection for single widgets (widget menu "Access protection", using the named PINs from Access protection): "Protect the display" shows only a padlock until the PIN is entered - title, datapoints and settings stay in the adapter vault; "Protect the controls" keeps the widget visible but asks for the PIN before switching, pressing or adjusting it (also in its click popup), optionally only for chosen actions (e.g. only switching on, only opening a shutter, single enum values) or chosen datapoints (list rows by name), open for a few seconds / until the tab changes / until reload; covers every control of the widget, including camera buttons and intercom, scenes, status overview actions, script and adapter actions, announcements, timer schedules, group switching and writes from HTML widgets and web components
+- 🌟 **New feature:** Admin - "Access protection" (named PINs and everything that uses them) is now a main menu entry of its own instead of a part of Layouts; old links still lead there; a new "Protected widgets" list shows every widget with a PIN of its own, popups included - display PIN, control PIN with the guarded actions or datapoints and how long it stays open, alarm keypad - with a jump to the widget in the editor
+- 🐛 **Bug fix:** Calendar - events that have already ended disappear within a minute instead of staying until the next refresh (default every 30 minutes)
+- 🌟 **New feature:** Admin - the "Load times" page is no longer in the Aura admin menu, and its "Performance diagnostics" settings are hidden in the instance configuration; measuring and the Load times widget are unchanged
+- 🐛 **Bug fix:** Widgets - texts the widgets draw themselves (empty and loading notes, status lines, buttons, tooltips, fallback labels, relative times and dates) now follow the frontend language; many were always German, e.g. adapter status, script status, adapter logs, load times, shutter, camera, timer, status overview, bins, iFrame and list filters. The widget editor is translated as well: every settings panel of the edit dialog, the custom layout and condition editors, list, filter and sort editors, widget type names and hints
+- 🐛 **Bug fix:** Web components - components now speak the language of the Aura frontend (`systemLang` is the frontend language, not the ioBroker system language), and switch along when it changes
+
 ### 1.18.3 (2026-12-06)
 Release v1.18.3
 
@@ -249,32 +279,6 @@ Release v1.18.3
 
 ### 1.9.2 (2026-11-28)
 Release v1.9.2
-
-### 1.9.1 (2026-11-27)
-- 🐛 **Bug fix:** Mirror - the mirror now shows its source's header (title colour and size, symbol place, header items) and can format its own header (Appearance -> Header); settings it leaves unset follow the source ([#1042](https://github.com/hdering/ioBroker.aura/issues/1042))
-- 🐛 **Bug fix:** Web component - after a reconnect the component kept the light theme instead of the dark one ([#1043](https://github.com/hdering/ioBroker.aura/issues/1043))
-
-### 1.9.0 (2026-11-27)
-- 🌟 **New feature:** Chart (extended) - the hover tooltip can be switched off (Behavior > Tooltip on hover) ([#1040](https://github.com/hdering/ioBroker.aura/issues/1040))
-- 🌟 **New feature:** Mirror - follows the source's "fit height to content" (e.g. HTML widget); can be switched on or off for the mirror alone; new option "Same size as source" keeps the mirror at the source's width and height ([#1041](https://github.com/hdering/ioBroker.aura/issues/1041))
-- 🌟 **New feature:** Collapsible widgets - new "Link group" option: widgets with the same group name either collapse the others when one expands (only one open at a time) or expand and collapse together ([#1038](https://github.com/hdering/ioBroker.aura/issues/1038))
-
-### 1.8.0 (2026-11-27)
-- 🌟 **New feature:** Alarm system - works without the alarm adapter: every control (state, modes, zones, contacts, countdown, notices, panic, PIN request) can be bound to your own datapoints; mode buttons and zones come from a list in the settings or from a JSON datapoint and get their own labels, icons and colours; systems with one boolean per mode are supported, and the PIN can be checked by Aura against a named PIN ([#1037](https://github.com/hdering/ioBroker.aura/issues/1037))
-
-### 1.7.0 (2026-11-26)
-- ⚠️ **Breaking change:** Aura moves into the web adapter - reachable as <web-port>/aura/, the own port 8095 is deprecated; please follow the upgrade notice ([#997](https://github.com/hdering/ioBroker.aura/issues/997))
-- 🌟 **New feature:** Status overview - greatly extended: tabbed configuration dialog, table layout with configurable rows, battery voltage/percent with own thresholds (also for 1.5 V cells), additional battery/alarm/window/light datapoints, own device names, documenting battery changes, counts as header values
-- 🌟 **New feature:** Chart - selectable bar interval for consumption series (incl. per quarter), smoother live updates, command datapoint keeps external from/to fields in step ([#1036](https://github.com/hdering/ioBroker.aura/issues/1036))
-- 🌟 **New feature:** Device card - further datapoints under short names, usable as {{name}} in the card's widgets ([#1007](https://github.com/hdering/ioBroker.aura/issues/1007))
-- 🌟 **New feature:** Grid & Mobile - own column count for phones in landscape ([#1030](https://github.com/hdering/ioBroker.aura/issues/1030))
-- 🌟 **New feature:** Web components - bind the edited value to a datapoint; clear message when a component cannot be loaded ([#958](https://github.com/hdering/ioBroker.aura/issues/958))
-- 🌟 **New feature:** Click actions accept datapoint placeholders in URLs; the datapoint picker can pin its filters ([#1006](https://github.com/hdering/ioBroker.aura/issues/1006))
-- 🌟 **New feature:** History - VictoriaMetrics recognised as history source ([#1020](https://github.com/hdering/ioBroker.aura/issues/1020))
-- 🌟 **New feature:** New Aura icon for adapter, browser tab, home screen and loading screen
-- 🐛 **Bug fix:** Performance and stability - faster tab switching with groups, no more stalls of large installations after updates or reconnects, dashboards reload reliably after an update
-- 🐛 **Bug fix:** MCP server - far fewer false warnings and refusals when AI agents edit dashboards
-- All 65 changes: https://github.com/hdering/ioBroker.aura/releases/tag/v1.7.0
 
 ## License
 

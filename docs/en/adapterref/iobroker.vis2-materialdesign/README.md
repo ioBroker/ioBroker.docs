@@ -122,6 +122,10 @@ full per-widget option and is not deprecated, so nothing you report is a reason
 to wait with an upgrade.
 
 ## Changelog
+### **WORK IN PROGRESS**
+
+- (typhosj) Fixed State buttons, State icon buttons, the Card and the button entries of the List and the Icon List writing a number, or nothing usable, into a **string** object when the configured value only looked like a number. A value such as `{instance}` resolves to the vis browser ID, and about one in fourteen of these IDs looks like a number (`3.141592`, `1.2e4567`); the second one even arrived as `null`. Such a value is now written unchanged as text into an object of type string; other objects are written as before. A value that would be infinite is no longer turned into a number at all (found on a wall tablet)
+
 ### 2.0.0 (2026-12-02)
 
 - (typhosj) Fixed **repeat while held** of State and Addition buttons not stopping when the release landed elsewhere: after Tab moved the focus while a key was held, or when the browser window lost the focus with the mouse button down, the button kept writing every 50–200 ms until it was pressed again. The repeat now also stops when the button or the window loses the focus or the page is hidden; a held push Toggle switches off in that case (found in a code review)

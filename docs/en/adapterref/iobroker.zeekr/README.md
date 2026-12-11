@@ -74,7 +74,7 @@ The adapter can automate the extraction flow from the upstream `zeekr_key_extrac
 - the full Zeekr base APK and the matching ARM64 split APK on the ioBroker host, or
 - a pre-generated `zeekr_secrets.json` file.
 
-The extractor script is bundled with the adapter at a pinned, reviewed upstream commit (`lib/extractor/`, MIT) — nothing is cloned or downloaded at runtime.
+The extractor script is bundled with the adapter at a pinned, reviewed upstream commit (`lib/extractor/`, MIT) — nothing is cloned or downloaded at runtime. Current pin covers app ≥ 1.6.8 / EU ≥ 3.1.2 (LCG-generated HMAC keys via Unicorn emulation); older app generations keep working unchanged.
 
 ### How to obtain the APKs from a phone or emulator
 
@@ -319,6 +319,7 @@ Confirmed since the last update (openzeekr moved to the same values, conflicts r
 - trunk unlock: `start`/`RDU`/`target=trunk` (upstream #162, live-tested on 7X — our `stop` corrected)
 - climate/comfort: unified `ZAF` service (`AC`, `DF`, `SH.11`, `SW`) — our values were correct
 - flash/honk: lowercase `rhl` key — our values were correct
+- fridge (ZAE/carFridge): payload shape per official app capture (upstream ev-api#50, HA #181/#182) — start/change sends `zae.model` (`1` = cool, `0` = heat) + plain `temp`, stop sends only `zae.model`. Status comes from `/status/carFridge` (`status.fridgeActive/fridgeMode/fridgeTemp/fridgeCurrentTemp`, raw in `status.carFridgeRaw`); VTM-only cars are unaffected. Control via `control.fridgeOn/fridgeHeat/fridgeOff` plus `control.fridgeMode` (`cool`/`heat`) and `control.fridgeTemp` (-6…20 cool, 35…50 heat). Requires zeekr-ev-api with `get_car_fridge_status` (falls back gracefully on older versions). Verified on Zeekr X (MY26, upstream); **7GT has no factory fridge** — `carFridgeRaw` stays empty there and the buttons have no effect.
 
 Known caveats:
 

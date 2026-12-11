@@ -105,7 +105,7 @@ Fehler und Ideen: [Issues](https://github.com/Schimi1983/ioBroker.androidtv/issu
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.4.0 (2026-12-09)
 
 - (@Voodoo2man) Added remote buttons (colour keys, guide, inputs/HDMI 1–4, TV, subtitles, audio track, enter) and `sendNumber` for channel numbers
 - (@Voodoo2man) Added the button "Search devices": finds Android TV / Google TV devices in the network and fills in the device settings
@@ -141,11 +141,6 @@ Fehler und Ideen: [Issues](https://github.com/Schimi1983/ioBroker.androidtv/issu
 
 - (Schimi) Clearer error text for an invalid MAC address, translated into all languages
 - (Schimi) Fast forward and rewind buttons use the official roles `button.fastforward` / `button.fastreverse`
-
-### 0.2.0 (2026-10-29)
-
-- (Schimi) Wake-on-LAN: `power` = on also switches on devices in deep standby without network (enter the MAC address in the device settings; optional broadcast address in the expert settings)
-- (Schimi) Faster reconnect after Wake-on-LAN
 
 Older changes: CHANGELOG_OLD.md
 

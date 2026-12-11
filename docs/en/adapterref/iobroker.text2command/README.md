@@ -267,6 +267,9 @@ If activated so by every command (no matter if the request came via state or sen
 -->
 
 ## Changelog
+### 5.0.4 (2026-12-11)
+* (@GermanBluefox) admin shows where the rules use states (message `getStateUsages`)
+
 ### 5.0.3 (2026-12-01)
 * (@GermanBluefox) Blinds command finds enum.functions with all supported names (e.g. rollladen, shutter), not only blinds (#264)
 * (@GermanBluefox) Rooms nested in floors (enum subgroups) are now supported by blinds and function rules (#287)
@@ -285,10 +288,6 @@ If activated so by every command (no matter if the request came via state or sen
 ### 5.0.0 (2026-08-07)
 * (@GermanBluefox) Minimal nodejs version is 22.x
 * (@GermanBluefox) Migrated to React 19
-
-### 4.0.0 (2025-11-03)
-* (bluefox) GUI was updated to vite
-* (bluefox) Minimal nodejs version is 20.x
 
 ## License
 

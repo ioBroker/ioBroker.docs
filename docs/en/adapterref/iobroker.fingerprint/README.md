@@ -26,8 +26,8 @@ to report its online/offline status and can reboot it or toggle the touch ring.
 
 This adapter talks to the **FingerprintDoorbell** firmware running on your ESP32.
 
-- **Recommended: firmware v0.9.4 or newer** — everything below works, including
-  enroll from the adapter, LED-ring control, WiFi signal and reliable
+- **Recommended: firmware v0.9.5 or newer** — everything below works, including
+  enroll from the adapter, LED-ring colors and night mode, WiFi signal and reliable
   multi-finger backup/restore.
 - **firmware v0.9.3** — reliable backup/restore of all fingers (full 1536-byte
   templates).
@@ -43,6 +43,7 @@ Feature-by-firmware overview:
 | Server mode, ignore touch ring, fingerprint list | v0.9.1 |
 | Backup / Restore (all fingers) | v0.9.3 |
 | Enroll from adapter, LED ring, WiFi RSSI | v0.9.4 |
+| LED colors from the adapter, night mode, `control.ledOff` | v0.9.5 |
 
 Get the firmware here:
 
@@ -351,7 +352,24 @@ Control the sensor's RGB ring from ioBroker:
 - `control.ledMode` — `0` off, `1` on, `2` breathing, `3` flashing
 - `control.ledColor` — `1` red, `2` blue, `3` purple, `4` green, `5` yellow, `6` cyan, `7` white
 
-Writing either state applies the ring immediately.
+Writing either state applies the ring immediately, until the next touch: the firmware then goes back
+to the colors of its settings.
+
+### LED colors and night mode (firmware ≥ v0.9.5)
+
+The firmware keeps the colors of the states (ready, finger on the sensor, match, no match) in its own
+settings. Tab **LED Ring** of the instance settings:
+
+- **Colors of the ring** — *Set on the device* (default) keeps the colors of the device's settings page;
+  the adapter does not touch them. *Set by the adapter* sets them here; they are sent to the device on
+  every start of the instance.
+- **Night mode** — keeps the ring dark between two times (local time of the ioBroker host), e.g.
+  22:00–06:00. Errors, the WiFi config mode and enrolling still show.
+- `control.ledOff` (switch) keeps the ring dark at other times too, e.g. from a script or a scene;
+  in the night window the night mode wins. `info.ledOff` shows whether the ring is dark on the device.
+
+The setting stays on the device (also after a restart of the device). With an older firmware the
+adapter writes one warning to the log.
 
 ## Help for AI agents and scripts
 
@@ -381,6 +399,7 @@ The adapter's own commands keep their answers.
 | `info.firmwareVersion` | string | Device firmware version |
 | `info.serverMode` | boolean | Device sends events directly to this adapter |
 | `info.wifiRssi` | number | WiFi signal strength in dBm (firmware ≥ v0.9.4) |
+| `info.ledOff` | boolean | The LED ring is dark on the device (firmware ≥ v0.9.5) |
 | `info.lastBackup` | number | Time of the last fingerprint backup (by hand or automatic) |
 | `info.lastRemoteBackup` | string | Path of the last copy on the external SFTP server |
 | `info.remoteBackupError` | string | Error of the last copy to the external server (empty = fine) |
@@ -408,6 +427,7 @@ The adapter's own commands keep their answers.
 | `control.enrollStart` | boolean (button) | Start enrollment (firmware ≥ v0.9.4) |
 | `control.ledMode` | number | LED ring mode 0–3 (firmware ≥ v0.9.4) |
 | `control.ledColor` | number | LED ring color 1–7 (firmware ≥ v0.9.4) |
+| `control.ledOff` | boolean (switch) | Keep the LED ring dark (firmware ≥ v0.9.5) |
 | `control.backup` | boolean (button) | Create a backup |
 | `control.restore` | string | Restore: `latest`, a backup file name, `fingerprint.N` or `fingerprint.N/<file>` (backup of another instance) |
 | `enroll.active` | boolean | Enrollment running (firmware ≥ v0.9.4) |
@@ -421,8 +441,13 @@ The adapter's own commands keep their answers.
 - **`control.ignoreTouchRing`**, server mode and the fingerprint list require **v0.9.1**.
 - **Backup / Restore** of all fingers requires **v0.9.3** (full 1536-byte templates).
 - **Enroll from adapter, LED ring, `info.wifiRssi`** require **v0.9.4**.
+- **LED colors from the adapter, night mode, `control.ledOff`** require **v0.9.5**.
 
 ## Changelog
+
+### 0.8.7
+
+- LED ring (firmware v0.9.5): colors of the states set in the adapter (or kept from the device), night mode with two times, and `control.ledOff` to keep the ring dark from scripts (issue #21)
 
 ### 0.8.6
 

@@ -218,6 +218,23 @@ On most Reolink doorbells the button press is **not** available through the HTTP
 - Set the **ONVIF Port** in the adapter config (Reolink default: `8000`).
 - No inbound port / webhook on the ioBroker host is needed — the adapter long-polls the camera.
 
+### Automatic ONVIF events
+
+For every non-battery camera, the adapter automatically tries to use ONVIF PullPoint events. No enable switch is
+required. When ONVIF is unavailable, the adapter continues with API polling and retries the ONVIF connection in the
+background. This also detects ONVIF when it is enabled on a camera while the adapter is already running.
+
+Motion, person, vehicle, dog/cat and face detection states are updated immediately from known ONVIF topics. Doorbell
+cameras use the same connection for visitor/ring events. Motion and AI API calls remain as a slower periodic resync
+while ONVIF is healthy and return to their normal polling interval when it is not.
+
+Only events with a valid state and an unambiguous source matching the configured camera channel are applied. Events
+from other channels or with missing/invalid source or state data do not reduce API polling. After a reconnect, each
+event type must be confirmed again before its polling is reduced.
+
+Floodlight state, brightness, light mode and other values without confirmed ONVIF events keep their normal API polling
+interval at all times.
+
 ---
 
 ## Known Working Cameras
@@ -242,6 +259,9 @@ Reolink Video Doorbell PoE (D340P)
 -->
 ### **WORK IN PROGRESS**
 * (Gaspode69) Keep white LED states in sync during API refresh
+* (Gaspode69) Automatically use ONVIF events for motion and AI states with API polling fallback and resync
+* (Gaspode69) Retry ONVIF discovery at runtime so enabling it on a running camera is detected automatically
+* (sadam6752-tech) Fix "Cannot read properties of undefined (reading 'state')" in motion polling: query GetMdState via POST and check the answer (#297)
 
 ### 1.4.3 (2026-10-27)
 * (@GermanBluefox) Doorbell support: ring detection via ONVIF events (`sensor.visitor.state`), quick reply and auto reply (enable via "Doorbell camera" in config; requires ONVIF enabled on the camera)

@@ -396,7 +396,7 @@ Every configured device has a card in the device manager of the admin (tab *Devi
 
 - **Status line:** reachability (`info.connection`), fault report (`status.operation_key`, shown as a warning when not empty), an on/off toggle, a heating indicator and the open-window state.
 - **On/off:** a click asks for confirmation and writes `control-status.operation_mode`. Switching off sets `Off`; switching on restores the last thermostat mode (`Control individually`, `Weekly program` or `Independent device`), default `Control individually`. The adapter keeps this mode in `native.lastThermostatMode` of the device object, so it survives a restart; the object is only written when the mode changes.
-- **Heating:** derived from `control-status.control_signal` (> 0 % = heating), because `control-status.switched_on` does not reflect the relay of a Wi-Fi socket in thermostat mode.
+- **Heating:** The indicator uses the value appropriate for each heater type: oil heaters use `control-status.current_power`, panel and storage heaters use `control-status.control_signal`. Wi-Fi sockets and convection heaters use `control_signal` when available and fall back to `current_power` otherwise.
 - **Values and controls:** room temperature, operation mode (select), target temperature, heating power. The target temperature slider writes `control-status.set_temperature` and is shown in `Control individually` only, because only there the target shown is the temperature the slider sets. In `Off` the device reports 0 °C as set temperature; the card hides the target then.
 
 All controls write the same states as a user or a script (ack = false), so the adapter's validation applies unchanged.
@@ -411,7 +411,8 @@ itself. Ready-made views for tablet and phone are in [`vis-templates/`](/#/docs/
 - **On/off** writes `control-status.operation_mode`: off = `Off`, on = the last thermostat mode seen in this browser
   (default `Control individually`), never permanent heating.
 - **Target − / +** writes `control-status.set_temperature` and is enabled in `Control individually` only.
-- **Heating** is derived from `control-status.control_signal` (> 0 % = heating).
+- **Heating:** The heating indicator uses the value appropriate for each heater type, as described in the Device Manager section.
+- **Today's operation:** The widget reads the weekly schedule from `settings.weekly_program.timers`. If the weekly program is unavailable, it falls back to the device's operating mode for the current day.
 
 vis 2 is not supported yet.
 
@@ -461,6 +462,10 @@ The adapter communicates directly with Mill devices through their local HTTP API
 The availability of individual functions depends on the heater type and firmware.
 
 ## Changelog
+### **WORK IN PROGRESS**
+- (@webbummler) Update project dependencies.
+- (@webbummler) Fix VIS weekly-program display and heating indicators; add storage-heater support to VIS widgets.
+
 ### 0.5.0
 - (@webbummler) Add storage heater support and selectable PID or Slow PID temperature control for panel and storage heaters.
 - (@webbummler) Add support for reading and editing weekly programs and one-time timers.

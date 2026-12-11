@@ -78,7 +78,7 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 7.5.1 (2026-12-10)
 
 - (HombachC) CI: fail if the committed `build/` does not match a fresh build of `src/`
 - (Schimi1983) calculator: states of removed channels (or channels moved to another home) are deleted on adapter start (#1014)
@@ -118,22 +118,6 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
 - (HombachC) updated dependencies
 - (Schimi1983) the User-Agent sent to Tibber now contains ioBroker and adapter version plus an anonymous installation id instead of parts of the API token, as required by Tibber
 - (Schimi1983) calculator: all output states of a channel are created before the first calculation, and block states are removed when a channel no longer uses them
-
-### 7.4.2 (2026-11-27)
-
-- (Schimi1983) local Pulse: Bridge requests now time out after 10 seconds and a poll is skipped while the previous one is still running
-- (Schimi1983) local Pulse: the meter mode is now kept per Pulse
-- (Schimi1983) Tibber Data API: the refresh token is now stored encrypted (existing tokens keep working)
-  **Attention:** after downgrading to an older adapter version, or after restoring a backup onto a system with a different system secret, the stored token can no longer be used - please re-authorize the Data API with a new authorization code
-- (Schimi1983) the Bridge password is now a masked field and is no longer readable by other adapters
-- (Schimi1983) fixed calculator "best cost" switching ON when no current price is known - output now stays OFF
-- (Schimi1983) fixed live feed field "accumulatedReward" being requested by the "accumulatedCost" option instead of its own option
-- (Schimi1983) fixed calculator StopTime state not being written with the value rounded to 15 minutes
-- (Schimi1983) calculator "Active" states now also accept "true"/"false" strings (e.g. from VIS) and repair such values on start
-- (Schimi1983) fixed calculator output values like "12abc" or "12:00" being converted to numbers
-- (Schimi1983) fixed calculator error when price states are still empty after the first start
-- (Schimi1983) **Attention:** calculator StartTime/StopTime now require a time zone (e.g. "+01:00" or "Z"), as the warning and the calculator documentation already stated. Values without time zone (e.g. "2025-01-01T12:00:00.000") are no longer accepted - please add the offset in your scripts or VIS
-- (HombachC) updated dependencies
 
 ### Old Changes see CHANGELOG OLD
 

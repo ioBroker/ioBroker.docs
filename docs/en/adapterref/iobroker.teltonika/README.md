@@ -48,6 +48,19 @@ Steps:
 
 **Notice**: tested is only with `RUTC` and `TSW202` devices.
 
+### Login and credentials
+With *User* and *Password* set on the MQTT tab, a router has to log in with them (in the MQTT publisher settings
+of the router). A refused login is logged once as a warning per router: the router tries again every few seconds
+for as long as it runs, so the repeats are logged at debug level only, until it logs in successfully.
+
+Instead of entering a login in the adapter, it can be taken from the central credential storage of ioBroker
+(admin 7.9.0 or newer, *Settings → Credentials*): select a credential with login and password under *Credential*
+on the MQTT tab, and per device under *Web credential* on the SNMP tab for the Web API. One credential can serve
+several devices and instances, and admin lists which instances use it. When it is changed, the instance restarts
+with the new login. A credential that cannot be read — deleted, or without a login — is logged as an error: the
+MQTT server is then not started, as it would accept every router without a password, and the Web API of that
+device stays off.
+
 ### SNMP
 Devices that offer no MQTT publisher are read over SNMP:
 - Enable the SNMP agent on the device under *Services → SNMP → SNMP Settings* and set a read-only community
@@ -99,6 +112,9 @@ teltonika.<n>.presence.guests.present / count / names / json             — sta
 teltonika.<n>.presence.unknown.present / count / names / json            — stations nobody watches (option)
 ```
 
+The channel of a person points to its `present` state in `common.statusStates.onlineId`, so admin shows the
+person as online or offline in the object tree, like a device.
+
 The departure is the last sighting, not the end of the grace period. The first reading after the setup is no
 event: `lastArrival` and `lastDeparture` stay 0 until the person comes or leaves for the first time. Times, sums
 and history survive a restart. For a longer history, switch on a history instance (history, sql, influxdb) for
@@ -146,7 +162,8 @@ the port matched to its interface, so a RUTC names its `WAN` port only.
 ### Switching PoE
 SNMP cannot reach PoE: the devices answer with no objects under the POWER-ETHERNET-MIB. It goes through the
 **Web API** of the device instead, which needs the login of the WebUI — fill in *Web password* (and
-*Web user*, if it is not `admin`) for the device. Each port with PoE then gets three states, read on every poll:
+*Web user*, if it is not `admin`) for the device, or select a *Web credential* (see
+[Login and credentials](#login-and-credentials)). Each port with PoE then gets three states, read on every poll:
 - `<device>.ports.<name>.poe` — the PoE output, switchable
 - `<device>.ports.<name>.poeActive` — a device draws power. `false` while `poe` is on means nothing PoE-powered
   is plugged in, an uplink for instance.
@@ -160,8 +177,27 @@ none of them.
 - The Web API exists from TSW firmware 1.4 on. Use an account with the rights to change the port settings.
 - A wrong password or an unreachable WebUI is logged once; the SNMP values of the device are not affected.
 
+### Network map
+The tab *Network* of the instance settings shows which device is connected where, as a graph or as a table: the
+router, the switches below it and every device at its switch port or in its Wi-Fi, with host name, IP and MAC
+address and the manufacturer. The devices of the persons of the tab *Presence* are marked, and a person's device
+that is not there is listed as well. The view is the one of the mesh topology of ioBroker.tr-064.
+
+Everything comes over SNMP from the configured devices, read when the tab asks (every 30 seconds while it is open):
+
+- the ARP table of the router names the devices of the LAN with their IP address, and its DNS server their names;
+- the address table of a TSW switch says behind which port a device was seen (BRIDGE-MIB). A device hangs at the
+  port that sees the fewest addresses, leaving out the ports that lead to the router - so a chain router -> switch
+  -> switch comes out right, and several devices at one port are behind an unmanaged switch;
+- the Wi-Fi stations of a router or access point come with their SSID.
+
+A device alone at a port gets the name of the port if it has no host name, so naming the ports in the WebUI of the
+switch (*Port names* below) names the cameras too. A device that only the ARP cache of the router still knows is
+shown as disconnected. Teltonika reports no band and no signal of a Wi-Fi station over SNMP, so neither is shown.
+The same answer is available to scripts as the message `network`.
+
 ### Widgets for the device manager
-Two components are registered for the *devices* adapter:
+Three components are registered for the *devices* adapter:
 
 - **Teltonika devices** — every router and switch of an instance as a tile: reachability, a strip showing the
   link state of each port, and for a router the operator, connection type and signal. Clicking opens the full
@@ -170,6 +206,8 @@ Two components are registered for the *devices* adapter:
   transferred bytes per port. Ports are drawn the way they are printed on the hardware: odd numbers on the
   upper row, even below, fibre cages in their own group. The device is picked from a dropdown that the adapter
   fills, and clicking the tile opens the same detail dialog for that one device.
+- **Teltonika person** — one person of the presence detection, chosen by name, with photo or icon, the texts and
+  colours of the settings, since when and the last arrival and departure; a click opens the comings and goings.
 
 A router additionally shows its **WAN interfaces** as mwan3 tracks them: name, failover status (`online`,
 `standby`, `notracking`), whether the interface is enabled, and for how long it has been up. Note that the
@@ -189,13 +227,21 @@ The widgets discover devices from the object tree rather than the adapter config
 announce themselves and SNMP devices appear on their first poll.
 
 ### Widgets for vis-2
-The same two views are available as a widget set for **vis-2** (set *Teltonika*):
+The device views and the presence are available as a widget set for **vis-2** (set *Teltonika*):
 
 - **Teltonika devices** — all devices of an instance, shown as a summary (devices online, port strips), as one
   tile per device, or with the full detail of every device right inside the widget. Clicking the summary or a
   tile opens the detail dialog.
 - **Teltonika ports** — the front panel of one device, picked from a list of the instance's devices, or its full
   detail inside the widget.
+- **Person** — one person, chosen by its name. Icon, picture and text for present and for absent are free to
+  choose, as well as the colours. It shows since when the person is at home or away, when it came and left the last
+  time, the sums of today and - if the widget is high enough - the last comings and goings. They come from a history
+  instance (history, sql, influxdb) if one logs `present`, otherwise from the state `history` of the adapter. A
+  button in the header of the history downloads the comings and goings of the set days as a CSV file which Excel
+  opens directly (UTF-8, `;` as separator, `,` in English and Chinese); the option *Show Excel export* hides it.
+- **Presence** — the persons, optionally of one group, only the present ones or the present ones first, with since
+  when they are at home or away, and the number of guests.
 
 Switching ports and PoE from the widgets is off by default and has to be enabled in the widget's settings.
 
@@ -206,7 +252,14 @@ The four vis-2 widgets also exist as web components (`@iobroker/web-components`)
 `admin/webcomponents/` next to its manifest; React comes from the host. They take the colors of the host's theme,
 fit their content to the box they are given, and write nothing while the host is in edit mode. The person is chosen
 as the channel `teltonika.<n>.presence.persons.<name>`, and a click on it shows the comings and goings in a dialog
-of the host. The sources are in `src-webcomponents/` (`npm run build:wc`).
+of the host. The person component has the same Excel export as the vis-2 widget, in its history and in the
+dialog. The sources are in `src-webcomponents/` (`npm run build:wc`).
+
+### Messages for scripts and AI agents
+`sendTo('teltonika.0', 'help', {})` answers `{ help, commands }`: a description of all messages (`presence`,
+`teltonika:getDevices`, `teltonika:getWifiClients`, `network`, `scan`) and of the states to switch (ports and PoE), written
+for AI agents (e.g. ioBroker.pi-agent) and script authors; `commands` lists every message with `write: true` if it
+changes something.
 
 ### Traps
 The adapter can listen for SNMP traps. Enable it under the *SNMP* tab and point the device at this host under
@@ -222,8 +275,13 @@ device, which is where the actual values come from. A TSW202 defines no traps at
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-
-### **WORK IN PROGRESS**
+### 1.4.0 (2026-12-10)
+* (@GermanBluefox) User and password of the MQTT server and the web login of every SNMP device can be taken from the central credential storage of ioBroker (Settings → Credentials). Requires admin 7.9.0 or newer
+* (@GermanBluefox) A router with a wrong MQTT login is reported once as a warning; its retries every few seconds are logged at debug level only, so they no longer flood the log
+* (@GermanBluefox) The channel of a person (`presence.persons.<name>`) shows the person as online or offline in the object tree of admin (`common.statusStates.onlineId`)
+* (@GermanBluefox) Widget "Person" (vis-2) and the web component `<iob-teltonika-person>`: the comings and goings can be exported as a CSV file for Excel, like in ioBroker.tr-064
+* (@GermanBluefox) Added the message "help": a description of all messages and switchable states for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
+* (@GermanBluefox) Added the tab "Network" to the instance settings: the router, the switches and every device at its switch port or in its Wi-Fi, as a graph or a table (ARP, BRIDGE-MIB and Wi-Fi stations over SNMP), like the mesh topology of ioBroker.tr-064; also as the message "network"
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
 
 ### 1.3.0 (2026-11-08)
@@ -246,11 +304,6 @@ device, which is where the actual values come from. A TSW202 defines no traps at
 * (@GermanBluefox) Fixed the log being flooded with `received pubrel ... for unknown messageId`: a QoS 2 release is now always answered, which is what stops the router from repeating it
 * (@GermanBluefox) Removed the `retransmitInterval` and `retransmitCount` settings, which were read and never used, and gave an unreleased QoS 2 message an expiry instead of keeping it for the life of the connection
 * (@GermanBluefox) Fixed the build: the type declarations of net-snmp were missing, so 1.1.0 was never published
-
-### 1.0.1 (2026-09-23)
-* (iobroker-bot) Adapter requires node.js >= 22 now.
-* (@GermanBluefox) Added vis-2 widgets: overview of all devices and front panel of one device
-* (@GermanBluefox) Fixed the device manager widgets failing to load now and then with React error #527
 
 ## License
 

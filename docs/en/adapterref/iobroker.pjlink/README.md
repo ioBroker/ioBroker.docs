@@ -86,6 +86,11 @@ the other lamps will be added dynamically.
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22 now
 * (Bannsaenger) updated dependencies and issues from repository checker
+* (Bannsaenger) added connectTimeout to limit the time to wait for the device
+* (Bannsaenger) removed ping feature due to difficulties of executing ping under some circumstances
+* (Bannsaenger) removed logging of clear text password (thanks to schreeedi)
+* (Bannsaenger) moved the pjlink.js into main.js
+* (Bannsaenger) now support Class 2 (not completed for now)
 
 ### 0.1.2 (2025-10-27)
 * (Bannsaenger) updated dependencies and issues from repository checker

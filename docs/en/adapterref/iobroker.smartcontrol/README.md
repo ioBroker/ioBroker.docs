@@ -82,6 +82,10 @@ We welcome contributions and collaboration from the community to continue enhanc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 2.2.3 (2026-12-10)
+- (crunchip77) Linked wall switch on the same POWER datapoint as the target no longer cancels the motion off-timer (Tasmota telemetry / linked seconds 0) (#392)
+- (crunchip77) Admin: empty optional number columns (duration, threshold, delay) can be saved (#393)
+
 ### 2.2.2 (2026-12-09)
 - (crunchip77) Admin: zone sections stay open after editing a zone name; text fields are saved when leaving the field (#391)
 
@@ -122,12 +126,6 @@ We welcome contributions and collaboration from the community to continue enhanc
 - (copilot) Adapter requires admin >= 7.6.17 now
 - (bluefox) Updated dependencies (adapter-core, release-script, testing, mocha) and repository checker fixes
 - (bluefox) `npm run test:js` works again and unit tests run in CI via `test:unit`
-
-### 2.0.1 (2023-09-07)
-* (oelison) warn log for not existing objects removed (fixed)
-* (inkade) updated readme
-* (bluefox) supported only node 16 or higher
-* (bluefox) updated packages
 
 ## License
 MIT License

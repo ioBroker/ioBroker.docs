@@ -119,6 +119,48 @@ Status is available below `bmw.0.VIN.abrp.*`. These objects are created from the
 
 After every adapter start, the latest valid stored SoC is sent once as a current initialization value. This allows the ABRP connection to be tested while the vehicle is parked or sleeping. This one-time startup seed uses the send time as `utc`; all later live updates use the original BMW measurement timestamp and must pass the normal freshness check. No additional BMW API call is made for the seed.
 
+### 3b. Optional Spritmonitor.de charging log
+
+The adapter can file each finished charge as an entry in your vehicle on [Spritmonitor.de](https://www.spritmonitor.de), a free site that works out consumption and costs from your fill-ups and charges. This feature is disabled by default. It sends only charges that end after you switch it on; older charges are never back-filled.
+
+The adapter keeps no charging sessions of its own, so the charge comes from BMW's charging history:
+
+- When the MQTT stream reports that the charging cable was unplugged (`vehicle.body.chargingPort.combinedStatus`, falling back to `vehicle.body.chargingPort.status`), the adapter waits five minutes and then makes **one** `chargingHistory` call.
+- If BMW has not closed the session yet, it asks again after 30 minutes, 2 hours, 6 hours and 24 hours, but only after a plug-in in which the stream showed the car charging.
+- Every call counts against the 50-calls-a-day CarData quota. The first call after an unplug is made while any call is left; the retries wait while fewer than 10 are left, so the telematic refresh is never starved.
+- Your BMW CarData stream must include the charging port status. Without it the adapter never sees the unplug; the `checkNow` button below still works.
+
+Setup:
+
+1. Create a free account on Spritmonitor.de and add the car (fuel type **Electricity**, with its **battery capacity**: without it Spritmonitor refuses the charge level, and the adapter then sends the charge without it and logs a warning).
+2. On Spritmonitor.de open **Change password → API Access Tokens → Create new token** and copy the token.
+3. Enable the Spritmonitor charging log in the BMW adapter settings and add one row per vehicle with its BMW VIN and the token. Leave the vehicle id empty if the account has one electric vehicle. Otherwise enter the number from the vehicle's page address (for example `1234567` from `https://www.spritmonitor.de/en/detail/1234567.html`); the log lists the candidates when it is needed.
+
+Each charge becomes one entry, built from BMW's session record:
+
+| Spritmonitor         | From BMW's charging history                                                                                                              |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| date                 | `endTime`, in the session's time zone                                                                                                    |
+| odometer             | `mileage`, converted to the Spritmonitor vehicle's unit                                                                                  |
+| quantity (kWh)       | `energyConsumedFromPowerGridKwh`, marked as measured at the charger                                                                      |
+| type, charge level   | `displayedSoc`: full from 99.5 %, otherwise partial with the level; the first entry of an empty Spritmonitor tank is marked as the first |
+| charging time, power | `totalChargingDurationSec`, highest `averagePowerGridKw` of the charging blocks                                                          |
+
+Sessions without energy or odometer are skipped. No VIN or route data is sent.
+
+Two optional columns per vehicle:
+
+- **Home price per kWh.** BMW's history has no price. If you enter your home tariff (for example `0.32`), a charge within 200 m of ioBroker's own location (System settings → Main settings) gets energy × price as its total cost, in the currency set above the table (ISO code as on Spritmonitor.de, default `EUR`). Charges elsewhere get no cost, so a public or fast-charging price is never guessed; you can add it on the site. The cost uses BMW's own energy figure, not your meter, so it can differ by a few percent. ioBroker's location is only compared, never sent.
+- **Location** (off by default). Also sends the charge's position (`chargingLocation.mapMatchedLatitude/Longitude`), a short address, and away from home the charge point operator when all of BMW's candidate charge points name the same one. For a home charge this is your home address. On Spritmonitor.de only you see these fields (entry list tooltip, API, CSV export); the public vehicle page never shows them.
+
+Every entry carries an id derived from the session (a salted hash of VIN and session start). Spritmonitor stores a resend with the same id as the same entry, so a reply lost on the way never creates a duplicate, and the sent log in `bmw.0.VIN.spritmonitor.sentLog` keeps a restart from sending a charge twice.
+
+Switching a vehicle off (or the whole feature) resets what it sent, so switching it on again starts from then instead of back-filling the charges of the break. Like the ABRP table, the token column needs ioBroker Admin 8.2.0 or newer to be stored encrypted correctly.
+
+The adapter identifies itself to Spritmonitor with an application id issued by Spritmonitor for this adapter; it grants nothing without your own token, so it is part of the source code. Tokens are stored as protected encrypted settings and are never written to states or logs.
+
+Status is available below `bmw.0.VIN.spritmonitor.*`: `status` (`waiting`, `ok`, `token_refused`, `app_refused`, `no_vehicle`, `error`), `lastSuccess`, `lastEntryId` and `lastError`. A refused token or vehicle pauses sending for six hours, and the charges wait. `app_refused` means Spritmonitor no longer accepts this adapter version; update the adapter. If Spritmonitor does not answer, the adapter retries every hour, and gives up a charge only after three server errors. The `checkNow` button asks BMW for new charges immediately; this costs one CarData call.
+
 ### 4. Authentication Process
 
 1. Start the adapter
@@ -285,9 +327,9 @@ This adapter is available at: [https://github.com/TA2k/ioBroker.bmw](https://git
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 5.1.0 (2026-12-10)
 
-### **WORK IN PROGRESS**
-
+- (FundF) add optional Spritmonitor.de charging log: each finished charge from BMW's charging history becomes one entry in the owner's vehicle on Spritmonitor.de, fetched once after the unplug
 - (HombachC) enable type checking and build step in CI; fail CI if the committed `build/` does not match a fresh build of `src/`
 - (HombachC) migrate the adapter to TypeScript (sources in `src/`, compiled to `build/`); no functional changes
 - (HombachC) split `src/main.ts` into modules under `src/lib/` (auth, CarData requests/quota, vehicles, telematic container, remote API, MQTT, reverse geocoding, ABRP states); no functional changes
@@ -329,13 +371,6 @@ This adapter is available at: [https://github.com/TA2k/ioBroker.bmw](https://git
 - (HombachC) fixed repochecker error
 - (HombachC) fixed translations
 - (HombachC) updated dependencies
-
-### 5.0.2 (2026-08-11)
-
-- (TA2k) added a staged telematic container fallback on CU-403: full catalogue (294) -> without endpoint-bound keys (290) -> all streaming-capable keys plus extras (252) -> curated reduced set (75), keeping as much coverage as BMW accepts instead of failing
-- (TA2k) expanded the reduced/fallback container to a curated 75-key set covering EV charging/HV battery, range/mileage/fuel, location, doors, windows, tyres, service and status for both EV and combustion vehicles
-- (TA2k) log the active container's state, version and name for diagnostics
-- (TA2k) auto-upgrade an outdated reduced container via a version marker in the container purpose, while never deleting a working full container
 
 ### Old Changes see CHANGELOG OLD
 

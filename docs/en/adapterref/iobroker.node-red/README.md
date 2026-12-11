@@ -74,8 +74,12 @@ The store can be selected in the configuration dialog of every node that uses th
 ### ioBroker sendTo
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 7.1.2 (2026-12-11)
+* (@GermanBluefox) Contains the changes of 7.1.1, which was not published
+
+### 7.1.1 (2026-12-11)
 * (@GermanBluefox) Added an upgrade message for users coming from 6.x (#687)
+* (@GermanBluefox) admin shows where the flows use states (message `getStateUsages`)
 
 ### 7.1.0 (2026-10-19)
 * (@GermanBluefox) The tab in admin runs through the port of admin
@@ -94,15 +98,6 @@ The store can be selected in the configuration dialog of every node that uses th
 
 ### 6.0.8 (2025-03-24)
 -   (@GermanBluefox) Do not try to connect to unsecure admin from secure page and vice versa
-
-### 6.0.7 (2025-03-24)
--   (@GermanBluefox) Replace Select-ID dialog with a library
--   (@GermanBluefox) Packages were updated
-
-### 6.0.5 (2024-12-30)
-
--   (@GermanBluefox) Restart node-red if admin settings changed
--   (@GermanBluefox) Node-red updated to 4.0.8
 
 ## License
 

@@ -493,6 +493,7 @@ Per camera below `cam-recorder.0.cameras.<camera>`:
 | `lastError`          | Text of the last error, empty after a success   |
 | `description`        | What the AI check saw in the newest snapshot    |
 | `reachable`          | Online (see _Online or offline_)                |
+| `unreachable`        | Inverse of `reachable` (type detector)          |
 | `prebuffer`          | `off`, `starting`, `running` or `restarting`    |
 | `timelapse`          | Button: make the timelapse video now            |
 | `lastTimelapse`      | Path of the newest timelapse video              |
@@ -598,6 +599,11 @@ adapter.
     ### **WORK IN PROGRESS**
 -->
 
+### 0.9.1 (2026-12-10)
+
+- (sadam6752-tech) New state `cameras.<camera>.unreachable` with the role `indicator.maintenance.unreach`
+  (the inverse of `reachable`, whose role is deprecated) for the type detector of vis and iot
+
 ### 0.9.0 (2026-12-08)
 
 - (sadam6752-tech) Shared camera commands of the ioBroker command catalog: `camera.getCameras`, `camera.snapshot`
@@ -621,11 +627,6 @@ adapter.
 - (sadam6752-tech) Cameras: column _Online state_ and a login for UniFi Protect, so a camera behind an NVR shows
   offline when it is off (the TCP check only reached the NVR)
 - (sadam6752-tech) Devices: _Record video_ and _Snapshot_ are greyed out on the card of an offline camera
-
-### 0.8.3 (2026-11-15)
-
-- (sadam6752-tech) AI check: a daily report (_Report_), written by pi-agent from what its checks saw since the last
-  one, sent through chosen profiles; state `report.send` and command `report`
 
 Older changes are in CHANGELOG_OLD.md.
 
