@@ -1,5 +1,5 @@
 ---
-title: Update NodeJS
+title:       "Node.js updaten"
 lastChanged: "04.12.2026"
 ---
 

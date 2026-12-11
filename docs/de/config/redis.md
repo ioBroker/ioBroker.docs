@@ -1,5 +1,5 @@
 ---
-title:       "Die Redis-Datenbank für IoBroker"
+title:       "Die Redis-Datenbank für ioBroker"
 lastChanged: "08.09.2026"
 ---
 

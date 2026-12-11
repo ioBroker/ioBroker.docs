@@ -1,6 +1,10 @@
 ![Logo](img/icon_small.png)
 # vis App
 
+?> Diese Seite beschreibt die Einstellungen der App im Detail. Was die App kann,
+wo es sie gibt und wie man sie mit ioBroker koppelt, steht unter
+[Die offizielle App](/docs/cloud/app.md).
+
 WEB-Visualisierung für ioBroker Plattform als Android-App.
 
 Diese App ist konzipiert für Smartphone und Tablet. Das Vis-Projekt und alle Bilder werden auf dem Smartphone gespeichert um den mobilen Datenverkehr zu verringern.

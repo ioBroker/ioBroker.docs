@@ -1,5 +1,5 @@
 ---
-title:       "ioBroker"
+title:       "ioBroker updaten"
 lastChanged: "07.09.2026"
 ---
 
