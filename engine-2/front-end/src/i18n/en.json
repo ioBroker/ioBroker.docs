@@ -412,7 +412,8 @@
                 },
                 "2": {
                     "q": "What does ioBroker cost?",
-                    "a": "The platform itself is open source and free. Optional licences may apply to individual additional services and visualisation features."
+                    "a": "At home, usually nothing. The platform and almost all adapters are open source and free. Only the KNX adapter, the JägerDesign widgets and vis-2 for commercial use cost money, plus the full scope of remote access and voice assistants. Both are also available as a free tier.",
+                    "link": "All licences and prices"
                 },
                 "3": {
                     "q": "Does ioBroker also run without a cloud?",
@@ -420,7 +421,8 @@
                 },
                 "4": {
                     "q": "Which hardware is suitable to start with?",
-                    "a": "For smaller installations a Raspberry Pi or a mini PC is often enough. How much power you need later depends on the number of devices, the history and the visualisations."
+                    "a": "A Raspberry Pi 4 or 5 with 4 GB of RAM, with an SSD instead of the SD card. If you are buying new, take the Pi 5. For many adapters or a database such as InfluxDB a mini PC is the better choice. Moving to more powerful hardware later is easy with a backup.",
+                    "link": "More on hardware"
                 },
                 "5": {
                     "q": "Does ioBroker work with my devices?",

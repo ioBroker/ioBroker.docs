@@ -1,6 +1,6 @@
 ---
 title:       "Linux"
-lastChanged: "05.12.2026"
+lastChanged: "11.12.2026"
 ---
 
 # ioBroker unter Linux installieren
@@ -75,7 +75,8 @@ Ausgabe von selbst.
 
 **3. Die Oberfläche aufrufen.** Vom eigenen Rechner aus unter
 `http://<adresse-des-servers>:8081`. Die Adresse ist die des ioBroker-Rechners,
-nicht `localhost`, wenn der Browser woanders läuft.
+nicht `localhost`, wenn der Browser woanders läuft. Wie man sie findet, steht
+unter [Ich finde ioBroker im Netzwerk nicht](/docs/faq/_020_installation.md).
 
 ## Nach der Installation
 

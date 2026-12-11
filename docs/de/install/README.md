@@ -1,6 +1,6 @@
 ---
 title:       "Einstieg"
-lastChanged: "07.09.2026"
+lastChanged: "11.12.2026"
 ---
 
 # ioBroker installieren
@@ -67,6 +67,8 @@ Installationsskript.
 ## Nach der Installation
 
 Die Oberfläche erreicht man im Browser unter `http://<adresse-des-servers>:8081`.
+Klappt das nicht, hilft die Frage
+[Ich finde ioBroker im Netzwerk nicht](/docs/faq/_020_installation.md).
 Von dort geht es weiter:
 
 * [Admin-Oberfläche](/docs/admin/README.md) -

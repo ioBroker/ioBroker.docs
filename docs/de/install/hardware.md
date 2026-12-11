@@ -1,6 +1,6 @@
 ---
 title:       "Hardware"
-lastChanged: "07.09.2026"
+lastChanged: "11.12.2026"
 ---
 
 # Welche Hardware für ioBroker?
@@ -95,4 +95,5 @@ heute leer ist, füllt sich täglich.
 ?> Ein Umzug auf stärkere Hardware ist keine Neuinstallation: Ein Backup mit
    `iob backup` und das Zurückspielen auf dem neuen Gerät bringen die komplette
    Installation mit. Es lohnt sich also nicht, aus Sorge vor dem Umzug zu groß
-   zu kaufen.
+   zu kaufen. Die Schritte stehen unter
+   [Wie ziehe ich auf neue Hardware um?](/docs/faq/_020_installation.md)

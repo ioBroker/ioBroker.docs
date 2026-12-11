@@ -126,4 +126,18 @@ export const useStyles = makeStyles()(theme => ({
             padding: '0 0 18px',
         },
     },
+    // the link after an answer: in the brand colour, underlined only on hover, like the links in the docs
+    more: {
+        color: theme.palette.primary.main,
+        textDecoration: 'none',
+        whiteSpace: 'nowrap',
+        '&:hover': {
+            textDecoration: 'underline',
+        },
+        '&:focus-visible': {
+            outline: 'none',
+            boxShadow: theme.custom.focusRing,
+            borderRadius: theme.custom.radius.control,
+        },
+    },
 }));

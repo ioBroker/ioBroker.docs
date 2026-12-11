@@ -1,6 +1,6 @@
 ---
 title:       "Einleitung"
-lastChanged: "04.12.2026"
+lastChanged: "11.12.2026"
 ---
 
 # Cloud-Dienste und Apps
@@ -19,6 +19,10 @@ Dafür gibt es die ioBroker-Cloud. Der entscheidende Punkt dabei: die Verbindung
 wird **von innen nach außen** aufgebaut. Ihr Router bleibt zu, es muss keine
 Weiterleitung eingerichtet werden, und Ihre Installation ist nicht aus dem
 Internet erreichbar.
+
+?> Für den Zugriff von unterwegs gibt es auch einen Weg ganz ohne Cloud: ein VPN
+in das eigene Heimnetz, etwa mit der Fritz!Box. Siehe
+[Wie erreiche ich ioBroker über ein VPN?](/docs/faq/_050_cloud.md)
 
 <img src="media/cloud-weg.webp" width="900" alt="ioBroker baut die Verbindung zur Cloud von innen nach außen auf" />
 
