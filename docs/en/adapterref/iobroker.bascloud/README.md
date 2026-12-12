@@ -22,6 +22,13 @@
 	### **WORK IN PROGRESS**
 -->
 
+### **WORK IN PROGRESS**
+
+- (Yanick) allow dots in read variable names (save button stayed disabled for existing configs)
+- (Yanick) skip incomplete readings: an empty object id no longer subscribes to all states
+- (Yanick) reject wildcards and empty device ids in the settings
+- (Yanick) show a hint and red markers for misconfigured readings, even when collapsed
+
 ### 0.4.0 (2024-07-15)
 
 - (Yanick) fixes from feedback

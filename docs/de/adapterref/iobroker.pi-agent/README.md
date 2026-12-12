@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.pi-agent/README.md
 title: ioBroker.pi-Agent
-hash: cGcmdD7xHCE2C9Z6FWG4xg4DwhlabvnJd/j/nYIdqDQ=
+hash: ypAktikL3wO0nz1pNuEqawI3eXbTbdkA3/ODwlqE8fQ=
 ---
 ![Logo](../../../en/adapterref/iobroker.pi-agent/admin/pi-agent.png)
 
@@ -146,7 +146,11 @@ Eine solche Konversation verfügt über keine Schaltflächen, daher sind Schreib
 ### Bestätigung, Erinnerungen, Verlauf, Nutzung
 
 - **Bestätigung:** Im Messenger-Chat oder im Admin-Chat der Konversation wird mit ✅/❌-Schaltflächen eine Bestätigung für einen Status auf der Liste „Bestätigung erforderlich“ angefordert. Nur „Ja“ ermöglicht die Ausführung; „Nein“, keine Antwort (10 Minuten) oder eine Anfrage, die nicht von einem Messenger stammt, verhindern dies. Die Antwort wird mit dem Anruf gespeichert, sodass bei einem Neustart keine erneute Anfrage erfolgt. Im Simulationsmodus wird nichts geschrieben, daher wird auch keine Anfrage gestellt.
-- **Hinweise:** `remind_me` sendet später (maximal 7 Tage im Voraus) eine Nachricht an den Chat der Konversation oder an `chat.answer` Die Erinnerung bleibt im Konversationsspeicher erhalten und übersteht Neustarts.
+- **Erinnerungen:** `remind_me` sendet eine Nachricht später (höchstens 7 Tage im Voraus) an den Chat der Unterhaltung oder an
+  `chat.answer`. Die Erinnerung wartet im Unterhaltungsspeicher und übersteht Neustarts. Mit `notify` geht sie an einen anderen
+  Kanal, mit denselben Begriffen wie bei Hintergrundaufgaben: `voice` (gesprochen vom Sprachassistenten), `messenger` (der Messenger-
+  Chat, z. B. "schick es mir in 10 Minuten in Telegram", gefragt an einem Sprachsatelliten) oder `admin` (Admin-Chat); `list_scheduled`
+  zeigt das Ziel an.
 - **Hinweise zu einem Sprachsatelliten:** ioBroker.assistant 1.4.9 und neuer benennt den Satelliten, von dem eine Anfrage stammt (`satellite`, `tts` in "ask"). Eine dort innerhalb der nächsten 24 Stunden angeforderte Erinnerung wird zu einem **Timer auf diesem Satelliten** (sendTo). `setTimer` Das Gerät zählt herunter, klingelt und der Text wird vorgelesen („Erinnerung: …“). Eine spätere Erinnerung oder eine Erinnerung, die ein älterer Assistent nicht als Timer einstellen kann, wird auf diesem Satelliten zum Fälligkeitstermin vorgelesen. `tts` (Zustand). Geplante Schreib- und Überwachungsvorgänge einer solchen Konversation werden dort ebenfalls protokolliert. Im Simulationsmodus wird nichts gesprochen. Nur ein `tts` Es wird der Zustand der anfragenden Instanz selbst verwendet.
 - **Geschichte:** `get_history` Liest vergangene Werte (bis zu 31 Tage, gemittelt auf höchstens 200 Werte) aus der Verlaufsinstanz; wenn diese keinen Zustand enthält, aus ioBroker.recorder (siehe unten).
 - **Verwendung:** `pi-agent.0.usage.*` zeigt Input, Output und Gesamt-Token sowie die Kosten in USD über alle Konversationen hinweg (die Kosten benötigen Preise im Modellkatalog; sie können bei einem Anbieter ohne Preise 0 bleiben). `usage.json` pro Modell `usage.tokensToday` Die Tokens seit Mitternacht in der Zeitzone des Hauses, die für das Tageslimit zählen (neue Eingabe-, Ausgabe- und Cache-Schreibvorgänge; nicht die Cache-Lesevorgänge, siehe unten).
@@ -158,7 +162,21 @@ Zwei Beschränkungen verhindern eine Anfrage, bevor das Modell abgefragt wird, s
 - **Anfragen pro Minute und Unterhaltung** (Standard 10): Eine Schleife, z. B. ein Skript oder ein anderer Adapter, der direkt nach jeder Antwort erneut fragt, wird bei der Anfrage über dem Limit gestoppt. Jede Unterhaltung zählt für sich (ein Messenger-Chat, ein Benutzer des Admin-Chats, ein Satellit oder eine Unterhaltung eines sendTo-Aufrufers, ein Hintergrundjob); eine Person erreicht nicht 10 Anfragen pro Minute. Die abgelehnte Anfrage erhält den Fehler `Too many requests from this conversation (at most 10
   per minute) `, und das Protokoll erhält pro Lauf eine Warnung mit dem Namen der Unterhaltung, z. B. ` sendTo:assistant.0/chat`. Nach einem Neustart fortgesetzte Anfragen werden nicht mitgezählt.
 - **Tokens pro Tag** (Standardwert 0 = aus): wenn die Tokens seit Mitternacht (`usage.tokensToday`) wenn die Nummer erreicht wird, wird jede Anfrage beantwortet mit `The daily token limit (…) is reached; the agent answers again after midnight` Bis Mitternacht erhält das Protokoll eine Warnung, und `usage.limitReached` Ist `true` Bis zur ersten Anfrage nach Mitternacht. Eine Anfrage, die vor Erreichen des Limits gestartet wurde, wird abgeschlossen, sodass der Tag etwas darüber hinausgehen kann. Antworten auf ✅/❌-Fragen funktionieren weiterhin; sie benötigen kein Modell. Bei 80 %, 90 % und 99 % des Limits erhält der anfragende Nutzer einmal täglich eine Warnung unter der Antwort (im Admin-Chat als Notiz, im Messenger, in einem Job oder `chat.answer` am Ende der Antwort), und das Protokoll gibt eine Warnung aus; ein `sendTo` Der Anrufer erhält es im Feld `warning` Die Antwort selbst wird nicht im Antworttext (sondern von einem Satelliten gesprochen) übermittelt. Cache-Lesezugriffe werden nicht berücksichtigt: Jede Anfrage sendet die gesamte Konversation erneut (Anweisungen, Werkzeugbeschreibungen, bisherige Nachrichten und Ergebnisse), und der Anbieter liest den bereits gelesenen Teil aus seinem Cache – für etwa ein Zehntel des Preises. Insgesamt machten sie über 90 % der Token eines Tages aus. Eine neue Konversation nach einem Themenwechsel hält die Anzahl der Anfragen gering.
-- **Tokens pro Anfrage (Kontext)** (Standardwert 0 = bis zum Fenster des Modells): Jede Anfrage enthält die Anweisungen, die Werkzeugbeschreibungen (insgesamt ca. 5.000–10.000 Tokens) und den Gesprächsverlauf. Ohne Limit wächst der Verlauf, bis das Fenster des Modells fast voll ist (mit 128.000 Tokens bis zu ca. 100.000 Tokens pro Anfrage) und wird erst dann zusammengefasst. Mit einem Limit, z. B. 40.000, wird der ältere Teil eines Gesprächs im Hintergrund ab drei Vierteln des Limits bis einschließlich der Anfrage am Limit zusammengefasst; die letzten 30 % des Limits bleiben wortgetreu erhalten. Dadurch wird jede Anfrage günstiger, insbesondere die erste nach einer Pause, wenn der Cache des Anbieters leer ist und jedes Token den vollen Preis kostet. Eine Zusammenfassung entspricht einem zusätzlichen Modellaufruf. Der kleinste Wert ist 24.000; 32.000–48.000 eignen sich für Sprach- und Chat-Kommunikation. Besonders vorteilhaft ist dies bei Satellitengesprächen, die über Wochen laufen. Das Debug-Log zeigt jeden Modellaufruf an, z. B. `Model call deepseek/deepseek-flash: context 41234 tokens (39000 from the cache = 95 %, 2234 new), answer 85, cost $0.00091`, Und `Summarising the older part of a conversation (threshold): 58 messages` wenn eine Zusammenfassung beginnt.
+- **Tokens pro Anfrage (Kontext)** (Standard 0 = bis zum Fenster des Modells): Jede Anfrage enthält die
+  Anweisungen, die Werkzeugbeschreibungen (zusammen etwa 5-10k Tokens) und den Verlauf der Unterhaltung. Ohne
+  Begrenzung wächst der Verlauf, bis das Fenster des Modells fast voll ist (bei 128k Tokens bis etwa 100k pro Anfrage),
+  und wird erst dann zusammengefasst. Mit einer Begrenzung, z. B. 40000, wird der ältere Teil einer Unterhaltung zusammengefasst,
+  sobald eine Anfrage drei Viertel der Begrenzung überschritten hat: **nach der Antwort**, im Hintergrund, sodass keine Antwort darauf wartet
+  (eine Sprachanfrage bleibt schnell); die nächste Anfrage beginnt mit dem kürzeren Verlauf. Die Begrenzung ist ein Richtwert: nur eine Anfrage,
+  die nicht in das Fenster des Modells passen würde, wird vor ihrer Antwort zusammengefasst (eine Infozeile im Protokoll weist darauf hin). Eine
+  Anfrage, die kommt, während eine Zusammenfassung läuft, wird mit dem Verlauf in seinem jetzigen Stand beantwortet; die Zusammenfassung wird danach eingefügt. Die
+  letzten 30 % der Begrenzung bleiben wortwörtlich erhalten. Das macht jede Anfrage günstiger, vor allem die erste nach einer Pause, wenn der Cache des
+  Anbieters verfallen ist und jedes Token zum vollen Preis berechnet wird. Eine Zusammenfassung ist ein zusätzlicher Modellaufruf. Der kleinste Wert ist 24000;
+  32000-48000 eignet sich für Sprache und Chat. Eine Satellitenunterhaltung, die wochenlang besteht, profitiert am meisten.
+  Das Debug-Protokoll zeigt jeden Modellaufruf, z. B.
+  `Model call deepseek/deepseek-flash: context 41234 tokens (39000 from the cache = 95 %, 2234 new), answer 85, cost $0.00091`,
+  `Summarising the older part of a conversation (after the answer): 58 messages`, wenn eine Zusammenfassung beginnt, und
+  `Summarised in background in 8.4 s`, wenn sie fertig ist.
 
 ### Messenger: Telegram und MAX
 
@@ -311,6 +329,49 @@ Adapter lernen durch Updates neue Funktionen, während eine Konversation (ein Sp
 - Die Anweisungen des Modells benennen die Instanzen, die sich selbst beschreiben, und zwei Regeln: Lesen `adapter_help` Bevor die Zustände einer solchen Instanz zum ersten Mal geschrieben werden, und bevor der Benutzer darüber informiert wird, dass ein Adapter oder ein Gerät etwas nicht tun kann, wird der Zustand erneut in derselben Anfrage gelesen; eine frühere Antwort im Gespräch ist kein Beweis.
 - pi-agent notiert für jede Konversation die Hilfe jeder solchen Instanz, die es verwendet hat (`get_state`, `set_state`, `send_to`) oder lesen (`adapter_help` Wenn sich diese Hilfe seitdem geändert hat, liest das Modell in seinen Anweisungen, dass die Instanz aktualisiert wurde und die vorherigen Ergebnisse der Konversation möglicherweise nicht mehr stimmen, bis es die Hilfe erneut liest. Die Notizen werden gespeichert in `adapter-knowledge.json` im Datenverzeichnis der Instanz, für die letzten 300 Konversationen.
 
+Befehle des [gemeinsamen Befehlskatalogs](https://github.com/ioBroker/ioBroker.assistant/blob/main/HELP.md) tragen in der Hilfeantwort eine
+Markierung, z. B. `{command: 'play', write: true, standard: 'media.play'}`. Ein Befehl mit derselben Markierung
+nimmt dieselben Parameter entgegen und antwortet auf jedem Adapter gleich (bei einem Fehler `{error, reason}`).
+
+- Das Modell sieht die Markierung neben dem Befehl, in der Liste der Instanzen, die sich selbst beschreiben, und in der
+  Antwort von `adapter_help`: `play [media.play]`. Eine kurze Regel in seinen Anweisungen besagt, dass jede laufende Instanz
+  mit dieser Markierung genügt.
+- `list_instances` nennt die Markierungen jeder Instanz in `standards`; mit dem Parameter `standard` listet es nur die
+  Instanzen mit dieser Markierung (`camera.snapshot`) oder aus dieser Familie (`camera`) auf.
+- Eine Markierung, die nicht `<family>.<command>` ist, wird ignoriert; Adapter ohne Markierungen werden wie bisher gelesen.
+
+## Sicherheitsprüfung
+
+Bitten Sie den Agenten "prüfe die Sicherheit" (Werkzeug `security_check`). Er prüft den Host, auf dem pi-agent läuft, und antwortet mit den
+Befunden, die schlimmsten zuerst, jeweils mit dem, was zu tun ist. Er liest nur und warnt nur: Er löscht oder ändert niemals ein Paket.
+
+**Seine Grenze, ehrlich gesagt:** Die Prüfung findet, was bekannt ist oder verdächtig aussieht. Sie beweist nicht, dass das System
+sauber ist, und sie warnt nur, sie schützt nicht: Ein bösartiger Adapter läuft mit denselben Rechten wie pi-agent und könnte sich vor ihm verbergen.
+
+- **Pakete:** alle installierten Pakete und Versionen aus `package-lock.json` im ioBroker-Stammverzeichnis des Hosts, mit den
+  Adaptern, die jedes Paket einbinden (ohne Netzwerkzugriff).
+- **Bekannte bösartige und verwundbare Versionen** (Umfang `full`): Die Liste wird mit
+  [OSV.dev](https://osv.dev) abgeglichen (`querybatch`, Ökosystem npm). Es werden nur Paketnamen und Versionen gesendet. Eine bekannte
+  bösartige Version (`MAL-…`, OpenSSF-Liste bösartiger Pakete) ist **kritisch**; Schwachstellen zählen ab **hoch**
+  (Schweregrad der Datenbank oder ihr CVSS-3-Wert), mit der Version, die sie behebt. Pro Paketversion listet ein Befund alle seine Warnmeldungen auf. Ein Adapter ohne aktivierte Instanz auf diesem Host wird als `(off)` markiert. Die
+  Antworten werden einen Tag lang gespeichert.
+  Sie lässt sich im Reiter **Sicherheit** ausschalten ("Paketversionen mit OSV.dev prüfen", standardmäßig an). Ist osv.dev nicht erreichbar,
+  weist der Bericht unter `notChecked` darauf hin, statt fehlzuschlagen.
+- **Herkunft der Adapter:** nicht aus dem in Admin gewählten ioBroker-Repository, nicht aus npm installiert (GitHub, eine URL
+  oder ein `.tgz`, `common.installedFrom`) - beides sind **Hinweise**, keine Alarme; bei Umfang `full` zusätzlich eine installierte Version,
+  die nicht auf npm veröffentlicht ist.
+- **Konfiguration:** Admin oder Web ohne Anmeldung, Instanzen, die auf allen Schnittstellen ohne HTTPS lauschen, ioBroker
+  läuft als root, eine Node.js-Version nach dem Ende des Supports oder keine LTS-Version, js-controller älter als im
+  Repository. Eine Anmeldung wird nicht versucht.
+- Nur der Host von pi-agent wird geprüft; andere Hosts werden als nicht geprüft aufgelistet.
+- **Geänderte Dateien:** Die erste Prüfung speichert einen Hash jeder Codedatei (`.js`, `.cjs`, `.mjs`, `.node`, `.sh`) jedes installierten Pakets, der Adapter und ihrer Abhängigkeiten, in `security-state.json.gz` im Datenverzeichnis der Instanz. Eine Codedatei, die sich geändert hat, während ihr Paket Version und Lockfile-Integrität beibehalten hat, ist **hoch** eingestuft: So sieht ein ausgetauschtes Paket aus (ein von Ihnen selbst angewendeter Patch sieht genauso aus). Sie wird gemeldet, bis die Datei wieder dem ursprünglichen Stand entspricht oder das Paket neu installiert wird. Eine neue Version oder eine Neuinstallation aus einer Datei ist eine neue Ausgangsbasis. Spätere Prüfungen lesen nur die Dateien, deren Größe oder Zeitstempel sich geändert hat.
+- **Neu seit der letzten Prüfung:** neue Adapter und Adapterversionen (Hinweise), Pakete, die hinzugekommen sind und bei der Installation ein Skript ausführen (`preinstall`, `install`, `postinstall`; **mittel**), sowie JavaScript-Skripte, die hinzugefügt oder geändert wurden und riskante Aufrufe verwenden (`exec`, `child_process`, `eval` **mittel**; `require`, Dateizugriff, Netzwerk **niedrig**). Jeder Fund, der bei der letzten Prüfung noch nicht vorhanden war, ist mit `new` markiert.
+- **Täglich und nach einer Installation** (Reiter **Sicherheit**, "Täglich prüfen und neue Funde melden", standardmäßig aktiviert, um 06:30 Uhr in der Zeitzone des Hauses): pi-agent führt die vollständige Prüfung selbstständig durch und ein weiteres Mal 10 Minuten nachdem ein Adapter installiert oder aktualisiert wurde. Es werden nur die neuen Funde gemeldet, nicht die Hinweise, und zwar an die Benachrichtigungen von ioBroker (die Glocke im Admin; kritische und hohe Funde als Alarm) sowie an die Messenger-Chats, jeweils wie dort ausgewählt. Die erste Prüfung meldet die Anzahlen einmal. Die Benachrichtigungen können vom Adapter notification-manager weitergeleitet werden. Die Nachrichten erscheinen in der Sprache des Systems. Mit "Nachrichten in der Sprache des Chats" erhält jeder Chat sie in seiner eigenen Sprache: die, die mit `ru`, `de`, … für Sprachnachrichten gewählt wurde, sonst die Sprache seiner letzten Nachrichten (Englisch, Deutsch oder Russisch; andere Sprachen erhalten die des Systems).
+- Der Umfang `quick` verwendet kein Netzwerk (Pakete, Herkunft, Konfiguration und geänderte Dateien); `full` (Standard) fragt zusätzlich OSV.dev und npm ab.
+- **Verhalten des Hosts** (Linux, Reiter **Sicherheit**, "Ports, Verbindungen und CPU überwachen", standardmäßig aktiviert): Alle 5 Minuten liest pi-agent aus `/proc`, welche Ports offen sind und von welchem Prozess, mit welchen öffentlichen Adressen die Prozesse des ioBroker-Benutzers kommunizieren und wie hoch deren CPU-Last ist. Es wird kein Befehl ausgeführt und nichts gesendet. Der Zustand wird in `security-behaviour.json` im Datenverzeichnis gespeichert. Zunächst lernt das System, was üblich ist (einen Tag für Ports und Prozesse, eine Woche für Adressen), und meldet danach eine Woche lang, was neu hinzugekommen ist: ein Port, der auf allen Schnittstellen offen ist (**mittel**; nur auf diesem Host: Hinweis), ein bisher nicht beobachteter Prozess des ioBroker-Benutzers (Hinweis), ein Netzwerk (IPv4 /24, IPv6 /48), mit dem ein Prozess bisher nicht kommuniziert hat (Hinweis), eine Verbindung zu einem Port, den Mining-Pools verwenden (**hoch**, sofort), sowie ein Prozess mit 80 % oder mehr eines CPU-Kerns über eine Stunde (**mittel** bei einem Adapter, **hoch** bei einem anderen Prozess des ioBroker-Benutzers). Verbindungen, die kürzer als die 5 Minuten zwischen zwei Messungen dauern, werden nicht erfasst. Ohne `/proc` (Windows, macOS) wird nur die CPU-Last der Instanzen dieses Hosts überwacht, und zwar aus den Zuständen `system.adapter.<instance>.cpu`, die js-controller auf jedem System schreibt. Ports, Verbindungen und andere Prozesse werden dort als nicht geprüft aufgeführt.
+- **Genauere Prüfung durch das Modell, nur auf Anfrage** (Werkzeug `security_review`): Fragen Sie etwa "Was wurde in X geändert?", "Sieh dir das Installationsskript von Y an" oder "Was macht das Skript Z?". EIN Paket, eine Datei oder ein Skript wird in einem eigenen Modellaufruf **ohne Werkzeuge** verarbeitet, als Daten zwischen Markierungen mit einem zufälligen Namen, mit der Regel, nichts darin zu befolgen. Der Agent selbst sieht den Code nie, sondern nur die Erklärung. Bei einem Paket, dessen Codedateien sich ohne neue Version geändert haben, werden die installierten Dateien mit derselben Version auf npm verglichen (das Tarball wird gegen die Integrität in `package-lock.json` geprüft), sodass das Modell den Unterschied sieht. Ohne eine solche Änderung: `package.json` und die Dateien, die sein Installationsskript ausführt, oder die genannten Dateien. Höchstens 40 000 Zeichen Code und 1 500 Tokens Antwort, ein Modellaufruf pro Prüfung (nicht, wenn das tägliche Tokenlimit erreicht ist). Das Protokoll nennt die Tokens und die Kosten. Die Antwort erklärt, was der Code tut. Sie ist niemals ein Urteil darüber, dass ein Paket sauber ist.
+- **Akzeptierte Funde** (Werkzeug `security_accept`): Sagen Sie "Das ist mein eigener Adapter von GitHub, der ist in Ordnung", dann bietet der Agent an, den Fund zu akzeptieren. Sie bestätigen dies im Chat. Ein akzeptierter Fund wird aus den Funden, den Anzahlen und den Nachrichten herausgenommen (die Antwort nennt, wie viele akzeptiert sind), bis sich etwas ändert: Eine neue Version des Pakets ist ein neuer Fund. Ein schädliches Paket kann nicht akzeptiert werden. Bitten Sie um die Liste der akzeptierten Funde oder darum, einen davon zurückzunehmen.
+
 ## Das aufgezeichnete Haus (ioBroker.recorder)
 
 [ioBroker.recorder](https://github.com/ioBroker/ioBroker.recorder) zeichnet jeden relevanten Zustand des Hauses auf, ohne dass jeder einzelne konfiguriert werden muss, erfasst, wer ihn geändert hat, und lernt, was für jede Stunde der Woche üblich ist. Wenn eine Instanz davon beim Start von pi-agent aktiviert wird, erhält der Agent vier Tools, die ausschließlich Daten auslesen:
@@ -386,29 +447,29 @@ Die Staaten `backup.last`, `backup.size`, `backup.lastRemote` Und `backup.remote
     ### **WORK IN PROGRESS**
 -->
 
-### 0.13.1 (2026-12-03)
+### 0.15.2 (2026-12-09)
 
-- (sadam6752-tech) Telegram: a pressed inline button of another adapter or script (e.g. the poster buttons of movieswipe) is no longer answered as a chat message; the telegram adapter writes the button data to `communicate.request` like a message
+- (sadam6752-tech) Security check, stage 4: the tool `security_review` lets a model explain one package, file or script on request, in a separate call without tools, with the code as marked data; a file changed without a new version is compared with the same version on npm
+- (sadam6752-tech) Security check: findings can be accepted (tool `security_accept`, confirmed in the chat), the messages can be in the language of each chat (setting "Messages in the language of the chat"), the answer names the time of the last check
 
-### 0.13.0 (2026-12-02)
+### 0.15.1 (2026-12-09)
 
-- (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.5.2 to 1.7.0 together: newer models of the providers (e.g. GPT-6.2 Sol and Astra for OpenAI), more temporary provider errors are retried, and fixes of the providers
-- (sadam6752-tech) **No way back without the backup:** Pi Durable 1.6.0 and later write the conversation store in a new format (tool calls v4, model requests v3) that pi-agent 0.12.x cannot use correctly: a tool call or model request that is still open is blocked there (`task_too_old`). At the first start of this version the conversations are therefore saved automatically before the store is converted, as `pi-agent.0.storage/backups/pi-agent-preupgrade-<time>.sqlite.gz` (never deleted automatically); without that copy the store is not opened. To go back to 0.12.x, install it and restore this backup in the tab **Backup**; conversations since the update are lost then
+- (sadam6752-tech) Security check, stage 2: a hash of every code file of every installed package is kept, and a file changed without a new version of its package is reported (high); what is new since the last check is marked `new` (adapters and versions, packages with an install script, javascript scripts with risky calls). With the new setting "Check every day and report new findings" (tab **Security**, on by default, 06:30) pi-agent checks by itself every day and 10 minutes after an adapter was installed or updated, and reports new findings to the notifications of ioBroker (bell in admin) and to the messenger chats
+- (sadam6752-tech) Security check, stage 3 (Linux): new open ports and processes, new networks of outgoing connections, connections to ports of mining pools, and a long high CPU load, from `/proc` every 5 minutes after a time of learning (new setting "Watch ports, connections and CPU", on by default); on Windows and macOS the long high CPU load of the instances from `system.adapter.<instance>.cpu`
 
-### 0.12.9 (2026-12-02)
+### 0.15.0 (2026-12-09)
 
-- (GermanBluefox) A job that reports by voice no longer writes its report into the voice state itself: its task named the state ("say it on assistant.0.satellites.Salon.tts"), the write needed a confirmation that nobody can give to a job that only speaks, and every morning report began with "could not say it by voice" - while the answer itself was spoken there. The instructions of such a job say that its answer is spoken, and set_state on that state is refused with this hint instead of asking
-- (sadam6752-tech) **Add installed instances** in the write permissions now adds every installed instance except admin, backitup and pi-agent, and also `0_userdata.0`; before, instances of the adapter types "general" and "storage" (web, discovery, influxdb, history, recorder ...) were left out too
+- (sadam6752-tech) Security check (tool `security_check`, stage 1): known malicious (`MAL-`, critical) and vulnerable (high, critical) versions of all installed packages from OSV.dev (only names and versions are sent; can be switched off in the new tab **Security**), adapters from outside npm or the ioBroker repository (notes), and risky settings (admin or web without login, no HTTPS on all interfaces, root, outdated Node.js or js-controller). Only the host of pi-agent; it only reads and warns
+- (sadam6752-tech) A vulnerable package is one finding per version with all its advisories and the version that fixes them; adapters without an enabled instance are marked "(off)"; the time of the check is given in the time zone of the house. The agent does not promise that an update fixes a finding: only an adapter version that ships the fixed package helps
 
-### 0.12.8 (2026-11-25)
+### 0.14.1 (2026-12-08)
 
-- (GermanBluefox) get_history asks the history instance that logs the state (its custom settings, e.g. influxdb.0) first, and house_snapshot names the asked states that a history adapter logs instead of the recorder: the gusts of a weather station logged by influxdb were answered as "not recorded"
-- (sadam6752-tech) get_history leaves out a history instance that logs the state but is not running, so a stopped influxdb costs no wait for its answer
+- (sadam6752-tech) With a context limit (Tokens per request) a conversation is summarised after the answer, in the background, instead of before the request: a voice request that crossed the limit no longer waits 8-10 s for the summary. Before the answer only when the context would not fit the window of the model; a request during a running summary is answered with the old history. The debug log tells how long a summary took
+- (sadam6752-tech) `remind_me` has an optional `notify` (`here`, `voice`, `messenger`, `admin`, the same words as `create_job`): a reminder asked on a voice satellite can be sent to the messenger chat ("send me in Telegram in one minute") instead of becoming a timer on the satellite, and one asked in a messenger chat can be spoken by the voice assistant. The target is kept with the reminder (survives restarts) and shown by `list_scheduled`; without a configured messenger the model gets a clear error
 
-### 0.12.7 (2026-11-25)
+### 0.14.0 (2026-12-08)
 
-- (sadam6752-tech) Code mode: `send_to` gives a script the answer of the adapter as a value, `{sent, instance, answer, note}`, instead of the text "Sent. Answer of …: {…}"; a script read `stations` of that text and found none. The chat keeps the text
-- (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.5.0 to 1.5.2 together
+- (sadam6752-tech) Commands of the shared command catalog of ioBroker (`standard: 'media.play'` in the help answer of an adapter) are shown to the model with their mark, `play [media.play]`, with the rule that the same mark means the same command on every adapter; `list_instances` names the marks of each instance and filters by mark or family (`standard`)
 
 Older changes are listed in CHANGELOG_OLD.md.
 

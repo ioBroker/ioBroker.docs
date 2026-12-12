@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis-2-widgets-jaeger-design/docs/README_de.md
 title: Spezielle Jaeger Design-Widgets für ioBroker.vis 2.0
-hash: knr3QhlUTpEgCguJ4S4evUL0tHdcZkXZDZ27zo7yi6I=
+hash: 4zTzTQ/lEYgl1oH0LAN9mtwqy1Y5iRuMe3Y1/rdpRk0=
 ---
 ![Logo](../../../../en/adapterref/iobroker.vis-2-widgets-jaeger-design/admin/vis-2-widgets-jaeger-design.png)
 
@@ -153,3 +153,10 @@ Eine Karte mit einem RSS-Feed: Bild, Überschrift und Anriss pro Eintrag, Scroll
 ![Player-Widget](../../../../en/adapterref/iobroker.vis-2-widgets-jaeger-design/src-widgets/public/img/prev_player.png)
 
 Eine Medienspieler-Karte: Titel, Interpret, Cover, Play/Pause, vorheriger/nächster Titel, Zufallswiedergabe, Stummschaltung, ein Lautstärkeregler und der Balken mit abgelaufener und gesamter Spielzeit. Jedes Element hängt an einem eigenen Objekt, das Widget passt damit zu jedem Player-Adapter – Sonos, Squeezebox, Alexa und so weiter. Elemente, deren Objekt leer bleibt, werden nicht angezeigt.
+
+## Über das JAEGER-Design
+
+Das JAEGER-Design hat Dr.-Ing. Marc Jäger entwickelt, [JAEGER Wohn- & Gebäudeintelligenz](https://www.jwgi.de/), Ingenieurbüro für Elektroplanung und Smart-Home-Systemintegration. Beispiele aus Projekten und alle Neuerungen:
+
+- [Visualisierung im JAEGER-Design](https://www.jwgi.de/systemintegration/visualisierung/)
+- [Neuerungen der vis-2-Widgets](https://www.jwgi.de/wissen/jaeger-design-iobroker-vis-2-widgets-neuerungen/)

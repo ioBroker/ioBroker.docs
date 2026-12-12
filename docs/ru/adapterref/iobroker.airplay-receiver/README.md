@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.airplay-receiver/README.md
 title: ioBroker.airplay-receiver
-hash: AatfGRmtZiKgPEk9iBKkVZDN0mBT1I4uIA1k489t2rA=
+hash: 0PXcHdSVgUDsGlJqcDFjHpyeSC63RYeI9uk5CBczdNQ=
 ---
 ![Логотип](../../../en/adapterref/iobroker.airplay-receiver/admin/airplay-receiver.png)
 
@@ -56,7 +56,7 @@ iPhone ──AirPlay 1 (RTSP/RTP, ALAC)──▶ adapter ──▶ ffmpeg ──
 | Состояние остановки           | Состояние, в которое записывается значение для остановки проигрывателя                                                                                                       |
 | Значение остановки            | Значение, записываемое в состояние остановки (`stop`, `true`, число …); если у проигрывателя есть собственное состояние остановки, по умолчанию оно получает значение `true` |
 | Состояние громкости           | Громкость проигрывателя; значение масштабируется в диапазон от `min` до `max` (от 0 до 1, если максимума нет)                                                                |
-| Состояние названия            | Текстовое состояние для «Исполнитель - Название»                                                                                                                             |
+| Состояние названия            | Текстовое состояние для «Исполнитель – Название»; `-` для спутника без дисплея (например, Echo Dot)                                                                          |
 | Порт RTSP                     | 0 = любой свободный порт (объявляется через mDNS); задавайте фиксированный порт только для правила брандмауэра                                                               |
 
 | Пресет (состояние URL воспроизведения)               | Поток                | Останавливаться                     | Объем                              | Заголовок                        |
@@ -94,11 +94,41 @@ MP3 передаётся как поток интернет-радио (`audio/m
 - предупреждение, если состояние проигрывателя больше не существует в ioBroker (например, его сателлит удалён в ioBroker.assistant),
 - ползунок громкости проигрывателя (0-100 % его собственного диапазона), если у колонки есть состояние громкости,
 - действие _Завершить сеанс AirPlay_: отправитель отключается, а проигрыватель останавливается,
+- для динамика автоматического поиска (таблица динамиков пуста): _Перенести найденные динамики в таблицу динамиков_,
+  что создаёт строку для каждого найденного динамика (одна строка завершает поиск, поэтому переносятся все они),
 - подробности: имя AirPlay, порт RTSP, аудио от отправителя, поток к проигрывателю, URL потока и состояния проигрывателя.
 
-Действие экземпляра _Найти плееры_ выводит список плееров ioBroker.assistant и ioBroker.satellite-display, которых ещё нет в таблице динамиков. Сателлит, который известен обоим адаптерам (один и тот же адрес в `native.esphome` ioBroker.assistant и в `native.host` ioBroker.satellite-display), является одним устройством: его два состояния URL воспроизведения выводятся в одной строке. Если динамик уже воспроизводит звук на этом сателлите через другой адаптер, сателлит выводится отдельно, и строка для него не нужна. Динамики по-прежнему добавляются, удаляются и изменяются на вкладке Speakers.
+Действие экземпляра _Найти плееры_ перечисляет плееры ioBroker.assistant и ioBroker.satellite-display, которых
+ещё нет в таблице динамиков; у каждого есть флажок. Отмеченные получают строку после подтверждения (по одной на устройство). Спутник, который известен обоим адаптерам (одинаковый адрес в `native.esphome` ioBroker.assistant и `native.host` ioBroker.satellite-display), является одним устройством: над его двумя состояниями URL воспроизведения есть строка об этом, и он выводится отдельно, без необходимости в строке, если на нём уже воспроизводится динамик через другой адаптер. Новая строка содержит только имя устройства и его состояние URL воспроизведения; остальное заполняет предустановка, а плеер без состояния названия получает там `-`. Экземпляр перезапускается с новыми строками: закройте настройки без сохранения и откройте их снова. Динамики изменяются и удаляются на вкладке Динамики.
+
+У спутника без дисплея (например, Echo Dot) нет `controls.media_title`. Если состояние названия берётся из предустановки и не существует, динамик запускается без названия, и об этом один раз выводится информационное сообщение в журнале; `-` в состоянии названия его строки указывает на это намеренно.
 
 Если состояние плеера отсутствует, лог выводит предупреждение один раз для каждого состояния, и в это состояние ничего не записывается, пока оно снова не появится (вместо предупреждения "has no existing object" при каждом воспроизведении, остановке и изменении громкости).
+
+### Выходы AirPlay
+
+Обратное направление: динамик AirPlay в сети (AV-ресивер, AirPort Express, динамик с AirPlay) становится плеером для ioBroker. URL, записанный в `airplay-receiver.0.outputs.<name>.url`, воспроизводится там; ffmpeg получает поток, декодирует его в PCM (44,1 кГц, 16 бит, стерео), а адаптер отправляет его как ALAC по AirPlay. Другие адаптеры могут использовать выход как любой плеер с ролью `media.url` (в ioBroker.webradio выберите состояние в его таблице настроек).
+
+| Состояние (ниже `outputs.<name>`) | Значение                                                                                            |
+| --------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `url`                             | URL для воспроизведения (запишите его, `ack: false`); пустое значение останавливает воспроизведение |
+| `volume`                          | Громкость динамика, 0–100 %                                                                         |
+| `stop`                            | Кнопка: останавливает                                                                               |
+| `playing`                         | Сейчас воспроизводится                                                                              |
+| `found`                           | Динамик найден в сети (mDNS `_raop._tcp`)                                                           |
+
+Настройте выходы на вкладке **Выходы AirPlay** (одна строка на динамик; в списке показаны динамики, найденные в сети) или отметьте их в разделе _Найти динамики AirPlay_ на вкладке **Устройства**, где у каждого выхода также есть карточка с громкостью и кнопкой остановки. Ресиверы этого адаптера не входят в список, иначе поток воспроизводился бы сам в себя.
+
+Динамики AirPlay 1 (например, AV-ресиверы Onkyo и Pioneer) воспроизводят через AirPlay 1. Динамик, который отклоняет AirPlay 1 (ANNOUNCE 403, например JBL BAR или Apple TV), подключается так же, как это делает iPhone, без PIN-кода (временное сопряжение), и получает поток по AirPlay 2 (зашифрованный RTSP, аудио ChaCha20-Poly1305); адаптер запоминает такой динамик до перезапуска. Если динамик AirPlay 2 останавливается сам (JBL BAR делает это через некоторое время), выход переподключается, но не чаще одного раза в минуту.
+
+- Apple TV, HomePod или Mac воспроизводят только тогда, когда для них в AirPlay задан доступ «Все» (Apple TV: Настройки → AirPlay и HomeKit → Разрешить доступ; Mac: Разрешить AirPlay для); в противном случае в журнале появится сообщение `pair-setup: 470 Connection Authorization Required`.
+- Динамик с паролем (`pw=true`) или PIN-кодом не поддерживается.
+- **Группы (мультирум):** на вкладке **Выходы AirPlay** группа объединяет два или более выхода. Она получает те же состояния ниже `outputs.<group>` и воспроизводит один поток на всех своих динамиках синхронно: один ffmpeg, одни часы, каждый кадр с одним и тем же временем RTP передаётся на каждый динамик, который воспроизводит его после собственной фиксированной задержки около 2 с (динамики AirPlay 1 и AirPlay 2 можно смешивать). Динамик, который потерялся или сам остановился, снова присоединяется с текущего момента; динамик, который не найден, исключается, а остальные продолжают воспроизведение. Динамик воспроизводит одно за раз: когда запускается группа, её выходы останавливаются; выход, используемый отдельно, выходит из группы, которая продолжает воспроизведение.
+- **Один и тот же URL синхронно (группа не нужна):** выход, который получает URL, уже воспроизводимый другим выходом, присоединяется к этому потоку и воспроизводит синхронно с ним, начиная с текущего момента; каждый динамик сохраняет собственную громкость и задержку. Поэтому такой плеер, как webradio, добавляет динамик к воспроизведению, записывая тот же URL в его выход, и убирает его пустым значением url; остальные продолжают воспроизводить. Опция **Выходы с одним и тем же URL воспроизводят синхронно** на вкладке Выходы AirPlay (по умолчанию включена) отключает это: тогда каждый выход воспроизводит собственный поток.
+- **Громкость в группе:** громкость группы задаёт громкость всех её динамиков сразу; громкость отдельного выхода в группе - это его доля: громкость динамика = громкость группы × громкость выхода / 100. Например, установите выход более громкого динамика на 60 %, а другого на 100 %: ползунок группы будет двигать оба, сохраняя баланс; ползунок на карточке участника меняет громкость только этого динамика, в том числе во время воспроизведения группы. При отдельном воспроизведении выход использует свою громкость, как обычно.
+- **Выравнивание группы:** каждый динамик добавляет собственную задержку (DSP AV-ресивера, буфер саундбара), которую протокол точно не сообщает, поэтому динамики разных производителей могут отличаться на десятки и сотни миллисекунд, в особенности динамики AirPlay 1 и AirPlay 2. Столбец _Задержка (мс)_ выхода заставляет его играть на столько позже (-500 … 2000 мс): подберите значение на слух для динамика, который играет первым. Там, где динамики сообщают свою задержку в ответе RECORD (`Audio-Latency`), группа выравнивает её сама.
+
+Веб-поток получает сам адаптер и передаёт его ffmpeg через канал: статические сборки ffmpeg падают на некоторых Linux-хостах, как только открывают URL самостоятельно.
 
 ## Что происходит
 
@@ -161,7 +191,7 @@ sendTo('airplay-receiver.0', 'help', {}, answer => log(answer.help));
 
 ## Происхождение
 
-Код протокола написан для этого адаптера по открытым описаниям протокола. Ключ RSA AirPort Express в `lib/airport-key.js` публичен с 2011 года и используется каждым открытым приёмником AirPlay 1; проекты shairport-sync и nodetunes использовались только как справочные материалы по протоколу. AirPlay - товарный знак Apple Inc.; этот адаптер не связан с Apple.
+Код протокола написан для этого адаптера на основе публичных описаний протокола. RSA-ключ AirPort Express в `lib/airport-key.js` является публичным с 2011 года и используется каждым открытым приемником AirPlay 1. Проекты вроде shairport-sync и nodetunes использовались только как справочный материал по протоколу. Отправитель выходов AirPlay (`lib/raop-sender.js`, `lib/airplay-output.js`) портирован из All2Play Audio, отправителя AirPlay для Windows/Linux того же автора, распространяемого под лицензией MIT. AirPlay является товарным знаком Apple Inc.; этот адаптер не связан с Apple.
 
 ## Changelog
 
@@ -170,44 +200,44 @@ sendTo('airplay-receiver.0', 'help', {}, answer => log(answer.help));
     ### **WORK IN PROGRESS**
 -->
 
-### 0.1.6 (2026-11-25)
+### 0.3.1 (2026-12-10)
 
-- (sadam6752-tech) Answers the message `help` (`common.supportedMessages.help`): AI agents such as ioBroker.pi-agent
-  learn what the adapter does and which states tell what plays
-- (sadam6752-tech) New tab Devices (Device Manager): a card per speaker with playing or idle, the sender and its audio
-  format, the player it plays on, its volume and "End the AirPlay session"; the instance action "Find players" lists
-  the players of ioBroker.assistant and ioBroker.satellite-display that are not in the table yet, one device (same
-  address in both adapters) on one line
-- (sadam6752-tech) A state of a player that no longer exists (e.g. a deleted satellite) is warned once in the log and
-  marked on its card, instead of a warning for every write
+- (sadam6752-tech) Same URL in sync: writing the URL again to an output whose speaker dropped out of the stream
+  connects it at once (before, it waited 10–30 s for the next try and the write did nothing)
 
-### 0.1.5 (2026-11-18)
+### 0.3.0 (2026-12-10)
 
-- (sadam6752-tech) A network outage writes one mDNS warning instead of one per packet (25 in 18 s when the router
-  restarted); the repeats are counted, and one info line says when mDNS works again
+- (sadam6752-tech) Groups of AirPlay outputs (multiroom): one stream on several AirPlay speakers in sync, with the same
+  states as an output; a lost speaker joins again at the running point, an output used on its own leaves the group
+- (sadam6752-tech) Delay (ms) per output to bring the speakers of a group together by ear; a latency the speakers
+  report (Audio-Latency) is evened out by itself
+- (sadam6752-tech) In a group, the volume of each member output is its share of the group volume, so speakers of
+  different loudness can be evened out
+- (sadam6752-tech) Outputs that get the same URL play one stream in sync, without a group: a speaker joins what plays
+  at the running point and keeps its own volume (option "Outputs with the same URL play in sync", on by default)
 
-### 0.1.4 (2026-11-16)
+### 0.2.1 (2026-12-10)
 
-- (sadam6752-tech) The objects of a removed speaker are kept when one of its states has History, InfluxDB, SQL or
-  other custom settings; the log names them, and the settings say so
-- (sadam6752-tech) The README links the older changes in CHANGELOG_OLD.md
+- (sadam6752-tech) AirPlay outputs: switching to a new URL while one plays no longer clears the url state (webradio
+  took the output for stopped and its stop button did nothing); the url state shows the URL that plays
+- (sadam6752-tech) No warning "setTimeout called, but adapter is shutting down" when the adapter stops while an output
+  plays
 
-### 0.1.3 (2026-11-13)
+### 0.2.0 (2026-12-10)
 
-- (sadam6752-tech) No gap of silence in the music after the process stood still for a moment (e.g. a slow start of
-  ffmpeg): the packets that wait in the socket come first; this also made a test fail now and then
-- (sadam6752-tech) The state `connected` of a speaker has the role `indicator` (`indicator.connected` is meant for the
-  instance only); the stream choice _Auto_ is translated; the message command `listPlayers` of 0.0.x is removed
-- (sadam6752-tech) A stop while the adapter is still starting no longer logs "Cannot open the HTTP port"
+- (sadam6752-tech) AirPlay outputs: a URL written to `outputs.<name>.url` plays on an AirPlay speaker of the network,
+  over AirPlay 1 (AV receiver, AirPort Express) or AirPlay 2 (transient pairing, e.g. JBL BAR, Apple TV with access
+  "Everyone"); volume, stop, playing and found states, a tab for the output table, cards and "Find AirPlay speakers"
+  in the tab Devices; the receivers of this adapter are left out
+- (sadam6752-tech) A web stream for an output is fetched by the adapter and handed to ffmpeg through a pipe (the static
+  ffmpeg crashed on some Linux hosts when it opened a URL itself); a live stream that breaks off is fetched again
 
-### 0.1.2 (2026-11-10)
+### 0.1.7 (2026-12-09)
 
-- (sadam6752-tech) Preset for the tile panels of ioBroker.satellite-display: the `media.url` state fills stop,
-  volume (0 … 100 %), title (48 bytes) and a FLAC 48 kHz mono stream by itself
-- (sadam6752-tech) The stream is sent without chunked encoding, like an internet radio: an ESPHome player (ESP-IDF
-  HTTP client) hung when it stopped the endless chunked stream; starting and switching are faster now
-
-Older changes: CHANGELOG_OLD.md
+- (sadam6752-tech) Tab Devices: players are taken into the speaker table with one click; "Find players" has a
+  checkbox per player, and a speaker of the automatic search has "Take the found speakers into the speaker table"
+- (sadam6752-tech) A satellite without a display (e.g. an Echo Dot) no longer warns at every start: a preset title
+  state that does not exist is switched off, and the settings explain `-` in the title state
 
 ## License
 

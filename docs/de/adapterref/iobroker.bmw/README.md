@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.bmw/README.md
 title: ioBroker.bmw
-hash: FBpRsKYQi/08nGBvNwhhq1zkCN+8cHyqf708jUcy8BE=
+hash: 1CPJy9Tg3X1qiAzVNbaOEUdLRC2awYJfcXo+f3qQCJA=
 ---
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.bmw.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.bmw.svg)
@@ -121,6 +121,48 @@ ABRP erlaubt maximal zwei Telemetrieanfragen pro Sekunde und API-Schlüssel. Der
 Der Status ist unten verfügbar. `bmw.0.VIN.abrp.*` Diese Objekte werden aus der lokalen ABRP-Konfiguration vor der BMW-Fahrzeugerkennung erstellt und stehen daher auch dann zur Verfügung, wenn das BMW REST-Kontingent erschöpft ist. `lastAttempt` protokolliert eine ausgehende Anfrage, `lastSuccess` Und `lastSoc` werden erst aktualisiert, nachdem ABRP sie akzeptiert hat, und `lastError` Enthält den HTTP-Status sowie, falls verfügbar, die bereinigte Fehlermeldung von ABRP. Der Adapter protokolliert außerdem die erste akzeptierte Aktualisierung auf Informationsebene und abgelehnte Aktualisierungen auf Warnebene. `sendNow` Die Schaltfläche sendet lediglich einen zwischengespeicherten, noch aktuellen SoC erneut und löst niemals eine BMW API-Anfrage aus. Die Verfügbarkeit von „Live“ ist weiterhin davon abhängig, wann BMW CarData einen neuen SoC veröffentlicht; ein Fahrzeug im Ruhemodus wird möglicherweise nicht sofort aktualisiert.
 
 Nach jedem Start des Adapters wird der zuletzt gültige gespeicherte SoC-Wert einmalig als aktueller Initialisierungswert gesendet. Dadurch kann die ABRP-Verbindung getestet werden, während sich das Fahrzeug im geparkten Zustand oder im Ruhemodus befindet. Dieser einmalige Startwert verwendet die Sendezeit als `utc` Alle späteren Live-Updates verwenden den ursprünglichen BMW-Messzeitstempel und müssen die übliche Aktualitätsprüfung bestehen. Für den Seed wird kein zusätzlicher BMW-API-Aufruf durchgeführt.
+
+### 3b. Optionales Spritmonitor.de-Ladeprotokoll
+
+Der Adapter kann jeden abgeschlossenen Ladevorgang als Eintrag für Ihr Fahrzeug auf [Spritmonitor.de](https://www.spritmonitor.de) hinterlegen, einer kostenlosen Website, die Verbrauch und Kosten aus Ihren Tankvorgängen und Ladungen berechnet. Diese Funktion ist standardmäßig deaktiviert. Es werden nur Ladevorgänge übermittelt, die nach dem Einschalten enden; ältere Ladevorgänge werden nicht nachträglich übertragen.
+
+Der Adapter speichert keine eigenen Ladesitzungen. Die Daten zum Ladevorgang stammen daher aus dem Ladeverlauf von BMW:
+
+- Meldet der MQTT-Stream, dass das Ladekabel abgezogen wurde (`vehicle.body.chargingPort.combinedStatus`, ersatzweise `vehicle.body.chargingPort.status`), wartet der Adapter fünf Minuten und sendet dann **einen** `chargingHistory`-Aufruf.
+- Hat BMW die Sitzung noch nicht abgeschlossen, fragt der Adapter nach 30 Minuten, 2 Stunden, 6 Stunden und 24 Stunden erneut nach. Dies geschieht jedoch nur nach einem Anstecken, bei dem der Stream ein Laden des Fahrzeugs angezeigt hat.
+- Jeder Aufruf zählt auf das Tageskontingent von 50 CarData-Aufrufen. Der erste Aufruf nach dem Abziehen erfolgt, solange noch Aufrufe verfügbar sind; die Wiederholungen warten, solange weniger als 10 Aufrufe übrig sind, damit die telematische Aktualisierung nie ausgehungert wird.
+- Ihr BMW-CarData-Stream muss den Status des Ladeanschlusses enthalten. Ohne ihn erkennt der Adapter das Abziehen nicht; die Schaltfläche `checkNow` unten funktioniert trotzdem.
+
+Einrichtung:
+
+1. Legen Sie ein kostenloses Konto auf Spritmonitor.de an und fügen Sie das Fahrzeug hinzu (Kraftstoffart **Elektrizität**, mit seiner **Batteriekapazität**: ohne diese lehnt Spritmonitor den Ladestand ab, und der Adapter sendet die Ladung dann ohne ihn und protokolliert eine Warnung).
+2. Öffnen Sie auf Spritmonitor.de **Passwort ändern → API-Zugriffstoken → Neues Token erstellen** und kopieren Sie das Token.
+3. Aktivieren Sie das Spritmonitor-Ladeprotokoll in den Einstellungen des BMW-Adapters und fügen Sie je Fahrzeug eine Zeile mit der BMW-FIN (VIN) und dem Token hinzu. Lassen Sie die Fahrzeug-ID leer, wenn das Konto nur ein Elektrofahrzeug enthält. Andernfalls geben Sie die Nummer aus der Adresse der Fahrzeugseite ein (zum Beispiel `1234567` aus `https://www.spritmonitor.de/en/detail/1234567.html`); das Protokoll listet die infrage kommenden Fahrzeuge auf, sobald sie benötigt werden.
+
+Jeder Ladevorgang wird aus BMWs Sitzungsdaten als ein Eintrag erstellt:
+
+| Spritmonitor        | Aus dem BMW-Ladeverlauf                                                                                                                              |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Datum               | `endTime`, in der Zeitzone der Sitzung                                                                                                               |
+| Kilometerstand      | `mileage`, umgerechnet in die Einheit des Spritmonitor-Fahrzeugs                                                                                     |
+| Menge (kWh)         | `energyConsumedFromPowerGridKwh`, als an der Ladestation gemessen markiert                                                                           |
+| Art, Ladestand      | `displayedSoc`: voll ab 99,5 %, sonst teilweise mit dem Ladestand; der erste Eintrag eines leeren Spritmonitor-Tanks wird als Erstbefüllung markiert |
+| Ladedauer, Leistung | `totalChargingDurationSec`, höchste `averagePowerGridKw` der Ladeblöcke                                                                              |
+
+Sitzungen ohne Energie- oder Kilometerangabe werden übersprungen. Es werden keine FIN und keine Routendaten übermittelt.
+
+Zwei optionale Spalten je Fahrzeug:
+
+- **Heimstrompreis pro kWh.** Der BMW-Verlauf enthält keinen Preis. Wenn Sie Ihren Heimtarif eintragen (zum Beispiel `0.32`), erhält ein Ladevorgang innerhalb von 200 m um den Standort von ioBroker (Systemeinstellungen → Haupteinstellungen) als Gesamtkosten Energie × Preis, in der Währung, die über der Tabelle eingestellt ist (ISO-Code wie auf Spritmonitor.de, Standard `EUR`). Ladevorgänge an anderen Orten erhalten keine Kosten, sodass ein öffentlicher oder Schnellladepreis nie geschätzt wird; Sie können ihn auf der Website ergänzen. Die Kosten basieren auf BMWs eigener Energieangabe und nicht auf Ihrem Zähler, weshalb sie um einige Prozent abweichen können. Der Standort von ioBroker wird nur verglichen, nie übermittelt.
+- **Standort** (standardmäßig aus). Sendet außerdem die Position des Ladevorgangs (`chargingLocation.mapMatchedLatitude/Longitude`), eine kurze Adresse und, wenn nicht zu Hause geladen wird, den Ladepunktbetreiber, sofern alle möglichen Ladepunkte von BMW denselben Betreiber nennen. Bei einem Ladevorgang zu Hause ist dies Ihre Heimadresse. Auf Spritmonitor.de sind diese Felder nur für Sie sichtbar (Tooltip in der Eintragsliste, API, CSV-Export); die öffentliche Fahrzeugseite zeigt sie nie an.
+
+Jeder Eintrag erhält eine aus der Sitzung abgeleitete ID (ein gesalzener Hash aus FIN und Sitzungsbeginn). Spritmonitor speichert ein erneutes Senden mit derselben ID als denselben Eintrag, sodass eine verlorene Antwort nie ein Duplikat erzeugt, und das Sendeprotokoll in `bmw.0.VIN.spritmonitor.sentLog` verhindert, dass ein Ladevorgang nach einem Neustart doppelt gesendet wird.
+
+Wird ein Fahrzeug ausgeschaltet (oder die gesamte Funktion), wird der Sendestand dieses Fahrzeugs zurückgesetzt. Wird es wieder eingeschaltet, beginnt die Übertragung ab diesem Zeitpunkt, statt die Ladevorgänge der Pause nachzuholen. Wie bei der ABRP-Tabelle benötigt die Token-Spalte ioBroker Admin 8.2.0 oder neuer, damit sie verschlüsselt korrekt gespeichert wird.
+
+Der Adapter identifiziert sich gegenüber Spritmonitor mit einer Anwendungs-ID, die Spritmonitor für diesen Adapter ausgestellt hat. Sie gewährt ohne Ihr eigenes Token keinen Zugriff und ist daher Teil des Quellcodes. Token werden als geschützte verschlüsselte Einstellungen gespeichert und nie in Datenpunkte oder Protokolle geschrieben.
+
+Der Status ist unterhalb von `bmw.0.VIN.spritmonitor.*` verfügbar: `status` (`waiting`, `ok`, `token_refused`, `app_refused`, `no_vehicle`, `error`), `lastSuccess`, `lastEntryId` und `lastError`. Ein abgelehntes Token oder Fahrzeug pausiert das Senden für sechs Stunden, und die Ladevorgänge warten so lange. `app_refused` bedeutet, dass Spritmonitor diese Adapterversion nicht mehr akzeptiert; aktualisieren Sie den Adapter. Antwortet Spritmonitor nicht, versucht der Adapter es stündlich erneut und gibt einen Ladevorgang erst nach drei Serverfehlern auf. Die Schaltfläche `checkNow` fordert sofort neue Ladevorgänge bei BMW an; dies kostet einen CarData-Aufruf.
 
 ### 4. Authentifizierungsprozess
 
@@ -288,12 +330,21 @@ Dieser Adapter ist verfügbar unter: <https://github.com/TA2k/ioBroker.bmw>
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 5.1.0 (2026-12-10)
 
-### **WORK IN PROGRESS**
+- (FundF) add optional Spritmonitor.de charging log: each finished charge from BMW's charging history becomes one entry in the owner's vehicle on Spritmonitor.de, fetched once after the unplug
+- (HombachC) enable type checking and build step in CI; fail CI if the committed `build/` does not match a fresh build of `src/`
+- (HombachC) migrate the adapter to TypeScript (sources in `src/`, compiled to `build/`); no functional changes
+- (HombachC) split `src/main.ts` into modules under `src/lib/` (auth, CarData requests/quota, vehicles, telematic container, remote API, MQTT, reverse geocoding, ABRP states); no functional changes
+- (HombachC) updated dependencies
 
+### 5.0.7 (2026-12-04)
+
+- (HombachC) enable automated npm releases via GitHub Actions with npm trusted publishing (provenance) and GitHub releases; align npm scripts (`test` incl. integration, `make`)
 - (HombachC) add unit tests for token refresh, reverse-geocode debounce, telematic container fallback and charging history paging
 - (HombachC) retry vehicle discovery and always schedule periodic telematic updates when the vehicle lookup fails at startup (e.g. DNS not ready after a host reboot); network errors without a server response no longer count against the daily API quota
 - (HombachC) updated @iobroker/testing to 6.3.4
+- (HombachC) add typings for the session, quota and map state to prepare a later TypeScript migration
 - (HombachC) updated dependencies
 - (HombachC) add @iobroker/types as a direct devDependency
 
@@ -322,26 +373,6 @@ Dieser Adapter ist verfügbar unter: <https://github.com/TA2k/ioBroker.bmw>
 - (TA2k) existing installations update to the new container automatically
 - (HombachC) fixed repochecker error
 - (HombachC) fixed translations
-- (HombachC) updated dependencies
-
-### 5.0.2 (2026-08-11)
-
-- (TA2k) added a staged telematic container fallback on CU-403: full catalogue (294) -> without endpoint-bound keys (290) -> all streaming-capable keys plus extras (252) -> curated reduced set (75), keeping as much coverage as BMW accepts instead of failing
-- (TA2k) expanded the reduced/fallback container to a curated 75-key set covering EV charging/HV battery, range/mileage/fuel, location, doors, windows, tyres, service and status for both EV and combustion vehicles
-- (TA2k) log the active container's state, version and name for diagnostics
-- (TA2k) auto-upgrade an outdated reduced container via a version marker in the container purpose, while never deleting a working full container
-
-### 5.0.1 (2026-08-10)
-
-- (TA2k) fixed CU-103 "token-scope is not CarData" by requesting the cardata:api:read scope explicitly in the device code flow
-- (TA2k) fixed MQTT streaming: use the token gcid as username and topic prefix (matching BMW's broker ACL), fixing the "Unspecified error" subscribe failure
-- (TA2k) fixed container cleanup deleting with an undefined containerId (CU-121)
-- (TA2k) removed the CarData Streaming Username setting - the gcid is now taken automatically from the token
-- (TA2k) added an option to create a reduced telematic container (workaround for CU-403 on container creation)
-- (HombachC) updated adapter-core
-- (HombachC) fixed adapterchecker errors: downgraded @types/node to ^22, added Sentry notice to README, added @iobroker/adapter-dev
-- (HombachC) replaced native setInterval/setTimeout with adapter-managed equivalents in main.js
-- (HombachC) moved all jsonConfig.json inline translations to i18n files
 - (HombachC) updated dependencies
 
 ### Old Changes see CHANGELOG OLD

@@ -1,68 +1,42 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.tibberlink/README.md":{"title":{"en":"ioBroker.tibberlink"},"content":"en/adapterref/iobroker.tibberlink/README.md"},"en/adapterref/iobroker.tibberlink/docu/CalculatorConfiguration.md":{"title":{"en":"Calculator Configuration"},"content":"en/adapterref/iobroker.tibberlink/docu/CalculatorConfiguration.md"},"en/adapterref/iobroker.tibberlink/docu/GraphOutput.md":{"title":{"en":"Graph Output Configuration"},"content":"en/adapterref/iobroker.tibberlink/docu/GraphOutput.md"},"en/adapterref/iobroker.tibberlink/docu/VehiclesAndChargers.md":{"title":{"en":"Vehicles & Chargers Configuration"},"content":"en/adapterref/iobroker.tibberlink/docu/VehiclesAndChargers.md"},"en/adapterref/iobroker.tibberlink/docu/TemplateFlexChart01.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.tibberlink/docu/TemplateFlexChart01.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.tibberlink/README.md":{"title":{"en":"ioBroker.tibberlink"},"content":"en/adapterref/iobroker.tibberlink/README.md"},"en/adapterref/iobroker.tibberlink/docu/CalculatorConfiguration.md":{"title":{"en":"Calculator Configuration"},"content":"en/adapterref/iobroker.tibberlink/docu/CalculatorConfiguration.md"},"en/adapterref/iobroker.tibberlink/docu/GraphOutput.md":{"title":{"en":"Graph Output Configuration"},"content":"en/adapterref/iobroker.tibberlink/docu/GraphOutput.md"},"en/adapterref/iobroker.tibberlink/docu/VehiclesAndChargers.md":{"title":{"en":"Vehicles & Chargers Configuration"},"content":"en/adapterref/iobroker.tibberlink/docu/VehiclesAndChargers.md"},"en/adapterref/iobroker.tibberlink/docu/LocalPulse.md":{"title":{"en":"Direct local poll of Pulse data"},"content":"en/adapterref/iobroker.tibberlink/docu/LocalPulse.md"},"en/adapterref/iobroker.tibberlink/docu/TemplateFlexChart01.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.tibberlink/docu/TemplateFlexChart01.md"},"en/adapterref/iobroker.tibberlink/docu/TemplateFlexChart02.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.tibberlink/docu/TemplateFlexChart02.md"},"en/adapterref/iobroker.tibberlink/info/TibberDataAPI.md":{"title":{"en":"Tibber Data API — research notes"},"content":"en/adapterref/iobroker.tibberlink/info/TibberDataAPI.md"},"en/adapterref/iobroker.tibberlink/info/PulseMeterModes.md":{"title":{"en":"Tibber Pulse — supported meter modes"},"content":"en/adapterref/iobroker.tibberlink/info/PulseMeterModes.md"}}}
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.tibberlink/docu/GraphOutput.md
 title: Konfiguration der Grafikausgabe
-hash: JVORhNlhuo7IlPhNtMRG3ZtVCVKBAzedIBMH/L23894=
+hash: LxrjfpdejFhQW5yg6HW6V2g21AU0MvQMI9YTinYGHvo=
 ---
 # Konfiguration der Grafikausgabe
 
 _Teil der [ioBroker.tibberlink-Dokumentation](/#/adapters/tibberlink) ._
 
-Der Adapter hilft bei der Visualisierung von Preistrends und Rechnerergebnissen. Er bietet drei Komplexitätsstufen – von einem einfachen JSON-basierten Ansatz bis hin zu einer vollständig individualisierten JavaScript-Lösung.
+Der Adapter kann Preisverläufe und Ergebnisse des Rechners visualisieren. Der integrierte Weg ist eine JSON-Vorlage, die vom [FlexCharts](https://github.com/MyHomeMyData/ioBroker.flexcharts)-Adapter gerendert wird. Die Kanäle des Rechners schreiben außerdem `OutputJSON` (und `OutputJSON2` für den intelligenten Batteriepuffer) mit dem geplanten Ein-/Aus-Zeitplan. Diese können Sie in eigenen Skripten oder Visualisierungen verwenden.
 
-## 1. **(In Entwicklung) Visualisierung mit dem „E-Charts“-Adapter**
+## FlexCharts mit einer JSON-Vorlage
 
-Bei dieser Methode muss der Adapter „E-Charts“ separat installiert werden.
+Installieren Sie den FlexCharts-Adapter separat. TibberLink schreibt die gerenderte Vorlage in `Homes.<homeId>.PricesTotal.jsonFlexCharts`:
 
-- Im Abschnitt „Rechnerzustände“ werden JSON-Daten generiert (`Output-E-Charts` ) kann verwendet werden.
-- Die Möglichkeiten sind durch die Beschränkungen des E-Charts-Adapters eingeschränkt.
+<img src="jsonFlexChartsState.png" width="938" alt="jsonFlexCharts State">
 
-## 2. **Verwendung des „FlexCharts“- (oder „Fully Featured eCharts“-)Adapters mit JSON**
+Öffnen Sie sie in FlexCharts, zum Beispiel:
 
-Diese Methode erfordert die separate Installation des "FlexCharts"-Adapters.
+```
+http://[YOUR IP of FLEXCHARTS]:8082/flexcharts/echarts.html?source=state&id=tibberlink.0.Homes.[TIBBER-HOME-ID].PricesTotal.jsonFlexCharts
+```
 
-- Der TibberLink-Adapter erzeugt einen Zustand namens`jsonFlexCharts` Die
+Um die Anzeige automatisch per SSE zu aktualisieren, fügen Sie `&sse=30` hinzu (FlexCharts 0.7.0 oder neuer). Details finden Sie in der [FlexCharts-Dokumentation](https://github.com/MyHomeMyData/ioBroker.flexcharts).
 
-  ```
-                            <img src="jsonFlexChartsState.png" width="938" alt="jsonFlexCharts State">
-  ```
+Die Vorlage wird in den Graph-Einstellungen des Adapters bearbeitet (JSON5: Kommentare und abschließende Kommas sind erlaubt). Beispielvorlagen: [TemplateFlexChart01.md](/#/docs/adapterref/iobroker.tibberlink/docu/TemplateFlexChart01.md), [TemplateFlexChart02.md](/#/docs/adapterref/iobroker.tibberlink/docu/TemplateFlexChart02.md).
 
-- Der FlexCharts-Adapter rendert diesen Zustand über die folgende URL:
-  ```
-  http://[YOUR IP of FLEXCHARTS]:8082/flexcharts/echarts.html?source=state&id=tibberlink.0.Homes.[TIBBER-HOME-ID].PricesTotal.jsonFlexCharts
-  ```
+Zur Laufzeit werden nur diese Platzhalter ersetzt:
 
-- Ab Version 0.7.0 unterstützt FlexCharts automatische Diagrammaktualisierungen über SSE (Server-Sent Events). Um diese Funktion zu nutzen, fügen Sie Folgendes hinzu:`&sse` zur URL:
-  ```
-  http://[YOUR IP of FLEXCHARTS]:8082/flexcharts/echarts.html?source=state&id=tibberlink.0.Homes.[TIBBER-HOME-ID].PricesTotal.jsonFlexCharts&sse=30
-  ```
+- `%%seriesData%%` — Zeitreihendaten der Preise
+- `%%CalcChannelsData%%` — markiert Bereiche für Rechnerkanäle, bei denen die Graph-Ausgabe aktiviert ist
 
-- Weitere Einzelheiten finden Sie in der [Dokumentation des FlexCharts-Adapters](https://github.com/MyHomeMyData/ioBroker.flexcharts) .
+Alles Übrige ist [Apache ECharts](https://echarts.apache.org/examples/en/index.html)-Konfiguration. Um die Rohdaten ohne eine vollständige Vorlage zu prüfen, verwenden Sie `%%seriesData%%\n\n%%CalcChannelsData%%`.
 
-### **Verwendung der JSON-Vorlage**
+Die optionalen Einstellungen **Stunden Vergangenheit** und **Stunden Zukunft** (Standardwerte: 24 Vergangenheit, 36 Zukunft) begrenzen den im Graph angezeigten Zeitbereich.
 
-- Der`jsonFlexCharts` Der Zustand wird auf Basis einer Vorlage generiert, die über den JSON-Editor in den Adaptereinstellungen konfiguriert wird.
-- Der integrierte JSON-Editor verwendet den JSON5-Modus, daher sind Kommentare und nachfolgende Kommas zulässig.
-- Eine Beispielvorlage kann hier heruntergeladen werden: [TemplateFlexChart01.md](/#/docs/adapterref/iobroker.tibberlink/docu/TemplateFlexChart01.md) .
-- Kopieren Sie die Vorlage und fügen Sie sie in den JSON-Editor ein.
-- Die Vorlage enthält die Platzhalter:
-  - `%%seriesData%%` (wird zur Laufzeit mit den Zeitreihen-Preisdaten gefüllt).
-  - `%%CalcChannelsData%%` (mit ausgewählten Taschenrechnerkanaldaten gefüllt).
-- Der Rest der Vorlage entspricht der Apache ECharts-Konfiguration. Beispiele finden Sie unter [Apache ECharts Examples](https://echarts.apache.org/examples/en/index.html) .
-- **Empfehlung:** Testen Sie den TibberLink-Adapter ohne eine echte Vorlage mithilfe der Standardzeichenfolge:
-  ```
-  %%seriesData%%\n\n%%CalcChannelsData%%
-  ```
-  Dies hilft, seine Funktionsweise zu verstehen.
-- Template-Anpassungen können auf Apache ECharts-Beispielseiten mithilfe der Zustandsdaten „Output-E-Charts“ getestet werden.
-- Gute Vorlagen werden innerhalb der TibberLink-Adapter-Community geteilt.
+## FlexCharts mit eigenem JavaScript
 
-## 3. **Verwendung von „FlexCharts“ mit benutzerdefiniertem JavaScript-Code**
-
-Für maximale Flexibilität und Anpassungsmöglichkeiten kann der FlexCharts-Adapter mit benutzerdefiniertem JavaScript verwendet werden.
-
-- Sowohl der "FlexCharts"- als auch der "JavaScript"-Adapter müssen separat installiert werden.
-- Dieser Ansatz ermöglicht die Erstellung mehrerer individueller Diagramme.
-- Weitere Details finden Sie in der [FlexCharts-Adapter-Diskussion](https://github.com/MyHomeMyData/ioBroker.flexcharts/discussions/67) .
+Für mehrere Diagramme oder ein vollständig individuelles Layout kombinieren Sie FlexCharts mit dem JavaScript-Adapter. Siehe die [FlexCharts-Diskussion](https://github.com/MyHomeMyData/ioBroker.flexcharts/discussions/67).

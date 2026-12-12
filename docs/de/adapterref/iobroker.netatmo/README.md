@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.netatmo/README.md
 title: ioBroker.netatmo
-hash: MHRbijXaU5IGdu/n+78gnpjAy5AOUmlCnpPLZIlsdsM=
+hash: Ai5UN7JUoojLNh3Jpq3IHQU6UI7AgFsVahszjO9dHzg=
 ---
 ![Logo](../../../en/adapterref/iobroker.netatmo/admin/netatmo.png)
 
@@ -64,7 +64,7 @@ Alle Daten finden Sie im Reiter Objekte unter `netatmo.0`, sortiert nach Zuhause
 - Jedes Gerät zeigt seinen Status im Ordner `info` an, siehe [Gerätestatus](#device-status).
 - **Türklingel:** `ring` wechselt zu `true`, wenn jemand klingelt (auch wenn niemand antwortet), und springt nach 60 Sekunden wieder zurück auf `false`. `incoming_call`, `missed_call` und `accepted_call` zeigen Zeitpunkt und Schnappschuss des letzten Anrufs. Netatmo sendet diese Meldungen mit einer Verzögerung von einigen Sekunden bis etwa 2 Minuten, und ein angenommener Anruf wird nicht immer gemeldet.
 - **Kameras:** Jede bekannte Person hat `atHome` (`true`, wenn zu Hause) und `last_seen`; wenn eine Kamera eine bekannte Person sieht, ändert sich `atHome` sofort (mit dem iot adapter). Das letzte Ereignis jeder Kamera steht in `LastEventData.<camera>`: `type` 1 = Mensch, 2 = Tier, 3 = Fahrzeug, 4 = große Bewegung und 5 = kleine Bewegung eines Tür-/Fenstersensors, 6 = Tür/Fenster geöffnet, 7 = Sirene.
-- **Bildlinks:** Die Links in `snapshot_url` und `vignette_url` (Türklingel und Kameras) sind nur wenige Stunden gültig; die Dauer legt Netatmo fest. Danach lässt sich der Link nicht mehr öffnen. Verwenden Sie sie sofort, zum Beispiel um das Bild per Telegram zu senden, wenn jemand klingelt. Für ein dauerhaftes Bild in einer Visualisierung sind sie nicht geeignet.
+- **Bilder:** Die Links in `snapshot_url` und `vignette_url` (Türklingel und Kameras) sind nur wenige Stunden gültig. Diese Zeit legt Netatmo fest. Deshalb speichert der Adapter das Bild jedes Klingel- und Kameraereignisses sofort, siehe [Gespeicherte Bilder](#stored-pictures).
 - **Rauch- und CO-Alarm:** Die neuesten Alarme werden bei jeder Aktualisierung ebenfalls übernommen, sodass sie auch ohne den iot adapter erscheinen, nur einige Minuten später.
 - **Rollläden:** Setzen Sie `targetPosition` (0-100 %, `-1` = Stopp, `-2` = Jalousie-Modus für Rollläden mit verstellbaren Lamellen) oder verwenden Sie die Schaltflächen `open`, `close` und `stop`. Netatmo meldet Positionsänderungen, die mit der Fernbedienung oder der Netatmo-App vorgenommen wurden, nicht sofort; sie erscheinen mit der nächsten Aktualisierung.
 
@@ -82,6 +82,20 @@ Der Adapter zählt jede Anfrage mit, auch Schaltvorgänge (z. B. Rollläden, Kam
 Klingeln, Personen und Alarme sind nicht betroffen, wenn Sie den iot adapter nutzen: Sie kommen sofort als Echtzeit-Ereignisse an.
 
 Die aktuellen Werte stehen in den Datenpunkten `info.requests.lastHour` (Anfragen in der letzten Stunde), `info.requests.limit` (höchstens vom Adapter genutzt) und `info.requests.plan` (aktuelle Aktualisierungsintervalle).
+
+### Gespeicherte Bilder
+
+Für die Türklingel und die Kameras lädt der Adapter das Bild jedes Klingel- und Kameraereignisses herunter und speichert es in den Dateien von ioBroker. Im Ordner `pictures` des Geräts finden Sie:
+
+- `last`: Link zum neuesten Bild dieses Geräts
+- je einen Datenpunkt pro Ereignistyp (zum Beispiel `incoming_call`, `missed_call`, `human`, `animal`, `vehicle`): Link zum neuesten Bild dieses Typs
+- `<type>_list` (nur wenn mehr als ein Bild aufbewahrt wird): Liste der gespeicherten Bilder mit Zeitpunkt und Link
+
+Die Links beginnen mit `/netatmo.0/…` und können direkt in vis und vis-2 (Bild-Widget) verwendet werden. Im Browser öffnen sie sich mit dem Web-Adapter, zum Beispiel `http://<ioBroker>:8082/netatmo.0/…`.
+
+In der Konfiguration (Reiter "Realtime events") legen Sie fest, wie viele Bilder pro Gerät und Ereignistyp aufbewahrt werden: 1 = nur das neueste (Standard), bis zu 50, 0 = keine Bilder speichern. Die ältesten Bilder werden automatisch gelöscht. Viele Bilder benötigen Speicherplatz in den Dateien von ioBroker und im Backup.
+
+Die Schaltfläche "Delete stored pictures" im selben Reiter entfernt alle Bilder der Instanz auf einmal, zum Beispiel um Speicherplatz freizugeben.
 
 ### Gerätestatus
 
@@ -120,9 +134,24 @@ Der `homeId` ist der Name des obersten Ordners Ihres Hauses im Reiter Objekte, d
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 4.6.0 (2026-12-09)
+* (@Schimi1983) Maintenance: release builds no longer wait for a macOS test runner
+* (@Schimi1983) The adapter runs in compact mode again: each instance keeps its own data, so several instances can share one process (#313)
+* (@Schimi1983) The adapter is now written in TypeScript. Objects, states and settings stay the same; nothing to do after the update
+* (@Schimi1983) Home Coach without location data, shutters/CO alarms without rooms and realtime events without device ID no longer stop the update with an error
+* (@Schimi1983) Cameras: errors of `setAway`/`setHome` (sendTo) are now returned to the script instead of no answer
+* (@Schimi1983) The message after deleting the stored pictures is shown in German on German systems
+* (@Schimi1983) Dependencies `moment` and `dewpoint` removed (dew point calculated by the adapter itself, same formula)
+
+### 4.5.0 (2026-12-09)
+* (@Schimi1983) Doorbell and cameras: the picture of each ring and camera event is stored in the ioBroker files (links from Netatmo expire after a few hours); number of pictures per device and event type adjustable, links in the folder `pictures` of the device (#312)
+* (@Schimi1983) Outdoor cameras (Presence): the sub-events of the event history (`Presence.event-*`) are filled again from the current Netatmo answer, with time, message and picture links per sub-event; the camera of an event is stored again (#178)
+
+### 4.4.1 (2026-12-03)
 * (@Schimi1983) README: test badge shows the master branch, translation badge removed (the adapter is not translated on Weblate)
 * (@Schimi1983) README: picture links of doorbell and cameras are only valid for a few hours
+* (@Schimi1983) The adapter no longer runs in compact mode: the start in compact mode failed, the instance ran twice and restarted about every 30 seconds with a new login each time (#313)
+* (@Schimi1983) Tests run on macOS again (Node.js 24), a failing test no longer cancels the others
 
 ### 4.4.0 (2026-12-02)
 * (@Schimi1983) Weather station and Home Coach: the update is timed about one minute after the device has sent new values to Netatmo. Before, the values could be up to 10 minutes old when they were fetched; the number of requests stays the same
@@ -130,19 +159,6 @@ Der `homeId` ist der Name des obersten Ordners Ihres Hauses im Reiter Objekte, d
 
 ### 4.3.1 (2026-12-02)
 * (@Schimi1983) Netatmo library uses only the timers of the adapter; README links the older changelog
-
-### 4.3.0 (2026-12-02)
-* (@Schimi1983) The client secret is stored encrypted; an existing secret is encrypted automatically at the first start. Username and password of the old login (switched off by Netatmo in 2022) are removed from the configuration
-* (@Schimi1983) Requests to Netatmo use the fetch built into Node.js instead of the deprecated package `request`, with a timeout of 60 seconds
-* (@Schimi1983) Timers via the adapter (cleared automatically when the adapter stops)
-* (@Schimi1983) Maintenance: package-lock.json committed, translations in the short format (`admin/i18n/<lang>.json`), tsconfig.json, VS Code settings, `@types/node`, release-script plugin manual-review, Dependabot with random schedule; macOS tests only with Node.js 24 (GitHub often cancels macOS jobs, which skipped the deploy)
-
-### 4.2.1 (2026-12-02)
-* (@Schimi1983) README and configuration: "access data" used consistently, cameras (persons at home, event types) described
-
-### 4.2.0 (2026-12-02)
-* (@Schimi1983) Configuration and README: which devices need own access data is described correctly (doorbell, smoke and CO alarm, camera live stream)
-* (@Schimi1983) chai and mocha removed from devDependencies (included in `@iobroker/testing`)
 
 Older changes: CHANGELOG_OLD.md
 

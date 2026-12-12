@@ -1,9 +1,10 @@
 ---
+chapters: {"pages":{"en/adapterref/iobroker.esphome/README.md":{"title":{"en":"ioBroker.esphome"},"content":"en/adapterref/iobroker.esphome/README.md"},"en/adapterref/iobroker.esphome/docs/en/README.md":{"title":{"en":"ESPHome – Documentation"},"content":"en/adapterref/iobroker.esphome/docs/en/README.md"},"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/README.md":{"title":{"en":"Getting started"},"content":"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/README.md"},"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/README.md":{"title":{"en":"Guides"},"content":"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/README.md"},"en/adapterref/iobroker.esphome/docs/en/03.referenz/README.md":{"title":{"en":"Reference"},"content":"en/adapterref/iobroker.esphome/docs/en/03.referenz/README.md"},"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/README.md":{"title":{"en":"Troubleshooting"},"content":"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/README.md"},"en/adapterref/iobroker.esphome/docs/en/05.hintergrund/README.md":{"title":{"en":"Background"},"content":"en/adapterref/iobroker.esphome/docs/en/05.hintergrund/README.md"},"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/01.voraussetzungen.md":{"title":{"en":"What do I need before I install the adapter?"},"content":"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/01.voraussetzungen.md"},"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/02.installation.md":{"title":{"en":"How do I install the adapter and what if the instance does not start?"},"content":"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/02.installation.md"},"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/03.erstes-geraet.md":{"title":{"en":"How do I add my first ESPHome device?"},"content":"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/03.erstes-geraet.md"},"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/04.dashboard-einschalten.md":{"title":{"en":"How do I enable and open the ESPHome dashboard?"},"content":"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/04.dashboard-einschalten.md"},"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/01.geraete-entdecken.md":{"title":{"en":"How do I let devices be discovered automatically and control which ones are listed?"},"content":"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/01.geraete-entdecken.md"},"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/02.geraete-verwalten.md":{"title":{"en":"How do I delete devices and clean up old datapoints?"},"content":"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/02.geraete-verwalten.md"},"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/03.dashboard-nutzen.md":{"title":{"en":"How do I choose the dashboard version and how to reach it?"},"content":"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/03.dashboard-nutzen.md"},"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/04.yaml-dateien.md":{"title":{"en":"How do I manage YAML files, extra files and backups?"},"content":"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/04.yaml-dateien.md"},"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/05.automatisieren.md":{"title":{"en":"How do I use ESPHome datapoints in scripts, VIS, aliases and with Alexa?"},"content":"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/05.automatisieren.md"},"en/adapterref/iobroker.esphome/docs/en/03.referenz/01.einstellungen.md":{"title":{"en":"Which settings does the adapter have and what do they do?"},"content":"en/adapterref/iobroker.esphome/docs/en/03.referenz/01.einstellungen.md"},"en/adapterref/iobroker.esphome/docs/en/03.referenz/02.datenpunkte.md":{"title":{"en":"How are the datapoints structured and how do I write to them?"},"content":"en/adapterref/iobroker.esphome/docs/en/03.referenz/02.datenpunkte.md"},"en/adapterref/iobroker.esphome/docs/en/03.referenz/03.licht.md":{"title":{"en":"Which datapoints does an ESPHome light have?"},"content":"en/adapterref/iobroker.esphome/docs/en/03.referenz/03.licht.md"},"en/adapterref/iobroker.esphome/docs/en/03.referenz/04.cover-luefter-schloss-klima.md":{"title":{"en":"How do I control covers, fans, locks and climate devices?"},"content":"en/adapterref/iobroker.esphome/docs/en/03.referenz/04.cover-luefter-schloss-klima.md"},"en/adapterref/iobroker.esphome/docs/en/03.referenz/05.zahlen-auswahl-tasten-sensoren.md":{"title":{"en":"Which datapoints do Number, Select, Button and sensors have?"},"content":"en/adapterref/iobroker.esphome/docs/en/03.referenz/05.zahlen-auswahl-tasten-sensoren.md"},"en/adapterref/iobroker.esphome/docs/en/03.referenz/06.log-meldungen.md":{"title":{"en":"What do the messages in the adapter log mean?"},"content":"en/adapterref/iobroker.esphome/docs/en/03.referenz/06.log-meldungen.md"},"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/01.dashboard-startet-nicht.md":{"title":{"en":"Why does the dashboard not start?"},"content":"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/01.dashboard-startet-nicht.md"},"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/02.dashboard-bedienung.md":{"title":{"en":"What to do when the dashboard runs but misbehaves?"},"content":"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/02.dashboard-bedienung.md"},"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/03.verbindung.md":{"title":{"en":"Why does my device not connect or keep dropping?"},"content":"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/03.verbindung.md"},"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/04.admin-oberflaeche.md":{"title":{"en":"Why does the adapter admin UI misbehave?"},"content":"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/04.admin-oberflaeche.md"},"en/adapterref/iobroker.esphome/docs/en/05.hintergrund/01.adapter-und-dashboard.md":{"title":{"en":"How do the adapter and the ESPHome dashboard relate?"},"content":"en/adapterref/iobroker.esphome/docs/en/05.hintergrund/01.adapter-und-dashboard.md"},"en/adapterref/iobroker.esphome/docs/en/05.hintergrund/02.esphome-projekte.md":{"title":{"en":"How do existing ESPHome projects fit the adapter?"},"content":"en/adapterref/iobroker.esphome/docs/en/05.hintergrund/02.esphome-projekte.md"}}}
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.esphome/README.md
 title: ioBroker.esphome
-hash: NUw2zcL0c6usCkE5HRdbsGZPuEIEcdzbrZQC/EE3i2g=
+hash: mONo8BRd+lOaD31QTWdh2Hc6LhYjT64XZFmilnV5CSU=
 ---
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.esphome.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.esphome.svg)
@@ -64,19 +65,10 @@ Die Dashboard-IP-Einstellung in der Adapterkonfiguration dient verschiedenen Zwe
 
 **Für den integrierten Dashboard-Tab in ioBroker Admin:**
 
-1. Geben Sie die IP-Adresse und den Port ein, unter dem Ihr ESPHome Dashboard läuft.
-2. **Integriertes Dashboard:** Verwenden Sie die IP-Adresse Ihres ioBroker-Hosts (z. B. `192.168.1.10:6052`)
-   - **Wichtig:** NICHT verwenden `127.0.0.1:6052` (noch `localhost:6052` Wenn Sie von anderen Geräten auf ioBroker zugreifen, versucht der iFrame, die Adresse 127.0.0.1 vom Browser des Clients aus zu erreichen, nicht vom ioBroker-Server.
-   - Nur verwenden `127.0.0.1:6052` wenn Sie NUR von demselben Rechner aus auf die ioBroker-Administration zugreifen, auf dem ioBroker ausgeführt wird.
-3. **Externes Dashboard:** Verwenden Sie die IP-Adresse und den Port Ihrer externen ESPHome-Installation (z. B. `192.168.1.100:6052`)
-4. **HTTPS-Einrichtung:** Ausführliche Informationen zur HTTPS-Konfiguration in HTTPS-Umgebungen finden Sie im folgenden Abschnitt.
-
-**Dashboard-IP-Beispiele:**
-
-- Integriert (Zugriff über das Netzwerk): `192.168.1.10:6052` (Ersetzen Sie dies durch die IP-Adresse Ihres ioBroker-Hosts)
-- Eingebaut (nur lokal): `127.0.0.1:6052` (nur wenn der Administrator auf demselben Rechner zugreift)
-- Externer Host: `esphome.local:6052` oder `192.168.1.100:6052`
-- HTTPS-Proxy: `https://192.168.1.50:8082/proxy.0/esphome/`
+1. Geben Sie im Adressfeld nur die IP-Adresse oder den Hostnamen des Dashboards ein. Den Port legen Sie separat unter **Erweitert** fest (Standard `6052`).
+2. **Integriertes Dashboard:** Verwenden Sie die Adresse Ihres ioBroker-Hosts (z. B. `192.168.1.10`). Verwenden Sie `127.0.0.1` oder `localhost` nur dann, wenn Sie Admin direkt auf dem ioBroker-Host öffnen, da die Adresse dann von Ihrem Browser aufgelöst wird.
+3. **Externes Dashboard:** Verwenden Sie die IP-Adresse oder den Hostnamen Ihrer ESPHome-Installation (z. B. `192.168.1.100` oder `esphome.local`).
+4. **HTTPS-Einrichtung:** Geben Sie die vollständige URL unter **Erweitert → URL des ESPHome-Dashboards** ein (z. B. `https://192.168.1.50:8082/proxy.0/esphome/`). Siehe [HTTPS verwenden](#using-https) für die Einrichtung von ioBroker.web und ioBroker.proxy.
 
 ![ESPHome Dashboard IP-Konfiguration](../../../en/adapterref/iobroker.esphome/admin/img/ESPhomeDashboardIP.png)
 
@@ -173,11 +165,12 @@ Ihre Gerätekonfigurationen (YAML-Dateien) sind **nicht** betroffen. Sie liegen 
 
 Ist das heruntergeladene Python selbst defekt (selten, z. B. durch einen unterbrochenen Download), beenden Sie den Adapter und löschen Sie das gesamte oben aufgeführte autopy-Cache-Verzeichnis von Hand.
 
-<!--
-## [Documentation](https://DrozmotiX.github.io/languages/en/Adapter/ESPHome/)
+## Dokumentation
 
-All our adapter documentation can be found at [The DrozmotiX Docu Page](https://DrozmotiX.github.io/languages/en/Adapter/ESPHome/)
--->
+Die Benutzerdokumentation beantwortet die Fragen aus dem Forum und den Issues: Einstieg, Anleitungen, Referenz und Fehlerbehebung.
+
+- [Englische Dokumentation](/#/docs/adapterref/iobroker.esphome/docs/en/README.md)
+- [Deutsche Dokumentation](https://github.com/DrozmotiX/ioBroker.esphome/blob/main/docs/de/README.md)
 
 ## Voraussetzungen
 
@@ -239,8 +232,8 @@ Dieser Adapter ermöglicht optional die Integration des ESPHome-Dashboards in di
 **Option 2: Externes Dashboard**
 
 - Verwenden Sie eine bestehende ESPHome-Installation (Docker, Standalone usw.).
-- Geben Sie die IP-Adresse und den Port des externen Dashboards in den Adaptereinstellungen ein.
-- Beispiel: `192.168.1.100:6052` für Docker-Container
+- Geben Sie die IP-Adresse oder den Hostnamen des externen Dashboards ein und legen Sie dessen Port separat unter **Erweitert** fest.
+- Für einen HTTPS-Endpunkt geben Sie die vollständige URL unter **Erweitert → URL des ESPHome-Dashboards** ein.
 
 **Option 3: Keine Dashboard-Integration**
 
@@ -341,9 +334,9 @@ sensor:
 > \[!WARNING]
 > Beim Löschen eines Geräts wird es samt allen zugehörigen Datenpunkten aus ioBroker entfernt!
 
-Wenn die Verbindung erfolgreich hergestellt wurde, wird das Gerät initialisiert und alle zugehörigen Zustände werden erstellt, um seine Attribute zu steuern.\
-&#x20;Bei jeder Änderung Ihrer YAML-Konfiguration wird durch einen Neustart des ESP die Verbindung getrennt und eine neue Verbindung hergestellt.\
-&#x20;Während dieses Prozesses werden Zustände, die nicht mehr Teil der YAML-Konfiguration sind, automatisch entfernt.
+Wenn die Verbindung erfolgreich hergestellt wurde, wird das Gerät initialisiert und alle zugehörigen Datenpunkte zur Steuerung seiner Attribute werden angelegt.\
+Wenn Sie Änderungen an Ihrer YAML-Konfiguration vornehmen, trennt ein Neustart des ESP die Verbindung und initiiert eine neue Verbindung.\
+Nachdem sich das Gerät wieder verbunden hat, entfernt der Adapter veraltete Kanäle und deren Datenpunkte. Einzelne Datenpunkte in Kanälen, die das Gerät weiterhin meldet, bleiben erhalten. Diese können bei Bedarf manuell im Reiter Objekte gelöscht werden.
 
 ![GeräteOK](../../../en/adapterref/iobroker.esphome/admin/img/deviceTree.png)
 
@@ -490,8 +483,17 @@ Wenn Ihnen meine Arbeit gefällt, erwägen Sie bitte eine persönliche Spende.\
     ### __WORK IN PROGRESS__
     * (DutchmanNL)
 -->
-### **WORK IN PROGRESS**
+### __WORK IN PROGRESS__
 
+- **FIXED**: ioBroker now acknowledges local TextSensor writes for existing display scripts while the device is connected (#590). Use an ESPHome `text:` entity to send a value to the device.
+- (@DutchmanNL) **FIXED**: A wrong API password is logged once per outage instead of on every reconnect attempt (#586)
+- (@DutchmanNL) **FIXED**: When the ESPHome Dashboard cannot create its configuration directory, the error is logged with its cause and, for a permission error, the hint to run `iobroker fix` (#585)
+- (@DutchmanNL) **FIXED**: The reconnect interval has one default of 30 seconds: the admin field, its help text and an empty field now match what new installations get (#579)
+- (@DutchmanNL) **DOCS**: The user documentation (English and German) is linked from the README and the adapter information, and the log and dashboard pages describe the fixes above
+
+### 2.0.0-beta.3 (2026-12-03)
+
+- (@SimonFischer04) fix #566. ignore unknown message types from the ESPHome API library, log them as warning instead of raw errors. This prevents the adapter from logging two errors for a single unknown message type, which was confusing and cluttered the logs. The warning includes the message type and a note that it is ignored. This change improves the clarity of the logs and helps users identify issues with their ESPHome devices without being overwhelmed by raw error messages.
 - (codex) **NEW**: MCP agents can discover ESPHome states and controls through the read-only `help` message.
 - (@DutchmanNL) **ENHANCED**: A message of a device the ESPHome API library cannot read (for example a date, time, valve, event or update entity, #566) is logged as one warning with the message type instead of two raw errors
 - (@DutchmanNL) **FIXED**: A release no longer ends with a failed deploy when the Sentry server cannot be reached. npm and the GitHub release were published, only the Sentry release information failed (2.0.0-beta.1, beta.2). Sentry is now informed in its own step, with retries
@@ -557,15 +559,6 @@ Wenn Ihnen meine Arbeit gefällt, erwägen Sie bitte eine persönliche Spende.\
 - (@arteck) **FIXED**: A connection loss logs one "Connection destroyed" warning per device instead of one per entity
 - (@DutchmanNL) **ENHANCED**: Updated @iobroker/testing to 6.2.2 and @iobroker/adapter-core to 3.4.3
 - (@DutchmanNL) **ENHANCED**: Tests now cover Node.js 22, 24 and 26 and the websocket library ws was updated to 8.21.3
-
-### 1.0.0-beta.2 (2026-07-30)
-
-- (@SimonFischer04) **FIXED**: ESPHome Dashboard 2026.6.5 and Pillow 12.2.0 are used instead of the latest available release, the 2026.7.x releases currently fail to install (#463)
-- (@SimonFischer04) **FIXED**: Installations still set to "Always last available" are migrated to those versions once, so an update no longer leaves behind a dashboard that cannot be installed (#463)
-- (@SimonFischer04) **NEW**: Selecting "Always last available" again is respected, the migration runs only once and such a setup only gets a warning at startup (#463)
-- (@DutchmanNL) **FIXED**: Falling back to the latest ESPHome or Pillow release no longer aborts the dashboard setup, the requirement was passed to pip without a version specifier
-- (@DutchmanNL) **FIXED**: Added the missing "pingInterval" and "pingAttempts" defaults to io-package.json, they were only defined in the admin configuration
-- (@DutchmanNL) **ENHANCED**: "npm run check" is free of type errors, so type regressions are visible again
 
 ## License
 

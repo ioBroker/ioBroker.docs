@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.sdui/README.md
 title: ioBroker.sdui
-hash: YSrOv5v7jvfAvPLhye66JSc8Q23lY03nQlDBP1X1DDY=
+hash: Wbjmozd14RlInsWnlh0OPYl4270iRVkzGf3TgIy4OeU=
 ---
 # ioBroker.sdui
 
@@ -123,6 +123,23 @@ Weitere Datenpunkte zu Stundenplan, Vertretungen und Ferien können je nach SDUI
 
 Verwenden Sie Steuerdatenpunkte ausschließlich für ihre dokumentierten Aktionen.
 
+## JSON-Felder für den Stundenplan
+
+Die vereinfachten JSON-Zustände für Stundenplan, Vertretung und Entfall verwenden die folgenden Feldnamen. Rohe JSON-Zustände haben eine andere Struktur:
+
+| Feld     | Bedeutung         |
+| -------- | ----------------- |
+| `datum`  | Unterrichtsdatum  |
+| `stunde` | Unterrichtsstunde |
+| `beginn` | Startzeit         |
+| `ende`   | Endzeit           |
+| `fach`   | Fach              |
+| `lehrer` | Lehrkraft         |
+| `raum`   | Zimmer            |
+| `status` | Unterrichtsstatus |
+
+Diese deutschen Feldnamen bleiben aus Gründen der Abwärtskompatibilität mit bestehenden VIS-Views, Blockly-Skripten und JavaScript-Automatisierungen erhalten.
+
 ## Datenschutz und Sicherheit
 
 Dieser Adapter verbindet sich mit SDUI unter Verwendung des konfigurierten Kontos.
@@ -140,6 +157,12 @@ Dieses öffentliche Quellcode-Repository enthält keine echten Schülerdaten ode
 Hinweise für Entwickler finden Sie in [DEVELOPMENT.md](/#/docs/adapterref/iobroker.sdui/DEVELOPMENT.md).
 
 ## Changelog
+
+### 0.6.31
+
+- Removed temporary login and JWT diagnostics.
+- Removed internal historical holiday diagnostics.
+- Improved README formatting and development documentation.
 
 ### 0.6.30
 

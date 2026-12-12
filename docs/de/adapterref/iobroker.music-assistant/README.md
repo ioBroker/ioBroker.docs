@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.music-assistant/README.md
 title: ioBroker.music-assistant
-hash: oQneSWfbpfT3dxoQdjxF0RSQhkozTdo+nFG7wM1AwAM=
+hash: l1bcGKr181owrEuGgXRZS8tmfk4dOzxuqPnEP0YJeSo=
 ---
 ![Logo](../../../en/adapterref/iobroker.music-assistant/admin/music-assistant.png)
 
@@ -12,7 +12,7 @@ hash: oQneSWfbpfT3dxoQdjxF0RSQhkozTdo+nFG7wM1AwAM=
 ![Anzahl der Installationen](https://iobroker.live/badges/music-assistant-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/music-assistant-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.music-assistant.png?downloads=true)
-![Test und Freigabe](https://github.com/NurPech/ioBroker.music-assistant/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/NurPech/ioBroker.music-assistant/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.music-assistant
 
@@ -79,19 +79,19 @@ Dies ergibt die gleiche Halterung wie `- /mnt/nas/music:/media/music:ro` unter `
 
 Für jeden Music Assistant-Player erstellt der Adapter den Kanal `music-assistant.0.players.<player_id>` (Rolle `media.music`) mit:
 
-| Zustand                                                   | Beschreibung                                                                                                        |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Zustand                                                   | Beschreibung                                                                                                          |
+| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | `state`                                                   | `0` = Pause `1` = spielen, `2` = Stopp (Rolle `media.state`)                                                          |
 | `playing`                                                 | `true` während des Spielens; Schreiben `true` spielt `false` Pausen (für Widgets, die einen booleschen Wert erwarten) |
-| `playbackState`                                           | Rohzustand des Musikassistenten: `idle`, `paused`, `playing`                                                         |
-| `available`, `powered`, `name`, `activeSource`, `queueId` | Spielerstatus (`powered` ist beschreibbar)                                                                          |
-| `source`                                                  | Beschreibbarer Quellcode (`media.input`), siehe unten                                                              |
-| `volume` (0-100 %), `muted`                                | Beschreibbarer Lautstärkeregler                                                                                     |
-| `shuffle`, `repeat` (`0` = aus, `1` = alle, `2` = eins)     | Beschreibbar, die Einstellungen der Spielerwarteschlange                                                            |
-| `mediaTitle`, `mediaArtist`, `mediaAlbum`, `mediaImage`   | Aktuell-Wiedergabe-Metadaten                                                                                        |
-| `elapsedTime`, `duration`, `seek`                         | Position und Länge in Sekunden; schreiben `seek` auf eine Position springen                                          |
-| `play`, `pause`, `playPause`, `stop`, `next`, `previous`  | Beschreibbare Schaltflächen (`button.play`, `button.pause`, ...)                                                   |
-| `playMedia`                                               | Geben Sie eine URI oder einen Suchtext ein, um es abzuspielen (siehe unten).                                        |
+| `playbackState`                                           | Rohzustand des Musikassistenten: `idle`, `paused`, `playing`                                                          |
+| `available`, `powered`, `name`, `activeSource`, `queueId` | Spielerstatus (`powered` ist beschreibbar)                                                                            |
+| `source`                                                  | Beschreibbarer Quellcode (`media.input`), siehe unten                                                                 |
+| `volume` (0-100 %), `muted`                               | Beschreibbarer Lautstärkeregler                                                                                       |
+| `shuffle`, `repeat` (`0` = aus, `1` = alle, `2` = eins)   | Beschreibbar, die Einstellungen der Spielerwarteschlange                                                              |
+| `mediaTitle`, `mediaArtist`, `mediaAlbum`, `mediaImage`   | Aktuell-Wiedergabe-Metadaten                                                                                          |
+| `elapsedTime`, `duration`, `seek`                         | Position und Länge in Sekunden; schreiben `seek` auf eine Position springen                                           |
+| `play`, `pause`, `playPause`, `stop`, `next`, `previous`  | Beschreibbare Schaltflächen (`button.play`, `button.pause`, ...)                                                      |
+| `playMedia`                                               | Geben Sie eine URI oder einen Suchtext ein, um es abzuspielen (siehe unten).                                          |
 
 Der Player-Kanal ist folgendermaßen aufgebaut: `@iobroker/type-detector` erwartet einen Mediaplayer, daher erkennen ioBroker.assistant, ioBroker.devices, die Material UI und andere Adapter ihn als Mediaplayer. Weisen Sie den Kanal einem Raum zu (`enum.rooms` Daher werden Geräte ohne Raum oder Funktion von diesen Adaptern nicht unterstützt.
 
@@ -126,11 +126,15 @@ Ein im Music Assistant gelöschter Player wird auch im ioBroker gelöscht (auch 
 
 Für jede Spielerwarteschlange, `music-assistant.0.queues.<queue_id>` erhält:
 
-| Zustand                                                               | Beschreibung                                                                                |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `state`, `displayName`, `available`, `currentItemName`, `elapsedTime` | Warteschlangenstatus                                                                        |
+| Zustand                                                               | Beschreibung                                                                               |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `state`, `displayName`, `available`, `currentItemName`, `elapsedTime` | Warteschlangenstatus                                                                       |
 | `shuffleEnabled`, `repeatMode`                                        | Einstellungen für beschreibbare Warteschlangen (`repeatMode`: 0 = aus, 1 = alle, 2 = eins) |
-| `control.play` /`pause` /`playPause` /`stop` /`next` /`previous`      | Beschreibbare Steuertasten                                                                  |
+| `control.play` / `pause` / `playPause` / `stop` / `next` / `previous` | Beschreibbare Steuertasten                                                                 |
+
+## Nachrichten für Skripte und KI-Agenten
+
+`sendTo('music-assistant.0', 'help', {})` antwortet `{ help, commands }`: eine Beschreibung der Nachrichten (`getPlayers`, `getMedia`) und der Zustände, die einen Player steuern, für KI-Agenten (z. B. pi-agent) und Skriptautoren, sowie die Liste aller Befehle mit `write` (`true`, falls der Befehl eine Wirkung hat; alle lesen nur, ein Player wird durch Schreiben seiner Zustände gesteuert).
 
 ## Widgets für vis-2 und Geräte
 
@@ -171,7 +175,7 @@ Der Adapter bringt einen Player als [Webkomponente](https://github.com/ioBroker/
 
 | Einstellung                                 | Beschreibung                                                                                              |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Spieler                                     | der Kanal des Spielers, `music-assistant.<n>.players.<name>` Jede Instanz funktioniert                     |
+| Spieler                                     | der Kanal des Spielers, `music-assistant.<n>.players.<name>` Jede Instanz funktioniert                    |
 | Name                                        | wird anstelle des Namens des Spielers angezeigt                                                           |
 | Titelbild anzeigen                          | das Cover neben oder über den Texten                                                                      |
 | Lautstärke anzeigen                         | die Stummschalttaste und der Lautstärkeregler                                                             |
@@ -217,6 +221,9 @@ Notiz: `dev-server watch` basiert auf Windows `wmic.exe` zur Verwaltung von Kind
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
+
 ### 0.3.0 (2026-11-17)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 * (@GermanBluefox) Added the writable state `source` (`media.input`) to switch the source of a player, and the source selection in the web component and both widgets

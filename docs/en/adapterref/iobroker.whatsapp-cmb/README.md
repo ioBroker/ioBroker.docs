@@ -54,6 +54,10 @@ If you want to send emojis please refer to https://www.callmebot.com/uncategoriz
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### 1.2.1 (2026-12-11)
+- (bluefox) Updated admin dependency to >= 7.6.17 (#290)
+- (bluefox) Added an update notice for users coming from 0.x (#290)
+
 ### 1.2.0 (2026-11-23)
 - (bluefox) Added the standard commands of the shared catalog: message.send (`send` also takes `recipient` and answers `ok` and `sent` besides `result`), message.getRecipients (`getRecipients`: the phone number of the settings); `send` without API key and unknown commands are answered with an error, a network error as text
 
@@ -71,9 +75,6 @@ If you want to send emojis please refer to https://www.callmebot.com/uncategoriz
 ### 0.3.0 (2024-05-25)
 * Important: Node.js 18 and js-controller 5.0.19 is required at least
 * (Sneak-L8) Treats all response codes other than 200 as errors
-
-### 0.2.3 (2022-08-29)
-* (Apollon77) Refer to website for current phone number
 
 ## License
 MIT License

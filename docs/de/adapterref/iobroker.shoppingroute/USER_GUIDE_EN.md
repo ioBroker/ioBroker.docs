@@ -4,13 +4,15 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.shoppingroute/USER_GUIDE_EN.md
 title: ShoppingRoute - Benutzerhandbuch
-hash: NqmeIGE7Ifc1YFWBv19hQcV6yzdpJO0YBJpwW0PxRtQ=
+hash: y5wAdb3ny4skxQTrjCzPSKIQSrWz8ySzgLI4nXaFW9w=
 ---
 # ShoppingRoute – Benutzerhandbuch
 
-**Leitfaden für ShoppingRoute 0.6.3 (20. November 2026)**
+**Anleitung für ShoppingRoute 0.6.4 (6. Dezember 2026)**
 
-**Neu in Version 0.6.3:** Die Einkaufslistenansicht verwendet den aktuellsten bestätigten Alexa-Snapshot anstelle veralteter Browserentwürfe. Abgeschlossene oder gelöschte Artikel werden nicht mehr erneut angezeigt. Gültige, ausstehende Bestellungen werden mit der aktuellen Liste abgeglichen; bei einem Fehler wird eine Fehlermeldung angezeigt, anstatt veraltete Daten als aktuell darzustellen. ShoppingRoute bietet außerdem eine schreibgeschützte Hilfemeldung für Skripte und KI-Agenten.
+**Neu in 0.6.4:** Die Build- und Test-Tools wurden aktualisiert. Die Benutzeroberfläche und das Verhalten der Einkaufsliste sind unverändert.
+
+**Verfügbar seit 0.6.3 (in 0.6.4 enthalten):** Die Ansicht der Einkaufsliste verwendet den neuesten bestätigten Alexa-Snapshot anstelle veralteter Browser-Entwürfe. Erledigte oder gelöschte Artikel erscheinen nicht mehr erneut. Gültige ausstehende Verschiebungen werden mit der aktuellen Liste abgeglichen; schlägt eine Aktualisierung fehl, wird ein Fehler angezeigt, anstatt veraltete Daten als aktuell darzustellen. ShoppingRoute stellt außerdem eine schreibgeschützte Hilfenachricht für Skripte und KI-Agenten bereit.
 
 ### Nachrichten für Skripte und KI-Agenten
 

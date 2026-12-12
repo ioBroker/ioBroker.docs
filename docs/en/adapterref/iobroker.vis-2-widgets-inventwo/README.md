@@ -276,8 +276,10 @@ It shows a preview first, can write the result into a new project or back up the
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 3.4.1 (2026-12-11)
 - Universal widget: click animations (press, ripple, glow, bounce, shake) with duration, strength and color; also selectable in themes
+- Fixed: Effects widget with "Full screen (foreground)" stayed behind the widgets when the runtime was switched on in the editor
+- Fixed: Universal widget: a state compared by view never became active when the number of states was saved as text, and a single state ignored the view chosen with "compare by view" (#370)
 
 ### 3.4.0 (2026-12-09)
 - Fixed: Universal widget "view in dialog": releasing the press that opened the dialog could trigger a button lying under the finger/cursor inside the dialog
@@ -306,13 +308,6 @@ It shows a preview first, can write the result into a new project or back up the
 ### 3.1.0 (2026-11-30)
 - Themes: three new values "Font size" (default for all widgets) and "Font size (cards)" (Universal widget with background "Card") and "Line height"; widgets coupled to a theme take their font size from the theme if they have none of their own; also available in the Theme Customizer and as CSS variables `--iw-font-size`, `--iw-font-size-card` and `--iw-line-height`
 - Universal: in the "separated buttons" mode, shadows and glow of the buttons are no longer cut off at the edge of the widget
-
-### 3.0.1 (2026-11-27)
-- Marquee widget: border radius, border and outer shadow (also usable via themes and presets), so it can look like the Universal widget
-- Universal: an empty outer shadow color now means no shadow (before, the default card shadow of MUI was shown)
-- Presets on theme-coupled widgets: values that use the theme CSS variables (`var(--iw-…)`, e.g. a shadow color with `color-mix(...)`) are applied now instead of being left out; empty theme fields of a coupled widget are no longer stored as "not set", so applying the preset does not clear them in other widgets
-- **Themes:** new theme color **Icons / content** (`icon`, CSS variable `--iw-icon`) for the icons and content of the Universal widget and the calendar header arrows, separate from **Secondary text**; built-in themes start with their previous secondary text color, themes without the value fall back to it
-- **Themes:** new theme colors **Icons on accent** (`onAccentIcon`), **Shadow color (tiles & buttons)** (`shadowTile`, the previous shadow color is now for cards; in the built-in themes both start with the same value) and **Glow** (`glow`, defaults to the accent color with 40 % opacity); Universal widget: new settings **Active state** (accent fill or subtle with accent icon), **Glow in active state** and **Label** (text or secondary text) in the group "inventwo - Theme"; with theme background "None" the theme sets no shadow; Universal presets save and apply these settings (never the theme coupling itself)
 
 ## Older changes
 Can be found in CHANGELOG_OLD.md

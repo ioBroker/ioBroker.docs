@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.nubert-sub/README.md
 title: ioBroker.nubert-sub
-hash: pelsAz+JG8pMpXFf7TxUiZWnNcJsOvtbiB7Eos0cp5M=
+hash: SkIfT0qNo0LFUqCqi0o/vdawaZspf5pEPvsE/KNuZyY=
 ---
 ![Logo](../../../en/adapterref/iobroker.nubert-sub/admin/nubert-sub.png)
 
@@ -24,21 +24,23 @@ Hersteller: [Nubert electronic GmbH](https://www.nubert.de/).
 
 ## Merkmale
 
-| Zustand                          | Typ         | Beschreibung                                                              |
-| -------------------------------- | ----------- | ------------------------------------------------------------------------- |
-| `power`                          | boolean, rw | ein (`true`) / Standby (`false`)                                          |
-| `level`                          | number, rw  | Pegel in dB, −15 … +6                                                     |
-| `lowpass`                        | number, rw  | Tiefpassfrequenz in Hz, 35 … 140 (Schritte zu 5 Hz)                       |
-| `phase180`                       | boolean, rw | Phase 0° / 180°                                                           |
-| `input`                          | number, rw  | Eingang: `0` = AUX, `1` = Wireless                                        |
-| `autoPower`                      | boolean, rw | Automatisches Einschalten: schaltet sich ein, sobald ein Signal ankommt   |
-| `led`                            | number, rw  | LED-Licht: `0` = normal, `1` = automatisch gedimmt, `2` = automatisch aus |
-| `roomEq`                         | boolean, ro | Raum-EQ aktiv                                                             |
-| `refresh`                        | Taste       | Status jetzt auslesen                                                     |
-| `firmware`, `lastReply`, `error` | string, ro  | Diagnose                                                                  |
-| `raw`                            | string, rw  | Rohe Hex-Bytes senden (nur für Experten)                                  |
-| `info.connection`                | boolean, ro | Sub erreichbar (letzte Verbindung erfolgreich) - Instanzstatus grün/rot   |
-| `bleConnected`                   | boolean, ro | BLE-Verbindung gerade geöffnet (nur für einige Sekunden pro Befehl)       |
+| Zustand                          | Typ         | Beschreibung                                                                                  |
+| -------------------------------- | ----------- | --------------------------------------------------------------------------------------------- |
+| `power`                          | boolean, rw | an (`true`) / Standby (`false`); das Ausschalten weckt zuerst den Subwoofer auf (siehe unten) |
+| `level`                          | number, rw  | Pegel in dB, −15 … +6                                                                         |
+| `lowpass`                        | number, rw  | Tiefpassfrequenz in Hz, 35 … 140 (Schritte zu 5 Hz)                                           |
+| `phase180`                       | boolean, rw | Phase 0° / 180°                                                                               |
+| `input`                          | number, rw  | Eingang: `0` = AUX, `1` = Wireless                                                            |
+| `autoPower`                      | boolean, rw | Automatisches Einschalten: schaltet sich ein, sobald ein Signal ankommt                       |
+| `led`                            | number, rw  | LED-Licht: `0` = normal, `1` = automatisch gedimmt, `2` = automatisch aus                     |
+| `roomEq`                         | boolean, ro | Raum-EQ aktiv                                                                                 |
+| `refresh`                        | Taste       | Status jetzt auslesen                                                                         |
+| `firmware`, `lastReply`, `error` | string, ro  | Diagnose                                                                                      |
+| `raw`                            | string, rw  | Rohe Hex-Bytes senden (nur für Experten)                                                      |
+| `info.connection`                | boolean, ro | Sub erreichbar (letzte Verbindung erfolgreich) - Instanzstatus grün/rot                       |
+| `bleConnected`                   | boolean, ro | BLE-Verbindung gerade geöffnet (nur für einige Sekunden pro Befehl)                           |
+
+**Ausschalten bei automatischer Einschaltung:** Nach etwa 20 Minuten ohne Eingangssignal geht der Subwoofer in den Schlafmodus. Im Schlafmodus ignoriert er einen Ausschaltbefehl (er bestätigt ihn zwar, spielt aber beim nächsten Signal wieder ab) und meldet denselben Status wie "aus". Der Adapter schaltet den Subwoofer daher zuerst ein und etwa 3 s später wieder aus, sofern nicht sein eigener letzter Befehl bereits ausgeschaltet hat. Die LED leuchtet dabei kurz auf.
 
 Der Sub akzeptiert **nur eine BLE-Verbindung**. Der Adapter verbindet sich bei Bedarf und trennt die Verbindung einige
 Sekunden nach der letzten Aktivität, sodass die X-Remote-App dazwischen weiterhin genutzt werden kann.
@@ -118,6 +120,9 @@ Projekte [nubertctl](https://github.com/trougnouf/nubertctl) und
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.4.8 (2026-12-05)
+- Switching off now also works when the sub is asleep (auto power, no signal): the adapter wakes it first, then switches it off
+
 ### 0.4.7 (2026-11-30)
 - New states `input` (AUX / Wireless), `autoPower` and `led` (normal / auto dim / auto off)
 - Status read-back now also covers input, auto power and LED mode

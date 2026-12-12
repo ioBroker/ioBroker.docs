@@ -1,10 +1,10 @@
 ---
 title: Entry
-lastChanged: 07.09.2026
+lastChanged: 11.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/install/README.md
-hash: H6BCY9CKu61Z1VIi5OAI3eSsm8YqTU/dWCUpDwiLMqA=
+hash: Cw7ZKv4tqWnXUycsAQn6vEm559PdOBdg1FSbHQgN250=
 ---
 # Install ioBroker
 
@@ -24,7 +24,7 @@ This chapter goes through both of them in order.
 | Away                                | For what                                                                  | Expense      |
 | ----------------------------------- | ------------------------------------------------------------------------- | ------------ |
 | [Linux](/docs/install/linux.md)     | The typical scenario: Debian, Ubuntu, Raspberry Pi OS. One command, done. | small amount |
-| [docker](/docs/install/docker.md)   | If a Docker host or NAS is already available.                             | medium       |
+| [Docker](/docs/install/docker.md)   | If a Docker host or NAS is already available.                             | medium       |
 | [Proxmox](/docs/install/proxmox.md) | When ioBroker is to run on a server alongside other services.             | higher       |
 | [Windows](/docs/install/windows.md) | If no Linux device is available.                                          | small amount |
 | [macOS](/docs/install/macos.md)     | For development and testing purposes only.                                | -            |
@@ -39,9 +39,9 @@ On all Linux systems, it is the same single command:
 curl -sLf https://iobroker.net/install.sh | bash -
 ```
 
-It downloads missing packages, installs a suitable Node.js version, and configures the user.`iobroker` It connects and sets up the service. Node.js **does not** need to be installed manually beforehand.
+It downloads missing packages, installs a suitable Node.js version, and configures the user. `iobroker` It connects and sets up the service. Node.js **does not** need to be installed manually beforehand.
 
-The script will run as a **normal user** , not as a user account.`root` and not with`sudo` The user under whose account it runs manages the system later. Details can be found under [Linux](/docs/install/linux.md) .
+The script will run as a **normal user** , not as a user account. `root` and not with `sudo` The user under whose account it runs manages the system later. Details can be found under [Linux](/docs/install/linux.md) .
 
 ## Finished Images
 
@@ -49,7 +49,10 @@ For Raspberry Pi and some single-board computers, there used to be ready-made im
 
 ## After installation
 
-The interface can be accessed in the browser at`http://<adresse-des-servers>:8081` From there, we continue:
+The user interface can be reached in the browser at `http://<adresse-des-servers>:8081`.
+If that does not work, the question
+[I can't find ioBroker on the network](/docs/faq/_020_installation.md)
+helps. From there, it continues as follows:
 
 - [Admin interface](/docs/admin/README.md) - how the administration is structured
 - [Adapters and instances](/docs/basics/adapter.md) - how devices and services are connected
@@ -59,4 +62,4 @@ The interface can be accessed in the browser at`http://<adresse-des-servers>:808
 
 - [ioBroker is no longer working](/docs/trouble/RunsNoMore.md)
 - [Adapter error](/docs/trouble/adapter.md)
-- The command`iob diag` summarizes the state of the system and is the first thing people ask about in the [forum](https://forum.iobroker.net) .
+- The command `iob diag` summarizes the state of the system and is the first thing people ask about in the [forum](https://forum.iobroker.net) .

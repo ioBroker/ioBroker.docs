@@ -236,6 +236,10 @@ sendTo('kitchenowl.0', 'refresh', {}, result => log(JSON.stringify(result)));
 	The heading has to be present for a release to run at all; without it the
 	script stops with "The changelog placeholder is missing from README.md!".
 -->
+### 0.0.9 (2026-12-11)
+
+- (n1tr0-5urf3r) Dependencies were updated
+
 ### 0.0.8 (2026-11-01)
 
 - (n1tr0-5urf3r) The name of the photo storage is brought up to date on an upgrade too. It is created outside the sweep over the synced objects, so the previous version corrected every object name except that one

@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.signifylights/README.md
 title: ioBroker.signifylights
-hash: 2+UCGtC2F3ITV4N+lhjTmHnByAIy41b8WCCXmq8feMc=
+hash: dLFKhAf+ie3qw6RSZH9H6EznVEbprhkd0I8o5Hjegas=
 ---
 ![Logo](../../../en/adapterref/iobroker.signifylights/admin/signifylights.png)
 
@@ -61,13 +61,19 @@ Antworten ohne ID müssen normalerweise einer eindeutigen ausstehenden Anfrage m
 
 Ein erfolgreicher getPilot-Snapshot kann alle gleichwertigen ausstehenden Abfragen mit der ID `0` erfüllen und die Lesezustände nur einmal aktualisieren. Ein Snapshot ohne ID lässt alle Abfragen mit einer ID ungleich null ausstehend, wenn Wildcard-Abfragen vorhanden sind. Für Zurückweisungen ist dennoch eine eindeutige Zuordnung erforderlich. Aufeinanderfolgende ältere Anfragen ohne ID sowie schnelle Abfragen unterliegen keiner Abkühlzeit, auch nicht nach Zurückweisungen oder nach Erschöpfung der Wiederholungsversuche. Verzögerte oder doppelt eingegangene UDP-Antworten ohne ID lassen sich nicht von neuen Antworten auf eine spätere Anfrage mit identischen Metadaten unterscheiden. Diese grundsätzliche Einschränkung gilt auch nach Wiederholungsversuchen und nach Neustarts des Adapters.
 
-Datenverkehr von der erwarteten Quell-IP/dem erwarteten Quell-Port belegt die Erreichbarkeit des Endpunkts für ausstehende Anfragen an diesen Endpunkt, getrennt von der methodenspezifischen Empfangsverfolgung. Eine Antwort auf eine Methode belegt keine Zuordnung zu anderen, nicht zusammenhängenden Methoden; deren Ausschöpfung markiert ein Gerät jedoch nicht als offline, nachdem Datenverkehr empfangen wurde. Fehlerhafter Datenverkehr gilt ebenfalls als Nachweis der Erreichbarkeit, nicht als erfolgreiche Antwort. Unerwartete Quell-Ports werden ignoriert, ohne die Erreichbarkeit zu aktualisieren (bekannte Protokollports 38899/38900 sowie ausdrücklich ausstehende Ziele werden akzeptiert). Bei tatsächlicher Stille bleibt das bestehende Verhalten für Wiederholungen und Offline-Status erhalten.
+Verkehr von einer erwarteten Quell-IP-Adresse und einem erwarteten Quellport stellt die Erreichbarkeit des Endpunkts für ausstehende Anfragen her, die bereits über die aktuelle Adresszuweisung gesendet wurden. Diese Erreichbarkeitsprüfung ist getrennt von der methodenspezifischen Verfolgung des Empfangs. Nicht zugeordneter und fehlerhafter Verkehr von diesem Endpunkt kann die Erreichbarkeit herstellen, während die Anfragen weiterhin ausstehen. Eine Änderung der Adresse oder des Besitzers löscht die Erreichbarkeitsnachweise der vorherigen Adresszuweisung. Die Quellport-Prüfung erkennt die WiZ-Ports 38899 und 38900 sowie ausdrücklich ausstehende Ziele. Antworten auf Befehle müssen weiterhin ihrer Anfrage zugeordnet werden. Der Adapter ignoriert `test`-Verbindungsprüfungen stillschweigend und behandelt `firstBeat` als passive Ankündigung.
+Ein `syncPilot`-Push von einem unerwarteten Port kann den gemeldeten Zustand aktualisieren, wenn seine IP-Adresse und MAC-Adresse mit der aktuellen Adresszuweisung übereinstimmen. Der Adapter erfährt die MAC-Adresse aus einer erfolgreichen, zugeordneten Antwort auf `getPilot` oder `getSystemConfig`. Eine Änderung der Adresse oder des Besitzers löscht die gelernte MAC-Adresse, bis ein gewöhnliches Lesen auf der neuen Zuweisung erfolgreich ist. Der Abgleich von IP-Adresse und MAC-Adresse aus unsigniertem UDP bietet lediglich eine Plausibilitätsprüfung. Ältere Antworten mit identischen Wire-Metadaten können nach einem Umzug oder Neustart dennoch nicht unterscheidbar sein. Ein angenommener Push von einem anderen Port lässt die Erreichbarkeit und die ausstehenden Anfragen unverändert und wird nicht bestätigt.
+Verworfener Verkehr von unerwarteten Ports wird auf Debug-Ebene mit einer Ratenbegrenzung und sicheren Paket-Metadaten protokolliert. Bei vollständiger Stille bleibt das bestehende Verhalten für Wiederholungen und Offline-Status erhalten.
+Jedes Gerät führt jeweils nur eine reguläre Statusabfrage aus. Die erste unbeantwortete Abfrage, die ihre Wiederholungsversuche erschöpft, protokolliert eine Warnung, auch beim Start. Weitere unbeantwortete Abfragen während desselben Ausfalls werden auf Debug-Ebene protokolliert. Eine validierte Geräteantwort oder ein Statuspush protokolliert die Wiederherstellung einmal auf Info-Ebene und verhindert, dass eine ältere Abfrage das Gerät als offline markiert. Befehls- und Protokollfehler behalten ihre diagnostische Protokollierung bei.
 
 ## Changelog
 ### **WORK IN PROGRESS**
 - (disaster123) Added optional HMAC-signed local control for newer WiZ firmware, with protected signing keys and per-device home selection.
 - (disaster123) Improved UDP response diagnostics and handling of device rejections, missing request IDs and false offline states.
 - (disaster123) Added ordered signed writes and state readback, including switching between white and RGB modes using individual color channels.
+- (disaster123) Reduced WiZ startup log noise and accepted validated status pushes from unexpected UDP ports. (#153)
+- (disaster123) Log one periodic status polling warning per device outage and an info message on recovery. (#158)
+- (disaster123) Removed the upper limit on scene IDs for new and existing devices so they can use scenes such as 201. (#160)
 
 ### 1.0.2 (2026-09-13)
 - (disaster123) Hue changes now preserve the current saturation and brightness.

@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.sql/README.md
 title: ioBroker.sql
-hash: 1eyyNyXs/LjHdZhc90bPxTEPPEMnkvYohQqqDHgjsbs=
+hash: hMzXruHDfH/OADoSwAJrQBcjwbdgbfKYJpgadKUDx0A=
 ---
 ![Logo](../../../en/adapterref/iobroker.sql/admin/sql.png)
 
@@ -24,9 +24,10 @@ Dieser Adapter speichert den Verlauf von ioBroker-Datenpunkten in einer SQL-Date
    - **SQLite**: Es muss nichts installiert werden, der Verlauf ist eine einzelne Datei auf dem ioBroker-Rechner. Geeignet für wenige Dutzend Datenpunkte.
    - **MySQL in Docker**: Wenn Docker auf dem ioBroker-Rechner läuft, aktivieren Sie _Selbst gehostetes MySQL in Docker verwenden_. Der Adapter erstellt den Container und trägt die Verbindung selbst ein.
    - **Ein eigener Datenbankserver** (MySQL/MariaDB, PostgreSQL, MS SQL, auch einer bei Ihrem Webhoster): Legen Sie einen Benutzer für ioBroker an (siehe [Tipps zur Datenbankinstallation](#database-installation-tips)) und geben Sie Host, Benutzer und Passwort ein.
-2. Klicken Sie auf **Verbindung testen** und speichern Sie anschließend. Der Adapter erstellt die Datenbank und deren Tabellen selbst.
-3. **Protokollierung für einen Datenpunkt aktivieren**: Wechseln Sie im Admin zu _Objekte_, klicken Sie am Ende der Zeile des Datenpunkts auf das Zahnrad-Symbol, öffnen Sie den Bereich _sql.0_, schalten Sie _Aktiviert_ ein und speichern Sie. Die Einstellungen auf dem Reiter _Standardeinstellungen_ der Instanz sind dort bereits vorausgefüllt.
-4. **Daten ansehen**: Dasselbe Zahnrad-Symbol zeigt die gespeicherten Werte als Tabelle und Diagramm an, der Reiter _Datenbrowser_ der Instanz listet alle auf, und Diagramme in vis (z. B. mit dem Flot- oder eCharts-Adapter) lesen sie von hier aus.
+2. Klicken Sie auf **Verbindung testen** und speichern Sie anschließend. Der Adapter erstellt die Datenbank und die zugehörigen Tabellen selbst
+   (Details: [Verbindungseinstellungen](#connection-settings)).
+3. **Protokollierung für einen Datenpunkt aktivieren**: Wechseln Sie im Admin zu _Objekte_, klicken Sie in der Zeile des Datenpunkts auf das Zahnrad-Symbol am Ende, öffnen Sie den Abschnitt von _sql.0_, schalten Sie _Aktiviert_ ein und speichern Sie. Die Einstellungen auf dem Reiter _Standardeinstellungen_ der Instanz sind dort bereits vorausgefüllt (siehe [Standardeinstellungen](#default-settings)).
+4. **Daten ansehen**: Über dasselbe Zahnrad-Symbol werden die gespeicherten Werte als Tabelle und Diagramm angezeigt. Der Reiter _Datenbrowser_ der Instanz listet alle Werte auf (siehe [Datenbrowser und Export](#data-browser-and-export)), und Diagramme in vis (z. B. mit dem Flot- oder eCharts-Adapter) lesen die Werte von hier aus.
 
 Jede Einstellung hat eine kurze Erläuterung unter ihrem Feld. Die folgenden Abschnitte beschreiben sie ausführlicher.
 
@@ -37,6 +38,7 @@ Jede Einstellung hat eine kurze Erläuterung unter ihrem Feld. Die folgenden Abs
 - **Unix-Socket** (nur MySQL): Pfad eines lokalen Unix-Sockets, z. B. `/var/run/mysqld/mysqld.sock` Ist diese Option aktiviert, verbindet sich der Adapter über diesen Socket und ignoriert Host und Port, da diese ausgeblendet sind. Dies ist nützlich, wenn der Server auf demselben Rechner läuft – es ist schneller als TCP – und die einzige Möglichkeit, von einem Container in einem Macvlan-Netzwerk auf eine Datenbank auf dem Docker-Host zuzugreifen.
 - **Port**: Port des SQL-Servers. Lassen Sie das Feld leer oder geben Sie 0 ein, um den üblichen Port der Datenbank zu verwenden.
 - **Datenbankname** : Datenbankname. Standardmäßig iobroker
+- **Anmeldung über die Systemanmeldedaten**: Anstatt Benutzer und Passwort hier einzugeben, wählen Sie eine zentral im Admin unter Einstellungen → Anmeldedaten gespeicherte Anmeldung aus (Admin 7.9 oder neuer; die Liste zeigt die Anmeldedaten der Kategorie _Benutzerdefiniert_). Der Adapter liest und entschlüsselt sie beim Start. Wird sie dort geändert, startet die Instanz mit der neuen Anmeldung neu. Wird die Anmeldedaten gelöscht oder handelt es sich nicht um eine Anmeldung, stellt der Adapter keine Verbindung her. Nicht verwendet bei SQLite und beim MySQL-Docker-Container. _Verbindung testen_ nutzt sie ebenfalls, allerdings nur, wenn es aus dem Admin gestartet wird.
 - **Benutzer** : Benutzername für SQL. Muss in der Datenbank vorhanden sein.
 - **Passwort** : Das Passwort für SQL. Es wird verschlüsselt in ioBroker gespeichert.
 - **Passwortbestätigung** : Bitte wiederholen Sie hier Ihr Passwort.
@@ -45,7 +47,9 @@ Jede Einstellung hat eine kurze Erläuterung unter ihrem Feld. Die folgenden Abs
 - **Parallele Anfragen zulassen** : Gleichzeitige SQL-Anfragen an die Datenbank zulassen.
 - **Der Reiter „Statistiken“** listet alle IDs in der Datenbank mit Speichertyp, Status (angemeldet/abgemeldet/gelöscht), Anzahl der Werte, geschätzter Größe und dem abgedeckten Zeitraum auf. Die Schaltfläche **„Bereinigen“** zeigt zunächst die zu löschenden Einträge an und entfernt sie erst nach Bestätigung. Status, bei denen die Protokollierung deaktiviert ist, werden standardmäßig ausgeschlossen, sofern Sie das entsprechende Kontrollkästchen nicht aktivieren, da deren Verlauf weiterhin abrufbar und möglicherweise relevant ist.
 - **Datenbank nicht erstellen** : Aktivieren Sie diese Option, wenn bereits eine Datenbank erstellt wurde (z. B. vom Administrator) und der ioBroker-Benutzer nicht über ausreichende Rechte zum Erstellen einer Datenbank verfügt.
+- **Schreibfenster (ms)**: Nur bei PostgreSQL, standardmäßig 0. Bei 0 wird jeder Wert sofort geschrieben, wie bisher. Bei z. B. 500 werden die Werte aller Datenpunkte 500 ms lang gesammelt und in einer einzigen Transaktion geschrieben. So kosten 70 Werte pro Sekunde 2 Commits statt 70, was deutlich weniger Festplatten-E/A und Verschleiß bedeutet. Mit einem Fenster wartet auch ein Datenpunkt, dessen "Im RAM pro Datenpunkt gehaltene Werte" 0 ist, auf das Fenster; er wird früher geschrieben, wenn er mehr Werte als diese Einstellung (falls größer als 0) oder 500 Werte hat. Lesezugriffe sehen die gesammelten Werte, und ein normales Beenden schreibt sie. Stürzt der Adapter oder der Host ab, gehen die Werte von bis zu einem Fenster verloren. Schlägt die Transaktion fehl, wird jeder Datenpunkt einzeln geschrieben, wie ohne Fenster. Das Fenster beträgt mindestens 100 ms und höchstens 60000 ms (eine Minute); ein kleinerer oder größerer Wert wird auf diesen Bereich angehoben bzw. gesenkt.
 - **PostgreSQL-Commit-Durability reduzieren** : Nur für PostgreSQL, standardmäßig deaktiviert. Verwendet die eigenen Verbindungen des Adapters mit `synchronous_commit=off` Ein Commit wartet daher nicht mehr, bis das Write-Ahead-Log auf die Festplatte geschrieben wurde. Dies reduziert die Festplattenzugriffe und den Verschleiß, z. B. auf SD-Karten und SSDs, erheblich. Stürzt der PostgreSQL-Server ab, können die in den letzten paar hundert Millisekunden gespeicherten Werte verloren gehen; im Gegensatz zu `fsync=off` Diese Einstellung kann die Datenbank nicht beschädigen. Andere Clients desselben Servers sind nicht betroffen.
+- **In PostgreSQL aggregieren**: Nur bei PostgreSQL, standardmäßig aus. Eine `getHistory` eines numerischen Datenpunkts mit der Aggregation `min`, `max`, `minmax`, `average` oder `total` lässt die Datenbank den aufwendigen Teil übernehmen: Pro Intervall werden nur der erste, der letzte, der kleinste und der größte Wert bzw. die Summe und die Anzahl der Werte übertragen. Der Adapter berechnet daraus das Ergebnis wie bisher, sodass dieses gleich bleibt. Ein Diagramm über einen langen Zeitraum verschiebt nicht mehr jeden gespeicherten Wert zum Adapter. Die übrigen Aggregationen berechnet der Adapter wie bisher.
 
 ## Standardeinstellungen
 
@@ -80,6 +84,22 @@ Um bestehende Tabellen umzuwandeln: Beenden Sie die SQL-Instanz und erstellen Si
 ALTER TABLE [iobroker].dbo.datapoints ALTER COLUMN name nvarchar(255) COLLATE Latin1_General_100_CS_AS_SC;
 ALTER TABLE [iobroker].dbo.sources ALTER COLUMN name nvarchar(255) COLLATE Latin1_General_100_CS_AS_SC;
 ALTER TABLE [iobroker].dbo.ts_string ALTER COLUMN val nvarchar(max);
+```
+
+Zahlen: Tabellen, die der Adapter jetzt erstellt, speichern Zahlen mit etwa 15 Stellen. Ältere Tabellen behalten etwa 7 Stellen, z. B. wird ein Zählerstand von `12345.678` als `12345.677734375` zurückgegeben. Bestehende Tabellen werden nicht automatisch geändert. Zum Umwandeln beenden Sie die SQL-Instanz, erstellen ein Backup der Datenbank und führen diese Befehle aus (ersetzen Sie `iobroker` durch den Namen Ihrer Datenbank). Sie schreiben beide Tabellen neu, was bei einer großen Datenbank eine Weile dauert und die Tabellen sperrt. **Bereits gespeicherte Werte bleiben gerundet** (z. B. weiterhin `12345.677734375`); nur Werte, die nach der Umwandlung geschrieben werden, behalten alle Stellen.
+
+```sql
+ALTER TABLE [iobroker].dbo.ts_number ALTER COLUMN val FLOAT;
+ALTER TABLE [iobroker].dbo.ts_counter ALTER COLUMN val FLOAT;
+```
+
+### PostgreSQL:
+
+Zahlen: Tabellen, die der Adapter jetzt erstellt, speichern Zahlen mit etwa 15 Stellen. Ältere Tabellen behalten etwa 7 Stellen, z. B. wird ein Zählerstand von `1234567.89` als `1234567.9` zurückgegeben. Bestehende Tabellen werden nicht automatisch geändert. Zum Umwandeln beenden Sie die SQL-Instanz, erstellen ein Backup der Datenbank, verbinden sich mit der Datenbank des Adapters und führen diese Befehle aus (PostgreSQL 12 oder neuer). Sie schreiben beide Tabellen neu, was bei einer großen Datenbank eine Weile dauert und die Tabellen sperrt. **Bereits gespeicherte Werte bleiben gerundet** (z. B. weiterhin `1234567.9`); nur Werte, die nach der Umwandlung geschrieben werden, behalten alle Stellen. Die Befehle wandeln bewusst über Text um: Ein einfaches `ALTER COLUMN val TYPE DOUBLE PRECISION` würde die gespeicherten Werte mit ihren Binärstellen anzeigen, z. B. `12345.678` als `12345.677734375`.
+
+```sql
+ALTER TABLE ts_number ALTER COLUMN val TYPE DOUBLE PRECISION USING val::text::double precision;
+ALTER TABLE ts_counter ALTER COLUMN val TYPE DOUBLE PRECISION USING val::text::double precision;
 ```
 
 ### SQLite:
@@ -690,29 +710,26 @@ cd src-admin && npm start   # development server on http://localhost:4173
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 4.9.0 (2026-12-10)
+* (@GermanBluefox) The database login can be taken from the system credentials (admin 7.9 or newer: Settings → Credentials) instead of user and password in the instance settings
+* (@DutchmanNL) PostgreSQL: new opt-in setting "Aggregate in PostgreSQL". A `getHistory` of one numeric datapoint with `min`, `max`, `minmax`, `average` or `total` gets per interval only the values that decide it, or their sum and number, from the database instead of every stored value. The answer stays the same (#516)
+* (@DutchmanNL) PostgreSQL: new opt-in setting "Write window (ms)" collects the values of all datapoints for that time and writes them in one transaction instead of one per value, which strongly reduces commits and disk I/O. 0 (the default) keeps the current behaviour (#516)
+
+### 4.8.4 (2026-12-08)
+* (@Schimi1983) With *log changes only*, a relog interval and a block time, a change back to the previous value after a relog is no longer lost; a counter no longer reports a wrong type while the type of a new datapoint is not known yet (#587)
+
+### 4.8.3 (2026-12-06)
+* (@GermanBluefox) Updated packages: the database drivers `mssql` 12.8 and `mysql2` 3.26, `@iobroker/plugin-docker` 1.4, and the libraries of the data browser in the settings
+* (@Schimi1983) PostgreSQL and MS SQL: new tables store numbers with about 15 digits instead of 7 (`DOUBLE PRECISION` / `FLOAT` instead of `REAL`), so meter readings are no longer rounded; the README explains how to convert existing tables (#587)
+
+### 4.8.2 (2026-12-04)
+* (@GermanBluefox) js-controller 8 no longer lists the port of the database server as a port used by the instance: the adapter only connects to it. Listed are the ports of the MySQL and phpMyAdmin containers, if they are enabled
 * (@Schimi1983) Settings: every setting has a short explanation below its field; the README starts with a short guide for beginners. Port limit 65535, a `getHistory` for a datapoint that was never logged no longer logs a warning (#587)
 
 ### 4.8.1 (2026-11-28)
 * (@Schimi1983) While the database is not reachable, the values are kept for the next write without trying a new connection for every value, and without an error line per value; writes waiting for a connection no longer stay in memory until the database is back. The regular flush of the buffers and the stop use at most 10 connections at once instead of up to 100 (#587)
 * (@Schimi1983) Fewer lost values in special setups: PostgreSQL restarts (`57P01`, `57P03`, ...) and aborted connections count as connection errors, so the values are kept for the next write; SQLite waits up to 5 s instead of 1 s for a file that another program has locked; the PostgreSQL database name keeps its upper case letters and may contain `-`; an MS SQL server given as IPv6 address works, with a port in brackets: `[2001:db8::1]:1433` (#587)
 * (@GermanBluefox) PostgreSQL: a connection whose session the server ended (e.g. terminated by an administrator, server restart) is no longer put back into the pool, so the next statement no longer fails once with "Connection terminated unexpectedly"
-
-### 4.8.0 (2026-11-28)
-* (@DutchmanNL) PostgreSQL: an aggregated `getHistory` of one datapoint reads the rows in batches of 2000 (pg-cursor) and aggregates them batch by batch, instead of holding the whole range in memory first. The answer stays the same; without pg-cursor, with pg-native, and for `integralTotal` the values are read as before (#516)
-* (@Schimi1983) MS SQL: new tables store names and string values as Unicode (`nvarchar`, `N'...'`), so Cyrillic letters or emojis no longer become `?`, and the names compare case-sensitively. The database name is put in brackets, so a name like `io-broker` works. Existing tables are not changed; the README explains how to convert them (#588)
-* (@Schimi1983) Faster start with many datapoints: the first value of each datapoint no longer waits 50 ms in the type lookup, and debug texts with the value are only built when debug logging is on (#587)
-
-### 4.7.0 (2026-11-23)
-* (@GermanBluefox) Fixed: getHistory checks the range of `percentile` (0-100) and `quantile` (0-1) only for these aggregates (misplaced parentheses in the check)
-* (@GermanBluefox) Added the standard commands of the shared catalog: history.aggregate (one number for a period: min, max, avg, sum, count, delta, first, last, integral, duration) and history.lastChange; getHistory is marked as history.getHistory
-
-### 4.6.0 (2026-11-19)
-* (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
-
-### 4.5.1 (2026-11-17)
-* (@Schimi1983) "Clean up" no longer deletes the history of datapoints that are logged under an alias name, and stops with an error instead of deleting everything when the object database cannot be read (#587)
-* (@Schimi1983) MySQL/MariaDB: new tables use `utf8mb4`, so values, IDs and sources with emojis are stored instead of failing, and the names compare case-sensitively (`utf8mb4_bin`), also in a database created by a hoster. Existing tables are not changed; the README explains how to convert them (#588)
 
 ## License
 

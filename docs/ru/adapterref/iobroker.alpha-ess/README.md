@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.alpha-ess/README.md
 title: ioBroker.alpha-ess
-hash: jqOsFtzmjQhvZz6nt+nRuWBwXcsyDXYlx5QczstI+Pw=
+hash: 2WVt9y3q7/0md4hsZ91iAPESBspbQjJDd9URKRshI7Q=
 ---
 ![Логотип](../../../en/adapterref/iobroker.alpha-ess/admin/alpha-ess.png)
 
@@ -71,6 +71,8 @@ hash: jqOsFtzmjQhvZz6nt+nRuWBwXcsyDXYlx5QczstI+Pw=
 
 Короткие интервалы приводят к увеличению количества запросов к облаку. Используйте максимально подходящий для автоматизации интервал и соблюдайте ограничения открытого API Alpha ESS.
 
+Интервалы опроса — это паузы после завершения запроса группы и обработки состояний. Медленные ответы облачных сервисов или операции с базой данных поэтому увеличивают время между обновлениями.
+
 ## Точки данных
 
 Ниже представлены включенные и поддерживаемые группы данных. `alpha-ess.<instance>`:
@@ -111,6 +113,10 @@ hash: jqOsFtzmjQhvZz6nt+nRuWBwXcsyDXYlx5QczstI+Pw=
 
 `info.connection` является `true` после успешного ответа API и `false` когда коммуникация терпит неудачу.
 
+Сторожевой таймер проверяет ход выполнения каждую минуту. Состояние считается просроченным, если с момента последнего обновления прошло больше настроенного интервала плюс 20 секунд. Изменения качества согласуются с записями при опросе, чтобы сторожевой таймер не мог восстановить более старое значение. Для каждого просроченного состояния выводится одно предупреждение с качеством `0x01`, после чего, когда обновления возобновляются, выводится сообщение о восстановлении.
+
+Долго выполняющиеся группы опроса отслеживаются отдельно, включая их фазу обработки. Если выполняющаяся группа не продвигается вперед или отдельная операция над состоянием остается незавершенной более пяти минут, сторожевой таймер сообщает об этом один раз и продолжает ожидание. Это относится и к первому опросу группы, когда значения еще не получены. Обработка продолжается после завершения этих операций. Если без прогресса проходит более часа, сторожевой таймер может запросить перезапуск адаптера, но не чаще одного раза в час. Время последнего автоматического перезапуска сохраняется в `watchdog-restart.json` в локальном каталоге данных экземпляра, независимо от базы данных ioBroker, поэтому ограничение сохраняется после перезапуска процесса. Если эту отметку времени не удается безопасно прочитать или сохранить, автоматическое восстановление для этого процесса отключается и в журнал записывается ошибка. Новые опросы никогда не запускаются, пока остаются незавершенными старые операции.
+
 ## Поиск неисправностей
 
 - **Состояния не создаются:** убедитесь, что группа данных включена, и проверьте журнал отладки. Некоторые системы Alpha ESS не поддерживают все конечные точки.
@@ -132,6 +138,16 @@ hash: jqOsFtzmjQhvZz6nt+nRuWBwXcsyDXYlx5QczstI+Pw=
 **Все названия продуктов и компаний, а также логотипы являются товарными знаками™ или зарегистрированными® товарными знаками соответствующих владельцев. Их использование не подразумевает какой-либо связи с ними или их дочерними компаниями, а также не подразумевает одобрения с их стороны! Этот личный проект ведется в свободное время и не преследует коммерческих целей.**
 
 ## Changelog
+### 4.4.0 (2026-12-07)
+
+- (Gaspode) Hardened shutdown for slow or closed database connections with a shared 500 ms time budget and exactly one unload callback; prevented further writes after shutdown and repeated DB-closed errors while preserving best-effort `0x12` quality updates
+
+### 4.3.0 (2026-12-06)
+
+- (Gaspode) Fixed misleading watchdog warnings and competing state writes during slow database operations
+- (Gaspode) Added polling progress monitoring and recovery after one hour without progress, with automatic restarts limited to once per hour across process restarts
+- (Gaspode) Added `Recent.Battery_power` for API attribute `pbat`
+
 ### 4.2.1 (2026-11-30)
 
 - (Gaspode) Migrated translation files to the short i18n format
@@ -147,14 +163,6 @@ hash: jqOsFtzmjQhvZz6nt+nRuWBwXcsyDXYlx5QczstI+Pw=
 ### 4.1.0 (2026-02-14)
 
 - (Gaspode) Read and write Household Current (originally described as wallbox current)
-
-### 4.0.0 (2025-11-01)
-
-- (Gaspode) Update dependencies, Node.js version 20 or later is now required
-
-### 3.0.1 (2024-12-22)
-
-- (Gaspode) Optimizations of reading pseudo-realtime power data for slow systems
 
 For older changes, see CHANGELOG_OLD.md.
 

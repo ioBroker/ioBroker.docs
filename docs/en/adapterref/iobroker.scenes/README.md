@@ -205,6 +205,9 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 5.6.1 (2026-12-11)
+* (@GermanBluefox) Added the message "getStateUsages": admin shows where the scenes use states and objects; the link opens the scene
+
 ### 5.6.0 (2026-12-05)
 * (@GermanBluefox) The option "Do not overwrite state if it has the required value" uses the tolerance of the member now, like the value of the scene (#334)
 * (@GermanBluefox) Added the direction of the tolerance: above and below (default), only above or only below the setpoint (#334)
@@ -223,16 +226,6 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
 ### 5.3.0 (2026-11-09)
 * (@GermanBluefox) Added the web component `iob-scenes-scene` - the devices widget "Scene Button" for Aura and other hosts (`common.webComponents`); the name and the description of the devices widget are translated into all languages now
 * (copilot) Adapter requires node.js >= 22.19.0 now
-
-### 5.2.0 (2026-10-24)
-* (reloxx13) Recognize uppercase and mixed-case boolean scene commands, so nested scenes receive FALSE correctly (#475)
-* (@GermanBluefox) The state of a scene, that controls other scenes with "TRUE"/"FALSE", is now detected correctly and is not "uncertain" anymore (#475)
-* (@GermanBluefox) Scenes as members of another scene now get the TRUE/FALSE selector, so the desired values are stored as booleans (#475)
-* (@GermanBluefox) A scene, whose members match TRUE and FALSE at the same time, does not jump from FALSE to TRUE anymore (#267)
-* (@GermanBluefox) The search in the scene list is now case-insensitive (#364)
-* (@GermanBluefox) Updated "@iobroker/testing" to 6.3.1 and removed the direct "mocha" dependency
-* (@GermanBluefox) A running scene can be stopped by writing "stop" into the scene state or with the message "stop". All delayed commands of the scene are cancelled (#42)
-* (@GermanBluefox) Added the name filter (regular expression) for members from categories, e.g., to take only some lamps of a room (#457)
 
 ## License
 The MIT License (MIT)

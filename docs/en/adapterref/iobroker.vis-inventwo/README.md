@@ -126,6 +126,8 @@ Can be found in CHANGELOG_OLD.md
 
 MIT License
 
+Copyright (c) 2025-2026 jkvarel <jkvarel@inventwo.com> & skvarel <skvarel@inventwo.com>
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
@@ -148,4 +150,4 @@ SOFTWARE.
 
 Icons from Icons8 https://icons8.com/
 
-Copyright (c) 2025-2026 [jkvarel](https://github.com/jkvarel) and [skvarel](https://github.com/skvarel) from [inventwo](https://github.com/inventwo)
+Made by [jkvarel](https://github.com/jkvarel) and [skvarel](https://github.com/skvarel) from [inventwo](https://github.com/inventwo)

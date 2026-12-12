@@ -1,10 +1,10 @@
 ---
 title: Introduction
-lastChanged: 04.12.2026
+lastChanged: 11.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/cloud/README.md
-hash: LuexfimSdKGQkhJl/SAdT30xeqCoXh6jye7aqwzOT7w=
+hash: X+/F8FZcLPQk2irXGmQ5vGi+eDeprYa6zVLaQnWWBmk=
 ---
 # Cloud services and apps
 
@@ -15,6 +15,8 @@ ioBroker runs on your own network, and that's the normal setup: the data stays w
 - **External services** that are supposed to report something to ioBroker, such as a webhook.
 
 That's what the ioBroker cloud is for. The crucial point is that the connection is established **from the inside out** . Your router remains closed, no port forwarding needs to be configured, and your installation is not accessible from the internet.
+
+?> There is also a way to access your system on the go without using the cloud: a VPN into your own home network, for example with the Fritz!Box. See [How do I reach ioBroker via a VPN?](/docs/faq/_050_cloud.md)
 
 <img src="media/cloud-weg.webp" width="900" alt="ioBroker baut die Verbindung zur Cloud von innen nach außen auf" />
 

@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.cam-recorder/README.md
 title: ioBroker.cam-recorder
-hash: kbpQRcl48l326BMgFB0dz+p4cH0518t7Cmpen3jSUkg=
+hash: WF+KTAnZT97YukNr8znVt8mUgcsklMlCkV03GMn0tZk=
 ---
 ![Логотип](../../../en/adapterref/iobroker.cam-recorder/admin/cam-recorder.png)
 
@@ -354,6 +354,7 @@ _Sort into month folders_ помещает каждый файл в папку `
 | `lastError`          | Текст последней ошибки, пусто после успешного выполнения |
 | `description`        | Что проверка ИИ увидела в самом новом снимке             |
 | `reachable`          | Онлайн (см. _Online or offline_)                         |
+| `unreachable`        | `reachable` (определитель типа) — обратная операция      |
 | `prebuffer`          | `off`, `starting`, `running` или `restarting`            |
 | `timelapse`          | Кнопка: создать видео таймлапса сейчас                   |
 | `lastTimelapse`      | Путь к самому новому видео таймлапса                     |
@@ -393,6 +394,30 @@ on({ id: 'doorbird.0.Doorbell.1.trigger', change: 'any' }, () => {
 
 `profiles: 'Me, Father'` (или список) отправляет результат через эти профили вкладки _Send_. Способ из 0.4.x по-прежнему работает: `telegram: true` отправляет через каждый активный профиль, а `recipients: 'Father'` только через указанные. Если у профиля сообщения есть критерий вкладки _AI check_, снимок также проверяется (см. _AI check_), и в ответе будет `description`. `pre` ограничивает секунды до события (не больше значения, заданного для камеры, `0` = без предзаписи для этого клипа); `duration` всегда означает время после события, а `duration` в ответе - весь клип.
 
+### Общие команды камер
+
+Адаптер также отвечает на команды камер из [общего каталога команд](https://github.com/ioBroker/ioBroker.assistant/blob/main/HELP.md) адаптеров ioBroker, чтобы ioBroker.assistant, ИИ-агенты и скрипты могли обрабатывать все адаптеры камер одинаково. Эти команды имеют полные имена, никогда не отправляются через профили и помечаются `standard` в ответе `help`. Команды выше остаются без изменений.
+
+| Командование        | Сообщение                                | Отвечать                                                             |
+| ------------------- | ---------------------------------------- | -------------------------------------------------------------------- |
+| `camera.getCameras` | –                                        | `{ cameras: [{ id, name, room?, online? }] }`                        |
+| `camera.snapshot`   | `{ camera, width?, height?, fileName? }` | `{ data, contentType, time }`, `data` = jpg в виде base64            |
+| `camera.record`     | `{ camera, seconds?, preSeconds? }`      | `{ file, contentType, seconds, time, camera }`, когда mp4-клип готов |
+| `camera.getClip`    | `{ camera? }`                            | Самый новый клип (камеры или всех камер), как в `camera.record`      |
+
+- `camera` - это id или имя, регистр не имеет значения; точное совпадение имени важнее частичного.
+- При `fileName` снимок сохраняется как `cam-recorder.0.storage/<fileName>`, а ответ - `{ file, contentType }`. Мессенджер отправляет его как `iobfile://cam-recorder.0.storage/<fileName>`. `height` игнорируется, изображение сохраняет свои пропорции.
+- Видео никогда не отправляется как данные: клип помещается в `cam-recorder.0.storage/<camera>.mp4`, а имя задаёт `file`. Клип длиннее примерно 10 с сразу получает ответ `{ ok: true, pending: true }`; когда он будет готов, забирайте его командой `camera.getClip`.
+- Ошибки: `{ error, reason }` с `NOT_FOUND` или `AMBIGUOUS` (и `candidates`, имена камер), `NOT_CONNECTED` (камера офлайн), `BAD_REQUEST`, `NOT_SUPPORTED` или `TOO_LARGE` (клип больше 25 МБ).
+
+```js
+sendTo('cam-recorder.0', 'camera.snapshot', { camera: 'front door', fileName: 'door.jpg' }, result => {
+    if (!result.error) {
+        sendTo('telegram.0', 'send', { text: `iobfile://${result.file}` });
+    }
+});
+```
+
 ## Примечания по безопасности
 
 - Пароли камер хранятся в зашифрованном виде в объекте экземпляра, а список камер недоступен для чтения другими адаптерами (`protectedNative`).
@@ -413,6 +438,18 @@ on({ id: 'doorbird.0.Doorbell.1.trigger', change: 'any' }, () => {
     ### **WORK IN PROGRESS**
 -->
 
+### 0.9.1 (2026-12-10)
+
+- (sadam6752-tech) New state `cameras.<camera>.unreachable` with the role `indicator.maintenance.unreach`
+  (the inverse of `reachable`, whose role is deprecated) for the type detector of vis and iot
+
+### 0.9.0 (2026-12-08)
+
+- (sadam6752-tech) Shared camera commands of the ioBroker command catalog: `camera.getCameras`, `camera.snapshot`
+  (picture as base64 or as a file of the adapter), `camera.record` and `camera.getClip` (videos as a file of the
+  adapter), marked with `standard` in `help`; the old commands are unchanged
+- (sadam6752-tech) Development: @iobroker/testing 6.3.4 for the tests with js-controller 8
+
 ### 0.8.6 (2026-11-23)
 
 - (sadam6752-tech) Pre-recording: while the buffer restarts, a clip still takes the seconds before the event from the
@@ -429,17 +466,6 @@ on({ id: 'doorbird.0.Doorbell.1.trigger', change: 'any' }, () => {
 - (sadam6752-tech) Cameras: column _Online state_ and a login for UniFi Protect, so a camera behind an NVR shows
   offline when it is off (the TCP check only reached the NVR)
 - (sadam6752-tech) Devices: _Record video_ and _Snapshot_ are greyed out on the card of an offline camera
-
-### 0.8.3 (2026-11-15)
-
-- (sadam6752-tech) AI check: a daily report (_Report_), written by pi-agent from what its checks saw since the last
-  one, sent through chosen profiles; state `report.send` and command `report`
-
-### 0.8.2 (2026-11-15)
-
-- (sadam6752-tech) AI check: the new column _AI_ of the tab _Send_ lets a profile with criteria get the files only on a
-  match or wait for the check and get one message with the description; `{description}` and `{matches}` in the text.
-  The default keeps the files at once plus the extra message
 
 Older changes are in CHANGELOG_OLD.md.
 

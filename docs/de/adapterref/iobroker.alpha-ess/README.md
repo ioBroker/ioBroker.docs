@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.alpha-ess/README.md
 title: ioBroker.alpha-ess
-hash: jqOsFtzmjQhvZz6nt+nRuWBwXcsyDXYlx5QczstI+Pw=
+hash: 2WVt9y3q7/0md4hsZ91iAPESBspbQjJDd9URKRshI7Q=
 ---
 ![Logo](../../../en/adapterref/iobroker.alpha-ess/admin/alpha-ess.png)
 
@@ -71,6 +71,8 @@ Das Anwendungsgeheimnis wird von ioBroker als verschlüsselte und geschützte na
 
 Kurze Intervalle erzeugen mehr Cloud-Anfragen. Verwenden Sie das längste für die Automatisierung geeignete Intervall und beachten Sie die Grenzen der Alpha ESS Open API.
 
+Polling-Intervalle sind Pausen nach Abschluss der Anfrage und der Verarbeitung der Zustände einer Gruppe. Langsame Antworten der Cloud oder Datenbankoperationen verlängern daher die Zeit zwischen den Aktualisierungen.
+
 ## Datenpunkte
 
 Die aktivierten und unterstützten Datengruppen werden unten angezeigt. `alpha-ess.<instance>`:
@@ -111,6 +113,10 @@ Der `q` Das Attribut zeigt an, ob ein Wert aktuell ist:
 
 `info.connection` Ist `true` nach einer erfolgreichen API-Antwort und `false` wenn die Kommunikation scheitert.
 
+Der Watchdog prüft den Fortschritt jede Minute. Ein Datenpunkt gilt als überfällig, wenn sein konfiguriertes Intervall plus 20 Sekunden verstrichen ist. Änderungen der Qualität werden mit den Schreibvorgängen des Pollings koordiniert, damit der Watchdog keinen älteren Wert wiederherstellen kann. Für jeden überfälligen Datenpunkt wird nach dessen Qualitätsänderung auf `0x01` genau eine Warnung ausgegeben, gefolgt von einer Meldung zur Wiederherstellung, sobald die Aktualisierungen wieder laufen.
+
+Länger laufende Polling-Gruppen werden separat gemeldet, einschließlich ihrer Verarbeitungsphase. Macht eine laufende Gruppe länger als fünf Minuten keinen Fortschritt oder bleibt eine einzelne Datenpunkt-Operation länger als fünf Minuten ausstehend, meldet der Watchdog den Stillstand einmalig und wartet weiter. Dies gilt auch für den ersten Poll einer Gruppe, bevor Werte empfangen wurden. Die Verarbeitung wird fortgesetzt, sobald diese Operationen abgeschlossen sind. Nach einer Stunde ohne Fortschritt kann der Watchdog einen Neustart des Adapters anfordern, und zwar höchstens einmal pro Stunde. Der Zeitstempel des letzten automatischen Neustarts wird in `watchdog-restart.json` im lokalen Datenverzeichnis der Instanz gespeichert, unabhängig von der ioBroker-Datenbank, sodass die Begrenzung auch Neustarts des Prozesses übersteht. Kann dieser Zeitstempel nicht sicher gelesen oder gespeichert werden, wird die automatische Wiederherstellung für diesen Prozess deaktiviert und ein Fehler protokolliert. Ersatz-Polls werden niemals gestartet, solange alte Operationen noch ausstehen.
+
 ## Fehlerbehebung
 
 - **Es wurden keine Zustände erstellt:** Stellen Sie sicher, dass die Datengruppe aktiviert ist, und überprüfen Sie das Debug-Protokoll. Einige Alpha ESS-Systeme unterstützen nicht alle Endpunkte.
@@ -132,6 +138,16 @@ Melden Sie ein Problem bitte mit folgenden Angaben: Adapterversion, Node.js- und
 **Alle Produkt- und Firmennamen sowie Logos sind Marken™ oder eingetragene® Marken ihrer jeweiligen Inhaber. Ihre Verwendung impliziert weder eine Zugehörigkeit zu noch eine Unterstützung durch diese oder verbundene Tochtergesellschaften! Dieses private Projekt wird in der Freizeit betrieben und verfolgt keine geschäftlichen Ziele.**
 
 ## Changelog
+### 4.4.0 (2026-12-07)
+
+- (Gaspode) Hardened shutdown for slow or closed database connections with a shared 500 ms time budget and exactly one unload callback; prevented further writes after shutdown and repeated DB-closed errors while preserving best-effort `0x12` quality updates
+
+### 4.3.0 (2026-12-06)
+
+- (Gaspode) Fixed misleading watchdog warnings and competing state writes during slow database operations
+- (Gaspode) Added polling progress monitoring and recovery after one hour without progress, with automatic restarts limited to once per hour across process restarts
+- (Gaspode) Added `Recent.Battery_power` for API attribute `pbat`
+
 ### 4.2.1 (2026-11-30)
 
 - (Gaspode) Migrated translation files to the short i18n format
@@ -147,14 +163,6 @@ Melden Sie ein Problem bitte mit folgenden Angaben: Adapterversion, Node.js- und
 ### 4.1.0 (2026-02-14)
 
 - (Gaspode) Read and write Household Current (originally described as wallbox current)
-
-### 4.0.0 (2025-11-01)
-
-- (Gaspode) Update dependencies, Node.js version 20 or later is now required
-
-### 3.0.1 (2024-12-22)
-
-- (Gaspode) Optimizations of reading pseudo-realtime power data for slow systems
 
 For older changes, see CHANGELOG_OLD.md.
 

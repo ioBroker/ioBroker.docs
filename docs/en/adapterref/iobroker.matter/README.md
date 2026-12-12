@@ -190,6 +190,7 @@ Tests are located in the `test/` directory and use ts-node for direct TypeScript
 
 ## Changelog
 ### **WORK IN PROGRESS**
+* (@GermanBluefox) Admin shows which states the bridges and devices use (message `getStateUsages`)
 * (@Apollon77) Added custom cluster definitions (controller)
 * (@Apollon77) Fixed raw states of decimal Matter attributes, for example the CO2 concentration, being stored as text (controller)
 * (@GermanBluefox) Added live view, talkback (needs HTTPS or localhost) and snapshots of Matter cameras in the admin (controller)

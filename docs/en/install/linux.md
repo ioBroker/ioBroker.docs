@@ -1,10 +1,10 @@
 ---
 title: Linux
-lastChanged: 05.12.2026
+lastChanged: 11.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/install/linux.md
-hash: MYKodSMy96LEbyG6LMhleUV8ogw4hYBr7F7iXwV5TwE=
+hash: 7cmCHaVeagUtuHsjZZO11sbKadpxJSQ47Sysj9Xvhc8=
 ---
 # Installing ioBroker on Linux
 
@@ -50,7 +50,10 @@ On the start screen, pressing **Enter** is enough; the default settings suit alm
 `curl -sLf https://iobroker.net/install.sh | bash -s -- --classic`.
 Without a terminal, for example in an automated process, the script switches to this output by itself.
 
-**3. Access the interface.** From your own computer under `http://<adresse-des-servers>:8081` The address is that of the ioBroker computer, not... `localhost`, if the browser is running elsewhere.
+**3. Open the user interface.** From your own computer, go to
+`http://<adresse-des-servers>:8081`. The address is that of the ioBroker computer,
+not `localhost`, if the browser runs somewhere else. For how to find it, see
+[I can't find ioBroker on the network](/docs/faq/_020_installation.md).
 
 ## After installation
 

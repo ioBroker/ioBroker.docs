@@ -1,9 +1,10 @@
 ---
+chapters: {"pages":{"en/adapterref/iobroker.sainlogic/README.md":{"title":{"en":"ioBroker.sainlogic"},"content":"en/adapterref/iobroker.sainlogic/README.md"},"en/adapterref/iobroker.sainlogic/docs/en/README.md":{"title":{"en":"Guide: Fields and Cleanup"},"content":"en/adapterref/iobroker.sainlogic/docs/en/README.md"}}}
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.sainlogic/README.md
 title: ioBroker.sainlogic
-hash: v61r9Vy25WFPOpx/CyWdHviNcp68vPrM4/vFn3eFH2I=
+hash: 39SXHJ61I2hPmyI6/y9aD3scxfvKgUrgpaI64IFBRUY=
 ---
 ![Logo](../../../en/adapterref/iobroker.sainlogic/admin/sainlogic.png)
 
@@ -108,6 +109,35 @@ Wenn Sie ein Ecowitt-Gateway mit WFC01-Bewässerungstimern verwenden, geben Sie 
 
 Im Tab 'Unit Settings' können Sie die Anzeigeeinheit für Regen (mm, in), Temperatur (°C, °F), Luftdruck (hPa, inHg, mmHg), Windgeschwindigkeit (km/h, mph, m/s, knots, fpm) und Sonnenstrahlung (lx, W/m²) auswählen. Bestehende Datenpunkte und ihre aktuellen Werte werden umgerechnet, wenn die Einheit geändert wird.
 
+### Empfangene Felder
+
+Der Adapter erfasst jedes Feld, das die Station (Listener, Scheduler und Gateway) sendet, im Zustand `info.fields` als JSON: Quelle (`wunderground`, `ecowitt`, `scheduler`, `gateway`), roher Schlüssel (z. B. `tempf`, `soilmoisture12`), zugeordneter Datenpunkt (`null`, wenn der Adapter das Feld noch nicht kennt), Zielzustände, letzter Wert sowie Zeitpunkt des ersten und letzten Empfangs. Stationsdaten für die Anmeldung (`ID`, `PASSWORD`, `PASSKEY`) werden ohne ihren Wert gespeichert. Der Zustand wird höchstens einmal pro Minute geschrieben.
+
+Parameter des Upload-Protokolls (Wunderground `ID`, `PASSWORD`, `action`, `realtime`, `rtfreq`, Ecowitt `PASSKEY`) sind mit `protocolKey: true` markiert und werden in der Übersicht des Reiters 'Felder' nicht angezeigt. Andere unbekannte Felder werden einmalig auf Info-Ebene protokolliert. Wenn Ihre Station ein Feld sendet, das der Adapter noch nicht unterstützt, hängen Sie bitte den passenden Eintrag aus `info.fields` an ein Issue an.
+
+### Feldeinstellungen
+
+Eine Schritt-für-Schritt-Anleitung für die Reiter 'Felder' und 'Bereinigung' mit häufigen Aufgaben ist auf [Englisch](/#/docs/adapterref/iobroker.sainlogic/docs/en/README.md) und [Deutsch](https://github.com/phifogg/ioBroker.sainlogic/blob/master/docs/de/README.md) verfügbar. Auch die Reiter verlinken darauf.
+
+Im Reiter 'Felder' (erfordert Admin 8 oder neuer) wählen Sie aus, welche Felder in Datenpunkte geschrieben werden:
+
+- **Feldmodus**: 'Alle bekannten Felder erstellen' (Standard, wie in früheren Versionen) oder 'Nur unten aktivierte Felder'.
+- **Kanalgruppen**: Schalten Sie alle aktuellen Werte (`weather.current`), Tageswerte (`weather.daily`) oder Sensor-Batterie- und Signalwerte (`weather.info`) gleichzeitig aus. Eine ausgeschaltete Gruppe hat Vorrang vor den Schaltern der einzelnen Felder. Max- und Min-Werte wählen Sie im Reiter 'Scheduler' aus.
+- **Empfangene Felder**: Eine Übersicht aller Felder in `info.fields` (die Station wird nicht abgefragt), gruppiert nach Kanal, mit Suche und Filter. Jede Zeile hat einen Schalter, den Status unter den aktuellen Einstellungen (auch vor dem Speichern), den Stationsschlüssel, den Zielzustand, den aktuellen Wert und den Zeitpunkt des letzten Empfangs. Felder mit einem gespeicherten Schalter, die nicht mehr empfangen werden, sind ebenfalls aufgelistet.
+- **Benutzerdefinierte Felder**: Felder, die der Adapter noch nicht kennt, können als benutzerdefinierte Felder aktiviert werden. Ein Dialog legt die Art (Temperatur °F, Regen in, Luftdruck inHg, Wind mph, Solar W/m², Luftfeuchtigkeit, Zahl mit Einheit, Text) und den Zieldatenpunkt fest. Die Werte werden wie bei den integrierten Feldern umgerechnet und in den Anzeigeeinheiten dargestellt. Standardmäßig ist der Zieldatenpunkt `weather.custom.<key>`, alternativ können Sie einen beliebigen Datenpunkt innerhalb der Instanz wählen, außerhalb der Kanäle der integrierten Felder.
+
+Das Ausschalten eines Feldes stoppt nur die Aktualisierung. Vorhandene Datenpunkte bleiben erhalten, bis sie im Reiter 'Bereinigung' gelöscht werden.
+
+### Bereinigung
+
+Der Reiter 'Bereinigung' findet Datenpunkte, die der Adapter nicht mehr schreibt, und löscht sie nach Bestätigung:
+
+- **Ausgeschaltet**: Die Kanalgruppe, das Feld oder das benutzerdefinierte Feld ist im Reiter 'Felder' ausgeschaltet, oder die Max-/Min-Werte werden vom Scheduler nicht abgefragt (Scheduler oder die passende Option 'Get … Values' ist ausgeschaltet).
+- **Nicht aktualisiert / nie aktualisiert**: Seit mehr als 'Tage ohne Aktualisierung' (Standard 30) gibt es keinen neuen Wert.
+- **Keine Felddefinition**: Datenpunkte von Feldern, die der Adapter nicht mehr unterstützt, z. B. der alte Datenpunkt eines benutzerdefinierten Feldes, dessen Zieldatenpunkt geändert wurde.
+
+Die Suche verwendet die gespeicherten Einstellungen der laufenden Instanz. Die eigenen Datenpunkte des Adapters in `info` (z. B. `info.fields`) werden nie aufgelistet. Datenpunkte mit Einstellungen anderer Adapter (z. B. History, angezeigt in der Spalte 'Verwendet von') werden nicht automatisch ausgewählt. 'Ausgewählte Datenpunkte löschen' sucht erneut und löscht nur ausgewählte Datenpunkte, die noch veraltet sind. Beim Löschen eines Datenpunkts werden sein Wert und seine Einstellungen entfernt. Aufgezeichnete History-Daten und Skripte bleiben an die alte ID gebunden.
+
 ## Stationsspezifische Informationen
 
 ### Froggit DP1500
@@ -132,44 +162,36 @@ Danksagung geht an: lemuba, StrathCole, Glasfaser, Latzi: für das unermüdliche
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 2.1.0 (2026-12-09)
+- Tab 'Fields': new overview of all received fields with a switch, status, target state and live value, grouped by channel, with search and filter; the status follows the settings of the tab before saving. It replaces the field table and the button 'Load received fields'; fields that are not received any more but have a switch setting are listed, too. Saved switches are kept
+- Unknown keys are stored as custom fields directly in the overview: switch them on, kind and unit in a dialog; the tab 'Custom fields' and its button 'Load unknown fields' are removed, saved custom fields are kept. The link to report a new field is in the tab 'Fields' now
+- Custom fields can be written to a target state of your choice inside the instance (not in the channels of the built-in fields); the old state stays and is offered in the tab 'Cleanup'
+- Guide (`docs/`) updated for the overview and custom fields, new screenshots
+- Requires admin 8 or newer (the overview is a React component)
+
+### 2.0.1 (2026-12-09)
+- Tab 'Cleanup': the buttons 'Select all' and 'Deselect all' take the full width on very small screens (repochecker W5508)
+
+### 2.0.0 (2026-12-06)
+- New tab 'Fields': choose which fields are written (all known fields or only fields enabled in a table), switch off whole channel groups and load the received fields into the table
+- New tab 'Custom fields': fields the adapter does not know yet can be written to own states in `weather.custom`, with a kind (temperature °F, rain in, pressure inHg, wind mph, solar W/m², humidity, number with unit, text) that follows the display units like the built-in fields; units for numbers can be picked from the units of the built-in fields or entered freely
+- New tab 'Cleanup': find and delete states that are switched off, outdated or no longer defined and were not updated for a given number of days; buttons to select or deselect all states of the list
+- New state `info.fields` lists every field received from the station, including fields the adapter does not support yet, with a suggestion how to store them
+- Guide for the tabs 'Fields', 'Custom fields' and 'Cleanup' in English and German (`docs/`), linked from the admin; issue form for reporting new fields, linked from the tab 'Custom fields'
+- Admin settings are translated into all languages; unused translation keys of the old admin page removed
+- Particulate matter states (`pm25_co2`, `pm10_co2`, `pm25_24h_co2`, `pm10_24h_co2`) use the unit `µg/m³` instead of `ug/m3`; existing states are updated with their next value
+- Wunderground protocol: the station time (`dateutc`) is now written to `info.dateutc` like for Ecowitt
+- Display unit mph now uses the exact factor 1.60934 like the listener conversion
+- (@GermanBluefox) The used listener port is reported to js-controller 8, which warns when a port is used twice
+- Removed the unmaintained `expr-eval` dependency (security alerts without a fix); unit conversions are plain functions now
+
+### 1.6.1 (2026-12-04)
+- Removed empty min/max limits stored by 1.3.0 (e.g. `soilad`), which caused "greater than max null" warnings on every update (#395)
+- Raised the solar radiation plausibility limit to 250000 lx so real readings above 200000 lx are accepted; the saturated value 300000 lx is still rejected (#395)
+
 ### 1.6.0 (2026-11-30)
 - Updated binary-parser to 3.0.0; Node.js 22.12 or newer is required now
 - Listener: values the station reports as -9999 for sensors that are not connected are discarded instead of producing warnings on every update (#171)
-
-### 1.5.0 (2026-11-28)
-- Fixed values being rejected as out of range when a non-default display unit is used (e.g. temperatures above 80 °F, wind speeds above 1000 fpm). Limits are now converted to the display unit and updated on existing datapoints, also when the unit setting is changed
-- Scheduler: values the station reports as "no value" (e.g. UV raw 0xffff) are discarded
-- Tightened plausibility limits for UV raw and solar radiation, added limits for 24h rain, yearly piezo rain, total rain and VPD
-- New datapoints are created with the configured display unit right away
-- mmHg can now be selected as pressure unit; inHg is shown with 2 decimals
-- Fixed names of event and hourly rain datapoints
-- Removed the unused UV unit setting
-- Type checking (tsc) is now part of CI
-
-### 1.4.0 (2026-11-28)
-- #379 Added WS3900A Ecowitt listener fields: rain of the last 24h (last24hrain), VPD, console battery voltage, heap and interval
-- Added heat index (heatindex) to current and max values in scheduler mode
-- Fixed missing scheduler values: time of daily max UV index (uvi_time) and daily min relative pressure
-- Fixed rain display in inches: values are now shown with 2 decimals; small amounts were previously rounded to 0
-- Fixed swapped units of the water leak distance (depth_ch, now mm) and the leak sensor battery (ldsbatt, now V). Existing datapoints are corrected automatically
-- water_action (WFC01 gateway) is now read-only: writing was never implemented and had no effect. Existing datapoints are switched to read-only automatically
-- Temperature unit changes are now also applied to numbered channels (e.g. temp1 - temp8)
-- Listener: ignores invalid forward URLs instead of failing, no longer forwards internal fields, limits request size to 1 MB and shuts down cleanly
-- Scheduler: handles responses split over several TCP packets, adds a 10 s connection timeout and no longer queries a gateway when no gateway address is set
-- Improved stability: fewer database lookups per update, no more errors for unknown fields, failed gateway requests are logged instead of crashing
-- Updated dependencies
-
-### 1.3.0 (2026-11-10)
-- #331 Added WH51 raw soil moisture AD values (soilad1 - soilad16)
-- #319 Added WH52 / DP110 soil sensor (moisture, temperature, EC, AD values, battery)
-- Added WN20 rain gauge battery voltage (wn20batt)
-- Fixed channel numbers 10 and higher being mapped to the wrong channel (e.g. soilmoisture12 overwrote channel 2)
-- Restored automated npm deploy via trusted publishing
-- Updated @iobroker/testing to 6.3.1
-
-### 1.2.12 (2026-11-02)
-- #374 Change type if info
-- Dependabot updates
 
 ## License
 

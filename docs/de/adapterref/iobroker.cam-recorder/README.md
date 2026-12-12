@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.cam-recorder/README.md
 title: ioBroker.cam-recorder
-hash: kbpQRcl48l326BMgFB0dz+p4cH0518t7Cmpen3jSUkg=
+hash: WF+KTAnZT97YukNr8znVt8mUgcsklMlCkV03GMn0tZk=
 ---
 ![Logo](../../../en/adapterref/iobroker.cam-recorder/admin/cam-recorder.png)
 
@@ -110,7 +110,7 @@ Ein **Profil** legt fest, wohin ein Ergebnis geht und was gesendet wird. Trigger
 | Beispiel  | Instanz des Messaging-Adapters, z. B. `telegram.0`, `max.0`, `email.0` (siehe die Tabelle unten)                                          |
 | Empfänger | Optional, in der Form, die der Adapter erwartet; leer = der Standard dieses Adapters                                                      |
 | Anhang    | _Alles_ (Schnappschüsse, Clips, Zeitraffervideos), _Nur Schnappschuss_, _Nur Clip_ oder _Nur Text_                                        |
-| KI        | Nur für ein Profil mit Kriterien auf dem Reiter _KI-Prüfung_: wie es die Prüfung verwendet (siehe [KI-Prüfung](#ai-check))                |
+| AI        | Nur für ein Profil mit Kriterien auf dem Reiter _KI-Prüfung_: wie es die Prüfung verwendet (siehe [KI-Prüfung](#ai-check))                |
 | Text      | Beschriftung: `{camera}`, `{date}`, `{time}`, `{description}` und `{matches}` werden ersetzt, das Datum im Format der Systemeinstellungen |
 | Vorlage   | Optionale JSON-Nachricht für Adapter ohne eingebautes Format oder um das eingebaute zu ersetzen (siehe unten)                             |
 
@@ -354,6 +354,7 @@ Pro Kamera unter `cam-recorder.0.cameras.<camera>`:
 | `lastError`          | Text des letzten Fehlers, nach einem Erfolg leer     |
 | `description`        | Was die KI-Prüfung im neuesten Snapshot gesehen hat  |
 | `reachable`          | Online (siehe _Online or offline_)                   |
+| `unreachable`        | Umkehrung von `reachable` (Typerkennung)             |
 | `prebuffer`          | `off`, `starting`, `running` oder `restarting`       |
 | `timelapse`          | Button: Timelapse-Video jetzt erstellen              |
 | `lastTimelapse`      | Pfad des neuesten Timelapse-Videos                   |
@@ -393,6 +394,30 @@ on({ id: 'doorbird.0.Doorbell.1.trigger', change: 'any' }, () => {
 
 `profiles: 'Me, Father'` (oder eine Liste) sendet das Ergebnis über diese Profile des Tabs _Send_. Das Verhalten der Version 0.4.x funktioniert weiterhin: `telegram: true` sendet über jedes aktive Profil, `recipients: 'Father'` nur über diese. Hat ein Profil der Nachricht ein Kriterium des Tabs _AI check_, wird der Snapshot zusätzlich geprüft (siehe _AI check_), und die Antwort enthält `description`. `pre` begrenzt die Sekunden vor dem Ereignis (höchstens der für die Kamera eingestellte Wert, `0` = keine Voraufnahme für diesen Clip). `duration` ist immer die Zeit nach dem Ereignis, und das `duration` der Antwort ist der gesamte Clip.
 
+### Gemeinsame Kamerabefehle
+
+Der Adapter beantwortet außerdem die Kamerabefehle des [gemeinsamen Befehlskatalogs](https://github.com/ioBroker/ioBroker.assistant/blob/main/HELP.md) der ioBroker-Adapter, sodass ioBroker.assistant, KI-Agenten und Skripte jeden Kameraadapter gleich behandeln können. Diese Befehle haben vollständige Namen, werden niemals über die Profile gesendet und sind in der Antwort von `help` mit `standard` gekennzeichnet. Die oben genannten Befehle bleiben unverändert.
+
+| Befehl              | Nachricht                                | Antwort                                                                        |
+| ------------------- | ---------------------------------------- | ------------------------------------------------------------------------------ |
+| `camera.getCameras` | –                                        | `{ cameras: [{ id, name, room?, online? }] }`                                  |
+| `camera.snapshot`   | `{ camera, width?, height?, fileName? }` | `{ data, contentType, time }`, `data` = das JPG als Base64                     |
+| `camera.record`     | `{ camera, seconds?, preSeconds? }`      | `{ file, contentType, seconds, time, camera }`, sobald der MP4-Clip fertig ist |
+| `camera.getClip`    | `{ camera? }`                            | der neueste Clip (der Kamera oder aller Kameras), wie bei `camera.record`      |
+
+- `camera` ist die ID oder der Name; Groß- und Kleinschreibung spielen keine Rolle. Ein exakter Name hat Vorrang vor einem Teil eines Namens.
+- Bei `fileName` wird der Schnappschuss als `cam-recorder.0.storage/<fileName>` gespeichert und die Antwort lautet `{ file, contentType }`. Ein Messenger sendet ihn als `iobfile://cam-recorder.0.storage/<fileName>`. `height` wird ignoriert, das Bild behält seine Proportionen.
+- Videos werden niemals als Daten gesendet: Der Clip wird in `cam-recorder.0.storage/<camera>.mp4` abgelegt, und `file` benennt ihn. Ein Clip von mehr als etwa 10 s wird sofort mit `{ ok: true, pending: true }` beantwortet; rufen Sie ihn mit `camera.getClip` ab, wenn er fertig ist.
+- Fehler: `{ error, reason }` mit `NOT_FOUND` oder `AMBIGUOUS` (und `candidates`, die Kameranamen), `NOT_CONNECTED` (die Kamera ist offline), `BAD_REQUEST`, `NOT_SUPPORTED` oder `TOO_LARGE` (ein Clip größer als 25 MB).
+
+```js
+sendTo('cam-recorder.0', 'camera.snapshot', { camera: 'front door', fileName: 'door.jpg' }, result => {
+    if (!result.error) {
+        sendTo('telegram.0', 'send', { text: `iobfile://${result.file}` });
+    }
+});
+```
+
 ## Sicherheitshinweise
 
 - Kamerapasswörter werden verschlüsselt im Instanzobjekt gespeichert, und die Kameraliste ist für andere Adapter nicht lesbar (`protectedNative`).
@@ -413,6 +438,18 @@ Der Adapter steht unter der MIT-Lizenz. Die mitgelieferte ffmpeg-Binärdatei sta
     ### **WORK IN PROGRESS**
 -->
 
+### 0.9.1 (2026-12-10)
+
+- (sadam6752-tech) New state `cameras.<camera>.unreachable` with the role `indicator.maintenance.unreach`
+  (the inverse of `reachable`, whose role is deprecated) for the type detector of vis and iot
+
+### 0.9.0 (2026-12-08)
+
+- (sadam6752-tech) Shared camera commands of the ioBroker command catalog: `camera.getCameras`, `camera.snapshot`
+  (picture as base64 or as a file of the adapter), `camera.record` and `camera.getClip` (videos as a file of the
+  adapter), marked with `standard` in `help`; the old commands are unchanged
+- (sadam6752-tech) Development: @iobroker/testing 6.3.4 for the tests with js-controller 8
+
 ### 0.8.6 (2026-11-23)
 
 - (sadam6752-tech) Pre-recording: while the buffer restarts, a clip still takes the seconds before the event from the
@@ -429,17 +466,6 @@ Der Adapter steht unter der MIT-Lizenz. Die mitgelieferte ffmpeg-Binärdatei sta
 - (sadam6752-tech) Cameras: column _Online state_ and a login for UniFi Protect, so a camera behind an NVR shows
   offline when it is off (the TCP check only reached the NVR)
 - (sadam6752-tech) Devices: _Record video_ and _Snapshot_ are greyed out on the card of an offline camera
-
-### 0.8.3 (2026-11-15)
-
-- (sadam6752-tech) AI check: a daily report (_Report_), written by pi-agent from what its checks saw since the last
-  one, sent through chosen profiles; state `report.send` and command `report`
-
-### 0.8.2 (2026-11-15)
-
-- (sadam6752-tech) AI check: the new column _AI_ of the tab _Send_ lets a profile with criteria get the files only on a
-  match or wait for the check and get one message with the description; `{description}` and `{matches}` in the text.
-  The default keeps the files at once plus the extra message
 
 Older changes are in CHANGELOG_OLD.md.
 

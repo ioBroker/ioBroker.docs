@@ -107,6 +107,7 @@ Widget set `dwd`, widget `DWD warnings`.
 | --- | --- |
 | **Layout** | `Full warning` — headline, description, period and instruction. `Compact` — one line with the short warning text. |
 | **Instance** | which `dwd` instance to read |
+| **Source** | `Region (district)` — the warnings under `dwd.0.warning…`. `Warncell (municipality)` — the warnings of the warncell configured in the adapter, under `dwd.0.warncell.warning…`. Default `Region (district)`. |
 | **Warning** | number of the warning. `0` is the most severe one (channel `warning`), `1` means `warning1` and so on. |
 | **Time format** | how begin and end are printed. Placeholders: `YYYY`, `YY`, `MM`, `DD`, `hh`, `mm`, `ss`. Default `DD.MM hh:mm`. Only in the full layout. |
 | **Show instruction** | shows `instruction` — the recommendation of the DWD. It is often empty. Only in the full layout. |

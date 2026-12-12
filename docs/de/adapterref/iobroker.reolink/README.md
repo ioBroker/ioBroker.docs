@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.reolink/README.md
 title: ioBroker.reolink
-hash: mcmyT3Z8WQBkYnCIcnHWnPd7v+7ziMg+rwuym75+aqE=
+hash: v2DgywtTwC51JIIcFH1uyT/U+Ul6iUs94OCQS+UNQMA=
 ---
 ![Logo](../../../en/adapterref/iobroker.reolink/admin/reolink.png)
 
@@ -13,7 +13,7 @@ hash: mcmyT3Z8WQBkYnCIcnHWnPd7v+7ziMg+rwuym75+aqE=
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/reolink-stable.svg)
 ![Abhängigkeitsstatus](https://img.shields.io/david/aendue/iobroker.reolink.svg)
 ![NPM](https://nodei.co/npm/iobroker.reolink.png?downloads=true)
-![Test und Freigabe](https://github.com/aendue/ioBroker.reolink/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/aendue/ioBroker.reolink/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.reolink
 
@@ -112,12 +112,12 @@ Akkubetriebene Kameras (Argus PT, Argus 3 Pro, ...) verwenden ein proprietäres 
 
 **Der Akku entlädt sich im Betrieb schnell!** Der Adapter verwendet eine automatische Deaktivierungsstrategie:
 
-- ** `streams.enable` ** (Boolescher Wert) — RTSP-Streaming aktivieren/deaktivieren
+- ** `streams.enable` ** (boolean) - Aktiviert/deaktiviert den RTSP-Stream
   - Standard: `false` (Aus = Batteriesparmodus)
   - Automatische Deaktivierung nach 30 Sekunden (konfigurierbar)
   - Der Stream pausiert automatisch, wenn kein Client verbunden ist.
 
-- ** `mqtt.enable` ** (Boolesch) — MQTT-Integration für Bewegungs-/Batterie-/Flutlicht-/PIR-Sensoren aktivieren
+- ** `mqtt.enable` ** (boolean) - Aktiviert die MQTT-Integration für Bewegung/Batterie/Flutlicht/PIR
   - Erforderlich für Statusaktualisierungen und Flutlicht-/PIR-Steuerung
   - Automatische Deaktivierung nach konfigurierbarem Timeout (Batterieschutz)
   - Broker in den Adaptereinstellungen konfigurieren
@@ -136,13 +136,13 @@ Akkubetriebene Kameras (Argus PT, Argus 3 Pro, ...) verwenden ein proprietäres 
 | `query.battery`          | Taste           | W   | Akkuladestand über die NeoLink-Befehlszeile abfragen                                      |
 | `query.preview`          | Taste           | W   | Snapshot über RTSP erfassen                                                               |
 | `ptz.preset`             | Nummer          | R/W | Kamera auf gespeicherte Voreinstellungsposition bewegen (0–9)                             |
-| `ptz.up/down/left/right` | boolescher Wert | R/W | Zum Bewegen gedrückt halten (`true` =Start, `false` =Stopp)                                |
+| `ptz.up/down/left/right` | boolescher Wert | R/W | Zum Bewegen gedrückt halten (`true` =Start, `false` =Stopp)                               |
 | `ptz.speed`              | Nummer          | R/W | PTZ-Bewegungsgeschwindigkeit (1–100, Standardwert 32)                                     |
 | `status.motion`          | boolescher Wert | R   | Bewegung erkannt (via MQTT)                                                               |
 | `status.battery_level`   | Nummer          | R   | Akkustand in % (über Neolink CLI, periodisch)                                             |
 | `snapshotImage`          | Zeichenkette    | R   | Letzte Momentaufnahme (base64, Daten-URI)                                                 |
-| `snapshotStatus`         | Zeichenkette    | R   | Momentaufnahmestatus: `idle` /`capturing` /`success` / `error`                             |
-| `info.neolink_status`    | Zeichenkette    | R   | NeoLink-Prozessstatus: `stopped` /`running`                                                |
+| `snapshotStatus`         | Zeichenkette    | R   | Momentaufnahmestatus: `idle` /`capturing` /`success` / `error`                            |
+| `info.neolink_status`    | Zeichenkette    | R   | NeoLink-Prozessstatus: `stopped` /`running`                                               |
 
 ### PTZ-Steuerung
 
@@ -199,10 +199,10 @@ Steuerungsthemen (vom Adapter an die Kamera gesendet):
 | --------------------------------------- | --------------------------------------------------------------------------------------- |
 | "Kamera-UID erforderlich"               | UID aus der Reolink-App eingeben → Geräteinformationen                                  |
 | "libgstrspserver nicht gefunden"        | `sudo apt install gstreamer1.0-rtsp`                                                    |
-| Stream kann keine Verbindung herstellen | Aktivieren `streams.enable` Warten Sie ca. 5 Sekunden, bis Neolink startet.              |
-| Snapshot schlägt fehl                   | Installieren Sie ffmpeg: `sudo apt install ffmpeg`                                       |
+| Stream kann keine Verbindung herstellen | Aktivieren `streams.enable` Warten Sie ca. 5 Sekunden, bis Neolink startet.             |
+| Snapshot schlägt fehl                   | Installieren Sie ffmpeg: `sudo apt install ffmpeg`                                      |
 | Flutlicht/PIR reagiert nicht            | MQTT startet automatisch – warten Sie nach dem Umschalten etwa 3 Sekunden.              |
-| MQTT `NotAuthorized`                     | Broker-Zugangsdaten prüfen; Neolink verwendet `credentials = ["user", "pass"]` Format    |
+| MQTT `NotAuthorized`                    | Broker-Zugangsdaten prüfen; Neolink verwendet `credentials = ["user", "pass"]` Format   |
 | Der Akku entlädt sich schnell           | Streaming deaktivieren, wenn nicht verwendet; MQTT nur für Bewegungserkennung verwenden |
 | PTZ reagiert nicht                      | Jeder PTZ-Befehl benötigt ca. 2 Sekunden (P2P-Kameraanmeldung) – das ist normal.        |
 
@@ -213,11 +213,11 @@ Kabelgebundene Reolink-Türklingeln nutzen die standardmäßige HTTP-API plus ON
 | Zustand                     | Typ             | R/W | Beschreibung                                                                                                   |
 | --------------------------- | --------------- | --- | -------------------------------------------------------------------------------------------------------------- |
 | `sensor.visitor.state`      | boolescher Wert | R   | Türklingelknopf gedrückt (Klingeln) — übermittelt über ONVIF-Ereignis (automatische Löschung nach 10 Sekunden) |
-| `sensor.visitor.support`    | boolescher Wert | R   | Ob die Kamera meldet `visitor` KI-Typisierung via HTTP (modellabhängig)                                         |
-| `doorbell.audioFileList`    | Zeichenkette    | R   | JSON-Liste der gespeicherten Audiodateien (`id`, `fileName`, ...) für schnelle/automatische Antworten         |
-| `doorbell.quickReplyPlay`   | Nummer          | W   | Schreiben Sie eine Audiodatei `id` um diese Nachricht über die Türklingel abzuspielen                           |
+| `sensor.visitor.support`    | boolescher Wert | R   | Ob die Kamera meldet `visitor` KI-Typisierung via HTTP (modellabhängig)                                        |
+| `doorbell.audioFileList`    | Zeichenkette    | R   | JSON-Liste der gespeicherten Audiodateien (`id`, `fileName`, ...) für schnelle/automatische Antworten          |
+| `doorbell.quickReplyPlay`   | Nummer          | W   | Schreiben Sie eine Audiodatei `id` um diese Nachricht über die Türklingel abzuspielen                          |
 | `doorbell.autoReplyEnabled` | boolescher Wert | R/W | Automatische Antwort bei Klingeln aktivieren/deaktivieren.                                                     |
-| `doorbell.autoReplyFileId`  | Nummer          | R/W | Audiodatei `id` Als automatische Antwort abgespielt (siehe `doorbell.audioFileList`)                            |
+| `doorbell.autoReplyFileId`  | Nummer          | R/W | Audiodatei `id` Als automatische Antwort abgespielt (siehe `doorbell.audioFileList`)                           |
 | `doorbell.autoReplyTimeout` | Nummer          | R/W | Sekunden nach dem Klingeln, bevor die automatische Antwort ausgelöst wird                                      |
 
 Suchen Sie die verfügbaren Datei-IDs in `doorbell.audioFileList` Verwenden Sie dann diese ID für `doorbell.quickReplyPlay` oder `doorbell.autoReplyFileId` Die
@@ -229,6 +229,16 @@ Bei den meisten Reolink-Türklingeln ist das Drücken des Klingelknopfes **nicht
 - Erfordert, **dass ONVIF auf der Kamera aktiviert ist** (Reolink-App → Einstellungen → Netzwerk → Erweitert → ONVIF).
 - Den **ONVIF-Port** in der Adapterkonfiguration festlegen (Reolink-Standardeinstellung: `8000`).
 - Es wird kein eingehender Port/Webhook auf dem ioBroker-Host benötigt – der Adapter fragt die Kamera regelmäßig ab.
+
+### Automatische ONVIF-Ereignisse
+
+Für jede Kamera, die nicht batteriebetrieben ist, versucht der Adapter automatisch, ONVIF-PullPoint-Ereignisse zu nutzen. Ein Aktivierungsschalter ist dafür nicht erforderlich. Ist ONVIF nicht verfügbar, arbeitet der Adapter mit API-Polling weiter und versucht im Hintergrund erneut, die ONVIF-Verbindung herzustellen. Dies gilt auch dann, wenn ONVIF auf einer Kamera erst aktiviert wird, während der Adapter bereits läuft.
+
+Die Zustände für Bewegung, Person, Fahrzeug, Hund/Katze und Gesichtserkennung werden anhand bekannter ONVIF-Topics sofort aktualisiert. Türklingen-Kameras nutzen dieselbe Verbindung für Besucher- und Klingelereignisse. Die API-Abfragen für Bewegung und KI bleiben bei einer funktionierenden ONVIF-Verbindung als langsamere periodische Synchronisierung bestehen und kehren bei einer gestörten Verbindung zum normalen Abfrageintervall zurück.
+
+Es werden nur Ereignisse berücksichtigt, die einen gültigen Zustand und eine eindeutige Quelle haben, die dem konfigurierten Kanal der Kamera entspricht. Ereignisse von anderen Kanälen oder mit fehlenden bzw. ungültigen Quell- oder Zustandsdaten verringern das API-Polling nicht. Nach einer Wiederverbindung muss jeder Ereignistyp erneut bestätigt werden, bevor sein Polling reduziert wird.
+
+Der Flutlicht-Zustand, die Helligkeit, der Lichtmodus und andere Werte ohne bestätigte ONVIF-Ereignisse behalten jederzeit ihr normales API-Abfrageintervall.
 
 ---
 
@@ -255,6 +265,9 @@ Reolink Video-Türklingel PoE (D340P)
 -->
 ### **WORK IN PROGRESS**
 * (Gaspode69) Keep white LED states in sync during API refresh
+* (Gaspode69) Automatically use ONVIF events for motion and AI states with API polling fallback and resync
+* (Gaspode69) Retry ONVIF discovery at runtime so enabling it on a running camera is detected automatically
+* (sadam6752-tech) Fix "Cannot read properties of undefined (reading 'state')" in motion polling: query GetMdState via POST and check the answer (#297)
 
 ### 1.4.3 (2026-10-27)
 * (@GermanBluefox) Doorbell support: ring detection via ONVIF events (`sensor.visitor.state`), quick reply and auto reply (enable via "Doorbell camera" in config; requires ONVIF enabled on the camera)

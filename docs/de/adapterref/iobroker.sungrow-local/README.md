@@ -4,316 +4,198 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.sungrow-local/README.md
 title: ioBroker.sungrow-local
-hash: TsRWp83YMILwz2u2/BFGcw4xdXE422Ab/7q3DdK7ijI=
+hash: Tb2AOBfgnIooy3R/S1bnG4NfUNIM1miDKP3O1aKdS28=
 ---
 ![Logo](../../../en/adapterref/iobroker.sungrow-local/admin/sungrow-local.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.sungrow-local.svg)
 ![Testen und Release](https://github.com/SmarthomeElektroniker/ioBroker.sungrow-local/actions/workflows/test-and-release.yml/badge.svg)
 
-# IoBroker.sungrow-local
-*Lesen Sie dies in einer anderen Sprache: [Deutsche Kurzbeschreibung](/#/docs/adapterref/iobroker.sungrow-local/README_de.md).*
+# ioBroker.sungrow-local
 
-Verbindet einen <b>Sungrow-Hybrid-Wechselrichter</b> (entwickelt mit einem SH20T) und dessen <b>Batterie</b> (SBH-Serie, z. B. SBH400) über das Kommunikationsmodul <b>WiNet-S2</b> per <b>Modbus TCP</b> mit ioBroker, lokal und ohne iSolarCloud.
+_Lesen Sie dies in einer anderen Sprache: [Deutsche Kurzbeschreibung](/#/docs/adapterref/iobroker.sungrow-local/README_de.md) ._
 
-Hersteller: [Sungrow Power Supply Co., Ltd.](https://www.sungrowpower.com/en) - Hybrid-Wechselrichter der SH-Serie (z. B. SH-RT), Batterien und das Kommunikationsmodul WiNet-S2: [Produktübersicht](https://en.sungrowpower.com/products).
+Verbindet einen **Sungrow-Hybrid-Wechselrichter** (entwickelt mit einem SH20T) und dessen **Batterie** (Serie SBH, z. B. SBH400) über das Kommunikationsmodul **WiNet-S2** per **Modbus TCP** mit ioBroker - lokal, ohne iSolarCloud.
+
+Hersteller: [Sungrow Power Supply Co., Ltd.](https://www.sungrowpower.com/en) - Hybrid-Wechselrichter der Serie SH (z. B. SH-RT), Batterien und das Kommunikationsmodul WiNet-S2: [Produktübersicht](https://en.sungrowpower.com/products).
 Dieser Adapter ist ein unabhängiges Projekt (siehe [Marke](#trademark)).
 
-Der Adapter wurde als Ersatz für eine generische `ioBroker.modbus`-Instanz geschrieben, die dieselben Register ausliest.
-Er behält die Datenpunkt-IDs einer solchen Instanz bei, sodass vorhandene Skripte, Visualisierungen und Historien-Einstellungen mit einer einfachen Textersetzung übernommen werden können (siehe [Migration](#migration-from-iobrokermodbus)).
+Der Adapter wurde als Ersatz für eine generische `ioBroker.modbus`-Instanz entwickelt, die dieselben Register auslas. Er behält die Datenpunkt-IDs einer solchen Instanz bei, sodass bestehende Skripte, Visualisierungen und Verlaufseinstellungen durch einfaches Textersetzen übernommen werden können (siehe [Migration](#migration-from-iobrokermodbus)).
 
-## Warum noch ein Modbus-Adapter?
-Der WiNet-S2 ist ein Modbus-TCP-↔-RTU-Gateway: Jede Anfrage landet auf einem einzigen RS485-Bus, den der Wechselrichter (Unit 1) und die Batterie (Unit 2) gemeinsam nutzen. Die Batterie ist langsam - der WiNet gibt ihr ein *Anweisungsintervall* von 5000 ms vor, während dessen der Bus blockiert ist. Mit einer generischen Modbus-Instanz führt das zu Folgendem:
+## Warum ein weiterer Modbus-Adapter?
 
-- ein Abfrageintervall für alles - entweder sind die Leistungswerte langsam oder die Batterieanfragen laufen in eine Zeitüberschreitung,
-- jeder Timeout trennt die gesamte TCP-Verbindung; nach dem Wiederverbinden fehlen für etwa eine Minute alle PV-Werte,
+Das WiNet-S2 ist ein Modbus-TCP-↔-RTU-Gateway: Jede Anfrage landet auf einem gemeinsamen RS485-Bus, der von Wechselrichter (Unit 1) und Batterie (Unit 2) genutzt wird. Die Batterie ist langsam - das WiNet gibt ihr ein _Befehlsintervall_ von 5000 ms, während dieser Zeit ist der Bus blockiert. Mit einer generischen Modbus-Instanz führt das zu:
+
+- einem Abfrageintervall für alles - entweder sind die Leistungswerte langsam oder die Batterieanfragen laufen in Zeitüberschreitungen,
+- jede Zeitüberschreitung bricht die gesamte TCP-Verbindung ab; nach dem Wiederverbinden fehlen alle PV-Werte etwa eine Minute lang,
 - Schreibvorgänge, die auf den blockierten Bus treffen, werden verworfen und sehen so aus, als hätte der Wechselrichter sie ignoriert.
 
-## Funktionen
-- **Genau eine TCP-Verbindung** zum WiNet-S2. Alle Anfragen werden in eine Warteschlange gestellt und strikt nacheinander gesendet,
+## Merkmale
 
-mit einer konfigurierbaren Mindestpause zwischen ihnen.
-
-- **Poll-Gruppen** mit eigenem Intervall, Timeout für Anfragen und optionaler Pause nach jeder Anfrage. Standardwerte
-
-(gemessen auf einer Referenzinstallation): `live` 5 s, `energy` 60 s, `control` 60 s, `battery` 120 s mit Timeout 15000 ms und einer Pause von 5000 ms. Kürzere Werte werden in der Admin-Oberfläche rot markiert (nur als Warnung).
-Blöcke werden wie in ioBroker.modbus gebildet (max. Blockgröße / max. Lücke), jedoch pro Gruppe.
-
-- **Ein Timeout lässt nur den eigenen Block fehlschlagen.** Die Verbindung wird erst nach N aufeinanderfolgenden Fehlern neu aufgebaut
-
-(Standard 3) oder wenn das Gateway den Socket schließt; erst dann wird `info.connection` zu `false`. Modbus-Exceptions zählen als Antwort.
-
-- **Priorisierte Schreibvorgänge:** Holding-Register werden vor der nächsten Leseanforderung geschrieben (FC6; mit
-
-*Write Multiple Registers nicht verwenden* auch bei 32-Bit-Werten) und sofort zurücklesen. `ack=true` wird nur mit dem bestätigten Wert gesetzt - auch dann, wenn derselbe Wert erneut geschrieben wurde.
-
-- **Schreibgeschützter Modus** (Schreibvorgänge ablehnen und den Datenpunkt zurücksetzen), z. B. für die ersten Tage nach einer Migration.
-- **Unveränderte Schreibvorgänge überspringen** (standardmäßig aktiviert, 0.6.0): ein Befehl, dessen Wert das Gerät bereits meldet (gleicher Rohwert
-
-Wert nach Faktor/Offset, abgefragtes Register, Wert nicht älter als zwei Abfrageintervalle + 10 s) wird nicht über das WiNet gesendet; der Datenpunkt wird trotzdem mit `ack=true` bestätigt. Sungrow rät davon ab, RW-Register über das WiNet häufig zu beschreiben.
-
-- **Schreibzähler pro Register** (0.6.0) unter `info.write.registers.<register>.*` (Befehle und bestätigte
-
-schreibt, heute und insgesamt) und eine Warnung pro Register und Tag bei mehr als N Befehlen (Standard 50) - so werden Skripte, die dauernd schreiben, sichtbar.
-
-- **Register für Batteriesteuerung und Wallbox** (0.6.0, experimentell, **standardmäßig deaktiviert**) - siehe
-
-  [Batteriesteuerung](#battery-control-experimental) und [Wallbox](#wallbox-experimental).
-
-- **Klartext und Grenzwerte** pro Register (`states` als `value:text;value:text`, `min`, `max`). Ein Schreibvorgang außerhalb
-
-Diese Grenzwerte werden als Warnung protokolliert und trotzdem gesendet.
-
-- **Diagnosedaten pro Gruppe** unter `info.groups.<group>.*`: Antwortzeit, letzter Erfolg, letzter Fehler,
-
-Anfragen/Timeouts/Fehler/übersprungene Runden heute und Timeouts/Fehler insgesamt; schreibt unter `info.write.*`.
-
-- **Heartbeat** pro Gruppe: `lastRound` (Zeitstempel jeder vollständigen Runde, auch ohne Wertänderungen),
-
-`roundDuration` und `lastRoundText`, sowie `info.lastValueUpdate`. Registerwerte werden nur bei einer Änderung geschrieben, daher ist ein alter Zeitstempel an einem Register kein Fehler - ein hängender Bus zeigt sich in `lastRound`.
-
+- **Genau eine TCP-Verbindung** zum WiNet-S2. Alle Anfragen werden in eine Warteschlange gestellt und strikt nacheinander gesendet, mit einer konfigurierbaren Mindestpause dazwischen.
+- **Abfragegruppen** mit eigenem Intervall, eigenem Anfrage-Timeout und optionaler Pause nach jeder Anfrage. Standardwerte (auf einer Referenzinstallation gemessen): `live` 5 s, `energy` 60 s, `control` 60 s, `battery` 120 s mit Timeout 15000 ms und einer Pause von 5000 ms. Kürzere Werte werden in der Admin-Oberfläche rot markiert (nur als Warnung). Blöcke werden wie bei ioBroker.modbus gebildet (maximale Blockgröße / maximale Lücke), jedoch pro Gruppe.
+- **Ein Timeout betrifft nur den eigenen Block.** Die Verbindung wird erst nach N aufeinanderfolgenden Fehlern (Standard 3) oder wenn das Gateway den Socket schließt neu aufgebaut; erst dann wird `info.connection` zu `false`. Modbus-Exceptions zählen als Antwort.
+- **Priorisierte Schreibvorgänge:** Haltende Register werden vor der nächsten Leseanfrage geschrieben (FC6; mit _Write-Multiple-Registers nicht verwenden_ auch bei 32-Bit-Werten) und sofort zurückgelesen. `ack=true` wird nur mit dem bestätigten Wert gesetzt - auch dann, wenn derselbe Wert erneut geschrieben wurde.
+- **Nur-Lese-Modus** (Schreibvorgänge ablehnen und den Datenpunkt zurücksetzen), z. B. für die ersten Tage nach einer Migration.
+- **Unveränderte Schreibvorgänge überspringen** (standardmäßig aktiv, ab 0.6.0): Ein Befehl, dessen Wert das Gerät bereits meldet (gleicher Rohwert nach Faktor/Offset, abgefragtes Register, Wert nicht älter als zwei Abfrageintervalle + 10 s), wird nicht über das WiNet gesendet; der Datenpunkt wird trotzdem mit `ack=true` bestätigt. Sungrow rät davon ab, RW-Register über das WiNet häufig zu beschreiben.
+- **Schreibzähler pro Register** (ab 0.6.0) unter `info.write.registers.<register>.*` (Befehle und bestätigte Schreibvorgänge, heute und insgesamt) sowie eine Warnung pro Register und Tag bei mehr als N Befehlen (Standard 50) - Skripte, die ständig schreiben, werden so sichtbar.
+- **Batteriesteuerung und Wallbox-Register** (ab 0.6.0, experimentell, **standardmäßig deaktiviert**) - siehe [Batteriesteuerung](#battery-control-experimental) und [Wallbox](#wallbox-experimental).
+- **Klartext und Grenzwerte** pro Register (`states` als `value:text;value:text`, `min`, `max`). Ein Schreibvorgang außerhalb dieser Grenzen wird als Warnung protokolliert und trotzdem gesendet.
+- **Diagnose pro Gruppe** unter `info.groups.<group>.*`: Antwortzeit, letzter Erfolg, letzter Fehler, Anfragen/Timeouts/Fehler/übersprungene Runden heute sowie Timeouts/Fehler insgesamt; Schreibvorgänge unter `info.write.*`.
+- **Heartbeat** pro Gruppe: `lastRound` (Zeitstempel jeder vollständigen Runde, auch ohne Wertänderungen), `roundDuration` und `lastRoundText`, außerdem `info.lastValueUpdate`. Registerwerte werden nur bei Änderung geschrieben, daher ist ein alter Zeitstempel an einem Register kein Fehler - ein hängender Bus zeigt sich in `lastRound`.
 - **Status-Tab** in den Instanzeinstellungen mit Verbindungsstatus, Heartbeat, Antwortzeit und Zählern pro Gruppe.
-- **Registervorlage:** Neben den standardmäßig gelesenen Registern enthalten die Tabellen mehr als 200 weitere bekannte Sungrow
-
-Register (nicht angehakt). Haken Sie eine Zeile an, um sie zu lesen - sie wird den Anfrageblöcken ihrer Gruppe hinzugefügt, ohne zusätzliche Verbindung. Eigene Register können weiterhin hinzugefügt werden.
-
-- **Konvertierungshelfer**-Tab: Adressen in allen Schreibweisen, Datentyp, Vorzeichen, Wortreihenfolge und Faktor erklärt, Rohwert
-
-Werte in allen gängigen Formaten dekodiert, Plausibilitätswarnungen und ein optionaler einzelner Testlesevorgang des Registers.
-
-- **Gerätemanager-Karten** (admin → *Geräte*): Wechselrichter, Batterie und Netzzähler mit den wichtigsten Werten, live
-
-Richtung (Laden/Entladen, Bezug/Einspeisung) und Fehleranzeige - nur lesend, die Karten schreiben nie.
+- **Registervorlage:** Neben den standardmäßig gelesenen Registern enthalten die Tabellen mehr als 200 weitere bekannte Sungrow-Register (nicht angehakt). Haken Sie eine Zeile an, um sie zu lesen - sie wird den Anfrageblöcken ihrer Gruppe hinzugefügt, ohne zusätzliche Verbindung. Eigene Register können weiterhin hinzugefügt werden.
+- **Umrechnungshilfe**-Tab: Adressen in allen Schreibweisen, Datentyp, Vorzeichen, Wortreihenfolge und Faktor werden erklärt, Rohwerte werden auf jede übliche Weise dekodiert, Plausibilitätswarnungen und optional ein einzelnes Testlesen des Registers.
+- **Gerätemanager-Karten** (Admin → _Geräte_): Wechselrichter, Batterie und Netzzähler mit den wichtigsten Werten, Live-Richtung (Laden/Entladen, Bezug/Einspeisung) und Störungsanzeige - nur lesend, die Karten schreiben nie.
 
 ## Anforderungen
-- Sungrow-Hybridwechselrichter mit einem **WiNet-S2**-Modul und aktiviertem Modbus TCP (Port 502).
-- Der WiNet-S2 hat eine **IP-Allowlist für Modbus TCP**. Ein Client, der nicht auf dieser Liste steht, bekommt seine Verbindung
 
-akzeptiert und dann bei der ersten Anfrage zurückgesetzt (`ECONNRESET`) - das sieht nach einem Netzwerkproblem aus. Fügen Sie in der WiNet-Weboberfläche die IP-Adresse des ioBroker-Hosts hinzu, so wie sie vom WiNet gesehen wird, also nach NAT.
-Der ältere **WiNet-S** (ohne Suffix) besitzt laut Nutzerberichten keine solche Liste und akzeptiert außerdem mehrere Modbus-Clients gleichzeitig.
-
-- Zu einem Zeitpunkt sollte nur ein Modbus-Client mit dem WiNet kommunizieren. Deaktivieren Sie andere Modbus-Instanzen, die dasselbe abfragen
-
-Gateway, bevor Sie diesen Adapter aktivieren.
-
-- js-controller >= 6.0.11, **admin >= 8.2.0** (die Konfigurationsseite verwendet React-Komponenten des Admin), Node.js >= 22.
+- Sungrow-Hybrid-Wechselrichter mit Kommunikationsmodul **WiNet-S2** und aktiviertem Modbus TCP (Port 502).
+- Das WiNet-S2 besitzt eine **IP-Erlaubnisliste für Modbus TCP**. Ein Client, der nicht auf dieser Liste steht, wird zunächst verbunden und dann bei der ersten Anfrage zurückgesetzt (`ECONNRESET`) - das sieht wie ein Netzwerkproblem aus. Fügen Sie die IP-Adresse des ioBroker-Hosts (so wie sie das WiNet sieht, also nach NAT) in der Weboberfläche des WiNet hinzu. Laut Nutzerberichten hat das ältere **WiNet-S** (ohne Suffix) keine solche Liste und akzeptiert zudem mehrere Modbus-Clients gleichzeitig.
+- Es sollte immer nur ein Modbus-Client gleichzeitig mit dem WiNet kommunizieren. Deaktivieren Sie andere Modbus-Instanzen, die dasselbe Gateway abfragen, bevor Sie diesen Adapter aktivieren.
+- js-controller >= 6.0.11, **admin >= 8.2.0** (die Konfigurationsseite verwendet React-Komponenten des Admins), Node.js >= 22.
 
 ## Konfiguration
-Die Konfigurationsseite hat sechs Tabs. Alles funktioniert mit Maus, Tastatur und Touch; Drag & Drop ist immer optional (für jede Aktion gibt es eine Schaltfläche).
 
-1. **Übersicht** - Ampeln für Instanz, Verbindung, letzte Werte und jede Abfragegruppe (letzte Runde, Runde
+Die Konfigurationsseite hat sechs Reiter. Alles funktioniert mit Maus, Tastatur und Touch; Drag & Drop ist immer optional (für jede Aktion gibt es eine Schaltfläche).
 
-Dauer, Timeouts/Fehler/übersprungene Durchläufe heute) und Live-Kacheln: PV-Leistung, Batterieleistung mit Richtung (Vorzeichen des Batteriestroms `43021`), Batteriestand, Netz (`35601`, + Bezug / − Einspeisung), Hausverbrauch (berechnet: AC-Ausgang `43034` + Netz; nicht begrenzt - ein nicht gemessener Erzeuger im Hausnetz wird als "nicht ausgleichbar" angezeigt) und jedes weitere Register. Kacheln können hinzugefügt, entfernt und sortiert werden.
-Bei einer neuen Instanz (noch keine Adresse) öffnet sich hier der **Einrichtungsassistent**: Gateway-Adresse, Verbindungstest (Gerätetyp-Code → Modell, Seriennummer, Batterie am Wechselrichter, SBH-Batterie an Unit 2) und ein Profil *Basic / Battery / Extended* mit einer Vorschau der Bus-Last.
+1. **Übersicht** - Ampeln für Instanz, Verbindung, letzte Werte und jede Abfragegruppe (letzte Runde, Rundendauer, Timeouts/Fehler/übersprungene Runden heute) sowie Live-Kacheln: PV-Leistung, Batterieleistung mit Richtung (Vorzeichen des Batteriestroms `43021`), Batteriestand, Netz (`35601`, + Bezug / − Einspeisung), Hausverbrauch (berechnet: AC-Ausgang `43034` + Netz; nicht begrenzt - ein nicht gemessener Erzeuger im Hausnetz wird als "nicht ausgleichbar" angezeigt) und jeder beliebige andere Registerwert. Kacheln können hinzugefügt, entfernt und sortiert werden. Bei einer neuen Instanz (noch keine Adresse) öffnet sich hier der **Einrichtungsassistent**: Gateway-Adresse, Verbindungstest (Gerätetypcode → Modell, Seriennummer, Batterie am Wechselrichter, SBH-Batterie an Unit 2) und ein Profil _Basic / Battery / Extended_ mit einer Vorschau der Buslast.
+2. **Register** - der Registerkatalog nach Themen (PV, Batterie, Netz, Wechselrichter, Steuerung, Info, Eigene) mit Suche. Ein Register aktivieren Sie per Klick (in seine Standardgruppe, Pfeil = andere Gruppe) oder indem Sie es in eine Abfragegruppe ziehen. Jede Gruppe ist eine Spalte mit ihrem Intervall und den Anfragen, die sie sendet. Die **Buslast-Anzeige** (pro Gruppe und gesamt) wird aus der echten Blockbildung des Adapters berechnet und zeigt _warum_ ein Register eine weitere Anfrage kostet ("+1 Anfrage, weil 13050 nicht neben den anderen liegt"). **Eigene Register**: Adresse in beliebiger Notation (Sungrow-Dokument ab 1, Protokoll ab 0, Spalte 30001/40001, Modicon) mit Warnung bei Off-by-one und einem Testlesen vor dem Speichern.
+3. **Steuerung** - die beschreibbaren Haltregister. Das Schreiben wird **pro Register freigegeben** (neu in 0.4.0; bestehende Installationen behalten ihre angehakten Register als beschreibbar), Wertebereich (Min/Max oder Wertetabelle), Verhalten außerhalb des Bereichs (warnen oder ablehnen), der Schreibschutz als Hauptschalter sowie das Protokoll der letzten Schreibbefehle (`info.write.log`).
+4. **Verbindung** - Adresse und Port des WiNet-S2; _Erweitert_ (eingeklappt): Pausen, Wiederverbindungsverhalten, Schreib-Timeout/Wiederholungen, Blockbildung, Nachkommastellen und die für die Lastanzeigen verwendete Buskapazität.
+5. **Werkzeuge** - Umrechnungshilfe (siehe unten) und Diagnose aller Gruppen in einer Tabelle.
+6. **Experte** - die einfachen Tabellen (Gruppen, Eingangs- und Haltregister) für Massenänderungen.
 
-2. **Register** - der Registerkatalog nach Thema (PV, Batterie, Netz, Wechselrichter, Steuerung, Info, eigene) mit Suche.
+### Buslastmodell
 
-Aktivieren Sie ein Register mit einem Klick (in seine Standardgruppe, Pfeil = andere Gruppe) oder ziehen Sie es per Drag-and-drop in eine Poll-Gruppe. Jede Gruppe ist eine Spalte mit ihrem Intervall und den Anfragen, die sie sendet. Der **Buslast-Balken** (pro Gruppe und insgesamt) wird aus der realen Blockbildung des Adapters berechnet und zeigt *warum* ein Register eine zusätzliche Anfrage kostet ("+1 Anfrage, weil 13050 nicht neben den anderen liegt"). **Eigene Register**: Adresse in beliebiger Notation (Sungrow-Dokument ab 1, Protokoll ab 0, Spalte 30001/40001, Modicon) mit Off-by-one-Warnung und einem Testlesevorgang vor dem Speichern.
-
-3. **Control** - die beschreibbaren Holding-Register. Das Schreiben wird **pro Register freigegeben** (neu in 0.4.0; bestehende
-
-Installationen ihre angehakten Register beschreibbar lassen), Wertebereich (Min/Max oder Wertetabelle), Verhalten außerhalb des Bereichs (warnen oder ablehnen), den Hauptschalter für Schreibschutz und das Protokoll der letzten Schreibbefehle (`info.write.log`).
-
-4. **Verbindung** - Adresse und Port des WiNet-S2; *Erweitert* (eingeklappt): Pausen, Verhalten beim Wiederverbinden, Schreiben
-
-Timeout/Wiederholungen, Blockaufbau, Dezimalstellen und die Buskapazität, die für die Auslastungsbalken verwendet wird.
-
-5. **Werkzeuge** - Konvertierungshilfe (siehe unten) und Diagnose aller Gruppen in einer Tabelle.
-6. **Expert** - die einfachen Tabellen (Gruppen, Input- und Holding-Register) für Massenänderungen.
-
-### Busauslastungsmodell
-Das Gateway verarbeitet über einen längeren Zeitraum etwa **1,25 Anfragen pro Sekunde** (gemessen auf der Referenzinstallation SH20T + SBH400 hinter einem WiNet-S2): `live` 5 s + `energy` 60 s + `control` 60 s + `battery` 120 s (1,14 Anfragen/s) lief stabil, `live` 3 s (1,81/s) übersprang Runden und `battery` 60 s führte zu Timeouts. Eine Anfrage an ein langsames Bus-Gerät blockiert den Bus zusätzlich für dessen Pause (SBH-Batterie: 5 s). Auslastung = Anfragen pro Sekunde / Kapazität + Pausenanteil; grün unter 80 %, gelb bis 100 % (vollständig ausgelastet), rot darüber. Eine Gruppe, deren Intervall kürzer ist als die Pause einer anderen Gruppe, überspringt Runden. Die Kapazität kann unter *Connection → Advanced* geändert werden.
+Das Gateway verarbeitet über einen längeren Zeitraum etwa **1,25 Anfragen pro Sekunde** (gemessen an der Referenzinstallation SH20T + SBH400 hinter einem WiNet-S2): `live` 5 s + `energy` 60 s + `control` 60 s + `battery` 120 s (1,14 Anfragen/s) lief stabil, `live` 3 s (1,81/s) führte zu übersprungenen Runden und `battery` 60 s erzeugte Timeouts. Eine Anfrage an ein langsames Buskgerät blockiert den Bus zusätzlich für seine Pause (SBH-Batterie: 5 s). Last = Anfragen pro Sekunde / Kapazität + Pausenanteil; grün unter 80 %, gelb bis 100 % (voll ausgelastet), rot darüber. Eine Gruppe, deren Intervall kürzer ist als die Pause einer anderen Gruppe, überspringt Runden. Die Kapazität lässt sich unter _Verbindung → Erweitert_ ändern.
 
 ## Registervorlage
-Die Registertabellen enthalten alle Register, die dieser Adapter kennt. **Angekreuzte** werden gelesen:
 
-- **Standardmäßig aktiviert** sind genau die Register der früheren Versionen - ein Update ändert nichts an dem, was
+Die Registertabellen enthalten jedes Register, das dieser Adapter kennt; **angehakte** werden gelesen:
 
-Lesen und keine Datenpunkt-ID.
+- **Standardmäßig angehakt** sind genau die Register der früheren Versionen - ein Update ändert daher nichts an den gelesenen Werten und an keiner Datenpunkt-ID.
+- **Nicht angehakt** sind die weiteren bekannten Register (seit 0.6.0: 120 Eingangs- und 86 Haltregister, einschließlich der Wallbox-Zeilen): Gerätetyp (mit Modellnamen), Seriennummer und Firmware-Versionen, MPPT 4, vorzeichenbehaftete Batterieleistung und -strom (neuere Firmware), genaue Netzfrequenz, Spannungen/Ströme/Summen des Energiezählers, monatliche PV-Erträge, Alarm- und Fehlercodes, Batteriestrom und -temperatur der SBH (Unit 2), Systemuhr, Einspeisebegrenzung, Lastanpassung, Lade-/Entladeleistungsgrenzen der Batterie, erzwungenes Laden und mehr. Beschreibbare Zeilen erhalten Klartext (`states`) oder Grenzwerte.
+- Haken Sie eine Zeile an und speichern Sie: Das Register wird den Anfrageblöcken seiner Gruppe hinzugefügt (z. B. liegen Batteriestrom und -temperatur von Unit 2 innerhalb der bestehenden Batterieanfrage - keine zusätzliche Anfrage). Selten wechselnde Werte liegen in der Gruppe `info` (einmal pro Stunde).
+- **Das Abhaken** eines Registers, das zuvor gelesen wurde, entfernt dessen Datenpunkt - **es sei denn, es hat eigene Einstellungen** (Historie, InfluxDB, SQL ... seit 0.6.0): Dann bleibt das Objekt mit `native.orphaned = true` bestehen, erhält keine Werte mehr, und bei jedem Start erscheint eine Warnung mit dessen Namen. Entfernen Sie die Einstellungen (oder das Objekt) manuell, wenn die aufgezeichneten Daten nicht mehr benötigt werden. Erneutes Anhaken des Registers entfernt die Markierung.
+- Bestehende Installationen erhalten die Vorlage einmalig beim ersten Start von 0.3.0 (die Instanz startet dabei einmal neu); von Ihnen selbst konfigurierte Zeilen haben immer Vorrang - eine Vorlagenzeile, die sich mit einem Ihrer Register überschneidet, wird nicht hinzugefügt.
+- Die Spalte _Quelle / Hinweis_ zeigt, woher eine Zeile stammt:
+  - **HA mkaiser (MIT)** - [Sungrow-SHx-Inverter-Modbus-Home-Assistant](https://github.com/mkaiser/Sungrow-SHx-Inverter-Modbus-Home-Assistant) von Martin Kaiser, MIT-Lizenz, © 2025 Martin Kaiser. Registeradressen, Datentypen, Skalierungen und die Wertetabellen (Gerätetypcodes, Ein-/Aus-Codes, EMS- und Lastanpassungsmodi) wurden übernommen aus `modbus_sungrow.yaml`.
+  - **Referenzliste** - Registerliste der Referenzinstallation (SH20T + SBH400 über WiNet-S2), am Gerät geprüft; teilweise mit Hinweisen (z. B. monatliche Erträge: Faktor 0,1 gemessen, das Dokument nennt 1).
+- Netzcode-Parameter (LVRT/HVRT, Frequenz-/Spannungsschutz, Blindleistungskennlinien) sind bewusst nicht Teil der Vorlage – sie sind Installateur-Einstellungen ohne dokumentierte Skalierung.
 
-- **Nicht angehakt** sind die weiteren bekannten Register (seit 0.6.0: 120 Input- und 86 Holding-Register, einschließlich der Wallbox-Zeilen): Gerätetyp (mit Modellbezeichnungen), Seriennummer und Firmware
+## Geräteerkennung und Registervorschlag (0.7.0)
 
-Versionen, MPPT 4, vorzeichenbehaftete Batterieleistung und -strom (neuere Firmware), genaue Netzfrequenz, Spannungen, Ströme und Summen des Energiezählers, monatliche PV-Erträge, Alarm- und Fehlercodes, Batteriestrom und -temperatur des SBH (Einheit 2), Systemuhr, Einspeisebegrenzung, Lastanpassung, Lade- und Entladeleistungsgrenzen der Batterie, erzwungenes Laden und mehr. Beschreibbare Zeilen kommen mit Klartext (`states`) oder Grenzwerten.
+Nach der Verbindung liest der Adapter den **Gerätetypcode** (Sungrow-Dokument-Register 5000) sowie einige weitere Register (nur lesend, einmal pro Start; erneut über _Erneut erkennen_ auf dem Reiter _Übersicht_) und zeigt das Ergebnis im Abschnitt **Gerät** und in `info.device.*` an:
 
-- Zeile ankreuzen und speichern: Das Register wird den Anfrageblöcken seiner Gruppe hinzugefügt (z. B. Batteriestrom und
+| Familie          | Modelle (Beispiele)                  | Auslesung                                       | Schreiben                                                  |
+| ---------------- | ------------------------------------ | ----------------------------------------------- | ---------------------------------------------------------- |
+| SH-T             | SH5T … SH25T                         | Hybrid-Register                                 | ja (freigegebene Register, Batteriesteuerung, Wallbox-EMS) |
+| SH-RT            | SH5.0RT … SH10RT (-20, -V112, -V122) | Hybrid-Register, 2 MPPT                         | Ja                                                         |
+| SH-RS            | SH3.0RS … SH10RS                     | Hybrid-Register ohne 13001, 13018, 13200 ff.    | Ja                                                         |
+| MG-RL            | MG5RL, MG6RL, MG8RL, MG10RL          | ohne 13088–13090, 33208 ff., 13200 ff.          | ja, **keine Zwangsladung**                                 |
+| SH…K             | SH3K6, SH4K6, SH5K (ältere)          | wie Hybride (nicht im Protokoll V1.1.11)        | **gesperrt**                                               |
+| SG-RS / SG-RT    | SG3.0RS … SG10RS, SG3.0RT … SG25RT   | SG-Register 5000 ff. (17 SG-Zeilen der Vorlage) | **gesperrt**                                               |
+| SG-CX / KTL / HX | SG33CX, SG110CX, SG30KTL-M …         | SG-Register, keine Zählerregister               | **gesperrt**                                               |
+| unbekannt        | Code nicht in der Tabelle            | alles angeboten                                 | **gesperrt**, bis eine Familie gewählt ist                 |
 
-Die Temperatur von Einheit 2 liegt innerhalb der bestehenden Batterieabfrage - keine zusätzliche Abfrage). Selten wechselnde Werte befinden sich in der Gruppe `info` (einmal pro Stunde).
+Quellen: Sungrow _Communication Protocol of Residential Hybrid Inverter_ V1.1.11 (Modelltabelle und die Hinweise "not supported" je Register) sowie das Sungrow-Protokoll der SG-Stringwechselrichter V1.1.85 (232 Typcodes in `lib/typeCodes.json`, ältere Modelle aus SunGather und mkaiser).
 
-- **Das Abwählen** eines Registers, das zuvor gelesen wurde, entfernt dessen Datenpunkt - **es sei denn, es hat benutzerdefinierte Einstellungen**
+**Zubehör:** Batterie (Spannung/Füllstand am Wechselrichter; Sungrow SBH/SBR an Unit 2 mit dem Modell aus der BMS-Software und der Kapazität), Smart Meter am Wechselrichter (Zählerleistung 5601 / SG 5083 oder Zählerspannung liefern einen Wert), Wallbox (Unit-3-Register konfiguriert), EMS-Modus (13050). Die Protokolle haben kein Register für den Batterietyp.
 
-(Historie, InfluxDB, SQL …, seit 0.6.0): Dann bleibt das Objekt mit `native.orphaned = true` markiert, erhält keine Werte mehr, und bei jedem Start erscheint eine Warnung, die es benennt. Entfernen Sie die Einstellungen (oder das Objekt) von Hand, wenn die aufgezeichneten Daten nicht mehr benötigt werden. Wenn Sie das Häkchen im Reiter erneut setzen, wird die Markierung entfernt.
+**Registervorschlag:** _Vorschlag übernehmen_ setzt die Häkchen bei den Vorlagen-Registern des gewählten Profils (_Basis / Batterie / Erweitert_), die das Gerät unterstützt und deren Zubehör vorhanden ist; die übrigen werden entfernt, eigene Register bleiben erhalten. Auf dem Reiter _Register_ sind Register, die nicht passen, mit dem Grund ("passt nicht") ausgegraut, lassen sich aber trotzdem anhaken. SG: Gesamtertrag `35144` (0,1 kWh) statt `35004` (1 kWh bei SG), Netzfrequenz `35148` (0,01 Hz), Zähler `35083`, Last `35091`. Die Karten und die Übersichtskacheln verwenden die SG-Adressen (PV 5017, AC 5031, Netz 5083, Haus 5091).
 
-- Bestehende Installationen erhalten die Vorlage einmalig beim ersten Start von 0.3.0 (die Instanz wird einmal neu gestartet); Zeilen
+> **SG-Nutzer mit Statistiken zum alten Gesamtertrag:** Wenn eine Historie-, InfluxDB/SQL- oder SourceAnalytix-Einstellung an `35004_…` (Gesamtertrag) hing, wandert sie nicht von selbst mit – der Ertrag steht nun im neuen Datenpunkt `35144_…`. Verschieben Sie die Einstellung auf den neuen Datenpunkt und nutzen Sie, um die aufgezeichneten Daten fortzuführen, die Option `aliasId` des Historie-Adapters oder übertragen Sie die Werte in SourceAnalytix. Hybridwechselrichter (SH-Serie) behalten `35004` unverändert bei.
 
-Was Sie selbst konfiguriert haben, gewinnt immer - eine Vorlagenzeile, die sich mit einem Ihrer Register überschneidet, wird nicht hinzugefügt.
+**Ihre Auswahl gewinnt:** Familie, Batterie, Smart Meter und Wallbox können von Hand eingestellt werden (Einstellungen `deviceFamily`, `deviceBattery`, `deviceMeter`, `deviceWallbox`, Standard `auto`). Der Adapter ändert sie nie; weichen sie von der Erkennung ab, weisen Abschnitt und Protokoll darauf hin.
 
-- Spalte *source / note* gibt an, woher eine Zeile stammt:
-- **HA mkaiser (MIT)** - [Sungrow-SHx-Inverter-Modbus-Home-Assistant](https://github.com/mkaiser/Sungrow-SHx-Inverter-Modbus-Home-Assistant)
+**Schreibsperre:** Ein Schreibbefehl (Registertabellen, Batteriesteuerung, Wallbox-EMS) wird nur ausgeführt, wenn die Familie das Register laut Protokoll unterstützt. SG, SH…K und unbekannte Geräte werden nie beschrieben; ein Gerät, das sich als SG-Stringwechselrichter meldet, wird auch dann nicht beschrieben, wenn eine Hybrid-Familie gewählt ist. Abgelehnte Befehle werden protokolliert (`… not supported by MG5-10RL …`) und erscheinen im Schreibprotokoll als "nicht für dieses Gerät". Erlaubt ist nur die automatische Rückkehr der Batteriesteuerung auf _normal_ (Wiederherstellung dessen, was der Adapter zuvor geschrieben hat), solange das Gerät noch nicht erkannt ist. Beim allerersten Start (vorher nichts erkannt, Familie _automatisch_) wartet ein Registerbefehl, der vor der Erkennung eintrifft, bis zu 60 s auf sie und wird danach geschrieben oder abgelehnt.
 
-von Martin Kaiser, MIT-Lizenz, © 2025 Martin Kaiser. Registeradressen, Datentypen, Skalierung und die Wertetabellen (Gerätetypcodes, Ein-/Aus-Codes, EMS- und Lastanpassungsmodi) wurden aus `modbus_sungrow.yaml` übernommen.
+**"Kein Wert":** Sungrow-Geräte antworten auf Register, die ein Modell nicht unterstützt, mit 0xFFFF (U16), 0xFFFFFFFF (U32), 0x7FFF (S16) oder 0x7FFFFFFF (S32). Ein solcher Wert wird zu `null` (z. B. MPPT 3 eines SH-RT statt 6553,5 V); Einstellung `noValueAsNull` (standardmäßig aktiv). Ein Rohwert, der in der Wertetabelle der Zeile aufgeführt ist, bleibt ein Wert.
 
-- **Referenzliste** - Registerliste der Referenzinstallation (SH20T + SBH400 über WiNet-S2), geprüft am
+## Umrechnungshilfe
 
-das Gerät; teilweise mit Anmerkungen (z. B. monatliche Erträge: Faktor 0,1 gemessen, im Dokument steht 1).
+Sungrow-Dokumente, Home-Assistant-Konfigurationen und Modbus-Tools zählen Adressen unterschiedlich und beschreiben Datentypen auf verschiedene Weise. Der Reiter **Umrechnungshilfe** stellt ein Register in allen Schreibweisen dar:
 
-- Netzcode-Parameter (LVRT/HVRT, Frequenz- und Spannungsschutz, Blindleistungskennlinien) sind bewusst nicht
+| Schreibweise                                                       | Batteriestand | Max SoC       | Regel                         | Verwendet von                                                                                                                                                                                             |
+| ------------------------------------------------------------------ | ------------- | ------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sungrow-Dokument, Spalte _Register_ (zählt ab 1)                   | input 13023   | holding 13058 | –                             | Sungrow-PDF, SunGather, openHAB-Binding (beide subtrahieren 1 vor dem Senden)                                                                                                                             |
+| Protokolladresse (zählt ab 0, wird auf dem Bus gesendet)           | 13022         | 13057         | Dokument − 1                  | Registerlisten "Adresse inkl. Offset", Home Assistant / mkaiser `address: 13022  # reg 13023`, evcc, Loxone, ioBroker.modbus **ohne** Aliase (die übliche Forum-Anleitung, IDs wie `13022_Battery_level`) |
+| Spalte _Adresse_ dieses Adapters = ioBroker.modbus **mit** Aliasen | 43023         | 53058         | Protokoll + 30001 / + 40001   | dieser Adapter                                                                                                                                                                                            |
+| Modicon, 6-stellig                                                 | 313023        | 413058        | Protokoll + 300001 / + 400001 | Modbus-Tools                                                                                                                                                                                              |
 
-Teil der Vorlage - sie sind Einstellungen für Installateure ohne dokumentierte Skalierung.
-
-Geräteerkennung und Registrierungsangebot (0.7.0)
-Nach der Verbindung liest der Adapter den **Gerätetypcode** (Sungrow-Dokumentregister 5000) sowie einige weitere Register (nur lesend, einmal pro Start; erneut über *Detect again* auf dem Tab *Overview*) und zeigt das Ergebnis im Abschnitt **Device** sowie in `info.device.*` an:
-
-| Familie | Modelle (Beispiele) | Lesen | Schreiben |
-|---|---|---|---|
-| SH-T | SH5T … SH25T | Hybrid-Register | ja (freigegebene Register, Batteriesteuerung, Wallbox-EMS) |
-| SH-RT | SH5.0RT … SH10RT (-20, -V112, -V122) | Hybrid-Register, 2 MPPT | ja |
-| SH-RS | SH3.0RS … SH10RS | Hybrid-Register ohne 13001, 13018, 13200 ff. | ja |
-| MG-RL | MG5RL, MG6RL, MG8RL, MG10RL | ohne 13088-13090, 33208 ff., 13200 ff. | ja, **kein erzwungenes Laden** |
-| SH…K | SH3K6, SH4K6, SH5K (älter) | wie Hybriden (nicht im Protokoll V1.1.11) | **gesperrt** |
-| SG-RS / SG-RT | SG3.0RS … SG10RS, SG3.0RT … SG25RT | SG-Register 5000 ff. (17 SG-Zeilen der Vorlage) | **gesperrt** |
-| SG-CX / KTL / HX | SG33CX, SG110CX, SG30KTL-M … | SG-Register, keine Zählerregister | **gesperrt** |
-| unbekannt | Code nicht in der Tabelle | alles angeboten | **gesperrt**, bis eine Familie gewählt wird |
-
-Quellen: Sungrow *Communication Protocol of Residential Hybrid Inverter* V1.1.11 (Modelltabelle und die Hinweise "not supported" pro Register) und das Sungrow-Protokoll der SG-String-Wechselrichter V1.1.85 (232 Typcodes in `lib/typeCodes.json`, ältere Modelle aus SunGather und mkaiser).
-
-**Zubehör:** Batterie (Spannung/Ladestand am Inverter; Sungrow SBH/SBR an Unit 2 mit dem Modell aus der BMS-Software und der Kapazität), Smart Meter am Inverter (Zählerleistung 5601 / SG 5083 oder Zählerspannung liefern einen Wert), Wallbox (Register von Unit-3 konfiguriert), EMS-Modus (13050). Die Protokolle haben kein Register für den Batterietyp.
-
-**Registervorschlag:** *Vorschlag anwenden* setzt die Häkchen bei den Template-Registern des gewählten Profils (*Basic / Battery / Extended*), die das Gerät unterstützt und zu deren Zubehör vorhanden ist; die übrigen werden entfernt, eigene Register bleiben erhalten.
-Auf dem Tab *Register* sind Register, die nicht passen, ausgegraut und mit dem Grund "does not fit" versehen, können aber trotzdem angehakt werden.
-SG: Gesamtertrag `35144` (0,1 kWh) statt `35004` (1 kWh bei SG), Netzfrequenz `35148` (0,01 Hz), Zähler `35083`, Last `35091`. Die Karten und die Übersichtskacheln verwenden die SG-Adressen (PV 5017, AC 5031, Netz 5083, Haus 5091).
-
-**Ihre Auswahl hat Vorrang:** Familie, Batterie, Smart Meter und Wallbox können manuell eingestellt werden (Einstellungen `deviceFamily`, `deviceBattery`, `deviceMeter`, `deviceWallbox`, Standard `auto`). Der Adapter ändert sie nie; wenn sie von der Erkennung abweichen, weisen der Abschnitt und das Protokoll darauf hin.
-
-**Schreibsperre:** Ein Schreibbefehl (Register-Tabellen, Batteriesteuerung, Wallbox-EMS) wird nur ausgeführt, wenn die Familie das Register laut Protokoll unterstützt. SG, SH…K und unbekannte Geräte werden nie beschrieben. Ein Gerät, das sich als SG-String-Wechselrichter meldet, wird auch dann nicht beschrieben, wenn eine Hybrid-Familie ausgewählt ist. Abgelehnte Befehle werden protokolliert (`… not supported by MG5-10RL …`) und erscheinen im Schreibprotokoll als "not for this device". Solange das Gerät noch nicht erkannt ist, ist nur die automatische Rückkehr der Batteriesteuerung in den Zustand *normal* erlaubt (Wiederherstellung dessen, was der Adapter zuvor geschrieben hat).
-Beim allerstmaligen Start (vorher nichts erkannt, Familie *automatic*) wartet ein Registerbefehl, der vor der Erkennung eintrifft, bis zu 60 s auf die Erkennung und wird danach geschrieben oder abgelehnt.
-
-**"Kein Wert":** Sungrow-Geräte antworten auf Register, die ein Modell nicht unterstützt, mit 0xFFFF (U16), 0xFFFFFFFF (U32), 0x7FFF (S16) oder 0x7FFFFFFF (S32). Ein solcher Wert wird zu `null` (z. B. MPPT 3 eines SH-RT statt 6553,5 V); Einstellung `noValueAsNull` (Standard: aktiviert). Ein Rohwert, der in der Wertetabelle der Zeile aufgeführt ist, bleibt ein Wert.
-
-## Konvertierungshilfe
-Sungrow-Dokumentationen, Home-Assistant-Konfigurationen und Modbus-Tools zählen Adressen unterschiedlich und beschreiben Datentypen auf unterschiedliche Weise. Der Tab **Conversion helper** stellt ein Register in allen Notationen gleichzeitig dar:
-
-| Notation | Batteriestand | Max SoC | Regel | Verwendet von |
-|---|---|---|---|---|
-| Sungrow-Dokument, Spalte *Register* (zählt ab 1) | input 13023 | holding 13058 | - | Sungrow-PDF, SunGather, openHAB-Binding (beide ziehen vor dem Senden 1 ab) |
-| Protokolladresse (zählt ab 0, wird auf dem Bus gesendet) | 13022 | 13057 | Dokument − 1 | Registerlisten "Adresse inkl. Offset", Home Assistant / mkaiser `address: 13022  # reg 13023`, evcc, Loxone, ioBroker.modbus **ohne** Aliase (der übliche Forum-Guide, IDs wie `13022_Battery_level`) |
-| Spalte *Adresse* dieses Adapters = ioBroker.modbus **mit** Aliasen | 43023 | 53058 | Protokoll + 30001 / + 40001 | dieser Adapter |
-| Modicon, 6 Stellen | 313023 | 413058 | Protokoll + 300001 / + 400001 | Modbus-Tools |
-
-- **Die Zahl ist …:** wählen Sie die Quelle Ihrer Zahl oder *automatisch erkennen*: Spalte (Eingabe ≥ 30001,
-
-Holding-Register (≥ 40001) und 6-stellige Modicon-Nummern sind eindeutig; eine kleinere Nummer kann ab 0 oder ab 1 gezählt werden - der Helfer zeigt dann beide Lesarten mit dem Register, das dieser Adapter dort kennt, und liest nichts.
-
-- **Bekannte Register und Off-by-one:** der Helfer benennt das Register Ihrer Tabellen an der Adresse und der
-
-Nachbarn, die Sie erhalten, wenn Sie bei 0 statt bei 1 zu zählen beginnen (Spalte 43022 ist *battery power*, 43023 *battery level*).
-
-- **Datentypen:** 16 Bit `U16` (niemals negativ) oder `S16` (Leistung, Strom, Temperatur - Rohwerte oberhalb
-
-32767 sind negativ). 32-Bit-Werte verwenden zwei Register, und Sungrow sendet das **niederwertige Wort zuerst**: `uint32sw` / `int32sw`. Die Typliste in den Tabellen zeigt diese Erklärungen.
-
-- **Faktor:** Sungrow gibt die Auflösung an, z. B. "0.1 kWh" = Faktor 0.1. Wert = Rohwert × Faktor + Offset.
-- **Rohwerte:** geben Sie sie manuell ein (`950`, `0x03B6`, `4464 1` für 32 Bit) oder aktivieren Sie *Vom Gerät lesen*: der
-
-Der Adapter liest das Register einmal über seine Verbindung (wie jede andere Anfrage in der Warteschlange, höchstens alle 5 s, nur FC4/FC3 - niemals ein Schreibzugriff).
-
-- **Ausgabe:** alle Adressen und die resultierende Datenpunkt-ID, der Wert des ausgewählten Typs, dieselben Rohwörter wie
-
-U16/S16/U32/S32 in beiden Wortreihenfolgen, Warnungen (`0xFFFF` = kein Wert, Vorzeichen, Wortreihenfolge, unplausibler Wert mit besserem Faktor) und die Zeile, die in die Registertabelle einzutragen ist.
-
-- Wenn ein Register nach einem Start zum ersten Mal gelesen wird, wird sein Wert gegen einen plausiblen Bereich pro
-
-Einheit (V, A, W, kWh, %, °C, Hz); ein unplausibler erster Wert wird als Hinweis (info) protokolliert.
+- **Die Nummer ist …:** Wählen Sie die Quelle Ihrer Nummer oder _automatisch erkennen_: Spalte (input ≥ 30001, holding ≥ 40001) und 6-stellige Modicon-Nummern sind eindeutig; eine kleinere Nummer kann ab 0 oder ab 1 zählen – die Hilfe zeigt dann beide Lesarten mit dem Register, das dieser Adapter dort kennt, und liest nichts.
+- **Bekannte Register und Off-by-one:** Der Helfer benennt das Register Ihrer Tabellen an der Adresse und die Nachbarn, die Sie erhalten, wenn Sie ab 0 statt ab 1 zählen (Spalte 43022 ist _Batterieleistung_, 43023 _Batteriestand_).
+- **Datentypen:** 16 Bit `U16` (nie negativ) oder `S16` (Leistung, Strom, Temperatur - Rohwerte über 32767 sind negativ). 32-Bit-Werte belegen zwei Register, und Sungrow sendet das **niederwertige Wort zuerst**: `uint32sw` / `int32sw`. Die Typliste in den Tabellen zeigt diese Erklärungen.
+- **Faktor:** Sungrow gibt die Auflösung an, z. B. "0,1 kWh" bedeutet Faktor 0.1. Wert = Rohwert × Faktor + Offset.
+- **Rohwerte:** Geben Sie sie ein (`950`, `0x03B6`, `4464 1` für 32 Bit) oder aktivieren Sie _Vom Gerät lesen_: Der Adapter liest das Register einmal über seine Verbindung (eingereiht wie jede andere Anfrage, höchstens alle 5 s, nur FC4/FC3 - niemals ein Schreibzugriff).
+- **Ausgabe:** alle Adressen und die resultierende Datenpunkt-ID, der Wert des ausgewählten Typs, dieselben Rohwörter als U16/S16/U32/S32 in beiden Wortreihenfolgen, Warnungen (`0xFFFF` = kein Wert, Vorzeichen, Wortreihenfolge, unplausibler Wert mit besserem Faktor) und die Zeile, die in die Registertabelle einzutragen ist.
+- Wird ein Register nach einem Start zum ersten Mal gelesen, wird sein Wert gegen einen plausiblen Bereich je Einheit (V, A, W, kWh, %, °C, Hz) geprüft; ein unplausibler erster Wert wird als Hinweis (info) protokolliert.
 
 ## Objekte
-| ID | Inhalt |
-|---|---|
-| `inputRegisters.<unit>.<address>_<name>` | Eingangsregister (nur lesbar) |
-| `info.connection`, `info.reconnects`, `info.lastReconnect`, `info.queueLength`, `info.lastValueUpdate` | Verbindung |
-| `info.groups.<group>.*` | Diagnose und Heartbeat pro Abfragegruppe (Standardwerte: `live`, `energy`, `control`, `battery`, `info`) |
-| `info.write.*` | Diagnose von Schreibvorgängen |
-| `info.write.registers.<register>.*` | Schreibbefehle und bestätigte Schreibvorgänge pro freigegebenem Register (heute/gesamt) |
-| `info.device.*` | Geräteerkennung (0.7.0): `typeCode`, `model`, `family` (verwendet), `detectedFamily`, `familySource`, `mppt`, `nominalPower`, `battery`, `batteryModel`, `batteryCapacity`, `meter`, `wallbox`, `emsMode`, `writeLock`, `mismatch`, `lastDetection`, `detection` (JSON) |
-| `control.battery.*` | Batteriesteuerung (nur wenn eingeschaltet): `mode`, `minutes`, `targetSoc`, `active`, `until`, `lastResult` |
-| `control.battery.*` | Batteriesteuerung (nur wenn eingeschaltet): `mode`, `minutes`, `targetSoc`, `active`, `until`, `lastResult` |
 
-`<address>` ist die *Adresse*-Spalte in der Alias-Notation des ioBroker.modbus: Eingangsregister = 30001 + Protokolladresse, Halteregister = 40001 + Protokolladresse. Das heißt, Sungrow-Dokumentnummer + 30000 bzw. + 40000 (Batteriestand: Dokument 13023, Protokoll 13022, ID `43023_…`). `<name>` ist die *Name*-Spalte, wobei Leerzeichen und Punkte durch `_` ersetzt werden. Die *Beschreibung*-Spalte wird zum Objektnamen.
+| AUSWEIS                                                                                                | Inhalt                                                                                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `inputRegisters.<unit>.<address>_<name>`                                                               | Eingangsregister (nur lesbar)                                                                                                                                                                                                                                           |
+| `holdingRegisters.<unit>.<address>_<name>`                                                             | Haltregister (beschreibbar, sofern der Nur-Lese-Modus nicht aktiviert ist)                                                                                                                                                                                              |
+| `info.connection`, `info.reconnects`, `info.lastReconnect`, `info.queueLength`, `info.lastValueUpdate` | Verbindung                                                                                                                                                                                                                                                              |
+| `info.groups.<group>.*`                                                                                | Diagnose und Heartbeat je Abfragegruppe (Standardwerte: `live`, `energy`, `control`, `battery`, `info`)                                                                                                                                                                 |
+| `info.write.*`                                                                                         | Diagnose der Schreibvorgänge                                                                                                                                                                                                                                            |
+| `info.write.registers.<register>.*`                                                                    | Schreibbefehle und bestätigte Schreibvorgänge je freigegebenem Register (heute/gesamt)                                                                                                                                                                                  |
+| `info.device.*`                                                                                        | Geräteerkennung (0.7.0): `typeCode`, `model`, `family` (verwendet), `detectedFamily`, `familySource`, `mppt`, `nominalPower`, `battery`, `batteryModel`, `batteryCapacity`, `meter`, `wallbox`, `emsMode`, `writeLock`, `mismatch`, `lastDetection`, `detection` (JSON) |
+| `control.battery.*`                                                                                    | Batteriesteuerung (nur bei Aktivierung): `mode`, `minutes`, `targetSoc`, `active`, `until`, `lastResult`                                                                                                                                                                |
+
+`<address>` ist die Spalte _Adresse_ in der Alias-Notation von ioBroker.modbus: Eingangsregister = 30001 + Protokolladresse, Haltregister = 40001 + Protokolladresse - also Sungrow-Dokumentnummer + 30000 bzw. + 40000 (Batteriestand: Dokument 13023, Protokoll 13022, ID `43023_…`). `<name>` ist die Spalte _Name_, in der Leerzeichen und Punkte durch `_` ersetzt sind. Die Spalte _Beschreibung_ wird zum Objektnamen.
 
 ## Batteriesteuerung (experimentell)
-**Standardmäßig deaktiviert.** Aktivieren Sie es im Tab *Control*. Danach akzeptiert `control.battery.mode` drei Modi. Der Adapter schreibt die benötigten Register selbst (sie müssen nicht angehakt werden) über den normalen Schreibpfad (Schreiben vor dem nächsten Lesevorgang, Bestätigungslesen):
 
-| Modus | Geschriebene Register (Sungrow-Dokumentnummern) | Wirkung |
-|---|---|---|
-| `normal` | Zwangsladefenster aus (33208 = 0x55), Befehl stoppen (13051 = 0xCC), EMS-Modus Eigenverbrauch (13050 = 0) | normaler Betrieb |
-| `charge` | Befehl Stopp, Eigenverbrauch, Zwangsladefenster 1 ab jetzt für `minutes` bis `targetSoc` (33209-33214), Fenster ein (33208 = 0xAA) zuletzt | der Wechselrichter lädt in seinem eigenen Zeitfenster |
-| `charge` | Befehl Stopp, Eigenverbrauch, erzwungenes Laden Zeitfenster 1 ab jetzt für `minutes` bis `targetSoc` (33209-33214), Zeitfenster ein (33208 = 0xAA) zuletzt | der Wechselrichter lädt in seinem eigenen Zeitfenster |
+**Standardmäßig deaktiviert.** Aktivieren Sie sie im Reiter _Steuerung_. Dann akzeptiert `control.battery.mode` drei Modi; der Adapter schreibt die benötigten Register selbst (sie müssen nicht angehakt sein) über den normalen Schreibweg (Schreiben vor dem nächsten Lesen, Bestätigungslesevorgang):
+
+| Modus    | Geschriebene Register (Sungrow-Dokumentnummern)                                                                                                      | Wirkung                                               |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `normal` | Zwangsladefenster aus (33208 = 0x55), Befehl stoppen (13051 = 0xCC), EMS-Modus Eigenverbrauch (13050 = 0)                                            | Normalbetrieb                                         |
+| `hold`   | Fenster aus, Befehl stoppen, EMS-Zwangsmodus (13050 = 2)                                                                                             | Die Batterie lädt und entlädt nicht                   |
+| `charge` | Befehl stoppen, Eigenverbrauch, Zwangsladefenster 1 ab jetzt für `minutes` bis `targetSoc` (33209–33214), Fenster zuletzt einschalten (33208 = 0xAA) | Der Wechselrichter lädt in seinem eigenen Zeitfenster |
 
 Sicherheit:
 
-- `hold` und `charge` enden nach `minutes` (1 … *maximale Dauer*, Standard 240 min); der Adapter kehrt danach zurück zu
-
-`normal`. Das Ende wird in `control.battery.until` gespeichert: Nach einem Neustart des Adapters kehrt ein abgelaufener Modus unmittelbar nach der Verbindung zu `normal` zurück. Das Ladefenster endet spätestens um 23:59 und wird vom Wechselrichter selbst beendet - es sind keine wiederholten Befehle nötig.
-
-- Mindestpause zwischen zwei Änderungen (Standard 60 s) und maximale Anzahl an hold/charge-Befehlen pro Tag (Standard 12);
-
-`normal` ist immer erlaubt. Solange die Instanz schreibgeschützt ist, wird nichts geschrieben.
-
-- Wenn ein Register von `hold`/`charge` nicht geschrieben oder bestätigt werden kann, kehrt der Adapter zu `normal` zurück.
-- **Solange der Adapter gestoppt ist, kehrt nichts in den Normalzustand zurück** - `hold` (erzwungener Modus) bleibt im Wechselrichter aktiv
-
-bis der Adapter erneut läuft.
-
-- Das Zwangsladefenster ist eine Uhrzeit der **Inverter-Uhr** (prüfen Sie diese: Sungrow Dokument 5000 ff.).
-
-Manche Firmware-Versionen ignorieren ihn, und ein max. SoC (13058/33031) unterhalb des Zielwerts begrenzt die Ladung.
-Die Register stammen aus dem Sungrow-Protokoll V1.1.11 und der Referenzliste; **das Schreiben wurde nur gegen ein simuliertes WiNet getestet**, nicht an einem realen Wechselrichter.
+- `hold` und `charge` enden nach `minutes` (1 … _maximale Dauer_, Standard 240 min); danach kehrt der Adapter zu `normal` zurück. Das Ende wird in `control.battery.until` gespeichert: Nach einem Neustart des Adapters kehrt ein abgelaufener Modus unmittelbar nach der Verbindung zu `normal` zurück. Das Ladefenster endet spätestens um 23:59 und wird vom Wechselrichter selbst beendet - es werden keine wiederholten Befehle gesendet.
+- Mindestpause zwischen zwei Änderungen (Standard 60 s) und maximal Halte-/Ladebefehle pro Tag (Standard 12); `normal` ist immer erlaubt. Solange die Instanz schreibgeschützt ist, wird nichts geschrieben.
+- Kann ein Register von `hold`/`charge` nicht geschrieben oder bestätigt werden, kehrt der Adapter zu `normal` zurück.
+- **Solange der Adapter gestoppt ist, kehrt nichts zum Normalbetrieb zurück** - `hold` (Zwangsmodus) bleibt im Wechselrichter aktiv, bis der Adapter wieder läuft.
+- Das Zwangsladefenster ist eine Tageszeit der **Uhr des Wechselrichters** (prüfen Sie sie: Sungrow-Dokument 5000 ff.). Einige Firmware-Versionen ignorieren es, und ein maximaler SoC (13058/33031) unterhalb des Zielniveaus begrenzt die Ladung. Die Register stammen aus dem Sungrow-Protokoll V1.1.11 und der Referenzliste; **das Schreiben wurde nur gegen einen simulierten WiNet getestet**, nicht an einem echten Wechselrichter.
 
 ## Wallbox (experimentell)
-Template-Version 8 fügt die Sungrow-AC-Wallbox (AC007/AC011E/AC22E) hinzu - alle Zeilen **nicht angekreuzt**:
 
-- **Messwerte** (Eingangsregister 21299-21316: Gesamt- und Sitzungsenergie, Spannung/Strom pro Phase, Ladeleistung,
+Template-Version 8 fügt die Sungrow-AC-Wallbox (AC007/AC011E/AC22E) hinzu – alle Zeilen sind **nicht angehakt**:
 
-Startmodus, Ladestatus) über die **Weiterleitung des WiNet-S2**: Die Unit ist die *Weiterleitungs-Modbus-ID* der Wallbox in der Geräteliste des WiNet (oft 2 oder 3; die Vorlage verwendet 3, ändern Sie die Spalte Unit, falls Ihre Liste etwas anderes angibt; Unit 2 ist häufig der Batteriespeicher). Gruppe `energy` (60 s).
-
-- **EMS-Register am Wechselrichter** (Holding, Unit 1, Sungrow-Protokolladressen 33539-33549, IDs `73540_…` -
-
-`73550_…`): Ladefreigabe (0x55/0xAA), Lademodus (0xA0 schnell, 0xA1 PV-Überschuss, 0xA2 Menge und Frist, 0xA3 benutzerdefiniert), Menge (0,1 kWh), Stromstärke (0,1 A), PV-Überschuss mit/ohne Netzstrom sowie drei 32-Bit-Zeiten (Frist, Start, Ende) als **Rohwerte: ihr Zeitformat ist nicht geklärt** (eine Quelle sagt Unix-Zeit, eine andere nicht). Zuerst den Modus schreiben, danach die davon abhängigen Werte.
-
-- Zum Schreiben dieser EMS-Register muss der Schalter **"Wallbox EMS registers"** (Reiter *Control*, standardmäßig deaktiviert) **in
-
-Ergänzung** zum Release je Register.
-
-- Laut der [ha-modbus-manager-Dokumentation](https://github.com/TCzerny/ha-modbus-manager) der Wechselrichter
-
-spiegelt nur diese EMS-Register, und nur dann, wenn eine Wallbox an dessen RS485 angeschlossen ist; größere SH-T-Hybride mit einem AC22E benötigen in der Regel den iHomeManager. Quellen: TCzerny/ha-modbus-manager (MIT) und Forenbeiträge; **nicht an einer echten Wallbox getestet**.
+- **Messwerte** (Input-Register 21299–21316: Gesamt- und Sitzungsenergie, Spannung/Strom je Phase, Ladeleistung, Startmodus, Ladestatus) über die **Weiterleitung des WiNet-S2**: Die Unit ist die _weitergeleitete Modbus-ID_ der Wallbox in der Geräteliste des WiNet (häufig 2 oder 3; das Template verwendet 3 – ändern Sie die Unit-Spalte, falls Ihre Liste etwas anderes zeigt; Unit 2 ist häufig der Batteriespeicher). Gruppe `energy` (60 s).
+- **EMS-Register am Wechselrichter** (Holding, Unit 1, Sungrow-Protokolladressen 33539–33549, IDs `73540_…` –
+  `73550_…`): Ladefreigabe (0x55/0xAA), Lademodus (0xA0 schnell, 0xA1 PV-Überschuss, 0xA2 Menge und Frist, 0xA3 benutzerdefiniert), Menge (0,1 kWh), Stromstärke (0,1 A), PV-Überschuss mit/ohne Netzbezug sowie drei 32-Bit-Zeitwerte (Frist, Start, Ende) als **Rohwerte: Ihr Zeitformat ist nicht geklärt** (eine Quelle nennt Unix-Zeit, eine andere nicht). Schreiben Sie zuerst den Modus, dann die Werte, die davon abhängen.
+- Zum Schreiben dieser EMS-Register muss der Schalter **"Wallbox EMS registers"** (Reiter _Control_, standardmäßig aus) **zusätzlich** zur Freigabe pro Register aktiviert sein.
+- Laut der [Dokumentation von ha-modbus-manager](https://github.com/TCzerny/ha-modbus-manager) spiegelt der Wechselrichter nur diese EMS-Register, und nur wenn eine Wallbox an seinem RS485 angeschlossen ist; größere SH-T-Hybride mit einer AC22E benötigen in der Regel den iHomeManager. Quellen: TCzerny/ha-modbus-manager (MIT) und Forenbeiträge; **nicht an einer echten Wallbox getestet**.
 
 ## Migration von ioBroker.modbus
-Die IDs, Namen, Einheiten, Faktoren, Datentypen und Rollen sind genauso aufgebaut wie in ioBroker.modbus (mit aktivierter *multi device ID*). Die Registertabellen einer bestehenden Instanz können daher in diesen Adapter kopiert werden, und alle Datenpunkt-IDs bleiben bis auf das Instanz-Präfix gleich (`modbus.N.` → `sungrow-local.0.`). Das gilt auch für Instanzen mit eingeschalteten *Aliasen*. Die meisten Sungrow-Anleitungen für ioBroker.modbus schalten *Aliase* **aus** und verwenden Protokolladressen (IDs wie `13022_Battery_level`). Addieren Sie in diesem Fall zu diesen Adressen 30001 (Input) bzw. 40001 (Holding) hinzu. Die IDs ändern sich dann (`13022_…` → `43023_…`), und Skripte und Historie müssen angepasst werden.
 
-Eine Ausnahme seit 0.4.3: Zeichen außerhalb von `[A-Za-z0-9_-]` (seit 0.5.0 zusätzlich das Komma) in der Namensspalte werden durch `_` ersetzt (Umlaute werden transliteriert), wie ioBroker es für Objekt-IDs empfiehlt. ioBroker.modbus behält z. B. die `/` von `53051_Charge/discharge_command` bei; hier lautet die ID `53051_Charge_discharge_command`. Ersetzen Sie diese IDs ebenfalls.
+Die IDs, Namen, Einheiten, Faktoren, Datentypen und Rollen sind genau wie im ioBroker.modbus aufgebaut (mit aktiviertem _Multi-Device-ID_). Die Registertabellen einer bestehenden Instanz lassen sich daher in diesen Adapter kopieren, und alle Datenpunkt-IDs bleiben gleich – abgesehen vom Instanz-Präfix (`modbus.N.` → `sungrow-local.0.`). Das gilt auch für Instanzen mit aktivierten _Aliasen_. Die meisten Sungrow-Anleitungen für ioBroker.modbus deaktivieren Aliase **nicht** und tragen Protokolladressen ein (IDs wie `13022_Battery_level`): Addieren Sie 30001 (Input) bzw. 40001 (Holding) zu diesen Adressen – die IDs ändern sich dann (`13022_…` → `43023_…`), Skripte und Verlaufsdaten müssen angepasst werden.
 
-Empfohlene Reihenfolge: Sicherung erstellen; Skripte/Watchdogs auf die neue Instanz umstellen; die alte Modbus-Instanz deaktivieren (das WiNet soll nur einen Client sehen); den Host eintragen und diesen Adapter aktivieren (zunächst nur lesend); die Werte vergleichen; danach Schreibzugriff erlauben. Die Historiendaten der alten Zustände können mit der Einstellung `aliasId` des History-Adapters fortgeführt werden.
+Eine Ausnahme seit 0.4.3: Zeichen außerhalb von `[A-Za-z0-9_-]` (seit 0.5.0 auch das Komma) in der Namensspalte werden durch `_` ersetzt (Umlaute werden transliteriert), wie ioBroker es für Objekt-IDs empfiehlt. ioBroker.modbus behält z. B. das `/` von `53051_Charge/discharge_command` bei; hier lautet die ID `53051_Charge_discharge_command`. Ersetzen Sie auch diese IDs.
+
+Empfohlene Reihenfolge: Sichern Sie zuerst; stellen Sie Skripte und Watchdogs auf die neue Instanz um; deaktivieren Sie die alte Modbus-Instanz (das WiNet sollte nur einen Client sehen); tragen Sie den Host ein und aktivieren Sie diesen Adapter (zunächst nur lesend); vergleichen Sie die Werte; erst danach erlauben Sie Schreibzugriffe. Verlaufsdaten der alten Datenpunkte können mit der `aliasId`-Einstellung des History-Adapters fortgeführt werden.
 
 ## Unterschied zu anderen Adaptern
-- **ioBroker.modbus** ist der generische Modbus-Adapter und die Basis, mit der dieser Adapter kompatibel ist. Er ist der
 
-die richtige Wahl für jedes andere Modbus-Gerät. `sungrow-local` ergänzt nur das, was der WiNet-S2 benötigt: Abfrageintervalle pro Gruppe, Timeouts, die die Verbindung nicht trennen, priorisierte und bestätigte Schreibvorgänge sowie Diagnosefunktionen.
+- **ioBroker.modbus** ist der generische Modbus-Adapter und die Grundlage, mit der dieser Adapter kompatibel ist. Er ist die richtige Wahl für jedes andere Modbus-Gerät. `sungrow-local` ergänzt nur, was das WiNet-S2 benötigt: Abfrageintervalle je Gruppe, Timeouts, die die Verbindung nicht abbrechen, priorisierte und bestätigte Schreibvorgänge sowie Diagnosefunktionen.
+- Zum Zeitpunkt der Erstellung gibt es im ioBroker-Repository **keinen eigenen Sungrow-Adapter**; andere Lösungen nutzen die iSolarCloud (Internet) oder die WebSocket-API des WiNet. Dieser Adapter verwendet ausschließlich die dokumentierte lokale Modbus-TCP-Schnittstelle.
 
-- Zum Zeitpunkt der Erstellung gibt es im ioBroker-Repository **keinen dedizierten Sungrow-Adapter**; andere Lösungen
+## Verwendung der Werte in evcc (oder anderer Software)
 
-verwenden die iSolarCloud (Internet) oder die WiNet-WebSocket-API. Dieser Adapter verwendet nur die dokumentierte lokale Modbus-TCP-Schnittstelle.
+evcc besitzt ein eigenes Sungrow-Template, öffnet dabei aber einen **zweiten Modbus-Client** am WiNet-S2. Das WiNet verarbeitet zuverlässig nur einen Client (ein gemeinsamer RS485-Bus, langsame Batterieeinheit) – zwei Clients kollidieren und verursachen Timeouts bei beiden. Lassen Sie evcc stattdessen die Werte lesen, die dieser Adapter bereits über ioBroker abgefragt hat:
 
-## Verwenden der Werte in evcc (oder anderer Software)
-evcc hat eine eigene Sungrow-Vorlage, öffnet damit aber einen **zweiten Modbus-Client** am WiNet-S2. Das WiNet verarbeitet zuverlässig nur einen Client (ein gemeinsamer RS485-Bus, langsame Batterieeinheit). Zwei Clients kollidieren und verursachen in beiden Timeouts. Lassen Sie evcc stattdessen die Werte lesen, die dieser Adapter bereits gelesen hat, und zwar über ioBroker:
+- **simple-api-Adapter** (HTTP, Standardport 8087): `http://<iobroker>:8087/getPlainValue/<state ID>` liefert den reinen Wert zurück.
+- **MQTT-Adapter**: veröffentlicht die Datenpunkte als Topics (z. B. `sungrow-local/0/inputRegisters/1/35601_power_total-EnergyMeter`); evcc liest sie mit `source: mqtt` aus.
 
-- **simple-api-Adapter** (HTTP, Standardport 8087): `http://<iobroker>:8087/getPlainValue/<state ID>` liefert
-
-den reinen Wert.
-
-- **MQTT-Adapter**: veröffentlicht die Datenpunkte als Topics (z. B. `sungrow-local/0/inputRegisters/1/35601_power_total-EnergyMeter`);
-
-evcc liest sie mit `source: mqtt`.
-
-Beispiel mit simple-api (benutzerdefinierte Zähler in evcc; prüfen Sie in der evcc-Dokumentation Ihrer Version die genaue Syntax):
+Beispiel mit simple-api (evcc-Custom-Meter; die genaue Syntax entnehmen Sie der evcc-Dokumentation Ihrer Version):
 
 ```yaml
 meters:
@@ -339,48 +221,32 @@ meters:
 
 Strompreise sind nicht Teil dieses Adapters: evcc, tibberlink, ein Spotpreis-Adapter oder ein Skript stellen sie bereit.
 
-## Visualisierung (vis-Vorlagen)
-Der Ordner [`vis-templates/`](https://github.com/SmarthomeElektroniker/ioBroker.sungrow-local/blob/main/vis-templates/) enthält fertige **vis 1**-Ansichten (animierter Energiefluss, Batterie, Wechselrichter & Netz, Adapter-Diagnose) sowie ein Batteriesymbol-Widget in zwei Farben. Sie verwenden ausschließlich Datenpunkte von `sungrow-local.0` - keine Skripte, keine anderen Adapter. Importanleitung: [vis-templates/README.md](/#/docs/adapterref/iobroker.sungrow-local/vis-templates/README.md).
+## Visualisierung (vis Templates)
 
-Hinweise
-`35016` ist der Strom von MPPT 3. Bis einschließlich Version 0.3.0 hieß die Standardzeile "MPPT 2 Current" (übernommen aus einer alten
+Der Ordner [`vis-templates/`](https://github.com/SmarthomeElektroniker/ioBroker.sungrow-local/blob/main/vis-templates/) enthält fertige **vis 1**-Ansichten (animierter Energiefluss, Batterie, Wechselrichter & Netz, Adapter-Diagnose) sowie ein Batteriesymbol-Widget in zwei Farben. Sie verwenden ausschließlich Datenpunkte von `sungrow-local.0` – keine Skripte, keine anderen Adapter. Importanleitung: [vis-templates/README.md](/#/docs/adapterref/iobroker.sungrow-local/vis-templates/README.md).
 
-modbus-Konfiguration). Neue Installationen verwenden `35016_MPPT_3_Current`; bestehende Installationen behalten `35016_MPPT_2_Current`, bis die Zeile in der Register-Tabelle umbenannt wird (das alte Objekt kann danach gelöscht werden).
+## Anmerkungen
 
-- `43001` (Laufzustand) ist ein Bitfeld und `43030` (Netzzustand) ist nicht eindeutig dokumentiert - beide werden als
-
-Zahlen ohne Klartext (`43030` unskaliert, Faktor 1).
-
-Die Obergrenze von 20000 W von `53052` (Lade-/Entladeleistung) ist eine Annahme für einen SH20T; passen Sie sie für andere an
-
-Modelle.
-
-- `43008` (Lastleistung) wird als `int32sw` gelesen und die Phasenströme `43031`-`43033` als `int16be` (vorzeichenbehaftet, wie in
-
-des Sungrow-Protokolls); bis einschließlich 0.3.0 waren sie unsigniert, und `43030` hatte den Faktor 0.1. Bestehende Instanzen werden beim ersten Start einmalig korrigiert, sofern die Zeile nicht von Hand geändert wurde. Die IDs bleiben gleich.
-
-- `43022` (Batterieleistung) ist ein Betrag ohne Vorzeichen - das Vorzeichen richtet sich nach `43021` (Batteriestrom) oder der Vorlagenzeile.
-
-`35214` *Battery power signed* (Register 5214, neuere Firmware) gibt die Richtung an.
-
-- `43023` (Batteriestand) ist der nutzbare Stand zwischen min. und max. SoC; der eigentliche Batteriestand ist `40744`
-
-(Einheit 2). Beide stimmen als `40744 ≈ min SoC + 43023 × (max SoC − min SoC) / 100` überein, solange der Pegel innerhalb des Fensters liegt.
-
-- **Antworten mit ausschließlich Nullen sind Lesefehler.** Das WiNet-S2 beantwortet eine Leseanfrage für die Batterie (Einheit 2) manchmal mit dem
-
-richtige Länge, aber nur 0 Wörter: SoC 0 %, Spannung 0 V, Summen 0 kWh und eine leere Softwareversion bei einer Runde (etwa dreimal am Tag an der Referenzinstallation, während `43023` 86,8 % anzeigte). Ab 0.6.1 wird eine solche Antwort eines Eingangsregister-Blocks mit mindestens 4 Registern zurückgehalten: Die Datenpunkte behalten ihren letzten Wert, die Anfrage wird in `info.groups.<group>.errorsToday` gezählt, mit dem Text in `lastError`, und eine Info-Zeile wird im Log ausgegeben. Nur die dritte Antwort in Folge, die ausschließlich aus Nullen besteht, wird übernommen (ein Block, der tatsächlich 0 ist, z. B. PV-Werte in der Nacht, wird einmalig um zwei Runden verzögert). Ebenso wird ein Wert außerhalb von min … max seiner Zeile - oder außerhalb von 0 … 100 für die Einheit `%`, wenn die Zeile keine eigenen Grenzen hat - nur veröffentlicht, wenn er dreimal in Folge auftritt. Die Anzahl lässt sich über die Instanz-Einstellung `plausibilityConfirm` ändern (`0` oder `1` = abgewählt).
+- `35016` ist der Strom von MPPT 3. Bis Version 0.3.0 hieß die Standardzeile "MPPT 2 Current" (aus einer alten Modbus-Konfiguration übernommen). Neue Installationen verwenden `35016_MPPT_3_Current`; bestehende Installationen behalten `35016_MPPT_2_Current`, bis die Zeile in der Registertabelle umbenannt wird (das alte Objekt kann danach gelöscht werden).
+- `43001` (Betriebszustand) ist ein Bitfeld, und `43030` (Netzzustand) ist nicht eindeutig dokumentiert – beide werden als Zahlen ohne Klartext angezeigt (`43030` unskaliert, Faktor 1).
+- Der obere Grenzwert von 20000 W für `53052` (Lade-/Entladeleistung) ist eine Annahme für einen SH20T; passen Sie ihn bei anderen Modellen an.
+- `43008` (Lastleistung) wird als `int32sw` gelesen, und die Phasenströme `43031`-`43033` als `int16be` (vorzeichenbehaftet, wie im Sungrow-Protokoll). Bis Version 0.3.0 waren sie vorzeichenlos, und `43030` hatte den Faktor 0,1. Bestehende Instanzen werden beim ersten Start einmalig korrigiert, sofern die Zeile nicht von Hand geändert wurde. Die IDs bleiben gleich.
+- `43022` (Batterieleistung) ist ein Betrag ohne Vorzeichen. Die Richtung ergibt sich aus dem Vorzeichen von `43021` (Batteriestrom) oder aus der Vorlagenzeile `35214` _Battery power signed_ (Register 5214, neuere Firmware), die die Richtung angibt.
+- `43023` (Batteriestand) ist der nutzbare Stand zwischen minimalem und maximalem SoC; der eigene Stand der Batterie ist `40744` (Einheit 2). Beide stimmen `40744 ≈ min SoC + 43023 × (max SoC − min SoC) / 100` überein, solange der Stand innerhalb des Fensters liegt.
+- **Antworten, die nur aus Nullen bestehen, sind Lesefehler.** Der WiNet-S2 antwortet auf eine Abfrage der Batterie (Einheit 2) manchmal mit der richtigen Länge, aber nur mit 0-Wörtern: SoC 0 %, Spannung 0 V, Summen 0 kWh und eine leere Softwareversion für eine Runde (etwa dreimal am Tag an der Referenzinstallation, während `43023` 86,8 % anzeigte). Ab Version 0.6.1 wird eine solche Antwort eines Eingangsregister-Blocks mit mindestens 4 Registern zurückgehalten: Die Zustände behalten ihren letzten Wert, die Anfrage wird in `info.groups.<group>.errorsToday` mit dem Text in `lastError` gezählt und im Log erscheint eine Infozeile. Nur die dritte reine Null-Antwort in Folge wird übernommen (ein Block, der tatsächlich 0 ist, z. B. PV-Werte in der Nacht, wird einmal um zwei Runden verzögert). Ebenso wird eine Zahl außerhalb von min … max ihrer Zeile - oder außerhalb von 0 … 100 bei der Einheit `%`, wenn die Zeile keine eigenen Grenzen hat - nur veröffentlicht, wenn sie dreimal in Folge auftritt. Die Anzahl lässt sich mit der Instanzeinstellung `plausibilityConfirm` ändern (`0` oder `1` = Haken entfernen).
 
 ## Tests
+
 ```
 npm test                                         # package check + unit tests (incl. simulated WiNet-S2)
 IOB_CONTROLLER=latest npm run test:integration
 npm run lint
 ```
 
-`test/fakeWinet.js` simuliert den WiNet-S2: ein gemeinsamer Bus, Latenz und Befehlsabstand pro Einheit, verschluckte Anfragen, verspätete Antworten, totaler Ausfall und Verbindungsverlust.
+`test/fakeWinet.js` simuliert den WiNet-S2: ein gemeinsamer Bus, Latenz und Befehlsintervall pro Einheit, verschluckte Anfragen, verspätete Antworten, Totalausfall und Verbindungsabbruch.
 
 ## Warenzeichen
+
 Sungrow, WiNet und iSolarCloud sind Marken der Sungrow Power Supply Co., Ltd. Dieser Adapter ist ein unabhängiges Projekt und weder mit Sungrow verbunden noch von Sungrow unterstützt.
 
 ## Changelog
@@ -389,6 +255,31 @@ Sungrow, WiNet und iSolarCloud sind Marken der Sungrow Power Supply Co., Ltd. Di
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- README: note for SG users whose statistics (history, InfluxDB/SQL, SourceAnalytix) were attached to the old total
+  yield `35004` – the value is now in `35144`. Thanks to Alex1808 for the hint.
+### 0.7.2 (2026-12-04)
+
+- **Log – ticked but not polled registers are named:** ticked registers that are not polled for the detected
+  device are now named with the reason, one info line per reason with address and name as in the register table
+  (e.g. `Ticked but not polled - not in the SG protocol (hybrid inverters only): 43034 …`). Logged once after the
+  start and again only when the set changes. Suggested by Alex1808 in the forum, thanks!
+
+### 0.7.1 (2026-12-03)
+
+- **Bugfix – SG string inverters no longer poll hybrid registers:** a detected SG string inverter (e.g. the
+  SG8.0RT of forum thread 85867) does not have the hybrid registers (43000 ff. / FC4 13028–13046) and answered
+  them with *illegal data address* (Modbus exception 2), which left the live and energy groups without data. The
+  poll now follows the detected device: registers the device does not have are skipped, the stored register
+  tables are not changed, and nothing is skipped while the device is not yet detected. Registers an SG inverter
+  really has (incl. the four below) stay polled.
+- **More SG string-inverter registers (read only):** four registers from a field report of an SG8.0RT
+  (WiNet-S, forum thread 85867) – total running time (5006), detailed work state 2 (5081), daily running
+  time (5113) and the DC bus voltage (5147). They are offered to the SG string-inverter families
+  (SG-RS/RT and SG-CX/KTL) because they belong to the SG protocol, not just to the SG8.0RT; unticked by
+  default (opt-in). The remaining values from the report (daily/total yield, temperature, MPPT, phase
+  voltages, reactive power, power factor, grid frequency) are already covered by existing rows.
+
 ### 0.7.0 (2026-11-29)
 
 - **Device detection:** the device type code (register 5000) names model and family (SH-T, SH-RT, SH-RS, MG-RL,

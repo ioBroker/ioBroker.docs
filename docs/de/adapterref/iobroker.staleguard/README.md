@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.staleguard/README.md
 title: ioBroker.staleguard
-hash: nYffV3xC8cUuRve7Yfi2SBGV5mrcg3DsKCRRL+ywmg8=
+hash: wCXFP19uq9J14M4OYGKS3+J1BBr95k3PXkyIsKjc1II=
 ---
 ![Logo](../../../en/adapterref/iobroker.staleguard/admin/staleguard.png)
 
@@ -12,7 +12,7 @@ hash: nYffV3xC8cUuRve7Yfi2SBGV5mrcg3DsKCRRL+ywmg8=
 ![Anzahl der Installationen](https://iobroker.live/badges/staleguard-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/staleguard-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.staleguard.png?downloads=true)
-![Test und Freigabe](https://github.com/typhosj/ioBroker.staleguard/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/typhosj/ioBroker.staleguard/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.staleguard
 
@@ -63,15 +63,17 @@ Werte, die über einen längeren Zeitraum tatsächlich konstant bleiben (PV-Leis
 
 Nach dem Start von Staleguard erhält jeder überwachte Zustand seine volle Frist, bevor er gemeldet werden kann, sodass ein Neustart des Hosts keine Flut von Alarmen für Zustände auslöst, die bereits alt waren.
 
+Ein Datenpunkt ohne Wert ist, wie jeder andere, still: Ein Wert, der abgelaufen ist (`expire`), oder ein Datenpunkt, der nie geschrieben wurde, wird einen Termin nach dem letzten Lebenszeichen gemeldet, das Staleguard seit seinem Start gesehen hat, oder einen Termin nach seinem Start, falls es keines gesehen hat. Die Stille in dieser Benachrichtigung wird dann ab diesem Zeitpunkt gezählt und kann in Wirklichkeit länger sein. Nur ein gelöschtes Objekt zählt als Problem beim Beobachten.
+
 ### Benachrichtigungen
 
 Staleguard löst ioBroker-Benachrichtigungen im Bereich aus `staleguard` Sie erscheinen im Benachrichtigungsbereich des Administrators; [der Benachrichtigungsmanager](https://github.com/foxriver76/ioBroker.notification-manager) leitet sie an Telegram, E-Mail und andere Messenger weiter. Staleguard selbst enthält keinen Zustellungscode.
 
-| Kategorie        | Schwere         | Wann                                                                                                             |
-| ---------------- | --------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Zustand schweigt | Alarm           | Ein Bundesstaat hat seine Frist verpasst; der letzte Neustartversuch hat nicht geholfen                          |
-| Zurück zum Staat | Info            | Ein stiller Zustand sendet erneut.                                                                               |
-| Uhrenproblem     | benachrichtigen | Der Zustand existiert nicht oder hat keinen Wert, eine Einstellung ist ungültig, ein Neustart ist fehlgeschlagen |
+| Kategorie        | Schwere         | Wann                                                                                                  |
+| ---------------- | --------------- | ----------------------------------------------------------------------------------------------------- |
+| Zustand schweigt | Alarm           | Ein Bundesstaat hat seine Frist verpasst; der letzte Neustartversuch hat nicht geholfen               |
+| Zurück zum Staat | Info            | Ein stiller Zustand sendet erneut.                                                                    |
+| Uhrenproblem     | benachrichtigen | das beobachtete Objekt wurde gelöscht, eine Einstellung ist ungültig, ein Neustart ist fehlgeschlagen |
 
 Ein Zustand wird nur einmal gemeldet, wenn er inaktiv wird und einmal, wenn er wieder aktiv wird, nicht bei jeder Überprüfung. Alle Zustände, die sich in derselben Überprüfung ändern, teilen sich eine Benachrichtigung pro Kategorie. Ein ausgefallenes Gateway mit 40 Sensoren sendet also nur eine Nachricht, nicht 40. Lange Listen werden nach 20 Einträgen abgebrochen, wobei die restlichen Einträge gezählt werden. Ein Zustand, der seinen ersten Wert erhält, wird nicht als wieder aktiv gemeldet, ebenso wenig wie ein inaktiver Zustand, der nur deshalb wieder in Ordnung ist, weil Sie seine Frist verlängert oder sein Lebenszeichen geändert haben. Inaktivitätsphasen von zwei Stunden und mehr werden in Stunden, ab zwei Tagen in Tagen angegeben. Die Texte sind auf deutschen Systemen auf Deutsch und ansonsten auf Englisch verfasst.
 
@@ -94,15 +96,15 @@ Ein Neustart betrifft immer die gesamte Instanz. Für einen von einem Skript ges
 
 ### Staaten
 
-| Zustand                              | Typ             | Bedeutung                                       |
-| ------------------------------------ | --------------- | ----------------------------------------------- |
-| `staleguard.0.summary.watched`       | Nummer          | Anzahl der überwachten Staaten                  |
-| `staleguard.0.summary.stale`         | Nummer          | Anzahl der stillen Zustände                     |
-| `staleguard.0.summary.list`          | JSON            | `[{id, name, status, since}]` alle Uhren        |
-| `staleguard.0.watches.<id>.stale`    | boolescher Wert | `true` = stumm                                  |
-| `staleguard.0.watches.<id>.status`   | Zeichenkette    | `ok`, `stale` oder `missing`                     |
-| `staleguard.0.watches.<id>.since`    | Nummer          | Zeitpunkt der letzten Statusänderung            |
-| `staleguard.0.watches.<id>.restarts` | Nummer          | Neustartversuche während des aktuellen Ausfalls |
+| Zustand                              | Typ             | Bedeutung                                                            |
+| ------------------------------------ | --------------- | -------------------------------------------------------------------- |
+| `staleguard.0.summary.watched`       | Nummer          | Anzahl der überwachten Staaten                                       |
+| `staleguard.0.summary.stale`         | Nummer          | Anzahl der stillen Zustände                                          |
+| `staleguard.0.summary.list`          | JSON            | `[{id, name, status, since}]` alle Uhren                             |
+| `staleguard.0.watches.<id>.stale`    | boolescher Wert | `true` = stumm                                                       |
+| `staleguard.0.watches.<id>.status`   | Zeichenkette    | `ok`, `stale` oder `missing` (das beobachtete Objekt wurde gelöscht) |
+| `staleguard.0.watches.<id>.since`    | Nummer          | Zeitpunkt der letzten Statusänderung                                 |
+| `staleguard.0.watches.<id>.restarts` | Nummer          | Neustartversuche während des aktuellen Ausfalls                      |
 
 `<id>` ist die überwachte Status-ID mit `.` ersetzt durch `__` und alle anderen Zeichen außer ASCII-Buchstaben und Ziffern, `_` Und `-` ersetzt durch `_` Alle Zustände sind schreibgeschützt. Wenn eine Überwachung deaktiviert wird, wird ihr Kanal entfernt.
 
@@ -117,7 +119,9 @@ Ein Neustart betrifft immer die gesamte Instanz. Für einen von einem Skript ges
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.2.0 (2026-12-07)
+* (typhosj) A watched state without a value, for example one that expired, now counts as silent after its deadline; "missing" only means the watched object was deleted
+* (typhosj) Watches that showed "missing" while their object exists turn silent one deadline after the update and send a notification once; this is intended
 * (typhosj) The restart setting warns that a restart affects the whole instance, e.g. every script of `javascript.0`
 * (typhosj) README: set the deadline of a schedule-mode adapter well above its schedule interval
 

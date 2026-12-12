@@ -2,13 +2,15 @@
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.ble/README.md
-title: kein Titel
-hash: ZsjsFFVPqZRjXaY7G62PHdi6Tg8/7nk2qml410R0syM=
+title: ioBroker.ble
+hash: 6vfTJk0uo9H85Ye/hT2FfEuNsTnWWyJqIXvLLOqTdfs=
 ---
-# <img src="admin/ble.png" height="48" />ioBroker.ble
+![Testen und Release](https://github.com/iobroker-community-adapters/ioBroker.ble/actions/workflows/test-and-release.yml/badge.svg)
+![Anzahl der Installationen](https://iobroker.live/badges/ble-stable.svg?break_cache=1)
 
-![Build-Status](https://action-badges.now.sh/AlCalzone/ioBroker.tradfri)
-![Anzahl der Installationen](http://iobroker.live/badges/ble-stable.svg?break_cache=1)
+<img src="admin/ble.png" height="48" />
+
+# ioBroker.ble
 
 Überwachen Sie Bluetooth Low Energy (BLE)-Beacons und protokollieren Sie deren Informationen. Aktuell werden nur die Daten der _beworbenen_ Dienste aufgezeichnet. Mit der nRF Connect App (Dienstdaten-UUIDs) können Sie die beworbenen Dienste überwachen. Das Verbinden und Lesen/Schreiben von Dienstmerkmalen wird in einer zukünftigen Version unterstützt.
 
@@ -26,7 +28,31 @@ was erfordert `libcap2-bin` muss installiert werden.
 
 ## Konfiguration
 
-Wenn mehrere Bluetooth-Geräte in Ihrem System installiert sind, wählen Sie das gewünschte Gerät aus der Dropdown-Liste aus. Geben Sie im Textfeld unten alle UUIDs der beworbenen Dienste ein, die Sie aufzeichnen möchten (wie in der nRF Connect App angezeigt).
+Wählen Sie zuerst die **Bluetooth-Quelle** aus, von der die BLE-Advertisements stammen:
+
+- **Bluetooth-Adapter dieses Hosts**: Der Adapter scannt selbst. Wählen Sie den **Bluetooth-Adapter** (Dongle) in der Liste aus: Sie zeigt den Namen, die MAC-Adresse und den Bus (USB/UART) jedes Adapters an und markiert einen Adapter, den bereits eine andere Instanz verwendet (⚠, benötigt js-controller 8). Der Adapter wird anhand seiner MAC-Adresse gespeichert, die - anders als die Nummer `hciX` - nach einem Neustart nicht wechselt. Der Adapter meldet den verwendeten Bluetooth-Adapter an js-controller 8, der warnt, wenn er doppelt verwendet wird.
+- **Geteilt mit anderen Adaptern (ble-gateway)**: Immer nur ein Programm kann gleichzeitig mit einem Bluetooth-Adapter scannen. Wenn andere Adapter ebenfalls Bluetooth benötigen (z. B. victron-ble, mopeka), installieren Sie den Adapter [ble-gateway](https://github.com/ioBroker/ioBroker.ble-gateway): Er besitzt den Bluetooth-Adapter und teilt die empfangenen Advertisements mit allen angemeldeten Adaptern. Wählen Sie seine Instanz unter **ble-gateway-Instanz** aus.
+- **Scan-Server auf einem anderen Computer**: Ein anderer Computer scannt mit seinem eigenen Bluetooth-Adapter und sendet die Advertisements über das Netzwerk, siehe [Scannen auf einem anderen Computer](#scanning-on-another-computer).
+
+Einstellungen älterer Versionen funktionieren weiterhin: Die Quelle wird aus ihnen abgeleitet. Eine neue Instanz verwendet eine laufende ble-gateway-Instanz desselben Hosts, falls vorhanden.
+
+Wählen Sie unter **Plugins** die Plugins aus, die die Daten Ihrer Geräte dekodieren (siehe unten); sie fügen ihre Dienste selbst hinzu. Plugins, die nicht in der Liste stehen, etwa `mi-flora`, können unter **Weitere Plugins** eingetragen werden. Einstellungen älterer Versionen listen alle Plugins als Text auf: Die Plugins aus der Liste werden dorthin einmalig übernommen. Geben Sie unter **Überwachte Dienste** die UUIDs weiterer beworbener Dienste ein, die Sie aufzeichnen möchten (wie in der App nRF Connect zu finden), oder `*` für alle.
+
+### Geräte
+
+Der Reiter **Geräte** der Einstellungen listet die aufgezeichneten Geräte mit ihrer Signalstärke und ihren Werten auf. Dort können sie umbenannt und gelöscht werden.
+**Nach Geräten suchen** empfängt für einige Sekunden alle Geräte in Reichweite - nicht nur die überwachten Dienste - und listet die neuen mit Name, MAC-Adresse, Signalstärke, Diensten, Hersteller und dem Plugin auf, das ihre Daten versteht. Die ausgewählten Geräte werden sofort angelegt; falls nötig, werden ihre Dienste zu den überwachten Diensten hinzugefügt und ihr Plugin wird aktiviert (der Adapter startet dann neu).
+
+### Scannen auf einem anderen Computer
+
+Der Scanprozess des Adapters kann als Server auf einem anderen Computer mit Bluetooth laufen, z. B. einem Raspberry Pi in der Nähe der Geräte. Kopieren Sie [`bin/blerp.js`](https://github.com/AlCalzone/ioBroker.ble/blob/master/bin/blerp.js) aus diesem Repository auf diesen Computer, installieren Sie daneben die Bluetooth-Bibliothek und starten Sie ihn:
+
+```bash
+npm install @stoprocent/noble
+node blerp.js --listenPort 8734 --hciDevice 0
+```
+
+Wählen Sie dann in den Einstellungen **Scan-Server auf einem anderen Computer** aus und tragen Sie seine Adresse als `host:port` ein, z. B. `192.168.1.20:8734`. Der Adapter sendet die überwachten Dienste an den Server und verbindet sich erneut, wenn die Verbindung abbricht. Server älterer Versionen scannen nach den Diensten ihrer Kommandozeile (`-s fe95 ...`).
 
 ## Plugin-System
 
@@ -44,11 +70,31 @@ Falls Sie ein Gerät besitzen, das speziell kodierte Informationen über Werbung
 - `"ruuvi-tag"` [Ruuvi Tag](https://tag.ruuvi.com/) Multisensor mit Firmware-Versionen v1 und v2. **Ungetestet, bitte geben Sie Feedback!**
 - `"bthome"` Sensoren, die das [BTHome](https://bthome.io) -Protokoll verwenden. Dies ist derzeit auf folgende Systeme beschränkt: `v2` Überarbeitung des Protokolls und unterstützt keine verschlüsselten Pakete.
 
+## Credits
+
+Dieser Adapter wäre ohne die großartige Arbeit von @AlCalzone (<https://github.com/alcalzone>) nicht möglich gewesen, der die früheren Versionen dieses Adapters erstellt hat.
+
 ## Changelog
 <!--
 	Placeholder for next release:
 	### __WORK IN PROGRESS__
 -->
+### 0.15.0 (2026-12-11)
+- (copilot) Adapter requires js-controller >= 7.2.5 now
+- (copilot) Adapter requires admin >= 8.3.5 now
+- (copilot) Adapter requires Node.js >= 22.19.0 now
+- (mcm1957) Adapter has been migrated to iobroker-community-adapters organisation
+- (GermanBluefox) Fixed issues reported by repository checker (#988)
+- (GermanBluefox) The advertisements can be received through the [ble-gateway](https://github.com/ioBroker/ioBroker.ble-gateway) adapter, so the bluetooth adapter can be shared with other adapters
+- (GermanBluefox) The used Bluetooth adapter (HCI device) is reported to js-controller 8, which warns when it is used twice
+- (GermanBluefox) The settings page uses JSON config now; the React page and its dependencies were removed
+- (GermanBluefox) Updated dependencies, among them @stoprocent/noble 2, yargs 18, ESLint 10 and TypeScript 6
+- (GermanBluefox) The settings start with the Bluetooth source (this host, ble-gateway or a scan server on another computer) and show only the fields it needs
+- (GermanBluefox) The Bluetooth adapter is selected from a list with its name, MAC address and bus, and is stored by its MAC address
+- (GermanBluefox) The plugins are selected from a list that tells which devices they understand; further ones can be entered as text
+- (GermanBluefox) New tab "Devices": lists the recorded devices and scans for new ones in range, which can be added with one click
+- (GermanBluefox) The connection to the scan server on another computer is restored after it was lost, and the server scans for the monitored services of the adapter
+
 ### 0.14.1 (2025-02-09)
 * Fixed compatibility issues with newer OS and Node.js versions (#874)
 
@@ -63,162 +109,10 @@ Falls Sie ein Gerät besitzen, das speziell kodierte Informationen über Werbung
 ### 0.13.3 (2023-02-05)
 * Updated `noble` again. This should fix the automatic rebuild after Node.js upgrades and the previous performance issues.
 
-### 0.13.2 (2023-01-02)
-* Downgraded the `noble` dependency again because of performance issues
-
-### 0.13.1 (2022-12-19)
-* Updated the `noble` dependency. This should fix the automatic rebuild after Node.js upgrades.
-
-### 0.13.0 (2022-04-27)
-* The option to allow recording new devices is now available in the config dialog. When the adapter starts, it will be disabled, and when enabled, it will be automatically disabled after 5 minutes (#730, #729)
-* Fix: RSSI will now be updated, even if it was unchanged (#493)
-* Dependency updates, lots of dependency updates...
-
-### 0.12.0 (2020-10-29)
-* Scanning is now done in a separate process, so uncatchable errors in `noble` no longer bring down the main process
-
-### 0.11.8 (2020-08-25)
-* The pressure value reported by Ruuvi Tags is now parsed with two decimal places
-
-### 0.11.7 (2020-08-20)
-* Added a more helpful error message if the adapter terminates with error `EAFNOSUPPORT`
-
-### 0.11.6 (2020-05-07)
-* Ignore unhandled out of range error somewhere in `noble`
-
-### 0.11.4 (2020-04-23)
-* Utilize JS-Controller's auto module rebuild if possible
-
-### 0.11.3 (2020-04-22)
-* Fixed a crash that happens when `noble` can not be loaded.
-
-### 0.11.2 (2020-04-19)
-* Avoid setting `undefined` as a state value to be compatible with JS-Controller 3.0
-
-### 0.11.1 (2020-04-11)
-* Fixed typo in Ruuvi Tag plugin: `motionCounter` -> `movementCounter`
-
-### 0.11.0 (2020-03-25)
-* Removed compact support. `noble` sometimes throws errors in callbacks that cannot be handled and would bring the whole compact group down.
-* Added support for the Xiaomi Kettle
-* Encrypted packets are no longer decoded (for now) to avoid creating thousands of `unknown (0xabcd)` states
-
-### 0.10.1 (2019-10-13)
-* Fixed crash in JS-Controller 2.0
-
-### 0.10.0 (2019-09-26)
-* `xiaomi` plugin: test the received data instead of relying on MAC prefixes
-
-### 0.9.2 (2019-09-26)
-* Add `e7:2e:00` as an alternative mac prefix for MiTemperature
-
-### 0.9.1 (2019-09-22)
-* Fix compact mode crashes
-
-### 0.9.0 (2019-09-04)
-* Devices without service data but with manufacturer data are no longer treated as empty
-* `_default` plugin: Create states for manufacturer data
-* `ruuvi-tag` plugin: Set `"Ruuvi Tag"` as the default name for the device object
-
-### 0.8.4 (2019-09-03)
-* `ruuvi-tag` plugin: Fix parsing of data format 3 and 5
-
-### 0.8.3 (2019-08-26)
-* Add `80:ea:ca` as an alternative mac prefix for FlowerCare
-
-### 0.8.2 (2019-08-14)
-* Add `3f:5b:7d` as an alternative mac prefix for the Xiaomi watch
-
-### 0.8.1 (2019-07-26)
-* Added support for the Xiaomi Mosquito Repellent (read-only!)
-
-### 0.7.4 (2019-07-03)
-* Removed dependency to admin instance on slaves
-* Several dependency updates
-
-### 0.7.3 (2019-04-05)
-* Add MiTemperature watch with E-Ink display
-
-### 0.7.2 (2019-04-05)
-* Add `58:2d:34` as an alternative mac prefix for MiTemperature
-
-### 0.7.0 (2019-02-05)
-* Support MaterializeCSS (Admin v3)
-* Support compact mode
-* Use @iobroker/testing for tests
-
-### 0.6.0 (2018-12-23)
-* Add NodeJS 10 support
-* Add an option to disallow new devices
-
-### 0.5.5 (2018-11-29)
-* Bugfix: Preserving object properties works again
-
-### 0.5.3 (2018-11-23)
-* Cache objects for a short while instead of retrieving them from ioBroker all the time
-* Support negative temperatures from Xiaomi devices
-
-### 0.5.2 (2018-03-28)
-* Fixed `isHandling` for the `ruuvi-tag` plugin
-
-### 0.5.1 (2018-03-28)
-* Restored accidentally deleted `mi-flora` plugin.
-
-### 0.5.0 (2018-03-27)
-* (JonasR & AlCalzone) Added support for the Ruuvi Tag with the `ruuvi-tag` plugin
-
-### 0.4.2 (2018-03-27)
-* Fixed the parsing of temperature+humidity packets from the Xiaomi temperature sensor
-
-### 0.4.1 (2018-03-24)
-* Forgot to load legacy `mi-flora` plugin
-* Fixed an error when a plugin defines no objects
-
-### 0.4.0 (2018-03-24)
-* (zuvielx9 & AlCalzone) Support for all Xiaomi bluetooth sensors using the `xiaomi` plugin
-* reworked plugin system slightly
-
-### 0.3.5 (2018-03-18)
-* Bugfix: Next attempt at preserving object properties like history and name
-
-### 0.3.4 (2018-01-01)
-* Bugfix: Keep `history` settings by not overriding existing objects
-* Bugfix: When plugins return `undefined`, ignore the packet
-
-### 0.3.3 (2017-11-24)
-* Enable logging of RSSI
-
-### 0.3.2 (2017-09-27)
-* Add * wildcard for "all services"
-
-### 0.3.1 (2017-09-27)
-* Bugfix: don't throw error when RSSI state doens't exist
-
-### 0.3.0 (2017-09-27)
-* Support throttling of RSSI updates
-
-### 0.2.2 (2017-09-27)
-* Bugfix: Only monitor services from _enabled_ plugins
-
-### 0.2.1 (2017-09-27)
-* Bugfix: last patch broke the service filtering
-
-### 0.2.0 (2017-09-26)
-* Modularized the adapter code into a plugin system
-* Added Mi-Flora plugin
-
-### 0.1.0 (2017-09-06)
-* Support selection of bluetooth devices
-
-### 0.0.2 (2017-09-06)
-* Store more information, improved object structure.
-
-### 0.0.1
-* initial release
-
 ## License
 The MIT License (MIT)
 
+Copyright (c) 2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
 Copyright (c) 2017-2025 AlCalzone <d.griesel@gmx.net>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

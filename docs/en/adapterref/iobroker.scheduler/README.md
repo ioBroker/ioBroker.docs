@@ -87,12 +87,18 @@ The message `help` (`sendTo('scheduler.0', 'help', {}, result => ...)`) returns 
 states and the message `setProfile`, written for AI agents (e.g. pi-agent) and script authors. The answer
 `{ help, commands }` also lists all commands, each with `write: true` if it changes something.
 
+admin asks every instance with the message `getStateUsages` which states its profiles use (data points, activation
+states, value lists and the holiday state) and shows it in the object browser.
+
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
 
 ## Changelog
+### 2.3.1 (2026-12-11)
+* (@GermanBluefox) Added: admin shows which profiles use a state (message `getStateUsages`); its link opens the profile in the settings
+
 ### 2.3.0 (2026-11-19)
 * (@GermanBluefox) Added the message "help": a description of the profiles and of all messages for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
@@ -112,9 +118,6 @@ states and the message `setProfile`, written for AI agents (e.g. pi-agent) and s
 
 ### 2.1.0 (2026-11-08)
 * (@GermanBluefox) Added the web component `iob-scheduler-profile` for Aura and other hosts (`common.webComponents`); it saves its changes through the new message `setProfile`
-
-### 2.0.3 (2026-11-02)
-* (@GermanBluefox) Corrected the widget: changes in one widget were overwritten by other widgets of the same instance
 
 ## License
 The MIT License (MIT)

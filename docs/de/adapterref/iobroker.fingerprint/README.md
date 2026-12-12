@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.fingerprint/README.md
 title: ioBroker.fingerprint
-hash: /UEaEZx6Rw3f/iz7h0lgHx0CxlJEMSOUUmZaVZVsRYA=
+hash: XDK/1+WtedFK8THip9T65EolfVvtDYHNhTfacMdJ2yg=
 ---
 ![Stabil](https://iobroker.live/badges/fingerprint-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.fingerprint.svg)
@@ -26,7 +26,9 @@ Der Adapter verfügt über einen kleinen HTTP-Webhook-Empfänger. Die Türklinge
 
 Dieser Adapter kommuniziert mit der **FingerprintDoorbell** -Firmware, die auf Ihrem ESP32 läuft.
 
-- **Empfohlen: Firmware v0.9.4 oder neuer** – dann funktioniert alles Folgende, einschließlich der Registrierung über den Adapter, der LED-Ring-Steuerung, des WLAN-Signals und der zuverlässigen Mehrfinger-Sicherung/Wiederherstellung.
+- **Empfohlen: Firmware v0.9.5 oder neuer** - alles Folgende funktioniert, einschließlich
+  Anmeldung über den Adapter, LED-Ring-Farben und Nachtmodus, WLAN-Signalstärke und zuverlässiges
+  Sichern und Wiederherstellen mehrerer Finger.
 - **Firmware v0.9.3** — Zuverlässige Sicherung/Wiederherstellung aller Finger (vollständige 1536-Byte-Vorlagen).
 - **Firmware v0.9.1** – aktiviert _den Servermodus_ (der Adapter provisioniert das Gerät automatisch, keine manuellen URLs erforderlich) plus `control.ignoreTouchRing` und die Fingerabdruckliste.
 - **Die Firmware v0.9** funktioniert auch im Basismodus (manuelles Einfügen der Match-/Ring-URLs).
@@ -39,6 +41,7 @@ Funktionsübersicht nach Firmware:
 | Servermodus, Berührungsring ignorieren, Fingerabdruckliste | Version 0.9.1 |
 | Sichern / Wiederherstellen (alle Finger)                   | Version 0.9.3 |
 | Anmeldung über Adapter, LED-Ring, WLAN-RSSI                | Version 0.9.4 |
+| LED-Farben über den Adapter, Nachtmodus, `control.ledOff`  | v0.9.5        |
 
 Die Firmware erhalten Sie hier:
 
@@ -92,7 +95,13 @@ Eine deutsche Version ist unter [DISCLAIMER.de.md](/#/docs/adapterref/iobroker.f
 Die Kommunikation ist in beide Richtungen authentifiziert:
 
 - **Adapter → Gerät** (Statusabfrage, Neustart, Berührungsring): HTTP-Basisauthentifizierung mit dem konfigurierten Administratorbenutzer / Administratorpasswort.
-- **Gerät → Adapter** (Match/Ring-Webhooks): ein gemeinsam genutztes **Webhook-Token** . Das Token wird beim ersten Start automatisch generiert und in den Instanzeinstellungen angezeigt. Anfragen ohne gültiges Token (über `token` Abfrageparameter oder `X-Auth-Token` Anfragen mit dem Header werden mit HTTP 401 abgelehnt. Optional können Sie die Option _„Webhooks nur von der Geräte-IP akzeptieren“_ aktivieren, um auch Anfragen von anderen Hosts abzulehnen.
+- **Gerät → Adapter** (Match-/Ring-Webhooks): ein gemeinsames **Webhook-Token**. Das Token wird
+  beim ersten Start automatisch erzeugt und in den Instanzeinstellungen angezeigt. Sie können ein
+  eigenes Token eingeben (mindestens 16 Zeichen) oder das Feld leeren und speichern, um ein neues
+  zufälliges Token zu erhalten; nach einer Änderung müssen Sie die Webhook-URLs im Gerät aktualisieren.
+  Anfragen ohne gültiges Token (über den Query-Parameter `token` oder den Header `X-Auth-Token`)
+  werden mit HTTP 401 abgelehnt. Optional können Sie _"Webhooks nur von der Geräte-IP akzeptieren"_ aktivieren,
+  um auch Anfragen von allen anderen Hosts abzulehnen.
 
 Bei Firmware-Versionen < v0.9.1 muss das Token manuell in die Geräte-URLs eingefügt werden. Ab v0.9.1 (Servermodus) stellt der Adapter die URLs und das Token automatisch bereit.
 
@@ -250,11 +259,39 @@ Steuern Sie den RGB-Ring des Sensors über ioBroker:
 - `control.ledMode` —`0` aus, `1` An, `2` Atmung, `3` blinkend
 - `control.ledColor` —`1` Rot, `2` Blau, `3` lila, `4` Grün, `5` Gelb, `6` Cyan, `7` Weiß
 
-Durch Schreiben in einen der beiden Zustände wird der Ring sofort aktiviert.
+Beim Schreiben eines dieser Zustände wird der Ring sofort angepasst, bis zur nächsten Berührung: Danach
+kehrt die Firmware zu den Farben ihrer Einstellungen zurück.
+
+### LED-Farben und Nachtmodus (Firmware ≥ v0.9.5)
+
+Die Firmware speichert die Farben der Zustände (bereit, Finger auf dem Sensor, Treffer, kein Treffer) in
+ihren eigenen Einstellungen. Reiter **LED-Ring** der Instanzeinstellungen:
+
+- **Farben des Rings** - _Auf dem Gerät einstellen_ (Standard) behält die Farben der Einstellungsseite des Geräts bei;
+  der Adapter verändert sie nicht. _Vom Adapter einstellen_ legt sie hier fest; sie werden bei jedem
+  Start der Instanz an das Gerät gesendet.
+- **Nachtmodus** - hält den Ring zwischen zwei Uhrzeiten dunkel (Ortszeit des ioBroker-Hosts), z. B.
+  22:00-06:00. Fehler, der WLAN-Konfigurationsmodus und das Anmelden werden weiterhin angezeigt.
+- `control.ledOff` (Schalter) hält den Ring auch zu anderen Zeiten dunkel, z. B. aus einem Skript oder einer Szene;
+  im Nachtfenster hat der Nachtmodus Vorrang. `info.ledOff` zeigt an, ob der Ring am Gerät dunkel ist.
+
+Die Einstellung bleibt auf dem Gerät gespeichert (auch nach einem Neustart des Geräts). Bei einer älteren Firmware
+schreibt der Adapter eine Warnung in das Protokoll.
 
 ## Hilfe für KI-Agenten und Skripte
 
 Der Adapter antwortet auf die Nachricht `help` (`common.supportedMessages.help`) mit einer Beschreibung seiner Befehle und Datenpunkte sowie einer Liste der Befehle mit der Angabe, ob sie etwas ändern: `sendTo('fingerprint.0', 'help', {}, answer => log(answer.help))` → `{help, commands: [{command, write}]}`. KI-Agenten wie ioBroker.pi-agent lesen diese Angaben, bevor sie den Adapter verwenden.
+
+Er beantwortet außerdem zwei Befehle des gemeinsamen Befehlskatalogs von
+[ioBroker.assistant](https://github.com/ioBroker/ioBroker.assistant/blob/main/HELP.md) (Familie `device`), die in der Hilfeantwort
+mit `standard` markiert sind, sodass Assistenten und Skripte ihn wie andere Adapter mit Backups behandeln können:
+
+- `device.startBackup` - ein Backup wie `backupFingerprints`; antwortet mit `{ok: true, result, name, ts, count}` oder
+  `{ok: true, pending: true}` nach 15 Sekunden, während das Backup weiterläuft (das Ergebnis erscheint dann in `info.lastResult`)
+- `device.getBackups` - `{backups: [{name, ts, size, storage, kind, file}]}`, neueste zuerst
+
+Fehlgeschlagene Anfragen antworten mit `{error, reason}` (`NOT_CONNECTED`, `TIMEOUT`, ...), ein unbekannter Befehl mit `reason: 'NOT_SUPPORTED'`.
+Die eigenen Befehle des Adapters behalten ihre Antworten.
 
 ## Staaten
 
@@ -266,6 +303,7 @@ Der Adapter antwortet auf die Nachricht `help` (`common.supportedMessages.help`)
 | `info.firmwareVersion`       | Zeichenkette                   | Geräte-Firmwareversion                                                                                                         |
 | `info.serverMode`            | boolescher Wert                | Das Gerät sendet Ereignisse direkt an diesen Adapter.                                                                          |
 | `info.wifiRssi`              | Nummer                         | WLAN-Signalstärke in dBm (Firmware ≥ v0.9.4)                                                                                   |
+| `info.ledOff`                | boolescher Wert                | Der LED-Ring ist am Gerät dunkel (Firmware ≥ v0.9.5)                                                                           |
 | `info.lastBackup`            | Nummer                         | Zeitpunkt der letzten Fingerabdrucksicherung (manuell oder automatisch)                                                        |
 | `info.lastRemoteBackup`      | Zeichenkette                   | Pfad der letzten Kopie auf dem externen SFTP-Server                                                                            |
 | `info.remoteBackupError`     | Zeichenkette                   | Fehler beim letzten Kopieren auf den externen Server (leer = in Ordnung)                                                       |
@@ -293,6 +331,7 @@ Der Adapter antwortet auf die Nachricht `help` (`common.supportedMessages.help`)
 | `control.enrollStart`        | boolescher Wert (Schaltfläche) | Registrierung starten (Firmware ≥ v0.9.4)                                                                                      |
 | `control.ledMode`            | Nummer                         | LED-Ringmodus 0–3 (Firmware ≥ v0.9.4)                                                                                          |
 | `control.ledColor`           | Nummer                         | LED-Ringfarbe 1–7 (Firmware ≥ v0.9.4)                                                                                          |
+| `control.ledOff`             | boolescher Wert (Schalter)     | LED-Ring dunkel halten (Firmware ≥ v0.9.5)                                                                                     |
 | `control.backup`             | boolescher Wert (Schaltfläche) | Backup erstellen                                                                                                               |
 | `control.restore`            | Zeichenkette                   | Wiederherstellen: `latest`, ein Backup-Dateiname, `fingerprint.N` oder `fingerprint.N/<file>` (Backup einer anderen Instanz)   |
 | `enroll.active`              | boolescher Wert                | Registrierung läuft (Firmware ≥ v0.9.4)                                                                                        |
@@ -306,8 +345,21 @@ Der Adapter antwortet auf die Nachricht `help` (`common.supportedMessages.help`)
 - ** `control.ignoreTouchRing` **, Servermodus und die Fingerabdruckliste erfordern **v0.9.1**.
 - **Für die Sicherung/Wiederherstellung** aller Finger ist **Version 0.9.3** (vollständige 1536-Byte-Vorlagen) erforderlich.
 - **Anlernen über Adapter, LED-Ring, `info.wifiRssi` ** erfordern **v0.9.4**.
+- **LED-Farben über den Adapter, Nachtmodus, `control.ledOff` ** erfordern **v0.9.5**.
 
 ## Changelog
+
+### 0.8.7
+
+- LED ring (firmware v0.9.5): colors of the states set in the adapter (or kept from the device), night mode with two times, and `control.ledOff` to keep the ring dark from scripts (issue #21)
+
+### 0.8.6
+
+- Shared command catalog of ioBroker.assistant (family `device`): `device.startBackup` and `device.getBackups`, marked with `standard` in `help`; an unknown command is answered with `reason: 'NOT_SUPPORTED'`
+
+### 0.8.5
+
+- The webhook token can be edited again: enter your own (at least 16 characters) or clear the field and save for a new random one (issue #19)
 
 ### 0.8.4
 

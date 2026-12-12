@@ -1,9 +1,10 @@
 ---
+chapters: {"pages":{"en/adapterref/iobroker.millheater/README.md":{"title":{"en":"ioBroker.millheater"},"content":"en/adapterref/iobroker.millheater/README.md"},"en/adapterref/iobroker.millheater/vis-templates/README.md":{"title":{"en":"vis templates for ioBroker.millheater"},"content":"en/adapterref/iobroker.millheater/vis-templates/README.md"}}}
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.millheater/README.md
 title: ioBroker.millheater
-hash: qQlmtZXA/3VMUNtYaZGYiPyW5RS3HYLSmq4R/Y4Dqeg=
+hash: bAaXc5arHoHIAB8AgUSlRx4TlAkogSFjyYK/hE2PAzQ=
 ---
 ![Logo](../../../en/adapterref/iobroker.millheater/admin/millheater.png)
 
@@ -31,33 +32,37 @@ Der Adapter unterstützt derzeit Millheat-Heizgeräte der Generation 3.
 
 ## Merkmale
 
+- Zusätzliche Modussteuerung für WLAN-Steckdosen
+- Automatische Erkennung des angeschlossenen Gerätetyps
+- Steuerung der Kindersicherung und der gewerblichen Sperre
+- Verbindungsstatus für jedes Gerät
+- Gerätekarten im Geräte-Manager des Admins für den täglichen Betrieb
+- Gerätespezifische Leistungsregelung für Öl- und Plattenheizungen
 - Lokale Kommunikation mit Mill-Geräten; keine Cloud-Verbindung erforderlich
 - Mehrere Mill-Geräte in einer Adapterinstanz verwalten
-- Unterstützung für Konvektions-, Öl- und Paneelheizungen sowie WLAN-Steckdosen
-- Automatische Erkennung des angeschlossenen Gerätetyps
-- Erkennung von Geräten anhand ihrer MAC-Adresse, auch nach einer Änderung der IP-Adresse
-- Separater Status und separate Steuerung für jedes Gerät
-- Raumtemperatur, Heizleistung und Gerätestatus
-- Einstellen der Zieltemperatur und des Betriebsmodus
-- Lesen und Ändern der Temperaturkalibrierung und der Temperaturvoreinstellungen
-- Gerätespezifische Leistungsregelung für Öl- und Plattenheizungen
-- Zusätzliche Modussteuerung für WLAN-Steckdosen
-- Steuerung der Kindersicherung und der gewerblichen Sperre
 - Einstellungen zur Erkennung eines geöffneten Fensters
-- Einstellungen zur prädiktiven Heizung
-- PID-Reglereinstellungen für Paneelheizkörper
-- Urlaubsmodus und Zeitzoneneinstellungen
-- Schnelle und langsame Abfrageintervalle trennen
 - Optionale Abfrage bei ausgeschalteter Heizung
-- Verbindungsstatus für jedes Gerät
+- PID-Reglereinstellungen für Paneelheizkörper
+- Einstellungen zur prädiktiven Heizung
+- Lesen und Ändern der Temperaturkalibrierung und der Temperaturvoreinstellungen
+- Lesen und Bearbeiten von Wochenprogrammen und einmaligen Timern
+- Auslesen der Raumtemperatur, der Luftfeuchtigkeit der WLAN-Steckdose, der Heizleistung und des Gerätestatus
+- Erkennung von Geräten anhand ihrer MAC-Adresse, auch nach einer Änderung der IP-Adresse
+- Auswählbarer Reglertyp PID oder Slow PID für Paneel- und Speicherheizungen
+- Schnelle und langsame Abfrageintervalle trennen
+- Separater Status und separate Steuerung für jedes Gerät
+- Einstellen der Zieltemperatur und des Betriebsmodus
 - Geeignet für externe Automatisierung, einschließlich PV-Überschusssteuerung
+- Unterstützung für Konvektor-, Öl-, Paneel- und Speicherheizungen sowie WLAN-Steckdosen
+- Urlaubsmodus und Zeitzoneneinstellungen
+- Widgets und fertige Ansichten für vis 1
 
 ## Anforderungen
 
 - ioBroker
+- Node.js 22 oder neuer, vorbehaltlich der Anforderungen der installierten ioBroker-Version
 - Unterstützte Mill-Geräte der 3. Generation mit verfügbarer lokaler API
 - Die Mill-Geräte und ioBroker müssen über das lokale Netzwerk erreichbar sein.
-- Node.js 22 oder neuer, vorbehaltlich der Anforderungen der installierten ioBroker-Version
 
 ## Konfiguration
 
@@ -67,13 +72,14 @@ Verwenden Sie eine feste IP-Adresse, eine DHCP-Reservierung oder einen Hostnamen
 
 ### Konfigurationsparameter
 
-| Parameter                  | Beschreibung                                                                          |   Standard |
-| -------------------------- | ------------------------------------------------------------------------------------- | ---------: |
-| Geräteadresse              | IP-Adresse oder Hostname jedes Mill-Geräts                                            |          — |
-| HTTP-Timeout               | Maximale Wartezeit für eine API-Antwort in Sekunden                                   |          5 |
-| Schnelles Abfrageintervall | Aktualisierungsintervall für häufig wechselnde Werte in Sekunden                      |         30 |
-| Langsames Abfrageintervall | Aktualisierungsintervall für Einstellungen und seltener wechselnde Werte, in Sekunden |      86400 |
-| `pollWhenOff`              | Die Umfrage wird fortgesetzt, während die Heizung ausgeschaltet ist.                  | Ermöglicht |
+| Admin-Einstellung                 | Beschreibung                                                                           |   Standard |
+| --------------------------------- | -------------------------------------------------------------------------------------- | ---------: |
+| Name                              | Optionaler Name zur Identifizierung des Geräts in ioBroker                             |          — |
+| IP-Adresse oder Hostname          | Netzwerkadresse für die Kommunikation mit dem Mill-Gerät                               |          — |
+| Abfrage bei ausgeschaltetem Gerät | Weiterhin abfragen, während das Gerät ausgeschaltet ist                                | Ermöglicht |
+| HTTP-Timeout                      | Maximale Wartezeit auf eine Antwort der lokalen API in Sekunden                        |          5 |
+| Abfrageintervall 1                | Schnelles Abfrageintervall für häufig wechselnde Werte in Sekunden                     |         30 |
+| Abfrageintervall 2                | Langsames Abfrageintervall für Einstellungen und seltener wechselnde Werte in Sekunden |      86400 |
 
 Timeout- und Abfrageintervalle müssen ganze Zahlen sein. Der Adapter überprüft die Werte in der Admin-Oberfläche und erneut beim Start.
 
@@ -97,9 +103,14 @@ Der Adapter unterstützt die folgenden Gerätetypen der Mill Generation 3:
 - Konvektionsheizungen
 - Ölheizungen
 - Paneelheizkörper
+- Speicherheizungen
 - WLAN-Steckdosen
 
 Der Adapter erkennt den Gerätetyp anhand der von der Mill-API gemeldeten Informationen und stellt gegebenenfalls die entsprechenden gerätespezifischen Einstellungen bereit.
+
+### Konvektionsheizungen
+
+Konvektionsheizgeräte stellen die gemeinsamen Temperatur-, Status- und Einstellungsdaten bereit, die das Gerät unterstützt. Sie verfügen nicht über die oben aufgeführten zusätzlichen Steuerungen für Öl-, Paneel- oder Steckdosengeräte.
 
 ### Ölheizungen
 
@@ -117,15 +128,15 @@ Die Einstellung steuert den ausgewählten Prozentsatz der Nennleistung des Heizg
 
 Paneelheizkörper stellen den beschreibbaren Datenpunkt `settings.limited_heating_power` bereit. Er akzeptiert ganzzahlige Werte von `10` bis `100` und begrenzt die maximal verfügbare Heizleistung in Prozent.
 
-Paneelheizkörper bieten außerdem zusätzliche Einstellungen für ihren PID-Temperaturregler; diese sind in der Datenpunktübersicht unten beschrieben.
+Paneelheizungen bieten zusätzlich Einstellungen für ihren PID-Temperaturregler; diese werden in der Datenpunktübersicht unten beschrieben. Der beschreibbare Datenpunkt `settings.controller_type` erlaubt die Auswahl von **PID** oder **Slow PID**.
+
+### Speicherheizungen
+
+Speicherheizungen bieten `settings.controller_type` zur Auswahl von **PID** oder **Slow PID**. Sie verfügen nicht über die paneelspezifische Leistungsbegrenzung oder die PID-Parametereinstellungen.
 
 ### WLAN-Steckdosen
 
-WLAN-Steckdosen stellen den beschreibbaren Datenpunkt `settings.additional_mode` bereit. Er akzeptiert ganzzahlige Werte von `0` bis `4` und wählt einen der zusätzlichen, vom Gerät unterstützten Steckdosenmodi aus.
-
-### Konvektionsheizungen
-
-Konvektionsheizgeräte stellen die gemeinsamen Temperatur-, Status- und Einstellungsdaten bereit, die das Gerät unterstützt. Sie verfügen nicht über die oben aufgeführten zusätzlichen Steuerungen für Öl-, Paneel- oder Steckdosengeräte.
+WLAN-Steckdosen bieten den beschreibbaren Datenpunkt `settings.additional_mode`. Er akzeptiert ganzzahlige Werte von `0` bis `4` und wählt einen der zusätzlichen, vom Gerät unterstützten Steckdosenmodi aus. Der schreibgeschützte Datenpunkt `control-status.humidity` meldet die von der Steckdose gemessene relative Luftfeuchtigkeit in Prozent.
 
 ## Betriebsmodi und Temperatur
 
@@ -133,16 +144,16 @@ Der Datenpunkt `control-status.operation_mode` zeigt den aktuellen Betriebsmodus
 
 | Wert                   | Beschreibung                                                                                                       |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `Control individually` | Das Heizgerät folgt der von ioBroker vorgegebenen Zieltemperatur, ohne Timer oder das Wochenprogramm zu verwenden. |
+| `Independent device`   | Das Heizgerät arbeitet unabhängig vom Wochenprogramm und kann Timer verwenden.                                     |
 | `Off`                  | Das Gerät ist ausgeschaltet.                                                                                       |
 | `Weekly program`       | Das Heizgerät folgt seinem Wochenplan.                                                                             |
-| `Independent device`   | Das Heizgerät arbeitet unabhängig vom Wochenprogramm und kann Timer verwenden.                                     |
-| `Control individually` | Das Heizgerät folgt der von ioBroker vorgegebenen Zieltemperatur, ohne Timer oder das Wochenprogramm zu verwenden. |
 
 Verwenden Sie für die Steuerung durch ioBroker, insbesondere für die PV-Überschussautomatisierung, ** `Control individually` **. So wird verhindert, dass das Wochenprogramm oder Timer die von Ihrer Automatisierung verwaltete Zieltemperatur verändern.
 
 Die Zieltemperatur wird über `control-status.set_temperature` gesetzt. Werte von 5 °C bis 35 °C werden akzeptiert. Die Zieltemperatur kann auch geändert werden, während das Heizgerät ausgeschaltet ist. Je nach Gerät meldet das Heizgerät den neuen Wert unter Umständen erst zurück, wenn es wieder eingeschaltet wird.
 
-Die Datenpunkte `settings.temperature.comfort`, `settings.temperature.sleep` und `settings.temperature.away` konfigurieren die gespeicherten Voreinstellungen für Komfort-, Schlaf- und Abwesenheitstemperatur. Sie akzeptieren Werte von 5 °C bis 35 °C und ändern die aktuelle Zieltemperatur nicht direkt.
+Temperaturvoreinstellungen, das Wochenprogramm und einmalige Timer werden unten mit ihren Datenpunkten beschrieben.
 
 ## Geräteidentifizierung
 
@@ -166,56 +177,64 @@ millheater.0
 ├── info
 │   └── connection
 └── <device MAC address>
-    ├── info
-    │   ├── connection
-    │   ├── name
-    │   ├── host
-    │   └── deviceType
-    ├── status
-    │   ├── name
-    │   ├── custom_name
-    │   ├── version
-    │   ├── operation_key
-    │   └── mac_address
     ├── control-status
     │   ├── ambient_temperature
     │   ├── connected_to_cloud
     │   ├── control_signal
     │   ├── current_power
+    │   ├── humidity                         (Wi-Fi socket)
     │   ├── lock_active
     │   ├── open_window_active_now
     │   ├── operation_mode
     │   ├── raw_ambient_temperature
     │   ├── set_temperature
     │   └── switched_on
+    ├── info
+    │   ├── connection
+    │   ├── deviceType
+    │   ├── host
+    │   └── name
     ├── settings
-    │   ├── additional_mode                 (Wi-Fi socket)
-    │   ├── child_lock
-    │   ├── commercial_lock
-    │   ├── heating_level_percentage        (oil heater)
-    │   ├── limited_heating_power           (panel heater)
+    │   ├── non_repeatable_timers
+    │   │   ├── active
+    │   │   └── timers
     │   ├── open_window
-    │   │   ├── enabled
     │   │   ├── drop_temperature_threshold
     │   │   ├── drop_time_range
+    │   │   ├── enabled
     │   │   ├── increase_temperature_threshold
     │   │   ├── increase_time_range
     │   │   └── max_time
     │   ├── pid_parameters                  (panel heater)
-    │   │   ├── kp
-    │   │   ├── ki
     │   │   ├── kd
     │   │   ├── kd_filter_N
+    │   │   ├── ki
+    │   │   ├── kp
     │   │   └── windup_limit_percentage
-    │   ├── predictive_heating_type
     │   ├── temperature
+    │   │   ├── away
     │   │   ├── comfort
-    │   │   ├── sleep
-    │   │   └── away
-    │   ├── temperature_calibration_offset
-    │   └── vacation_mode
-    │       ├── period
-    │       └── reset
+    │   │   └── sleep
+    │   ├── vacation_mode
+    │   │   ├── period
+    │   │   └── reset
+    │   ├── weekly_program
+    │   │   ├── active
+    │   │   └── timers
+    │   ├── additional_mode                 (Wi-Fi socket)
+    │   ├── child_lock
+    │   ├── commercial_lock
+    │   ├── controller_type                 (panel/storage heater)
+    │   ├── heating_level_percentage        (oil heater)
+    │   ├── limited_heating_power           (panel heater)
+    │   ├── predictive_heating_type
+    │   └── temperature_calibration_offset
+    ├── status
+    │   ├── custom_name
+    │   ├── mac_address
+    │   ├── name
+    │   ├── operation_key
+    │   └── version
     └── system
         ├── cloud_communication
         ├── reboot
@@ -224,59 +243,43 @@ millheater.0
 
 Der Datenpunkt `millheater.0.info.connection` auf Instanzebene hat den Wert `true`, sobald mindestens ein konfiguriertes Gerät verbunden ist. Jedes Gerät besitzt zusätzlich einen eigenen Datenpunkt `info.connection`.
 
-### Geräteinformationen – `info`
-
-| Zustand      | Beschreibung                                                                                    |
-| ------------ | ----------------------------------------------------------------------------------------------- |
-| `connection` | Verbindung zur lokalen API des Heizgeräts; unabhängig davon, ob das Heizgerät eingeschaltet ist |
-| `name`       | Im Adapter für dieses Gerät konfigurierter Name                                                 |
-| `host`       | Konfigurierte IP-Adresse oder konfigurierter Hostname                                           |
-| `deviceType` | Erkannter Typ: `Oil`, `Panel`, `Wi-Fi Socket`, `Convection` oder `Unknown`                      |
-
-### Gerätestatus – `status`
-
-| Zustand         | Beschreibung                                             | Lesen | Schreiben |
-| --------------- | -------------------------------------------------------- | :---: | :-------: |
-| `name`          | Vom Heizgerät gemeldeter Modellname                      |   ✓   |           |
-| `custom_name`   | Auf dem Heizgerät gespeicherter benutzerdefinierter Name |   ✓   |     ✓     |
-| `version`       | Vom Heizgerät gemeldete Versionsinformationen            |   ✓   |           |
-| `operation_key` | Vom Heizgerät gemeldeter Bedienschlüssel                 |   ✓   |           |
-| `mac_address`   | MAC-Adresse zur Identifizierung des Heizgeräts           |   ✓   |           |
-
-Der benutzerdefinierte Name kann über `status.custom_name` geändert werden. Er muss 1 bis 32 Zeichen lang sein; führende und abschließende Leerzeichen werden entfernt.
-
 ### Aktuelle Werte – `control-status`
 
 | Zustand                   | Beschreibung                                                      | Einheit | Lesen | Schreiben |
 | ------------------------- | ----------------------------------------------------------------- | ------- | :---: | :-------: |
 | `ambient_temperature`     | Aktuelle Raumtemperatur einschließlich des Kalibrierungsversatzes | °C      |   ✓   |           |
-| `raw_ambient_temperature` | Raumtemperatur ohne Kalibrierungsversatz                          | °C      |   ✓   |           |
 | `connected_to_cloud`      | Ob die Heizung derzeit mit der Mill-Cloud verbunden ist           |         |   ✓   |           |
 | `control_signal`          | Aktuelle Reglerausgabe                                            | %       |   ✓   |           |
 | `current_power`           | Aktuelle Heizleistung                                             | W       |   ✓   |           |
+| `humidity`                | Von WLAN-Steckdosen gemeldete relative Luftfeuchtigkeit           | %       |   ✓   |           |
 | `lock_active`             | Vom Heizgerät gemeldeter Sperrstatus                              |         |   ✓   |           |
 | `open_window_active_now`  | Aktueller Status der Fensteröffnungserkennung                     |         |   ✓   |           |
 | `operation_mode`          | Aktueller Betriebsmodus                                           |         |   ✓   |     ✓     |
+| `raw_ambient_temperature` | Raumtemperatur ohne Kalibrierungsversatz                          | °C      |   ✓   |           |
 | `set_temperature`         | Aktuelle Zieltemperatur                                           | °C      |   ✓   |     ✓     |
 | `switched_on`             | Ob die Heizung eingeschaltet ist                                  |         |   ✓   |           |
 
-### Allgemeine Einstellungen – `settings`
+### Geräteinformationen – `info`
 
-| Zustand                          | Beschreibung                                               | Werte                       | Lesen | Schreiben |
-| -------------------------------- | ---------------------------------------------------------- | --------------------------- | :---: | :-------: |
-| `child_lock`                     | Kindersicherung aktivieren oder deaktivieren               | `true` / `false`            |   ✓   |     ✓     |
-| `commercial_lock`                | Gewerbliche Sperre aktivieren oder deaktivieren            | `true` / `false`            |   ✓   |     ✓     |
-| `predictive_heating_type`        | Vorausschauendes Heizverhalten auswählen                   | `Off`, `Simple`, `Advanced` |   ✓   |     ✓     |
-| `temperature_calibration_offset` | Gemessene Raumtemperatur anpassen                          | -30 bis +30 °C              |   ✓   |     ✓     |
-| `temperature.comfort`            | Gespeicherte Voreinstellung für die Komforttemperatur      | 5–35 °C                     |   ✓   |     ✓     |
-| `temperature.sleep`              | Gespeicherte Voreinstellung für die Schlaftemperatur       | 5–35 °C                     |   ✓   |     ✓     |
-| `temperature.away`               | Gespeicherte Voreinstellung für die Abwesenheitstemperatur | 5–35 °C                     |   ✓   |     ✓     |
+| Zustand      | Beschreibung                                                                                    |
+| ------------ | ----------------------------------------------------------------------------------------------- |
+| `connection` | Verbindung zur lokalen API des Heizgeräts; unabhängig davon, ob das Heizgerät eingeschaltet ist |
+| `deviceType` | Erkannter Typ: `Convection`, `Oil`, `Panel`, `Storage`, `Unknown` oder `Wi-Fi Socket`           |
+| `host`       | Konfigurierte IP-Adresse oder konfigurierter Hostname                                           |
+| `name`       | Im Adapter für dieses Gerät konfigurierter Name                                                 |
 
-Die vorausschauende Heizung bestimmt, wie sich die Heizung auf eine geplante Temperaturänderung vorbereitet:
+### Einmalige Timer – `settings.non_repeatable_timers`
 
-- **Aus:** Die Temperatur ändert sich zum geplanten Zeitpunkt.
-- **Einfach:** Die Heizung beginnt früher mit dem Aufheizen, und zwar mit einer festen Vorlaufzeit pro Grad.
-- **Erweitert:** Die Heizung schätzt die benötigte Vorlaufzeit anhand des erlernten Raumverhaltens.
+Der schreibgeschützte Datenpunkt `active` zeigt an, ob einmalige Timer aktiv sind. Der beschreibbare Datenpunkt `timers` enthält ein JSON-Array mit einem Datum/Uhrzeit und einem Typ für jeden Timer:
+
+```json
+[
+  { "time": "15.01.2027 06:00", "type": "Normal" },
+  { "time": "15.01.2027 22:00", "type": "Off" }
+]
+```
+
+Verwenden Sie das lokale Datums-/Uhrzeitformat `DD.MM.YYYY HH:mm` in der Zeitzone des ioBroker-Hosts. Die zulässigen Typen sind `AlwaysHeating`, `Normal` und `Off`. Es werden bis zu 84 einmalige Timer unterstützt; jedes Datum/jede Uhrzeit muss eindeutig sein. Das Schreiben des Arrays ersetzt die Timerliste; zum Leeren schreiben Sie `[]`. Einmalige Timer werden im Modus ** `Independent device` ** verwendet.
 
 ### Erkennung offener Fenster – `settings.open_window`
 
@@ -284,9 +287,9 @@ Diese Einstellungen steuern die Erkennung offener Fenster der Heizung. Deren akt
 
 | Zustand                          | Beschreibung                                                               | Einheit  | Lesen | Schreiben |
 | -------------------------------- | -------------------------------------------------------------------------- | -------- | :---: | :-------: |
-| `enabled`                        | Erkennung offener Fenster aktivieren oder deaktivieren                     |          |   ✓   |     ✓     |
 | `drop_temperature_threshold`     | Temperaturabfall, der erforderlich ist, um ein offenes Fenster zu erkennen | °C       |   ✓   |     ✓     |
 | `drop_time_range`                | Zeitraum, in dem der Temperaturabfall ausgewertet wird                     | Sekunden |   ✓   |     ✓     |
+| `enabled`                        | Erkennung offener Fenster aktivieren oder deaktivieren                     |          |   ✓   |     ✓     |
 | `increase_temperature_threshold` | Von der Erkennungsfunktion verwendeter Temperaturanstieg                   | °C       |   ✓   |     ✓     |
 | `increase_time_range`            | Zeitraum, in dem der Temperaturanstieg ausgewertet wird                    | Sekunden |   ✓   |     ✓     |
 | `max_time`                       | Maximale Dauer eines Ereignisses der Erkennung offener Fenster             | Sekunden |   ✓   |     ✓     |
@@ -299,13 +302,23 @@ Paneelheizungen bieten Zugriff auf die Einstellungen des PID-Reglers. Das Änder
 
 | Zustand                   | Beschreibung                      | Akzeptierte Werte | Lesen | Schreiben |
 | ------------------------- | --------------------------------- | ----------------- | :---: | :-------: |
-| `kp`                      | Proportionalverstärkung           | Endliche Zahl ≥ 0 |   ✓   |     ✓     |
-| `ki`                      | Integralverstärkung               | Endliche Zahl ≥ 0 |   ✓   |     ✓     |
 | `kd`                      | Differenzialverstärkung           | Endliche Zahl ≥ 0 |   ✓   |     ✓     |
 | `kd_filter_N`             | Parameter des Differenzialfilters | Endliche Zahl ≥ 0 |   ✓   |     ✓     |
+| `ki`                      | Integralverstärkung               | Endliche Zahl ≥ 0 |   ✓   |     ✓     |
+| `kp`                      | Proportionalverstärkung           | Endliche Zahl ≥ 0 |   ✓   |     ✓     |
 | `windup_limit_percentage` | Grenzwert für den Integralanteil  | 0–100 %           |   ✓   |     ✓     |
 
 Ändern Sie diese Werte nur, wenn Sie ihre Auswirkung auf die Temperaturregelung verstehen. Mill veröffentlicht keine Obergrenzen für die ersten vier Parameter; der Adapter prüft daher nur, dass sie endlich und nicht negativ sind, legt aber keine zusätzliche Höchstgrenze fest.
+
+### Temperaturvoreinstellungen – `settings.temperature`
+
+Die Datenpunkte `away`, `comfort` und `sleep` konfigurieren die gespeicherten Voreinstellungen für Abwesend-, Komfort- und Schlaftemperatur. Sie akzeptieren Werte von 5 °C bis 35 °C und ändern die aktuelle Solltemperatur nicht direkt.
+
+| Zustand   | Beschreibung                                               | Werte   | Lesen | Schreiben |
+| --------- | ---------------------------------------------------------- | ------- | :---: | :-------: |
+| `away`    | Gespeicherte Voreinstellung für die Abwesenheitstemperatur | 5–35 °C |   ✓   |     ✓     |
+| `comfort` | Gespeicherte Voreinstellung für die Komforttemperatur      | 5–35 °C |   ✓   |     ✓     |
+| `sleep`   | Gespeicherte Voreinstellung für die Schlaftemperatur       | 5–35 °C |   ✓   |     ✓     |
 
 ### Urlaubsmodus – `settings.vacation_mode`
 
@@ -319,6 +332,51 @@ Der Status `period` enthält Beginn und Ende des Urlaubszeitraums als JSON-Zeich
 ```
 
 Jedes Datum kann `null` sein, wenn es nicht benötigt wird. Sind beide Daten gesetzt, muss das Ende später als der Beginn liegen. Um beide Daten zu löschen, schreiben Sie `true` in `settings.vacation_mode.reset`. Nach dem Befehl kehrt der Status auf `false` zurück.
+
+### Wochenprogramm – `settings.weekly_program`
+
+Der schreibgeschützte Datenpunkt `active` zeigt an, ob das Wochenprogramm aktiv ist. Der beschreibbare Datenpunkt `timers` enthält die Schaltpunkte als JSON-Array. Jeder Eintrag besteht aus einem Wochentag (`Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat` oder `Sun`), einer Uhrzeit im Format `HH:mm` und einem Typ:
+
+```json
+[
+  { "day": "Mon", "time": "06:00", "type": "Comfort" },
+  { "day": "Mon", "time": "22:00", "type": "Sleep" },
+  { "day": "Sat", "time": "08:00", "type": "Normal" }
+]
+```
+
+Die zulässigen Typen sind `AlwaysHeating`, `Away`, `Comfort`, `Normal`, `Off` und `Sleep`. Es werden bis zu 84 Schaltpunkte (12 pro Tag) unterstützt. Jede Kombination aus Wochentag und Uhrzeit muss eindeutig sein. Das Schreiben des Arrays ersetzt das Wochenprogramm; zum Leeren schreiben Sie `[]`. Um den Zeitplan auf der Heizung zu aktivieren, wählen Sie ** `Weekly program` ** als Betriebsmodus.
+
+### Allgemeine Einstellungen – `settings`
+
+| Zustand                          | Beschreibung                                          | Werte                                            | Lesen | Schreiben |
+| -------------------------------- | ----------------------------------------------------- | ------------------------------------------------ | :---: | :-------: |
+| `additional_mode`                | Zusätzlichen Betriebsmodus auswählen (WLAN-Steckdose) | 0–4                                              |   ✓   |     ✓     |
+| `child_lock`                     | Kindersicherung aktivieren oder deaktivieren          | `true` / `false`                                 |   ✓   |     ✓     |
+| `commercial_lock`                | Gewerbliche Sperre aktivieren oder deaktivieren       | `true` / `false`                                 |   ✓   |     ✓     |
+| `controller_type`                | Temperaturregler auswählen (Paneel-/Speicherheizung)  | `pid` (PID), `hysteresis_or_slow_pid` (Slow PID) |   ✓   |     ✓     |
+| `heating_level_percentage`       | Heizstufe einstellen (Ölheizung)                      | 40, 60, 100 %                                    |   ✓   |     ✓     |
+| `limited_heating_power`          | Maximale Heizleistung begrenzen (Paneelheizung)       | 10–100 %                                         |   ✓   |     ✓     |
+| `predictive_heating_type`        | Vorausschauendes Heizverhalten auswählen              | `Off`, `Simple`, `Advanced`                      |   ✓   |     ✓     |
+| `temperature_calibration_offset` | Gemessene Raumtemperatur anpassen                     | -30 bis +30 °C                                   |   ✓   |     ✓     |
+
+Die vorausschauende Heizung bestimmt, wie sich die Heizung auf eine geplante Temperaturänderung vorbereitet:
+
+- **Aus:** Die Temperatur ändert sich zum geplanten Zeitpunkt.
+- **Einfach:** Die Heizung beginnt früher mit dem Aufheizen, und zwar mit einer festen Vorlaufzeit pro Grad.
+- **Erweitert:** Die Heizung schätzt die benötigte Vorlaufzeit anhand des erlernten Raumverhaltens.
+
+### Gerätestatus – `status`
+
+| Zustand         | Beschreibung                                             | Lesen | Schreiben |
+| --------------- | -------------------------------------------------------- | :---: | :-------: |
+| `custom_name`   | Auf dem Heizgerät gespeicherter benutzerdefinierter Name |   ✓   |     ✓     |
+| `mac_address`   | MAC-Adresse zur Identifizierung des Heizgeräts           |   ✓   |           |
+| `name`          | Vom Heizgerät gemeldeter Modellname                      |   ✓   |           |
+| `operation_key` | Vom Heizgerät gemeldeter Bedienschlüssel                 |   ✓   |           |
+| `version`       | Vom Heizgerät gemeldete Versionsinformationen            |   ✓   |           |
+
+Der benutzerdefinierte Name kann über `status.custom_name` geändert werden. Er muss 1 bis 32 Zeichen lang sein; führende und abschließende Leerzeichen werden entfernt.
 
 ### Systemfunktionen – `system`
 
@@ -336,6 +394,28 @@ Der Zeitzonenversatz wird in ganzen Minuten angegeben. Er stellt die Differenz z
 - `false`: Die Kommunikation mit der Cloud ist deaktiviert.
 
 Damit eine Änderung wirksam wird, ist ein Neustart der Heizung erforderlich. Verwenden Sie `system.reboot`, um den Steuer-MCU der Heizung neu zu starten. Der Adapter startet die Heizung nicht automatisch neu, wenn die Cloud-Kommunikation geändert wird. Diese Einstellung deaktiviert **nicht** die lokale Verbindung zwischen ioBroker und der Heizung. Die tatsächliche Cloud-Verbindung wird separat unter `control-status.connected_to_cloud` angezeigt.
+
+## Gerätemanager
+
+Jedes konfigurierte Gerät hat eine Karte im Geräte-Manager des Admins (Reiter _Geräte_, Admin 7.6.20 oder neuer). Die Karten dienen nur dem täglichen Betrieb; das Hinzufügen oder Entfernen von Geräten sowie alle Einstellungen erfolgen weiterhin in den Instanzeinstellungen und im Objektbaum.
+
+- **Statuszeile:** Erreichbarkeit (`info.connection`), Fehlermeldung (`status.operation_key`, wird als Warnung angezeigt, wenn nicht leer), ein Ein/Aus-Schalter, eine Heizungsanzeige und der Status des offenen Fensters.
+- **Ein/Aus:** Ein Klick fragt nach einer Bestätigung und schreibt `control-status.operation_mode`. Das Ausschalten setzt `Off`; das Einschalten stellt den zuletzt verwendeten Thermostatmodus wieder her (`Control individually`, `Weekly program` oder `Independent device`), Standard ist `Control individually`. Der Adapter speichert diesen Modus in `native.lastThermostatMode` des Geräteobjekts, sodass er einen Neustart übersteht; das Objekt wird nur geschrieben, wenn sich der Modus ändert.
+- **Heizung:** Die Anzeige verwendet den für jeden Heizungstyp passenden Wert: Ölheizungen verwenden `control-status.current_power`, Paneel- und Speicherheizungen verwenden `control-status.control_signal`. WLAN-Steckdosen und Konvektionsheizungen verwenden `control_signal`, sofern verfügbar, andernfalls `current_power`.
+- **Werte und Steuerelemente:** Raumtemperatur, Betriebsmodus (Auswahl), Zieltemperatur, Heizleistung. Der Schieberegler für die Zieltemperatur schreibt `control-status.set_temperature` und wird nur in `Control individually` angezeigt, da dort die angezeigte Zieltemperatur genau die Temperatur ist, die der Schieberegler einstellt. In `Off` meldet das Gerät 0 °C als Solltemperatur; in diesem Fall blendet die Karte die Zieltemperatur aus.
+
+Alle Steuerelemente schreiben dieselben Zustände wie ein Benutzer oder ein Skript (ack = false), daher gilt die Validierung des Adapters unverändert.
+
+## vis-Widgets
+
+Der Adapter bringt das Widget-Set _millheater_ für **vis 1** (`iobroker.vis` 1.x) mit: Gerätekarte, Telefonkarte, Raumtemperatur mit Ziel und − / +, Werte, Betriebsmodus, Gerätetitel, heutiger Betrieb mehrerer Geräte, Gesamtleistung und ein Verlaufsdiagramm. Jedes Widget benötigt nur das Geräteobjekt (`millheater.0.<mac>`) und findet seine Datenpunkte selbst. Fertige Ansichten für Tablet und Telefon finden Sie unter [`vis-templates/`](/#/docs/adapterref/iobroker.millheater/vis-templates/README.md).
+
+- **Ein/Aus** schreibt `control-status.operation_mode`: Aus = `Off`, Ein = der zuletzt in diesem Browser beobachtete Thermostatmodus (Standard `Control individually`), niemals dauerhaftes Heizen.
+- **Ziel − / +** schreibt `control-status.set_temperature` und ist nur in `Control individually` aktiviert.
+- **Heizung:** Die Heizungsanzeige verwendet den für jeden Heizungstyp passenden Wert, wie im Abschnitt Geräte-Manager beschrieben.
+- **Heutiger Betrieb:** Das Widget liest den Wochenplan aus `settings.weekly_program.timers`. Ist das Wochenprogramm nicht verfügbar, greift es auf den Betriebsmodus des Geräts für den aktuellen Tag zurück.
+
+vis 2 wird noch nicht unterstützt.
 
 ## Verwendung des Adapters für Automatisierungen
 
@@ -371,10 +451,10 @@ Dadurch werden unnötige Datenbankzugriffe und Zustandsänderungsereignisse verm
 
 Der Adapter folgt diesen Prinzipien:
 
-- Gerätewerte werden nur dann geschrieben, wenn sich ihre Werte ändern.
-- Erfolgreich verarbeitete Schreibbefehle werden sofort bestätigt. `ack = true` Die
 - Verbindungsstatusaktualisierungen werden nur dann geschrieben, wenn sich der Verbindungsstatus ändert.
+- Gerätewerte werden nur dann geschrieben, wenn sich ihre Werte ändern.
 - Ungültige oder fehlende API-Werte überschreiben niemals bestehende Zustände.
+- Erfolgreich verarbeitete Schreibbefehle werden sofort bestätigt. `ack = true` Die
 
 ## Lokale API
 
@@ -383,45 +463,44 @@ Der Adapter kommuniziert direkt über die lokale HTTP-API mit Mill-Geräten. Fü
 Die Verfügbarkeit einzelner Funktionen hängt vom Heizungstyp und der Firmware ab.
 
 ## Changelog
+### **WORK IN PROGRESS**
+- (@webbummler) Update project dependencies.
+- (@webbummler) Fix VIS weekly-program display and heating indicators; add storage-heater support to VIS widgets.
 
-### Unreleased
+### 0.5.0
+- (@webbummler) Add storage heater support and selectable PID or Slow PID temperature control for panel and storage heaters.
+- (@webbummler) Add support for reading and editing weekly programs and one-time timers.
+- (@webbummler) Show relative humidity reported by Wi-Fi sockets.
 
-- Add child-lock, commercial-lock and cloud-communication controls.
-- Add open-window detection settings and predictive heating configuration.
-- Add Comfort, Sleep and Away temperature presets.
-- Add PID controller settings for panel heaters.
-- Add time-zone offset and vacation-period settings.
-- Extend device information and status data points.
+### 0.4.0
+- (@SmarthomeElektroniker) Add vis 1 widgets (set millheater) and ready-made vis views in vis-templates.
+
+### 0.3.1
+
+- (@SmarthomeElektroniker) Device Manager: derive the heating indicator per device type. Oil heaters show heating (current power > 0) and the set heating level instead of the control signal, which stays at 100 % there.
+- (@SmarthomeElektroniker) Accept both `value` and `heating_level_percentage` when reading the oil heater power level.
+- (@SmarthomeElektroniker) Treat the time-zone offset as optional: if a firmware does not support it or fails to answer (e.g. HTTP 503 from firmware 0x260422), it is logged once and no longer polled until the firmware changes; the device stays online.
+- (@SmarthomeElektroniker) Fix an additional error log entry for every failed API request.
+- (@webbummler) Update project dependencies.
+
+### 0.3.0
+
+- (@SmarthomeElektroniker) Add Device Manager cards for everyday operation: device status, on/off control, heating indicator, operating mode, target temperature and heating power.
+
+### 0.2.5
+
+- (@webbummler) Add child-lock, commercial-lock and cloud-communication controls.
+- (@webbummler) Add open-window detection and predictive heating configuration.
+- (@webbummler) Add Comfort, Sleep and Away temperature presets.
+- (@webbummler) Add PID controller settings for panel heaters.
+- (@webbummler) Add time-zone offset and vacation-period settings.
+- (@webbummler) Extend device information and status data points.
+- (@webbummler) Improve device management, communication reliability and data cleanup.
+- (@webbummler) Update project dependencies.
 
 ### 0.2.4
 
 - Device custom names can now be changed directly via ioBroker. Input validation ensures names contain 1–32 characters.
-
-### 0.2.3
-
-- Improve security and reliability of API communication and logging.
-- Improve device identification and replacement handling, including after adapter restarts.
-- Improve management of historical device data while protecting active devices and their existing values.
-- Ensure consistent handling of the operating mode reported by the Mill API.
-- Extend integration tests for security, reliability and device management.
-
-### 0.2.2
-
-- Improve API security and reliability: external response data is sanitized before logging, response sizes and total request durations are limited, and pending state changes are capped at 10 per device.
-
-### 0.2.1
-
-- Update dependencies.
-
-### 0.2.0
-
-- **BREAKING:** The adapter now supports multiple Mill devices within a single instance. The configuration and device data point structure have changed. Existing scripts and visualizations may need to be adapted.
-- Introduce per-device handling for status, polling and control.
-- Identify physical devices by MAC address, including recognition after an IP address change.
-- Handle device replacement and previously known devices.
-- Add the `pollWhenOff` option to control polling while a heater is switched off.
-- Improve device-specific state handling and write operations.
-- Improve configuration validation and polling behaviour.
 
 Older changelogs can be found in CHANGELOG_OLD.md.
 

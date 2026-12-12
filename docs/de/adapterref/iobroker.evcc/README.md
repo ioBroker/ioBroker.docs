@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.evcc/README.md
 title: ioBroker.evcc
-hash: IgRajR6x1uZ7Hi09zYQM4XfLntNv1ERoIil0UUmgWu8=
+hash: NH2I6QLlsNO6WN3bzo3iWy04ycrhNssmkiUvF1L2iQw=
 ---
 ![Logo](../../../en/adapterref/iobroker.evcc/admin/evcc.png)
 
@@ -75,14 +75,14 @@ Alles unten `control` kann geändert werden – der Adapter sendet den neuen Wer
 
 Wenn evcc Ihre Heimbatterie steuert, kann ioBroker dessen Modus entsprechend einstellen. `control.batteryMode`:
 
-| Wert         | Was geschieht                                           |
-| ------------ | ------------------------------------------------------- |
-| `off`        | evcc steuert die Batterie selbst (Standardeinstellung). |
-| `normal`     | Normalbetrieb                                           |
-| `hold`       | Die Batterie ist nicht entladen.                        |
-| `charge`     | Die Batterie wird über das Stromnetz geladen.           |
-| `holdcharge` | Der Akku ist nicht geladen.                             |
-| `discharge`  | Die Batterie wird ins Stromnetz entladen.               |
+| Wert            | Was geschieht                                                                                 |
+| --------------- | --------------------------------------------------------------------------------------------- |
+| `off`           | evcc steuert die Batterie selbst (Standardeinstellung).                                       |
+| `normal`        | Normalbetrieb                                                                                 |
+| `holddischarge` | die Batterie wird nicht entladen (bis evcc 0.319 hieß das `hold` - beide Namen funktionieren) |
+| `charge`        | Die Batterie wird über das Stromnetz geladen.                                                 |
+| `holdcharge`    | Der Akku ist nicht geladen.                                                                   |
+| `discharge`     | Die Batterie wird ins Stromnetz entladen.                                                     |
 
 Der Modus bleibt so lange aktiv, bis Sie ihn einstellen. `off` Der Adapter sendet die Anfrage alle 30 Sekunden an evcc, da evcc nach einer Minute ohne neue Anfrage wieder die Steuerung übernimmt. Solange ein Modus eingestellt ist, gelten die eigenen Batterieregeln von evcc (z. B. Preislimit) nicht. Kann evcc eine Batterie nicht steuern, gibt der Adapter eine Warnung aus und setzt den Wert zurück. `off` Die
 
@@ -106,6 +106,7 @@ Satz `time` Und `soc` /`energy` zuerst, dann `active = true` Gleiches gilt pro F
 - **Änderungen in evcc** (neue, entfernte oder umbenannte Ladepunkte und Fahrzeuge) werden automatisch übernommen. Objekte von Ladepunkten und Fahrzeugen, die nicht mehr in evcc vorhanden sind, werden nach dem Start des Adapters oder einem Neustart von evcc gelöscht.
 - **Werte, die evcc nicht mehr meldet** (z. B. die verbleibende Ladezeit nach dem Ladevorgang), werden auf leer gesetzt (`null`).
 - **Skripte aus älteren Versionen:** seit evcc 0.316 `loadpoint.X.status.mode` Shows `smart` anstatt `pv` /`minpv`. Verwenden `loadpoint.X.control.pvControl` um die verschiedenen Modi zu unterscheiden.
+- `loadpoint.X.status.last24h` / `.last7d` (evcc 0.320 und neuer): geladene Energie der letzten 24 Stunden / 7 Tage in Wh (`energy`, davon `pvEnergy` aus Solar und `batteryEnergy` aus der Hausbatterie) sowie deren Kosten (`price`, `pricePerKWh`). Sie ersetzen `last24hEnergy` / `last7dEnergy`.
 - `loadpoint.X.status.planActive` Kommt von EVCC und bedeutet „wird gerade gemäß Plan geladen“, nicht „es ist ein Plan festgelegt“.
 
 ## Changelog
@@ -113,7 +114,9 @@ Satz `time` Und `soc` /`energy` zuerst, dann `active = true` Gleiches gilt pro F
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.3.4 (2026-12-05)
+* (Schimi1983) new: evcc 0.320 statistics `loadpoint.X.status.last24h` / `last7d` as single values with units (energy, solar and battery share, cost) instead of JSON text; the old `last24hEnergy` / `last7dEnergy` are removed
+* (Schimi1983) fix: evcc 0.320 renamed the battery mode `hold` to `holddischarge` – `control.batteryMode` now uses `holddischarge`, `hold` still works and older evcc versions keep working
 * (Schimi1983) live values: the adapter uses evcc's live connection (WebSocket) instead of reading everything every 60 s; polling stays as fallback
 * (Schimi1983) only changed values are written (much less load on the ioBroker databases)
 
@@ -157,9 +160,6 @@ Satz `time` Und `soc` /`energy` zuerst, dann `active = true` Gleiches gilt pro F
 * (Schimi1983) support evcc 0.316 mode redesign: new `control.smart` and `control.alwaysCharge`, `pvControl` reflects the evcc mode
 * (Schimi1983) fix: request timeout was sent as POST body and never applied
 * (arteck) Dependencies have been updated
-
-### 0.2.10 (2026-07-15)
-* (arteck) add configurable weather forcast grid
 
 ## License
 MIT License

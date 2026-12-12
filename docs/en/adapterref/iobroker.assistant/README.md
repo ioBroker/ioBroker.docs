@@ -237,6 +237,9 @@ train it twice.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.19.1 (2026-12-11)
+* (GermanBluefox) Fixed double "Uhr" in German spoken time answers: the time is now said as "20 Uhr 28" (#62)
+
 ### 1.19.0 (2026-12-10)
 * (@GermanBluefox) ESPHome satellites can be switched off for a while: new checkbox "Active" in the ESPHome device table. A satellite switched off is not connected, its states and settings stay, the Satellites tab shows it greyed out
 * (@GermanBluefox) New state `satellites.<id>.unreach` (role `indicator.maintenance.unreach`, the inverse of `alive`), so vis and iot see whether a satellite is online (#60)
@@ -251,9 +254,6 @@ train it twice.
 
 ### 1.16.3 (2026-12-02)
 * (@GermanBluefox) MCP tools (`@iobroker/mcp-server` 1.10.4): searching the adapter repository and the list of adapter updates work with js-controller 8, which keeps the content of the adapter repositories as files; before they found no adapter there
-
-### 1.16.2 (2026-12-02)
-* (@GermanBluefox) Tab "Satellites": room on the right, so that the floating assistant button of Admin no longer covers the settings button of the last satellite
 
 ## License
 

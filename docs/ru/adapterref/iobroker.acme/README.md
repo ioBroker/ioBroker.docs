@@ -3,15 +3,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.acme/README.md
 title: ioBroker.acme
-hash: +ACUt0TBGB1M/vAE7XQceBZw+rIgrx1AZm7blfjl4Xg=
+hash: YaEeGcN3uEuk2GMmJ+SvkFNiiubrTpx2Nhkk9ia1BSM=
 ---
 ![Логотип](../../../en/adapterref/iobroker.acme/admin/acme.png)
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.acme.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.acme.svg)
 ![Количество установок](https://iobroker.live/badges/acme-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/acme-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.acme.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/acme-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.acme.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/iobroker-community-adapters/ioBroker.acme/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.acme
@@ -123,6 +123,8 @@ hash: +ACUt0TBGB1M/vAE7XQceBZw+rIgrx1AZm7blfjl4Xg=
 
 Для популярных платформ хостинга доменов реализованы различные плагины для проверки подлинности DNS-01.
 
+Для Hostinger создайте API-токен в hPanel в разделе API и введите его в поле токена DNS-01.
+
 #### Ссылки
 
 Более подробную информацию см. в [файле AMCS.js.](https://www.npmjs.com/package/acme)
@@ -133,6 +135,13 @@ hash: +ACUt0TBGB1M/vAE7XQceBZw+rIgrx1AZm7blfjl4Xg=
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Added DNS-01 support for Hostinger (#438)
+
+### 5.1.0 (2026-12-05)
+- (@GermanBluefox) The port of the own HTTP-01 challenge server is reported to the used resources registry of js-controller 8 as a port the instance possibly occupies (`common.declareUsedResources: true`)
+- (copilot) Adapter requires node.js >= 22.19.0 now
+
 ### 5.0.2 (2026-09-08)
 - (@GermanBluefox) HTTP-01 challenges are now published in `acme.<instance>.info.httpChallenges` so `web`/`admin` can serve them; adapters on port 80 are only stopped when nothing answers there (#85)
 - (@GermanBluefox) Added the "HTTP-01 challenge delivery" setting to choose between automatic, an own challenge server, and an external responder
@@ -157,18 +166,9 @@ hash: +ACUt0TBGB1M/vAE7XQceBZw+rIgrx1AZm7blfjl4Xg=
 - (@GermanBluefox) Correcting configuration dialog
 - (@GermanBluefox) Added tests for the GUI component
 
-### 3.0.0 (2026-03-05)
-- (lubepi) BREAKING: DNS-01 credentials are encrypted now. You might have to reenter them once after upgrading the aadapter. 
-- (copilot) Adapter requires admin >= 7.7.22 now
-- (lubepi) Added support for Netcup DNS-01 challenge 
-- (@GermanBluefox) Optimisations on log output and error handling
-
-[Older changelogs can be found there](https://github.com/iobroker-community-adapters/ioBroker.acme/blob/main/CHANGELOG_OLD.md)
-
 ## License
 
 MIT License
-
 
 Copyright (c) 2023-2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
 Copyright (c) 2023 Robin Rainton <robin@rainton.com>

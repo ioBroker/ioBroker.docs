@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.openwb2/README.md
 title: ioBroker.openwb2
-hash: GbAOntVkXAepssb+uJq4VvpVXZd6IABA8m2v9zt68R4=
+hash: fQvZuhv5xprN6pHu71xRjepHtFZOkhjtyUPs/rDpFBo=
 ---
 ![Logo](../../../en/adapterref/iobroker.openwb2/admin/openwb2.png)
 
@@ -12,101 +12,160 @@ hash: GbAOntVkXAepssb+uJq4VvpVXZd6IABA8m2v9zt68R4=
 ![Anzahl der Installationen](https://iobroker.live/badges/openwb2-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/openwb2-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.openwb2.png?downloads=true)
-![Test und Freigabe](https://github.com/seaspotter/ioBroker.openwb2/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/seaspotter/ioBroker.openwb2/workflows/Test%20and%20Release/badge.svg)
 
-# IoBroker.openwb2
-## Openwb2-Adapter für ioBroker
-*Diese Anleitung ist auch [auf Deutsch](https://github.com/seaspotter/ioBroker.openwb2/blob/main/docs/de/README.md) verfügbar.*
+# ioBroker.openwb2
 
-Liest Ladepunkte, Zähler, Batterie, PV und Verbraucher von einem [openWB](https://openwb.de) 2 Wallbox-Controller live über MQTT und ermöglicht die Steuerung des Ladevorgangs über seine `simpleAPI` HTTP-Schnittstelle von ioBroker aus.
+## openwb2-Adapter für ioBroker
 
-**Haftungsausschluss:** Dies ist ein unabhängiger, von der Community gepflegter Adapter. Er steht in keiner Verbindung zu openWB GmbH & Co. KG, wird nicht von ihr unterstützt oder empfohlen. „openWB“ ist eine Marke des jeweiligen Inhabers; das Adaptersymbol ist das offizielle Logo von openWB und wird mit deren Genehmigung verwendet.
+_Diese Anleitung ist auch [auf Deutsch](https://github.com/seaspotter/ioBroker.openwb2/blob/main/docs/de/README.md) verfügbar._
 
-### Liest über MQTT, schreibt über HTTP
-Dieser Adapter liest Live-Daten vom MQTT-Broker von openWB (`openWB/simpleAPI/#`) und sendet Steuerbefehle über seine HTTP-Schnittstelle (`simpleAPI`) (`simpleapi.php`). Beide müssen von Ihrem ioBroker-Host aus erreichbar sein.
+Liest Ladepunkte, Zähler, Batterie, PV und Verbraucher eines [openWB](https://openwb.de) 2 Wallbox-Controllers live über MQTT aus und ermöglicht es, das Laden über dessen `simpleAPI` HTTP-Schnittstelle aus ioBroker heraus zu steuern.
+
+> **Haftungsausschluss:** Dies ist ein unabhängiger, von der Community gepflegter Adapter. Er ist nicht mit der openWB GmbH & Co. KG verbunden, wird von ihr weder unterstützt noch empfohlen oder unterstützt. "openWB" ist eine Marke ihres jeweiligen Inhabers; das Adapter-Symbol ist das offizielle Logo von openWB und wird mit Genehmigung von openWB verwendet.
+
+### Lesen über MQTT, Schreiben über HTTP
+
+Dieser Adapter liest Live-Daten vom MQTT-Broker von openWB (`openWB/simpleAPI/#`) und sendet Steuerbefehle über dessen `simpleAPI` HTTP-Schnittstelle (`simpleapi.php`). Beide müssen vom ioBroker-Host aus erreichbar sein.
 
 ### Anforderungen
-- openWB 2.3 oder höher - `simpleAPI` ist in diesen Versionen immer aktiv, es muss nichts aktiviert werden.
+
+- openWB 2.3 oder neuer - `simpleAPI` ist bei diesen Versionen immer aktiv, es muss nichts aktiviert werden.
+- Der sichere Modus (HTTPS/MQTTS) sowie die unten als "neu in openWB/core#4182" gekennzeichneten Felder und Schreibzugriffe setzen voraus, dass auf openWB die Python-`simpleAPI`-Neufassung aus diesem PR läuft. Unverschlüsseltes, anonymes HTTP/MQTT funktioniert weiterhin mit der älteren PHP-`simpleAPI` in jedem Fall - dieser Adapter unterstützt beide ohne zusätzliche Konfiguration.
 
 ### Konfiguration
-Die Admin-Benutzeroberfläche hat zwei Registerkarten:
 
-- **Verbindung** - ein gemeinsames **Host-/IP-Adressfeld** für die HTTP- und MQTT-Verbindung (dasselbe
+Die Admin-Oberfläche hat zwei Reiter:
 
-Gerät in einer normalen Konfiguration). **Verbindung testen** prüft beides und meldet jedes Ergebnis separat. **Erweitert** enthält HTTP/MQTT-Ports, Timeouts und Authentifizierung - nur relevant, wenn Sie die Konfigurationsdateien von openWB direkt angepasst haben.
+- **Verbindung** - ein gemeinsames Feld **Host / IP-Adresse** für die HTTP- und MQTT-Verbindung (im Normalfall dasselbe Gerät) sowie ein einzelner Schalter **Sicher (HTTPS/MQTTS)** - openWB stellt beide Protokolle immer auf dem Standardport der gewählten Sicherheitsstufe bereit (`https`/443 + `mqtts`/8883 bzw. `http`/80 + `mqtt`/1883), sodass kein separater Port konfiguriert werden muss. Das selbstsignierte Zertifikat von openWB wird automatisch akzeptiert und bei der ersten Verbindung festgepinnt - siehe "TLS-Zertifikat-Pinning" weiter unten. **Benutzername**/**Passwort** ist ein normales openWB-Benutzerkonto, das sowohl für die HTTP- als auch für die MQTT-Verbindung verwendet wird - beide Felder leer lassen für anonymen Zugriff (Standard, sofern die Benutzerverwaltung von openWB nicht aktiv ist). **Verbindung testen** prüft beide Teile und meldet das Ergebnis jeweils getrennt. **Erweitert** enthält das Timeout für Anfragen.
+- **Komponenten** - die Geräteerkennungstabelle. **Jetzt suchen** fügt neu erkannte Ladepunkte, Zähler, Batterien, PV-Module und Verbraucher als neue Zeilen hinzu, standardmäßig deaktiviert - eine Zeile anhaken und speichern, um sie zu aktivieren und ihre Objekte anzulegen. Vergeben Sie einer Zeile einen **Namen**, um sie im Objektbaum zu benennen (openWB übermittelt einen Namen über MQTT nur für Ladepunkte). Eine Zeile, die Sie nicht möchten, können Sie abwählen oder entfernen; eine Zeile, die nicht mehr beobachtet wird, wird markiert, nicht gelöscht. Außerdem können Sie eine ID manuell hinzufügen. **Prüfintervall für neue Geräte** wiederholt die Suche im Hintergrund (standardmäßig aus). **Energiewerte angezeigt als** schaltet alle kumulativen Energiezähler der Instanz gemeinsam zwischen `Wh` (Standard) und `kWh` um.
 
-- **Komponenten** - die Geräteerkennungstabelle. **Probe fügt nun** neu erkannte Ladepunkte und Zähler hinzu.
+### Benutzerverwaltung (Rollen) von openWB
 
-Batterien, PV-Module und Verbraucher werden als neue Zeilen hinzugefügt und sind standardmäßig deaktiviert. Aktivieren Sie eine Zeile und speichern Sie die Einstellungen, um sie zu aktivieren und die zugehörigen Objekte zu erstellen. Geben Sie jeder Zeile einen **Namen**, um sie in der Objektstruktur zu kennzeichnen (openWB meldet über MQTT nur für Ladepunkte einen Namen). Deaktivieren oder entfernen Sie nicht benötigte Zeilen. Eine nicht mehr erkannte Zeile wird markiert, aber nicht gelöscht. Sie können auch manuell eine ID hinzufügen. Das **Intervall für die Geräteprüfung** wiederholt die Suche im Hintergrund (standardmäßig deaktiviert). Die **Anzeige der Energiewerte als** schaltet den gesamten kumulativen Energiezähler instanzweit zwischen `Wh` (Standard) und `kWh` um.
+Wenn die eigene Benutzerverwaltung von openWB aktiv ist, wird jeder MQTT-Lesezugriff und jeder HTTP-Schreibzugriff gegen die Rolle des konfigurierten Benutzers geprüft. Ein abgelehntes MQTT-Topic bleibt einfach stumm (der Broker von openWB gibt dafür keinen Fehler aus). Daher protokolliert der Adapter eine Warnung, wenn bei aktiver Benutzerverwaltung innerhalb von 15 Sekunden nach dem Verbinden überhaupt nichts eintrifft. Höchstwahrscheinlich deckt die Rolle des konfigurierten Benutzers diese Topics nicht ab, oder es ist gar kein Benutzer konfiguriert (anonymer Zugriff sieht nichts, sobald die Benutzerverwaltung eingeschaltet ist). Ein abgelehnter HTTP-Schreibzugriff wird von openWB mit einer expliziten Fehlermeldung beantwortet (`HTTP 403: Permission denied`), die genauso protokolliert wird wie jeder andere fehlgeschlagene Schreibzugriff.
+
+### TLS-Zertifikat-Pinning
+
+Das HTTPS/MQTTS-Zertifikat von openWB ist selbstsigniert (eine von einer CA signierte Alternative gibt es nicht), daher pinnt dieser Adapter es: Das erste Zertifikat, das er im sicheren Modus zu sehen bekommt, wird gespeichert (`info.pinnedHttpsCertFingerprint` / `info.pinnedMqttsCertFingerprint`), und jede spätere Verbindung muss genau dieses Zertifikat vorlegen. Eine Abweichung wird abgelehnt und laut im Log vermerkt - das ist nach einer Neuinstallation oder Umbenennung von openWB zu erwarten, kann aber auch dem Verhalten eines Netzwerkangreifers entsprechen, der sich als openWB ausgibt. Um ein absichtlich geändertes Zertifikat zu akzeptieren, löschen Sie den betreffenden Zustand oben und starten die Adapterinstanz neu.
 
 ### Objektstruktur
+
 ```
 openwb2.0.info.connection                  boolean, true while connected to the MQTT broker
+openwb2.0.info.pinnedHttpsCertFingerprint  openWB's pinned HTTPS certificate fingerprint, see "TLS
+                                             certificate pinning" above; empty until first secure connection
+openwb2.0.info.pinnedMqttsCertFingerprint  same, for the MQTTS connection
 openwb2.0.chargepoint.<id>.<field>          read-only: power, voltages/currents/powers per phase, soc,
                                              state_str, plug_state, charge_state, rfid, configName, ...
 openwb2.0.chargepoint.<id>.control.<field>  writable: chargemode, chargepointLock, maxPriceEco,
                                              instantChargingCurrent/Limit/Amount/Soc,
                                              pvChargingLimit/Amount/Soc/MinCurrent/MinSoc, vehicle
-openwb2.0.counter.<id>.<field>              read-only
-openwb2.0.battery.<id>.<field>              read-only
+openwb2.0.counter.<id>.<field>              read-only, including localPower (new in openWB/core#4182)
+openwb2.0.battery.<id>.<field>              read-only, including stateStr, maxChargePower,
+                                             maxDischargePower (new in openWB/core#4182)
 openwb2.0.battery.<id>.control.batMode           writable enum: min_soc_bat_mode / ev_mode / bat_mode
 openwb2.0.battery.<id>.control.batPowerReserve   writable number, W
 openwb2.0.pv.<id>.<field>                   read-only
-openwb2.0.consumer.<id>.<field>             read-only
+openwb2.0.consumer.<id>.<field>             read-only, including plugState, rfid, rfidTimestamp,
+                                             setPower (new in openWB/core#4182)
+openwb2.0.consumer.<id>.control.chargeMode  writable enum: instant / pv / eco / stop / target - new in
+                                             openWB/core#4182, refused for consumers openWB doesn't
+                                             control (usage type meter_only/self_controlled)
 openwb2.0.pv.total.<field>                  read-only: power, exported, monthlyExported, yearlyExported -
                                              system-wide sum across all enabled PV modules
 openwb2.0.chargepoint.total.<field>         read-only: power, imported, exported - system-wide sum across
                                              all enabled chargepoints
+openwb2.0.battery.total.<field>             read-only: power, imported, exported, dailyImported,
+                                             dailyExported - system-wide sum across all enabled batteries,
+                                             new in openWB/core#4182
+openwb2.0.consumer.total.<field>            read-only: power, imported, exported, dailyImported -
+                                             system-wide sum across all enabled consumers, new in
+                                             openWB/core#4182
 openwb2.0.counter.homeConsumption.<field>   read-only: power, dailyConsumption, totalConsumption,
                                              excludedPower, disengageableSmarthomePower, invalidReadings -
                                              openWB's own estimated whole-house consumption (not a physical
                                              meter); always created, stays null if openWB isn't computing this
 ```
 
-Schreibgeschützte Werte und beschreibbare Steuerelemente befinden sich in separaten Kanälen (`chargepoint.<id>.*` vs.
+Felder und Kanäle, die oben als "neu in openWB/core#4182" gekennzeichnet sind, wurden auf Basis der Dokumentation und des Quellcodes dieses PRs (`COMPATIBILITY.md`) implementiert und noch nicht gegen ein aktuelles, live laufendes openWB-Gerät verifiziert - openWB/core#4182 war zum Zeitpunkt der Abfassung noch offen bzw. nicht zusammengeführt.
 
-`chargepoint.<id>.control.*`). `batMode`/`batPowerReserve` befinden sich im jeweiligen `control`-Kanal jeder Batterie, die zugrunde liegende Einstellung ist jedoch für alle Batterien global.
+Schreibgeschützte Werte und schreibbare Steuerelemente liegen in getrennten Kanälen (`chargepoint.<id>.*` bzw. `chargepoint.<id>.control.*`). `batMode`/`batPowerReserve` befinden sich unter dem Kanal `control` jeder einzelnen Batterie, obwohl die zugrunde liegende Einstellung global für alle Batterien gilt.
 
-Energiezähler (`imported`/`exported` und ihre Varianten `daily_`/`monthly_`/`yearly_`) sind standardmäßig in **Wh** angegeben; wechseln Sie auf der Registerkarte Komponenten zu `kWh`.
+Energiezähler (`imported`/`exported` sowie ihre `daily_`/`monthly_`/`yearly_`-Varianten) werden standardmäßig in **Wh** angegeben; umschalten auf `kWh` können Sie im Reiter Komponenten.
 
-Die meisten Ladepunktkontrollstatus zeigen auch den tatsächlichen, vom Gerät bestätigten Wert an, nicht nur eine Wiedergabe dessen, was zuletzt geschrieben wurde.
+Die meisten Steuerzustände von Ladepunkten zeigen außerdem den tatsächlichen, vom Gerät bestätigten Wert an und nicht nur eine Wiederholung des zuletzt geschriebenen Werts.
 
 ### Bekannte Einschränkungen
-- Die Komponentenerkennung fügt nur Zeilen hinzu und ist immer deaktiviert - sie aktiviert oder löscht niemals selbstständig etwas.
-- Die MQTT-Broker-Verbindung bietet in der Admin-UI noch keine TLS-Option - nur die einfache Verbindung `mqtt://`.
+
+- Die Geräteerkennung fügt nur Zeilen hinzu, diese sind immer deaktiviert - sie aktiviert oder löscht von sich aus nichts.
+- `consumer.<id>.temperatures` (eine Liste von Sensoren variabler Länge, neu in openWB/core#4182) ist noch nicht implementiert - ihre Datenstruktur auf dem Draht lässt sich nicht erraten und muss zuerst an einem Live-Gerät verifiziert werden.
 
 ## Entwicklerhandbuch
-Dieser Abschnitt richtet sich an den Entwickler.
+
+Dieser Abschnitt richtet sich an Entwickler.
 
 ### Skripte in `package.json`
-| Skriptname | Beschreibung |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| `build` | Kompiliere das TypeScript-Backend und die React-Admin-UI. |
-| `test:ts` | Führt die Unit-Tests in `src/**/*.test.ts` aus. |
-| `test:package` | Stellt sicher, dass `package.json` und `io-package.json` gültig sind. |
-| `test:integration` | Testet den Adapterstart mit einer tatsächlichen Instanz von ioBroker. |
-| `test` | Führt `test:ts` und `test:package` aus. |
-| `check` | Führt sowohl im Backend als auch in der Admin-Oberfläche eine Typüberprüfung durch, ohne zu kompilieren. |
-| `lint` | Führt ESLint aus. |
-| `translate` | Übersetzt Texte der Admin-Benutzeroberfläche, siehe [`@iobroker/adapter-dev`](https://github.com/ioBroker/adapter-dev#manage-translations). |
-| `translate` | Übersetzt Texte der Admin-Benutzeroberfläche, siehe [`@iobroker/adapter-dev`](https://github.com/ioBroker/adapter-dev#manage-translations). |
 
-### Testen Sie den Adapter manuell mit dem Entwicklungsserver
+| Skriptname         | Beschreibung                                                                                                                    |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `build`            | Kompiliert das TypeScript-Backend und die React-Admin-Oberfläche.                                                               |
+| `watch`            | Wie oben, beobachtet aber Änderungen an den Dateien.                                                                            |
+| `test:ts`          | Führt die Unit-Tests in `src/**/*.test.ts` aus.                                                                                 |
+| `test:package`     | Stellt sicher, dass `package.json` und `io-package.json` gültig sind.                                                           |
+| `test:integration` | Testet den Adapterstart mit einer tatsächlichen Instanz von ioBroker.                                                           |
+| `test`             | Führt `test:ts` und `test:package` aus.                                                                                         |
+| `check`            | Führt eine Typprüfung sowohl für das Backend als auch für die Admin-UI durch, ohne zu kompilieren.                              |
+| `lint`             | Führt ESLint aus.                                                                                                               |
+| `translate`        | Übersetzt die Texte der Admin-UI, siehe [`@iobroker/adapter-dev`](https://github.com/ioBroker/adapter-dev#manage-translations). |
+
+### Testen Sie den Adapter manuell mit dem Dev-Server
+
 ```bash
 dev-server watch
 ```
 
-Die ioBroker.admin-Oberfläche ist dann unter http://localhost:8083/ erreichbar. Weitere Details finden Sie in Abschnitt [`dev-server`-Dokumentation](https://github.com/ioBroker/dev-server#command-line).
+Die Oberfläche von ioBroker.admin ist danach unter <http://localhost:8083/> verfügbar. Weitere Details finden Sie in der [`dev-server`-Dokumentation](https://github.com/ioBroker/dev-server#command-line).
 
 ### Veröffentlichung des Adapters
-Releases werden automatisch über GitHub Actions auf npm veröffentlicht, sobald ein `v<major>.<minor>.<patch>`-Tag gepusht wird - siehe `.github/workflows/test-and-release.yml`. Informationen zum im ioBroker-Repository gelisteten Adapter finden Sie unter [ioBroker.repositories](https://github.com/ioBroker/ioBroker.repositories#requirements-for-adapter-to-get-added-to-the-latest-repository).
+
+Veröffentlichungen werden automatisch über GitHub Actions auf npm veröffentlicht, sobald ein `v<major>.<minor>.<patch>`-Tag gepusht wird - siehe `.github/workflows/test-and-release.yml`. Damit der Adapter im ioBroker-Repository aufgeführt wird, siehe [ioBroker.repositories](https://github.com/ioBroker/ioBroker.repositories#requirements-for-adapter-to-get-added-to-the-latest-repository).
 
 ## Changelog
+### 1.0.0 (2026-12-11)
+
+- (SeaSpotter) **BREAKING CHANGE:** adapter config was reshaped around openWB/core#4182 (simpleAPI's
+  move from PHP to Python). `protocol`/`port`/`mqttPort` are replaced by a single **secure**
+  on/off switch (openWB always serves HTTP+MQTT on their standard port for the chosen security
+  level); `authMethod`/`token`/`mqttUsername`/`mqttPassword` are gone - one `username`/`password`
+  pair (a normal openWB user account) now covers both the HTTP and MQTT side. API tokens and
+  local adapter-only users are not carried forward - re-enter an openWB user in the Connection
+  tab after updating if you used either.
+- (SeaSpotter) Added HTTPS and MQTTS (TLS) support, accepting openWB's self-signed certificate
+  automatically - previously the adapter could only speak plain HTTP/MQTT, which silently
+  stopped working against any openWB with user management (and therefore forced HTTPS) active.
+  The certificate is pinned on first connection (see "TLS certificate pinning" above) so a later
+  MITM swap is refused and logged instead of silently trusted.
+- (SeaSpotter) If openWB's user management is active, logs a clear warning when no openWB user is
+  configured, or when nothing arrives over MQTT at all (likely a role without access to these
+  topics - openWB's broker denies a topic silently, with no error). HTTP write failures caused by
+  an insufficient role now surface their real reason (`HTTP 403: Permission denied`) instead of a
+  bare status code - fixed a message-extraction bug that discarded it.
+- (SeaSpotter) Added fields and totals introduced by openWB/core#4182: `counter.<id>.localPower`;
+  `battery.<id>.stateStr`/`maxChargePower`/`maxDischargePower`; `battery.total.*` and
+  `consumer.total.*` (new system-wide sums, like the existing PV/chargepoint totals);
+  `consumer.<id>.plugState`/`rfid`/`rfidTimestamp`/`setPower`; and a new writable
+  `consumer.<id>.control.chargeMode`. These are implemented from the PR's own documentation and
+  source, not yet confirmed against a live, updated openWB device.
+- (SeaSpotter) Connection tab: replaced the protocol/port/auth-method/token/separate-MQTT-credential
+  fields with the single secure switch and username/password pair described above.
+- (SeaSpotter) **BREAKING CHANGE:** dropped Node.js 22 support - this adapter now requires Node.js
+  24 or later, matching ioBroker's current minimum. Also updated to `@iobroker/types` 8.0.0.
 
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
 ### 0.4.0 (2026-11-16)
 
 - (SeaSpotter) Code cleanup: removed duplicated logic (shared helpers for building an empty
@@ -136,20 +195,6 @@ Releases werden automatisch über GitHub Actions auf npm veröffentlicht, sobald
   now publishes it already in ct/kWh (openWB/core#4195); our adapter's own scaling, which used to
   compensate for openWB previously publishing the raw EUR/Wh value, would otherwise double-convert
   it.
-
-### 0.3.7 (2026-10-23)
-
-- (SeaSpotter) Fixed mistranslated admin UI strings across all 10 non-English languages -
-  apparent artifacts of context-free, word-by-word auto-translation. Common patterns: `ID` read
-  as an ID card (German "Ausweis", Dutch "Identiteitskaart", Spanish "Identificación", French
-  "Identifiant", Russian "Идентификатор", and a garbled "EU IA" in Portuguese); `Advanced` read as
-  "cutting-edge" instead of "further settings" (German, Russian, Ukrainian, Chinese);
-  `Probe now`/`Probe failed` translated as a literal medical/space probe instead of "search"
-  (Spanish, French, Italian, Dutch, Portuguese, Ukrainian); and a sentence about naming counters,
-  batteries and PV inverters where "name" (the verb) was misread as part of a noun phrase
-  ("name-counters") in Dutch, Russian, Ukrainian and Chinese. Also fixed several button labels
-  using the wrong grammatical mood for their language's UI convention, wrong grammatical gender,
-  and French's `Type` column header mistranslated as "Taper" ("to type on a keyboard").
 
 Older versions are listed in CHANGELOG_OLD.md.
 

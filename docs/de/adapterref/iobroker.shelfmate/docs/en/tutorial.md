@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.shelfmate/docs/en/tutorial.md
 title: ShelfMate - Leitfaden
-hash: 3gyhStbGkuaWfkoPd1SefTBO16TAZflKfqs7VhWWR4U=
+hash: TpYdqnvTANd/xkpcwfb4WFZo/jXDc+rJKB/6IFZaSWE=
 ---
 # ShelfMate – Leitfaden
 
@@ -229,7 +229,7 @@ Im Produkteditor finden Sie ganz unten die Option „Von Open Food Facts neu lad
 
 Wenn Sie selbst ein Produkt anlegen (Aufgaben → Neues Produkt erstellen) und den Barcode oben eingeben, erscheint die Schaltfläche „Produktdaten suchen“. Diese fragt wie der Scanner alle Quellen in der Reihenfolge der Adaptereinstellungen ab (Open Food Facts und zugehörige Datenbanken, dm, Buchkataloge, Apotheken) und greift erst zuletzt auf das Web zu.
 
-Wenn keine dieser Datenbanken einen Barcode kennt, ist das Produkt neu und wird unter Aufgaben → Neue Produkte bearbeiten aufgeführt. Da die Datenbanken bereits angefragt wurden, durchsucht die Schaltfläche „Im Web suchen“ im Editor dieses Produkts nur das Web. Die Suche erfolgt schrittweise und stoppt beim ersten Treffer: Zuerst fragt sie den offiziellen MCP-Dienst von dm (kostenlos, kein Schlüssel erforderlich) nach Name, Marke und Bildern. Anschließend folgen die Barcode-Datenbanken ean-suche.net (kostenlos, maximal 50 Abfragen pro Stunde, liefert auch das Bild der Produktseite), ean-search.org und, falls ein Schlüssel eingegeben wurde, Open EAN (opengtindb.org). Die Website von ean-search.org sperrt nach wenigen Abfragen; mit einem kostenlosen Token in den Adaptereinstellungen verwendet ShelfMate stattdessen die offizielle Schnittstelle und fragt diese zuerst ab. Zuletzt sucht sie den Barcode im Web, so wie ich es manuell tun würde: bei DuckDuckGo und Bing. `ean "<barcode>" <country>` Wenn das Land aus der Barcode-Vorwahl folgt (400–440 steht für Deutschland), wird es gezählt, wenn nur die Nummer angezeigt wird. Ein Treffer auf rossmann.de wird gezählt, wenn die Adresse mit dem Barcode endet, da Rossmann seine Seiten für Skripte sperrt. Der Name wird dann aus dem Suchergebnis übernommen. Seiten aus anderen Ländern (z. B. ein polnischer Shop derselben Marke) werden ignoriert. Wenn die Quellen nur den Namen kennen, werden Bilder mit diesem Namen in der Bildersuche von DuckDuckGo und Bing gesucht. Dabei zählen nur Treffer, deren Titel mindestens zwei Wörter des Produktnamens enthält. Die Meldung nennt die Quelle. Überprüfen Sie die Daten vor dem Speichern. Ein Treffer der Websuche zählt nur, wenn die Seite oder das Suchergebnis den Barcode tatsächlich anzeigt; andernfalls bleibt das Produkt unverändert. Eine graue Linie unter dem Button zeigt die ausgeführten Schritte an. Diese Schritte werden nie automatisch ausgeführt, sondern nur beim Antippen des Buttons. Dabei wird nur der Barcode gesendet. Um nur nach einem Bild zu suchen, verwenden Sie „Bilder suchen“ neben dem Bild. Zuerst werden die offenen Datenbanken abgefragt, und nur wenn diese nichts enthalten, wird das Web durchsucht. Bei Produkten, deren Daten nicht aus einer solchen Datenbank stammen, sucht die Option „Daten aus dem Web aktualisieren“ unten im Editor erneut und füllt die Felder aus (die Daten werden erst nach dem Tippen auf „Speichern“ gespeichert). Falls die Suche keine Ergebnisse liefert, finden Sie unter „Technische Details“ ganz unten ein kurzes Protokoll, das Sie in einen Fehlerbericht kopieren können. Sind unter „Aufgaben“ → „Neue Produkte bearbeiten“ mehrere neue Produkte vorhanden, durchsucht die Option „Alle im Web suchen“ diese nacheinander und zeigt den Fortschritt an. Anschließend werden alle Treffer mit Name, Marke, Größe, Bild und Quelle in einer Übersicht aufgelistet. Deaktivieren Sie die falschen Treffer und tippen Sie auf „Ausgewählte übernehmen“. Nur die markierten Produkte werden gespeichert; die übrigen bleiben in der Liste unverändert. Sie können die Websuche in den Adaptereinstellungen deaktivieren.
+Wenn keine dieser Datenbanken einen Barcode kennt, ist das Produkt neu und wird unter Aufgaben → Neue Produkte bearbeiten aufgelistet. Da die Datenbanken bereits abgefragt wurden, sucht die Schaltfläche „Im Web suchen" im Editor dieses Produkts nur noch im Web. Sie arbeitet schrittweise und hält beim ersten sicheren Treffer an: Zuerst fragt sie den offiziellen MCP-Dienst von dm (kostenlos, ohne Schlüssel) nach Name, Marke und Bildern. Danach folgen die Barcode-Datenbanken ean-suche.net (kostenlos, höchstens 50 Abfragen pro Stunde, liefert zudem das Bild von dessen Produktseite) und ean-search.org (die Website sperrt Sie nach wenigen Abfragen). Zuletzt sucht sie den Barcode im Web, so wie Sie es von Hand tun würden: bei DuckDuckGo und Bing mit `ean "<barcode>" <country>`, wobei das Land aus dem Präfix des Barcodes folgt (400–440 ist Deutschland), danach mit der Nummer allein. Ein Treffer auf rossmann.de zählt, wenn seine Adresse mit dem Barcode endet, da Rossmann seine Seiten für Skripte sperrt; der Name stammt dann aus dem Suchergebnis. Seiten anderer Länder (etwa ein polnischer Shop derselben Marke) werden ignoriert. Wenn die Quellen nur den Namen kennen, sucht sie in der Bildersuche von DuckDuckGo und Bing nach Bildern zu diesem Namen, wobei nur Treffer zählen, deren Titel mindestens zwei Wörter des Produktnamens enthält. Die Meldung nennt die Quelle, und Sie sollten die Daten vor dem Speichern prüfen. Ein Treffer der Websuche zählt nur, wenn die Seite oder das Suchergebnis den Barcode tatsächlich zeigt; andernfalls bleibt das Produkt unverändert. Eine graue Zeile unter der Schaltfläche zeigt, welche Schritte ausgeführt wurden. Dies läuft nie von selbst, sondern nur, wenn Sie auf die Schaltfläche tippen, und dabei wird nur der Barcode übermittelt. Um nur nach einem Bild zu suchen, verwenden Sie „Bilder suchen" neben dem Bild: Zuerst werden die offenen Datenbanken abgefragt, und nur wenn diese nichts finden, das Web. Bei einem Produkt, dessen Daten nicht aus einer solchen Datenbank stammen, sucht „Daten aus dem Web aktualisieren" am Ende des Editors erneut und füllt die Felder aus (nichts wird gespeichert, bevor Sie auf Speichern tippen). Findet eine Suche nichts, enthält „Technische Details" ganz unten ein kurzes Protokoll, das Sie in einen Fehlerbericht kopieren können. Warten mehrere neue Produkte unter Aufgaben → Neue Produkte bearbeiten, durchsucht „Alle im Web suchen" diese nacheinander und zeigt den Fortschritt an. Eine Übersicht listet anschließend alle Treffer mit Name, Marke, Größe, Bild und Quelle auf. Entfernen Sie den Haken bei falschen Treffern und tippen Sie auf „Ausgewählte übernehmen". Nur die markierten Produkte werden gespeichert; die übrigen bleiben in der Liste unverändert. Sie können die Websuche in den Adaptereinstellungen deaktivieren.
 
 Diese Details wurden aktualisiert:
 
@@ -463,10 +463,10 @@ Die Auswahl bleibt auch beim Wechsel der Suche erhalten, sodass Sie Produkte aus
 
 ### den fehlenden Betrag eintragen
 
-Mit der Option „Fehlende Menge in die Liste schreiben“ (Bring! Spezial- und Skriptmodus) gibt ShelfMate auch die fehlenden Mengen an. Beispiel: Mindestbestand 5 für Mehl.
+Mit der Option „Fehlende Menge auf die Liste schreiben" (Bring! mit „Mengen addieren" und Skriptmodus) schreibt ShelfMate auch, wie viele fehlen. Beispiel: Mindestbestand 5 für Mehl.
 
 - Die Aktie fällt auf 5: die Liste wird `Flour, 1` Die
-- Der Aktienkurs fällt weiter auf 3: Nur die Differenz wird addiert. Mit Bring! Special wird der Einstieg zu `Flour, 3` Im Skriptmodus erhält Ihr Skript `Flour, 2` und addiert den Betrag selbst.
+- Der Bestand sinkt weiter auf 3: Es wird nur die Differenz hinzugefügt. Bei Bring! mit „Mengen addieren" wird der Eintrag zu `Flour, 3`. Im Skriptmodus erhält Ihr Skript `Flour, 2` und ergänzt die Menge selbst.
 - Die Aktie fällt von 8 direkt auf 3: die Liste wird `Flour, 2` Die
 
 ---
@@ -606,41 +606,30 @@ Alternativ liest Ihr Skript den Datenpunkt. `shopping.lastItem` Es speichert das
 
 `quantity` ist eine Zahl oder `null`, `unit` Das Feld ist leer, wenn keine Einheit vorhanden ist. Der Datenpunkt wird nur im Skriptmodus ausgefüllt.
 
+Für ein Angebot aus dem Einkaufswagen enthält `shopping.lastItem` noch mehr, dasselbe, was Bring! erhält: `note` (die vollständige Notiz, z. B. `gemischt · REWE 2,49 €`), `labels` (`discounted`, `urgent`), `offers` (Shop, Produkt, Preis, Zeiträume) und `image` (Link des Bildes, wenn „Angebotsbild weitergeben" aktiviert ist). Mit „Notiz an das Skript senden" lautet der Text im Datenpunkt für Hinzufügen `Name, note`. Ihr Skript erledigt den Rest.
+
 Zum Entfernen von Elementen kann ein weiterer Datenpunkt festgelegt werden. Der Elementname wird dort mit `ack=false` sowie.
 
 Nur mit diesem Datenpunkt funktionieren das Entfernen über das Häkchen in der App und die automatische Entfernung nach dem Nachfüllen.
 
 ### Bringen!
 
-ShelfMate kann direkt mit dem Bring!-Adapter verwendet werden.
+ShelfMate meldet sich selbst bei Bring! an, Sie benötigen dafür keinen Bring!-Adapter. Geben Sie Ihre Bring!-E-Mail-Adresse und Ihr Passwort in den Einstellungen ein (das Passwort wird verschlüsselt gespeichert) und optional den Namen der Liste. Ohne Listennamen wird die erste Liste des Kontos verwendet. Wenn Sie sich bei Bring! über Google oder Apple anmelden, benötigen Sie dafür ein eigenes Bring!-Passwort.
 
-Die verfügbaren Listen werden automatisch erkannt. Alternativ können Sie den Kanal auch manuell eingeben, zum Beispiel:
+ShelfMate liest die Liste regelmäßig und übernimmt neue Produkte direkt. Abhaken und Entfernen in der App funktionieren ebenfalls.
 
-```
-bring.0.<list-id>
-```
+Zwei Kontrollkästchen bestimmen, was ShelfMate tut:
 
-ShelfMate liest den Listeninhalt durch `<Liste>.content` und fügt neue Produkte hinzu durch `<Liste>.saveItem` Die
+- **Mengen addieren:** Ist ein Artikel bereits auf der Liste, addiert ShelfMate die Menge oder Variante zur Notiz. Ist das Kontrollkästchen deaktiviert, wird ein Artikel nur einmal auf die Liste gesetzt, mit der Notiz, mit der er kam.
+- **Angebotsbild auf die Bring!-Liste setzen:** Das Bild des Angebots wird direkt an Bring! übermittelt. Ein Ordner ist dafür nicht nötig.
 
-Produkte, die bereits in der Liste enthalten sind, werden nicht erneut aufgenommen.
-
-Bei einem Eintrag mit einem Komma wird nur der Artikelname vor dem ersten Komma verwendet.
-
-### Bringt etwas Besonderes mit!
-
-Dieser Modus berücksichtigt auch Mengen und Varianten.
-
-Beispiele:
+Beispiele für „Mengen addieren":
 
 - `Mehl` → `Mehl, 2` → `Mehl, 3`
 - `Feta, 200g` und dann `Feta, Kräuter` **einen** Eintrag geben: `Feta, Kräuter, 200g` Sie sehen also: ein Feta mit 200 g und ein Feta als Kräutervariante.
 - Wenn ein anderer `Feta, Kräuter` wird hinzugefügt, lautet der Eintrag `Feta, Kräuter 2, 200g`
 
-Vorhandene Artikel werden also nicht einfach übersprungen. Stattdessen erhöht ShelfMate die Menge oder fügt die Variante hinzu.
-
-Die Einträge werden nacheinander verarbeitet. Der nächste Eintrag wird erst weitergeleitet, wenn der Bring!-Adapter seine Liste aktualisiert hat.
-
-Dies ist besonders hilfreich bei der Überprüfung der Zutaten.
+Vorhandene Artikel werden also nicht einfach übersprungen. Stattdessen erhöht ShelfMate die Menge oder ergänzt die Variante. Das ist besonders hilfreich für die Zutatenprüfung.
 
 ### Datenpunkt Shopping.addItem
 
@@ -650,7 +639,7 @@ Der aktuell ausgewählte Einkaufslistenmodus wird immer verwendet.
 
 ### Produkte automatisch entfernen
 
-Mit Bring!, Bring! Special und einem Skript mit der Option „Datenpunkt entfernen“ gibt es zwei unabhängige Optionen:
+Mit Bring! und einem Skript, bei dem ein Datenpunkt zum Entfernen eingerichtet ist, gibt es zwei voneinander unabhängige Optionen:
 
 **Von der Liste streichen, sobald die Liste wieder aufgefüllt ist.**
 
@@ -666,7 +655,7 @@ Wenn die Funktion deaktiviert ist, verschwindet nur die Markierung in ShelfMate.
 
 Standardmäßig aktiviert.
 
-Nur Artikel, die tatsächlich auf der Liste stehen, werden entfernt. Bei Bring! erfolgt die Entfernung über `<Liste>.removeItem` Die
+Nur Artikel, die tatsächlich auf der Liste stehen, werden entfernt. Bei Bring! wird der Artikel direkt von der Liste genommen.
 
 ---
 
@@ -745,7 +734,7 @@ Mit `check.addMissing` Sie können die fehlenden Zutaten auf die Einkaufsliste s
 
 Alternativ können Sie in den Adaptereinstellungen die Option „Fehlende Zutaten auf die Einkaufsliste setzen“ aktivieren. Diese werden dann nach jeder Überprüfung automatisch übermittelt.
 
-Bring! special berücksichtigt auch Mengen und Varianten, während die anderen Modi nur den Artikelnamen weitergeben.
+Bring! mit „Mengen addieren" berücksichtigt außerdem Mengen und Varianten, während der Skriptmodus nur den Artikelnamen weitergibt.
 
 Um die Überprüfung im Blick zu behalten, aktivieren Sie die Option „Zutaten melden, die nicht auf der Liste stehen“. Nach jeder Überprüfung erhalten Sie dann eine Nachricht über Ihren Benachrichtigungsadapter, zum Beispiel:
 
@@ -1266,14 +1255,14 @@ Statt meiner Skripte kann ShelfMate die Angebote der Märkte selbst auslesen. Je
 
 1. Öffnen Sie die Einstellungen der Instanz und wechseln Sie zum Abschnitt "Angebote".
    Tipp: Tragen Sie Ihre Postleitzahl bei "Postleitzahl für die Marktsuche" direkt über der Marktnummer ein. Das Feld darunter bietet dann die Märkte in der Nähe an. Die Nummer können Sie weiterhin von Hand eingeben. REWE listet nur Märkte mit Abholservice, und für Lidl gibt es noch keine Suche.
-2. Für ALDI schalten Sie "ALDI-Angebote auslesen" ein. ALDI SÜD und ALDI Nord sind zwei Unternehmen, ich zeige sie gemeinsam als "ALDI" an. Das Feld darüber nimmt eine Postleitzahl entgegen und bietet die ALDI-SÜD- und ALDI-Nord-Märkte im Umkreis von 15 km an; der Markt wird als `S-…` (SÜD) bzw. `N-…` (Nord) gespeichert, und Sie können beide mischen. Eine Anmeldung ist nicht nötig. Nach der Auswahl erscheint ein Feld für einen weiteren Markt, höchstens drei. ALDI SÜD nennt nur den Tag, an dem ein Angebot beginnt, daher nehme ich an, dass es am Samstag derselben Woche endet (die Angebote werden für jeden Tag von Montag bis Samstag dieser und der nächsten Woche gelesen; ein Lesevorgang dauert etwa eine Minute pro Markt). ALDI Nord nennt Beginn und Ende jedes Angebots und hat in allen Märkten dieselben Angebote. Die Seiten von ALDI sind keine offizielle Schnittstelle und können sich ändern.
-3. Für EDEKA schalten Sie "EDEKA-Angebote auslesen" ein und tragen die Nummer Ihres Marktes so ein, wie sie die EDEKA-Marktsuche kennt, zum Beispiel `54321`. Eine Anmeldung ist nicht nötig. Nach der Auswahl erscheint ein Feld für einen weiteren Markt, insgesamt höchstens drei. Ein gewählter Markt ändert sich nur, wenn Sie ihn löschen, nicht durch eine neue Postleitzahl. Auch diese Schnittstelle (die Webschnittstelle von edeka.de) ist inoffiziell und kann sich ändern.
-4. Für HIT schalten Sie "HIT-Angebote auslesen" ein. Das Feld darüber nimmt eine Postleitzahl entgegen und bietet die HIT-Märkte in der Nähe an; gibt es für diese Postleitzahl keinen Markt, verwende ich die ersten drei oder zwei Ziffern. Sie können den Namen Ihres Marktes auch von Hand eingeben, zum Beispiel `langen` aus `hit.de/maerkte/langen/angebote`, oder die ganze Adresse einfügen. Eine Anmeldung ist nicht nötig. Nach der Auswahl erscheint ein Feld für einen weiteren Markt, höchstens drei. Jedes Angebot hat einen eigenen Beginn- und Endtermin. Als Kartenpreis zeige ich den Preis der HIT-App. Die Seiten von hit.de sind keine offizielle Schnittstelle und können sich ändern.
-5. Für Kaufland schalten Sie "Kaufland-Angebote auslesen" ein und tragen die Nummer Ihrer Filiale ein, zum Beispiel `DE1234`. Eine Anmeldung ist nicht nötig. Nach der Auswahl erscheint ein Feld für eine weitere Filiale, insgesamt höchstens drei.
-6. Für Lidl schalten Sie "Lidl-Angebote auslesen" ein und tragen die Nummer Ihrer Filiale ein, zum Beispiel `DE1234`. Eine Anmeldung ist nicht nötig. Das Feld darüber nimmt eine Postleitzahl entgegen und bietet die Filialen in der Nähe an. Nach der Auswahl erscheint ein Feld für eine weitere Filiale, insgesamt höchstens drei. Auch die Schnittstelle von Lidl (die der Lidl-Plus-App) ist inoffiziell und kann sich ändern.
-7. Für PENNY schalten Sie "PENNY-Angebote auslesen" ein und tragen die Nummer Ihres Marktes ein, zum Beispiel `230009`. Eine Anmeldung ist nicht nötig. Das Feld darüber nimmt eine Postleitzahl entgegen und bietet die Märkte in der Nähe an. Nach der Auswahl erscheint ein Feld für einen weiteren Markt, insgesamt höchstens drei. Märkte derselben Verkaufsregion haben dieselben Angebote und werden nur einmal gelesen. Die Seiten von penny.de sind keine offizielle Schnittstelle und können sich ändern.
-8. Bei REWE schalten Sie "Read the REWE offers" ein und geben die Nummer Ihres Marktes ein, zum Beispiel `123456` (weitere Märkte, insgesamt höchstens drei, werden in den Feldern unten gewählt), und fügen den Text des Zertifikats und des Schlüssels (PEM, einschließlich der Zeilen mit BEGIN und END) in die beiden Felder ein. ShelfMate speichert beide verschlüsselt. ShelfMate stellt kein Zertifikat bereit, Sie beschaffen es selbst (siehe "Get the REWE certificate" unten). Die Angebote stammen von der Schnittstelle der REWE-App (der mobilen API von REWE). Die Schnittstelle von REWE ist inoffiziell und kann jederzeit den Dienst einstellen.
-   Alternativ ohne Zertifikat: Wählen Sie bei "REWE source" die Option "Pickup shop only" und geben die Nummer und die Postleitzahl Ihres Marktes ein. ShelfMate liest dann die Abholangebote des REWE-Shops für Ihren Markt, es wird nur der erste Markt gelesen. Das sind weit mehr Angebote als im Prospekt, es handelt sich aber um Shop-Preise, die vom Preis im Markt abweichen können, und die Schnittstelle nennt nur das Ende eines Angebots, nicht dessen Beginn. Ein Abholangebot gilt daher bis zu seinem Ende als aktuell, einen Beginn erfinde ich nicht, und es gibt kein "nächste Woche". Die Angebote erscheinen als eigener Shop "REWE Pickup". Bei "Both" kommt das Zertifikat zuerst: Jedes Angebot des Zertifikats bleibt mit seinem Marktpreis unverändert, der Pickup-Shop ergänzt nur Angebote, die dort sicher fehlen. Im Zweifel lasse ich das Abholangebot weg. ShelfMate liest den Shop einmal täglich mit Pausen zwischen den Seiten (etwa eine Minute) und lässt ihn nach einer Sperre (HTTP 403 oder 429) eine Zeit lang in Ruhe. Die Schnittstelle ist inoffiziell und kann jederzeit den Dienst einstellen.
+2. Für ALDI aktivieren Sie „Die ALDI-Angebote lesen". ALDI SÜD und ALDI Nord sind zwei Unternehmen, ich zeige sie gemeinsam als „ALDI" an. Im Feld oben geben Sie eine Postleitzahl ein, und es werden die ALDI-SÜD- und ALDI-Nord-Filialen im Umkreis von 15 km angeboten; die Filiale wird als `S-…` (SÜD) bzw. `N-…` (Nord) gespeichert, und Sie können beide mischen. Eine Anmeldung ist nicht nötig. Wählen Sie in der Liste bis zu drei Filialen aus. Bei mehr als einer zeigt jedes Angebot in „Alle Angebote" an, welche davon es führen. ALDI SÜD nennt nur den Tag, an dem ein Angebot beginnt, daher nehme ich an, dass es am Samstag dieser Woche endet (die Angebote werden für jeden Tag von Montag bis Samstag dieser und der nächsten Woche gelesen; ein Lesevorgang dauert etwa eine Minute pro Filiale). ALDI Nord nennt Beginn und Ende jedes Angebots und hat dieselben Angebote in allen Filialen. Die Seiten von ALDI sind keine offizielle Schnittstelle und können sich ändern.
+3. Für EDEKA aktivieren Sie „Read the EDEKA offers“, geben Sie Ihre Postleitzahl ein und wählen Sie Ihren Markt. Seine Nummer ist die, die in der Adresse der Marktseite steht, zum Beispiel `042168` in `edeka.de/maerkte/042168/angebote/`. Eine Anmeldung ist nicht nötig. Haken Sie in der Liste bis zu drei Märkte an. Bei mehr als einem zeigt jedes Angebot unter „All offers“ an, welche davon es haben. ShelfMate liest die Angebotsseite, die sich jederzeit ändern kann.
+4. Für HIT aktivieren Sie „Read the HIT offers“. Das Feld darüber nimmt eine Postleitzahl entgegen und bietet die HIT-Märkte in der Nähe an; wenn kein Markt zu dieser Postleitzahl existiert, verwende ich die ersten drei oder zwei Ziffern. Sie können auch den Namen Ihres Marktes von Hand eingeben, zum Beispiel `langen` aus `hit.de/maerkte/langen/angebote`, oder die ganze Adresse einfügen. Eine Anmeldung ist nicht nötig. Haken Sie in der Liste bis zu drei Märkte an. Bei mehr als einem zeigt jedes Angebot unter „All offers“ an, welche davon es haben. Jedes Angebot hat einen eigenen Beginn- und Endtermin. Als Kartenpreis zeige ich den Preis der HIT-App an. Die Seiten von hit.de sind keine offizielle Schnittstelle und können sich ändern.
+5. Für Kaufland aktivieren Sie „Read the Kaufland offers“ und geben die Nummer Ihrer Filiale ein, zum Beispiel `DE1234`. Eine Anmeldung ist nicht nötig. Haken Sie in der Liste bis zu drei Filialen an. Bei mehr als einer zeigt jedes Angebot unter „All offers“ an, welche davon es haben.
+6. Für Lidl aktivieren Sie „Read the Lidl offers“ und geben die Nummer Ihrer Filiale ein, zum Beispiel `DE1234`. Eine Anmeldung ist nicht nötig. Das Feld darüber nimmt eine Postleitzahl entgegen und bietet die Filialen in der Nähe an. Haken Sie in der Liste bis zu drei Filialen an. Bei mehr als einer zeigt jedes Angebot unter „All offers“ an, welche davon es haben. Auch die Schnittstelle von Lidl (die der Lidl-Plus-App) ist inoffiziell und kann sich ändern.
+7. Für PENNY aktivieren Sie „Read the PENNY offers“ und geben die Nummer Ihres Marktes ein, zum Beispiel `230009`. Eine Anmeldung ist nicht nötig. Das Feld darüber nimmt eine Postleitzahl entgegen und bietet die Märkte in der Nähe an. Haken Sie in der Liste bis zu drei Märkte an. Bei mehr als einem zeigt jedes Angebot unter „All offers“ an, welche davon es haben. Märkte derselben Verkaufsregion haben dieselben Angebote und werden nur einmal gelesen. Die Seiten von penny.de sind keine offizielle Schnittstelle und können sich ändern.
+8. Für REWE aktivieren Sie „Read the REWE offers“ und geben die Nummer Ihres Marktes ein, zum Beispiel `123456` (haken Sie in der Liste bis zu drei Märkte an), und fügen Sie den Text des Zertifikats und des Schlüssels (PEM, einschließlich der Zeilen mit BEGIN und END) in die beiden Felder ein. ShelfMate speichert beides verschlüsselt. ShelfMate stellt kein Zertifikat bereit; Sie besorgen es selbst (siehe „Get the REWE certificate“ weiter unten). Die Angebote stammen aus der Schnittstelle der REWE-App (der mobilen API von REWE). Die Schnittstelle von REWE ist inoffiziell und kann jederzeit aufhören zu funktionieren.
+   Alternativ ohne Zertifikat: Wählen Sie bei „REWE source“ die Option „Pickup shop only“ und geben Sie die Nummer und die Postleitzahl Ihres Marktes ein. ShelfMate liest dann die Abholangebote des REWE-Shops für Ihren Markt; nur der erste Markt wird gelesen. Das sind weit mehr Angebote als im Prospekt, dabei handelt es sich aber um Shop-Preise, die vom Preis in der Filiale abweichen können. Außerdem nennt die Schnittstelle nur das Ende eines Angebots, nicht dessen Beginn. Deshalb gilt ein Abholangebot als aktuell bis zu seinem Ende, ich erfinde keinen Beginn, und es gibt kein „next week“. Die Angebote erscheinen als eigener Shop „REWE Pickup“. Bei „Both“ kommt das Zertifikat zuerst: Jedes Angebot des Zertifikats bleibt unverändert mit seinem Filialpreis erhalten, der Pickup-Shop ergänzt lediglich Angebote, die dort sicher fehlen. Im Zweifel lasse ich das Abholangebot weg. ShelfMate liest den Shop einmal täglich mit Pausen zwischen den Seiten (etwa eine Minute) und lässt ihn nach einer Sperre (HTTP 403 oder 429) eine Weile in Ruhe. Die Schnittstelle ist inoffiziell und kann jederzeit aufhören zu funktionieren.
 9. Speichern.
 
 ShelfMate liest Kaufland einmal täglich. REWE wird einige Male mehr gelesen, weil REWE einen späten Start (zum Beispiel ein Angebot ab Donnerstag) erst im Voraus nennt. Lidl wird einmal täglich gelesen, sonntags und montags einige Male mehr, weil die neue Woche dort spät erscheint. Jedes Lidl-Angebot behält seine eigene Gültigkeit, es wird keine Woche erfunden. EDEKA wird einmal täglich gelesen, sonntags und montags noch einmal. EDEKA nennt nur das Ende eines Angebots, keinen Beginn. Ein EDEKA-Angebot gilt daher bis zu seinem Ende als aktuell, einen Beginn erfinde ich nicht, und EDEKA hat kein "nächste Woche". EDEKA gibt die Packungsgröße nicht zuverlässig an, deshalb sagt der Hinweis bei EDEKA und anderen Shops nur "REWE & EDEKA" und nicht, welches günstiger ist, solange die Größe fehlt. PENNY wird einmal täglich gelesen, sonntags und montags noch einmal. PENNY nennt pro Angebot weder Beginn noch Ende. Die Tage leite ich aus dem Teil der Angebotsseite ab (Montag bis Samstag, Donnerstag bis Samstag oder Freitag bis Samstag), das ist eine Ableitung und kein Versprechen von PENNY. Bei PENNY beginnt "diese Woche" am Montag, am Sonntag zählt also die Woche, die morgen beginnt, schon als diese Woche. Dauerhafte Preissenkungen gelten nicht als Angebote. Der PENNY-App-Preis wird getrennt gehalten und nicht als Preis des Angebots übernommen. Das Lesen dauert etwa eine Minute, weil jeder Abschnitt einzeln abgefragt wird. Angebote ohne Preis (zum Beispiel "Spare 20 %" oder "15 % Rabatt auf ...") übernehme ich nicht, weil sie sich nicht vergleichen lassen. Die Zeit unterscheidet sich bei jeder Installation etwas. Die Angebote werden in den Datenpunkten `offers.kaufland.*`, `offers.rewe.*`, `offers.lidl.*` und `offers.edeka.*` der Instanz gespeichert (diese Woche, nächste Woche, Archiv) und wie die gespeicherten Angebote eines Skripts gelesen, daher bleibt "Saved offers" leer. Das Archiv behält auch die Bilder. Schlägt ein Lesen fehl, bleiben die alten Angebote erhalten, und der Datenpunkt `status` sagt, warum. Das Log zeigt pro Lesevorgang eine Zeile. Sobald ein Shop eingeschaltet ist, erscheint das Suchfeld für Angebote bei dem Produkt unter "More". ShelfMate liest HIT einmal täglich und sonntags sowie montags einige Male mehr, weil die Seite am Sonntag die neue Woche bereits zeigen kann.
@@ -1372,7 +1361,7 @@ In der Aufgabenliste "Angebote" hat jedes Produkt einen Einkaufswagen. Ein Tipp 
 `Barilla · REWE 0,88 € bis 21.11.`
 
 - Ihre eigene Notiz steht zuerst, danach folgen die Angebote, getrennt durch `·`. Bei mehreren Märkten wird der günstigere zuerst genannt ("REWE, Kaufland Angebot ...", mit Lidl und EDEKA zum Beispiel "Lidl, REWE, Kaufland, EDEKA Angebot ...").
-- Ein Angebot, das später beginnt, wird mit dem Wochentag vorangestellt: `ab Do. 26.11.: REWE 0,79 € bis Sa. 28.11.`. Ein Donnerstagsangebot setzt außerdem das Label "dringend".
+- Ein Angebot, das später beginnt, wird mit dem Wochentag vorangestellt: `ab Do. 26.11.: REWE 0,79 € bis Sa. 28.11.`. Ein Donnerstagsangebot setzt außerdem das Label „urgent“; bei einem Angebot, das später beginnt, verschwindet es an dem Tag, an dem das Angebot startet.
 - Das Label "reduziert" wird gesetzt, solange ein Angebot läuft.
 - Der normale Einkaufswagen in der Übersicht (und der automatische Eintrag bei Mindestbestand) schreibt die Notiz ebenfalls, sobald Angebote vorhanden sind.
 
@@ -1382,7 +1371,7 @@ In „Alle Angebote“ hat jedes Angebot auch einen Einkaufswagen. Der Name wird
 - Die Artikel auf der Liste werden stündlich und bei neuen Angeboten aktualisiert. Ihre eigene Notiz bleibt erhalten.
 - Ein Artikel, den Sie abgehakt haben, kommt nie zurück: ShelfMate ändert nur Artikel, die noch auf der Liste stehen.
 
-Dies ersetzt das BringManager-Skript. Schalten Sie es ab, damit nichts doppelt geschrieben wird. Es benötigt den Bring-Adapter mit `saveItem` (JSON) und `saveItemImage`, Modus "Bring" oder "Bring! Spezial". Die Einstellungen enthalten „Angebotsbild in Bring“ und den Ordner für verkleinerte Bilder (der Bring-Adapter muss diesen lesen dürfen).
+Dies ersetzt das BringManager-Skript. Schalten Sie es aus, damit nichts doppelt geschrieben wird. Es benötigt den Modus „Bring! directly“. In den Einstellungen gibt es „Put the offer picture on the Bring! list“.
 
 ### Vorschau
 

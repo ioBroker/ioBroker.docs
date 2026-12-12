@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.flow/README.md
 title: ioBroker.flow
-hash: tHtmvSAZBRbPrX9M9mHAX5yOvEqjYT3DxPCI5pYV/G8=
+hash: 0KBVCaMf9XBnTRXpDuw0n3ov6T8sXAosYoXckK0wvq8=
 ---
 ![Logo](../../../en/adapterref/iobroker.flow/admin/flow.svg)
 
@@ -33,9 +33,10 @@ Sie platzieren Produzenten, Konsumenten, Speicher und das Grid auf einer Arbeits
 - **Passende Werte.** Ein Wert, der zu lang für sein Feld ist – z. B. „-1.800,00 W“ in einem kleinen Feld – wird verkleinert, anstatt über den Rand hinauszulaufen.
 - **Energie, Wasser, Gas oder Wärme.** Ein neues Diagramm fragt nach seinen Inhalten und liefert damit die Einheit, die Geschwindigkeit der Punkte, den Wert, unterhalb dessen eine Linie inaktiv ist, die Bezeichnungen im Designer („Quelle“ statt „Produzent“), die Suchkriterien des Assistenten und die Vorlagen – ein Wasserzähler für Haus und Garten, Regenwasser in einer Zisterne, ein Gaszähler für Heizung und Herd, eine Wärmepumpe, die einen Pufferspeicher füllt. Alle Einstellungen bleiben bearbeitbar, und selbst ein Diagramm ohne jegliche Aussage ist ein Energiediagramm – wie alle bisher erstellten.
 - **Das Diagramm veranschaulicht den Durchfluss.** Sobald es eingeschaltet ist, benötigen die Leitungen keinen eigenen Zustand mehr: Ein geschlossenes Ventil oder eine stehende Pumpe stoppen den Durchfluss, ein leerer Tank liefert nichts, eine Pumpe fördert gemäß der eingezeichneten Richtung, und ein Durchflusssensor misst die Durchflussmenge – die dann auf die Abzweige verteilt wird: Zwei Zapfstellen hinter einer Pumpe erhalten jeweils die Hälfte, oder genau den Messwert, falls sie überhaupt einen messen, oder eine Hälfte wird mit zwei anderen geteilt, wobei eines ihrer Ventile nur halb geöffnet ist. Auch ein Ring funktioniert: Von einem Ende gespeist, führen beide Hälften die Hälfte; von beiden Enden gespeist, treffen sich die beiden Ströme in der Mitte, und dieses Rohr führt nichts mehr. Was ein Betrachter anhand der Abbildung erkennen würde – welcher Tank die Zapfstelle speist und welcher Abzweig abgesperrt ist –, zeigt das Diagramm nun von selbst.
+- **Heizpläne: Vor- und Rücklauf.** In einem Heizungsplan besteht eine Verbindung aus einem Leitungspaar - der Vorlauf warm, der Rücklauf kalt, wobei die Punkte auf der einen Leitung hinaus- und auf der anderen zurücklaufen, beide um dieselben Ecken geführt. Ein Warmwasserspeicher oder ein Pufferspeicher wird in seinen Schichten gezeichnet, oben rot und unten blau, abhängig von den Temperaturen seiner Sensoren (oder dem eigenen Wert des Speichers). Ein Heizkörper ohne Verkleidung übernimmt dieselben Farben in seinem Symbol. Die Temperaturen können neben einem Element stehen statt in ihm - etwa "45,0 °C · Soll 50 °C · Zirkulation aus" über dem Speicher -, und eine Beschriftung kann ein Legendeneintrag sein ("— Vorlauf") oder ein Statusmarker ("● Heizung"). Die Vorlage für den Heizungsplan ist eine Luft-Wärmepumpe mit hydraulischer Weiche und Dreiwegeventil, Warmwasser, einem Pufferspeicher, einem Fußbodenheizkreis hinter einem Mischer und einer Pumpe, Heizkörpern im Obergeschoss sowie der Außentemperatur. Die Vorlage für die Lüftung ist ein Gerät mit Wärmerückgewinnung und seinen vier Luftströmen. Symbole dafür: Außeneinheit der Wärmepumpe, Warmwasserspeicher, Heizschlange, Wärmetauscher, Lüftung mit Wärmerückgewinnung, Thermometer, Gliederheizkörper, Fußbodenheizung, Dreiwege- und Mischventil, Umwälzpumpe.
 - **Eine Bildunterschrift, die etwas aussagt.** Der Text einer Bildunterschrift kann Platzhalter enthalten: `{{ val }}` ist der Wert eines Zustands, `{{ ts }}` als es zuletzt geschrieben wurde ("vor 5 Minuten"), `{{ unit }}` seine Einheit und `{{ 0_userdata.0.x.val }}` jeder andere Zustand. Es kann auch berechnet werden: `{{ val * 10 }}` Die
 - **Werte auf den Linien, ganz nach Ihren Wünschen.** Neben der Linie oder in einem abgerundeten Chip darauf – eine Einstellung für das gesamte Diagramm.
-- **Symbole für die tatsächliche Ausstattung eines Hauses.** Über fünfzig gezeichnete Symbole: Photovoltaik, Windkraft, Wasserkraft, Batterie und Wärmespeicher, Stromnetz, Zähler, Wallbox und Auto, Wärmepumpe, Heizkörper, Elektroheizung, Klimaanlage, Lüftung, Ventilator, Wasserpumpe, Warmwasserbereiter, Waschmaschine, Geschirrspüler, Wäschetrockner, Kühlschrank, Gefrierschrank, Backofen, Kochfeld, Mikrowelle, Kaffeemaschine, Fernseher, Server, Pool, Beleuchtung – plus „alle Verbraucher“ für die Gesamtkosten eines Hauses. Für Wasser: Brunnen, Regenwasser, Zisterne, Rohr, Wasserzähler, Durchflusssensor, Ventil, Filter, Pumpe, Rasensprenger, Dusche, Waschbecken, Wasserhahn und Teich. Auch Bilder Ihrer eigenen Werke sind möglich (URL oder Data-URI). Zwei Symbole zeigen einen Füllstand anstelle einer festen Markierung – die Batterie ihren Ladezustand, der **Tank** seinen Inhalt, das Wasser steigt über die Skala an seiner Wand hinaus.
+- **Symbole für das, was tatsächlich in einem Haus vorhanden ist.** Über fünfzig gezeichnete Symbole: Photovoltaik, Wind, Wasserkraft, Batterie- und Wärmespeicher, Netz, Zähler, Wallbox und Auto, Wärmepumpe, Heizkörper, Elektroheizung, Klimaanlage, Lüftung, Ventilator, Wasserpumpe, Warmwasserbereiter, Waschmaschine, Geschirrspüler, Trockner, Kühlschrank, Gefriertruhe, Backofen, Kochfeld, Mikrowelle, Kaffeemaschine, Fernseher, Server, Pool, Licht - sowie "alle Verbraucher" für die Summe eines Hauses. Zur Heizung siehe oben. Für Wasser: Brunnen, Regen, Zisterne, Rohr, Wasserzähler, Durchflusssensor, Ventil, Filter, Pumpe, Sprinkler, Dusche, Waschbecken, Wasserhahn und Teich. Auch jedes eigene Bild funktioniert (URL oder Data-URI). Zwei davon zeigen eine Füllhöhe statt einer festen Markierung: die Batterie ihren Ladezustand, der **Tank** seinen Inhalt, wobei das Wasser an seiner Wand über die Skala steigt.
 - **Die Farbpalette ist dem Medium angepasst.** Eine Wasserinstallation besteht nicht aus einem „Bus“: Der Planer bietet eine Quelle, einen Tank, den Hausanschluss, einen Verbraucher – und für die Komponenten _im_ Rohr einen Zähler, einen Durchflusssensor, eine Pumpe, ein Ventil und ein einfaches Verbindungsstück, jeweils mit dem passenden Symbol. Ein Energiediagramm behält seine bewährte Farbpalette bei.
 - **Ein Ventil ist geöffnet oder geschlossen, und das kann man sehen.** Ein Ventil und eine Pumpe sind so positioniert, dass sie einen bestimmten Zustand annehmen können: Ein boolescher Wert gibt „offen“/„geschlossen“ an, der entsprechende Prozentsatz die Zahl. In beiden Fällen nimmt das Element die Farbe seines Mediums an, solange es eingeschaltet ist, und wird grau, wenn der Zustand null ist.
 - **Regeln.** "Unter 20 % rot und blinkend", "Statusfehler in Rot": Farbe, Symbol und Blinken richten sich nach dem Wert; die erste übereinstimmende Regel gewinnt, und die Linien übernehmen die Farbe.
@@ -50,7 +51,7 @@ Sie platzieren Produzenten, Konsumenten, Speicher und das Grid auf einer Arbeits
 - **Ein Diagramm im Knoten.** Mit einem Verlaufsadapter (History, SQL, InfluxDB) kann jeder Knoten seinen Wert der letzten 15 Minuten bis 24 Stunden hinter der Zahl darstellen.
 - **Wann es sich zuletzt geändert hat.** Ein Knoten kann unter seinem Wert anzeigen, wann sich der Zustand zuletzt geändert oder aktualisiert wurde – „vor 12 Minuten“, eine Uhrzeit oder ein Datum in der Sprache des Browsers.
 - **Einheiten aus den Zuständen.** Ein Wert übernimmt seine Einheit vom Zustandsobjekt (`common.unit` Eine Batterie mit kW-Angabe und ein Wechselrichter mit W-Angabe liegen ohne Konfiguration nebeneinander: Beide werden korrekt angezeigt, ein Knoten, der sie addiert, addiert Watt zu Watt, und die Punkte bewegen sich bei gleicher Leistung mit der gleichen Geschwindigkeit. Die am Knoten oder der Verbindung festgelegte Einheit ist weiterhin maßgebend.
-- **Vorlagen als Ausgangspunkt:** Photovoltaikanlage + Netzanschluss + Hausanlage mit Batteriespeicher und entweder einer Wandbox oder einer Wärmepumpe. Wählen Sie eine Option aus und geben Sie nur noch die Bundeslandkennungen an. `examples/` Enthält vollständige Diagramme realer Installationen zum Importieren und Anpassen.
+- **Vorlagen als Ausgangspunkt.** PV + Netz + Haus, mit einer Batterie, dazu eine Wallbox oder eine Wärmepumpe; ein Heizungsplan und eine Lüftungsanlage mit Wärmerückgewinnung. Wählen Sie eine aus, und Sie müssen nur noch die Datenpunkt-IDs eintragen. `examples/` enthält vollständige Diagramme realer Installationen, die Sie importieren und anpassen können.
 - **Ein Knoten berechnet seinen eigenen Wert** aus den Linien, die ihn treffen, daher benötigt das klassische Vier-Felder-Diagramm drei Zustands-IDs und nicht sieben.
 - **Ein Zustand pro Verbindung, nicht zwei.** Ein Netzzähler oder eine Batterie meldet einen Wert mit Vorzeichen: positiv in die eine Richtung, negativ in die andere. Das ist eine Verbindung im Diagramm, und Richtung, Farbe und Animation richten sich nach dem Vorzeichen.
 - **Einheiten, die sich selbst skalieren.** Angenommen, ein Wert ist in `W` einmal und das Diagramm zeigt `734 W`, `8.73 kW` oder `2.5 MW` abhängig davon, was gerade fließt.
@@ -78,7 +79,7 @@ Gespeicherte Diagramme existieren als Objekte `flow.0.diagrams.<id>`, eines pro 
 
 ### Export und Import
 
-- **Ein Diagramm** – Über die Option _„Exportieren“_ im Menü **⋮** des Diagramms wird es gespeichert als `<name>.json` Die Datei enthält genau die Daten, die ein Widget speichert, daher kann sie auch in jeden beliebigen Designer eingefügt werden.** `< >` ** Dialog.
+- **Ein Diagramm** - _Exportieren_ im **⋮**-Menü des Diagramms speichert es als `<name>.json`. Die Datei entspricht genau dem, was ein Widget speichert, und kann daher auch in den ** `< >` **-Dialog eines beliebigen Designers eingefügt werden.
 - **Alle Diagramme** – mit dem Download-Button über der Liste werden alle gespeicherten Diagramme in einer Datei gespeichert, entweder als Backup oder um einen Satz auf eine andere Installation zu übertragen.
 - **Importieren** – die Schaltfläche „Hochladen“ über der Liste akzeptiert eine oder mehrere Dateien: einzelne Diagramme, eine Datei mit allen Diagrammen oder eine `energiefluss-erweitert` Konfiguration. Sie sehen den Inhalt jeder Datei und was bei der Konvertierung vor der Erstellung ausgelassen werden musste. Jedes Diagramm wird neu erstellt; bestehende Diagramme werden niemals überschrieben, nicht einmal solche mit demselben Namen.
 
@@ -93,7 +94,7 @@ Fügen Sie das **Flussdiagramm-** Widget aus dem _Flow-_ Set hinzu. Dessen Attri
 
 ### Importieren eines vorgefertigten Diagramms
 
-Der Designe&#x72;** `< >` ** Die Schaltfläche öffnet das Dokument als JSON: Fügen Sie eine der Dateien ein von `examples/` Klicken Sie darauf oder öffnen Sie die Datei mit der Ordner-Schaltfläche und klicken Sie auf „Anwenden“. Im selben Dialogfeld können Sie ein fertiges Diagramm für ein zweites Widget oder eine andere Installation kopieren oder herunterladen. Um eine Datei als eigenes Diagramm hinzuzufügen, anstatt das aktuell bearbeitete zu ersetzen, verwenden Sie _die Funktion „Importieren“_ im Admin-Bereich.
+Die Schaltfläche ** `< >` ** des Designers öffnet das Dokument als JSON: Fügen Sie eine der Dateien aus `examples/` darüber ein oder öffnen Sie die Datei mit der Ordner-Schaltfläche und drücken Sie auf Übernehmen. Im selben Dialog kann ein fertiges Diagramm kopiert oder heruntergeladen werden, etwa für ein zweites Widget oder eine andere Installation. Um eine Datei als eigenes Diagramm hinzuzufügen, statt das gerade bearbeitete zu ersetzen, verwenden Sie _Importieren_ im Admin-Tab.
 
 ### In ioBroker.devices
 
@@ -129,14 +130,14 @@ Das bearbeitete Diagramm landet in `native.diagram` dieses Adapters, als gewöhn
 Das beruht auf drei Dingen:
 
 - **ioBroker.flow muss installiert sein** , weil `url` wird von dort aus serviert `admin` Ordner. Deklarieren Sie ihn unter `common.dependencies` (`[{ "flow": ">=0.0.1" }]`) also wird es von der Installation miteingezogen. `ifInstalledDependencies` ist _nicht_ ausreichend – es prüft die Version nur dann, wenn der Adapter zufällig vorhanden ist, und andernfalls zeigt das Formular einen Ladefehler anstelle des Designers an.
-- ** `guiApi: 2` ** Laut Meldung ist die Komponente für React 19 / MUI 9 entwickelt worden. Ein älterer Administrator lehnt sie ab, anstatt abzustürzen – genau das ist ja der Sinn des Feldes.
-- Die **führende `./` ** ist keine Dekoration. Ohne sie wird die URL relativ zu dem Adapter aufgelöst, dessen Konfiguration angezeigt wird, und das ist nicht dieser.
+- ** `guiApi: 2` ** gibt an, dass die Komponente für React 19 / MUI 9 gebaut ist. Ein älterer Admin lehnt sie ab, statt abzustürzen, und genau dafür ist dieses Feld da.
+- Das **führende `./` ** ist kein Zierrat. Ohne es wird die URL relativ zu dem Adapter aufgelöst, dessen Konfiguration gerade angezeigt wird, und das ist nicht dieser Adapter.
 
 Die Komponente bringt ihre eigenen Übersetzungen mit, daher muss nichts weiter registriert werden.
 
 ### Ein bestehendes Diagramm übernehmen
 
-Fügen Sie den Inhalt der `energiefluss-erweitert.0.configuration` Zustand in den Designe&#x72;** `< >` ** Sie können es im Dialogfeld öffnen oder als Datei speichern und im Admin-Bereich importieren. Es wird erkannt, konvertiert und zusammengefasst, bevor weitere Aktionen ausgeführt werden.
+Fügen Sie den Inhalt des `energiefluss-erweitert.0.configuration`-Datenpunkts in den ** `< >` **-Dialog des Designers ein oder speichern Sie ihn als Datei und importieren Sie sie im Admin-Tab. Er wird erkannt, umgewandelt und zusammengefasst, bevor etwas übernommen wird.
 
 Die beiden Formate unterscheiden sich in einem Punkt, und genau darum geht es bei der Konvertierung: Dort ist ein Kästchen kein Objekt. Was Sie als „Batterie“ sehen, ist ein Rechteck, ein Symbol und zwei sich lediglich überlappende Texte, ohne dass ein Zusammenhang erkennbar ist. Explizit _ist_ hingegen der Graph – eine Verbindung ist unter dem Schlüssel gespeichert. `path_<a>_<b>` Dabei werden die beiden Rechtecke benannt, zwischen denen es verläuft. Der Importer verwendet diese Rechtecke als Knoten und ordnet alle anderen Elemente dem entsprechenden Feld zu, was auch dem menschlichen Auge entspricht.
 
@@ -193,9 +194,17 @@ Es spricht mit dem Administrator bei `ADMIN_URL` In `src-preview/vite.config.ts`
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.1 (2026-12-11)
+* (@GermanBluefox) The changes of 0.3.0, which never reached npm: a test failed on the build server because it depended on the language of the machine running it
 
-### **WORK IN PROGRESS**
+### 0.3.0 (2026-12-11)
+* (@GermanBluefox) Heating plans: a connection of a heat diagram is a pair of pipes, supply and return, with their own colours and dots running both ways; hot water tanks and buffers are drawn in temperature layers; values and extra values can stand beside an element; captions can be a legend entry or a status tag and have several lines; new symbols (heat pump outdoor unit, hot water tank, coil, heat exchanger, ventilation with heat recovery, thermometer, column radiator, floor heating, three-way and mixing valve, circulation pump) and two new templates, a heating plan and a ventilation unit
+* (@GermanBluefox) A rule "= 0" also matches a switch that reports `false`, so a pump that is off turns grey
+
+### 0.2.2 (2026-12-05)
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
+* (@GermanBluefox) A house without a state of its own counts the consumers connected behind it as part of its consumption and shows at least their sum, instead of the 0 W left over once every consumer has a meter (e.g. the house in the middle of an assistant's diagram); the designer says under an empty source what the node shows instead
+* (@GermanBluefox) Updated the packages
 
 ### 0.2.1 (2026-11-09)
 * (@GermanBluefox) A line that leaves a node through its label no longer makes the label hard to read
@@ -204,17 +213,6 @@ Es spricht mit dem Administrator bei `ADMIN_URL` In `src-preview/vite.config.ts`
 * (@GermanBluefox) Added the web component `<iob-flow-diagram>` (`common.webComponents`)
 * (@GermanBluefox) The web component takes the colors of its host for text, nodes and lines, like the vis-2 widget (`@iobroker/web-components` 0.5.0)
 * (@GermanBluefox) The web component shows its hint "choose a diagram" when the setting names no stored diagram (e.g. `12V` instead of `flow.0.diagrams.12v`), instead of staying empty
-
-### 0.1.0 (2026-10-09)
-* (@GermanBluefox) Corrections devices widget
-
-### 0.0.2 (2026-10-03)
-
-* (@GermanBluefox) Corrections for publication
-
-### 0.0.1 (2026-09-25)
-
-* (@GermanBluefox) Initial release
 
 ## License
 

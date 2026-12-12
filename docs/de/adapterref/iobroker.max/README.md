@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.max/README.md
 title: ioBroker.max
-hash: IChHpHDpNDEUd7lgUQNfCdu6DLrw2r4DPv/BfKTD36Q=
+hash: kfQi2pKH8kE0gJXC+hU2GALyDPiRGyDIJ3zHFOe248k=
 ---
 ![Logo](../../../en/adapterref/iobroker.max/admin/max.png)
 
@@ -12,81 +12,79 @@ hash: IChHpHDpNDEUd7lgUQNfCdu6DLrw2r4DPv/BfKTD36Q=
 ![Downloads](https://img.shields.io/npm/dm/iobroker.max.svg)
 ![Lizenz](https://img.shields.io/github/license/sadam6752-tech/ioBroker.max.svg)
 ![NPM](https://nodei.co/npm/iobroker.max.png?downloads=true)
-![Test und Freigabe](https://github.com/sadam6752-tech/ioBroker.max/actions/workflows/test-and-release.yml/badge.svg)
+![Testen und Release](https://github.com/sadam6752-tech/ioBroker.max/actions/workflows/test-and-release.yml/badge.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/max-installed.svg)
 
-# IoBroker.max
-**ioBroker-Adapter für die MAX Messenger-Bot-Integration**
+# ioBroker.max
 
-Senden und empfangen Sie Nachrichten über den Bot [MAX Messenger](https://max.ru) von ioBroker.
-Analog zu ioBroker.telegram - Benachrichtigungen senden, Befehle empfangen, Geräte steuern.
+**ioBroker-Adapter für die Integration des MAX-Messenger-Bots**
+
+Senden und Empfangen von Nachrichten über den [MAX-Messenger](https://max.ru)-Bot aus ioBroker.\
+Analog zum ioBroker.telegram - Benachrichtigungen senden, Befehle empfangen, Geräte steuern.
 
 ## Merkmale
-- Nachrichten an bestimmte Benutzer oder alle bekannten Benutzer senden
+
+- Nachrichten an bestimmte Benutzer oder an alle bekannten Benutzer senden
 - Nachrichten und Befehle von Benutzern empfangen
-- Dynamische Benutzerobjekte werden beim ersten Kontakt erstellt
-- Zugriffskontrolle über Liste zulässiger Benutzer-IDs
-- Senden Sie Bilder, Videos, Audiodateien und andere Dateien (lokaler Pfad oder HTTP(S)-URL, z. B. ein Kamerafoto)
-- Schaltflächen unterhalb einer Nachricht (Menüs wie im Telegram-Adapter)
-- Antwortbefehle werden nur an den Benutzer (oder Gruppenchat) gesendet, der sie gesendet hat - `communicate.request` / `communicate.response`
-
-wie im Telegram-Adapter
-
-- Gruppenchats: Sende Nachrichten an eine Gruppe, der der Bot angehört, und empfange deren Nachrichten.
+- Dynamische Benutzerobjekte, die beim ersten Kontakt angelegt werden
+- Zugriffskontrolle über eine Liste erlaubter Benutzer-IDs
+- Bilder, Videos, Audiodateien und sonstige Dateien senden (lokaler Pfad oder http(s)-URL, z. B. ein Kamera-Schnappschuss)
+- Schaltflächen unter einer Nachricht (Menüs wie im Telegram-Adapter)
+- Befehle nur an den Benutzer (oder Gruppenchat) beantworten, der sie gesendet hat - `communicate.request` / `communicate.response`
+  wie im Telegram-Adapter
+- Gruppenchats: an eine Gruppe senden, in der sich der Bot als Mitglied befindet, und deren Nachrichten empfangen
 - Textformatierung (Markdown oder HTML), Nachrichten-IDs, Bearbeiten und Löschen gesendeter Nachrichten
-- Fragen mit Antwortbuttons, die auf die Antwort warten (`fragen`)
+- Fragen mit Antwortschaltflächen, die auf die Antwort warten (`ask`)
 - ioBroker-Benachrichtigungen (notification-manager) und Blockly-Blöcke für den JavaScript-Adapter
-Sprachnachrichten werden als Dateien gespeichert und in `communicate.pathFile` angesagt, ähnlich wie beim Telegram-Adapter (z. B. für
-
-Spracherkennung durch einen anderen Adapter)
-
-- Empfangene Fotos werden als Dateien gespeichert und auch in `communicate.pathFile` angekündigt (z. B. für einen KI-Agenten).
-- Unterstützung für `sendTo()` zur Verwendung in Skripten
+- Sprachnachrichten werden als Dateien gespeichert und in `communicate.pathFile` angekündigt, wie im Telegram-Adapter (z. B. für die Spracherkennung durch einen anderen Adapter)
+- Empfangene Fotos werden ebenfalls als Dateien gespeichert und in `communicate.pathFile` angekündigt (z. B. für einen KI-Agenten)
+- `sendTo()`-Unterstützung für die Verwendung in Skripten
 
 ## Installation
-Installieren Sie den Adapter über die ioBroker-Admin-Oberfläche: Öffnen Sie *Adapter*, suchen Sie nach `max` und installieren Sie den Adapter aus dem *Neuesten*- oder *Stabilen*-Repository. Eine manuelle npm-Installation ist nicht erforderlich.
+
+Installieren Sie den Adapter über die ioBroker-**Admin**-Oberfläche: Öffnen Sie _Adapter_, suchen Sie nach `max` und installieren Sie den Adapter aus dem Repository _Latest_ oder _Stable_. Eine manuelle npm-Installation ist nicht erforderlich.
 
 ## Konfiguration
-1. Erstelle einen Bot in MAX Messenger über **MasterBot** - erhalte dein Token.
-2. Öffnen Sie die Adaptereinstellungen in ioBroker Admin.
-3. Geben Sie den **Bot-Token** ein.
-4. Optional können Sie **zulässige Benutzer-IDs** (durch Komma getrennt) festlegen, um den Zugriff einzuschränken.
 
-Das Bot-Token wird **verschlüsselt** (`encryptedNative`) und **geschützt** (`protectedNative`) gespeichert: Der JS-Controller verschlüsselt es mit dem Systemgeheimnis, sodass andere Adapter es nicht lesen können. In Versionen bis 0.1.11 wurde es im Klartext gespeichert; beim ersten Start von Version 0.1.12 verschiebt der Adapter das Token automatisch in den verschlüsselten Speicher (Logeintrag `The MAX bot token is now stored encrypted`, gefolgt von einem Neustart). Falls das Token nach dem Update nicht lesbar ist (Logeintrag `token was rejected` oder `token is unreadable`), geben Sie es bitte erneut in den Einstellungen ein.
+1. Erstellen Sie einen Bot im MAX-Messenger über **MasterBot** und erhalten Sie Ihren Token
+2. Öffnen Sie die Adapter-Einstellungen in ioBroker Admin
+3. Geben Sie den **Bot-Token** ein
+4. Legen Sie optional **Erlaubte Benutzer-IDs** (durch Kommas getrennt) fest, um den Zugriff zu beschränken
+
+Der Bot-Token wird **verschlüsselt** (`encryptedNative`) und **geschützt** (`protectedNative`) gespeichert: Der js-controller verschlüsselt ihn mit dem Systemgeheimnis, und andere Adapter können ihn nicht auslesen. Versionen bis einschließlich 0.1.11 speicherten ihn im Klartext; beim ersten Start von Version 0.1.12 verschiebt der Adapter einen solchen Token selbstständig in den verschlüsselten Speicher (Logeintrag `The MAX bot token is now stored encrypted`, danach ein Neustart). Falls der Token nach dem Update nicht gelesen werden kann (Logeintrag `token was rejected` oder `token is unreadable`), geben Sie ihn in den Einstellungen erneut ein.
 
 ### Zertifikat der MAX-API
-Die MAX-API (`platform-api2.max.ru`) verwendet ein Zertifikat der **russischen vertrauenswürdigen Stammzertifizierungsstelle** des russischen Ministeriums für digitale Entwicklung. Node.js bindet dieses Stammzertifikat nicht ein und ignoriert den Truststore des Betriebssystems, weshalb Verbindungen mit `fetch failed (UNABLE_TO_GET_ISSUER_CERT_LOCALLY)` fehlschlagen würden. Der Adapter verwendet daher dieses Stammzertifikat (`lib/certs/russian-trusted-root-ca.pem`, gültig bis 2032, SHA-256 `D2:6D:2D:02:31:B7:C3:9F:92:CC:73:85:12:BA:54:10:35:19:E4:40:5D:68:B5:BD:70:3E:97:88:CA:8E:CF:31`) und vertraut ihm **ausschließlich für seine eigenen Anfragen an die MAX-API**. Es ist keine Installation auf dem Host erforderlich, und der globale Truststore von Node.js sowie aller anderen Adapter bleibt unverändert.
+
+Die MAX-API (`platform-api2.max.ru`) verwendet ein Zertifikat, das von der **Russian Trusted Root CA** des russischen Ministeriums für digitale Entwicklung ausgestellt wurde. Node.js enthält dieses Root-Zertifikat nicht und ignoriert den Zertifikatsspeicher des Betriebssystems, daher würden Verbindungen mit `fetch failed (UNABLE_TO_GET_ISSUER_CERT_LOCALLY)` fehlschlagen. Der Adapter liefert deshalb dieses Root-Zertifikat mit (`lib/certs/russian-trusted-root-ca.pem`, gültig bis 2032, SHA-256 `D2:6D:2D:02:31:B7:C3:9F:92:CC:73:85:12:BA:54:10:35:19:E4:40:5D:68:B5:BD:70:3E:97:88:CA:8E:CF:31`) und vertraut ihm **ausschließlich für die eigenen Anfragen an die MAX-API**. Auf dem Host muss nichts installiert werden, und der globale Zertifikatsspeicher von Node.js sowie alle anderen Adapter bleiben unverändert.
 
 ## Verwendung
-In allen Beispielen steht `123456` für die ID eines MAX-Benutzers und `-987654321` für die ID eines Gruppenchats (Gruppenchat-IDs sind negativ). Ein Benutzer erhält eine ID, sobald er dem Bot schreibt oder auf **Start** klickt: Sie erscheint als Kanal `max.0.users.<userId>` und in `max.0.message.userId`.
 
-### Über den Status senden
-Schreibe in `max.0.message.send`:
+In allen Beispielen steht `123456` für die ID eines MAX-Benutzers und `-987654321` für die ID eines Gruppenchats (Gruppenchat-IDs sind negativ). Ein Benutzer erhält eine ID, sobald er dem Bot schreibt oder auf **Start** drückt: Sie erscheint als Kanal `max.0.users.<userId>` und in `max.0.message.userId`.
 
-- `"123456|Hello World"` - an Benutzer 123456 senden (nur eine numerische Vorwahl wird als Benutzer-ID verwendet)
-- `"Hallo zusammen"` - an alle bekannten Benutzer senden (wenn `sendToAllUsers` aktiviert ist); ein Text wie z. B.
+### Senden über einen Datenpunkt
 
-`"Status|ok"` ohne numerisches Präfix wird ebenfalls als Broadcast gesendet.
+Schreiben Sie in `max.0.message.send`:
 
-- ein JSON-Objekt, z. B. `{"userId": 123456, "text": "Tür", "image": "/opt/iobroker/snapshot.jpg"}` - dieselben Felder
+- `"123456|Hello World"` - sendet an den Benutzer 123456 (nur ein numerisches Präfix wird als Benutzer-ID übernommen)
+- `"Hello everyone"` - sendet an alle bekannten Benutzer (wenn `sendToAllUsers` aktiviert ist); ein Text wie `"Status|ok"` ohne numerisches Präfix wird ebenfalls als Broadcast gesendet
+- ein JSON-Objekt, z. B. `{"userId": 123456, "text": "Door", "image": "/opt/iobroker/snapshot.jpg"}` - mit denselben Feldern wie bei `sendTo()` unten; ohne `userId` handelt es sich um einen Broadcast
 
-Wie in `sendTo()` unten beschrieben; ohne `userId` handelt es sich um eine Sendung.
+`max.0.users.<userId>.send` akzeptiert Klartext (wird unverändert gesendet, `|` eingeschlossen) oder dasselbe JSON-Objekt ohne `userId`.
 
-`max.0.users.<userId>.send` akzeptiert Klartext (unverändert gesendet, einschließlich `|`) oder dasselbe JSON-Objekt ohne `userId`.
+Beispiele für Datenpunktwerte:
 
-Beispiele für Zustandswerte:
+| Zustand                   | Wert                                                                                    | Wirkung                                            |
+| ------------------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `max.0.message.send`      | `123456\|Washing machine is done`                                                       | Text an Benutzer 123456                            |
+| `max.0.message.send`      | `Alarm armed`                                                                           | Text an alle bekannten Benutzer                    |
+| `max.0.message.send`      | `{"userId": 123456, "text": "Front door", "image": "http://192.168.1.20/snapshot.jpg"}` | Kamerabild mit Bildunterschrift an Benutzer 123456 |
+| `max.0.message.send`      | `{"text": "Monthly report", "file": "/opt/iobroker/report.pdf"}`                        | Datei an alle bekannten Benutzer                   |
+| `max.0.users.123456.send` | `Hello`                                                                                 | Text an diesen Benutzer                            |
+| `max.0.users.123456.send` | `{"image": ["/tmp/a.jpg", "/tmp/b.jpg"]}`                                               | Zwei Bilder an diesen Benutzer                     |
+| `max.0.users.123456.send` | `{"video": "/tmp/clip.mp4", "text": "Motion in the garden"}`                            | Video mit Bildunterschrift an diesen Benutzer      |
 
-| Zustand | Wert | Wirkung |
-| --- | --- | --- |
-| `max.0.message.send` | `123456\|Washing machine is done` | Text an Benutzer 123456 |
-| `max.0.message.send` | `{"userId": 123456, "text": "Front door", "image": "http://192.168.1.20/snapshot.jpg"}` | Kamerabild mit Bildunterschrift an Benutzer 123456 |
-| `max.0.message.send` | `{"text": "Monthly report", "file": "/opt/iobroker/report.pdf"}` | Datei an alle bekannten Benutzer senden |
-| `max.0.users.123456.send` | `Hello` | Text an diesen Benutzer |
-| `max.0.users.123456.send` | `{"image": ["/tmp/a.jpg", "/tmp/b.jpg"]}` | Zwei Bilder für diesen Benutzer |
-| `max.0.users.123456.send` | `{"video": "/tmp/clip.mp4", "text": "Motion in the garden"}` | Video mit Untertitel für diesen Benutzer |
-| `max.0.users.123456.send` | `{"video": "/tmp/clip.mp4", "text": "Bewegung im Garten"}` | Video mit Untertitel für diesen Benutzer |
+### Senden über ein Skript
 
-### Per Skript senden
 ```javascript
 sendTo('max.0', 'send', { userId: '123456', text: 'Hello!' });
 // or to all:
@@ -103,7 +101,8 @@ sendTo('max.0', 'send', { userId: '123456', text: 'Hello!' }, res => {
 ```
 
 ### Textformatierung
-`format: 'markdown'` oder `format: 'html'` formatieren den Text mit der Auszeichnungssprache von MAX. Für Skripte, die für den Telegram-Adapter geschrieben wurden, wird auch `parse_mode` akzeptiert: `'HTML'` wird zu `html`, `'Markdown'` und `'MarkdownV2'` werden zu `markdown`. Ohne beide Formate wird der Text wie zuvor als Klartext gesendet. Das Format funktioniert zusammen mit Anhängen und Schaltflächen, in `sendTo()`, in JSON-Statuswerten (`message.send`, `users.<userId>.send`, `chats.<chatId>.send`) und in `editMessage`.
+
+`format: 'markdown'` oder `format: 'html'` formatiert den Text mit der Auszeichnungssprache von MAX. Für Skripte, die für den Telegram-Adapter geschrieben wurden, wird außerdem `parse_mode` akzeptiert: `'HTML'` wird zu `html`, `'Markdown'` und `'MarkdownV2'` werden zu `markdown`. Ohne beides wird der Text wie bisher als Klartext gesendet. Die Formatierung funktioniert zusammen mit Anhängen und Schaltflächen, in `sendTo()`, in JSON-Datenpunktwerten (`message.send`, `users.<userId>.send`, `chats.<chatId>.send`) und in `editMessage`.
 
 ```javascript
 sendTo('max.0', 'send', { userId: 123456, text: '<b>Alarm</b> in the <i>garage</i>', format: 'html' });
@@ -111,17 +110,18 @@ sendTo('max.0', 'send', { userId: 123456, text: '**Alarm** in the garage', forma
 sendTo('max.0', 'send', { userId: 123456, text: '<b>Alarm</b>', parse_mode: 'HTML' }); // Telegram style
 ```
 
-Die Auszeichnungssprache ist die von MAX, nicht die von Telegram: Ein für Telegram MarkdownV2 maskierter Text (`\.`, `\!`) kann in MAX anders aussehen - entfernen Sie die Maskierung, wenn Sie ein solches Skript portieren. Welche Tags und Markdown-Elemente MAX rendert, ist in der Dokumentation der MAX Bot API (<https://dev.max.ru/docs-api>) beschrieben.
+Maßgeblich ist die Auszeichnung von MAX, nicht die von Telegram: Ein für Telegram MarkdownV2 maskierter Text (`\.`, `\!`) kann in MAX anders aussehen. Entfernen Sie beim Portieren eines solchen Skripts die Maskierung. Welche Tags und Markdown-Elemente MAX darstellt, ist in der Dokumentation der MAX-Bot-API beschrieben (<https://dev.max.ru/docs-api>).
 
 ### Nachrichten-IDs, Bearbeiten und Löschen
-Jede `send`-Antwort gibt die ID der gesendeten Nachricht zurück (`messageId`, wie `returnMessageIds: true` des Telegram-Adapters):
 
-| Empfänger | Antwort |
-| --- | --- |
-| Ein Benutzer / ein Gruppenchat | `{ result: 'sent', messageId: 'mid.…' }` |
-| broadcast | `{ result: 'sent', sent, failed, skipped, messages: [{ userId, messageId }], failures: [{ userId, error }] }` |
+Jede `send` antwortet mit der ID der gesendeten Nachricht (`messageId`, wie `returnMessageIds: true` beim Telegram-Adapter):
 
-Mithilfe der ID kann eine Nachricht später geändert oder entfernt werden:
+| Empfänger                      | Antwort                                                                                                       |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| ein Benutzer / ein Gruppenchat | `{ result: 'sent', messageId: 'mid.…' }`                                                                      |
+| Broadcast                      | `{ result: 'sent', sent, failed, skipped, messages: [{ userId, messageId }], failures: [{ userId, error }] }` |
+
+Mit der ID kann eine Nachricht später geändert oder entfernt werden:
 
 ```javascript
 sendTo('max.0', 'send', { userId: 123456, text: 'Washing machine: 10 min left' }, res => {
@@ -134,15 +134,14 @@ sendTo('max.0', 'send', { userId: 123456, text: 'Washing machine: 10 min left' }
 });
 ```
 
-- `editMessage` `{ messageId, text?, format?, keyboard? }` antwortet mit `{ result: 'edited', messageId }`. Ohne
-
-`keyboard` Die Schaltflächen bleiben unverändert, `keyboard: null` entfernt sie, eine neue `keyboard` ersetzt sie.
-
-- `deleteMessage` `{ messageId }` Antworten `{ result: 'deleted', messageId }`.
+- `editMessage` `{ messageId, text?, format?, keyboard? }` antwortet `{ result: 'edited', messageId }`. Ohne
+  `keyboard` bleiben die Schaltflächen erhalten, `keyboard: null` entfernt sie, ein neues `keyboard` ersetzt sie.
+- `deleteMessage` `{ messageId }` antwortet `{ result: 'deleted', messageId }`.
 - Fehler werden als `{ error }` zurückgegeben (siehe [Fehlerbehebung](#answers-of-sendto)).
 
-### Fragen mit Antwortbuttons (fragen)
-`ask` sendet eine Frage mit einer Schaltfläche pro Antwort und wartet auf die Antwort des angefragten Benutzers (oder eines beliebigen Mitglieds des angefragten Gruppenchats). Der Callback empfängt die Antwort:
+### Fragen mit Antwortschaltflächen (ask)
+
+`ask` sendet eine Frage mit einer Schaltfläche pro Antwort und wartet auf die Antwort des angefragten Benutzers (oder eines beliebigen Mitglieds des angefragten Gruppenchats). Der Callback erhält die Antwort:
 
 ```javascript
 sendTo('max.0', 'ask', {
@@ -158,35 +157,57 @@ sendTo('max.0', 'ask', {
 });
 ```
 
-Die gedrückte Taste wird in MAX mit dem Antworttext bestätigt. Antworten werden nicht in `communicate.request` geschrieben.
-Offene Fragen enden mit `{ error: 'Adapter stopped' }`, wenn die Instanz beendet wird.
+Die gedrückte Schaltfläche wird in MAX mit dem Text der Antwort bestätigt. Antworten werden nicht in `communicate.request` geschrieben. Offene Fragen enden mit `{ error: 'Adapter stopped' }`, wenn die Instanz gestoppt wird.
 
-### IoBroker-Benachrichtigungen
-Der Adapter empfängt Benachrichtigungen von ioBroker (`supportedMessages.notifications`), ähnlich wie der Telegram-Adapter: Wählen Sie `max.0` in den Einstellungen des **Benachrichtigungsmanagers**-Adapters aus. Es wird eine Benachrichtigung als HTML-Code ohne Ton mit Kategorie, Host und der neuesten Nachricht jeder Instanz gesendet.
+### ioBroker-Benachrichtigungen
 
-- an alle Benutzer in **Zulässige Benutzer-IDs** - auch an Benutzer, die noch nicht bekannt sind (sie müssen **Start** gedrückt haben in
+Der Adapter empfängt Benachrichtigungen von ioBroker (`supportedMessages.notifications`), wie der Telegram-Adapter: Wählen Sie `max.0` in den Einstellungen des Adapters **notification-manager**. Eine Benachrichtigung wird als HTML und ohne Ton gesendet, mit ihrer Kategorie, dem Host und der neuesten Nachricht jeder Instanz:
 
-dem Bot, andernfalls lehnt MAX die Nachricht ab);
-
+- an jeden Benutzer in **Allowed User IDs** – auch an Benutzer, die noch nicht bekannt sind (sie müssen in dem Bot auf **Start** gedrückt haben, sonst lehnt MAX die Nachricht ab);
 - ohne diese Liste an jeden bekannten Benutzer.
 
-Die Einstellung **An alle bekannten Nutzer senden** gilt **nicht** für Benachrichtigungen. Der Adapter antwortet mit `{ sent: true }`, wenn mindestens ein Nutzer die Benachrichtigung erhalten hat, andernfalls mit `{ sent: false }`, damit der Benachrichtigungsmanager den nächsten Messenger ausprobieren kann.
+Die Einstellung **Send to all known users** gilt **nicht** für Benachrichtigungen. Der Adapter antwortet `{ sent: true }`, wenn mindestens ein Benutzer die Benachrichtigung erhalten hat, andernfalls `{ sent: false }`, damit der notification-manager den nächsten Messenger versuchen kann.
 
-### Meldungen für Skripte und KI-Agenten (Hilfe)
-`sendTo('max.0', 'help', {})` beantwortet `{ help, commands }`: `help` beschreibt alle Befehle mit ihren Parametern und Antworten in englischer Sprache für KI-Agenten (z. B. ioBroker.pi-agent) und Skriptautoren; `commands` listet jeden Befehl mit `write` auf (`true`, wenn er etwas sendet, ändert oder löscht). Es funktioniert auch, wenn der Bot nicht ausgeführt wird.
+### Nachrichten für Skripte und KI-Agenten (help)
+
+`sendTo('max.0', 'help', {})` antwortet `{ help, commands }`: `help` beschreibt alle Befehle mit ihren Parametern und antwortet auf Englisch, für KI-Agenten (z. B. ioBroker.pi-agent) und Skriptautoren; `commands` listet jeden Befehl mit `write` auf (`true`, wenn er etwas sendet, ändert oder löscht). Er funktioniert auch, wenn der Bot nicht läuft.
+
+### Gemeinsame Nachrichtenbefehle (Katalog von ioBroker.assistant)
+
+Neben seinen eigenen Befehlen beantwortet der Adapter die gemeinsamen Befehle der `message`-Familie aus dem [Katalog von ioBroker.assistant](https://github.com/ioBroker/ioBroker.assistant/blob/main/HELP.md), damit Agenten, Skripte und der Assistent jeden Messenger gleich behandeln können. Sie sind in der Antwort von `help` mit `standard: 'message.<command>'` aufgeführt. Die alten Befehle (`send`, `ask`, `editMessage`, `deleteMessage`) behalten ihre Antworten.
+
+| Befehl                  | Nachricht                                                         | Antwort                                                             |
+| ----------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `message.getRecipients` | `{}`                                                              | `{ recipients: [{ id, name, kind: 'user' \| 'group', default? }] }` |
+| `message.send`          | `{ text, recipient?, title?, file?, files?, priority?, format? }` | `{ ok: true, sent: 1, id }`                                         |
+| `message.ask`           | `{ text, answers?, recipient?, timeoutSec? }`                     | `{ answer, index?, from, id }` oder `{ timeout: true }`             |
+| `message.edit`          | `{ id, text }`                                                    | `{ ok: true, id }`                                                  |
+| `message.delete`        | `{ id }`                                                          | `{ ok: true, id }`                                                  |
+
+- `recipient`: die ID oder der Name eines bekannten Benutzers oder Gruppenchats (Groß-/Kleinschreibung wird nicht beachtet, ein exakter Name hat Vorrang vor einem Teiltreffer). Ohne diese Angabe wird der Standardempfänger verwendet: der einzige Benutzer in **Allowed User IDs** oder der einzige bekannte Empfänger.
+- `file` / `files`: eine Data-URL, `{ data: '<base64>', contentType, fileName? }`, `iobfile://<adapter>.<n>/<path>` oder eine http(s)-URL. Ein Pfad auf dem ioBroker-Host wird hier nicht akzeptiert (`send` akzeptiert ihn).
+- `title` wird oberhalb des Textes fett dargestellt; `priority: 'low'` sendet ohne Ton.
+- `message.ask` ohne `answers` wartet auf die nächste Textnachricht des Empfängers.
+- Fehlschläge antworten `{ error, reason }` mit `reason` `NOT_CONNECTED`, `NOT_FOUND` / `AMBIGUOUS` (mit `candidates`), `BAD_REQUEST` oder `NOT_SUPPORTED`.
+
+```js
+const res = await sendToAsync('max.0', 'message.send', { recipient: 'Anna', text: 'Dinner is ready' });
+```
 
 ### Blockly
+
 Der Adapter fügt der Kategorie **sendTo** des JavaScript-Adapters zwei Blöcke hinzu:
 
-| Block | Generiert |
-| --- | --- |
-| **MAX** - Instanz, Nachricht, Benutzer-ID oder Gruppenchat-ID (beides leer = alle bekannten Benutzer), Format, ohne Benachrichtigung, Anhang (Bild, Datei, Video, Audio: Pfad oder URL), Protokollierungsstufe | `sendTo('max.0', 'send', { ... })` |
-| **Frage über MAX** - Instanz, Frage, Benutzer-ID oder Gruppenchat-ID, Format, Protokollierungsstufe, Antworten (Zahnradsymbol: Antworten hinzufügen), ein Zweig pro Antwort | `sendTo('max.0', 'ask', { ..., answers: [...] }, async (msg) => { if (msg.data == '0') { ... } })` |
+| Block                                                                                                                                                                                             | Erzeugt                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| **MAX** – Instanz, Nachricht, Benutzer-ID oder Gruppenchat-ID (beide leer = alle bekannten Benutzer), Format, ohne Benachrichtigung, Anhang (Bild, Datei, Video, Audio: Pfad oder URL), Log-Level | `sendTo('max.0', 'send', { ... })`                                                                 |
+| **ask via MAX** – Instanz, Frage, Benutzer-ID oder Gruppenchat-ID, Format, Log-Level, Antworten (Zahnradsymbol: Antworten hinzufügen), ein Zweig pro Antwort                                      | `sendTo('max.0', 'ask', { ..., answers: [...] }, async (msg) => { if (msg.data == '0') { ... } })` |
 
-Bei **allen Instanzen** wird der Aufruf an jede Instanz des Adapters (`sendTo('max', ...)`) gesendet.
+Mit **all instances** geht der Aufruf an jede Instanz des Adapters (`sendTo('max', ...)`).
 
 ### Nachrichten ohne Benachrichtigung
-`notify: false` sendet eine Nachricht stumm (ohne Ton oder Pop-up auf dem Telefon). `disable_notification: true` des Telegram-Adapters wird ebenfalls akzeptiert, sodass bestehende Skripte weiterhin funktionieren. Es funktioniert mit `sendTo()` und mit JSON-Statuswerten.
+
+`notify: false` sendet eine Nachricht lautlos (kein Ton oder Popup auf dem Telefon). `disable_notification: true` des Telegram-Adapters wird ebenfalls akzeptiert, damit bestehende Skripte weiterhin funktionieren. Er funktioniert in `sendTo()` und in JSON-Datenpunktwerten.
 
 ```javascript
 sendTo('max.0', 'send', {
@@ -196,7 +217,8 @@ sendTo('max.0', 'send', {
 });
 ```
 
-### Senden Sie Bilder, Videos, Audiodateien und Dateien
+### Bilder, Videos, Audio und Dateien senden
+
 ```javascript
 // a picture with a caption
 sendTo('max.0', 'send', { userId: 123456, text: 'Front door', image: '/opt/iobroker/iobroker-data/snapshot.jpg' });
@@ -212,33 +234,29 @@ sendTo('max.0', 'send', { userId: 123456, video: '/tmp/clip.mp4' });
 sendTo('max.0', 'send', { userId: 123456, audio: '/tmp/doorbell.mp3' });
 ```
 
-- `image`, `video`, `audio`, `file`: ein lokaler Dateipfad oder eine `http(s)`-URL, eine einzelne Zeichenkette oder eine Liste; `text` ist
+- `image`, `video`, `audio`, `file`: ein lokaler Dateipfad oder eine `http(s)`-URL, eine einzelne Zeichenkette oder eine Liste; `text` ist optional, wenn ein Anhang angegeben wird.
+- Der Adapter lädt die Datei selbst (auch von Geräten im lokalen Netzwerk, die MAX nicht erreichen kann) und lädt sie zu MAX hoch; Dateien über 100 MB werden abgelehnt.
+- Ein Broadcast lädt jeden Anhang nur einmal hoch und sendet ihn an alle Benutzer.
 
-optional, wenn ein Anhang beigefügt ist.
+Der Callback erhält `{ result: 'sent', messageId }` für einen einzelnen Benutzer, `{ result: 'sent', sent, failed, skipped,
+messages, failures }` für eine Broadcast-Nachricht oder `{ error: '...' }`, wenn nichts zugestellt wurde (kein Text und kein Anhang, Bot läuft nicht, ` sendToAllUsers` deaktiviert, keine bekannten Benutzer, Anhang nicht lesbar oder Upload fehlgeschlagen, Zustellung fehlgeschlagen).
 
-Der Adapter lädt die Datei selbst (auch von Geräten im lokalen Netzwerk, die MAX nicht erreichen kann) und lädt sie hoch nach
+Broadcasts erreichen nur Benutzer, die den Bot zuvor kontaktiert haben und die durch **Allowed User IDs** erlaubt sind.
 
-MAX; Dateien über 100 MB werden abgelehnt.
+### Befehle eines Benutzers beantworten (wie beim Telegram-Adapter)
 
-- Bei einem Broadcast wird jeder Anhang nur einmal hochgeladen und an alle Benutzer gesendet.
+Jede Nachricht (und jeder Tastendruck) wird wie folgt veröffentlicht `telegram.0.communicate.request`:
 
-Der Callback empfängt `{ result: 'sent', messageId }` für einen einzelnen Benutzer, `{ result: 'sent', sent, failed, skipped, messages, failures }` for a broadcast, or `{ error: '...' }`, wenn nichts zugestellt wurde (kein Text oder Anhang, Bot läuft nicht, `sendToAllUsers` deaktiviert, keine bekannten Benutzer, Anhang nicht lesbar oder Upload fehlgeschlagen, Zustellung fehlgeschlagen).
+| Zustand                              | Inhalt                                                                                                                                   |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `max.0.communicate.request`          | `[Name]text` - wird **zuletzt** geschrieben, auf diesen Zustand auslösen                                                                 |
+| `max.0.communicate.requestUserId`    | Benutzer-ID des Absenders                                                                                                                |
+| `max.0.communicate.requestChatId`    | Gruppenchat-ID, `0` bei einem privaten Dialog                                                                                            |
+| `max.0.communicate.requestMessageId` | MAX-Nachrichten-ID                                                                                                                       |
+| `max.0.communicate.response`         | Text oder JSON-Objekt hier schreiben: er geht in denselben Gruppenchat oder privat an den Absender                                       |
+| `max.0.communicate.pathFile`         | vollständiger Pfad der zuletzt empfangenen Sprachnachricht oder Fotodatei (siehe [Sprachnachrichten](#voice-messages), [Fotos](#photos)) |
 
-Broadcasts erreichen nur Benutzer, die zuvor mit dem Bot Kontakt aufgenommen haben und die über **Erlaubte Benutzer-IDs** zugelassen sind.
-
-### Befehle eines Benutzers beantworten (wie der Telegram-Adapter)
-Jede Nachricht (und jeder Tastendruck) wird wie folgt veröffentlicht: `telegram.0.communicate.request`:
-
-| Status | Inhalt |
-| --- | --- |
-| `max.0.communicate.request` | `[Name]text` - zuletzt geschrieben, löst diesen Zustand aus |
-| `max.0.communicate.requestChatId` | Gruppenchat-ID, `0` für einen privaten Dialog |
-| `max.0.communicate.requestMessageId` | MAX Nachrichten-ID |
-| `max.0.communicate.response` | Hier einen Text oder ein JSON-Objekt eingeben: Es wird entweder im selben Gruppenchat oder privat an den Absender gesendet. |
-| `max.0.communicate.pathFile` | vollständiger Pfad der zuletzt empfangenen Sprachnachricht oder Fotodatei (siehe [Sprachnachrichten](#voice-messages), [Fotos](#photos)) |
-| `max.0.communicate.pathFile` | vollständiger Pfad der zuletzt empfangenen Sprachnachricht oder Fotodatei (siehe [Sprachnachrichten](#voice-messages), [Fotos](#photos)) |
-
-Die IDs werden vor der Anfrage geschrieben, sodass ein durch `communicate.request` ausgelöstes Skript die entsprechenden Werte ausliest. Ein für den Telegram-Adapter geschriebenes Skript benötigt nur geringfügige Änderungen:
+Die IDs werden vor der Anfrage geschrieben, daher liest ein Skript, das durch `communicate.request` ausgelöst wird, die passenden Werte. Ein für den Telegram-Adapter geschriebenes Skript benötigt nur geringfügige Anpassungen:
 
 ```javascript
 on({ id: 'max.0.communicate.request', ack: true, change: 'any' }, obj => {
@@ -259,7 +277,7 @@ on({ id: 'max.0.communicate.request', ack: true, change: 'any' }, obj => {
 });
 ```
 
-Gleiches gilt für `sendTo()` und den benutzerbezogenen Status - die Antwort geht nur an den Absender:
+Dasselbe mit `sendTo()` und dem Zustand pro Benutzer - die Antwort geht nur an den Absender:
 
 ```javascript
 on({ id: /^max\.0\.users\.\d+\.last_message$/, ack: true, change: 'any' }, obj => {
@@ -271,13 +289,14 @@ on({ id: /^max\.0\.users\.\d+\.last_message$/, ack: true, change: 'any' }, obj =
 ```
 
 ### Schaltflächen (Menü)
-`keyboard` fügt Schaltflächen unterhalb einer Nachricht hinzu: eine Liste von Zeilen, jede Zeile eine Liste von Schaltflächen (maximal 7 pro Zeile, 30 Zeilen, 210 Schaltflächen).
 
-| Taste | Effekt beim Drücken |
-| --- | --- |
-| `'Pool'` | sendet `Pool` als Nachricht des Benutzers - wird wie ein eingegebener Befehl behandelt |
-| `{ text: 'Website', url: 'https://…' }` | öffnet den Link |
-| `{ text: 'Website', url: 'https://…' }` | öffnet den Link |
+`keyboard` fügt Schaltflächen unter einer Nachricht hinzu: eine Liste von Zeilen, jede Zeile eine Liste von Schaltflächen (höchstens 7 pro Zeile, 30 Zeilen, 210 Schaltflächen).
+
+| Taste                                          | Wirkung beim Drücken                                                                                              |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `'Pool'`                                       | sendet `Pool` als Nachricht des Benutzers - wird wie ein eingegebener Befehl behandelt                            |
+| `{ text: 'Open gate', callback: 'gate_open' }` | die Nutzlast `gate_open` kommt in `communicate.request` (`[Name]gate_open`) und `users.<userId>.callback_data` an |
+| `{ text: 'Website', url: 'https://…' }`        | öffnet den Link                                                                                                   |
 
 ```javascript
 sendTo('max.0', 'send', {
@@ -299,19 +318,20 @@ on({ id: 'max.0.communicate.request', ack: true, change: 'any' }, obj => {
 });
 ```
 
-Die Tastatur funktioniert auch mit JSON-Statuswerten, z. B. `max.0.users.123456.send` = `{"text": "Menu", "keyboard": [["Pool", "Temperature"]]}`.
+Die Tastatur funktioniert auch in JSON-Zustandswerten, z. B. `max.0.users.123456.send` = `{"text": "Menu", "keyboard": [["Pool", "Temperature"]]}`.
 
 ### Gruppenchats
-Fügen Sie den Bot in MAX einem Gruppenchat hinzu. Der Adapter erstellt den Kanal `max.0.chats.<chatId>` (benannt nach dem Chat), sobald der Bot hinzugefügt wird oder die erste Nachricht eingeht. Je nach Gruppeneinstellungen benötigt der Bot möglicherweise Administratorrechte, um alle Nachrichten empfangen zu können.
 
-| Status | Inhalt |
-| --- | --- |
-| `max.0.chats.<chatId>.last_message` | letzte Nachricht im Chat |
-| `max.0.chats.<chatId>.callback_data` | zuletzt im Chat gedrückte Schaltflächen-Payload |
-| `max.0.chats.<chatId>.send` | Text oder JSON (Anhänge, Tastatur), der an den Chat gesendet werden soll |
-| `max.0.chats.<chatId>.send` | Text oder JSON (Anhänge, Tastatur), der an den Chat gesendet werden soll |
+Fügen Sie den Bot in MAX einem Gruppenchat hinzu. Der Adapter erstellt den Kanal `max.0.chats.<chatId>` (nach dem Chat benannt), wenn der Bot hinzugefügt wird oder die erste Nachricht eintrifft. Je nach Gruppeneinstellungen muss der Bot möglicherweise Administrator sein, um alle Nachrichten zu empfangen.
 
-Nachrichten in einer Gruppe setzen außerdem `max.0.message.chatId` und `max.0.communicate.requestChatId`, sodass `max.0.communicate.response` Antworten in der Gruppe erscheinen. Gruppenmitglieder werden nicht zu Einträgen unterhalb von `max.0.users` und erhalten keine Broadcasts.
+| Zustand                                               | Inhalt                                                                   |
+| ----------------------------------------------------- | ------------------------------------------------------------------------ |
+| `max.0.chats.<chatId>.last_message`                   | letzte Nachricht im Chat                                                 |
+| `max.0.chats.<chatId>.last_user_id` / `last_username` | Absender der letzten Nachricht                                           |
+| `max.0.chats.<chatId>.callback_data`                  | zuletzt im Chat gedrückte Schaltflächen-Nutzlast                         |
+| `max.0.chats.<chatId>.send`                           | Text oder JSON (Anhänge, Tastatur), der an den Chat gesendet werden soll |
+
+Nachrichten in einer Gruppe setzen außerdem `max.0.message.chatId` und `max.0.communicate.requestChatId`, sodass `max.0.communicate.response` in der Gruppe antwortet. Gruppenmitglieder werden nicht als Einträge unter `max.0.users` aufgeführt und erhalten keine Broadcasts.
 
 ```javascript
 // to a group chat
@@ -319,26 +339,24 @@ sendTo('max.0', 'send', { chatId: -987654321, text: 'Washing machine is done' })
 sendTo('max.0', 'send', { chatId: -987654321, image: 'http://192.168.1.20/snapshot.jpg', text: 'Doorbell' });
 ```
 
-Über den Status: `max.0.message.send` = `-987654321|Washing machine is done` (eine negative ID vor `|` bedeutet immer Gruppenchat, niemals Broadcast), oder `max.0.chats.-987654321.send` = `Washing machine is done`. Ein negatives `userId` in `sendTo()` wird ebenfalls als `chatId` interpretiert.
+Über den Zustand: `max.0.message.send` = `-987654321|Washing machine is done` (eine negative ID vor `|` ist immer ein Gruppenchat, niemals ein Broadcast), oder `max.0.chats.-987654321.send` = `Washing machine is done`. Ein negatives `userId` in `sendTo()` wird ebenfalls als `chatId` behandelt.
 
 ### Sprachnachrichten
-Eine Sprachnachricht eines berechtigten Benutzers (siehe **Zugelassene Benutzer-IDs**) wird heruntergeladen und im Datenordner von ioBroker gespeichert:
+
+Eine Sprachnachricht von einem erlaubten Benutzer (siehe **Allowed User IDs**) wird heruntergeladen und im Datenordner von ioBroker gespeichert:
 
 ```
 <iobroker-data>/max_<instance>/voice/<message id>.<ext>
 ```
 
-Beispielsweise `/opt/iobroker/iobroker-data/max_0/voice/mid.0000abc.ogg`. Die Dateiendung ergibt sich aus dem Inhaltstyp des Downloads (oder der URL), standardmäßig `.ogg`. Die 20 neuesten Dateien werden aufbewahrt, ältere werden gelöscht.
+zum Beispiel `/opt/iobroker/iobroker-data/max_0/voice/mid.0000abc.ogg`. Die Dateiendung stammt aus dem Content-Type des Downloads (oder der URL), standardmäßig `.ogg`. Die neuesten 20 Dateien werden behalten, ältere werden gelöscht.
 
-Der Adapter schreibt dann in dieser Reihenfolge:
+Der Adapter schreibt anschließend in dieser Reihenfolge:
 
-1. `max.0.communicate.requestChatId`, `max.0.communicate.requestUserId`, `max.0.communicate.requestMessageId` - die
+1. `max.0.communicate.requestChatId`, `max.0.communicate.requestUserId`, `max.0.communicate.requestMessageId` - den Absender der Sprachnachricht;
+2. `max.0.communicate.pathFile` - den vollständigen Pfad der Datei (immer mit `/` als Trennzeichen).
 
-Absender der Sprachnachricht;
-
-2. `max.0.communicate.pathFile` - der vollständige Pfad der Datei (immer mit `/` als Trennzeichen).
-
-Dies entspricht dem Vertrag `telegram.0.communicate.pathFile` des Telegram-Adapters. Daher kann ein Adapter oder ein Skript, das Telegram-Sprachnachrichten transkribiert, auch auf `max.0` verweisen. Eine Nachricht, die nur eine Sprachnachricht enthält, schreibt `communicate.request`, `message.received` oder `users.<userId>.last_message` nicht mit leerem Text; eine Sprachnachricht mit einer Bildunterschrift schreibt sowohl den Text als auch die Datei.
+Dies ist dieselbe Schnittstelle wie `telegram.0.communicate.pathFile` beim Telegram-Adapter, daher kann ein Adapter oder Skript, das Telegram-Sprachnachrichten transkribiert, ebenso auf `max.0` verweisen. Eine Nachricht, die nur eine Sprachnachricht enthält, schreibt `communicate.request`, `message.received` oder `users.<userId>.last_message` nicht mit einem leeren Text; eine Sprachnachricht mit Beschriftung schreibt sowohl den Text als auch die Datei.
 
 ```javascript
 on({ id: 'max.0.communicate.pathFile', ack: true, change: 'any' }, obj => {
@@ -354,29 +372,29 @@ on({ id: 'max.0.communicate.pathFile', ack: true, change: 'any' }, obj => {
 });
 ```
 
-Die Datei befindet sich auf dem ioBroker-Host der Instanz `max`; ein Client auf einem anderen Host eines Multihost-Systems kann sie nicht lesen. Mit dem Protokollierungsgrad `debug` protokolliert der Adapter die Anhangstypen jeder eingehenden Nachricht (`Attachments of message …: audio{payload:url,token}`) und den Pfad jeder gespeicherten Sprachnachricht.
+Die Datei liegt auf dem ioBroker-Host der Instanz `max`; ein Verbraucher auf einem anderen Host eines Multihost-Systems kann sie nicht lesen. Mit Log-Level `debug` protokolliert der Adapter die Anhangstypen jeder eingehenden Nachricht (`Attachments of message …: audio{payload:url,token}`) sowie den Pfad jeder gespeicherten Sprachnachricht.
 
 ### Fotos
-Fotos von berechtigten Benutzern (Anhänge vom Typ `image`) werden wie Sprachnachrichten heruntergeladen und gespeichert, immer und ohne Einstellung:
+
+Fotos von einem erlaubten Benutzer (Anhänge vom Typ `image`) werden wie Sprachnachrichten heruntergeladen und gespeichert, immer und ohne Einstellung:
 
 ```
 <iobroker-data>/max_<instance>/photo/<message id>.<ext>          one photo in the message
 <iobroker-data>/max_<instance>/photo/<message id>_<n>.<ext>      several photos: _1, _2, ...
 ```
 
-Beispielsweise `/opt/iobroker/iobroker-data/max_0/photo/mid.0000abc.jpg`. Die Dateiendung (`.jpg`, `.png`, `.webp`, `.gif`) ergibt sich aus dem Inhaltstyp des Downloads, ansonsten aus den ersten Bytes der Datei oder ansonsten aus der URL; standardmäßig `.jpg`. Dateien, die größer als 20 MB sind, werden nicht heruntergeladen. Die **50 neuesten Dateien** des Fotoordners werden gespeichert, ältere werden beim Speichern eines neuen Fotos gelöscht (der Sprachordner speichert seine jeweils 20 neuesten Dateien).
+zum Beispiel `/opt/iobroker/iobroker-data/max_0/photo/mid.0000abc.jpg`. Die Dateiendung (`.jpg`, `.png`, `.webp`, `.gif`) stammt aus dem Content-Type des Downloads, sonst aus den ersten Bytes der Datei, sonst aus der URL; standardmäßig `.jpg`. Dateien größer als 20 MB werden nicht heruntergeladen. Die neuesten **50 Dateien** des Fotoordners werden behalten; ältere werden gelöscht, wenn ein neues Foto gespeichert wird (der Sprachordner behält seine eigenen neuesten 20 Dateien).
 
 Der Adapter schreibt in dieser Reihenfolge:
 
-1. `max.0.communicate.requestChatId`, `max.0.communicate.requestUserId`, `max.0.communicate.requestMessageId` - die
-
-Absender der Nachricht;
-
+1. `max.0.communicate.requestChatId`, `max.0.communicate.requestUserId`, `max.0.communicate.requestMessageId` - den Absender der Nachricht;
 2. `max.0.communicate.pathFile` - einmal für jedes Foto, mit dem vollständigen Pfad der Datei (immer mit `/` als Trennzeichen);
-3. nur wenn die Nachricht eine Bildunterschrift hat: `max.0.communicate.request` (`[Name]caption`), wie eine Textnachricht.
+3. nur wenn die Nachricht eine Beschriftung hat: `max.0.communicate.request` (`[Name]caption`), wie bei einer Textnachricht.
 
-Fotos und Bildunterschriften einer Nachricht tragen die gleiche Kennzeichnung `communicate.requestMessageId`, sodass sie vom Nutzer zusammengefügt werden können.
-Ein Foto ohne Bildunterschrift trägt lediglich die Kennzeichnung `communicate.pathFile`; `communicate.request`, `message.received` und `users.<userId>.last_message` bleiben unverändert. Fotos von nicht autorisierten Nutzern werden nicht heruntergeladen. Ein Foto, dessen Download fehlschlägt, wird als Warnung (`Photo 1 of 2 from … could not be saved: …`) protokolliert; die übrigen Fotos und die Bildunterschrift werden dennoch veröffentlicht.
+Fotos und Bildunterschrift einer Nachricht tragen dieselbe `communicate.requestMessageId`, sodass ein Consumer sie zusammenführen kann.
+Ein Foto ohne Bildunterschrift schreibt nur `communicate.pathFile`; `communicate.request`, `message.received` und
+`users.<userId>.last_message` bleiben unverändert. Fotos von Benutzern, die nicht erlaubt sind, werden nicht heruntergeladen. Ein Foto, dessen
+Download fehlschlägt, wird als Warnung protokolliert (`Photo 1 of 2 from … could not be saved: …`); die übrigen Fotos und die Bildunterschrift werden trotzdem veröffentlicht.
 
 ```javascript
 const photos = {};   // message id -> list of files
@@ -401,29 +419,38 @@ on({ id: 'max.0.communicate.request', ack: true, change: 'any' }, obj => {
 });
 ```
 
-MAX liefert für jedes Foto eine Download-URL; die Größe ist nicht wählbar, daher speichert der Adapter das Foto in der von MAX bereitgestellten Form.
-Wie bei Sprachnachrichten befindet sich die Datei auf dem ioBroker-Host der Instanz `max`.
+MAX liefert pro Foto genau eine Download-URL; eine Auswahl von Größen gibt es nicht, daher speichert der Adapter das Foto so, wie MAX es anbietet.
+Wie bei Sprachnachrichten liegt die Datei auf dem ioBroker-Host der `max`-Instanz.
 
 ### Verbindungsstatus
-`max.0.info.connection` ist `true`, solange der Adapter Aktualisierungen von der MAX-API empfängt. Ein Verbindungsverlust wird als Warnung protokolliert und automatisch wiederholt; ein von der MAX-API abgelehntes Token wird als Fehler gemeldet und nicht erneut versucht.
+
+`max.0.info.connection` ist `true`, solange der Adapter Aktualisierungen von der MAX-API empfängt. Eine verlorene Verbindung wird als Warnung protokolliert
+und automatisch erneut versucht; ein Token, das die MAX-API ablehnt, wird als Fehler gemeldet und nicht erneut versucht.
 
 ### Nachrichten empfangen
-Abonnieren Sie `max.0.message.received`; davor stehen `max.0.message.userId` (Absender) und `max.0.message.chatId` (Gruppenchat, `0` für einen privaten Dialog). Um dem Absender zu antworten, verwenden Sie `max.0.communicate.request` oder `max.0.users.<userId>.last_message` (siehe oben).
 
-### Benutzerbezogene Zustände
-Jeder Benutzer erhält seinen eigenen Kanal unter `max.0.users.<userId>`:
+Abonnieren Sie `max.0.message.received`; `max.0.message.userId` (Absender) und `max.0.message.chatId` (Gruppenchat, `0`
+bei einem privaten Dialog) werden davor geschrieben. Um dem Absender zu antworten, verwenden Sie vorzugsweise `max.0.communicate.request` oder
+`max.0.users.<userId>.last_message` (siehe oben).
 
-- `last_message` - zuletzt empfangene Nachricht
-- `send` - Hier schreiben, um die Nachricht direkt an diesen Benutzer zu senden
-- `callback_data` - Nutzdaten des letzten Button-Callbacks
-- `username` - Anzeigename
-- `started` - `true`, sobald der Benutzer im Bot auf "Start" geklickt hat.
+### Benutzerspezifische Datenpunkte
 
-Bekannte Benutzer werden nach einem Neustart des Adapters aus dem Objektbaum wiederhergestellt, sodass Broadcasts weiterhin funktionieren, ohne dass auf das erneute Schreiben jedes einzelnen Benutzers gewartet werden muss.
+Jeder Benutzer erhält unter `max.0.users.<userId>` einen eigenen Kanal:
+
+- `last_message` — zuletzt empfangene Nachricht
+- `send` — hierhin schreiben, um direkt an diesen Benutzer zu senden
+- `callback_data` — zuletzt empfangene Payload eines Button-Callbacks
+- `username` — Anzeigename
+- `started` — `true`, sobald der Benutzer im Bot auf „Start“ gedrückt hat
+
+Bekannte Benutzer werden nach einem Neustart des Adapters aus dem Objektbaum wiederhergestellt, sodass
+Broadcasts weiterhin funktionieren, ohne dass jeder Benutzer erneut schreiben muss.
 
 ## Fehlerbehebung
-### Die Ursache eines Fehlers finden
-`sendTo()` beantwortet jeden Anruf. Protokolliere die Antwort - sie gibt die Ursache an:
+
+### Ursache eines Fehlers finden
+
+`sendTo()` antwortet auf jeden Aufruf. Protokollieren Sie die Antwort – sie nennt die Ursache:
 
 ```javascript
 sendTo('max.0', 'send', { chatId: -987654321, text: 'Test' }, res => {
@@ -431,62 +458,67 @@ sendTo('max.0', 'send', { chatId: -987654321, text: 'Test' }, res => {
 });
 ```
 
-`{"result":"sent"}` bedeutet, dass MAX die Nachricht akzeptiert hat. Weitere Details erhalten Sie, indem Sie den Protokollierungsgrad der Instanz `max.0` auf `debug` setzen (Instanzen → `max.0` → Protokollierungsgrad): Jede eingehende Nachricht wird mit Absender und Chat protokolliert.
+`{"result":"sent"}` bedeutet, dass MAX die Nachricht angenommen hat. Für mehr Details setzen Sie den Log-Level der Instanz `max.0` auf
+`debug` (Instanzen → `max.0` → Log-Level): Jede eingehende Nachricht wird mit Absender und Chat protokolliert.
 
 ### Antworten von `sendTo()`
-| Antwort | Ursache | Lösung |
-| --- | --- | --- |
-| Keine Antwort | Adapterversion unter 0.1.6 (kein `messagebox`) oder die Instanz läuft nicht | Adapter aktualisieren, prüfen, ob `max.0` ausgeführt wird |
-| `Unknown command: …` | `sendTo('max.0', '<command>', …)` mit einem anderen Befehl als `send`, `editMessage`, `deleteMessage`, `ask`, `answerCallback`, `sendNotification` oder `help` | verwenden Sie einen dieser Befehle |
-| `Bot not initialized` | Der Bot läuft nicht: Kein Token vorhanden oder der Token wurde beim Start abgelehnt. | Überprüfen Sie das Protokoll von `max.0` beim Start. |
-| `sendToAllUsers is disabled` | Eine Broadcast-Nachricht (ohne `userId` / `chatId` oder Klartext in `message.send`), während **An alle bekannten Benutzer senden** deaktiviert ist | Aktivieren Sie die Option oder geben Sie `userId` / `chatId` an. Adapterversionen unter 0.1.9 kennen `chatId` nicht und behandeln einen solchen Aufruf als Broadcast-Nachricht. |
-| `No known users` | Broadcast, aber noch kein Benutzer hat dem Bot geschrieben (oder keiner ist in **Zulässige Benutzer-IDs**) | Benutzer sollen im Bot auf **Start** klicken |
-| `Delivery failed for all users` | Broadcast, jede einzelne Zustellung fehlgeschlagen | siehe die Warnungen `Failed to send to <userId>` im Protokoll |
-| `Invalid userId: …` / `Invalid chatId: …` | Die ID ist keine ganze Zahl | Verwende die Nummer aus `max.0.users` / `max.0.chats` |
-| `Use either userId or chatId` | beide gegeben | nur eines davon angeben |
-| `Invalid keyboard: …` | falsch `keyboard` (die Meldung benennt Zeile/Schaltfläche, z. B. `button 1/2 has no text`) | siehe [Tasten](#buttons-menu) |
-| `Invalid image: expected a file path or an http(s) URL` | Ein Anhang ist keine Zeichenkette (dasselbe gilt für `video`, `audio`, `file`) | Geben Sie einen Pfad oder eine URL als Text an |
-| `Cannot attach image …: Cannot read …: ENOENT` | Die Datei existiert nicht auf dem ioBroker-Host (`EACCES`: Keine Berechtigung) | Überprüfen Sie Pfad und Berechtigungen des Benutzers `iobroker` |
-| `Cannot attach …: … is too large` | Datei über 100 MB | Kleinere Datei senden |
-| `Cannot attach …: Download of … failed: HTTP 401` / `404` | Die URL benötigt Anmeldeinformationen oder existiert nicht | `http://user:password@host/…`, URL im Browser prüfen |
-| `Cannot attach …: Upload of … failed: HTTP …` | MAX hat den Upload abgelehnt (z. B. Dateityp oder -größe) | Versuchen Sie ein anderes Format |
-| `answerCallback needs userId and text` / `No button press of user … to answer` | `answerCallback` keine Daten oder der Tastendruck wurde bereits beantwortet | jeden Tastendruck einmal beantworten |
-| `Invalid format: …` / `Invalid parse_mode: …` | `format` ist nicht `markdown` / `html`, `parse_mode` ist nicht `HTML` / `Markdown` / `MarkdownV2` | Verwenden Sie einen dieser Werte oder lassen Sie ihn weg |
-| `editMessage needs messageId` / `deleteMessage needs messageId` | kein `messageId` angegeben | aus der Antwort von `send` übernehmen |
-| `editMessage needs text or keyboard` | `editMessage` ohne Änderungen | gib `text` und/oder `keyboard` an |
-| `Edit failed: …` / `Delete failed: …` | MAX hat die Änderung abgelehnt (Grund folgt, z. B. ist die Nachricht zu alt oder stammt nicht von diesem Bot) | überprüfe `messageId` |
-| `404: …` auf `editMessage` / `deleteMessage` | Die Nachricht existiert nicht (bereits gelöscht, falsche ID) | Überprüfe `messageId` |
-| `ask needs userId or chatId` / `ask needs a text` / `ask needs 1 to 30 answers` / `ask: every answer needs a text` | unvollständig `ask` | Geben Sie einem Empfänger eine Frage und 1-30 Antworten |
-| `{ timeout: true }` (Antwort von `ask`) | Niemand hat rechtzeitig geantwortet | Erhöhung `timeout` (Sekunden, bis zu 3600) |
-| `Adapter stopped` (Antwort auf `ask`) | Die Instanz wurde beendet, während die Frage noch offen war | Erneut fragen |
-| `Adapter gestoppt` (Antwort auf `ask`) | Die Instanz wurde gestoppt, während die Frage offen war | erneut fragen |
+
+| Antwort                                                                                                            | Ursache                                                                                                                                                                                       | Lösung                                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| gar keine Antwort                                                                                                  | Adapterversion unter 0.1.6 (kein `messagebox`), oder die Instanz läuft nicht                                                                                                                  | Adapter aktualisieren, prüfen, ob `max.0` läuft                                                                                                             |
+| `No text or attachment given`                                                                                      | weder `text` noch `image` / `video` / `audio` / `file` angegeben (ein `keyboard` allein reicht nicht aus)                                                                                     | Text hinzufügen                                                                                                                                             |
+| `Unknown command: …`                                                                                               | `sendTo('max.0', '<command>', …)` mit einem anderen Befehl als `send`, `editMessage`, `deleteMessage`, `ask`, `answerCallback`, `sendNotification`, `help` oder einem der `message.*`-Befehle | Einen dieser Befehle verwenden                                                                                                                              |
+| `Bot not initialized`                                                                                              | Der Bot läuft nicht: kein Token, oder das Token wurde beim Start abgelehnt                                                                                                                    | Protokoll von `max.0` beim Start prüfen                                                                                                                     |
+| `sendToAllUsers is disabled`                                                                                       | Ein Broadcast (ohne `userId` / `chatId`, oder einfacher Text in `message.send`), während **Send to all known users** deaktiviert ist                                                          | Die Option aktivieren oder `userId` / `chatId` angeben. Adapterversionen unter 0.1.9 kennen `chatId` nicht und behandeln einen solchen Aufruf als Broadcast |
+| `No known users`                                                                                                   | Broadcast, aber noch kein Benutzer hat dem Bot geschrieben (oder keiner ist in **Allowed User IDs** enthalten)                                                                                | Die Benutzer im Bot auf **Start** drücken lassen                                                                                                            |
+| `Delivery failed for all users`                                                                                    | Broadcast, jede einzelne Zustellung ist fehlgeschlagen                                                                                                                                        | Die Warnungen `Failed to send to <userId>` im Protokoll prüfen                                                                                              |
+| `Invalid userId: …` / `Invalid chatId: …`                                                                          | Die ID ist keine ganze Zahl                                                                                                                                                                   | Die Nummer aus `max.0.users` / `max.0.chats` verwenden                                                                                                      |
+| `Use either userId or chatId`                                                                                      | Beides angegeben                                                                                                                                                                              | Nur eines davon angeben                                                                                                                                     |
+| `Invalid keyboard: …`                                                                                              | Falsche `keyboard` (die Meldung nennt Zeile/Button, z. B. `button 1/2 has no text`)                                                                                                           | Siehe [Buttons](#buttons-menu)                                                                                                                              |
+| `Invalid image: expected a file path or an http(s) URL`                                                            | Ein Anhang ist kein String (gleiches gilt für `video`, `audio`, `file`)                                                                                                                       | Einen Pfad oder eine URL als Text angeben                                                                                                                   |
+| `Cannot attach image …: Cannot read …: ENOENT`                                                                     | Die Datei existiert nicht auf dem ioBroker-Host (`EACCES`: keine Berechtigung)                                                                                                                | Pfad und Berechtigungen des Benutzers `iobroker` prüfen                                                                                                     |
+| `Cannot attach …: … is too large`                                                                                  | Datei größer als 100 MB                                                                                                                                                                       | Eine kleinere Datei senden                                                                                                                                  |
+| `Cannot attach …: Download of … failed: HTTP 401` / `404`                                                          | Die URL erfordert Zugangsdaten oder existiert nicht                                                                                                                                           | `http://user:password@host/…`; die URL im Browser prüfen                                                                                                    |
+| `Cannot attach …: Upload of … failed: HTTP …`                                                                      | MAX hat den Upload abgelehnt (z. B. Dateityp oder Größe)                                                                                                                                      | Ein anderes Format versuchen                                                                                                                                |
+| `answerCallback needs userId and text` / `No button press of user … to answer`                                     | `answerCallback` ohne Daten, oder der Button-Druck wurde bereits beantwortet                                                                                                                  | Jeden Button-Druck genau einmal beantworten                                                                                                                 |
+| `Invalid format: …` / `Invalid parse_mode: …`                                                                      | `format` ist nicht `markdown` / `html`, `parse_mode` nicht `HTML` / `Markdown` / `MarkdownV2`                                                                                                 | Einen dieser Werte verwenden oder das Feld weglassen                                                                                                        |
+| `editMessage needs messageId` / `deleteMessage needs messageId`                                                    | Keine `messageId` angegeben                                                                                                                                                                   | Übernehmen Sie es aus der Antwort von `send`                                                                                                                |
+| `editMessage needs text or keyboard`                                                                               | `editMessage` ohne etwas zu ändern                                                                                                                                                            | `text` und/oder `keyboard` angeben                                                                                                                          |
+| `Edit failed: …` / `Delete failed: …`                                                                              | MAX hat die Änderung abgelehnt (der Grund folgt, z. B. die Nachricht ist zu alt oder stammt nicht von diesem Bot)                                                                             | Prüfen Sie die `messageId`                                                                                                                                  |
+| `404: …` auf `editMessage` / `deleteMessage`                                                                       | Die Nachricht existiert nicht (bereits gelöscht, falsche ID)                                                                                                                                  | Prüfen Sie die `messageId`                                                                                                                                  |
+| `ask needs userId or chatId` / `ask needs a text` / `ask needs 1 to 30 answers` / `ask: every answer needs a text` | Unvollständige `ask`                                                                                                                                                                          | Geben Sie genau einen Empfänger, eine Frage und 1–30 Antworten an                                                                                           |
+| `{ timeout: true }` (Antwort von `ask`)                                                                            | Niemand hat rechtzeitig geantwortet                                                                                                                                                           | Erhöhen Sie `timeout` (Sekunden, maximal 3600)                                                                                                              |
+| `Adapter stopped` (Antwort von `ask`)                                                                              | Die Instanz wurde beendet, während die Frage offen war                                                                                                                                        | Fragen Sie erneut                                                                                                                                           |
 
 ### Fehler der MAX-API
-Von MAX zurückgegebene Fehler haben die Form `<HTTP status>: <text>`.
 
-| Fehler | Ursache | Lösung |
-| --- | --- | --- |
-| `401: Invalid access_token` | Das Token ist falsch oder wurde widerrufen; beim Start steht im Log `the token was rejected` und der Adapter versucht es nicht erneut | Token erneut von MasterBot in die Einstellungen kopieren |
-| `403: …` | Der Bot darf dort nicht schreiben, z. B. weil er keine Rechte in der Gruppe hat oder der Benutzer den Bot blockiert hat | Dem Bot Rechte in der Gruppe geben / den Benutzer bitten, erneut auf **Start** zu klicken |
-| `429: …` | Zu viele Anfragen | Weniger häufig senden, Nachrichten zusammenfassen |
-| `400: …` | MAX hat den Inhalt abgelehnt (z. B. ein zu langer Text - bis zu 4000 Zeichen) | Text kürzen, Anhänge prüfen |
-| `400: …` | MAX hat den Inhalt abgelehnt (z. B. ein zu langer Text - bis zu 4000 Zeichen) | Text kürzen, Anhänge prüfen |
+Fehler, die von MAX zurückgegeben werden, haben die Form `<HTTP status>: <text>`.
+
+| Fehler                      | Ursache                                                                                                                                                                            | Lösung                                                                                                                                                                      |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `401: Invalid access_token` | Der Token ist falsch oder wurde widerrufen; beim Start meldet das Protokoll `the token was rejected`, und der Adapter wiederholt den Versuch nicht                                 | Kopieren Sie den Token erneut aus MasterBot in die Einstellungen                                                                                                            |
+| `404: Chat not found`       | Der Bot dieses Adapters ist **kein Mitglied** der Gruppe, oder die Chat-ID ist falsch. Typisch, wenn die ID aus einem Skript übernommen wurde, das einen anderen Bot verwendet hat | Fügen Sie den Bot dieses Adapters (der Token in den Einstellungen) zur Gruppe hinzu, schreiben Sie dort eine Nachricht und übernehmen Sie die ID aus `max.0.chats.<chatId>` |
+| `403: …`                    | Der Bot darf dort nicht schreiben, z. B. weil ihm in der Gruppe keine Rechte eingeräumt wurden oder der Benutzer den Bot blockiert hat                                             | Geben Sie dem Bot Rechte in der Gruppe, oder bitten Sie den Benutzer, erneut auf **Start** zu drücken                                                                       |
+| `429: …`                    | Zu viele Anfragen                                                                                                                                                                  | Senden Sie seltener oder fassen Sie Nachrichten zusammen                                                                                                                    |
+| `400: …`                    | MAX hat den Inhalt abgelehnt (z. B. ein Text, der zu lang ist – maximal 4000 Zeichen)                                                                                              | Kürzen Sie den Text, und prüfen Sie die Anhänge                                                                                                                             |
 
 ### Verbindungsprobleme (Protokoll von `max.0`)
-| Protokolleintrag | Ursache | Lösung |
-| --- | --- | --- |
-| `fetch failed (UNABLE_TO_GET_ISSUER_CERT_LOCALLY …)` | Adapter unter 0.1.7: Node.js vertraut dem Zertifikat der MAX-API nicht | Adapter aktualisieren (siehe [Zertifikat der MAX-API](#certificate-of-the-max-api)) |
-| `fetch failed (ENOTFOUND …)` / `(EAI_AGAIN …)` | DNS: Der Host kann `platform-api2.max.ru` nicht auflösen | Überprüfen Sie den DNS-Server/Internetzugang des ioBroker-Hosts |
-| `fetch failed (ECONNREFUSED …)` / `(ETIMEDOUT …)` | keine Verbindung (Firewall, Proxy, kein Internet) | Ausgehende HTTPS-Verbindungen zu `platform-api2.max.ru` zulassen |
-| `Connection to the MAX API lost: …` | Kurzer Ausfall; `info.connection` wird auf „false“ gesetzt | nichts - der Adapter verbindet sich wieder und protokolliert `Connected to the MAX API` |
-| `Failed to start MAX bot: … Retrying in 60 s` | Keine Verbindung beim Start | Der Adapter versucht es alle 60 Sekunden erneut |
-| `No MAX bot token configured!` | Das Token-Feld ist leer | Geben Sie das Token ein |
-| `The stored MAX bot token is unreadable …` | Das Token wurde beschädigt (z. B. durch Version 0.1.3) | Geben Sie das Token erneut in den Einstellungen ein |
-| `The MAX bot token is now stored encrypted (one-time migration)` | Aktualisierung von einer Version bis zu 0.1.11 - Information, kein Fehler | nichts, der Adapter wird einmal neu gestartet |
-| `Das MAX-Bot-Token wird jetzt verschlüsselt gespeichert (einmalige Migration)` | Aktualisierung von einer Version bis 0.1.11 - Information, kein Fehler | nichts, der Adapter wird einmal neu gestartet |
+
+| Protokolleintrag                                                 | Ursache                                                                                    | Lösung                                                                                      |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| `fetch failed (UNABLE_TO_GET_ISSUER_CERT_LOCALLY …)`             | Adapter unter Version 0.1.7: Node.js vertraut dem Zertifikat der MAX-API nicht             | Aktualisieren Sie den Adapter (siehe [Zertifikat der MAX-API](#certificate-of-the-max-api)) |
+| `Voice message from <userId> could not be saved: …`              | Der Download einer Sprachnachricht ist fehlgeschlagen (Ursache in der Meldung)             | Prüfen Sie die Verbindung; die nächste Sprachnachricht wird erneut versucht                 |
+| `fetch failed (ENOTFOUND …)` / `(EAI_AGAIN …)`                   | DNS: Der Host kann `platform-api2.max.ru` nicht auflösen                                   | Prüfen Sie die DNS-Einstellungen bzw. den Internetzugang des ioBroker-Hosts                 |
+| `fetch failed (ECONNREFUSED …)` / `(ETIMEDOUT …)`                | Keine Verbindung (Firewall, Proxy, kein Internet)                                          | Erlauben Sie ausgehendes HTTPS zu `platform-api2.max.ru`                                    |
+| `Connection to the MAX API lost: …`                              | Kurzer Ausfall; `info.connection` wird auf false gesetzt                                   | Nichts – der Adapter verbindet sich erneut und protokolliert `Connected to the MAX API`     |
+| `Failed to start MAX bot: … Retrying in 60 s`                    | Keine Verbindung beim Start                                                                | Der Adapter versucht es alle 60 s erneut                                                    |
+| `No MAX bot token configured!`                                   | Das Token-Feld ist leer                                                                    | Geben Sie den Token ein                                                                     |
+| `The stored MAX bot token is unreadable …`                       | Der Token wurde beschädigt (z. B. durch Version 0.1.3)                                     | Geben Sie den Token in den Einstellungen erneut ein                                         |
+| `The MAX bot token is now stored encrypted (one-time migration)` | Aktualisierung von einer Version bis einschließlich 0.1.11 – eine Information, kein Fehler | Nichts, der Adapter wird einmal neu gestartet                                               |
 
 ### Nachrichten aus einer Gruppe kommen nicht an
-Wenn `max.0.chats.<chatId>` nach dem Hinzufügen des Bots und dem ersten Beitrag in der Gruppe nicht angezeigt wird, empfängt der Bot keine Gruppennachrichten: Machen Sie ihn zum Administrator der Gruppe. Mit dem Protokollierungsgrad `debug` wird jede empfangene Nachricht als `Message from <userId> in chat <chatId>: …` protokolliert.
+
+Wenn `max.0.chats.<chatId>` nach dem Hinzufügen des Bots und einer Nachricht in der Gruppe nicht erscheint, empfängt der Bot die Gruppennachrichten nicht: Machen Sie ihn zum Administrator der Gruppe. Bei der Protokollstufe `debug` wird jede empfangene Nachricht als `Message from <userId> in chat <chatId>: …` protokolliert.
 
 ## Changelog
 
@@ -495,7 +527,12 @@ Wenn `max.0.chats.<chatId>` nach dem Hinzufügen des Bots und dem ersten Beitrag
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
-- (sadam6752-tech) `@iobroker/testing` 6.3.2 (repository checker W0037)
+
+### 0.3.0 (2026-12-08)
+- (sadam6752-tech) Shared commands of the ioBroker.assistant catalog (family `message`): `message.send`,
+  `message.ask`, `message.edit`, `message.delete` and `message.getRecipients`, marked with `standard` in `help`;
+  the old commands keep their answers. Unknown commands answer with `reason: 'NOT_SUPPORTED'`
+- (sadam6752-tech) `@iobroker/testing` 6.3.4 (repository checker W0037)
 
 ### 0.2.2 (2026-11-20)
 - (@GermanBluefox) Added the message `help`: a description of all messages for AI agents (e.g. pi-agent), and
@@ -525,14 +562,6 @@ Wenn `max.0.chats.<chatId>` nach dem Hinzufügen des Bots und dem ersten Beitrag
 - (sadam6752-tech) A message without text (e.g. a pure voice message) no longer writes empty text into
   `communicate.request`, `message.received` and `users.<userId>.last_message`
 - (sadam6752-tech) Debug log of the attachment types of incoming messages
-
-### 0.1.12 (2026-10-13)
-- (sadam6752-tech) The bot token is stored encrypted (`encryptedNative`, checker W1074). A token stored as plain text by
-  an earlier version is moved into encrypted storage automatically on the first start (one restart); the stored plain
-  text value is used for that, so the token does not have to be entered again
-- (sadam6752-tech) Integration test with a real js-controller for the migration of the token
-
-Older changelog entries can be found in CHANGELOG_OLD.md.
 
 ## License
 

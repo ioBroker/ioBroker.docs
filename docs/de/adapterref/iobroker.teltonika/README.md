@@ -3,93 +3,91 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.teltonika/README.md
 title: ioBroker Teltonika
-hash: X+1TVhyeEJDIfixYUCZRmoBmF0HbYWkVd2VECyu1oMQ=
+hash: 5/iovqkLsv4xOC/tywF6JaSobviSkIfK1L7MCvckCsM=
 ---
 ![Anzahl der Installationen](https://iobroker.live/badges/teltonika-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.teltonika.svg)
-![Test und Freigabe](https://github.com/ioBroker/ioBroker.teltonika/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/ioBroker/ioBroker.teltonika/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/teltonika/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.teltonika.svg)
 
 <img src="admin/teltonika.svg" height="100px"/>
 
-# IoBroker Teltonika
-**Dieser Adapter verwendet Sentry-Bibliotheken, um Ausnahmen und Codefehler automatisch an die Entwickler zu melden.** Weitere Details und Informationen zum Deaktivieren der Fehlerberichterstattung finden Sie in Abschnitt [Sentry-Plugin-Dokumentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)! Die Sentry-Berichterstattung wird ab js-controller 3.0 verwendet.
+# ioBroker Teltonika
 
-Dieser Adapter liest Daten von Teltonika-Routern über MQTT und von Teltonika-Geräten über SNMP.
+**Dieser Adapter nutzt die Sentry-Bibliotheken, um Ausnahmen und Codefehler automatisch an die Entwickler zu melden.** Weitere Details und Informationen zum Deaktivieren der Fehlerberichterstattung finden Sie in [der Sentry-Plugin-Dokumentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry) ! Die Sentry-Berichterstattung wird ab js-controller 3.0 verwendet.
 
-Router verbinden sich selbst über MQTT mit dem Adapter. Geräte ohne MQTT-Publisher - beispielsweise die TSW Managed Switches - werden stattdessen über SNMP abgefragt; tragen Sie sie im SNMP-Tab ein oder lassen Sie den Netzwerkscan sie finden. Ein Router, der beides unterstützt, wird nur einmal, nämlich über SNMP, ausgelesen.
+Dieser Adapter liest Daten von Teltonika-Routern über MQTT und von Teltonika-Geräten über SNMP aus.
 
-Über MQTT kann es folgende Informationen auslesen:
+Router verbinden sich selbstständig über MQTT mit dem Adapter. Geräte ohne MQTT-Publisher, etwa die verwalteten Switches der TSW-Reihe, werden stattdessen per SNMP abgefragt. Tragen Sie diese auf dem Reiter SNMP ein oder lassen Sie sie vom Netzwerk-Scan finden. Ein Router, der beide Verfahren unterstützt, wird ausschließlich über SNMP gelesen.
+
+Über MQTT können folgende Informationen gelesen werden:
 
 - Temperatur ('RUT2', 'RUT9', 'RUTX', 'RUT3', 'RUT1', 'TRB2', 'TRB5', 'OTD', 'RUTM', 'RUTC')
 - Signalstärke
-- Mobilfunkanbieter
+- Mobilfunkbetreiber
 - Netzwerkstatus
 - Verbindungstyp (2G/3G/4G/5G)
 - WAN-IP-Adresse
 - Betriebszeit
 - Name
-- digitaler Eingang 1 ('RUT9')
+- Digitaleingang 1 ('RUT9')
 - Digitaleingang 2 ('RUT9')
-- analoger Eingang ('RUT9', 'TRB2', 'TRB141')
-- Pin 2 Status ('TRB2')
-- Pin 3 Status ('RUT1', 'RUT2', 'RUT9', 'RUTX', 'RUT3', 'TRB1', 'TRB2', 'TRB5', 'RUTM')
-- Status von Pin 4 ('RUT1', 'RUT2', 'RUT9', 'RUTX', 'RUT3', 'TRB1', 'TRB2', 'TRB5', 'RUTM')
+- Analogeingang ('RUT9', 'TRB2', 'TRB141')
+- Status Pin 2 ('TRB2')
+- Status Pin 3 ('RUT1', 'RUT2', 'RUT9', 'RUTX', 'RUT3', 'TRB1', 'TRB2', 'TRB5', 'RUTM')
+- Status Pin 4 ('RUT1', 'RUT2', 'RUT9', 'RUTX', 'RUT3', 'TRB1', 'TRB2', 'TRB5', 'RUTM')
 
 ## Verwendung
+
 Schritte:
 
-- Starten Sie zuerst die Instanz.
-- Gehen Sie zu Ihrem Router und öffnen Sie die MQTT-Einstellungen.
+- Starten Sie zuerst die Instanz
+- Öffnen Sie an Ihrem Router die MQTT-Einstellungen ![Einstellungen](../../../en/adapterref/iobroker.teltonika/img/settings.png)
+  - Aktivieren Sie den MQTT-Publisher
+  - Tragen Sie als MQTT-Broker-Adresse die Adresse Ihrer ioBroker-Instanz ein
+  - Legen Sie den MQTT-Broker-Port fest. Wichtig: Der Standardport dieses Adapters ist 1885, damit er sich nicht mit anderen MQTT-Adaptern überschneidet
+  - Einstellungen speichern
+  - Manche Router müssen neu gestartet werden, damit die Einstellungen übernommen werden
+- Nach einiger Zeit werden die Datenpunkte in der Adapter-Instanz angelegt
 
-  ![Einstellungen](../../../en/adapterref/iobroker.teltonika/img/settings.png)
+**Hinweis**: Getestet wurde nur mit `RUTC` und `TSW202` Geräten.
 
-- MQTT-Publisher aktivieren
-- Legen Sie die MQTT-Broker-Adresse auf die Adresse Ihrer ioBroker-Instanz fest.
-- Stellen Sie den MQTT-Broker-Port ein. Wichtig: Der Standardport dieses Adapters ist 1885, um Konflikte mit anderen MQTT-Adaptern zu vermeiden.
-- Einstellungen speichern
-Bei einigen Routern ist ein Neustart erforderlich, damit die Einstellungen angewendet werden.
-Nach einiger Zeit werden die Datenpunkte in der Adapterinstanz erstellt.
+### Anmeldung und Zugangsdaten
 
-**Hinweis**: Getestet wurde nur mit `RUTC`- und `TSW202`-Geräten.
+Wenn auf dem Reiter MQTT _Benutzer_ und _Passwort_ gesetzt sind, muss sich ein Router mit diesen Daten anmelden (in den Einstellungen des MQTT-Publishers am Router). Eine abgelehnte Anmeldung wird pro Router einmal als Warnung protokolliert. Der Router versucht die Anmeldung alle paar Sekunden erneut, solange er läuft. Deshalb werden die Wiederholungen nur auf Debug-Ebene protokolliert, bis die Anmeldung erfolgreich ist.
+
+Statt die Anmeldung im Adapter einzutragen, können Sie sie aus dem zentralen Credential-Speicher von ioBroker übernehmen (admin 7.9.0 oder neuer, _Einstellungen → Credentials_). Wählen Sie dafür auf dem Reiter MQTT unter _Credential_ ein Credential mit Login und Passwort aus. Für die Web-API wählen Sie je Gerät unter _Web-Credential_ auf dem Reiter SNMP aus. Ein Credential kann mehreren Geräten und Instanzen dienen, und admin zeigt an, welche Instanzen es verwenden. Wird es geändert, startet die Instanz mit der neuen Anmeldung neu. Ein Credential, das nicht gelesen werden kann, etwa weil es gelöscht wurde oder kein Login enthält, wird als Fehler protokolliert. Der MQTT-Server wird dann nicht gestartet, da er sonst jeden Router ohne Passwort akzeptieren würde. Die Web-API des betreffenden Geräts bleibt ebenfalls deaktiviert.
 
 ### SNMP
-Geräte, die keinen MQTT-Publisher anbieten, werden über SNMP ausgelesen:
 
-- Aktivieren Sie den SNMP-Agenten auf dem Gerät unter *Dienste → SNMP → SNMP-Einstellungen* und legen Sie eine schreibgeschützte Community fest.
-- Öffnen Sie im Adapter die Registerkarte *SNMP*, geben Sie einen Adressbereich ein und klicken Sie auf *Scannen*, oder fügen Sie das Gerät manuell hinzu.
-Heute werden die Familien „RUTC“ und „TSW2“ unterstützt. Andere Modelle greifen auf die Werte zurück, die jedes Mal von Teltonika verwendet werden.
+Geräte ohne MQTT-Publisher werden über SNMP abgefragt:
 
-Gerätefreigaben (Seriennummer, Name, Betriebszeit, CPU); um sie vollständig auszulesen, laden Sie die MIB vom Gerät unter *SNMP-Systemübersicht* herunter, fügen Sie sie in `MIBs/` ein und führen Sie `npm run generate-oids` aus.
+- Aktivieren Sie den SNMP-Agenten am Gerät unter _Services → SNMP → SNMP Settings_ und legen Sie eine Read-only-Community fest
+- Öffnen Sie im Adapter den Reiter _SNMP_, geben Sie einen Adressbereich ein und drücken Sie _Scan_, oder fügen Sie das Gerät manuell hinzu
+- Unterstützt werden derzeit die Familien `RUTC` und `TSW2`. Andere Modelle greifen auf die Werte zurück, die alle Teltonika-Geräte gemeinsam haben (Seriennummer, Name, Betriebszeit, CPU). Um die Werte vollständig auszulesen, laden Sie die MIB vom Gerät unter _SNMP System Summary_ herunter, legen Sie sie in `MIBs/` ab und führen Sie `npm run generate-oids` aus.
 
-Neben den oben aufgeführten Werten liefert SNMP auch Statistiken pro Port für Switches (Verbindung, Geschwindigkeit, Duplex, übertragene Bytes und Raten) sowie für die benannten digitalen Ein- und Ausgänge eines Routers.
+Neben den oben aufgeführten Werten liefert SNMP auch Statistiken pro Port bei Switches (Link, Geschwindigkeit, Duplex, übertragene Bytes und Raten) sowie die benannten digitalen Ein- und Ausgänge eines Routers.
 
-Es liest außerdem die IPv4-Adressen aller Geräte, Router und Switches gleichermaßen, aus der Standard-IP-MIB aus:
+Außerdem liest SNMP die IPv4-Adressen aller Geräte, Router und Switches gleichermaßen aus der Standard-IP-MIB aus:
 
-- `<device>.lan` - die Adresse im lokalen Netzwerk, neben `wan`, die immer nur die Adresse des Geräts enthält
+- `<device>.lan` enthält die Adresse im lokalen Netzwerk, neben `wan`, das nur die Adresse des Modems enthält. Es ist die Adresse der LAN-Bridge (`br-lan` bei einem Router, `br0.1` bei einem TSW-Switch).
+- `<device>.addresses.<interface>` enthält je einen Zustand pro Schnittstelle, ohne Loopback. Bei einem Router mit kabelgebundenem WAN ist dies der einzige Ort, an dem seine Adresse erscheint (`addresses.wan`). Das Modem erscheint als `qmimux0` oder ähnlich.
 
-Modem. Es handelt sich um die Adresse der LAN-Brücke (`br-lan` auf einem Router, `br0.1` auf einem TSW-Switch).
+IPv6 ist auf diesem Weg nicht verfügbar, da die Geräte die IP-MIB-Tabelle, die es enthalten würde, leer lassen.
 
-- `<Gerät>.Adressen.<Schnittstelle>` - ein Zustand pro Schnittstelle, Loopback ausgelassen. Auf einem Router mit kabelgebundenem WAN
+Vier weitere Zweige sind verfügbar, aber standardmäßig **deaktiviert**, weil sie den Standort des Geräts und identifizierbare Clients offenlegen und sich bei jeder Abfrage ändern:
 
-Dies ist die einzige Stelle, an der seine Adresse auftaucht (`addresses.wan`), das Modem erscheint als `qmimux0` oder ähnlich.
+- _GPS-Position_: Breitengrad, Längengrad, Genauigkeit, Satelliten und Zeitpunkt des Fixes
+- _WLAN-Funkmodule und Netzwerke_: Funkstatus und Kanal sowie je SSID die Verschlüsselung, der Modus und die Anzahl der Clients
+- _Hotspot-Sitzungen_: die IP, der Benutzer und der Autorisierungsstatus jeder Sitzung
+- _WLAN-Clientliste_: `<device>.wifiClients.count` und `<device>.wifiClients.list`, wobei letzterer die MAC-Adresse und SSID jeder verbundenen Station als JSON enthält
 
-IPv6 ist auf diesem Weg nicht verfügbar: Die Geräte lassen die IP-MIB-Tabelle, die es enthalten würde, leer.
+Nur die Anzahl und dieser eine JSON-Datenpunkt: Ein Kanal je MAC-Adresse würde jedes Telefon, das jemals dem Netzwerk beigetreten ist, im Objektbaum hinterlassen. Für die Geräte, auf die es ankommt, nutzen Sie stattdessen die unten beschriebene Anwesenheitserkennung. Sie benötigt diesen Zweig nicht.
 
-Vier weitere Zweige sind verfügbar, aber standardmäßig **deaktiviert**, da sie den Standort des Geräts und identifizierbare Clients offenlegen und sich bei jeder Abfrage ändern:
+### Gegenwart
 
-- *GPS-Position* - Breitengrad, Längengrad, Genauigkeit, Satelliten und Fixzeit
-- *WLAN-Funkgeräte und -Netzwerke* - Funkstatus und Kanal sowie pro SSID Verschlüsselung, Modus und Anzahl der Clients
-- *Hotspot-Sitzungen* - die IP-Adresse, der Benutzer und der Autorisierungsstatus jeder Sitzung
-- *Wi-Fi-Clientliste* - `<device>.wifiClients.count` und `<device>.wifiClients.list`, wobei letztere die MAC-Adresse enthält
-
-Adresse und SSID jeder verbundenen Station als JSON
-
-Nur die Anzahl und dieser eine JSON-Status (ein Kanal pro MAC-Adresse) würden alle jemals mit dem Netzwerk verbundenen Telefone im Objektbaum zurücklassen. Verwenden Sie für die relevanten Geräte die unten stehende Anwesenheitsfunktion - diese benötigt keine Verzweigung.
-
-### Präsenz
-Jede Zeile des *Anwesenheits*-Tabs repräsentiert eine Person - ähnlich dem Adapter fb-checkpresence - mit einer oder mehreren durch Kommas getrennten MAC-Adressen (z. B. ein Telefon und eine Smartwatch oder die Adressen, die ein Telefon in zwei Netzwerken verwendet) und optional einer Gruppe. Die Person ist anwesend, solange einer der abgefragten Router eine seiner Adressen als mit seinem WLAN verbunden meldet. Die Objektstruktur ist identisch mit der in ioBroker.tr-064, sodass die Widgets beider Adapter sie gleich interpretieren.
+Jede Zeile des Reiters _Anwesenheit_ steht für eine Person, ähnlich wie beim Adapter fb-checkpresence. Sie enthält eine oder mehrere MAC-Adressen, durch Kommas getrennt (etwa ein Telefon und eine Uhr oder die Adressen, die ein Telefon in zwei Netzwerken verwendet), sowie optional eine Gruppe. Die Person gilt als anwesend, solange einer der abgefragten Router eine ihrer Adressen als mit seinem WLAN verbunden meldet. Der Objektbaum entspricht dem des ioBroker.tr-064-Adapters, sodass die Widgets beider Adapter ihn gleich auslesen:
 
 ```
 teltonika.<n>.presence.persons.<name>.present                    boolean
@@ -106,101 +104,111 @@ teltonika.<n>.presence.guests.present / count / names / json             — sta
 teltonika.<n>.presence.unknown.present / count / names / json            — stations nobody watches (option)
 ```
 
-Die Abreise markiert die letzte Sichtung, nicht das Ende der Kulanzfrist. Nach der Einrichtung wird beim ersten Auslesen kein Ereignis erfasst: `lastArrival` und `lastDeparture` bleiben auf 0, bis die Person zum ersten Mal kommt oder geht. Zeiten, Summen und Verlauf bleiben nach einem Neustart erhalten. Für einen längeren Verlauf aktivieren Sie eine Verlaufsdatenbank (History, SQL, InfluxDB) für `present` - die Widgets lesen die Ereignisse von dort.
+Der Kanal einer Person verweist auf ihren Datenpunkt `present` in `common.statusStates.onlineId`. So zeigt admin die Person im Objektbaum wie ein Gerät als online oder offline an.
 
-Nur die konfigurierten Personen erhalten eigene Status; Gäste und unbekannte Stationen werden nur gezählt und in einer JSON-Liste erfasst, sodass der Baum nicht die Adresse jedes Besuchers speichert - was auch der Grund dafür ist, dass die Anwesenheitsanzeige funktioniert, ohne dass die *Wi-Fi-Clientliste* aktiviert werden muss.
+Die Abreise ist die letzte Sichtung, nicht das Ende der Schonfrist. Die erste Auswertung nach der Einrichtung ist kein Ereignis: `lastArrival` und `lastDeparture` bleiben 0, bis die Person zum ersten Mal kommt oder geht. Zeiten, Summen und Verlauf bleiben nach einem Neustart erhalten. Für einen längeren Verlauf aktivieren Sie eine Verlaufsinstanz (history, sql, influxdb) für `present` - die Widgets lesen die Ereignisse daraus.
 
-Die Adressen müssen nicht manuell eingegeben werden: **Verbundene Geräte lesen** fragt jedes konfigurierte SNMP-Gerät nach seiner Verbindungsliste und fügt die noch nicht aufgeführten Geräte als inaktive Zeilen mit dem Namen `client_<last three octets>` hinzu. Anschließend wird jede Station mit ihrer SSID benannt und angegeben, ob es sich um eine zufällige Adresse handelt - so wird beispielsweise ein Telefon von einem Drucker erkannt, da iOS und Android pro Netzwerk eine *lokal verwaltete* Adresse generieren, während ein Drucker oder ein Fernseher mit der fest integrierten Adresse antwortet. Benennen Sie die relevanten Zeilen um, markieren Sie *Aktiv* und löschen Sie die übrigen. Die Schaltfläche kommuniziert mit der laufenden Instanz; starten Sie diese daher zuerst.
+Nur die konfigurierten Personen erhalten eigene Datenpunkte; Gäste und unbekannte Stationen werden nur als Anzahl und in einer JSON-Liste erfasst, sodass der Objektbaum nicht die Adresse jedes Besuchers speichert. Deshalb funktioniert die Anwesenheitserkennung auch ohne aktivierte _Wi-Fi-Client-Liste_.
 
-Drei Dinge, die Sie wissen sollten, bevor Sie Automatisierungen darauf aufbauen:
+Die Adressen müssen nicht von Hand eingetragen werden: Mit **Verbundene Geräte auslesen** fragt der Adapter jedes konfigurierte SNMP-Gerät nach seiner Assoziationsliste ab und ergänzt alle noch nicht aufgeführten Einträge als inaktive Zeilen mit dem Namen `client_<last three octets>`. Das Protokoll nennt dann jede Station mit ihrer SSID und gibt an, ob ihre Adresse eine zufällige ist. So lässt sich ein Telefon von einem Drucker unterscheiden, denn iOS und Android erzeugen pro Netzwerk eine _lokal verwaltete_ Adresse, während ein Drucker oder ein Fernseher die fest eingebrannte Adresse verwendet. Benennen Sie die relevanten Zeilen um, aktivieren Sie _Aktiv_ und löschen Sie den Rest. Die Schaltfläche spricht mit der laufenden Instanz, starten Sie diese daher zuerst.
 
-- **Geben Sie die MAC-Adresse ein, die der Router anzeigt**, unter *Status → Drahtlos*, und nicht die auf dem Telefon aufgedruckte.
+Drei Dinge sollten Sie wissen, bevor Sie Automatisierungen darauf aufbauen:
 
-Mobiltelefone verwenden pro Netzwerk eine separate, zufällig generierte Adresse. Diese bleibt so lange stabil, wie das Netzwerk bekannt ist, und ändert sich wieder, sobald das Netzwerk vergessen und erneut verbunden wird.
+- **Geben Sie die MAC-Adresse ein, die der Router anzeigt**, unter _Status → Wireless_, nicht die auf dem Telefon aufgedruckte. Telefone verwenden pro Netzwerk eine eigene zufällige Adresse. Sie bleibt stabil, solange das Netzwerk dem Telefon bekannt ist, und ändert sich erneut, nachdem das Netzwerk vergessen und wieder beigetreten wurde.
+- Ein Telefon verschwindet im Schlafmodus aus der Assoziationsliste und taucht Sekunden später wieder auf. Eine Sichtung zählt daher für die **Schonfrist** (standardmäßig 180 s oder pro Zeile), sodass das Verlassen erst entsprechend spät erkannt wird, das Ankommen dagegen sofort. Unterhalb von etwa einer Minute beginnen die Zustände zu flackern.
+- Ausgelesen wird ausschließlich über **SNMP**. Der MQTT-Publisher eines Routers liefert eine feste Menge an Parametern, zu denen seine Clients nicht gehören. Ein Router, der nur über MQTT angebunden ist, meldet daher keine Anwesenheit.
 
-Ein Telefon verschwindet im Ruhemodus aus der Verbindungsliste und erscheint Sekunden später wieder. Eine Sichtung daher
+### Ports schalten
 
-Die **Kulanzfrist** (standardmäßig 180 Sekunden bzw. pro Zeile) wird berücksichtigt, sodass ein verspätetes Verlassen und eine sofortige Ankunft erkannt werden. Unterhalb einer Minute beginnen die Zustände zu flackern.
+Tragen Sie für ein Gerät eine _Schreib-Community_ ein, dann lassen sich seine Ports über `<device>.ports.<name>.enabled` schalten. Bleibt das Feld leer, liest der Adapter nur, und der Datenpunkt wird ohne Schreibrecht angelegt.
 
-- Es wird **ausschließlich über SNMP** ausgelesen. Der MQTT-Publisher eines Routers beantwortet einen festen Satz von Parametern, der nicht
+Das Schalten erfolgt über `ifAdminStatus` des Standard-IF-MIB, weil die Teltonika-MIB überhaupt keine schreibbaren Objekte bereitstellt.
 
-einschließlich seiner Clients, sodass ein Router, der nur über MQTT eine Verbindung herstellt, keine Präsenz meldet.
-
-### Schaltanschlüsse
-Wenn Sie eine *Schreib-Community* für ein Gerät angeben, werden dessen Ports über `<device>.ports.<name>.enabled` umschaltbar. Bleibt das Feld leer, liest der Adapter nur, und der Zustand wird ohne Schreibflag erstellt.
-
-Der Schalter nutzt `ifAdminStatus` der Standard-IF-MIB, da die Teltonika-MIB überhaupt nichts Beschreibbares enthält.
-
-Ein Port ist nur dann schaltbar, wenn sein Name genau einer Schnittstelle entspricht. Bei einem TSW202 ist dies auf alle Ports übertragbar, da beide Tabellen `port1`…`port8` angeben. Ein RUTC meldet vier Ports mit dem Namen `LAN` für Schnittstellen `lan1`…`lan4`, die nicht eindeutig zugeordnet werden können. Daher ist nur der Port `WAN` schaltbar.
+Ein Port ist nur schaltbar, wenn sein Name genau einer Schnittstelle entspricht. Beim TSW202 gilt das für alle Ports, da beide Tabellen `port1` bis `port8` lauten. Ein RUTC meldet vier Ports mit dem Namen `LAN` gegenüber den Schnittstellen `lan1` bis `lan4`, die sich nicht sicher zuordnen lassen, daher ist nur sein Port `WAN` schaltbar.
 
 ### Portnamen
-Der Kanal eines Ports wird nach der auf dem Gerät festgelegten Beschreibung benannt (*Port-Einstellungen → Beschreibung* auf einem TSW-Switch). So wird beispielsweise `ports.port1` im Objektbaum und in den Widgets als „Kameramast“ angezeigt. Die Benennung erfolgt über SNMP (`ifAlias`), eine Webanmeldung ist nicht erforderlich. Der Kanal wird aktualisiert, sobald sich die Beschreibung auf dem Gerät ändert. Wird die Beschreibung dort gelöscht, erhält der Kanal wieder seinen ursprünglichen Portnamen. Ein in ioBroker vergebener Name wird niemals überschrieben. Wie beim Switching muss auch hier der Port seiner Schnittstelle zugeordnet sein. Daher benennt ein RUTC nur seinen `WAN`-Port.
 
-### Umschalten von PoE
-SNMP kann PoE nicht erreichen: Die Geräte antworten, dass keine Objekte unter der POWER-ETHERNET-MIB vorhanden sind. Stattdessen wird die **Web-API** des Geräts verwendet, wofür die Anmeldung an der WebUI erforderlich ist - geben Sie das *Webpasswort* (und den *Webbenutzernamen*, falls dieser nicht `admin` lautet) für das Gerät ein. Jeder Port mit PoE erhält dann drei Zustände, die bei jeder Abfrage ausgelesen werden:
+Der Kanal eines Ports erhält den Namen der Beschreibung, die am Gerät eingestellt ist (_Port-Einstellungen → Beschreibung_ bei einem TSW-Switch). So wird `ports.port1` im Objektbaum und in den Widgets als "Kameramast" angezeigt. Der Name kommt über SNMP (`ifAlias`), ohne dass eine Web-Anmeldung nötig ist, und folgt einer Änderung der Beschreibung am Gerät. Wird sie dort gelöscht, kehrt der Kanal zum Portnamen zurück. Ein in ioBroker vergebener Name wird nie überschrieben. Wie beim Schalten muss der Port dafür seiner Schnittstelle zugeordnet sein, daher benennt ein RUTC nur seinen Port `WAN`.
 
-- `<device>.ports.<name>.poe` - der PoE-Ausgang, umschaltbar
-- `<device>.ports.<name>.poeActive` - ein Gerät bezieht Strom. `false` bedeutet bei aktiviertem `poe` keine Auswirkung. PoE-betrieben
+### PoE schalten
 
-ist angeschlossen, beispielsweise über eine Uplink-Verbindung.
+SNMP erreicht PoE nicht: Die Geräte antworten mit keinen Objekten unter der POWER-ETHERNET-MIB. Stattdessen wird die **Web-API** des Geräts verwendet, die die Anmeldedaten der WebUI benötigt. Tragen Sie für das Gerät das _Web-Passwort_ ein (und den _Web-Benutzer_, falls dieser nicht `admin` ist) oder wählen Sie einen _Web-Zugang_ aus (siehe [Anmeldung und Zugangsdaten](#login-and-credentials)). Jeder Port mit PoE erhält dann drei Datenpunkte, die bei jeder Abfrage gelesen werden:
 
-- `<device>.ports.<name>.poePower` - die aufgenommene Leistung in Watt.
+- `<device>.ports.<name>.poe` - der PoE-Ausgang, schaltbar
+- `<device>.ports.<name>.poeActive` - ein Gerät bezieht Strom. `false` bei eingeschaltetem `poe` bedeutet, dass kein PoE-Verbraucher angeschlossen ist, zum Beispiel ein Uplink.
+- `<device>.ports.<name>.poePower` - die aufgenommene Leistung in W
 
-Ohne Passwort wird die Web-API nicht kontaktiert und es wird kein PoE-Status erstellt. Die SFP-Gehäuse verfügen über kein PoE und erhalten auch keinen PoE-Strom.
+Ohne Passwort wird die Web-API nie angesprochen und kein PoE-Datenpunkt angelegt. Die SFP-Käfige haben kein PoE und erhalten keinen dieser Datenpunkte.
 
-Der Adapter kommuniziert über HTTPS mit dem Gerät und akzeptiert dessen selbstsigniertes Zertifikat, da dieses vom Gerät selbst erstellt wird.
+- Der Adapter kommuniziert per HTTPS mit dem Gerät und akzeptiert dessen selbstsigniertes Zertifikat, da das Gerät dieses Zertifikat selbst erzeugt.
+- Die Web-API steht ab TSW-Firmware 1.4 zur Verfügung. Verwenden Sie ein Konto mit dem Recht, die Port-Einstellungen zu ändern.
+- Ein falsches Passwort oder eine nicht erreichbare WebUI wird einmalig protokolliert; die SNMP-Werte des Geräts sind davon nicht betroffen.
 
-Das Zertifikat selbst.
+### Netzwerkkarte
 
-Die Web-API ist ab TSW-Firmware 1.4 verfügbar. Verwenden Sie ein Konto mit der Berechtigung, die Port-Einstellungen zu ändern.
-- Ein falsches Passwort oder eine nicht erreichbare WebUI wird einmal protokolliert; die SNMP-Werte des Geräts werden dadurch nicht beeinflusst.
+Der Reiter _Netzwerk_ in den Instanzeinstellungen zeigt, welches Gerät wo angeschlossen ist, wahlweise als Grafik oder als Tabelle: den Router, die Switches darunter und jedes Gerät an seinem Switch-Port oder in seinem WLAN, mit Hostname, IP-Adresse, MAC-Adresse und Hersteller. Die Geräte der Personen aus dem Reiter _Anwesenheit_ sind markiert, und ein Gerät einer Person, das nicht vorhanden ist, wird ebenfalls aufgeführt. Die Ansicht entspricht der Mesh-Topologie von ioBroker.tr-064.
 
-### Widgets für den Gerätemanager
-Für den *Geräte*-Adapter sind zwei Komponenten registriert:
+Alles kommt über SNMP von den konfigurierten Geräten und wird abgefragt, sobald der Reiter es verlangt (solange er geöffnet ist alle 30 Sekunden):
 
-- **Teltonika-Geräte** - jeder Router und Switch einer Instanz als Kachel: Erreichbarkeit, eine Leiste, die die
+- Die ARP-Tabelle des Routers benennt die Geräte im LAN mit ihrer IP-Adresse, und dessen DNS-Server liefert ihre Namen;
+- die Adresstabelle eines TSW-Switches zeigt, hinter welchem Port ein Gerät gesehen wurde (BRIDGE-MIB). Ein Gerät hängt an dem Port, der die wenigsten Adressen sieht, wobei die Ports zum Router ausgenommen werden. So ergibt sich bei einer Kette Router -> Switch -> Switch das richtige Bild, und mehrere Geräte an einem Port hängen hinter einem unmanaged Switch;
+- die WLAN-Stationen eines Routers oder Access Points werden mit ihrer SSID angezeigt.
 
-Der Verbindungsstatus jedes Ports sowie - bei einem Router - Betreiber, Verbindungstyp und Signalstärke werden angezeigt. Ein Klick öffnet die Detailansicht mit Frontpanel, digitalen Ein- und Ausgängen sowie den WAN-Adressen.
+Ein Gerät, das allein an einem Port hängt, erhält den Namen dieses Ports, wenn es keinen Host-Namen besitzt. Wenn Sie also die Ports in der WebUI des Switches benennen (_Port names_ unten), werden damit auch die Kameras benannt. Ein Gerät, das nur noch im ARP-Cache des Routers bekannt ist, wird als getrennt angezeigt. Teltonika meldet über SNMP weder das Band noch das Signal einer WLAN-Station, weshalb beides nicht angezeigt wird. Dieselbe Auskunft steht Skripten als Meldung `network` zur Verfügung.
 
-- **Teltonika-Anschlüsse** - die Vorderseite eines einzelnen Geräts auf einer eigenen Kachel, mit Angaben zu Verbindung, Geschwindigkeit, Duplex und
+### Widgets für den Geräte-Manager
 
-Übertragene Bytes pro Port. Die Ports werden so dargestellt, wie sie auf der Hardware beschriftet sind: ungerade Nummern in der oberen Reihe, gerade Nummern darunter, Glasfaserkäfige in einer eigenen Gruppe. Das Gerät wird aus einer Dropdown-Liste ausgewählt, die vom Adapter befüllt wird. Durch Klicken auf die Kachel öffnet sich der Detaildialog für dieses Gerät.
+Für den Adapter _devices_ sind drei Komponenten registriert:
 
-Ein Router zeigt zusätzlich seine **WAN-Schnittstellen** an, wie sie von mwan3 überwacht werden: Name, Failover-Status (`online`, `standby`, `notracking`), ob die Schnittstelle aktiviert ist und wie lange sie bereits aktiv ist. Beachten Sie, dass die Adressspalte der WebUI hier kein Gegenstück hat - mwan3 meldet über SNMP die Hosts, die es anpingt, um eine Verbindung zu prüfen, nicht die Adresse der Schnittstelle. Die Adressen selbst befinden sich in `<device>.addresses` und sind nach dem Netzwerkgerät (`wan`, `qmimux0`) benannt, nicht nach der mwan3-Schnittstelle (`wan`, `mob1s1a1`).
+- **Teltonika devices** - jeder Router und Switch einer Instanz als Kachel: Erreichbarkeit, ein Streifen mit dem Linkstatus jedes Ports und bei einem Router Betreiber, Verbindungstyp und Signal. Ein Klick öffnet die vollständige Detailansicht mit der Frontplatte, den digitalen Ein- und Ausgängen sowie den WAN-Adressen.
+- **Teltonika ports** - die Frontplatte eines einzelnen Geräts auf einer eigenen Kachel mit Link, Geschwindigkeit, Duplex und übertragenen Bytes je Port. Die Ports werden so dargestellt, wie sie auch auf der Hardware aufgedruckt sind: ungerade Nummern in der oberen Reihe, gerade darunter, Glasfaser-Käfige in einer eigenen Gruppe. Das Gerät wird über eine Auswahlliste gewählt, die der Adapter füllt. Ein Klick auf die Kachel öffnet denselben Detaildialog für dieses eine Gerät.
+- **Teltonika person** - eine Person der Anwesenheitserkennung, ausgewählt über den Namen, mit Foto oder Symbol, den Texten und Farben aus den Einstellungen, seit wann sie anwesend bzw. abwesend ist sowie der letzten Ankunft und Abfahrt. Ein Klick öffnet die Kommen-und-Gehen-Liste.
 
-Wenn eine Schreib-Community konfiguriert ist, kann ein Port über das Bedienfeld umgeschaltet werden. Ein Port mit aktiviertem PoE-Ausgang wird durch einen gelben Blitz dargestellt, der schwach leuchtet, solange kein Strom verbraucht wird. Der zugehörige Tooltip zeigt den Stromverbrauch an. Hierfür ist eine Webanmeldung erforderlich (siehe *PoE umschalten*), da SNMP keinen PoE-Verbrauch meldet. Die Detailansicht listet anschließend die PoE-Ports mit ihrer Beschreibung und ihrem Stromverbrauch auf, jeweils mit einem Schalter - im *Teltonika-Ports*-Widget nur dort, wo das Umschalten in den Einstellungen, wie bei den Ports selbst, erlaubt ist.
-Kachel und Detailansicht zeigen die LAN-Adresse neben der WAN-Adresse an. Eine WAN-Schnittstelle hat eine eigene Adresse, wenn das Netzwerkgerät denselben Namen trägt (`wan`).
+Ein Router zeigt zusätzlich seine **WAN-Schnittstellen** so an, wie mwan3 sie verfolgt: Name, Failover-Status (`online`, `standby`, `notracking`), ob die Schnittstelle aktiviert ist, und seit wann sie aktiv ist. Beachten Sie, dass die Adressspalte der WebUI hier kein Gegenstück hat: Über SNMP meldet mwan3 die Hosts, zu denen es Pings sendet, um eine Verbindung zu beurteilen, nicht die Adresse, die die Schnittstelle selbst besitzt. Die Adressen selbst finden Sie in `<device>.addresses`, benannt nach dem Netzwerkgerät (`wan`, `qmimux0`) und nicht nach der mwan3-Schnittstelle (`wan`, `mob1s1a1`).
 
-Die Widgets erkennen Geräte aus dem Objektbaum und nicht aus der Adapterkonfiguration, da MQTT-Router sich selbst ankündigen und SNMP-Geräte bei ihrer ersten Abfrage erscheinen.
+Wenn eine Write-Community konfiguriert ist, lässt sich ein Port über die Frontplatte schalten. Ein Port, dessen PoE-Ausgang eingeschaltet ist, trägt einen gelben Blitz, der blass wird, solange keine Leistung abgerufen wird, und sein Tooltipp nennt die aufgenommene Leistung. Dafür ist der Web-Login erforderlich (siehe _Switching PoE_), da SNMP überhaupt keine PoE-Daten liefert. Die Detailansicht listet dann die PoE-Ports mit Beschreibung und Leistung auf, jeweils mit einem Schalter. In der Widget-Komponente _Teltonika ports_ erscheinen diese Schalter nur dort, wo das Schalten in den Einstellungen erlaubt ist, genau wie bei den Ports selbst.
+Kachel und Detailansicht zeigen die LAN-Adresse neben der WAN-Adresse. Eine WAN-Schnittstelle zeigt ihre eigene Adresse, sofern das Netzwerkgerät denselben Namen trägt (`wan`).
+
+Die Widgets ermitteln die Geräte aus dem Objektbaum und nicht aus der Adapterkonfiguration, da sich MQTT-Router selbst ankündigen und SNMP-Geräte bei ihrer ersten Abfrage erscheinen.
 
 ### Widgets für vis-2
-Die gleichen beiden Ansichten sind als Widget-Set für **vis-2** (Set *Teltonika*) verfügbar:
 
-- **Teltonika-Geräte** - alle Geräte einer Instanz, als Zusammenfassung angezeigt (Geräte online, Port-Strips), als eins
+Die Geräteansichten und die Anwesenheitserkennung sind als Widget-Set für **vis-2** verfügbar (Set _Teltonika_):
 
-Entweder wird eine Kachel pro Gerät angezeigt oder die vollständigen Details jedes Geräts direkt im Widget. Durch Klicken auf die Zusammenfassung oder eine Kachel wird der Detaildialog geöffnet.
+- **Teltonika devices** - alle Geräte einer Instanz, dargestellt als Zusammenfassung (Anzahl der Geräte online, Port-Streifen), als eine Kachel pro Gerät oder mit der vollständigen Detailansicht jedes Geräts direkt im Widget. Ein Klick auf die Zusammenfassung oder eine Kachel öffnet den Detaildialog.
+- **Teltonika ports** - die Frontplatte eines Geräts, ausgewählt aus einer Liste der Geräte der Instanz, oder dessen vollständige Detailansicht innerhalb des Widgets.
+- **Person** - eine Person, ausgewählt über ihren Namen. Symbol, Bild und Text für anwesend und abwesend lassen sich frei wählen, ebenso die Farben. Angezeigt wird, seit wann die Person zu Hause bzw. unterwegs ist, wann sie zuletzt gekommen und gegangen ist, die Summen für heute und - sofern das Widget hoch genug ist - die letzten Kommen-und-Gehen-Vorgänge. Diese Daten stammen aus einer Historien-Instanz (history, sql, influxdb), sofern eine davon `present` protokolliert, andernfalls aus dem Datenpunkt `history` des Adapters. Über eine Schaltfläche in der Kopfzeile der Historie werden die Kommen-und-Gehen-Vorgänge der eingestellten Tage als CSV-Datei heruntergeladen, die Excel direkt öffnet (UTF-8, `;` als Trennzeichen, `,` in Englisch und Chinesisch). Mit der Option _Show Excel export_ lässt sich diese Schaltfläche ausblenden.
+- **Presence** - die Personen, optional nur einer Gruppe, nur die anwesenden oder die anwesenden zuerst, mit der Angabe, seit wann sie zu Hause bzw. unterwegs sind, sowie der Anzahl der Gäste.
 
-- **Teltonika-Anschlüsse** - die Frontblende eines Geräts, ausgewählt aus einer Liste der Geräte der Instanz, oder dessen vollständige
-
-Details innerhalb des Widgets.
-
-Das Umschalten von Ports und PoE über die Widgets ist standardmäßig deaktiviert und muss in den Widget-Einstellungen aktiviert werden.
+Das Schalten von Ports und PoE aus den Widgets ist standardmäßig deaktiviert und muss in den Einstellungen des Widgets aktiviert werden.
 
 ### Webkomponenten
-Die vier vis-2-Widgets existieren auch als Webkomponenten (`@iobroker/web-components`), aufgelistet in `common.webComponents`, für Hosts wie Aura, vis-2, admin und ioBroker.devices: `<iob-teltonika-devices>`, `<iob-teltonika-ports>`, `<iob-teltonika-person>` und `<iob-teltonika-presence>`. Jedes ist ein einzelnes Modul in `admin/webcomponents/` neben seinem Manifest; React wird vom Host bereitgestellt. Die Widgets übernehmen die Farben des Host-Themes, passen ihren Inhalt an das ihnen zugewiesene Feld an und schreiben nichts, solange sich der Host im Bearbeitungsmodus befindet. Die Person wird als Kanal ausgewählt `teltonika.<n>.presence.persons.<name>`, und ein Klick darauf zeigt die eingehenden und ausgehenden Daten in einem Dialog des Hosts an. Die Quellenangaben finden sich in `src-webcomponents/` (`npm run build:wc`).
 
-### Fallen
-Der Adapter kann SNMP-Traps empfangen. Aktivieren Sie diese Funktion im Reiter *SNMP* und legen Sie unter *Dienste → SNMP → Trap-Einstellungen* fest, auf welchen Host sich das Gerät bezieht. Beachten Sie, dass Port 162 unter Linux ein privilegierter Port ist; gegebenenfalls ist ein höherer Port erforderlich.
+Die vier vis-2-Widgets gibt es auch als Web-Komponenten (`@iobroker/web-components`), aufgeführt in `common.webComponents`, für Hosts wie Aura, vis-2, admin und ioBroker.devices: `<iob-teltonika-devices>`, `<iob-teltonika-ports>`, `<iob-teltonika-person>` und `<iob-teltonika-presence>`. Jede ist ein einzelnes Modul in `admin/webcomponents/` neben ihrem Manifest; React stellt der Host bereit. Sie übernehmen die Farben des Themes des Hosts, passen ihren Inhalt an die ihnen zugewiesene Box an und schreiben nichts, solange der Host im Bearbeitungsmodus ist. Die Person wird als Kanal `teltonika.<n>.presence.persons.<name>` ausgewählt, und ein Klick darauf zeigt die Kommen-und-Gehen-Vorgänge in einem Dialog des Hosts. Die Personen-Komponente bietet denselben Excel-Export wie das vis-2-Widget, sowohl in ihrer Historie als auch im Dialog. Die Quellen befinden sich in `src-webcomponents/` (`npm run build:wc`).
 
-Jede Benachrichtigung erscheint als `<device>.traps.<name>` mit dem Zeitpunkt des letzten Eingangs und `<device>.traps.last` mit der Bezeichnung der aktuellsten Benachrichtigung. Die meisten Teltonika-Benachrichtigungen deklarieren keine Nutzdaten - von den sieben von einem RUTC definierten Benachrichtigungen enthält nur `signalChangeNotification` Daten -, daher wird ein Trap aufgezeichnet und anschließend eine sofortige Abfrage des betreffenden Geräts ausgelöst, woraus die tatsächlichen Werte stammen. Ein TSW202 definiert überhaupt keine Traps.
+### Nachrichten für Skripte und KI-Agenten
 
-<!-- Platzhalter für die nächste Version (am Anfang der Zeile):
+`sendTo('teltonika.0', 'help', {})` beantwortet `{ help, commands }`: eine Beschreibung aller Nachrichten (`presence`, `teltonika:getDevices`, `teltonika:getWifiClients`, `network`, `scan`) und der Zustände, die umgeschaltet werden können (Ports und PoE). Sie ist für KI-Agenten (z. B. ioBroker.pi-agent) und Skriptautoren geschrieben; `commands` listet jede Nachricht mit `write: true`, wenn sie etwas verändert.
 
-### **IN BEARBEITUNG** -->
+### Traps
+
+Der Adapter kann auf SNMP-Traps lauschen. Aktivieren Sie dies im Reiter _SNMP_ und tragen Sie unter _Services → SNMP → Trap Settings_ dieses Gerät als Ziel ein, damit es an diesen Host sendet. Beachten Sie, dass Port 162 unter Linux privilegiert ist, weshalb gegebenenfalls ein höherer Port verwendet werden muss.
+
+Jede Benachrichtigung erscheint als `<device>.traps.<name>`, das den Zeitpunkt ihres letzten Eingangs enthält, und `<device>.traps.last` nennt die jeweils neueste. Die meisten Teltonika-Benachrichtigungen deklarieren keine Nutzdaten - von den sieben, die ein RUTC definiert, enthält nur `signalChangeNotification` etwas. Ein Trap wird daher aufgezeichnet und löst anschließend sofort eine Abfrage dieses Geräts aus, aus der die eigentlichen Werte stammen. Ein TSW202 definiert überhaupt keine Traps.
+
+<!--
+	Placeholder for the next version (at the beginning of the line):
+	### **WORK IN PROGRESS**
+-->
 
 ## Changelog
-
-### **WORK IN PROGRESS**
+### 1.4.0 (2026-12-10)
+* (@GermanBluefox) User and password of the MQTT server and the web login of every SNMP device can be taken from the central credential storage of ioBroker (Settings → Credentials). Requires admin 7.9.0 or newer
+* (@GermanBluefox) A router with a wrong MQTT login is reported once as a warning; its retries every few seconds are logged at debug level only, so they no longer flood the log
+* (@GermanBluefox) The channel of a person (`presence.persons.<name>`) shows the person as online or offline in the object tree of admin (`common.statusStates.onlineId`)
+* (@GermanBluefox) Widget "Person" (vis-2) and the web component `<iob-teltonika-person>`: the comings and goings can be exported as a CSV file for Excel, like in ioBroker.tr-064
+* (@GermanBluefox) Added the message "help": a description of all messages and switchable states for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
+* (@GermanBluefox) Added the tab "Network" to the instance settings: the router, the switches and every device at its switch port or in its Wi-Fi, as a graph or a table (ARP, BRIDGE-MIB and Wi-Fi stations over SNMP), like the mesh topology of ioBroker.tr-064; also as the message "network"
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
 
 ### 1.3.0 (2026-11-08)
@@ -223,11 +231,6 @@ Jede Benachrichtigung erscheint als `<device>.traps.<name>` mit dem Zeitpunkt de
 * (@GermanBluefox) Fixed the log being flooded with `received pubrel ... for unknown messageId`: a QoS 2 release is now always answered, which is what stops the router from repeating it
 * (@GermanBluefox) Removed the `retransmitInterval` and `retransmitCount` settings, which were read and never used, and gave an unreleased QoS 2 message an expiry instead of keeping it for the life of the connection
 * (@GermanBluefox) Fixed the build: the type declarations of net-snmp were missing, so 1.1.0 was never published
-
-### 1.0.1 (2026-09-23)
-* (iobroker-bot) Adapter requires node.js >= 22 now.
-* (@GermanBluefox) Added vis-2 widgets: overview of all devices and front panel of one device
-* (@GermanBluefox) Fixed the device manager widgets failing to load now and then with React error #527
 
 ## License
 

@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md":{"title":{"en":"inventwo Widgets for ioBroker vis 2.0"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md":{"title":{"en":"vis-2-widgets-inventwo — Documentation"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/themes.md":{"title":{"en":"Themes"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/themes.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/theme-customizer-widget.md":{"title":{"en":"Theme Customizer Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/theme-customizer-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/design-presets.md":{"title":{"en":"Presets"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/design-presets.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md":{"title":{"en":"Universal Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md":{"title":{"en":"Universal Widget — Interaction Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md":{"title":{"en":"Universal Widget — Content Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md":{"title":{"en":"Universal Widget — Styling and Shapes"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md":{"title":{"en":"Example View – Hexagonal Smart-Home Dashboard"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md":{"title":{"en":"Example View - Smart Home Dashboard (3x3 Grid)"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md":{"title":{"en":"Universal Widget – Design Examples"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md":{"title":{"en":"Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md":{"title":{"en":"Radial Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md":{"title":{"en":"Switch Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md":{"title":{"en":"Checkbox Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md":{"title":{"en":"Dropdown Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md":{"title":{"en":"Table Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md":{"title":{"en":"Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md":{"title":{"en":"Event Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md":{"title":{"en":"Marquee Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md":{"title":{"en":"Value List Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md":{"title":{"en":"Migrating inventwo vis-1 widgets"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md":{"title":{"en":"inventwo Widgets for ioBroker VIS 2 — User Guide"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md":{"title":{"en":"inventwo Widgets for ioBroker vis 2.0"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md":{"title":{"en":"vis-2-widgets-inventwo — Documentation"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/themes.md":{"title":{"en":"Themes"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/themes.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/theme-customizer-widget.md":{"title":{"en":"Theme Customizer Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/theme-customizer-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/design-presets.md":{"title":{"en":"Presets"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/design-presets.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md":{"title":{"en":"Universal Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md":{"title":{"en":"Universal Widget — Interaction Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md":{"title":{"en":"Universal Widget — Content Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md":{"title":{"en":"Universal Widget — Styling and Shapes"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md":{"title":{"en":"Example View – Hexagonal Smart-Home Dashboard"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md":{"title":{"en":"Example View - Smart Home Dashboard (3x3 Grid)"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md":{"title":{"en":"Universal Widget – Design Examples"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md":{"title":{"en":"Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md":{"title":{"en":"Radial Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md":{"title":{"en":"Switch Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md":{"title":{"en":"Checkbox Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md":{"title":{"en":"Dropdown Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md":{"title":{"en":"Table Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md":{"title":{"en":"Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md":{"title":{"en":"Event Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md":{"title":{"en":"Marquee Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md":{"title":{"en":"Value List Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md":{"title":{"en":"Migrating inventwo vis-1 widgets"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md":{"title":{"en":"inventwo Widgets for ioBroker VIS 2 — User Guide"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/effects-widget.md":{"title":{"en":"Effects Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/effects-widget.md"}}}
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/design-presets.md
 title: Voreinstellungen
-hash: srcHAYU6kYXHFfxUZKAEr95kg05+ceTSKsiGWC9ZmUQ=
+hash: sJsegK5L+fEqH6WD4K3MQoH89juJ7homKrmr+GjlYjw=
 ---
 > 🌐 **Englisch** | [Deutsch](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/blob/master/docs/de/design-presets.md)
 
@@ -143,14 +143,14 @@ Grundsätzlich sind Datenpunkte, Werte, Texte, Symbole, Bilder, Ansichten und Ak
 
 ### Universelles Widget
 
-| Übertragen                                                                                                                   | Nicht übertragen                                  |
-| ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| Farben, Rahmen, Schatten (inkl. zusätzlicher Ebenen), Abstände, Ecken, Form, Ausrichtung, Transparenz, Textstil              | Typ, Modus, Anzahl der Zustände und Zustandswerte |
-| Standardfarben und Zustandsfarben je Zustandsnummer, Inhaltsgröße und Spiegelung je Zustand                                  | Texte, Symbole, Bilder                            |
-| Hover- und Klick-Feedback (Farben, Dauer)                                                                                    | Ansichten, Aktionen, Passwörter/PINs              |
-| Inhaltsposition, Größe, Rotation, Spiegelung, Bildanpassung                                                                  | Inhaltstyp                                        |
-| Aussehen der Analoguhr, des Farbwählers und des Dialogs (Größe, Position, Hintergrund, Titel, Schließen-Schaltfläche, Ecken) | Inhalt des Dialogs (Ansicht)                      |
-| Layout getrennter Schaltflächen (Richtung, Größe, Abstand)                                                                   |                                                   |
+| Übertragen                                                                                                               | Nicht übertragen                                  |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
+| Farben, Rahmen, Schatten (inkl. zusätzlicher Ebenen), Abstände, Ecken, Form, Ausrichtung, Transparenz, Textstil          | Typ, Modus, Anzahl der Zustände und Zustandswerte |
+| Standardfarben und Zustandsfarben je Zustandsnummer, Inhaltsgröße und Spiegelung je Zustand                              | Texte, Symbole, Bilder                            |
+| Hover- und Klick-Feedback (Farben, Dauer)                                                                                | Ansichten, Aktionen, Passwörter/PINs              |
+| Inhaltsposition, Größe, Rotation, Spiegelung, Bildanpassung                                                              | Inhaltstyp                                        |
+| Aussehen der Uhren, des Farbwählers und des Dialogs (Größe, Position, Hintergrund, Titel, Schließen-Schaltfläche, Ecken) | Inhalt des Dialogs (Ansicht)                      |
+| Layout getrennter Schaltflächen (Richtung, Größe, Abstand)                                                               |                                                   |
 
 ### Schieberegler
 
@@ -168,27 +168,27 @@ Grundsätzlich sind Datenpunkte, Werte, Texte, Symbole, Bilder, Ansichten und Ak
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Start- und Endwinkel                                                   | Min, Max, Schrittweite                                                                                 |
 | Spur und Regler (Farben, Breite/Größe, Schatten)                       | Skalenintervall                                                                                        |
-| Größe und Farbe von Wert und Bezeichnung                               | Farbzonen selbst (Anzahl, aus Werten, Farben) - deren Schwellenwerte hängen von Min/Max ab             |
+| Größe und Farbe von Wert und Bezeichnung                               | Die Farbzonen selbst (Anzahl, Startwerte, Farben), da ihre Schwellenwerte von Min/Max abhängen         |
 | Skala (Skalenstriche, Nebenstriche, Beschriftungen, Farben) und Zeiger | Wertanzeige (Wert anzeigen, Dezimalstellen, Einheit, Bezeichnung, zweiter Datenpunkt, letzte Änderung) |
 | Färbemodus und Übergang der Farbzonen, Zonenfarbe für den Wert         | Nur lesbar                                                                                             |
 
 ### Schalten
 
-| Übernommen                                              | Nicht übernommen  |
+| Übertragen                                              | Nicht übertragen  |
 | ------------------------------------------------------- | ----------------- |
 | Spur und Regler (Farben aus/an, Größe, Ecken, Schatten) | Wahr/Falsch-Werte |
 | Textposition                                            | Texte             |
 
 ### Kontrollkästchen
 
-| Übernommen                             | Nicht übernommen  |
+| Übertragen                             | Nicht übertragen  |
 | -------------------------------------- | ----------------- |
 | Kastenfarbe, aktive Farbe, Kastengröße | Wahr/Falsch-Werte |
 | Textposition                           | Texte             |
 
 ### Runterfallen
 
-| Übernommen                                                                             | Nicht übernommen                                         |
+| Übertragen                                                                             | Nicht übertragen                                         |
 | -------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | Schriftgröße, Text, Hintergrund-, Hervorhebungs- und Rahmenfarben, Rahmenbreite, Ecken | Optionen (Zustandsliste und benutzerdefinierte Optionen) |
 | Titelstil (Schriftgröße, Farbe, Innenabstand, Hintergrund aus Bedingung)               | Hintergrundbedingungen                                   |
@@ -196,21 +196,21 @@ Grundsätzlich sind Datenpunkte, Werte, Texte, Symbole, Bilder, Ansichten und Ak
 
 ### Festzelt
 
-| Übernommen                                                             | Nicht übernommen                   |
+| Übertragen                                                             | Nicht übertragen                   |
 | ---------------------------------------------------------------------- | ---------------------------------- |
 | Richtung, Geschwindigkeit, Textwiederholung, Abstand, Hintergrundfarbe | Text                               |
 |                                                                        | Pause beim Überfahren mit der Maus |
 
 ### Werteliste
 
-| Übernommen                                                                                                | Nicht übernommen                  |
+| Übertragen                                                                                                | Nicht übertragen                  |
 | --------------------------------------------------------------------------------------------------------- | --------------------------------- |
 | Aufzählungszeichen-Typ, benutzerdefiniertes Aufzählungszeichen, Farbe und Abstand des Aufzählungszeichens | Manueller Text, Trennzeichen      |
 | Zeilenabstand, Innenabstand                                                                               | Kürzen, leere Einträge ignorieren |
 
 ### Tisch
 
-| Übernommen                                                                            | Nicht übernommen                                                                       |
+| Übertragen                                                                            | Nicht übertragen                                                                       |
 | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | Kopf- und Zeilenfarben (ungerade/gerade), Höhen von Kopf, Zeilen und Seitennavigation | Spalten und alle Spalteneinstellungen                                                  |
 | Kopf- und Zeilenlinien                                                                | Zeilenfarbbedingungen                                                                  |
@@ -219,7 +219,7 @@ Grundsätzlich sind Datenpunkte, Werte, Texte, Symbole, Bilder, Ansichten und Ak
 
 ### Kalender
 
-| Übernommen                                                                      | Nicht übernommen                                           |
+| Übertragen                                                                      | Nicht übertragen                                           |
 | ------------------------------------------------------------------------------- | ---------------------------------------------------------- |
 | Farben von Kopf, Wochentagen, Tagen, ausgewähltem Tag, heute und Kalenderwochen | Format, Nur-Lesen, vergangene/zukünftige Tage deaktivieren |
 | Tagesgröße, Ecken, Schatten des ausgewählten Tages                              | Navigation, erster Wochentag, Anzeige der Kalenderwochen   |
@@ -227,7 +227,7 @@ Grundsätzlich sind Datenpunkte, Werte, Texte, Symbole, Bilder, Ansichten und Ak
 
 ### Veranstaltungskalender
 
-| Übernommen                                                                   | Nicht übernommen                                                                               |
+| Übertragen                                                                   | Nicht übertragen                                                                               |
 | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | Kopf (Text und Schaltflächen), Wochentage, Tage, Wochenenden, Kalenderwochen | Farbregeln                                                                                     |
 | Anzeige für heute und jetzt                                                  | Kalenderquellen und Legende                                                                    |

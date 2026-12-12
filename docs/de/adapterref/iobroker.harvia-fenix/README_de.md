@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.harvia-fenix/README_de.md
 title: ioBroker.harvia-fenix
-hash: 4yr81aR+Rsj8KhGs4ME5gn+ndd6qxAnTPVPOHKvK6W0=
+hash: ps9F8p1ZpCsbfB4JcBV+6K+YjqHPMQKfNbnL4MCEnco=
 ---
 ![Downloads](https://img.shields.io/npm/dm/iobroker.harvia-fenix.svg)
 ![node](https://img.shields.io/node/v/iobroker.harvia-fenix.svg)
@@ -133,47 +133,48 @@ Danach steuert das Gast-Konto die Sauna dauerhaft und zuverlässig an!
 
 ### Verfügbare Datenpunkte
 
-| Datenpunkt                      | Typ             | Rolle                 | Zugriff         | Beschreibung                                                                                                                                                       |
-| ------------------------------- | --------------- | --------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `info.connection`               | boolescher Wert | `indicator`           | Nur Lesen       | Verbindungsstatus des Adapters zur MyHarvia-Cloud.                                                                                                                 |
-| `info.minTemp`                  | Nummer          | `value.temperature`   | Nur Lesen       | Mindest-Zieltemperaturgrenze (`40 °C`).                                                                                                                            |
-| `info.maxTemp`                  | Nummer          | `value.temperature`   | Nur Lesen       | Maximal-Zieltemperaturgrenze (`110 °C`).                                                                                                                           |
-| `info.avgHeatingRate`           | Nummer          | `value`               | Nur Lesen       | Gelerntes durchschnittliche Aufheizrate in °C pro Minute (`°C/min`).                                                                                               |
-| `info.heatingAnomaly`           | boolescher Wert | `indicator`           | Nur Lesen       | Wechselt auf `true`, wenn die aktuelle Heizleistung deutlich vom historischen Durchschnitt abweicht (zu langsam oder zu schnell).                                  |
-| `info.heatingAnomalyType`       | Zeichenkette    | `text`                | Nur Lesen       | Art der Anomalie: `'none'` (Normalbetrieb), `'too_slow'` (< 50 % des Schnitts) oder `'too_fast'` (> 180 % des Schnitts).                                           |
-| `info.heatingAnomalyDesc`       | Zeichenkette    | `text`                | Nur Lesen       | Klartext-Diagnose und empfohlene Prüfschritte für Visualisierungen oder Benachrichtigungen.                                                                        |
-| `estimatedHeatingTimeRemaining` | Nummer          | `value.interval`      | Nur Lesen       | Verbleibende Aufheizzeit in Minuten bis zur Zieltemperatur (`min`).                                                                                                |
-| `online`                        | boolescher Wert | `indicator.reachable` | Nur Lesen       | Verbindungsstatus der Steuereinheit zur Cloud.                                                                                                                     |
-| `doorSafety`                    | boolescher Wert | `indicator.safety`    | Nur Lesen       | Status der Türsicherung (z. B. `true`, wenn die Tür sicher geschlossen ist).                                                                                       |
-| `remoteControl`                 | boolescher Wert | `indicator`           | Nur Lesen       | Status der Fernstart-Bereitschaft. Wenn `false`, ist das Starten des Ofens aus der Ferne (über den Adapter) blockiert.                                             |
-| `errorMsg`                      | Zeichenkette    | `text`                | Nur Lesen       | Aktuelle Fehlermeldungen oder Statustexte des Ofens.                                                                                                               |
-| `heatOn`                        | boolescher Wert | `switch.power`        | Lesen/Schreiben | Hauptschalter, um den Saunaofen EIN (`true`) oder AUS (`false`) zu schalten.                                                                                       |
-| `heaterPower`                   | Nummer          | `value.power`         | Nur Lesen       | _Hinweis:_ Dieses Objekt wird von der API bereitgestellt, liefert aber derzeit oft `0 kW` (nicht ausgefüllt). Es ist vermutlich für zukünftige Updates reserviert. |
-| `lightOn`                       | boolescher Wert | `switch.light`        | Lesen/Schreiben | Schalter für die integrierte Saunabeleuchtung.                                                                                                                     |
-| `fanOn`                         | boolescher Wert | `switch`              | Lesen/Schreiben | Schalter für den Saunalüfter bzw. die Zweitbeleuchtung.                                                                                                            |
-| `maxDuration`                   | Nummer          | `level.timer`         | Lesen/Schreiben | Maximale Heizdauer für die Saunasitzung in Minuten (`min`).                                                                                                        |
-| `panelTemp`                     | Nummer          | `value.temperature`   | Nur Lesen       | Temperaturmesswert direkt an der physischen Steuereinheit / Panel.                                                                                                 |
-| `targetTemp`                    | Nummer          | `level.temperature`   | Lesen/Schreiben | Zieltemperatur-Sollwert für die Saunakabine (z. B. `90 °C`).                                                                                                       |
-| `temp`                          | Nummer          | `value.temperature`   | Nur Lesen       | Die aktuelle Umgebungstemperatur in der Saunakabine (z. B. `17 °C`).                                                                                               |
-| `readyNotified10Min`            | boolescher Wert | `indicator`           | Nur Lesen       | Wird `true`, wenn die Sauna noch ca. 10 Minuten von der Zieltemperatur entfernt ist (13°C unter Ziel).                                                             |
-| `targetReachedNotified`         | boolescher Wert | `indicator`           | Nur Lesen       | Wird `true`, wenn die Sauna die eingestellte Zieltemperatur erfolgreich erreicht hat.                                                                              |
-| `totalBathingHours`             | Nummer          | `value.number`        | Nur Lesen       | Historische kumulierte Betriebsstunden der Saunanutzung (`h`).                                                                                                     |
-| `totalOperatingHours`           | Nummer          | `value.hours`         | Nur Lesen       | Gesamte Betriebsstunden des Systems (`h`).                                                                                                                         |
-| `totalSessions`                 | Nummer          | `value.count`         | Nur Lesen       | Zähler für die Gesamtzahl der durchgeführten Heizvorgänge.                                                                                                         |
-| `readyAt`                       | Zeichenkette    | `text`                | Nur Lesen       | Geschätzte Uhrzeit der Fertigstellung (z. B. `17:57`).                                                                                                             |
-| `readyAtMessage`                | Zeichenkette    | `text`                | Nur Lesen       | Lesbare Bereitschafts-Statusmeldung (z. B. `Ready at 17:57 if turned on now`).                                                                                     |
-| `timeToTargetFormatted`         | Zeichenkette    | `text`                | Nur Lesen       | Formatierte verbleibende Aufheizzeit (z. B. `39 min 30 sec`).                                                                                                      |
-| `heatingCurve`                  | Zeichenkette    | `json`                | Nur Lesen       | JSON-Array der Stützstellen-Aufheizzeiten pro 10°C-Intervall für VIS/Diagramme.                                                                                    |
-| `profiles`                      | Zeichenkette    | `json`                | Nur Lesen       | JSON-Array der verfügbaren Saunaprofile (z. B. Cozy, etc.).                                                                                                        |
-| `activeProfile`                 | Nummer          | `level`               | Lesen/Schreiben | Index des aktuell aktiven Saunaprofils (`0` = mild, `1` = gemütlich `2` (heiß).                                                                                    |
-| `events.lastEvent`              | Zeichenkette    | `text`                | Nur Lesen       | Code oder Bezeichner des letzten Ereignisses aus dem Harvia Events Service.                                                                                        |
-| `events.lastEventType`          | Zeichenkette    | `text`                | Nur Lesen       | Kategorie des letzten Ereignisses (`SAFETY`, `ERROR`, `SYSTEM` usw.).                                                                                              |
-| `events.lastEventSeverity`      | Zeichenkette    | `text`                | Nur Lesen       | Schweregrad des letzten Ereignisses (`info`, `warn`, `error`, `critical`).                                                                                         |
-| `events.lastEventMessage`       | Zeichenkette    | `text`                | Nur Lesen       | Lesbare Beschreibung oder Klartextmeldung des letzten Ereignisses.                                                                                                 |
-| `events.lastEventTime`          | Zeichenkette    | `date`                | Nur Lesen       | ISO-Zeitstempel des letzten Ereignisses.                                                                                                                           |
-| `events.safetyTripped`          | boolescher Wert | `sensor.alarm`        | Nur Lesen       | Zeigt an, ob eine aktive Sicherheitsabschaltung oder Unterbrechung vorliegt.                                                                                       |
-| `events.safetyReason`           | Zeichenkette    | `text`                | Nur Lesen       | Grund / Ursache der aktiven Sicherheitsauslösung.                                                                                                                  |
-| `events.history`                | Zeichenkette    | `json`                | Nur Lesen       | JSON-Array mit den letzten Ereignissen (bis zu 15 Einträge).                                                                                                       |
+| Datenpunkt                      | Typ             | Rolle                           | Zugriff         | Beschreibung                                                                                                                                                       |
+| ------------------------------- | --------------- | ------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `info.connection`               | boolescher Wert | `indicator`                     | Nur Lesen       | Verbindungsstatus des Adapters zur MyHarvia-Cloud.                                                                                                                 |
+| `info.minTemp`                  | Nummer          | `value.temperature`             | Nur Lesen       | Mindest-Zieltemperaturgrenze (`40 °C`).                                                                                                                            |
+| `info.maxTemp`                  | Nummer          | `value.temperature`             | Nur Lesen       | Maximal-Zieltemperaturgrenze (`110 °C`).                                                                                                                           |
+| `info.avgHeatingRate`           | Nummer          | `value`                         | Nur Lesen       | Gelerntes durchschnittliche Aufheizrate in °C pro Minute (`°C/min`).                                                                                               |
+| `info.heatingAnomaly`           | boolescher Wert | `indicator`                     | Nur Lesen       | Wechselt auf `true`, wenn die aktuelle Heizleistung deutlich vom historischen Durchschnitt abweicht (zu langsam oder zu schnell).                                  |
+| `info.heatingAnomalyType`       | Zeichenkette    | `text`                          | Nur Lesen       | Art der Anomalie: `'none'` (Normalbetrieb), `'too_slow'` (< 50 % des Schnitts) oder `'too_fast'` (> 180 % des Schnitts).                                           |
+| `info.heatingAnomalyDesc`       | Zeichenkette    | `text`                          | Nur Lesen       | Klartext-Diagnose und empfohlene Prüfschritte für Visualisierungen oder Benachrichtigungen.                                                                        |
+| `estimatedHeatingTimeRemaining` | Nummer          | `value.interval`                | Nur Lesen       | Verbleibende Aufheizzeit in Minuten bis zur Zieltemperatur (`min`).                                                                                                |
+| `online`                        | boolescher Wert | `indicator.reachable`           | Nur Lesen       | Verbindungsstatus der Steuereinheit zur Cloud.                                                                                                                     |
+| `unreach`                       | boolescher Wert | `indicator.maintenance.unreach` | Nur Lesen       | Invertierter Erreichbarkeitsstatus (`true` wenn offline) für ioBroker type-detector / Matter / IoT.                                                                |
+| `doorSafety`                    | boolescher Wert | `indicator.safety`              | Nur Lesen       | Status der Türsicherung (z. B. `true`, wenn die Tür sicher geschlossen ist).                                                                                       |
+| `remoteControl`                 | boolescher Wert | `indicator`                     | Nur Lesen       | Status der Fernstart-Bereitschaft. Wenn `false`, ist das Starten des Ofens aus der Ferne (über den Adapter) blockiert.                                             |
+| `errorMsg`                      | Zeichenkette    | `text`                          | Nur Lesen       | Aktuelle Fehlermeldungen oder Statustexte des Ofens.                                                                                                               |
+| `heatOn`                        | boolescher Wert | `switch.power`                  | Lesen/Schreiben | Hauptschalter, um den Saunaofen EIN (`true`) oder AUS (`false`) zu schalten.                                                                                       |
+| `heaterPower`                   | Nummer          | `value.power`                   | Nur Lesen       | _Hinweis:_ Dieses Objekt wird von der API bereitgestellt, liefert aber derzeit oft `0 kW` (nicht ausgefüllt). Es ist vermutlich für zukünftige Updates reserviert. |
+| `lightOn`                       | boolescher Wert | `switch.light`                  | Lesen/Schreiben | Schalter für die integrierte Saunabeleuchtung.                                                                                                                     |
+| `fanOn`                         | boolescher Wert | `switch`                        | Lesen/Schreiben | Schalter für den Saunalüfter bzw. die Zweitbeleuchtung.                                                                                                            |
+| `maxDuration`                   | Nummer          | `level.timer`                   | Lesen/Schreiben | Maximale Heizdauer für die Saunasitzung in Minuten (`min`).                                                                                                        |
+| `panelTemp`                     | Nummer          | `value.temperature`             | Nur Lesen       | Temperaturmesswert direkt an der physischen Steuereinheit / Panel.                                                                                                 |
+| `targetTemp`                    | Nummer          | `level.temperature`             | Lesen/Schreiben | Zieltemperatur-Sollwert für die Saunakabine (z. B. `90 °C`).                                                                                                       |
+| `temp`                          | Nummer          | `value.temperature`             | Nur Lesen       | Die aktuelle Umgebungstemperatur in der Saunakabine (z. B. `17 °C`).                                                                                               |
+| `readyNotified10Min`            | boolescher Wert | `indicator`                     | Nur Lesen       | Wird `true`, wenn die Sauna noch ca. 10 Minuten von der Zieltemperatur entfernt ist (13°C unter Ziel).                                                             |
+| `targetReachedNotified`         | boolescher Wert | `indicator`                     | Nur Lesen       | Wird `true`, wenn die Sauna die eingestellte Zieltemperatur erfolgreich erreicht hat.                                                                              |
+| `totalBathingHours`             | Nummer          | `value.number`                  | Nur Lesen       | Historische kumulierte Betriebsstunden der Saunanutzung (`h`).                                                                                                     |
+| `totalOperatingHours`           | Nummer          | `value.hours`                   | Nur Lesen       | Gesamte Betriebsstunden des Systems (`h`).                                                                                                                         |
+| `totalSessions`                 | Nummer          | `value.count`                   | Nur Lesen       | Zähler für die Gesamtzahl der durchgeführten Heizvorgänge.                                                                                                         |
+| `readyAt`                       | Zeichenkette    | `text`                          | Nur Lesen       | Geschätzte Uhrzeit der Fertigstellung (z. B. `17:57`).                                                                                                             |
+| `readyAtMessage`                | Zeichenkette    | `text`                          | Nur Lesen       | Lesbare Bereitschafts-Statusmeldung (z. B. `Ready at 17:57 if turned on now`).                                                                                     |
+| `timeToTargetFormatted`         | Zeichenkette    | `text`                          | Nur Lesen       | Formatierte verbleibende Aufheizzeit (z. B. `39 min 30 sec`).                                                                                                      |
+| `heatingCurve`                  | Zeichenkette    | `json`                          | Nur Lesen       | JSON-Array der Stützstellen-Aufheizzeiten pro 10°C-Intervall für VIS/Diagramme.                                                                                    |
+| `profiles`                      | Zeichenkette    | `json`                          | Nur Lesen       | JSON-Array der verfügbaren Saunaprofile (z. B. Cozy, etc.).                                                                                                        |
+| `activeProfile`                 | Nummer          | `level`                         | Lesen/Schreiben | Index des aktuell aktiven Saunaprofils (`0` = mild, `1` = gemütlich `2` (heiß).                                                                                    |
+| `events.lastEvent`              | Zeichenkette    | `text`                          | Nur Lesen       | Code oder Bezeichner des letzten Ereignisses aus dem Harvia Events Service.                                                                                        |
+| `events.lastEventType`          | Zeichenkette    | `text`                          | Nur Lesen       | Kategorie des letzten Ereignisses (`SAFETY`, `ERROR`, `SYSTEM` usw.).                                                                                              |
+| `events.lastEventSeverity`      | Zeichenkette    | `text`                          | Nur Lesen       | Schweregrad des letzten Ereignisses (`info`, `warn`, `error`, `critical`).                                                                                         |
+| `events.lastEventMessage`       | Zeichenkette    | `text`                          | Nur Lesen       | Lesbare Beschreibung oder Klartextmeldung des letzten Ereignisses.                                                                                                 |
+| `events.lastEventTime`          | Zeichenkette    | `date`                          | Nur Lesen       | ISO-Zeitstempel des letzten Ereignisses.                                                                                                                           |
+| `events.safetyTripped`          | boolescher Wert | `sensor.alarm`                  | Nur Lesen       | Zeigt an, ob eine aktive Sicherheitsabschaltung oder Unterbrechung vorliegt.                                                                                       |
+| `events.safetyReason`           | Zeichenkette    | `text`                          | Nur Lesen       | Grund / Ursache der aktiven Sicherheitsauslösung.                                                                                                                  |
+| `events.history`                | Zeichenkette    | `json`                          | Nur Lesen       | JSON-Array mit den letzten Ereignissen (bis zu 15 Einträge).                                                                                                       |
 
 ---
 
@@ -264,6 +265,9 @@ _Hinweis: Diese Zustände werden automatisch aktiviert `false` zurückgesetzt, w
 
 ### **IN BEARBEITUNG**
 
+### 1.3.0 (2026-12-10)
+
+- (meistermopper) Datenpunkt unreach (indicator.maintenance.unreach) ergänzt (#108)
 - (meistermopper) Dependency-Overrides für Dependabot-Alerts aktualisiert
 - (meistermopper) node-forge Override auf ^1.4.3 aktualisiert (Dependabot)
 - (meistermopper) Weblate-Badge in README ergänzt und deutsche i18n synchronisiert
@@ -290,13 +294,6 @@ _Hinweis: Diese Zustände werden automatisch aktiviert `false` zurückgesetzt, w
 
 - (meistermopper) Flackern von remoteControl bei Push-Messwert-Updates behoben
 - (meistermopper) Standard-Zuordnung für activeProfile (0=mild, 1=cozy, 2=hot) dokumentiert
-
-### 1.1.0 (2026-09-17)
-
-- (meistermopper) Events & Safety Hub mit eigenem events-Channel und Datenpunkten
-- (meistermopper) Sicherheits-Erkennung, Alarm-Indikatoren und Ereignisverlauf hinzugefügt
-- (meistermopper) Endpunkt activeProfile auf PATCH /devices/profile korrigiert
-- (meistermopper) Saunaprofile (profiles, activeProfile) in Dokumentation erläutert
 
 ---
 

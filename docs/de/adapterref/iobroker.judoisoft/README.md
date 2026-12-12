@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.judoisoft/README.md
 title: ioBroker.judoisoft
-hash: Pr1zFOwZycPiKx7Q5lHvjEASQQOGmFpgDw0rAjRtGY0=
+hash: YLB2QIxBJdKd+ZKMqmgfZHSWuRYVFSbzu5wVe4jUIQs=
 ---
 ![Logo](../../../en/adapterref/iobroker.judoisoft/admin/judo.png)
 
@@ -22,17 +22,19 @@ Ein kleiner Auszug aus den Befehlsoptionen:
 
 ![Möglichkeiten](https://github.com/arteck/iobroker.judoisoft/blob/master/doku/datenpunkte.png)
 
-Verfügbare Einstellungen:
+### Geräte konfigurieren
 
-![Möglichkeiten](https://github.com/arteck/iobroker.judoisoft/blob/master/doku/settings.png)
+Beim ersten Start nach einem Upgrade importiert der Adapter die vorhandenen Einstellungen in den Geräte-Manager als **Standardgerät**. Bearbeiten Sie dieses Gerät im Geräte-Manager. Seine Datenpunkte verwenden ihre bestehenden IDs, z. B. `judoisoft.0.Date` im REST-API-Modus.
 
-Bei Geräten mit dem neuen JUDO-Konnektivitätsmodul aktivieren Sie `REST API (connectivity module)` in den Instanzeinstellungen. Dies verwendet die lokale Schnittstelle. `http://<ip>/api/rest/...` (Basisauthentifizierung). (Standardbenutzername/Passwort: 'admin' / 'Connectivity')
+Öffnen Sie bei laufender Instanz die Adaptereinstellungen, um auf den Geräte-Manager zuzugreifen. Wählen Sie **Gerät hinzufügen** und legen Sie eine stabile Geräte-ID fest, z. B. `workshop`, um Objekte wie `judoisoft.0.workshop.Date` zu erstellen. Der Geräte-Manager setzt ioBroker Admin 7.8.20 oder neuer voraus.
 
-Die Cloud-Anmeldung hat Vorrang: Wenn sie aktiviert ist, wird die REST-API-Option ausgeblendet und ignoriert.
+Jedes Gerät hat sein eigenes Abfrageintervall und eigene Zugangsdaten. Geben Sie bei einem lokalen Gerät dessen IP-Adresse oder Hostnamen ein. Aktivieren Sie **REST API** für das neue JUDO-Konnektivitätsmodul, das Basic Auth unter `http://<ip>/api/rest/...` verwendet und standardmäßig `admin` / `Connectivity` nutzt. Bei Cloud-Geräten aktivieren Sie **Cloud-Anmeldung** und geben den nullbasierten Geräteindex in Ihrem Cloud-Konto ein. Die Cloud-Anmeldung hat Vorrang, wenn beide Optionen aktiviert sind.
+
+`judoisoft.0.info.connection` folgt dem Standardgerät, sofern eines konfiguriert ist. Andernfalls meldet er, ob ein Gerät verbunden ist. Jedes weitere Gerät meldet seine eigene Verbindung unter `judoisoft.0.<device>.info.connection`.
 
 ### MCP und Agenten-Hilfe
 
-Der Adapter kündigt `common.supportedMessages.help` an. Agenten wie pi-agent können `adapter_help` verwenden, um die Telemetriedaten und Steuerungsmöglichkeiten der Instanz für ihren konfigurierten Verbindungsmodus zu ermitteln. Skripte können dieselbe Hilfe über den Message-Bus von ioBroker abfragen. Ersetzen Sie `judoisoft.0` durch die Instanz, die Sie abfragen möchten.
+Der Adapter macht `common.supportedMessages.help` bekannt. Agenten wie pi-agent können `adapter_help` verwenden, um die Datenpunktpfade, Telemetrie und Steuerungen für jedes konfigurierte Gerät zu ermitteln. Skripte können dieselbe Hilfe über den ioBroker-Nachrichtenbus abfragen. Ersetzen Sie `judoisoft.0` durch die Instanz, die Sie abfragen möchten.
 
 ```javascript
 sendTo('judoisoft.0', 'help', {}, response => log(response.help));
@@ -41,6 +43,13 @@ sendTo('judoisoft.0', 'help', {}, response => log(response.help));
 Die schreibgeschützte Antwort enthält eine `help`-Zeichenkette und ein `commands`-Array mit `{ command: 'help', write: false }`. Gerätesteuerungen verwenden Datenpunkt-Schreibvorgänge mit `ack: false`.
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+
+- Manage multiple JUDO devices in one instance through ioBroker Device Manager. Each device has its own cloud, local, or REST API connection settings and polling interval.
+- Import existing settings automatically as an editable default device. It keeps root-level IDs such as `judoisoft.0.Date`. Additional devices use IDs such as `judoisoft.0.workshop.Date`.
+- Require ioBroker Admin 7.8.20 or newer.
+
 ### 1.1.7 (2026-09-09)
 - try fix release
 - Add Node.js 26 to CI test matrix - #218

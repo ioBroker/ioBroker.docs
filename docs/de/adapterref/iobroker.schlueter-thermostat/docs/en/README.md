@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.schlueter-thermostat/docs/en/README.md
 title: ioBroker.schlueter-thermostat
-hash: XnY6IN/2N+eKAecMb7+dhlDZ7cFG3wUCadTklIJWN0g=
+hash: dX2X0Jyceqgbe1zF/tTSBwdAZ1LuGvSktVPSnaw+Zzo=
 ---
 # ioBroker.schlueter-thermostat
 
@@ -137,15 +137,15 @@ Befehle durchlaufen denselben Prozess `apply.<mode>.*` Der Status entspricht dem
 
 Pro Thermostat: `groups.<group>.thermostats.<thermostat>`
 
-| Bereich      | Staaten                                                                                                                                    |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Status       | `online`, `heating`, `connection` (Cloud / Relay / lokal), `regulationMode`, `thermostatName`, `softwareVersion`                           |
-| Temperaturen | `temperature.room`, `temperature.floor`                                                                                                    |
-| Sollwerte    | `setpoint.active`, `setpoint.manual`, `setpoint.comfort`, `setpoint.frostProtection`                                                       |
-| Endzeit      | `endTime.comfort`, `endTime.boost` (Thermostat-Ortszeit)                                                                                   |
-| Urlaub       | `vacation.enabled`, `.begin`, `.end`, `.temperature`                                                                                       |
-| Zeitplan     | `schedule.day1` (Montag) …`day7`, jede `event0…5`                                                                                          |
-| Energie      | `energy.value0…` (Cloud); auch mit lokaler Steuerung `energy.estimatedToday` /`estimatedTotal` (Aufheizzeit × Last) und `energy.loadWatts` |
+| Bereich      | Staaten                                                                                                                                                  |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Status       | `online`, `unreachable` (Umkehrung von `online`), `heating`, `connection` (Cloud / Relay / lokal), `regulationMode`, `thermostatName`, `softwareVersion` |
+| Temperaturen | `temperature.room`, `temperature.floor`                                                                                                                  |
+| Sollwerte    | `setpoint.active`, `setpoint.manual`, `setpoint.comfort`, `setpoint.frostProtection`                                                                     |
+| Endzeit      | `endTime.comfort`, `endTime.boost` (Thermostat-Ortszeit)                                                                                                 |
+| Urlaub       | `vacation.enabled`, `.begin`, `.end`, `.temperature`                                                                                                     |
+| Zeitplan     | `schedule.day1` (Montag) …`day7`, jede `event0…5`                                                                                                        |
+| Energie      | `energy.value0…` (Cloud); auch mit lokaler Steuerung `energy.estimatedToday` /`estimatedTotal` (Aufheizzeit × Last) und `energy.loadWatts`               |
 
 **Steuerung** nur über die Anwendungsordner: Werte unter `apply.<mode>.*` dann setzen `apply.<mode>.apply` Zu `true` Die
 

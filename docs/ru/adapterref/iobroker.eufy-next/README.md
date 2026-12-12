@@ -1,0 +1,136 @@
+---
+translatedFrom: de
+translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
+editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.eufy-next/README.md
+title: ioBroker.eufy-next - Описание на немецком языке
+hash: SsG20LGZTVai5npDzwblsspAjIjQBDpAPl+tKnYNsyg=
+---
+# ioBroker.eufy-next – Немецкое описание
+
+Адаптер для устройств **Anker eufy** (камеры, дверные звонки, HomeBase, замки, датчики, клавиатуры, роботы-пылесосы,
+роботы-газонокосилки, лампы) на основе [`@mega-yfue/eufy-sdk`](https://github.com/mega-yfue/eufy-sdk) и актуального
+облака eufy v6. Производитель: [eufy (Anker Innovations)](https://www.eufy.com/). Полное описание приведено в
+английском [README](https://github.com/Exc3pt10n/ioBroker.eufy-next/blob/main/README.md).
+
+> Независимый, неофициальный проект - не связан с Anker Innovations или eufy.
+
+## Доступность
+
+Адаптер распространяется через npm как `iobroker.eufy-next` и (пока) не входит в официальный репозиторий ioBroker.
+Если вы устанавливали его раньше из GitHub, установите его один раз заново из npm; настройки и объекты сохранятся.
+
+## Обстановка
+
+1. Укажите e-mail, пароль и код страны (например, `DE`) вашей учетной записи eufy. Лучше создать вторую учетную запись eufy,
+   поделиться с ней устройствами в приложении eufy и использовать именно её - тогда адаптер никогда не выйдет из вашего телефона.
+2. Запустите экземпляр. При первом входе eufy отправляет **код подтверждения** (по e-mail или SMS, на выбор). Введите его на вкладке
+   **Вход (2FA / Captcha)** в настройках экземпляра и нажмите _Отправить код_ (или запишите его в
+   `eufy-next.0.auth.verifyCode`). Во время входа **не сохраняйте** настройки, иначе экземпляр перезапустится и код станет недействительным.
+3. Если требуется captcha, она появится на той же вкладке (и в `info.captchaImage`).
+
+Сессия сохраняется в каталоге данных экземпляра; при последующих перезапусках 2FA не требуется.
+
+## Точки данных
+
+Все устройства появляются в `eufy-next.0.<Seriennummer>` с теми состояниями, которые SDK предлагает для данного устройства
+(например, `camera.nightVision`, `battery.level`, `arming.mode`, `light.brightness`):
+
+- **Доступность:** `info.available` (`true` = доступно) и наоборот `info.unreachable` (`true` = недоступно,
+  роль `indicator.maintenance.unreach`).
+- **Значения** обновляются в реальном времени; доступные для записи значения при установке (без `ack`) запускают команду.
+- **События** (движение, человек, звонок, тревога ...) находятся в `events.<name>.triggered`, `lastTriggered`, `payload`.
+- **Снимки** с камер: `snapshot.url` (файл), `snapshot.dataUrl` (для `<img src>`), обновляются при событиях
+  с миниатюрой. Для этого в приложении eufy выберите тип уведомления _с миниатюрой_.
+- **Прямая трансляция:** нажмите `livestream.start`. Как только плеер получит данные с камеры, `livestream.active` меняется на
+  `true`, а `livestream.url` содержит страницу плеера (go2rtc, порт 1984). Если запуск не удался, причина указана в
+  `livestream.error`. Камеры с аккумулятором передают звук только порциями; паузы адаптер заполняет тишиной,
+  иначе изображение в браузере останется черным. С отключенной опцией _Прямая трансляция со звуком_ передается только изображение.
+  Трансляция завершается по достижении максимальной длительности (по умолчанию 120 с), так как камеры с аккумулятором разряжаются при стриминге. Порт плеера
+  используйте только в домашней сети и не пробрасывайте его в интернет. С опцией _Слушать адрес_ можно ограничить go2rtc одним
+  адресом хоста (по умолчанию `0.0.0.0` = все интерфейсы).
+- **Станция:** `station.reboot` перезапускает HomeBase или камеру без HomeBase; `station.p2pConnected` показывает
+  открытую P2P-сессию (`false` - обычное состояние покоя).
+- **Пресеты PTZ** (`ptz.presetGoto`...), поворот на 360° (`ptz.rotate360`) и отслеживание движения (`ptz.motionTracking`), **быстрые ответы** дверного звонка (`doorbell.quickResponse`), а также
+  `sendTo` с `listActions` / `callAction` для скриптов.
+
+## Changelog
+
+<!--
+    Placeholder for the next version (at the beginning of the line):
+    ### **WORK IN PROGRESS**
+-->
+
+### 0.9.0 (2026-12-09)
+
+- (Exc3pt10n) New state `info.unreachable` (role `indicator.maintenance.unreach`) next to `info.available`, as the
+  ioBroker type detector expects
+- (Exc3pt10n) Livestream: the ports of the player, RTSP and WebRTC (TCP and UDP) are declared in js-controller's
+  used-resources registry (js-controller with that feature; older versions are unaffected)
+- (Exc3pt10n) Signal strength states (`link.rssi`, `camera.wifiRssi`, …) use the role `value.rssi`
+- (Exc3pt10n) The German documentation moved from `docs/de/` to `doc/de/` and is listed in `common.docs`
+
+### 0.8.0 (2026-12-08)
+
+- (Exc3pt10n) Livestream: new option *Listen on address* (`bind`) to restrict the player, RTSP and WebRTC to one
+  address of the host
+- (Exc3pt10n) The player's web server settings use the ioBroker standard names `port`, `secure`, `certPublic` and
+  `certPrivate`; existing settings are carried over automatically on the first start
+- (Exc3pt10n) A failed verification code or captcha answer is no longer written to the log
+- (Exc3pt10n) Object ids from cloud names keep only letters, digits, `_` and `-`
+- (Exc3pt10n) Roles: `info.model` / `info.modelName` use `info.model`, `station.p2pConnected` uses `indicator`
+
+### 0.7.1 (2026-12-03)
+
+- (Exc3pt10n) `snapshot.refreshLive` stores the live picture again: the SDK returns it together with its size, and the
+  adapter discarded it silently. A snapshot call that returns no image is now logged as a warning
+
+### 0.7.0 (2026-12-03)
+
+- (Exc3pt10n) Uses `@mega-yfue/eufy-sdk` 0.6. The object tree follows the SDK's new device descriptions:
+- (Exc3pt10n) New: `link.lastSeen` / `link.rssi` (check-in and signal), `ptz.motionTracking` and `ptz.rotate360` on pan &
+  tilt cameras, `leak.lowTemperature` / `lowTemperatureThreshold` on water sensors
+- (Exc3pt10n) Lights are switched with `light.spotlightEnabled`; `light.isOn` is read-only. A successful write now shows
+  the new value right away instead of waiting for the device's report
+- (Exc3pt10n) **Breaking:** objects move or disappear with the SDK: `lastSeen` / `rssi` of sensors and keypads move from
+  `contact.*`, `leak.*`, `smoke.*`, `keypad.*` to `link.*`; locks keep `lock.battery` and no longer get `battery.level`;
+  the `co` and `smartDrop` capabilities are gone. Obsolete objects are removed on start (objects with custom settings
+  are kept, with a warning) — adjust scripts and visualisations that use them
+- (Exc3pt10n) Security: dependencies `cross-spawn` 7.1.2 and `node-forge` 1.4.4 (npm audit)
+
+### 0.6.0 (2026-11-27)
+
+- (Exc3pt10n) Livestream: pauses in the camera's sound are filled with silence. Battery cameras send their sound in
+  bursts, and browser players stopped the picture (black image) while the audio track had no data
+- (Exc3pt10n) New option *Livestream with sound* (on by default); off streams video only
+- (Exc3pt10n) The log names who started or stopped a livestream; `livestream.error` is only reset when it held an error
+
+### 0.5.0 (2026-11-27)
+
+- (Exc3pt10n) Livestream: `livestream.active` and `livestream.url` are only set once go2rtc really has the camera's
+  stream; before, a player opened right away could show "streams: unknown error" on battery cameras with a low frame
+  rate
+- (Exc3pt10n) Livestream starts faster (shorter ffmpeg stream analysis)
+- (Exc3pt10n) New state `livestream.error` with the reason of a failed start
+
+Older changes: CHANGELOG_OLD.md
+
+## License
+
+MIT License, see [LICENSE](LICENSE).
+
+Copyright (c) 2026 Exc3pt10n <kontakt@jansesoft.de>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+The underlying [eufy-sdk](https://github.com/mega-yfue/eufy-sdk) is licensed under Apache-2.0.

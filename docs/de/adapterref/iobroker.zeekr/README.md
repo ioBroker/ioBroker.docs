@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.zeekr/README.md
 title: ioBroker Zeekr Adapter
-hash: wLnFK2SWCU6hRuenAZWKCq5GaCkvpO4l3WBo3HXVsRU=
+hash: BV4jiIhTXxQnfh5UapIeS8ljy9jL1kvdTKBHD/dZn/k=
 ---
 # ioBroker Zeekr Adapter
 
@@ -81,7 +81,7 @@ Der Adapter kann den Extraktionsprozess von der vorgelagerten Quelle automatisie
 - die vollständige Zeekr-Basis-APK und die dazugehörige ARM64-Split-APK auf dem ioBroker-Host, oder
 - ein vorab generiert `zeekr_secrets.json` Datei.
 
-Das Extraktionsskript ist zusammen mit dem Adapter in einem festgelegten, geprüften Upstream-Commit enthalten (`lib/extractor/`, MIT) — Zur Laufzeit wird nichts geklont oder heruntergeladen.
+Das Extraktor-Skript ist zusammen mit dem Adapter in einem festgelegten, geprüften Upstream-Commit (`lib/extractor/`, MIT) enthalten. Zur Laufzeit wird nichts geklont oder heruntergeladen. Der aktuelle Pin deckt App ≥ 1.6.8 / EU ≥ 3.1.2 ab (LCG-generierte HMAC-Schlüssel über Unicorn-Emulation). Ältere App-Generationen funktionieren unverändert weiter.
 
 ### Wie man APKs von einem Telefon oder Emulator erhält
 
@@ -326,6 +326,7 @@ Seit dem letzten Update bestätigt (openzeekr hat nun die gleichen Werte, Konfli
 - Kofferraum entriegeln: `start` /`RDU` /`target=trunk` (Upstream #162, live getestet auf 7X — unser `stop` korrigiert)
 - Klima/Komfort: einheitlich `ZAF` Service (`AC`, `DF`, `SH.11`, `SW`) — unsere Werte waren korrekt
 - Blinken/Hupen: Kleinbuchstaben `rhl` Schlüssel – unsere Werte waren korrekt
+- Kühlschrank (ZAE/carFridge): Die Nutzlast-Struktur entspricht dem offiziellen App-Mitschnitt (upstream ev-api#50, HA #181/#182). Start und Änderung senden `zae.model` (`1` = kühlen, `0` = heizen) sowie einfaches `temp`, Stopp sendet nur `zae.model`. Der Status stammt aus `/status/carFridge` (`status.fridgeActive/fridgeMode/fridgeTemp/fridgeCurrentTemp`, Rohwert in `status.carFridgeRaw`). Fahrzeuge nur mit VTM sind nicht betroffen. Die Steuerung erfolgt über `control.fridgeOn/fridgeHeat/fridgeOff` zusammen mit `control.fridgeMode` (`cool`/`heat`) und `control.fridgeTemp` (-6…20 kühlen, 35…50 heizen). Erforderlich ist zeekr-ev-api mit `get_car_fridge_status`; bei älteren Versionen greift ein sanfter Rückfall. Geprüft auf Zeekr X (MY26, Upstream). **Der 7GT hat keinen werkseitigen Kühlschrank**. Dort bleibt `carFridgeRaw` leer, und die Schaltflächen haben keine Wirkung.
 
 Bekannte Einschränkungen:
 

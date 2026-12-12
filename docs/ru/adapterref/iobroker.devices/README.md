@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.devices/README.md
 title: ioBroker.devices
-hash: 4f1voYFYUvoitf8IW2r8Wv5d7h9u9C3FeMmnXw/5JQU=
+hash: ohPrWv4Ext54q1E+KC00aaIn/N6+crTZ7OUKQQ/TzzU=
 ---
 ![Логотип](../../../en/adapterref/iobroker.devices/admin/devices.svg)
 
@@ -144,11 +144,47 @@ hash: 4f1voYFYUvoitf8IW2r8Wv5d7h9u9C3FeMmnXw/5JQU=
 
 [![Видео](https://img.youtube.com/vi/0Aecm5YAk7M/0.jpg)](https://www.youtube.com/watch?v=0Aecm5YAk7M)
 
+## Уведомления о сторонних компонентах
+
+Темы Aura для виджетов заимствуют свой внешний вид - палитру, тени и анимацию плиток - у [Aura domu](https://github.com/krystianokris/aura-domu), опубликованной под лицензией MIT:
+
+Лицензия MIT
+
+Copyright (c) 2026 krystianokris
+
+Настоящим предоставляется разрешение любому лицу, получившему копию данного программного обеспечения и сопутствующих файлов документации («Программное обеспечение»), бесплатно распоряжаться Программным обеспечением без ограничений, включая, помимо прочего, право использовать, копировать, изменять, объединять, публиковать, распространять, сублицензировать и/или продавать копии Программного обеспечения, а также разрешать лицам, которым предоставляется Программное обеспечение, делать это при соблюдении следующих условий:
+
+Указанное выше уведомление об авторских правах и данное разрешение должны быть включены во все копии или существенные части программного обеспечения.
+
+Программное обеспечение предоставляется «как есть», без каких-либо гарантий, явных или подразумеваемых, включая, помимо прочего, гарантии товарной пригодности, пригодности для определенной цели и отсутствия нарушений прав интеллектуальной собственности. Ни при каких обстоятельствах авторы или правообладатели не несут ответственности за какие-либо претензии, убытки или иную ответственность, независимо от того, возникли ли они в результате нарушения договора, деликта или иным образом, в связи с использованием программного обеспечения или другими действиями с ним.
+
 ## Changelog
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Widgets: new themes "ioBroker Dark" and "ioBroker Light" in the brand colours: calm surfaces instead of frames; a tile that is on is tinted in the colour of its kind (amber light, teal blinds, orange heating, red open window), its symbol sits on a round plate and its status takes the same colour
+* (@GermanBluefox) Widgets: new size 1×½, one column wide with the symbol on the left and name and status on the right, for switches, lights, sensors, alarms and the other device widgets; on dimmers and color lights a swipe sideways dims
+* (@GermanBluefox) Widgets: the settings dialog of dimmers, color lights, blinds, alarms and images shows the name of the widget instead of "Image settings"
+
+### 4.4.3 (2026-12-11)
+* (@GermanBluefox) Widgets: new widget "Sphere" - a cube in four dimensions, a pearl, a swarm of points or a crystal; the rooms sit on it, every event and every small update runs through it, with color presets or own colors
+* (@GermanBluefox) README: the MIT notice of Aura domu, whose look the Aura themes borrow
+* (@GermanBluefox) Widgets: the dialog "Add widget" was transparent with the Aura themes
+* (@GermanBluefox) Widgets: new sizes that span the whole row, ½, one or two rows high; the Sphere offers them
+
+### 4.4.2 (2026-12-10)
+* (@GermanBluefox) Widgets: new themes "Aura Dark" and "Aura Light" with soft raised tiles, a copper accent and animated tiles
+* (@GermanBluefox) Device Manager: a device whose state is in a room or function on its own is no longer listed twice, which ended in the error "Device ID … is not unique" (#755)
+
+### 4.4.1 (2026-12-06)
+* (@GermanBluefox) Devices directly in `alias.0` (without a folder) are now shown in the GUI
+* (@GermanBluefox) Moving, renaming or copying an "Info" device no longer changes the IDs of its states
+* (@GermanBluefox) Device editor: picking another alias takes its datapoint, and a failed save shows an error instead of loading forever (#748)
+* (@GermanBluefox) Requires admin 7.6.20 or newer
+* (@GermanBluefox) Updated packages
+
 ### 4.4.0 (2026-11-13)
 * (@GermanBluefox) Web components: the settings types `selectSendTo` and `autocompleteSendTo` (`@iobroker/web-components` 0.8.0) ask the adapter that brings the component (`<adapter>.0`) when the setting names no `instance`, and not devices itself; also in the forms a component opens as a dialog
 * (@GermanBluefox) Fixed: a setting of type `selectSendTo` no longer spins forever when the instance does not answer - it shows a text field, so the value stays editable (`@iobroker/json-config` 10.1.22)
@@ -161,25 +197,6 @@ hash: 4f1voYFYUvoitf8IW2r8Wv5d7h9u9C3FeMmnXw/5JQU=
 * (@GermanBluefox) The switch to hide the config button in the runtime is back in the settings of the root category; users without the edit right still do not see the button
 * (@GermanBluefox) If the devices cannot be loaded, for example because the user may not call `sendTo`, the page says so instead of loading forever
 * (@GermanBluefox) The list of devices only holds what the logged-in user may read according to the ACLs of the objects (js-controller 7.2.5 or newer). A changed ACL counts at once
-
-### 4.3.1 (2026-11-07)
-* (@GermanBluefox) Color light 2×2: the saved colors are shown on the tile and applied with a tap
-* (@GermanBluefox) Saving a device no longer resets the names of its states; only the states that were changed are written (issue #725)
-
-### 4.3.0 (2026-11-05)
-* (@GermanBluefox) Web components of other adapters (`common.webComponents`, see `@iobroker/web-components`) can be added as tiles: the palette lists them, the settings dialog shows their settings next to the size of the tile, and their dialogs open as dialogs of devices. The list and the settings come from the manifests of the components; the module of a component is loaded when its first tile is shown
-* (@GermanBluefox) Plugins may bring background services (`common.deviceWidgets.services`): the app renders them once next to the category, with the widgets of the adapter in all categories the user may control, whichever category is shown - e.g. so that a phone stays registered and rings in every category
-* (@GermanBluefox) The dimmer widget is easier to operate in every size: the 1×1 tile fills up like a glass, a tap switches and dragging up or down dims; the wide tiles and the new 2×2 size have a large slider with quick selection, or a bar to tap or drag with ± buttons instead of the small round knob. Only the power button switches these tiles, and a drag sends only the value it is released at
-* (@GermanBluefox) Color lights with a dimmer are operated like the dimmer: the 1×1 tile fills with the light color, a tap switches, dragging up or down dims and a long press opens the color dialog; the larger tiles (now also 2×2) have the slider or the bar and a button for the color dialog. Their quick selection can show the saved states instead of brightness values, with "+" to save the current state
-* (@GermanBluefox) Dimmer 2×0.5: the slider knob and the status icons no longer touch the power button
-* (@GermanBluefox) A plugin or web component tile that cannot be loaded can be deleted directly in the edit mode
-* (@GermanBluefox) Delete, reload, folder and play/pause buttons use the animated icons of `@iobroker/gui-components`
-* (@GermanBluefox) The "Add widget" dialog is much larger and shows the widgets in sets - the built-in ones by theme, everything an adapter brings (plugin widgets and web components) together - with a search and a filter by set
-* (@GermanBluefox) If an adapter brings a plugin and a web component of the same name, like the "Flow diagram" of flow, "Add widget" offers only the plugin; tiles of the web component keep working
-* (@GermanBluefox) Web components get the colors, the font and the corners of the theme of devices (`@iobroker/web-components` 0.5.0), not only light or dark
-
-### 4.2.7 (2026-10-25)
-* (@GermanBluefox) Added widget for the device type `tv` with a remote control dialog
 
 ## License
 MIT License

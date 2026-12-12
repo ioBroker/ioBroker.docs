@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.anycubic-cloud/README.md
 title: ioBroker.anycubic-cloud
-hash: 39BZtGFRzD7S/dRW8pXUKRICspvFs2CbiHUpRmE08NE=
+hash: z3qnKsi28x6C5KX/iXplOklv80FV2gdHXuH3jEILmY0=
 ---
 # ioBroker.anycubic-cloud
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.anycubic-cloud.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.anycubic-cloud.svg)
-![Test und Freigabe](https://github.com/hwiedermann/ioBroker.anycubic-cloud/actions/workflows/test-and-release.yml/badge.svg)
+![Testen und Release](https://github.com/hwiedermann/ioBroker.anycubic-cloud/actions/workflows/test-and-release.yml/badge.svg)
 
 [Deutsche Anleitung](docs/de/README.md)
 
@@ -39,7 +39,7 @@ Voraussetzungen: Node.js 22.19 oder neuer, js-controller 6.0.11 oder neuer, Admi
 | ----------------------- | --------------------------------------------------------------------------------------- |
 | Slicer-Token            | Zugriffstoken für Anycubic Slicer Next, siehe unten                                     |
 | REST-Resynchronisierung | Intervall für die vollständige Resynchronisierung via REST in Minuten (Standardwert 10) |
-| Token-Warnung           | Tage vor Ablauf, wenn `info.tokenExpiring` ist eingestellt (Standardwert 14)             |
+| Token-Warnung           | Tage vor Ablauf, wenn `info.tokenExpiring` ist eingestellt (Standardwert 14)            |
 
 ### Erhalt des Tokens
 
@@ -51,29 +51,34 @@ Unter Windows das Skript[`tools/get-token.ps1`](https://github.com/hwiedermann/i
 2. Laufen `powershell -ExecutionPolicy Bypass -File .\get-token.ps1` Die
 3. Das Skript liest die Slicer-Konfiguration. Neuere Slicer-Versionen verschlüsseln diese; anschließend fordert das Skript eine Speicherabbilddatei an: Task-Manager, Registerkarte „Details“, Rechtsklick `AnycubicSlicerNext.exe` "Dump-Datei erstellen". Führen Sie das Skript erneut aus; es findet die Datei in `%TEMP%` Die
 4. Das Token wird in die Zwischenablage kopiert. Fügen Sie es in die Instanzeinstellungen ein.
+5. Löschen Sie die Dump-Datei anschließend, da sie Ihre Slicer-Anmeldung enthält.
 
-Das Skript liest lediglich Dateien und sendet nichts über das Netzwerk. Es ist nicht signiert, daher kann Windows eine Bestätigung anfordern (`Unblock-File .\get-token.ps1` oder „Mehr Infos, trotzdem starten“.
+Das Skript liest große Dump-Dateien (mehrere GB) Block für Block ein. Es liest nur Dateien und sendet nichts über das Netzwerk. Das Skript ist nicht signiert, daher kann Windows eine Bestätigung verlangen (`Unblock-File .\get-token.ps1` oder "Weitere Informationen" und dann "Trotzdem ausführen").
 
 Ohne das Skript: Ältere Slicer-Versionen speichern das Token im Klartext. `%APPDATA%\AnycubicSlicerNext\AnycubicSlicerNext.conf` (`anycubic_cloud.access_token` In einer Dump-Datei ist das Token eine lange Zeichenkette, die mit einem Buchstaben beginnt. `eyJ` und zwei Punkte enthaltend.
+
+### Token abgelehnt
+
+Anycubic kann Tokens vor ihrem Ablaufdatum ungültig machen (im Dezember 2026 geschehen, vermutlich nach einem Zertifikatswechsel). Das Protokoll zeigt dann `token exchange rejected` und `info.status` ist `token rejected`; außerdem ist `info.tokenExpiring` gesetzt. Melden Sie sich in der Slicer-Software (eine aktuelle Version) an und holen Sie sich wie oben beschrieben ein neues Token.
 
 ## Staaten
 
 Ein Gerät pro Drucker, benannt nach seiner Cloud-ID.
 
-| Zustand                                                        | Beschreibung                                                                                                                                                           |
-| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `status`                                                       | Leerlauf, Herunterladen, Prüfen, Nivellieren, Aufheizen, Drucken, Anhalten, Fortsetzen, Abgeschlossen, Stoppen, Angehalten, Fehler                                     |
-| `online`, `busy`, `model`, `firmware`, `firmwareUpdate`        | Druckerinformationen                                                                                                                                                   |
-| `light`, `lightBrightness`                                     | Kammerlicht                                                                                                                                                            |
-| `job.*`                                                        | Datei, Fortschritt, verbleibende und verstrichene Zeit, Schichten, Filament (mm, g, geplant), Start, Ende, Pausengrund                                                 |
-| `temperature.*`                                                | Düse und Bett, Strom und Ziel                                                                                                                                          |
-| `fan.*`                                                        | Teilekühlung, Zusatzlüfter und ACE-Lüfter                                                                                                                              |
-| `ace.*`                                                        | Temperatur, Luftfeuchtigkeit, aktiver Schlitz, Trocknung                                                                                                               |
+| Zustand                                                        | Beschreibung                                                                                                                                                            |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `status`                                                       | Leerlauf, Herunterladen, Prüfen, Nivellieren, Aufheizen, Drucken, Anhalten, Fortsetzen, Abgeschlossen, Stoppen, Angehalten, Fehler                                      |
+| `online`, `busy`, `model`, `firmware`, `firmwareUpdate`        | Druckerinformationen                                                                                                                                                    |
+| `light`, `lightBrightness`                                     | Kammerlicht                                                                                                                                                             |
+| `job.*`                                                        | Datei, Fortschritt, verbleibende und verstrichene Zeit, Schichten, Filament (mm, g, geplant), Start, Ende, Pausengrund                                                  |
+| `temperature.*`                                                | Düse und Bett, Strom und Ziel                                                                                                                                           |
+| `fan.*`                                                        | Teilekühlung, Zusatzlüfter und ACE-Lüfter                                                                                                                               |
+| `ace.*`                                                        | Temperatur, Luftfeuchtigkeit, aktiver Schlitz, Trocknung                                                                                                                |
 | `ace.slotN.*`                                                  | Farbe, Material, Artikelnummer, Restbetrag in %. `manual` Dies trifft auch auf Spulen zu, die ohne RFID-Chip manuell eingegeben wurden; sie haben keinen Restwert mehr. |
-| `usage.last`, `usage.history`                                  | Verbrauchtes Filament pro Slot für den letzten Druck und die letzten 30 Drucke (JSON)                                                                                  |
-| `event.finished`                                               | wahr, wenn ein Druckvorgang abgeschlossen ist, falsch, wenn der nächste beginnt                                                                                        |
-| `message.*`                                                    | Letzte Fehlermeldung oder Benachrichtigung vom Drucker                                                                                                                 |
-| `info.tokenExpiry`, `info.tokenDaysLeft`, `info.tokenExpiring` | Ablauf des Tokens                                                                                                                                                      |
+| `usage.last`, `usage.history`                                  | Verbrauchtes Filament pro Slot für den letzten Druck und die letzten 30 Drucke (JSON)                                                                                   |
+| `event.finished`                                               | wahr, wenn ein Druckvorgang abgeschlossen ist, falsch, wenn der nächste beginnt                                                                                         |
+| `message.*`                                                    | Letzte Fehlermeldung oder Benachrichtigung vom Drucker                                                                                                                  |
+| `info.tokenExpiry`, `info.tokenDaysLeft`, `info.tokenExpiring` | Ablauf des Tokens                                                                                                                                                       |
 
 Der Drucker sendet Temperaturdaten häufig nur, solange die App oder der Slicer geöffnet ist; andernfalls werden die Werte durch die REST-Synchronisierung aktualisiert. Die ACE-Temperatur und -Luftfeuchtigkeit werden ausschließlich über MQTT abgerufen: Die REST-Antwort liefert hierfür feste Werte.
 
@@ -88,6 +93,13 @@ Der Drucker sendet Temperaturdaten häufig nur, solange die App oder der Slicer 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.8 (2026-12-06)
+
+- (hwiedermann) Kobra X: the ACE 2 Pro is read instead of the channels built into the print head (#43)
+- (hwiedermann) Target temperatures are no longer cleared by messages that do not contain them (reported for Kobra 3 V2)
+- (hwiedermann) A token rejected by the cloud is reported clearly (log error, `info.status` = `token rejected`, `info.tokenExpiring`), also while running: after 15 min without MQTT connection the login is checked
+- (hwiedermann) `tools/get-token.ps1` reads large dump files block by block instead of running out of memory, and picks the complete token if a dump holds cut-off copies
+
 ### 0.3.7 (2026-10-31)
 
 - (hwiedermann) Printer IDs from the cloud are restricted to letters, digits, `-` and `_`, every other character becomes `_`
@@ -106,10 +118,6 @@ Der Drucker sendet Temperaturdaten häufig nur, solange die App oder der Slicer 
 
 - (hwiedermann) ACE temperature no longer drops to a fixed cloud value (e.g. 30 °C) with every REST resync, only MQTT reports the real value
 - (hwiedermann) Printer is shown online again right after waking up from sleep (`lastWill/onlineReport` with state `online`)
-
-### 0.3.3 (2026-10-05)
-
-- (hwiedermann) Name and role of existing objects are updated on start, not only when a new value arrives
 
 ## License
 

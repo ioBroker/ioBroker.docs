@@ -3,8 +3,18 @@
         <title><![CDATA[ ioBroker Blog ]]></title>
         <description><![CDATA[Новости, объявления и идеи о ioBroker]]></description>
         <link>https://www.iobroker.com/blog</link>
-        <lastBuildDate>Thu, 10 Dec 2026 06:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 11 Dec 2026 06:00:00 GMT</lastBuildDate>
         <ttl>1440</ttl>
+        <item>
+            <title><![CDATA[Ein Monat Admin: Wo eure Datenpunkte verwendet werden und was sonst neu ist]]></title>
+            <description><![CDATA[
+                <p>С середины ноября у Admin произошёл заметный скачок: с версии 8.3.12 до 8.3.28 за один месяц вышло 17 версий. Часть из них мы уже кратко представили в [ежемесячном обзоре за ноябрь](https://www.iobroker.com/blog/2026_11_30), например двухфакторную аутентификацию и резервное копирование перед обновлением. Здесь мы покажем всё сразу, с иллюстрациями. Начнём с самого нового: Admin теперь показывает, где используется состояние.</p>
+            ]]></description>
+            <link>https://www.iobroker.com/blog/2026_12_11</link>
+            <guid isPermaLink="true">https://www.iobroker.com/blog/2026_12_11</guid>
+            <dc:creator><![CDATA[ ioBroker ]]></dc:creator>
+            <pubDate>Fri, 11 Dec 2026 06:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[Новые цены и рождественская акция 2026: скидки до 25 % 🎄]]></title>
             <description><![CDATA[

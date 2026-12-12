@@ -4,13 +4,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.philips-air/README.md
 title: ioBroker.philips-air
-hash: JHdtwM7if9+G/+pf8StvEiRibCXDyf70CyVJ9o5CxYg=
+hash: LP7Ms3BVQw0MPp+YjHI6c96idkCBo+wOdhEvsF68W+4=
 ---
 ![Logo](../../../en/adapterref/iobroker.philips-air/admin/philips-air.png)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/philips-air-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.philips-air.svg)
-![Test und Freigabe](https://github.com/iobroker-community-adapters/ioBroker.philips-air/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/iobroker-community-adapters/ioBroker.philips-air/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/philips-air/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.philips-air.svg)
 
@@ -45,12 +45,17 @@ Beide Werte werden in Millisekunden angegeben und müssen nur selten geändert w
 | ---------------------------------------------------------------------------------------------------------------- | ------------------- |
 | AC2889 und die anderen klassischen Luftreiniger, zum Beispiel AC1214, AC2729, AC2939, AC3059, AC3829 oder AC4236 | `AC2889`            |
 | AC3221                                                                                                           | `AC3221`            |
+| AC3421/13 2-in-1 Luftreiniger/Luftbefeuchter                                                                     | `AC3421`            |
 | AC3737/10 2-in-1 Luftreiniger/Luftbefeuchter                                                                     | `AC3737`            |
 | Standventilator CX3550/01                                                                                        | `CX3550`            |
 | CX7550/01 Turmventilator                                                                                         | `CX7550`            |
 | Alles andere, oder wenn Sie sich unsicher sind                                                                   | `Generic`           |
 
-Die klassischen Wasserreiniger melden alle die gleichen einfachen Schlüssel (`pwr`, `om`, `mode` und so weiter), weshalb ein Eintrag die gesamte Familie abdeckt. Bisher auf realer Hardware bestätigt: AC2729, AC2889, AC3221, AC3829, AC4236/14, CX3550/01 und CX7550/01. `AC3737` Der Eintrag wurde aus einem vollständigen Status-Frame eines AC3737/10 (GitHub #407) erstellt und anschließend auf diesem Gerät bestätigt: Die Messwerte stimmen mit der App überein, und das Schreiben des Modus und des Feuchtigkeitsziels von ioBroker wurde vom Gerät korrekt umgesetzt. Zwei Anmerkungen speziell zu diesem 2-in-1-Gerät: Alle drei Filterpaare sind zugeordnet, jedoch nicht so, wie sie bei den anderen Modellen der neuen Generation bezeichnet werden – das 4800-h-Paar ist hier der Befeuchterfilter (Dochtfilter) und das 2400-h-Paar der Luftfilter (`hepaFilter*`), beides wurde anhand der von der App angezeigten Prozentsätze bestätigt. Und `status.waterTankPresent` bedeutet eigentlich „Tank eingesetzt“: mit eingesetztem, aber leerem Tank bleibt er stehen `true`, während `device.error` wechselt zu `no water` Die
+Die klassischen Luftreiniger melden alle dieselben einfachen Schlüssel (`pwr`, `om`, `mode` usw.), weshalb ein Eintrag die ganze Familie abdeckt. Bisher auf echter Hardware bestätigt: AC2729, AC2889, AC3221, AC3421/13, AC3829, AC4236/14, CX3550/01 und CX7550/01. Der Eintrag `AC3737` wurde aus einem vollständigen Statusframe eines AC3737/10 (GitHub #407) erstellt und anschließend an diesem Gerät bestätigt: Die Messwerte stimmen mit der App überein, und sowohl das Schreiben des Modus als auch des Feuchtigkeitsziels aus ioBroker wurde vom Gerät umgesetzt. Zwei Hinweise speziell zu diesem 2-in-1-Gerät: Alle drei Filterpaare sind belegt, jedoch nicht so, wie es bei den anderen Geräten der neuen Generation benannt ist. Das Filterpaar mit 4800 h ist hier der Befeuchter-Filter (Docht), das Filterpaar mit 2400 h ist der Luftfilter (`hepaFilter*`). Beides wurde anhand der Prozentwerte überprüft, die die App anzeigt. Und `status.waterTankPresent` bedeutet tatsächlich "Tank eingesetzt": Ist der Tank eingesetzt, aber leer, bleibt der Wert bei `true`, und erst wenn Wasser eingefüllt ist, wechselt `device.error` zu `no water`.
+
+Der Eintrag `AC3421` kam auf dieselbe Weise von einem AC3421/13 (GitHub #423) und wurde auf diesem Gerät bestätigt: Er meldet dieselben Register wie der AC3221 und zusätzlich einen beschreibbaren Feuchtigkeitssollwert (40 - 70 %) sowie das dritte Filterpaar. Achten Sie beim Vergleich der beiden 2-in-1-Modelle auf die Filterlaufzeiten, denn sie melden _dieselben_ Registerpaare mit vertauschter Bedeutung. `D05212/D05213` ist beim AC3421/13 das Befeuchtungselement (2400 h), beim AC3737/10 dagegen der HEPA-Filter (2400 h). `D05408/D0540E` ist beim AC3421/13 der HEPA-Filter (9600 h), beim AC3737/10 dagegen das Befeuchtungselement (4800 h). Beide Zuordnungen wurden anhand der Prozentwerte abgeglichen, die die App für jedes Gerät anzeigt. Deshalb gehören die Filterbezeichnungen zur gerätespezifischen Tabelle und nicht zur gemeinsamen.
+
+Bei diesen Geräten ergibt sich eine Frage zur Benennung: `preFilterCleanInHours` zählt die 720 h (30 Tage) bis zur nächsten Reinigung des Vorfilters herunter, die App zeigt jedoch gar keinen eigenen Vorfilter an. Beim AC3421/13 führt sie die Reinigung unter dem Luftfilter auf, neben der verbleibenden Lebensdauer dieses Filters. Das liegt daran, dass der Vorfilter eine _Schicht_ des FY3400-Filters ist und kein eigenständiges Bauteil. Philips trennt beide ebenso, wie es der Adapter tut: Die Vorfilterschicht ist der Teil, den Sie reinigen (unter fließendem Wasser oder mit dem Staubsauger), während der Filter selbst nicht waschbar ist und ausgetauscht werden muss. Daher ist `preFilter*` die Reinigungserinnerung und `hepaFilter*` die Lebensdauer des Filters, auch dort, wo die App beides unter einer Überschrift zeigt.
 
 Die Modellnummer allein sagt nichts über den Registersatz aus: Der AC4236/14 hat eine höhere Nummer als der AC3221, ist aber dennoch ein klassisches Gerät und benötigt `AC2889` Wählen Sie den Eintrag, der mit den von Ihrem Gerät gemeldeten Schlüsseln übereinstimmt, und nicht den, der dem Namen am ähnlichsten sieht.
 
@@ -96,6 +101,13 @@ Getestete Funktionen des CX7550/01:
 Weitere Details sind in [docs/CX7550.md](/#/docs/adapterref/iobroker.philips-air/docs/CX7550.md) dokumentiert.
 
 ## Changelog
+### 2.5.0 (2026-12-10)
+- (tt-tom17) AC3221/AC3737: the device error register is now decoded bit by bit, so combined warnings such as "no water + pre-filter must be cleaned" are shown in plain text instead of as an unknown code. On the AC3221 the error state appears at all for the first time - it used to sit under unknownStates (GitHub #423)
+- (tt-tom17) New device model "AC3421" for the AC3421/13 (purifier with humidifier): same controls as the AC3221 - including all five fan speeds and the medium step - plus the humidity target as a writable data point and all three filter pairs (pre-filter, HEPA, humidification element) (GitHub #423)
+
+### 2.4.2 (2026-12-01)
+- (GermanBluefox) Warn when the device accepts a control command but does not apply it (#414)
+
 ### 2.4.1 (2026-11-17)
 - (tt-tom17) AC2889 family: the child lock is now written as a boolean, the format the classic devices expect - an AC4236/14 ignored the command before (GitHub #411)
 
@@ -127,23 +139,6 @@ Weitere Details sind in [docs/CX7550.md](/#/docs/adapterref/iobroker.philips-air
 - (tt-tom17) Fixed devices connected via CoAP reconnecting every few minutes, and the log filling with "connection lost / connected" pairs, although the connection was fine - this affected quiet devices such as the CX7550/01 (DrBakterius)
 - (tt-tom17) A device that stays unreachable is now retried at growing intervals instead of every 30 seconds, and stops repeating the same error line in the log
 - (tt-tom17) No longer suggests switching to CoAP when an HTTP device that was working loses its connection - the hint now only appears while HTTP has never worked (tukey42)
-
-### 2.0.0 (2026-08-23)
-
-- (tt-tom17) New "Device model" setting: pick your model so the adapter shows the correct controls for your device
-- (tt-tom17) Added support for the AC3221 next-generation purifier (MatthiasBosch)
-- (tt-tom17) Added support for the CX7550/01 tower fan (DrBakterius)
-- (tt-tom17) The adapter now warns in the log when the selected model does not seem to match the connected device
-- (tt-tom17) Values the adapter does not recognise are collected under "unknownStates"
-- (tt-tom17) IMPORTANT: all state IDs starting with "cx" were renamed to generic names (for example "fanMode" instead of "cxFanMode"). Please select your device model once in the settings; the old "cx*" objects can be deleted manually
-- (tt-tom17) Fixed switches that did nothing when a script or visualisation wrote them as the text "true"/"false" instead of a real on/off value
-- (tt-tom17) Fixed devices connected via HTTP logging "Cannot parse: undefined" every time a command was sent; the device answer is now read correctly
-- (tt-tom17) Fixed devices using the HTTP protocol (for example the AC3829 and AC2729) that stopped connecting in version 1.4.0 and only logged "fetch failed (UND_ERR_SOCKET)"; requests are sent the way these devices expect again
-
-### 1.6.1 (2026-07-03)
-- (Holly86) Added support for Philips/Versuni CX3550/01 pedestal fan.
-- (Holly86) Added CX fan modes, oscillation, beep and read-only timer state.
-- (Holly86) Timer control is intentionally not exposed because local timer writes can switch the fan off.
 
 ## License
 MIT License

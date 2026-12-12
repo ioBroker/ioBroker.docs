@@ -3,19 +3,19 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.hue/README.md
 title: ioBroker Philips Hue Bridge Adapter
-hash: BTVpn7tDx1kib2iwoH58Kl1Y0zVmQta+Oea13SaSD74=
+hash: QTdXPKViMFjnjeL82wx77SC4wV41gz03n189f8sdqBE=
 ---
 ![Logo](../../../en/adapterref/iobroker.hue/admin/hue.jpeg)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/hue-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.hue.svg)
-![Test und Freigabe](https://github.com/iobroker-community-adapters/iobroker.hue/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/iobroker-community-adapters/iobroker.hue/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/hue/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.hue.svg)
 
 # ioBroker Philips Hue Bridge Adapter
 
-> \[!IMPORTANT] Dieser Adapter kann nicht von GitHub installiert werden.
+> \[!WICHTIG] Dieser Adapter kann nicht von GitHub installiert werden.
 
 **Dieser Adapter nutzt den Dienst [Sentry.io](https://sentry.io) , um mir als Entwickler automatisch Ausnahmen, Codefehler und neue Geräteschemata zu melden.** Weitere Details finden Sie unten!
 
@@ -43,20 +43,20 @@ Bitte beachten Sie: Die Schaltfläche „Bridge suchen“ in den Adaptereinstell
 
 ### Einstellungen
 
-| Name                                  | Beschreibung                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Brückenadresse**                    | Die IP-Adresse Ihrer Hue Bridge können Sie durch Drücken dieser Taste ermitteln. `Find Bridge` Taste.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| **Hafen**                             | Port Ihrer Hue Bridge, normalerweise 443 (SSL) und 80 (nicht-SSL).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| **SSL**                               | Wenn diese Option aktiviert ist, wird die Verbindung über SSL gesichert, der Port ändert sich automatisch auf 443 (die Verwendung von SSL wird dringend empfohlen).                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| **Benutzer**                          | Benutzername Ihres Bridge-Benutzers. Sie können ihn erstellen, indem Sie die entsprechende Taste drücken. `Create User` Drücken Sie die entsprechende Taste und folgen Sie den Anweisungen auf dem Bildschirm.                                                                                                                                                                                                                                                                                                                                                                                                             |
-| **Szenen ignorieren**                 | Wenn diese Option aktiviert ist, werden die Szenen nicht vom Adapter angezeigt/gesteuert.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| **Gruppen ignorieren**                | Wenn diese Option aktiviert ist, werden Gruppen vom Adapter nicht angezeigt/gesteuert.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Name                                  | Beschreibung                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Brückenadresse**                    | Die IP-Adresse Ihrer Hue Bridge können Sie durch Drücken dieser Taste ermitteln. `Find Bridge` Taste.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| **Hafen**                             | Port Ihrer Hue Bridge, normalerweise 443 (SSL) und 80 (nicht-SSL).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| **SSL**                               | Wenn diese Option aktiviert ist, wird die Verbindung über SSL gesichert, der Port ändert sich automatisch auf 443 (die Verwendung von SSL wird dringend empfohlen).                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| **Benutzer**                          | Benutzername Ihres Bridge-Benutzers. Sie können ihn erstellen, indem Sie die entsprechende Taste drücken. `Create User` Drücken Sie die entsprechende Taste und folgen Sie den Anweisungen auf dem Bildschirm.                                                                                                                                                                                                                                                                                                                                                                                                               |
+| **Szenen ignorieren**                 | Wenn diese Option aktiviert ist, werden die Szenen nicht vom Adapter angezeigt/gesteuert.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Gruppen ignorieren**                | Wenn diese Option aktiviert ist, werden Gruppen vom Adapter nicht angezeigt/gesteuert.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **„Legacy“-Struktur**                 | Um die Abwärtskompatibilität zu gewährleisten, ist es möglich, eine alte Objektstruktur in ioBroker zu speichern. Diese alte Struktur ist `hue.<instance_number>.<bridge_name_channel>.<light_or_group_channel>.<state>` Die neue Struktur beseitigt `<bridge_name_channel>` Daher ist es notwendig, alte Skripte usw. anzupassen. Wenn der Adapter eine bestehende alte Struktur erkennt, wird diese ohne Aktivierung des Kontrollkästchens verwendet. Soll jedoch von der alten zur neuen Struktur migriert werden, muss die gesamte Struktur gelöscht werden. `hue.<instance_number>` einmalig einen Namespace erstellen. |
-| **Natives Ein-/Ausschaltverhalten**   | Ist diese Option aktiviert, schaltet der Adapter die Lampen genauso ein und aus wie die Hue-App. Andernfalls leuchten die Lampen beim Einschalten mit 100 % Helligkeit. Ist eine Gruppe bereits eingeschaltet, wirkt sich die Helligkeitsanpassung nur auf die bereits eingeschalteten Lampen aus; ausgeschaltete Lampen werden nicht eingeschaltet.                                                                                                                                                                                                                                                                      |
+| **Natives Ein-/Ausschaltverhalten**   | Ist diese Option aktiviert, schaltet der Adapter die Lampen genauso ein und aus wie die Hue-App. Andernfalls leuchten die Lampen beim Einschalten mit 100 % Helligkeit. Ist eine Gruppe bereits eingeschaltet, wirkt sich die Helligkeitsanpassung nur auf die bereits eingeschalteten Lampen aus; ausgeschaltete Lampen werden nicht eingeschaltet.                                                                                                                                                                                                                                                                         |
 | **Synchronisierungssoftwaresensoren** | Synchronisieren Sie auch Softwaresensoren. Dies sind virtuelle Sensoren, die beispielsweise von Hue Labs-Szenen erstellt werden. Durch die Steuerung der `status` Anhand der Datenpunkte eines solchen Sensors lassen sich Szenen starten/stoppen, die dieser Logik folgen. In den meisten Fällen `0` schaltet die Szene aus und `1` schaltet es ein.                                                                                                                                                                                                                                                                        |
-| **Schalten Sie mit anderen ein**      | Schalten Sie die Beleuchtung auch mit CT-Status, Farbstatus usw. ein. Einstellen auf `false` und schalten sich nur bei eingeschalteter Stromversorgung und Helligkeit ein.                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| **Umfragen**                          | Ist diese Option aktiviert, fragt der Adapter Zustandsänderungen ab; andernfalls kann er nur zur Steuerung von Lampen verwendet werden, nicht aber zur Anzeige ihres Status.                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| **Abstimmungsintervall**              | Legt fest, wie oft die Zustände abgefragt und somit in ioBroker aktualisiert werden. Kurze Abfrageintervalle können in bestimmten Umgebungen zu Leistungsproblemen führen. Daher beträgt das minimal zulässige Abfrageintervall 2 Sekunden. Wird das Abfrageintervall auf weniger als 2 Sekunden eingestellt, wird es zur Laufzeit auf 2 Sekunden festgelegt.                                                                                                                                                                                                                                                             |
+| **Schalten Sie mit anderen ein**      | Schalten Sie die Beleuchtung auch mit CT-Status, Farbstatus usw. ein. Einstellen auf `false` und schalten sich nur bei eingeschalteter Stromversorgung und Helligkeit ein.                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| **Umfragen**                          | Ist diese Option aktiviert, fragt der Adapter Zustandsänderungen ab; andernfalls kann er nur zur Steuerung von Lampen verwendet werden, nicht aber zur Anzeige ihres Status.                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| **Abstimmungsintervall**              | Legt fest, wie oft die Zustände abgefragt und somit in ioBroker aktualisiert werden. Kurze Abfrageintervalle können in bestimmten Umgebungen zu Leistungsproblemen führen. Daher beträgt das minimal zulässige Abfrageintervall 2 Sekunden. Wird das Abfrageintervall auf weniger als 2 Sekunden eingestellt, wird es zur Laufzeit auf 2 Sekunden festgelegt.                                                                                                                                                                                                                                                                |
 
 ### Befehle
 
@@ -82,34 +82,34 @@ Mit Version 3.3.0 erklärt die Gruppe: `anyOn` Und `allOn` wurden kontrollierbar
 - Automatische Benutzereinrichtung über Bridge-Link-Taste
 
 ## Changelog
-
-### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22.19.0 now
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
+### 3.19.0 (2026-12-05)
+- (@GermanBluefox) Lights and sensors have the state `unreach` now (role `indicator.maintenance.unreach`, `true` = not reachable), so devices, iot, matter and other adapters using the type detector recognize the reachability. `reachable` stays as before
+
+### 3.18.0 (2026-12-05)
+- (@GermanBluefox) Added the device manager: lights, rooms and zones and sensors with their controls (on, brightness, color temperature, identify, switching sensors on and off) and details. It is shown in the device manager of the admin and as tab "Device manager" in the instance settings
+- (@GermanBluefox) Adapter requires admin >= 8.0.11 now
+- (micw421) `reachable` of lights and sensors is updated by the push connection now. For a motion sensor all three sensors are updated (#689, #933)
+- (micw421) `on` of motion, light level and temperature sensors follows switching them on or off in the Hue app now (#592, #934)
+- (@GermanBluefox) Errors while handling an update of the push connection are logged instead of being unhandled
+- (@GermanBluefox) Migrated to ESLint 9 and `@iobroker/eslint-config`, TypeScript 6 and the build script `tasks.ts` instead of gulp (#669)
+
+### 3.17.5 (2026-12-04)
+- (@GermanBluefox) The port of the Hue bridge (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
+- (copilot) Adapter requires node.js >= 22.19.0 now
+
 ### 3.17.4 (2026-09-15))
-- (mcm1957) support to install from github has been dropped
+- (mcm1957) support to install from GitHub has been dropped
 
 ### 3.17.2 (2026-09-15)
 - (copilot) Fixed user creation not updating configuration field automatically- #776
 
-### 3.17.1 (2026-09-15)
-- (a-i-ks) fixed: ct object min/max being stricter than the adapter's supported color temperature range, causing "less than min"/"greater than max" warnings (closes #586)
-- (copilot) Adapter requires node.js >= 22 now
-- (copilot) Adapter requires admin >= 7.7.22 now
-- (copilot) Adapter requires js-controller >= 6.0.11 now
-
-### 3.16.2 (2025-04-12)
-* (@foxriver76) do not try to use v2 functionality on legacy Hue bridges (closes #720)
-
-### 3.16.1 (2025-03-07)
-* (@foxriver76) fix if no tamper report is present on state creation
-
 ## License
 
-Apache 2.0
+Apache 2.0, see [LICENSE](https://github.com/iobroker-community-adapters/ioBroker.hue/blob/master/LICENSE)
 
 Copyright (c) 2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
 Copyright (c) 2017-2025 Bluefox <dogafox@gmail.com>  

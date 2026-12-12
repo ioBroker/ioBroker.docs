@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.webradio/README.md
 title: ioBroker.webradio
-hash: C37h5je20O5sZeACfkY5wtCE5oQWq/K1y99iD4WgO4w=
+hash: 1pizITYiAKZnkp3AFNkkCr5k9hZp9cb3YJ2SbKmSeWo=
 ---
 ![Logo](../../../en/adapterref/iobroker.webradio/admin/webradio.png)
 
@@ -21,6 +21,7 @@ Der Adapter verwaltet eine Liste von Lieblings-Internetradiosendern und spielt s
 
 - Sprachsatelliten von [ioBroker.assistant](https://github.com/ioBroker/ioBroker.assistant) (ESPHome-Mediaplayer),
 - Panels von [ioBroker.satellite-display](https://github.com/sadam6752-tech/ioBroker.satellite-display),
+- AirPlay-Lautsprecher und -Empfänger über die AirPlay-Ausgänge von [ioBroker.airplay-receiver](https://github.com/sadam6752-tech/ioBroker.airplay-receiver) (0.2.1 oder neuer: 0.2.0 leert den Datenpunkt der Wiedergabe-URL beim Senderwechsel, sodass der Player wie gestoppt wirkt),
 - Dune-HD-Mediaplayer ([ioBroker.dune-hd-remote](https://github.com/sadam6752-tech/ioBroker.dune-hd-remote)),
 - jeder andere Datenpunkt mit der Rolle `media.url`.
 
@@ -28,7 +29,7 @@ Neue Sender finden Sie im offenen Katalog [radio-browser.info](https://www.radio
 
 ### Wie ein Sender den Player erreicht
 
-ESPHome-Lautsprecher spielen nur einfache MP3- oder FLAC-Streams über `http` ab - kein AAC, kein HLS, kein `https`. Für sie betreibt der Adapter einen kleinen Stream-Server: Der Player ruft `http://<ioBroker>:8096/play/<player>.flac` ab, der Adapter öffnet den Sender (folgt Weiterleitungen und Playlists), entnimmt dem Stream die Titelinformationen (ICY-Metadaten) und wandelt das Audio mit `ffmpeg` in FLAC 48 kHz um. Dune-HD-Player und andere Player erhalten die Sender-URL direkt; eine zweite Verbindung liest die Titel (kann deaktiviert werden).
+ESPHome-Lautsprecher spielen nur einfaches MP3 oder FLAC über `http` - kein AAC, kein HLS, kein `https`. Für sie betreibt der Adapter einen kleinen Stream-Server: Der Player ruft `http://<ioBroker>:8096/play/<player>.flac` ab, der Adapter öffnet den Sender (folgt Weiterleitungen und Playlists), entnimmt dem Stream die Titelangaben (ICY-Metadaten) und `ffmpeg` wandelt das Audio in FLAC mit 48 kHz um. AirPlay-Ausgänge, Dune HD und andere Player erhalten die Sender-URL direkt; eine zweite Verbindung liest die Titel (kann abgeschaltet werden).
 
 ## Einstellungen
 
@@ -36,7 +37,7 @@ ESPHome-Lautsprecher spielen nur einfache MP3- oder FLAC-Streams über `http` ab
 
 Ohne Namen listet die Suche mit einem Ländercode die meistgespielten Sender dieses Landes auf. _Import und Export_ unterhalb der Tabelle nimmt eine M3U-, PLS- oder JSON-Playlist oder eine Liste von URLs (in das Feld eingefügt) entgegen und fügt deren Sender der Tabelle hinzu; Sender, deren URL bereits in der Tabelle enthalten ist, werden übersprungen. _Export_ schreibt die Tabelle als M3U (Logo und Tags als `tvg-logo` und `group-title`) oder als JSON in das Feld, damit Sie es kopieren können.
 
-**Player** - mit _Automatisch finden …_ wird jeder Satellit von ioBroker.assistant mit einem Mediaplayer und jedes Panel von ioBroker.satellite-display zu einem Player (ein Satellit, der zugleich ein Panel ist, wird nur einmal übernommen, und zwar als Panel). Zeilen fügen weitere Player hinzu: den Datenpunkt, der eine URL abspielt, und bei Bedarf einen Stopp-Datenpunkt und -Wert, einen Lautstärke-Datenpunkt und einen Titel-Datenpunkt; leere Felder übernehmen die Voreinstellung (dieselben Voreinstellungen wie ioBroker.airplay-receiver), `-` bedeutet keinen. _Stream_ legt fest, wie der Sender übermittelt wird: _Automatisch_ (Proxy für ESPHome-Player, Sender-URL für die übrigen), _Sender-URL_, _Proxy FLAC_ oder _Proxy MP3_. Eine Zeile mit dem Play-URL-Datenpunkt eines gefundenen Players ändert diesen Player; eine ausgeschaltete Zeile blendet ihn aus.
+**Player** - mit _Selbst finden …_ wird jeder Satellit von ioBroker.assistant mit einem Medienplayer, jedes Panel von ioBroker.satellite-display und jeder AirPlay-Ausgang von ioBroker.airplay-receiver zu einem Player (ein Satellit, der auch ein Panel ist, wird nur einmal übernommen, und zwar als Panel; jeder AirPlay-Ausgang ist ein eigenes Gerät). Zeilen fügen weitere Player hinzu: den Datenpunkt, der eine URL abspielt, und bei Bedarf einen Stopp-Datenpunkt mit Wert, einen Lautstärke-Datenpunkt und einen Titel-Datenpunkt; leere Felder übernehmen die Voreinstellung (dieselben Voreinstellungen wie bei ioBroker.airplay-receiver), `-` bedeutet keine. Die Voreinstellung eines AirPlay-Ausgangs (`airplay-receiver.<n>.outputs.<output>.url`) stoppt mit `outputs.<output>.stop` und setzt die Lautstärke über `outputs.<output>.volume` (0 … 100 %); sie hat keinen Titel-Datenpunkt. _Stream_ bestimmt, wie der Sender gesendet wird: _Automatisch_ (Proxy für ESPHome-Player, die Sender-URL für die anderen), _Sender-URL_, _Proxy FLAC_ oder _Proxy MP3_. Eine Zeile mit dem Datenpunkt der Wiedergabe-URL eines gefundenen Players steuert diesen Player; eine ausgeschaltete Zeile blendet ihn aus.
 
 Ein Sender, den etwas anderes (ein KI-Agent, ein Skript, ein anderer Adapter) direkt in einen Player schreibt - auch in den Sprachsatelliten eines Geräts, das Webradio als Panel ansteuert -, wird erkannt: Die URL eines Favoriten wird übernommen (Sender, Titel, Cover, Verlauf, Schlaftimer und Stopp funktionieren wie gewohnt), jede andere URL wird in `targets.<player>.external` angezeigt. Agenten sollten dennoch die Nachrichten des Adapters verwenden; die Hilfe weist sie darauf hin.
 
@@ -48,9 +49,18 @@ Ein Player, dessen Objekte gelöscht wurden (etwa ein entfernter Satellit), wird
 
 Die **tägliche Prüfung** öffnet jeden Favoriten einmal am Tag (das erste Mal zwei Minuten nach dem Start; die Schaltfläche `info.checkStations` und die Nachricht `check_stations` starten sie sofort) und schreibt `stations.<station>.online`. Ein Sender aus radio-browser.info, der nicht antwortet, erhält die URL, die der Katalog jetzt führt, sofern diese antwortet; die neue URL wird im Objekt des Senders gespeichert und verwendet, bis sich die URL in den Einstellungen ändert - die Einstellungen bleiben unverändert.
 
-**Device Manager** - der Reiter _Devices_ der Einstellungen (und der Reiter _Devices_ des Admins, der gegebenenfalls über _Filter menu_ eingeschaltet werden muss) zeigt pro Player eine Karte: Radio ein/aus (Fortsetzen / Stopp), den Sender, die Lautstärke, die aktuelle Wiedergabe, den Sleep-Timer, zurück und weiter; darunter den Stream, den nächsten Weckzeitpunkt und die letzten Titel. Die Schaltfläche _Wake-up radio_ einer Karte öffnet ein Formular mit Uhrzeit, Wochentagen und Sender. Die Instanzaktion prüft die Favoriten.
+**Geräteverwaltung** - der Reiter _Geräte_ der Einstellungen (und der Reiter _Geräte_ der Admin-Oberfläche, der gegebenenfalls über _Filtermenü_ eingeblendet werden muss) zeigt pro Player eine Karte: Radio ein/aus (Fortsetzen / Stopp), den Sender, die Lautstärke, die aktuelle Wiedergabe, den Schlaftimer, zurück und weiter; darunter den Stream, das nächste Wecken und die letzten Titel. Der Button _Weckradio_ einer Karte öffnet ein Formular mit Uhrzeit, Wochentagen und Sender. Die Instanzaktion _Favoriten-Sender prüfen_ überprüft sie.
+
+Player werden von hier aus mit einem Klick in die Player-Tabelle (Reiter _Player_) übernommen:
+
+- ein Player der automatischen Suche hat _Gefundenen Player in die Player-Tabelle übernehmen_, was eine Zeile für ihn schreibt;
+- die Instanzaktion _Player finden_ listet die Player von ioBroker.assistant, ioBroker.satellite-display und ioBroker.airplay-receiver auf, die noch nicht in der Player-Tabelle stehen (auch die gefundenen), jeweils mit einer Checkbox; die angehakten erhalten nach einer Bestätigung eine Zeile. Ein Satellit, den beide Adapter kennen (dieselbe Adresse in `native.esphome` von ioBroker.assistant und `native.host` von ioBroker.satellite-display), ist ein Gerät; eine Zeile darüber weist darauf hin, und nur einer seiner beiden Datenpunkte der Wiedergabe-URL wird übernommen. Er wird gesondert aufgelistet und braucht keine Zeile, wenn bereits eine Zeile über den anderen Adapter auf ihm abspielt.
+
+Eine neue Zeile hat nur den Namen des Players und seinen Datenpunkt der Wiedergabe-URL; die Voreinstellung füllt den Rest, und ein Satellit ohne Display (etwa ein Echo Dot ohne `controls.media_title`) erhält `-` im Titel-Datenpunkt. Die Instanz startet mit den neuen Zeilen neu: Schließen Sie die Einstellungen ohne Speichern und öffnen Sie sie erneut. Eine Zeile mit dem anderen Datenpunkt der Wiedergabe-URL eines gefundenen Geräts (dem Satelliten statt dem Panel) steht nun für dieses Gerät, sodass es nicht mehr doppelt spielt.
 
 **Multiroom** - die Nachricht `play` mit `targets: ["kitchen", "bath"]` (oder `room` und `all: true`) spielt einen Sender gleichzeitig auf mehreren Playern ab. Player desselben Formats (alle ESPHome-Satelliten: FLAC 48 kHz mono) teilen sich eine Verbindung zum Sender und einen ffmpeg-Prozess; ein Player, der später hinzukommt, startet mit dem nächsten Frame. Die Player sind nicht auf die Millisekunde synchron: Jeder puffert für sich.
+
+**Mitspielen** - während ein Sender auf einem Player läuft, können weitere Player ihm beitreten, ohne dass vorher eine Gruppe eingerichtet werden muss: die Aktion _Mit einem anderen Player mitspielen_ einer Karte im Reiter _Geräte_ (eine Auswahl der Player, die gerade spielen), der Datenpunkt `targets.<player>.join` (die ID oder der Name eines spielenden Players) oder die Nachricht `join`. Der hinzugefügte Player spielt denselben Sender. Ein AirPlay-Ausgang von ioBroker.airplay-receiver (0.3.0 oder neuer, Einstellung _joinSameUrl_ aktiviert) erhält genau die URL, die der andere Player abspielt, und tritt dessen Stream synchron ab dem laufenden Punkt bei; ESPHome-Player desselben Formats teilen sich einen Stream des Adapters; andere Player (Dune HD …) spielen einfach denselben Sender. Jeder Player behält seinen eigenen Lautstärkeregler (`targets.<player>.volume`), und das Stoppen eines Players lässt die anderen weiterlaufen.
 
 ## Staaten
 
@@ -59,6 +69,7 @@ Die **tägliche Prüfung** öffnet jeden Favoriten einmal am Tag (das erste Mal 
 | `webradio.0.targets.<player>.station`                             | ID eines Favoritensenders; Schreiben dieses Wertes spielt den Sender ab                                   |
 | `webradio.0.targets.<player>.play` / `.stop`                      | Buttons (Wiedergabe ohne gewählten Sender: wie Fortsetzen)                                                |
 | `webradio.0.targets.<player>.resume`                              | Button: der zuletzt gespielte Sender, sonst der erste Favorit                                             |
+| `webradio.0.targets.<player>.join`                                | ID oder Name eines spielenden Players: Dieser spielt damit mit (der Datenpunkt ist danach leer)           |
 | `webradio.0.targets.<player>.next` / `.prev`                      | Buttons: nächster / vorheriger Favorit, am Listenende wird von vorn begonnen (auch im gestoppten Zustand) |
 | `webradio.0.targets.<player>.sleep`                               | Sleep-Timer in Minuten, 0 = aus; die Lautstärke wird in den letzten 30 s ausgeblendet                     |
 | `webradio.0.targets.<player>.sleepLeft`                           | verbleibende Minuten des Sleep-Timers                                                                     |
@@ -80,7 +91,9 @@ Die **tägliche Prüfung** öffnet jeden Favoriten einmal am Tag (das erste Mal 
 
 ## vis-Widget "Radio"
 
-Der Adapter bringt ein Widget für vis (Version 1) mit: die Logos der Favoritensender als Kacheln; ein Tipp spielt den Sender auf dem gewählten Player ab. Darüber stehen die Player-Auswahl, die Buttons zurück / letzter Sender / weiter / Stopp, ein Sleep-Button (jeder Tipp schaltet durch: 15, 30, 60, 90 Minuten, aus; er zeigt die verbleibenden Minuten an), ein Wecker-Button (er zeigt die Weckzeit an und öffnet ein Panel mit Uhrzeit, Wochentagen und Sender), die Lautstärke und was gerade läuft (Logo, Sender, vom Sender übermittelter Titel).
+Der Adapter bringt ein Widget für vis (Version 1): die Logos der Favoriten-Sender als Kacheln, ein Tipp spielt den Sender auf dem gewählten Player; darüber die Player-Auswahl, die Buttons zurück / letzter Sender / weiter / Stopp, einen Schlaf-Button (jeder Tipp: 15, 30, 60, 90 Minuten, aus; er zeigt die verbleibenden Minuten), einen Wecker-Button (er zeigt die Weckzeit und öffnet ein Panel mit Uhrzeit, Wochentagen und Sender), einen Mitspielen-Button 🔗, die Lautstärke und die aktuelle Wiedergabe (Logo, Sender, vom Sender gesendeter Titel).
+
+Der Mitspielen-Button öffnet ein Panel mit allen Playern: je ein Schalter und ein Lautstärkeregler. Sie treten dem angezeigten Player bei, wenn dieser spielt, andernfalls dem ersten Player, der einen Sender spielt (das Panel nennt ihn). Das Einschalten eines Players lässt ihn mitspielen (derselbe Sender; AirPlay-Ausgänge von ioBroker.airplay-receiver treten dem Stream synchron bei), das Ausschalten stoppt nur diesen Player. Die Schalter sind für die Player eingeschaltet, die gerade diesen Sender spielen; solange nichts spielt, fordert das Panel dazu auf, zuerst einen Sender zu starten.
 
 vis hält eine eigene Kopie der Widget-Dateien. Führen Sie nach der Installation oder Aktualisierung dieses Adapters `iobroker upload vis` aus, starten Sie vis neu und laden Sie die Seite neu (Strg+F5). Andernfalls zeigt vis unter Umständen weiterhin ein älteres Widget an. Im vis-Editor befindet sich das Widget im Widget-Set **webradio** und heißt **Radio**. Seine Attribute:
 
@@ -89,7 +102,11 @@ vis hält eine eigene Kopie der Widget-Dateien. Führen Sie nach der Installatio
 - **Spalten**, **Aktuelle Wiedergabe anzeigen**, **Lautstärke anzeigen**, **Sendernamen unter den Logos**
 - **Farben** - Thema dunkel, hell oder auto (folgt dem Gerät), sowie eigene Farben für Hintergrund, Text, Akzent und Kacheln
 
-Das Widget liest `info.stations`, `info.targets` und `targets.<player>.station`, `playing`, `title`, `volume`, `sleep`, `sleepLeft`, `alarmTime`, `alarmDays`, `alarmStation`, `alarmNext` und schreibt `station`, `stop`, `resume`, `next`, `prev`, `sleep`, `volume`, `alarmTime`, `alarmDays` und `alarmStation` - sonst nichts. Die Logos kommen über den Web-Adapter aus dem Dateispeicher (`/webradio.0.storage/logos/…`, dieselbe Adresse und dasselbe Protokoll wie vis), sonst vom Stream-Server.
+Das Widget liest `info.stations`, `info.targets` und `targets.<player>.station`, `playing`, `title`, `volume`, `sleep`,
+`sleepLeft`, `alarmTime`, `alarmDays`, `alarmStation`, `alarmNext` (im Mitmach-Panel `playing`, `station` und
+`volume` aller Player) und schreibt `station`, `stop`, `resume`, `next`, `prev`, `sleep`, `volume`, `join`,
+`alarmTime`, `alarmDays` und `alarmStation` - sonst nichts. Die Logos kommen aus dem Dateispeicher über den Web-Adapter
+(`/webradio.0.storage/logos/…`, dieselbe Adresse und dasselbe Protokoll wie vis), andernfalls vom Stream-Server.
 
 vis 2 kann auch vis-1-Widgets anzeigen; dieses Set wurde für vis 1 erstellt und getestet.
 
@@ -103,6 +120,7 @@ vis 2 kann auch vis-1-Widgets anzeigen; dieses Set wurde für vis 1 erstellt und
 | `search_stations` | `{query?, country?, tag?, limit?}`          | `{query, stations: [{uuid, name, url, country, tags, codec, bitrate}], hint?}`               |
 | `list_targets`    | `{}`                                        | `{targets: [{id, name, rooms, kind, playing, station, title}]}`                              |
 | `play`            | `{station, target?, room?, targets?, all?}` | `{ok, target, station, stationId, source, uuid?}`; mehrere Player: `targets`, `errors?`      |
+| `join`            | `{target?, room?, with?}`                   | Wie `play`, plus `with`: spielt mit dem Player `with` mit (Standard: der einzige Player)     |
 | `resume`          | `{target?, room?}`                          | wie `play`; `already: true`, wenn er spielt                                                  |
 | `next` / `prev`   | `{target?, room?}`                          | wie `play`                                                                                   |
 | `sleep`           | `{minutes, target?, room?}`                 | `{ok, target, minutes, endsAt}`; `minutes: 0` = aus                                          |
@@ -113,6 +131,20 @@ vis 2 kann auch vis-1-Widgets anzeigen; dieses Set wurde für vis 1 erstellt und
 | `check_stations`  | `{}`                                        | `{stations: [{id, name, online, url, refreshed?, error?}]}`                                  |
 | `export_stations` | `{format?}`                                 | `{format, text}` (M3U oder JSON)                                                             |
 | `import_stations` | `{text}`                                    | `{ok, format, added, skipped, restart}`; Hinzufügen ändert die Einstellungen und startet neu |
+
+Die gemeinsamen Medienbefehle aus dem Katalog von ioBroker.assistant ([HELP.md](https://github.com/ioBroker/ioBroker.assistant/blob/main/HELP.md),
+Familie `media`) sind ebenfalls vorhanden, unter ihren vollständigen Namen - die oben genannten Kurznamen behalten ihre Antworten. Sie sind in der Antwort von `help` mit `standard` gekennzeichnet, damit ioBroker.assistant und Agenten Webradio unter den anderen Playern finden:
+
+| Befehl             | Nachricht                         | Antwort                                                                       |
+| ------------------ | --------------------------------- | ----------------------------------------------------------------------------- |
+| `media.getPlayers` | `{}`                              | `{players: [{id, name, room?, active, kinds: ['audio'], playing, station?}]}` |
+| `media.search`     | `{query, type?, limit?, offset?}` | `{items: [{type: 'radio', uri, name, image?, favourite?, country?, …}]}`      |
+| `media.play`       | `{uri?, device?}`                 | `{ok: true, device: {id, name}, station: {name, uri}, pending?}`              |
+| `media.nowPlaying` | `{device?}`                       | `{device: {id, name}, state, title?, artist?, station?, image?, volume?}`     |
+
+Fehler werden mit `{error, reason, candidates?}` gemeldet, und zwar mit `NOT_FOUND`, `AMBIGUOUS`, `BAD_REQUEST`, `NOT_CONNECTED` oder
+`NOT_SUPPORTED`. `media.play` antwortet, sobald der Player meldet, dass er spielt (Player mit einem Wiedergabestatus), andernfalls, wenn
+der Stream übergeben wurde; nach 15 s antwortet er `pending: true`. Ohne `uri` wird der zuletzt gespielte Sender fortgesetzt.
 
 `station` ist eine Stream-URL, ein Favorit (ID, Name oder Teil des Namens; ein Favorit hat Vorrang vor einer Katalogstation mit demselben Namen), eine radio-browser.info-UUID oder ein beliebiger anderer Name - dann wird die meistgespielte Übereinstimmung in radio-browser.info verwendet. Die Antwort von `play` gibt an, welcher Fall zutrifft: `source` ist `favourite` (mit `stationId`), `catalog` (mit `uuid`) oder `url`. `room` ist ein Raum (`enum.rooms`) in beliebiger Sprache.
 
@@ -129,40 +161,36 @@ Suchanfragen, der Abspielzähler und die URL-Aktualisierung der täglichen Prüf
     ### **WORK IN PROGRESS**
 -->
 
+### 0.0.10 (2026-12-10)
+
+- (sadam6752-tech) Play along: more players join a running station (card action in the tab Devices, a panel with a
+  switch and a volume slider per player in the vis widget, state `join`, message `join`); AirPlay outputs of ioBroker.airplay-receiver 0.3.0 get the same URL and join its stream in sync,
+  each player keeps its own volume, and stopping one leaves the others playing
+- (sadam6752-tech) A player that still holds the URL of the station (an AirPlay output whose URL was not cleared) gets
+  a stop first and the URL anew, so the first tap starts it
+
+### 0.0.9 (2026-12-10)
+
+- (sadam6752-tech) AirPlay outputs of ioBroker.airplay-receiver (0.2.1 or newer) are players: a preset for stop and volume (the
+  volume of webradio reaches the speaker), found by the automatic search and by "Find players"
+
+### 0.0.8 (2026-12-09)
+
+- (sadam6752-tech) Tab Devices: players are taken into the player table with one click; "Find players" has a
+  checkbox per player, and a player of the automatic search has "Take the found player into the player table"
+- (sadam6752-tech) A row with the satellite of a found panel (or the other way round) is that device: it is no longer
+  found a second time
+
+### 0.0.7 (2026-12-08)
+
+- Shared media commands of the catalog of ioBroker.assistant: `media.getPlayers`, `media.search`, `media.play`,
+  `media.nowPlaying`, marked with `standard` in the help; the old commands stay as they are
+
 ### 0.0.6 (2026-11-27)
 
 - More robust: failures of background tasks are logged instead of becoming unhandled rejections, the daily
   station check keeps running after an error, the playback and volume states of a player count only when the
   player confirms them (ack), objects with custom settings are never deleted, also not by a migration
-
-### 0.0.5 (2026-11-26)
-
-- A favourite written straight into a player (by an agent, a script) is taken over and shows in webradio; any
-  other URL shows in `external`; the other players of the same device are watched too; the help tells agents to use
-  the messages
-
-### 0.0.4 (2026-11-26)
-
-- Set the wake-up radio without scripts: a form in the Device Manager card and an alarm panel in the vis widget
-
-### 0.0.3 (2026-11-25)
-
-- Cover of the playing song from the iTunes Search API (setting, on by default; artist and title go to Apple)
-- Title history per player (`history` state and message)
-- Daily check of the favourites; a station of radio-browser.info that does not answer gets its new URL from there
-- Multiroom: one station on several players with one connection and one ffmpeg (`play` with `targets`)
-- Wake-up radio per player (`alarm…` states and the message `alarm`); its volume and volume rise are settings
-- A stop on the player itself is noticed (its playback state); a volume change by hand ends the fade-in
-- Device Manager: a card per player with the radio switch, station, volume, sleep timer, previous / next (tab
-  _Devices_ of the settings and of the admin)
-- Import and export of the favourites (M3U, PLS, JSON, URL lists); the search without a name lists the most played
-  stations of a country
-
-### 0.0.2 (2026-11-25)
-
-- Large station logos are scaled down to a PNG of 256 px instead of being left out
-- Resume the last station, next and previous favourite: buttons, messages and the vis widget
-- Sleep timer per player with a fade-out of the volume: state, message and the vis widget
 
 Older entries are in CHANGELOG_OLD.md.
 

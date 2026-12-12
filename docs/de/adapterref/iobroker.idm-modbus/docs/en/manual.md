@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.idm-modbus/docs/en/manual.md
 title: ioBroker.idm-modbus - Handbuch
-hash: VhDBboQHl8VNYkLvwhem5jA5kdwEAmNPSLdAPqLOLaM=
+hash: inI60wqcrJzYz2m8WYgmuV7EMzJwbDIPVb/sK8PabUw=
 ---
 # ioBroker.idm-modbus – Handbuch
 
@@ -215,7 +215,7 @@ _Diagnose_-Tab → **Support-Datei erstellen**: Ein Bericht für Fehlermeldungen
 | Falsche oder fehlende Werte nach dem Generationswechsel | Wählen Sie die Generation aus, die die Testschaltfläche meldet.                                                                                                                                                                               |
 | Der Navigator wird langsam                              | Die Abfrageintervalle bzw. die Pause zwischen den Anfragen sind zu kurz; behalten Sie die Standardeinstellungen bei.                                                                                                                          |
 | Der Scan stoppt bei etwa 25 %.                          | Der Adapter wurde während des Scans neu gestartet (auch durch eine Konfigurationsspeicherung); starten Sie ihn erneut und lassen Sie den Adapter in Ruhe.                                                                                     |
-| `web.connected` ist falsch                              | Falsche PIN, Webinterface nicht erreichbar oder PIN auf dem Navigator nicht festgelegt.                                                                                                                                                       |
+| `web.connected` ist falsch (`web.unreachable` ist wahr) | Falsche PIN, Webinterface nicht erreichbar oder PIN auf dem Navigator nicht festgelegt.                                                                                                                                                       |
 | Das Diagramm lässt sich nicht öffnen                    | Installieren und starten Sie eine Webadapter-Instanz; die Seite wird von dieser bereitgestellt (`/idm-modbus/` Nutzen Sie den Link neben der Instanz; er enthält die Instanznummer.                                                           |
 | Im Diagramm fehlt ein Teil.                             | Der Adapter ist dafür wertlos: Die Anlage verfügt nicht darüber, er ist im Installationsmenü nicht aktiviert oder (Durchflussrate, Pumpen, Lüfterspannung) die Weboberfläche ist deaktiviert.                                                 |
 | Ein Schreibvorgang hat keine Wirkung                    | Prüfen Sie, ob die Gruppe im Register „Steuerung“ aktiviert ist; im Protokoll wird der Grund angegeben (Bereich, gleicher Wert, Intervall, Sperre). Raum-Sollwerte sind nur wirksam, wenn sich der Raum im Betriebsmodus _„Normal“_ befindet. |

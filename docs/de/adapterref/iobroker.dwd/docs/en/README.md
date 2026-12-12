@@ -4,15 +4,15 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.dwd/docs/en/README.md
 title: DWD-Widgets
-hash: N9K7UBi8tHWssXkRmPX96GKA1xOvjTnzy9Nh9QIeZTs=
+hash: V4XGTYmu159kkNh/sRqmbdU2gMJmcxDZ/K3jtat0M8I=
 ---
 # DWD-Widgets
 
 Der `dwd` Der Adapter wird neben dem Adapter selbst mit drei Frontends geliefert:
 
-| Wo                         | Was                                                       |
-| -------------------------- | --------------------------------------------------------- |
-| **vis / vis-2**            | Die `DWD warnings` Widget, im Widget-Set `dwd`              |
+| Wo                         | Was                                                        |
+| -------------------------- | ---------------------------------------------------------- |
+| **vis / vis-2**            | Die `DWD warnings` Widget, im Widget-Set `dwd`             |
 | **ioBroker.devices**       | Die `DWD warning` Kachel für das Dashboard                 |
 | **Aura, Admin und andere** | die Webkomponente `<iob-dwd-warnings>` siehe Webkomponente |
 
@@ -37,7 +37,7 @@ dwd.0.warning.end            end, may be empty
 dwd.0.numberOfWarnings       how many warnings are currently active
 ```
 
-** `warning` ist immer die aktuell aktivste, schwerwiegendste Warnung.** Die Liste wird bei jedem Durchlauf neu sortiert, sodass ein Widget, das auf diese Warnung verweist, immer die aktuell schwerwiegendste Warnung anzeigt. `warning` Es wird immer das Wichtigste angezeigt – es bleibt nicht bei einem einzelnen Ereignis. Die anderen Kanäle sind `warning1`, `warning2`, … — die erste hat keine Nummer, es gibt keine `warning0` Die Anzahl der verfügbaren Kanäle wird in der Adapterkonfiguration festgelegt („Anzahl der Warnungen“, 1 … 10).
+** `warning` ist immer die schwerwiegendste aktuell aktive Warnung.** Die Liste wird bei jedem Durchlauf neu sortiert. Ein Widget, das auf `warning` zeigt, zeigt daher immer die wichtigste Warnung an und bleibt nicht an einem bestimmten Ereignis hängen. Die übrigen Kanäle sind `warning1`, `warning2`, ... Der erste Kanal hat keine Nummer, es gibt also kein `warning0`. Wie viele Kanäle existieren, wird in der Adapterkonfiguration festgelegt ("Anzahl der Warnungen", 1 ... 10).
 
 Wenn weniger Warnungen als Kanäle vorhanden sind, werden die verbleibenden Kanäle geleert. Die Widgets zeigen dann „Keine Warnung“ an.
 
@@ -89,27 +89,28 @@ Widget-Set `dwd` Widget `DWD warnings` Die
 
 ### Einstellungen
 
-| Einstellung               | Bedeutung                                                                                                                                        |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Layout**                | `Full warning` — Überschrift, Beschreibung, Zeitraum und Anweisung. `Compact` — eine Zeile mit dem kurzen Warntext.                               |
-| **Beispiel**              | welche `dwd` Instanz zum Lesen                                                                                                                    |
-| **Warnung**               | Nummer der Warnung. `0` ist die schwerwiegendste (Kanal `warning`), `1` bedeutet `warning1` und so weiter.                                          |
-| **Zeitformat**            | Wie Anfang und Ende gedruckt werden. Platzhalter: `YYYY`, `YY`, `MM`, `DD`, `hh`, `mm`, `ss`. Standard `DD.MM hh:mm` Nur im vollständigen Layout. |
-| **Anleitung anzeigen**    | Shows `instruction` — die Empfehlung des DWD. Es ist oft leer. Nur im vollständigen Layout.                                                       |
-| **Ohne Karte** / **Name** | die übliche Vis-2-Karte um das Widget herum                                                                                                      |
+| Einstellung               | Bedeutung                                                                                                                                                                                                        |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Layout**                | `Full warning` — Überschrift, Beschreibung, Zeitraum und Anweisung. `Compact` — eine Zeile mit dem kurzen Warntext.                                                                                              |
+| **Beispiel**              | welche `dwd` Instanz zum Lesen                                                                                                                                                                                   |
+| **Quelle**                | `Region (district)` - die Warnungen unter `dwd.0.warning…`. `Warncell (municipality)` - die Warnungen der im Adapter konfigurierten Warncell, unter `dwd.0.warncell.warning…`. Standard ist `Region (district)`. |
+| **Warnung**               | Nummer der Warnung. `0` ist die schwerwiegendste (Kanal `warning`), `1` bedeutet `warning1` und so weiter.                                                                                                       |
+| **Zeitformat**            | Wie Anfang und Ende gedruckt werden. Platzhalter: `YYYY`, `YY`, `MM`, `DD`, `hh`, `mm`, `ss`. Standard `DD.MM hh:mm` Nur im vollständigen Layout.                                                                |
+| **Anleitung anzeigen**    | Shows `instruction` — die Empfehlung des DWD. Es ist oft leer. Nur im vollständigen Layout.                                                                                                                      |
+| **Ohne Karte** / **Name** | die übliche Vis-2-Karte um das Widget herum                                                                                                                                                                      |
 
 Unter **Objekt-IDs** gibt es noch einen weiteren Schalter:
 
-| Einstellung                      | Bedeutung                                                                                                                                                                                                                       |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Einstellung                      | Bedeutung                                                                                                                                                                                                                        |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Objekt-IDs manuell festlegen** | Deaktiviert die Ableitung aus der Instanz und die Warnnummer und ermöglicht es Ihnen, das Widget auf sechs beliebige Zustände zu verweisen. Nur erforderlich, wenn die Zustände nicht von einer Instanz stammen. `dwd` Beispiel. |
 
 ### Kommt von vis-1
 
 Das alte Widget-Set enthielt zwei Vorlagen. `tplDwdAdapter` (groß) und `tplDwdAdapterSmall` (kompakt). Das Vis-2-Widget ist **ein einzelnes** Widget, und die beiden Varianten sind die `Layout` Einstellung.
 
-- Ansichten, die verwende&#x6E;** `tplDwdAdapter` ** Die Einstellungen werden automatisch vom vis-2-Widget übernommen – es registriert sich unter derselben Template-ID. Die bereits konfigurierten Objekt-IDs werden weiterhin verwendet, sodass das Widget die gleichen Inhalte wie zuvor anzeigt. Manuelle Änderungen sind nicht erforderlich.
-- Ansichten, die verwende&#x6E;** `tplDwdAdapterSmall` ** Verwenden Sie weiterhin die alte vis-1-Vorlage, die noch ausgeliefert wird. Um sie in das vis-2-Widget zu übertragen, platzieren Sie eine `DWD warnings` Widget und Set `Layout` Zu `Compact` Die
+- Views, die ** `tplDwdAdapter` ** verwenden, werden automatisch vom vis-2-Widget übernommen. Dieses registriert sich unter derselben Template-ID. Die bereits konfigurierten Objekt-IDs werden weiterhin verwendet, sodass das Widget weiterhin das anzeigt, was es zuvor angezeigt hat. Es muss nichts manuell geändert werden.
+- Views, die ** `tplDwdAdapterSmall` ** verwenden, laufen weiterhin mit dem alten vis-1-Template, das nach wie vor mitgeliefert wird. Um sie auf das vis-2-Widget umzustellen, platzieren Sie ein `DWD warnings`-Widget und setzen `Layout` auf `Compact`.
 
 > **Hinweis zum alten Standardwert:** Im Widget „vis-1“ war das Feld für die Anweisung vorausgefüllt mit `dwd.0.warning.hint` Dieser Zustand existiert nicht – der Adapter schreibt `dwd.0.warning.instruction` Wenn Ihre Anweisung leer blieb, lag es daran. Das vis-2-Widget verwendet den korrekten Zustand, wenn es die IDs selbst ableitet.
 
@@ -123,14 +124,14 @@ Im Dashboard von `ioBroker.devices`, füge das Widget **DWD-Warnung hinzu** .
 
 ### Einstellungen
 
-| Einstellung            | Bedeutung                                                                                               |
-| ---------------------- | ------------------------------------------------------------------------------------------------------- |
-| **Beispiel**           | welche `dwd` Instanz zum Lesen                                                                           |
+| Einstellung            | Bedeutung                                                                                                  |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Beispiel**           | welche `dwd` Instanz zum Lesen                                                                             |
 | **Warnung**            | Nummer der Warnung. `0` ist die schwerwiegendste (Kanal `warning`), `1` bedeutet `warning1` und so weiter. |
-| **Zeitformat**         | Anfang und Ende werden mit denselben Platzhaltern wie oben gedruckt.                                    |
-| **Zeitraum anzeigen**  | zeigt Beginn und Ende der Warnung an                                                                    |
-| **Anleitung anzeigen** | Zeigt die Empfehlung des DWD an, standardmäßig deaktiviert.                                             |
-| **Symbol** / **Name**  | die übliche Kachelüberschrift                                                                           |
+| **Zeitformat**         | Anfang und Ende werden mit denselben Platzhaltern wie oben gedruckt.                                       |
+| **Zeitraum anzeigen**  | zeigt Beginn und Ende der Warnung an                                                                       |
+| **Anleitung anzeigen** | Zeigt die Empfehlung des DWD an, standardmäßig deaktiviert.                                                |
+| **Symbol** / **Name**  | die übliche Kachelüberschrift                                                                              |
 
 ### Die drei Größen
 
@@ -150,16 +151,16 @@ Der Adapter bringt die Warnung auch als [Webkomponente](https://github.com/ioBro
 
 Es wird eine Warnung pro Instanz angezeigt: Überschrift, Punkt, Beschreibung und, falls aktiviert, die Anweisung sowie die Warnhinweisfarbe entsprechend der Schwere der Warnung – oder, im kompakten Layout, eine Zeile mit dem kurzen Warntext. Ohne Warnung wird „Keine Warnung“ angezeigt. Ein Klick auf die Warnung öffnet ein Dialogfeld mit allen Informationen. Das Element übernimmt die Farben und die Schriftart der Seite, auf der es angezeigt wird, und skaliert mit der Größe seines Rahmens.
 
-| Einstellung            | Bedeutung                                                                                                                                                       |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Beispiel**           | welche `dwd` Instanz zum Lesen                                                                                                                                   |
+| Einstellung            | Bedeutung                                                                                                                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Beispiel**           | welche `dwd` Instanz zum Lesen                                                                                                                                 |
 | **Warnungen für**      | `Region` - der Bereich der Instanzeinstellungen (`warning<n>`); `Municipality (warncell)` - die Warnzellen-ID der Instanzeinstellungen (`warncell.warning<n>`) |
-| **Warnung**            | Nummer der Warnung. `0` ist die schwerwiegendste (Kanal `warning`), `1` bedeutet `warning1` und so weiter.                                                         |
-| **Layout**             | `Full warning` oder `Compact` wie im vis-2-Widget                                                                                                                |
-| **Name**               | wird die Warnung über dem Warnhinweis angezeigt; leer: nichts                                                                                                   |
-| **Zeitraum anzeigen**  | zeigt Beginn und Ende der Warnung an                                                                                                                            |
-| **Zeitformat**         | Anfang und Ende werden mit denselben Platzhaltern wie oben gedruckt.                                                                                            |
-| **Anleitung anzeigen** | Zeigt die Empfehlung des DWD an, standardmäßig deaktiviert.                                                                                                     |
+| **Warnung**            | Nummer der Warnung. `0` ist die schwerwiegendste (Kanal `warning`), `1` bedeutet `warning1` und so weiter.                                                     |
+| **Layout**             | `Full warning` oder `Compact` wie im vis-2-Widget                                                                                                              |
+| **Name**               | wird die Warnung über dem Warnhinweis angezeigt; leer: nichts                                                                                                  |
+| **Zeitraum anzeigen**  | zeigt Beginn und Ende der Warnung an                                                                                                                           |
+| **Zeitformat**         | Anfang und Ende werden mit denselben Platzhaltern wie oben gedruckt.                                                                                           |
+| **Anleitung anzeigen** | Zeigt die Empfehlung des DWD an, standardmäßig deaktiviert.                                                                                                    |
 
 Die Einstellungen des vis-2-Widgets für manuell festgelegte Objekt-IDs haben kein Gegenstück: Sie existieren für Ansichten, die von vis-1 migriert wurden. Stattdessen wird die Gemeinde mit **Warnungen** ausgewählt.
 

@@ -30,15 +30,22 @@ its `simpleAPI` HTTP interface (`simpleapi.php`). Both need to be reachable from
 ### Requirements
 
 - openWB 2.3 or later - `simpleAPI` is always active on these versions, nothing to enable.
+- Secure mode (HTTPS/MQTTS) and the fields/writes added below as "new in openWB/core#4182" need
+  openWB running that PR's Python `simpleAPI` rewrite. Plain, anonymous HTTP/MQTT keeps working
+  against the older PHP `simpleAPI` either way - this adapter speaks both without configuration.
 
 ### Configuration
 
 The admin UI has two tabs:
 
 - **Connection** - one shared **Host / IP address** field for both the HTTP and MQTT connection (the same
-  device in a normal setup). **Test connection** checks both and reports each separately. **Advanced** holds
-  HTTP/MQTT ports, timeouts and authentication - only relevant if you've customized openWB's own config
-  files directly.
+  device in a normal setup), plus a single **Secure (HTTPS/MQTTS)** switch - openWB always serves both
+  protocols on their standard port for the chosen security level (`https`/443 + `mqtts`/8883, or `http`/80 +
+  `mqtt`/1883), so there's no separate port to configure. openWB's self-signed certificate is accepted
+  automatically and pinned on first connection - see "TLS certificate pinning" below.
+  **Username**/**Password** is a normal openWB user account, used for both the HTTP and MQTT
+  side - leave both empty for anonymous access (the default unless openWB's own user management is active).
+  **Test connection** checks both halves and reports each separately. **Advanced** holds the request timeout.
 - **Components** - the device discovery table. **Probe now** adds newly seen chargepoints, counters,
   batteries, PV modules and consumers as new rows, disabled by default - tick a row and Save to activate it
   and create its objects. Give a row a **Name** to label it in the object tree (openWB only reports a name
@@ -47,30 +54,67 @@ The admin UI has two tabs:
   background (off by default). **Energy values shown as** switches every cumulative energy counter
   instance-wide between `Wh` (default) and `kWh`.
 
+### openWB user management (roles)
+
+If openWB's own user management is active, every MQTT read and HTTP write is checked against the
+configured user's role. A denied MQTT topic simply stays silent (openWB's broker gives no error for
+this), so the adapter logs a warning instead if nothing at all arrives within 15 seconds of connecting
+while user management is active - most likely the configured user's role doesn't cover these topics, or
+no user is configured at all (anonymous access sees nothing once user management is on). A denied HTTP
+write comes back with an explicit error from openWB (`HTTP 403: Permission denied`), which is logged the
+same way as any other failed write.
+
+### TLS certificate pinning
+
+openWB's HTTPS/MQTTS certificate is self-signed (there is no CA-signed alternative), so this adapter
+pins it instead: the first certificate it ever sees in secure mode is remembered (`info.pinnedHttpsCertFingerprint` /
+`info.pinnedMqttsCertFingerprint`), and every later connection must present that exact same certificate.
+A mismatch is refused and logged loudly - expected after reinstalling or renaming openWB, but also
+what a network attacker impersonating openWB would look like. To accept an intentionally changed
+certificate, clear the relevant state above and restart the adapter instance.
+
 ### Object structure
 
 ```
 openwb2.0.info.connection                  boolean, true while connected to the MQTT broker
+openwb2.0.info.pinnedHttpsCertFingerprint  openWB's pinned HTTPS certificate fingerprint, see "TLS
+                                             certificate pinning" above; empty until first secure connection
+openwb2.0.info.pinnedMqttsCertFingerprint  same, for the MQTTS connection
 openwb2.0.chargepoint.<id>.<field>          read-only: power, voltages/currents/powers per phase, soc,
                                              state_str, plug_state, charge_state, rfid, configName, ...
 openwb2.0.chargepoint.<id>.control.<field>  writable: chargemode, chargepointLock, maxPriceEco,
                                              instantChargingCurrent/Limit/Amount/Soc,
                                              pvChargingLimit/Amount/Soc/MinCurrent/MinSoc, vehicle
-openwb2.0.counter.<id>.<field>              read-only
-openwb2.0.battery.<id>.<field>              read-only
+openwb2.0.counter.<id>.<field>              read-only, including localPower (new in openWB/core#4182)
+openwb2.0.battery.<id>.<field>              read-only, including stateStr, maxChargePower,
+                                             maxDischargePower (new in openWB/core#4182)
 openwb2.0.battery.<id>.control.batMode           writable enum: min_soc_bat_mode / ev_mode / bat_mode
 openwb2.0.battery.<id>.control.batPowerReserve   writable number, W
 openwb2.0.pv.<id>.<field>                   read-only
-openwb2.0.consumer.<id>.<field>             read-only
+openwb2.0.consumer.<id>.<field>             read-only, including plugState, rfid, rfidTimestamp,
+                                             setPower (new in openWB/core#4182)
+openwb2.0.consumer.<id>.control.chargeMode  writable enum: instant / pv / eco / stop / target - new in
+                                             openWB/core#4182, refused for consumers openWB doesn't
+                                             control (usage type meter_only/self_controlled)
 openwb2.0.pv.total.<field>                  read-only: power, exported, monthlyExported, yearlyExported -
                                              system-wide sum across all enabled PV modules
 openwb2.0.chargepoint.total.<field>         read-only: power, imported, exported - system-wide sum across
                                              all enabled chargepoints
+openwb2.0.battery.total.<field>             read-only: power, imported, exported, dailyImported,
+                                             dailyExported - system-wide sum across all enabled batteries,
+                                             new in openWB/core#4182
+openwb2.0.consumer.total.<field>            read-only: power, imported, exported, dailyImported -
+                                             system-wide sum across all enabled consumers, new in
+                                             openWB/core#4182
 openwb2.0.counter.homeConsumption.<field>   read-only: power, dailyConsumption, totalConsumption,
                                              excludedPower, disengageableSmarthomePower, invalidReadings -
                                              openWB's own estimated whole-house consumption (not a physical
                                              meter); always created, stays null if openWB isn't computing this
 ```
+
+Fields and channels flagged "new in openWB/core#4182" above are implemented from that PR's own
+documentation (its `COMPATIBILITY.md`) and source, not yet confirmed against a live, updated openWB
+device - openWB/core#4182 was still open/unmerged at the time this was written.
 
 Read-only values and writable controls live in separate channels (`chargepoint.<id>.*` vs.
 `chargepoint.<id>.control.*`). `batMode`/`batPowerReserve` live under each battery's own `control` channel,
@@ -85,7 +129,8 @@ last written.
 ### Known limitations
 
 - Component discovery only adds rows, always disabled - it never activates or deletes anything on its own.
-- The MQTT broker connection has no TLS option in the admin UI yet - only plain `mqtt://`.
+- `consumer.<id>.temperatures` (a variable-length list of sensors, new in openWB/core#4182) isn't
+  implemented yet - its wire shape can't be guessed and needs a live device to verify first.
 
 ## Developer manual
 
@@ -121,11 +166,41 @@ see `.github/workflows/test-and-release.yml`. To get the adapter listed in the i
 [ioBroker.repositories](https://github.com/ioBroker/ioBroker.repositories#requirements-for-adapter-to-get-added-to-the-latest-repository).
 
 ## Changelog
+### 1.0.0 (2026-12-11)
+
+- (SeaSpotter) **BREAKING CHANGE:** adapter config was reshaped around openWB/core#4182 (simpleAPI's
+  move from PHP to Python). `protocol`/`port`/`mqttPort` are replaced by a single **secure**
+  on/off switch (openWB always serves HTTP+MQTT on their standard port for the chosen security
+  level); `authMethod`/`token`/`mqttUsername`/`mqttPassword` are gone - one `username`/`password`
+  pair (a normal openWB user account) now covers both the HTTP and MQTT side. API tokens and
+  local adapter-only users are not carried forward - re-enter an openWB user in the Connection
+  tab after updating if you used either.
+- (SeaSpotter) Added HTTPS and MQTTS (TLS) support, accepting openWB's self-signed certificate
+  automatically - previously the adapter could only speak plain HTTP/MQTT, which silently
+  stopped working against any openWB with user management (and therefore forced HTTPS) active.
+  The certificate is pinned on first connection (see "TLS certificate pinning" above) so a later
+  MITM swap is refused and logged instead of silently trusted.
+- (SeaSpotter) If openWB's user management is active, logs a clear warning when no openWB user is
+  configured, or when nothing arrives over MQTT at all (likely a role without access to these
+  topics - openWB's broker denies a topic silently, with no error). HTTP write failures caused by
+  an insufficient role now surface their real reason (`HTTP 403: Permission denied`) instead of a
+  bare status code - fixed a message-extraction bug that discarded it.
+- (SeaSpotter) Added fields and totals introduced by openWB/core#4182: `counter.<id>.localPower`;
+  `battery.<id>.stateStr`/`maxChargePower`/`maxDischargePower`; `battery.total.*` and
+  `consumer.total.*` (new system-wide sums, like the existing PV/chargepoint totals);
+  `consumer.<id>.plugState`/`rfid`/`rfidTimestamp`/`setPower`; and a new writable
+  `consumer.<id>.control.chargeMode`. These are implemented from the PR's own documentation and
+  source, not yet confirmed against a live, updated openWB device.
+- (SeaSpotter) Connection tab: replaced the protocol/port/auth-method/token/separate-MQTT-credential
+  fields with the single secure switch and username/password pair described above.
+- (SeaSpotter) **BREAKING CHANGE:** dropped Node.js 22 support - this adapter now requires Node.js
+  24 or later, matching ioBroker's current minimum. Also updated to `@iobroker/types` 8.0.0.
 
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
 ### 0.4.0 (2026-11-16)
 
 - (SeaSpotter) Code cleanup: removed duplicated logic (shared helpers for building an empty
@@ -155,20 +230,6 @@ see `.github/workflows/test-and-release.yml`. To get the adapter listed in the i
   now publishes it already in ct/kWh (openWB/core#4195); our adapter's own scaling, which used to
   compensate for openWB previously publishing the raw EUR/Wh value, would otherwise double-convert
   it.
-
-### 0.3.7 (2026-10-23)
-
-- (SeaSpotter) Fixed mistranslated admin UI strings across all 10 non-English languages -
-  apparent artifacts of context-free, word-by-word auto-translation. Common patterns: `ID` read
-  as an ID card (German "Ausweis", Dutch "Identiteitskaart", Spanish "Identificación", French
-  "Identifiant", Russian "Идентификатор", and a garbled "EU IA" in Portuguese); `Advanced` read as
-  "cutting-edge" instead of "further settings" (German, Russian, Ukrainian, Chinese);
-  `Probe now`/`Probe failed` translated as a literal medical/space probe instead of "search"
-  (Spanish, French, Italian, Dutch, Portuguese, Ukrainian); and a sentence about naming counters,
-  batteries and PV inverters where "name" (the verb) was misread as part of a noun phrase
-  ("name-counters") in Dutch, Russian, Ukrainian and Chinese. Also fixed several button labels
-  using the wrong grammatical mood for their language's UI convention, wrong grammatical gender,
-  and French's `Type` column header mistranslated as "Taper" ("to type on a keyboard").
 
 Older versions are listed in CHANGELOG_OLD.md.
 

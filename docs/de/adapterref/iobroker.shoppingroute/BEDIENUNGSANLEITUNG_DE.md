@@ -4,13 +4,15 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.shoppingroute/BEDIENUNGSANLEITUNG_DE.md
 title: ShoppingRoute - Bedienungsanleitung
-hash: fHD6REIzoYqEsRGG2d4w4za0guAoTThOo2+7hcwodRM=
+hash: RCF+9IsCrtvC5fT64cEu31Y/r1b5tfuRp0fGeb/QioU=
 ---
 # ShoppingRoute – Bedienungsanleitung
 
-**Bedienungsanleitung für ShoppingRoute 0.6.3 (20.11.2026)**
+**Bedienungsanleitung für ShoppingRoute 0.6.4 (06.12.2026)**
 
-**Neu in 0.6.3:** Die Einkaufslistenansicht zeigt den aktuell bestätigten Alexa-Listenstand statt veralteter Browserdaten. Abgehakte oder gelöschte Artikel tauchen nach dem Neuladen nicht erneut auf. Noch gültige lokale Verschiebungen werden an die aktuelle Liste angepasst; Bei einem Abruffehler erscheint eine Fehlermeldung statt eines veralteten Listenstands. Außerdem stellt ShoppingRoute einen lesenden Hilfeaufruf für Skripte und KI-Agenten bereit.
+**Neu in 0.6.4:** Build- und Testwerkzeuge wurden aktualisiert. Bedienung und Listenfunktionen bleiben unverändert.
+
+**Seit 0.6.3 verfügbar (auch in 0.6.4):** Die Einkaufslistenansicht zeigt den aktuellen bestätigten Alexa-Listenstand statt veralteter Browserdaten. Abgehakte oder gelöschte Artikel tauchen nach dem Neuladen nicht erneut auf. Noch gültige lokale Verschiebungen werden an die aktuelle Liste angepasst; bei einem Abruffehler erscheint eine Fehlermeldung statt eines veralteten Listenstands. Außerdem stellt ShoppingRoute einen lesenden Hilfeaufruf für Skripte und KI-Agenten bereit.
 
 ### Nachrichten für Skripte und KI-Agenten
 

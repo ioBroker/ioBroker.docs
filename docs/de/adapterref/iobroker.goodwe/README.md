@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.goodwe/README.md
 title: ioBroker.goodwe
-hash: Exv1Y9Vaq3hRmmkx/adUnpW95LY17mUzDK89tQcB8yw=
+hash: N9nwAGwMRNzsZHSWNTnOQidWQb30n40lvGkLw3PiXHY=
 ---
 ![Logo](../../../en/adapterref/iobroker.goodwe/admin/goodwe.png)
 
@@ -78,7 +78,8 @@ Rohregisterwerte werden als ioBroker-Zustände gespeichert. Moduswerte sind nume
 ## Konfiguration
 
 - `ipAddr` IP-Adresse des Wechselrichters. Bei Neuinstallationen leer. Der Adapter prüft beim Start, ob es sich um eine gültige IPv4-Hostadresse handelt.
-- `transport`: Wie der Adapter mit dem Wechselrichter kommuniziert. `udp` (Standardmäßig) wird der UDP-Port 8899 verwendet, das Protokoll des GoodWe WiFi-Dongles. `tcp` Der WLAN/LAN-Dongle 2.0 (WLA0000-01-00P) verwendet Modbus TCP auf Port 502 und antwortet nicht auf UDP-Port 8899, wenn er per LAN verbunden ist. Modbus TCP ist **experimentell** und wurde noch nicht auf einem echten Dongle 2.0 getestet. Sollte es bei Ihnen nicht funktionieren, melden Sie bitte ein Problem mit einem Debug-Log.
+- `transport`: So kommuniziert der Adapter mit dem Wechselrichter. `udp` (Standard) verwendet UDP-Port 8899, das Protokoll des GoodWe-WLAN-Dongles. `tcp` verwendet Modbus TCP auf Port 502 und ist für den WiFi/LAN-Dongle 2.0 (WLA0000-01-00P) gedacht, der bei einer LAN-Verbindung nicht auf UDP-Port 8899 antwortet.
+  Anwender haben Modbus TCP am Dongle 2.0 bestätigt, auch parallel zu anderen Modbus-Clients wie einer Wallbox. Falls es bei Ihnen nicht funktioniert, eröffnen Sie bitte ein Issue mit einem Debug-Log.
 - `discoverySubnet` Optional `/24` Subnetz für die Netzwerkermittlung, zum Beispiel `192.168.178.0/24` Die
 - `pollCycle`: Sekunden zwischen zwei Abfragen der Live-Daten (`RunningData`, `ExtComData`, `BMSInfo`) sowie der Einstellungen für Batterie, EMS, Betriebsmodus und Zeitfenster des Eco-Modus, von 2 bis 3600.
   Die übrigen optionalen Registergruppen, einschließlich `Settings.LoadControl.*`, folgen diesem Zyklus nicht: Sie teilen sich einen Slot, der etwa alle 30 Sekunden im Rundlauf abgefragt wird, und `DeviceInfo` wird einmal pro Verbindung gelesen.
@@ -191,6 +192,9 @@ Wiederkehrend `retry` Meldungen auf Debug-Ebene bedeuten, dass einzelne UDP-Antw
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- Modbus TCP is no longer marked as experimental: users have confirmed it on the WiFi/LAN dongle 2.0 (#59).
+
 ### 1.4.0 (2026-11-26)
 - The battery discharge current can be written when inverter control is on, so a script can restore a lower limit after a reboot of the inverter (#60).
 - The work mode can be written when inverter control is on, limited to general and eco. Like the SolarGo app, the adapter first sets the EMS mode to auto (#61).

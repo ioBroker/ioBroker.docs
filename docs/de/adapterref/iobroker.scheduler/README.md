@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.scheduler/README.md
 title: ioBroker Scheduler Adapter
-hash: HiCZZY9AY/1dsQ7p6V8uHEXlRbQRtanXXYojROdfqcw=
+hash: Nglcpm9lm7eUBrVZnmX9QCrhor7k/UPkZJeIfWd6Ivo=
 ---
 ![Logo](../../../en/adapterref/iobroker.scheduler/admin/scheduler.png)
 
@@ -12,93 +12,106 @@ hash: HiCZZY9AY/1dsQ7p6V8uHEXlRbQRtanXXYojROdfqcw=
 ![Downloads](https://img.shields.io/npm/dm/iobroker.scheduler.svg)
 ![NPM](https://nodei.co/npm/iobroker.scheduler.png?downloads=true)
 
-# IoBroker Scheduler Adapter
-**Dieser Adapter verwendet Sentry-Bibliotheken, um Ausnahmen und Codefehler automatisch an die Entwickler zu melden.** Weitere Details und Informationen zum Deaktivieren der Fehlerberichterstattung finden Sie in Abschnitt [Sentry-Plugin-Dokumentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)! Die Sentry-Berichterstattung wird ab js-controller 3.0 verwendet.
+# ioBroker Scheduler-Adapter
 
-Dieser Adapter dient zur zeitgesteuerten Steuerung von Geräten, beispielsweise zur Heizungs- oder Bewässerungssteuerung.
+**Dieser Adapter verwendet Sentry-Bibliotheken, um Ausnahmen und Code-Fehler automatisch an die Entwickler zu melden.**
+Weitere Details und Informationen zum Deaktivieren der Fehlermeldung finden Sie in der
+[Sentry-Plugin-Dokumentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)!
+Die Sentry-Meldung wird ab js-controller 3.0 verwendet.
 
-Sie können Profile mit unterschiedlicher Priorität erstellen: normal (z. B. Werktage), hoch (z. B. Wochenenden) und höchste Priorität (z. B. für Feiertage). Das Profil mit der höchsten Priorität überschreibt die anderen Profile.
+Dieser Adapter dient dazu, Geräte nach einem Zeitplan zu steuern, zum Beispiel die Heizungs- oder Bewässerungssteuerung.
 
-Für jedes Profil wird eine aktive Variable erstellt.
-Der Benutzer kann jedoch eine eigene Aktivierungsvariable wählen, z. B. zur Steuerung von Urlaubstagen.
+Sie können Profile mit unterschiedlicher Priorität erstellen: normal (z. B. Werktage), hoch (z. B. Wochenenden) und höchste (z. B. für Feiertage).
+Das Profil mit der höheren Priorität überschreibt die anderen Profile.
 
-Der Benutzer sollte Geräte zu seinem Profil hinzufügen, und alle Geräte im Profil werden auf denselben Wert eingestellt.
+Für jedes Profil wird die Variable „active“ erstellt.
+Der Benutzer kann jedoch eine eigene Aktivierungsvariable auswählen, z. B. um Feiertage zu steuern.
 
-Dieser Adapter verfügt über das vis2-Widget.
+Der Benutzer sollte Geräte zu einem Profil hinzufügen. Alle Geräte im Profil werden dann auf denselben Wert gesetzt.
+
+Dieser Adapter verfügt über ein vis2-Widget.
 
 ![Screenshot](../../../en/adapterref/iobroker.scheduler/img/scheduler.png)
 
-Zwei Widgets in der dunklen Vis-2-Ansicht: die Solltemperatur der Heizung und die Position der Rollläden am Wochenende. Jeder Balken entspricht einer Stunde und wird per Drag & Drop eingestellt. Rechts werden die Wochentage und Feiertage des Profils ausgewählt.
+Zwei Widgets in einer dunklen vis-2-Ansicht: der Sollwert der Heizung und die Position der Rollläden am Wochenende.
+Jeder Balken steht für eine Stunde und wird per Ziehen eingestellt. Rechts werden die Wochentage und Feiertage des Profils ausgewählt.
 
-![vis-2 Widget, dunkles Design](../../../en/adapterref/iobroker.scheduler/img/vis2-widget-dark.png)
+![vis-2-Widget, dunkles Design](../../../en/adapterref/iobroker.scheduler/img/vis2-widget-dark.png)
 
 ## Profiltypen und Datenpunkte
-Der Profiltyp bestimmt, welche Datenpunkte hinzugefügt werden können und welcher Wert in diese geschrieben wird.
 
-| Typ | Erforderlicher Datenpunkt | Schriftwert |
-|-------------|------------------------------------------------------------|---------------------------------------------------------------------------------------------|
-| Prozent | `number` mit `min` und `max` | Der Wert wird zwischen `min` und `max` linear skaliert: `min + round((max - min) * value / 100)` |
-| Temperatur | `number` | Der Wert bleibt unverändert |
-| Ein/Aus | `boolean` | `true` oder `false` |
-| Benutzerdefiniert | `number` | Der Wert bleibt unverändert |
-| Benutzerdefiniert mit Werteliste | `number`, `string` oder `boolean` | Der Wert des ausgewählten Eintrags, konvertiert in den Datentyp des Datenpunkts |
-| Benutzerdefiniert mit Werteliste | `Zahl`, `Zeichenkette` oder `Boolescher Wert` | Der Wert des ausgewählten Eintrags, konvertiert in den Datentyp des Datenpunkts |
+Der Typ des Profils bestimmt, welche Datenpunkte ihm hinzugefügt werden können und welcher Wert in sie geschrieben wird.
+
+| Typ                              | Erforderlicher Datenpunkt         | Geschriebener Wert                                                                               |
+| -------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Prozent                          | `number` mit `min` und `max`      | Der Wert wird linear zwischen `min` und `max` skaliert: `min + round((max - min) * value / 100)` |
+| Prozent                          | Einheit `%`                       | Der Wert 0-100 unverändert                                                                       |
+| Temperatur                       | `number`                          | Der Wert unverändert                                                                             |
+| Ein/Aus                          | `boolean`                         | `true` oder `false`                                                                              |
+| Brauch                           | `number`                          | Der Wert unverändert                                                                             |
+| Benutzerdefiniert mit Werteliste | `number`, `string` oder `boolean` | Der Wert des gewählten Eintrags, umgewandelt in den Typ des Datenpunkts                          |
 
 Datenpunkte mit `common.type` `mixed` werden für alle Typen akzeptiert.
-Im Dialogfeld zur Auswahl der Datenpunkte werden nur die Datenpunkte angezeigt, die dem Profiltyp entsprechen.
-Setzen Sie `common.type` eines Datenpunkts nicht auf `custom`: Dies ist kein gültiger ioBroker-Typ. Verwenden Sie stattdessen `number`.
+Der Dialog zur Auswahl der Datenpunkte bietet nur Datenpunkte an, die zum Typ des Profils passen.
+Setzen Sie den `common.type` eines Datenpunkts nicht auf `custom`: Dies ist kein gültiger ioBroker-Typ, verwenden Sie stattdessen `number`.
 
 ## Werte: eigener Bereich und Werteliste
-Profile vom Typ Temperatur und Benutzerdefiniert haben die Karte **Werte**:
 
-- **Eigener Bereich** (Min., Max., Schrittweite): Ersetzt den Bereich der Balken, der ansonsten von `min`/`max` übernommen wird.
+Profile der Typen Temperatur und Benutzerdefiniert haben die Karte **Werte**:
 
-Der erste Datenpunkt (auch benutzerdefiniert, siehe `states`) liegt zwischen 0 und 28 °C für die Temperatur und zwischen 0 und 100 °C für benutzerdefiniert.
+- **Eigener Bereich** (Min, Max, Schritt): ersetzt den Bereich der Balken, der sonst aus `min`/`max` des
+  ersten Datenpunkts übernommen wird (bei Benutzerdefiniert auch aus dessen `states`) oder bei Temperatur 0-28° und bei Benutzerdefiniert 0-100 beträgt.
+  Z. B. 30-60° für Warmwasser. Leere Felder behalten den automatischen Wert.
+- **Werteliste** (nur Benutzerdefiniert): Die Balken wählen statt einer Zahl einen der Einträge. Jeder Eintrag hat eine Bezeichnung und
+  entweder einen festen Wert oder einen Datenpunkt:
+  - Ein fester Wert wird als Text geschrieben und in den Typ des Datenpunkts umgewandelt: eine Zahl für `number`,
+    `true` für `true`/`1`/`on` und `false` sonst für `boolean`, der Text für `string`.
+    Z. B. `"on"`/`"off"` für ein Gerät, das Text erwartet, oder die Stufen 0-3 einer Lüftung.
+  - Ein Datenpunkt: Dessen aktueller Wert wird geschrieben, z. B. eine Komfort- und eine Spar-Temperatur, die in vis geändert werden.
+    Ändert sich der Datenpunkt, während sein Eintrag aktiv ist, wird der neue Wert sofort geschrieben.
 
-Beispiel: 30-60 °C für Warmwasser. Leere Felder behalten den automatisch generierten Wert.
-
-- **Werteliste** (Nur benutzerdefiniert): Die Balken wählen einen der Einträge anstelle einer Zahl aus. Jeder Eintrag hat eine Beschriftung und
-
-entweder ein fester Wert oder ein Zustand:
-
-- ein fester Wert wird als Text geschrieben und in den Datentyp des Datenpunkts umgewandelt: eine Zahl für `number`,
-
-`true` für `true`/`1`/`on` und `false` andernfalls für `boolean`, der Text für `string`.
-
-Z. B. `"on"`/`"off"` für ein Gerät, das Text erwartet, oder die Stufen 0-3 einer Belüftung.
-
-- ein Zustand: sein aktueller Wert wird angegeben, z.B. eine Komfort- und eine Öko-Temperatur, die in vis geändert werden.
-
-Ändert sich der Zustand, während der Eintrag aktiv ist, wird der neue Wert sofort geschrieben.
-
-Das vis-2-Widget und die Webkomponente zeigen die Beschriftungen der Werteliste an den Balken an.
+Das vis-2-Widget und die Web-Komponente zeigen die Bezeichnungen der Werteliste an den Balken an.
 
 ## Webkomponenten
-Der Adapter stellt die Profilansicht auch als Webkomponente bereit (`common.webComponents`, `@iobroker/web-components`), sodass sie von Aura, `ioBroker.devices`, dem Admin-Bereich und allen anderen Hosts angezeigt werden kann. vis-2 zeigt weiterhin sein eigenes Widget an.
 
-| Schlagworte | Sendungen |
-|-------------------------|----------------------------------------------------------------------------------------|
-| `iob-scheduler-profile` | Ein Profil: ein Balken pro Tagesintervall, die Wochentage und die Feiertagsflagge |
+Der Adapter stellt die Profilansicht zusätzlich als Web-Komponente bereit (`common.webComponents`, `@iobroker/web-components`), damit
+Aura, `ioBroker.devices`, admin und jeder andere Host sie anzeigen können. vis-2 zeigt weiterhin sein eigenes Widget.
+
+| Etikett                 | Shows                                                                                   |
+| ----------------------- | --------------------------------------------------------------------------------------- |
+| `iob-scheduler-profile` | Ein Profil: ein Balken pro Tagesintervall, die Wochentage und das Feiertags-Kennzeichen |
 
 Einstellungen:
 
-- **Profil** - ein Status des Profils, z. B. `scheduler.0.Heating.Living room_active`; die Instanz wird aus der ID entnommen.
-- **Titel** - wird über dem Profil angezeigt, bleibt leer, falls das Profil leer ist
+- **Profil** - ein Datenpunkt des Profils, z. B. `scheduler.0.Heating.Living room_active`; die Instanz wird aus der ID ermittelt
+- **Titel** - wird über dem Profil angezeigt, bei leerem Feld nichts
 - **Nur lesen**
 - **Wochentage ausblenden**
 
-Ziehen Sie einen Balken nach oben oder unten, um seinen Wert festzulegen, oder über mehrere Balken, um alle Werte festzulegen. Tippen Sie auf die Zeitangabe unter einem Balken, um ihn auszuwählen: Die Änderung wird dann auf alle ausgewählten Intervalle angewendet. Intervalle lassen sich durch Antippen ein- und ausschalten.
+Ziehen Sie einen Balken nach oben oder unten, um seinen Wert festzulegen, oder über mehrere Balken, um alle zu setzen. Tippen Sie auf die Zeit unter einem Balken, um ihn auszuwählen:
+Eine Änderung wirkt dann auf alle ausgewählten Intervalle. Ein/Aus-Intervalle schalten Sie mit einem Tippen um.
 
-Eine Webkomponente darf keine Objekte schreiben. Daher sendet sie ihre Änderungen mit der Nachricht `setProfile` (`{ id, intervals?, dow?, holiday? }`) an die Instanz, welche diese im Namen des Benutzers der Verbindung in das Instanzobjekt schreibt. Die Instanz muss hierfür ausgeführt werden und wird nach jeder Änderung neu gestartet, beispielsweise nach dem Speichern der Einstellungen im Adminbereich.
+Eine Web-Komponente darf keine Objekte schreiben. Daher sendet sie ihre Änderungen per Nachricht `setProfile`
+(`{ id, intervals?, dow?, holiday? }`) an die Instanz, die sie im Auftrag des Benutzers der
+Verbindung in das Instanzobjekt schreibt. Dafür muss die Instanz laufen. Nach jeder Änderung wird sie neu gestartet, so wie nach dem Speichern der Einstellungen in admin.
 
 ## Nachrichten für Skripte und KI-Agenten
-Die Nachricht `help` (`sendTo('scheduler.0', 'help', {}, result => ...)`) liefert eine Beschreibung der Profile, ihrer Zustände und die Nachricht `setProfile`, die für KI-Agenten (z. B. pi-agent) und Skriptautoren geschrieben wurde. Die Antwort `{ help, commands }` listet außerdem alle Befehle auf, jeweils mit `write: true`, falls ein Befehl eine Änderung vornimmt.
 
-<!-- Platzhalter für die nächste Version (am Anfang der Zeile):
+Die Nachricht `help` (`sendTo('scheduler.0', 'help', {}, result => ...)`) liefert eine Beschreibung der Profile, ihrer
+Datenpunkte und die Nachricht `setProfile`, verfasst für KI-Agenten (z. B. pi-agent) und Skriptautoren. Die Antwort
+`{ help, commands }` listet außerdem alle Befehle auf, jeweils mit `write: true`, wenn sie etwas ändern.
 
-### **IN BEARBEITUNG** -->
+admin fragt jede Instanz mit der Nachricht `getStateUsages` ab, welche Datenpunkte ihre Profile verwenden (Datenpunkte, Aktivierungsdatenpunkte, Werte­listen und der Feiertags-Datenpunkt), und zeigt dies im Objektbrowser an.
+
+<!--
+	Placeholder for the next version (at the beginning of the line):
+	### **WORK IN PROGRESS**
+-->
 
 ## Changelog
+### 2.3.1 (2026-12-11)
+* (@GermanBluefox) Added: admin shows which profiles use a state (message `getStateUsages`); its link opens the profile in the settings
+
 ### 2.3.0 (2026-11-19)
 * (@GermanBluefox) Added the message "help": a description of the profiles and of all messages for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
@@ -118,9 +131,6 @@ Die Nachricht `help` (`sendTo('scheduler.0', 'help', {}, result => ...)`) liefer
 
 ### 2.1.0 (2026-11-08)
 * (@GermanBluefox) Added the web component `iob-scheduler-profile` for Aura and other hosts (`common.webComponents`); it saves its changes through the new message `setProfile`
-
-### 2.0.3 (2026-11-02)
-* (@GermanBluefox) Corrected the widget: changes in one widget were overwritten by other widgets of the same instance
 
 ## License
 The MIT License (MIT)

@@ -748,6 +748,10 @@ void loop() {
 получать от нее данные через облачный сервис!
 
 ## Changelog
+### **WORK IN PROGRESS**
+- (@Schimi1983) Server mode: no more warnings "setTimeout called, but adapter is shutting down" when the instance stops while devices are connected
+- (@Schimi1983) New instances start with *Only retained values* for "On subscribe send" (like other MQTT brokers, so a command is not repeated on every reconnect) and, in client mode, with MQTT 5.0 (falls back to 3.1.1 if the broker does not support it). Existing instances keep their settings (#735)
+
 ### 9.4.0 (2026-12-10)
 - (@Schimi1983) Server mode: less CPU load with many states. Sending many values to an MQTT 5 client that is slow to confirm them no longer counts its whole queue for every message (20000 values took about 2 s before). A state without object is looked up in the database at most once a minute, no longer for every client and every change; a state of this instance is sent right away when its object is created
 - (@GermanBluefox, @Schimi1983) Server mode: a message that changes the type of its state (e.g. `x` after `1`) no longer gets overtaken by the next message of the topic. Before, `1`, `x`, `2` sent quickly one after the other were written and forwarded as `1`, `2`, `x`, so the state ended with the older value, and a burst on a new topic could make the type flip instead of becoming "mixed"

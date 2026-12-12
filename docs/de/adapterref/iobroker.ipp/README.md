@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.ipp/README.md
 title: ioBroker Internet Printing Protocol
-hash: Q4WKzNtGJzWQcVwjYWcrmEqHIIXHIKnJTM9+5HAwVcQ=
+hash: Yq8l9XuDDnESYSmhX9/Cq5VTX3/LU7O9cRyf4w06YkI=
 ---
 # ioBroker Internet Printing Protocol
 
@@ -54,7 +54,7 @@ Wenn ein Drucker ausgeschaltet oder vorübergehend nicht erreichbar ist, markier
 
 Jeder Drucker hat die Kanäle `status`, `supplies`, `counters` und `details`.
 
-- **Status:** `online` ist immer verfügbar. Modell, Meldung und numerischer Wert werden veröffentlicht, sofern unterstützt. Ein nicht erreichbarer Drucker hat den Wert `0` (`off`), und seine letzten Messwerte bleiben im Offline-Zustand erhalten. Modellwerte verwenden den vollständigen `printer-make-and-model`. Meldungen verwenden englische IPP-Bezeichnungen für Gründe und Zustände.
+- **Status:** `status.unreach` ist der Verbindungsindikator (`true`, wenn offline, `false`, wenn erreichbar; Rolle `indicator.maintenance.unreach`). Der bestehende `status.online`-Zustand bleibt aus Kompatibilitätsgründen daneben erhalten und ist zur Entfernung vorgesehen. Modell-, Meldungs- und numerische Zustände werden veröffentlicht, sofern unterstützt. Ein nicht erreichbarer Drucker hat den Zustand `0` (`off`), und seine letzten Messwerte bleiben im Offline-Zustand erhalten. Modellwerte verwenden den vollständigen `printer-make-and-model`; Meldungen verwenden englische IPP-Reason/State-Bezeichnungen.
 - **Verbrauchsmaterialien:** Toner- und Tintenstände verwenden IPP-`marker-levels` direkt als Prozentwerte. Anzeigenamen verwenden erkannte Bezeichnungen für Markertyp und Farbe oder greifen auf `Supply N` zurück.
 - **Zähler:** `pages_completed`, `impressions_completed` und `media_sheets_completed` werden nur angelegt, wenn sie gemeldet werden. Fehlende Zähler- und Detailwerte werden nach einer erfolgreichen Abfrage gelöscht, auch nach einem Neustart.
 - **Details:** Zurückgegebene skalare numerische, boolesche und Zeichenkettenattribute, die nicht bereits an anderer Stelle dargestellt werden, werden bereitgestellt. Ausgenommen sind Attribute, die der Adapter ausdrücklich ausschließt (etwa Fähigkeits- und Standardfelder sowie rohe Markerwerte). Arrays und Objekte werden weggelassen. IDs leiten sich von den Attributnamen ab und können sich bei nicht kanonischen Namen oder Kollisionen ändern.
@@ -68,6 +68,10 @@ Jeder Drucker hat die Kanäle `status`, `supplies`, `counters` und `details`.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Voodoo2man) Added the `unreach` state with the new `indicator.maintenance.unreach` role alongside `online`.
+
 ### 0.4.1 (2026-11-25)
 
 - (Voodoo2man) Improved discovery across IPv4 addresses and scoped IPv6 interfaces, matched DNS-SD names case-insensitively, and combined split mDNS service records with diagnostics.

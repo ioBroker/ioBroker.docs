@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.dune-hd-remote/README.md
 title: ioBroker.dune-hd-remote
-hash: li+Fbu6kSaimkiNWpkaWz7UMdPyDArQ1Og59MqYAe8o=
+hash: r3/AoNpwifHW3wxj5xSTkYlFseMtcD+TlbI1Xb2vWUs=
 ---
 ![Логотип](../../../en/adapterref/iobroker.dune-hd-remote/admin/dune-hd-remote.png)
 
@@ -11,7 +11,7 @@ hash: li+Fbu6kSaimkiNWpkaWz7UMdPyDArQ1Og59MqYAe8o=
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.dune-hd-remote.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.dune-hd-remote.svg)
 ![Лицензия](https://img.shields.io/github/license/sadam6752-tech/ioBroker.dune-hd-remote.svg)
-![НПМ](https://nodei.co/npm/iobroker.dune-hd-remote.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.dune-hd-remote.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/sadam6752-tech/ioBroker.dune-hd-remote/actions/workflows/test-and-release.yml/badge.svg)
 ![Количество установок](https://iobroker.live/badges/dune-hd-remote-installed.svg)
 
@@ -125,10 +125,24 @@ hash: li+Fbu6kSaimkiNWpkaWz7UMdPyDArQ1Og59MqYAe8o=
 | `notify.hide`                           | логический | Скрыть текущее уведомление                                                                                                 |
 | `notify.lastResult`                     | нить       | Результат последнего запроса на уведомление                                                                                |
 
+## Сообщения (sendTo)
+
+Адаптер описывает себя для ИИ-агентов и скриптов: `sendTo('dune-hd-remote.0', 'help', {})` отвечает `{help, commands}`. Он также реализует общие команды управления телевизором из каталога команд ioBroker:
+
+| Командование | Сообщение                                                                                                                                                                                                                                                                      | Отвечать          |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------- |
+| `tv.remote`  | `{key, device?}` - `up`, `down`, `left`, `right`, `ok`, `back`, `home`, `menu`, `play`, `pause`, `volumeUp`, `volumeDown`, `mute`, `0`-`9`, а также несколько клавиш Dune (`stop`, `next`, `previous`, `rewind`, `forward`, `info`, `audio`, `subtitle`, `popupMenu`, `power`) | `{ok: true, key}` |
+| `tv.power`   | `{on: true \| false, device?}`                                                                                                                                                                                                                                                 | `{ok: true, on}`  |
+
+Ошибки возвращаются в виде `{error, reason}` с `NOT_CONNECTED`, `TIMEOUT`, `BAD_REQUEST` или `NOT_SUPPORTED` (например, `channelUp` или `tv.getApps`, которые плеер не предлагает через свое IP-управление).
+
 ## Changelog
 
 ### **WORK IN PROGRESS**
-- `@iobroker/testing` 6.3.2 (repository checker W0037)
+
+### 1.3.0
+- New: the adapter describes itself to AI agents (`help` message) and answers the shared commands `tv.remote` and `tv.power`
+- `@iobroker/testing` 6.3.4 (repository checker W0037)
 
 ### 1.2.14
 - The port of the PWA remote is declared in the used resources registry of js-controller (js-controller 8 and newer), and a warning is logged when another instance already uses it; nothing changes on older controllers
@@ -145,9 +159,6 @@ hash: li+Fbu6kSaimkiNWpkaWz7UMdPyDArQ1Og59MqYAe8o=
 - Create the object tree also when no player IP is configured yet
 - README: badge block, changelog trimmed to the last five versions
 - Update transitive dependencies in the lock file (`npm audit fix`)
-
-### 1.2.10
-- Fix the "Test Connection" button: enable messagebox, use the current form values (useNative) and the same status request as the polling
 
 For older changelog entries see CHANGELOG_OLD.md.
 

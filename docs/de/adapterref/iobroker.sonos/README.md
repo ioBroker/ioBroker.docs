@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.sonos/README.md
 title: ioBroker.sonos
-hash: tElIBa6/VVM1mG861T1DHJVjVv/V0/tzSjmH53JZ10g=
+hash: e3N+Zie65wcvgKOFZf9R4WooyBvJeF5HSVcPqBYxuMQ=
 ---
 ![Logo](../../../en/adapterref/iobroker.sonos/admin/sonos.png)
 
@@ -124,6 +124,15 @@ Die Seite kommuniziert über den Socket der Webinstanz, die sie bereitstellt, mi
 `?instance=sonos.1` Heft die Seite an eine Instanz an, `?room=Kitchen` öffnet die Seite auf einem bestimmten Lautsprecher. Sind diese nicht vorhanden, greift die Seite auf die zuletzt verwendete Instanz und den zuletzt verwendeten Lautsprecher zurück, die beide im Browser gespeichert sind; erst wenn noch nichts gespeichert ist, öffnet sie die erste Instanz und deren ersten Lautsprecher.
 
 Im Adminbereich erscheint die Seite auch als Kachel in der Übersicht, neben den Kacheln der anderen Adapter.
+
+## Erreichbarkeit
+
+Jeder Lautsprecher wird alle 30 Sekunden darauf geprüft, ob er eine Verbindung annimmt. Zwei Zustände zeigen das Ergebnis:
+
+- ** `alive` **: `true`, solange der Lautsprecher erreichbar ist (Rolle `indicator.reachable`)
+- ** `unreach` **: das Gegenteil von `alive`, `true`, solange der Lautsprecher nicht erreichbar ist (Rolle `indicator.maintenance.unreach`). Der Type-Detector liest diesen für die Geräte und Dashboards aus; er hat `indicator.reachable` als veraltet markiert.
+
+`alive` wechselt erst dann auf `false`, wenn zwei Prüfungen hintereinander fehlschlagen, damit ein einzelnes verlorenes Paket im WLAN nicht dazu führt, dass sich der Zustand ändert.
 
 ## Umgang mit Gruppen
 
@@ -369,11 +378,13 @@ Wenn Sie es ausprobieren, sind folgende Anwendungsfälle interessant: Gruppierun
 -->
 
 ## Changelog
-### 4.8.1 (2026-11-23)
-* (@GermanBluefox) Updated `@iobroker/testing` to 6.3.3: the integration tests stop the adapter again with js-controller 8.0.0-alpha.23 and newer, which blocked the release of 4.8.0
+### 4.9.0 (2026-12-05)
+* (@GermanBluefox) Added the state `unreach` (role `indicator.maintenance.unreach`), the inverse of `alive`: the type-detector reads `unreach` for every device type and has deprecated `indicator.reachable`, which it still reads only for media players. `alive` stays as it is
+* (@GermanBluefox) Fixed Spotify playlists and albums from `media_browse` failing with HTTP 500: they are played via the queue now and use the account serial that the speakers report (#458)
 
-### 4.8.0 (2026-11-23)
+### 4.8.1 (2026-11-23)
 * (@GermanBluefox) Added the standard commands of the shared catalog: media.getPlayers, media.getMedia, media.play, speech.playSound
+* (@GermanBluefox) Updated `@iobroker/testing` to 6.3.3: the integration tests stop the adapter again with js-controller 8.0.0-alpha.23 and newer, which blocked the release of 4.8.0
 
 ### 4.7.0 (2026-11-19)
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`

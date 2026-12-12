@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.eebus-go/README.md
 title: ioBroker.eebus-go
-hash: dBMZviBWQSehpkjy+SH6GLyPSntdPEwjZcW/u16v7fg=
+hash: agIjAZ7gEgHOqCDpthqv5Gd78LiVBWhykr8ad8xEqNQ=
 ---
 ![Logo](../../../en/adapterref/iobroker.eebus-go/admin/eebus-go.png)
 
@@ -13,7 +13,7 @@ hash: dBMZviBWQSehpkjy+SH6GLyPSntdPEwjZcW/u16v7fg=
 ![Anzahl der Installationen](https://iobroker.live/badges/eebus-go-installed.svg)
 ![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/eebus-go-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.eebus-go.png?downloads=true)
-![Test und Freigabe](https://github.com/FernetMenta/ioBroker.eebus-go/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/FernetMenta/ioBroker.eebus-go/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.eebus-go
 
@@ -70,6 +70,18 @@ Dieser Adapter nutzt die Open-Source-EEBUS-Implementierung von Enable (siehe [ht
 ### Konfiguration
 
 Konfigurieren Sie die Verbindung zum gRPC-Server auf der Registerkarte „BaseConfig“ der Admin-Benutzeroberfläche und speichern Sie die Konfiguration. Wenn der Adapter eine Verbindung zum gRPC-Server herstellen kann, wird auf dieser Registerkarte eine Liste der erkannten EEBUS-Geräte in einer Tabelle angezeigt. Die Seriennummer kann beliebig gewählt werden; es handelt sich um die Seriennummer Ihres benutzerdefinierten Energiemanagers, die von der Steuereinheit erkannt wird. Ändern Sie diese nicht, nachdem Sie den Adapter mit einer Steuereinheit gekoppelt haben. Ein standardmäßiges Heartbeat-Timeout von 30 Sekunden ist für die meisten (wenn nicht alle) Anwendungsfälle ausreichend.
+
+#### Entfernte Docker-Hosts und Sicherheit
+
+Die Docker-API-URL kann auf einen anderen Docker-Host zeigen als den, auf dem ioBroker läuft. In diesem Fall verwaltet der Adapter den Container dort, die gRPC-Zieladresse ergibt sich jedoch nicht mehr automatisch. Drei Adressen sind beteiligt:
+
+- **Docker-API-URL**: Ort, an dem der Adapter den Container verwaltet.
+- **gRPC-Endpunkt**: Ort, an dem ioBroker sich mit dem Sidecar verbindet. Bei einem lokalen Docker-Host ist er fest auf `127.0.0.1:50051` eingestellt. Bei einem entfernten Host müssen Sie eine Adresse dieses Hosts eingeben, die ioBroker erreichen kann, z. B. `192.168.1.20:50051`.
+- **gRPC-Bind-Adresse** (`dockerGrpcBind`, nur für entfernte Hosts, Standardwert `127.0.0.1`): Die IPv4-Adresse der Schnittstelle, auf der der Sidecar lauscht (IPv6 und Hostnamen werden nicht unterstützt; ungültige Werte verhindern den Start des verwalteten Containers). Setzen Sie `0.0.0.0` oder die Schnittstellenadresse des Hosts, da der Sidecar sonst nur über das Loopback des entfernten Hosts erreichbar ist. Bei einem lokalen Docker-Host wird ein gespeicherter Nicht-Loopback-Wert auf `127.0.0.1` zurückgesetzt. Eine Docker-API-URL mit einer beliebigen Nicht-Loopback-Adresse (einschließlich der eigenen LAN-Adresse von ioBroker) gilt als entfernt. Der Sidecar lauscht immer auf Port 50051, verwenden Sie daher diesen Port im gRPC-Endpunkt.
+
+Die Ports eines Containers auf einem entfernten Host werden dem js-controller (`declareUsedResources`) nicht als auf dem ioBroker-Host belegt gemeldet. Lokale Installationen behalten den Loopback-Standardwert und sind davon nicht betroffen.
+
+**Sicherheit:** Die Docker-HTTP-API (Port 2375) ist unverschlüsselt und nicht authentifiziert; wer sie erreichen kann, hat root-äquivalente Kontrolle über den Host. Auch der gRPC-Port ist unverschlüsselt und nicht authentifiziert; wird er an eine Nicht-Loopback-Adresse gebunden, ist er für alle Hosts in diesem Netzwerk sichtbar. Verwenden Sie die HTTPS-Docker-API mit Client-Zertifikaten (TLS), betreiben Sie sie nur in einem vertrauenswürdigen Netzwerk und beschränken Sie den Zugriff auf beide Ports mit einer Firewall auf den ioBroker-Host.
 
 #### Anwendungsfallaktivierung
 
@@ -174,49 +186,24 @@ WEB_ADDR=192.168.171.49 ./device-tester -p 4815 -c cert.pem -k key.pem
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 1.2.0 (2026-08-25)
+### 1.5.3 (2026-12-11)
+- fix: translate the new remote Docker admin strings (#113)
 
-- Update instructions with info on how to run prebuilt binaries instead of a docker container
-- Fix: clear discoverd devices on restart
-- Move container image to GHCR: ghcr.io/fernetmenta/eebus-grpc:v2.0.2
-- Fix: reported failsafe to controlbox is wrong because user set objects was not read at startup
-- Fix: handle edge case when failsafeLimit / limit was set to 0
-- More meaningful description
-- Revised logic for distribution of limits to energy guards.
-- Fix: send limit duration to eebus energy guards
-- Fix: downgrade some heartbeat logs to debug level
-- Fix: do not call distributeLimit if nothing changed
-- Fix: Add minimum assured power to config, fix misinterpretation of contractual consumption nominal max.
+### 1.5.2 (2026-12-10)
+- fix: support managed containers on remote Docker hosts with an explicit gRPC endpoint and bind address; remote ports are no longer registered as used locally; document security concerns (#112)
+- update dependencies
 
-### 1.1.1 (2026-08-20)
+### 1.5.1 (2026-12-08)
 
-- Fix: adapter admin UI does not meet the ioBroker responsive design initiative requirements
-- Fix: refactor subscribeCsLpcEvents and signal stream errors to caller
-- Fix: drop console.log in grpc-service.js
-- Fix: German strings / logging in grpc-service.js
-- Update README with note on docker on Windows
+- fix: reconnect to the gRPC server after a successful (re)start. A stale shutdown flag suppressed all reconnect scheduling (#94)
 
-### 1.1.0 (2026-08-19)
+### 1.5.0 (2026-12-07)
 
-- Feature: automatic backup and restore of Docker volume certificates — certs are saved to the adapter data directory on connection and restored to the volume on adapter start, ensuring they survive ioBroker backup/restore cycles
-- Check if docker is available and make admin UI options available on this.
-- Update depencendy on eebus-grpc
+- bump eebus-grpc container to 2.1.0
 
-### 1.0.0 (2026-08-17)
+### 1.4.1 (2026-12-07)
 
-- Breaking: requires eebus-grpc container image version 2.0.0 (`fernetmenta/iobroker.eebus-grpc:2.0.0`). The gRPC API changed to a single-server architecture with instance-based routing — use cases no longer spawn separate gRPC servers.
-- Feature: integrate ioBroker plugin-docker to automatically manage the eebus-grpc container (pull, start, stop, update) — enable via "Enable Docker Container" checkbox on Base Config tab (requires Docker Engine >= 20.10 on the host)
-- Fix: reset info.connection state to false on adapter unload
-
-### 0.3.2 (2026-08-14)
-
-- Fix: reduce log spam on manual energy guards — require 2 consecutive missed heartbeats before marking disconnected, downgrade routine heartbeat logs to debug level
-- Fix: suppress error-level logs and reconnect attempts when adapter is shutting down (gRPC stream CANCELLED is expected during stop)
-- Add an example of a manual LPC guard to the doc folder.
-- Fix: translations
-- Various smaller fixes.
-
-[Older changelogs can be found there](https://github.com/FernetMenta/ioBroker.eebus-go/blob/main/CHANGELOG_OLD.md)
+- bump eebus-grpc container to 2.0.5
 
 ## License
 
@@ -881,7 +868,7 @@ notice like this when it starts in an interactive mode:
     This is free software, and you are welcome to redistribute it
     under certain conditions; type `show c' for details.
 
-The hypothetical commands `show w' and ` show c' should show the appropriate
+The hypothetical commands `show w' and `show c' should show the appropriate
 parts of the General Public License. Of course, your program's commands
 might be different; for a GUI interface, you would use an "about box".
 

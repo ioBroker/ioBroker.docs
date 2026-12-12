@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.emby/README.md
 title: ioBroker.emby
-hash: GCTm3TQx9rbBujp99k9IvHRvwP2ZHb3IcybA4gwowyg=
+hash: 5yDJYvT0gR3Uo5n1VxuieHh4L8o83Kf3dV7VdRTJ+kI=
 ---
 ![Logo](../../../en/adapterref/iobroker.emby/admin/emby.png)
 
@@ -18,6 +18,8 @@ hash: GCTm3TQx9rbBujp99k9IvHRvwP2ZHb3IcybA4gwowyg=
 
 > \[!IMPORTANT]
 > Dieser Adapter kann nicht von GitHub installiert werden. Installieren Sie ihn aus der Adapterliste in ioBroker Admin.
+
+**🇩🇪 Deutsche Anleitung: [docs/de/README.md](https://github.com/iobroker-community-adapters/ioBroker.emby/blob/master/docs/de/README.md)**
 
 Verbindet ioBroker mit Ihrem [Emby-](https://emby.media) Medienserver. In ioBroker sehen Sie, was auf Ihren Emby-Apps (Fernseher, Smartphone, Tablet, Webbrowser) wiedergegeben wird und können diese steuern, zum Beispiel:
 
@@ -36,7 +38,7 @@ Verbindet ioBroker mit Ihrem [Emby-](https://emby.media) Medienserver. In ioBrok
    - _API-Schlüssel_ : Fügen Sie den Schlüssel aus Schritt 2 ein.
    - Speichern und schließen. Die Instanz wird grün, sobald sie mit dem Server verbunden ist.
 4. **Öffnen Sie eine Emby-App** (TV, Smartphone, Browser) und starten Sie eine Anwendung. Innerhalb weniger Sekunden erscheint im Objektbaum unter einem Ordner ein Ordner mit dem Namen des Geräts. `emby.0` Emby meldet nur geöffnete Apps, daher wird jedes Gerät nur beim ersten Öffnen angezeigt.
-5. **Verwenden Sie die Objekte** in Ihrer Visualisierung oder Ihren Skripten: Was gerade abgespielt wird, befindet sich darunter. `media`, die Tasten und Einstellungen zur Steuerung des Geräts unter `command` (siehe [Objekte](#objects) ).
+5. **Objekte verwenden:** Verwenden Sie die Objekte in Ihrer Visualisierung oder Ihren Skripten: Was gerade abgespielt wird, finden Sie unter `media`, die Schaltflächen und Einstellungen zur Steuerung des Geräts unter `command` (siehe [Alltägliche Nutzung](#everyday-use) und [Objekte](#objects)).
 
 Voraussetzungen: Emby Server (getestet mit 4.10), den ioBroker erreichen kann, Node.js 22.19 oder neuer, js-controller 6.0.11 oder neuer, Admin 7.7.22 oder neuer.
 
@@ -65,6 +67,33 @@ Jede Emby-App erhält ihren eigenen Ordner unter `emby.0` Der Ordnername wird vo
 
 Bis Version 2.x entsprachen die Ordnernamen den Emby-Sitzungs-IDs, die sich bei einer erneuten App-Verbindung ändern. Ab Version 3.0.0 werden sie von der Geräte-ID abgeleitet. Vorhandene Objekte werden beim ersten Start (Version 2.x) bzw. bei der nächsten Nutzung der App (Version 1.3.0) automatisch verschoben, einschließlich Werten, Verlaufseinstellungen und Raum-/Funktionszuweisungen. Skripte, Visualisierungen und Aliase, die die alten IDs verwenden, müssen angepasst werden; das Protokoll zeigt dies an. `Migrated objects of "…" from <old id> to <new id>` Für jedes Gerät. Bereits aufgezeichnete Verlaufsdaten bleiben unter den alten IDs erhalten.
 
+## Alltägliche Nutzung
+
+### Etwas starten
+
+Tragen Sie den Namen in das passende Feld unter `emby.0.<device>.command` ein. Groß- und Kleinschreibung spielen keine Rolle, die Emby-Element-ID funktioniert ebenfalls.
+
+| Du willst …                                       | Feld           | Beispiel                                                                   |
+| ------------------------------------------------- | -------------- | -------------------------------------------------------------------------- |
+| ein Film, eine Serie, eine Episode oder ein Titel | `playTitle`    | `Home Alone`                                                               |
+| eine Wiedergabeliste                              | `playPlaylist` | Auswahlliste - oder den Namen eintragen                                    |
+| ein Album                                         | `playAlbum`    | `Thriller`                                                                 |
+| alle Titel eines Künstlers                        | `playArtist`   | `Michael Jackson`                                                          |
+| eines davon, zufällig gemischt                    | `playShuffled` | Name einer Wiedergabeliste, eines Albums, eines Künstlers oder einer Serie |
+
+- **Reihenfolge:** Playlists werden in der Reihenfolge abgespielt, in der Sie sie in Emby erstellt haben, Alben nach Titelnummer, die Titel eines Künstler-Albums album für Album. Eine Serie beginnt mit ihrer ersten Episode.
+- ** `playTitle` findet alles** - auch Alben, Künstler und Wiedergabelisten. Hat ein Titel denselben Namen wie sein Album, wählt er unter Umständen den Titel aus. Verwenden Sie dann `playAlbum`.
+- ** `playShuffled` ist kein Schalter:** Das Feld startet die Liste einmal in zufälliger Reihenfolge. Für die normale Reihenfolge starten Sie erneut mit `playPlaylist` oder `playAlbum`.
+- **Wiedergabeliste auswählen:** `playPlaylist` bietet alle Wiedergabelisten Ihres Servers als Liste an, sodass Sie sie direkt als Dropdown in VIS verwenden können. Eine neue Wiedergabeliste erscheint innerhalb von 10 Minuten in der Liste; über ihren Namen können Sie sie sofort starten.
+- Die Felder gibt es nur für Geräte, die fernsteuerbar sind, und sie benötigen den API-Schlüssel.
+
+### Während etwas läuft
+
+- **Schaltflächen:** Setzen Sie `command.toggleplay`, `pause`, `play`, `stop`, `next`, `previous` auf `true`. `forward` springt 30 s vor, `rewind` 10 s zurück.
+- **Springen:** Setzen Sie `command.seek` auf einen Prozentwert, z. B. `50` für die Mitte. Position und `media.elapsed` zählen jede Sekunde weiter, solange etwas abgespielt wird.
+- **Lautstärke:** `command.volume` (Prozent) – oder die Schaltflächen `volumeUp`, `volumeDown`, `togglemute`.
+- **Wiederholen und Zufallswiedergabe:** `media.repeat` (`0` aus, `1` alle, `2` eins) sowie `media.shuffle` für die aktuelle Liste. Nur Apps, die diese Funktionen melden, erhalten die Felder.
+
 ## Objekte
 
 Die Tabellen dienen als Referenz für Skripte und Visualisierungen. `x` steht für den Ordner eines Geräts.
@@ -79,6 +108,9 @@ Die Tabellen dienen als Referenz für Skripte und Visualisierungen. `x` steht f�
 | server.updateAvailable    | `true` wenn ein Serverupdate verfügbar ist                                        |
 | Serverneustart ausstehend | `true` wenn der Server neu gestartet werden muss (z. B. nach einem Plugin-Update) |
 | server.refreshLibrary     | Schaltfläche: Durchsucht alle Bibliotheken                                        |
+| server.activeDevices      | Anzahl der mit dem Server verbundenen Geräte                                      |
+| server.playingDevices     | Anzahl der Geräte, die gerade abspielen                                           |
+| server.playlists          | Alle Playlists des Servers (JSON-Liste mit ID, Name und Anzahl der Einträge)      |
 
 Die Serverzustände werden alle 10 Minuten ausgelesen und benötigen den API-Schlüssel.
 
@@ -87,6 +119,7 @@ Die Serverzustände werden alle 10 Minuten ausgelesen und benötigen den API-Sch
 | Objekt                   | Beschreibung                                          | Info                                                                                                                                                    |
 | ------------------------ | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | x.info.online            | Die Sitzung wird aktuell vom Server gemeldet.         | `false` nachdem der Client geschlossen oder ausgeschaltet wurde                                                                                         |
+| x.info.unreachable       | Gegenteil von `info.online`                           | `true`, während der Client ausgeschaltet ist. Wird von Visualisierungen und Sprachassistenten verwendet, um das Gerät als offline anzuzeigen            |
 | x.info.deviceId          | Emby-Geräte-ID des Clients                            |                                                                                                                                                         |
 | x.info.sessionId         | Aktuelle Emby-Sitzungs-ID                             | Änderungen beim erneuten Verbinden des Clients                                                                                                          |
 | x.info.deviceName        | Name des Geräts                                       |                                                                                                                                                         |
@@ -96,26 +129,32 @@ Die Serverzustände werden alle 10 Minuten ausgelesen und benötigen den API-Sch
 
 ### Medien
 
-| Objekt                | Beschreibung                                | Info                                                                                                                   |
-| --------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| x.media.state         | Zustand des Mandanten                       | `playing`, `paused`, `idle`                                                                                            |
-| x.media.title         | Titel des Artikels                          |                                                                                                                        |
-| x.media.originaltitle | Originaltitel                               |                                                                                                                        |
-| x.media.description   | Artikelbeschreibung                         |                                                                                                                        |
-| xmediatype            | Art des Artikels                            | `Episode`, `Movie`, `Audio`, `None`, …                                                                                 |
-| x.media.seriesName    | Name der Serie                              | Nur für Episoden, ansonsten leer                                                                                       |
-| x.media.seasonName    | Name der Jahreszeit                         | Nur für Episoden, ansonsten leer                                                                                       |
-| x.media.endtime       | Voraussichtliches Ende der Wiedergabe       | `HH:MM`                                                                                                                |
-| x.media.elapsed       | Wiedergabeposition in Sekunden              | `null` Falls unbekannt, meldet Emby die Position nur bei Änderungen (Start, Pause, Suche) und mit der Sitzungsabfrage. |
-| x.media.duration      | Dauer des Elements in Sekunden              | `null` falls unbekannt                                                                                                 |
-| x.media.rating        | Community-Bewertung                         | `null` falls unbekannt                                                                                                 |
-| x.media.agerating     | Offizielle Altersfreigabe                   |                                                                                                                        |
-| x.media.year          | Produktionsjahr                             | `null` falls unbekannt                                                                                                 |
-| x.mediagenres         | Genres (durch Komma getrennt)               |                                                                                                                        |
-| x.media.tags          | Slogans (durch Komma getrennt)              |                                                                                                                        |
-| x.media.backdropimage | Hintergrundbild-Tags (durch Komma getrennt) |                                                                                                                        |
-| x.media.ratio         | Seitenverhältnis des Hauptbildes            | `null` falls unbekannt                                                                                                 |
-| x.media.isMuted       | Der Client ist stummgeschaltet.             | Nicht alle Kunden melden dies.                                                                                         |
+| Objekt                | Beschreibung                                | Info                                                                                  |
+| --------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------- |
+| x.media.state         | Zustand des Mandanten                       | `playing`, `paused`, `idle`                                                           |
+| x.media.title         | Titel des Artikels                          |                                                                                       |
+| x.media.originaltitle | Originaltitel                               |                                                                                       |
+| x.media.description   | Artikelbeschreibung                         |                                                                                       |
+| xmediatype            | Art des Artikels                            | `Episode`, `Movie`, `Audio`, `None`, …                                                |
+| x.media.seriesName    | Name der Serie                              | Nur für Episoden, ansonsten leer                                                      |
+| x.media.seasonName    | Name der Jahreszeit                         | Nur für Episoden, ansonsten leer                                                      |
+| x.media.endtime       | Voraussichtliches Ende der Wiedergabe       | `HH:MM`                                                                               |
+| x.media.elapsed       | Wiedergabeposition in Sekunden              | `null`, falls unbekannt. Zählt während der Wiedergabe jede Sekunde weiter             |
+| x.media.duration      | Dauer des Elements in Sekunden              | `null` falls unbekannt                                                                |
+| x.media.rating        | Community-Bewertung                         | `null` falls unbekannt                                                                |
+| x.media.agerating     | Offizielle Altersfreigabe                   |                                                                                       |
+| x.media.year          | Produktionsjahr                             | `null` falls unbekannt                                                                |
+| x.mediagenres         | Genres (durch Komma getrennt)               |                                                                                       |
+| x.media.tags          | Slogans (durch Komma getrennt)              |                                                                                       |
+| x.media.backdropimage | Hintergrundbild-Tags (durch Komma getrennt) |                                                                                       |
+| x.media.ratio         | Seitenverhältnis des Hauptbildes            | `null` falls unbekannt                                                                |
+| x.media.isMuted       | Der Client ist stummgeschaltet.             | Nicht alle Kunden melden dies.                                                        |
+| x.media.artist        | Künstler des Titels                         | Nur für Musik, ansonsten leer                                                         |
+| x.media.album         | Album des Titels                            | Nur für Musik mit Album-Tag, ansonsten leer                                           |
+| x.media.episode       | Episodennummer                              | Nur für Episoden                                                                      |
+| x.media.itemId        | Emby-ID des Elements                        | Kann in `command.playTitle` geschrieben werden, um dasselbe Element erneut zu starten |
+| x.media.repeat        | Wiederholen                                 | `0` aus, `1` alle, `2` eins. Schreibbar, nur für Apps, die dies unterstützen          |
+| x.media.shuffle       | Aktuelle Liste zufällig abspielen           | Schreibbar, nur für Apps, die dies unterstützen                                       |
 
 ### Poster
 
@@ -129,25 +168,34 @@ Die Serverzustände werden alle 10 Minuten ausgelesen und benötigen den API-Sch
 
 Nur für Clients erstellt, die Fernsteuerung unterstützen, und nur für Befehle, die der Client meldet.
 
-| Objekt                   | Beschreibung                                                                      | Info                                                                                                                                                                  |
-| ------------------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| x.command.play           | Wiedergabe fortsetzen                                                             | Taste                                                                                                                                                                 |
-| x.command.pause          | Wiedergabe pausieren                                                              | Taste                                                                                                                                                                 |
-| x.command.toggleplay     | Wiedergabe/Pause umschalten                                                       | Taste                                                                                                                                                                 |
-| x.command.stop           | Wiedergabe stoppen                                                                | Taste                                                                                                                                                                 |
-| x.command.next           | Nächster Eintrag (Folge, Titel)                                                   | Taste                                                                                                                                                                 |
-| x.command.previous       | Vorheriger Eintrag                                                                | Schaltfläche. Die iOS-App kehrt erst dann zuverlässig zurück, nachdem das Element einige Minuten lang abgespielt wurde (siehe [Getestete Clients](#tested-clients) ). |
-| x.command.seek           | Wiedergabeposition in %                                                           | Zeigt auch die aktuelle Position an; geben Sie einen Wert zwischen 0 und 100 ein, um dorthin zu springen.                                                             |
-| x.command.generalCommand | Senden Sie einen beliebigen allgemeinen Befehl der Emby-API.                      | JSON, z. B. `{"Name": "SetSubtitleStreamIndex", "Arguments": {"Index": 2}}` Die vom Client unterstützten Namen sind in `info.supportedCommands`                       |
-| x.command.mute           | Stumm                                                                             | Taste                                                                                                                                                                 |
-| x.command.unmute         | Stummschaltung aufheben                                                           | Taste                                                                                                                                                                 |
-| x.command.togglemute     | Stummschaltung umschalten                                                         | Taste                                                                                                                                                                 |
-| x.command.goHome         | Zum Startbildschirm wechseln                                                      | Taste                                                                                                                                                                 |
-| x.command.goToSearch     | Suche öffnen                                                                      | Taste                                                                                                                                                                 |
-| x.command.back           | Zurück                                                                            | Taste                                                                                                                                                                 |
-| x.command.volume         | Band 0-100                                                                        | Zeigt außerdem die vom Client gemeldete aktuelle Lautstärke an. Die Android-TV-Apps ändern die Lautstärke nicht (siehe [Getestete Clients](#tested-clients) ).        |
-| x.command.message        | Zeigen Sie eine kurze Nachricht an                                                | Text. Die Apps zeigen ihn nur für etwa 2-3 Sekunden an. Für wichtige Nachrichten verwenden Sie `command.dialog`                                                       |
-| x.command.dialog         | Zeigen Sie einen Dialog an, der so lange angezeigt wird, bis er geschlossen wird. | `Header\|Text`, ohne `\|` Der Header lautet "ioBroker"                                                                                                                |
+| Objekt                   | Beschreibung                                                                                 | Info                                                                                                                                                                  |
+| ------------------------ | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| x.command.play           | Wiedergabe fortsetzen                                                                        | Taste                                                                                                                                                                 |
+| x.command.pause          | Wiedergabe pausieren                                                                         | Taste                                                                                                                                                                 |
+| x.command.toggleplay     | Wiedergabe/Pause umschalten                                                                  | Taste                                                                                                                                                                 |
+| x.command.stop           | Wiedergabe stoppen                                                                           | Taste                                                                                                                                                                 |
+| x.command.next           | Nächster Eintrag (Folge, Titel)                                                              | Taste                                                                                                                                                                 |
+| x.command.previous       | Vorheriger Eintrag                                                                           | Schaltfläche. Die iOS-App kehrt erst dann zuverlässig zurück, nachdem das Element einige Minuten lang abgespielt wurde (siehe [Getestete Clients](#tested-clients) ). |
+| x.command.seek           | Wiedergabeposition in %                                                                      | Zeigt außerdem die aktuelle Position (zählt während der Wiedergabe weiter); schreiben Sie einen Wert von 0-100, um dorthin zu springen                                |
+| x.command.forward        | 30 s vorspulen                                                                               | Taste                                                                                                                                                                 |
+| x.command.rewind         | 10 s zurückspringen                                                                          | Taste                                                                                                                                                                 |
+| x.command.playTitle      | Einen Film, eine Serie, eine Episode oder einen Titel abspielen                              | Name oder Element-ID, siehe [Etwas starten](#start-something)                                                                                                         |
+| x.command.playPlaylist   | Eine Playlist abspielen                                                                      | Name oder Element-ID; bietet die Playlists des Servers zur Auswahl an                                                                                                 |
+| x.command.playAlbum      | Ein Album abspielen                                                                          | Name oder Element-ID                                                                                                                                                  |
+| x.command.playArtist     | Alle Titel eines Künstlers abspielen                                                         | Name oder Element-ID                                                                                                                                                  |
+| x.command.playShuffled   | Eine Playlist, ein Album, einen Künstler oder eine Serie in zufälliger Reihenfolge abspielen | Name oder Element-ID                                                                                                                                                  |
+| x.command.generalCommand | Senden Sie einen beliebigen allgemeinen Befehl der Emby-API.                                 | JSON, z. B. `{"Name": "SetSubtitleStreamIndex", "Arguments": {"Index": 2}}` Die vom Client unterstützten Namen sind in `info.supportedCommands`                       |
+| x.command.mute           | Stumm                                                                                        | Taste                                                                                                                                                                 |
+| x.command.unmute         | Stummschaltung aufheben                                                                      | Taste                                                                                                                                                                 |
+| x.command.togglemute     | Stummschaltung umschalten                                                                    | Taste                                                                                                                                                                 |
+| x.command.goHome         | Zum Startbildschirm wechseln                                                                 | Taste                                                                                                                                                                 |
+| x.command.goToSearch     | Suche öffnen                                                                                 | Taste                                                                                                                                                                 |
+| x.command.back           | Zurück                                                                                       | Taste                                                                                                                                                                 |
+| x.command.volumeUp       | Lauter                                                                                       | Schaltfläche, nur für Apps, die dies unterstützen                                                                                                                     |
+| x.command.volumeDown     | Leiser                                                                                       | Schaltfläche, nur für Apps, die dies unterstützen                                                                                                                     |
+| x.command.volume         | Band 0-100                                                                                   | Zeigt außerdem die vom Client gemeldete aktuelle Lautstärke an. Die Android-TV-Apps ändern die Lautstärke nicht (siehe [Getestete Clients](#tested-clients) ).        |
+| x.command.message        | Zeigen Sie eine kurze Nachricht an                                                           | Text. Die Apps zeigen ihn nur für etwa 2-3 Sekunden an. Für wichtige Nachrichten verwenden Sie `command.dialog`                                                       |
+| x.command.dialog         | Zeigen Sie einen Dialog an, der so lange angezeigt wird, bis er geschlossen wird.            | `Header\|Text`, ohne `\|` Der Header lautet "ioBroker"                                                                                                                |
 
 ## Nachrichten von Skripten (sendTo)
 
@@ -182,15 +230,18 @@ Webbrowser können die Wiedergabe blockieren, die ohne Klick im Tab gestartet wi
 
 ## Probleme?
 
-| Problem                                                                 | Lösung                                                                                                                                                                                                    |
-| ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Der Status bleibt rot/gelb.                                             | Überprüfen Sie Adresse und Port (offen). `http://<address>` in einem Browser im selben Netzwerk) und der Einstellung _für sichere Verbindungen_ . Das Protokoll der Instanz zeigt den Grund.              |
-| Es wird kein Gerät angezeigt                                            | Emby meldet nur geöffnete Apps. Öffnen Sie eine Emby-App oder die Weboberfläche und starten Sie eine Anwendung. Prüfen Sie, ob das Gerät nicht in der _Liste der zu ignorierenden Geräte aufgeführt_ ist. |
-| Es gibt kein `command` Ordner / Schaltflächen haben keine Funktion      | Geben Sie einen API-Schlüssel ein. Einige Apps unterstützen die Fernsteuerung überhaupt nicht; die von einer App unterstützten Befehle sind aufgelistet in `info.supportedCommands` Die                   |
-| Lautstärke und Stummschaltung haben keine Auswirkung auf den Fernseher. | Die Emby-Apps für Android TV (NVIDIA Shield, Fire TV) ignorieren diese Befehle, siehe [Getestete Clients](#tested-clients) .                                                                              |
-| Eine Nachricht verschwindet nach 2-3 Sekunden.                          | Das entscheidet die App. `command.dialog` oder `sendTo` ohne `timeoutMs` Siehe [Meldungen von Skripten](#messages-from-scripts-sendto) .                                                                  |
-| `media.state` springt zu `idle` zwischen zwei Episoden                  | _Verzögerung vor "Pausiert" / "Leerlauf"_ erhöhen.                                                                                                                                                        |
-| Alte Geräte stapeln sich                                                | Löschen Sie sie in Emby ( _Einstellungen > Geräte_ ) oder stellen Sie ein _, dass inaktive Geräte nach (Tagen) entfernt werden sollten_ .                                                                 |
+| Problem                                                                                            | Lösung                                                                                                                                                                                                                                                              |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Der Status bleibt rot/gelb.                                                                        | Überprüfen Sie Adresse und Port (offen). `http://<address>` in einem Browser im selben Netzwerk) und der Einstellung _für sichere Verbindungen_ . Das Protokoll der Instanz zeigt den Grund.                                                                        |
+| Es wird kein Gerät angezeigt                                                                       | Emby meldet nur geöffnete Apps. Öffnen Sie eine Emby-App oder die Weboberfläche und starten Sie eine Anwendung. Prüfen Sie, ob das Gerät nicht in der _Liste der zu ignorierenden Geräte aufgeführt_ ist.                                                           |
+| Es gibt kein `command` Ordner / Schaltflächen haben keine Funktion                                 | Geben Sie einen API-Schlüssel ein. Einige Apps unterstützen die Fernsteuerung überhaupt nicht; die von einer App unterstützten Befehle sind aufgelistet in `info.supportedCommands` Die                                                                             |
+| Lautstärke und Stummschaltung haben keine Auswirkung auf den Fernseher.                            | Die Emby-Apps für Android TV (NVIDIA Shield, Fire TV) ignorieren diese Befehle, siehe [Getestete Clients](#tested-clients) .                                                                                                                                        |
+| Eine Nachricht verschwindet nach 2-3 Sekunden.                                                     | Das entscheidet die App. `command.dialog` oder `sendTo` ohne `timeoutMs` Siehe [Meldungen von Skripten](#messages-from-scripts-sendto) .                                                                                                                            |
+| `media.state` springt zu `idle` zwischen zwei Episoden                                             | _Verzögerung vor "Pausiert" / "Leerlauf"_ erhöhen.                                                                                                                                                                                                                  |
+| Protokoll: `nothing found for "…"`                                                                 | Prüfen Sie die Schreibweise, oder starten Sie das Element über seine ID (`media.itemId` eines Geräts, das es abgespielt hat, oder die Zahl am Ende der Adresse des Elements in der Emby-Weboberfläche). Alben werden nur gefunden, wenn die Titel Album-Tags haben. |
+| In der Emby-Weboberfläche gestartet, aber es bleibt pausiert                                       | Browser spielen Ton erst nach einem Klick auf die Seite ab. Klicken Sie einmal im Emby-Tab (oder drücken Sie dort Play), dann funktionieren die Befehle.                                                                                                            |
+| `media.elapsed` / `command.seek` hinken nach oder `forward` hat keine Wirkung in der Weboberfläche | Während die Weboberfläche Musik konvertiert, meldet sie keine Position und kann nicht springen. Der Adapter zählt die Zeit dann ab dem Moment, in dem er den Start der Wiedergabe erkennt.                                                                          |
+| Alte Geräte stapeln sich                                                                           | Löschen Sie sie in Emby ( _Einstellungen > Geräte_ ) oder stellen Sie ein _, dass inaktive Geräte nach (Tagen) entfernt werden sollten_ .                                                                                                                           |
 
 ## Credits
 
@@ -202,6 +253,17 @@ Dieser Adapter wäre ohne die großartige Arbeit von @thewhobox <iobroker@mikege
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 3.3.0 (2026-12-09)
+- (Schimi1983) New state info.unreachable per device (opposite of info.online, role indicator.maintenance.unreach), so visualisations and voice assistants detect offline devices
+
+### 3.2.0 (2026-12-05)
+- (Schimi1983) Start something on a device by name or id: commands playTitle, playPlaylist (with selection list), playAlbum, playArtist and playShuffled; new state server.playlists
+- (Schimi1983) Playback position (media.elapsed, command.seek) counts on every second while playing
+- (Schimi1983) New states media.repeat and media.shuffle (writable), media.artist, media.album, media.episode, media.itemId, server.activeDevices and server.playingDevices; new buttons volumeUp, volumeDown, forward (30 s) and rewind (10 s), sent as a jump because the Emby apps ignore the fast-forward command
+- (Schimi1983) Object names in all 11 languages, corrected description texts (nl, pl, uk)
+- (Schimi1983) After a lost connection the adapter reconnects after 5 s (doubled up to 60 s) and logs only the first failure as warning
+- (Schimi1983) German manual in docs/de/README.md
+
 ### 3.1.2 (2026-11-17)
 - (Schimi1983) Repository checker suggestions: @iobroker/testing updated to 6.3.2, .vscode/settings.json with JSON schemas added
 - (Schimi1983) README rewritten for users without technical background (quick start, settings with recommendations, problem solving); texts of the settings page made clearer in all languages
@@ -214,37 +276,6 @@ Dieser Adapter wäre ohne die großartige Arbeit von @thewhobox <iobroker@mikege
 - (Schimi1983) New commands stop, next, previous, seek (in %) and generalCommand; new states media.elapsed and media.duration
 - (Schimi1983) New server states (name, version, update available, restart pending) and button to scan all libraries
 - (Schimi1983) Messages can be sent from scripts with sendTo('emby.0', 'message', {...})
-
-### 3.0.0 (2026-10-29)
-- (Schimi1983) **BREAKING:** Clients are identified by the Emby device ID instead of the session ID, so the object IDs no longer change when a client reconnects. Existing objects including values, history settings and room/function assignments are migrated automatically; scripts and visualisations using the old IDs have to be adjusted (see README)
-- (Schimi1983) New states info.deviceId and info.sessionId; several sessions of one client (e.g. browser tabs) are shown as one device
-- (Schimi1983) Objects that older versions created for ioBroker connections (other instances, version 1.3.0) are removed and no longer created
-- (Schimi1983) Integration test against a mock Emby server added
-
-### 2.0.0 (2026-10-29)
-- (copilot) Adapter requires node.js >= 22.19.0 now
-- (Schimi1983) Connection is re-established after the server closes it (e.g. server restart), KeepAlive is sent, info.connection reflects the real state
-- (Schimi1983) Only "Sessions" messages are processed as sessions, invalid messages no longer cause errors
-- (Schimi1983) Fixed command.volume (always failed), command.unmute is created for clients reporting "Unmute"
-- (Schimi1983) Messages and dialogs with quotes or line breaks work now
-- (Schimi1983) Commands use https if SSL is enabled, API key is sent as header and no longer logged
-- (Schimi1983) API key is stored encrypted, an existing key is converted automatically (one restart)
-- (Schimi1983) New states info.online and info.lastActivity per session; sessions that disappear are reset to idle
-- (Schimi1983) Current sessions are read via REST right after connecting, the server pushes them only on the next change
-- (Schimi1983) Sessions are polled every 60 s (configurable) to keep info.lastActivity current
-- (Schimi1983) Optional cleanup: objects of clients deleted in Emby (default on) or inactive for a configurable number of days (default off) are removed
-- (Schimi1983) Object types of buttons fixed, empty numbers are written as null, states are only written on change
-- (Schimi1983) Dependencies "request" and "websocket" replaced by native fetch and WebSocket
-- (Schimi1983) API key is entered in a password field
-- (Schimi1983) The adapter no longer shows up as its own device, it connects with a device ID per instance
-- (Schimi1983) Objects of an old session are removed when the same client connects with a new session ID
-- (Schimi1983) Command states are created as soon as a client reports remote control support, not only on adapter start
-- (Schimi1983) Device names follow the display name set in the Emby dashboard; REST calls use the adapter's device ID so they do not appear as an extra client
-- (Schimi1983) README updated: configuration, all objects, broken CodeQL badge removed
-- (Schimi1983) Admin UI migrated to jsonConfig (based on #275), API key is entered in a password field, short-form i18n files
-- (GermanBluefox) Dependencies updated (@iobroker/adapter-core 3.4.3)
-- (GermanBluefox) Package content defined via "files" in package.json, tsconfig added for type checking
-- (GermanBluefox) The adapter was refactored to TypeScript
 
 ## License
 

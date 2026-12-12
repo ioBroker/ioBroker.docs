@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis-2-widgets-jaeger-design/README.md
 title: Spezielle Jaeger Design-Widgets für ioBroker.vis 2.0
-hash: qTtonHP78s4G44hxsH4myZ3CHMb9p7fYvH3uRaMcsSA=
+hash: rvC+PoZFDecayjkq8j3ylS4HVLm8JbwoHABGmsbMlro=
 ---
 ![Logo](../../../en/adapterref/iobroker.vis-2-widgets-jaeger-design/admin/vis-2-widgets-jaeger-design.png)
 
@@ -157,12 +157,22 @@ Eine Karte mit RSS-Feed: Bild, Überschrift und Teaser pro Eintrag, scrollbar. D
 
 Eine Mediaplayer-Karte mit Titel, Interpret, Cover, Wiedergabe/Pause, vorheriger/nächster Titel, Zufallswiedergabe, Stummschaltung, Lautstärkeregler und Anzeige der verstrichenen/Gesamtzeit. Jedes Element ist einem eigenen Objekt zugeordnet, sodass das Widget mit jedem Player-Adapter kompatibel ist – Sonos, Squeezebox, Alexa usw. Elemente, deren Objekt leer ist, werden nicht angezeigt.
 
+## Über das JAEGER-Design
+
+Das JAEGER-Design wurde von Dr.-Ing. Marc Jäger entwickelt, [JAEGER Wohn- & Gebäudeintelligenz](https://www.jwgi.de/), einem Ingenieurbüro für elektrische Planung und Smart-Home-Systemintegration. Beispiele aus realen Projekten und die neuesten Änderungen finden Sie hier:
+
+- [Smart-Home-Visualisierung im JAEGER-Design](https://www.jwgi.de/systemintegration/visualisierung/)
+- [Was ist neu in den vis-2-Widgets](https://www.jwgi.de/wissen/jaeger-design-iobroker-vis-2-widgets-neuerungen/)
+
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
 
 ## Changelog
+### 1.5.10 (2026-12-01)
+* (bluefox) "Show info" of floors and pages works again when the info is switched off on the home page: https://github.com/ioBroker/ioBroker.vis-2-widgets-jaeger-design/issues/150
+
 ### 1.5.9 (2026-11-11)
 * (bluefox) Info entries can show a symbol in front of the name or instead of it
 
@@ -179,12 +189,6 @@ Eine Mediaplayer-Karte mit Titel, Interpret, Cover, Wiedergabe/Pause, vorheriger
 
 ### 1.5.6 (2026-11-03)
 * (bluefox) Scene widgets placed in a page no longer get a too big font and save button on mobile phones
-
-### 1.5.5 (2026-11-03)
-* (bluefox) Dimmer: the popup shows the value in percent on the bar (can be hidden in the widget settings)
-* (bluefox) Pages with "Include scenes" or "Include actions" show only the scenes and actions of the current floor, the same as with "Exclude"
-* (bluefox) Menu settings: "Include scenes/actions" offers only the items assigned to floors and shows which ones are visible on every floor
-* (bluefox) Updated packages
 
 Older changes can be found in CHANGELOG_OLD.md
 

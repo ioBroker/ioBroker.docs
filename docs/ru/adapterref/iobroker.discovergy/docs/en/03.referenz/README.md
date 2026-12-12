@@ -1,0 +1,33 @@
+---
+chapters: {"pages":{"en/adapterref/iobroker.discovergy/README.md":{"title":{"en":"ioBroker.discovergy"},"content":"en/adapterref/iobroker.discovergy/README.md"},"en/adapterref/iobroker.discovergy/docs/en/01.erste-schritte/01.installation-und-einrichtung.md":{"title":{"en":"Installation and setup"},"content":"en/adapterref/iobroker.discovergy/docs/en/01.erste-schritte/01.installation-und-einrichtung.md"},"en/adapterref/iobroker.discovergy/docs/en/README.md":{"title":{"en":"Discovergy – Documentation"},"content":"en/adapterref/iobroker.discovergy/docs/en/README.md"},"en/adapterref/iobroker.discovergy/docs/en/05.hintergrund/01.funktionsweise.md":{"title":{"en":"How the adapter works"},"content":"en/adapterref/iobroker.discovergy/docs/en/05.hintergrund/01.funktionsweise.md"},"en/adapterref/iobroker.discovergy/docs/en/03.referenz/01.einstellungen.md":{"title":{"en":"Settings"},"content":"en/adapterref/iobroker.discovergy/docs/en/03.referenz/01.einstellungen.md"},"en/adapterref/iobroker.discovergy/docs/en/04.fehlerbehebung/02.anmeldung.md":{"title":{"en":"Login and connection"},"content":"en/adapterref/iobroker.discovergy/docs/en/04.fehlerbehebung/02.anmeldung.md"},"en/adapterref/iobroker.discovergy/docs/en/01.erste-schritte/README.md":{"title":{"en":"Getting started"},"content":"en/adapterref/iobroker.discovergy/docs/en/01.erste-schritte/README.md"},"en/adapterref/iobroker.discovergy/docs/en/02.anleitungen/README.md":{"title":{"en":"Guides"},"content":"en/adapterref/iobroker.discovergy/docs/en/02.anleitungen/README.md"},"en/adapterref/iobroker.discovergy/docs/en/03.referenz/README.md":{"title":{"en":"Reference"},"content":"en/adapterref/iobroker.discovergy/docs/en/03.referenz/README.md"},"en/adapterref/iobroker.discovergy/docs/en/04.fehlerbehebung/README.md":{"title":{"en":"Troubleshooting"},"content":"en/adapterref/iobroker.discovergy/docs/en/04.fehlerbehebung/README.md"},"en/adapterref/iobroker.discovergy/docs/en/05.hintergrund/README.md":{"title":{"en":"Background"},"content":"en/adapterref/iobroker.discovergy/docs/en/05.hintergrund/README.md"},"en/adapterref/iobroker.discovergy/docs/en/03.referenz/02.datenpunkte.md":{"title":{"en":"States"},"content":"en/adapterref/iobroker.discovergy/docs/en/03.referenz/02.datenpunkte.md"},"en/adapterref/iobroker.discovergy/docs/en/02.anleitungen/03.skripte-und-pv-ueberschuss.md":{"title":{"en":"Use values in scripts and for PV surplus"},"content":"en/adapterref/iobroker.discovergy/docs/en/02.anleitungen/03.skripte-und-pv-ueberschuss.md"},"en/adapterref/iobroker.discovergy/docs/en/02.anleitungen/02.visualisierung-und-history.md":{"title":{"en":"Visualise, store and monitor"},"content":"en/adapterref/iobroker.discovergy/docs/en/02.anleitungen/02.visualisierung-und-history.md"},"en/adapterref/iobroker.discovergy/docs/en/03.referenz/03.logmeldungen.md":{"title":{"en":"Log messages"},"content":"en/adapterref/iobroker.discovergy/docs/en/03.referenz/03.logmeldungen.md"},"en/adapterref/iobroker.discovergy/docs/en/04.fehlerbehebung/01.keine-werte.md":{"title":{"en":"No values or no new values"},"content":"en/adapterref/iobroker.discovergy/docs/en/04.fehlerbehebung/01.keine-werte.md"},"en/adapterref/iobroker.discovergy/docs/en/02.anleitungen/01.verbrauch-und-kosten.md":{"title":{"en":"Evaluate consumption and costs"},"content":"en/adapterref/iobroker.discovergy/docs/en/02.anleitungen/01.verbrauch-und-kosten.md"},"en/adapterref/iobroker.discovergy/docs/en/04.fehlerbehebung/03.unplausible-werte.md":{"title":{"en":"Implausible values"},"content":"en/adapterref/iobroker.discovergy/docs/en/04.fehlerbehebung/03.unplausible-werte.md"}}}
+translatedFrom: en
+translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
+editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.discovergy/docs/en/03.referenz/README.md
+title: Ссылка
+hash: cWvDdMZzt1Q+H2u4fHhf6vOIY/lS2ge66irEbYRB6SQ=
+---
+# Ссылка
+
+Все настройки, созданные состояния и сообщения журнала для быстрого поиска.
+
+## [Настройки](/#/docs/adapterref/iobroker.discovergy/docs/en/03.referenz/01.einstellungen.md)
+
+- [Как часто поступают новые значения и как задать интервал опроса?](/#/docs/adapterref/iobroker.discovergy/docs/en/03.referenz/01.einstellungen.md#often-new-values-arrive-polling)
+- [Сколько запросов разрешает inexogy и что действует для нескольких счетчиков или экземпляров?](/#/docs/adapterref/iobroker.discovergy/docs/en/03.referenz/01.einstellungen.md#many-requests-inexogy-allow-applies)
+
+## [Штаты](/#/docs/adapterref/iobroker.discovergy/docs/en/03.referenz/02.datenpunkte.md)
+
+- [Что означают Power\_Consumption, Power\_Delivery и Power\_T1 - T3?](/#/docs/adapterref/iobroker.discovergy/docs/en/03.referenz/02.datenpunkte.md#power-consumption-power-delivery-power)
+- [В каких единицах поступают значения и как адаптер их преобразует?](/#/docs/adapterref/iobroker.discovergy/docs/en/03.referenz/02.datenpunkte.md#units-values-arrive-adapter-convert)
+- [Какие счетчики читает адаптер и почему для счетчиков RLM отсутствуют показания?](/#/docs/adapterref/iobroker.discovergy/docs/en/03.referenz/02.datenpunkte.md#meters-adapter-read-readings-missing)
+- [Где найти метку времени последнего показания?](/#/docs/adapterref/iobroker.discovergy/docs/en/03.referenz/02.datenpunkte.md#timestamp-last-reading)
+- [Что показывает info.connection и чего он не показывает?](/#/docs/adapterref/iobroker.discovergy/docs/en/03.referenz/02.datenpunkte.md#info-connection-show-not-show)
+
+## [Сообщения журнала](/#/docs/adapterref/iobroker.discovergy/docs/en/03.referenz/03.logmeldungen.md)
+
+- [В журнале написано "State type … unknown" для конкретного поля: с какой версии адаптер его знает?](/#/docs/adapterref/iobroker.discovergy/docs/en/03.referenz/03.logmeldungen.md#log-says-state-type-unknown)
+- [Что в общем означает "State type … unknown, send this information to the developer"?](/#/docs/adapterref/iobroker.discovergy/docs/en/03.referenz/03.logmeldungen.md#state-type-unknown-send-information)
+- [Что означает "Error retrieving information for …"?](/#/docs/adapterref/iobroker.discovergy/docs/en/03.referenz/03.logmeldungen.md#error-retrieving-information-mean)
+- [Что означают "Unexpected token in JSON" и "\[doDiscovergyCall\] SyntaxError"?](03.logmeldungen.md#unexpected-token-json-dodiscovergycall-syntaxerror)
+
+[Вернуться к обзору](/#/docs/adapterref/iobroker.discovergy/docs/en/README.md)

@@ -3,12 +3,12 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.energypriceforecast/README.md
 title: ioBroker.energypriceforecast
-hash: Sczh/9VEn8KFTH5v/wF+Y7HjRQoUsjh6z6hDRMmAO0k=
+hash: 34WMf1k+PG849tWXMESgojGKMpzmgYNj++nInN279O4=
 ---
 ![Logo](../../../en/adapterref/iobroker.energypriceforecast/admin/energypriceforecast.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.energypriceforecast.svg)
-![Test und Freigabe](https://github.com/BackupBaTTerY/ioBroker.energypriceforecast/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/BackupBaTTerY/ioBroker.energypriceforecast/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.energypriceforecast
 
@@ -20,13 +20,15 @@ Die Tagespreise werden nur für den Folgetag veröffentlicht. Dieser Adapter set
 
 Was Sie erhalten:
 
-- der aktuelle Preis und die CO2-Intensität
+- der aktuelle Preis und die CO2-Intensität, aktualisiert zu jeder Viertelstunde
 - das günstigste und umweltfreundlichste Zeitfenster einer von Ihnen gewählten Länge (z. B. die 3 Stunden, die Ihr Geschirrspüler läuft), mit einer Flagge, die `true` während das Fenster läuft
+- ein Plan der N günstigsten Stunden jedes Tages, für Geräte, die täglich laufen müssen, aber nicht an einem Stück, etwa eine Wärmepumpe oder ein Warmwasserspeicher
 - eine kombinierte Punktzahl, die die aktuelle Stunde mit den kommenden 24 Stunden vergleicht.
-- Die gesamte Kursreihe in 15-Minuten-Intervallen als JSON, für Diagramme und Ihre eigene Logik
+- die gesamte Preisreihe in 15-Minuten-Intervallen und die CO2-Reihe als JSON, für Diagramme und Ihre eigene Logik
+- ein Hinweis, wenn der veröffentlichte Preis für den aktuellen Zeitpunkt fehlt, und ein Hinweis, wenn an einem der kommenden Abende ein Preisspitze möglich ist
 - Wie gut die Vorhersage in den letzten 30 Tagen war, damit Sie entscheiden können, wie sehr Sie ihr vertrauen können.
 
-Die gesamte Berechnung erfolgt auf dem Server. Der Adapter fragt Zustände ab, erfasst sie und schreibt sie.
+Preise, Zeitfenster und Qualitätskennzahlen werden auf dem Server berechnet. Der Adapter fragt ab, wandelt um und schreibt Datenpunkte; zwischen zwei Abfragen hält er die uhrzeitabhängigen Datenpunkte selbstständig aktuell.
 
 ### Märkte
 
@@ -42,16 +44,19 @@ Wählen Sie GB in den Instanzeinstellungen. Die Preisangaben verwenden `GBP/kWh`
 
 ## Konfiguration
 
-| Einstellung              | Bedeutung                                                                                           |
-| ------------------------ | --------------------------------------------------------------------------------------------------- |
-| Markt                    | Gebotszone. Deutschland und Luxemburg teilen sich eine Zone.                                        |
-| Prognosehorizont         | 24, 48, 72 oder 120 Stunden. Der öffentliche Zugang ist bis zu 48 Stunden möglich.                  |
-| Fensterlänge             | Stunden, die das günstigste und umweltfreundlichste Zeitfenster abdecken sollte: 1–24.              |
-| Aktualisierungsintervall | 15–120 Minuten, Standard 30 Minuten. Die Preise ändern sich höchstens alle 15 Minuten.              |
-| Preise anzeigen          | Großhandelspreis, geschätzter Haushaltspreis oder eigener Tarif siehe unten.                        |
-| Postleitzahl             | Für die Kostenschätzung in Deutschland (erforderlich) und den Niederlanden (optional).              |
-| Faktor, Zuschlag         | Für den eigenen Tarif.                                                                              |
-| API-Schlüssel            | Optional. Nur für einen Zeithorizont von mehr als 48 Stunden erforderlich. Verschlüsselt speichern. |
+| Einstellung                             | Bedeutung                                                                                                                                                                                                                         |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Markt                                   | Gebotszone. Deutschland und Luxemburg teilen sich eine Zone.                                                                                                                                                                      |
+| Prognosehorizont                        | 24, 48, 72 oder 120 Stunden. Der öffentliche Zugang ist bis zu 48 Stunden möglich.                                                                                                                                                |
+| Fensterlänge                            | Stunden, die das günstigste und umweltfreundlichste Zeitfenster abdecken sollte: 1–24.                                                                                                                                            |
+| Leerzeichen aus der Status-ID entfernen | 15 bis 120 Minuten, Standard 30. Dies ist das Intervall, in dem die API abgefragt wird; der aktuelle Preis und die Fensterkennzeichen folgen der Uhr dazwischen, siehe [Aktualität der Datenpunkte](#how-current-the-states-are). |
+| Ihr Tarif rechnet pro                   | Viertelstunde (Standard) oder Stunde. Wählen Sie Stunde, wenn Ihr Anbieter den Durchschnittspreis jeder Stunde berechnet; der aktuelle Preis und die Preisreihe kommen dann in vollen Stunden.                                    |
+| Preise anzeigen                         | Großhandelspreis, geschätzter Haushaltspreis oder eigener Tarif siehe unten.                                                                                                                                                      |
+| Postleitzahl                            | Für die Kostenschätzung in Deutschland (erforderlich) und den Niederlanden (optional).                                                                                                                                            |
+| Faktor, Zuschlag                        | Für den eigenen Tarif.                                                                                                                                                                                                            |
+| Anzahl der günstigsten Stunden          | 0 = aus. Siehe [Plan der günstigsten Stunden](#cheapest-hours-plan).                                                                                                                                                              |
+| Blocklänge, Blockbeginn                 | Der sich wiederholende Block, innerhalb dessen die Stunden ausgewählt werden. 24 Stunden ab 0 Uhr = jeder Kalendertag.                                                                                                            |
+| API-Schlüssel                           | Optional. Nur für einen Zeithorizont von mehr als 48 Stunden erforderlich. Verschlüsselt speichern.                                                                                                                               |
 
 ## Haushaltspreis
 
@@ -67,42 +72,134 @@ Für Ihren eigenen Tarif nehmen Sie Ihren Vertrag zur Hand: Der Faktor beträgt 
 
 In beiden Fällen bleibt das günstigste Zeitfenster gleich, da jede Stunde denselben Aufschlag erhält; lediglich die Beträge ändern sich. Feste monatliche Gebühren werden nie berücksichtigt, und die Prognosequalität basiert stets auf dem Großhandelspreis. Eine Einstellung, die nicht funktioniert (z. B. die deutsche Schätzung ohne Postleitzahl), greift auf den Großhandelspreis zurück und vermerkt dies im Protokoll.
 
+## Plan der günstigsten Stunden
+
+Das günstigste Zeitfenster ist ein zusammenhängender Zeitraum - passend für eine Spülmaschine. Eine Wärmepumpe oder ein Warmwasserspeicher braucht etwas anderes: eine Anzahl von Stunden pro Tag, unabhängig davon, ob diese nebeneinanderliegen. Dafür ist der Plan da. Setzen Sie **Anzahl der günstigsten Stunden** beispielsweise auf 6, und der Adapter wählt jeden Tag die 6 günstigsten Uhrzeitstunden aus; `plan.cheapestHours.active` ist `true`, solange eine davon läuft.
+
+- **Block.** Die Stunden werden innerhalb eines festen, sich wiederholenden Blocks ausgewählt: standardmäßig 24 Stunden ab 0 Uhr, sodass jeder Kalendertag seinen eigenen Plan erhält. Ein Block von 12 Stunden ab 6 ergibt einen Plan für 06:00-18:00 und einen für 18:00-06:00. Die Blockzeiten sind die Ortszeit des Marktes, auch wenn der ioBroker-Host auf UTC läuft.
+- **Ein Plan bleibt bestehen.** Er wird einmal pro Block ausgewählt und beibehalten, auch über Neustarts des Adapters hinweg. Eine neue Prognose ordnet die Stunden mitten am Tag nicht neu an - ein Gerät, das bereits drei seiner sechs Stunden gelaufen ist, darf für den Rest nicht woanders hingeschickt werden.
+- **Außer einmal.** Wenn ein Teil des Blocks bei der Planerstellung noch eine Prognose war, werden die noch nicht begonnenen Stunden erneut ausgewählt, sobald veröffentlichte Preise den Rest des Blocks abdecken. `plan.cheapestHours.settled` ist von da an `true`, und danach verändert sich nichts mehr.
+- **Keine unvollständigen Pläne.** Ein Plan benötigt einen Preis für jede Stunde, die in seinem Block noch bevorsteht. Ein Block, der länger ist als Ihr Vorausschauzeitraum, erhält nie einen Plan; der Adapter vermerkt dies im Protokoll.
+- Wird der Plan mitten in einem Block eingeschaltet, wählt er aus den verbleibenden Stunden. Am späten Abend können das weniger Stunden sein, als Sie angefordert haben.
+
+Der Plan verwendet die Preise, die die Instanz anzeigt; mit einem Haushaltspreis wird er also anhand des Haushaltspreises gewählt.
+
+## Aktualität der Datenpunkte
+
+Die API wird alle 15 bis 120 Minuten abgefragt. Preise ändern sich jede Viertelstunde, und ein Fenster beginnt oder endet dazwischen. Deshalb berechnet der Adapter diese Datenpunkte direkt nach jeder Viertelstunde aus der letzten Antwort neu, ohne eine weitere Anfrage:
+
+- `price.current`, `price.currentSource` Und `price.publishedMissing`
+- `co2.current` (CO2-Werte sind stündlich)
+- `active`, `remainingMinutes` und `status` der Fenster
+- alle `plan.cheapestHours`-Datenpunkte und der Preisspitzen-Hinweis
+
+Alles Übrige - die Fenster selbst, `combined.scoreNow`, die Reihen und die Qualitätskennzahlen - ändert sich mit der nächsten Abfrage. Kann die API nicht erreicht werden, laufen die uhrzeitabhängigen Datenpunkte anhand der letzten Reihe weiter, solange diese reicht.
+
 ## Staaten
 
-| Zustand                                                                                                    | Bedeutung                                                                                                                                 |
-| ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `price.current`                                                                                            | Preis des aktuellen Slots                                                                                                                 |
-| `price.currentSource`                                                                                      | `day_ahead` (veröffentlicht) oder `forecast`                                                                                               |
-| `price.bestWindow.start` /`.end`                                                                           | Günstigstes Zeitfenster am Horizont (ISO 8601, UTC)                                                                                       |
-| `price.bestWindow.average`                                                                                 | Durchschnittspreis in diesem Zeitraum                                                                                                     |
-| `price.bestWindow.active`                                                                                  | `true` während das günstigste Fenster läuft                                                                                               |
-| `price.bestWindow.remainingMinutes`                                                                        | Noch wenige Minuten bis zum Ablauf, ansonsten `0`                                                                                         |
-| `price.bestWindow.status`                                                                                  | `upcoming`, `active` oder `passed`                                                                                                         |
-| `co2.current`, `co2.bestWindow.*`                                                                          | Gleiches gilt für die CO2-Intensität (gCO2/kWh).                                                                                          |
-| `combined.scoreNow`                                                                                        | Anteil der kommenden 24 Stunden, die hinsichtlich Preis und CO2-Emissionen schlechter sind als jetzt; 100 = jetzt ist der beste Zeitpunkt |
-| `combined.bestWindow.start` /`.end`                                                                        | Der beste Kompromiss zwischen günstig und sauber                                                                                          |
-| `forecast.json`                                                                                            | Preisreihe als `[{start, end, value, source}]` in 15-Minuten-Slots                                                                         |
-| `forecast.lastDayAheadSlot`                                                                                | Wo die veröffentlichten Preise enden und die Prognose beginnt                                                                             |
-| `forecast.end`                                                                                             | Ende der Serie                                                                                                                            |
-| `quality.windowExactHitDays` /`.windowEvaluatedDays`                                                       | Tage der letzten 30 Tage, an denen die Prognose genau das günstigste Fenster ermittelt hat                                                |
-| `quality.windowWithinOneHourDays`                                                                          | An Tagen, an denen es höchstens eine Stunde ausfiel                                                                                       |
-| `quality.windowMeanExtraCost`                                                                              | Was kostete nach Ablauf des Prognosezeitraums im Durchschnitt im Vergleich zum tatsächlich günstigsten Angebot?                           |
-| `quality.hourlyMeanAbsError`, `quality.hourlyCorrelation`                                                  | Stündliche Genauigkeit über 30 Tage                                                                                                       |
-| `retail.basis`                                                                                             | `base`, `estimate` oder `formula` - was die Preisangaben beinhalten                                                                         |
-| `retail.gridArea`, `retail.gridFee`, `retail.supplierMarkup`, `retail.leviesAndTaxes`, `retail.vatPercent` | Woraus die Schätzung basiert (ct/kWh, øre/kWh in DK und NO); nur mit der Schätzung                                                        |
-| `retail.factor`, `retail.surcharge`                                                                        | Ihr eigener Tarif; nur mit dem eigenen Tarif                                                                                              |
-| `info.connection`                                                                                          | Letzte Aktualisierung erfolgreich                                                                                                         |
-| `info.apiKeyState`                                                                                         | `missing` für die Öffentlichkeit zugänglich, `valid` mit einem Schlüssel, sonst warum wurde der Schlüssel verweigert?                      |
+| Zustand                                                                                                    | Bedeutung                                                                                                                                                                                 |
+| ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `price.current`                                                                                            | Preis der laufenden Viertelstunde (oder Stunde, siehe Einstellung zur Abrechnung)                                                                                                         |
+| `price.currentSource`                                                                                      | `day_ahead` (veröffentlicht) oder `forecast`                                                                                                                                              |
+| `price.publishedMissing`                                                                                   | `true`, solange der Preis für den aktuellen Zeitpunkt nur eine Prognose ist, d. h. der veröffentlichte Preis nicht eingetroffen ist. In Märkten ohne veröffentlichte Preise immer `true`. |
+| `price.spikePossible`                                                                                      | `true`, solange die Reihe eine mögliche Preisspitze an einem kommenden Abend kennzeichnet, `false`, wenn sie keine kennzeichnet. Siehe [Hinweis auf Preisspitzen](#price-spike-hint).     |
+| `price.spikePeriods`                                                                                       | Die markierten Zeiträume als `[{start, end}]`, der nächste zuerst; `[]`, wenn es keine gibt                                                                                               |
+| `price.bestWindow.start` / `.end`                                                                          | Günstigstes Zeitfenster am Horizont (ISO 8601, UTC)                                                                                                                                       |
+| `price.bestWindow.average`                                                                                 | Durchschnittspreis in diesem Zeitraum                                                                                                                                                     |
+| `price.bestWindow.active`                                                                                  | `true` während das günstigste Fenster läuft                                                                                                                                               |
+| `price.bestWindow.remainingMinutes`                                                                        | Noch wenige Minuten bis zum Ablauf, ansonsten `0`                                                                                                                                         |
+| `price.bestWindow.status`                                                                                  | `upcoming`, `active` oder `passed`                                                                                                                                                        |
+| `co2.current`, `co2.bestWindow.*`                                                                          | Gleiches gilt für die CO2-Intensität (gCO2/kWh).                                                                                                                                          |
+| `co2.json`                                                                                                 | CO2-Reihe als `[{start, end, value}]`, ein Eintrag pro Stunde                                                                                                                             |
+| `combined.scoreNow`                                                                                        | Anteil der kommenden 24 Stunden, die hinsichtlich Preis und CO2-Emissionen schlechter sind als jetzt; 100 = jetzt ist der beste Zeitpunkt                                                 |
+| `combined.bestWindow.start` / `.end`                                                                       | Der beste Kompromiss zwischen günstig und sauber                                                                                                                                          |
+| `combined.bestWindow.active`                                                                               | `true`, solange dieses Fenster läuft                                                                                                                                                      |
+| `plan.cheapestHours.active`                                                                                | `true`, solange eine der geplanten Stunden läuft                                                                                                                                          |
+| `plan.cheapestHours.nextStart`                                                                             | Beginn der nächsten geplanten Stunde, die noch nicht begonnen hat                                                                                                                         |
+| `plan.cheapestHours.average`                                                                               | Durchschnittspreis der geplanten Stunden                                                                                                                                                  |
+| `plan.cheapestHours.savingPercent`                                                                         | Wie weit dieser unter dem Durchschnitt des gesamten Blocks liegt                                                                                                                          |
+| `plan.cheapestHours.settled`                                                                               | `true`, sobald der Plan auf veröffentlichten Preisen beruht und sich nicht mehr ändert                                                                                                    |
+| `plan.cheapestHours.json`                                                                                  | Der Plan als `{blockStart, blockEnd, settled, blockAverage, hours: [{start, end, value}]}`                                                                                                |
+| `forecast.json`                                                                                            | Preisreihe als `[{start, end, value, source}]` in 15-Minuten-Intervallen; ein Intervall mit möglicher Preisspitze hat zusätzlich `spike_possible: true`                                   |
+| `forecast.lastDayAheadSlot`                                                                                | Wo die veröffentlichten Preise enden und die Prognose beginnt                                                                                                                             |
+| `forecast.end`                                                                                             | Ende der Serie                                                                                                                                                                            |
+| `quality.windowExactHitDays` / `.windowEvaluatedDays`                                                      | Tage der letzten 30 Tage, an denen die Prognose genau das günstigste Fenster ermittelt hat                                                                                                |
+| `quality.windowWithinOneHourDays`                                                                          | An Tagen, an denen es höchstens eine Stunde ausfiel                                                                                                                                       |
+| `quality.windowMeanExtraCost`                                                                              | Was kostete nach Ablauf des Prognosezeitraums im Durchschnitt im Vergleich zum tatsächlich günstigsten Angebot?                                                                           |
+| `quality.hourlyMeanAbsError`, `quality.hourlyCorrelation`                                                  | Stündliche Genauigkeit über 30 Tage                                                                                                                                                       |
+| `retail.basis`                                                                                             | `base`, `estimate` oder `formula` - was die Preisangaben beinhalten                                                                                                                       |
+| `retail.gridArea`, `retail.gridFee`, `retail.supplierMarkup`, `retail.leviesAndTaxes`, `retail.vatPercent` | Woraus die Schätzung basiert (ct/kWh, øre/kWh in DK und NO); nur mit der Schätzung                                                                                                        |
+| `retail.factor`, `retail.surcharge`                                                                        | Ihr eigener Tarif; nur mit dem eigenen Tarif                                                                                                                                              |
+| `info.connection`                                                                                          | Letzte Aktualisierung erfolgreich                                                                                                                                                         |
+| `info.apiKeyState`                                                                                         | `missing` für die Öffentlichkeit zugänglich, `valid` mit einem Schlüssel, sonst warum wurde der Schlüssel verweigert?                                                                     |
 
-Die Prognosewerte für eine ganze Stunde werden über ihre vier Viertel wiederholt, niemals interpoliert: Das Modell prognostiziert Stunden, und die Erfindung von Werten dazwischen würde verändern, was eine Automatisierung sieht.
+Veröffentlichte Preise kommen in ihren eigenen 15-Minuten-Intervallen und werden nie verändert. Die Prognose wird für volle Stunden erstellt. Jenseits der veröffentlichten Preise zieht die API eine gerade Linie von der Mitte einer Prognosestunde zur Mitte der nächsten und meldet den Wert jeder Viertelstunde auf dieser Linie, sodass die Reihe bei jeder vollen Stunde keinen künstlichen Sprung aufweist. Die vier Viertelstunden einer Prognosestunde ergeben daher nicht unbedingt exakt den stündlichen Prognosewert im Mittel. Bei einem stündlich abgerechneten Tarif enthält die Reihe stattdessen volle Stunden.
 
-## Beispiel: Starten Sie den Geschirrspüler im günstigsten Fenster.
+Die Plan-Datenpunkte existieren nur, solange der Plan eingeschaltet ist, die Preisspitzen-Datenpunkte nur in den Märkten, die den Hinweis anbieten.
+
+## Hinweis auf Preisspitzen
+
+An manchen Abenden springt der Preis weit über die Prognose. Die API markiert Prognosestunden zwischen 16:00 und 22:59 Ortszeit, in denen ein solcher Ausschlag möglich ist, und zwar für DE, AT, BE, NL, FR, CZ, DK1 und DK2. Die Markierung ist ein Hinweis, kein Preis: Sie verändert nie einen Wert, und eine Stunde, deren Preis bereits veröffentlicht ist, wird nie markiert.
+
+Wie oft der Hinweis zutrifft: Vom 18. Oktober bis 13. November 2026 waren 106 von 192 markierten Stunden tatsächliche Ausschläge - in einem November mit deutlich mehr Abend-Ausschlägen als üblich. Über ein ganzes Jahr ist etwa jede siebte Markierung zu erwarten. Nutzen Sie ihn, um vorsichtig zu sein (Akku vor dem Abend laden, Trockner nicht um 18:00 starten), nicht um fest mit einem Ausschlag zu rechnen.
+
+Wenn die Quelle des Hinweises länger als sechs Stunden ausfällt, ist `price.spikePossible` stattdessen leer statt `false`: Eine fehlende Markierung bedeutet dann nicht, dass kein Ausschlag auftritt.
+
+## Beispiele für den JavaScript-Adapter
+
+Ersetzen Sie die Geräte-IDs durch Ihre eigenen.
+
+### Geschirrspüler im günstigsten Zeitfenster starten
 
 ```js
 on({ id: 'energypriceforecast.0.price.bestWindow.active', val: true }, () => {
     setState('shelly.0.dishwasher.Relay0.Switch', true);
 });
 ```
+
+### Wärmepumpe in den günstigsten Stunden des Tages betreiben
+
+Benötigt den Plan mit den günstigsten Stunden. Das Gerät folgt dem Flag in beide Richtungen.
+
+```js
+on({ id: 'energypriceforecast.0.plan.cheapestHours.active', change: 'ne' }, obj => {
+    setState('shelly.0.heatpump.Relay0.Switch', obj.state.val === true);
+});
+```
+
+### 3 Stunden vor 7 Uhr laden, in den günstigsten Viertelstunden
+
+Wählt die günstigsten Viertelstunden zwischen jetzt und der Frist aus der Preisreihe, und zwar bei jeder Viertelstunde neu, sodass ein besserer Preis, der später auftaucht, ebenfalls genutzt wird. Die Viertelstunden müssen nicht direkt aufeinanderfolgen.
+
+```js
+const NEEDED_QUARTERS = 12; // 3 hours
+const DEADLINE_HOUR = 7; // local time
+const CHARGER = 'go-e.0.allow_charging';
+let chargedQuarters = 0;
+
+schedule('1 */15 * * * *', () => {
+    const now = Date.now();
+    const deadline = new Date();
+    deadline.setHours(DEADLINE_HOUR, 0, 0, 0);
+    if (deadline.getTime() <= now) {
+        deadline.setDate(deadline.getDate() + 1);
+    }
+    const slots = JSON.parse(getState('energypriceforecast.0.forecast.json').val)
+        .filter(slot => Date.parse(slot.end) > now && Date.parse(slot.end) <= deadline.getTime())
+        .sort((a, b) => a.value - b.value)
+        .slice(0, Math.max(0, NEEDED_QUARTERS - chargedQuarters));
+    const chargeNow = slots.some(slot => Date.parse(slot.start) <= now);
+    if (chargeNow) {
+        chargedQuarters++;
+    }
+    setState(CHARGER, chargeNow);
+});
+
+// A new charge starts when the car is plugged in again.
+on({ id: 'go-e.0.car', val: true }, () => (chargedQuarters = 0));
+```
+
+Bei einem stündlichen Tarif enthält die Reihe stündliche Zeitfenster; zählen Sie dann Stunden statt Viertelstunden und führen Sie den Zeitplan einmal pro Stunde aus.
 
 ## Rückmeldung
 
@@ -114,6 +211,15 @@ Der Adapter befindet sich in der Testphase. Feedback wird im [offiziellen ioBrok
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.2.0 (2026-12-08)
+
+- Cheapest hours plan: the N cheapest hours of every day or other block, need not be contiguous
+- The current price, the window flags and the plan follow the clock at every quarter hour, without waiting for the next poll
+- New states: `co2.json` (CO2 series), `price.publishedMissing`, `combined.bestWindow.active` and the price spike hint
+- Forecast quarter hours in `forecast.json` lie on a straight line between the hourly forecast values instead of repeating them
+- `price.current` is now the price of the running quarter hour instead of the average of the hour; a new setting keeps whole hours for tariffs that bill by the hour
+- Example scripts for the JavaScript adapter in the README
 
 ### 0.1.4 (2026-11-20)
 

@@ -27017,8 +27017,7 @@
           "weekDownloads": 163,
           "stars": 27,
           "issues": 10,
-          "score": 1,
-          "icon": "adapterref/iobroker.device-reminder/icon.png"
+          "score": 1
         },
         "javascript": {
           "title": {
@@ -27855,7 +27854,6 @@
             "ru": "ai-assistant"
           },
           "content": "adapterref/iobroker.ai-assistant/README.md",
-          "icon": "adapterref/iobroker.ai-assistant/ai-assistant.png",
           "keywords": "chatgpt, assistant, openai, anthropic, openrouter, perplexity, bot, AI, KI",
           "authors": "ToGe3688 <toge3688@gmail.com>",
           "license": "MIT",

@@ -1,0 +1,48 @@
+---
+chapters: {"pages":{"en/adapterref/iobroker.bambulab/README.md":{"title":{"en":"ioBroker.bambulab"},"content":"en/adapterref/iobroker.bambulab/README.md"},"en/adapterref/iobroker.bambulab/docs/en/README.md":{"title":{"en":"Bambu Lab – Documentation"},"content":"en/adapterref/iobroker.bambulab/docs/en/README.md"},"en/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/02.drucker-vorbereiten.md":{"title":{"en":"Prepare the printer"},"content":"en/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/02.drucker-vorbereiten.md"},"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/02.bambu-cloud.md":{"title":{"en":"Use the Bambu Cloud"},"content":"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/02.bambu-cloud.md"},"en/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/01.voraussetzungen-installation-update.md":{"title":{"en":"Requirements, installation and update"},"content":"en/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/01.voraussetzungen-installation-update.md"},"en/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/03.erster-drucker.md":{"title":{"en":"Set up your first printer"},"content":"en/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/03.erster-drucker.md"},"en/adapterref/iobroker.bambulab/docs/en/03.referenz/04.steuerbefehle.md":{"title":{"en":"Control commands and fans"},"content":"en/adapterref/iobroker.bambulab/docs/en/03.referenz/04.steuerbefehle.md"},"en/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/README.md":{"title":{"en":"Getting started"},"content":"en/adapterref/iobroker.bambulab/docs/en/01.erste-schritte/README.md"},"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/README.md":{"title":{"en":"Guides"},"content":"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/README.md"},"en/adapterref/iobroker.bambulab/docs/en/03.referenz/README.md":{"title":{"en":"Reference"},"content":"en/adapterref/iobroker.bambulab/docs/en/03.referenz/README.md"},"en/adapterref/iobroker.bambulab/docs/en/04.fehlerbehebung/README.md":{"title":{"en":"Troubleshooting"},"content":"en/adapterref/iobroker.bambulab/docs/en/04.fehlerbehebung/README.md"},"en/adapterref/iobroker.bambulab/docs/en/05.hintergrund/README.md":{"title":{"en":"Background"},"content":"en/adapterref/iobroker.bambulab/docs/en/05.hintergrund/README.md"},"en/adapterref/iobroker.bambulab/docs/en/04.fehlerbehebung/01.verbindung.md":{"title":{"en":"Connection and login"},"content":"en/adapterref/iobroker.bambulab/docs/en/04.fehlerbehebung/01.verbindung.md"},"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/01.drucker-verwalten.md":{"title":{"en":"Manage printers in the device manager"},"content":"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/01.drucker-verwalten.md"},"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/06.drucker-steuern.md":{"title":{"en":"Control the printer"},"content":"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/06.drucker-steuern.md"},"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/03.last-und-instanz.md":{"title":{"en":"Reduce load and control the instance"},"content":"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/03.last-und-instanz.md"},"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/04.benachrichtigungen-und-automatik.md":{"title":{"en":"Notifications and automation"},"content":"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/04.benachrichtigungen-und-automatik.md"},"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/05.anzeige-in-vis.md":{"title":{"en":"Show in VIS"},"content":"en/adapterref/iobroker.bambulab/docs/en/02.anleitungen/05.anzeige-in-vis.md"},"en/adapterref/iobroker.bambulab/docs/en/03.referenz/01.einstellungen.md":{"title":{"en":"Instance settings"},"content":"en/adapterref/iobroker.bambulab/docs/en/03.referenz/01.einstellungen.md"},"en/adapterref/iobroker.bambulab/docs/en/03.referenz/02.druckstatus-datenpunkte.md":{"title":{"en":"States for print status, times and temperatures"},"content":"en/adapterref/iobroker.bambulab/docs/en/03.referenz/02.druckstatus-datenpunkte.md"},"en/adapterref/iobroker.bambulab/docs/en/03.referenz/03.ams-datenpunkte.md":{"title":{"en":"AMS states"},"content":"en/adapterref/iobroker.bambulab/docs/en/03.referenz/03.ams-datenpunkte.md"},"en/adapterref/iobroker.bambulab/docs/en/04.fehlerbehebung/02.log-meldungen.md":{"title":{"en":"Log messages"},"content":"en/adapterref/iobroker.bambulab/docs/en/04.fehlerbehebung/02.log-meldungen.md"},"en/adapterref/iobroker.bambulab/docs/en/04.fehlerbehebung/03.daten-und-befehle.md":{"title":{"en":"Missing data or commands without effect"},"content":"en/adapterref/iobroker.bambulab/docs/en/04.fehlerbehebung/03.daten-und-befehle.md"},"en/adapterref/iobroker.bambulab/docs/en/05.hintergrund/01.wie-der-adapter-arbeitet.md":{"title":{"en":"How the adapter works"},"content":"en/adapterref/iobroker.bambulab/docs/en/05.hintergrund/01.wie-der-adapter-arbeitet.md"}}}
+translatedFrom: en
+translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
+editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.bambulab/docs/en/02.anleitungen/README.md
+title: Leitfäden
+hash: R9BzxPH+4A81589EohooglHNJQDnLsG+QD5jLq1ZqOI=
+---
+# Leitfäden
+
+Anleitungen nach Aufgabe: Drucker verwalten, Cloud nutzen, Last reduzieren, Benachrichtigungen, VIS und Druckersteuerung.
+
+## [Drucker im Geräte-Manager verwalten](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/01.drucker-verwalten.md)
+
+- [Wie ändere oder lösche ich einen Drucker?](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/01.drucker-verwalten.md#change-delete-printer)
+- [Kann ich mehrere Drucker in einer Instanz betreiben?](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/01.drucker-verwalten.md#run-several-printers-one-instance)
+
+## [Die Bambu Cloud nutzen](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/02.bambu-cloud.md)
+
+- [Wie melde ich mich mit meinem Bambu-Konto an (E-Mail-Code oder Passwort)?](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/02.bambu-cloud.md#log-bambu-account-mail-code)
+- [Wie lange bleibt die Anmeldung gültig, und wie funktioniert die Zwei-Faktor-Anmeldung?](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/02.bambu-cloud.md#long-login-last-about-two)
+- [Was funktioniert über die Cloud, und was nur über LAN?](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/02.bambu-cloud.md#works-over-cloud-only-over)
+- [Was bedeutet "cloudPrintControlBlocked", und warum sind die Schaltflächen am H2D gesperrt?](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/02.bambu-cloud.md#cloudprintcontrolblocked-mean-buttons-locked-h2d)
+
+## [Last reduzieren und die Instanz steuern](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/03.last-und-instanz.md)
+
+- [Der Adapter verursacht hohe CPU-Last. Wie kann ich sie reduzieren?](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/03.last-und-instanz.md#adapter-causes-high-cpu-load)
+- [Wie stoppe ich den Adapter automatisch, wenn der Drucker ausgeschaltet ist?](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/03.last-und-instanz.md#stop-adapter-automatically-printer-off)
+- [Wie starte ich die Instanz neu oder schalte sie per Skript oder Blockly ein und aus, ohne meine Zugangsdaten zu verlieren?](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/03.last-und-instanz.md#restart-switch-instance-script-blockly)
+
+## [Benachrichtigungen und Automatisierung](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/04.benachrichtigungen-und-automatik.md)
+
+- [Welcher Datenpunkt zeigt Druckerfehler (HMS) an, und wie erhalte ich eine Benachrichtigung?](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/04.benachrichtigungen-und-automatik.md#data-point-shows-printer-errors)
+- [Wie füge ich den Namen des Druckauftrags in eine Telegram-Nachricht ein?](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/04.benachrichtigungen-und-automatik.md#put-print-job-name-into)
+- [Wie schalte ich den Drucker nach dem Druck über eine Steckdose mit Schaltfunktion aus?](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/04.benachrichtigungen-und-automatik.md#switch-printer-off-via-smart)
+
+## [In VIS anzeigen](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/05.anzeige-in-vis.md)
+
+- [Wie zeige ich die verbleibende Zeit und die Endzeit in VIS an (ohne "Invalid Date", auch als Uhrzeit)?](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/05.anzeige-in-vis.md#show-remaining-time-finish-time)
+- [Wie verwende ich die Filamentfarbe des AMS (tray\_color) als Hintergrundfarbe in VIS?](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/05.anzeige-in-vis.md#use-ams-filament-color-tray)
+- [Wie binde ich den Kamera-Stream ein, und funktioniert das beim P1S?](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/05.anzeige-in-vis.md#embed-camera-stream-work-p1s)
+
+## [Den Drucker steuern](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/06.drucker-steuern.md)
+
+- [Wie sende ich G-Code über \_customGcode, und kann ich einen ganzen Druckauftrag senden?](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/06.drucker-steuern.md#send-code-via-customgcode-send)
+- [Das Kammerlicht schaltet, aber ich sehe keine Wirkung. Was ist falsch?](/#/docs/adapterref/iobroker.bambulab/docs/en/02.anleitungen/06.drucker-steuern.md#chamber-light-switches-but-see)
+
+[Zurück zur Übersicht](/#/docs/adapterref/iobroker.bambulab/docs/en/README.md)

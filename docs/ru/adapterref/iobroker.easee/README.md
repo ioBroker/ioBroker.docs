@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.easee/README.md
 title: ioBroker.easee
-hash: weOTWdemWltBenawvu/jXUS66LDzUWEYhgCRFfoPc7E=
+hash: S9lzShBkUGSr8hqh99EHwDgNcmlVvHEN1+Aw7hD1g00=
 ---
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.easee.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.easee.svg)
@@ -38,7 +38,7 @@ hash: weOTWdemWltBenawvu/jXUS66LDzUWEYhgCRFfoPc7E=
 
 ### Состояние зарядного устройства и элементы управления
 
-`<chargerId>.status.chargerOpMode` Отображает текущее состояние зарядки. В браузере объектов администратора зарядные устройства помечаются как находящиеся в сети или вне сети с помощью `<chargerId>.status.isOnline` в облачном режиме или `<chargerId>.info.bluetoothConnection` в режиме Bluetooth.
+Текущее состояние зарядки отображается в `<chargerId>.status.chargerOpMode`. В обозревателе объектов Admin зарядные устройства помечаются как онлайн или офлайн с помощью `<chargerId>.status.isOnline` в облачном режиме или `<chargerId>.info.bluetoothConnection` в режиме Bluetooth. В облачном режиме также доступно `<chargerId>.status.unreach`, которое является обратным значением `isOnline` (`true`, когда зарядное устройство офлайн или недоступно).
 
 | Значение | Состояние                    |
 | -------: | ---------------------------- |
@@ -77,6 +77,9 @@ hash: weOTWdemWltBenawvu/jXUS66LDzUWEYhgCRFfoPc7E=
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (Voodoo2man) Added a Cloud-only indicator for chargers that are offline or unreachable.
+
 ### 4.2.0 (2026-11-29)
 - (Voodoo2man) Updated the ioBroker testing dependency to 6.3.4.
 - (Voodoo2man) Added automatic Linux BlueZ pairing for configured chargers, including after a configuration restore, and removed their bonds when deleted.

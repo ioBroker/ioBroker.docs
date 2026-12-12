@@ -1,10 +1,10 @@
 ---
 title: Hardware
-lastChanged: 07.09.2026
+lastChanged: 11.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/install/hardware.md
-hash: nXriF2igRvt8fUxOB6/r8ZWffVpKceD/hrmYqn3qmxY=
+hash: HsgAsfawkz/BHrv+dwDand6yfhBQViK6VDxGnnRT/EE=
 ---
 # Which hardware is suitable for ioBroker?
 
@@ -56,4 +56,7 @@ Multiple systems can run side-by-side on a single computer; ioBroker is one of t
 - **Use Wi-Fi instead of cables** if possible. A home automation system that relies on Wi-Fi will fail if the Wi-Fi stops working.
 - **The cheapest storage option.** The card or SSD will keep the data for years.
 
-Upgrading to more powerful hardware is not a fresh installation: A backup with`iob backup` And restoring the data to the new device includes the complete installation. Therefore, it's not worth buying a larger device out of concern for the move.
+Moving to stronger hardware is not a new installation: a backup with
+`iob backup` and restoring it on the new device brings over the complete
+installation. So it is not worth buying too big out of concern about the move. The steps are described under
+[How do I move to new hardware?](/docs/faq/_020_installation.md)

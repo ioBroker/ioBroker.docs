@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.grohe-smarthome/docs/en/README.md
 title: ioBroker Grohe Smarthome-Adapter
-hash: 8MTCpzW1ZqcAZj2ggAp4NSTR23kPtS5owJKvkkcMQJs=
+hash: RETDo7/z1idBHVYWBw0Gbjj0hBAxhiZyQy1hKmjwhCs=
 ---
 # ioBroker Grohe Smarthome-Adapter
 
@@ -191,6 +191,7 @@ grohe-smarthome.0.<applianceId>.*
 
 ```
 <applianceId>.status.online                 boolean
+<applianceId>.status.unreachable            boolean (inverse of online)
 <applianceId>.status.updateAvailable        boolean
 <applianceId>.status.wifiQuality            number (if available)
 

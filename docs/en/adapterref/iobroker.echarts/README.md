@@ -218,6 +218,9 @@ You can debug view charts locally with:
   -->
 
 ## Changelog
+### 6.6.4 (2026-12-11)
+* (@GermanBluefox) Contains the changes of 6.6.3, which was not published
+
 ### 6.6.3 (2026-12-11)
 * (@GermanBluefox) Sentry no longer sends a session on every page load (only errors are reported)
 
@@ -231,12 +234,6 @@ You can debug view charts locally with:
 ### 6.6.0 (2026-11-23)
 * (@GermanBluefox) The answer of `send` also carries `contentType` and, with `fileName`, `file` (the fields for pictures of the shared catalog of ioBroker.assistant); `data` stays a data URL
 * (GermanBluefox) The preset editor has a switch "Auto preview" and a button "Update preview": with the switch off, the preview is updated only by the button; with the switch on, the preview waits briefly after a change so fast changes cause only one reload (#1323)
-
-### 6.5.1 (2026-11-20)
-- (@GermanBluefox) The help for AI agents describes charts without a preset (states and time range in the message), e.g. "the outside temperature of today", and how to send a chart with a messenger
-- (@GermanBluefox) Fixed: the message "send" with renderer "pdf" now answers with the PDF instead of never answering; a failure while rendering or writing `fileOnDisk` is answered as an error as well
-- (@GermanBluefox) Fixed: the message "send" now answers errors with their text instead of an empty object
-- (@GermanBluefox) Fixed: the message "send" with an unknown preset now answers with an error instead of no answer at all
 
 ## License
 

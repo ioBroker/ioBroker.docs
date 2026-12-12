@@ -105,6 +105,7 @@ their diagnostic logging.
 - (disaster123) Added ordered signed writes and state readback, including switching between white and RGB modes using individual color channels.
 - (disaster123) Reduced WiZ startup log noise and accepted validated status pushes from unexpected UDP ports. (#153)
 - (disaster123) Log one periodic status polling warning per device outage and an info message on recovery. (#158)
+- (disaster123) Removed the upper limit on scene IDs for new and existing devices so they can use scenes such as 201. (#160)
 
 ### 1.0.2 (2026-09-13)
 - (disaster123) Hue changes now preserve the current saturation and brightness.

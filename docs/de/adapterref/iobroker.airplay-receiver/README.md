@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.airplay-receiver/README.md
 title: ioBroker.airplay-receiver
-hash: AatfGRmtZiKgPEk9iBKkVZDN0mBT1I4uIA1k489t2rA=
+hash: 0PXcHdSVgUDsGlJqcDFjHpyeSC63RYeI9uk5CBczdNQ=
 ---
 ![Logo](../../../en/adapterref/iobroker.airplay-receiver/admin/airplay-receiver.png)
 
@@ -58,7 +58,7 @@ Eine Zeile pro AirPlay-Lautsprecher. Nur Name und Datenpunkt für die Play-URL w
 | Datenpunkt Stopp      | Datenpunkt, in den der Wert zum Stoppen des Players geschrieben wird                                                                           |
 | Stopp-Wert            | Wert, der in den Stopp-Datenpunkt geschrieben wird (`stop`, `true`, eine Zahl …); ein eigener Stopp-Datenpunkt ist standardmäßig `true`        |
 | Datenpunkt Lautstärke | Lautstärke des Players; der Wert wird auf dessen `min` … `max` skaliert (0 … 1 ohne Maximum)                                                   |
-| Datenpunkt Titel      | Textdatenpunkt für "Interpret - Titel"                                                                                                         |
+| Datenpunkt Titel      | Textzustand für „Interpret – Titel“; `-` für einen Satelliten ohne Display (z. B. einen Echo Dot)                                              |
 | RTSP-Port             | 0 = ein beliebiger freier Port (per mDNS angekündigt); einen festen Port nur für eine Firewall-Regel setzen                                    |
 
 | Preset (Datenpunkt Play-URL)                         | Stream              | Stoppen                                | Lautstärke                         | Titel                             |
@@ -96,11 +96,59 @@ Der Reiter **Geräte** zeigt eine Karte pro laufendem Lautsprecher (Geräte-Mana
 - eine Warnung, wenn ein Datenpunkt des Players in ioBroker nicht mehr existiert (z. B. weil sein Satellit in ioBroker.assistant gelöscht wurde),
 - einen Regler für die Lautstärke des Players (0–100 % seines Bereichs), wenn der Lautsprecher einen Lautstärke-Datenpunkt hat,
 - die Aktion _AirPlay-Sitzung beenden_: der Sender wird getrennt und der Player gestoppt,
+- für einen Lautsprecher der automatischen Suche (die Lautsprechertabelle ist leer): _Die gefundenen Lautsprecher in die Lautsprechertabelle übernehmen_,
+  wodurch für jeden gefundenen Lautsprecher eine Zeile geschrieben wird (eine Zeile beendet die Suche, daher werden alle mitgenommen),
 - die Details: AirPlay-Name, RTSP-Port, Audio vom Sender, Stream zum Player, Stream-URL und die Datenpunkte des Players.
 
-Die Instanzaktion _Player finden_ listet die Player von ioBroker.assistant und ioBroker.satellite-display auf, die noch nicht in der Lautsprecher-Tabelle stehen. Ein Satellit, den beide Adapter kennen (dieselbe Adresse in `native.esphome` von ioBroker.assistant und `native.host` von ioBroker.satellite-display), ist ein Gerät: Seine beiden Play-URL-Datenpunkte werden in einer Zeile angezeigt, und er wird gesondert aufgeführt, ohne dass eine Zeile nötig ist, wenn ein Lautsprecher bereits über den anderen Adapter darauf abspielt. Lautsprecher werden weiterhin im Tab Lautsprecher hinzugefügt, entfernt und geändert.
+Die Instanzaktion _Player finden_ listet die Player von ioBroker.assistant und ioBroker.satellite-display auf, die noch nicht
+in der Lautsprechertabelle stehen, jeweils mit einer Checkbox; die markierten erhalten nach einer Bestätigung eine Zeile (je Gerät eine). Ein
+Satellit, den beide Adapter kennen (dieselbe Adresse in `native.esphome` von ioBroker.assistant und `native.host` von
+ioBroker.satellite-display), ist ein Gerät; eine Zeile darüber sagt das, und er wird gesondert aufgeführt, ohne dass eine Zeile nötig ist, wenn bereits ein Lautsprecher über den anderen Adapter auf ihm spielt. Eine neue Zeile enthält nur den Namen des
+Geräts und seinen Play-URL-Datenpunkt; die Vorlage füllt den Rest aus, und ein Player ohne Titel-Datenpunkt erhält dort `-`. Die
+Instanz startet mit den neuen Zeilen neu: Schließen Sie die Einstellungen ohne zu speichern und öffnen Sie sie erneut. Lautsprecher werden im Reiter Lautsprecher geändert und entfernt.
+
+Ein Satellit ohne Display (z. B. ein Echo Dot) hat kein `controls.media_title`. Stammt der Titel-Datenpunkt aus der Vorlage und existiert er nicht, startet der Lautsprecher ohne Titel, und das Log meldet dies einmalig als Info; `-` im Titel-Datenpunkt seiner Zeile besagt, dass dies so gewollt ist.
 
 Fehlt ein Datenpunkt eines Players, warnt das Log einmal pro Datenpunkt, und bis er wieder existiert, wird dort nichts geschrieben (statt einer Warnung "has no existing object" bei jedem Start, Stopp und jeder Lautstärkeänderung).
+
+### AirPlay-Ausgänge
+
+Die Gegenrichtung: Ein AirPlay-Lautsprecher im Netzwerk (ein AV-Receiver, ein AirPort Express, ein Lautsprecher mit AirPlay)
+wird zu einem Player für ioBroker. Eine URL, die in `airplay-receiver.0.outputs.<name>.url` geschrieben wird, wird dort abgespielt: ffmpeg holt den Stream,
+dekodiert ihn zu PCM (44,1 kHz, 16 Bit, Stereo), und der Adapter sendet ihn als ALAC über AirPlay. Andere
+Adapter können den Ausgang wie jeden Player mit der Rolle `media.url` verwenden (in ioBroker.webradio wählen Sie den Datenpunkt in dessen
+Einstellungstabelle).
+
+| Datenpunkt (unterhalb von `outputs.<name>`) | Bedeutung                                                                          |
+| ------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `url`                                       | URL zum Abspielen (schreiben Sie sie, `ack: false`); ein leerer Wert stoppt wieder |
+| `volume`                                    | Lautstärke des Lautsprechers, 0–100 %                                              |
+| `stop`                                      | Schaltfläche: stoppt                                                               |
+| `playing`                                   | Spielt jetzt                                                                       |
+| `found`                                     | Der Lautsprecher wird im Netzwerk gefunden (mDNS `_raop._tcp`)                     |
+
+Richten Sie die Ausgänge im Reiter **AirPlay-Ausgänge** ein (eine Zeile pro Lautsprecher; die Liste bietet die im Netzwerk gefundenen Lautsprecher an) oder markieren Sie sie unter _AirPlay-Lautsprecher finden_ im Reiter **Geräte**. Dort hat jeder Ausgang außerdem eine Karte mit
+seiner Lautstärke und einer Stopp-Schaltfläche. Die Receiver dieses Adapters werden aus der Liste ausgenommen, sonst würde ein Stream in sich selbst abgespielt.
+
+AirPlay-1-Lautsprecher (z. B. Onkyo- und Pioneer-AV-Receiver) spielen über AirPlay 1. Ein Lautsprecher, der AirPlay 1 ablehnt
+(ANNOUNCE 403, z. B. eine JBL BAR oder ein Apple TV), wird so gekoppelt, wie es ein iPhone tut, ohne PIN (transiente Kopplung),
+und erhält den Stream über AirPlay 2 (verschlüsseltes RTSP, ChaCha20-Poly1305-Audio); der Adapter merkt sich einen solchen Lautsprecher
+bis zu seinem Neustart. Stoppt ein AirPlay-2-Lautsprecher von selbst (eine JBL BAR tut das nach einiger Zeit), verbindet sich der Ausgang
+erneut, höchstens einmal pro Minute.
+
+- Ein Apple TV, ein HomePod oder ein Mac spielt nur, wenn sein AirPlay-Zugriff auf „Alle“ eingestellt ist (Apple TV: Einstellungen →
+  AirPlay und HomeKit → Zugriff erlauben; Mac: AirPlay erlauben für); andernfalls meldet das Log
+  `pair-setup: 470 Connection Authorization Required`.
+- Ein Lautsprecher mit Passwort (`pw=true`) oder PIN wird nicht unterstützt.
+- **Gruppen (Multiroom):** Im Reiter **AirPlay-Ausgänge** fasst eine Gruppe zwei oder mehr Ausgänge zusammen. Sie erhält dieselben Datenpunkte
+  unterhalb von `outputs.<group>` und spielt einen Stream synchron auf allen ihren Lautsprechern: ein ffmpeg, eine Uhr, jedes Frame mit
+  derselben RTP-Zeit an jeden Lautsprecher, der es nach seiner eigenen festen Verzögerung von etwa 2 s abspielt (AirPlay-1- und AirPlay-2-Lautsprecher lassen sich mischen). Ein Lautsprecher, der verloren geht oder von selbst stoppt, tritt am laufenden Zeitpunkt wieder bei; ein Lautsprecher, der nicht gefunden wird, bleibt außen vor, und die übrigen spielen weiter. Ein Lautsprecher spielt jeweils nur eine Sache: Startet eine Gruppe, werden ihre Ausgänge gestoppt; ein Ausgang, der allein genutzt wird, verlässt die Gruppe, die weiterspielt.
+- **Gleiche URL synchron (keine Gruppe nötig):** Ein Ausgang, der die URL erhält, die ein anderer Ausgang bereits abspielt, tritt diesem Stream bei und spielt synchron mit ihm, beginnend am laufenden Zeitpunkt; jeder Lautsprecher behält seine eigene Lautstärke und Verzögerung. Ein Player wie webradio fügt also einen Lautsprecher zu dem hinzu, was spielt, indem er dessen Ausgang dieselbe URL schreibt, und entfernt ihn wieder mit einer leeren
+  URL; die anderen spielen weiter. Die Option **Ausgänge mit gleicher URL spielen synchron** im Reiter AirPlay-Ausgänge (standardmäßig eingeschaltet) schaltet dies aus: Dann spielt jeder Ausgang seinen eigenen Stream.
+- **Lautstärke in einer Gruppe:** Die Lautstärke der Gruppe setzt alle ihre Lautsprecher gemeinsam; die Lautstärke eines Mitglieds-Ausgangs ist sein Anteil daran: Lautsprecher-Lautstärke = Gruppen-Lautstärke × Ausgangs-Lautstärke / 100. Stellen Sie zum Beispiel den Ausgang des lauteren Lautsprechers auf 60 % und den anderen auf 100 %; dann verschiebt der Gruppenregler beide, während sie im Gleichgewicht bleiben. Der Regler auf der Karte eines Mitglieds ändert nur diesen Lautsprecher, auch während die Gruppe spielt. Allein gespielt nutzt ein Ausgang seine Lautstärke wie gewohnt.
+- **Eine Gruppe zusammenführen:** Jeder Lautsprecher fügt eine eigene Verzögerung hinzu (DSP eines AV-Receivers, Puffer einer Soundbar), die das Protokoll nicht genau angibt. Daher können Lautsprecher verschiedener Hersteller zehn bis einige hundert Millisekunden auseinanderliegen, besonders AirPlay-1- und AirPlay-2-Lautsprecher. Die Spalte _Verzögerung (ms)_ eines Ausgangs lässt ihn entsprechend später spielen (-500 … 2000 ms): Stellen Sie sie nach Gehör für den Lautsprecher ein, der zuerst spielt. Wo Lautsprecher ihre Latenz in der RECORD-Antwort melden (`Audio-Latency`), gleicht eine Gruppe sie selbst aus.
+
+Der Webstream wird vom Adapter selbst geholt und über eine Pipe an ffmpeg übergeben: Die statischen ffmpeg-Builds stürzen auf manchen Linux-Hosts ab, sobald sie selbst eine URL öffnen.
 
 ## Was geschieht
 
@@ -163,7 +211,7 @@ Mit js-controller 8 deklariert der Adapter seine festen Ports in der Registrieru
 
 ## Herkunft
 
-Der Protokollcode wurde für diesen Adapter anhand öffentlicher Protokollbeschreibungen geschrieben. Der RSA-Schlüssel des AirPort Express in `lib/airport-key.js` ist seit 2011 öffentlich und wird von jedem offenen AirPlay-1-Empfänger verwendet; Projekte wie shairport-sync und nodetunes dienten nur als Referenz für das Protokoll. AirPlay ist eine Marke der Apple Inc.; dieser Adapter ist nicht mit Apple verbunden.
+Der Protokollcode für diesen Adapter wurde auf Basis öffentlicher Protokollbeschreibungen geschrieben. Der RSA-Schlüssel des AirPort Express in `lib/airport-key.js` ist seit 2011 öffentlich bekannt und wird von jedem offenen AirPlay-1-Empfänger verwendet. Projekte wie shairport-sync und nodetunes dienten ausschließlich als Protokollreferenz. Der Sender der AirPlay-Ausgaben (`lib/raop-sender.js`, `lib/airplay-output.js`) wurde von All2Play Audio portiert, einem AirPlay-Sender für Windows/Linux desselben Autors unter der MIT-Lizenz. AirPlay ist eine Marke der Apple Inc.; dieser Adapter steht in keiner Verbindung zu Apple.
 
 ## Changelog
 
@@ -172,44 +220,44 @@ Der Protokollcode wurde für diesen Adapter anhand öffentlicher Protokollbeschr
     ### **WORK IN PROGRESS**
 -->
 
-### 0.1.6 (2026-11-25)
+### 0.3.1 (2026-12-10)
 
-- (sadam6752-tech) Answers the message `help` (`common.supportedMessages.help`): AI agents such as ioBroker.pi-agent
-  learn what the adapter does and which states tell what plays
-- (sadam6752-tech) New tab Devices (Device Manager): a card per speaker with playing or idle, the sender and its audio
-  format, the player it plays on, its volume and "End the AirPlay session"; the instance action "Find players" lists
-  the players of ioBroker.assistant and ioBroker.satellite-display that are not in the table yet, one device (same
-  address in both adapters) on one line
-- (sadam6752-tech) A state of a player that no longer exists (e.g. a deleted satellite) is warned once in the log and
-  marked on its card, instead of a warning for every write
+- (sadam6752-tech) Same URL in sync: writing the URL again to an output whose speaker dropped out of the stream
+  connects it at once (before, it waited 10–30 s for the next try and the write did nothing)
 
-### 0.1.5 (2026-11-18)
+### 0.3.0 (2026-12-10)
 
-- (sadam6752-tech) A network outage writes one mDNS warning instead of one per packet (25 in 18 s when the router
-  restarted); the repeats are counted, and one info line says when mDNS works again
+- (sadam6752-tech) Groups of AirPlay outputs (multiroom): one stream on several AirPlay speakers in sync, with the same
+  states as an output; a lost speaker joins again at the running point, an output used on its own leaves the group
+- (sadam6752-tech) Delay (ms) per output to bring the speakers of a group together by ear; a latency the speakers
+  report (Audio-Latency) is evened out by itself
+- (sadam6752-tech) In a group, the volume of each member output is its share of the group volume, so speakers of
+  different loudness can be evened out
+- (sadam6752-tech) Outputs that get the same URL play one stream in sync, without a group: a speaker joins what plays
+  at the running point and keeps its own volume (option "Outputs with the same URL play in sync", on by default)
 
-### 0.1.4 (2026-11-16)
+### 0.2.1 (2026-12-10)
 
-- (sadam6752-tech) The objects of a removed speaker are kept when one of its states has History, InfluxDB, SQL or
-  other custom settings; the log names them, and the settings say so
-- (sadam6752-tech) The README links the older changes in CHANGELOG_OLD.md
+- (sadam6752-tech) AirPlay outputs: switching to a new URL while one plays no longer clears the url state (webradio
+  took the output for stopped and its stop button did nothing); the url state shows the URL that plays
+- (sadam6752-tech) No warning "setTimeout called, but adapter is shutting down" when the adapter stops while an output
+  plays
 
-### 0.1.3 (2026-11-13)
+### 0.2.0 (2026-12-10)
 
-- (sadam6752-tech) No gap of silence in the music after the process stood still for a moment (e.g. a slow start of
-  ffmpeg): the packets that wait in the socket come first; this also made a test fail now and then
-- (sadam6752-tech) The state `connected` of a speaker has the role `indicator` (`indicator.connected` is meant for the
-  instance only); the stream choice _Auto_ is translated; the message command `listPlayers` of 0.0.x is removed
-- (sadam6752-tech) A stop while the adapter is still starting no longer logs "Cannot open the HTTP port"
+- (sadam6752-tech) AirPlay outputs: a URL written to `outputs.<name>.url` plays on an AirPlay speaker of the network,
+  over AirPlay 1 (AV receiver, AirPort Express) or AirPlay 2 (transient pairing, e.g. JBL BAR, Apple TV with access
+  "Everyone"); volume, stop, playing and found states, a tab for the output table, cards and "Find AirPlay speakers"
+  in the tab Devices; the receivers of this adapter are left out
+- (sadam6752-tech) A web stream for an output is fetched by the adapter and handed to ffmpeg through a pipe (the static
+  ffmpeg crashed on some Linux hosts when it opened a URL itself); a live stream that breaks off is fetched again
 
-### 0.1.2 (2026-11-10)
+### 0.1.7 (2026-12-09)
 
-- (sadam6752-tech) Preset for the tile panels of ioBroker.satellite-display: the `media.url` state fills stop,
-  volume (0 … 100 %), title (48 bytes) and a FLAC 48 kHz mono stream by itself
-- (sadam6752-tech) The stream is sent without chunked encoding, like an internet radio: an ESPHome player (ESP-IDF
-  HTTP client) hung when it stopped the endless chunked stream; starting and switching are faster now
-
-Older changes: CHANGELOG_OLD.md
+- (sadam6752-tech) Tab Devices: players are taken into the speaker table with one click; "Find players" has a
+  checkbox per player, and a speaker of the automatic search has "Take the found speakers into the speaker table"
+- (sadam6752-tech) A satellite without a display (e.g. an Echo Dot) no longer warns at every start: a preset title
+  state that does not exist is switched off, and the settings explain `-` in the title state
 
 ## License
 

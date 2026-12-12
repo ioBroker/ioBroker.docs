@@ -1,10 +1,10 @@
 ---
 title: Введение
-lastChanged: 04.12.2026
+lastChanged: 11.12.2026
 translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/cloud/README.md
-hash: LuexfimSdKGQkhJl/SAdT30xeqCoXh6jye7aqwzOT7w=
+hash: X+/F8FZcLPQk2irXGmQ5vGi+eDeprYa6zVLaQnWWBmk=
 ---
 # Облачные сервисы и приложения
 
@@ -15,6 +15,8 @@ ioBroker работает в вашей собственной сети, и эт
 - **Внешние сервисы** , которые должны передавать информацию в ioBroker, например, веб-хук.
 
 Для этого и существует облако ioBroker. Ключевой момент заключается в том, что соединение устанавливается **изнутри наружу** . Ваш маршрутизатор остается закрытым, переадресация портов не требуется, и ваша установка недоступна из интернета.
+
+?> Для доступа из любой точки есть также способ без облака: VPN в вашу домашнюю сеть, например, с помощью Fritz!Box. См. [Как подключиться к ioBroker через VPN?](/docs/faq/_050_cloud.md)
 
 <img src="media/cloud-weg.webp" width="900" alt="ioBroker baut die Verbindung zur Cloud von innen nach außen auf" />
 

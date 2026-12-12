@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis-2-widgets-eusec/README.md
 title: ioBroker.vis-2-widgets-eusec
-hash: vpfyrQGr/tpWkGvzYXY7w6sD3U/UH02OOkkC1X7pau4=
+hash: X0aviBcthaKtgyKINA99ADV2wHa9JEbF2gYnwgLlwnU=
 ---
 ![Logo](../../../en/adapterref/iobroker.vis-2-widgets-eusec/admin/vis-2-widgets-eusec.png)
 
@@ -21,13 +21,13 @@ Widgets für vis-2, die die Kameras des [eusec-](https://github.com/iobroker-com
 
 Der Dialog des Ereignis-Popups und der Screenshot übernehmen Titel, Größe, Farben und Schriftart aus der Attributgruppe „Dialog“.
 
-Wählen Sie in jedem Widget den Kamerakanal aus (`eusec.0.<station>.cameras.<camera>`) als "Kamera"; alle Zustände werden von dort aus ermittelt.
+In jedem Widget die Kamera (`eusec.0.<station>.cameras.<camera>`) als "Camera" auswählen; alle Datenpunkte werden von dort aus gefunden.
 
 ## Was von der EU-SEC-Version abhängt
 
 | EU-Securities    | Verhalten                                                                                                                                                                                                                               |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 3.0.2 bis 3.3.x  | Das Widget schreibt `start_stream` wartet auf `livestream` und schreibt `stop_stream` wenn es schließt.                                                                                                                                    |
+| 3.0.2 bis 3.3.x  | Das Widget schreibt `start_stream` wartet auf `livestream` und schreibt `stop_stream` wenn es schließt.                                                                                                                                 |
 | 3.2.0 und später | Voreingestellte Tasten für Kameras mit Voreinstellungen.                                                                                                                                                                                |
 | 3.4.0 und später | Wenn „Livestreams auf Abruf“ aktiviert ist, startet der Stream beim Öffnen des Players. Der Player meldet, wann ein Bild wiedergegeben wird, wenn die Station mit einer anderen Kamera belegt ist und wenn eine Kamera nicht antwortet. |
 
@@ -55,8 +55,9 @@ Alle Widgets und ihre Einstellungen bleiben unverändert.
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 1.1.0 (2026-12-10)
 
+- (typhosj) The object dialog of the "Camera" attribute lists the cameras. It offered only channels, but eusec creates each camera as a device, so no camera could be picked (reported in the forum)
 - (typhosj) New attribute "While the stream loads": shows a loading animation instead of the last event picture until the livestream plays; it stands still when the system asks for reduced motion
 - (typhosj) The event popup also opens for a trigger that turned true while the page had lost its connection, for example under the screensaver of a kiosk tablet
 - (typhosj) After a lost connection, the live view and the snapshot pick up what changed meanwhile (a new event picture, a stream that ended, eusec stopping or starting) instead of waiting for the next change

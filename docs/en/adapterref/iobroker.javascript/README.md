@@ -163,7 +163,7 @@ If the API endpoint is unreachable or returns an error, user-friendly messages a
 A **Retry** button is shown when model loading fails, allowing you to retry without closing the dialog.
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 10.7.4 (2026-12-11)
 * (@GermanBluefox) Contains the changes of 10.7.3, which was not published
 
 ### 10.7.3 (2026-12-11)
@@ -188,9 +188,6 @@ A **Retry** button is shown when model loading fails, allowing you to retry with
 ### 10.7.0 (2026-12-04)
 * (@GermanBluefox) Recipes in JavaScript and TypeScript: the editor applies, updates and exports them like Blockly recipes; a placeholder in code becomes a complete value, e.g. `"hm-rpc.0.ABC.1.STATE"` ([docs](docs/en/recipes.md))
 * (@GermanBluefox) Fixed: "Export as recipe" named a state input after the device, when a state was chosen instead of its device
-
-### 10.6.4 (2026-12-04)
-* (@GermanBluefox) Updated packages
 
 ## License
 The MIT License (MIT)
