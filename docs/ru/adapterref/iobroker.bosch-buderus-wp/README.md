@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.bosch-buderus-wp/README.md
 title: ioBroker.bosch-buderus-wp
-hash: ORCHdfXRyRjSZFO/dCD2CWs99gPGqqoDuf0i59R3Jc0=
+hash: W0x5+xh54WKHjdx1zL6FZWcNKJO0MjwlZQv5r9rGrzg=
 ---
 ![Логотип](../../../en/adapterref/iobroker.bosch-buderus-wp/admin/bosch-buderus-wp.png)
 
@@ -61,6 +61,8 @@ _Обзор системы на дисплее теплового насоса. 
 Токен создаётся **один раз** с помощью значений `Login` и `Pass`, указанных на наклейке или в информационном листе MX400. Срок действия токена не ограничен, поэтому храните его в надёжном месте и обращайтесь с ним как с паролем.
 
 ### Вариант 1: непосредственно в настройках адаптера (рекомендуется)
+
+Экземпляр адаптера должен быть запущен (зелёный в списке экземпляров), так как запущенный экземпляр запрашивает токен.
 
 1. Введите в настройках **IP-адрес** MX400.
 2. Введите **Login** и **Pass** (дефисы удаляются автоматически). Эти два значения не сохраняются.

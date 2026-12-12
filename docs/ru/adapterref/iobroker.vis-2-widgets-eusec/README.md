@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis-2-widgets-eusec/README.md
 title: ioBroker.vis-2-widgets-eusec
-hash: vpfyrQGr/tpWkGvzYXY7w6sD3U/UH02OOkkC1X7pau4=
+hash: X0aviBcthaKtgyKINA99ADV2wHa9JEbF2gYnwgLlwnU=
 ---
 ![Логотип](../../../en/adapterref/iobroker.vis-2-widgets-eusec/admin/vis-2-widgets-eusec.png)
 
@@ -21,13 +21,13 @@ hash: vpfyrQGr/tpWkGvzYXY7w6sD3U/UH02OOkkC1X7pau4=
 
 Диалоговое окно события и снимок экрана получают свой заголовок, размер, цвета и шрифт из группы атрибутов "Диалог".
 
-В каждом виджете выберите канал камеры (`eusec.0.<station>.cameras.<camera>`) как "Камера"; все состояния находятся оттуда.
+В каждом виджете выберите камеру (`eusec.0.<station>.cameras.<camera>`) в качестве "Camera"; все состояния берутся из неё.
 
 ## Что зависит от версии eusec?
 
 | eusec                        | Поведение                                                                                                                                                                                                             |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 3.0.2 до 3.3.x               | Виджет записывает `start_stream`, ждет `livestream` и пишет `stop_stream` когда он закроется.                                                                                                                           |
+| 3.0.2 до 3.3.x               | Виджет записывает `start_stream`, ждет `livestream` и пишет `stop_stream` когда он закроется.                                                                                                                         |
 | 3.2.0 и более поздние версии | Кнопки предустановок для камер с предустановленными настройками.                                                                                                                                                      |
 | 3.4.0 и более поздние версии | При включенной функции «прямые трансляции по запросу» открытие плеера запускает потоковое вещание. Плеер сообщает, когда изображение воспроизводится, когда станция занята другой камерой и когда камера не отвечает. |
 
@@ -55,8 +55,9 @@ hash: vpfyrQGr/tpWkGvzYXY7w6sD3U/UH02OOkkC1X7pau4=
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 1.1.0 (2026-12-10)
 
+- (typhosj) The object dialog of the "Camera" attribute lists the cameras. It offered only channels, but eusec creates each camera as a device, so no camera could be picked (reported in the forum)
 - (typhosj) New attribute "While the stream loads": shows a loading animation instead of the last event picture until the livestream plays; it stands still when the system asks for reduced motion
 - (typhosj) The event popup also opens for a trigger that turned true while the page had lost its connection, for example under the screensaver of a kiosk tablet
 - (typhosj) After a lost connection, the live view and the snapshot pick up what changed meanwhile (a new event picture, a stream that ended, eusec stopping or starting) instead of waiting for the next change

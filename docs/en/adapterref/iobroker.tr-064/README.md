@@ -13,7 +13,7 @@
 > [!IMPORTANT]
 > This adapter cannot be installed from GitHub
 
-**This adapter uses the Sentry libraries. These libraries report exceptions and code errors automatically to the developers.** For more details, and for information about how to switch off the error reporting, see the [documentation of the Sentry plugin](https://github.com/ioBroker/plugin-sentry#plugin-sentry). The Sentry reporting is used from js-controller 3.0 on.
+**This adapter uses Sentry libraries to automatically report exceptions and code errors to the developers.** For more details and for information how to disable the error reporting see [Sentry-Plugin Documentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)! Sentry reporting is used starting with js-controller 3.0.
 
 ## Info
 
@@ -28,6 +28,8 @@ The adapter is based on the [FRITZ! interface documentation](https://fritz.com/p
 - Create a user and give this user the permission to control the Fritz!Box and its settings.
 - Switch on the access for applications on the "Network" tab. In the German user interface, the path is: `Netzwerk` -> `Heimnetzfreigaben` -> `Zugriff für Anwendungen` -> `aktiviert`.
 - If you want to use the `ring` function, you must configure additional settings. See the section [ring (dial a number)](#ring-dial-a-number).
+
+User and password can also come from the central credential storage of the admin (`Settings` -> `Credentials`): select the credential in the field "Credential" of the tab "Options". It needs the form "login and password". User and password of the instance are then not used. When the credential is changed or deleted, the instance restarts.
 
 ## Features
 
@@ -234,6 +236,11 @@ If you switch from the adapter tr-064-community, you can copy the complete devic
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 5.6.0 (2026-12-12)
+* (@Brainbug01) Added: user and password can be selected from the central credential storage of the admin (`Settings` -> `Credentials`) (#819)
+* (@EvilEls) Fixed: with the call lists switched off, a call of the call monitor crashed the adapter when the stored call lists of an older version had no ports (#821)
+* (@GermanBluefox) Updated packages (`@iobroker/types` 8.0, `@iobroker/gui-components` 10.4.14, `@module-federation/vite` 1.26, vite 8.4.2, `@types/node` 22.20.8)
+
 ### 5.5.1 (2026-12-05)
 * (@GermanBluefox) Fixed: writing `<index>,0` (or `false`, `off`) into `states.ab` switches the answering machine off instead of on
 * (@GermanBluefox) Fixed: after a restart the answering machine selected in `states.abIndex` is used again instead of the first one
@@ -249,9 +256,6 @@ If you switch from the adapter tr-064-community, you can copy the complete devic
 
 ### 5.3.2 (2026-11-04)
 * (GermanBluefox) Widget "FRITZ!Box Presence" in the mode "Devices" shows the devices again instead of "0 of 0": the object of a device below `devices` is a state, not a channel (#777)
-
-### 5.3.1 (2026-10-23)
-* (GermanBluefox) Widget "Wi-Fi QR code": the QR code can also show the own WLAN (2.4 GHz, 5 GHz, second 5 GHz, 6 GHz) instead of the guest WLAN
 
 ## License
 The MIT License (MIT)

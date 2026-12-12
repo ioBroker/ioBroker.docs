@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.schlueter-thermostat/docs/en/README.md
 title: ioBroker.schlueter-thermostat
-hash: XnY6IN/2N+eKAecMb7+dhlDZ7cFG3wUCadTklIJWN0g=
+hash: dX2X0Jyceqgbe1zF/tTSBwdAZ1LuGvSktVPSnaw+Zzo=
 ---
 # ioBroker.schlueter-thermostat
 
@@ -137,15 +137,15 @@ ioBroker ── adapter ─────┤  OWD5 API (read) · OCD5 API (write) 
 
 На каждый термостат: `groups.<group>.thermostats.<thermostat>`
 
-| Область           | Штаты                                                                                                                                               |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Статус            | `online`, `heating`, `connection` (облако / ретранслятор / локальный), `regulationMode`, `thermostatName`, `softwareVersion`                        |
-| Температуры       | `temperature.room`, `temperature.floor`                                                                                                             |
-| Заданные значения | `setpoint.active`, `setpoint.manual`, `setpoint.comfort`, `setpoint.frostProtection`                                                                |
-| Конец времён      | `endTime.comfort`, `endTime.boost` (термостат - местное время)                                                                                      |
-| Отпуск            | `vacation.enabled`, `.begin`, `.end`, `.temperature`                                                                                                |
-| Расписание        | `schedule.day1` (Понедельник) …`day7`, каждый `event0…5`                                                                                            |
-| Энергия           | `energy.value0…` (облако); также с локальным управлением. `energy.estimatedToday` /`estimatedTotal` (время нагрева × нагрузка) и `energy.loadWatts` |
+| Область           | Штаты                                                                                                                                                           |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Статус            | `online`, `unreachable` (обратный `online`), `heating`, `connection` (облако / ретранслятор / локальный), `regulationMode`, `thermostatName`, `softwareVersion` |
+| Температуры       | `temperature.room`, `temperature.floor`                                                                                                                         |
+| Заданные значения | `setpoint.active`, `setpoint.manual`, `setpoint.comfort`, `setpoint.frostProtection`                                                                            |
+| Конец времён      | `endTime.comfort`, `endTime.boost` (термостат - местное время)                                                                                                  |
+| Отпуск            | `vacation.enabled`, `.begin`, `.end`, `.temperature`                                                                                                            |
+| Расписание        | `schedule.day1` (Понедельник) …`day7`, каждый `event0…5`                                                                                                        |
+| Энергия           | `energy.value0…` (облако); также с локальным управлением. `energy.estimatedToday` /`estimatedTotal` (время нагрева × нагрузка) и `energy.loadWatts`             |
 
 **Управление осуществляется** только через папки применения: задайте значения в следующих разделах. `apply.<mode>.*` затем установить `apply.<mode>.apply` к `true`.
 

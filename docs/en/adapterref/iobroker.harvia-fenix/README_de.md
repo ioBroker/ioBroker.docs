@@ -239,6 +239,7 @@ on({ id: 'harvia-fenix.0.info.heatingAnomaly', change: 'ne', val: true }, functi
 ## Änderungsprotokoll (Changelog)
 
 ### **WORK IN PROGRESS**
+* (meistermopper) Workflow-Concurrency an Repochecker angepasst (W3009, #110)
 
 ### 1.3.0 (2026-12-10)
 * (meistermopper) Datenpunkt unreach (indicator.maintenance.unreach) ergänzt (#108)

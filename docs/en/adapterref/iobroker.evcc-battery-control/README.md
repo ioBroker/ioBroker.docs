@@ -262,6 +262,10 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.evc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Schimi1983) Fixed: false warning "reacts clearly slower than at its self test" during large power steps (e.g. grid charging at full power) - devices ramp such steps, so only steps of a size similar to the self test are compared now.
+
 ### 0.6.1 (2026-12-10)
 
 - (Schimi1983) Settings of a battery that regulates itself: own switch "Take this battery into account" instead of "Control this battery", and the hint about the self test now names the correct tab ("Expert").

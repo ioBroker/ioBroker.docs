@@ -842,12 +842,12 @@
           },
           "content": "cloud/matter.md"
         },
-        "App for Android and iOS": {
+        "ioBroker Visu app for iPhone and Android": {
           "title": {
-            "en": "App for Android and iOS",
-            "de": "App für Android und iOS",
-            "ru": "Приложение для Android и iOS",
-            "zh-cn": "Android 和 iOS 应用"
+            "en": "ioBroker Visu app for iPhone and Android",
+            "de": "ioBroker Visu App für iPhone und Android",
+            "ru": "Приложение ioBroker Visu для iPhone и Android",
+            "zh-cn": "ioBroker Visu 应用（iPhone 和 Android）"
           },
           "content": "cloud/app.md"
         }

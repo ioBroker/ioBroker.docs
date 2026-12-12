@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.millheater/README.md
 title: ioBroker.millheater
-hash: bAaXc5arHoHIAB8AgUSlRx4TlAkogSFjyYK/hE2PAzQ=
+hash: hLfX+zj/v/9hipUfuzNjKHpUZ/ZEVnC4N4GDiuoueMk=
 ---
 ![Logo](../../../en/adapterref/iobroker.millheater/admin/millheater.png)
 
@@ -66,20 +66,20 @@ Der Adapter unterstützt derzeit Millheat-Heizgeräte der Generation 3.
 
 ## Konfiguration
 
-Konfigurieren Sie die Mill-Geräte in der Geräteliste des Adapters. Geben Sie für jedes Gerät die IP-Adresse oder den Hostnamen ein. Eine Adapterinstanz kann bis zu 84 Geräte verwalten.
+Konfigurieren Sie die Mill-Geräte in der Geräteliste des Adapters. Geben Sie für jedes Gerät die IP-Adresse oder den Hostnamen ein, optional gefolgt von einem TCP-Port von 1 bis 65535 (zum Beispiel `192.0.2.10:8080`). Eine Adapter-Instanz kann bis zu 84 Geräte verwalten.
 
 Verwenden Sie eine feste IP-Adresse, eine DHCP-Reservierung oder einen Hostnamen, der zuverlässig zum Heizgerät auflöst. Die MAC-Adresse dient dazu, das physische Gerät unabhängig von seiner Netzwerkadresse zu identifizieren. Ändert sich die IP-Adresse, aktualisieren Sie sie in der Adapterkonfiguration; der Adapter kann das Gerät dann anhand seiner MAC-Adresse wiedererkennen.
 
 ### Konfigurationsparameter
 
-| Admin-Einstellung                 | Beschreibung                                                                           |   Standard |
-| --------------------------------- | -------------------------------------------------------------------------------------- | ---------: |
-| Name                              | Optionaler Name zur Identifizierung des Geräts in ioBroker                             |          — |
-| IP-Adresse oder Hostname          | Netzwerkadresse für die Kommunikation mit dem Mill-Gerät                               |          — |
-| Abfrage bei ausgeschaltetem Gerät | Weiterhin abfragen, während das Gerät ausgeschaltet ist                                | Ermöglicht |
-| HTTP-Timeout                      | Maximale Wartezeit auf eine Antwort der lokalen API in Sekunden                        |          5 |
-| Abfrageintervall 1                | Schnelles Abfrageintervall für häufig wechselnde Werte in Sekunden                     |         30 |
-| Abfrageintervall 2                | Langsames Abfrageintervall für Einstellungen und seltener wechselnde Werte in Sekunden |      86400 |
+| Admin-Einstellung                 | Beschreibung                                                                                            |   Standard |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------- | ---------: |
+| Name                              | Optionaler Name zur Identifizierung des Geräts in ioBroker                                              |          — |
+| IP-Adresse oder Hostname          | Netzwerkadresse für die Kommunikation mit dem Mill-Gerät; ein optionaler TCP-Port kann angegeben werden |          — |
+| Abfrage bei ausgeschaltetem Gerät | Weiterhin abfragen, während das Gerät ausgeschaltet ist                                                 | Ermöglicht |
+| HTTP-Timeout                      | Maximale Wartezeit auf eine Antwort der lokalen API in Sekunden                                         |          5 |
+| Abfrageintervall 1                | Schnelles Abfrageintervall für häufig wechselnde Werte in Sekunden                                      |         30 |
+| Abfrageintervall 2                | Langsames Abfrageintervall für Einstellungen und seltener wechselnde Werte in Sekunden                  |      86400 |
 
 Timeout- und Abfrageintervalle müssen ganze Zahlen sein. Der Adapter überprüft die Werte in der Admin-Oberfläche und erneut beim Start.
 
@@ -463,9 +463,16 @@ Der Adapter kommuniziert direkt über die lokale HTTP-API mit Mill-Geräten. Fü
 Die Verfügbarkeit einzelner Funktionen hängt vom Heizungstyp und der Firmware ab.
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 0.6.0
+- (@webbummler) Improve state-write error handling and restore device values after failed writes.
+- (@webbummler) Restore device values when writes are rejected because the pending-write queue is full.
+- (@webbummler) Improve initialization recovery and ensure API requests resume after MAC changes, even when identity registration fails.
+- (@webbummler) Validate IP addresses and hostnames consistently; allow optional TCP ports and reject unsupported syntax or port values.
+- (@webbummler) Strengthen numeric validation and fix UTF-8 decoding of streamed API responses.
+- (@webbummler) Reuse shared mode and weekly-program values; reorganize integration tests.
+- (@webbummler) Test and document local date/time formats, including DST behavior.
+- (@webbummler) Fix VIS weekly-program and heating displays; add storage-heater support.
 - (@webbummler) Update project dependencies.
-- (@webbummler) Fix VIS weekly-program display and heating indicators; add storage-heater support to VIS widgets.
 
 ### 0.5.0
 - (@webbummler) Add storage heater support and selectable PID or Slow PID temperature control for panel and storage heaters.
@@ -486,21 +493,6 @@ Die Verfügbarkeit einzelner Funktionen hängt vom Heizungstyp und der Firmware 
 ### 0.3.0
 
 - (@SmarthomeElektroniker) Add Device Manager cards for everyday operation: device status, on/off control, heating indicator, operating mode, target temperature and heating power.
-
-### 0.2.5
-
-- (@webbummler) Add child-lock, commercial-lock and cloud-communication controls.
-- (@webbummler) Add open-window detection and predictive heating configuration.
-- (@webbummler) Add Comfort, Sleep and Away temperature presets.
-- (@webbummler) Add PID controller settings for panel heaters.
-- (@webbummler) Add time-zone offset and vacation-period settings.
-- (@webbummler) Extend device information and status data points.
-- (@webbummler) Improve device management, communication reliability and data cleanup.
-- (@webbummler) Update project dependencies.
-
-### 0.2.4
-
-- Device custom names can now be changed directly via ioBroker. Input validation ensures names contain 1–32 characters.
 
 Older changelogs can be found in CHANGELOG_OLD.md.
 

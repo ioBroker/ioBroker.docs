@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.ipp/README.md
 title: Протокол интернет-печати ioBroker
-hash: Q4WKzNtGJzWQcVwjYWcrmEqHIIXHIKnJTM9+5HAwVcQ=
+hash: Yq8l9XuDDnESYSmhX9/Cq5VTX3/LU7O9cRyf4w06YkI=
 ---
 # Протокол интернет-печати ioBroker
 
@@ -54,7 +54,7 @@ hash: Q4WKzNtGJzWQcVwjYWcrmEqHIIXHIKnJTM9+5HAwVcQ=
 
 У каждого принтера есть каналы `status`, `supplies`, `counters` и `details`.
 
-- **Статус:** `online` всегда доступен. Модель, сообщение и числовое состояние публикуются, если это поддерживается. Недоступный принтер имеет состояние `0` (`off`), а его последние показания сохраняются, пока он находится в автономном режиме. Значения модели используют полное `printer-make-and-model`, а сообщения используют английские метки причин и состояний IPP.
+- **Статус:** `status.unreach` — индикатор подключения (`true`, когда офлайн, `false`, когда доступен; роль `indicator.maintenance.unreach`). Существующее состояние `status.online` сохраняется рядом с ним для совместимости и запланировано к удалению. При поддержке публикуются модель, сообщения и числовые состояния. Недоступный принтер имеет состояние `0` (`off`), а его последние показания сохраняются, пока он офлайн. Значения модели используют полную `printer-make-and-model`; сообщения используют английские метки IPP reason/state.
 - **Расходные материалы:** уровни тонера и чернил берутся непосредственно из IPP `marker-levels` в виде процентов. Отображаемые имена используют распознанные метки типа и цвета маркера или, если их нет, `Supply N`.
 - **Счётчики:** `pages_completed`, `impressions_completed` и `media_sheets_completed` создаются только тогда, когда их передаёт принтер. Отсутствующие значения счётчиков и подробностей очищаются после успешного опроса, в том числе после перезапуска.
 - **Подробности:** возвращаемые скалярные числовые, логические и строковые атрибуты, которые не представлены в других местах, публикуются, за исключением атрибутов, которые адаптер явно исключает (например, поля возможностей и значений по умолчанию, а также необработанные значения маркеров). Массивы и объекты пропускаются. Идентификаторы формируются из имён атрибутов и могут измениться для неканонических имён или при совпадении имён.
@@ -68,6 +68,10 @@ hash: Q4WKzNtGJzWQcVwjYWcrmEqHIIXHIKnJTM9+5HAwVcQ=
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Voodoo2man) Added the `unreach` state with the new `indicator.maintenance.unreach` role alongside `online`.
+
 ### 0.4.1 (2026-11-25)
 
 - (Voodoo2man) Improved discovery across IPv4 addresses and scoped IPv6 interfaces, matched DNS-SD names case-insensitively, and combined split mDNS service records with diagnostics.

@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.sonos/README.md
 title: ioBroker.sonos
-hash: tElIBa6/VVM1mG861T1DHJVjVv/V0/tzSjmH53JZ10g=
+hash: e3N+Zie65wcvgKOFZf9R4WooyBvJeF5HSVcPqBYxuMQ=
 ---
 ![Логотип](../../../en/adapterref/iobroker.sonos/admin/sonos.png)
 
@@ -124,6 +124,15 @@ http://<ioBroker>:8082/sonos/
 `?instance=sonos.1` закрепляет страницу за одним экземпляром. `?room=Kitchen` Открывает страницу для конкретного говорящего. Без них страница возвращается к экземпляру и говорящему, с которыми она использовалась в последний раз, оба запоминаются в браузере; только когда ничего еще не запомнилось, открывается первый экземпляр и его первый говорящий.
 
 В административной панели страница также отображается в виде плитки в обзоре, рядом с плитками других адаптеров.
+
+## Доступность
+
+Каждый динамик проверяется каждые 30 секунд на предмет того, принимает ли он подключение. Результат отображают два состояния:
+
+- ** `alive` **: `true`, пока динамик доступен (роль `indicator.reachable`)
+- ** `unreach` **: обратное значение `alive`, `true`, пока динамик недоступен (роль `indicator.maintenance.unreach`). Детектор типов читает это состояние для устройств и панелей управления; он объявил устаревшим `indicator.reachable`
+
+`alive` становится `false` только после двух неудачных проверок подряд, поэтому одна потерянная пакетная посылка в Wi-Fi не переключает его.
 
 ## Работа с группами
 
@@ -369,11 +378,13 @@ npm run build:all      # the same as build, in a single tasks.mts run
 -->
 
 ## Changelog
-### 4.8.1 (2026-11-23)
-* (@GermanBluefox) Updated `@iobroker/testing` to 6.3.3: the integration tests stop the adapter again with js-controller 8.0.0-alpha.23 and newer, which blocked the release of 4.8.0
+### 4.9.0 (2026-12-05)
+* (@GermanBluefox) Added the state `unreach` (role `indicator.maintenance.unreach`), the inverse of `alive`: the type-detector reads `unreach` for every device type and has deprecated `indicator.reachable`, which it still reads only for media players. `alive` stays as it is
+* (@GermanBluefox) Fixed Spotify playlists and albums from `media_browse` failing with HTTP 500: they are played via the queue now and use the account serial that the speakers report (#458)
 
-### 4.8.0 (2026-11-23)
+### 4.8.1 (2026-11-23)
 * (@GermanBluefox) Added the standard commands of the shared catalog: media.getPlayers, media.getMedia, media.play, speech.playSound
+* (@GermanBluefox) Updated `@iobroker/testing` to 6.3.3: the integration tests stop the adapter again with js-controller 8.0.0-alpha.23 and newer, which blocked the release of 4.8.0
 
 ### 4.7.0 (2026-11-19)
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`

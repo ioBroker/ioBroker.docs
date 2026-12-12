@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.philips-air/README.md
 title: ioBroker.philips-air
-hash: JHdtwM7if9+G/+pf8StvEiRibCXDyf70CyVJ9o5CxYg=
+hash: LP7Ms3BVQw0MPp+YjHI6c96idkCBo+wOdhEvsF68W+4=
 ---
 ![Логотип](../../../en/adapterref/iobroker.philips-air/admin/philips-air.png)
 
@@ -32,7 +32,7 @@ hash: JHdtwM7if9+G/+pf8StvEiRibCXDyf70CyVJ9o5CxYg=
 
 Оба параметра измеряются в миллисекундах и редко требуют корректировки.
 
-| Параметр                        | По умолчанию | Что это делает                                                                                                                                                                                                                                                                                               |
+| Параметр                        | По умолчанию | Что он умеет                                                                                                                                                                                                                                                                                                 |
 | ------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Таймаут активности              | 30000        | Время, необходимое для обработки одного запроса к устройству до его отмены. В протоколе HTTP это также интервал опроса.                                                                                                                                                                                      |
 | Интервал повторного подключения | 30000        | Сколько времени следует подождать перед первой попыткой повторного подключения после неудачной попытки. Последующие неудачи удваивают время ожидания, до пяти минут, чтобы недоступное устройство не подвергалось чрезмерной нагрузке. Время ожидания не должно быть короче, чем время ожидания подключения. |
@@ -45,12 +45,17 @@ hash: JHdtwM7if9+G/+pf8StvEiRibCXDyf70CyVJ9o5CxYg=
 | ----------------------------------------------------------------------------------------------------- | ----------------- |
 | AC2889 и другие классические очистители, например, AC1214, AC2729, AC2939, AC3059, AC3829 или AC4236. | `AC2889`          |
 | AC3221                                                                                                | `AC3221`          |
+| AC3421/13 2-в-1 очиститель/увлажнитель                                                                | `AC3421`          |
 | AC3737/10 2-в-1 очиститель/увлажнитель воздуха                                                        | `AC3737`          |
 | Напольный вентилятор CX3550/01                                                                        | `CX3550`          |
 | башенный вентилятор CX7550/01                                                                         | `CX7550`          |
 | Что-нибудь еще, или если вы не уверены?                                                               | `Generic`         |
 
-Все классические очистители воздуха выдают одни и те же простые сигналы (`pwr`, `om`, `mode` и так далее), поэтому одна запись охватывает все семейство. На данный момент подтверждено на реальном оборудовании: AC2729, AC2889, AC3221, AC3829, AC4236/14, CX3550/01 и CX7550/01. `AC3737` Запись была создана на основе полного кадра состояния AC3737/10 (GitHub #407), а затем подтверждена на этом устройстве: показания совпадают с данными приложения, и устройство выполнило операцию записи режима и целевого значения влажности из ioBroker. Два замечания, касающиеся этой модели «2 в 1»: назначены все три пары фильтров, но не так, как в других моделях нового поколения — пара 4800 ч здесь относится к фильтру увлажнителя (фитилю), а пара 2400 ч — к воздушному фильтру. `hepaFilter*`), оба показателя подтвердились, судя по процентам, отображаемым приложением. `status.waterTankPresent` На самом деле это означает «бак установлен»: бак находится внутри, но пуст, и остается на месте. `true`, пока `device.error` переключается на `no water`.
+Классические очистители сообщают одни и те же простые ключи (`pwr`, `om`, `mode` и так далее), поэтому одна запись охватывает всё семейство. На реальном оборудовании подтверждены пока следующие модели: AC2729, AC2889, AC3221, AC3421/13, AC3829, AC4236/14, CX3550/01 и CX7550/01. Запись `AC3737` была составлена по полному кадру состояния AC3737/10 (GitHub #407) и затем подтверждена на этом устройстве: показания совпадают с приложением, а запись режима и целевой влажности из ioBroker устройство выполнило. Две особенности именно этого 2-в-1: все три пары фильтров назначены, но не так, как это сделано у других моделей нового поколения. Пара на 4800 ч здесь - фильтр увлажнителя (фитиль), а пара на 2400 ч - воздушный фильтр (`hepaFilter*`); оба назначения подтверждены по процентам, которые показывает приложение. Кроме того, `status.waterTankPresent` действительно означает "резервуар установлен": при установленном, но пустом резервуаре значение остаётся `true`, а при `device.error` оно переключается на `no water`.
+
+Запись `AC3421` получена таким же образом от AC3421/13 (GitHub #423) и подтверждена на этом устройстве: он сообщает те же регистры, что и AC3221, а сверх них - записываемую целевую влажность (40 - 70 %) и третью пару фильтров. При сравнении двух 2-в-1 моделей учитывайте время работы фильтров: они сообщают _одни и те же_ пары регистров с переставленным смыслом. `D05212/D05213` - это элемент увлажнения у AC3421/13 (2400 ч), но HEPA-фильтр у AC3737/10 (2400 ч), а `D05408/D0540E` - HEPA-фильтр у AC3421/13 (9600 ч), но элемент увлажнения у AC3737/10 (4800 ч). Оба назначения сверены с процентами, которые приложение показывает для каждого устройства, поэтому названия фильтров относятся к таблице для конкретной модели, а не к общей.
+
+Здесь возникает вопрос с названиями: `preFilterCleanInHours` отсчитывает 720 ч (30 дней) до следующей очистки предварительного фильтра, но приложение вообще не показывает отдельный предварительный фильтр. На AC3421/13 очистка указана под воздушным фильтром, рядом с оставшимся ресурсом этого фильтра. Так получается потому, что предварительный фильтр - это _слой_ фильтра FY3400, а не самостоятельная деталь. Philips разделяет эти понятия так же, как и адаптер: слой предварительного фильтра - это та часть, которую вы чистите (под краном или пылесосом), тогда как сам фильтр не моется и подлежит замене. Поэтому `preFilter*` - это напоминание об очистке, а `hepaFilter*` - срок службы, даже если приложение показывает оба под одним заголовком.
 
 Номер модели сам по себе ничего не говорит о наборе регистров: AC4236/14 имеет более высокий номер, чем AC3221, но это классическое устройство, и для его работы требуется... `AC2889` Выберите запись, которая соответствует ключам, отображаемым вашим устройством, а не ту, которая наиболее близка по названию.
 
@@ -96,6 +101,13 @@ CX3550/01 поддерживается через локальное зашиф�
 Более подробная информация содержится в файле [docs/CX7550.md](/#/docs/adapterref/iobroker.philips-air/docs/CX7550.md) .
 
 ## Changelog
+### 2.5.0 (2026-12-10)
+- (tt-tom17) AC3221/AC3737: the device error register is now decoded bit by bit, so combined warnings such as "no water + pre-filter must be cleaned" are shown in plain text instead of as an unknown code. On the AC3221 the error state appears at all for the first time - it used to sit under unknownStates (GitHub #423)
+- (tt-tom17) New device model "AC3421" for the AC3421/13 (purifier with humidifier): same controls as the AC3221 - including all five fan speeds and the medium step - plus the humidity target as a writable data point and all three filter pairs (pre-filter, HEPA, humidification element) (GitHub #423)
+
+### 2.4.2 (2026-12-01)
+- (GermanBluefox) Warn when the device accepts a control command but does not apply it (#414)
+
 ### 2.4.1 (2026-11-17)
 - (tt-tom17) AC2889 family: the child lock is now written as a boolean, the format the classic devices expect - an AC4236/14 ignored the command before (GitHub #411)
 
@@ -127,23 +139,6 @@ CX3550/01 поддерживается через локальное зашиф�
 - (tt-tom17) Fixed devices connected via CoAP reconnecting every few minutes, and the log filling with "connection lost / connected" pairs, although the connection was fine - this affected quiet devices such as the CX7550/01 (DrBakterius)
 - (tt-tom17) A device that stays unreachable is now retried at growing intervals instead of every 30 seconds, and stops repeating the same error line in the log
 - (tt-tom17) No longer suggests switching to CoAP when an HTTP device that was working loses its connection - the hint now only appears while HTTP has never worked (tukey42)
-
-### 2.0.0 (2026-08-23)
-
-- (tt-tom17) New "Device model" setting: pick your model so the adapter shows the correct controls for your device
-- (tt-tom17) Added support for the AC3221 next-generation purifier (MatthiasBosch)
-- (tt-tom17) Added support for the CX7550/01 tower fan (DrBakterius)
-- (tt-tom17) The adapter now warns in the log when the selected model does not seem to match the connected device
-- (tt-tom17) Values the adapter does not recognise are collected under "unknownStates"
-- (tt-tom17) IMPORTANT: all state IDs starting with "cx" were renamed to generic names (for example "fanMode" instead of "cxFanMode"). Please select your device model once in the settings; the old "cx*" objects can be deleted manually
-- (tt-tom17) Fixed switches that did nothing when a script or visualisation wrote them as the text "true"/"false" instead of a real on/off value
-- (tt-tom17) Fixed devices connected via HTTP logging "Cannot parse: undefined" every time a command was sent; the device answer is now read correctly
-- (tt-tom17) Fixed devices using the HTTP protocol (for example the AC3829 and AC2729) that stopped connecting in version 1.4.0 and only logged "fetch failed (UND_ERR_SOCKET)"; requests are sent the way these devices expect again
-
-### 1.6.1 (2026-07-03)
-- (Holly86) Added support for Philips/Versuni CX3550/01 pedestal fan.
-- (Holly86) Added CX fan modes, oscillation, beep and read-only timer state.
-- (Holly86) Timer control is intentionally not exposed because local timer writes can switch the fan off.
 
 ## License
 MIT License

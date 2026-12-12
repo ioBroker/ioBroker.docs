@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.discovery/README.md
 title: ioBroker Discover Adapter
-hash: eSU5rxg18YM+yC+b6zB7W1uA1H9JKL6lip7W948DLdM=
+hash: vxbYzPihpXaRs+8MwVu5Cee63hpcR6m7DROdtKokDv8=
 ---
 ![Logo](../../../en/adapterref/iobroker.discovery/admin/discovery.png)
 
@@ -35,6 +35,7 @@ Dies ist ein spezieller Adapter, der versucht, alle vom iobroker-Host aus erreic
 - Beckhoff PLC
 - Blackmagic ATEM-Switcher
 - BleBox
+- Bluetooth-LE-Sensoren: BTHome (z. B. Shelly BLU), Xiaomi MiBeacon, RuuviTag (ble)
 - Blustream Präsentationsumschalter, HDBaseT/HDMI-Matrizen und Videowandprozessoren (blustream-mfp)
 - Bosch Smart Home
 - Bose Soundtouch
@@ -52,6 +53,7 @@ Dies ist ein spezieller Adapter, der versucht, alle vom iobroker-Host aus erreic
 - DS18B20 1-Wire-Sensoren
 - Dune HD
 - e3dc-rscp
+- Easee-Ladestationen, über Bluetooth (easee)
 - ebus
 - ekey
 - Elero USB-Transmitter (Serielle 38400)
@@ -80,6 +82,7 @@ Dies ist ein spezieller Adapter, der versucht, alle vom iobroker-Host aus erreic
 - Harmonie
 - Heos
 - Home Assistant
+- HomeKit-Zubehör, das noch nicht gekoppelt ist, über Bluetooth (homekit-controller)
 - Homematic CCU (hm-rpc, hm-rega)
 - openccu-lite (hm-rpc im openccu-lite-Modus, eine Instanz pro Schnittstelle; in den Einstellungen koppeln)
 - Homepilot
@@ -104,7 +107,7 @@ Dies ist ein spezieller Adapter, der versucht, alle vom iobroker-Host aus erreic
 - Loxone
 - Lupusec
 - Luxtronik Wärmepumpensteuerung
-- Matter
+- Matter (mDNS sowie Geräte, die auf die Inbetriebnahme über Bluetooth warten)
 - MAX! Würfel
 - MAX! CUL (Seriennummer)
 - McLighting
@@ -124,6 +127,7 @@ Dies ist ein spezieller Adapter, der versucht, alle vom iobroker-Host aus erreic
 - nanoleaf Lichtpaneele / Leinwand
 - Netzwerkwerkzeuge
 - NSPanel Lovelace-Benutzeroberfläche
+- Nubert-Subwoofer, über Bluetooth (nubert-sub)
 - Nuki erweitert
 - Nuki2
 - Nuss
@@ -175,8 +179,10 @@ Dies ist ein spezieller Adapter, der versucht, alle vom iobroker-Host aus erreic
 - VictronCerbo
 - Viessmann (via vcontrold)
 - Volumio
+- WattCycle-Batterien, über Bluetooth (wattcycle)
 - Wifilight
 - Drahtloser M-Bus (Amber Stick)
+- WitMotion-Sensoren: über Bluetooth gefunden, über USB ausgelesen (witmotion)
 - WLED
 - Yamaha
 - Yeelight
@@ -200,6 +206,15 @@ Dies ist ein spezieller Adapter, der versucht, alle vom iobroker-Host aus erreic
 
 Der Adapter pingt das Netzwerk der IP-Adresse des aktuellen Hosts (xyz1..255) an. Zusätzlich werden UPnP und mDNS zur IP-Adresserkennung verwendet.\
 &#x20;Falls nicht alle IPs gefunden werden, überprüfen Sie bitte, ob der iobroker-Benutzer ausführen kann. `/bin/ping` Sie können ausführen `sudo setcap cap_net_raw+p /bin/ping` um fehlende Funktionen/Berechtigungen hinzuzufügen.
+
+## Bluetooth
+
+Die Methode **ble** lauscht 30 Sekunden lang, was die Bluetooth-LE-Geräte in der Umgebung des Hosts senden, und schlägt die Adapter für die erkannten Geräte vor - mit deren MAC-Adresse, sofern der Adapter eine speichert.
+
+- Wenn eine Instanz von **ble-gateway** läuft, lauscht der Scan über diese: Das Gateway besitzt den Controller und teilt ihn mit allen Adaptern, die ihn anfordern.
+- Andernfalls öffnet der Scan den Controller des Hosts selbst (`hci0` unter Linux) mit dem optionalen Paket `@stoprocent/noble`, in einem eigenen Prozess - jedoch nur dann, wenn kein anderer Adapter diesen Controller belegt, da das Öffnen den Controller unter diesem Adapter zurücksetzt. js-controller 8 führt die Liste, wer ihn belegt; bei einer älteren Version zählen die laufenden Instanzen von ble, mopeka, victron-ble und wattcycle.
+- Unter Linux benötigt Node die Capability `cap_net_raw` dafür. Der ioBroker-Installer vergibt sie; nach einem Update von Node.js, das nicht über `iob nodejs-update` erfolgt ist, vergibt `iob fix` sie erneut.
+- Die Methode gehört nicht zu den Standardeinstellungen des geplanten Scans. Wählen Sie sie dort aus, wenn Sie sie verwenden möchten.
 
 ## Todo
 
@@ -239,9 +254,9 @@ Nach jedem abgeschlossenen Scan wird unten angezeigt, was gefunden wurde. `disco
 
 | Zustand     | Bedeutung                                                         |
 | ----------- | ----------------------------------------------------------------- |
-| `address`   | IP-Adresse oder serielle Schnittstelle                            |
+| `address`   | IP-Adresse, serielle Schnittstelle oder MAC-Adresse (Bluetooth)   |
 | `name`      | Hostname, mDNS-Name oder was auch immer das Gerät angekündigt hat |
-| `type`      | Wie es gefunden wurde: `ip`, `upnp`, `mdns`, `serial`, ...        |
+| `type`      | Wie es gefunden wurde: `ip`, `upnp`, `mdns`, `serial`, `ble`, ... |
 | `source`    | Die Methode, die dies gemeldet hat                                |
 | `suggested` | Die Adapter, die dieses Gerät erkannten                           |
 | `lastSeen`  | Zeitpunkt des Scans, der es gefunden hat                          |
@@ -258,6 +273,16 @@ Ihr Gerät wurde nicht gefunden? Wie Sie die Erkennung für einen Adapter hinzuf
 -->
 
 ## Changelog
+### 5.7.0 (2026-12-12)
+* (typhosj) Detect GoodWe inverters with the WiFi/LAN dongle 2.0 over Modbus TCP (port 502) when they stay silent on UDP 8899 (#527)
+* (GermanBluefox) New discovery method "ble": it listens 30 s to Bluetooth LE advertisements - through ble-gateway if one runs, else with the controller of the host when no other adapter holds it - and proposes ble (BTHome, Xiaomi, RuuviTag), wattcycle, homekit-controller, matter, easee, nubert-sub and witmotion for the devices it recognises
+* (GermanBluefox) Victron Cerbo GX: the address is proposed in `mqttHost`, where the adapter reads it, and a configured instance is recognised - it was `host`, so an existing instance got a second proposal
+* (GermanBluefox) A Shelly the user renamed is recognised whichever name it announces first: it answers with the given name and with its original `shelly...` one side by side, and only the first was looked at
+* (GermanBluefox) No more "extension" of a configured shelly, esphome, wled, sonoff, ipp, ... instance with every device the scan found: these adapters find their devices themselves, and applying it changed nothing - it only stood in the list and in the badge of the discovery button. A Matter device waiting to be commissioned is still offered next to a configured matter instance
+* (GermanBluefox) The device table names the proposed adapter for every device of a shared proposal (shelly, esphome, wled, sonoff, matter, the Bluetooth devices, ...) - it did only for the first one, the further devices were listed in the proposal but showed none
+* (GermanBluefox) The number of devices found is written once more at the end of the search, so that a method that reports its devices only at its end (ble) is not shown with none
+* (GermanBluefox) Updated packages, among them node-ssdp 6: the UPnP search runs with one client now, which also receives the announcements on port 1900, and ends with a warning when that port cannot be bound
+
 ### 5.6.0 (2026-11-26)
 * (GermanBluefox) Fixed crash of sma-em detection (addMembership EADDRINUSE) when several interfaces share the same IPv4 address (#513)
 * (@Schimi1983) Detect OpenDTU from its `_opendtu._tcp` mDNS announcement and propose one opendtu instance per OpenDTU, with its address filled in. The address is checked first, so an mDNS reflector never ends up as the OpenDTU's address
@@ -279,13 +304,6 @@ Ihr Gerät wurde nicht gefunden? Wie Sie die Erkennung für einen Adapter hinzuf
 * (SmarthomeElektroniker) Detect Miele@home appliances from their `_mieleathome._tcp` mDNS announcement and propose one miele-local instance for the household, with the appliance addresses in its device list
 * (AlanSRU) Detect Blustream presentation switchers, matrices and video-wall processors from their `STATUS` header on telnet port 23 and propose the blustream-mfp adapter with the matching device model
 * (djlex83) Detect the Möhlenhoff Alpha 2 floor heating base station from the `<TYPE>EZRCTRL…</TYPE>` of its `/data/static.xml` and propose the alpha2 adapter
-
-### 5.3.0 (2026-11-09)
-* (AlanSRU) Detect Sky Q and Sky+HD boxes from the greeting on their remote-control port 49160 and propose the sky-remote adapter
-* (AlanSRU) Detect Blackmagic ATEM switchers from their `_switcher_ctrl._udp` mDNS announcement and propose the blackmagic-atem adapter
-* (@GermanBluefox) The WLED detection no longer logs an error for every device with a single mDNS PTR record, finds a WLED that announces only its own service, and proposes one instance for all WLEDs, which is how the adapter works
-* (@GermanBluefox) The ping on Windows no longer reads `process.env`, which does not go with compact mode
-* (@GermanBluefox) `npm run test:integration` now runs every test file on Linux and macOS too - the shell had been expanding the pattern to `test/adapters` only
 
 ## License
 

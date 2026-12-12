@@ -85,11 +85,11 @@ ChargeManager calculates the charging current from numeric ioBroker states suppl
 
 The ChargeManager configuration page is organized in three blocks that follow the flow of the calculation. Options sit directly next to the object they belong to, fields that do not apply to the current selection are hidden, and every value field shows its unit:
 
-| Block               | Settings                                                                                                                                                                                                                                                         |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Surplus input**   | **Surplus source**; for _PV generation and house consumption_: solar power and home power consumption objects, each with its Negate option, and _Charger consumption is included_; for _Grid meter_: grid power object with Negate, Ack-only and maximum age [s] |
-| **Home battery**    | **Home battery mode**; unless _Disabled_: SoC object, SoC hysteresis [%] and maximum SoC age [s]; in _Battery priority_ also the maximum battery bonus [W]                                                                                                       |
-| **Surplus control** | Grid reserve power [W] and minimum ChargeManager current [A]                                                                                                                                                                                                     |
+| Block               | Settings                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Surplus input**   | **Surplus source**; for _PV generation and house consumption_: solar power and home power consumption objects, each with its Negate option, _Charger consumption is included_ and the optional **supply limit**; for _Grid meter_, or with the supply limit enabled: grid power object with Negate, Ack-only and maximum age [s]; with the supply limit also import threshold [W], import duration [min] and relax rate [W/min] |
+| **Home battery**    | **Home battery mode**; unless _Disabled_: SoC object, SoC hysteresis [%] and maximum SoC age [s]; in _Battery priority_ also the maximum battery bonus [W]                                                                                                                                                                                                                                                                      |
+| **Surplus control** | Grid reserve power [W] and minimum ChargeManager current [A]                                                                                                                                                                                                                                                                                                                                                                    |
 
 Select the **Surplus source** in the first block and configure the object IDs of the following states:
 
@@ -132,6 +132,19 @@ This is the same convention as the go-e API v2 (`pGrid < 0` = feeding the grid).
 
 The grid value always contains the power of the wallboxes, so ChargeManager always adds the measured wallbox power back (the option _Charger consumption is included_ is not used in this mode). A missing, non-numeric or too old grid value stops surplus charging, just like an invalid PV or consumption value. The adapter subscribes to the grid power state and uses its latest accepted value in every cycle.
 
+#### Supply limit
+
+With _PV generation and house consumption_ the calculated surplus can be more than the installation actually delivers: a hybrid inverter caps PV and battery together at its AC limit, the home battery has a discharge limit, or it is empty. The difference then comes from the grid, although the surplus looks sufficient. The optional **supply limit** (default off) detects this from the grid power and lowers the charging current.
+
+Enable **Supply limit** and select the **grid power** [W] object (import positive, export negative; Negate, Ack-only and maximum age work as described for the grid meter input). The PV generation and home power consumption objects stay the surplus source; the grid power is only used for the limit.
+
+- While a ChargeManager wallbox charges and the grid import stays above the **import threshold** [W] (default 150) for the **import duration** [min] (default 2), ChargeManager takes the total house draw minus the import as the supply limit. The duration keeps an inverter that needs a while to follow a charging start from teaching a limit; an existing limit is lowered after two cycles. Such a lowering can also be triggered by short clouds or load peaks; afterwards the limit only rises step by step at the configured relax rate (default 250 W/min).
+- The surplus is then capped at the supply limit minus the rest of the house load and the grid reserve. Several wallboxes share the limit in list order, a one-ampere drop is followed at once, and the automatic phase switching and the total current budget work on the capped value - a limit below the three-phase minimum switches a charge down to one phase instead of stopping it.
+- Without grid import the limit rises by the **relax rate** [W/min] (default 250) and is dropped once it no longer caps the wallboxes (their maximum current on three phases, or the total current budget if that is lower). It is also dropped when no wallbox is run by ChargeManager any more, and it is not kept across adapter restarts.
+- A missing, non-numeric or too old grid value counts as no grid import: the limit relaxes, surplus charging goes on.
+
+The supply limit is not used with the _Grid meter_ surplus source: there a grid import already lowers the surplus.
+
 #### Calculation
 
 ChargeManager uses the following calculation once per poll cycle:
@@ -153,6 +166,8 @@ available power =
 
 target current = floor(available power / 230 V / active phases)
 ```
+
+With _PV generation and house consumption_, the optional supply limit can cap the calculated available power (see [Supply limit](#supply-limit)).
 
 Six settings on the ChargeManager configuration page tune this calculation:
 
@@ -287,6 +302,7 @@ If you enjoyed this project – or are just feeling generous – consider buying
 
 ### **WORK IN PROGRESS**
 
+- (typhosj) ChargeManager: optional supply limit for the PV generation and house consumption surplus source (off by default). It lowers the charging current while the house draws from the grid although the calculated surplus looks sufficient, e.g. at the AC limit of a hybrid inverter or the discharge limit of the home battery, and reads the grid power object of the grid meter input (#930)
 - (HombachC) updated @iobroker/testing to 6.3.4
 - (HombachC) updated dependencies
 

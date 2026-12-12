@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.judoisoft/README.md
 title: ioBroker.judoisoft
-hash: YLB2QIxBJdKd+ZKMqmgfZHSWuRYVFSbzu5wVe4jUIQs=
+hash: XWsTcRnFR1PwuWjD1bhHWzrE4jvK7XH79kj3gVe/3Y0=
 ---
 ![Logo](../../../en/adapterref/iobroker.judoisoft/admin/judo.png)
 
@@ -32,6 +32,18 @@ Jedes Gerät hat sein eigenes Abfrageintervall und eigene Zugangsdaten. Geben Si
 
 `judoisoft.0.info.connection` folgt dem Standardgerät, sofern eines konfiguriert ist. Andernfalls meldet er, ob ein Gerät verbunden ist. Jedes weitere Gerät meldet seine eigene Verbindung unter `judoisoft.0.<device>.info.connection`.
 
+### Erweitertes Lesen (experimentell)
+
+Aktivieren Sie im Gerätemanager die Option **Erweitertes Lesen (experimentell)** für ein Gerät im REST-API-Modus, um zusätzliche Telemetriedaten abzufragen. Die Option ist standardmäßig deaktiviert und nutzt die nicht dokumentierte Schnittstelle des Konnektivitätsmoduls. Welche Werte verfügbar sind, hängt vom Gerätetyp ab:
+
+- **Ventilposition** (`WaterStopStatus` und `WaterStop`) und **Batteriekapazität** in Prozent (`Battery`) sind für i-soft safe / SAFE+ (`0x33`, `0x56`, `0x57`) und i-soft K SAFE+ (`0x42`, `0x51`, `0x67`) verfügbar.
+- **Regenerationsstatus und Gesamtanzahl** (`RegenerationActive` und `RegenerationCount`) sind für diese sechs Typen sowie für SOFTwell KP (`0x62`) und die Typen `0x32`, `0x53`, `0x6C`, `0x43`, `0x50`, `0x54`, `0x37`, `0x55`, `0x4E` und `0x4F` verfügbar.
+- **Stunden bis zur Wartung** (`MaintenanceHours`) sind für alle oben genannten Typen sowie für i-dos eco (`0x41`) verfügbar.
+
+Der Kanal `AdvancedRead` enthält Expertenzustände für die vom Gerät unterstützten Rohdaten.
+
+Die Antwortformate sind experimentell. Ein fehlgeschlagenes Lesen oder eine Antwort mit unerwarteter Länge lässt die entsprechenden Werte unverändert. Ein HTTP-Fehler 401, 403 oder 404 setzt das erweiterte Lesen für die gesamte Adapter-Instanz aus, bis diese neu gestartet wird.
+
 ### MCP und Agenten-Hilfe
 
 Der Adapter macht `common.supportedMessages.help` bekannt. Agenten wie pi-agent können `adapter_help` verwenden, um die Datenpunktpfade, Telemetrie und Steuerungen für jedes konfigurierte Gerät zu ermitteln. Skripte können dieselbe Hilfe über den ioBroker-Nachrichtenbus abfragen. Ersetzen Sie `judoisoft.0` durch die Instanz, die Sie abfragen möchten.
@@ -43,9 +55,9 @@ sendTo('judoisoft.0', 'help', {}, response => log(response.help));
 Die schreibgeschützte Antwort enthält eine `help`-Zeichenkette und ein `commands`-Array mit `{ command: 'help', write: false }`. Gerätesteuerungen verwenden Datenpunkt-Schreibvorgänge mit `ack: false`.
 
 ## Changelog
+### 1.2.0 (2026-12-11)
 
-### **WORK IN PROGRESS**
-
+- Add opt-in experimental REST polling of valve position, regeneration, maintenance hours and battery for i-soft safe / SAFE+ and i-soft K SAFE+, regeneration and maintenance hours for SOFTwell KP (`0x62`) and other supported types, and maintenance hours for i-dos eco (`0x41`). (#217)
 - Manage multiple JUDO devices in one instance through ioBroker Device Manager. Each device has its own cloud, local, or REST API connection settings and polling interval.
 - Import existing settings automatically as an editable default device. It keeps root-level IDs such as `judoisoft.0.Date`. Additional devices use IDs such as `judoisoft.0.workshop.Date`.
 - Require ioBroker Admin 7.8.20 or newer.
@@ -66,15 +78,6 @@ Die schreibgeschützte Antwort enthält eine `help`-Zeichenkette und ein `comman
 - Fix issues detected by repository checker
 - Derive `info.connection` from the active mode (local REST vs cloud) - #212
 - Cloud login takes precedence over REST API when both are enabled
-
-### 1.1.3 (2026-07-18)
-
-- (copilot) Adapter requires node.js >= 22 now
-- (iobroker-bot) Adapter requires node.js >= 20 now.
-- (@SimonFischer04) support rest-api (#143). closes #32, closes #82
-- (@arteck, @SimonFischer04) (dependency) bump / cleanups
-- (@SimonFischer04) Migration to ESLint 9 and @iobroker/eslint-config. #114
-- (@SimonFischer04) Migrate admin config to ioBroker jsonConfig. Closes #55
 
 ### Older entries
 See CHANGELOG_OLD.md

@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.ble/README.md
 title: ioBroker.ble
-hash: 6vfTJk0uo9H85Ye/hT2FfEuNsTnWWyJqIXvLLOqTdfs=
+hash: xChQCE08flKdbJb1QjajwfmFATiqX/pKFNm+aZ1twcQ=
 ---
 ![Тестирование и выпуск](https://github.com/iobroker-community-adapters/ioBroker.ble/actions/workflows/test-and-release.yml/badge.svg)
 ![Количество установок](https://iobroker.live/badges/ble-stable.svg?break_cache=1)
@@ -45,7 +45,7 @@ sudo setcap cap_net_raw+eip $(eval readlink -f `which node`)
 
 ### Сканирование на другом компьютере
 
-Процесс сканирования адаптера может работать как сервер на другом компьютере с Bluetooth, например на Raspberry Pi, который находится ближе к устройствам. Скопируйте [`bin/blerp.js`](https://github.com/AlCalzone/ioBroker.ble/blob/master/bin/blerp.js) из этого репозитория на тот компьютер, установите рядом библиотеку Bluetooth и запустите его:
+Процесс сканирования адаптера может работать как сервер на другом компьютере с Bluetooth, например на Raspberry Pi, который находится ближе к устройствам. Скопируйте [`bin/blerp.js`](https://github.com/iobroker-community-adapters/ioBroker.ble/blob/master/bin/blerp.js) из этого репозитория на тот компьютер, установите рядом библиотеку Bluetooth и запустите его:
 
 ```bash
 npm install @stoprocent/noble
@@ -79,7 +79,7 @@ node blerp.js --listenPort 8734 --hciDevice 0
 	Placeholder for next release:
 	### __WORK IN PROGRESS__
 -->
-### 0.15.0 (2026-12-11)
+### 1.0.0 (2026-12-11)
 - (copilot) Adapter requires js-controller >= 7.2.5 now
 - (copilot) Adapter requires admin >= 8.3.5 now
 - (copilot) Adapter requires Node.js >= 22.19.0 now

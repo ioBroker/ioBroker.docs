@@ -4,14 +4,14 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.cloud/README.md
 title: облачный адаптер ioBroker
-hash: xszmW+E0YWADNBq80MTgRrTglgnitPpQZYA5c6Ndeig=
+hash: qLih2v3wxJk69ca83PXSLnHGLeu4pNhbR3fV+dChAns=
 ---
 ![Логотип](../../../en/adapterref/iobroker.cloud/admin/cloud.png)
 
 ![Количество установок](https://iobroker.live/badges/cloud-stable.svg)
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.cloud.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.cloud.svg)
-![НПМ](https://nodei.co/npm/iobroker.cloud.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.cloud.png?downloads=true)
 
 # облачный адаптер ioBroker
 
@@ -44,6 +44,12 @@ hash: xszmW+E0YWADNBq80MTgRrTglgnitPpQZYA5c6Ndeig=
 Если вы разрешите административный доступ, и в веб-экземпляре будет другой пользователь, отличный от пользователя, управляющего веб-экземпляром, администратор будет иметь только права пользователя веб-экземпляра. В этом случае адаптер запишет предупреждение в журнал.
 
 Пользователи с ограниченными правами не проверяются на каждое отдельное событие изменения: если такой пользователь может подписываться на состояния или объекты, он получает изменения всего, что соответствует шаблону, как и на любом другом веб-сокете ioBroker.
+
+### jarvis
+
+Только на ioBroker.pro. Если в «Allow jarvis access» выбран экземпляр, страницы jarvis в облаке достигают jarvis на этой установке: для каждого браузера адаптер открывает соединение с сокетом jarvis на этой машине (порт 8400 + номер экземпляра или порт сокета, заданный в jarvis; при TLS - если у jarvis есть сертификаты) и передаёт сообщения дальше, не читая их.
+
+Сам jarvis пользователей не проверяет: тот, кто открывает jarvis через облако, получает все его права. Облако пропускает только владельца аккаунта и посетителей, которым разрешено использовать admin.
 
 ### Разрешить использование самоподписанных сертификатов
 
@@ -121,7 +127,7 @@ ssh -J <email>@iobroker.pro pi@localhost
 
 `-L 8081:localhost:8081` туннелирует административный интерфейс. `scp` /`sftp` копирование файлов и так далее. UDP не передается (поэтому для KNXnet/IP по UDP требуется шлюз с поддержкой TCP или VPN).
 
-При запуске адаптер проверяет, доступен ли SSH-сервер. `127.0.0.1:22` и публикует результат в штат&#x435;** `info.sshAvailable` ** На странице настроек это состояние отображается в режиме реального времени: если SSH-сервер не найден (или учетная запись не является профессиональной), отображается подсказка, и **настройки удаленной оболочки полностью скрываются** , поэтому они появляются только тогда, когда их включение позволяет фактически получить доступ к оболочке.
+При запуске адаптер проверяет, доступен ли SSH-сервер на `127.0.0.1:22`, и публикует результат в состоянии ** `info.sshAvailable` **. Страница настроек читает это состояние в реальном времени: если SSH-сервер не найден (или аккаунт не pro), она показывает подсказку и **полностью скрывает настройки удалённой оболочки**, поэтому они появляются только тогда, когда их включение действительно может дать доступ к оболочке.
 
 ## Android-приложение
 
@@ -140,6 +146,16 @@ ssh -J <email>@iobroker.pro pi@localhost
 -->
 
 ## Changelog
+### 7.1.1 (2026-12-12)
+* (@GermanBluefox) 7.1.0 was not published: its tests could not set up js-controller 8, which has no install script any more. The tests use @iobroker/testing 6.3.4 now, which does it
+
+### 7.1.0 (2026-12-12)
+* (@GermanBluefox) jarvis via the cloud (only pro): the new setting "Allow jarvis access" chooses the jarvis instance, and the adapter passes the messages of jarvis in the cloud to its socket on this machine. A cloud without jarvis does not use it. Before, jarvis in the cloud tried to reach port 8400 of the cloud and did not connect
+
+### 7.0.0 (2026-11-28)
+* (@GermanBluefox) (breaking) The adapter speaks only socket.io 4, with every address: `https://` and `wss://` name the same now. The clouds iobroker.net and iobroker.pro and their first address (port 10555) speak socket.io 4 and 1.7. socket.io-client 1.7 with its old dependencies is gone, and with it the way back to socket.io 1.7 when socket.io 4 could not be reached. An own cloud has to speak socket.io 4
+* (@GermanBluefox) An address with the scheme in upper case (e.g. `HTTPS://iobroker.pro:10555`) is connected with TLS. Before, socket.io-client 4 took it for no TLS on port 80
+
 ### 6.4.0 (2026-11-15)
 * (@GermanBluefox) Prepared the switch to socket.io 4: a cloud address with `wss://` is connected with socket.io 4. If it cannot be reached, the adapter goes back to the current cloud
 * (@GermanBluefox) A cloud address counts as one of ioBroker.pro if it contains "iobroker.pro", whatever protocol and port it names. Before, only `https://iobroker.pro:<port>` did, so a pro key with `wss://iobroker.pro:<port>` was sent to `https://iobroker.pro:10555`
@@ -148,18 +164,6 @@ ssh -J <email>@iobroker.pro pi@localhost
 
 ### 6.3.0 (2026-11-09)
 * (@GermanBluefox) Commands from the cloud run as the "access as" user of the web instance and no longer always as admin. If this user is restricted, the pages of web and admin only have its rights via cloud
-
-### 6.2.11 (2026-10-16)
-* (@GermanBluefox) The adapter is stopped with `terminate()` only, `process.exit()` is no longer used (compact mode)
-* (@GermanBluefox) Added the missing translations and the Ukrainian words for the blockly block
-* (@GermanBluefox) Corrected the responsive sizes of the settings dialog
-* (@GermanBluefox) Removed the unused dependency `cookie-parser`
-
-### 6.2.10 (2026-10-14)
-* (@GermanBluefox) Corrected the loading of materialized configurations on ioBroker.pro
-
-### 6.2.8 (2026-10-12)
-* (@GermanBluefox) The states `alive` and `onScreen` of an app device are corrected to type boolean if an earlier version created them as string, so values written to them are no longer refused
 
 ## License
 The MIT License (MIT)

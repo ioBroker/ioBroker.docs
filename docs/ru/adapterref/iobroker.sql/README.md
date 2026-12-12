@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.sql/README.md
 title: ioBroker.sql
-hash: 1eyyNyXs/LjHdZhc90bPxTEPPEMnkvYohQqqDHgjsbs=
+hash: hMzXruHDfH/OADoSwAJrQBcjwbdgbfKYJpgadKUDx0A=
 ---
 ![Логотип](../../../en/adapterref/iobroker.sql/admin/sql.png)
 
@@ -24,9 +24,14 @@ hash: 1eyyNyXs/LjHdZhc90bPxTEPPEMnkvYohQqqDHgjsbs=
    - **SQLite**: ничего устанавливать не нужно, история хранится в одном файле на компьютере с ioBroker. Подходит для нескольких десятков датапоинтов.
    - **MySQL в Docker**: если Docker работает на компьютере с ioBroker, включите _Use self-hosted MySQL in Docker_. Адаптер сам создаст контейнер и заполнит параметры подключения.
    - **Собственный сервер базы данных** (MySQL/MariaDB, PostgreSQL, MS SQL, а также сервер у вашего веб-хостинга): создайте пользователя для ioBroker (см. [советы по установке базы данных](#database-installation-tips)) и введите хост, имя пользователя и пароль.
-2. Нажмите **Test connection**, затем сохраните настройки. Адаптер сам создаст базу данных и её таблицы.
-3. **Включите запись для датапоинта**: в админке перейдите на вкладку _Objects_, нажмите значок шестерёнки в конце строки датапоинта, откройте раздел _sql.0_, включите _Enabled_ и сохраните. Настройки на вкладке _Default settings_ экземпляра там уже заполнены.
-4. **Просмотр данных**: по тому же значку шестерёнки отображаются сохранённые значения в виде таблицы и графика, вкладка _Data browser_ экземпляра показывает их все, а графики в vis (например, с адаптером Flot или eCharts) читают данные отсюда.
+2. Нажмите **Тест подключения**, затем сохраните. Адаптер сам создаст базу данных и её таблицы
+   (подробнее: [Настройки подключения](#connection-settings)).
+3. **Включение журналирования для точки данных**: в админке перейдите в _Объекты_, нажмите значок шестерёнки в конце
+   строки нужной точки данных, откройте раздел _sql.0_, включите _Включено_ и сохраните. Настройки
+   на вкладке _Настройки по умолчанию_ экземпляра уже подставлены туда (см. [Настройки по умолчанию](#default-settings)).
+4. **Просмотр данных**: тот же значок шестерёнки показывает сохранённые значения в виде таблицы и графика, вкладка
+   _Просмотр данных_ экземпляра выводит их все (см. [Просмотр данных и экспорт](#data-browser-and-export)), а
+   графики в vis (например, с адаптером Flot или eCharts) читают их отсюда.
 
 Каждая настройка сопровождается коротким пояснением под полем. В разделах ниже они описаны подробнее.
 
@@ -37,6 +42,7 @@ hash: 1eyyNyXs/LjHdZhc90bPxTEPPEMnkvYohQqqDHgjsbs=
 - **Unix-сокет** (только для MySQL): путь к локальному Unix-сокету, например. `/var/run/mysqld/mysqld.sock` При установке этого параметра адаптер подключается через данный сокет и игнорирует параметры Host и Port, которые скрыты. Это полезно, когда сервер работает на той же машине — это быстрее, чем TCP — и это единственный способ получить доступ к базе данных на хосте Docker из контейнера в сети macvlan.
 - **Port**: порт сервера SQL. Оставьте поле пустым или укажите 0, чтобы использовать стандартный порт базы данных.
 - **Имя базы данных** : Имя базы данных. Брокер io по умолчанию
+- **Вход с использованием системных учётных данных**: вместо ввода имени пользователя и пароля здесь выберите логин, сохранённый централизованно в админке в разделе Настройки → Учётные данные (admin 7.9 или новее; в списке показаны учётные данные категории _Custom_). Адаптер считывает и расшифровывает его при запуске; если он изменён там, экземпляр перезапускается с новым логином. Если учётные данные удалены или не являются логином, адаптер не подключается. Не используется с SQLite и с контейнером MySQL в Docker. _Тест подключения_ тоже использует его, но только при запуске из админки.
 - **Пользователь** : Имя пользователя для SQL. Должен существовать в базе данных.
 - **Пароль** : Пароль для SQL. Он хранится в зашифрованном виде в ioBroker.
 - **Подтверждение пароля** : Просто повторите пароль здесь.
@@ -45,7 +51,9 @@ hash: 1eyyNyXs/LjHdZhc90bPxTEPPEMnkvYohQqqDHgjsbs=
 - **Разрешить параллельные запросы** : разрешить одновременные SQL-запросы к базе данных.
 - **Вкладка «Статистика»** : отображает все идентификаторы в базе данных с указанием типа хранения, статуса (зарегистрировано / отключено / состояние удалено), количества значений, предполагаемого размера и охватываемого временного диапазона. Кнопка **«Очистка»** сначала показывает, что будет удалено, и удаляет это только после подтверждения. Состояния, которые все еще существуют, но в которых просто отключено логирование, исключаются, если вы не установите флажок, поскольку их история все еще доступна и может потребоваться.
 - **Не создавать базу данных** : Активируйте эту опцию, если база данных уже создана (например, администратором), а у пользователя ioBroker недостаточно прав для ее создания.
+- **Окно записи (мс)**: только для PostgreSQL, по умолчанию 0. При значении 0 каждое значение записывается сразу, как раньше. При, например, 500 значения всех точек данных собираются в течение 500 мс и записываются одной транзакцией, так что 70 значений в секунду дают 2 коммита вместо 70: значительно меньше дискового ввода-вывода и износа. При окне точка данных, у которой «Значений в ОЗУ на точку данных» равно 0, тоже ждёт окна; она записывается раньше, если значений накопилось больше этого параметра (если он больше 0) или больше 500. Чтение видит собранные значения, а при обычной остановке они записываются. Если адаптер или хост падает, значения за время до одного окна теряются. Если транзакция завершилась ошибкой, каждая точка данных записывается отдельно, как и без окна. Окно не меньше 100 мс и не больше 60000 мс (одной минуты); меньшее или большее значение подтягивается к этим границам.
 - **Снижение отказоустойчивости коммитов PostgreSQL** : только для PostgreSQL, по умолчанию отключено. Запускает собственные соединения адаптера с `synchronous_commit=off` Таким образом, операция фиксации больше не ожидает, пока журнал предварительной записи будет записан на диск. Это значительно снижает операции ввода-вывода и износ диска, например, на SD-картах и потребительских SSD-накопителях. Если сервер PostgreSQL выйдет из строя, значения, хранящиеся в последние несколько сотен миллисекунд, могут быть потеряны; в отличие от `fsync=off` Данная настройка не может привести к повреждению базы данных. Другие клиенты того же сервера не затронуты.
+- **Агрегация в PostgreSQL**: только для PostgreSQL, по умолчанию выключено. Для `getHistory` числовой точки данных с агрегатом `min`, `max`, `minmax`, `average` или `total` база данных выполняет основную тяжёлую работу: для каждого интервала она передаёт только первое, последнее, наименьшее и наибольшее значения или сумму и количество значений. Адаптер вычисляет ответ из них, как и раньше, поэтому результат тот же; график за большой период больше не передаёт адаптеру каждое сохранённое значение. Остальные агрегаты по-прежнему вычисляются адаптером.
 
 ## Настройки по умолчанию
 
@@ -80,6 +88,22 @@ hash: 1eyyNyXs/LjHdZhc90bPxTEPPEMnkvYohQqqDHgjsbs=
 ALTER TABLE [iobroker].dbo.datapoints ALTER COLUMN name nvarchar(255) COLLATE Latin1_General_100_CS_AS_SC;
 ALTER TABLE [iobroker].dbo.sources ALTER COLUMN name nvarchar(255) COLLATE Latin1_General_100_CS_AS_SC;
 ALTER TABLE [iobroker].dbo.ts_string ALTER COLUMN val nvarchar(max);
+```
+
+Числа: таблицы, которые создаёт адаптер, теперь хранят числа с точностью около 15 знаков. Более старые таблицы сохраняют около 7 знаков, например показание счётчика `12345.678` возвращается как `12345.677734375`. Существующие таблицы автоматически не меняются. Чтобы их преобразовать: остановите экземпляр SQL, сделайте резервную копию базы данных и выполните эти команды (замените `iobroker` на имя вашей базы данных). Они перезаписывают обе таблицы, что занимает время и блокирует таблицы на большой базе данных. **Уже сохранённые значения остаются округлёнными** (например, всё ещё `12345.677734375`); полную точность сохранят только значения, записанные после преобразования.
+
+```sql
+ALTER TABLE [iobroker].dbo.ts_number ALTER COLUMN val FLOAT;
+ALTER TABLE [iobroker].dbo.ts_counter ALTER COLUMN val FLOAT;
+```
+
+### PostgreSQL:
+
+Числа: таблицы, которые создаёт адаптер, теперь хранят числа с точностью около 15 знаков. Более старые таблицы сохраняют около 7 знаков, например показание счётчика `1234567.89` возвращается как `1234567.9`. Существующие таблицы автоматически не меняются. Чтобы их преобразовать: остановите экземпляр SQL, сделайте резервную копию базы данных, подключитесь к базе данных адаптера и выполните эти команды (PostgreSQL 12 или новее). Они перезаписывают обе таблицы, что занимает время и блокирует таблицы на большой базе данных. **Уже сохранённые значения остаются округлёнными** (например, всё ещё `1234567.9`); полную точность сохранят только значения, записанные после преобразования. Команды намеренно преобразуют через текст: простое `ALTER COLUMN val TYPE DOUBLE PRECISION` показало бы сохранённые значения с их двоичными хвостами, например `12345.678` как `12345.677734375`.
+
+```sql
+ALTER TABLE ts_number ALTER COLUMN val TYPE DOUBLE PRECISION USING val::text::double precision;
+ALTER TABLE ts_counter ALTER COLUMN val TYPE DOUBLE PRECISION USING val::text::double precision;
 ```
 
 ### SQLite:
@@ -690,29 +714,26 @@ cd src-admin && npm start   # development server on http://localhost:4173
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 4.9.0 (2026-12-10)
+* (@GermanBluefox) The database login can be taken from the system credentials (admin 7.9 or newer: Settings → Credentials) instead of user and password in the instance settings
+* (@DutchmanNL) PostgreSQL: new opt-in setting "Aggregate in PostgreSQL". A `getHistory` of one numeric datapoint with `min`, `max`, `minmax`, `average` or `total` gets per interval only the values that decide it, or their sum and number, from the database instead of every stored value. The answer stays the same (#516)
+* (@DutchmanNL) PostgreSQL: new opt-in setting "Write window (ms)" collects the values of all datapoints for that time and writes them in one transaction instead of one per value, which strongly reduces commits and disk I/O. 0 (the default) keeps the current behaviour (#516)
+
+### 4.8.4 (2026-12-08)
+* (@Schimi1983) With *log changes only*, a relog interval and a block time, a change back to the previous value after a relog is no longer lost; a counter no longer reports a wrong type while the type of a new datapoint is not known yet (#587)
+
+### 4.8.3 (2026-12-06)
+* (@GermanBluefox) Updated packages: the database drivers `mssql` 12.8 and `mysql2` 3.26, `@iobroker/plugin-docker` 1.4, and the libraries of the data browser in the settings
+* (@Schimi1983) PostgreSQL and MS SQL: new tables store numbers with about 15 digits instead of 7 (`DOUBLE PRECISION` / `FLOAT` instead of `REAL`), so meter readings are no longer rounded; the README explains how to convert existing tables (#587)
+
+### 4.8.2 (2026-12-04)
+* (@GermanBluefox) js-controller 8 no longer lists the port of the database server as a port used by the instance: the adapter only connects to it. Listed are the ports of the MySQL and phpMyAdmin containers, if they are enabled
 * (@Schimi1983) Settings: every setting has a short explanation below its field; the README starts with a short guide for beginners. Port limit 65535, a `getHistory` for a datapoint that was never logged no longer logs a warning (#587)
 
 ### 4.8.1 (2026-11-28)
 * (@Schimi1983) While the database is not reachable, the values are kept for the next write without trying a new connection for every value, and without an error line per value; writes waiting for a connection no longer stay in memory until the database is back. The regular flush of the buffers and the stop use at most 10 connections at once instead of up to 100 (#587)
 * (@Schimi1983) Fewer lost values in special setups: PostgreSQL restarts (`57P01`, `57P03`, ...) and aborted connections count as connection errors, so the values are kept for the next write; SQLite waits up to 5 s instead of 1 s for a file that another program has locked; the PostgreSQL database name keeps its upper case letters and may contain `-`; an MS SQL server given as IPv6 address works, with a port in brackets: `[2001:db8::1]:1433` (#587)
 * (@GermanBluefox) PostgreSQL: a connection whose session the server ended (e.g. terminated by an administrator, server restart) is no longer put back into the pool, so the next statement no longer fails once with "Connection terminated unexpectedly"
-
-### 4.8.0 (2026-11-28)
-* (@DutchmanNL) PostgreSQL: an aggregated `getHistory` of one datapoint reads the rows in batches of 2000 (pg-cursor) and aggregates them batch by batch, instead of holding the whole range in memory first. The answer stays the same; without pg-cursor, with pg-native, and for `integralTotal` the values are read as before (#516)
-* (@Schimi1983) MS SQL: new tables store names and string values as Unicode (`nvarchar`, `N'...'`), so Cyrillic letters or emojis no longer become `?`, and the names compare case-sensitively. The database name is put in brackets, so a name like `io-broker` works. Existing tables are not changed; the README explains how to convert them (#588)
-* (@Schimi1983) Faster start with many datapoints: the first value of each datapoint no longer waits 50 ms in the type lookup, and debug texts with the value are only built when debug logging is on (#587)
-
-### 4.7.0 (2026-11-23)
-* (@GermanBluefox) Fixed: getHistory checks the range of `percentile` (0-100) and `quantile` (0-1) only for these aggregates (misplaced parentheses in the check)
-* (@GermanBluefox) Added the standard commands of the shared catalog: history.aggregate (one number for a period: min, max, avg, sum, count, delta, first, last, integral, duration) and history.lastChange; getHistory is marked as history.getHistory
-
-### 4.6.0 (2026-11-19)
-* (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
-
-### 4.5.1 (2026-11-17)
-* (@Schimi1983) "Clean up" no longer deletes the history of datapoints that are logged under an alias name, and stops with an error instead of deleting everything when the object database cannot be read (#587)
-* (@Schimi1983) MySQL/MariaDB: new tables use `utf8mb4`, so values, IDs and sources with emojis are stored instead of failing, and the names compare case-sensitively (`utf8mb4_bin`), also in a database created by a hoster. Existing tables are not changed; the README explains how to convert them (#588)
 
 ## License
 

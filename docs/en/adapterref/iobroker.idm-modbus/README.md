@@ -72,8 +72,10 @@ A live picture of your plant on a web page, drawn from the values the adapter re
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 0.2.5 (2026-12-12)
 
+- (SeaSpotter) statistics: a compressor run that begins while the operating mode is defrost is no longer counted as a start or a short run (the Navigator 10 stops the compressor for the defrost reversal and runs it about five minutes in defrost); its operating hours still count
+- (SeaSpotter) web interface: negative counter readings (statistics totals and periods, system information) are ignored
 - (SeaSpotter) new states `info.unreachable` and `web.unreachable` (role `indicator.maintenance.unreach`), always the inverse of `info.connection` and `web.connected`, so that vis and iot recognise the heat pump or the web interface as offline; the existing states stay
 - (SeaSpotter) dependencies: modbus-connect 5.0.9, @iobroker/types 8, @types/node 24.19.5
 

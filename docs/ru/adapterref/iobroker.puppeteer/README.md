@@ -3,15 +3,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.puppeteer/README.md
 title: ioBroker.puppeteer
-hash: 2drb/FmQEDurvwCVGhf47Gh8fn/mmCuNT16mC+sb9OA=
+hash: 2gY6zPaMdCKgchwas3gCMclU0eIbqWGzPa32CedXwn4=
 ---
 ![Логотип](../../../en/adapterref/iobroker.puppeteer/admin/puppeteer.png)
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.puppeteer.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.puppeteer.svg)
 ![Количество установок](https://iobroker.live/badges/puppeteer-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/puppeteer-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.puppeteer.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/puppeteer-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.puppeteer.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/foxriver76/ioBroker.puppeteer/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.puppeteer
@@ -215,10 +215,10 @@ curl -X 'GET' \
 
 Рекомендуемые готовые селекторы:
 
-| Панель управления         | Селектор                                                                                        |
-| ------------------------- | ----------------------------------------------------------------------------------------------- |
-| ioBroker vis 1            | `#vis_container .vis-view`                                                                      |
-| ioBroker vis-2            | `#materialUI`                                                                                   |
+| Панель управления         | Селектор                                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| ioBroker vis 1            | `#vis_container .vis-view`                                                                       |
+| ioBroker vis-2            | `#materialUI`                                                                                    |
 | Домашний помощник Лавлейс | `home-assistant-main` (и по желанию) `hui-view ha-card` (после того, как карты будут отображены) |
 | Графана                   | `.panel-content` или `.dashboard-container`                                                      |
 
@@ -230,6 +230,95 @@ curl -X 'GET' \
 http://<web-ip>:8082/puppeteer/?url=http://homeassistant.local:8123/lovelace/0&waitUntil=load&waitForSelector=hui-view&waitForTimeout=300
 ```
 
+## Профили E-Paper
+
+Электронные бумажные дисплеи с батарейным питанием (например, ESP32 с панелью 7.5") не должны бодрствовать несколько секунд, пока строится вид vis-2. В профилях E-Paper адаптер **заранее** отрисовывает страницы по расписанию и хранит изображения в своём файловом хранилище. Дисплей лишь загружает готовое изображение и снова засыпает.
+
+Настройте профили в настройках экземпляра, на вкладке **E-Paper**:
+
+| Параметр                           | Значение                                                                                                                                                                                                         |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Активный                           | Неактивные профили не отрисовываются, но сохраняют свои объекты и последнее изображение                                                                                                                          |
+| Имя                                | Буквы, цифры, `_` и `-`. Часть ссылки и ID объектов                                                                                                                                                              |
+| URL страницы                       | Абсолютный URL http(s), например `http://192.168.1.2:8082/vis-2/?main#EPaper`. Открывается собственным браузером адаптера, поэтому должен быть доступен с хоста ioBroker без входа в систему                     |
+| Ширина / Высота                    | Размер дисплея в пикселях: изображение имеет ровно этот размер                                                                                                                                                   |
+| Формат                             | PNG или JPEG (с качеством)                                                                                                                                                                                       |
+| Страница считается загруженной при | `load` для vis, vis-2, Lovelace и Grafana (см. [Советы](#tips-for-live-data-dashboards-vis--vis-2--lovelace--grafana))                                                                                           |
+| Ожидание селектора                 | Необязательный CSS-селектор, который появляется только после отрисовки данных                                                                                                                                    |
+| Дополнительное ожидание (мс)       | Время, которое виджетам и диаграммам нужно для завершения отрисовки после появления страницы и селектора                                                                                                         |
+| Расписание                         | Каждые _n_ минут или шаблон CRON, например `*/10 6-22 * * *` (каждые 10 минут с 6:00 до 22:50)                                                                                                                   |
+| URL изображения                    | Показывается, но не задаётся: ссылка, по которой дисплей загружает изображение, с кнопкой для копирования в прошивку. Обновляется вместе с именем и форматом по мере ввода; отображается, пока экземпляр запущен |
+
+Над профилями поле **Адрес веб-сервера для дисплеев** необязательно. Если оно пустое, адрес берётся из веб-экземпляра (`webInstance`; при значении "all" предпочтительнее работающий экземпляр http, так как ESP32 загружает http с гораздо меньшими затратами) и из адресов его хоста, сначала частные адреса LAN. Введите его, например `http://192.168.1.2:8082`, если ioBroker работает в Docker или за обратным прокси, а дисплеи обращаются к нему по другому адресу.
+
+Каждый профиль отрисовывается один раз при запуске адаптера, а затем по своему расписанию. Поскольку отрисовка происходит в фоновом режиме, щедрое время ожидания не расходует ресурсы дисплея.
+
+### Получение изображения
+
+Веб-расширение (см. выше) отдаёт изображения. В диалоге настроек показана полная ссылка каждого профиля, она также хранится в состоянии `url`, а журнал называет её при запуске адаптера:
+
+```
+http://<web-ip>:8082/puppeteer/epaper/<name>.png    (or .jpg, or without extension)
+http://<web-ip>:8082/puppeteer/epaper/              list of the active profiles with their links
+```
+
+Изображение отдаётся сразу из хранилища, ничего не отрисовывается по запросу. Ответ содержит:
+
+- `ETag` - передайте его в `If-None-Match`, и пока изображение не изменилось, вы получите `304 Not Modified`. Тогда дисплей может пропустить медленное и энергоёмкое обновление панели.
+- `X-Next-Update` - секунды до ожидаемого следующего изображения (следующая запланированная отрисовка плюс длительность последней). Отсутствует, если адаптер не запущен.
+- `Cache-Control: no-cache`
+
+Если в веб-экземпляре включена аутентификация, дисплей должен входить в систему так же, как для любой другой ссылки этого экземпляра.
+
+### Штаты
+
+Для каждого профиля адаптер создаёт `puppeteer.0.epaper.<name>.*`:
+
+| Состояние    | Значение                                                              |
+| ------------ | --------------------------------------------------------------------- |
+| `url`        | Ссылка на изображение для дисплея                                     |
+| `render`     | Кнопка: отрисовать сейчас, например из скрипта при изменении значения |
+| `lastRender` | Время последней успешной отрисовки                                    |
+| `nextRender` | Время следующей запланированной отрисовки                             |
+| `duration`   | Длительность последней отрисовки в мс                                 |
+| `error`      | Ошибка последней отрисовки, пусто, если она прошла успешно            |
+
+Неизменившееся изображение не записывается повторно, что бережёт SD-карту Raspberry Pi.
+
+### Пример: ESP32 (Arduino)
+
+```cpp
+#include <WiFi.h>
+#include <HTTPClient.h>
+
+RTC_DATA_ATTR char etag[48] = "";  // survives deep sleep
+
+void setup() {
+    WiFi.begin("ssid", "password");
+    while (WiFi.status() != WL_CONNECTED) delay(100);
+
+    HTTPClient http;
+    http.begin("http://192.168.1.2:8082/puppeteer/epaper/kitchen.png");
+    const char *headers[] = {"ETag", "X-Next-Update"};
+    http.collectHeaders(headers, 2);
+    if (etag[0]) http.addHeader("If-None-Match", etag);
+
+    int code = http.GET();
+    if (code == 200) {
+        // draw http.getStream() on the panel, e.g. with a PNG decoder and GxEPD2
+        strlcpy(etag, http.header("ETag").c_str(), sizeof(etag));
+    }
+    // 304: the picture on the panel is still current, no refresh needed
+    uint32_t seconds = http.header("X-Next-Update").toInt();
+    http.end();
+
+    esp_sleep_enable_timer_wakeup((uint64_t)(seconds ? seconds + 5 : 900) * 1000000ULL);
+    esp_deep_sleep_start();
+}
+
+void loop() {}
+```
+
 ## Кредиты
 
 Создание этого адаптера было бы невозможно без замечательной работы @foxriver67 ( <https://github.com/foxriver76> ), который создал его до предыдущих релизов.
@@ -239,28 +328,26 @@ http://<web-ip>:8082/puppeteer/?url=http://homeassistant.local:8123/lovelace/0&w
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.2.0 (2026-12-06)
+- (@GermanBluefox) Added E-Paper profiles: pages (e.g. vis-2 views) are rendered in advance on an interval or CRON schedule and served by the web extension at once, with ETag/304 and a hint when the next image is due. The settings show the link of every image, ready to copy
+
+### 1.1.3 (2026-12-06)
+- (@GermanBluefox) Updated puppeteer to 26.0.0 (Chrome 158)
+- (@GermanBluefox) Updated dependencies
+
+### 1.1.2 (2026-11-05)
+- (@GermanBluefox) ioBroker.web can stop the web extension and start it again with new settings instead of restarting itself (`supportsHotReload`, with a version of web that supports it)
+
+### 1.1.1 (2026-10-11)
+
+- (mcm1957) issues reported by repositorychecker have been fixed
+- (mcm1957) dependencies have been updated
+
 ### 1.1.0 (2026-09-15)
 * (@GermanBluefox) Added a web extension for `ioBroker.web`, so screenshots can be taken by calling a link
 * (@GermanBluefox) Added the option to limit the simultaneous renders to avoid overload of the system
 * (@GermanBluefox) Fixed renderer-process leak when navigation or screenshot threw — pages are now always closed
 * (@GermanBluefox) Added per-request `waitUntil` and `navigationTimeout` parameters (message API + web server) to support live-data dashboards (vis, Lovelace, Grafana) without hitting the network-idle timeout
-
-### 1.0.0 (2026-09-10)
-- (iobroker-bot) Adapter requires node.js >= 22 now.
-- (copilot) Adapter requires js-controller >= 6.0.11 now
-- (copilot) Adapter requires admin >= 7.7.22 now
-- (mcm1957) Adapter has been migrated to iobroker-community-adapters organisation
-
-### 0.4.0 (2024-09-17)
-* (@foxriver76) updated puppeteer dependency
-* (@foxriver76) allowed specifying an external browser for puppeteer
-
-### 0.3.0 (2024-05-19)
-* (foxriver76) allowed specifying additional arguments for the puppeteer process
-* (foxriver76) updated puppeteer dependency
-
-### 0.2.8 (2024-01-09)
-* (foxriver76) update puppeteer dependency
 
 ## License
 MIT License

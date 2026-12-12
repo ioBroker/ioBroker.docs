@@ -166,6 +166,19 @@ see `.github/workflows/test-and-release.yml`. To get the adapter listed in the i
 [ioBroker.repositories](https://github.com/ioBroker/ioBroker.repositories#requirements-for-adapter-to-get-added-to-the-latest-repository).
 
 ## Changelog
+### 1.0.2 (2026-12-12)
+
+- (SeaSpotter) Build tooling only, no behavior change: build/check now use the native TypeScript
+  7 compiler, while `typescript-eslint`/`ts-node` (which TypeScript 7 doesn't support yet) keep
+  using TypeScript 6 - same split already used by other ioBroker adapters.
+
+### 1.0.1 (2026-12-12)
+
+- (SeaSpotter) Fixed a crash on startup (`UNCAUGHT_EXCEPTION`) affecting every v1.0.0 instance
+  with at least one battery or consumer enabled - `'Total battery'`/`'Total consumer'` were
+  missing from the name-translation table, and v1.0.0's new battery/consumer totals need exactly
+  those on every startup.
+
 ### 1.0.0 (2026-12-11)
 
 - (SeaSpotter) **BREAKING CHANGE:** adapter config was reshaped around openWB/core#4182 (simpleAPI's
@@ -215,21 +228,6 @@ see `.github/workflows/test-and-release.yml`. To get the adapter listed in the i
 - (SeaSpotter) Bumped `axios` to 1.21.0 - reviewed the changelog; the only breaking change (custom
   class instances no longer treated as header defaults) doesn't affect this adapter, which only
   ever sets a plain `{ Authorization: ... }` header object.
-
-### 0.3.9 (2026-11-02)
-
-- (SeaSpotter) Fixed component rows reappearing right after being deleted (e.g. a removed counter)
-  - the adapter's live MQTT connection tracked every component id it had ever seen, indefinitely,
-  so "Probe now" and the background discovery check kept re-adding ids long after the underlying
-  openWB component was gone. Stale ids now expire after 24h of silence, and the full set is reset
-  on every (re)connect.
-
-### 0.3.8 (2026-10-29)
-
-- (SeaSpotter) Fixed `chargepoint.<id>.control.maxPriceEco` reading 100,000x too large - openWB
-  now publishes it already in ct/kWh (openWB/core#4195); our adapter's own scaling, which used to
-  compensate for openWB previously publishing the raw EUR/Wh value, would otherwise double-convert
-  it.
 
 Older versions are listed in CHANGELOG_OLD.md.
 

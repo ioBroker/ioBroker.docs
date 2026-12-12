@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.easee/README.md
 title: ioBroker.easee
-hash: S9lzShBkUGSr8hqh99EHwDgNcmlVvHEN1+Aw7hD1g00=
+hash: DL3lzRiSF4YFepJu3Yy92k941PKUVKHr+tevXXnbPBg=
 ---
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.easee.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.easee.svg)
@@ -32,13 +32,13 @@ hash: S9lzShBkUGSr8hqh99EHwDgNcmlVvHEN1+Aw7hD1g00=
 
 ### Режим подключения
 
-Облачный режим используется по умолчанию. Выберите в настройках адаптера **Easee Cloud** или **Bluetooth (local)**. Облачный режим использует вашу учетную запись Easee. В настройках подключения адаптера нажмите **+** рядом с пунктом Easee Cloud credentials, чтобы сразу добавить учетные данные типа **Custom login/password**. Также можно добавить их в разделе **Admin Settings → Credentials**. Выберите их, сохраните настройки и перезапустите адаптер. Существующие учетные данные Easee Cloud автоматически не переносятся, поэтому введите их заново в центральных настройках Credentials. Старые значения в конфигурации адаптера сохраняются до первого успешного входа в облако, после чего очищаются. Режим Bluetooth подключается напрямую к зарядным устройствам, настроенным в Device Manager на вкладке Connection. Используйте его для добавления, редактирования и удаления локальных зарядных устройств. Режим Bluetooth не выполняет вход в облако и не переключается на облако автоматически. Введите серийный номер и PIN-код Bluetooth каждого зарядного устройства (не пароль от учетной записи Easee), затем сохраните настройки и перезапустите адаптер. Необязательное имя является только меткой в ioBroker. PIN-код хранится в конфигурации адаптера в зашифрованном виде.
+Облачный режим используется по умолчанию. Выберите **Easee Cloud** или **Bluetooth (локально)** в настройках адаптера. Облачный режим использует вашу учетную запись Easee. В разделе «Настройки подключения» адаптера нажмите **+** рядом с полем «Учетные данные Easee Cloud», чтобы сразу добавить учетные данные типа **Custom login/password**. Их также можно добавить в разделе **Admin Settings → Credentials** (Настройки администратора → Учетные данные). Выберите их, сохраните настройки и перезапустите адаптер. Существующие учетные данные Easee Cloud автоматически не переносятся: введите их заново в центральных настройках учетных данных. Старые значения в конфигурации адаптера сохраняются до первого успешного входа в облако, после чего очищаются. В режиме Bluetooth адаптер подключается напрямую к зарядным устройствам, настроенным в Device Manager на вкладке «Подключение». Используйте его, чтобы добавлять, редактировать и удалять локальные зарядные устройства. Режим Bluetooth не выполняет вход в облако и не переключается на облако автоматически. Введите серийный номер и PIN-код Bluetooth каждого зарядного устройства (не пароль от учетной записи Easee), затем сохраните настройки и перезапустите адаптер. Необязательное имя служит только меткой в ioBroker. PIN-код хранится в конфигурации адаптера в зашифрованном виде. На вкладке «Подключение» для каждого режима подключения сохраняется отдельный интервал опроса (от 10 до 86 400 секунд; по умолчанию: 30 секунд). Bluetooth не наследует интервал облачного режима: в существующих установках Bluetooth используется 30 секунд, пока не будет сохранен интервал для Bluetooth.
 
 На устройстве, где запущен ioBroker, должен быть включен Bluetooth, а ioBroker должен иметь право использовать свой Bluetooth-адаптер. Вкладка **Advanced Bluetooth functions** показывает состояние Bluetooth и предлагает необязательный поиск зарядных устройств Easee поблизости. Результат поиска подтверждает, что устройство обнаружено, но не гарантирует подключение и не настраивает зарядное устройство. Укажите его серийный номер и PIN-код Bluetooth в Device Manager. Если подключение не удается, проверьте расстояние и доступность зарядного устройства, а также закройте другие Bluetooth-клиенты. Режим Bluetooth не предоставляет информацию, доступную только в облаке, например цены для объекта, историю сессий или сведения о токенах авторизации. Отображаются только те датапоинты, которые поддерживаются выбранным режимом подключения. Датапоинты, созданные адаптером и не поддерживаемые режимом, удаляются после переключения режимов. Информацию о настройке, совместимости и устранении неполадок см. в [руководстве по Bluetooth](/#/docs/adapterref/iobroker.easee/docs/bluetooth.md).
 
 ### Состояние зарядного устройства и элементы управления
 
-Текущее состояние зарядки отображается в `<chargerId>.status.chargerOpMode`. В обозревателе объектов Admin зарядные устройства помечаются как онлайн или офлайн с помощью `<chargerId>.status.isOnline` в облачном режиме или `<chargerId>.info.bluetoothConnection` в режиме Bluetooth. В облачном режиме также доступно `<chargerId>.status.unreach`, которое является обратным значением `isOnline` (`true`, когда зарядное устройство офлайн или недоступно).
+`<chargerId>.status.chargerOpMode` показывает текущее состояние зарядки. В объектном браузере Admin зарядные устройства помечаются как онлайн или офлайн с помощью `<chargerId>.status.isOnline` в облачном режиме или `<chargerId>.info.bluetoothConnection` в режиме Bluetooth. Экземпляр Bluetooth сообщает о подключении (`info.connection`) только тогда, когда настроено хотя бы одно зарядное устройство и все настроенные зарядные устройства подключены. Облачный режим также предоставляет `<chargerId>.status.unreach` как обратное значение `isOnline` (`true`, когда зарядное устройство офлайн или недоступно).
 
 | Значение | Состояние                    |
 | -------: | ---------------------------- |
@@ -77,8 +77,9 @@ hash: S9lzShBkUGSr8hqh99EHwDgNcmlVvHEN1+Aw7hD1g00=
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 4.2.1 (2026-12-12)
 - (Voodoo2man) Added a Cloud-only indicator for chargers that are offline or unreachable.
+- (Voodoo2man) Added a separate poll interval for Bluetooth mode and report the instance as connected only when all configured chargers are connected.
 
 ### 4.2.0 (2026-11-29)
 - (Voodoo2man) Updated the ioBroker testing dependency to 6.3.4.
@@ -94,10 +95,6 @@ hash: S9lzShBkUGSr8hqh99EHwDgNcmlVvHEN1+Aw7hD1g00=
 ### 4.1.0 (2026-11-19)
 - (Voodoo2man) Added online/offline indicators for chargers in the Admin object browser.
 - (Voodoo2man) Improved cleanup of Bluetooth connections that complete while the adapter shuts down.
-
-### 4.0.1 (2026-11-15)
-- (Voodoo2man) Fixed repository-checker findings and improved automatic Bluetooth binding selection, timer cleanup, and bounded shutdown handling (up to 10 seconds).
-- (Voodoo2man) Limited the displayed charging power to two decimal places in the Device Manager card.
 
 ## License
 MIT License

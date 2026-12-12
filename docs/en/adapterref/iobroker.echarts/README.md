@@ -218,6 +218,10 @@ You can debug view charts locally with:
   -->
 
 ## Changelog
+### 6.6.5 (2026-12-12)
+* (@GermanBluefox) Fixed: the automatic border of a Y axis with a range of 1 or less is rounded now; the axis showed e.g. "15.450000000000001" instead of "15.45"
+* (@GermanBluefox) Fixed: the vis-2 widget showed untranslated texts like "echarts_aggregate" and "echarts_5 minutes" for a chart without a preset; the aggregation types can be translated now
+
 ### 6.6.4 (2026-12-11)
 * (@GermanBluefox) Contains the changes of 6.6.3, which was not published
 
@@ -230,10 +234,6 @@ You can debug view charts locally with:
 ### 6.6.1 (2026-12-11)
 * (@GermanBluefox) Live update does not start a new read while the previous one is still running (#1325)
 * (@GermanBluefox) admin shows where the charts use states (message `getStateUsages`)
-
-### 6.6.0 (2026-11-23)
-* (@GermanBluefox) The answer of `send` also carries `contentType` and, with `fileName`, `file` (the fields for pictures of the shared catalog of ioBroker.assistant); `data` stays a data URL
-* (GermanBluefox) The preset editor has a switch "Auto preview" and a button "Update preview": with the switch off, the preview is updated only by the button; with the switch on, the preview waits briefly after a change so fast changes cause only one reload (#1323)
 
 ## License
 

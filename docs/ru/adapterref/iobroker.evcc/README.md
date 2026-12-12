@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.evcc/README.md
 title: ioBroker.evcc
-hash: IgRajR6x1uZ7Hi09zYQM4XfLntNv1ERoIil0UUmgWu8=
+hash: NH2I6QLlsNO6WN3bzo3iWy04ycrhNssmkiUvF1L2iQw=
 ---
 ![Логотип](../../../en/adapterref/iobroker.evcc/admin/evcc.png)
 
@@ -75,14 +75,14 @@ hash: IgRajR6x1uZ7Hi09zYQM4XfLntNv1ERoIil0UUmgWu8=
 
 Если EVCC управляет вашей домашней батареей, ioBroker может установить её режим работы с помощью `control.batteryMode`:
 
-| Значение     | Что происходит                                |
-| ------------ | --------------------------------------------- |
-| `off`        | evcc управляет самой батареей (по умолчанию). |
-| `normal`     | нормальная работа                             |
-| `hold`       | батарея не разряжена                          |
-| `charge`     | Аккумулятор заряжается от электросети.        |
-| `holdcharge` | Батарея не заряжена                           |
-| `discharge`  | Аккумулятор разряжается и поступает в сеть.   |
+| Значение        | Что происходит                                                                       |
+| --------------- | ------------------------------------------------------------------------------------ |
+| `off`           | evcc управляет самой батареей (по умолчанию).                                        |
+| `normal`        | нормальная работа                                                                    |
+| `holddischarge` | аккумулятор не разряжается (до evcc 0.319 вызывалось `hold` – оба названия работают) |
+| `charge`        | Аккумулятор заряжается от электросети.                                               |
+| `holdcharge`    | Батарея не заряжена                                                                  |
+| `discharge`     | Аккумулятор разряжается и поступает в сеть.                                          |
 
 Этот режим остаётся активным до тех пор, пока вы его не установите. `off` Опять же – адаптер повторяет это в EVCC каждые 30 секунд, потому что EVCC переключается на собственное управление через минуту без нового запроса. Пока установлен режим, собственные правила EVCC для батарей (например, ограничение цены) не применяются. Если EVCC не может управлять батареей, адаптер записывает предупреждение и возвращает значение к исходному. `off`.
 
@@ -106,6 +106,7 @@ hash: IgRajR6x1uZ7Hi09zYQM4XfLntNv1ERoIil0UUmgWu8=
 - **Изменения в evcc** (новые, удаленные или переименованные точки загрузки и транспортные средства) переносятся автоматически. Объекты точек загрузки и транспортных средств, которые больше не существуют в evcc, удаляются после запуска адаптера или перезапуска evcc.
 - **Значения, которые evcc больше не отображает** (например, оставшееся время зарядки после зарядки), устанавливаются в пустое значение. `null`).
 - **Скрипты из более старых версий:** начиная с evcc 0.316 `loadpoint.X.status.mode` шоу `smart` вместо `pv` /`minpv`. Использовать `loadpoint.X.control.pvControl` чтобы различать лады.
+- `loadpoint.X.status.last24h` / `.last7d` (evcc 0.320 и новее): заряженная энергия за последние 24 часа / 7 дней в Вт·ч (`energy`, из них `pvEnergy` от солнечных панелей и `batteryEnergy` из домашнего аккумулятора) и её стоимость (`price`, `pricePerKWh`). Они заменяют `last24hEnergy` / `last7dEnergy`.
 - `loadpoint.X.status.planActive` Это выражение происходит от EVCC и означает «зарядка в соответствии с текущим планом», а не «план установлен».
 
 ## Changelog
@@ -113,7 +114,9 @@ hash: IgRajR6x1uZ7Hi09zYQM4XfLntNv1ERoIil0UUmgWu8=
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.3.4 (2026-12-05)
+* (Schimi1983) new: evcc 0.320 statistics `loadpoint.X.status.last24h` / `last7d` as single values with units (energy, solar and battery share, cost) instead of JSON text; the old `last24hEnergy` / `last7dEnergy` are removed
+* (Schimi1983) fix: evcc 0.320 renamed the battery mode `hold` to `holddischarge` – `control.batteryMode` now uses `holddischarge`, `hold` still works and older evcc versions keep working
 * (Schimi1983) live values: the adapter uses evcc's live connection (WebSocket) instead of reading everything every 60 s; polling stays as fallback
 * (Schimi1983) only changed values are written (much less load on the ioBroker databases)
 
@@ -157,9 +160,6 @@ hash: IgRajR6x1uZ7Hi09zYQM4XfLntNv1ERoIil0UUmgWu8=
 * (Schimi1983) support evcc 0.316 mode redesign: new `control.smart` and `control.alwaysCharge`, `pvControl` reflects the evcc mode
 * (Schimi1983) fix: request timeout was sent as POST body and never applied
 * (arteck) Dependencies have been updated
-
-### 0.2.10 (2026-07-15)
-* (arteck) add configurable weather forcast grid
 
 ## License
 MIT License

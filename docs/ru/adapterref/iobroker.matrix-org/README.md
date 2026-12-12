@@ -3,14 +3,14 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.matrix-org/README.md
 title: ioBroker.matrix-org
-hash: CW0AYPSP4fFJezrWC6bDJmYH8psL1qoZRvlc2zN/EIg=
+hash: 2NsvjzQFLtRa4snyPmIicitnbeKVagbD/EsUX4NThX4=
 ---
 ![Логотип](../../../en/adapterref/iobroker.matrix-org/admin/matrix-logo.png)
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.matrix-org.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.matrix-org.svg)
 ![Количество установок](https://iobroker.live/badges/matrix-org-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/matrix-org-stable.svg)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/matrix-org-stable.svg)
 ![Тестирование и выпуск](https://github.com/oelison/ioBroker.matrix-org/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.matrix-org
@@ -79,6 +79,10 @@ sendTo("matrix-org.0",{html: "<table><tr><td>1</td><td>2</td></tr><tr><td>a</td>
 
 Если ваш клиент не может декодировать HTML, вы получите текст. Если ваш клиент не поддерживает таблицы, он либо покажет текст, либо просто 12ab.
 
+### Сообщения для скриптов и агентов искусственного интеллекта.
+
+`sendTo("matrix-org.0", "help", {})` отвечает на `{ help, commands }`: `help` описывает команды с их параметрами на английском языке для ИИ-агентов (например, ioBroker.pi-agent) и авторов скриптов; `commands` перечисляет каждую команду с `write` (`true`, если она что-то отправляет).
+
 ### Для проверки вашей конфигурации используйте sendMessage.
 
 Просто откройте объекты и измените строку одного из экземпляров matrix-org. Чаще всего используется порт 443, если у вас публичная система, например matrix.org. Иногда используется порт 8448, если у вас саморазмещенная система без прокси, но вы это и так знаете.
@@ -91,7 +95,15 @@ sendTo("matrix-org.0",{html: "<table><tr><td>1</td><td>2</td></tr><tr><td>a</td>
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
+* bugfix #127 continued. Invalid token does no relogin
+
+### 1.3.1 (2026-11-01)
+* bugfix for self send messages need to be ignored
+
+### 1.3.0 (2026-10-31)
 * some bumps
+* reuse of matrix device/credentials #127
 
 ### 1.2.2 (2026-03-29)
 * string normalisation due to bug report #95
@@ -104,15 +116,6 @@ sendTo("matrix-org.0",{html: "<table><tr><td>1</td><td>2</td></tr><tr><td>a</td>
 * upgrade matrix-js-sdk to 38.4.0 node 22 required
 * switch to ESM
 * eslint 9 (what a messi commit)
-
-### 1.1.0 (2024-11-23)
-* upgrade matrix-js-sdk
-* auto join added (default false)
-
-### 1.0.0 (2023-04-01)
-* upgrade matrix-js-sdk (node 18 needed)
-
-[Older changelogs can be found there](https://github.com/oelison/ioBroker.matrix-org/blob/main/CHANGELOG_OLD.md)
 
 ## License
 MIT License

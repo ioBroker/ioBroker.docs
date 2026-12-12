@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.modbus/README.md
 title: iobroker.modbus
-hash: cNVcqS8Ba/AK3f5Zi+VvYr3DzIteHma7gQyun9oeSLg=
+hash: R0q6uadWWfkcXvjWYhH8xCcSRkKhvqWCc8l4puC7vvQ=
 ---
 ![Логотип](../../../en/adapterref/iobroker.modbus/admin/modbus.png)
 
@@ -17,23 +17,40 @@ hash: cNVcqS8Ba/AK3f5Zi+VvYr3DzIteHma7gQyun9oeSLg=
 
 **Этот адаптер использует библиотеки Sentry для автоматического сообщения разработчикам об исключениях и ошибках в коде.** Более подробную информацию, а также сведения о том, как отключить отправку сообщений об ошибках, см. [в документации Sentry-Plugin](https://github.com/ioBroker/plugin-sentry#plugin-sentry) ! Система отчетности Sentry используется начиная с js-controller 3.0.
 
-Реализация ModBus Slave и Master для ioBroker. Поддерживаются следующие типы:
+Подключает ioBroker к устройствам, которые работают по Modbus, например к инверторам, wallbox-ам, тепловым насосам, счётчикам энергии и вентиляционным установкам. Адаптер считывает значения устройства в состояния ioBroker и записывает изменённые состояния обратно в устройство. Поддерживаются следующие типы:
 
-- Modbus RTU через последовательный порт (ведущий сервер)
-- Modbus RTU по TCP (ведущий сервер)
 - Modbus TCP (ведомый, ведущий)
+- Modbus RTU через последовательный порт (slave, master)
+- Modbus RTU по TCP (ведущий сервер)
 - Modbus TCP с SSL/TLS (ведущий сервер)
+- Modbus UDP (master)
+
+## Быстрый старт
+
+В большинстве случаев адаптер является **master** и запрашивает у устройства его значения.
+
+1. Найдите настройки Modbus вашего устройства: IP-адрес и порт (обычно `502`), либо для последовательного подключения параметры последовательного порта, а также **ID устройства** (также называемый unit ID или slave ID, обычно `1`). Если Modbus TCP на устройстве выключен, включите его.
+2. Добавьте экземпляр адаптера. На вкладке "Connection" выберите тип (например, "TCP"), режим "Master", адрес и порт устройства и ID устройства.
+3. Добавьте регистры, которые вы хотите считывать:
+   - Кнопка "Load from template library" на вкладках регистров предлагает готовые списки регистров для многих устройств. Кнопка "Detect device" в библиотеке пытается найти подходящий шаблон автоматически.
+   - Если шаблона нет, возьмите список регистров (таблицу Modbus) из руководства устройства и введите регистры на вкладках "Input registers" или "Holding registers" (либо "Coils" / "Discrete inputs" для значений вкл/выкл).
+4. Сохраните настройки. Состояния появятся в `modbus.<instance>`, а `info.connection` будет равно `true`, когда устройство отвечает.
+5. Если что-то не работает, см. раздел [Common problems](#common-problems).
+
+Записывать можно только регистры типа "holding register" или "coil". Чтобы записать состояние, используйте `ack = false` (например, в представлении объектов или в скрипте), и адаптер отправит значение в устройство.
+
+## Частые проблемы
+
+- **Нет соединения / таймауты:** проверьте адрес, порт и то, что на устройстве включён Modbus TCP. Многие устройства принимают только одно Modbus-соединение одновременно: закройте другие программы, подключённые к нему.
+- **Неверный ID устройства:** шлюз (например, преобразователь RS485 в TCP) пересылает запросы устройству с ID, указанным в настройках адаптера. Если устройство не отвечает, проверьте ID в настройках самого устройства.
+- **"Illegal data address" (исключение 2):** устройство не имеет одного из запрошенных регистров. Адаптер считывает соседние регистры одним запросом, включая адреса между ними: задайте "Max address gap to combine" равным `0`. Если это не помогает, проверьте адреса (не смещены ли они на единицу? см. [Use aliases as address](#use-aliases-as-address)) или уменьшите "Max read request length".
+- **"Illegal function" (исключение 1) при записи:** устройство не принимает код функции, который использовался для этого регистра. Задайте столбец "FC" регистра (экспертный режим) или включите [Try the other function code if a write fails](#try-the-other-function-code-if-a-write-fails).
+- **Странные значения (очень большие, отрицательные или случайные):** тип данных или порядок байтов не подходят, см. [Data types](#data-types). Если значения завышены в 10, 100 или 1000 раз, задайте коэффициент, например `0.1`.
+- **Значения не обновляются:** для holding-регистров, которые нужно считывать, должна быть включена опция "Poll".
 
 ## Поддержка SSL/TLS
 
-Для безопасного подключения к устройствам, требующим шифрования SSL/TLS (например, к интеллектуальному счетчику электроэнергии Kostal KSEM на порту 802), можно выбрать тип подключения «TCP с SSL/TLS». Это предоставляет следующие параметры конфигурации:
-
-- **Путь к файлу SSL-сертификата** : путь к файлу вашего SSL-сертификата в формате PEM.
-- **Путь к файлу закрытого ключа SSL** : путь к файлу закрытого ключа SSL в формате PEM.
-- **Путь к файлу сертификата центра сертификации SSL** : путь к файлу сертификата центра сертификации в формате PEM (необязательно)
-- **Отклонять несанкционированные сертификаты** : снимите флажок, чтобы разрешить использование самоподписанных сертификатов.
-
-Примечание: Файлы сертификатов должны быть доступны для процесса ioBroker и иметь формат PEM.
+Для защищённых соединений с устройствами, которые требуют шифрования SSL/TLS (например, Kostal KSEM Smart Energy Meter на порту 802), выберите тип подключения "TCP with SSL/TLS". Если устройство запрашивает клиентский сертификат, выберите его в настройках подключения. Сертификаты управляются в системных настройках ioBroker (вкладка "Certificates"). Самоподписанный сертификат устройства принимается.
 
 ## Настройки
 
@@ -47,7 +64,19 @@ TCP-порт партнера Modbus, если он настроен как ве
 
 ### Идентификатор устройства
 
-Идентификатор устройства Modbus. Важно, если используется мост TCP/Modbus.
+ID устройства Modbus (также называемый unit ID или slave ID). Важен, если используется мост TCP/Modbus. От 0 до 255.
+
+### Несколько ID устройств
+
+Только для master. Для шлюза или шины RS485 с несколькими устройствами: каждая строка регистров получает собственный "Slave ID". В разделе "Per-device timeouts" можно задать устройству, которое отвечает медленно, собственный таймаут чтения. ID устройства появляется там после того, как он использован в таблицах регистров; пустое поле означает использование общего "Read timeout".
+
+### Отдавать опрошенные данные как TCP slave
+
+Только для master. Опрошенные значения дополнительно предоставляются как slave Modbus TCP на "Proxy bind address" и "Proxy port", например для второй системы, которой нужны те же значения, но устройство разрешает только одно соединение. Запись другого master в этот slave отправляется в устройство. Подключения других master отображаются в `info.connectionSlave`.
+
+### Адрес привязки
+
+Только для slave: IP-адрес хоста ioBroker, на котором слушает slave. `0.0.0.0` означает все адреса.
 
 ### Тип
 
@@ -81,11 +110,21 @@ TCP-порт партнера Modbus, если он настроен как ве
 
 ### Не используйте несколько регистров.
 
-Если ведомое устройство не поддерживает команду "запись в несколько регистров", вы можете активировать её, чтобы получать предупреждения о предстоящей записи в несколько регистров.
+Если slave не поддерживает команду "write multiple registers" (FC16), включите эту опцию: значение длиннее одного регистра записывается регистр за регистром с помощью FC6.
 
 ### Используйте только несколько регистров записи.
 
 Если ведомое устройство поддерживает только команду "запись в несколько регистров", вы можете активировать эту функцию, чтобы запись в регистры всегда выполнялась с помощью команды FC15/FC16.
+
+### Попробовать другой код функции, если запись не удалась
+
+Только для master. Некоторые устройства принимают только FC6 или только FC16, и это задаётся для каждого регистра: например, один holding-регистр можно записать только с FC16, а другой только с FC6 (issue #811). Holding-регистр без собственного кода функции (столбец "FC", см. ниже), запись которого завершилась таймаутом или получила ответ `ILLEGAL FUNCTION`, отправляется ещё раз с другим кодом функции. Если это сработало, регистр до перезапуска адаптера записывается с этим кодом, а в логе указывается код функции, который нужно задать в столбце "FC", чтобы пропустить первую попытку. Если и это не удалось, ничего не запоминается.
+
+Первая запись такого регистра занимает больше времени, потому что ожидает истечения таймаута. Если потерялся только ответ на первую попытку, устройство получит значение дважды: не включайте эту опцию для регистров, которые запускают какое-либо действие.
+
+### Max address gap to combine
+
+Только для master. Чтобы потребовалось меньше запросов, регистры с небольшими промежутками между адресами считываются одним запросом, и адреса между ними тоже считываются. Некоторые устройства отклоняют такой запрос ("Illegal data address"), потому что у них нет регистров в промежутке: тогда задайте промежуток равным `0`. По умолчанию 10.
 
 ### Округлить реальное до
 
@@ -117,6 +156,8 @@ TCP-порт партнера Modbus, если он настроен как ве
 
 В некоторых системах для передачи данных при запросе на чтение требуется сначала отправить запрос на запись. Вы можете принудительно включить этот режим, установив параметр «Максимальная длина запроса на чтение» равным 1.
 
+«Максимальная длина запроса чтения (логические значения)» одинакова для катушек и дискретных входов, как количество бит.
+
 **Примечание:** Некоторые решения на основе USB Modbus (например, основанные на) `socat`) могут испытывать трудности в работе с `serialport` npm модуль.
 
 Существует программный шлюз [**Modbus RTU <-> Modbus RTU over TCP**](http://mbus.sourceforge.net/index.html) , позволяющий использовать последовательный RTU по протоколу TCP.
@@ -136,6 +177,14 @@ TCP-порт партнера Modbus, если он настроен как ве
 Только для главного узла. Блок чтения или записи, завершившийся ошибкой тайм-аута или потерей соединения, отправляется повторно до указанного количества раз (0 = никогда, максимум 3), прежде чем произойдет сбой. Каждая повторная попытка регистрируется на уровне информации. `[retry/k/N] ...` Предупреждение появляется только после последней попытки. Исключение Modbus или недопустимый ответ не повторяются.
 
 При использовании параметра "Поддерживать соединение по истечении таймаута" отправляется повторная попытка подключения к открытому соединению; в противном случае соединение устанавливается заново. Цикл опроса ожидает во время повторных попыток, поэтому, если несколько устройств используют одну шину RS485, следует выбирать низкое значение. Интервал повторных попыток — это задержка перед каждой повторной попыткой в миллисекундах (по умолчанию 100).
+
+### Сохранять соединение при тайм-ауте
+
+Только для мастера по TCP, UDP или TCP с SSL. Для шлюзов с несколькими устройствами за ними: если одно устройство не отвечает, завершается только его запрос, а соединение остается открытым для остальных устройств. Соединение по-прежнему восстанавливается, если ни одно устройство больше не отвечает.
+
+### Отключить логирование ошибок соединения
+
+Ошибки соединения не записываются в журнал, например, для устройства, которое выключено ночью.
 
 ### Обновить неизмененные состояния
 
@@ -172,6 +221,21 @@ TCP-порт партнера Modbus, если он настроен как ве
 ### Сохранять точки в ID
 
 С этим флагом будет Имя `Inputs.Input10` Без =>`Inputs_Input10`.
+
+### Дополнять адрес в ID нулями
+
+Адрес в ID дополняется ведущими нулями до 5 знаков, поэтому состояния сортируются по адресу: `00011_Input` вместо
+`11_Input`. Изменение этой опции меняет ID: старые состояния удаляются, поэтому проверьте скрипты, алиасы и настройки истории, которые их используют.
+
+### Удалять ведущее «\_» в ID, если адрес не включен
+
+При включенной опции «Не включать адреса в ID»: `Input10` вместо `_Input10`.
+
+### Уведомление о чтении
+
+Только для slave. Когда внешний мастер читает регистр, счетчик в `readNotify.<register id>` увеличивается
+(выбирается для каждого типа регистра). С параметром «Время истечения счетчика» состояние счетчика сбрасывается по истечении этого времени без чтений
+(0 = никогда), например, чтобы заметить, что мастер перестал читать.
 
 ## Параметры для одной адресной линии в конфигурации
 
@@ -223,6 +287,9 @@ TCP-порт партнера Modbus, если он настроен как ве
 
 Ещё одним вариантом применения формул может быть предотвращение получения неправдоподобных данных с помощью таких формул, как... `x > 2000000 ? null : x`
 
+Отдельный бит регистра (например, слово состояния) также можно прочитать с помощью формулы: `(x >> 3) & 1` возвращает бит 3 как `0` или
+`1`. Добавьте регистр для каждого бита отдельно, каждую строку с собственным именем и формулой.
+
 ### Роль
 
 Роль ioBroker для назначения.
@@ -242,6 +309,11 @@ TCP-порт партнера Modbus, если он настроен как ве
 ### CW
 
 Циклическая запись
+
+### FC (экспертный режим, регистры хранения)
+
+Код функции для записи в этот регистр: «FC6» (запись одного регистра, один запрос на каждый регистр) или «FC16» (запись
+нескольких регистров). «По умолчанию» означает поведение согласно настройкам: FC16 при включенной опции «Использовать только регистры множественной записи», а для регистров длиной более одного слова, в остальных случаях FC6. Для устройств, которые принимают только один из них для некоторых регистров (issue #811).
 
 ### Сан-Франциско
 
@@ -264,35 +336,37 @@ TCP-порт партнера Modbus, если он настроен как ве
 
 ## Типы данных
 
-- `uint16be` -`Unsigned 16 bit (Big Endian): AABB => AABB`
-- `uint16le` -`Unsigned 16 bit (Little Endian): AABB => BBAA`
-- `int16be` -`Signed 16 bit (Big Endian): AABB => AABB`
-- `int16le` -`Signed 16 bit (Little Endian): AABB => BBAA`
-- `uint32be` -`Unsigned 32 bit (Big Endian): AABBCCDD => AABBCCDD`
-- `uint32le` -`Unsigned 32 bit (Little Endian): AABBCCDD => DDCCBBAA`
-- `uint32sw` -`Unsigned 32 bit (Big Endian Word Swap): AABBCCDD => CCDDAABB`
-- `uint32sb` -`Unsigned 32 bit (Big Endian Byte Swap): AABBCCDD => DDCCBBAA`
-- `int32be` -`Signed 32 bit (Big Endian): AABBCCDD => AABBCCDD`
-- `int32le` -`Signed 32 bit (Little Endian): ABBCCDD => DDCCBBAA`
-- `int32sw` -`Signed 32 bit (Big Endian Word Swap): AABBCCDD => CCDDAABB`
-- `int32sb` -`Signed 32 bit (Big Endian Byte Swap): AABBCCDD => DDCCBBAA`
-- `uint64be` -`Unsigned 64 bit (Big Endian): AABBCCDDEEFFGGHH => AABBCCDDEEFFGGHH`
-- `uint64le` -`Unsigned 64 bit (Little Endian): AABBCCDDEEFFGGHH => HHGGFFEEDDCCBBAA`
-- `uint8be` -`Unsigned 8 bit (Big Endian): AABB => BB`
-- `uint8le` -`Unsigned 8 bit (Little Endian): AABB => AA`
-- `int8be` -`Signed 8 bit (Big Endian): AABB => BB`
-- `int8le` -`Signed 8 bit (Little Endian): AABB => AA`
-- `floatbe` -`Float (Big Endian): AABBCCDD => AABBCCDD`
-- `floatle`-`Float (Little Endian): AABBCCDD => DDCCBBAA`
-- `floatsw` -`Float (Big Endian Word Swap): AABBCCDD => CCDDAABB`
-- `floatsb` -`Float (Big Endian Byte Swap): AABBCCDD => DDCCBBAA`
-- `doublebe` -`Double (Big Endian): AABBCCDDEEFFGGHH => AABBCCDDEEFFGGHH`
-- `doublele` -`Double (Little Endian): AABBCCDDEEFFGGHH => HHGGFFEEDDCCBBAA`
-- `string` -`String 8 bit (Zero-end): ABCDEF\0 => ABCDEF\0`
-- `stringle` -`String 8 bit (Little Endian, Zero-end): ABCDEF\0 => BADCFE\0`
-- `string16` -`String 16 bit (Zero-end): \0A\0B\0C\0D\0E\0F\0\0 => ABCDEF\0`
-- `string16le` -`String 16 bit (Little Endian, Zero-end): A\0B\0C\0D\0E\0F\0\0\0 => ABCDEF\0`
-- `rawhex` -`String with value in hex representation AABBCCDD.... => AABBCCDD....`
+- `uint16be`  - `Unsigned 16 bit (Big Endian): AABB => AABB`
+- `uint16le`  - `Unsigned 16 bit (Little Endian): AABB => BBAA`
+- `int16be`   - `Signed 16 bit (Big Endian): AABB => AABB`
+- `int16le`   - `Signed 16 bit (Little Endian): AABB => BBAA`
+- `uint32be`  - `Unsigned 32 bit (Big Endian): AABBCCDD => AABBCCDD`
+- `uint32le`  - `Unsigned 32 bit (Little Endian): AABBCCDD => DDCCBBAA`
+- `uint32sw`  - `Unsigned 32 bit (Big Endian Word Swap): AABBCCDD => CCDDAABB`
+- `uint32sb`  - `Unsigned 32 bit (Big Endian Byte Swap): AABBCCDD => BBAADDCC`
+- `int32be`   - `Signed 32 bit (Big Endian): AABBCCDD => AABBCCDD`
+- `int32le`   - `Signed 32 bit (Little Endian): AABBCCDD => DDCCBBAA`
+- `int32sw`   - `Signed 32 bit (Big Endian Word Swap): AABBCCDD => CCDDAABB`
+- `int32sb`   - `Signed 32 bit (Big Endian Byte Swap): AABBCCDD => BBAADDCC`
+- `uint64be`  - `Unsigned 64 bit (Big Endian): AABBCCDDEEFFGGHH => AABBCCDDEEFFGGHH`
+- `uint64le`  - `Unsigned 64 bit (Little Endian): AABBCCDDEEFFGGHH => HHGGFFEEDDCCBBAA`
+- `uint8be`   - `Unsigned 8 bit (Big Endian): AABB => BB`
+- `uint8le`   - `Unsigned 8 bit (Little Endian): AABB => AA`
+- `int8be`    - `Signed 8 bit (Big Endian): AABB => BB`
+- `int8le`    - `Signed 8 bit (Little Endian): AABB => AA`
+- `floatbe`   - `Float (Big Endian): AABBCCDD => AABBCCDD`
+- `floatle`   - `Float (Little Endian): AABBCCDD => DDCCBBAA`
+- `floatsw`   - `Float (Big Endian Word Swap): AABBCCDD => CCDDAABB`
+- `floatsb`   - `Float (Big Endian Byte Swap): AABBCCDD => BBAADDCC`
+- `doublebe`  - `Double (Big Endian): AABBCCDDEEFFGGHH => AABBCCDDEEFFGGHH`
+- `doublele`  - `Double (Little Endian): AABBCCDDEEFFGGHH => HHGGFFEEDDCCBBAA`
+- `doublesw`  - `Double (Big Endian Word Swap): AABBCCDDEEFFGGHH => GGHHEEFFCCDDAABB`
+- `doublesb`  - `Double (Big Endian Byte Swap): AABBCCDDEEFFGGHH => BBAADDCCFFEEHHGG`
+- `string`    - `String 8 bit (Zero-end): ABCDEF\0 => ABCDEF\0`
+- `stringle`  - `String 8 bit (Little Endian, Zero-end): ABCDEF\0 => BADCFE\0`
+- `string16`  - `String 16 bit (Zero-end): \0A\0B\0C\0D\0E\0F\0\0 => ABCDEF\0`
+- `string16le`- `String 16 bit (Little Endian, Zero-end): A\0B\0C\0D\0E\0F\0\0\0 => ABCDEF\0`
+- `rawhex`    - `String with value in hex representation AABBCCDD.... => AABBCCDD....`
 
 Следующее описание скопировано [отсюда.](http://www.chipkin.com/how-real-floating-point-and-32-bit-data-is-encoded-in-modbus-rtu-messages/)
 
@@ -401,33 +475,34 @@ TCP-порт партнера Modbus, если он настроен как ве
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 9.7.0 (2026-12-06)
+* (@Schimi1983) README: quick start, common problems, the settings that were missing (e.g. multiple device IDs, max address gap, serving the data as TCP slave) and how to read single bits. The SSL section describes the certificate selection of the settings
+* (@Schimi1983) Configuration: the role list of each register tab offers the roles that fit (on/off roles for coils and discrete inputs; number and text roles for registers, followed by the on/off roles for single bits). A new first row gets a fitting role instead of "level". A role that is set but not in the list stays visible and can still be imported in the TSV/CSV/JSON dialog
+* (@Schimi1983) A formula of a register is prepared once and not again on every poll, which takes less time per poll. A formula with an error is reported once in the log and not on every poll
+* (@Schimi1983) The states of the adapter itself get official roles: `info.pollTime`, `info.adapterStarts` and the read counters under `readNotify` get the role `value`. `info.adapterStarts` is read-only
+* (@GermanBluefox) New data types "Double (Big Endian Word Swap)" (`doublesw`, the four registers in reverse order) and "Double (Big Endian Byte Swap)" (`doublesb`, the bytes of each register swapped) (issue #351)
+* (@GermanBluefox) Data types in the README: the byte swap types (`uint32sb`, `int32sb`, `floatsb`) swap the bytes inside each register (`BBAADDCC`)
+* (@GermanBluefox) Updated `@iobroker/modbus` to 7.14.0
+
+### 9.6.0 (2026-12-05)
+* (@GermanBluefox) Function code for writes per holding register: column "FC" (expert mode) with "FC6" or "FC16", for devices that take only one of them for some registers (issue #811)
+* (@GermanBluefox) New option "Try the other function code if a write fails": a write that times out or is answered with ILLEGAL FUNCTION is sent once more with the other function code, which is then kept for the register until the restart (issue #811)
+* (@GermanBluefox) "Do not use multiple registers": a value longer than one register is written completely. Only its first register was written
+* (@Schimi1983) "Write interval" is kept between all writes. A write that came after the others were done was sent at once, and one that came while another write was on the way was sent at the same time
+* (@GermanBluefox) Updated `@iobroker/modbus` to 7.13.0
+
+### 9.5.2 (2026-12-05)
+* (@Schimi1983) Device ID 0 is kept: it was changed to 1 when the configuration was saved, and the instance setting allows 0 to 255 now (issue #326)
+* (@Schimi1983, @GermanBluefox) Updated `@iobroker/modbus` to 7.12.2: "Max address gap to combine" splits the read blocks also before a long register (e.g. a string). The gap was bridged, the block read registers that are not configured, and a device that does not have them rejected the whole block ("Illegal data address", issues #502, #581)
+* (@GermanBluefox) Updated dependencies
+
+### 9.5.1 (2026-11-28)
+* (@Schimi1983, @GermanBluefox) Updated `@iobroker/modbus` to 7.12.1: a coil or holding register that is not polled keeps the written value after a write. The state was acknowledged with `null`, and a cyclic write of such a register stopped after the first write
+
 ### 9.5.0 (2026-11-19)
 * (@LoPromise, @GermanBluefox) Settings for retries of reads and writes after a timeout or a lost connection
 * (@GermanBluefox) Updated `@iobroker/modbus` to 7.12.0: pending requests are rejected at once when the connection closes; read and write retries
 * (@GermanBluefox) Template library: files marked as optional in the template (e.g. registers of a newer firmware) are not preselected
-
-### 9.4.0 (2026-11-13)
-* (@GermanBluefox) Template library: a template with only one register file shows it checked and disabled
-* (@GermanBluefox) Updated `@iobroker/modbus` to 7.11.0
-* (@GermanBluefox) Device detection: each read waits at most 2 seconds, and a device that does not answer a read no longer closes the connection
-
-### 9.3.2 (2026-11-13)
-* (@ipod86) Added the electrical measurement roles from the state roles list (`value.voltage`, `value.current`, `value.frequency`, `value.power.*`, `value.energy.*`) to the role select box
-
-### 9.3.1 (2026-11-12)
-* (@GermanBluefox) Updated `@iobroker/modbus` to 7.10.1: cyclic write of holding registers works again, for polled and not polled registers (issue #771)
-
-### 9.3.0 (2026-11-12)
-* (@GermanBluefox) Updated `@iobroker/modbus` to 7.10.0:
-  - New option "Keep the connection on a timeout" (TCP, UDP and TCP-SSL master, issue #832): for gateways with several devices behind them, a device that does not answer does not close the connection for the others anymore. The connection is still re-established when no device answers
-  - An error while processing a response fails only this request. Before, the master could stop polling (issue #831)
-  - Characters that are forbidden in object IDs (e.g. `–` or `°` of a copied data sheet) are replaced by `_` in the state ID too, so the object and the state get the same ID (modbus-templates issue #58)
-* (@MMeinhardt1, @GermanBluefox) The option `padAddressInId` (pad the address in state IDs with zeros to 5 digits, issue #317) is now available in the admin UI under "Settings"
-* (@GermanBluefox) Admin: animated icons of `@iobroker/gui-components` (delete, expert mode, folders, copy, upload, refresh, results) and own animations: new rows slide in, deleted rows slide out, unfolded slave ID groups, tab changes, live values
-* (@GermanBluefox) Admin: the status of the instance and of the connection is shown next to the tabs
-* (@GermanBluefox) Admin: a file can be dropped on the editor of the import/export dialog
-* (@GermanBluefox) Admin: import of TSV/CSV/JSON accepts an empty "Sanitize Action" and uses "Keep Last Valid" (issue #835)
-* (@GermanBluefox) Admin: the template library converts the scale factor references in formulas (`sf['40083']`) together with the addresses. Before, a template with scale factors did not work if its addresses were converted (alias template, or "Show aliases" in the instance)
 
 ## License
 The MIT License (MIT)

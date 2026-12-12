@@ -36,7 +36,7 @@ The tab **Devices** of the settings lists the recorded devices with their signal
 **Scan for devices** receives all devices in range for a few seconds - not only the monitored services - and lists the new ones with their name, MAC address, signal strength, services, manufacturer and the plugin that understands their data. The selected devices are created right away; if they need it, their services are added to the monitored services and their plugin is switched on (the adapter restarts then).
 
 ### Scanning on another computer
-The scan process of the adapter can run as a server on another computer with Bluetooth, e.g. a Raspberry Pi closer to the devices. Copy [`bin/blerp.js`](https://github.com/AlCalzone/ioBroker.ble/blob/master/bin/blerp.js) from this repository to that computer, install the Bluetooth library next to it and start it:
+The scan process of the adapter can run as a server on another computer with Bluetooth, e.g. a Raspberry Pi closer to the devices. Copy [`bin/blerp.js`](https://github.com/iobroker-community-adapters/ioBroker.ble/blob/master/bin/blerp.js) from this repository to that computer, install the Bluetooth library next to it and start it:
 ```bash
 npm install @stoprocent/noble
 node blerp.js --listenPort 8734 --hciDevice 0
@@ -65,7 +65,7 @@ This adapter would not have been possible without the great work of @AlCalzone (
 	Placeholder for next release:
 	### __WORK IN PROGRESS__
 -->
-### 0.15.0 (2026-12-11)
+### 1.0.0 (2026-12-11)
 - (copilot) Adapter requires js-controller >= 7.2.5 now
 - (copilot) Adapter requires admin >= 8.3.5 now
 - (copilot) Adapter requires Node.js >= 22.19.0 now

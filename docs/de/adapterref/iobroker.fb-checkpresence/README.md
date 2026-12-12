@@ -3,23 +3,23 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.fb-checkpresence/README.md
 title: ioBroker.fb-checkpresence
-hash: N25C/Z2F5rzCmiG3hCxPM+ajVTk9fNBFR8gmLWAShFA=
+hash: 8Y9S1ulRTmza7Sv0JOd/LgWjqu+10Bq+bDBabr3WCeo=
 ---
 ![Logo](../../../en/adapterref/iobroker.fb-checkpresence/admin/fb-checkpresence.png)
 
 ![GitHub-Lizenz](https://img.shields.io/github/license/afuerhoff/iobroker.fb-checkpresence)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.fb-checkpresence.svg)
-![GitHub-Repository-Größe](https://img.shields.io/github/repo-size/afuerhoff/iobroker.fb-checkpresence)
+![GitHub-Repo-Größe](https://img.shields.io/github/repo-size/afuerhoff/iobroker.fb-checkpresence)
 ![GitHub-Commit-Aktivität](https://img.shields.io/github/commit-activity/m/afuerhoff/iobroker.fb-checkpresence)
-![GitHub-Commits seit der letzten Veröffentlichung (nach Datum)](https://img.shields.io/github/commits-since/afuerhoff/iobroker.fb-checkpresence/latest)
-![Letzter Commit auf GitHub](https://img.shields.io/github/last-commit/afuerhoff/iobroker.fb-checkpresence)
-![GitHub-Probleme](https://img.shields.io/github/issues/afuerhoff/iobroker.fb-checkpresence)
-![Bekannte Schwachstellen](https://snyk.io/test/github/afuerhoff/ioBroker.fb-checkpresence/badge.svg)
+![GitHub-Commits seit dem letzten Release (nach Datum)](https://img.shields.io/github/commits-since/afuerhoff/iobroker.fb-checkpresence/latest)
+![GitHub letzter Commit](https://img.shields.io/github/last-commit/afuerhoff/iobroker.fb-checkpresence)
+![GitHub-Issues](https://img.shields.io/github/issues/afuerhoff/iobroker.fb-checkpresence)
+![Bekannte Sicherheitslücken](https://snyk.io/test/github/afuerhoff/ioBroker.fb-checkpresence/badge.svg)
 ![NPM](https://nodei.co/npm/iobroker.fb-checkpresence.png?downloads=true)
-![Anzahl der Installationen (aktuell)](https://iobroker.live/badges/fb-checkpresence-installed.svg)
+![Anzahl der Installationen (aktuellste)](https://iobroker.live/badges/fb-checkpresence-installed.svg)
 ![Stabile Version](https://iobroker.live/badges/fb-checkpresence-stable.svg)
 ![Neueste NPM-Version](https://img.shields.io/npm/v/iobroker.fb-checkpresence.svg)
-![Test und Freigabe](https://github.com/afuerhoff/ioBroker.fb-checkpresence/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/afuerhoff/ioBroker.fb-checkpresence/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.fb-checkpresence
 
@@ -87,6 +87,8 @@ Geben Sie die IP-Adresse oder den Hostnamen Ihrer FRITZ!Box sowie den Benutzerna
 
 Das Passwort wird von ioBroker verschlüsselt gespeichert und nicht im Klartext abgelegt. FRITZ!Box-Benutzernamen und -Passwörter dürfen bis zu 32 Zeichen lang sein. Beachten Sie die [AVM-Empfehlungen für die Anmeldung an einer FRITZ!Box](https://avm.de/fileadmin/user_upload/Global/Service/Schnittstellen/Empfehlungen%20zur%20Benutzerfu%CC%88hrung%20bei%20der%20Anmeldung%20an%20einer%20FRITZ%21Box_v1.1.pdf) sowie die AVM- [Informationen zu zulässigen Zeichen](https://service.avm.de/help/de/FRITZ-Box-Fon-WLAN-7490/014/hilfe_zeichen_fuer_kennwoerter) .
 
+Anstatt Benutzername und Passwort in der Instanz einzugeben, können Sie im Feld "Credential" einen Login aus dem zentralen Credential-Speicher des Admins auswählen (`Settings` » `Credentials`, Admin 7.9.0 oder neuer). Benutzername und Passwort der Instanz werden dann ausgeblendet und nicht verwendet. Kann das Credential nicht gelesen werden, wird der Adapter beendet - er greift nicht auf die Felder der Instanz zurück. Die Instanz wird neu gestartet, wenn das Credential geändert oder gelöscht wird.
+
 Meldet der Adapter Verbindungsabbrüche, überprüfen Sie Benutzername, Passwort und Zugriffsrechte. Die FRITZ!Box kann einen Benutzer nach wiederholten erfolglosen Anmeldeversuchen vorübergehend sperren. Überprüfen Sie in diesem Fall die FRITZ!Box und deren Protokolle; möglicherweise ist ein Neustart erforderlich, um die Sperre aufzuheben.
 
 ### SSL
@@ -118,6 +120,8 @@ Aktivieren Sie **„Datenpunkte für FRITZ!Box-Geräte erstellen“** , um indiv
 Um die Anzahl der Geräte, die einzelne Datenpunkte erhalten, einzuschränken, aktivieren Sie **„Nur ausgewählte Geräte verwenden“** und wählen Sie die gewünschten Geräte aus der Liste aus. Die Geräte werden anhand ihrer MAC-Adresse zugeordnet. Wenn diese Option deaktiviert ist, werden für alle Geräte einzelne Datenpunkte erstellt.
 
 Die Gerätelisten und Gerätezähler zeigen weiterhin die vollständigen, von der FRITZ!Box gemeldeten Geräteinformationen an, unabhängig von der Auswahl. Die Auswahl steuert lediglich das Anlegen und Aktualisieren einzelner Einträge. `fb-devices.<device>.*` Datenpunkte.
+
+Jedes Gerät hat einen `active`-Datenpunkt, der `true` ist, wenn die FRITZ!Box es als online meldet. Der komplementäre `unreachable`-Datenpunkt verwendet die Rolle `indicator.maintenance.unreach` und ist `true`, wenn das Gerät offline ist. Der bestehende `active`-Datenpunkt bleibt aus Kompatibilitätsgründen erhalten.
 
 Durch das Ändern der Auswahl werden zuvor erstellte Datenpunkte nicht gelöscht. Wenn Sie Datenpunkte für nicht mehr ausgewählte Geräte nicht mehr benötigen, löschen Sie diese manuell in der ioBroker-Objektansicht.
 
@@ -167,14 +171,14 @@ Einige Geräteinformationen, wie z. B. die Verbindungsgeschwindigkeit, werden au
 
 Die bestehenden aggregierten Zustände behalten ihr ursprüngliches Verhalten bei. Die folgenden zusätzlichen schreibgeschützten Zustände verwenden die gefilterten Ergebnisse aktivierter Familienmitglieder ohne eine zweite Filterverzögerung:
 
-| Zustand                                           | Bedeutung                                   |
-| ------------------------------------------------- | ------------------------------------------- |
-| `presenceFiltered`                                | Mindestens ein Mitglied ist anwesend        |
-| `presenceAllFiltered`                             | Alle Mitglieder sind anwesend               |
-| `absenceFiltered`                                 | Mindestens ein Mitglied fehlt.              |
-| `absenceAllFiltered`                              | Alle Mitglieder sind abwesend               |
-| `presentMembersFiltered` /`absentMembersFiltered` | Durch Komma getrennte Mitgliedsnamen        |
-| `presentCountFiltered` /`absentCountFiltered`     | Anzahl der anwesenden/abwesenden Mitglieder |
+| Zustand                                            | Bedeutung                                   |
+| -------------------------------------------------- | ------------------------------------------- |
+| `presenceFiltered`                                 | Mindestens ein Mitglied ist anwesend        |
+| `presenceAllFiltered`                              | Alle Mitglieder sind anwesend               |
+| `absenceFiltered`                                  | Mindestens ein Mitglied fehlt.              |
+| `absenceAllFiltered`                               | Alle Mitglieder sind abwesend               |
+| `presentMembersFiltered` / `absentMembersFiltered` | Durch Komma getrennte Mitgliedsnamen        |
+| `presentCountFiltered` / `absentCountFiltered`     | Anzahl der anwesenden/abwesenden Mitglieder |
 
 In der aktuellen Struktur befinden sich die familienweiten Zustände unter `familyMembers` und Gruppenstaaten unten `familyMembers.<group>` Die gefilterten familienweiten Zustände umfassen **alle aktivierten Mitglieder** , einschließlich der Mitglieder, die benannten Gruppen zugewiesen sind. Im Kompatibilitätsmodus befinden sich die familienweiten Zustände im Stammverzeichnis des Adapters; Gruppenpfade bleiben unverändert. Deaktivierte Mitglieder werden ausgeschlossen.
 
@@ -292,6 +296,12 @@ Enthält die Historie des Mitglieds für den aktuellen Tag.
 
 ## Changelog
 ### **WORK IN PROGRESS**
+* (afuerhoff) Added the `fb-devices.<device>.unreachable` state with the `indicator.maintenance.unreach` role, complementing the existing `active` state (#452)
+* (Brainbug01) Fixed crash with js-controller 8 when history is used: own sendToAsync overrode the adapter method and caused endless recursion (#453)
+* (Brainbug01) Retry mesh list download once on timeout; warn only after 3 consecutive failures
+* (Brainbug01) Admin family member table: download the host list once for parallel requests instead of once per field
+* (afuerhoff) Updated the integration test harness to initialize correctly with js-controller 8
+* (afuerhoff) Fixed FRITZ!Box device cleanup scheduling for retention periods longer than 24 days (issue #444)
 * (afuerhoff) Fixed legacy `presenceFiltered` states that did not update
 * (afuerhoff) Fixed false-positive presence detection for devices with duplicate hostnames or MAC addresses and added warnings for conflicting active MAC addresses (issue #151)
 * (afuerhoff) Fixed the legacy filter to restore presence immediately when the device is detected again after a short absence
@@ -316,6 +326,7 @@ Enthält die Historie des Mitglieds für den aktuellen Tag.
 * (afuerhoff) Resolved remaining TypeScript errors in adapter calls, request config, and test types
 * (afuerhoff) Replaced broad date-format utility types with explicit input, return, and unknown-value types
 * (afuerhoff) Initialized guest WLAN data before QR creation and handled missing SSID or passphrase explicitly
+* (Brainbug01) Added: username and password can be selected from the central credential storage of the admin (`Settings` » `Credentials`); requires admin >= 7.9.0
 
 ### 1.5.0 (2026-10-26)
 * (afuerhoff) Adapter requires node.js >= 22 now

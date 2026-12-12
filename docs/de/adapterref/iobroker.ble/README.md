@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.ble/README.md
 title: ioBroker.ble
-hash: 6vfTJk0uo9H85Ye/hT2FfEuNsTnWWyJqIXvLLOqTdfs=
+hash: xChQCE08flKdbJb1QjajwfmFATiqX/pKFNm+aZ1twcQ=
 ---
 ![Testen und Release](https://github.com/iobroker-community-adapters/ioBroker.ble/actions/workflows/test-and-release.yml/badge.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/ble-stable.svg?break_cache=1)
@@ -45,7 +45,7 @@ Der Reiter **Geräte** der Einstellungen listet die aufgezeichneten Geräte mit 
 
 ### Scannen auf einem anderen Computer
 
-Der Scanprozess des Adapters kann als Server auf einem anderen Computer mit Bluetooth laufen, z. B. einem Raspberry Pi in der Nähe der Geräte. Kopieren Sie [`bin/blerp.js`](https://github.com/AlCalzone/ioBroker.ble/blob/master/bin/blerp.js) aus diesem Repository auf diesen Computer, installieren Sie daneben die Bluetooth-Bibliothek und starten Sie ihn:
+Der Scanprozess des Adapters kann als Server auf einem anderen Computer mit Bluetooth laufen, z. B. einem Raspberry Pi in der Nähe der Geräte. Kopieren Sie [`bin/blerp.js`](https://github.com/iobroker-community-adapters/ioBroker.ble/blob/master/bin/blerp.js) aus diesem Repository auf diesen Computer, installieren Sie daneben die Bluetooth-Bibliothek und starten Sie ihn:
 
 ```bash
 npm install @stoprocent/noble
@@ -79,7 +79,7 @@ Dieser Adapter wäre ohne die großartige Arbeit von @AlCalzone (<https://github
 	Placeholder for next release:
 	### __WORK IN PROGRESS__
 -->
-### 0.15.0 (2026-12-11)
+### 1.0.0 (2026-12-11)
 - (copilot) Adapter requires js-controller >= 7.2.5 now
 - (copilot) Adapter requires admin >= 8.3.5 now
 - (copilot) Adapter requires Node.js >= 22.19.0 now

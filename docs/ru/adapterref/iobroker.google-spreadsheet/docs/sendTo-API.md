@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.google-spreadsheet/README.md":{"title":{"en":"ioBroker.google-spreadsheet"},"content":"en/adapterref/iobroker.google-spreadsheet/README.md"},"en/adapterref/iobroker.google-spreadsheet/docs/sendTo-API.md":{"title":{"en":"sendTo API for ioBroker.google-spreadsheet"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/sendTo-API.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/append.md":{"title":{"en":"Append"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/append.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-rows.md":{"title":{"en":"Delete Rows"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-rows.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/create-sheet.md":{"title":{"en":"Create-Sheet"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/create-sheet.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-sheet.md":{"title":{"en":"Delete Sheet"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-sheet.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-sheets.md":{"title":{"en":"Delete multiple sheets"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-sheets.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/duplicate-sheet.md":{"title":{"en":"Duplicate Sheet"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/duplicate-sheet.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/get-last-row.md":{"title":{"en":"Get Last Row"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/get-last-row.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/read-cell.md":{"title":{"en":"Read Cell"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/read-cell.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/read-range.md":{"title":{"en":"Read Range"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/read-range.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/write-cell.md":{"title":{"en":"Write Cell"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/write-cell.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/write-cells.md":{"title":{"en":"Write multiple cells"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/write-cells.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/write-range.md":{"title":{"en":"Write Range"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/write-range.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/clear-range.md":{"title":{"en":"Clear Range"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/clear-range.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/set-cell-format.md":{"title":{"en":"Set Cell Format"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/set-cell-format.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/create-chart.md":{"title":{"en":"Create Chart"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/create-chart.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/update-chart.md":{"title":{"en":"Update Chart"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/update-chart.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.google-spreadsheet/README.md":{"title":{"en":"ioBroker.google-spreadsheet"},"content":"en/adapterref/iobroker.google-spreadsheet/README.md"},"en/adapterref/iobroker.google-spreadsheet/docs/sendTo-API.md":{"title":{"en":"sendTo API for ioBroker.google-spreadsheet"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/sendTo-API.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/append.md":{"title":{"en":"Append"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/append.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-rows.md":{"title":{"en":"Delete Rows"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-rows.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/create-sheet.md":{"title":{"en":"Create Sheet"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/create-sheet.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-sheet.md":{"title":{"en":"Delete Sheet"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-sheet.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-sheets.md":{"title":{"en":"Delete multiple sheets"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-sheets.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/duplicate-sheet.md":{"title":{"en":"Duplicate Sheet"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/duplicate-sheet.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/get-last-row.md":{"title":{"en":"Get Last Row"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/get-last-row.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/read-cell.md":{"title":{"en":"Read Cell"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/read-cell.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/read-range.md":{"title":{"en":"Read Range"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/read-range.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/write-cell.md":{"title":{"en":"Write Cell"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/write-cell.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/write-cells.md":{"title":{"en":"Write multiple cells"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/write-cells.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/write-range.md":{"title":{"en":"Write Range"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/write-range.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/clear-range.md":{"title":{"en":"Clear Range"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/clear-range.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/set-cell-format.md":{"title":{"en":"Set Cell Format"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/set-cell-format.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/create-chart.md":{"title":{"en":"Create Chart"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/create-chart.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/update-chart.md":{"title":{"en":"Update Chart"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/update-chart.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/upload.md":{"title":{"en":"Upload"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/upload.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/help.md":{"title":{"en":"Help"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/help.md"}}}
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.google-spreadsheet/docs/sendTo-API.md
 title: API sendTo для ioBroker.google-spreadsheet
-hash: 950ckpsWl2LGWk9g9ajEvVfXNNKfrKBU9INOJHFl5MI=
+hash: GJ9kI197xPD/H67zfEjeIZgA13LgFSK4z8uVj9UX3BQ=
 ---
 # API sendTo для ioBroker.google-spreadsheet
 
@@ -23,51 +23,85 @@ sendTo('google-spreadsheet.<instance>', <command>, <message>[, callback]);
 
 ## Поддерживаемые команды
 
-| Командование     | Описание                                  | Необходимые параметры                 | Результат / Ответ на обратный звонок                                     |
-| ---------------- | ----------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------ |
-| `append`         | Добавить данные в таблицу                 | `sheetName`, `data`, `alias?`         | `{ success: true }` в случае успеха или `{ error: string }` при неудаче   |
-| `deleteRows`     | Удаление строк из таблицы                 | `sheetName`, `start`, `end`, `alias?` | `{ success: true }` в случае успеха или `{ error: string }` при неудаче   |
-| `createSheet`    | Создать новый лист                        | `sheetName`, `alias?`                 | `{ success: true }` в случае успеха или `{ error: string }` при неудаче   |
-| `deleteSheet`    | Удалить лист                              | `sheetName`, `alias?`                 | `{ success: true }` в случае успеха или `{ error: string }` при неудаче   |
-| `deleteSheets`   | Удалить несколько листов                  | `sheetNames`, `alias?`                | `{ success: true }` в случае успеха или `{ error: string }` при неудаче   |
-| `duplicateSheet` | Сделайте дубликат листа                   | `source`, `target`, `index`, `alias?` | `{ success: true }` в случае успеха или `{ error: string }` при неудаче   |
-| `getLastRow`     | Получите номер последней непустой строки. | `sheet`, `alias?`                     | Номер строки или `{ error: string }` при неудаче                          |
-| `upload`         | Загрузите файл на Google Диск             | `target`, `parentFolder`, `source`    | `{ success: true }` в случае успеха или `{ error: string }` при неудаче   |
-| `writeCell`      | Запись в одну ячейку                      | `sheetName`, `cell`, `data`, `alias?` | `{ success: true }` в случае успеха или `{ error: string }` при неудаче   |
-| `writeCells`     | Запись в несколько ячеек                  | `cells`, `alias?`                     | `{ success: true }` в случае успеха или `{ error: string }` при неудаче   |
-| `readCell`       | Прочитать отдельную клетку                | `sheetName`, `cell`, `alias?`         | `{ value: any }` со значением ячейки, или `{ error: string }` при неудаче |
-| `readRange`      | Прочитайте прямоугольный диапазон         | `sheet`, `range`, `alias?`            | `{ values: any[][] }` в случае успеха или `{ error: string }` при неудаче |
-| `writeRange`     | Напишите прямоугольный диапазон           | `sheet`, `range`, `values`, `alias?`  | `{ success: true }` в случае успеха или `{ error: string }` при неудаче   |
-| `clearRange`     | Очистите прямоугольную площадь            | `sheet`, `range`, `alias?`            | `{ success: true }` в случае успеха или `{ error: string }` при неудаче   |
-| `setCellFormat`  | Задать форматирование для диапазона       | `sheet`, `range`, `format`, `alias?`  | `{ success: true }` в случае успеха или `{ error: string }` при неудаче   |
-| `createChart`    | Создайте диаграмму                        | `sheet`, `chart`, `alias?`            | `{ success: true }` в случае успеха или `{ error: string }` при неудаче   |
-| `updateChart`    | Обновить существующую диаграмму           | `sheet`, `chartId`, `chart`, `alias?` | `{ success: true }` в случае успеха или `{ error: string }` при неудаче   |
+| Командование     | Описание                                  | Параметры                             | Результат вызова при успешном выполнении             |
+| ---------------- | ----------------------------------------- | ------------------------------------- | ---------------------------------------------------- |
+| `append`         | Добавить строку в таблицу                 | `sheet`, `values`, `alias?`           | `'Message received'`                                 |
+| `deleteRows`     | Удаление строк из таблицы                 | `sheet`, `start`, `end`, `alias?`     | `'Message received'`                                 |
+| `createSheet`    | Создать новый лист                        | `sheet`, `alias?`                     | `'Message received'`                                 |
+| `deleteSheet`    | Удалить лист                              | `sheet`, `alias?`                     | `'Message received'`                                 |
+| `deleteSheets`   | Удалить несколько листов                  | `sheets`, `alias?`                    | `'Message received'`                                 |
+| `duplicateSheet` | Сделайте дубликат листа                   | `source`, `target`, `index`, `alias?` | `'Message received'`                                 |
+| `getLastRow`     | Получите номер последней непустой строки. | `sheet`, `alias?`                     | Номер строки (`0`, если таблица пуста)               |
+| `writeCell`      | Запись в одну ячейку                      | `sheet`, `cell`, `value`, `alias?`    | `'Message received'`                                 |
+| `writeCells`     | Запись в несколько ячеек                  | `cells`, `alias?`                     | `'Message received'`                                 |
+| `readCell`       | Прочитать отдельную клетку                | `sheet`, `cell`, `alias?`             | Само значение ячейки                                 |
+| `readRange`      | Прочитайте прямоугольный диапазон         | `sheet`, `range`, `alias?`            | Двумерный массив значений (`[]`, если диапазон пуст) |
+| `writeRange`     | Напишите прямоугольный диапазон           | `sheet`, `range`, `values`, `alias?`  | `'Message received'`                                 |
+| `clearRange`     | Очистите прямоугольную площадь            | `sheet`, `range`, `alias?`            | `'Message received'`                                 |
+| `setCellFormat`  | Задать форматирование для диапазона       | `sheet`, `range`, `format`, `alias?`  | `'Message received'`                                 |
+| `createChart`    | Создайте диаграмму                        | `sheet`, `chart`, `alias?`            | `'Message received'`                                 |
+| `updateChart`    | Обновить существующую диаграмму           | `sheet`, `chartId`, `chart`, `alias?` | `'Message received'`                                 |
+| `upload`         | Загрузить локальный файл в Google Drive   | `source`, `target`, `parentFolder`    | `'Message received'`                                 |
+| `help`           | Описать все команды для ИИ-агентов        | нет (`{}`)                            | `{ help, commands }`                                 |
+
+При ошибке каждая команда вызывает обратный вызов с `{ error: string }`.
 
 ### Подробности результатов
 
-- Для большинства команд, если указана функция обратного вызова, она получает объект. `{ success: true }` если операция прошла успешно, или `{ error: string }` если произошла ошибка.
-- Для `readCell` Если указана функция обратного вызова, она получает `{ value: any }` со значением ячейки, или `{ error: string }` если чтение не удалось.
+- Команды, которые не возвращают данные, при успешном выполнении вызывают обратный вызов со строкой `'Message received'`.
+- `readCell` возвращает необработанное значение ячейки (например, `'Hello'` или `'42'`), а не объект. Пустая ячейка сообщается как ошибка: `{ error: 'No data found' }`.
+- `readRange` возвращает значения в виде двумерного массива (`[['a', 'b'], ['c', 'd']]`), не обернутого в объект.
+- `getLastRow` возвращает номер строки как число.
+- `help` возвращает `{ help, commands }`: текстовое описание всех команд для ИИ-агентов и список `{ command, write }` всех команд.
+- Ошибки всегда передаются в тот же обратный вызов, что и `{ error: string }`. Проверьте наличие `result.error` перед использованием результата.
+
+```js
+sendTo('google-spreadsheet.0', 'readCell', { sheet: 'Sheet1', cell: 'A1' }, result => {
+    if (result && result.error) {
+        console.error(result.error);
+        return;
+    }
+    console.log('Cell value:', result);
+});
+```
 
 ### Подробная информация о параметрах
 
-- `alias` Этот параметр является необязательным и относится к псевдониму электронной таблицы, если у вас настроено несколько электронных таблиц.
-- Для `writeCells`, `cells` представляет собой массив объектов: `{ sheetName, cell, data }`.
+- `alias` необязателен и указывает на псевдоним таблицы в конфигурации экземпляра. Если он опущен, используется таблица, помеченная как используемая по умолчанию. Если таблицы с таким псевдонимом нет, адаптер записывает предупреждение в журнал и использует таблицу по умолчанию.
+- `sheet` - это имя вкладки (листа) внутри таблицы.
+- `cell` должен быть одной ячейкой в нотации A1, например `A1` или `AB12`. Префикс листа (`Sheet1!A1`) отклоняется; для имени листа используйте `sheet`.
+- Для `writeCells`, `cells` представляет собой массив объектов: `{ sheet, cell, value }`.
+
+### Устаревшие имена параметров
+
+В более ранних версиях использовались другие имена параметров. Они по-прежнему принимаются, но в новых скриптах следует использовать текущие имена.
+
+| Текущее имя | Устаревшее имя | Команды                                                            |
+| ----------- | -------------- | ------------------------------------------------------------------ |
+| `sheet`     | `sheetName`    | все команды, которые принимают лист, и элементы `writeCells.cells` |
+| `values`    | `data`         | `append`, `writeRange`                                             |
+| `value`     | `data`         | `writeCell` и элементы `writeCells.cells`                          |
+| `range`     | `cellRange`    | `readRange`, `writeRange`, `clearRange`, `setCellFormat`           |
+| `sheets`    | `sheetNames`   | `deleteSheets`                                                     |
+| `chartId`   | `id`           | `updateChart`                                                      |
+
+`createSheet` и `deleteSheet` также принимают имя листа как простую строку сообщения, а `deleteSheets` принимает простой массив. Обе формы записывают предупреждение об устаревании в журнал.
 
 ## Пример
 
 ```js
 // Read a cell (with callback)
-sendTo('google-spreadsheet.0', 'readCell', { sheetName: 'Sheet1', cell: 'A1' }, (result) => {
+sendTo('google-spreadsheet.0', 'readCell', { sheet: 'Sheet1', cell: 'A1' }, result => {
     console.log('Cell value:', result);
 });
 
 // Write to a cell (with callback)
-sendTo('google-spreadsheet.0', 'writeCell', { sheetName: 'Sheet1', cell: 'A1', data: 'Hello' }, (result) => {
+sendTo('google-spreadsheet.0', 'writeCell', { sheet: 'Sheet1', cell: 'A1', value: 'Hello' }, result => {
     console.log('Write result:', result);
 });
 
 // Write to a cell (without callback)
-sendTo('google-spreadsheet.0', 'writeCell', { sheetName: 'Sheet1', cell: 'A1', data: 'Hello' });
+sendTo('google-spreadsheet.0', 'writeCell', { sheet: 'Sheet1', cell: 'A1', value: 'Hello' });
 ```
 
 ## Документация по функциональным возможностям
@@ -90,6 +124,8 @@ sendTo('google-spreadsheet.0', 'writeCell', { sheetName: 'Sheet1', cell: 'A1', d
 - [Установить формат ячейки](/#/docs/adapterref/iobroker.google-spreadsheet/docs/features/set-cell-format.md)
 - [Создать диаграмму](/#/docs/adapterref/iobroker.google-spreadsheet/docs/features/create-chart.md)
 - [Обновить диаграмму](/#/docs/adapterref/iobroker.google-spreadsheet/docs/features/update-chart.md)
+- [Загрузить](/#/docs/adapterref/iobroker.google-spreadsheet/docs/features/upload.md)
+- [Справка для ИИ-агентов](/#/docs/adapterref/iobroker.google-spreadsheet/docs/features/help.md)
 
 ---
 

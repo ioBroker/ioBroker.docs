@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.reolink/README.md
 title: ioBroker.reolink
-hash: mcmyT3Z8WQBkYnCIcnHWnPd7v+7ziMg+rwuym75+aqE=
+hash: v2DgywtTwC51JIIcFH1uyT/U+Ul6iUs94OCQS+UNQMA=
 ---
 ![Логотип](../../../en/adapterref/iobroker.reolink/admin/reolink.png)
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.reolink.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.reolink.svg)
 ![Количество установок](https://iobroker.live/badges/reolink-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/reolink-stable.svg)
-![Статус зависимости](https://img.shields.io/david/aendue/iobroker.reolink.svg)
-![НПМ](https://nodei.co/npm/iobroker.reolink.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/reolink-stable.svg)
+![Статус зависимостей](https://img.shields.io/david/aendue/iobroker.reolink.svg)
+![NPM](https://nodei.co/npm/iobroker.reolink.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/aendue/ioBroker.reolink/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.reolink
@@ -112,12 +112,12 @@ sendTo("reolink.0",{action: "snap"}, function(result){
 
 **Батарея быстро разряжается во время работы!** Адаптер использует стратегию автоматического отключения:
 
-- ** `streams.enable` ** (логическое значение) — Включить/отключить потоковую передачу RTSP
+- ** `streams.enable` ** (логическое значение) - Включение/выключение потоковой передачи RTSP
   - По умолчанию: `false` (выкл = экономия заряда батареи)
   - Автоматическое отключение через 30 секунд (настраивается)
   - Трансляция автоматически приостанавливается, если ни один клиент не подключен.
 
-- ** `mqtt.enable` ** (логическое значение) — Включить интеграцию MQTT для датчиков движения/аккумулятора/прожектора/датчика движения PIR
+- ** `mqtt.enable` ** (логическое значение) - Включение интеграции MQTT для событий движения/батареи/прожектора/PIR
   - Необходимо для обновления статуса и управления прожекторами/датчиками движения.
   - Автоматическое отключение по истечении заданного времени (защита батареи)
   - Настройте брокера в параметрах адаптера.
@@ -136,13 +136,13 @@ sendTo("reolink.0",{action: "snap"}, function(result){
 | `query.battery`          | кнопка     | В   | Запрос уровня заряда батареи через интерфейс командной строки NeoLink.                                   |
 | `query.preview`          | кнопка     | В   | Создание снимка состояния через RTSP                                                                     |
 | `ptz.preset`             | число      | Р/В | Переместите камеру в сохраненное заданное положение (0–9)                                                |
-| `ptz.up/down/left/right` | логический | Р/В | Удерживайте для перемещения (`true` =начало, `false` =стоп)                                               |
+| `ptz.up/down/left/right` | логический | Р/В | Удерживайте для перемещения (`true` =начало, `false` =стоп)                                              |
 | `ptz.speed`              | число      | Р/В | Скорость перемещения PTZ-камеры (1–100, по умолчанию 32)                                                 |
 | `status.motion`          | логический | Р   | Обнаружено движение (через MQTT)                                                                         |
 | `status.battery_level`   | число      | Р   | Уровень заряда батареи в % (через интерфейс командной строки Neolink, периодически)                      |
 | `snapshotImage`          | нить       | Р   | Последнее изображение-снимок (base64, URI данных)                                                        |
-| `snapshotStatus`         | нить       | Р   | Статус снимка: `idle` /`capturing` /`success` / `error`                                                   |
-| `info.neolink_status`    | нить       | Р   | Состояние процесса NeoLink: `stopped` /`running`                                                          |
+| `snapshotStatus`         | нить       | Р   | Статус снимка: `idle` /`capturing` /`success` / `error`                                                  |
+| `info.neolink_status`    | нить       | Р   | Состояние процесса NeoLink: `stopped` /`running`                                                         |
 
 ### Управление PTZ
 
@@ -199,10 +199,10 @@ PTZ работает через интерфейс командной строк
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | "Требуется UID камеры"                 | Введите UID в приложении Reolink → Информация об устройстве                                                              |
 | "libgstrtspserver не найден"           | `sudo apt install gstreamer1.0-rtsp`                                                                                     |
-| Трансляция не подключается             | Давать возможность `streams.enable` Подождите около 5 секунд, пока NeoLink запустится.                                    |
-| Сбой создания снимка                   | Установите ffmpeg: `sudo apt install ffmpeg`                                                                              |
+| Трансляция не подключается             | Давать возможность `streams.enable` Подождите около 5 секунд, пока NeoLink запустится.                                   |
+| Сбой создания снимка                   | Установите ffmpeg: `sudo apt install ffmpeg`                                                                             |
 | Прожектор/датчик движения не реагирует | MQTT запускается автоматически — подождите примерно 3 секунды после переключения.                                        |
-| MQTT `NotAuthorized`                    | Проверьте учетные данные брокера; Neolink использует `credentials = ["user", "pass"]` формат                              |
+| MQTT `NotAuthorized`                   | Проверьте учетные данные брокера; Neolink использует `credentials = ["user", "pass"]` формат                             |
 | Батарея быстро разряжается             | Отключайте потоковую передачу, когда приложение не используется; используйте MQTT только для передачи данных о движении. |
 | PTZ не реагирует                       | Для каждой команды PTZ требуется примерно 2 секунды (вход в P2P-камеру) — это нормально.                                 |
 
@@ -213,11 +213,11 @@ PTZ работает через интерфейс командной строк
 | Состояние                   | Тип        | Р/В | Описание                                                                                                       |
 | --------------------------- | ---------- | --- | -------------------------------------------------------------------------------------------------------------- |
 | `sensor.visitor.state`      | логический | Р   | Нажатие кнопки дверного звонка (звонок) — событие передается через ONVIF (автоматически удаляется через 10 с). |
-| `sensor.visitor.support`    | логический | Р   | Сообщает ли камера о чем-либо `visitor` Тип ИИ через HTTP (зависит от модели)                                   |
-| `doorbell.audioFileList`    | нить       | Р   | Список сохраненных аудиофайлов в формате JSON (`id`, `fileName`, ...) для быстрого/автоматического ответа     |
-| `doorbell.quickReplyPlay`   | число      | В   | Написать аудиофайл `id` чтобы дверной звонок воспроизвел это сообщение                                          |
+| `sensor.visitor.support`    | логический | Р   | Сообщает ли камера о чем-либо `visitor` Тип ИИ через HTTP (зависит от модели)                                  |
+| `doorbell.audioFileList`    | нить       | Р   | Список сохраненных аудиофайлов в формате JSON (`id`, `fileName`, ...) для быстрого/автоматического ответа      |
+| `doorbell.quickReplyPlay`   | число      | В   | Написать аудиофайл `id` чтобы дверной звонок воспроизвел это сообщение                                         |
 | `doorbell.autoReplyEnabled` | логический | Р/В | Включить/отключить автоматический ответ при звонке в дверь                                                     |
-| `doorbell.autoReplyFileId`  | число      | Р/В | Аудиофайл `id` воспроизведено как автоответ (см. `doorbell.audioFileList`)                                      |
+| `doorbell.autoReplyFileId`  | число      | Р/В | Аудиофайл `id` воспроизведено как автоответ (см. `doorbell.audioFileList`)                                     |
 | `doorbell.autoReplyTimeout` | число      | Р/В | Через несколько секунд после звонка, прежде чем сработает автоматический ответ.                                |
 
 Найдите доступные идентификаторы файлов в `doorbell.audioFileList` затем используйте этот идентификатор для `doorbell.quickReplyPlay` или `doorbell.autoReplyFileId`.
@@ -229,6 +229,16 @@ PTZ работает через интерфейс командной строк
 - Для работы требуется **включить ONVIF** на камере (приложение Reolink → Настройки → Сеть → Дополнительно → ONVIF).
 - Укажите **порт ONVIF** в конфигурации адаптера (по умолчанию Reolink: `8000`).
 - На хосте ioBroker не требуется входящий порт/веб-хук — адаптер выполняет длительный опрос камеры.
+
+### Автоматические события ONVIF
+
+Для каждой камеры, не работающей от батареи, адаптер автоматически пытается использовать события ONVIF PullPoint. Какого-либо переключателя для включения не требуется. Если ONVIF недоступен, адаптер продолжает опрос через API и в фоновом режиме повторяет попытки подключения к ONVIF. Это также позволяет обнаружить ONVIF, если он был включен на камере во время работы адаптера.
+
+Состояния обнаружения движения, человека, транспортного средства, собаки/кошки и лица обновляются немедленно по известным темам ONVIF. Для видеодомофонов для событий посетителя/звонка используется то же подключение. Вызовы API для движения и ИИ-обнаружения остаются более редкой периодической синхронизацией, пока ONVIF работает исправно, и возвращаются к обычному интервалу опроса, если ONVIF неисправен.
+
+Применяются только события с корректным состоянием и однозначным источником, соответствующим настроенному каналу камеры. События с других каналов или с отсутствующими либо некорректными данными об источнике или состоянии не уменьшают опрос через API. После переподключения каждый тип события необходимо подтвердить заново, прежде чем опрос будет уменьшен.
+
+Состояние прожектора, яркость, режим освещения и другие значения, для которых нет подтвержденных событий ONVIF, всегда сохраняют обычный интервал опроса через API.
 
 ---
 
@@ -255,6 +265,9 @@ Reolink Argus PT, Reolink Argus 3 Pro
 -->
 ### **WORK IN PROGRESS**
 * (Gaspode69) Keep white LED states in sync during API refresh
+* (Gaspode69) Automatically use ONVIF events for motion and AI states with API polling fallback and resync
+* (Gaspode69) Retry ONVIF discovery at runtime so enabling it on a running camera is detected automatically
+* (sadam6752-tech) Fix "Cannot read properties of undefined (reading 'state')" in motion polling: query GetMdState via POST and check the answer (#297)
 
 ### 1.4.3 (2026-10-27)
 * (@GermanBluefox) Doorbell support: ring detection via ONVIF events (`sensor.visitor.state`), quick reply and auto reply (enable via "Doorbell camera" in config; requires ONVIF enabled on the camera)

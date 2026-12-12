@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis-2-widgets-jaeger-design/docs/README_de.md
 title: Специальные виджеты Jaeger Design для ioBroker.vis 2.0
-hash: knr3QhlUTpEgCguJ4S4evUL0tHdcZkXZDZ27zo7yi6I=
+hash: 4zTzTQ/lEYgl1oH0LAN9mtwqy1Y5iRuMe3Y1/rdpRk0=
 ---
 ![Логотип](../../../../en/adapterref/iobroker.vis-2-widgets-jaeger-design/admin/vis-2-widgets-jaeger-design.png)
 
@@ -153,3 +153,10 @@ Eine Karte mit einem RSS-Feed: Bild, Überschrift und Anriss pro Eintrag, пол
 ![Виджет плеера](../../../../en/adapterref/iobroker.vis-2-widgets-jaeger-design/src-widgets/public/img/prev_player.png)
 
 Eine Medienspieler-Karte: Title, Interpret, Cover, Play/Pause, vorheriger/nächster Titel, Zufallswiedergabe, Stummschaltung, ein Lautstärkeregler und der Balken mit abgelaufener und Gesamter Spielzeit. Jedes Element содержит собственный объект, который позволяет использовать виджет с помощью адаптера проигрывателя — Sonos, Squeezebox, Alexa и других. Элементы, на которых объект не виден, не имеют значения.
+
+## О дизайне JAEGER
+
+Дизайн JAEGER разработал д-р-инж. Марк Егер (Marc Jäger), [JAEGER Wohn- & Gebäudeintelligenz](https://www.jwgi.de/), инженерное бюро электропланирования и интеграции систем умного дома.
+
+- [Визуализация в дизайне JAEGER](https://www.jwgi.de/systemintegration/visualisierung/)
+- [Новшества виджетов vis-2](https://www.jwgi.de/wissen/jaeger-design-iobroker-vis-2-widgets-neuerungen/)

@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.victoriametrics/README.md
 title: ioBroker.victoriametrics
-hash: ULVe97bJkIluJkA6hw0WxctglDtyAbR3Z9ybNdCQJSI=
+hash: AbEYmGuKJDpqKZcbO4Ajm0c6mhMp+aCyxWDoW8Cca40=
 ---
 ![Логотип](../../../en/adapterref/iobroker.victoriametrics/admin/victoriametrics.png)
 
@@ -34,7 +34,7 @@ hash: ULVe97bJkIluJkA6hw0WxctglDtyAbR3Z9ybNdCQJSI=
 
 - Работающий экземпляр VictoriaMetrics (single-node), доступный по HTTP(S) - см. раздел
   [Installing VictoriaMetrics](#installing-victoriametrics) ниже
-- ioBroker js-controller >= 6.0.11, Admin >= 7.7.2, Node.js >= 22.19.0
+- ioBroker js-controller >= 6.0.11, Admin >= 7.7.2, Node.js >= 24
 
 ## Установка VictoriaMetrics
 
@@ -374,7 +374,7 @@ VictoriaMetrics технически не может удалять или ре�
 
 | Сценарий                   | Описание                                                                                                                                                   |
 | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run build`            | Компилирует TypeScript-исходники из `src/` в `build/` (обязательно перед запуском адаптера)                                                                |
+| `npm run build`            | Компилирует исходники TypeScript из `src/` в `build/` с помощью нативного компилятора TypeScript 7 (необходимо выполнить перед запуском адаптера)          |
 | `npm run lint`             | ESLint                                                                                                                                                     |
 | `npm run check`            | Проверка типов (`tsc --noEmit`)                                                                                                                            |
 | `npm test`                 | Модульные тесты (`npm run test:js`) и проверки пакета (`npm run test:package`)                                                                             |
@@ -399,6 +399,13 @@ VictoriaMetrics технически не может удалять или ре�
 | `src/lib/config.ts`          | Константы и валидация таймеров                                                                                            |
 
 ## Changelog
+### 0.9.1 (2026-12-12)
+* (SeaSpotter) Build and type check use TypeScript 7 (`@typescript/native`); lint and the test tools keep using TypeScript 6 (`typescript` is an alias of `@typescript/typescript6`), because TypeScript 7 has no JavaScript API yet, which typescript-eslint needs
+
+### 0.9.0 (2026-12-12)
+* (SeaSpotter) Raised the minimum Node.js version to 24 (tested with 24 and 26)
+* (SeaSpotter) Updated dependencies: `@iobroker/plugin-docker` 1.5, `axios` 1.22, `@iobroker/types` 8, `@types/node` 24
+
 ### 0.8.0 (2026-12-04)
 * (@GermanBluefox) With the Docker container enabled, the port it publishes is reported to js-controller 8, which warns when a port is used twice
 * (SeaSpotter) Added the standard commands of the shared catalog: `aggregate` (one number for a period: min, max, avg, sum, count, delta, first, last, integral, duration) and `lastChange`; `getHistory` is marked as `history.getHistory`
@@ -415,13 +422,6 @@ VictoriaMetrics технически не может удалять или ре�
 
 ### 0.6.1 (2026-11-08)
 * (SeaSpotter) Raised the minimum Node.js version to 22.19.0, as required by `@iobroker/plugin-docker` (flagged by the repository checker, W0069)
-
-### 0.6.0 (2026-11-05)
-* (SeaSpotter) New: optional self-hosted VictoriaMetrics in Docker, managed by the adapter like in the InfluxDB and SQL adapters (retention period configurable, default `100y`); Admin >= 7.7.2 required (feature request #26)
-* (SeaSpotter) Set `common.nogit` in `io-package.json`: the compiled `build/` directory is not committed, so the adapter is installable from npm only (flagged by the repository checker, E5019)
-
-### 0.5.0 (2026-11-04)
-* (SeaSpotter) Rewrote the adapter in TypeScript (sources in `src/`, compiled to `build/`); no functional changes
 
 Older changelog entries can be found in CHANGELOG_OLD.md.
 

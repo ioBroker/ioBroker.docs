@@ -57,6 +57,8 @@ The token is created **once** with the `Login` and `Pass` values from the sticke
 
 ### Option 1: directly in the adapter settings (recommended)
 
+The adapter instance must be running for this (green in the instance list), because the running instance requests the token.
+
 1. Enter the **IP address** of the MX400 in the settings.
 2. Enter **Login** and **Pass** (hyphens are removed automatically). These two values are not stored.
 3. Press the **WLAN** and **Wireless** buttons on the MX400 at the same time for one second. The LEDs briefly flash blue.

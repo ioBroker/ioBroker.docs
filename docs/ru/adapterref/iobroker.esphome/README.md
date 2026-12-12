@@ -1,9 +1,10 @@
 ---
+chapters: {"pages":{"en/adapterref/iobroker.esphome/README.md":{"title":{"en":"ioBroker.esphome"},"content":"en/adapterref/iobroker.esphome/README.md"},"en/adapterref/iobroker.esphome/docs/en/README.md":{"title":{"en":"ESPHome – Documentation"},"content":"en/adapterref/iobroker.esphome/docs/en/README.md"},"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/README.md":{"title":{"en":"Getting started"},"content":"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/README.md"},"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/README.md":{"title":{"en":"Guides"},"content":"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/README.md"},"en/adapterref/iobroker.esphome/docs/en/03.referenz/README.md":{"title":{"en":"Reference"},"content":"en/adapterref/iobroker.esphome/docs/en/03.referenz/README.md"},"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/README.md":{"title":{"en":"Troubleshooting"},"content":"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/README.md"},"en/adapterref/iobroker.esphome/docs/en/05.hintergrund/README.md":{"title":{"en":"Background"},"content":"en/adapterref/iobroker.esphome/docs/en/05.hintergrund/README.md"},"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/01.voraussetzungen.md":{"title":{"en":"What do I need before I install the adapter?"},"content":"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/01.voraussetzungen.md"},"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/02.installation.md":{"title":{"en":"How do I install the adapter and what if the instance does not start?"},"content":"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/02.installation.md"},"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/03.erstes-geraet.md":{"title":{"en":"How do I add my first ESPHome device?"},"content":"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/03.erstes-geraet.md"},"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/04.dashboard-einschalten.md":{"title":{"en":"How do I enable and open the ESPHome dashboard?"},"content":"en/adapterref/iobroker.esphome/docs/en/01.erste-schritte/04.dashboard-einschalten.md"},"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/01.geraete-entdecken.md":{"title":{"en":"How do I let devices be discovered automatically and control which ones are listed?"},"content":"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/01.geraete-entdecken.md"},"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/02.geraete-verwalten.md":{"title":{"en":"How do I delete devices and clean up old datapoints?"},"content":"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/02.geraete-verwalten.md"},"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/03.dashboard-nutzen.md":{"title":{"en":"How do I choose the dashboard version and how to reach it?"},"content":"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/03.dashboard-nutzen.md"},"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/04.yaml-dateien.md":{"title":{"en":"How do I manage YAML files, extra files and backups?"},"content":"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/04.yaml-dateien.md"},"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/05.automatisieren.md":{"title":{"en":"How do I use ESPHome datapoints in scripts, VIS, aliases and with Alexa?"},"content":"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/05.automatisieren.md"},"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/06.bluetooth-proxys.md":{"title":{"en":"How do I use ESPHome Bluetooth proxies with ioBroker?"},"content":"en/adapterref/iobroker.esphome/docs/en/02.anleitungen/06.bluetooth-proxys.md"},"en/adapterref/iobroker.esphome/docs/en/03.referenz/01.einstellungen.md":{"title":{"en":"Which settings does the adapter have and what do they do?"},"content":"en/adapterref/iobroker.esphome/docs/en/03.referenz/01.einstellungen.md"},"en/adapterref/iobroker.esphome/docs/en/03.referenz/02.datenpunkte.md":{"title":{"en":"How are the datapoints structured and how do I write to them?"},"content":"en/adapterref/iobroker.esphome/docs/en/03.referenz/02.datenpunkte.md"},"en/adapterref/iobroker.esphome/docs/en/03.referenz/03.licht.md":{"title":{"en":"Which datapoints does an ESPHome light have?"},"content":"en/adapterref/iobroker.esphome/docs/en/03.referenz/03.licht.md"},"en/adapterref/iobroker.esphome/docs/en/03.referenz/04.cover-luefter-schloss-klima.md":{"title":{"en":"How do I control covers, fans, locks and climate devices?"},"content":"en/adapterref/iobroker.esphome/docs/en/03.referenz/04.cover-luefter-schloss-klima.md"},"en/adapterref/iobroker.esphome/docs/en/03.referenz/05.zahlen-auswahl-tasten-sensoren.md":{"title":{"en":"Which datapoints do Number, Select, Button and sensors have?"},"content":"en/adapterref/iobroker.esphome/docs/en/03.referenz/05.zahlen-auswahl-tasten-sensoren.md"},"en/adapterref/iobroker.esphome/docs/en/03.referenz/06.log-meldungen.md":{"title":{"en":"What do the messages in the adapter log mean?"},"content":"en/adapterref/iobroker.esphome/docs/en/03.referenz/06.log-meldungen.md"},"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/01.dashboard-startet-nicht.md":{"title":{"en":"Why does the dashboard not start?"},"content":"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/01.dashboard-startet-nicht.md"},"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/02.dashboard-bedienung.md":{"title":{"en":"What to do when the dashboard runs but misbehaves?"},"content":"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/02.dashboard-bedienung.md"},"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/03.verbindung.md":{"title":{"en":"Why does my device not connect or keep dropping?"},"content":"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/03.verbindung.md"},"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/04.admin-oberflaeche.md":{"title":{"en":"Why does the adapter admin UI misbehave?"},"content":"en/adapterref/iobroker.esphome/docs/en/04.fehlerbehebung/04.admin-oberflaeche.md"},"en/adapterref/iobroker.esphome/docs/en/05.hintergrund/01.adapter-und-dashboard.md":{"title":{"en":"How do the adapter and the ESPHome dashboard relate?"},"content":"en/adapterref/iobroker.esphome/docs/en/05.hintergrund/01.adapter-und-dashboard.md"},"en/adapterref/iobroker.esphome/docs/en/05.hintergrund/02.esphome-projekte.md":{"title":{"en":"How do existing ESPHome projects fit the adapter?"},"content":"en/adapterref/iobroker.esphome/docs/en/05.hintergrund/02.esphome-projekte.md"}}}
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.esphome/README.md
 title: ioBroker.esphome
-hash: NUw2zcL0c6usCkE5HRdbsGZPuEIEcdzbrZQC/EE3i2g=
+hash: g6oQhImhchFQtWXPxnsdWqYzvpY2cbQuER6zUkDyjec=
 ---
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.esphome.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.esphome.svg)
@@ -64,19 +65,10 @@ hash: NUw2zcL0c6usCkE5HRdbsGZPuEIEcdzbrZQC/EE3i2g=
 
 **Для вкладки «Интегрированная панель управления» в административной панели ioBroker:**
 
-1. Введите IP-адрес и порт, на котором запущена ваша панель управления ESPHome.
-2. **Встроенная панель управления:** используйте IP-адрес вашего хоста ioBroker (например, `192.168.1.10:6052`)
-   - **Важно:** НЕ использовать `127.0.0.1:6052` (ни `localhost:6052` Если вы обращаетесь к ioBroker с других устройств, iframe попытается связаться с IP-адресом 127.0.0.1 из браузера клиента, а не с сервером ioBroker.
-   - Использовать только `127.0.0.1:6052` если вы получаете доступ к административной панели ioBroker ТОЛЬКО с того же компьютера, на котором запущен ioBroker
-3. **Внешняя панель управления:** используйте IP-адрес и порт вашей внешней установки ESPHome (например, `192.168.1.100:6052`)
-4. **Настройка HTTPS:** Подробную информацию о настройке HTTPS см. в разделе «Настройка HTTPS» ниже.
-
-**Примеры IP-адресов для панели управления:**
-
-- Встроенный (доступен из сети): `192.168.1.10:6052` (замените на IP-адрес вашего хоста ioBroker)
-- Встроенный (только локальный): `127.0.0.1:6052` (только если администратор имеет доступ к тому же компьютеру)
-- Внешний хост: `esphome.local:6052` или `192.168.1.100:6052`
-- HTTPS-прокси: `https://192.168.1.50:8082/proxy.0/esphome/`
+1. Введите в поле адреса только IP-адрес или имя хоста панели управления. Порт задаётся отдельно в разделе **Дополнительно** (по умолчанию `6052`).
+2. **Встроенная панель управления:** укажите адрес вашего хоста ioBroker (например, `192.168.1.10`). Использовать `127.0.0.1` или `localhost` стоит только тогда, когда вы открываете Admin непосредственно с хоста ioBroker, так как адрес определяется вашим браузером.
+3. **Внешняя панель управления:** укажите IP-адрес или имя хоста вашей установки ESPHome (например, `192.168.1.100` или `esphome.local`).
+4. **Настройка HTTPS:** введите полный URL в разделе **Дополнительно → URL панели управления ESPHome** (например, `https://192.168.1.50:8082/proxy.0/esphome/`). Настройку ioBroker.web и ioBroker.proxy см. в разделе [Использование HTTPS](#using-https).
 
 ![Настройка IP-адреса на панели управления ESPHome](../../../en/adapterref/iobroker.esphome/admin/img/ESPhomeDashboardIP.png)
 
@@ -173,16 +165,17 @@ hash: NUw2zcL0c6usCkE5HRdbsGZPuEIEcdzbrZQC/EE3i2g=
 
 Если сам загруженный Python поврежден (редко, например, из-за прерванной загрузки), остановите адаптер и удалите вручную весь каталог кэша autopy, указанный выше.
 
-<!--
-## [Documentation](https://DrozmotiX.github.io/languages/en/Adapter/ESPHome/)
+## Документация
 
-All our adapter documentation can be found at [The DrozmotiX Docu Page](https://DrozmotiX.github.io/languages/en/Adapter/ESPHome/)
--->
+Пользовательская документация отвечает на вопросы, которые задают на форуме и в issues: начало работы, руководства, справочник, устранение неполадок.
+
+- [Документация на английском языке](/#/docs/adapterref/iobroker.esphome/docs/en/README.md)
+- [Немецкая документация](https://github.com/DrozmotiX/ioBroker.esphome/blob/main/docs/de/README.md)
 
 ## Предварительные требования
 
 ```
-* NodeJS >= 22.12
+* Node.js >= 22.19.0
 * API is activated in YAML
 * For admin tabs (optional)
     * ESPHome Dashboard IP is provided in instance settings
@@ -220,8 +213,7 @@ iobroker url iobroker.esphome
 
 - Включите параметр "Встроенная интеграция панели управления ESPHome" в настройках адаптера.
 - Использует встроенную среду Python (внешняя настройка не требуется).
-- Панель управления по умолчанию работает на порту 6052.
-- Установите IP-адрес панели управления на `127.0.0.1:6052` для интеграции с администрированием
+- Введите IP-адрес или имя хоста хоста ioBroker в поле **IP панели управления** (например, `192.168.1.10`). Порт панели управления задайте отдельно в разделе **Дополнительно**. По умолчанию используется `6052`.
 
 **Вариант 1b: встроенный дашборд в Docker (бета)**
 
@@ -231,16 +223,16 @@ iobroker url iobroker.esphome
 - Тег образа - выбранная версия ESPHome Dashboard ("Always last available" использует самый новый релиз ESPHome, который может быть бета-версией). Образ `stable` используется, только если версия вообще не известна (нет списка релизов с GitHub и ничего не закэшировано), и тогда он загружается заново при каждом запуске. Версии Pillow и ESPHome Device Builder не используются, образ содержит свои собственные.
 - Контейнер использует сетевой режим хоста (необходимо для онлайн-статуса устройств) и порт, заданный в расширенных настройках. Docker Desktop (Windows, macOS) по умолчанию не поддерживает сетевой режим хоста, поэтому там используйте Linux-хост или дашборд без Docker.
 - Пока экземпляр запущен, остановленный контейнер запускается снова в течение минуты. Сам Docker его не перезапускает: например, после перезагрузки он запускается только тогда, когда экземпляр его запустит. Если экземпляр запускается без "Use Docker Integration" (или с отключенным дашбордом), оставшийся от него контейнер удаляется.
-- Файлы YAML остаются в `iobroker-data/esphome.<instance>`, в том же каталоге, что и без Docker. Если сам ioBroker работает в контейнере, этот путь также должен существовать на хосте Docker.
+- Файлы YAML остаются в `iobroker-data/esphome.<instance>` (или в «каталоге YAML» из расширенных настроек), то есть в том же каталоге, что и без Docker. Если сам ioBroker запущен в контейнере, этот путь должен существовать и на хосте Docker.
 - PlatformIO, ESP-IDF и другие инструменты, необходимые для компиляции (несколько ГБ), хранятся в томе Docker `iob_esphome_<instance>_esphome_cache`, а не в `iobroker-data`. Том остается при отключенной Docker Integration. Если он вам больше не нужен, удалите его командой `docker volume rm iob_esphome_<instance>_esphome_cache`.
-- Дашборд в контейнере работает от имени пользователя экземпляра ioBroker, поэтому файлы YAML и каталоги сборки, которые он создает, принадлежат этому пользователю, как и у дашборда без Docker. Файлы, оставленные предыдущей версией с `root`, передаются при следующем запуске контейнера. Только если ioBroker работает от имени `root`, в Windows или с rootless Docker, контейнер остается работающим под своим `root`.
+- Панель управления в контейнере работает от имени пользователя экземпляра ioBroker, поэтому файлы YAML и каталоги сборки, которые она создаёт, принадлежат этому пользователю, как и у панели управления без Docker. Файлы, оставленные предыдущей версией с владельцем `root`, передаются новому владельцу при следующем запуске контейнера, но только в `iobroker-data/esphome.<instance>`: для «каталога YAML», выбранного в расширенных настройках, владельцы сохраняются, а пользователь ioBroker должен иметь к нему доступ на чтение и запись. Контейнер также получает группы этого пользователя, поэтому доступ через группу работает так же, как для самого адаптера. Только если сам ioBroker запущен от имени `root`, в Windows или при rootless Docker, контейнер продолжает работать от своего `root`
 - Контейнер получает часовой пояс хоста ioBroker (`TZ`): ESPHome записывает часовой пояс системы, в которой он работает, в устройство с компонентом `time:`, но без `timezone:`, и в контейнере это был бы UTC.
 
 **Вариант 2: Внешняя панель мониторинга**
 
 - Используйте существующую установку ESPHome (Docker, автономный режим и т. д.).
-- Введите IP-адрес и порт внешней панели управления в настройках адаптера.
-- Пример: `192.168.1.100:6052` для контейнера Docker
+- Введите IP-адрес или имя хоста внешней панели управления и задайте её порт отдельно в разделе **Дополнительно**.
+- Для конечной точки HTTPS введите полный URL в разделе **Дополнительно → URL панели управления ESPHome**.
 
 **Вариант 3: Без интеграции с панелью управления**
 
@@ -271,6 +263,8 @@ iobroker url iobroker.esphome
    3. и `<webAdapterPort>` — это порт веб-адаптера (по умолчанию 8082).
    4. Это должно выглядеть примерно так:![ESPHomeDashboardUrl.png](../../../en/adapterref/iobroker.esphome/admin/img/ESPHomeDashboardUrl.png)
    5. Если вы запускаете панель мониторинга на внешнем хосте, вы также можете использовать URL-адрес внешнего экземпляра панели мониторинга, указанный здесь.
+
+Изменение адреса или порта панели управления пересоздаёт HTTP-URL. Используйте эти поля, чтобы исправить неверный URL. Если вы используете HTTPS-прокси, введите его полный URL после настройки адреса и порта.
 
 ## Как использовать этот адаптер
 
@@ -342,9 +336,9 @@ sensor:
 > \[!WARNING]
 > Удаление устройства удаляет его и все связанные с ним состояния из ioBroker!
 
-Если соединение установлено успешно, устройство будет инициализировано, и будут созданы все связанные состояния для управления его атрибутами.\
-&#x20;При внесении любых изменений в конфигурацию YAML перезагрузка ESP приведет к разрыву соединения и установлению нового.\
-&#x20;В ходе этого процесса состояния, которые больше не являются частью конфигурации YAML, будут автоматически удалены.
+Если подключение прошло успешно, устройство инициализируется и создаются все связанные состояния для управления его атрибутами.\
+При любом изменении конфигурации YAML перезагрузка ESP приведёт к разрыву соединения и установке нового подключения.\
+После повторного подключения устройства адаптер удаляет устаревшие каналы сущностей и их состояния. Отдельные состояния в каналах, которые устройство по-прежнему сообщает, сохраняются. При необходимости удалите их вручную на вкладке Objects.
 
 ![Устройства OK](../../../en/adapterref/iobroker.esphome/admin/img/deviceTree.png)
 
@@ -378,6 +372,8 @@ sensor:
 > \[!NOTE] Файлы хранятся в каталоге ESPHome: `/opt/iobroker/iobroker-data/esphome.<instance>/`
 >
 > Это та же директория, что и в панели управления ESPHome, поэтому файлы, загруженные через адаптер, сразу же становятся доступны в панели управления, и наоборот.
+>
+> Другой каталог, например каталог существующей установки ESPHome, можно выбрать в качестве «каталога YAML» в расширенных настройках панели управления ESPHome (admin 8.3.11 или новее). Корень файловой системы, каталог данных ioBroker, каталоги выше него и `iobroker-data/files` не принимаются, в том числе при обращении через символическую ссылку. Если каталог невозможно использовать или пользователь ioBroker не может читать и записывать в него, панель управления не запускается, а в журнале указывается причина. BackItUp не создаёт резервную копию выбранного каталога: его опция ESPHome сохраняет только `iobroker-data/esphome.<instance>`, поэтому резервное копирование нужно выполнить самостоятельно.
 
 > \[!TIP] Эта функция особенно полезна в следующих случаях:
 >
@@ -472,6 +468,35 @@ switch:
 
 **Поведение при отключении (по умолчанию):** `white` Канал никогда не изменяется автоматически; пользователи управляют им самостоятельно.
 
+## Прокси Bluetooth
+
+Устройства ESPHome с компонентом [`bluetooth_proxy`](https://esphome.io/components/bluetooth_proxy/) получают рекламные пакеты (advertisements) от устройств Bluetooth Low Energy вокруг них: термометров, датчиков для растений, кнопок и т. д. Этот адаптер может передавать эти рекламные пакеты дальше [BLE-адаптеру](https://github.com/SimonFischer04/ioBroker.ble2) (ioBroker.ble2), который декодирует их (BTHome, Xiaomi, RuuviTag, ...) и создает состояния. Несколько прокси, распределенных по дому, затем работают как один приемник с большим радиусом действия, без Bluetooth-адаптера на хосте ioBroker.
+
+1. Добавьте компонент в YAML устройства, для него нужен ESP32:
+
+   ```yaml
+   esp32_ble_tracker:
+
+   bluetooth_proxy:
+   ```
+
+2. Установите адаптер BLE (ioBroker.ble2) версии, которая принимает рекламные пакеты от других адаптеров. Если на хосте ioBroker нет Bluetooth-оборудования, отключите «Использовать Bluetooth-адаптер этого хоста» в его настройках.
+
+3. Включите экспертный режим Admin. В основных настройках этого адаптера выберите экземпляр адаптера BLE в разделе **Прокси Bluetooth (бета)** → **Передавать рекламные пакеты BLE в**. Пока экземпляр не выбран, ничего не передаётся. Функция находится в бета-версии и отображается только в экспертном режиме, пока не будет протестирована на реальном оборудовании.
+
+Каждый прокси отображается в адаптере BLE как шлюз с именем устройства, например `esphome.0:proxy-og`. Какие устройства BLE записываются, решает сам адаптер BLE («Принимать новые устройства», отслеживаемые сервисы). Этот адаптер передаёт всё, что получают прокси, не анализируя содержимое.
+
+Некоторым устройствам BLE требуется соединение, например чтобы считать значения, которые не передаются в рекламных пакетах, или установить время на термометре. Адаптер BLE может подключаться к ним через прокси, если прокси допускает подключения:
+
+```yaml
+bluetooth_proxy:
+    active: true
+```
+
+У ESP32 обычно 3 слота для подключений. Прокси сообщает адаптеру BLE о своих свободных слотах, и тот выбирает прокси, который принимает сигнал устройства и имеет свободный слот. Соединения закрываются при остановке или перезапуске адаптера BLE. Через эти соединения адаптер BLE также может установить время на термометрах pvvx и установить на них обновления прошивки.
+
+Прошивка прокси должна быть ESPHome 2023.6.0 или новее. Прокси может обслуживать только одного API-клиента с Bluetooth: не подключайте Home Assistant к тому же устройству одновременно.
+
 ## Миграция Tasmota / ESPEasy
 
 Переход с предыдущих версий Sonoff Tasmota или ESPEasy очень прост. Вам нужно всего лишь, чтобы ESPHome создал для вас исполняемый файл, а затем загрузил его через веб-интерфейс.\
@@ -492,8 +517,26 @@ switch:
     ### __WORK IN PROGRESS__
     * (DutchmanNL)
 -->
-### **WORK IN PROGRESS**
+### __WORK IN PROGRESS__
 
+- **CHANGED**: Node.js 22.19.0 or newer is required by the Docker plugin (#560).
+- (@SimonFischer04) **NEW**: The directory of the YAML files can be chosen in the advanced settings of the ESPHome Dashboard ("YAML directory"), e.g. the one of an existing ESPHome installation, by browsing the disk of the ioBroker host. The dashboard (with and without Docker) and the YAML file management use it, empty keeps `iobroker-data/esphome.<instance>`. The root of the file system, the ioBroker data directory, the directories above it and `iobroker-data/files` are refused, also through symbolic links. The container of the Docker Integration does not change the owners of files in a chosen directory, the ioBroker user needs read and write access to it, and the dashboard is not started otherwise. BackItUp does not back up a chosen directory (#548)
+- (@SimonFischer04) **ENHANCED**: Docker Integration: the dashboard in the container also gets the supplementary groups of the ioBroker user, so files and directories it may use through a group work in the container as well
+- (@SimonFischer04) **BREAKING**: Requires admin 8.3.11 or newer, the first version with the folder selection of the settings
+- (@SimonFischer04) **NEW**: Bluetooth proxies: the BLE advertisements devices with the `bluetooth_proxy` component receive can be forwarded to the BLE adapter (ioBroker.ble2), which decodes them (BTHome, Xiaomi, RuuviTag, ...). Select its instance under "Forward BLE advertisements to" in the main settings; nothing is forwarded by default. Beta: the setting is only shown in expert mode until the feature is tested with real hardware
+- (@SimonFischer04) **NEW**: Bluetooth proxies with `bluetooth_proxy: active: true` let the BLE adapter connect to BLE devices (read, write, notifications), e.g. to set the clock of a thermometer. Needs a BLE adapter that supports connections through gateways
+- (@SimonFischer04) **NEW**: Bluetooth proxies support the command `gatt:writeSequence` of the BLE adapter, which it uses for firmware updates of pvvx thermometers, and `gatt:writeDescriptor`, with which it switches notifications on
+- (@SimonFischer04) **NEW**: The instances of the BLE adapter under its current name ioBroker.ble2 (`ble2.0`, ...) can be selected as target
+- **FIXED**: Light `colorTemperature` reads and writes now use ESPHome’s native mired values (#582). Update scripts and scenes that compensate for the old scaling. For example, write `370` for 370 mireds.
+- **FIXED**: ioBroker now acknowledges local TextSensor writes for existing display scripts while the device is connected (#590). Use an ESPHome `text:` entity to send a value to the device.
+- (@DutchmanNL) **FIXED**: A wrong API password is logged once per outage instead of on every reconnect attempt (#586)
+- (@DutchmanNL) **FIXED**: When the ESPHome Dashboard cannot create its configuration directory, the error is logged with its cause and, for a permission error, the hint to run `iobroker fix` (#585)
+- (@DutchmanNL) **FIXED**: The reconnect interval has one default of 30 seconds: the admin field, its help text and an empty field now match what new installations get (#579)
+- (@DutchmanNL) **DOCS**: The user documentation (English and German) is linked from the README and the adapter information, and the log and dashboard pages describe the fixes above
+
+### 2.0.0-beta.3 (2026-12-03)
+
+- (@SimonFischer04) fix #566. ignore unknown message types from the ESPHome API library, log them as warning instead of raw errors. This prevents the adapter from logging two errors for a single unknown message type, which was confusing and cluttered the logs. The warning includes the message type and a note that it is ignored. This change improves the clarity of the logs and helps users identify issues with their ESPHome devices without being overwhelmed by raw error messages.
 - (codex) **NEW**: MCP agents can discover ESPHome states and controls through the read-only `help` message.
 - (@DutchmanNL) **ENHANCED**: A message of a device the ESPHome API library cannot read (for example a date, time, valve, event or update entity, #566) is logged as one warning with the message type instead of two raw errors
 - (@DutchmanNL) **FIXED**: A release no longer ends with a failed deploy when the Sentry server cannot be reached. npm and the GitHub release were published, only the Sentry release information failed (2.0.0-beta.1, beta.2). Sentry is now informed in its own step, with retries
@@ -559,15 +602,6 @@ switch:
 - (@arteck) **FIXED**: A connection loss logs one "Connection destroyed" warning per device instead of one per entity
 - (@DutchmanNL) **ENHANCED**: Updated @iobroker/testing to 6.2.2 and @iobroker/adapter-core to 3.4.3
 - (@DutchmanNL) **ENHANCED**: Tests now cover Node.js 22, 24 and 26 and the websocket library ws was updated to 8.21.3
-
-### 1.0.0-beta.2 (2026-07-30)
-
-- (@SimonFischer04) **FIXED**: ESPHome Dashboard 2026.6.5 and Pillow 12.2.0 are used instead of the latest available release, the 2026.7.x releases currently fail to install (#463)
-- (@SimonFischer04) **FIXED**: Installations still set to "Always last available" are migrated to those versions once, so an update no longer leaves behind a dashboard that cannot be installed (#463)
-- (@SimonFischer04) **NEW**: Selecting "Always last available" again is respected, the migration runs only once and such a setup only gets a warning at startup (#463)
-- (@DutchmanNL) **FIXED**: Falling back to the latest ESPHome or Pillow release no longer aborts the dashboard setup, the requirement was passed to pip without a version specifier
-- (@DutchmanNL) **FIXED**: Added the missing "pingInterval" and "pingAttempts" defaults to io-package.json, they were only defined in the admin configuration
-- (@DutchmanNL) **ENHANCED**: "npm run check" is free of type errors, so type regressions are visible again
 
 ## License
 

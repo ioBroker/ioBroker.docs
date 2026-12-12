@@ -3,15 +3,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.electrolux-aeg/README.md
 title: ioBroker.electrolux-aeg
-hash: 2GtMp+HaOFGcbrxUC+syTaDsSI4QR42ZFGOwhncQJE8=
+hash: vW1AenR+WVae58DkWEbJLpLQkdP1mH/2jCT86H/Cp0Y=
 ---
 ![Логотип](../../../en/adapterref/iobroker.electrolux-aeg/admin/electrolux-aeg.png)
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.electrolux-aeg.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.electrolux-aeg.svg)
 ![Количество установок](https://iobroker.live/badges/electrolux-aeg-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/electrolux-aeg-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.electrolux-aeg.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/electrolux-aeg-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.electrolux-aeg.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/TA2k/ioBroker.electrolux-aeg/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.electrolux-aeg
@@ -59,17 +59,17 @@ electrolux-aeg.0.XXXX.events
 
 Адаптер вычисляет несколько вспомогательных состояний на основе исходных данных, поэтому скриптам это делать не нужно. Они располагаются рядом с исходными значениями. `electrolux-aeg.0.XXXX.status`:
 
-| Состояние       | Значение                                                                                                                                                                                                  |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `running`       | Программа находится в стадии реализации. `PAUSED` и `DELAYED_START` считается забегом.                                                                                                                      |
-| `finishTime`    | Предполагаемое время окончания выполнения программы в миллисекундах с начала эпохи. Пустое, если программа не запущена. Перезаписывается только в том случае, если оценка изменяется более чем на минуту. |
-| `cycleFinished` | `true` для единственного обновления, в котором завершилась программа. Триггер срабатывает при изменении на `true`.                                                                                        |
+| Состояние       | Значение                                                                                                                                                                                                                                                                                                                                                                                                      |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `running`       | Программа выполняется. `PAUSED`, `DELAYED_START`, `PREHEATING`, `RINSE_HOLD` и `WRINKLE_GUARD` считаются выполняющимися.                                                                                                                                                                                                                                                                                      |
+| `finishTime`    | Расчетное время окончания выполняющейся программы в миллисекундах с начала эпохи. Пусто, если программа не выполняется или прибор не сообщает оставшееся время. Духовка сообщает его только после того, как на самом приборе задана продолжительность приготовления; таймер кухни в облако не передается. Значение перезаписывается только тогда, когда расчетная оценка изменяется более чем на одну минуту. |
+| `cycleFinished` | `true` для единственного обновления, в котором программа остановилась. Срабатывает при изменении `true`. Не позволяет определить, завершилась ли программа или была прервана вручную: прибор сообщает оба случая одинаково, поэтому не используйте это как признак того, что "блюдо готово".                                                                                                                  |
 
 ## Changelog
-
-### **WORK IN PROGRESS**
+### 1.0.1 (2026-12-07)
 - A failed login now says what to check instead of "Login failed #1" or "Login failed #2": a wrong email or password or the wrong app, another account problem, or no answer from the account service, each with the restart that follows.
 - Added a **Test login** button to the settings page. It checks email, password and the app with the values on the page before saving. The page also shows whether the instance is connected.
+- Updated axios to 1.22.0 and ws to 8.23.1.
 
 ### 1.0.0 (2026-09-04)
 
@@ -104,11 +104,6 @@ electrolux-aeg.0.XXXX.events
 - Exclude `CHANGELOG_OLD.md` and test files from npm publishing.
 - Tighten object ID sanitization to replace commas.
 - Remove stale commented-out logout code and document raw/sanitized appliance ID mapping.
-
-### 0.0.11 (2026-07-03)
-
-- Republish the latest repository review fixes with npm provenance.
-- Remove obsolete ESLint and Prettier dependencies after migrating to `@iobroker/eslint-config`.
 
 Older changes are documented in CHANGELOG_OLD.md.
 

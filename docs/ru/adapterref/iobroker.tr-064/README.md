@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.tr-064/README.md
 title: ioBroker.tr-064
-hash: iPhfK/VaXi4cGNZdD/sofPo4Q3nzU6FkqhlHcQz+c5c=
+hash: ejCQ+9Mab5MQptknWCwcF0efzD8MCU5fHndvHQYSt4g=
 ---
 ![Количество установок](https://iobroker.live/badges/tr-064-stable.svg)
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.tr-064.svg)
@@ -17,7 +17,7 @@ hash: iPhfK/VaXi4cGNZdD/sofPo4Q3nzU6FkqhlHcQz+c5c=
 
 > \[!ВАЖНО] Этот адаптер нельзя установить из GitHub
 
-**Этот адаптер использует библиотеки Sentry. Эти библиотеки автоматически сообщают разработчикам об исключениях и ошибках в коде.** Для получения более подробной информации, а также о том, как отключить отправку сообщений об ошибках, см. [документацию плагина Sentry](https://github.com/ioBroker/plugin-sentry#plugin-sentry) . Система отчетности Sentry используется начиная с версии js-controller 3.0.
+**Этот адаптер использует библиотеки Sentry для автоматического сообщения разработчикам об исключениях и ошибках в коде.** Более подробную информацию, а также инструкции по отключению отправки сообщений об ошибках см. [в документации Sentry-Plugin](https://github.com/ioBroker/plugin-sentry#plugin-sentry) ! Система отчетности Sentry используется начиная с js-controller 3.0.
 
 ## Информация
 
@@ -32,6 +32,8 @@ hash: iPhfK/VaXi4cGNZdD/sofPo4Q3nzU6FkqhlHcQz+c5c=
 - Создайте пользователя и предоставьте ему разрешение на управление Fritz!Box и его настройками.
 - Включите доступ для приложений на вкладке «Сеть». В немецкой версии пользовательского интерфейса путь следующий: `Netzwerk` ->`Heimnetzfreigaben` ->`Zugriff für Anwendungen` ->`aktiviert`.
 - Если вы хотите использовать `ring` Для работы функции необходимо настроить дополнительные параметры. См. раздел [«Звонок (наберите номер)»](#ring-dial-a-number) .
+
+Логин и пароль также могут берироваться из централизованного хранилища учетных данных администратора (`Settings` -> `Credentials`): выберите учетные данные в поле "Credential" на вкладке "Options". Они должны быть в формате "login and password". Логин и пароль экземпляра при этом не используются. При изменении или удалении учетных данных экземпляр перезапускается.
 
 ## Функции
 
@@ -87,11 +89,11 @@ hash: iPhfK/VaXi4cGNZdD/sofPo4Q3nzU6FkqhlHcQz+c5c=
 | Состояние                                                            | Содержание                                                                                                                           |
 | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `persons.<name>.present`                                             | `true` пока человек находится дома                                                                                                   |
-| `persons.<name>.lastArrival` /`lastDeparture`                        | когда человек приходил/уходил в последний раз (мс, `0` = пока неизвестно)                                                             |
-| `persons.<name>.presentSince` /`absentSince`                         | минут с тех пор, `0` в другом штате                                                                                                   |
-| `persons.<name>.presentToday` /`absentToday`                         | минут присутствия/отсутствия с полуночи                                                                                              |
+| `persons.<name>.lastArrival` / `lastDeparture`                       | когда человек приходил/уходил в последний раз (мс, `0` = пока неизвестно)                                                            |
+| `persons.<name>.presentSince` / `absentSince`                        | минут с тех пор, `0` в другом штате                                                                                                  |
+| `persons.<name>.presentToday` / `absentToday`                        | минут присутствия/отсутствия с полуночи                                                                                              |
 | `persons.<name>.devices`                                             | активные устройства человека                                                                                                         |
-| `persons.<name>.history`                                             | Последние изменения в формате JSON, начиная с самых новых: `[{"ts": 1791799596991, "present": false}]`                                |
+| `persons.<name>.history`                                             | Последние изменения в формате JSON, начиная с самых новых: `[{"ts": 1791799596991, "present": false}]`                               |
 | `present`, `allPresent`                                              | Все находятся дома                                                                                                                   |
 | `presentCount`, `absentCount`, `presentNames`, `absentNames`, `json` | Кто дома, а кто нет?                                                                                                                 |
 | `groups.<group>.*`                                                   | то же самое, что и выше, для лиц одной группы.                                                                                       |
@@ -238,9 +240,16 @@ command = {
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 5.6.0 (2026-12-12)
+* (@Brainbug01) Added: user and password can be selected from the central credential storage of the admin (`Settings` -> `Credentials`) (#819)
+* (@EvilEls) Fixed: with the call lists switched off, a call of the call monitor crashed the adapter when the stored call lists of an older version had no ports (#821)
+* (@GermanBluefox) Updated packages (`@iobroker/types` 8.0, `@iobroker/gui-components` 10.4.14, `@module-federation/vite` 1.26, vite 8.4.2, `@types/node` 22.20.8)
+
+### 5.5.1 (2026-12-05)
 * (@GermanBluefox) Fixed: writing `<index>,0` (or `false`, `off`) into `states.ab` switches the answering machine off instead of on
 * (@GermanBluefox) Fixed: after a restart the answering machine selected in `states.abIndex` is used again instead of the first one
+* (@GermanBluefox) The call list is given 30 seconds to download and a slow FRITZ!Box only causes a warning after several failed reads in a row (#813)
+* (@GermanBluefox) Updated packages (`@iobroker/testing` 6.3.4, MUI 9.6, vite 8.4, `@iobroker/web-components` 0.8) and fixed the unit tests in the CI, which stopped with "Cannot find js-controller"
 
 ### 5.5.0 (2026-11-19)
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
@@ -251,12 +260,6 @@ command = {
 
 ### 5.3.2 (2026-11-04)
 * (GermanBluefox) Widget "FRITZ!Box Presence" in the mode "Devices" shows the devices again instead of "0 of 0": the object of a device below `devices` is a state, not a channel (#777)
-
-### 5.3.1 (2026-10-23)
-* (GermanBluefox) Widget "Wi-Fi QR code": the QR code can also show the own WLAN (2.4 GHz, 5 GHz, second 5 GHz, 6 GHz) instead of the guest WLAN
-
-### 5.3.0 (2026-10-23)
-* (GermanBluefox) New widget "Guest Wi-Fi QR code" for vis-2 and `ioBroker.devices`: the QR code of the guest WLAN on the tile, in a dialog after a click or in a dialog after a PIN
 
 ## License
 The MIT License (MIT)

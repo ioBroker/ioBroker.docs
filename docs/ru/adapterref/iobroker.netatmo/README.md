@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.netatmo/README.md
 title: ioBroker.netatmo
-hash: MHRbijXaU5IGdu/n+78gnpjAy5AOUmlCnpPLZIlsdsM=
+hash: A7lYQr68mTNkcIx3mKQMlTEcKrdku8gT+tTts5SLS78=
 ---
 ![Логотип](../../../en/adapterref/iobroker.netatmo/admin/netatmo.png)
 
@@ -62,9 +62,9 @@ hash: MHRbijXaU5IGdu/n+78gnpjAy5AOUmlCnpPLZIlsdsM=
 
 - `netatmo.0.info.connection` показывает, работает ли соединение с Netatmo.
 - Статус каждого устройства отображается в папке `info`, см. [Статус устройства](#device-status).
-- **Звонок:** `ring` становится `true`, когда кто-то звонит (в том числе если никто не отвечает), и через 60 секунд возвращается к `false`. `incoming_call`, `missed_call` и `accepted_call` показывают время и снимок последнего вызова. Netatmo отправляет эти сообщения с задержкой от нескольких секунд до примерно 2 минут и не всегда сообщает об отвеченном вызове.
-- **Камеры:** у каждого известного человека есть `atHome` (`true`, когда он дома) и `last_seen`; когда камера видит известного человека, `atHome` меняется сразу (с iot adapter). Последнее событие каждой камеры находится в `LastEventData.<camera>`: `type` 1 = человек, 2 = животное, 3 = транспортное средство, 4 = сильное движение, 5 = слабое движение у датчика двери/окна, 6 = дверь/окно открыты, 7 = сирена.
-- **Ссылки на изображения:** ссылки в `snapshot_url` и `vignette_url` (звонок и камеры) действительны только несколько часов, срок задает Netatmo. После этого ссылка больше не открывается. Используйте их сразу, например, чтобы отправить снимок через Telegram, когда кто-то звонит; для постоянного изображения в визуализации они не подходят.
+- **Звонок:** `ring` становится `true`, когда кто-то звонит (в том числе если никто не отвечает), и через 60 секунд возвращается к `false`. `incomingCall`, `missedCall` и `acceptedCall` показывают время и снимок последнего вызова. Netatmo отправляет эти сообщения с задержкой от нескольких секунд до примерно 2 минут и не всегда сообщает об отвеченном вызове.
+- **Камеры:** у каждого известного человека есть `atHome` (`true`, когда он дома) и `lastSeen`; когда камера видит известного человека, `atHome` меняется сразу (с iot adapter). Последнее событие каждой камеры находится в `lastEventData.<camera>`: `type` 1 = человек, 2 = животное, 3 = транспортное средство, 4 = сильное движение, 5 = слабое движение у датчика двери/окна, 6 = дверь/окно открыты, 7 = сирена.
+- **Изображения:** ссылки в `snapshotUrl` и `vignetteUrl` (дверной звонок и камеры) действительны только несколько часов, это время задаёт Netatmo. Поэтому адаптер сразу сохраняет изображение каждого события звонка и камеры, см. [Сохранённые изображения](#stored-pictures).
 - **Датчик дыма и CO:** последние тревоги также передаются при каждом обновлении, поэтому они появляются и без iot adapter, только на несколько минут позже.
 - **Рольставни:** установите `targetPosition` (0–100 %, `-1` = стоп, `-2` = режим жалюзи для ставней с поворотными ламелями) или используйте кнопки `open`, `close` и `stop`. Netatmo не сообщает об изменениях положения, сделанных пультом или приложением Netatmo, сразу; они появятся при следующем обновлении.
 
@@ -83,20 +83,144 @@ hash: MHRbijXaU5IGdu/n+78gnpjAy5AOUmlCnpPLZIlsdsM=
 
 Текущие значения находятся в состояниях `info.requests.lastHour` (запросы за последний час), `info.requests.limit` (максимум, который использует адаптер) и `info.requests.plan` (текущие интервалы обновления).
 
+### Сохранённые изображения
+
+Для дверного звонка и камер адаптер загружает изображение каждого события звонка и камеры и сохраняет его в файлах ioBroker. В папке `pictures` устройства вы найдёте:
+
+- `last`: ссылка на самое новое изображение этого устройства
+- по одному состоянию на каждый тип события (например `incomingCall`, `missedCall`, `human`, `animal`, `vehicle`): ссылка на самое новое изображение этого типа
+- `<type>List` (только если хранится более одного изображения): список сохранённых изображений с временем и ссылкой
+
+Ссылки начинаются с `/netatmo.0/…` и могут использоваться напрямую в vis и vis-2 (виджет изображения). В браузере они открываются через веб-адаптер, например `http://<ioBroker>:8082/netatmo.0/…`.
+
+В настройках (вкладка "Realtime events") вы задаёте, сколько изображений хранить для каждого устройства и типа события: 1 = только самое новое (по умолчанию), до 50, 0 = не сохранять изображения. Самые старые изображения удаляются автоматически. Большое количество изображений занимает место в файлах ioBroker и в резервной копии.
+
+Кнопка "Delete stored pictures" на той же вкладке удаляет сразу все изображения экземпляра, например, чтобы освободить место.
+
 ### Состояние устройства
 
 Для каждого устройства есть папка `info` со значениями, которые Netatmo предоставляет для этого типа устройства:
 
-| Состояние                                                  | Значение                                                                                     |
-| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `info.reachable`                                           | `false`: когда устройство недоступно, например, без подключения к WiFi или радиосвязи        |
-| `info.error`                                               | ошибка, сообщаемая Netatmo (камеры, звонок, сигнализация, жалюзи), пусто, если всё в порядке |
-| `info.wifi_strength`, `info.rf_strength`                   | уровень сигнала (чем меньше, тем лучше)                                                      |
-| `info.wifi_status`, `info.rf_status`                       | сигнал в виде текста: `good`, `average` или `bad` (метеостанция, Home Coach)                 |
-| `info.battery`, `info.battery_level`, `info.battery_state` | заряд батареи в %, напряжение в мВ, состояние батареи                                        |
-| `info.firmware`                                            | версия прошивки                                                                              |
+| Состояние                                                | Значение                                                                                                                                                       |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `info.reachable`                                         | `false`: когда устройство недоступно, например, без подключения к WiFi или радиосвязи                                                                          |
+| `info.unreachable`                                       | противоположность `info.reachable`: `true`, когда устройство офлайн (используется vis и интеграцией с Alexa/Google, чтобы показать устройство как недоступное) |
+| `info.error`                                             | ошибка, сообщаемая Netatmo (камеры, звонок, сигнализация, жалюзи), пусто, если всё в порядке                                                                   |
+| `info.wifiStrength`, `info.rfStrength`                   | уровень сигнала (чем меньше, тем лучше)                                                                                                                        |
+| `info.wifiStatus`, `info.rfStatus`                       | сигнал в виде текста: `good`, `average` или `bad` (метеостанция, Home Coach)                                                                                   |
+| `info.battery`, `info.batteryLevel`, `info.batteryState` | заряд батареи в %, напряжение в мВ, состояние батареи                                                                                                          |
+| `info.firmware`                                          | версия прошивки                                                                                                                                                |
 
 Информация о том, что устройство стало недоступно или снова доступно, также записывается в журнал.
+
+### Обновление до версии 5: новые имена объектов
+
+Версия 5 упорядочивает объекты. Адаптер делает это автоматически при первом запуске, но **скрипты, виды vis и алиасы, использующие объекты netatmo, нужно один раз изменить вручную**.
+
+- **Новые имена:** все имена начинаются с маленькой буквы и не содержат подчёркиваний, например `LastUpdate` → `lastUpdate`, `Temperature.TemperatureMax` → `temperature.temperatureMax`, `incoming_call` → `incomingCall`, `snapshot_url` → `snapshotUrl`. Исключения: `CO2` → `co2`, `date_setup` → `setupDate`, `Last_fw_Upgrade` → `lastFirmwareUpgrade`. Папки домов и устройств (например `70-ee-50-…`) сохраняют свои имена.
+- **Время в виде реальных меток времени:** все времена (например `lastUpdate`, `temperatureMaxDate`, `lastEvent`, `setupDate`) теперь являются числами (миллисекундами), а не текстом. vis, vis-2 и скрипты могут форматировать их напрямую, например `formatDate(getState('netatmo.0.….lastUpdate').val, 'DD.MM.YYYY hh:mm')`.
+- **Удалено:** `snapshot_id`, `snapshot_key`, `vignette_id`, `vignette_key`, `face_id`, `face_key` и состояния `…_version`. Это были внутренние ключи Netatmo; используйте вместо них ссылки на изображения (`snapshotUrl`, `vignetteUrl`, `faceUrl`) или [сохранённые изображения](#stored-pictures).
+- **История (history, influxdb, sql):** настройки логирования и последнее значение переносятся в новые объекты, логирование продолжается там. Значения, записанные до обновления, остаются в базе данных под старым именем.
+
+<details>
+<summary>All renamed names</summary>
+
+| Раньше                       | Теперь                       |
+| ---------------------------- | ---------------------------- |
+| `AbsoluteHumidity`           | `absoluteHumidity`           |
+| `AbsolutePressure`           | `absolutePressure`           |
+| `accepted_call`              | `acceptedCall`               |
+| `AirQuality`                 | `airQuality`                 |
+| `alim_status`                | `alimStatus`                 |
+| `battery_level`              | `batteryLevel`               |
+| `battery_state`              | `batteryState`               |
+| `battery_status`             | `batteryStatus`              |
+| `Calibrating`                | `calibrating`                |
+| `camera_id`                  | `cameraId`                   |
+| `co_detected`                | `coDetected`                 |
+| `CO2`                        | `co2`                        |
+| `date_setup`                 | `setupDate`                  |
+| `detection_chamber_status`   | `detectionChamberStatus`     |
+| `DewPoint`                   | `dewPoint`                   |
+| `event_id`                   | `eventId`                    |
+| `Events`                     | `events`                     |
+| `face_url`                   | `faceUrl`                    |
+| `GustAngle`                  | `gustAngle`                  |
+| `GustStrength`               | `gustStrength`               |
+| `HealthIdx`                  | `healthIdx`                  |
+| `HealthIdxString`            | `healthIdxString`            |
+| `Humidity`                   | `humidity`                   |
+| `incoming_call`              | `incomingCall`               |
+| `is_arrival`                 | `isArrival`                  |
+| `Known`                      | `known`                      |
+| `Last_fw_Upgrade`            | `lastFirmwareUpgrade`        |
+| `last_seen`                  | `lastSeen`                   |
+| `last_setup`                 | `lastSetup`                  |
+| `LastEvent`                  | `lastEvent`                  |
+| `LastEventData`              | `lastEventData`              |
+| `LastEventDeviceId`          | `lastEventDeviceId`          |
+| `LastEventId`                | `lastEventId`                |
+| `LastEventType`              | `lastEventType`              |
+| `LastKnownPersonName`        | `lastKnownPersonName`        |
+| `LastKnownPersonSeen`        | `lastKnownPersonSeen`        |
+| `LastMovementDetected`       | `lastMovementDetected`       |
+| `LastMovementType`           | `lastMovementType`           |
+| `LastPushType`               | `lastPushType`               |
+| `LastUnknownPersonSeen`      | `lastUnknownPersonSeen`      |
+| `LastUpdate`                 | `lastUpdate`                 |
+| `missed_call`                | `missedCall`                 |
+| `module_id`                  | `moduleId`                   |
+| `Noise`                      | `noise`                      |
+| `out_of_sight`               | `outOfSight`                 |
+| `person_id`                  | `personId`                   |
+| `Persons`                    | `persons`                    |
+| `Place`                      | `place`                      |
+| `Presence`                   | `presence`                   |
+| `Pressure`                   | `pressure`                   |
+| `PressureTrend`              | `pressureTrend`              |
+| `Rain`                       | `rain`                       |
+| `rf_status`                  | `rfStatus`                   |
+| `rf_strength`                | `rfStrength`                 |
+| `sd_status`                  | `sdStatus`                   |
+| `setup_date`                 | `setupDate`                  |
+| `snapshot_url`               | `snapshotUrl`                |
+| `sound_test`                 | `soundTest`                  |
+| `sub_type`                   | `subType`                    |
+| `sub_type_text`              | `subTypeText`                |
+| `subevent_id`                | `subeventId`                 |
+| `SubType`                    | `subType`                    |
+| `SumRain1`                   | `sumRain1`                   |
+| `SumRain1Max`                | `sumRain1Max`                |
+| `SumRain1MaxDate`            | `sumRain1MaxDate`            |
+| `SumRain24`                  | `sumRain24`                  |
+| `SumRain24Max`               | `sumRain24Max`               |
+| `SumRain24MaxDate`           | `sumRain24MaxDate`           |
+| `tag_big_move`               | `tagBigMove`                 |
+| `tag_open`                   | `tagOpen`                    |
+| `tag_small_move`             | `tagSmallMove`               |
+| `Temperature`                | `temperature`                |
+| `TemperatureAbsoluteMax`     | `temperatureAbsoluteMax`     |
+| `TemperatureAbsoluteMaxDate` | `temperatureAbsoluteMaxDate` |
+| `TemperatureAbsoluteMin`     | `temperatureAbsoluteMin`     |
+| `TemperatureAbsoluteMinDate` | `temperatureAbsoluteMinDate` |
+| `TemperatureMax`             | `temperatureMax`             |
+| `TemperatureMaxDate`         | `temperatureMaxDate`         |
+| `TemperatureMin`             | `temperatureMin`             |
+| `TemperatureMinDate`         | `temperatureMinDate`         |
+| `TemperatureTrend`           | `temperatureTrend`           |
+| `Unknown`                    | `unknown`                    |
+| `video_id`                   | `videoId`                    |
+| `video_status`               | `videoStatus`                |
+| `video_url`                  | `videoUrl`                   |
+| `vignette_url`               | `vignetteUrl`                |
+| `wifi_status`                | `wifiStatus`                 |
+| `wifi_strength`              | `wifiStrength`               |
+| `Wind`                       | `wind`                       |
+| `WindAngle`                  | `windAngle`                  |
+| `WindStrength`               | `windStrength`               |
+| `<type>_list` (изображения)  | `<type>List`                 |
+
+</details>
 
 ### Отметить людей как отсутствующих или дома (камеры)
 
@@ -120,29 +244,25 @@ sendTo('netatmo.0', 'setHome', { homeId: '1234567890abcdefg' });
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
-* (@Schimi1983) README: test badge shows the master branch, translation badge removed (the adapter is not translated on Weblate)
-* (@Schimi1983) README: picture links of doorbell and cameras are only valid for a few hours
+### 5.0.0 (2026-12-12)
+* (@Schimi1983) **Breaking change:** all object names are now uniform (camelCase, e.g. `LastUpdate` → `lastUpdate`, `incoming_call` → `incomingCall`). The adapter moves the objects automatically, including the last value and the history settings. Scripts, vis and aliases must be adjusted, see [Update to version 5](#update-to-version-5-new-object-names)
+* (@Schimi1983) **Breaking change:** all times are timestamps (number) instead of text
+* (@Schimi1983) Removed the internal Netatmo keys `snapshot_id`, `snapshot_key`, `vignette_id`, `vignette_key`, `face_id`, `face_key` and the `…_version` states
+* (@Schimi1983) Roles: CO2 of the Home Coach is `value.co2`, its device ID `info.mac`, picture links of the last event `url.cam`
+* (@Schimi1983) New state `info.unreachable` (role `indicator.maintenance.unreach`) next to `info.reachable`, so vis and iot detect offline devices (#323)
 
-### 4.4.0 (2026-12-02)
-* (@Schimi1983) Weather station and Home Coach: the update is timed about one minute after the device has sent new values to Netatmo. Before, the values could be up to 10 minutes old when they were fetched; the number of requests stays the same
-* (@Schimi1983) `info.requests.limit` was shown with the quality "initial value" (orange in the objects tab) when the limit equals the default of 85
+### 4.6.0 (2026-12-09)
+* (@Schimi1983) Maintenance: release builds no longer wait for a macOS test runner
+* (@Schimi1983) The adapter runs in compact mode again: each instance keeps its own data, so several instances can share one process (#313)
+* (@Schimi1983) The adapter is now written in TypeScript. Objects, states and settings stay the same; nothing to do after the update
+* (@Schimi1983) Home Coach without location data, shutters/CO alarms without rooms and realtime events without device ID no longer stop the update with an error
+* (@Schimi1983) Cameras: errors of `setAway`/`setHome` (sendTo) are now returned to the script instead of no answer
+* (@Schimi1983) The message after deleting the stored pictures is shown in German on German systems
+* (@Schimi1983) Dependencies `moment` and `dewpoint` removed (dew point calculated by the adapter itself, same formula)
 
-### 4.3.1 (2026-12-02)
-* (@Schimi1983) Netatmo library uses only the timers of the adapter; README links the older changelog
-
-### 4.3.0 (2026-12-02)
-* (@Schimi1983) The client secret is stored encrypted; an existing secret is encrypted automatically at the first start. Username and password of the old login (switched off by Netatmo in 2022) are removed from the configuration
-* (@Schimi1983) Requests to Netatmo use the fetch built into Node.js instead of the deprecated package `request`, with a timeout of 60 seconds
-* (@Schimi1983) Timers via the adapter (cleared automatically when the adapter stops)
-* (@Schimi1983) Maintenance: package-lock.json committed, translations in the short format (`admin/i18n/<lang>.json`), tsconfig.json, VS Code settings, `@types/node`, release-script plugin manual-review, Dependabot with random schedule; macOS tests only with Node.js 24 (GitHub often cancels macOS jobs, which skipped the deploy)
-
-### 4.2.1 (2026-12-02)
-* (@Schimi1983) README and configuration: "access data" used consistently, cameras (persons at home, event types) described
-
-### 4.2.0 (2026-12-02)
-* (@Schimi1983) Configuration and README: which devices need own access data is described correctly (doorbell, smoke and CO alarm, camera live stream)
-* (@Schimi1983) chai and mocha removed from devDependencies (included in `@iobroker/testing`)
+### 4.5.0 (2026-12-09)
+* (@Schimi1983) Doorbell and cameras: the picture of each ring and camera event is stored in the ioBroker files (links from Netatmo expire after a few hours); number of pictures per device and event type adjustable, links in the folder `pictures` of the device (#312)
+* (@Schimi1983) Outdoor cameras (Presence): the sub-events of the event history (`Presence.event-*`) are filled again from the current Netatmo answer, with time, message and picture links per sub-event; the camera of an event is stored again (#178)
 
 Older changes: CHANGELOG_OLD.md
 

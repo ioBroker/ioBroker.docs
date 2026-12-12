@@ -4,119 +4,74 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.smartcontrol/admin/doc-md/start_de.md
 title: без названия
-hash: gMScUEPnt5SpIBfyIt4PAx+KU1C1tO33GLR2ocypGz4=
+hash: EIYr+BKnceHlzAv0yj0Z28mxAQS1PBgU77IHyBgFxmw=
 ---
-<!-- Markdown Collapsible Section, see https://gist.github.com/pierrejoubert73/902cc94d79424356a8d20be2b382e1ab -->
+## Über diesen Adapter
 
-<details>
-  <summary style="font-size:1.3em; border:1px solid #ddd; background-color:#E0EBF3; color:black; padding:10px 0 10px 5px">Über diesen Adapter</summary> <!-- Header -->
-  <!-- Markdown Collapsible Section - We must have an empty line below (per link above)  -->
+В домашней автоматизации существуют **триггеры**, например:
 
-<br>In unserer Heim-Automation haben wir ja разнообразный **Auslöser** , zB
+- датчик движения в коридоре
+- настенный выключатель
+- время (через 30 минут после заката, пн-пт в 7:00)
 
-- Bewegungsmelder im Flur löst aus,
-- ein Wandschalter wird gedrückt,
-- eine bestimmte Zeit tritt ein (30 минут до воскресенья или с понедельника по пятницу в 7:00)
+Часто дополнительно требуется, чтобы выполнялись (или не выполнялись) **условия**: никого нет дома, праздничный день, освещенность выше 100 люкс.
 
-Gleichzeitig möchten wir oftmals, dass dabei zusätzliche Bedingungen (nicht) zutreffen (zB «Heute ist Feiertag», «Wohnzimmer-Fenster ist Offen», Helligkeit ist größer 100 Lux и т. д.).
+Если срабатывает триггер и условия выполнены, переключаются **целевые устройства**. После срабатывания датчика движения запускается таймер: если движение больше не фиксируется, целевые устройства выключаются через заданное количество секунд.
 
-Собальд также был auslöst, и необязательно Bedingungen zutreffen oder nicht zutreffen, sollen Ziel-Datenpunkte (dh **Zielgeräte** ) geschaltet werden. Если вы хотите, чтобы таймер был включен, вы должны (собственно, больше всего времени) на время, когда вы хотите, чтобы время ожидания исчезло.
+Smart Control объединяет все это по принципу, похожему на IFTTT, поэтому для автоматизации требуется меньше JavaScript/Blockly.
 
-Функция Smart Control обеспечивает возможность использования всех драгоценных камней IFTTT с помощью.
+## Порядок вкладок
 
-Это значит, что вы можете использовать JavaScript и блокировать блокировку, а также получить дополнительную информацию для разнообразных сценариев использования.
+Вверху находится **Проверка конфигурации**, которую нужно выполнить перед сохранением. Сохранение заблокировано, пока проверка не пройдена успешно (зеленый статус). Экземпляр адаптера должен быть запущен.
 
-</details>
-<!-- Markdown Collapsible Section - We must have an empty line below (per link above)  -->
+| Рейтер                       | Что делать                                                                                                                                               |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1. Целевые устройства**    | Освещение, радио и т. д. Отдельные устройства, при необходимости перечисления (enum) и URL. [Перечисления](https://www.iobroker.com/docs/admin/enums.md) |
+| **2. Условия**               | _Необязательно:_ например, никого нет дома, праздничный день.                                                                                            |
+| **3. Триггеры**              | Датчики движения, настенные выключатели, время (Cron/астрономическое время).                                                                             |
+| **4. Зоны**                  | Объединение всех элементов: триггер + цели + временной интервал.                                                                                         |
+| **Дополнительные параметры** | Настройки адаптера.                                                                                                                                      |
 
-<details>
-  <summary style="font-size:1.3em; border:1px solid #ddd; background-color:#E0EBF3; color:black; padding:10px 0 10px 5px">Wie am besten starten?</summary> <!-- Header -->
-  <!-- Markdown Collapsible Section - We must have an empty line below (per link above)  -->
+Дополнительная информация находится в блоках **Справка** на каждой вкладке (раскройте их).
 
-<br> Вы должны получить дополнительные опции-Seiten (obige Reiter), если вы хотите:
+Имена с **точками** (`Flur.Wandschalter`) отображаются в списках зон как группа **Коридор**. При копировании строки к имени добавляется `_1` или `_Copy`, чтобы имя оставалось уникальным.
 
-| Рейтер                     | Что делать                                                                                                                                                                                                                                                                                           |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. ZIELGERÄTE              | Hier trägst du all deine zu schaltenden Ziel-Geräte ein, также Lichter, Radio, usw. Вы можете сделать это в предыдущей таблице, а также в другой таблице, а также в «Aufzählungen» (перечисления). [Ссылка на документацию: Aufzählungen](https://www.iobroker.net/#de/documentation/admin/enums.md) |
-| 2. ZUSÄTZLICHE BEDINGUNGEN | _Дополнительно_ : Hier trägst du zusätzliche Bedingungen ein, die (nicht) zutreffen sollen, zB: keiner anwesend, Feiertag heute, usw.                                                                                                                                                                |
-| 3. AUSLÖSER                | Hier trägst du Auslöser ein, а также zB Bewegungsmelder, Wandschalter и т. д., sowie ggf. zeitabhängige Auslöser (zB jeden Tag um 8:00 Uhr).                                                                                                                                                         |
-| 4. Зона                    | Hier führst du alles zusammen, в dem du alle "Zonen" (zB Badezimmer 1.OG, Kaffeeecke, usw.) и Auslöser und zu schaltende Zielgeräte zuweist, sowie auch weitere Bedingungen zur Ausführung definierst.                                                                                               |
-| ДРУГИЕ ВАРИАНТЫ            | Вы можете использовать дополнительные опции адаптера.                                                                                                                                                                                                                                                |
+**SC-Userstate** (Другие триггеры): укажите только **краткое имя**. Адаптер создаст `smartcontrol.x.userstates.<Kurzname>` после сохранения.
 
-### Нажмите на ссылку, чтобы получить дополнительную информацию о драгоценностях, например:
-
-![изображение](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/blob/master/admin/doc-md/img/start_show-explanation.gif?raw=true)
-
-### Совет: Аусваль-Фельдер (выпадающий список) в Табеллене
-
-Чтобы выбрать раскрывающееся меню (выпадающее меню), нажмите кнопку «На странице». Это проблема адаптеров ioBroker-Admin-Adapters, и ее нет в Smart Control. [Эта проблема указана и адресована](https://github.com/ioBroker/ioBroker.admin/issues/590) адаптеру администратора ioBroker, а также будет отправлена для последующего обновления.
-
-![изображение](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/blob/master/admin/doc-md/img/start_dropdown-ani.gif?raw=true)
-
-<br> Выполните следующие действия: Нажмите на кнопку, чтобы связать ее с синим цветом, и вы можете получить доступ к следующему диалоговому окну:
-
-![изображение](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/blob/master/admin/doc-md/img/start_open-dialog.png?raw=true)
-
-</details>
-<!-- Markdown Collapsible Section - We must have an empty line below (per link above)  -->
-
-<details>
-  <summary style="font-size:1.3em; border:1px solid #ddd; background-color:#E0EBF3; color:black; padding:10px 0 10px 5px">Adapter-Datenpunkte</summary> <!-- Header -->
-  <!-- Markdown Collapsible Section - We must have an empty line below (per link above)  -->
+## Объекты данных адаптера
 
 ### smartcontrol.x.info.astroTimes
 
-Если вы нашли все актуальные геокоординаты, вы можете их найти в ioBroker-Admin-Optionen (Schraubschlüssel obenlinks) eingestellt hast.
+Актуальное астрономическое время для географических координат из системных настроек ioBroker.
 
-![изображение](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/blob/master/admin/doc-md/img/start_states-astro.png?raw=true)
+![Астрономическое время](../../../../../en/adapterref/iobroker.smartcontrol/admin/doc-md/img/start_states-astro.png)
 
 ### smartcontrol.x.info.log.zoneActivations.json
 
-Мит`smartcontrol.x.info.log.zoneActivations.json` Чтобы узнать об адаптере, выберите Datenpunkt, чтобы узнать, где находится зона, где вы можете получить информацию, как JSON для проверки (dabei erscheint der neueste Eintrag Jeweils Oben). В разделе «Параметры адаптера» в разделе «ВЫХОДНЫЕ ОПЦИИ» вы можете выполнить «Ведение журнала» с помощью параметра JSON-Einträge einstellen.
+JSON-журнал успешно сработавших зон (самая новая запись вверху). Количество записей задается в разделе **Дополнительные параметры → Логирование**.
 
 ### smartcontrol.x.options
 
-Hier kannst du für jede Optionen-Tabelle einzelne Zeilen and- und abschalten (Datenpunkt`active` ).<br> Zudem kannst du für alle Bewegungsmelder die Zeit in Sekunden (Datenpunkt`duration` ) и умереть Grenze für die Helligkeit (Datenpunkt`briThreshold` ) ändern.
+Здесь можно включать и выключать строки таблицы через объект данных `active`, а для датчиков движения также через `duration` и `briThreshold`.
 
-![изображение](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/blob/master/admin/doc-md/img/start_states-options-motion.png?raw=true)
+![Параметры датчиков движения](../../../../../en/adapterref/iobroker.smartcontrol/admin/doc-md/img/start_states-options-motion.png)
 
-**Немного начните:** Когда вы начнете работу с мгновенным адаптером, вы должны выполнить следующие действия.
+Изменение перезапускает экземпляр, чтобы новые настройки вступили в силу.
 
 ### smartcontrol.x.targetDevices
 
-Для того, чтобы увидеть таблицу «1. ZIELGERÄTE», перейдите к адаптеру, указанному в инструкции. Когда вы получаете эти даты, вы можете воспользоваться услугами Ziel-Datenpunkt entsprechend geändert и umgekehrt.
+Для каждого целевого устройства в **1. Целевые устройства** адаптер создает зеркальные объекты данных. Изменение здесь меняет реальный целевой объект данных и наоборот.
 
-![изображение](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/blob/master/admin/doc-md/img/start_states-target-devices.png?raw=true)
+![Zielgeräte](../../../../../en/adapterref/iobroker.smartcontrol/admin/doc-md/img/start_states-target-devices.png)
 
 ### smartcontrol.x.Test
 
-Ниже приведены инструкции по тестированию адаптеров для проверки. Diese Datenpunkte stellen keinerlei Funktionen или Features zur Verfügung und dienen eben nur zum Testen dieses Adaptors. Nach der ersten Installation einer Instanz dieses Переходники и дополнительные адаптеры с собственными датами. Beginne zB mit dem Testen, indem du zB einen Auslöser-Datenpunkt aktivierst, также zB`smartcontrol.0.Test.trigger.Bathroom_motion` ауф`true` сетц. Dann prüfst du, ob etwas ausgelöst wird (basierend auf den Einstellungen в «4. ZONEN» и т. д.).<br> В журнале ioBroker-Log (Администратор ioBroker > Журнал) содержится подробная информация. Для настройки отладки на уровне журнала адаптера в режиме «отладка» необходимо просмотреть дополнительную информацию в журнале.
+Только для пробного использования, отдельной функции не имеет. После первой установки в нем заданы примерные строки. Например, установите `smartcontrol.0.Test.trigger.Bathroom_motion` в значение `true` и проверьте в журнале, реагирует ли зона из **4. Зоны**. Для отладки установите уровень логирования экземпляра на `debug`.
 
-![изображение](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/blob/master/admin/doc-md/img/start_states-test.png?raw=true)
+![Тестовые объекты данных](../../../../../en/adapterref/iobroker.smartcontrol/admin/doc-md/img/start_states-test.png)
 
-</details>
-<!-- Markdown Collapsible Section - We must have an empty line below (per link above)  -->
+## Вопросы / ошибки
 
-<details>
-  <summary style="font-size:1.3em; border:1px solid #ddd; background-color:#E0EBF3; color:black; padding:10px 0 10px 5px">Fragen / Probleme / Verbesserungsvorschläge</summary> <!-- Header -->
-  <!-- Markdown Collapsible Section - We must have an empty line below (per link above)  -->
+По вопросам использования: [форум ioBroker, раздел Smart Control](https://forum.iobroker.net/topic/36728/).
 
-### Fragen zur Bedienung, etc.
-
-Frage am besten im ioBroker-Forum, Idealerweise Referenzierst du @Mic so dass ich als Entwickler eine Meldung bekomme. Форум Aktueller - Тема для адаптера находится здесь: [ioBroker - Форум: Smart Control](https://forum.iobroker.net/topic/36728/) .
-
-### Ошибка / Баг
-
-Prüfe zunächst das ioBroker Log auf sämtliche Hinweise und gehe diesen entsprechend nach. Falls du nicht sicher bist, ob du alles richtig gemacht hast in den Adaptor-Einstellungen, siehe oben -> _Fragen zur Bedienung и т. д._ .<br> Falls du wirklich einen durch diesen Адаптер verursachten Fehler имеет:
-
-1. Gehe zu [GitHub: Проблемы Smart Control](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/issues) под новой проблемой.
-2. Beschreibe **ausführlich** die Issuetik und Schritt für Schritt, было du getan hast als/bevor der Fehler auftrat. Установите уровень журнала адаптеров в разделе «Отладка», воспроизведите данные и укажите уровень журнала в кодовых тегах в выпуске. ioBroker schneidet Log-Zeilen ab, daher gehst du dazu bitte непосредственно в файле журнала (нажмите кнопку «Загрузить журнал»).
-3. Сделайте скриншоты, чтобы они могли помочь мне с вашими интересами
-4. Чтобы получить доступ к адаптеру-опции-экспорту, вы можете нажать на синюю кнопку «Pfeil nach unten».
-
-### Erweiterungungswunsch (новые функции)
-
-Mach am besten ein neues Github-Issue auf unter [GitHub: Smart Control Issues](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/issues) , на немецком или английском языках. Wenn Deutsch deine Muttersprache ist, dann schreibe auch bitte на Deutsch und nicht English на Github. Das macht unsere Kommunikation deutlich einfacher und du brauchst dir keinen abbrechen :-) Nicht deutsch sprechende Пользователь können das dennoch dank Google Translate o.ä. супер mitlesen und sich einbringen.
-
-</details>
-<!-- Markdown Collapsible Section - We must have an empty line below (per link above)  -->
+Ошибки: сначала посмотрите журнал. Если это ошибка адаптера, создайте задачу на [GitHub Issues](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/issues) и приложите шаги воспроизведения, отладочный журнал (используйте «Download Log», а не сокращенный просмотр) и скриншоты. Конфигурация экземпляра находится в `system.adapter.smartcontrol.x` (поле `native`).

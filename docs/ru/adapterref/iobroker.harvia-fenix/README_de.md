@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.harvia-fenix/README_de.md
 title: ioBroker.harvia-fenix
-hash: 4yr81aR+Rsj8KhGs4ME5gn+ndd6qxAnTPVPOHKvK6W0=
+hash: S0DXBR+qEX7lxoX1mQ2XyDONRKjHMZusBcAKWbjKEyE=
 ---
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.harvia-fenix.svg)
 ![узел](https://img.shields.io/node/v/iobroker.harvia-fenix.svg)
@@ -133,47 +133,48 @@ Danach steuert das Gast-Konto die Sauna dauerhaft und zuverlässig an!
 
 ### Verfügbare Datenpunkte
 
-| Пункт данных                    | Тип        | Ролле                 | Зугриф          | Бесшрайбунг                                                                                                                                           |
-| ------------------------------- | ---------- | --------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `info.connection`               | логический | `indicator`           | Нур Лесен       | Статус адаптеров для MyHarvia-Cloud.                                                                                                                  |
-| `info.minTemp`                  | число      | `value.temperature`   | Нур Лесен       | Mindest-Zieltemperaturgrenze (`40 °C`).                                                                                                               |
-| `info.maxTemp`                  | число      | `value.temperature`   | Нур Лесен       | Максимальный-Zieltemperaturgrenze (`110 °C`).                                                                                                         |
-| `info.avgHeatingRate`           | число      | `value`               | Нур Лесен       | Gelerntes durchschnittliche Aufheizrate в °C на минуту (`°C/min`).                                                                                    |
-| `info.heatingAnomaly`           | логический | `indicator`           | Нур Лесен       | Wechselt auf `true`, когда актуальная Heizleistung deutlich vom historischen Durchschnitt abweicht (zu langsam oder zu schnell).                      |
-| `info.heatingAnomalyType`       | нить       | `text`                | Нур Лесен       | Искусство аномалии: `'none'` (Нормальное обслуживание), `'too_slow'` (< 50 % des Schnitts) oder `'too_fast'` (> 180 % des Schnitts).                  |
-| `info.heatingAnomalyDesc`       | нить       | `text`                | Нур Лесен       | Klartext-Diagnose und empfohlene Prüfschritte für Visualisierungen или Benachrichtigungen.                                                            |
-| `estimatedHeatingTimeRemaining` | число      | `value.interval`      | Нур Лесен       | Geschätzte verbleibende Aufheizzeit in Minuten bis zur Zieltemperatur (`min`).                                                                        |
-| `online`                        | логический | `indicator.reachable` | Нур Лесен       | Verbindungsstatus der Steuereinheit zur Cloud.                                                                                                        |
-| `doorSafety`                    | логический | `indicator.safety`    | Нур Лесен       | Статус дер Türsicherung (z.B. `true`, wenn die Tür sicher geschlossen ist).                                                                           |
-| `remoteControl`                 | логический | `indicator`           | Нур Лесен       | Статус дер Fernstart-Bereitschaft. Венн `false`, ist das Starten des Ofens aus der Ferne (переходник) заблокирован.                                   |
-| `errorMsg`                      | нить       | `text`                | Нур Лесен       | Aktuelle Fehlermeldungen или Statustexte des Ofens.                                                                                                   |
-| `heatOn`                        | логический | `switch.power`        | Lesen/Schreiben | Hauptschalter, um den Saunaofen EIN (`true`) или AUS (`false`) zu schalten.                                                                           |
-| `heaterPower`                   | число      | `value.power`         | Нур Лесен       | _Примечание:_ Dieses Objekt wird von der API bereitgestellt, часто используется `0 kW` (nicht ausgefüllt). Это возможность резервирования обновлений. |
-| `lightOn`                       | логический | `switch.light`        | Lesen/Schreiben | Schalter für die integrierte Saunabeleuchtung.                                                                                                        |
-| `fanOn`                         | логический | `switch`              | Lesen/Schreiben | Schalter für den Saunalufter bzw. умереть Zweitbeleuchtung.                                                                                           |
-| `maxDuration`                   | число      | `level.timer`         | Lesen/Schreiben | Maximale Heizdauer für die Saunasitzung in Minuten (`min`).                                                                                           |
-| `panelTemp`                     | число      | `value.temperature`   | Нур Лесен       | Temperaturmesswert Direct an der Physischen Steuereinheit / Panel.                                                                                    |
-| `targetTemp`                    | число      | `level.temperature`   | Lesen/Schreiben | Zieltemperatur-Sollwert für die Saunakabine (z. B. `90 °C`).                                                                                          |
-| `temp`                          | число      | `value.temperature`   | Нур Лесен       | Актуальная температура в сауне (z.B. `17 °C`).                                                                                                        |
-| `readyNotified10Min`            | логический | `indicator`           | Нур Лесен       | Вирд `true`, wenn die Sauna noch ca. 10 минут при температуре Zieltemperatur (13°C до температуры Ziel).                                              |
-| `targetReachedNotified`         | логический | `indicator`           | Нур Лесен       | Вирд `true`, если в сауне выбрана необходимая температура воздуха в сауне, используйте ее.                                                            |
-| `totalBathingHours`             | число      | `value.number`        | Нур Лесен       | Historische kumulierte Betriebsstunden der Saunanutzung (`h`).                                                                                        |
-| `totalOperatingHours`           | число      | `value.hours`         | Нур Лесен       | Gesamte Betriebsstunden des Systems (`h`).                                                                                                            |
-| `totalSessions`                 | число      | `value.count`         | Нур Лесен       | Zähler für die Gesamtzahl der durchgeführten Heizvorgänge.                                                                                            |
-| `readyAt`                       | нить       | `text`                | Нур Лесен       | Geschätzte Uhrzeit der Fertigstellung (z.B. `17:57`).                                                                                                 |
-| `readyAtMessage`                | нить       | `text`                | Нур Лесен       | Lesbare Bereitschafts-Statusmeldung (z.B. `Ready at 17:57 if turned on now`).                                                                         |
-| `timeToTargetFormatted`         | нить       | `text`                | Нур Лесен       | Formatierte verbleibende Aufheizzeit (z.B. `39 min 30 sec`).                                                                                          |
-| `heatingCurve`                  | нить       | `json`                | Нур Лесен       | JSON-Array der Stützstellen-Aufheizzeiten pro 10°C-Intervall für VIS/Diagramme.                                                                       |
-| `profiles`                      | нить       | `json`                | Нур Лесен       | JSON-массив der verfügbaren Saunaprofile (z. B. Cozy и т. д.).                                                                                        |
-| `activeProfile`                 | число      | `level`               | Lesen/Schreiben | Индекс актуальных активных профилей сауны (`0` = мягкий, `1` = уютный, `2` = горячий).                                                                |
-| `events.lastEvent`              | нить       | `text`                | Нур Лесен       | Код или Bezeichner des Letzten Ereignisses aus dem Harvia Events Service.                                                                             |
-| `events.lastEventType`          | нить       | `text`                | Нур Лесен       | Kategorie des Letzten Ereignisses (`SAFETY`, `ERROR`, `SYSTEM` и т. д.).                                                                              |
-| `events.lastEventSeverity`      | нить       | `text`                | Нур Лесен       | Schweregrad des Letzten Ereignisses (англ. `info`, `warn`, `error`, `critical`).                                                                      |
-| `events.lastEventMessage`       | нить       | `text`                | Нур Лесен       | Lesbare Beschreibung или Klartextmeldung des Letzten Ereignisses.                                                                                     |
-| `events.lastEventTime`          | нить       | `date`                | Нур Лесен       | ISO-Zeitstempel des Letzten Ereignisses.                                                                                                              |
-| `events.safetyTripped`          | логический | `sensor.alarm`        | Нур Лесен       | Zeigt an, ob eine aktive Sicherheitsabschaltung или Unterbrechung vorliegt.                                                                           |
-| `events.safetyReason`           | нить       | `text`                | Нур Лесен       | Grund / Ursache der aktiven Sicherheitsauslösung.                                                                                                     |
-| `events.history`                | нить       | `json`                | Нур Лесен       | JSON-Array с открытыми строками (до 15 раз).                                                                                                          |
+| Пункт данных                    | Тип        | Ролле                           | Зугриф          | Бесшрайбунг                                                                                                                                           |
+| ------------------------------- | ---------- | ------------------------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `info.connection`               | логический | `indicator`                     | Нур Лесен       | Статус адаптеров для MyHarvia-Cloud.                                                                                                                  |
+| `info.minTemp`                  | число      | `value.temperature`             | Нур Лесен       | Mindest-Zieltemperaturgrenze (`40 °C`).                                                                                                               |
+| `info.maxTemp`                  | число      | `value.temperature`             | Нур Лесен       | Максимальный-Zieltemperaturgrenze (`110 °C`).                                                                                                         |
+| `info.avgHeatingRate`           | число      | `value`                         | Нур Лесен       | Gelerntes durchschnittliche Aufheizrate в °C на минуту (`°C/min`).                                                                                    |
+| `info.heatingAnomaly`           | логический | `indicator`                     | Нур Лесен       | Wechselt auf `true`, когда актуальная Heizleistung deutlich vom historischen Durchschnitt abweicht (zu langsam oder zu schnell).                      |
+| `info.heatingAnomalyType`       | нить       | `text`                          | Нур Лесен       | Искусство аномалии: `'none'` (Нормальное обслуживание), `'too_slow'` (< 50 % des Schnitts) oder `'too_fast'` (> 180 % des Schnitts).                  |
+| `info.heatingAnomalyDesc`       | нить       | `text`                          | Нур Лесен       | Klartext-Diagnose und empfohlene Prüfschritte für Visualisierungen или Benachrichtigungen.                                                            |
+| `estimatedHeatingTimeRemaining` | число      | `value.interval`                | Нур Лесен       | Geschätzte verbleibende Aufheizzeit in Minuten bis zur Zieltemperatur (`min`).                                                                        |
+| `online`                        | логический | `indicator.reachable`           | Нур Лесен       | Verbindungsstatus der Steuereinheit zur Cloud.                                                                                                        |
+| `unreach`                       | логический | `indicator.maintenance.unreach` | Нур Лесен       | Инвертированный статус доступности (`true` при офлайне) для ioBroker type-detector / Matter / IoT.                                                    |
+| `doorSafety`                    | логический | `indicator.safety`              | Нур Лесен       | Статус дер Türsicherung (z.B. `true`, wenn die Tür sicher geschlossen ist).                                                                           |
+| `remoteControl`                 | логический | `indicator`                     | Нур Лесен       | Статус дер Fernstart-Bereitschaft. Венн `false`, ist das Starten des Ofens aus der Ferne (переходник) заблокирован.                                   |
+| `errorMsg`                      | нить       | `text`                          | Нур Лесен       | Aktuelle Fehlermeldungen или Statustexte des Ofens.                                                                                                   |
+| `heatOn`                        | логический | `switch.power`                  | Lesen/Schreiben | Hauptschalter, um den Saunaofen EIN (`true`) или AUS (`false`) zu schalten.                                                                           |
+| `heaterPower`                   | число      | `value.power`                   | Нур Лесен       | _Примечание:_ Dieses Objekt wird von der API bereitgestellt, часто используется `0 kW` (nicht ausgefüllt). Это возможность резервирования обновлений. |
+| `lightOn`                       | логический | `switch.light`                  | Lesen/Schreiben | Schalter für die integrierte Saunabeleuchtung.                                                                                                        |
+| `fanOn`                         | логический | `switch`                        | Lesen/Schreiben | Schalter für den Saunalufter bzw. умереть Zweitbeleuchtung.                                                                                           |
+| `maxDuration`                   | число      | `level.timer`                   | Lesen/Schreiben | Maximale Heizdauer für die Saunasitzung in Minuten (`min`).                                                                                           |
+| `panelTemp`                     | число      | `value.temperature`             | Нур Лесен       | Temperaturmesswert Direct an der Physischen Steuereinheit / Panel.                                                                                    |
+| `targetTemp`                    | число      | `level.temperature`             | Lesen/Schreiben | Zieltemperatur-Sollwert für die Saunakabine (z. B. `90 °C`).                                                                                          |
+| `temp`                          | число      | `value.temperature`             | Нур Лесен       | Актуальная температура в сауне (z.B. `17 °C`).                                                                                                        |
+| `readyNotified10Min`            | логический | `indicator`                     | Нур Лесен       | Вирд `true`, wenn die Sauna noch ca. 10 минут при температуре Zieltemperatur (13°C до температуры Ziel).                                              |
+| `targetReachedNotified`         | логический | `indicator`                     | Нур Лесен       | Вирд `true`, если в сауне выбрана необходимая температура воздуха в сауне, используйте ее.                                                            |
+| `totalBathingHours`             | число      | `value.number`                  | Нур Лесен       | Historische kumulierte Betriebsstunden der Saunanutzung (`h`).                                                                                        |
+| `totalOperatingHours`           | число      | `value.hours`                   | Нур Лесен       | Gesamte Betriebsstunden des Systems (`h`).                                                                                                            |
+| `totalSessions`                 | число      | `value.count`                   | Нур Лесен       | Zähler für die Gesamtzahl der durchgeführten Heizvorgänge.                                                                                            |
+| `readyAt`                       | нить       | `text`                          | Нур Лесен       | Geschätzte Uhrzeit der Fertigstellung (z.B. `17:57`).                                                                                                 |
+| `readyAtMessage`                | нить       | `text`                          | Нур Лесен       | Lesbare Bereitschafts-Statusmeldung (z.B. `Ready at 17:57 if turned on now`).                                                                         |
+| `timeToTargetFormatted`         | нить       | `text`                          | Нур Лесен       | Formatierte verbleibende Aufheizzeit (z.B. `39 min 30 sec`).                                                                                          |
+| `heatingCurve`                  | нить       | `json`                          | Нур Лесен       | JSON-Array der Stützstellen-Aufheizzeiten pro 10°C-Intervall für VIS/Diagramme.                                                                       |
+| `profiles`                      | нить       | `json`                          | Нур Лесен       | JSON-массив der verfügbaren Saunaprofile (z. B. Cozy и т. д.).                                                                                        |
+| `activeProfile`                 | число      | `level`                         | Lesen/Schreiben | Индекс актуальных активных профилей сауны (`0` = мягкий, `1` = уютный, `2` = горячий).                                                                |
+| `events.lastEvent`              | нить       | `text`                          | Нур Лесен       | Код или Bezeichner des Letzten Ereignisses aus dem Harvia Events Service.                                                                             |
+| `events.lastEventType`          | нить       | `text`                          | Нур Лесен       | Kategorie des Letzten Ereignisses (`SAFETY`, `ERROR`, `SYSTEM` и т. д.).                                                                              |
+| `events.lastEventSeverity`      | нить       | `text`                          | Нур Лесен       | Schweregrad des Letzten Ereignisses (англ. `info`, `warn`, `error`, `critical`).                                                                      |
+| `events.lastEventMessage`       | нить       | `text`                          | Нур Лесен       | Lesbare Beschreibung или Klartextmeldung des Letzten Ereignisses.                                                                                     |
+| `events.lastEventTime`          | нить       | `date`                          | Нур Лесен       | ISO-Zeitstempel des Letzten Ereignisses.                                                                                                              |
+| `events.safetyTripped`          | логический | `sensor.alarm`                  | Нур Лесен       | Zeigt an, ob eine aktive Sicherheitsabschaltung или Unterbrechung vorliegt.                                                                           |
+| `events.safetyReason`           | нить       | `text`                          | Нур Лесен       | Grund / Ursache der aktiven Sicherheitsauslösung.                                                                                                     |
+| `events.history`                | нить       | `json`                          | Нур Лесен       | JSON-Array с открытыми строками (до 15 раз).                                                                                                          |
 
 ---
 
@@ -264,6 +265,11 @@ _Примечание: Diese Zustände werden autotisch auf `false` zurückgeset
 
 ### **РАБОТА В ПРОЦЕССЕ**
 
+- (meistermopper) Настройка concurrency в workflow приведена в соответствие с Repochecker (W3009, #110).
+
+### 1.3.0 (2026-12-10)
+
+- (meistermopper) Добавлена точка данных unreach (indicator.maintenance.unreach) (#108).
 - (meistermopper) Обновлены dependency-overrides для оповещений Dependabot
 - (meistermopper) node-forge Override в актуальной версии ^1.4.3 (Dependabot)
 - (meistermopper) Weblate-Badge в README ergänzt und deutsche i18n synchronisiert
@@ -290,13 +296,6 @@ _Примечание: Diese Zustände werden autotisch auf `false` zurückgeset
 
 - (meistermopper) Флакерн от пульта дистанционного управления с помощью Push-Messwert-Updates
 - (meistermopper) Standard-Zuordnung fuer activeProfile (0=мягкий, 1=уютный, 2=горячий) документация
-
-### 1.1.0 (2026-09-17)
-
-- (meistermopper) Центр событий и безопасности с собственными событиями-Channel und Datenpunkten
-- (meistermopper) Sicherheits-Erkennung, Alarm-Indikatoren und Ereignisverlauf hinzugefügt
-- (meistermopper) Конечный пункт activeProfile в исправлении /devices/profile
-- (meistermopper) Профиль сауны (профили, activeProfile) в документации
 
 ---
 

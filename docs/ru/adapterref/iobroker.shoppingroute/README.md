@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.shoppingroute/README.md
 title: ShoppingRoute для ioBroker
-hash: GhzkVJFOOJg6md2Ulg+2WrFf6EW0YEhYBR885VK5sCk=
+hash: xc1mcFH3clJmhicL19n4oCjtPFaHte1EdvUTRc26slw=
 ---
 # ShoppingRoute для ioBroker
 
@@ -25,9 +25,12 @@ hash: GhzkVJFOOJg6md2Ulg+2WrFf6EW0YEhYBR885VK5sCk=
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
 </p>
 
-> **Текущая версия: 0.6.3 (2026-11-20).** Релизы ShoppingRoute появляются в **последнем** репозитории ioBroker после обновления индекса.
+> **Текущая версия: 0.6.4 (2026-12-06).**
+> Релизы ShoppingRoute появляются в репозитории ioBroker **latest** после обновления индекса.
 
-**0.6.1 – Более быстрая и безопасная синхронизация Bring!/Alexa:** Как только обнаруживается новое подтвержденное состояние списка Bring! или изменение списка Alexa, ShoppingRoute запускает короткую проверку моста с задержкой, вместо того чтобы ждать еще одного 90-секундного опроса моста. Он сохраняет 30-секундную резервную проверку и перепланирует занятые транзакции через три секунды; проверки подтверждения зависят от скорости, и обновления поставщика могут активировать их раньше. Первоначальные завершенные записи подтверждаются независимо от несвязанных одновременных изменений пользователей, что предотвращает блокировку последующих завершений из-за устаревшей транзакции. Адаптер сообщает о задержке подтверждения один раз как о предупреждении, о серьезных сбоях как об ошибке, а об успешном восстановлении один раз как об информационном выводе.
+**Новое в 0.6.4:** Обслуживание зависимостей сборки и тестирования. Поведение списков покупок Alexa и Bring! не изменилось.
+
+**С версии 0.6.1 - более быстрая и надежная синхронизация Bring!/Alexa:** Как только замечено новое подтвержденное состояние списка Bring! или изменение списка Alexa, ShoppingRoute запускает короткую проверку моста с задержкой (debounce) вместо ожидания следующего опроса моста через 90 секунд. Сохраняется резервная проверка через 30 секунд, а занятые транзакции переносятся на три секунды. Проверки подтверждения выполняются с учетом ограничений частоты запросов, а обновления от провайдеров могут поднимать их раньше срока. Исходные завершенные записи подтверждаются независимо от посторонних одновременных изменений пользователя, что не дает устаревшей транзакции блокировать последующие завершения. Адаптер выводит задержанные подтверждения один раз как предупреждения, окончательные сбои как ошибки, а успешное восстановление один раз как информационное сообщение.
 
 **Важное ограничение скорости, не зависящее от ShoppingRoute:** отдельный **адаптер ioBroker Bring! 1.9.1** проверяет свои облачные списки покупок примерно **каждые 90 секунд** . **ShoppingRoute не может настроить, сократить или принудительно обновить облачный список Bring! раньше.** Товары, добавленные или отмеченные как выполненные в мобильном приложении Bring!, становятся видимыми для ShoppingRoute только после того, как адаптер Bring! обновит свой список ioBroker. Задержки в сети или у провайдера могут увеличить это время ожидания. **Как только обновление станет доступно** , ShoppingRoute 0.6.1 начнет синхронизацию на основе событий без дополнительной 90-секундной задержки. Интервал опроса вышестоящего сервера **не является настройкой скорости ShoppingRoute** ; защита от записи в API Alexa остается без изменений.
 
@@ -239,6 +242,11 @@ ShoppingRoute — ещё молодая компания, поэтому отз�
 Пожалуйста, используйте [ветку обсуждения для тестировщиков ioBroker](https://forum.iobroker.net/topic/85510/test-adapter-shoppingroute-v0.4.4) для общих отзывов о тестировании, а [систему отслеживания ошибок GitHub](https://github.com/RaviniZib/ioBroker.shoppingroute/issues) — для воспроизводимых ошибок или запросов на добавление новых функций.
 
 ## Changelog
+### 0.6.4 (2026-12-06)
+- Maintenance release: update Vite to 8.4.0 and `@module-federation/vite` to 1.25.1.
+- Update `@iobroker/testing` to 6.3.4 and align the repository-checker metadata test (#99, #100). Update Node 22 type definitions to 22.20.7 and the TypeScript base configuration to 22.0.7.
+- No changes to Alexa or Bring! shopping-list behavior.
+
 ### 0.6.3 (2026-11-20)
 - (@RaviniZib) The shopping-list UI now uses the latest confirmed Alexa list instead of stale browser drafts. Valid pending moves are rebased; removed or completed items cannot reappear, and failed reads show an error.
 - (@GermanBluefox) Added the `help` message and `common.supportedMessages.help` so AI agents and scripts can discover the supported commands and write permissions.

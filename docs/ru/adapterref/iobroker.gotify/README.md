@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.gotify/README.md
 title: ioBroker.gotify
-hash: wxw4JQdGLDPowBi7HJ2RmzAE6odPKETkp4Ur/Iqwg+Q=
+hash: IIq3l3vSQ4WtEBVfd4Ov305/252bjxNpimeuvBt7hu8=
 ---
 ![Логотип](../../../en/adapterref/iobroker.gotify/admin/gotify.png)
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.gotify.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.gotify.svg)
-![Количество установок (последние)](https://iobroker.live/badges/gotify-installed.svg)
-![Количество установок (стабильных)](https://iobroker.live/badges/gotify-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.gotify.png?downloads=true)
-![Тестирование и выпуск](https://github.com/ThomasPohl/ioBroker.gotify/workflows/Test%20and%20Release/badge.svg)
+![Количество установок (последнее)](https://iobroker.live/badges/gotify-installed.svg)
+![Количество установок (stable)](https://iobroker.live/badges/gotify-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.gotify.png?downloads=true)
+![Тестирование и выпуск](https://github.com/ThomasPohl/ioBroker.gotify/actions/workflows/test-and-release.yml/badge.svg)
 
 # ioBroker.gotify
 
@@ -20,32 +20,40 @@ hash: wxw4JQdGLDPowBi7HJ2RmzAE6odPKETkp4Ur/Iqwg+Q=
 
 Отправляйте push-уведомления из [ioBroker](https://iobroker.net/) в [Gotify](https://gotify.net/)
 
+## Требования
+
+- Node.js >= 22
+- js-controller >= 6.0.11
+- Администратор >= 7.6.20
+- Работающий [сервер Gotify](https://gotify.net/docs/install)
+
 ## Установка
 
-### Подготовка
+### Подготовка в Gotify
 
-- Войдите в Gotify, используя свою учетную запись.
+- Войдите в веб-интерфейс Gotify под своим пользователем
 - Создайте приложение для ioBroker.
-- Запишите номер вашей новой заявки.![новое приложение](../../../en/adapterref/iobroker.gotify/img/newApplication.png)
+- Запомните токен нового приложения
+  ![новое приложение](../../../en/adapterref/iobroker.gotify/img/newApplication.png)
 
 ### В ioBroker
 
-- Перейти к адаптеру
-- Нажмите на значок github-cat
-- Перейдите на вкладку «Настройка».
-- Перейдите по ссылке <https://github.com/ThomasPohl/ioBroker.gotify>
-- Установить
-- Создайте новый экземпляр для gotify-adapter.
-- Введите URL-адрес вашей установки.
-- Добавьте ранее созданный токен.
+- Откройте список адаптеров в административной панели ioBroker и установите адаптер **gotify**
+- Создайте новый экземпляр адаптера.
+- Введите URL вашего сервера Gotify, например `http://gotify.example.com:8080`
+- Введите токен ранее созданного приложения
+
+Токен сохраняется в зашифрованном виде.
 
 ## Использование
 
-### Блокли
+### Blockly
 
-Чтобы отправлять сообщения с помощью Blockly, просто добавьте блок Gotify в свой скрипт:![Блокли](../../../en/adapterref/iobroker.gotify/img/gotify.blockly.png)
+Чтобы отправлять сообщения с помощью Blockly, добавьте блок gotify в ваш скрипт:
+![Blockly](../../../en/adapterref/iobroker.gotify/img/gotify.blockly.png)
 
-Если вы выберете Markdown в качестве формата, вы сможете использовать [Markdown](https://guides.github.com/features/mastering-markdown/) для форматирования своих сообщений.
+Блок позволяет выбрать экземпляр, формат, приоритет и необязательный заголовок.
+Если в качестве формата выбрать Markdown, вы можете использовать [Markdown](https://guides.github.com/features/mastering-markdown/) для форматирования сообщений.
 
 ### JavaScript
 
@@ -58,7 +66,7 @@ sendTo('gotify.0', 'send', {
 });
 ```
 
-Отправьте сообщение с пользовательским токеном (он переопределяет настроенный по умолчанию токен):
+Отправка сообщения с произвольным токеном (переопределяет настроенный токен по умолчанию, только для JavaScript):
 
 ```javascript
 sendTo('gotify.0', 'send', {
@@ -70,13 +78,58 @@ sendTo('gotify.0', 'send', {
 });
 ```
 
+Параметры команды `send`:
+
+| Параметр      | Необходимый | Описание                                                                        |
+| ------------- | ----------- | ------------------------------------------------------------------------------- |
+| `message`     | да          | Текст уведомления                                                               |
+| `title`       | нет         | Заголовок уведомления. Если не указан, Gotify использует имя приложения         |
+| `priority`    | нет         | От 0 до 10. Если не указан, Gotify использует приоритет приложения по умолчанию |
+| `contentType` | нет         | `text/plain` (по умолчанию) или `text/markdown`                                 |
+| `token`       | нет         | Токен другого приложения Gotify. Переопределяет токен из настроек экземпляра    |
+
+Blockly предлагает приоритеты: minimum (0), low (1), default (4), high (8) и critical (10).
+То, как отображается приоритет, зависит от клиента. В приложении для Android значение 0 не создает уведомления, 1-3 создают беззвучное уведомление,
+4-7 - уведомление со звуком, а 8-10 - уведомление, которое также всплывает на экране.
+
+Если передать callback, адаптер ответит `{ sent: true }` или `{ sent: false }`:
+
+```javascript
+sendTo('gotify.0', 'send', { message: 'Hello' }, result => {
+    if (!result.sent) {
+        log(`Gotify failed: ${getState('gotify.0.info.lastError').val}`, 'warn');
+    }
+});
+```
+
+### Менеджер уведомлений
+
+Адаптер поддерживает менеджер уведомлений ioBroker. Выберите экземпляр gotify в менеджере уведомлений, чтобы
+получать системные уведомления (например, о нехватке места на диске) на свой телефон. Уровень важности сопоставляется с приоритетом Gotify:
+`notify` = 1, `info` = 4, `alert` = 10.
+
+### Сообщения для скриптов и агентов искусственного интеллекта.
+
+`sendTo('gotify.0', 'help', {})` отвечает `{ help, commands }`: `help` описывает команды с их параметрами
+на английском языке для ИИ-агентов (например, ioBroker.pi-agent) и авторов скриптов; `commands` перечисляет каждую команду с `write`
+(`true`, если она что-то отправляет).
+
+## Штаты
+
+| Состояние          | Описание                                                                                                         |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `info.connection`  | `true`, если сервер Gotify был доступен при запуске или при последней отправке сообщения                         |
+| `info.lastSuccess` | Временная метка последнего успешно отправленного сообщения                                                       |
+| `info.lastError`   | Причина последней ошибки, например `HTTP 401` (неверный токен) или `ECONNREFUSED`; пусто после успешной отправки |
+
 ## Коммуникация
 
-Следующая диаграмма иллюстрирует, как ioBroker отправляет push-уведомления на ваш смартфон.![Схема связи](../../../en/adapterref/iobroker.gotify/img/iobroker.gotify-communication.png)
+На следующей схеме показано, как ioBroker отправляет push-уведомления на ваш смартфон.
+![Схема связи](../../../en/adapterref/iobroker.gotify/img/iobroker.gotify-communication.png)
 
-И ioBroker, и мобильное приложение подключаются к серверу gotify с помощью REST. Мобильное приложение поддерживает открытый веб-сокет к серверу gotify для получения новых уведомлений.
+И ioBroker, и мобильное приложение подключаются к серверу gotify по REST. Мобильное приложение поддерживает открытое websocket-соединение с сервером gotify, чтобы получать новые уведомления.
 
-Когда ioBroker-адаптер хочет отправить уведомление, он отправляет POST-запрос на сервер Gotify. Сервер Gotify отвечает за отправку уведомления клиенту.
+Когда адаптер ioBroker хочет отправить уведомление, он выполняет POST-запрос к серверу Gotify. Сервер Gotify отвечает за доставку уведомления клиенту.
 
 ## Changelog
 
@@ -86,7 +139,23 @@ sendTo('gotify.0', 'send', {
 -->
 
 ### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22 now
+
+- (Thomas Pohl) Blockly now sends the priority "minimum" (0) instead of falling back to the application default
+- (Thomas Pohl) Notification-manager messages no longer contain leading whitespace
+- (Thomas Pohl) The token is shown as a password field in the instance settings
+- (Thomas Pohl) Documentation updated
+- (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
+
+### 0.6.1 (2026-10-25)
+
+- (Thomas Pohl) Fix Blockly generator registration for compatibility with current Blockly versions
+
+### 0.6.0 (2026-09-29)
+
+- (Thomas Pohl) Adapter requires node.js >= 22 now
+- (Thomas Pohl) Check the Gotify health endpoint on startup before marking the adapter connected
+- (Thomas Pohl) Send tokens through the authentication header instead of exposing them in request URLs
+- (Thomas Pohl) Report actual send results and expose the last successful send and sanitized error
 
 ### 0.5.0 (2025-12-28)
 
@@ -103,20 +172,9 @@ sendTo('gotify.0', 'send', {
 - (Thomas Pohl) The token is stored now encrypted
 - (Thomas Pohl) node.js 22 is supported
 
-### 0.2.1
-
-- (Thomas Pohl) Optimized startup behavior when adapter is not configured
-
-### 0.2.0
-
-- (Thomas Pohl) Add timeout for http calls
-- (Thomas Pohl) Update dependency versions
-
-[Older changelogs can be found there](https://github.com/ThomasPohl/ioBroker.gotify/blob/master/CHANGELOG_OLD.md)
-
 ## License
 
-Licensed under the Apache License, Version 2.0 (the "License");
+Licensed under the [Apache License, Version 2.0 (the "License")](https://github.com/ThomasPohl/ioBroker.gotify/blob/master/LICENSE);
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 

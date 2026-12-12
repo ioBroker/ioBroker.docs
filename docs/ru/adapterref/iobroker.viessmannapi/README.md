@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.viessmannapi/README.md
 title: ioBroker.viessmannapi
-hash: zUgyombmh6Knnhnn/cMhO6ymeDNy9LeMvWAZpxdNYjI=
+hash: m9mSQzHstyWwztmnxul9Y0kPE5nSptUQ3vRyoc49/7g=
 ---
 ![Логотип](../../../en/adapterref/iobroker.viessmannapi/admin/viessmannapi.png)
 
@@ -21,79 +21,93 @@ hash: zUgyombmh6Knnhnn/cMhO6ymeDNy9LeMvWAZpxdNYjI=
 
 Адаптер для Viessmannapi
 
-**Чтобы получить идентификатор клиента через Viessmann API** <https://app.developer.viessmann-climatesolutions.com/> , укажите идентификатор клиента с дополнительными опциями:
+**Этот адаптер использует библиотеки Sentry для автоматического сообщения разработчикам об исключениях и ошибках в коде.** Более подробную информацию, а также инструкции по отключению отправки сообщений об ошибках см. [в документации Sentry-Plugin](https://github.com/ioBroker/plugin-sentry#plugin-sentry) ! Система отчетности Sentry используется начиная с js-controller 3.0.
+
+**Для API Viessmann требуется идентификатор клиента (client ID)**
+Перейдите на <https://app.developer.viessmann-climatesolutions.com/> и создайте client ID со следующими параметрами:
 
 Имя: iobroker
 
-**Google reCAPTCHA deaktivieren**
+**Отключите Google reCAPTCHA**
 
 URI: <http://localhost:4200/>
 
-Идентификатор клиента в копиях Einstellungen
+Скопируйте client ID в настройки адаптера
 
-**Außentemperatur findet sich zB hier: viessmannapi.0.XXXXX.0.features.heating.sensors.temperature.outside.properties.value.value**
+**Наружную температуру можно найти, например, здесь:
+viessmannapi.0.XXXXX.0.features.heating.sensors.temperature.outside.properties.value.value**
 
-**Дистанционное управление может быть связано с viessmannapi.0.XXXXX.0.features.heating.dhw\.temperature.main.commands.setTargetTemperature.setValue**
+**Удалённые команды доступны по адресу
+viessmannapi.0.XXXXX.0.features.heating.dhw\.temperature.main.commands.setTargetTemperature.setValue**
 
-**Список совместимости** : [https://documentation.viessmann.com/static/compatibility.](https://documentation.viessmann.com/static/compatibility)
+**Список совместимости**:
+<https://documentation.viessmann.com/static/compatibility>
 
-**Regelungen für Wand- oder Kompaktgeräte**
+**Контроллеры для настенных или компактных установок**
 
-Vitotronic 200, тип HO1, HO1A, HO1B, HO1D, HO2B, HO2C Vitotronic 200 RF, тип HO1C, HO1E
+Vitotronic 200, тип HO1, HO1A, HO1B, HO1D, HO2B, HO2C
+Vitotronic 200 RF, тип HO1C, HO1E
 
-**Regelungen für bodenstehende Heizkessel**
+**Контроллеры для напольных котлов**
 
-Vitotronic 200, тип KO1B, KO2B, KW6, KW6A, KW6B, KW1, KW2, KW4, KW5 Vitotronic 300, тип KW3
+Vitotronic 200, тип KO1B, KO2B, KW6, KW6A, KW6B, KW1, KW2, KW4, KW5
+Vitotronic 300, тип KW3
 
-**Regelungen für Wärmepumpen und Hybridgeräte**
+**Контроллеры для тепловых насосов и гибридных установок**
 
 Vitotronic 200, тип WO1A, WO1B, WO1C
 
-**Regelungen für Festbrennstoffkessel**
+**Контроллеры для котлов на твёрдом топливе**
 
-Vitoligno 200-S с Ecotronic (ab Softwarestand 2.03) Vitoligno 250-S с Ecotronic (ab Softwarestand 2.00) Vitoligno 300-C с Ecotronic (ab Softwarestand 2.12) Vitoligno 300-P с Vitotronic 200 FO1 Vitoligno 300-S с Ecotronic (ab Softwarestand 2.04)
+Vitoligno 200-S с Ecotronic (начиная с версии ПО 2.03)
+Vitoligno 250-S с Ecotronic (начиная с версии ПО 2.00)
+Vitoligno 300-C с Ecotronic (начиная с версии ПО 2.12)
+Vitoligno 300-P с Vitotronic 200 FO1
+Vitoligno 300-S с Ecotronic (начиная с версии ПО 2.04)
 
-**Список всех дат: <https://documentation.viessmann.com/static/iot/data-points>**
+**Список всех точек данных:
+<https://documentation.viessmann.com/static/iot/data-points>**
 
-**Frage zu fehlende Datenpunkte bitte direkt Viessmann <https://www.viessmann-community.com/t5/The-Viessmann-API/bd-p/dev-viessmann-api>**
+**Вопросы об отсутствующих точках данных задавайте непосредственно в Viessmann:
+<https://www.viessmann-community.com/t5/The-Viessmann-API/bd-p/dev-viessmann-api>**
 
 Примеры:
 
 ```
-Vorlauftemperatur:
+Supply temperature:
 viessmannapi.0.XXXX.features.heating.circuits.0.sensors.temperature.supply.properties.value.value,
 
-Anzahl Zündungen:
+Number of burner starts:
 viessmannapi.0.XXXXX.features.heating.burners.0.statistics.properties.starts.value
 
-Betriebsstunden
+Operating hours
 viessmannapi.0.XXXXX.features.heating.burners.0.statistics.properties.hours.value
 
-Kesseltemperatur
+Boiler temperature
 viessmannapi.0.XXXXX.features.heating.boiler.sensors.temperature.main.properties.unit.value
 
-Kompressor aktiv:		viessmannapi.0.xxx.0.features.heating.compressors.0.properties.active.value
-Heizkreispumpe aktiv:		viessmannapi.0.xxx.0.features.heating.circuits.1.circulation.pump.properties.status.value
-Warmwasserbereitung:		viessmannapi.0.xxx.0.features.heating.dhw.charging.properties.active.value
-Heizungsmodus:			viessmannapi.0.xxx.0.features.heating.circuits.1.operating.modes.active.properties.value.value
-Heizprogramm:			viessmannapi.0.xxx.0.features.heating.circuits.1.operating.programs.active.properties.value.value
-Temperatur Heizprogramm normal:	viessmannapi.0.xxx.0.features.heating.circuits.1.operating.programs.normal.properties.temperature.value
-Temperatur Heizprogramm reduz.:	viessmannapi.0.xxx.0.features.heating.circuits.1.operating.programs.reduced.properties.temperature.value
-Warmwasser Soll Temperatur:	viessmannapi.0.xxx.0.features.heating.dhw.temperature.properties.value.value
-Warmwasser Ist Temperatur:	viessmannapi.0.xxx.0.features.heating.dhw.sensors.temperature.dhwCylinder.properties.value.value
-Temperatur Außensensor:		viessmannapi.0.xxx.0.features.heating.sensors.temperature.outside.properties.value.value
-Statistik Kompressor Starts:	viessmannapi.0.xxx.0.features.heating.compressors.0.statistics.properties.starts.value
-Statistik Kompressor Stunden:	viessmannapi.0.xxx.0.features.heating.compressors.0.statistics.properties.hours.value
-Temperatursensoren der Heizkreise:   viessmannapi.0.xxxxxxx.0.features.heating.circuits.0.sensors.temperature.supply.properties.value.value
+Compressor active:		viessmannapi.0.xxx.0.features.heating.compressors.0.properties.active.value
+Heating circuit pump active:	viessmannapi.0.xxx.0.features.heating.circuits.1.circulation.pump.properties.status.value
+Hot water charging:		viessmannapi.0.xxx.0.features.heating.dhw.charging.properties.active.value
+Heating mode:			viessmannapi.0.xxx.0.features.heating.circuits.1.operating.modes.active.properties.value.value
+Heating program:		viessmannapi.0.xxx.0.features.heating.circuits.1.operating.programs.active.properties.value.value
+Temperature program normal:	viessmannapi.0.xxx.0.features.heating.circuits.1.operating.programs.normal.properties.temperature.value
+Temperature program reduced:	viessmannapi.0.xxx.0.features.heating.circuits.1.operating.programs.reduced.properties.temperature.value
+Hot water target temperature:	viessmannapi.0.xxx.0.features.heating.dhw.temperature.properties.value.value
+Hot water actual temperature:	viessmannapi.0.xxx.0.features.heating.dhw.sensors.temperature.dhwCylinder.properties.value.value
+Outside temperature sensor:	viessmannapi.0.xxx.0.features.heating.sensors.temperature.outside.properties.value.value
+Statistics compressor starts:	viessmannapi.0.xxx.0.features.heating.compressors.0.statistics.properties.starts.value
+Statistics compressor hours:	viessmannapi.0.xxx.0.features.heating.compressors.0.statistics.properties.hours.value
+Temperature sensors of the heating circuits:   viessmannapi.0.xxxxxxx.0.features.heating.circuits.0.sensors.temperature.supply.properties.value.value
 
-Primärkreis Vorlauftemperatur:		viessmann.0.xxx.0.features.heating.primaryCircuit.sensors.temperature.supply.properties.value.value
-Sekundärkreis Vorlauftemperatur:	viessmann.0.xxx.0.features.heating.secondaryCircuit.sensors.temperature.supply.properties.value.value
-Sekundärkreis Rücklauftemperatur:	viessmann.0.xxx.0.features.heating.secondaryCircuit.sensors.temperature.return.properties.value.value
+Primary circuit supply temperature:	viessmann.0.xxx.0.features.heating.primaryCircuit.sensors.temperature.supply.properties.value.value
+Secondary circuit supply temperature:	viessmann.0.xxx.0.features.heating.secondaryCircuit.sensors.temperature.supply.properties.value.value
+Secondary circuit return temperature:	viessmann.0.xxx.0.features.heating.secondaryCircuit.sensors.temperature.return.properties.value.value
 ?					viessmann.0.xxx.0.features.heating.sensors.temperature.return.properties.value.value
 
 ```
 
-**Расписание: Beispiel zum setzen eines:**
+**Пример настройки расписания:**
 
 ```
 var standard = '{"mon":[{"start":"00:00","end":"24:00","mode":"standard","position":0}],"tue":[{"start":"00:00","end":"24:00","mode":"standard","position":0}],\
@@ -104,27 +118,30 @@ var standard = '{"mon":[{"start":"00:00","end":"24:00","mode":"standard","positi
 setState("viessmannapi.0.xxxxxxx.0.features.ventilation.schedule.commands.setSchedule.setValue", JSON.parse(standard));
 ```
 
-## Уменьшение количества точек данных
+## Уменьшите количество точек данных
 
-API Viessmann предоставляет очень много точек данных. Их количество можно уменьшить в настройках экземпляра на странице «Точки данных». Все параметры по умолчанию отключены, без них адаптер работает как прежде. Пути оставшихся точек данных не меняются.
+API Viessmann передаёт очень много точек данных. В настройках экземпляра их количество можно уменьшить на странице «Точки данных».
+По умолчанию все параметры отключены; без них адаптер работает как прежде. Пути оставшихся точек данных не меняются.
 
-| Einstellung                                               | Виркунг                                                                                                                                                                                                                                                                                                         |
+| Параметр                                                  | Эффект                                                                                                                                                                                                                                                                                                          |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Только эти функции (список разрешённых)                   | Создаются и обновляются только указанные функции, например, `heating.dhw.*, heating.circuits.0.*`                                                                                                                                                                                                               |
-| Не эти функции (список исключений)                        | Указанные функции не создаются и не обновляются, например, `device.messages.*`                                                                                                                                                                                                                                  |
+| Только эти функции (список разрешённых)                   | Создаются и обновляются только перечисленные функции, например `heating.dhw.*, heating.circuits.0.*`                                                                                                                                                                                                            |
+| Не эти функции (список исключений)                        | Перечисленные функции не создаются и не обновляются, например `device.messages.*`                                                                                                                                                                                                                               |
 | Только значения и команды (без метаданных)                | Точки данных для метаданных не создаются: `feature`, `gatewayId`, `deviceId`, `apiVersion`, `isEnabled`, `isReady`, `uri` для каждой функции, `type` для каждого свойства, `name` и `params` для каждой команды. Значения (`properties`), `timestamp` и команды (`uri`, `isExecutable`, `setValue`) сохраняются |
-| Не запрашивать события шлюза                              | Папка `events` больше не запрашивается                                                                                                                                                                                                                                                                          |
-| Удалять отфильтрованные точки данных при запуске адаптера | При запуске адаптера удаляются уже существующие объекты, которые исключены указанными выше настройками. Это относится и к функциям устройств, которых нет в списке разрешённых устройств, а также к `events`. Объекты с собственными настройками (например, History) никогда не удаляются                       |
+| Не получать события шлюза                                 | Папка `events` больше не запрашивается                                                                                                                                                                                                                                                                          |
+| Удалять отфильтрованные точки данных при запуске адаптера | При запуске адаптера удаляются существующие объекты, которые исключаются приведёнными выше настройками. Это относится также к функциям устройств, которых нет в списке разрешённых устройств, и к `events`. Объекты со своими настройками (например, история) никогда не удаляются                              |
 
 Примечания:
 
-- В обоих списках `*` разрешён только в конце: `heating.dhw.*` соответствует `heating.dhw` и всему, что находится ниже него. Без `*` имя должно совпадать точно.
+- В обоих списках `*` допускается только в конце: `heating.dhw.*` соответствует `heating.dhw` и всему, что находится ниже. Без `*` имя должно совпадать точно.
 - Без опции удаления отфильтрованные точки данных сохраняют последнее значение и больше не обновляются.
-- Если опция снова отключается, адаптер при следующем запуске заново создаёт точки данных.
+- Если опцию снова отключить, адаптер создаст точки данных при следующем запуске.
 
 ## Changelog
 ### **WORK IN PROGRESS**
 
+- fix: no warning on every poll when the API changes the shape of a value (#145, #146): `null` is no longer written into a channel created for a former object, a single value replaces such a channel by a state, a `common.type` that is missing or does not fit the value is corrected (`mixed` if it keeps changing)
+- fix: numbers with 16-17 significant digits (e.g. `1566.1000000000001`) are no longer stored as strings
 - fix: commands with a single object parameter (e.g. `setSchedule`) now send the JSON written to `setValue` as an object instead of a string; boolean parameters are no longer sent as 1/0
 
 ### 2.6.0 (2026-11-24)
@@ -156,6 +173,10 @@ API Viessmann предоставляет очень много точек дан
 
 - Update to new viessmann api
 
+### 2.4.0
+
+- Add allow list to prevent rate limit with ViCare Einzelraumsteuerung
+
 ### 2.3.2
 
 - (TA2k) Fix Login flow
@@ -164,7 +185,7 @@ API Viessmann предоставляет очень много точек дан
 
 MIT License
 
-Copyright (c) 2023-2030 TA2k <tombox2020@gmail.com>
+Copyright (c) 2023-2026 TA2k <tombox2020@gmail.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

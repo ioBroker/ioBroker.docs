@@ -3,20 +3,20 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.fb-checkpresence/README.md
 title: ioBroker.fb-checkpresence
-hash: N25C/Z2F5rzCmiG3hCxPM+ajVTk9fNBFR8gmLWAShFA=
+hash: 8Y9S1ulRTmza7Sv0JOd/LgWjqu+10Bq+bDBabr3WCeo=
 ---
 ![Логотип](../../../en/adapterref/iobroker.fb-checkpresence/admin/fb-checkpresence.png)
 
 ![Лицензия GitHub](https://img.shields.io/github/license/afuerhoff/iobroker.fb-checkpresence)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.fb-checkpresence.svg)
-![размер репозитория GitHub](https://img.shields.io/github/repo-size/afuerhoff/iobroker.fb-checkpresence)
-![активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/afuerhoff/iobroker.fb-checkpresence)
-![Количество коммитов на GitHub с момента последнего релиза (по дате)](https://img.shields.io/github/commits-since/afuerhoff/iobroker.fb-checkpresence/latest)
+![Размер репозитория GitHub](https://img.shields.io/github/repo-size/afuerhoff/iobroker.fb-checkpresence)
+![Активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/afuerhoff/iobroker.fb-checkpresence)
+![Коммиты на GitHub с момента последнего релиза (по дате)](https://img.shields.io/github/commits-since/afuerhoff/iobroker.fb-checkpresence/latest)
 ![Последний коммит на GitHub](https://img.shields.io/github/last-commit/afuerhoff/iobroker.fb-checkpresence)
-![Проблемы на GitHub](https://img.shields.io/github/issues/afuerhoff/iobroker.fb-checkpresence)
+![Issues на GitHub](https://img.shields.io/github/issues/afuerhoff/iobroker.fb-checkpresence)
 ![Известные уязвимости](https://snyk.io/test/github/afuerhoff/ioBroker.fb-checkpresence/badge.svg)
-![НПМ](https://nodei.co/npm/iobroker.fb-checkpresence.png?downloads=true)
-![Количество установок (последние)](https://iobroker.live/badges/fb-checkpresence-installed.svg)
+![NPM](https://nodei.co/npm/iobroker.fb-checkpresence.png?downloads=true)
+![Количество установок (последнее)](https://iobroker.live/badges/fb-checkpresence-installed.svg)
 ![Стабильная версия](https://iobroker.live/badges/fb-checkpresence-stable.svg)
 ![Последняя версия NPM](https://img.shields.io/npm/v/iobroker.fb-checkpresence.svg)
 ![Тестирование и выпуск](https://github.com/afuerhoff/ioBroker.fb-checkpresence/workflows/Test%20and%20Release/badge.svg)
@@ -87,6 +87,8 @@ hash: N25C/Z2F5rzCmiG3hCxPM+ajVTk9fNBFR8gmLWAShFA=
 
 Пароль хранится в зашифрованном виде с помощью ioBroker и не сохраняется в открытом виде. Имена пользователей и пароли FRITZ!Box могут содержать до 32 символов. См. [рекомендации AVM по входу в FRITZ!Box](https://avm.de/fileadmin/user_upload/Global/Service/Schnittstellen/Empfehlungen%20zur%20Benutzerfu%CC%88hrung%20bei%20der%20Anmeldung%20an%20einer%20FRITZ%21Box_v1.1.pdf) и [информацию AVM о допустимых символах](https://service.avm.de/help/de/FRITZ-Box-Fon-WLAN-7490/014/hilfe_zeichen_fuer_kennwoerter) .
 
+Вместо ввода имени пользователя и пароля в экземпляре вы можете выбрать логин из централизованного хранилища учетных данных администратора (`Settings` » `Credentials`, admin 7.9.0 или новее) в поле "Credential". Имя пользователя и пароль экземпляра при этом скрываются и не используются. Если учетные данные не удается прочитать, адаптер завершает работу и не переключается на поля экземпляра. Экземпляр перезапускается при изменении или удалении учетных данных.
+
 Если адаптер сообщает о таймаутах подключения, проверьте имя пользователя, пароль и права доступа. FRITZ!Box может временно блокировать пользователя после нескольких неудачных попыток входа в систему. В этом случае проверьте FRITZ!Box и его журналы; для снятия блокировки может потребоваться перезагрузка.
 
 ### SSL
@@ -118,6 +120,8 @@ hash: N25C/Z2F5rzCmiG3hCxPM+ajVTk9fNBFR8gmLWAShFA=
 Чтобы ограничить круг устройств, получающих отдельные точки данных, включите параметр **«Использовать только выбранные устройства»** и выберите нужные устройства из списка. Устройства сопоставляются по их MAC-адресу. Если этот параметр отключен, отдельные точки данных создаются для всех устройств.
 
 Списки устройств и счетчики устройств продолжают отображать полную информацию об устройствах, предоставляемую FRITZ!Box, независимо от выбранного параметра. Выбор управляет только созданием и обновлением отдельных устройств. `fb-devices.<device>.*` точек данных.
+
+Каждое устройство имеет состояние `active`, которое равно `true`, когда FRITZ!Box сообщает, что устройство в сети. Дополнительное состояние `unreachable` использует роль `indicator.maintenance.unreach` и равно `true`, когда устройство не в сети. Существующее состояние `active` остается доступным для совместимости.
 
 Изменение выбора не приводит к удалению ранее созданных точек данных. Если вам больше не нужны точки данных для устройств, которые больше не выбраны, удалите их вручную в представлении объектов ioBroker.
 
@@ -167,14 +171,14 @@ hash: N25C/Z2F5rzCmiG3hCxPM+ajVTk9fNBFR8gmLWAShFA=
 
 Существующие агрегированные состояния сохраняют свое первоначальное поведение. Следующие дополнительные состояния только для чтения используют отфильтрованные результаты включенных членов семейства без второй задержки фильтрации:
 
-| Состояние                                         | Значение                                       |
-| ------------------------------------------------- | ---------------------------------------------- |
-| `presenceFiltered`                                | Присутствует как минимум один член             |
-| `presenceAllFiltered`                             | Все участники присутствуют.                    |
-| `absenceFiltered`                                 | По меньшей мере один член отсутствует.         |
-| `absenceAllFiltered`                              | Все члены отсутствуют.                         |
-| `presentMembersFiltered` /`absentMembersFiltered` | Имена участников, разделённые запятыми         |
-| `presentCountFiltered` /`absentCountFiltered`     | Количество присутствующих/отсутствующих членов |
+| Состояние                                          | Значение                                       |
+| -------------------------------------------------- | ---------------------------------------------- |
+| `presenceFiltered`                                 | Присутствует как минимум один член             |
+| `presenceAllFiltered`                              | Все участники присутствуют.                    |
+| `absenceFiltered`                                  | По меньшей мере один член отсутствует.         |
+| `absenceAllFiltered`                               | Все члены отсутствуют.                         |
+| `presentMembersFiltered` / `absentMembersFiltered` | Имена участников, разделённые запятыми         |
+| `presentCountFiltered` / `absentCountFiltered`     | Количество присутствующих/отсутствующих членов |
 
 В нынешней структуре общесемейные штаты находятся ниже. `familyMembers` и государства группы ниже `familyMembers.<group>` Отфильтрованные состояния всей семьи включают **всех включенных участников** , в том числе участников, назначенных именованным группам. В режиме совместимости состояния всей семьи находятся в корне адаптера; пути к группам остаются неизменными. Отключенные участники исключаются.
 
@@ -292,6 +296,12 @@ sendTo(
 
 ## Changelog
 ### **WORK IN PROGRESS**
+* (afuerhoff) Added the `fb-devices.<device>.unreachable` state with the `indicator.maintenance.unreach` role, complementing the existing `active` state (#452)
+* (Brainbug01) Fixed crash with js-controller 8 when history is used: own sendToAsync overrode the adapter method and caused endless recursion (#453)
+* (Brainbug01) Retry mesh list download once on timeout; warn only after 3 consecutive failures
+* (Brainbug01) Admin family member table: download the host list once for parallel requests instead of once per field
+* (afuerhoff) Updated the integration test harness to initialize correctly with js-controller 8
+* (afuerhoff) Fixed FRITZ!Box device cleanup scheduling for retention periods longer than 24 days (issue #444)
 * (afuerhoff) Fixed legacy `presenceFiltered` states that did not update
 * (afuerhoff) Fixed false-positive presence detection for devices with duplicate hostnames or MAC addresses and added warnings for conflicting active MAC addresses (issue #151)
 * (afuerhoff) Fixed the legacy filter to restore presence immediately when the device is detected again after a short absence
@@ -316,6 +326,7 @@ sendTo(
 * (afuerhoff) Resolved remaining TypeScript errors in adapter calls, request config, and test types
 * (afuerhoff) Replaced broad date-format utility types with explicit input, return, and unknown-value types
 * (afuerhoff) Initialized guest WLAN data before QR creation and handled missing SSID or passphrase explicitly
+* (Brainbug01) Added: username and password can be selected from the central credential storage of the admin (`Settings` » `Credentials`); requires admin >= 7.9.0
 
 ### 1.5.0 (2026-10-26)
 * (afuerhoff) Adapter requires node.js >= 22 now

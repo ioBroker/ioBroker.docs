@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.goodwe/README.md
 title: ioBroker.goodwe
-hash: Exv1Y9Vaq3hRmmkx/adUnpW95LY17mUzDK89tQcB8yw=
+hash: N9nwAGwMRNzsZHSWNTnOQidWQb30n40lvGkLw3PiXHY=
 ---
 ![Логотип](../../../en/adapterref/iobroker.goodwe/admin/goodwe.png)
 
@@ -78,7 +78,8 @@ hash: Exv1Y9Vaq3hRmmkx/adUnpW95LY17mUzDK89tQcB8yw=
 ## Конфигурация
 
 - `ipAddr`: IP-адрес инвертора. Пусто при новых установках. Адаптер проверяет его как доступный IPv4-адрес хоста при запуске.
-- `transport`: Как адаптер взаимодействует с инвертором. `udp` (по умолчанию) использует UDP-порт 8899, протокол Wi-Fi-адаптера GoodWe. `tcp` Используется протокол Modbus TCP на порту 502 для Wi-Fi/LAN-адаптера 2.0 (WLA0000-01-00P), который не отвечает на UDP-порту 8899 при подключении по локальной сети. Modbus TCP является **экспериментальным протоколом** : его работа на реальном адаптере 2.0 еще не подтверждена. Если он у вас не работает, пожалуйста, создайте заявку с отладочным логом.
+- `transport`: Как адаптер взаимодействует с инвертором. `udp` (по умолчанию) использует UDP-порт 8899, протокол WiFi-модуля GoodWe. `tcp` использует Modbus TCP на порту 502 для WiFi/LAN-модуля 2.0 (WLA0000-01-00P), который не отвечает на UDP-порту 8899 при подключении по LAN.
+  Пользователи подтвердили работу Modbus TCP на модуле 2.0, в том числе наряду с другими Modbus-клиентами, например, wallbox. Если у вас это не работает, пожалуйста, создайте issue и приложите отладочный лог.
 - `discoverySubnet`: Необязательный `/24` подсеть для обнаружения сети, например `192.168.178.0/24`.
 - `pollCycle`: Интервал в секундах между двумя чтениями данных в реальном времени (`RunningData`, `ExtComData`, `BMSInfo`) и настроек батареи, EMS, режима работы и временных интервалов эко-режима, от 2 до 3600.
   Остальные необязательные группы регистров, включая `Settings.LoadControl.*`, не следуют этому циклу: они делят один слот, который обслуживается по кругу примерно каждые 30 секунд, а `DeviceInfo` читается один раз на соединение.
@@ -192,6 +193,9 @@ hash: Exv1Y9Vaq3hRmmkx/adUnpW95LY17mUzDK89tQcB8yw=
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- Modbus TCP is no longer marked as experimental: users have confirmed it on the WiFi/LAN dongle 2.0 (#59).
+
 ### 1.4.0 (2026-11-26)
 - The battery discharge current can be written when inverter control is on, so a script can restore a lower limit after a reboot of the inverter (#60).
 - The work mode can be written when inverter control is on, limited to general and eco. Like the SolarGo app, the adapter first sets the EMS mode to auto (#61).

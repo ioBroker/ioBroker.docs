@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.sdui/README.md
 title: ioBroker.sdui
-hash: YSrOv5v7jvfAvPLhye66JSc8Q23lY03nQlDBP1X1DDY=
+hash: Wbjmozd14RlInsWnlh0OPYl4270iRVkzGf3TgIy4OeU=
 ---
 # ioBroker.sdui
 
@@ -123,6 +123,23 @@ hash: YSrOv5v7jvfAvPLhye66JSc8Q23lY03nQlDBP1X1DDY=
 
 Используйте управляющие состояния только для их задокументированных действий.
 
+## Поля JSON расписания
+
+Упрощённые состояния JSON для расписания, замен и отмен используют следующие имена полей. Исходные состояния JSON имеют другую структуру:
+
+| Поле     | Значение      |
+| -------- | ------------- |
+| `datum`  | Дата урока    |
+| `stunde` | Период урока  |
+| `beginn` | Время начала  |
+| `ende`   | Конец времени |
+| `fach`   | Предмет       |
+| `lehrer` | Преподаватель |
+| `raum`   | Комната       |
+| `status` | Статус урока  |
+
+Эти немецкие имена полей сохранены для обратной совместимости с существующими представлениями VIS, скриптами Blockly и автоматизациями на JavaScript.
+
 ## Конфиденциальность и безопасность
 
 Этот адаптер подключается к SDUI с использованием настроенной учетной записи.
@@ -140,6 +157,12 @@ hash: YSrOv5v7jvfAvPLhye66JSc8Q23lY03nQlDBP1X1DDY=
 Инструкции для разработчиков доступны в [DEVELOPMENT.md](/#/docs/adapterref/iobroker.sdui/DEVELOPMENT.md).
 
 ## Changelog
+
+### 0.6.31
+
+- Removed temporary login and JWT diagnostics.
+- Removed internal historical holiday diagnostics.
+- Improved README formatting and development documentation.
 
 ### 0.6.30
 

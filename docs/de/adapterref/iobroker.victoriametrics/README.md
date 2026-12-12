@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.victoriametrics/README.md
 title: ioBroker.victoriametrics
-hash: ULVe97bJkIluJkA6hw0WxctglDtyAbR3Z9ybNdCQJSI=
+hash: AbEYmGuKJDpqKZcbO4Ajm0c6mhMp+aCyxWDoW8Cca40=
 ---
 ![Logo](../../../en/adapterref/iobroker.victoriametrics/admin/victoriametrics.png)
 
@@ -28,7 +28,7 @@ Dokumentation in anderen Sprachen: [Deutsch](https://github.com/seaspotter/ioBro
 ## Anforderungen
 
 - Eine laufende VictoriaMetrics-Instanz (Einzelknoten), erreichbar über HTTP(S) – siehe [Installation von VictoriaMetrics](#installing-victoriametrics) unten
-- ioBroker js-controller >= 6.0.11, Admin >= 7.7.2, Node.js >= 22.19.0
+- ioBroker js-controller >= 6.0.11, Admin >= 7.7.2, Node.js >= 24
 
 ## Installation von VictoriaMetrics
 
@@ -344,7 +344,7 @@ Die aktuelle Speicherdauer ist an drei Stellen sichtbar (alle schreibgeschützt,
 
 | Skript                     | Beschreibung                                                                                                                                                               |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run build`            | Kompiliert die TypeScript-Quellen in `src/` Zu `build/` (Vor dem Starten des Adapters erforderlich)                                                                        |
+| `npm run build`            | Kompiliert die TypeScript-Quellen in `src/` nach `build/` mit dem nativen TypeScript-7-Compiler (vor dem Start des Adapters erforderlich)                                  |
 | `npm run lint`             | ESLint                                                                                                                                                                     |
 | `npm run check`            | Typprüfung (`tsc --noEmit`)                                                                                                                                                |
 | `npm test`                 | Unit-Tests (`npm run test:js`) und Paketprüfungen (`npm run test:package`)                                                                                                 |
@@ -369,6 +369,13 @@ Die aktuelle Speicherdauer ist an drei Stellen sichtbar (alle schreibgeschützt,
 | `src/lib/config.ts`          | Konstanten- und Timervalidierung                                                                |
 
 ## Changelog
+### 0.9.1 (2026-12-12)
+* (SeaSpotter) Build and type check use TypeScript 7 (`@typescript/native`); lint and the test tools keep using TypeScript 6 (`typescript` is an alias of `@typescript/typescript6`), because TypeScript 7 has no JavaScript API yet, which typescript-eslint needs
+
+### 0.9.0 (2026-12-12)
+* (SeaSpotter) Raised the minimum Node.js version to 24 (tested with 24 and 26)
+* (SeaSpotter) Updated dependencies: `@iobroker/plugin-docker` 1.5, `axios` 1.22, `@iobroker/types` 8, `@types/node` 24
+
 ### 0.8.0 (2026-12-04)
 * (@GermanBluefox) With the Docker container enabled, the port it publishes is reported to js-controller 8, which warns when a port is used twice
 * (SeaSpotter) Added the standard commands of the shared catalog: `aggregate` (one number for a period: min, max, avg, sum, count, delta, first, last, integral, duration) and `lastChange`; `getHistory` is marked as `history.getHistory`
@@ -385,13 +392,6 @@ Die aktuelle Speicherdauer ist an drei Stellen sichtbar (alle schreibgeschützt,
 
 ### 0.6.1 (2026-11-08)
 * (SeaSpotter) Raised the minimum Node.js version to 22.19.0, as required by `@iobroker/plugin-docker` (flagged by the repository checker, W0069)
-
-### 0.6.0 (2026-11-05)
-* (SeaSpotter) New: optional self-hosted VictoriaMetrics in Docker, managed by the adapter like in the InfluxDB and SQL adapters (retention period configurable, default `100y`); Admin >= 7.7.2 required (feature request #26)
-* (SeaSpotter) Set `common.nogit` in `io-package.json`: the compiled `build/` directory is not committed, so the adapter is installable from npm only (flagged by the repository checker, E5019)
-
-### 0.5.0 (2026-11-04)
-* (SeaSpotter) Rewrote the adapter in TypeScript (sources in `src/`, compiled to `build/`); no functional changes
 
 Older changelog entries can be found in CHANGELOG_OLD.md.
 

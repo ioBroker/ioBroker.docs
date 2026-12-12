@@ -3,11 +3,11 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.tr-064/README.md
 title: ioBroker.tr-064
-hash: iPhfK/VaXi4cGNZdD/sofPo4Q3nzU6FkqhlHcQz+c5c=
+hash: ejCQ+9Mab5MQptknWCwcF0efzD8MCU5fHndvHQYSt4g=
 ---
 ![Anzahl der Installationen](https://iobroker.live/badges/tr-064-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.tr-064.svg)
-![Test und Freigabe](https://github.com/iobroker-community-adapters/iobroker.tr-064/workflows/Test%20and%20Release/badge.svg)
+![Testen und Release](https://github.com/iobroker-community-adapters/iobroker.tr-064/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/tr-064/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.tr-064.svg)
 
@@ -17,7 +17,7 @@ hash: iPhfK/VaXi4cGNZdD/sofPo4Q3nzU6FkqhlHcQz+c5c=
 
 > \[!WICHTIG] Dieser Adapter kann nicht von GitHub installiert werden.
 
-**Dieser Adapter verwendet die Sentry-Bibliotheken. Diese Bibliotheken melden Ausnahmen und Codefehler automatisch an die Entwickler.** Weitere Informationen sowie Hinweise zum Deaktivieren der Fehlerberichterstattung finden Sie in der [Dokumentation des Sentry-Plugins](https://github.com/ioBroker/plugin-sentry#plugin-sentry) . Die Sentry-Berichterstattung wird ab js-controller Version 3.0 verwendet.
+**Dieser Adapter nutzt die Sentry-Bibliotheken, um Ausnahmen und Codefehler automatisch an die Entwickler zu melden.** Weitere Details und Informationen zum Deaktivieren der Fehlerberichterstattung finden Sie in [der Sentry-Plugin-Dokumentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry) ! Die Sentry-Berichterstattung wird ab js-controller 3.0 verwendet.
 
 ## Info
 
@@ -32,6 +32,8 @@ Der Adapter basiert auf der [FRITZ!-Schnittstellendokumentation](https://fritz.c
 - Erstellen Sie einen Benutzer und erteilen Sie diesem Benutzer die Berechtigung, die Fritz!Box und ihre Einstellungen zu steuern.
 - Aktivieren Sie den Anwendungszugriff auf der Registerkarte „Netzwerk“. In der deutschen Benutzeroberfläche lautet der Pfad: `Netzwerk` ->`Heimnetzfreigaben` ->`Zugriff für Anwendungen` ->`aktiviert` Die
 - Wenn Sie die `ring` Für diese Funktion müssen Sie zusätzliche Einstellungen konfigurieren. Siehe [Abschnitt „Anrufen (Nummer wählen)“](#ring-dial-a-number) .
+
+Benutzername und Passwort können auch aus dem zentralen Credential-Speicher des Admins kommen (`Settings` -> `Credentials`): Wählen Sie das Credential im Feld "Credential" des Tabs "Options" aus. Es muss die Form "Login und Passwort" haben. Benutzername und Passwort der Instanz werden dann nicht verwendet. Wird das Credential geändert oder gelöscht, startet die Instanz neu.
 
 ## Merkmale
 
@@ -87,11 +89,11 @@ Der Reiter „Personen“ zeigt Personen anstelle einzelner Geräte an. Jede Zei
 | Zustand                                                              | Inhalt                                                                                                              |
 | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `persons.<name>.present`                                             | `true` während die Person zu Hause ist                                                                              |
-| `persons.<name>.lastArrival` /`lastDeparture`                        | wann die Person das letzte Mal kam / ging (Frau, `0` (noch nicht bekannt)                                            |
-| `persons.<name>.presentSince` /`absentSince`                         | Minuten seitdem, `0` im anderen Staat                                                                                |
-| `persons.<name>.presentToday` /`absentToday`                         | Minuten anwesend/abwesend seit Mitternacht                                                                          |
+| `persons.<name>.lastArrival` / `lastDeparture`                       | wann die Person das letzte Mal kam / ging (Frau, `0` (noch nicht bekannt)                                           |
+| `persons.<name>.presentSince` / `absentSince`                        | Minuten seitdem, `0` im anderen Staat                                                                               |
+| `persons.<name>.presentToday` / `absentToday`                        | Minuten anwesend/abwesend seit Mitternacht                                                                          |
 | `persons.<name>.devices`                                             | die aktiven Geräte der Person                                                                                       |
-| `persons.<name>.history`                                             | Die letzten Einträge als JSON, die neuesten zuerst: `[{"ts": 1791799596991, "present": false}]`                      |
+| `persons.<name>.history`                                             | Die letzten Einträge als JSON, die neuesten zuerst: `[{"ts": 1791799596991, "present": false}]`                     |
 | `present`, `allPresent`                                              | Alle sind zu Hause                                                                                                  |
 | `presentCount`, `absentCount`, `presentNames`, `absentNames`, `json` | Wer ist zu Hause und wer nicht?                                                                                     |
 | `groups.<group>.*`                                                   | Gleiches gilt wie oben für die Personen einer Gruppe                                                                |
@@ -238,9 +240,16 @@ Wenn Sie vom Adapter tr-064-community wechseln, können Sie die vollständige Ge
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 5.6.0 (2026-12-12)
+* (@Brainbug01) Added: user and password can be selected from the central credential storage of the admin (`Settings` -> `Credentials`) (#819)
+* (@EvilEls) Fixed: with the call lists switched off, a call of the call monitor crashed the adapter when the stored call lists of an older version had no ports (#821)
+* (@GermanBluefox) Updated packages (`@iobroker/types` 8.0, `@iobroker/gui-components` 10.4.14, `@module-federation/vite` 1.26, vite 8.4.2, `@types/node` 22.20.8)
+
+### 5.5.1 (2026-12-05)
 * (@GermanBluefox) Fixed: writing `<index>,0` (or `false`, `off`) into `states.ab` switches the answering machine off instead of on
 * (@GermanBluefox) Fixed: after a restart the answering machine selected in `states.abIndex` is used again instead of the first one
+* (@GermanBluefox) The call list is given 30 seconds to download and a slow FRITZ!Box only causes a warning after several failed reads in a row (#813)
+* (@GermanBluefox) Updated packages (`@iobroker/testing` 6.3.4, MUI 9.6, vite 8.4, `@iobroker/web-components` 0.8) and fixed the unit tests in the CI, which stopped with "Cannot find js-controller"
 
 ### 5.5.0 (2026-11-19)
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
@@ -251,12 +260,6 @@ Wenn Sie vom Adapter tr-064-community wechseln, können Sie die vollständige Ge
 
 ### 5.3.2 (2026-11-04)
 * (GermanBluefox) Widget "FRITZ!Box Presence" in the mode "Devices" shows the devices again instead of "0 of 0": the object of a device below `devices` is a state, not a channel (#777)
-
-### 5.3.1 (2026-10-23)
-* (GermanBluefox) Widget "Wi-Fi QR code": the QR code can also show the own WLAN (2.4 GHz, 5 GHz, second 5 GHz, 6 GHz) instead of the guest WLAN
-
-### 5.3.0 (2026-10-23)
-* (GermanBluefox) New widget "Guest Wi-Fi QR code" for vis-2 and `ioBroker.devices`: the QR code of the guest WLAN on the tile, in a dialog after a click or in a dialog after a PIN
 
 ## License
 The MIT License (MIT)

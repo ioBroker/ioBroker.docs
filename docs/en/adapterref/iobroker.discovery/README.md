@@ -32,6 +32,7 @@ For more details and for information on how to disable the error reporting, see 
 - Beckhoff PLC
 - Blackmagic ATEM switchers
 - BleBox
+- Bluetooth LE sensors: BTHome (e.g. Shelly BLU), Xiaomi MiBeacon, RuuviTag (ble)
 - Blustream presentation switchers, HDBaseT/HDMI matrices and video-wall processors (blustream-mfp)
 - Bosch Smart Home
 - Bose Soundtouch
@@ -49,6 +50,7 @@ For more details and for information on how to disable the error reporting, see 
 - DS18B20 1-Wire sensors
 - Dune HD
 - e3dc-rscp
+- Easee chargers, over Bluetooth (easee)
 - ebus
 - ekey
 - Elero USB Transmitter (Serial 38400)
@@ -77,6 +79,7 @@ For more details and for information on how to disable the error reporting, see 
 - Harmony
 - Heos
 - Home Assistant
+- HomeKit accessories that are not paired yet, over Bluetooth (homekit-controller)
 - Homematic CCU (hm-rpc, hm-rega)
 - openccu-lite (hm-rpc in openccu-lite mode, one instance per interface; pair it in its settings)
 - Homepilot
@@ -101,7 +104,7 @@ For more details and for information on how to disable the error reporting, see 
 - Loxone
 - Lupusec
 - Luxtronik heat pump controller
-- Matter
+- Matter (mDNS, and devices waiting to be commissioned over Bluetooth)
 - MAX! Cube
 - MAX! CUL (Serial)
 - McLighting
@@ -121,6 +124,7 @@ For more details and for information on how to disable the error reporting, see 
 - nanoleaf Light Panels / Canvas
 - Net Tools
 - NSPanel Lovelace UI
+- Nubert subwoofers, over Bluetooth (nubert-sub)
 - Nuki extended
 - Nuki2
 - Nut
@@ -172,8 +176,10 @@ For more details and for information on how to disable the error reporting, see 
 - VictronCerbo
 - Viessmann (via vcontrold)
 - Volumio
+- WattCycle batteries, over Bluetooth (wattcycle)
 - Wifilight
 - Wireless M-Bus (Amber stick)
+- WitMotion sensors: seen over Bluetooth, read over USB (witmotion)
 - WLED
 - Yamaha
 - Yeelight
@@ -198,6 +204,23 @@ For more details and for information on how to disable the error reporting, see 
 The adapter pings the network of the IP of the current host (x.y.z.1..255). Additionally, UPnP and mDNS are used to detect IPs.  
 If not all IPs are found then please check that the iobroker user can execute `/bin/ping`. 
 You can execute `sudo setcap cap_net_raw+p /bin/ping` to add missing capabilities/permissions.
+
+## Bluetooth
+
+The method **ble** listens for 30 seconds to what the Bluetooth LE devices around the host
+advertise, and proposes the adapters for the devices it recognises - with their MAC address filled
+in where the adapter keeps one.
+
+- If an instance of **ble-gateway** runs, the scan listens through it: the gateway owns the
+  controller and shares it with every adapter that asks.
+- Otherwise the scan opens the controller of the host itself (`hci0` on Linux) with the optional
+  package `@stoprocent/noble`, in a process of its own - but only when no other adapter holds that
+  controller, because opening it resets the controller under that adapter. js-controller 8 keeps
+  the list of who holds it; with an older one, the running instances of ble, mopeka, victron-ble
+  and wattcycle count.
+- On Linux, node needs the capability `cap_net_raw` for it. The ioBroker installer grants it; after
+  an update of Node.js that did not go through `iob nodejs-update`, `iob fix` grants it again.
+- The method is not one of the defaults of the scheduled scan. Pick it there to have it.
 
 ## Todo
 
@@ -246,9 +269,9 @@ Every finished scan writes what it found below `discovery.0.devices`, one channe
 
 | State        | Meaning                                                       |
 |--------------|---------------------------------------------------------------|
-| `address`    | IP address or serial port                                     |
+| `address`    | IP address, serial port or MAC address (Bluetooth)            |
 | `name`       | Host name, mDNS name or whatever the device announced         |
-| `type`       | How it was found: `ip`, `upnp`, `mdns`, `serial`, ...         |
+| `type`       | How it was found: `ip`, `upnp`, `mdns`, `serial`, `ble`, ...  |
 | `source`     | The method that reported it                                   |
 | `suggested`  | The adapters that recognised this device                      |
 | `lastSeen`   | Time of the scan that found it                                |
@@ -267,6 +290,16 @@ Your device is not found? How to add the detection for an adapter is described i
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### 5.7.0 (2026-12-12)
+* (typhosj) Detect GoodWe inverters with the WiFi/LAN dongle 2.0 over Modbus TCP (port 502) when they stay silent on UDP 8899 (#527)
+* (GermanBluefox) New discovery method "ble": it listens 30 s to Bluetooth LE advertisements - through ble-gateway if one runs, else with the controller of the host when no other adapter holds it - and proposes ble (BTHome, Xiaomi, RuuviTag), wattcycle, homekit-controller, matter, easee, nubert-sub and witmotion for the devices it recognises
+* (GermanBluefox) Victron Cerbo GX: the address is proposed in `mqttHost`, where the adapter reads it, and a configured instance is recognised - it was `host`, so an existing instance got a second proposal
+* (GermanBluefox) A Shelly the user renamed is recognised whichever name it announces first: it answers with the given name and with its original `shelly...` one side by side, and only the first was looked at
+* (GermanBluefox) No more "extension" of a configured shelly, esphome, wled, sonoff, ipp, ... instance with every device the scan found: these adapters find their devices themselves, and applying it changed nothing - it only stood in the list and in the badge of the discovery button. A Matter device waiting to be commissioned is still offered next to a configured matter instance
+* (GermanBluefox) The device table names the proposed adapter for every device of a shared proposal (shelly, esphome, wled, sonoff, matter, the Bluetooth devices, ...) - it did only for the first one, the further devices were listed in the proposal but showed none
+* (GermanBluefox) The number of devices found is written once more at the end of the search, so that a method that reports its devices only at its end (ble) is not shown with none
+* (GermanBluefox) Updated packages, among them node-ssdp 6: the UPnP search runs with one client now, which also receives the announcements on port 1900, and ends with a warning when that port cannot be bound
+
 ### 5.6.0 (2026-11-26)
 * (GermanBluefox) Fixed crash of sma-em detection (addMembership EADDRINUSE) when several interfaces share the same IPv4 address (#513)
 * (@Schimi1983) Detect OpenDTU from its `_opendtu._tcp` mDNS announcement and propose one opendtu instance per OpenDTU, with its address filled in. The address is checked first, so an mDNS reflector never ends up as the OpenDTU's address
@@ -288,13 +321,6 @@ Your device is not found? How to add the detection for an adapter is described i
 * (SmarthomeElektroniker) Detect Miele@home appliances from their `_mieleathome._tcp` mDNS announcement and propose one miele-local instance for the household, with the appliance addresses in its device list
 * (AlanSRU) Detect Blustream presentation switchers, matrices and video-wall processors from their `STATUS` header on telnet port 23 and propose the blustream-mfp adapter with the matching device model
 * (djlex83) Detect the Möhlenhoff Alpha 2 floor heating base station from the `<TYPE>EZRCTRL…</TYPE>` of its `/data/static.xml` and propose the alpha2 adapter
-
-### 5.3.0 (2026-11-09)
-* (AlanSRU) Detect Sky Q and Sky+HD boxes from the greeting on their remote-control port 49160 and propose the sky-remote adapter
-* (AlanSRU) Detect Blackmagic ATEM switchers from their `_switcher_ctrl._udp` mDNS announcement and propose the blackmagic-atem adapter
-* (@GermanBluefox) The WLED detection no longer logs an error for every device with a single mDNS PTR record, finds a WLED that announces only its own service, and proposes one instance for all WLEDs, which is how the adapter works
-* (@GermanBluefox) The ping on Windows no longer reads `process.env`, which does not go with compact mode
-* (@GermanBluefox) `npm run test:integration` now runs every test file on Linux and macOS too - the shell had been expanding the pattern to `test/adapters` only
 
 ## License
 

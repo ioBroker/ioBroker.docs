@@ -275,6 +275,9 @@ device, which is where the actual values come from. A TSW202 defines no traps at
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### 1.4.1 (2026-12-12)
+* (@GermanBluefox) The widgets of the device manager no longer bring their own copies of React, MUI and gui-components: other widget plugins on the same page (e.g. ioBroker.flow) could pick those up and crashed with "Cannot read properties of null (reading 'useContext')". The widgets are now 275 kB instead of 8.3 MB
+
 ### 1.4.0 (2026-12-10)
 * (@GermanBluefox) User and password of the MQTT server and the web login of every SNMP device can be taken from the central credential storage of ioBroker (Settings → Credentials). Requires admin 7.9.0 or newer
 * (@GermanBluefox) A router with a wrong MQTT login is reported once as a warning; its retries every few seconds are logged at debug level only, so they no longer flood the log
@@ -295,15 +298,6 @@ device, which is where the actual values come from. A TSW202 defines no traps at
 
 ### 1.1.2 (2026-10-14)
 * (@GermanBluefox) The occupied ports - MQTT (TCP) and, if enabled, the SNMP trap receiver (UDP) - are reported to js-controller 8 (`registerUsedResource`)
-
-### 1.1.1 (2026-10-14)
-* (@GermanBluefox) Added presence detection like fb-checkpresence: a person with the MAC addresses of its devices and an optional group becomes `presence.persons.<name>` with present, last arrival and departure, since when, the sums of the day and the last comings and goings; groups, guests (by SSID) and unknown stations are summarised
-* (@GermanBluefox) Added the widgets "Person" (one person, chosen by name, with free icons, pictures, texts and colours, last arrival and departure and the comings and goings) and "Presence" (list of the persons) for vis-2, and "Teltonika person" for ioBroker.devices
-* (@GermanBluefox) Added the optional Wi-Fi client list, with the MAC address and SSID of every associated station as JSON
-* (@GermanBluefox) Added a button that fills the presence table from the devices currently connected to the routers, named after the host name the router knows or the manufacturer of the MAC address
-* (@GermanBluefox) Fixed the log being flooded with `received pubrel ... for unknown messageId`: a QoS 2 release is now always answered, which is what stops the router from repeating it
-* (@GermanBluefox) Removed the `retransmitInterval` and `retransmitCount` settings, which were read and never used, and gave an unreleased QoS 2 message an expiry instead of keeping it for the life of the connection
-* (@GermanBluefox) Fixed the build: the type declarations of net-snmp were missing, so 1.1.0 was never published
 
 ## License
 

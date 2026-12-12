@@ -4,15 +4,17 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.shoppingroute/README_DE.md
 title: ShoppingRoute für ioBroker
-hash: /mm8CAK3IlXph8sMqPua+bN7ThtdEow9hdUiE/F3wUE=
+hash: VgL8jC2d1OjnZwQTCKuqvrPbJPBsizTnOGMInj/y5ag=
 ---
 # ShoppingRoute für ioBroker
 
 ![ShoppingRoute](../../../en/adapterref/iobroker.shoppingroute/admin/shoppingroute.png)
 
-**Актуэлье Версия: 0.6.3 (20.11.2026).**
+**Текущая версия: 0.6.4 (06.12.2026).**
 
-**Новое в версии 0.6.3:** Die Einkaufslistenansicht verwendet frisch bestätigte Alexa-Date statt veralteter Browser-Entwürfe. Bereits erledigte или gelöschte Artikel werden nicht wieder eingeblendet; noch gültige manuelle Verschiebungen bleiben erhalten. Zusätzlich bietet ShoppingRoute für Skripte und KI-Agenten den lesenden `help` -Бефель.
+**Новое в 0.6.4:** Техническое обслуживание инструментов сборки и тестирования. Поведение списков покупок не изменилось.
+
+**Доступно с 0.6.3 (также в 0.6.4):** Представление списка покупок использует свежеподтвержденные данные Alexa вместо устаревших черновиков в браузере. Уже выполненные или удаленные элементы больше не отображаются снова, действующие ручные перемещения сохраняются. Кроме того, для скриптов и ИИ-агентов доступна команда `help` только для чтения.
 
 **Новинка в версии 0.6.1 – шнеллер и робастёр Bring!-/Alexa-Abgleich:** Sobald der Bring!-Adapter einen bestätigten Listenstand или Alexa eine Listenänderung одновременно, когда ShoppingRoute становится активным. Это entfällt die zusätzliche Wartezeit von zu 90 Sekunden im ShoppingRoute-Intervall. В течение 30 секунд после завершения процедуры, вы увидите, как будут проведены сортировочные мероприятия и время наилучшего действия. Bereits ausgeführte Schreibvorgänge werden unabhängig von zwischenzeitlich erledigten anderen Artikeln erkannt. Dadurchblockieren solche Erledigungen den nächsten Abgleich nicht mehr. В течение двух минут без лучшего предупреждения в журнале ioBroker-Log, по тайм-ауту в Фелере и после предупреждения – в вашем журнале.
 
@@ -208,6 +210,11 @@ ShoppingRoute sortiert nicht nur Artikel nach Märkten und Laufwegen, sondern ka
 ShoppingRoute ведет под **[MIT-Lizez](https://github.com/RaviniZib/ioBroker.shoppingroute/blob/main/LICENSE)** veröffentlicht. Frühere bereits veröffentlichte Versionen bleiben unter der der jeweils damals gültigen Lizenz.
 
 ## Changelog
+
+### 0.6.4 (06.12.2026)
+- Wartungsversion: Vite auf 8.4.0 und `@module-federation/vite` auf 1.25.1 aktualisiert.
+- `@iobroker/testing` auf 6.3.4 aktualisiert und den Test für die Repo-Checker-Metadaten angepasst (#99, #100). Node-22-Typdefinitionen auf 22.20.7 und die TypeScript-Basiskonfiguration auf 22.0.7 aktualisiert.
+- Das Verhalten der Alexa- und Bring!-Einkaufslisten bleibt unverändert.
 
 ### 0.6.3 (20.11.2026)
 - Einkaufslistenansicht gegen veraltete Browser-Entwürfe abgesichert: aktuelle Alexa-Artikel und erledigte Einträge werden korrekt angezeigt; gültige manuelle Verschiebungen bleiben erhalten (#90).

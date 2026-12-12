@@ -4,13 +4,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.shoppingroute/BEDIENUNGSANLEITUNG_DE.md
 title: ShoppingRoute - Bedienungsanleitung
-hash: fHD6REIzoYqEsRGG2d4w4za0guAoTThOo2+7hcwodRM=
+hash: RCF+9IsCrtvC5fT64cEu31Y/r1b5tfuRp0fGeb/QioU=
 ---
 # ShoppingRoute – Bedienungsanleitung
 
-**Bedienungsanleitung für ShoppingRoute 0.6.3 (20.11.2026)**
+**Руководство пользователя ShoppingRoute 0.6.4 (06.12.2026)**
 
-**Новое в версии 0.6.3:** Die Einkaufslistenansicht zeigt den aktuellen bestätigten Alexa-Listenstand statt veralteter Browserdaten. Abgehakte oder gelöschte Artikel tauchen nach dem Neuladen nicht erneut auf. Noch gültige lokale Verschiebungen werden an die aktuelle Liste angepasst; bei einem Abruffehler erscheint eine Fehlermeldung statt eines veralteten Listenstands. Außerdem stellt ShoppingRoute einen lesenden Hilfeaufruf für Skripte und KI-Agenten bereit.
+**Новое в 0.6.4:** Обновлены инструменты сборки и тестирования. Управление и функции списков остаются без изменений.
+
+**Доступно с 0.6.3 (также в 0.6.4):** Представление списка покупок показывает текущее подтверждённое состояние списка Alexa вместо устаревших данных браузера. Отмеченные или удалённые позиции не появляются снова после перезагрузки. Локальные перемещения, которые всё ещё действительны, сопоставляются с актуальным списком; при ошибке получения данных отображается сообщение об ошибке вместо устаревшего состояния списка. Кроме того, ShoppingRoute предоставляет доступный только для чтения вызов справки для скриптов и ИИ-агентов.
 
 ### Nachrichten für Skripte und KI-Agenten
 
@@ -192,14 +194,14 @@ Statt einer langen unsortierten Liste wie:
 - Шраубен
 - Бананен
 - Йогурт
-- Томатен
+- Помидоры
 
 kann ShoppingRoute daraus zum Beispiel machen:
 
 **ЛИДЛ**
 
 - Бананен
-- Томатен
+- Помидоры
 - Молоко
 - Йогурт
 

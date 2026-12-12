@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.shelfmate/README.md
 title: ioBroker.shelfmate
-hash: k1Qtx+LVQYXRuCraDJLQEPKrSwzyq1UClOL6rWymg2M=
+hash: AtWnSbYXCF9hANLb/y/QhFRT8B6hwKH1Sn5FGKXWaVM=
 ---
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.shelfmate.svg)
 ![Лицензия: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
@@ -54,8 +54,8 @@ ShelfMate — это менеджер запасов продуктов для i
 
 - Установите минимальный запас для отдельных товаров или целых групп товаров.
 - Автоматическое добавление товаров в список покупок при достижении минимального уровня запасов.
-- Управляйте списком покупок с помощью точек данных, функций «Принеси!» или «Принеси!».
-- В функции Bring! special количество и варианты объединяются в одной и той же позиции, а не создаются дубликаты.
+- Управление списком покупок через скрипт (data points) или напрямую через Bring! (адаптер Bring! не нужен)
+- С Bring! и опцией "Add up quantities" количества и варианты объединяются в одной записи, а не создаются дубликаты
 - Автоматическое удаление товаров из списка покупок при пополнении запасов.
 - При желании укажите недостающее количество в списке покупок.
 - Укажите запасы расходных материалов в местах их хранения (например, в холодильнике) в виде точек данных.
@@ -170,10 +170,8 @@ ShelfMate устанавливается так же, как и любой др�
 | Создать сертификат                                | Создает самоподписанный сертификат для имени хоста и IP-адресов, действительный в течение 825 дней. После этого перезапустите экземпляр.                                                                                                              |
 | Сертификаты                                       | Используйте сертификаты от ioBroker или, например, от адаптера acme.                                                                                                                                                                                  |
 | Ключ доступа                                      | Дополнительная защита доступа к API, задается один раз для каждого устройства.                                                                                                                                                                        |
-| Список покупок                                    | Выкл., сценарий, Bring! или Bring! специальный выпуск                                                                                                                                                                                                 |
+| Список покупок                                    | Выключено, скрипт или напрямую через Bring!                                                                                                                                                                                                           |
 | Поиск в интернете неизвестных товаров             | Добавляет кнопку «Поиск в интернете» в редактор товаров (включена по умолчанию). Она срабатывает только при нажатии и отправляет только штрихкод.                                                                                                     |
-| Токен для ean-search.org                          | Дополнительный бесплатный токен. С ним веб-поиск использует официальный интерфейс ean-search.org и не блокируется после нескольких запросов.                                                                                                          |
-| Ключ для базы данных Open EAN                     | Дополнительный бесплатный идентификатор запроса opengtindb.org. С его помощью веб-поиск также запрашивает имя из базы данных Open EAN / GTIN.                                                                                                         |
 | Название группы в списке                          | Сгруппированные товары добавляются в список покупок с указанием названия группы (по умолчанию). Выкл.: первый пустой товар в группе.                                                                                                                  |
 | Срок годности                                     | Скидка, за каждый товар или за каждый товар в наличии.                                                                                                                                                                                                |
 | Формат даты                                       | ДД.ММ.ГГГГ, ДД/ММ/ГГГГ или ГГГГ-ММ-ДД                                                                                                                                                                                                                 |
@@ -203,8 +201,7 @@ ShelfMate поддерживает четыре режима:
 
 - **Выкл.:** Автоматический список покупок отключен.
 - **Скрипт:** Данные передаются через ioBroker. С возможностью указать недостающую сумму, скрипт получает `Name, amount` (например `Milk, 2` Список состояний может содержать больше полей, чем `name` Они игнорируются. Последний добавленный элемент также доступен в формате JSON. `shopping.lastItem`.
-- **Bring!:** Товары добавляются в список покупок Bring!
-- **Специальное предложение Bring!:** существующие записи не пропускаются. Количество увеличивается, и добавляются варианты (например) `Feta, Kräuter, 200g`).
+- **Напрямую через Bring!:** Я вхожу в Bring! с помощью e-mail и пароля, адаптер Bring! не нужен. С опцией "Add up quantities" существующие записи не пропускаются: количества суммируются, а варианты добавляются (например, `Feta, Kräuter, 200g`). Изображения предложений можно включать и выключать.
 
 При желании товары могут быть снова удалены из списка при пополнении запасов.
 
@@ -309,6 +306,38 @@ ShelfMate предоставляет важную информацию и фун
 Идеи, пожелания или сообщения об ошибках можно оставлять в виде [сообщений на GitHub](https://github.com/backfisch88/ioBroker.shelfmate/issues) .
 
 ## Changelog
+### **WORK IN PROGRESS**
+- Changed: Bring! connection uses the timers of the adapter (repository checker S5005)
+
+### 0.7.5 (2026-12-07)
+- New: shopping list mode "Bring! directly" (Bring! login, no Bring! adapter needed, list from a drop-down; notes, labels, pictures and quantities can be switched)
+- New: items named like the Bring! catalog, in all modes, with settings
+- New: script mode gets the same as Bring! (note, labels, offers and picture link in shopping.lastItem)
+- New: save the offer filters as default, switch "Search everywhere"
+- New: brand split also for REWE offers, categories in "All offers" like Bring! and sortable
+- New: market names in the offer lists, tapping the active tab scrolls to the top
+- Changed: the modes "Bring! adapter" and "Bring Spezial" are gone
+- Changed: faster saving and booking, group suggestions ignore size words
+- Removed: the settings for the ean-search.org token and the Open EAN key
+- Changed: food filter in "All offers" tuned with the offers of all shops, in doubt an offer counts as food
+- Fixed: the tick and the removal in "All offers" respect the brand, removing an offer only takes its own part of the item
+- Fixed: an offer linked to a product goes on the list with the Bring name and note of the product, also from "All offers"
+- Fixed: the "urgent" label of a later Thursday offer goes away when the offer starts
+- Fixed: food in seasonal or unclear categories or with misleading words in the name is found by the filter "Lebensmittel"
+- Fixed: "urgent" label for later offers, picture and note of offers kept, cart button toggles, groups from suggestions, labels for 14-digit barcodes
+
+### 0.7.2 (2026-12-05)
+- New: several markets per shop chosen with checkmarks, every offer shows which markets have it
+- Fixed: duplicate Kaufland offers in "All offers"
+- Changed: pauses between requests, `@types/node` 22
+
+### 0.7.1 (2026-12-05)
+- New: EDEKA market search by postal code
+- New: filter food / non-food in "All offers"
+- Changed: EDEKA offers reader rewritten
+- Changed: moving stock no longer triggers a shopping-list reorder
+- Fixed: scanner reading (own process, lost key release, scan line)
+
 ### 0.7.0 (2026-12-04)
 - New: offers of seven shops (Kaufland, REWE, Lidl, EDEKA, PENNY, HIT, ALDI), store search by postal code, offer pictures
 - New: "Offers" page and view "All offers" with search, filters and shopping-list button (name and note split)

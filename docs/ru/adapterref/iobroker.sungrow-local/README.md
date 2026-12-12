@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.sungrow-local/README.md
 title: ioBroker.sungrow-local
-hash: TsRWp83YMILwz2u2/BFGcw4xdXE422Ab/7q3DdK7ijI=
+hash: Tb2AOBfgnIooy3R/S1bnG4NfUNIM1miDKP3O1aKdS28=
 ---
 ![Логотип](../../../en/adapterref/iobroker.sungrow-local/admin/sungrow-local.png)
 
@@ -103,6 +103,8 @@ WiNet-S2 — это шлюз Modbus TCP ↔ RTU: каждый запрос пр�
 **Принадлежности:** аккумулятор (напряжение и уровень на инверторе; Sungrow SBH/SBR на unit 2 с моделью из программного обеспечения BMS и ёмкостью), умный счётчик на инверторе (мощность счётчика 5601 / SG 5083 или напряжение счётчика дают значение), wallbox (настроены регистры unit-3), режим EMS (13050). В протоколах нет регистра типа аккумулятора.
 
 **Предложение регистров:** _Применить предложение_ отмечает регистры шаблона выбранного профиля (_Basic / Battery / Extended_), которые поддерживает устройство и для которых есть нужная принадлежность; остальные снимаются, собственные регистры остаются. На вкладке _Регистры_ регистры, которые не подходят, выделяются серым с причиной ("does not fit"), но их всё равно можно отметить. SG: суммарная выработка `35144` (0,1 kWh) вместо `35004` (1 kWh на SG), частота сети `35148` (0,01 Hz), счётчик `35083`, нагрузка `35091`. Карточки и плитки обзора используют адреса SG (PV 5017, AC 5031, сеть 5083, дом 5091).
+
+> **Пользователи SG со статистикой по старому суммарному выходу:** если к `35004_…` (суммарный выход) была привязана настройка истории, InfluxDB/SQL или SourceAnalytix, она сама по себе не переходит на новое состояние - выход теперь находится в новом состоянии `35144_…`. Переместите настройку на новое состояние, а чтобы продолжить записанные данные, используйте опцию `aliasId` адаптера истории или перенесите значения в SourceAnalytix. Гибридные инверторы (серия SH) оставляют `35004` без изменений.
 
 **Ваш выбор важнее:** семейство, аккумулятор, умный счётчик и wallbox можно задать вручную (настройки `deviceFamily`, `deviceBattery`, `deviceMeter`, `deviceWallbox`, по умолчанию `auto`). Адаптер никогда их не меняет; если они отличаются от результата определения, раздел и журнал сообщают об этом.
 
@@ -251,6 +253,31 @@ Sungrow, WiNet и iSolarCloud являются товарными знаками
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- README: note for SG users whose statistics (history, InfluxDB/SQL, SourceAnalytix) were attached to the old total
+  yield `35004` – the value is now in `35144`. Thanks to Alex1808 for the hint.
+### 0.7.2 (2026-12-04)
+
+- **Log – ticked but not polled registers are named:** ticked registers that are not polled for the detected
+  device are now named with the reason, one info line per reason with address and name as in the register table
+  (e.g. `Ticked but not polled - not in the SG protocol (hybrid inverters only): 43034 …`). Logged once after the
+  start and again only when the set changes. Suggested by Alex1808 in the forum, thanks!
+
+### 0.7.1 (2026-12-03)
+
+- **Bugfix – SG string inverters no longer poll hybrid registers:** a detected SG string inverter (e.g. the
+  SG8.0RT of forum thread 85867) does not have the hybrid registers (43000 ff. / FC4 13028–13046) and answered
+  them with *illegal data address* (Modbus exception 2), which left the live and energy groups without data. The
+  poll now follows the detected device: registers the device does not have are skipped, the stored register
+  tables are not changed, and nothing is skipped while the device is not yet detected. Registers an SG inverter
+  really has (incl. the four below) stay polled.
+- **More SG string-inverter registers (read only):** four registers from a field report of an SG8.0RT
+  (WiNet-S, forum thread 85867) – total running time (5006), detailed work state 2 (5081), daily running
+  time (5113) and the DC bus voltage (5147). They are offered to the SG string-inverter families
+  (SG-RS/RT and SG-CX/KTL) because they belong to the SG protocol, not just to the SG8.0RT; unticked by
+  default (opt-in). The remaining values from the report (daily/total yield, temperature, MPPT, phase
+  voltages, reactive power, power factor, grid frequency) are already covered by existing rows.
+
 ### 0.7.0 (2026-11-29)
 
 - **Device detection:** the device type code (register 5000) names model and family (SH-T, SH-RT, SH-RS, MG-RL,

@@ -158,15 +158,27 @@ The buzzer command follows Tasmota's format: `tone,duration,count,frequency`
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.10.1 (2026-12-12)
+- (ticaki) admin 8.3.28 / js-controller 8: the objects tab shows where the adapter uses a state (icon in the object tree and tab "Used in") - as page › item › field, screensaver › place › field or panel button; a click opens the page or screensaver editor with the item marked, a script page opens the script on the line of the item
+
+### 2.10.0 (2026-12-12)
+- (ticaki) cardAlarm: new status 5 `triggeredDisarmable` (set from outside only, like 4) - looks like armed with the disarm buttons and the numpad, but with the red bell and flashing of triggered; PIN + disarm button works like disarming when armed (with approval to pending, otherwise disarmed), the PIN lockout stays. Status 4 keeps the panel locked as before; invalid status values log a warning and count as disarmed
+- (ticaki) screensaver: new weather item "Forecast today" for the bottom area (icon, low and high of today) - for screensaver5 without a favorite place; only pirate-weather and brightsky (with accuweather and openweathermap `forecastDay1` already is today - the admin labels it "Forecast today" there and counts the following days from "Forecast day 1"), off by default and not part of `weatherAddDefaultItems: true` (script: `weatherAddDefaultItems: { forecastToday: true }`)
+- (ticaki) cardMedia alexa2: optional toolbar item "Move music along" (off by default) - a tap switches on the panel whether the speaker list moves the playing music to the new Echo; starts with the option "Move the music when switching the speaker", the switched value is kept in memory until the adapter restarts (script: `media.activateDefaultItems.moveMusic`)
 - (tt-tom17) cardTrash: an item without a date hides itself instead of writing an error to the log on every run - the source can hold fewer dates than the page has items (a waste calendar running out of dates)
 - (tt-tom17) cardPower: the unit of the two house values is a free text (e.g. kWh, %) - before only W, kW and MW could be chosen
 - (tt-tom17) cardPower: every tile gets the full color settings of a page item (color dialog with all modes, logarithmic scaling, best color) plus a second icon and color for a negative value - before the scale was fixed to red-yellow-green
-- (tt-tom17) cardPower: a tile can show icon and value only (daily energy, state of charge) - no flow, no name, never part of the internal sum; the automatic unit step (W/kW/MW) can be switched off per tile, the unit is then a free text (kWh, %) - before an energy tile ran at full speed and every unit other than W/kW/MW was mangled. The flow line disappears with TFT 6.4.0
-- (tt-tom17) cardPower / HMI: a value tile hides its flow line, dot and name and shows the value on the line of the icon - bit mask in field 70 of entityUpd, read by TFT 6.4.0 (HMI/tools/power_value_tiles.py, EU, us-l, us-p); the web panel draws it the same way. Portrait panels get the value in two lines
-- (tt-tom17) screensaver / HMI: the display reports when a screensaver reaches its standby brightness (`event,standby,<page>,1,<brightness>` - TFT 6.4.0, HMI/tools/screensaver_standby_event.py, the web panel sends it as well) - new read-only state `panels.<panel>.info.standby`, true until the display is woken by a touch, shows another page, restarts or goes offline; an older TFT never sets it
+- (tt-tom17) cardPower: a tile can show icon and value only (daily energy, state of charge) - no flow, no name, never part of the internal sum; the automatic unit step (W/kW/MW) can be switched off per tile, the unit is then a free text (kWh, %) - before an energy tile ran at full speed and every unit other than W/kW/MW was mangled. With TFT 6.4.0 a value tile hides its flow line, dot and name and shows the value on the line of the icon (bit mask in field 70 of entityUpd, HMI/tools/power_value_tiles.py, EU, us-l, us-p; portrait panels get the value in two lines); the web panel draws it the same way
+- (tt-tom17) screensaver / HMI: the display reports when a screensaver reaches its standby brightness (`event,standby,<page>,1,<brightness>` - TFT 6.4.0, HMI/tools/screensaver_standby_event.py, the web panel sends it as well) - new read-only state `panels.<panel>.info.standby`, true until the display is woken by a touch (also a tap or long press of an indicator or the info icon), shows another page, restarts or goes offline; an older TFT never sets it
 - (ticaki) popupNotify: the icon can blink - new option `iconBlinkColor` (sendTo `setPopupNotification`, state `cmd.pagePopup.iconBlinkColor`), the small and the large icon alternate every second between `iconColor` and this color (TFT 6.4.0, web panel); older TFTs ignore it
-- (ticaki) Admin: "Install TFT firmware" button in the Tasmota tools works again (panel model was missing); readable error messages instead of error keys
+- (ticaki) admin: "Install TFT firmware" button in the Tasmota tools works again (panel model was missing); readable error messages instead of error keys
+- (ticaki) admin: the headline of a page can be a state - pick it with the "..." button next to the field, the panel shows its value like the heading of a script page; script pages with a state as heading can now be taken over into the admin - fixed #982
+- (ticaki) `${icon:name}` becomes the icon of the panel: typed or pasted into a headline field of the admin (page headline, heat circuit name, player name, headlines of screensaver notifications), and in fixed texts of the configuration (admin and script, replaced once at start)
+- (ticaki) admin: font of the page headline - a small select next to every headline: standard, icons (Latin-1 only: no €, Cyrillic, Polish) or all characters (no icons); needs TFT 6.4.0 (HMI/tools/heading_font_suffix.py), an older TFT shows `¬1`/`¬2` at the end of the headline
+- (ticaki) popup notifications (state `cmd.pagePopup.*`, sendTo `setPopupNotification`) and the heading of the screensaver notification (state `cmd.screenSaver.headingNotification`, sendTo `screensaverNotify`): `${icon:name}` becomes the icon; in a popup field whose font has no icons it is removed with a warning in the log; new optional font of the popup headline `headlineFont` (state and sendTo, 1 = icons, 2 = all characters, TFT 6.4.0)
+- (ticaki) screensaver notification: line breaks in the text (`\n` from a script, `/r/n` in the object browser) work like in the popup - the display only breaks at CR LF; a `\r\n` in a popup text no longer adds an empty line
+- (ticaki) a page headline that is too long for the panel ends with "..." instead of "…" - no font of the panel has "…", the last character was missing
+- (ticaki) screensaver tiles: an indicator can show its icon at the top and its value or an own text below it (admin option "Show text below the icon" with the field "Text (empty = value of the state)": a fixed text or a state - a number state with the value settings of the dialog, others in the standard format, on/off states only with a text that is set, never true/false; script `ScreensaverEntityShowText` + `ScreensaverEntityText`) - eu/us-l the top row, us-p all indicators, the whole view switches at once; needs TFT 6.4.0 (older TFTs keep the big icon), web panel supported
 
 ### 2.9.1 (2026-12-10)
 - (ticaki) icon fields of page items and screensaver items (incl. MR icons) can use a datapoint - its value (icon name or text) is shown and a change redraws; a font suffix `¬<id>` at the end of the value overrides the font size
@@ -195,37 +207,6 @@ The buzzer command follows Tasmota's format: `tone,duration,count,frequency`
 - (ticaki) cardThermo2: default heating circuit per page, a page link can open another circuit
 - (ticaki) screensaver: values computed by a read function (e.g. date calculations) are now refreshed at least every hour
 - (ticaki) optimizations
-
-### 2.7.1 (2026-11-30)
-- (ticaki) much faster adapter start, especially with many objects and several panels
-- (ticaki) memory leak fixed: timers were left behind for every page item of the admin configuration
-- (ticaki) a panel without usable configuration no longer affects the panels after it on an adapter start
-
-### 2.7.0 (2026-11-30)
-- (ticaki) **please check:** light icons - on/off colors you set yourself now take precedence over the automatic lamp color; a switched-off dimmable lamp shows its off color; dimmed icons stay clearly visible in every color
-- (ticaki) new page item kind "device with details": a tap operates the device, a long press (grid pages) or a tap on icon/name (cardEntities, TFT 6.3.0) opens a page with the states of the device you select - suggestions for Shelly, Sonoff, Zigbee2MQTT, HomeMatic and HomematicIP
-- (ticaki) device page (TFT 6.3.0): instead of the detail page a device can open a page with big icon, status line, status icons and freely assignable values, buttons and switches - three layouts ("control", "progress", "values") for all panel models and the web panel; with an older TFT the detail page opens
-- (ticaki) home battery: new alias channel `battery` (`ACTUAL` = charge level, optional `POWER` = charging/discharging) as page item and on the screensaver (template `text.battery.channel`)
-- (ticaki) switching from the old script: a new button in the NSPanel settings converts the configuration of NSPanelTs.ts (v4.4 up to v5.1.1.x) into a configuration script of the adapter; what has no counterpart is marked as TODO
-- (ticaki) trash page (.ics import): optional pickup time after which today's date disappears, without it an event with a time of its own ends at that time
-- (ticaki) trash page (.ics import): up to 5 upcoming dates can be written to states, e.g. for own scripts - the documentation has an example that shows the next pickup as info icon next to the clock - fixed #954
-- (ticaki) screensaver: indicators can be pinned to their place, other indicators no longer move up onto it
-- (ticaki) screensaver: the color of the own info icon can be set with `cmd.screenSaver.infoColor`
-- (ticaki) screensaver: several true/false states for the visibility of an item show and hide it instead of moving it to the first place
-- (ticaki) Alexa media page: new toolbar item "Timer" for the selected Echo, option to leave the music on the old Echo when switching the speaker, suggestions and format check for playlists
-- (ticaki) Alexa media page: the playlist selection goes to the currently selected Echo
-- (ticaki) media page: order of the toolbar items by drag and drop, the headline can show only the active device
-- (ticaki) timer page item: a running timer can show the remaining time instead of the icon
-- (ticaki) page items: prefix and suffix of the name are always shown, also with a typed name and in the popup; selections and fans show the value of a name state instead of its ID
-- (ticaki) alarm/unlock page: the lockout after wrong PINs can no longer be bypassed - every attempt during the lockout extends the wait, pages with shared status share it across all panels
-- (ticaki) TFT 6.3.0: the background of a grid cell blinks as soon as the long press is recognized (eu, also device pages); 33 more large icons for the notification popup; us-p: the shutter popup can be opened from the schedule page
-- (ticaki) pages keep their scroll position when a popup is closed; selection popups no longer show an empty entry as "error"
-- (ticaki) web panel: the schedule page looks and works like on the real panel (unless the web panel extensions are enabled)
-- (ticaki) panels are ready faster after an adapter start
-- (ticaki) panel setup: understandable hint if the panel does not answer because its HTTP API is off (Tasmota 15.4.0.2 or newer: `SetOption128 1`), the log names the cause of network errors
-- (ticaki) admin: single page items and screensaver items can be exported and imported in their dialogs
-- (ticaki) admin fixes: clearing the state of a screensaver item no longer crashes the tab, item dialogs no longer lose settings when applied (e.g. icon for the value 0, heat circuit of an Alexa timer, long press of a media item), help links readable in light themes
-- (ticaki) dependencies updated - fixed #960
 
 ## License
 

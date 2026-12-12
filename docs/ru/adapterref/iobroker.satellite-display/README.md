@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.satellite-display/README.md
 title: ioBroker.satellite-display
-hash: Gfi/fUrEYIRFZTxGaIgy5I5Ab8KsjuDSZWInCO5mGwg=
+hash: 52gLu2S6v59U7gEaiH/El2HbmZE8GARs0O7bI1to2to=
 ---
 ![Логотип](../../../en/adapterref/iobroker.satellite-display/admin/satellite-display.png)
 
@@ -163,6 +163,24 @@ PIN-код не покидает ioBroker: спутник получает ег�
 
 Изменения сохраняются в настройках экземпляра, после чего он перезапускается и отправляет тайлы (через несколько секунд). В файле ioBroker.pi-agent для экземпляра необходимо указать «Разрешена запись» в параметрах прав записи.
 
+### Показ чего-либо на некоторое время (`screen.*`)
+
+Адаптер также следует семейству `screen` из [общего каталога команд](https://github.com/ioBroker/ioBroker.assistant/blob/main/HELP.md): `help` помечает эти команды как `standard`, поэтому агент, например ioBroker.assistant, находит их (например, "покажи камеру у входной двери на планшете в холле"). Они накладывают оверлей поверх плиток; ничего не сохраняется, и адаптер не перезапускается.
+
+| Командование        | Сообщение                                              | Делает                                                                                                         |
+| ------------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `screen.getScreens` | –                                                      | `{screens: [{id, name, type, room?, connected, kinds, ask}]}`: что может показывать каждый дисплей сейчас      |
+| `screen.show`       | `{screen?, room?, kind, title?, seconds?, ...}`        | показывает `text`, `image`, `camera` или `chart` для `seconds` (30; 0 = до `screen.hide`); ответы после показа |
+| `screen.hide`       | `{screen?, id?}`                                       | убирает показ (по его `id`) или все показы дисплея                                                             |
+| `screen.ask`        | `{screen?, room?, title?, text, answers, timeoutSec?}` | вопрос с количеством кнопок до 4; отвечает `{answer, index, screen}` или `{timeout: true}`                     |
+
+- `text`: `text`, `severity` (`info`, `warning`, `alert`), `icon`.
+- `image`: `image` как data URL, как `{data, contentType}`, как base64 с `contentType`, как `iobfile://<adapter>/<path>` или как адрес http(s).
+- `camera`: `camera` = имя плитки камеры планшета или камеры адаптера камер, которая помечена `camera.snapshot` в своем `help` (с `instance`); `interval` = секунды между снимками, 0 = в реальном времени; либо `url`.
+- `chart`: `ids` (до 4 состояний) и `hours`, `preset` (`hour`, `day`, `today`, `yesterday`, `week`, `month`) или `start`/`end`; для этого нужен адаптер истории в настройках.
+
+Планшеты показывают все четыре вида и вопросы (после однократной перезагрузки веб-приложения). Сателлит пока ничего не показывает: его прошивке сначала нужны действия `overlay_text`, `overlay_ask` и `overlay_hide`. Ошибки отвечают `{error, reason}` с `NOT_FOUND` (и `candidates`), `AMBIGUOUS`, `NOT_CONNECTED`, `NOT_SUPPORTED` или `BAD_REQUEST`.
+
 ## Штаты
 
 | Состояние                                                       | Значение                                                                                                                                      |
@@ -208,8 +226,10 @@ Older changes: CHANGELOG_OLD.md
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 0.5.0 (2026-12-08)
 
+- (sadam6752-tech) Screen commands of the shared command catalog: `screen.getScreens`, `screen.show` (text, picture,
+  camera, chart), `screen.hide` and `screen.ask` show an overlay on a tablet for a while, without a restart
 - (sadam6752-tech) The save after a pairing waits with `this.delay()` of the adapter instead of an own timer promise;
   repository checker S5051
 
@@ -256,12 +276,6 @@ Older changes: CHANGELOG_OLD.md
   fetched by the adapter, so the address with its password stays in ioBroker); two more sizes on a tablet, 3 × 2 and
   4 × 3
 - (GermanBluefox) Tablet web app: a tap on a page dot in the bar goes to that page
-
-### 0.4.0 (2026-11-16)
-
-- (sadam6752-tech) New tab Devices with the ioBroker Device Manager: every satellite and tablet as a card with its
-  connection, screen lock, brightness and volume, "Send the tiles again", and for a tablet the link with the QR code
-  and "New link"; the details show grid, pages and tiles, the bar above the cards the links of all tablets
 
 ## License
 

@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.scenes/README.md
 title: адаптер сцен ioBroker
-hash: k3/P+FkPdljPf5ebiZYtZ6rSz00yPV7EhgYy9Th0yLU=
+hash: QeLsfS/XWTsSOswjiB5QDFCVOXT/CjYnJQRdQn+V0Tw=
 ---
 ![Логотип](../../../en/adapterref/iobroker.scenes/admin/scenes.png)
 
@@ -91,6 +91,24 @@ _Адаптер scenes_ может создавать сцены и выполн
 Если вы вручную включите один светильник, значение `scene.allLightInBath` перейдет в **неопределенное положение** .
 
 Задержки также могут использоваться в **группе** , но состояния с задержкой не участвуют в расчетах текущего значения **группы** .
+
+При опции «Reverse order on FALSE» (видна только если включена опция «Set value if false») участники выключаются в обратном порядке: задержки зеркально отражаются, поэтому участник с наибольшей задержкой устанавливается первым, а участники без задержки устанавливаются последними, с теми же интервалами между ними.
+Например, участники с задержками 0, 1500, 3000 и 5500 мс устанавливаются в FALSE через 5500, 4000, 2500 и 0 мс.
+
+При опции «Toggle TRUE/FALSE» триггера для TRUE каждый триггер переключает **группу** в противоположное значение: в **true**, если она находится в **false** или **uncertain**, в противном случае - в **false**.
+Таким образом, одна кнопка, которая отправляет только одно значение (например, `1`), может включать и выключать свет. Не используйте одно и то же условие в триггере для FALSE, иначе группа перейдет в **true** и сразу обратно в **false**.
+
+## Допуск
+
+Для числовых состояний участник может иметь допуск (абсолютное значение, а не процент): участник имеет желаемое значение, если фактическое значение отличается от заданного не более чем на величину допуска.
+Направление допуска можно выбрать перед полем:
+
+- `±` (по умолчанию) - выше и ниже заданного значения
+- `↑` - только выше заданного значения, например, заданное значение 80 с допуском 20 принимает 80…100
+- `↓` - только ниже заданного значения, например, заданное значение 50 с допуском 30 принимает 20…50
+
+Допуск используется для значения сцены и для опции «Do not overwrite state if it has the required value».
+Например, сцена «Darken» устанавливает жалюзи в 80 %, допуск 20 только вверх, с опцией «Do not overwrite»: жалюзи в 100 % остаются на месте, жалюзи в 50 % переходят на 80 %.
 
 ## Виртуальные группы
 
@@ -198,6 +216,20 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 5.6.1 (2026-12-11)
+* (@GermanBluefox) Added the message "getStateUsages": admin shows where the scenes use states and objects; the link opens the scene
+
+### 5.6.0 (2026-12-05)
+* (@GermanBluefox) The option "Do not overwrite state if it has the required value" uses the tolerance of the member now, like the value of the scene (#334)
+* (@GermanBluefox) Added the direction of the tolerance: above and below (default), only above or only below the setpoint (#334)
+* (@GermanBluefox) Added the option "Toggle TRUE/FALSE" for the trigger of TRUE: every trigger switches the scene to the opposite value, e.g. for a button that sends only one value (#388)
+
+### 5.5.0 (2026-12-05)
+* (@GermanBluefox) Added the option to reverse the order and the delays of the members, when the scene is set to FALSE (#446)
+* (@lizardking) A failed write to a scene member (e.g. an alias without a target) is logged as a warning and does not crash the adapter anymore (#387)
+* (@GermanBluefox) Updated packages (`@iobroker/testing` 6.3.4, `@iobroker/legacy-testing` 4.0.2, `@iobroker/type-detector` 6.2.0, MUI 9.6, vite 8.4, `@iobroker/web-components` 0.8 in the web component)
+* (@GermanBluefox) Dependabot also watches `src-webcomponents`
+
 ### 5.4.0 (2026-11-19)
 * (@GermanBluefox) Added the message "help": a description of all messages and of the scene states for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
@@ -205,26 +237,6 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
 ### 5.3.0 (2026-11-09)
 * (@GermanBluefox) Added the web component `iob-scenes-scene` - the devices widget "Scene Button" for Aura and other hosts (`common.webComponents`); the name and the description of the devices widget are translated into all languages now
 * (copilot) Adapter requires node.js >= 22.19.0 now
-
-### 5.2.0 (2026-10-24)
-* (reloxx13) Recognize uppercase and mixed-case boolean scene commands, so nested scenes receive FALSE correctly (#475)
-* (@GermanBluefox) The state of a scene, that controls other scenes with "TRUE"/"FALSE", is now detected correctly and is not "uncertain" anymore (#475)
-* (@GermanBluefox) Scenes as members of another scene now get the TRUE/FALSE selector, so the desired values are stored as booleans (#475)
-* (@GermanBluefox) A scene, whose members match TRUE and FALSE at the same time, does not jump from FALSE to TRUE anymore (#267)
-* (@GermanBluefox) The search in the scene list is now case-insensitive (#364)
-* (@GermanBluefox) Updated "@iobroker/testing" to 6.3.1 and removed the direct "mocha" dependency
-* (@GermanBluefox) A running scene can be stopped by writing "stop" into the scene state or with the message "stop". All delayed commands of the scene are cancelled (#42)
-* (@GermanBluefox) Added the name filter (regular expression) for members from categories, e.g., to take only some lamps of a room (#457)
-
-### 5.1.0 (2026-09-03)
-* (@GermanBluefox) Added the option "Only on change" for the triggers, so a state that is written again with the same value does not activate the scene anymore. It is enabled by default and can be switched off for every trigger
-* (@GermanBluefox) The trigger value is now selected from a list if the trigger state is boolean or has "common.states"
-* (@GermanBluefox) Added the loop protection: if a scene is activated too often in a short time, it will be disabled automatically
-
-### 5.0.2 (2026-08-08)
-* (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
-* (@SimonFischer04) Corrected the virtual group aggregation for the "any" mode
-* (@SimonFischer04) Added "sum" as a virtual group function
 
 ## License
 The MIT License (MIT)

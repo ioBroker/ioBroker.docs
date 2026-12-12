@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.harvia-fenix/README_de.md
 title: ioBroker.harvia-fenix
-hash: ps9F8p1ZpCsbfB4JcBV+6K+YjqHPMQKfNbnL4MCEnco=
+hash: S0DXBR+qEX7lxoX1mQ2XyDONRKjHMZusBcAKWbjKEyE=
 ---
 ![Downloads](https://img.shields.io/npm/dm/iobroker.harvia-fenix.svg)
 ![node](https://img.shields.io/node/v/iobroker.harvia-fenix.svg)
@@ -264,6 +264,8 @@ _Hinweis: Diese Zustände werden automatisch aktiviert `false` zurückgesetzt, w
 ## Änderungsprotokoll (Changelog)
 
 ### **IN BEARBEITUNG**
+
+- (meistermopper) Workflow-Concurrency an Repochecker angepasst (W3009, #110)
 
 ### 1.3.0 (2026-12-10)
 

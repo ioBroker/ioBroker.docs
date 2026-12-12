@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md":{"title":{"en":"inventwo Widgets for ioBroker vis 2.0"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md":{"title":{"en":"vis-2-widgets-inventwo — Documentation"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md":{"title":{"en":"Migrating inventwo vis-1 widgets"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md":{"title":{"en":"Universal Widget – Design Examples"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md":{"title":{"en":"Example View – Hexagonal Smart-Home Dashboard"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md":{"title":{"en":"Example View - Smart Home Dashboard (3x3 Grid)"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md":{"title":{"en":"inventwo Widgets for ioBroker VIS 2 — User Guide"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md":{"title":{"en":"Universal Widget — Interaction Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md":{"title":{"en":"Universal Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md":{"title":{"en":"Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md":{"title":{"en":"Radial Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md":{"title":{"en":"Switch Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md":{"title":{"en":"Checkbox Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md":{"title":{"en":"Table Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md":{"title":{"en":"Dropdown Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md":{"title":{"en":"Marquee Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md":{"title":{"en":"Value List Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md":{"title":{"en":"Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md":{"title":{"en":"Event Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md":{"title":{"en":"Universal Widget — Content Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md":{"title":{"en":"Universal Widget — Styling and Shapes"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md":{"title":{"en":"inventwo Widgets for ioBroker vis 2.0"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md":{"title":{"en":"vis-2-widgets-inventwo — Documentation"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/themes.md":{"title":{"en":"Themes"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/themes.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/theme-customizer-widget.md":{"title":{"en":"Theme Customizer Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/theme-customizer-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/design-presets.md":{"title":{"en":"Presets"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/design-presets.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md":{"title":{"en":"Universal Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md":{"title":{"en":"Universal Widget — Interaction Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md":{"title":{"en":"Universal Widget — Content Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md":{"title":{"en":"Universal Widget — Styling and Shapes"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md":{"title":{"en":"Example View – Hexagonal Smart-Home Dashboard"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md":{"title":{"en":"Example View - Smart Home Dashboard (3x3 Grid)"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md":{"title":{"en":"Universal Widget – Design Examples"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md":{"title":{"en":"Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md":{"title":{"en":"Radial Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md":{"title":{"en":"Switch Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md":{"title":{"en":"Checkbox Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md":{"title":{"en":"Dropdown Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md":{"title":{"en":"Table Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md":{"title":{"en":"Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md":{"title":{"en":"Event Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md":{"title":{"en":"Marquee Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md":{"title":{"en":"Value List Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md":{"title":{"en":"Migrating inventwo vis-1 widgets"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md":{"title":{"en":"inventwo Widgets for ioBroker VIS 2 — User Guide"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/effects-widget.md":{"title":{"en":"Effects Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/effects-widget.md"}}}
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md
 title: Универсальный виджет - Типы контента
-hash: zSxkg4mCiDms6TtrLzGGGEo+6RHbZwf762loDdgs9do=
+hash: PO+jpbOWPSAon1i03t737OiKhpwBK657o8Sotkf+IJg=
 ---
 > 🌐 **Английский** | [Немецкий](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/blob/master/docs/de/widgets/universal/content-types.md)
 
@@ -108,7 +108,7 @@ hash: zSxkg4mCiDms6TtrLzGGGEo+6RHbZwf762loDdgs9do=
 
 **Настройки (в группе "Содержимое виджета - Выбор цвета":**
 
-| Параметр                                   | Что это делает                                                                                                                                                                                                                                        |
+| Параметр                                   | Что он умеет                                                                                                                                                                                                                                          |
 | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Идентификатор объекта (палитра цветов)** | Основной параметр для записи цвета (в формате, соответствующем вашей цветовой модели).                                                                                                                                                                |
 | **Значение OID 1 / 2 / 3**                 | Дополнительные данные для отдельных цветовых компонентов (например, R, G, B по отдельности).                                                                                                                                                          |
@@ -135,7 +135,7 @@ hash: zSxkg4mCiDms6TtrLzGGGEo+6RHbZwf762loDdgs9do=
 
 ## Аналоговые часы
 
-**Используется для:** отображения текущего местного времени на экране часов на панели управления.
+**Применение:** плитки часов на дашборде, показывающие текущее время.
 
 **Принцип работы:** внутри тайла отображаются аналоговые часы в реальном времени, которые обновляются каждую секунду. Подключение к точке данных не требуется.
 
@@ -145,15 +145,16 @@ hash: zSxkg4mCiDms6TtrLzGGGEo+6RHbZwf762loDdgs9do=
 
 **Циферблат:**
 
-| Параметр      | Что это делает                                                                                                                                                                                                                           |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Дизайн**    | Стиль шрифта: **Классический** (цифры + длинные деления), **Современный** (минималистичные деления), **Минималистичный** (очень чистый, без цифр), **Штрихи** (только деления), **Пользовательский** (настройка делений и цифр вручную). |
-| **цвет лица** | Цвет элементов циферблата (отметок, цифр).                                                                                                                                                                                               |
-| **Цвет фона** | Цвет заливки за циферблатом часов.                                                                                                                                                                                                       |
+| Параметр         | Что он умеет                                                                                                                                                                                                                             |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Дизайн**       | Стиль шрифта: **Классический** (цифры + длинные деления), **Современный** (минималистичные деления), **Минималистичный** (очень чистый, без цифр), **Штрихи** (только деления), **Пользовательский** (настройка делений и цифр вручную). |
+| **Часовой пояс** | Название IANA, например `Europe/Berlin`. Пусто = часовой пояс браузера.                                                                                                                                                                  |
+| **цвет лица**    | Цвет элементов циферблата (отметок, цифр).                                                                                                                                                                                               |
+| **Цвет фона**    | Цвет заливки за циферблатом часов.                                                                                                                                                                                                       |
 
 **Пользовательские настройки интерфейса** (только если для **параметра «Дизайн»** установлено значение **«Пользовательский»** ):
 
-| Параметр                     | Что это делает                                                                                       |
+| Параметр                     | Что он умеет                                                                                         |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------- |
 | **Интервал между делениями** | Какие отметки отображать: **только часы** , и то, **и другое** (часы и минуты).                      |
 | **Толщина клеща**            | Толщина мельчайших клещей.                                                                           |
@@ -166,18 +167,54 @@ hash: zSxkg4mCiDms6TtrLzGGGEo+6RHbZwf762loDdgs9do=
 
 **Звонок часов:**
 
-| Параметр             | Что это делает                       |
+| Параметр             | Что он умеет                         |
 | -------------------- | ------------------------------------ |
 | **Выставочный ринг** | Обводит кругом весь циферблат часов. |
 | **толщина кольца**   | Толщина кольца.                      |
 
 **Стрелки** (часовая, минутная, секундная — каждая отдельно):
 
-| Параметр       | Что это делает                                                                                                                                               |
+| Параметр       | Что он умеет                                                                                                                                                 |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Показывать** | Видна ли эта рука.                                                                                                                                           |
 | **Дизайн**     | Тип кисти: **Классический** (стандартная сужающаяся форма кисти), **Современный** (тонкая прямоугольная кисть), **Стреловидный** (форма наконечника стрелы). |
 | **Цвет**       | Цвет этой руки.                                                                                                                                              |
+
+---
+
+## Цифровые часы
+
+**Применение:** плитки часов на дашборде с временем в виде цифр - как простой текст или как перекидные часы.
+
+**Принцип работы:** часы заполняют свободное место плитки и масштабируются вместе с ней. Подключение к точке данных не требуется.
+
+**Настройки (в группе "Widget content - Digital clock"):**
+
+| Параметр                      | Что он умеет                                                                                                                                                |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Дизайн**                    | **Text** или **Flip clock** (цифры на карточках, которые переворачиваются при изменении).                                                                   |
+| **Часовой пояс**              | Название IANA, например `Europe/Berlin` или `America/New_York`; выберите его из списка или введите вручную. Пусто (или неизвестно) = часовой пояс браузера. |
+| **Формат часов**              | **24 hours** или **12 hours**.                                                                                                                              |
+| **Show AM/PM**                | _(только для 12 hours)_ Показывает AM или PM после времени.                                                                                                 |
+| **Ведущий ноль**              | `09:05` вместо `9:05`.                                                                                                                                      |
+| **Show seconds**              | Добавляет секунды.                                                                                                                                          |
+| **Smaller seconds**           | Выводит секунды мельче, чем часы и минуты.                                                                                                                  |
+| **Мигающее двоеточие**        | Двоеточие через секунду становится тусклым.                                                                                                                 |
+| **Date**                      | Необязательная строка с датой: числовой, короткий, длинный, день недели с датой или короткий день недели. Дата выводится на языке ioBroker.                 |
+| **Date position / Date size** | Над или под временем; размер относительно размера времени.                                                                                                  |
+| **Size (%)**                  | Какую долю свободного места занимают часы.                                                                                                                  |
+| **Цвет**                      | Цвет часов. Пусто = цвет текста текущего состояния (для перекидных часов: светлые цифры).                                                                   |
+
+**Только для перекидных часов:**
+
+| Параметр                    | Что он умеет                                                             |
+| --------------------------- | ------------------------------------------------------------------------ |
+| **Card color**              | Цвет или градиент карточек и цвет двоеточий.                             |
+| **Cards**                   | Одна карточка на число (часы, минуты, секунды) или одна на каждую цифру. |
+| **Радиус скругления углов** | Скругление углов карточек.                                               |
+| **Flip duration (ms)**      | Длительность анимации, `0` отключает её.                                 |
+
+Шрифт задаётся CSS-настройками шрифта виджета (например, `font-family`, `font-weight`); размер определяется параметром **Size (%)**.
 
 ---
 

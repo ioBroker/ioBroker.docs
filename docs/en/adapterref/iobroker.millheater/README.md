@@ -61,7 +61,7 @@ The adapter currently supports Millheat heater generation 3.
 
 ## Configuration
 
-Configure the Mill devices in the adapter's device list. Enter the IP address or hostname for each device. Up to 84 devices can be managed by one adapter instance.
+Configure the Mill devices in the adapter's device list. Enter the IP address or hostname for each device, optionally followed by a TCP port from 1 to 65535 (for example, `192.0.2.10:8080`). Up to 84 devices can be managed by one adapter instance.
 
 Use a fixed IP address, a DHCP reservation or a hostname that reliably resolves to the heater. The MAC address is used to identify the physical device independently of its network address. If the IP address changes, update the address in the adapter configuration; the adapter can then recognise the device by its MAC address.
 
@@ -70,7 +70,7 @@ Use a fixed IP address, a DHCP reservation or a hostname that reliably resolves 
 | Admin setting | Description | Default |
 | --- | --- | ---: |
 | Name | Optional name used to identify the device in ioBroker | — |
-| IP address or hostname | Network address used to communicate with the Mill device | — |
+| IP address or hostname | Network address used to communicate with the Mill device; an optional TCP port can be specified | — |
 | Poll when device is switched off | Continue polling while the device is switched off | Enabled |
 | HTTP timeout | Maximum time to wait for a local API response, in seconds | 5 |
 | Polling interval 1 | Fast polling interval for frequently changing values, in seconds | 30 |
@@ -462,9 +462,16 @@ The adapter communicates directly with Mill devices through their local HTTP API
 The availability of individual functions depends on the heater type and firmware.
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 0.6.0
+- (@webbummler) Improve state-write error handling and restore device values after failed writes.
+- (@webbummler) Restore device values when writes are rejected because the pending-write queue is full.
+- (@webbummler) Improve initialization recovery and ensure API requests resume after MAC changes, even when identity registration fails.
+- (@webbummler) Validate IP addresses and hostnames consistently; allow optional TCP ports and reject unsupported syntax or port values.
+- (@webbummler) Strengthen numeric validation and fix UTF-8 decoding of streamed API responses.
+- (@webbummler) Reuse shared mode and weekly-program values; reorganize integration tests.
+- (@webbummler) Test and document local date/time formats, including DST behavior.
+- (@webbummler) Fix VIS weekly-program and heating displays; add storage-heater support.
 - (@webbummler) Update project dependencies.
-- (@webbummler) Fix VIS weekly-program display and heating indicators; add storage-heater support to VIS widgets.
 
 ### 0.5.0
 - (@webbummler) Add storage heater support and selectable PID or Slow PID temperature control for panel and storage heaters.
@@ -485,21 +492,6 @@ The availability of individual functions depends on the heater type and firmware
 ### 0.3.0
 
 - (@SmarthomeElektroniker) Add Device Manager cards for everyday operation: device status, on/off control, heating indicator, operating mode, target temperature and heating power.
-
-### 0.2.5
-
-- (@webbummler) Add child-lock, commercial-lock and cloud-communication controls.
-- (@webbummler) Add open-window detection and predictive heating configuration.
-- (@webbummler) Add Comfort, Sleep and Away temperature presets.
-- (@webbummler) Add PID controller settings for panel heaters.
-- (@webbummler) Add time-zone offset and vacation-period settings.
-- (@webbummler) Extend device information and status data points.
-- (@webbummler) Improve device management, communication reliability and data cleanup.
-- (@webbummler) Update project dependencies.
-
-### 0.2.4
-
-- Device custom names can now be changed directly via ioBroker. Input validation ensures names contain 1–32 characters.
 
 Older changelogs can be found in CHANGELOG_OLD.md.
 

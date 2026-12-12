@@ -1,30 +1,30 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.tibberlink/README.md":{"title":{"en":"ioBroker.tibberlink"},"content":"en/adapterref/iobroker.tibberlink/README.md"},"en/adapterref/iobroker.tibberlink/docu/CalculatorConfiguration.md":{"title":{"en":"Calculator Configuration"},"content":"en/adapterref/iobroker.tibberlink/docu/CalculatorConfiguration.md"},"en/adapterref/iobroker.tibberlink/docu/GraphOutput.md":{"title":{"en":"Graph Output Configuration"},"content":"en/adapterref/iobroker.tibberlink/docu/GraphOutput.md"},"en/adapterref/iobroker.tibberlink/docu/VehiclesAndChargers.md":{"title":{"en":"Vehicles & Chargers Configuration"},"content":"en/adapterref/iobroker.tibberlink/docu/VehiclesAndChargers.md"},"en/adapterref/iobroker.tibberlink/docu/LocalPulse.md":{"title":{"en":"Direct local poll of Pulse data"},"content":"en/adapterref/iobroker.tibberlink/docu/LocalPulse.md"},"en/adapterref/iobroker.tibberlink/docu/TemplateFlexChart01.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.tibberlink/docu/TemplateFlexChart01.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.tibberlink/README.md":{"title":{"en":"ioBroker.tibberlink"},"content":"en/adapterref/iobroker.tibberlink/README.md"},"en/adapterref/iobroker.tibberlink/docu/CalculatorConfiguration.md":{"title":{"en":"Calculator Configuration"},"content":"en/adapterref/iobroker.tibberlink/docu/CalculatorConfiguration.md"},"en/adapterref/iobroker.tibberlink/docu/GraphOutput.md":{"title":{"en":"Graph Output Configuration"},"content":"en/adapterref/iobroker.tibberlink/docu/GraphOutput.md"},"en/adapterref/iobroker.tibberlink/docu/VehiclesAndChargers.md":{"title":{"en":"Vehicles & Chargers Configuration"},"content":"en/adapterref/iobroker.tibberlink/docu/VehiclesAndChargers.md"},"en/adapterref/iobroker.tibberlink/docu/LocalPulse.md":{"title":{"en":"Direct local poll of Pulse data"},"content":"en/adapterref/iobroker.tibberlink/docu/LocalPulse.md"},"en/adapterref/iobroker.tibberlink/docu/TemplateFlexChart01.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.tibberlink/docu/TemplateFlexChart01.md"},"en/adapterref/iobroker.tibberlink/docu/TemplateFlexChart02.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.tibberlink/docu/TemplateFlexChart02.md"},"en/adapterref/iobroker.tibberlink/info/TibberDataAPI.md":{"title":{"en":"Tibber Data API — research notes"},"content":"en/adapterref/iobroker.tibberlink/info/TibberDataAPI.md"},"en/adapterref/iobroker.tibberlink/info/PulseMeterModes.md":{"title":{"en":"Tibber Pulse — supported meter modes"},"content":"en/adapterref/iobroker.tibberlink/info/PulseMeterModes.md"}}}
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.tibberlink/README.md
 title: ioBroker.tibberlink
-hash: n4sHlBd/zFwb+4E4C23ExBYux0F/rqEcOwnRg+Pt7lE=
+hash: h8VJ5ySNFfrLlpj/YzZTaDEon4jOvxLbj23gYdqzTIo=
 ---
 ![Логотип](../../../en/adapterref/iobroker.tibberlink/admin/tibberlink.png)
 
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.tibberlink?style=flat-square)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.tibberlink?label=npm%20downloads&style=flat-square)
 ![node-lts](https://img.shields.io/node/v-lts/iobroker.tibberlink?style=flat-square)
-![Статус зависимостей Libraries.io для последней версии](https://img.shields.io/librariesio/release/npm/iobroker.tibberlink?label=npm%20dependencies&style=flat-square)
+![Статус зависимостей Libraries.io для последнего релиза](https://img.shields.io/librariesio/release/npm/iobroker.tibberlink?label=npm%20dependencies&style=flat-square)
 ![GitHub](https://img.shields.io/github/license/hombach/iobroker.tibberlink?style=flat-square)
-![размер репозитория GitHub](https://img.shields.io/github/repo-size/hombach/iobroker.tibberlink?logo=github&style=flat-square)
-![активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/hombach/iobroker.tibberlink?logo=github&style=flat-square)
+![Размер репозитория GitHub](https://img.shields.io/github/repo-size/hombach/iobroker.tibberlink?logo=github&style=flat-square)
+![Активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/hombach/iobroker.tibberlink?logo=github&style=flat-square)
 ![Последний коммит на GitHub](https://img.shields.io/github/last-commit/hombach/iobroker.tibberlink?logo=github&style=flat-square)
-![Проблемы на GitHub](https://img.shields.io/github/issues/hombach/iobroker.tibberlink?logo=github&style=flat-square)
+![Issues на GitHub](https://img.shields.io/github/issues/hombach/iobroker.tibberlink?logo=github&style=flat-square)
 ![Статус рабочего процесса GitHub](https://img.shields.io/github/actions/workflow/status/hombach/iobroker.tibberlink/test-and-release.yml?branch=master&logo=github&style=flat-square)
 ![CodeQL](https://github.com/hombach/ioBroker.tibberlink/actions/workflows/codeql-analysis.yml/badge.svg)
 ![Appveyor-CI](https://ci.appveyor.com/api/projects/status/github/hombach/ioBroker.tibberlink?branch=master&svg=true)
 ![Известные уязвимости SNYK](https://snyk.io/test/github/hombach/ioBroker.tibberlink/badge.svg)
 ![Бета](https://img.shields.io/npm/v/iobroker.tibberlink.svg?color=red&label=beta)
 ![Стабильный](https://iobroker.live/badges/tibberlink-stable.svg)
-![Установлено](https://iobroker.live/badges/tibberlink-installed.svg)
-![НПМ](https://nodei.co/npm/iobroker.tibberlink.png?downloads=true)
+![Установлен](https://iobroker.live/badges/tibberlink-installed.svg)
+![NPM](https://nodei.co/npm/iobroker.tibberlink.png?downloads=true)
 
 # ioBroker.tibberlink
 
@@ -50,48 +50,22 @@ hash: n4sHlBd/zFwb+4E4C23ExBYux0F/rqEcOwnRg+Pt7lE=
 
 ## Стандартная конфигурация
 
-- Для начала создайте новый экземпляр адаптера.
-- Вам также потребуется API-токен от Tibber, который можно получить здесь: [Tibber Developer API](https://developer.tibber.com) .
-- Введите свой API-токен Tibber в стандартных настройках и укажите как минимум одну строку для параметров прямой трансляции (выберите «Нет в наличии»).
-- Сохраните настройки и выйдите из режима конфигурации, чтобы перезапустить адаптер; этот шаг позволит впервые выполнить запрос к вашему(им) дому(ам) с сервера Tibber.
-- Вернитесь на экран настроек и выберите дома, из которых вы хотите получать данные в реальном времени с помощью Tibber Pulse. Вы также можете выбрать дома и отключить передачу данных (Примечание: это работает только в том случае, если оборудование установлено и сервер Tibber подтвердил подключение к Pulse).
-- Примечание: Если в вашей учетной записи Tibber более одного дома, необходимо добавить их все, чтобы избежать сообщений об ошибках, вызванных ненужными домами. Добавьте все дома и отключите ненужные.
-- У вас есть возможность отключить получение данных о ценах на сегодня и завтра, например, если вы планируете использовать только прямую трансляцию Pulse.
-- При желании вы можете включить получение исторических данных о потреблении. Укажите количество наборов данных для часов, дней, недель, месяцев и лет. Вы можете использовать «0», чтобы отключить один или несколько из этих интервалов в соответствии с вашими предпочтениями.
-- Примечание: Важно учитывать размер набора данных, поскольку слишком большие запросы могут привести к отсутствию ответа от сервера Tibber. Мы рекомендуем поэкспериментировать с размером набора данных, чтобы обеспечить оптимальную функциональность. Настройка интервалов и количества данных в наборе данных поможет найти правильный баланс между получением полезных данных и поддержанием быстродействия сервера. Например, рекомендуемое значение для часов — 48.
+- Создайте новый экземпляр и введите свой API-токен Tibber из [Tibber Developer API](https://developer.tibber.com). При первом сохранении добавьте одну строку live-feed и выберите "None available".
+- Сохраните и выйдите из конфигурации, чтобы адаптер мог запросить ваши дома с сервера Tibber, затем снова откройте настройки.
+- В таблице домов добавьте каждый дом, который хотите использовать. Опрос цен, live-feed Pulse и историческое потребление можно включать независимо друг от друга. Live-feed Pulse работает только при установленном оборудовании и подтвержденном Tibber подключении. Настроенный Home ID, который Tibber больше не возвращает, записывается в лог как предупреждение - неиспользуемые дома добавлять не обязательно.
+- При желании выберите, какие поля live-feed загружать (мощность и временная метка включаются всегда).
+- Необязательно: историческое потребление. Задайте количество наборов данных для часов, дней, недель, месяцев и лет (`0` отключает интервал). Очень большие запросы могут остаться без ответа от Tibber; для часов разумным значением является 48.
+- Необязательно: историческая выработка (подача в сеть, включая доход). Использует те же значения количества интервалов, что и потребление. Имеет смысл только при наличии системы PV / договора на подачу энергии в сеть.
+- Необязательно: история цен. Почасовые цены за последние 1-31 полных дней (по умолчанию 7), записываются один раз при запуске и повторно ежедневно сразу после полуночи, для домов с активным опросом цен.
 - Сохраните настройки.
 
-## Документация по данным о потреблении
+## Историческое потребление и выработка
 
-При включении функции ежедневного анализа исторического потребления адаптер предоставляет сводную информацию за текущий месяц:
+Часы и дни обновляются раз в час, недели, месяцы и годы - раз в сутки после 01:00 по местному времени. Все настроенные интервалы загружаются один раз при запуске адаптера.
 
-- `Homes.<HOME-ID>.Consumption.currentMonthConsumption`
+Если включено ежедневное историческое потребление, адаптер записывает `Homes.<HOME-ID>.Consumption.currentMonthConsumption`: потребление за текущий календарный месяц в `kWh`, просуммированное по ежедневным данным Tibber. Если настроено дней меньше, чем уже прошло в месяце, значение охватывает только эти дни.
 
-Это показатель общего потребления за текущий календарный месяц в `kWh` Рассчитывается на основе данных о ежедневном потреблении, возвращаемых Tibber. Если указано слишком мало дней, значение будет отражать только это количество дней, а не полный месяц.
-
-## Настройка калькулятора
-
-Калькулятор добавляет к подключению к Tibber автоматизацию на основе цен: для каждого домашнего канала внешние состояния переключаются в зависимости от самых дешевых/самых дорогих часов, ценовых порогов, блоков лучших часов, процентных диапазонов, ограниченных временных рамок (LTF) и режима интеллектуального буфера батареи.
-
-📖 **Полное руководство: [docu/CalculatorConfiguration.md](/#/docs/adapterref/iobroker.tibberlink/docu/CalculatorConfiguration.md)**
-
-## Настройка вывода графика
-
-Адаптер помогает визуализировать ценовые тренды и результаты калькулятора — от простого подхода на основе JSON с помощью адаптеров "E-Charts" / "FlexCharts" до полностью настраиваемого решения на JavaScript.
-
-📖 **Полное руководство: [docu/GraphOutput.md](/#/docs/adapterref/iobroker.tibberlink/docu/GraphOutput.md)**
-
-## Прямой локальный опрос данных Pulse.
-
-Адаптер может считывать данные с Tibber Pulse локально по вашей домашней сети (через Tibber Bridge), вместо того чтобы полагаться исключительно на облачный поток, записывая данные счетчика в состояние ioBroker каждые 2 секунды. Поддерживаются как бинарные SML-счетчики, так и обычные текстовые счетчики OBIS.
-
-📖 **Полное руководство (настройка моста, поддерживаемые режимы работы счетчика): [docu/LocalPulse.md](/#/docs/adapterref/iobroker.tibberlink/docu/LocalPulse.md)**
-
-## Конфигурация транспортных средств и зарядных устройств
-
-В дополнение к основному API-токену, адаптер может считывать данные с IoT-устройств (транспортных средств, зарядных устройств) из отдельного **API данных Tibber** . `data-api.tibber.com`), для которого требуется собственная регистрация клиента OAuth2 и одноразовая авторизация. Данные об автомобиле записываются в `Vehicles.<VIN>.*` данные зарядного устройства для `Chargers.<id>.*`.
-
-📖 **Полное руководство по настройке (регистрация клиента, авторизация, доступные штаты): [docu/VehiclesAndChargers.md](/#/docs/adapterref/iobroker.tibberlink/docu/VehiclesAndChargers.md)**
+Если включены данные о выработке, адаптер также записывает `Homes.<HOME-ID>.Production.currentMonthProduction` (кВт·ч) и `currentMonthProfit` по ежедневным данным о выработке, с тем же ограничением по количеству дней.
 
 ## Пожертвовать
 
@@ -104,42 +78,69 @@ hash: n4sHlBd/zFwb+4E4C23ExBYux0F/rqEcOwnRg+Pt7lE=
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
-### 7.2.3 (2026-08-29)
+### 7.5.1 (2026-12-10)
 
-- (HombachC) fixed local Pulse boolean states (e.g. usb_power, autolevel_enable) being created as type number, causing recurring log errors (#935)
-- (HombachC) SmartBatteryBuffer: EfficiencyLoss is now validated to the range 0…1; out-of-range values (e.g. 25 instead of 0.25) are clamped with a warning instead of corrupting the calculation, and the state now carries min/max/step (#934)
+- (HombachC) CI: fail if the committed `build/` does not match a fresh build of `src/`
+- (Schimi1983) calculator: states of removed channels (or channels moved to another home) are deleted on adapter start (#1014)
+- (HombachC) calculator: skip channel cleanup and log a warning when CalculatorList is not an array, so a corrupted config cannot delete all channel states
+- (Schimi1983) fewer object database requests: states that exist are remembered, so writing a state no longer checks its object every time (#1007)
+
+### 7.5.0 (2026-12-05)
+
+- (HombachC) BREAKING: unify timestamps - PricesToday/PricesTomorrow/PricesHistory.lastUpdate now ISO 8601 (UTC) instead of locale text (#1002, reported by Schimi1983)
+- (HombachC) calculator BlockStartFullHour/BlockEndFullHour now use the text role; existing objects are updated on start (#1002)
+- (HombachC) reduce Tibber API load: consumption/production statistics are now updated hourly (hour/day) and once a day (week/month/year) instead of every 15 minutes; all are still fetched on adapter start (#983)
+- (HombachC) reviewed and trimmed user documentation to match current adapter behavior
+- (HombachC) tests: official FlexCharts templates only use supported placeholders and render to a valid chart option
+- (Schimi1983) calculator: output states are only written when the value changes (or the last command was not confirmed) instead of every 15 minutes - devices no longer get the same command again and again; the new option "Resend outputs on every run" keeps the old behaviour (#1008)
+- (Schimi1983) fixed FlexCharts error "Cannot read properties of null (reading 'filter')" on adapter start with active calculator channels
+- (HombachC) FlexCharts: skip generation without an error log when price data is not available yet
+
+### 7.4.5 (2026-12-04)
+
+- (HombachC) tomorrow's prices are now first requested at a random time between 13:01 and 13:04 (was 13:00-13:02), as asked by the Tibber API guide; the afternoon retry no longer runs in parallel to it
+- (Schimi1983) local Pulse: new states under BridgeInfo (Bridge firmware, Wi-Fi signal, Tibber cloud connection, Pulse reachable) and a clear warning if the configured node ID is not paired with the Bridge
+- (Schimi1983) local Pulse: Bridge metrics (PulseInfo) are read every 5 minutes instead of every minute - the Pulse only sends new metrics every 5 minutes
+- (Schimi1983) fewer Tibber requests on adapter start: prices are fetched once instead of again 4-6 minutes later, and tomorrow's prices are not retried before 13:00 (they are not published yet)
 - (HombachC) updated dependencies
 
-### 7.2.2 (2026-08-22)
+### 7.4.4 (2026-12-02)
 
-- (HombachC) fixed local Pulse meter mode 5 (plain OBIS text, e.g. eBZ meters) not being parsed, leaving states frozen (#931)
-- (HombachC) documented the supported Pulse meter modes (README + Info/PulseMeterModes.md)
-- (HombachC) restructured the README: moved the Calculator, Graph Output, Local Pulse and Vehicles & Chargers guides into separate files under docu/
+- (Schimi1983) live feed: connections are now closed when the adapter stops, reconnects are handled by tibber-api with backoff, and info.connection is only true when all live feeds are connected
+- (Schimi1983) Tibber Data API (vehicles and chargers): requests now send the same User-Agent as the other Tibber connections
 - (HombachC) updated dependencies
 
-### 7.2.1 (2026-08-10)
+### 7.4.3 (2026-11-29)
 
-- (HombachC) fixed charger devices with an empty externalId (e.g. Wallbox Pulsar Plus) producing an invalid state id; a single bad device no longer aborts the whole Data API poll (#925)
-- (HombachC) projectUtils: use extendObject instead of setObject in forceMode so user customizations survive restarts (#927)
-- (HombachC) projectUtils: fixed min/max/step value of 0 being dropped from number state definitions
-- (HombachC) updated tibber-api to 5.6.0
+- (HombachC) updated @iobroker/testing to 6.3.4
+- (Schimi1983) fixed calculator channels not being calculated right after the adapter start
+- (HombachC) local Pulse states now use the official ioBroker roles (e.g. value.power, value.energy.consumed); existing objects are updated once on start
 - (HombachC) updated dependencies
+- (Schimi1983) the User-Agent sent to Tibber now contains ioBroker and adapter version plus an anonymous installation id instead of parts of the API token, as required by Tibber
+- (Schimi1983) calculator: all output states of a channel are created before the first calculation, and block states are removed when a channel no longer uses them
 
-### 7.2.0 (2026-07-30)
-
-- (HombachC) added polling of charger/wallbox devices from the Tibber Data API, written to `Chargers.<id>.*` (#925)
-- (HombachC) added a `LastSeen` state (device-reported last-seen timestamp) for vehicles and chargers
-
-### 7.1.5 (2026-07-12)
-
-- (HombachC) added a regression test confirming best single hours LTF no longer switches on the wrong day (#631)
-- (HombachC) worked around a Tibber server bug that returns `to` equal to `from` in weekly historical consumption data (#890)
-- (HombachC) removed redundant test devDependencies (chai, chai-as-promised, sinon-chai, proxyquire) and switched unit tests to Node's built-in assert
-
-### Old Changes see [CHANGELOG OLD](https://github.com/Hombach/ioBroker.tibberlink/blob/master/CHANGELOG_OLD.md)
+### Old Changes see CHANGELOG OLD
 
 ## License
 
-GNU General Public License v3.0 only
+MIT License
 
-Copyright (c) 2023-2026 C.Hombach <TibberLink@homba.ch>
+Copyright (c) 2023-2026 C.Hombach <tibberLink@homba.ch>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

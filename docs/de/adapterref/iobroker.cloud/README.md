@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.cloud/README.md
 title: ioBroker Cloud-Adapter
-hash: xszmW+E0YWADNBq80MTgRrTglgnitPpQZYA5c6Ndeig=
+hash: qLih2v3wxJk69ca83PXSLnHGLeu4pNhbR3fV+dChAns=
 ---
 ![Logo](../../../en/adapterref/iobroker.cloud/admin/cloud.png)
 
@@ -44,6 +44,12 @@ Das Konto bei iobroker.net oder iobroker.pro bestimmt nicht, worauf in ioBroker 
 Wenn Sie Administratorzugriff erlauben und die Webinstanz einen anderen Benutzer als die Administratorinstanz besitzt, verfügt der Administrator nur über die Rechte des Webbenutzers. Der Adapter protokolliert in diesem Fall eine Warnung.
 
 Bei eingeschränkten Benutzern wird nicht für jedes einzelne Änderungsereignis geprüft: Wenn ein solcher Benutzer Zustände oder Objekte abonnieren kann, erhält er die Änderungen von allem, was dem Muster entspricht, wie bei jedem anderen ioBroker-WebSocket.
+
+### jarvis
+
+Nur auf ioBroker.pro. Mit einer in "Allow jarvis access" gewählten Instanz erreichen die Seiten von jarvis in der Cloud das jarvis dieser Installation: Für jeden Browser öffnet der Adapter eine Verbindung zum Socket von jarvis auf diesem Rechner (Port 8400 + Nummer der Instanz oder der in jarvis eingestellte Socket-Port; mit TLS, sofern jarvis über Zertifikate verfügt) und leitet die Nachrichten weiter, ohne sie zu lesen.
+
+jarvis selbst prüft keine Benutzer: Wer jarvis über die Cloud öffnet, hat alle seine Rechte. Die Cloud lässt nur den Inhaber des Kontos und Besucher zu, die admin nutzen dürfen.
 
 ### Selbstsignierte Zertifikate zulassen
 
@@ -121,7 +127,7 @@ ssh -J <email>@iobroker.pro pi@localhost
 
 `-L 8081:localhost:8081` tunnelt die Admin-Benutzeroberfläche, `scp` /`sftp` Dateien kopieren usw. UDP wird nicht übertragen (daher benötigt KNXnet/IP über UDP ein TCP-fähiges Gateway oder ein VPN).
 
-Beim Start prüft der Adapter, ob ein SSH-Server erreichbar ist. `127.0.0.1:22` und veröffentlicht das Ergebnis im Staa&#x74;** `info.sshAvailable` ** Die Einstellungsseite zeigt diesen Status live an: Wenn kein SSH-Server gefunden wird (oder das Konto nicht pro ist), wird ein Hinweis angezeigt und **die Remote-Shell-Einstellungen werden vollständig ausgeblendet** , sodass sie erst dann angezeigt werden, wenn durch deren Aktivierung tatsächlich eine Shell erreicht werden kann.
+Beim Start prüft der Adapter, ob ein SSH-Server auf `127.0.0.1:22` erreichbar ist, und veröffentlicht das Ergebnis im Datenpunkt ** `info.sshAvailable` **. Die Einstellungsseite liest diesen Datenpunkt live aus: Wird kein SSH-Server gefunden (oder ist das Konto nicht Pro), zeigt sie einen Hinweis an und **blendet die Einstellungen für die Remote-Shell vollständig aus**. Sie erscheinen also nur dann, wenn das Aktivieren tatsächlich eine Shell erreichen kann.
 
 ## Android-Anwendung
 
@@ -130,9 +136,9 @@ Bei der neuen Android-Anwendung wurde der Speicherort der Variablen für Helligk
 Nun waren sie zu finden in `cloud.X.devices.NAME`:
 
 - `cloud.X.devices.NAME.brightness`
-- `cloud.X.devices.NAME.currentLocation` Die
+- `cloud.X.devices.NAME.currentLocation`.
 - `cloud.X.devices.NAME.batteryLevel`
-- `cloud.X.devices.NAME.batteryState` Die
+- `cloud.X.devices.NAME.batteryState`.
 
 <!--
 	Placeholder for the next version (at the beginning of the line):
@@ -140,6 +146,16 @@ Nun waren sie zu finden in `cloud.X.devices.NAME`:
 -->
 
 ## Changelog
+### 7.1.1 (2026-12-12)
+* (@GermanBluefox) 7.1.0 was not published: its tests could not set up js-controller 8, which has no install script any more. The tests use @iobroker/testing 6.3.4 now, which does it
+
+### 7.1.0 (2026-12-12)
+* (@GermanBluefox) jarvis via the cloud (only pro): the new setting "Allow jarvis access" chooses the jarvis instance, and the adapter passes the messages of jarvis in the cloud to its socket on this machine. A cloud without jarvis does not use it. Before, jarvis in the cloud tried to reach port 8400 of the cloud and did not connect
+
+### 7.0.0 (2026-11-28)
+* (@GermanBluefox) (breaking) The adapter speaks only socket.io 4, with every address: `https://` and `wss://` name the same now. The clouds iobroker.net and iobroker.pro and their first address (port 10555) speak socket.io 4 and 1.7. socket.io-client 1.7 with its old dependencies is gone, and with it the way back to socket.io 1.7 when socket.io 4 could not be reached. An own cloud has to speak socket.io 4
+* (@GermanBluefox) An address with the scheme in upper case (e.g. `HTTPS://iobroker.pro:10555`) is connected with TLS. Before, socket.io-client 4 took it for no TLS on port 80
+
 ### 6.4.0 (2026-11-15)
 * (@GermanBluefox) Prepared the switch to socket.io 4: a cloud address with `wss://` is connected with socket.io 4. If it cannot be reached, the adapter goes back to the current cloud
 * (@GermanBluefox) A cloud address counts as one of ioBroker.pro if it contains "iobroker.pro", whatever protocol and port it names. Before, only `https://iobroker.pro:<port>` did, so a pro key with `wss://iobroker.pro:<port>` was sent to `https://iobroker.pro:10555`
@@ -148,18 +164,6 @@ Nun waren sie zu finden in `cloud.X.devices.NAME`:
 
 ### 6.3.0 (2026-11-09)
 * (@GermanBluefox) Commands from the cloud run as the "access as" user of the web instance and no longer always as admin. If this user is restricted, the pages of web and admin only have its rights via cloud
-
-### 6.2.11 (2026-10-16)
-* (@GermanBluefox) The adapter is stopped with `terminate()` only, `process.exit()` is no longer used (compact mode)
-* (@GermanBluefox) Added the missing translations and the Ukrainian words for the blockly block
-* (@GermanBluefox) Corrected the responsive sizes of the settings dialog
-* (@GermanBluefox) Removed the unused dependency `cookie-parser`
-
-### 6.2.10 (2026-10-14)
-* (@GermanBluefox) Corrected the loading of materialized configurations on ioBroker.pro
-
-### 6.2.8 (2026-10-12)
-* (@GermanBluefox) The states `alive` and `onScreen` of an app device are corrected to type boolean if an earlier version created them as string, so values written to them are no longer refused
 
 ## License
 The MIT License (MIT)

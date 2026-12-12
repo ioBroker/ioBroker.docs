@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.hass/README.md
 title: ioBroker.hass
-hash: euTDWOC/nX4y9FekfyXy4HNo3CA1S9NBf9Wv2j7gP6c=
+hash: hTDBG/25gJpUEVN96JivdMUmu8k2RjwMZWV9wBvVBos=
 ---
 ![Логотип](../../../en/adapterref/iobroker.hass/admin/hass.svg)
 
@@ -44,36 +44,33 @@ Allowed field keys are: temperature, target_temp_high, target_temp_low, hvac_mod
 {
     // ...
     native: {
-        "fields": {
-            "transition": {
-                "name": "Transition",
-                "description": "Duration it takes to get to next state.",
-                "selector": {
-                    "number": {
-                        "min": 0,
-                        "max": 300,
-                        "unit_of_measurement": "seconds"
-                    }
-                }
+        fields: {
+            transition: {
+                name: 'Transition',
+                description: 'Duration it takes to get to next state.',
+                selector: {
+                    number: {
+                        min: 0,
+                        max: 300,
+                        unit_of_measurement: 'seconds',
+                    },
+                },
             },
-            "flash": {
-                "name": "Flash",
-                "description": "If the light should flash.",
-                "advanced": true,
-                "selector": {
-                    "select": {
-                        "options": [
-                            "long",
-                            "short"
-                        ]
-                    }
-                }
-            }
+            flash: {
+                name: 'Flash',
+                description: 'If the light should flash.',
+                advanced: true,
+                selector: {
+                    select: {
+                        options: ['long', 'short'],
+                    },
+                },
+            },
         },
-        "entity_id": "light.mi_control_hub_light",
-        "attr": "turn_off",
-        "type": "light"
-    }
+        entity_id: 'light.mi_control_hub_light',
+        attr: 'turn_off',
+        type: 'light',
+    },
     //...
 }
 ```
@@ -84,22 +81,48 @@ Allowed field keys are: temperature, target_temp_high, target_temp_low, hvac_mod
 {
     //...
     native: {
-        "fields": {
-            "speed": {
-                "name": "Speed",
-                "description": "Speed setting.",
-                "required": true,
-                "example": "low",
-                "selector": {
-                    "text": null
-                }
-            }
-        }
+        fields: {
+            speed: {
+                name: 'Speed',
+                description: 'Speed setting.',
+                required: true,
+                example: 'low',
+                selector: {
+                    text: null,
+                },
+            },
+        },
         // ...
-    }
+    },
     // ...
 }
 ```
+
+### Включение и выключение с помощью `state_boolean`
+
+Объект `state` отображает состояние, передаваемое Home Assistant, и доступен только для чтения. Сущности домена, для которых доступны сервисы `turn_on` и `turn_off` (например, `light`, `switch`, `fan`, `input_boolean`), дополнительно получают объект `state_boolean`: запись значения `true` или `false` вызывает `turn_on` или `turn_off`. Сущности, состояние которых равно on/off, но которые нельзя переключить (`binary_sensor`, `update`, `calendar`, `schedule`, `group`), получают объект `state_boolean` только для чтения. У других сущностей (например, `sensor`, `cover`) объекта `state_boolean` нет.
+
+Значение `state_boolean` равно `true`, если сущность `on`, `null`, если её состояние `unavailable` или `unknown`, и `false` в остальных случаях.
+
+### Имена
+
+Объекты получают имена от имени сущности в Home Assistant (`friendly_name`). Если сущность переименована в Home Assistant, её объекты переименовываются тоже, за исключением имён, которые были изменены в ioBroker.
+
+### Вызов любого сервиса (в том числе интеграций)
+
+Объекты сервисов сущности охватывают только сервисы её собственного домена, например `vacuum.start` для сущностей `vacuum.*`. Многие интеграции регистрируют сервисы под своим доменом, например `dreame_vacuum.vacuum_clean_segment`. Включите опцию **Create objects for all services**, чтобы получить объект для каждого сервиса Home Assistant в разделе `services.<domain>.<service>`. Его раздел `native` показывает поля сервиса (`fields`) и то, вызывается ли он для сущностей, устройств или зон (`target`).
+
+Чтобы вызвать сервис, запишите (ack=false) строку с JSON-объектом, содержащим данные сервиса. Ключ `target` задаёт цель вызова:
+
+```json
+{ "segments": "1", "repeats": "1", "suction_level": "2", "target": { "device_id": "5e8440f65355cab29dcced160630662e" } }
+```
+
+to `hass.0.services.dreame_vacuum.vacuum_clean_segment`. `entity_id`, `device_id` или `area_id` также можно указать непосредственно в данных. Значение, не являющееся JSON-объектом (например, `true`), вызывает сервис без данных или с этим значением в качестве поля, если у сервиса ровно одно поле.
+
+Сервисы, которые возвращают данные (например, `weather.get_forecasts`, `calendar.get_events`, `todo.get_items`), записывают возвращённые данные в виде JSON в тот же объект (ack=true). Например, чтобы получить прогноз на день, запишите `{"type": "daily", "target": {"entity_id": "weather.home"}}` в `hass.0.services.weather.get_forecasts`.
+
+Сервисы, которые Home Assistant больше не сообщает, удаляются, а все объекты сервисов удаляются при отключении опции (кроме объектов с пользовательскими настройками, например истории). Отдельные сервисы или домены можно исключить с помощью шаблонов путей объектов, например `services.notify.*` (см. [Entity exclude filter](#entity-exclude-filter)).
 
 ## Конфигурация
 
@@ -122,8 +145,8 @@ Allowed field keys are: temperature, target_temp_high, target_temp_low, hvac_mod
 
 Каждая непустая строка в поле **«Исключить шаблоны»** (кроме комментариев) представляет собой шаблон (только шаблоны). `*` является подстановочным знаком и соответствует любой последовательности символов, включая `.` Сопоставление чувствительно к регистру и привязано к полному идентификатору. Существует два типа шаблонов:
 
-- **Шаблоны сущностей** (все шаблоны, не начинающиеся с `entities.`) сопоставляются с полным `entity_id` (например `switch.living_room`) только.
-- **Шаблоны путей к объектам** начинаются с `entities.` и сопоставляются с идентификатором объекта ioBroker без префикса экземпляра (например) `entities.sensor.living_room_temperature.device_class`). Префикс экземпляра может быть включен (например, `hass.0.entities.…`), поэтому идентификаторы, скопированные из обозревателя объектов, тоже будут работать.
+- **Шаблоны сущностей** (все шаблоны, не начинающиеся с `entities.` или `services.`) сопоставляются только с полным `entity_id` (например, `switch.living_room`).
+- **Шаблоны путей объектов** начинаются с `entities.` или `services.` и сопоставляются с идентификатором объекта ioBroker без префикса экземпляра (например, `entities.sensor.living_room_temperature.device_class` или `services.notify.*`). Префикс экземпляра может быть включён (например, `hass.0.entities.…`), поэтому идентификаторы, скопированные из браузера объектов, тоже работают.
 
 Сущность, соответствующая шаблону сущности, или канал которой `entities.<entity_id>` соответствует шаблону пути к объекту, то есть:
 
@@ -165,27 +188,34 @@ js-controller выдает предупреждение, если экземпл
 -->
 
 ## Changelog
-<!--
-	### **WORK IN PROGRESS**
--->
+
+### 2.4.0 (2026-12-06)
+
+- (@GermanBluefox) Objects are renamed when their entity is renamed in Home Assistant. Names changed in ioBroker are kept (#179)
+- (@GermanBluefox) **Breaking change**: `state_boolean` is only created for entities that can be switched with `turn_on`/`turn_off`, and read-only for `binary_sensor`, `update`, `calendar`, `schedule` and `group`. The `state_boolean` objects of other entities (e.g. `sensor`, `cover`) are deleted; objects with custom settings (e.g. history) are kept (#128)
+- (@GermanBluefox) **Breaking change**: `state_boolean` is `null` instead of `false` while the entity is `unavailable` or `unknown` (#128)
+- (@GermanBluefox) New option "Create objects for all services": an object for every service of Home Assistant under `services.<domain>.<service>`, also for services of integrations (e.g. `dreame_vacuum.vacuum_clean_segment`). Services that return data (e.g. `weather.get_forecasts`) write it into the object (#115)
+- (@GermanBluefox) Errors of service calls are logged with the message of Home Assistant
+
 ### 2.3.1 (2026-11-30)
-* (@GermanBluefox) The port of Home Assistant (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
+
+- (@GermanBluefox) The port of Home Assistant (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
 
 ### 2.3.0 (2026-11-24)
-* (GermanBluefox) Do not show the misleading 'Allowed field keys' hint for services without fields (#79)
-* (GermanBluefox) Added the option "Ignore certificate errors" to connect to Home Assistant with a self-signed certificate (#88)
-* (GermanBluefox) Fixed the issues reported by the repository checker (#217)
+
+- (GermanBluefox) Do not show the misleading 'Allowed field keys' hint for services without fields (#79)
+- (GermanBluefox) Added the option "Ignore certificate errors" to connect to Home Assistant with a self-signed certificate (#88)
+- (GermanBluefox) Fixed the issues reported by the repository checker (#217)
 
 ### 2.2.1 (2026-11-18)
-* (GermanBluefox) Avoid unhandled promise rejections (DB closed) during shutdown (#184)
+
+- (GermanBluefox) Avoid unhandled promise rejections (DB closed) during shutdown (#184)
 
 ### 2.2.0 (2026-11-15)
+
 - (@GermanBluefox) State changes received during a resync or after a reconnect are no longer overwritten by the older snapshot
 - (@GermanBluefox) An invalid access token stops the connection attempts instead of retrying every 3 seconds
 - (@GermanBluefox) Requests pending when the connection is lost now fail with "connection lost" instead of never being answered
-
-### 2.1.2 (2026-10-13)
-- (@GermanBluefox) Fixed the build: 2.1.1 was not published to npm
 
 Older changes can be found in CHANGELOG_OLD.md.
 

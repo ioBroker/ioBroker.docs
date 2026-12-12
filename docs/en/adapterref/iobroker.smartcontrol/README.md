@@ -82,6 +82,9 @@ We welcome contributions and collaboration from the community to continue enhanc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (crunchip77) Admin object browser: report where configured states are used (`getStateUsages`)
+
 ### 2.2.3 (2026-12-10)
 - (crunchip77) Linked wall switch on the same POWER datapoint as the target no longer cancels the motion off-timer (Tasmota telemetry / linked seconds 0) (#392)
 - (crunchip77) Admin: empty optional number columns (duration, threshold, delay) can be saved (#393)

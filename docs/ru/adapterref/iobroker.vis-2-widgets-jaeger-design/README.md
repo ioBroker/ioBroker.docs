@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis-2-widgets-jaeger-design/README.md
 title: Специальные виджеты Jaeger Design для ioBroker.vis 2.0
-hash: qTtonHP78s4G44hxsH4myZ3CHMb9p7fYvH3uRaMcsSA=
+hash: rvC+PoZFDecayjkq8j3ylS4HVLm8JbwoHABGmsbMlro=
 ---
 ![Логотип](../../../en/adapterref/iobroker.vis-2-widgets-jaeger-design/admin/vis-2-widgets-jaeger-design.png)
 
@@ -157,12 +157,22 @@ _Функция «Разрешить полноэкранный режим» о�
 
 Карточка медиаплеера: название, исполнитель, обложка, воспроизведение/пауза, предыдущий/следующий трек, перемешивание, отключение звука, ползунок громкости и полоса прошедшего/общего времени. Каждый элемент привязан к своему собственному объекту, поэтому виджет работает с любым адаптером плеера — Sonos, Squeezebox, Alexa и так далее. Элементы, объект которых оставлен пустым, не отображаются.
 
+## О дизайне JAEGER
+
+Дизайн JAEGER разработан доктором инженерных наук Марком Ягером (Dr.-Ing. Marc Jäger), [JAEGER Wohn- & Gebäudeintelligenz](https://www.jwgi.de/), инженерным бюро по электротехническому проектированию и интеграции систем умного дома. Примеры из реальных проектов и последние изменения (на немецком языке):
+
+- [Визуализация умного дома в дизайне JAEGER](https://www.jwgi.de/systemintegration/visualisierung/)
+- [Что нового в виджетах vis-2](https://www.jwgi.de/wissen/jaeger-design-iobroker-vis-2-widgets-neuerungen/)
+
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
 
 ## Changelog
+### 1.5.10 (2026-12-01)
+* (bluefox) "Show info" of floors and pages works again when the info is switched off on the home page: https://github.com/ioBroker/ioBroker.vis-2-widgets-jaeger-design/issues/150
+
 ### 1.5.9 (2026-11-11)
 * (bluefox) Info entries can show a symbol in front of the name or instead of it
 
@@ -179,12 +189,6 @@ _Функция «Разрешить полноэкранный режим» о�
 
 ### 1.5.6 (2026-11-03)
 * (bluefox) Scene widgets placed in a page no longer get a too big font and save button on mobile phones
-
-### 1.5.5 (2026-11-03)
-* (bluefox) Dimmer: the popup shows the value in percent on the bar (can be hidden in the widget settings)
-* (bluefox) Pages with "Include scenes" or "Include actions" show only the scenes and actions of the current floor, the same as with "Exclude"
-* (bluefox) Menu settings: "Include scenes/actions" offers only the items assigned to floors and shows which ones are visible on every floor
-* (bluefox) Updated packages
 
 Older changes can be found in CHANGELOG_OLD.md
 

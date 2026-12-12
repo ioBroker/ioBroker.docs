@@ -229,6 +229,13 @@ You have restarted the adapter too often and each time a new session is requeste
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 2.0.1 (2026-12-12)
+
+- add declareUsedResources=false
+- update packages
+- optimize admin config
+- repochecker fix
+
 ### 1.5.0 (2026-08-23)
 
 - Optional cleanup of clients if no update took place the previous day and QueriesTotal is 0.

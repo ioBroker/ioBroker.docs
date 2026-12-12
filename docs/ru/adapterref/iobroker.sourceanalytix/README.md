@@ -1,111 +1,63 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.sourceanalytix/README.md":{"title":{"en":"SourceAnalytix"},"content":"en/adapterref/iobroker.sourceanalytix/README.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/01.erste-schritte/01.installation.md":{"title":{"en":"Installation and requirements"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/01.erste-schritte/01.installation.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/01.erste-schritte/02.erster-zaehler.md":{"title":{"en":"My first meter in 10 minutes"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/01.erste-schritte/02.erster-zaehler.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/01.erste-schritte/README.md":{"title":{"en":"Getting started"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/01.erste-schritte/README.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/02.anleitungen/README.md":{"title":{"en":"Guides"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/02.anleitungen/README.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/03.referenz/README.md":{"title":{"en":"Reference"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/03.referenz/README.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/04.fehlerbehebung/README.md":{"title":{"en":"Troubleshooting"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/04.fehlerbehebung/README.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/05.hintergrund/README.md":{"title":{"en":"Background"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/05.hintergrund/README.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/02.anleitungen/05.betrieb-und-wartung.md":{"title":{"en":"Operation and maintenance"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/02.anleitungen/05.betrieb-und-wartung.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/04.fehlerbehebung/01.log-meldungen.md":{"title":{"en":"Log messages and errors during setup"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/04.fehlerbehebung/01.log-meldungen.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/05.hintergrund/02.zaehler-reset.md":{"title":{"en":"Meter reset and overflow"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/05.hintergrund/02.zaehler-reset.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/02.anleitungen/02.zaehlerstaende-korrigieren.md":{"title":{"en":"Correcting meter readings and swapping meters"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/02.anleitungen/02.zaehlerstaende-korrigieren.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/05.hintergrund/03.perioden-und-zeit.md":{"title":{"en":"Periods, updates and time"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/05.hintergrund/03.perioden-und-zeit.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/05.hintergrund/01.berechnung.md":{"title":{"en":"How does the adapter calculate?"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/05.hintergrund/01.berechnung.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/03.referenz/01.einstellungen.md":{"title":{"en":"Settings (instance and datapoint)"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/03.referenz/01.einstellungen.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/03.referenz/02.states-und-meldungen.md":{"title":{"en":"Generated states, messages and log entries"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/03.referenz/02.states-und-meldungen.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/README.md":{"title":{"en":"SourceAnalytix – Documentation"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/README.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/02.anleitungen/01.quellen-und-einheiten.md":{"title":{"en":"Sources, units and signs"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/02.anleitungen/01.quellen-und-einheiten.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/02.anleitungen/03.preise-und-kosten.md":{"title":{"en":"Prices and costs"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/02.anleitungen/03.preise-und-kosten.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/02.anleitungen/04.werte-auswerten.md":{"title":{"en":"Evaluating values (Grafana, VIS, scripts)"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/02.anleitungen/04.werte-auswerten.md"},"en/adapterref/iobroker.sourceanalytix/docs/en/04.fehlerbehebung/02.falsche-werte-und-bekannte-fehler.md":{"title":{"en":"Wrong values and known bugs in older versions"},"content":"en/adapterref/iobroker.sourceanalytix/docs/en/04.fehlerbehebung/02.falsche-werte-und-bekannte-fehler.md"}}}
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.sourceanalytix/README.md
 title: SourceAnalytix
-hash: tY0c6xIgTK69cc1ft+DQV3wZQmxmGOOgCU9w5bstZcw=
+hash: 3A8rXw6sqzIUbwCFjOqX9EVfYdr9glt6TUe4c7W8IRE=
 ---
-# SourceAnalytix
-
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.sourceanalytix.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.sourceanalytix.svg)
-![Количество установок (последние)](https://iobroker.live/badges/sourceanalytix-installed.svg)
-![Количество установок (стабильных)](https://iobroker.live/badges/sourceanalytix-stable.svg)
+![Количество установок (последнее)](https://iobroker.live/badges/sourceanalytix-installed.svg)
+![Количество установок (stable)](https://iobroker.live/badges/sourceanalytix-stable.svg)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/sourceanalytix/svg-badge.svg)
 ![Тестирование и выпуск](https://github.com/DrozmotiX/ioBroker.sourceanalytix/actions/workflows/test-and-release.yml/badge.svg)
 
-**SourceAnalytix показывает, что потребляет, производит и за что платит ваш дом** — в день, неделю, месяц, квартал и год — за электроэнергию, газ, воду, отопление или что-либо еще, что вы можете измерить в ioBroker.
+<img src="admin/sourceanalytix.png" alt="SourceAnalytix logo" width="120" align="right">
+
+# SourceAnalytix
+
+**SourceAnalytix показывает, что потребляет, производит и чего стоит ваш дом** - по дням, неделям, месяцам, кварталам и годам, для электричества, газа, воды, тепла или чего-либо другого, что можно измерить в ioBroker. Скрипты не нужны.
+
+📖 **Документация:** [English](https://drozmotix.github.io/adapter/sourceanalytix/) · [Deutsch](https://drozmotix.github.io/de/adapter/sourceanalytix/)
 
 ![Обзор всех источников](../../../en/adapterref/iobroker.sourceanalytix/admin/readmeDocu/overview.png)
 
-## Для чего нужен адаптер?
+> Этот адаптер использует библиотеки Sentry для автоматической отправки исключений и ошибок кода разработчикам. Подробности о том, что такое Sentry.io и как его отключить, см. в разделе [What is Sentry.io](#what-is-sentryio-and-what-is-reported-to-the-servers-of-that-company).
 
-Большинство приборов показывают только показания счетчика (например). `48213 kWh` от интеллектуального счетчика или Shelly) или текущей мощности (например) `850 W`). Одной этой цифры недостаточно, чтобы ответить на ваши реальные вопросы: _Сколько я использовал сегодня? Во сколько это обошлось в прошлом месяце? Этот год лучше прошлого года? Сколько заработала моя солнечная система?_
+## Зачем нужен SourceAnalytix?
 
-SourceAnalytix отвечает на эти запросы. Вы выбираете точку данных и цену, а адаптер автоматически и без использования скриптов ведет полную статистику по ним:
+Большинство устройств сообщают только показание счётчика (`48213 kWh`) или текущую мощность (`850 W`). SourceAnalytix превращает эти данные в ответы: _Сколько я потребил сегодня? Во что обошёлся прошлый месяц? Лучше ли этот год, чем прошлый? Сколько заработала моя фотоэлектрическая система?_
 
-| У вас есть                                    | SourceAnalytix предоставляет вам                                                                                       |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Показания счетчика в кВт·ч, м³, л, кг, …      | Потребление и расходы за сегодня, эту неделю, месяц, квартал и год, а также за вчера, прошлую неделю, прошлый месяц, … |
-| значение мощности в Вт или кВт                | Энергия, рассчитанная на её основе, как если бы у вас был измерительный прибор.                                        |
-| счетчик импульсов (S0, ESPHome) `pulses/min`) | Потребление в единицах вашей цены, например, 1000 импульсов = 1 кВт·ч.                                                 |
-| фотоэлектрический или подающий в сеть счетчик | доставка и доходы вместо потребления и затрат                                                                          |
-| любое количество из них                       | по одной папке на каждый источник ниже `sourceanalytix.0` готов к использованию с VIS, Grafana, InfluxDB или скриптами. |
+| У вас есть                                    | Вы получаете                                                                                      |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| показание счётчика (кВт·ч, м³, л, кг, …)      | потребление и затраты по дням, неделям, месяцам, кварталам и годам, а также за предыдущие периоды |
+| значение мощности (Вт, кВт)                   | Энергия, рассчитанная на её основе, как если бы у вас был измерительный прибор.                   |
+| счётчик импульсов (S0, ESPHome)               | потребление в единицах вашего тарифа                                                              |
+| фотоэлектрический или подающий в сеть счетчик | поставку и выручку                                                                                |
 
-**Пример:** Вы добавляете `shelly.0.em3.total` В качестве "Дома" с вашей ценой на электроэнергию 0,32 €/кВтч. С этого момента `sourceanalytix.0.house` Отображает, среди прочего, «сегодня 7,8 кВт·ч · 2,50 €», «в этом месяце 164,2 кВт·ч · 52,54 €», а позже «в прошлом месяце» и «в прошлом году» — обновляется с каждым новым значением и закрывается в полночь.
+## Основные моменты
 
-## Функции
-
-**Статистика**
-
-- Данные о потреблении, поставках, затратах и доходах за текущий и предыдущий день, неделю, месяц, квартал и год.
-- Дополнительные параметры: для каждого дня недели, календарной недели, месяца и квартала, а также архив за каждый год.
-- Все значения источника дополнительно находятся в одном JSON-состоянии, что удобно для таблиц в VIS.
-
-**Цены**
-
-- Фиксированная цена, новая цена, действующая с выбранной даты (старые цены остаются неизменными), динамическая цена, основанная на данных из другой точки (например, Tibber, Awattar), или дневной/ночной тариф, переключаемый на основе данных из другой точки.
-- Дополнительная ежемесячная базовая плата.
-- "Пересчитать затраты с указанной даты", если цена была введена слишком поздно.
-
-**Надежный подсчет**
-
-- SourceAnalytix сохраняет собственные показания счетчика. Он продолжает корректно работать, даже если устройство перезапускается с нуля, счетчик заменяется или какое-либо значение кратковременно падает.
-- Источники питания: длительные отключения электроэнергии не учитываются при установке «максимального интервала».
-- Если ioBroker был отключен в полночь, пропущенное изменение дня, недели или месяца автоматически компенсируется.
-
-## Страница настроек
-
-Все настройки выполняются в параметрах экземпляра SourceAnalytix — редактирование объектов, JSON-файлы, перезапуск не требуются.
-
-**Обзор** – все источники с указанием их текущих значений и статуса (скриншот выше).
-
-**Добавление источника** — мастер проведет вас через семь шагов: точка данных, тип, единица измерения, цена, расчет, начальные значения и имя. Он предупредит вас, например, если вы выберете дневной счетчик вместо общего счетчика.
-
-![Мастер добавления источника](../../../en/adapterref/iobroker.sourceanalytix/admin/readmeDocu/wizard.png)
-
-**Подробная информация об источнике** — значения за все периоды, все настройки источника и действия по его исправлению.
+- 🖥️ **Страница настроек с мастером** - добавьте источник за несколько шагов и увидите все источники и их статус одним взглядом
+- 💶 **Тарифы, соответствующие вашему счёту** - фиксированные, действующие с определённой даты, динамические (Tibber, Awattar) или дневной/ночной тариф, абонентская плата, расчётный год, авансовые платежи и годовой прогноз
+- 🔧 **Корректировки без скриптов** - выравнивание показаний счётчика, замена счётчика, переключение точки данных, пересчёт, экспорт в CSV
+- 🛡️ **Надёжный подсчёт** - корректно продолжает работу после перезагрузок устройств, замены счётчиков и сбоев питания, наверстывает пропущенные смены периодов
+- 🩺 **Вкладка «Проблемы» и уведомления** - находит отсутствующие единицы измерения, молчащие источники и пропадающие счётчики; большинство проблем исправляется одним нажатием
+- 🧮 **Группы сумм и единицы** - складывайте несколько источников, газ и котельное топливо в кВт·ч; единицы одного рода пересчитываются автоматически
+- 🌍 **11 языков**, результаты готовы для VIS, Grafana, InfluxDB или скриптов
 
 ![Подробная информация об источнике данных, включая значения, настройки и действия.](../../../en/adapterref/iobroker.sourceanalytix/admin/readmeDocu/detail.png)
 
-**Действия** — исправление исходного кода без использования скриптов. Каждое действие показывает, какие изменения будут внесены, прежде чем вы подтвердите их:
+## Установка
 
-- "Выровнять показания счетчика" – установите общую сумму в соответствии с показаниями вашего счетчика.
-- «Счетчик заменен» — введите конечные показания старого и начальные показания нового счетчика.
-- «Пересчитать затраты с указанной даты», «Периоды восстановления», «Деактивировать» и «Удалить данные».
+Требуется Admin 8.0.0+, js-controller 6.0.11+ и Node.js 22+. Установите SourceAnalytix на вкладке «Адаптеры», создайте тарифы и добавьте первый источник кнопкой «Add source».
 
-![Выровнять показания счетчика с предварительным просмотром](../../../en/adapterref/iobroker.sourceanalytix/admin/readmeDocu/align.png)
-
-**Проблемы** – SourceAnalytix проверяет все источники и перечисляет то, что требует внимания, например, отсутствующее устройство, источник, переставший предоставлять данные, или счетчик, обнуляющийся. Большинство проблем можно исправить одним щелчком мыши.
-
-![вкладка «Проблемы»](../../../en/adapterref/iobroker.sourceanalytix/admin/readmeDocu/problems.png)
-
-В обозревателе объектов настройки SourceAnalytix для точки данных только включают или выключают ее, поэтому вы все равно можете увидеть, какие точки данных используются.
-
-## Требования и установка
-
-- Admin 8.0.0 или новее, js-controller 6.0.11 или новее и Node.js 22 или новее.
-- Текущая версия опубликована в **последнем** (бета) репозитории: выберите репозиторий «Beta (latest)» в системных настройках ioBroker и установите SourceAnalytix на вкладке «Адаптеры». После этапа тестирования она будет перемещена в стабильный репозиторий.
-- Затем создайте свои цены на вкладке «Определения цен» и добавьте свой первый источник, используя кнопку «Добавить источник» на вкладке «Обзор».
-
-Пошаговая инструкция: [Установка](/#/docs/adapterref/iobroker.sourceanalytix/docs/en/01.erste-schritte/01.installation.md) и [ваш первый счетчик](/#/docs/adapterref/iobroker.sourceanalytix/docs/en/01.erste-schritte/02.erster-zaehler.md) .
-
-## Документация
-
-Полная документация отвечает на вопросы пользователей, заданные на форуме и в разделе "Проблемы". Она доступна на английском и [немецком языках (Deutsch)](https://github.com/DrozmotiX/ioBroker.sourceanalytix/blob/main/docs/de/README.md) .
-
-- [Начало работы](/#/docs/adapterref/iobroker.sourceanalytix/docs/en/01.erste-schritte/README.md) : установка и ваш первый счетчик
-- [Практические руководства](/#/docs/adapterref/iobroker.sourceanalytix/docs/en/02.anleitungen/README.md) : источники и единицы измерения, исправления, цены, оценка, техническое обслуживание.
-- [Справочная информация](/#/docs/adapterref/iobroker.sourceanalytix/docs/en/03.referenz/README.md) : все настройки, состояния и сообщения.
-- [Устранение неполадок](/#/docs/adapterref/iobroker.sourceanalytix/docs/en/04.fehlerbehebung/README.md) : сообщения в логах и некорректные значения.
-- [Предыстория](/#/docs/adapterref/iobroker.sourceanalytix/docs/en/05.hintergrund/README.md) : как адаптер производит расчеты
+Пошагово: [Getting started](https://drozmotix.github.io/adapter/sourceanalytix/erste-schritte/installation) · [Erste Schritte](https://drozmotix.github.io/de/adapter/sourceanalytix/erste-schritte/installation)
 
 Обнаружили ошибку или отсутствует функция? Создайте [заявку на GitHub](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues) , приложив отладочный лог затронутого исходного кода.
 
 ## Что такое Sentry.io и какая информация передается на серверы этой компании?
 
-Этот адаптер использует библиотеки Sentry для автоматического сообщения разработчикам об исключениях и ошибках в коде. Более подробную информацию, а также инструкции по отключению отправки сообщений об ошибках см. [в документации Sentry-Plugin](https://github.com/ioBroker/plugin-sentry#plugin-sentry) ! Система отчетности Sentry используется начиная с js-controller 3.0.
+Этот адаптер использует библиотеки Sentry для автоматического сообщения разработчикам об исключениях и ошибках в коде. Более подробную информацию, а также сведения о том, как отключить отправку сообщений об ошибках, см. в разделе [Документация по плагину Sentry](https://github.com/ioBroker/plugin-sentry#plugin-sentry)! Отправка сообщений Sentry используется начиная с js-controller 3.0.
 
 При сбое адаптера или возникновении другой ошибки в коде сообщение об ошибке, которое также отображается в журнале ioBroker, отправляется в Sentry. Если вы разрешили ioBroker GmbH собирать диагностические данные, в них будет включен идентификатор вашей установки. Это анонимный идентификатор, не содержащий личной информации, такой как ваше имя или адрес электронной почты. Он позволяет группировать ошибки и показывать, сколько установок затронуто.
 
@@ -114,6 +66,8 @@ SourceAnalytix отвечает на эти запросы. Вы выбирае�
 История этого адаптера восходит к публикации на [форуме ioBroker](https://forum.iobroker.net/viewtopic.php?f=21\&t=2262) в 2016 году:
 
 Впоследствии он был усовершенствован. `@hadering` и опубликовано как [homematic\_verbrauchszaehler](https://github.com/hdering/homematic_verbrauchszaehler) .
+
+Спасибо `@softwarecrash` за многочисленные вклады (тарифы, действующие с определённой даты, переключение тарифов, усреднённая мощность, JSON статистики, ID выходных данных) и `@cavernerg` за тщательный code review перед версией 1.0.
 
 ## Поддержите меня
 
@@ -128,69 +82,89 @@ SourceAnalytix отвечает на эти запросы. Вы выбирае�
     ### __WORK IN PROGRESS__
 -->
 
-## Changelog
+### 1.0.0-beta.1 (2026-12-09)
+
+- Семь виджетов для VIS-2: источник, плитка значения, авансовый платёж и прогноз, сравнение месяцев, обзор по поставщику, общий счёт и отдельные потребители. Они только показывают значения, настройки остаются в настройках экземпляра.
+
+### 1.0.0-beta.0 (2026-12-07)
+
+- Бета-версия SourceAnalytix 1.0: последний раунд тестирования перед стабильной версией. Пожалуйста, сообщайте о проблемах на GitHub.
+- Ежемесячный авансовый платёж по каждому источнику: показывает, что уплачено в текущем (расчётном) году и ожидается ли возврат или доплата ([#3](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/3)).
+- Группы сумм: источники с одинаковым именем «Sum group» суммируются под `groups.<name>` ([#60](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/60)).
+- Состояния периодов получили понятные переведённые названия (например, «Consumption · today»); энергетические состояния получили роли `value.energy.consumed` и `value.energy.produced` ([#1318](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1318)).
+- Проблемы всех источников в `info.problems` и `info.problemCount`; новые ошибки передаются как уведомление ioBroker один раз ([#1317](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1317)).
+- Новые единицы для объёма данных: `B`, `kB` … `PB`, `KiB` … `TiB` и `bit` … `Gbit` ([#240](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/240)).
+- Прогноз на весь год в `09_forecastYear`, основанный на данных прошлого года по месяцам, где они доступны ([#151](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/151)).
+- «Export data» скачивает все значения и годы источника в виде CSV-файла ([#873](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/873)).
+- «Switch datapoint» переносит источник со всеми настройками и значениями на другую точку данных, итог продолжается ([#1271](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1271)).
+- Страница настроек переведена на все 11 языков ([#1314](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1314)).
+- Тайм-аут Sentry больше не помечает релиз как неудачный ([#1321](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1321)).
+
+### 0.8.0 (2026-12-07)
+
+- Затраты на часть до полуночи также добавляются к неделе, месяцу, кварталу и году, когда интервал делится в полночь ([#1299](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1299)).
+- Изменение только цены за единицу или только абонентской платы с новой датой «Valid from» больше не переносит запись истории другой цены ([#1298](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1298)).
+- Пустые начальные значения (новые источники мощности и приращений, очищенные поля) один раз заполняются текущим итогом; 0 остаётся допустимым начальным значением ([#1302](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1302)).
+- Интервал мощности, продолженный через предыдущую границу дня, закрывается также на следующей полуночи ([#1301](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1301)).
+- Сброс затрат использует рассчитанные смены периодов вместо названий дней недели и месяцев ([#1309](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1309)).
+- Проверка проблем учитывает «Pulses per unit» так же, как адаптер ([#1303](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1303)); ошибка порядка между двумя начальными значениями показывается у обоих полей ([#1304](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1304)).
+- Источники мощности оцениваются по времени значения (`ts`), как и в интеграции ([#1300](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1300)).
+- Значения, поступающие во время смены периода, буферизуются и обрабатываются затем в порядке поступления ([#1270](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1270)).
+- «Delete data» удаляет только папки источников и никогда `info`, `priceHistory`, `basicPriceHistory` или `priceDefinitions`; при сохранении источника принимаются только известные настройки; команды, изменяющие данные, принимаются только от Admin, скриптов и Node-RED; каждое сообщение получает ответ ([#1305](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1305)).
+- История цен точки данных цены сохраняет цены с начала предыдущего года, а поиск цен выполняется быстрее ([#1308](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1308)).
+- «Деактивировать» приостанавливает источник вместо его отключения, поэтому Admin больше не удаляет его настройки при сохранении точки данных на вкладке «Объекты» ([#1306](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1306)).
+- После переключения на определение цены в другой единице того же типа (кВт·ч и МВт·ч, м³ и л) сохранённые количества, начальные значения и смещение однократно пересчитываются; единицы другого типа останавливают источник с сообщением о проблеме. Категории определения цены не должны быть пустыми или повторяться ([#1310](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1310)).
+- Страница настроек: подтверждение перед изменениями, которые удаляют данные; ошибки отображаются вместо сообщения об успехе; местные даты; без разделителя тысяч при замене счётчика; проверяемые числовые поля ([#1311](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1311)) ([#1312](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1312)).
+- Мастер: поле для импульсов на единицу, окно ожидания, которое можно закрыть, предустановка обнаружения сброса только для Shelly и Tasmota ([#1313](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1313)).
+- Страница настроек: цены в системной валюте, руководства на английском языке, если язык администратора не немецкий, исправленные тексты ([#1314](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1314)).
+- Несколько экземпляров в компактном режиме больше не используют общее состояние расчётов ([#1307](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1307)).
+- Неиспользуемые параметры, код и файлы удалены ([#1316](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1316)); пакет администратора проверяется в CI и собирается при выпуске релиза ([#1315](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1315)).
+- Газ и жидкое топливо можно пересчитывать в кВт·ч: введите «кВт·ч на м³» (теплотворная способность × поправочный коэффициент) или «кВт·ч на л» для источника ([#6](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/6), [#935](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/935)).
+- Новые единицы `h`, `min` и `s` для времени работы, например моточасов ([#918](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/918)).
+- Расчётный год, который начинается не в январе: «Расчётный год начинается в» в основных настройках добавляет `06_currentBillingYear` и `06_previousBillingYear` для потребления и затрат ([#2](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/2), [#496](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/496), [#595](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/595)).
+- Документация на немецком и английском языках переработана.
+
 ### 0.7.1 (2026-11-14)
-* The settings page did not start in current Admin versions ("Custom component ... was not started"): its components now declare GUI API generation 2 and ship their module federation manifest.
+
+- Страница настроек не запускалась в актуальных версиях Admin («Пользовательский компонент ... не был запущен»): её компоненты теперь объявляют поколение GUI API 2 и включают свой манифест module federation.
 
 ### 0.7.0 (2026-11-14)
-* Price definitions: changing a price without a new "Valid from" date marks the fields with a hint, and the adapter logs a warning with the repair steps, because the new price then replaces the old one retroactively ([#1293](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1293)).
-* "Recover periods" on the settings page and in the "Problems" tab only processes the selected source; `sendTo('recoverPeriods', {source})` does the same for scripts, without `source` (and the `info.recoverPeriods` button) all sources are processed as before ([#1292](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1292)).
-* The SourceAnalytix custom settings at the datapoint only switch a source on or off and link to the instance settings, where it is configured; enabling there uses the same defaults as the settings page. Existing settings stay unchanged ([#1286](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1286)).
-* The source detail of the settings page now contains all source settings: start values (checked like in the wizard), maximum gap and averaging for power sources, pulses per unit, "Each update adds its value" and the technical ID ([#1285](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1285)).
-* Power values sent as text with a comma, such as `"1,5"`, are read like meter readings; a value that is not a number is ignored with a warning instead of logging an invalid interval for every value ([#1288](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1288)).
-* Settings page: hints name the tab "Price definitions" like the tab itself, "Quarters" is translated as "Quartale", a single comma or dot is always the decimal mark (`1.283` is 1.283 like in the adapter), and the technical ID in the wizard accepts the same characters as the adapter ([#1287](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1287)).
-* New instance settings page (requires admin 8): tabs "Overview" and "Problems" with all sources, a wizard to add a source, a detail page per source and actions that work immediately without restart ([#1269](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1269)).
-* Action "Align meter reading": set the total to the value the meter shows; today's consumption and closed periods stay unchanged ([#640](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/640)).
-* Action "Meter swapped": enter the end reading of the old and the start reading of the new meter, the total continues without a jump ([#1269](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1269)).
-* Action "Recalculate costs from date" with the price history, for one source or all sources of a price definition ([#947](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/947)).
-* Action "Delete data" removes the output folder of a source incl. all years ([#1265](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1265)).
-* Fix wrong conversion between `km³`, `dm³`, `cm³`, `mm³` and between `µm`, `nm`; unit definitions are now part of the adapter and the unmaintained `iobroker-adapter-helpers` dependency was removed ([#1278](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1278)).
-* The unit check in the state settings now accepts the same spellings as the adapter (`m3`, `kwh`, `L`, …), so such sources can be saved with "Detect automatically" ([#1278](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1278)).
-* Reject sources whose unit cannot be converted to the unit of the selected price definition (for example `W` with `m³` or `kg` with `kWh`) at start with a clear error instead of calculating wrong values or logging an error for every reading ([#1278](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1278)).
-* Meter readings of exactly 0 are written to the meter readings again ([#1253](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1253)).
-* Power sources (`W`, `kW`, …): the energy between the last value and midnight is booked to the ending day instead of getting lost at the day change ([#1254](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1254)).
-* Meter readings sent as text, such as `"12,5"`, and start values with a comma are accepted; a value that is not a number is ignored with a warning ([#1255](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1255)).
-* Week values from 29–31 December and early January are stored in the correct calendar-week year and no longer overwrite week 1 ([#1256](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1256)).
-* After the total was corrected by hand or the meter was swapped, the source keeps running and continues from the known total instead of stopping ([#1257](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1257)).
-* A device that briefly reports a low value and then returns to its previous reading no longer doubles the total: the detected reset is rolled back ([#1258](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1258)).
-* A price with a future "Valid from" date becomes the current price on that date without a restart ([#1259](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1259)).
-* If no reading arrives around midnight, the consumption of the gap is split between both days instead of being booked to the new day ([#1260](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1260)).
-* Errors are always written to the ioBroker log, Sentry receives them in addition ([#1261](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1261)).
-* Falling values of sources without reset detection (for example an oil tank) are only logged on debug level ([#1262](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1262)).
-* The unused value `valueAtDeviceInit` is no longer written; existing values are ignored ([#1263](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1263)).
-* Units such as `m3` or `kwh` sent by many devices are recognised instead of "No unit defined" ([#1264](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1264)).
-* Ignore repeated source-object writes when the SourceAnalytix settings, source name and unit are unchanged, preventing unnecessary output reinitialization and high CPU load ([#1233](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1233)).
-* Only write output objects (device, period and memory states) when their definition actually changes, so re-initializing a source updates state values without rewriting the whole object tree ([#1233](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1233)).
-* The start values in the state settings are checked before saving: comma and dot are accepted, a start value must not be larger than the current total shown in the dialog, and a period that began earlier cannot have a larger start value than a later one (the week is placed by its start date). Empty fields count from now on. A hint appears when a start value would fit after dividing by 1000 (entered in Wh instead of kWh). Inconsistent start values are also logged at start ([#1267](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1267)).
-* All power units (`W`, `kW`, `MW`, …) are handled alike: no start value initialisation from the first reading, and running `kW` intervals are closed at midnight like `W` intervals ([#1267](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1267)).
-* New source setting "Maximum gap between power values" for power sources: an interval without a new value that is longer than the setting is not extrapolated with the last power value but counted as 0 and logged, so a device or network outage no longer produces huge consumption and costs. Empty (default) keeps the previous behaviour for devices that only send on change ([#1266](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1266)).
-* The state settings show a hint when another source with the same price definition already includes the basic fee, because every such source books the full basic fee; the adapter logs the same hint at start. The calculation is unchanged ([#1268](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1268)).
-* New unit `piece` with factor 1 for counters without a physical unit, such as burner starts; the spellings `pcs`, `pc`, `pieces`, `Stk` and `Stück` are recognised, and price definitions can use `piece` ([#304](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/304)).
-* Pulse counters: a source with unit `piece` (pulse count) or `piece/min` (pulse rate, integrated over time like power, e.g. ESPHome `pulses/min`) is converted into the unit of the price definition with the new source setting "Pulses per unit of the price definition" (for example 1000 for 1000 imp/kWh) ([#74](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/74)).
-* New source setting "Each update adds its value" for data points that send one update per pulse or a consumption increment instead of a meter reading; every update is added, also an unchanged value such as `0.001` kWh per S0 pulse, and `true` counts as one pulse ([#479](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/479)).
 
-### 0.6.1 (2026-11-07)
-* (softwarecrash) Apply negative energy deltas from integrated power sources to historical costs instead of mistaking them for cumulative meter resets ([#1242](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1242)).
-* (softwarecrash) Prevent a temporary low meter reading followed by a near-return from being counted as a confirmed reset and duplicating consumption; rejected resets are now logged as a warning ([#1227](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1227)).
-* (softwarecrash) Keep an existing output tree and restore its effective ID in the source settings when an output-ID change is invalid, unavailable or cannot be migrated; a source without an existing tree is not activated instead of silently starting a new one ([#1228](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1228)).
-* (softwarecrash) Never delete pre-existing target objects when an output migration fails before SourceAnalytix writes to the target ([#1228](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1228)).
-* (softwarecrash) Add migration, restart recovery, settings write-back and concurrent-disable regression tests for custom output IDs ([#1229](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1229)).
-
-### 0.6.0 (2026-09-26)
-* (DutchmanNL) Maintenance: raise Node.js to 22, modernise CI and release tooling, update dependencies, resolve repository checker findings
-* (DutchmanNL) The adapter now requires Admin 7.8.23 or newer.
-* (DutchmanNL) Tests now also run on Node.js 26 ([#1222](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1222)).
-* (softwarecrash) Price definition and unit selection work again with Admin 8, and settings with a missing price definition, unit or output ID can no longer be saved ([#1202](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1202)).
-* (softwarecrash) Each source has an editable output ID, pre-filled with its existing ID so nothing changes for current installations. Changing it copies and verifies the complete object tree before the old tree is removed, and reserved, invalid or already used IDs are rejected ([#617](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/617), [#1200](https://github.com/DrozmotiX/ioBroker.sourceanalytix/pull/1200)).
-* (softwarecrash) A meter decrease larger than the threshold is only accepted as a reset or replacement once the following reading confirms it; a reading back within the threshold of the last accepted value discards it ([#1199](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1199)).
-* (softwarecrash) Fixed a crash when a source was reconfigured or disabled while a calculation was running ([#1198](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1198)).
-* (softwarecrash) Each source stores its own rounding settings, taken once from the instance defaults, so later changes to the defaults no longer affect existing sources ([#1200](https://github.com/DrozmotiX/ioBroker.sourceanalytix/pull/1200)).
-
-### 0.5.6 (2026-08-02)
-* The monthly basic price is booked as a full charge when the tariff first becomes valid and at the beginning of every following calendar month, instead of being spread over the days of a month ([#1193](https://github.com/DrozmotiX/ioBroker.sourceanalytix/pull/1193)).
-* **Valid from** now also defines the first month the monthly basic price is charged, while tariffs without a validity date keep starting at the beginning of the current calendar year ([#1193](https://github.com/DrozmotiX/ioBroker.sourceanalytix/pull/1193)).
-* Monthly basic prices are recorded in their own `basicPriceHistory` state, so a price change during a month only applies to the next monthly booking and already booked months stay unchanged ([#1193](https://github.com/DrozmotiX/ioBroker.sourceanalytix/pull/1193)).
-* **Valid from** is available for every price source, not only for fixed prices, and a selected date becomes effective at local midnight ([#1193](https://github.com/DrozmotiX/ioBroker.sourceanalytix/pull/1193)).
+- Определения цен: при изменении цены без новой даты «Действует с» поля помечаются подсказкой, а адаптер записывает предупреждение с шагами исправления, потому что новая цена тогда задним числом заменяет старую ([#1293](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1293)).
+- «Восстановить периоды» на странице настроек и на вкладке «Проблемы» обрабатывает только выбранный источник; `sendTo('recoverPeriods', {source})` делает то же для скриптов, без `source` (и кнопки `info.recoverPeriods`) все источники обрабатываются, как и прежде ([#1292](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1292)).
+- Пользовательские настройки SourceAnalytix в точке данных только включают или выключают источник и ссылаются на настройки экземпляра, где он настраивается; включение там использует те же значения по умолчанию, что и страница настроек. Существующие настройки остаются без изменений ([#1286](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1286)).
+- Подробная информация об источнике на странице настроек теперь содержит все параметры источника: начальные значения (проверяются, как в мастере), максимальный разрыв и усреднение для источников мощности, импульсы на единицу, «Каждое обновление добавляет своё значение» и технический ID ([#1285](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1285)).
+- Значения мощности, переданные текстом с запятой, например `"1,5"`, читаются так же, как показания счётчика; значение, которое не является числом, пропускается с предупреждением, а не записывает недопустимый интервал для каждого значения ([#1288](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1288)).
+- Страница настроек: подсказки называют вкладку «Определения цен» так же, как и саму вкладку; «Quarters» переведено как «Квартале»; одна запятая или точка всегда является десятичным разделителем (`1.283` равно 1.283, как в адаптере); технический ID в мастере принимает те же символы, что и адаптер ([#1287](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1287)).
+- Новая страница настроек экземпляра (требуется admin 8): вкладки «Обзор» и «Проблемы» со всеми источниками, мастер добавления источника, страница подробностей для каждого источника и действия, которые работают сразу без перезапуска ([#1269](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1269)).
+- Действие «Выровнять показания счётчика»: установите общий итог равным значению, которое показывает счётчик; сегодняшнее потребление и закрытые периоды остаются без изменений ([#640](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/640)).
+- Действие «Счётчик заменён»: введите конечное показание старого счётчика и начальное показание нового; общий итог продолжается без скачка ([#1269](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1269)).
+- Действие «Пересчитать затраты с даты» с историей цен, для одного источника или для всех источников определения цены ([#947](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/947)).
+- Действие «Удалить данные» удаляет папку вывода источника вместе со всеми годами ([#1265](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1265)).
+- Исправлено неверное преобразование между `km³`, `dm³`, `cm³`, `mm³` и между `µm`, `nm`; определения единиц теперь входят в состав адаптера, а неподдерживаемая зависимость `iobroker-adapter-helpers` удалена ([#1278](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1278)).
+- Проверка единиц в настройках состояния теперь принимает те же написания, что и адаптер (`m3`, `kwh`, `L`, …), поэтому такие источники можно сохранить с «Определять автоматически» ([#1278](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1278)).
+- Отклонять источники, единицу которых нельзя преобразовать в единицу выбранного определения цены (например, `W` с `m³` или `kg` с `kWh`), при запуске с понятной ошибкой, вместо расчёта неверных значений или записи ошибки для каждого показания ([#1278](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1278)).
+- Показания счётчика, равные ровно 0, снова записываются в показания счётчика ([#1253](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1253)).
+- Источники мощности (`W`, `kW`, …): энергия между последним значением и полуночью относится к завершающемуся дню, а не теряется при смене дня ([#1254](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1254)).
+- Показания счётчиков, отправленные в виде текста, например `"12,5"`, а также начальные значения с запятой принимаются; значение, которое не является числом, игнорируется с предупреждением ([#1255](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1255)).
+- Значения недель с 29 по 31 декабря и начала января сохраняются в правильном календарном году недели и больше не перезаписывают первую неделю ([#1256](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1256)).
+- После ручной коррекции общего значения или замены счётчика источник продолжает работу и отсчитывает от известного общего значения, а не останавливается ([#1257](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1257)).
+- Если устройство на короткое время передаёт низкое значение, а затем возвращается к предыдущим показаниям, общая сумма больше не удваивается: обнаруженный сброс откатывается ([#1258](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1258)).
+- Цена с будущей датой "Valid from" становится текущей ценой в эту дату без перезапуска ([#1259](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1259)).
+- Если около полуночи не поступает показание, потребление за промежуток делится между обоими днями, а не относится к новому дню ([#1260](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1260)).
+- Ошибки всегда записываются в журнал ioBroker, а Sentry получает их дополнительно ([#1261](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1261)).
+- Падающие значения источников без обнаружения сброса (например, резервуар с мазутом) записываются только на уровне debug ([#1262](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1262)).
+- Неиспользуемое значение `valueAtDeviceInit` больше не записывается; существующие значения игнорируются ([#1263](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1263)).
+- Единицы измерения, например `m3` или `kwh`, которые передают многие устройства, распознаются вместо сообщения "No unit defined" ([#1264](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1264)).
+- Повторные записи в объект источника игнорируются, если настройки SourceAnalytix, имя источника и единица измерения не изменились; это предотвращает ненужную повторную инициализацию выходных объектов и высокую нагрузку на процессор ([#1233](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1233)).
+- Выходные объекты (состояния устройства, периода и памяти) записываются только тогда, когда их определение действительно меняется, поэтому повторная инициализация источника обновляет значения состояний без перезаписи всего дерева объектов ([#1233](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1233)).
+- Начальные значения в настройках состояний проверяются перед сохранением: принимаются запятая и точка, начальное значение не может быть больше текущего общего значения, показанного в диалоге, а период, начавшийся раньше, не может иметь большее начальное значение, чем более поздний (неделя определяется по дате начала). Пустые поля считаются начиная с текущего момента. Появляется подсказка, если начальное значение подошло бы после деления на 1000 (введено в Вт·ч вместо кВт·ч). Противоречивые начальные значения также записываются в журнал при запуске ([#1267](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1267)).
+- Все единицы мощности (`W`, `kW`, `MW`, …) обрабатываются одинаково: начальное значение не инициализируется по первому показанию, а выполняющиеся интервалы `kW` закрываются в полночь так же, как интервалы `W` ([#1267](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1267)).
+- Новая настройка источника "Maximum gap between power values" для источников мощности: интервал без нового значения, который длиннее этой настройки, не экстраполируется по последнему значению мощности, а считается равным 0 и записывается в журнал. Так отказ устройства или сети больше не приводит к огромному потреблению и затратам. Пустое значение (по умолчанию) сохраняет прежнее поведение для устройств, которые передают данные только при изменении ([#1266](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1266)).
+- В настройках состояний появляется подсказка, если другой источник с тем же определением цены уже включает базовый сбор, поскольку каждый такой источник учитывает полный базовый сбор; адаптер записывает ту же подсказку при запуске. Расчёт не меняется ([#1268](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/1268)).
+- Новая единица `piece` с коэффициентом 1 для счётчиков без физической единицы, например для количества запусков горелки; распознаются написания `pcs`, `pc`, `pieces`, `Stk` и `Stück`, а в определениях цен можно использовать `piece` ([#304](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/304)).
+- Импульсные счётчики: источник с единицей `piece` (количество импульсов) или `piece/min` (частота импульсов, интегрируемая во времени как мощность, например ESPHome `pulses/min`) преобразуется в единицу определения цены с помощью новой настройки источника "Pulses per unit of the price definition" (например, 1000 для 1000 imp/kWh) ([#74](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/74)).
+- Новая настройка источника "Each update adds its value" для точек данных, которые передают одно обновление на импульс или приращение потребления, а не показание счётчика: каждое обновление прибавляется, в том числе неизменившееся значение, например `0.001` кВт·ч на импульс S0, а `true` считается одним импульсом ([#479](https://github.com/DrozmotiX/ioBroker.sourceanalytix/issues/479)).
 
 ## License
 MIT License

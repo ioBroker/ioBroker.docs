@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.bosch-buderus-wp/README.md
 title: ioBroker.bosch-buderus-wp
-hash: ORCHdfXRyRjSZFO/dCD2CWs99gPGqqoDuf0i59R3Jc0=
+hash: W0x5+xh54WKHjdx1zL6FZWcNKJO0MjwlZQv5r9rGrzg=
 ---
 ![Logo](../../../en/adapterref/iobroker.bosch-buderus-wp/admin/bosch-buderus-wp.png)
 
@@ -61,6 +61,8 @@ _Die Systemübersicht auf dem Display der Wärmepumpe. Werte wie Außentemperatu
 Das Token wird **einmalig** mit den Werten `Login` und `Pass` vom Aufkleber oder Informationsblatt des MX400 erstellt. Das Token läuft nicht ab. Bewahren Sie es daher sicher auf und behandeln Sie es wie ein Passwort.
 
 ### Option 1: direkt in den Adaptereinstellungen (empfohlen)
+
+Die Adapter-Instanz muss dafür laufen (grün in der Instanzliste), da die laufende Instanz das Token anfordert.
 
 1. Geben Sie die **IP-Adresse** des MX400 in den Einstellungen ein.
 2. Geben Sie **Login** und **Pass** ein (Bindestriche werden automatisch entfernt). Diese beiden Werte werden nicht gespeichert.

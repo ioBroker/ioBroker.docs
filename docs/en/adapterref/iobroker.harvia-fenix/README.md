@@ -237,6 +237,9 @@ on({ id: 'harvia-fenix.0.info.heatingAnomaly', change: 'ne', val: true }, functi
 ---
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (meistermopper) Align workflow concurrency with repochecker (W3009, #110)
+
 ### 1.3.0 (2026-12-10)
 * (meistermopper) Add unreach state (indicator.maintenance.unreach) (#108)
 * (meistermopper) Update dependency overrides for Dependabot security alerts

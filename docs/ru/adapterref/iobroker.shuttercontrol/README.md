@@ -11,7 +11,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.shuttercontrol/README.md
 title: Документация и инструкции для Shuttercontrol
-hash: /y6KVQSR5vW+ieAo8qGl8BseWyppQng52oDafhnQH+A=
+hash: jACn/QXTkBubQmiIfjwEMhu07tVAEbvMUrt/5nNGbdQ=
 ---
 ![Логотип](../../../en/adapterref/iobroker.shuttercontrol/img/shuttercontrol.png)
 
@@ -218,9 +218,11 @@ Shuttercontrol — это адаптер для комплексного упр�
 
 Затем активация выполняется индивидуально для каждой ставни в разделе [«Основные настройки ставни»](#main-shutter-settings) . В разделе **«Тип управления закрытием (или открытием) рольставни** » выберите пункт «Датчик яркости».
 
-**Значение яркости для закрытия с помощью датчика яркости** \*Значение яркости, при достижении которого жалюзи должны быть закрыты.
+**Значение яркости для закрытия по датчику яркости** _Значение яркости, при котором жалюзи должны закрываться. Значение по умолчанию для новых жалюзи и для жалюзи без собственного значения._
 
-**Значение яркости для открытия с помощью датчика яркости.** _Значение яркости, при достижении которого должны открываться ставни_ .
+**Значение яркости для открытия по датчику яркости** _Значение яркости, при котором жалюзи должны открываться. Значение по умолчанию для новых жалюзи и для жалюзи без собственного значения._
+
+**Применить глобальные значения ко всем жалюзи** _Устанавливает значения яркости для закрытия и открытия всех жалюзи равными двум значениям выше. Собственные значения жалюзи перезаписываются. Изменение применяется при сохранении конфигурации._
 
 **Идентификатор объекта датчика яркости** \*Ссылка на датчик яркости, например, от метеостанции, наружного датчика движения или отдельного датчика яркости.
 
@@ -381,7 +383,10 @@ Shuttercontrol — это адаптер для комплексного упр�
 
 - **Golden Hour:** _Рольставня перемещается в Golden Hour, который в зависимости от широты и времени года приблизительно за 1 час до заката или через 1 час после восхода солнца._
 
-- **Датчик яркости:** _Рольставня перемещается только в соответствии с датчиком яркости, который настраивается в [настройках датчика яркости](#brightness-sensor-settings)._
+- **Датчик яркости:** _Рольставни движутся только в соответствии с датчиком яркости, который задаётся в разделе [Настройки датчика яркости](#brightness-sensor-settings).
+  Значения яркости для закрытия и открытия можно задать для каждых жалюзи; поля появляются сразу под типом управления, как только там выбран «Датчик яркости».
+  Таким образом, жалюзи, выходящие на улицу, могут закрываться раньше, чем жалюзи, выходящие в сад. Пустое поле использует значение из настроек датчика яркости.
+  При обновлении до этой версии прежние глобальные значения переносятся во все существующие жалюзи, поэтому они работают как прежде._
 
 - **Только ручное управление:** _Рольставню можно перемещать вручную только в выбранном направлении.
   :point\_right: Перемещение с помощью кнопок `shuttercontrol.0.control` невозможно.\
@@ -710,6 +715,11 @@ _[Вернуться наверх](#documentation-and-instructions-for-shutterco
 ## Changelog
 <!-- ### __WORK IN PROGRESS__ -->
 ### __WORK IN PROGRESS__
+* (simatec) The brightness values for closing and opening with the brightness sensor can be set per shutter in the shutter settings; on the update the global values are taken over into all existing shutters, so they drive as before. A button in the brightness sensor settings applies the global values to all shutters (#832)
+
+### 3.0.2 (2026-12-03)
+* (Schimi1983) The sun position is calculated right at the start, so temperature and light changes are handled immediately instead of only after the first 5-minute calculation (#970)
+* (Schimi1983) Object names in all adapter languages, `shutters` is a folder now and gets the missing `autoState` / `autoLevel` channels (existing objects are updated on the next start, IDs stay the same) (#972)
 * (simatec) Removed the unused message handler of the old admin tab (`sendTo` command `tab`); the React tab reads the shutters directly from the instance object
 * (Schimi1983) Sun protection reads a temperature or light sensor that several shutters use only once per run (and again after each drive) instead of once per shutter
 * (Schimi1983) Fix the delays between the areas: the sleep and children areas (and the complete down drive) get the delays calculated for the times of the current day (before they got the values of the previous calculation, after a start always 0); the living area recognises a shutter that is already up when the window is open; removed a position check that only ran until the first drive after the start
@@ -777,11 +787,6 @@ _[Вернуться наверх](#documentation-and-instructions-for-shutterco
 * (simatec) small Bugfix
 * (simatec) Update dependabot
 * (simatec) Fix Azimut & Elevation
-
-### 2.1.0 (2026-08-18)
-* (simatec) Code Cleaning
-* (Eistee82) Add the ventilation height to the down automatics with an open window
-* (simatec) Update dependabot
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

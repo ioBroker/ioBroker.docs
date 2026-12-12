@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.smartcontrol/README.md
 title: ioBroker.smartcontrol
-hash: Uzb7X3a0+Vx42iZjBMq5G+tJ76uTb/7rQhRKJK9s2G8=
+hash: jOEY4xkpVcynpc75sXv+x344BoK5s8d6Nw5Upzsr4FI=
 ---
 ![Логотип](../../../en/adapterref/iobroker.smartcontrol/admin/smartcontrol-banner.png)
 
@@ -54,9 +54,7 @@ hash: Uzb7X3a0+Vx42iZjBMq5G+tJ76uTb/7rQhRKJK9s2G8=
 - [**Зоны**](/#/docs/adapterref/iobroker.smartcontrol/admin/doc-md/table-zones_en.md) - для немецкого языка [нажмите здесь (Deutsch)](/#/docs/adapterref/iobroker.smartcontrol/admin/doc-md/table-zones_de.md)
 - [**Настройки исполнения**](/#/docs/adapterref/iobroker.smartcontrol/admin/doc-md/table-execution_en.md) — для немецкого языка [нажмите здесь (Deutsch)](/#/docs/adapterref/iobroker.smartcontrol/admin/doc-md/table-execution_de.md)
 
-### Скриншоты вариантов адаптеров (17 сентября 2020 г.)
-
-Обратите внимание, что эти скриншоты являются моментальными снимками, дающими лишь общий обзор параметров адаптера, и не отражают последние доступные варианты.
+### Скриншоты параметров адаптера (jsonConfig, дек. 2026)
 
 ![Параметры SmartControl](../../../en/adapterref/iobroker.smartcontrol/admin/img/option-screenshots/tab-start.png)
 
@@ -95,9 +93,35 @@ hash: Uzb7X3a0+Vx42iZjBMq5G+tJ76uTb/7rQhRKJK9s2G8=
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-
 ### **WORK IN PROGRESS**
+- (crunchip77) Admin object browser: report where configured states are used (`getStateUsages`)
+
+### 2.2.3 (2026-12-10)
+- (crunchip77) Linked wall switch on the same POWER datapoint as the target no longer cancels the motion off-timer (Tasmota telemetry / linked seconds 0) (#392)
+- (crunchip77) Admin: empty optional number columns (duration, threshold, delay) can be saved (#393)
+
+### 2.2.2 (2026-12-09)
+- (crunchip77) Admin: zone sections stay open after editing a zone name; text fields are saved when leaving the field (#391)
+
+### 2.2.1 (2026-12-06)
+- (crunchip77) Admin: zone sections stay open and the cursor stays in place while typing (#388)
+- (GermanBluefox) Admin: custom components and the trigger ACK options are translated into all languages
+- (GermanBluefox) Removed the unused lib/tools.js
+
+### 2.2.0 (2026-12-05)
+- (GermanBluefox) Updated packages (axios, cron-parser 5 and others)
+- (crunchip77) Admin: jsonConfig UI (replaces Materialize `index_m`) with verifyConfig gate (addresses #309)
+- (crunchip77) Zone target overwrite: accept legacy string values at runtime (`"95"` or `{ val, delay }`)
 - (crunchip77) Document that trigger names can use dots as group folders in zones (addresses #22)
+- (crunchip77) Optional recheck of trigger and zone conditions after zone on-delay (addresses #4)
+- (GermanBluefox) Help: tip how to send notifications via messenger states (fixes #6)
+- (GermanBluefox) Added Ukrainian (uk) translations for io-package.json and admin (#368)
+- (crunchip77) Admin: recheck-after-delay column as icon with tooltip; i18n and German label from #370 review
+- (GermanBluefox) Admin UI (src-admin): updated packages (React 19.3, MUI 9.6, json-config 10, marked 18) and rebuilt the bundle
+- (GermanBluefox) Repository checker: test packages now come from @iobroker/testing, added @iobroker/adapter-dev and .vscode/settings.json
+- (GermanBluefox) Timers use adapter.setTimeout()/clearTimeout(), so they are cleared when the instance stops
+- (GermanBluefox) Admin translations moved to the short i18n format (admin/i18n/{lang}.json)
+- (GermanBluefox) Admin: the settings use the full height of the page (measured instead of a fixed offset)
 
 ### 2.1.0 (2026-11-29)
 - (crunchip77) Accept valid 5-field cron triggers like `0 15 * * 1-5` again (fixes #281)
@@ -116,24 +140,6 @@ hash: Uzb7X3a0+Vx42iZjBMq5G+tJ76uTb/7rQhRKJK9s2G8=
 - (copilot) Adapter requires admin >= 7.6.17 now
 - (bluefox) Updated dependencies (adapter-core, release-script, testing, mocha) and repository checker fixes
 - (bluefox) `npm run test:js` works again and unit tests run in CI via `test:unit`
-
-### 2.0.1 (2023-09-07)
-* (oelison) warn log for not existing objects removed (fixed)
-* (inkade) updated readme
-* (bluefox) supported only node 16 or higher
-* (bluefox) updated packages
-
-### 1.3.2 (2022-11-25)
-* (oelison) #19 problem with any web request solved
-* (oelison) #18 my contact added
-
-### 1.3.1 (2022-10-20)
-* (simatec) (oelison) dark mode fix #5
-* (oelison) log info type error #16
-
-### 1.3.0 (2022-10-14)
-* (oelison) remove errors and warnings ocured during deploy
-* (oelison) comment for zones added
 
 ## License
 MIT License

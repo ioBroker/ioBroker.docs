@@ -129,10 +129,10 @@ The adapter reads the messages of the Violet once per minute via `GET /getNotifi
 | `messages.active` | `true` if there is a new, not yet acknowledged message – ideal for a signal icon in your visualization |
 | `messages.count` | number of new messages |
 | `messages.text`, `.time`, `.type` | latest message |
-| `messages.list` | the last 20 messages as JSON |
+| `messages.list` | the last 20 messages as JSON (`open`: not yet confirmed on the Violet) |
 | `messages.acknowledge` | button: acknowledge in ioBroker |
 
-Acknowledging only affects ioBroker – messages that must be confirmed on the Violet itself still have to be confirmed there.
+A message counts as new as long as it is not confirmed on the Violet (`GUI_STATE` of `getNotifications`) and not acknowledged in ioBroker. Acknowledging in ioBroker does not change anything on the Violet. Older firmware without `GUI_STATE`: only the acknowledgement in ioBroker counts.
 In the pool display a new message appears as a blinking yellow dot in the footer; a click opens the Violet in a new window and acknowledges the message in ioBroker.
 
 ## Pool display
@@ -198,7 +198,8 @@ The complete list is in [lib/idmap.js](https://github.com/AlPi-BRV/ioBroker.viol
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.8.1 (2026-12-12)
+- Messages: messages already confirmed on the Violet are no longer counted as new (`GUI_STATE` of `getNotifications` is evaluated); `messages.list` shows `open` per message
 - (@GermanBluefox) The used port of the pool display is reported to js-controller 8, which warns when a port is used twice
 
 ### 0.8.0 (2026-11-07)

@@ -334,6 +334,9 @@ translated yet" where a copy of the English would claim otherwise. Contributions
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.2 (2026-12-12)
+* (@GermanBluefox) The device manager widget no longer crashes with "Cannot read properties of null (reading 'useContext')" when another widget plugin, e.g. Teltonika, is loaded before it
+
 ### 0.3.1 (2026-12-11)
 * (@GermanBluefox) The changes of 0.3.0, which never reached npm: a test failed on the build server because it depended on the language of the machine running it
 
@@ -348,11 +351,6 @@ translated yet" where a copy of the English would claim otherwise. Contributions
 
 ### 0.2.1 (2026-11-09)
 * (@GermanBluefox) A line that leaves a node through its label no longer makes the label hard to read
-
-### 0.2.0 (2026-11-06)
-* (@GermanBluefox) Added the web component `<iob-flow-diagram>` (`common.webComponents`)
-* (@GermanBluefox) The web component takes the colors of its host for text, nodes and lines, like the vis-2 widget (`@iobroker/web-components` 0.5.0)
-* (@GermanBluefox) The web component shows its hint "choose a diagram" when the setting names no stored diagram (e.g. `12V` instead of `flow.0.diagrams.12v`), instead of staying empty
 
 ## License
 

@@ -16,7 +16,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.proxmox/README.md
 title: ioBroker.proxmox
-hash: vYnfTzgE/kpf1qn6/GN3O+0TDSM5QzJ4H3nYHSY7K/4=
+hash: 3gLez/ZFK9vHrRVZiscJVCenpCPbWIyc2nlv1DcdmlY=
 ---
 ![Логотип](../../../en/admin/proxmox.png)
 
@@ -43,6 +43,14 @@ Proxmox сам обновляет индекс пакетов раз в день
 Права пользователя Proxmox на `/nodes/<name>`: `Sys.Audit` для чтения, `Sys.Modify` для кнопки.
 
 Обнаруживаются только обновления хоста Proxmox. То, что установлено внутри контейнера или ВМ, через API Proxmox недоступно.
+
+### Обновления ядра
+
+Отдельная опция **Check for new kernel versions** проверяет все узлы при запуске и затем каждые 60 минут.
+`info.newUpdate` содержит доступную версию пакета ядра Proxmox или пустую строку, если обновление недоступно.
+Если узлы сообщают разные версии, они перечисляются через запятую. Если узел не в сети или запрос завершился ошибкой,
+сохраняется последнее значение. Отключение опции очищает значение.
+Для проверки требуется `Sys.Audit` и используется существующий индекс пакетов; он не обновляется и не устанавливает обновления.
 
 ## виджет vis-2
 
@@ -81,6 +89,7 @@ Proxmox сам обновляет индекс пакетов раз в день
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (copilot) Added an optional hourly check for available kernel updates in `info.newUpdate`
 - (bluefox) Added the detection of available package updates of the nodes (`node_<name>.updates`)
 - (bluefox) Added the vis-2 widget "Proxmox node" with the available updates and a button to refresh them
 - (bluefox) Added the widgets "Proxmox VM or container" and "Proxmox node" for the devices adapter and as web components for Aura and other UIs

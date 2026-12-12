@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.teltonika/README.md
 title: ioBroker Teltonika
-hash: X+1TVhyeEJDIfixYUCZRmoBmF0HbYWkVd2VECyu1oMQ=
+hash: 5/iovqkLsv4xOC/tywF6JaSobviSkIfK1L7MCvckCsM=
 ---
 ![Количество установок](https://iobroker.live/badges/teltonika-stable.svg)
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.teltonika.svg)
@@ -53,6 +53,12 @@ hash: X+1TVhyeEJDIfixYUCZRmoBmF0HbYWkVd2VECyu1oMQ=
 
 **Примечание** : тестирование проводилось только с `RUTC` и `TSW202` устройства.
 
+### Логин и учётные данные
+
+Если на вкладке MQTT заданы _User_ и _Password_, роутеру нужно войти с ними (в настройках издателя MQTT на роутере). Отказ во входе записывается в журнал как предупреждение один раз для каждого роутера: роутер повторяет попытку каждые несколько секунд, пока работает, поэтому повторы пишутся только на уровне debug, до тех пор, пока вход не будет выполнен успешно.
+
+Вместо ввода логина в адаптере его можно взять из центрального хранилища учётных данных ioBroker (admin 7.9.0 или новее, _Settings → Credentials_): выберите учётные данные с логином и паролем в поле _Credential_ на вкладке MQTT, а для каждого устройства - в поле _Web credential_ на вкладке SNMP для Web API. Одни учётные данные могут использоваться несколькими устройствами и экземплярами, а admin показывает, какие экземпляры их используют. При их изменении экземпляр перезапускается с новым логином. Если учётные данные нельзя прочитать - например, они удалены или в них нет логина, - это записывается в журнал как ошибка: сервер MQTT в этом случае не запускается, так как он принимал бы любой роутер без пароля, а Web API этого устройства остаётся выключенным.
+
 ### SNMP
 
 Устройства, не поддерживающие MQTT-издатель, считывают данные по протоколу SNMP:
@@ -98,6 +104,8 @@ teltonika.<n>.presence.guests.present / count / names / json             — sta
 teltonika.<n>.presence.unknown.present / count / names / json            — stations nobody watches (option)
 ```
 
+Канал человека ссылается на его состояние `present` в `common.statusStates.onlineId`, поэтому admin показывает человека в дереве объектов как онлайн или офлайн, так же как устройство.
+
 Отъезд — это последнее наблюдение, а не конец льготного периода. Первое показание после установки не является событием: `lastArrival` и `lastDeparture` Значение остается равным 0 до тех пор, пока человек не придет или не уйдет в первый раз. Время, суммы и история сохраняются после перезапуска. Для более длительной истории включите отдельный экземпляр истории (history, sql, influxdb). `present` - виджеты считывают события оттуда.
 
 Только настроенные пользователи получают собственные состояния; гости и неизвестные станции представляют собой только количество и один JSON-список, поэтому дерево не хранит адреса всех посетителей — именно поэтому функция присутствия работает без включения _списка Wi-Fi-клиентов_ .
@@ -124,7 +132,7 @@ _Укажите сообщество_ для устройства, и его п�
 
 ### Коммутация PoE
 
-SNMP не может связаться с PoE: устройства отвечают отсутствием объектов в POWER-ETHERNET-MIB. Вместо этого используется **веб-API** устройства, для работы которого требуется авторизация через веб-интерфейс — укажите _пароль для веб-_ интерфейса (и имя _пользователя веб-интерфейса_ , если оно отсутствует). `admin`) для устройства. Каждый порт с PoE получает три состояния, которые считываются при каждом опросе:
+SNMP не может получить доступ к PoE: устройства не отдают объекты в MIB POWER-ETHERNET-MIB. Вместо этого используется **Web API** устройства, которому нужен логин от WebUI - заполните _Web password_ (и _Web user_, если он не `admin`) для устройства или выберите _Web credential_ (см. [Логин и учётные данные](#login-and-credentials)). Для каждого порта с PoE тогда доступны три состояния, которые читаются при каждом опросе:
 
 - `<device>.ports.<name>.poe` — выход PoE, переключаемый
 - `<device>.ports.<name>.poeActive` — устройство потребляет энергию. `false` пока `poe` «Включено» означает, что ничего не подключено, например, устройство с питанием по PoE, например, восходящий канал.
@@ -136,12 +144,25 @@ SNMP не может связаться с PoE: устройства отвеч�
 - Веб-API доступен начиная с прошивки TSW версии 1.4. Используйте учетную запись с правами для изменения настроек порта.
 - Ошибка ввода пароля или недоступность веб-интерфейса регистрируются один раз; значения SNMP устройства при этом не затрагиваются.
 
+### Карта сети
+
+Вкладка _Network_ в настройках экземпляра показывает, какое устройство подключено где, в виде графа или таблицы: роутер, коммутаторы под ним и каждое устройство у порта коммутатора или в Wi-Fi, с именем хоста, IP- и MAC-адресом и производителем. Устройства людей с вкладки _Presence_ отмечены, а устройство человека, которого сейчас нет, тоже выводится в списке. Вид такой же, как у топологии сети (mesh) в ioBroker.tr-064.
+
+Всё поступает по SNMP с настроенных устройств и считывается, когда открыта вкладка (каждые 30 секунд, пока она открыта):
+
+- ARP-таблица роутера называет устройства в LAN по их IP-адресу, а его DNS-сервер - по именам;
+- таблица адресов коммутатора TSW показывает, за каким портом было замечено устройство (BRIDGE-MIB). Устройство привязывается к тому порту, который видит меньше всего адресов, исключая порты, ведущие к роутеру, - поэтому цепочка роутер -> коммутатор -> коммутатор определяется правильно, а несколько устройств на одном порту означают неуправляемый коммутатор за ним;
+- Wi-Fi-станции роутера или точки доступа выводятся вместе с SSID.
+
+Устройство, которое одно на порту, получает имя порта, если у него нет имени хоста, поэтому назначение имён портов в WebUI коммутатора (_Port names_ ниже) называет и камеры. Устройство, о котором знает только ARP-кэш роутера, показывается как отключённое. Teltonika не передаёт по SNMP ни диапазон, ни уровень сигнала Wi-Fi-станции, поэтому они не отображаются. Тот же ответ доступен скриптам в виде сообщения `network`.
+
 ### Виджеты для диспетчера устройств
 
-Для адаптера _устройства_ зарегистрированы два компонента:
+Для адаптера _devices_ зарегистрированы три компонента:
 
 - **Устройства Teltonika** — каждый маршрутизатор и коммутатор экземпляра в виде отдельной ячейки: доступность, полоса, показывающая состояние соединения каждого порта, а для маршрутизатора — оператор, тип соединения и сигнал. При нажатии открывается полная информация, включая лицевую панель, цифровые входы и выходы, а также WAN-адреса.
 - **Порты Teltonika** — это лицевая панель отдельного устройства на отдельной плитке, отображающая параметры соединения, скорость, дуплекс и количество переданных байтов для каждого порта. Порты отображаются так, как они указаны на оборудовании: нечетные числа в верхнем ряду, четные — в нижнем, оптоволоконные кабели — в отдельной группе. Устройство выбирается из выпадающего списка, который заполняет адаптер, и щелчок по плитке открывает диалоговое окно с подробными сведениями для этого конкретного устройства.
+- **Teltonika person** - один человек из обнаружения присутствия, выбирается по имени, с фото или значком, текстами и цветами из настроек, с момента, когда он здесь, и последним приходом и уходом; нажатие открывает историю приходов и уходов.
 
 Маршрутизатор дополнительно отображает свои **WAN-интерфейсы** , поскольку mwan3 отслеживает их: имя, статус переключения при сбое (`online`, `standby`, `notracking`), включен ли интерфейс и как долго он активен. Обратите внимание, что столбец «Адрес» в веб-интерфейсе здесь не имеет аналога — по протоколу SNMP mwan3 сообщает хосты, которые он пингует для оценки соединения, а не адрес, который содержит интерфейс. Сами адреса находятся в `<device>.addresses` назван в честь сетевого устройства (`wan`, `qmimux0`) а не интерфейс mwan3 (`wan`, `mob1s1a1`).
 
@@ -151,16 +172,22 @@ SNMP не может связаться с PoE: устройства отвеч�
 
 ### Виджеты для vis-2
 
-Те же два представления доступны в виде набора виджетов для **vis-2** (набор _Teltonika_ ):
+Виды устройств и присутствие доступны как набор виджетов для **vis-2** (задайте _Teltonika_):
 
 - **Устройства Teltonika** — все устройства экземпляра, отображаемые в виде сводки (устройства в сети, полосы портов), в виде отдельной плитки для каждого устройства или с полной информацией о каждом устройстве прямо внутри виджета. Щелчок по сводке или плитке открывает диалоговое окно с подробной информацией.
 - **Порты Teltonika** — передняя панель одного устройства, выбранная из списка устройств экземпляра, или ее полная информация внутри виджета.
+- **Person** - один человек, выбирается по имени. Значок, картинку и текст для состояний «присутствует» и «отсутствует» можно выбрать произвольно, как и цвета. Виджет показывает, с какого времени человек дома или вне дома, когда он пришёл и ушёл в последний раз, суммы за сегодня и - если виджет достаточно высокий - последние приходы и уходы. Данные берутся из экземпляра истории (history, sql, influxdb), если он ведёт запись `present`, иначе - из состояния `history` адаптера. Кнопка в заголовке истории загружает приходы и уходы за выбранные дни в виде CSV-файла, который Excel открывает сразу (UTF-8, `;` в качестве разделителя, `,` в английском и китайском); опция _Show Excel export_ скрывает эту кнопку.
+- **Presence** - люди, при необходимости из одной группы, только присутствующие или присутствующие в первую очередь, с указанием, с какого времени они дома или вне дома, и количеством гостей.
 
 Переключение портов и PoE с помощью виджетов по умолчанию отключено и должно быть включено в настройках виджета.
 
 ### Веб-компоненты
 
-Четыре виджета vis-2 также существуют в виде веб-компонентов (`@iobroker/web-components`), указан в `common.webComponents` для таких хостов, как Aura, vis-2, admin и ioBroker.devices: `<iob-teltonika-devices>`, `<iob-teltonika-ports>`, `<iob-teltonika-person>` и `<iob-teltonika-presence>` Каждый из них представляет собой отдельный модуль в `admin/webcomponents/` Рядом с манифестом находится React, который предоставляется хостом. Он берет цвета темы хоста, подгоняет контент под предоставленный ему блок и ничего не пишет, пока хост находится в режиме редактирования. Человек выбирается в качестве канала. `teltonika.<n>.presence.persons.<name>`, а щелчок по нему отображает изменения в диалоговом окне хоста. Источники находятся в `src-webcomponents/` (`npm run build:wc`).
+Четыре виджета vis-2 существуют также как веб-компоненты (`@iobroker/web-components`), перечисленные в `common.webComponents`, для хостов вроде Aura, vis-2, admin и ioBroker.devices: `<iob-teltonika-devices>`, `<iob-teltonika-ports>`, `<iob-teltonika-person>` и `<iob-teltonika-presence>`. Каждый из них - один модуль в `admin/webcomponents/` рядом со своим манифестом; React поставляется хостом. Они берут цвета темы хоста, подгоняют содержимое под переданный им блок и ничего не записывают, пока хост находится в режиме редактирования. Человек выбирается как канал `teltonika.<n>.presence.persons.<name>`, а нажатие на него показывает приходы и уходы в диалоге хоста. Компонент person имеет тот же экспорт в Excel, что и виджет vis-2, - в его истории и в диалоге. Исходники находятся в `src-webcomponents/` (`npm run build:wc`).
+
+### Сообщения для скриптов и агентов искусственного интеллекта.
+
+Ответы `sendTo('teltonika.0', 'help', {})` на `{ help, commands }`: описание всех сообщений (`presence`, `teltonika:getDevices`, `teltonika:getWifiClients`, `network`, `scan`) и состояний для переключения (порты и PoE), написанное для ИИ-агентов (например, ioBroker.pi-agent) и авторов скриптов; `commands` перечисляет каждое сообщение с `write: true`, если оно что-либо меняет.
 
 ### Ловушки
 
@@ -174,8 +201,16 @@ SNMP не может связаться с PoE: устройства отвеч�
 -->
 
 ## Changelog
+### 1.4.1 (2026-12-12)
+* (@GermanBluefox) The widgets of the device manager no longer bring their own copies of React, MUI and gui-components: other widget plugins on the same page (e.g. ioBroker.flow) could pick those up and crashed with "Cannot read properties of null (reading 'useContext')". The widgets are now 275 kB instead of 8.3 MB
 
-### **WORK IN PROGRESS**
+### 1.4.0 (2026-12-10)
+* (@GermanBluefox) User and password of the MQTT server and the web login of every SNMP device can be taken from the central credential storage of ioBroker (Settings → Credentials). Requires admin 7.9.0 or newer
+* (@GermanBluefox) A router with a wrong MQTT login is reported once as a warning; its retries every few seconds are logged at debug level only, so they no longer flood the log
+* (@GermanBluefox) The channel of a person (`presence.persons.<name>`) shows the person as online or offline in the object tree of admin (`common.statusStates.onlineId`)
+* (@GermanBluefox) Widget "Person" (vis-2) and the web component `<iob-teltonika-person>`: the comings and goings can be exported as a CSV file for Excel, like in ioBroker.tr-064
+* (@GermanBluefox) Added the message "help": a description of all messages and switchable states for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
+* (@GermanBluefox) Added the tab "Network" to the instance settings: the router, the switches and every device at its switch port or in its Wi-Fi, as a graph or a table (ARP, BRIDGE-MIB and Wi-Fi stations over SNMP), like the mesh topology of ioBroker.tr-064; also as the message "network"
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
 
 ### 1.3.0 (2026-11-08)
@@ -189,20 +224,6 @@ SNMP не может связаться с PoE: устройства отвеч�
 
 ### 1.1.2 (2026-10-14)
 * (@GermanBluefox) The occupied ports - MQTT (TCP) and, if enabled, the SNMP trap receiver (UDP) - are reported to js-controller 8 (`registerUsedResource`)
-
-### 1.1.1 (2026-10-14)
-* (@GermanBluefox) Added presence detection like fb-checkpresence: a person with the MAC addresses of its devices and an optional group becomes `presence.persons.<name>` with present, last arrival and departure, since when, the sums of the day and the last comings and goings; groups, guests (by SSID) and unknown stations are summarised
-* (@GermanBluefox) Added the widgets "Person" (one person, chosen by name, with free icons, pictures, texts and colours, last arrival and departure and the comings and goings) and "Presence" (list of the persons) for vis-2, and "Teltonika person" for ioBroker.devices
-* (@GermanBluefox) Added the optional Wi-Fi client list, with the MAC address and SSID of every associated station as JSON
-* (@GermanBluefox) Added a button that fills the presence table from the devices currently connected to the routers, named after the host name the router knows or the manufacturer of the MAC address
-* (@GermanBluefox) Fixed the log being flooded with `received pubrel ... for unknown messageId`: a QoS 2 release is now always answered, which is what stops the router from repeating it
-* (@GermanBluefox) Removed the `retransmitInterval` and `retransmitCount` settings, which were read and never used, and gave an unreleased QoS 2 message an expiry instead of keeping it for the life of the connection
-* (@GermanBluefox) Fixed the build: the type declarations of net-snmp were missing, so 1.1.0 was never published
-
-### 1.0.1 (2026-09-23)
-* (iobroker-bot) Adapter requires node.js >= 22 now.
-* (@GermanBluefox) Added vis-2 widgets: overview of all devices and front panel of one device
-* (@GermanBluefox) Fixed the device manager widgets failing to load now and then with React error #527
 
 ## License
 
