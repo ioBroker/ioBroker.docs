@@ -250,12 +250,47 @@ function describeAdapter(publicDir: string, lang: Languages, slug: string): Page
     };
 }
 
+/**
+ * The first picture of a document, as a path below the site, or nothing.
+ *
+ * Until 12.12.2026 every documentation page sent the same default card as `og:image`, so a link
+ * to the page about the app showed the logo, not the app. Now the first picture of the document
+ * stands for it - the one the author put at the top. Only raster pictures in the document's own
+ * directory tree count: an SVG is not shown by the social fetchers, a badge or a picture on
+ * another host says nothing about the page, and `..` must not lead out of the language.
+ *
+ * @param source the markdown of the document
+ * @param lang the language of the document
+ * @param docPath the path of the document below the language
+ */
+function firstPicture(source: string, lang: Languages, docPath: string): string | undefined {
+    const body = source.replace(/^---[\s\S]*?\n---/, '');
+    const found =
+        /<img\b[^>]*\bsrc=["']([^"']+)["']/i.exec(body)?.[1] ?? /!\[[^\]]*\]\(\s*<?([^)\s>]+)/.exec(body)?.[1];
+    if (!found || /^[a-z]+:|^\/\/|^\//i.test(found) || !/\.(png|jpe?g|webp|gif)$/i.test(found)) {
+        return undefined;
+    }
+    const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(docPath), found));
+    if (resolved.startsWith('..')) {
+        return undefined;
+    }
+    return `/${lang}/${resolved}`;
+}
+
 function describeDocument(publicDir: string, lang: Languages, docPath: string): PageDescription {
+    const file = path.join(publicDir, lang, docPath);
+    let source = '';
+    try {
+        source = fs.readFileSync(file, 'utf8');
+    } catch {
+        // a document that is not there is answered as "not found" further on
+    }
     return {
         kind: 'document',
         title: documentTitle(publicDir, lang, docPath) || docPath.replace(/\.md$/i, ''),
         description: '',
-        file: path.join(publicDir, lang, docPath),
+        file,
+        image: source ? firstPicture(source, lang, docPath) : undefined,
     };
 }
 
@@ -884,7 +919,11 @@ export function renderPage(request: RenderRequest): RenderResult {
         `<meta data-prerender property="og:image" content="${escapeHtml(origin + picture)}">`,
         widePicture ? '<meta data-prerender property="og:image:width" content="1200">' : '',
         widePicture ? '<meta data-prerender property="og:image:height" content="630">' : '',
-        `<meta data-prerender name="twitter:card" content="${widePicture ? 'summary_large_image' : 'summary'}">`,
+        /*
+         * A picture out of a document is a screenshot or a diagram, not a square logo: it gets the
+         * large card too, only without a size, which is not known here.
+         */
+        `<meta data-prerender name="twitter:card" content="${widePicture || (ownPicture && page.kind === 'document') ? 'summary_large_image' : 'summary'}">`,
         indexable
             ? structuredData(
                   page.kind,

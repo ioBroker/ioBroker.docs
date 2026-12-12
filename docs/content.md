@@ -102,7 +102,7 @@
   * [Alexa Smarthome-Skill](cloud/alexasmart)
   * [Alexa Custom-Skill](cloud/alexacustom)
   * [Matter](cloud/matter)
-  * [en:App for Android and iOS;de:App für Android und iOS;ru:Приложение для Android и iOS;zh-cn:Android 和 iOS 应用](cloud/app)
+  * [en:ioBroker Visu app for iPhone and Android;de:ioBroker Visu App für iPhone und Android;ru:Приложение ioBroker Visu для iPhone и Android;zh-cn:ioBroker Visu 应用（iPhone 和 Android）](cloud/app)
 
 * en:Licenses;de:Lizenzen;ru:Лицензии;zh-cn:许可证
   * [en:Overview;de:Überblick;ru:Обзор;zh-cn:概览](licenses/README)
