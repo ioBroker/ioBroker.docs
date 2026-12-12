@@ -57,3 +57,24 @@ Falls Sie den Zugriff widerrufen möchten, löschen Sie einfach das Zugriffstoke
 
 ## ioBroker Screensaver: Google Fotos
 Der Adapter `ioBroker.screensaver` kann Fotos aus Google Fotos als Bilderrahmen und Bildschirmschoner zeigen (Google Photos Ambient API). Welche Daten er dafür verwendet, wo und wie lange sie gespeichert werden und wie Sie den Zugriff widerrufen, beschreibt die eigene [Datenschutzerklärung für Google Fotos](/policy/google-photos).
+
+## ioBroker für ChatGPT (Remote MCP)
+Das Plugin „ioBroker“ für ChatGPT verbindet ChatGPT über unseren Dienst mcp.iobroker.in mit Ihrer eigenen ioBroker-Installation. Der Dienst läuft bei Amazon Web Services (AWS) in der EU und leitet Anfragen nur weiter. Inhalte von Anfragen und Antworten, etwa Gerätezustände, Messwerte oder Schaltbefehle, werden nicht gespeichert.
+
+Gespeichert werden nur die Daten, die für die Anmeldung (OAuth) nötig sind:
+
+- **Anmeldung:** Sie melden sich mit Ihrem ioBroker.pro-Konto an. Ihr Passwort wird nur an den Anmeldedienst Amazon Cognito weitergegeben. Es wird nicht gespeichert und nicht an ChatGPT übermittelt.
+- **Anmeldevorgang:** Die Anmeldeanfrage wird höchstens 10 Minuten gespeichert, der Autorisierungscode höchstens 60 Sekunden. Danach werden beide automatisch gelöscht.
+- **Tokens:** ChatGPT erhält ein Zugriffstoken, das 1 Stunde gültig ist, und ein Aktualisierungstoken, das 30 Tage gültig ist. Das Zugriffstoken wird nirgends gespeichert. Das Aktualisierungstoken verwaltet Amazon Cognito; nach 30 Tagen verliert es seine Gültigkeit.
+- **Registrierte Anwendungen:** Gespeichert werden der Name und die Weiterleitungsadresse der Anwendung, zum Beispiel ChatGPT. Diese Einträge enthalten keine personenbezogenen Daten.
+- **Protokolle:** Anmeldeversuche mit E-Mail-Adresse und Ergebnis sowie Fehler bei der Weiterleitung werden protokolliert und nach 3 Tagen automatisch gelöscht. Passwörter, Tokens und Inhalte von Anfragen werden nicht protokolliert.
+
+### Keine Nutzung über das Plugin hinaus
+- **Zweck:** Wir verarbeiten die oben genannten Daten ausschließlich, um Sie anzumelden und die Anfragen von ChatGPT an Ihren ioBroker weiterzuleiten.
+- **Kein Tracking:** Die Anmeldeseite setzt keine Cookies und enthält keine Analyse- oder Tracking-Werkzeuge.
+- **Keine Werbung, kein Profiling, kein Verkauf:** Wir nutzen die Daten nicht für Werbung, erstellen keine Nutzerprofile und verkaufen keine Daten.
+- **Kein KI-Training:** Wir verwenden die Daten nicht zum Training von KI-Modellen.
+- **Weitergabe:** Die Daten gehen nur an Amazon Web Services (AWS) als Auftragsverarbeiter für den Betrieb des Dienstes (Hosting und Anmeldung). Eine sonstige Weitergabe an Dritte findet nicht statt.
+- **ChatGPT:** An ChatGPT gehen nur die Antworten auf die Anfragen, die ChatGPT in Ihrem Auftrag an Ihren ioBroker stellt. Was OpenAI mit Ihren Chats und diesen Antworten macht, regelt die [Datenschutzerklärung von OpenAI](https://openai.com/policies/privacy-policy).
+- **Ihre Installation:** Daten in Ihrem ioBroker, etwa Verläufe und Logs, bleiben in Ihrer Installation. Wie lange sie dort gespeichert werden und welche Aktionen ChatGPT ausführen darf, legen Sie selbst fest (im History-Adapter bzw. im MCP-Adapter).
+- **Verbindung trennen:** Entfernen Sie das Plugin in ChatGPT oder schalten Sie Remote im Adapter ioBroker.iot ab. Danach werden keine Anfragen mehr an Ihren ioBroker weitergeleitet.
