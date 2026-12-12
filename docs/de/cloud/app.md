@@ -145,6 +145,37 @@ Ein Skript, das auf diesen Datenpunkt reagiert, öffnet dann zum Beispiel die
 Tür. Alle Möglichkeiten beschreibt die
 [Dokumentation des iot-Adapters](/adapters/iot).
 
+## Die App aus ioBroker steuern
+
+Zeigt die App eine vis-2-Oberfläche, lässt sie sich aus ioBroker fernsteuern,
+etwa um bei einem Klingeln die Kameraseite zu öffnen. Dafür hat jedes Telefon
+eine eigene **Instanz-ID**; sie steht in den Einstellungen unter **Anwendung**.
+Gesteuert wird über drei Datenpunkte von vis-2:
+
+* `vis.0.control.instance`: die Instanz-ID des Telefons, oder `FFFFFFFF` für
+  alle Geräte,
+* `vis.0.control.data`: der Wert für den Befehl, etwa der Name einer Seite,
+* `vis.0.control.command`: der Befehl selbst. Erst wenn dieser Datenpunkt
+  geschrieben wird, führt die App den Befehl aus.
+
+Beispiel für den JavaScript-Adapter, das auf einem Telefon die Seite
+`Kamera` des Projekts `main` öffnet:
+
+```js
+setState('vis.0.control.instance', '5f.e5718');
+setState('vis.0.control.data', 'main/Kamera');
+setState('vis.0.control.command', 'changeView');
+```
+
+Weitere Befehle sind unter anderem `refresh` (Oberfläche neu laden), `alert`
+(Hinweisfenster), `dialog`, `popup` und `playSound`. Alle Befehle beschreibt
+die [Dokumentation von vis-2](/adapters/vis-2).
+
+Meldet die App unter **Sonstige** → **Telemetrie** Akkustand, Standort,
+Helligkeit oder Gerätename, legt ioBroker dafür eigene Datenpunkte unter
+`vis.0.<Gerätename>` an. Mit ihnen lässt sich zum Beispiel eine Anwesenheit
+erkennen oder ein Wandtablet an der Ladestation überwachen.
+
 ## Die Einstellungen im Überblick
 
 Die Einstellungen sind in fünf Bereiche geteilt. Oben wählen Sie das
@@ -197,8 +228,7 @@ Weitere Hinweise stehen in der FAQ
 **Ich habe noch die alte Android-App. Muss ich wechseln?**
 Ja. Die ältere App wird aus dem Play Store entfernt und nicht mehr
 weiterentwickelt. Installieren Sie die neue **ioBroker Visu** und richten Sie
-sie per QR-Code ein. Die Einstellungen der alten App beschreibt noch die Seite
-[Visu App (ältere Android-App)](/docs/viz/app.md).
+sie per QR-Code ein.
 
 ## Fehler melden
 

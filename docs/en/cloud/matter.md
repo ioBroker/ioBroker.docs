@@ -14,7 +14,7 @@ The [matter](/adapters/matter) adapter integrates Matter in both directions. It 
 
 ## What the adapter can do
 
-**Controller: Matter devices in ioBroker.** Matter-capable devices are paired directly with ioBroker and can be read and controlled there, locally and without a cloud. Devices connected via Wi-Fi, Ethernet and Thread are supported. Pairing is done through the admin or the [Visu App](/docs/viz/app.md), which can also use Bluetooth for this. A device that is already part of Apple Home or Google Home can additionally be paired with ioBroker.
+**Controller: Matter devices in ioBroker.** Matter-capable devices are paired directly with ioBroker and can be read and controlled there, locally and without a cloud. Devices connected via Wi-Fi, Ethernet and Thread are supported. Pairing is done through the admin or the [Visu App](/docs/cloud/app.md), which can also use Bluetooth for this. A device that is already part of Apple Home or Google Home can additionally be paired with ioBroker.
 
 **Bridge: ioBroker devices in other systems.** Devices from ioBroker, such as Zigbee lamps, Shelly switches or even virtual states, are made available by the adapter as Matter devices. Apple Home, Google Home or Alexa then see them like any other Matter device, likewise locally and without a cloud. A bridge can contain many devices and is the simplest way into another system.
 

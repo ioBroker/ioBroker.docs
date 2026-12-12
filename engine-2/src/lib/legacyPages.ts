@@ -68,6 +68,12 @@ export const LEGACY_PAGES: Record<string, string> = {
     '/download': '/installation',
     '/documentation': '/docs',
     '/dokumentation': '/docs',
+    /*
+     * Documentation pages that were merged into another one. The page about the old Android app
+     * (viz/app.md) described a program that is no longer in the stores; since 12.12.2026 the
+     * page about the current app ioBroker Visu says everything that still holds.
+     */
+    '/docs/viz/app.md': '/docs/cloud/app.md',
 };
 
 /**

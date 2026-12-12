@@ -22,7 +22,7 @@ auch auf einem Raspberry Pi. Der Adapter unterstützt die Matter-Spezifikation
 **Controller: Matter-Geräte in ioBroker.** Matterfähige Geräte werden direkt mit
 ioBroker gekoppelt und lassen sich dort lesen und steuern, lokal und ohne Cloud.
 Unterstützt werden Geräte über WLAN, Ethernet und Thread; gekoppelt wird über den
-Admin oder die [Visu App](/docs/viz/app.md), die dafür auch Bluetooth nutzen
+Admin oder die [Visu App](/docs/cloud/app.md), die dafür auch Bluetooth nutzen
 kann. Ein Gerät, das schon in Apple Home oder Google Home steckt, lässt sich
 zusätzlich mit ioBroker koppeln.
 
