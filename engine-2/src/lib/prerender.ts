@@ -467,8 +467,8 @@ const markdown = unified()
     .use(rehypeSanitize)
     .use(rehypeStringify);
 
-/** The document as HTML - anything unsafe in it is dropped */
-function toHtml(source: string): string {
+/** The document as HTML - anything unsafe in it is dropped. Also used by `staticPolicy.ts` */
+export function toHtml(source: string): string {
     try {
         return String(markdown.processSync(source));
     } catch {
