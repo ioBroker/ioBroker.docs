@@ -7,6 +7,7 @@ import { useScrollProgress } from '../../hooks/useScrollProgress';
 import { PlatformSection } from './sections/PlatformSection/PlatformSection';
 import { TemplatesSection } from './sections/TemplatesSection/TemplatesSection';
 import { DemoSection } from './sections/DemoSection/DemoSection';
+import { AppSection } from './sections/AppSection/AppSection';
 import { BenefitsSection } from './sections/BenefitsSection/BenefitsSection';
 import { FaqSection } from './sections/FaqSection/FaqSection';
 import { AdaptersSection } from './sections/AdaptersSection/AdaptersSection';
@@ -34,6 +35,7 @@ export const HomePage: React.FC = () => {
             />
             <PlatformSection />
             <TemplatesSection />
+            <AppSection />
             <DemoSection />
             <AdaptersSection />
             <BenefitsSection />

@@ -37,6 +37,13 @@ import {
  * The site itself and who is behind it stand on the start page; every other kind of page says
  * what it is and where it sits in the site.
  */
+/** one sentence about the app ioBroker Visu for the structured data of the home page */
+const VISU_APP_DESCRIPTION: Partial<Record<Languages, string>> = {
+    de: 'Die offizielle, kostenlose App von ioBroker für iPhone, iPad und Android: vis-2, Aura und der Devices-Adapter im Vollbild, zu Hause direkt und unterwegs über die Cloud, mit Push-Nachrichten und Einrichtung per QR-Code.',
+    en: 'The official, free app of ioBroker for iPhone, iPad and Android: vis-2, Aura and the Devices adapter full screen, directly at home and through the cloud on the road, with push notifications and setup by QR code.',
+    ru: 'Официальное бесплатное приложение ioBroker для iPhone, iPad и Android: vis-2, Aura и адаптер Devices на весь экран, дома напрямую и вне дома через облако, с push-уведомлениями и настройкой по QR-коду.',
+};
+
 function structuredData(
     kind: PageKind,
     route: string,
@@ -88,6 +95,25 @@ function structuredData(
                 },
                 'query-input': 'required name=search_term_string',
             },
+        });
+        // the app ioBroker Visu, which the home page presents in its own section (`AppSection`)
+        blocks.push({
+            '@context': 'https://schema.org',
+            '@type': 'MobileApplication',
+            name: 'ioBroker Visu',
+            description: VISU_APP_DESCRIPTION[lang] || VISU_APP_DESCRIPTION.en,
+            url: `${origin}${withLanguage('/docs/cloud/app.md', lang)}`,
+            operatingSystem: 'iOS, iPadOS, Android 8.0+',
+            applicationCategory: 'LifestyleApplication',
+            applicationSubCategory: 'Smart home',
+            screenshot: `${origin}/app/iobroker-visu-app-iphone.webp`,
+            inLanguage: ['de', 'en', 'ru'],
+            installUrl: [
+                'https://apps.apple.com/app/iobroker-visu/id1673095774',
+                'https://play.google.com/store/apps/details?id=com.iobroker.visu',
+            ],
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+            publisher,
         });
     } else if (kind === 'adapter') {
         const adapter = entry as (JsonPage & { latestVersion?: string }) | undefined;

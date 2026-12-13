@@ -261,6 +261,44 @@
             "pause": "Pause carousel",
             "play": "Play carousel"
         },
+        "app": {
+            "label": "App for iPhone and Android",
+            "title1": "Your smart home in your pocket.",
+            "title2": "The ioBroker Visu app.",
+            "lead": "ioBroker Visu is the official, free app of ioBroker. It shows your visualisation from vis-2, Aura or the Devices adapter full screen on phone and tablet: directly over Wi-Fi at home, automatically through the cloud when you are away.",
+            "appStore": "App Store",
+            "googlePlay": "Google Play",
+            "facts": "Free · iPhone, iPad and Android 8.0 or newer · English, German and Russian · remote access with the remote access licence",
+            "imageAlt": "ioBroker Visu app on three iPhones: start page of the Devices adapter, living room with lights and shutters, and the choice of visualisation with vis-2, Devices, Aura and more",
+            "features": {
+                "viz": {
+                    "title": "Every visualisation in one app",
+                    "text": "vis-2, Aura, Devices, 3D Home or an address of your own, full screen and without a browser around it. Several interfaces sit side by side as tabs."
+                },
+                "qr": {
+                    "title": "Set up with a QR code",
+                    "text": "Address, project and credentials arrive in the app with one scan instead of being typed on the phone."
+                },
+                "remote": {
+                    "title": "At home and on the road",
+                    "text": "On your own Wi-Fi the app connects directly, elsewhere through the cloud. No open port in the router and no logging in again."
+                },
+                "push": {
+                    "title": "Push notifications",
+                    "text": "\"Washing machine done\" or \"Bathroom window open\" straight to the phone, with answer buttons such as \"Open door\" if you like."
+                },
+                "wall": {
+                    "title": "Wall tablet and kiosk",
+                    "text": "Keep the display awake or dim it, return to the start page after a pause, microphone and camera for the door intercom."
+                },
+                "projects": {
+                    "title": "Several homes, one phone",
+                    "text": "House, holiday flat and boat as separate projects. With an export a second phone is set up in seconds, protected by Face ID or fingerprint."
+                }
+            },
+            "android": "On Android as well: home screen widgets, control like a Fully Kiosk Browser, AirPlay speaker and Bluetooth receiver for ioBroker.ble.",
+            "more": "All about the app"
+        },
         "demo": {
             "label": "WHAT CAN I DO WITH IT?",
             "title1": "From the first click to",

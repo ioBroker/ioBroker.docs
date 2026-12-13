@@ -261,6 +261,44 @@
             "pause": "Karussell anhalten",
             "play": "Karussell abspielen"
         },
+        "app": {
+            "label": "App für iPhone und Android",
+            "title1": "Ihr Smart Home in der Tasche.",
+            "title2": "Die ioBroker Visu App.",
+            "lead": "ioBroker Visu ist die offizielle, kostenlose App von ioBroker. Sie zeigt Ihre Visualisierung aus vis-2, Aura oder dem Devices-Adapter im Vollbild auf Telefon und Tablet: zu Hause direkt über das WLAN, unterwegs automatisch über die Cloud.",
+            "appStore": "App Store",
+            "googlePlay": "Google Play",
+            "facts": "Kostenlos · iPhone, iPad und Android ab 8.0 · Deutsch, Englisch und Russisch · für unterwegs mit der Fernzugriff-Lizenz",
+            "imageAlt": "ioBroker Visu App auf drei iPhones: Startseite des Devices-Adapters, Wohnzimmer mit Lichtern und Rollläden und die Auswahl der Visualisierung mit vis-2, Devices, Aura und weiteren",
+            "features": {
+                "viz": {
+                    "title": "Alle Visualisierungen in einer App",
+                    "text": "vis-2, Aura, Devices, 3D Home oder eine eigene Adresse, im Vollbild und ohne Browser drumherum. Mehrere Oberflächen stehen als Tabs nebeneinander."
+                },
+                "qr": {
+                    "title": "Eingerichtet per QR-Code",
+                    "text": "Adresse, Projekt und Zugangsdaten kommen mit einem Scan in die App, statt sie auf dem Telefon einzutippen."
+                },
+                "remote": {
+                    "title": "Zu Hause und unterwegs",
+                    "text": "Im eigenen WLAN verbindet sich die App direkt, außerhalb über die Cloud. Ohne offenen Port im Router und ohne erneute Anmeldung."
+                },
+                "push": {
+                    "title": "Push-Nachrichten",
+                    "text": "„Waschmaschine fertig“ oder „Fenster im Bad offen“ direkt aufs Telefon, auf Wunsch mit Antwort-Buttons wie „Tür öffnen“."
+                },
+                "wall": {
+                    "title": "Wandtablet und Kiosk",
+                    "text": "Display wach halten oder dimmen, nach einer Pause zur Startseite zurück, Mikrofon und Kamera für die Türsprechanlage."
+                },
+                "projects": {
+                    "title": "Mehrere Häuser, ein Telefon",
+                    "text": "Haus, Ferienwohnung und Boot als eigene Projekte. Per Export ist ein zweites Telefon in Sekunden eingerichtet, geschützt per Face ID oder Fingerabdruck."
+                }
+            },
+            "android": "Zusätzlich unter Android: Widgets auf dem Startbildschirm, Steuerung wie ein Fully Kiosk Browser, AirPlay-Lautsprecher und Bluetooth-Empfänger für ioBroker.ble.",
+            "more": "Alles über die App"
+        },
         "demo": {
             "label": "WAS KANN ICH DAMIT MACHEN?",
             "title1": "Vom ersten Klick bis zur",
