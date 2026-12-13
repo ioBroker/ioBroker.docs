@@ -262,6 +262,10 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.evc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Schimi1983) Settings: the Zendure hint shows both ways as a list and links to maxclaudi's forum thread for the own broker.
+
 ### 0.6.2 (2026-12-12)
 
 - (Schimi1983) Fixed: false warning "reacts clearly slower than at its self test" during large power steps (e.g. grid charging at full power) - devices ramp such steps, so only steps of a size similar to the self test are compared now.

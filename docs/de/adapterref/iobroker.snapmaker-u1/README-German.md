@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.snapmaker-u1/README-German.md
 title: ioBroker.snapmaker-u1
-hash: H5BpadYjUzKP7DNVIc9vQJPjyQ0a/41O23bokPo6FcE=
+hash: BEdxNeqd8H9ymD8YT0SECvflm8DJrblrcYeEa8YeelQ=
 ---
 ![Logo](../../../en/adapterref/iobroker.snapmaker-u1/admin/snapmaker-u1.png)
 
@@ -69,15 +69,16 @@ Die Makros werden anhand [der PAXX12-AFC-Lite-Konfiguration](https://github.com/
 
 ## Wichtige Datenpunktgruppen
 
-| Gruppe                                 | Inhalt                                                                      |
-| -------------------------------------- | --------------------------------------------------------------------------- |
-| `info.connection` / `printer.info.*`   | Verbindung, Hostname, Firmware, Klippy-Status und Fehler.                   |
-| `printer.job.*`                        | Datei, Zeiten, ETA, Slicer, Schichten, Meldungen, Fortschritt und Vorschau. |
-| `printer.motion.*`                     | Position, Bewegungsgrenzen, Geschwindigkeit sowie Speed-/Flow-Faktor.       |
-| `printer.tools.*` / `printer.bed.*`    | Temperaturen, Sollwerte, Leistung und erweiterte Extruderdaten.             |
-| `printer.fans.*` / `printer.sensors.*` | Dynamisch erkannte schreibgeschützte Lüfter-/RPM- und Sensorwerte.          |
-| `printer.afc.*` / `printer.spoolman.*` | AFC-Lanes, Fehler und Spoolman-Metadaten.                                   |
-| `printer.control.*`                    | Abgesicherte PAXX12-Steuerungen und deren Diagnosen.                        |
+| Gruppe                                 | Inhalt                                                                                                                                                                    |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `info.connection` / `printer.info.*`   | Verbindung, Hostname, Firmware, Klippy-Status und Fehler.                                                                                                                 |
+| `printer.info.unreachable`             | Schreibgeschütztes Gegenstück zu `info.connection`: `true`, wenn die Moonraker-Verbindungsprüfung nicht erfolgreich war. Die Klipper-Bereitschaft wird separat angezeigt. |
+| `printer.job.*`                        | Datei, Zeiten, ETA, Slicer, Schichten, Meldungen, Fortschritt und Vorschau.                                                                                               |
+| `printer.motion.*`                     | Position, Bewegungsgrenzen, Geschwindigkeit sowie Speed-/Flow-Faktor.                                                                                                     |
+| `printer.tools.*` / `printer.bed.*`    | Temperaturen, Sollwerte, Leistung und erweiterte Extruderdaten.                                                                                                           |
+| `printer.fans.*` / `printer.sensors.*` | Dynamisch erkannte schreibgeschützte Lüfter-/RPM- und Sensorwerte.                                                                                                        |
+| `printer.afc.*` / `printer.spoolman.*` | AFC-Lanes, Fehler und Spoolman-Metadaten.                                                                                                                                 |
+| `printer.control.*`                    | Abgesicherte PAXX12-Steuerungen und deren Diagnosen.                                                                                                                      |
 
 ## Entwicklung
 

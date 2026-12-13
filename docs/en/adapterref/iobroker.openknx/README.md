@@ -334,6 +334,15 @@ Yes. KNX IP Secure tunneling is supported via .knxkeys keyfile or password.
 
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22.19.0 now
+- fix writing object DPTs (e.g. DPT232 RGB) passed as JSON string, also for Direct Link and read responses (#789)
+- do not send or acknowledge a value that cannot be encoded for the DPT
+- Direct Link: read responses use the convert expression, a failing expression no longer sends the original value
+- read responses keep string DPT values verbatim
+- DPT24 (variable-length text) is handled as string DPT
+- read requests are sent regardless of the state value
+- TunnelTCP works without KNX Secure (plain TCP)
+- warn when the KNX interface does not confirm a telegram, check the connection right away after a missing confirmation or a stuck send queue
+- update dependencies
 
 <!--
   Placeholder for the next version (at the beginning of the line):

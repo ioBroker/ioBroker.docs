@@ -64,6 +64,15 @@ For reports, include the adapter version, robot model, cleaning mode, whether th
 Developer setup and testing instructions are available in [DEVELOPMENT.md](/#/docs/adapterref/iobroker.ecovacs-deebot2/DEVELOPMENT.md).
 
 ## Changelog
+### 0.10.124 (2026-12-13)
+
+- Add configurable extended map diagnostics in the adapter settings.
+- Keep diagnostics disabled by default.
+- Preserve support for ECOVACS_MAP_DIAGNOSTICS=1.
+- Improve privacy-conscious map event and room contour diagnostics.
+- Preserve map retries after empty MapDataObject responses.
+- Extend automated tests for diagnostic configuration.
+
 ### 0.10.123 (2026-12-11)
 
 - Fix MQTT disconnect handling during adapter shutdown and restart.

@@ -7,7 +7,8 @@ chapters: {"pages":{"en/adapterref/iobroker.openepaperlink/README.md":{"title":{
 
 A layout describes what a tag shows: texts, values from states, shapes, symbols, images and charts. You design it in the
 tab **Layouts** of the instance settings. Every layout is saved as a JSON file in the file storage
-`openepaperlink.0.layouts`.
+`openepaperlink.0.layouts`. You find the layout files in the admin in the tab **Files**. In the tab **Objects**,
+`openepaperlink.0.layouts` only appears as a folder without a value; this is not an error.
 
 ![Layout editor with a text element selected](../../docs/images/en/editor.png)
 
@@ -69,9 +70,13 @@ of the tag.
 
 ## Test values, live values and target tag
 
+The editor starts with **live values**. Your choice stays when you switch between layouts; when you open the editor
+again, it starts with live values again. For templates without reachable states, for example fresh from the library,
+switch to **test values**; otherwise the preview shows notes about missing states.
+
 - **Test values:** the preview uses the values that you enter under the properties in the area "Test values", or the test
   values of a template from the library. States then show 01.01.1970 as the time stamp.
-- **Live values:** the preview reads the real states.
+- **Live values:** the preview reads the real states. Parameters (`param.*`) keep using their test values.
 - **Target tag:** size, colours and firmware of the tag and of its drawing AP decide the preview and the traffic light.
   Without a target tag, some limits cannot be checked.
 - **Send to the tag** sends the saved version of the layout to the target tag at once, even if nothing has changed.

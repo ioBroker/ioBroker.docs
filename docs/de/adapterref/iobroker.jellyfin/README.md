@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.jellyfin/README.md
 title: ioBroker.jellyfin
-hash: g1kG8wvVteDhEsaSZ9iyKLM3T4WnINTW0GREIjqvzR0=
+hash: 8Dx+OJ69f69Xsedwuzt64EkkpppwU/eeIsBtPDMTmRI=
 ---
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.jellyfin.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.jellyfin.svg)
@@ -57,7 +57,7 @@ Jedes Gerät hat drei Ordner:
 
 | Ordner    | Inhalt                                                                                                                                                                                                                                 |
 | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `info`    | Name, App, Benutzer, ob es verbunden ist (`reachable`) und ob es gerade Befehle annimmt (`remoteControl`)                                                                                                                              |
+| `info`    | Name, App, Benutzer, ob sie verbunden ist (`reachable`, und das Gegenteil `unreachable`) und ob sie gerade Befehle annimmt (`remoteControl`)                                                                                           |
 | `media`   | was gerade läuft: `state` (`play` / `pause` / `stop`), `title`, `series`, `season`, `episode`, `artist`, `album`, `cover`, `elapsed`, `duration` - und die Werte, die Sie ändern können: `seek`, `volume`, `mute`, `repeat`, `shuffle` |
 | `command` | Schaltflächen (`play`, `pause`, `playPause`, `stop`, `next`, `previous`, `forward`, `rewind`, `volumeUp`, `volumeDown`, `toggleMute`) und Textfelder, um etwas zu starten oder eine Nachricht anzuzeigen                               |
 
@@ -172,6 +172,7 @@ Etwas anderes? Bitte eröffnen Sie ein [Issue](https://github.com/Schimi1983/ioB
 | `info.client` / `info.version`                                                                                                           | Zeichenkette    | lesen           | App und Version                                                                                                            |
 | `info.user`                                                                                                                              | Zeichenkette    | lesen           | Jellyfin-Nutzer                                                                                                            |
 | `info.reachable`                                                                                                                         | boolescher Wert | lesen           | Eine Sitzung ist auf dem Server vorhanden.                                                                                 |
+| `info.unreachable`                                                                                                                       | boolescher Wert | lesen           | Gegenteil von `info.reachable` (für vis-, iot- und device-Listen)                                                          |
 | `info.remoteControl`                                                                                                                     | boolescher Wert | lesen           | Die Sitzung nimmt jetzt Befehle entgegen.                                                                                  |
 | `info.lastActivity`                                                                                                                      | Nummer          | lesen           | letzte Aktivität (Zeitstempel in ms)                                                                                       |
 | `media.state`                                                                                                                            | Zeichenkette    | lesen           | `play`, `pause`, `stop`                                                                                                    |
@@ -241,6 +242,10 @@ Jellyfin ist ein freies Softwareprojekt. Dieser Adapter steht in keiner Verbindu
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.4.0 (2026-12-12)
+
+- (Schimi1983) New state `info.unreachable` per device (opposite of `info.reachable`), so vis, iot and device lists detect offline devices (closes #14)
+
 ### 0.3.1 (2026-11-30)
 
 - (Schimi1983) Playlists on DLNA speakers did not start (server answered 400, the DLNA session has no user) – the playlist is now read as its owner
@@ -264,11 +269,6 @@ Jellyfin ist ein freies Softwareprojekt. Dieser Adapter steht in keiner Verbindu
 ### 0.1.7 (2026-11-20)
 
 - (Schimi1983) The elapsed time (`media.elapsed`, `media.seek`) now counts on every second while playing, instead of jumping with each report of the server
-
-### 0.1.6 (2026-11-16)
-
-- (Schimi) Outdated value lists of states are replaced without `setObject()` (repository checker S5054)
-- (Schimi) Errors while marking devices as not connected after a lost connection are logged instead of being swallowed
 
 ## License
 

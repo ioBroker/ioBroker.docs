@@ -23,21 +23,37 @@ or Philips. All brand and product names are trademarks or registered trademarks 
 Reference to a company or a product name does not imply approval or recommendation of 
 that company or product to the exclusion of others.
 
+## Setup
+
+The native configuration requires **ioBroker Admin 7.6.20 or newer**.
+
+1. In the WiZ app, select the home and enable **Local communication** under **Settings → Security**. For unsigned control, allow **All controls**. **Only verified controls** requires signing for writes.
+2. Reserve an IPv4 address for each lamp in your router. Open the instance configuration in ioBroker and add each lamp manually under **Devices**. You can also use a hostname that resolves to IPv4 from the adapter host. Use one address per lamp. The form checks for repeated addresses and equivalent hostname spelling. DNS aliases for the same lamp can still look like different entries.
+3. New instances listen on all IPv4 interfaces (`0.0.0.0`), poll every 30 seconds, and leave push registration off. Save and start the instance. Existing instances keep their configured values, including their push registration setting.
+4. To check a lamp, open its device editor and select **Test UDP connection**. It uses the address currently in that device row, including unsaved edits, and the instance's **saved** bind address. Save and apply bind changes before testing them. The test sends one read-only `getPilot` to UDP 38899 from a separate ephemeral port and waits up to 2.5 seconds, including address resolution. A matching reply confirms reachability from the adapter process. It leaves the lamp and adapter states untouched and cannot verify signed writes. Legacy replies can omit the request ID, so the test also checks the source IP, source port and reply method. Start a stopped instance in **Admin → Instances** to run this test.
+
+### Connection and push updates
+
+- In **Connection**, leave the wildcard bind unless the adapter needs to use a specific local interface. The running instance lists its own IPv4 interfaces, including on a remote ioBroker host or inside a container. Choose the interface that reaches the lamps or enter the bind address manually. Selecting an interface fills the form so you can review or override the values before saving.
+- To use push updates, enable **Register devices for push updates**. Choose an interface or manually set the IPv4 address and MAC the lamps should use (12 hexadecimal digits, with or without colon separators). A Docker bridge may expose only container addresses. For NAT or bridged containers, enter the reachable advertised IPv4/MAC, forward inbound UDP 38900 to the adapter, and bind to a local address inside the container or to `0.0.0.0`. Keep push off if the lamps cannot route back to the adapter.
+- Allow UDP 38899 to the lamps and replies from them, including to the temporary port used by the test. For push, also allow inbound UDP 38900 to the adapter. Check VLAN routing, Wi-Fi client isolation and firewalls on the host that runs the adapter.
+- Set the polling interval to `0` to disable periodic polling. The adapter can still send startup reads. **Advanced** contains the online-state expiry and signed reply clock skew tolerance.
+
 ## WiZ verified local control
 
 For devices that require signed UDP writes, configure the signing key for their WiZ home:
 
 1. In the WiZ app, select the home and open **Settings → Integrations → Local integrations**. Generate the home export link and open it in your own browser to download the JSON. The link expires after 15 minutes. Local communication must be enabled under the home's **Security** settings. You can keep **Only verified controls** enabled for devices that support signing. [WiZ Local integrations help](https://faq.wizconnected.com/hc/en/7-wiz-v2/faq/1178-local-integrations/)
 2. Open the downloaded JSON locally and copy only the value of `udp_signing_key`, exactly 32 hexadecimal characters. Keep the export link, JSON and key private. Never include them in logs, screenshots or support requests.
-3. In the ioBroker instance's **Main settings**, paste the key into **WiZ home 1 UDP signing key**. In the device address table, select **WiZ home 1** under **UDP signing** for each device that needs signed writes using that key. Save the settings and keep the ioBroker host clock synchronized, for example with NTP.
+3. In the ioBroker instance's **Devices** tab, paste the key into **WiZ home 1 UDP signing key**. In the device editor, select **WiZ home 1** under **UDP signing** for each device that needs signed writes using that key. Save the settings and keep the ioBroker host clock synchronized, for example with NTP.
 
-Existing devices and rows set to **Unsigned** use legacy writes. For a second WiZ home, use the second password field and select **WiZ home 2** for its devices. Each device address should appear once. Both keys use ioBroker's encrypted and protected native settings. The device table stores only the home selection. For more than two homes, use additional instances on separate hosts or bind each instance to a distinct local IPv4 address. Every instance binds UDP ports 38899 and 38900, and a wildcard bind (`0.0.0.0`) conflicts with other instances on the same host.
+Existing devices and rows set to **Unsigned** use legacy writes. For a second WiZ home, use the second password field and select **WiZ home 2** for its devices. Each device address should appear once. Both keys use ioBroker's encrypted and protected native settings. Each device row stores only the home selection. For more than two homes, use additional instances on separate hosts or bind each instance to a distinct local IPv4 address. Every instance binds UDP ports 38899 and 38900, and a wildcard bind (`0.0.0.0`) conflicts with other instances on the same host.
 
 Signing applies to `setPilot`. Reads and registration use their existing UDP format. Each send attempt generates a fresh signature. A signed write completes only when the adapter verifies the HMAC over the reply's compact `result` or `error` object. An authenticated rejection stops retries. If the home key is wrong, even the bulb's rejection may fail verification. Check the selected home, key, firmware and host clock when diagnosing timeouts or rejections. Retries always use signing. [pywizlight signing reference](https://github.com/sbidy/pywizlight/pull/216) · [Firmware and reply format](https://github.com/sbidy/pywizlight/issues/213)
 
 Signed writes omit the request ID and run one at a time per device. After retries or exhaustion of a write that sent a datagram, the adapter waits one second before sending the next write so delayed replies can drain.
 
-In the instance's **Main settings**, **Signed reply clock skew tolerance (s)** controls how many whole seconds a bulb timestamp may be older than the command's first send. The default is **60 seconds** for new instances and existing configurations without the setting. Invalid saved values also fall back to 60 seconds. A value of `0` permits same-second and later timestamps only. The adapter warns for each authenticated reply it discards for exceeding the tolerance, with the measured difference, the configured tolerance, and a hint to check time synchronization and instance settings. A higher tolerance accommodates bulbs with slower clocks and widens the window in which a delayed or replayed authenticated reply can match a later write.
+In the instance's **Advanced** tab, **Signed reply clock skew tolerance (s)** controls how many whole seconds a bulb timestamp may be older than the command's first send. The default is **60 seconds** for new instances and existing configurations without the setting. Invalid saved values also fall back to 60 seconds. A value of `0` permits same-second and later timestamps only. The adapter warns for each authenticated reply it discards for exceeding the tolerance, with the measured difference, the configured tolerance, and a hint to check time synchronization and instance settings. A higher tolerance accommodates bulbs with slower clocks and widens the window in which a delayed or replayed authenticated reply can match a later write.
 
 The queue holds up to 16 commands per device, including the active write. A pending slider update can replace the adjacent pending update for the same control. Waiting commands expire individually after 10 seconds. A dependent command is skipped if its preceding color or scene command failed or expired. At capacity, a new power-off command can displace the last waiting command. The active write keeps its position.
 
@@ -111,16 +127,13 @@ poll from marking the device offline. Command and protocol failures retain
 their diagnostic logging.
 
 ## Changelog
-### **WORK IN PROGRESS**
-- (disaster123) Added optional HMAC-signed local control for newer WiZ firmware, with protected signing keys and per-device home selection.
-- (disaster123) Improved UDP response diagnostics and handling of device rejections, missing request IDs and false offline states.
-- (disaster123) Added ordered signed writes and state readback, including switching between white and RGB modes using individual color channels.
-- (disaster123) Reduced WiZ startup log noise and accepted validated status pushes from unexpected UDP ports. (#153)
-- (disaster123) Fixed signed WiZ scene exits through individual RGB and white channel writes and the Color (scene 0) control. (#156)
-- (disaster123) Kept active scenes running on all-zero channel edits and refreshed reported states after signed color rejections. (#156)
-- (disaster123) Preserved remembered static RGB when leaving a signed WiZ scene through a white channel edit. (#156)
-- (disaster123) Log one periodic status polling warning per device outage and an info message on recovery. (#158)
-- (disaster123) Removed the upper limit on scene IDs for new and existing devices so they can use scenes such as 201. (#160)
+### 2.0.0 (2026-12-12)
+
+- (disaster123) **Upgrade:** Instance settings move to native JSON Config in ioBroker Admin 7.6.20 or newer. Existing device addresses and connection settings carry over. New instances poll every 30 seconds with push registration disabled. Enable it under **Connection** if you rely on push updates, for example when recreating an instance. The setup includes adapter-host interface selection, localized validation and a read-only UDP connection test. (#166)
+- (disaster123) Added optional signed local writes for WiZ devices that require verified controls. In **Devices**, enter the UDP signing key for the device's WiZ home and select that home in the device row. Device rows without a signing selection default to **Unsigned**. Signed writes run in order, verify device replies, and use configurable reply clock tolerance and color state readback. (#151, #154)
+- (disaster123) Individual RGB and white channel controls can switch signed lamps from scenes to static colors. A single RGB channel edit can also switch a signed lamp from white to static RGB. **Color (scene 0)** restores a static setting or uses a fallback color, and all-zero channel edits leave an active scene running. Mixed-color scene exits that restore remembered RGB still await physical lamp verification. (#156)
+- (disaster123) Improved matching for legacy UDP replies without request IDs and handling for device rejections and validated status pushes. Periodic polling logs one warning per device outage and an info message on recovery. (#147, #153, #158)
+- (disaster123) Removed the scene ID upper limit for new and existing device states, enabling scenes such as 201. (#160)
 
 ### 1.0.2 (2026-09-13)
 - (disaster123) Hue changes now preserve the current saturation and brightness.
@@ -138,9 +151,6 @@ their diagnostic logging.
   to automatically support new devices without the need to get added
 
 ### 0.4.5 (2025-04-21)
-* fix minimum deps
-
-### 0.4.4 (2025-04-21)
 * fix minimum deps
 
 ## License

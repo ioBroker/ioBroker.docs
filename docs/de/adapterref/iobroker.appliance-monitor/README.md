@@ -78,7 +78,10 @@ Die Einstellungen haben sechs Reiter. Für den Anfang reichen zwei davon.
 3. **Leistung (W)**: den Leistungs-Datenpunkt der Steckdose wählen, z. B. `hm-rpc.1.<Seriennr>.6.POWER`.
 4. Speichern. Danach zeigt der Adapter unter den leeren Feldern **Energiezähler**, **Schalt-Datenpunkt** und
    **Erreichbarkeit** passende Datenpunkte derselben Steckdose an („💡 gefunden: …“). **Einfügen** übernimmt einen,
-   **💡 Alle Vorschläge übernehmen** alle auf einmal.
+   **💡 Alle Vorschläge übernehmen** alle auf einmal. Gesucht wird nur in der Nähe des Leistungs-Datenpunkts: in seinem
+   Ordner, dann einen Ordner höher (dort nur Datenpunkte, deren Name den Gerätenamen enthält, z. B. `Schalter-Trockner`;
+   liegt die Leistung in einem Kanal wie `hm-rpc.1.<Seriennr>.6` oder `shelly.0.<id>.Relay0`, zählt das ganze Gerät).
+   Einem Alias folgt der Adapter auch zu seinem Ziel-Gerät. Passt nichts, bleibt das Feld leer: dann von Hand wählen.
 5. Unter **Meldungen** ankreuzen, welche Ereignisse gesprochen (🔊) und welche geschrieben (💬) werden.
 
 **Reiter Allgemein**: den **Strompreis pro kWh** eintragen, sonst sind die Kosten immer 0. Die Währung kommt aus
@@ -823,10 +826,14 @@ Bauen, Tests und Veröffentlichen beschreibt [DEVELOPMENT.md](https://github.com
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.3.10
 
 - Compact mode allowed (the adapter can run inside the js-controller process)
 - Type checking of the JavaScript sources with TypeScript (`npm run check`, also in GitHub Actions); typed adapter settings
+- Datapoint suggestions (energy meter, switch, reachability) search only next to the power datapoint: its folder, then one
+  folder up with the device name in the datapoint name; aliases are followed to their target device. Deeply nested
+  structures (e.g. `alias.0.House.Floor.Room.Dryer.Power`) no longer get datapoints of other devices suggested; if nothing
+  fits, the hint says so
 
 ### 0.3.9
 

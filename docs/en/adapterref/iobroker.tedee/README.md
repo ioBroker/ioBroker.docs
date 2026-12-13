@@ -323,8 +323,9 @@ Webhooks: the adapter starts a small web server (port 29170 or the next free por
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.0.6 (2026-12-13)
 
+- (Schimi1983) Source code converted to TypeScript (no change for users)
 - (Schimi1983) A command refused by the lock (e.g. already locked, lock busy, pull spring switched off) is logged as one clear warning instead of two error lines (Bridge API 1.21)
 
 ### 1.0.5 (2026-12-04)

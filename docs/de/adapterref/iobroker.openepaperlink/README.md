@@ -99,6 +99,11 @@ Emotion, clsx, opentype.js und die Module-Federation-Laufzeit (alle MIT-Lizenz),
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.6.1 (2026-12-13)
+- (bimmi) fix: the layout editor opens with live values; test values stay one click away and still apply to parameters
+- (bimmi) fix: user guide: start of the editor with live values, where the layout files are shown in the admin, and the message for an assigned layout that no longer exists
+- (bimmi) fix: new contact address of the author
+
 ### 0.6.0 (2026-12-12)
 - (bimmi) new: states `aps.<key>.info.unreachable` and `tags.<MAC>.status.unreachable` with role `indicator.maintenance.unreach`, always the opposite of `info.online` and `status.available` (both unchanged); existing tags and access points get them at the start of the instance
 - (bimmi) change: the link "Guide: AI picture" in the instance settings opens the chapter of the user guide; the short section in the README is gone
@@ -116,19 +121,12 @@ Emotion, clsx, opentype.js und die Module-Federation-Laufzeit (alle MIT-Lizenz),
 ### 0.4.2 (2026-12-09)
 - (bimmi) fix: tag MACs from the access point are checked (16 hex digits) before they are used as object IDs; tags with any other MAC are ignored with one warning per value
 
-### 0.4.1 (2026-12-07)
-- (bimmi) fix: plainer texts in the settings, the tag dialog, the tag card, the editor and the access point dialog; numbers in the format of the admin language
-- (bimmi) fix: the tag card and "Send probe" say why nothing was sent and use the daily limit of the tag; the AP card names the entries of the AP database
-- (bimmi) fix: "Generate picture now" is locked while the AI service is blocked and says why
-- (bimmi) fix: no warning at start for tags without drawing AP; `status.noCheckin` is no longer orange after the start; wake-up reasons with names
-- (bimmi) fix: one word per term in all eleven languages; release notes of 0.3.1 to 0.4.0 in plain words
-
 Older changes: CHANGELOG_OLD.md
 
 ## License
 MIT License
 
-Copyright (c) 2026 bimmi <bimmi0815@googlemail.com>
+Copyright (c) 2026 bimmi <github@bsigned.de>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

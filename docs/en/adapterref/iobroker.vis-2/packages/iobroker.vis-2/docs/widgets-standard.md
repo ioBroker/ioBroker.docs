@@ -310,6 +310,7 @@ A cistern, an oil tank, a pellet store, a battery: a bar with a scale beside it,
 | `min`           | number | Empty at                                                                                                                              |
 | `max`           | number | Full at                                                                                                                               |
 | `low`           | number | Warn below                                                                                                                            |
+| `high`          | number | Warn above                                                                                                                            |
 | `digits`        | number | Decimals                                                                                                                              |
 | `valuePosition` | select | Where the number stands — `right` Beside it, `top` Above it, `bottom` Below it, `inside` On the bar, `none` Nowhere (default `right`) |
 

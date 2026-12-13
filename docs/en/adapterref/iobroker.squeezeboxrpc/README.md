@@ -851,6 +851,15 @@ are contained in the following CLI documentation:
    ### **WORK IN PROGRESS**
 
 -->
+### 5.0.1 (2026-12-12)
+
+- add declareUsedResources=false
+- update packages
+- improve datapoints for type detector
+- add migration of existing datapoints
+- improve cover-art handling
+- fix test
+
 ### 4.1.2 (2026-11-22)
 
 - fix test
@@ -869,10 +878,6 @@ are contained in the following CLI documentation:
 
 - (@oweitman) Migrated to React 19 and `vis-2@2.20.x`
   (vis-2 >= 2.20.0 is required now)
-
-### 3.0.1 (2026-09-08)
-
-- fix little regressions
 
 Older entries are in CHANGELOG_OLD.md.
 

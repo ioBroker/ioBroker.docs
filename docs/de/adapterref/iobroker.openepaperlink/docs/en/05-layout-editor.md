@@ -4,13 +4,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md
 title: Layout-Editor und Bibliothek
-hash: 43Ur4ymun2hmmLJm+jlJ/iEcrDuCRaPxEOJVdh8eszI=
+hash: Z9yImWbwVI/pdnljBg8nXUESWjra4uUyv6KzoULWX5E=
 ---
 # Layout-Editor und Bibliothek
 
 [Zurück zur Übersicht](/#/docs/adapterref/iobroker.openepaperlink/docs/en/README.md) | Vorherige: [Tags](/#/docs/adapterref/iobroker.openepaperlink/docs/en/04-tags.md) | Nächste: [Bilder](/#/docs/adapterref/iobroker.openepaperlink/docs/en/06-images.md)
 
-Ein Layout beschreibt, was ein Tag anzeigt: Texte, Werte aus Datenpunkten, Formen, Symbole, Bilder und Diagramme. Sie entwerfen es im Reiter **Layouts** der Instanzeinstellungen. Jedes Layout wird als JSON-Datei im Dateispeicher `openepaperlink.0.layouts` gespeichert.
+Ein Layout legt fest, was eine Kachel anzeigt: Texte, Werte aus Datenpunkten, Formen, Symbole, Bilder und Diagramme. Sie gestalten es im Reiter **Layouts** der Instanzeinstellungen. Jedes Layout wird als JSON-Datei im Dateispeicher `openepaperlink.0.layouts` gespeichert. Sie finden die Layout-Dateien im Admin im Reiter **Dateien**. Im Reiter **Objekte** erscheint `openepaperlink.0.layouts` nur als Ordner ohne Wert; das ist kein Fehler.
 
 ![Layout-Editor mit ausgewähltem Textelement](../../../../../en/adapterref/iobroker.openepaperlink/docs/images/en/editor.png)
 
@@ -58,8 +58,10 @@ Für Wert und Füllstand wählen Sie unter **Quelle** "Datenpunkt" und anschlie�
 
 ## Testwerte, Live-Werte und Zieltag
 
+Der Editor startet mit **Live-Werten**. Ihre Auswahl bleibt erhalten, wenn Sie zwischen Layouts wechseln; wenn Sie den Editor erneut öffnen, startet er wieder mit Live-Werten. Bei Vorlagen ohne erreichbare Datenpunkte, zum Beispiel frisch aus der Bibliothek, wechseln Sie zu **Testwerten**; andernfalls zeigt die Vorschau Hinweise auf fehlende Datenpunkte an.
+
 - **Testwerte:** Die Vorschau verwendet die Werte, die Sie unter den Eigenschaften im Bereich "Testwerte" eingeben, oder die Testwerte einer Vorlage aus der Bibliothek. Datenpunkte zeigen dann 01.01.1970 als Zeitstempel.
-- **Live-Werte:** Die Vorschau liest die echten Datenpunkte.
+- **Live-Werte:** Die Vorschau liest die echten Datenpunkte. Parameter (`param.*`) verwenden weiterhin ihre Testwerte.
 - **Zieltag:** Größe, Farben und Firmware des Tags sowie des zugehörigen Zeichnungs-APs bestimmen die Vorschau und die Ampel. Ohne Zieltag lassen sich manche Grenzen nicht prüfen.
 - **An das Tag senden** schickt die gespeicherte Version des Layouts sofort an das Zieltag, auch wenn sich nichts geändert hat. Parameter nehmen hier ihre Standardwerte. Die Parameter aus der Zuordnung des Tags gelten nicht. Der Versand zählt auf das Tageslimit. Die Zuordnung des Tags bleibt bestehen: Der nächste Versand des zugeordneten Layouts überschreibt das Testbild. Hat ein Parameter keinen Standardwert, schlägt der Versand fehl.
 

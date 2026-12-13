@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.epson-esc-vp21/README.md
 title: ioBroker.epson-esc-vp21
-hash: U3/z6+cYi/sT0mH8/jUF5We5jxmFEo7dgeIJPWpwQkI=
+hash: wC3lX8jqVBAKQl/KLix8SKIlvWldHs/gUicDlzCbpXw=
 ---
 ![Logo](../../../en/adapterref/iobroker.epson-esc-vp21/admin/epson-esc-vp21.png)
 
@@ -24,12 +24,12 @@ Wenn die Verbindung verloren geht, stellt der Adapter die Verbindung automatisch
 
 ## Konfiguration
 
-| Option           | Standard  | Beschreibung                                                                           |
-| ---------------- | --------- | -------------------------------------------------------------------------------------- |
-| Netzwerkadresse  | (leer)    | IP-Adresse oder Hostname des Projektors (erforderlich)                                 |
-| Portnummer       | `3629`    | TCP-Port der ESC/VP.net-Schnittstelle                                                  |
-| Umfrageintervall | `60`      | Sekunden zwischen zwei Abfragen aller Werte (normalerweise nicht kritisch, siehe oben) |
-| Gerätetyp        | Generisch | Wählt zusätzliche Datenpunkte aus, die nur bei einigen Projektoren vorhanden sind      |
+| Option           | Standard | Beschreibung                                                                           |
+| ---------------- | -------- | -------------------------------------------------------------------------------------- |
+| Netzwerkadresse  | (leer)   | IP-Adresse oder Hostname des Projektors (erforderlich)                                 |
+| Portnummer       | `3629`   | TCP-Port der ESC/VP.net-Schnittstelle                                                  |
+| Umfrageintervall | `60`     | Sekunden zwischen zwei Abfragen aller Werte (normalerweise nicht kritisch, siehe oben) |
+| Gerätetyp        | Generic  | Wählt zusätzliche Datenpunkte aus, die nur bei einigen Projektoren vorhanden sind      |
 
 Der Gerätetyp "Generic" sollte für alle Epson-Projektoren funktionieren, die ESC/VP21 unterstützen.
 Wenn Sie Ihren Gerätetyp auswählen, zeigt der Adapter zusätzliche Objekte an, die nicht auf allen Geräten vorhanden sind.
@@ -46,19 +46,23 @@ Falls Ihr Projektor nicht in der Liste aufgeführt ist, teilen Sie es uns bitte 
 
 Alle Datenpunkte werden unterhalb `epson-esc-vp21.<instance>.projector` angelegt:
 
-| Zustand                                                                          | Beschreibbar | Beschreibung                                                                   |
-| -------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------ |
-| `state`                                                                          | Ja           | Einschalten (`true`) / Standby (`false`)                                       |
-| `power_state`                                                                    | NEIN         | Detaillierter Energiezustand, z. B. `Lamp on`, `Warmup`, `Standby, network on` |
-| `lamp_hours`, `operation_time`                                                   | NEIN         | Lampenstunden / Betriebsdauer in Stunden                                       |
-| `serial_number`, `source`, `aspect`, `color_mode`, `gamma`, ...                  | NEIN         | Vom Projektor gemeldete Informationen                                          |
-| `brightness`, `contrast`, `sharpness`, `color_temperature`, `tint`, ...          | Ja           | Bildeinstellungen (0 – 255)                                                    |
-| `auto_keystone`, `auto_source_search`, `illumination`, `horizontal_reverse`, ... | Ja           | Schalter                                                                       |
-| `volume`, `horizontal_position`, `vertical_position`, `tracking`, ...            | Ja           | Nur EH-TW5650                                                                  |
-| `zoom`, `focus`, `vertical_lens_shift`, `horizontal_lens_shift` (0 – 1023), ...  | Ja           | Nur EH-LS12000                                                                 |
+| Zustand                                                                                 | Beschreibbar | Beschreibung                                                                                                             |
+| --------------------------------------------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `state`                                                                                 | Ja           | Einschalten (`true`) / Standby (`false`)                                                                                 |
+| `power_state`                                                                           | NEIN         | Detaillierter Energiezustand, z. B. `Lamp on`, `Warmup`, `Standby, network on`                                           |
+| `lamp_hours`, `operation_time`                                                          | NEIN         | Lampenstunden / Betriebsdauer in Stunden                                                                                 |
+| `serial_number`, `wfd_display_name`                                                     | NEIN         | Vom Projektor gemeldete Informationen                                                                                    |
+| `signal`                                                                                | NEIN         | Signalstatus, z. B. `0` kein Signal, `1` 2D, `2` 3D, `255` nicht unterstützt                                             |
+| `error_code`, `error`                                                                   | NEIN         | Vom Projektor gemeldeter Fehlercode (`0` = kein Fehler) und dessen Beschreibung; nicht für EH-TW5650 (nicht unterstützt) |
+| `source`, `aspect`, `color_mode`, `gamma`, `frame_interpolation`, `luminance`, `ovscan` | Ja           | Auswahlmöglichkeiten, die Werte sind die Codes des Projektors (siehe unten)                                              |
+| `brightness`, `contrast`, `sharpness`, `color_temperature`, `tint`, ...                 | Ja           | Bildeinstellungen (0 – 255)                                                                                              |
+| `auto_keystone`, `auto_source_search`, `illumination`, `horizontal_reverse`, ...        | Ja           | Schalter                                                                                                                 |
+| `volume`, `horizontal_position`, `vertical_position`, `tracking`, ...                   | Ja           | Nur EH-TW5650                                                                                                            |
+| `zoom`, `focus`, `vertical_lens_shift`, `horizontal_lens_shift` (0 – 1023), ...         | Ja           | Nur EH-LS12000                                                                                                           |
 
-Einige Datenpunkte werden vom Projektor nur zurückgegeben, wenn er eingeschaltet ist (z. B. beim Epson EH-TW5650 sind im Standby nur `state`, `power_state`, `lamp_hours` und `serial_number` gesetzt).
-Werte, die der Projektor nicht unterstützt, werden auf `null` (Zahlen, Schalter) bzw. `n/a` (Texte) gesetzt.
+Einige Datenpunkte werden vom Projektor nur zurückgegeben, wenn er eingeschaltet ist (z. B. bei Epson EH-TW5650 sind nur `state`, `power_state`, `lamp_hours` und `serial_number` gesetzt, während sich der Projektor im Standby befindet).
+Die Auswahlmöglichkeiten verwenden die Parameter-Codes des ESC/VP21-Befehls, z. B. `30` für die Quelle HDMI1 oder `A0` für HDMI2
+(`luminance` und `ovscan` sind Zahlen, `A0` ist `160`). Für die Gerätetypen EH-TW5650 und EH-LS12000 enthalten die Zustände die Liste der Codes mit ihren Bezeichnungen; für den Gerätetyp `generic` kann ein beliebiger zweistelliger Code geschrieben werden. Werte, die der Projektor nicht unterstützt, werden auf `null` (Zahlen, Schalter) bzw. `n/a` (Texte) gesetzt.
 
 ## Changelog
 <!--
@@ -66,11 +70,17 @@ Werte, die der Projektor nicht unterstützt, werden auf `null` (Zahlen, Schalter
     ### **WORK IN PROGRESS**
 
 -->
-### **WORK IN PROGRESS**
+### 0.5.0 (2026-12-13)
 * (Azador) Admin translations moved to the short i18n file format
 * (Azador) Removed obsolete devDependencies eslint and @eslint/js
 * (Azador) Release script now pauses for a manual review before committing
 * (Azador) Dependabot now runs on a cron schedule
+* (Azador) Source, aspect ratio, color mode, gamma, frame interpolation, luminance and overscan can be changed; the states list the values of the EH-TW5650 and EH-LS12000
+* (Azador) New states `signal` (signal status) and `error_code` / `error` (error state of the projector)
+* (Azador) Fixed the power state reported by the projector on its own (IMEVENT): it was shown as `Cooldown` while the projector was on, and the prompt of the message was taken as reply to the pending command
+* (Azador) All data points are read again when the projector reports a change, e.g. of the input
+* (Azador) The adapter waits up to 60 s for a reply (the projector answers late e.g. during warmup or after switching the input or the lamp mode) instead of reconnecting after three timeouts of 10 s; late replies are no longer taken as reply to the next command
+* (Azador) Overscan "Auto" (code A0) is read correctly instead of being set to `null`
 
 ### 0.4.0 (2026-12-09)
 * (Azador) **Breaking:** State `projector.ht_soft_focus_detail` (EH-LS12000 only) renamed to `projector.hr_soft_focus_detail`; the old state is deleted unless it has custom settings (e.g. history)
@@ -93,11 +103,6 @@ Werte, die der Projektor nicht unterstützt, werden auf `null` (Zahlen, Schalter
 * (Azador) Timers use the adapter's own setTimeout/clearTimeout
 * (Azador) Added Ukrainian translation and translated device type names in the admin UI
 * (Azador) Tests also run on Node.js 26, fixed repository checker findings
-
-### 0.3.0 (2026-11-08)
-* (Azador) Requires Node.js >= 22 (Node.js 20 is end of life) and js-controller >= 7.2.2
-* (Azador) Updated dependencies
-* (Azador) Added tier and licenseInformation to io-package.json
 
 Older changes can be found in CHANGELOG_OLD.md
 

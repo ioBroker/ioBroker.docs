@@ -394,6 +394,12 @@ IOB_URL=http://192.168.178.45:8082 npm run start  # an ioBroker on another machi
     ### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Renaming a view no longer makes the editor load everything again. Its open tab kept the old name, and for a moment the editor showed a view that was no longer there: it dropped all its panels for that and loaded every object and widget set anew - on a large installation long enough to look as if the editor never finished loading. The view keeps its place in the list of views and its tab keeps its place among the open ones; undo and redo of the rename go back to the view under the other name instead of an empty editor, and a redo right after an undo no longer fails
+* (@GermanBluefox) A widget no longer stands still on a state that changes more often than every 50 ms (#762). Each change started the short wait before the widget is drawn anew, so the widget stood still as long as the changes kept coming and jumped on only in a pause - for a fast PLC value every few seconds, on all clients at the same time. Now it is drawn at least every 50 ms with the latest value
+* (@GermanBluefox) The fill level widget can also warn from above (#764): besides "Warn below" it has "Warn above", for a septic tank or a waste water tank that must not run over
+* (@GermanBluefox) Media player widget: the icons of the previous and next buttons stand in the middle of their buttons, and the knob of the volume slider no longer covers the mute button when it is all the way to the left (#757)
+
 ### 2.20.18 (2026-12-11)
 * (@GermanBluefox) admin shows where the views use states (message `getStateUsages`); its links open the editor at the widget
 

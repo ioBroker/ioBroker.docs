@@ -67,6 +67,7 @@ Die Makros sind anhand [der PAXX12-AFC-Lite-Konfiguration](https://github.com/pa
 | Gruppe | Inhalt |
 | --- | --- |
 | `info.connection` / `printer.info.*` | Verbindung, Hostname, Firmware, Klippy-Status und Fehler. |
+| `printer.info.unreachable` | Schreibgeschütztes Gegenstück zu `info.connection`: `true`, wenn die Moonraker-Verbindungsprüfung nicht erfolgreich war. Die Klipper-Bereitschaft wird separat angezeigt. |
 | `printer.job.*` | Datei, Zeiten, ETA, Slicer, Schichten, Meldungen, Fortschritt und Vorschau. |
 | `printer.motion.*` | Position, Bewegungsgrenzen, Geschwindigkeit sowie Speed-/Flow-Faktor. |
 | `printer.tools.*` / `printer.bed.*` | Temperaturen, Sollwerte, Leistung und erweiterte Extruderdaten. |

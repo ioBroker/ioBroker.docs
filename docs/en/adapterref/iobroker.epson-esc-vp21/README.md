@@ -44,7 +44,10 @@ All states are created below `epson-esc-vp21.<instance>.projector`:
 | `state`                                                                        | yes      | Power on (`true`) / standby (`false`)                                |
 | `power_state`                                                                  | no       | Detailed power state, e.g. `Lamp on`, `Warmup`, `Standby, network on` |
 | `lamp_hours`, `operation_time`                                                 | no       | Lamp hours / operation time in hours                                 |
-| `serial_number`, `source`, `aspect`, `color_mode`, `gamma`, ...                | no       | Information reported by the projector                                |
+| `serial_number`, `wfd_display_name`                                            | no       | Information reported by the projector                                |
+| `signal`                                                                       | no       | Signal status, e.g. `0` no signal, `1` 2D, `2` 3D, `255` not supported |
+| `error_code`, `error`                                                          | no       | Error code reported by the projector (`0` = no error) and its description; not for EH-TW5650 (not supported) |
+| `source`, `aspect`, `color_mode`, `gamma`, `frame_interpolation`, `luminance`, `ovscan` | yes | Selections, the values are the codes of the projector (see below) |
 | `brightness`, `contrast`, `sharpness`, `color_temperature`, `tint`, ...         | yes      | Picture settings (0 – 255)                                           |
 | `auto_keystone`, `auto_source_search`, `illumination`, `horizontal_reverse`, ... | yes    | Switches                                                             |
 | `volume`, `horizontal_position`, `vertical_position`, `tracking`, ...          | yes      | EH-TW5650 only                                                       |
@@ -52,6 +55,9 @@ All states are created below `epson-esc-vp21.<instance>.projector`:
 
 Several data points are only returned by the projector if it is switched on (e.g. in case of the Epson EH-TW5650,
 only `state`, `power_state`, `lamp_hours` and `serial_number` are set while the projector is in standby).
+The selections use the parameter codes of the ESC/VP21 command, e.g. `30` for the source HDMI1 or `A0` for HDMI2
+(`luminance` and `ovscan` are numbers, `A0` is `160`). For the device types EH-TW5650 and EH-LS12000 the states
+contain the list of the codes with their names; for the device type `generic` any two-digit code can be written.
 Values that the projector does not support are set to `null` (numbers, switches) or `n/a` (texts).
 
 ## Changelog
@@ -60,11 +66,17 @@ Values that the projector does not support are set to `null` (numbers, switches)
     ### **WORK IN PROGRESS**
 
 -->
-### **WORK IN PROGRESS**
+### 0.5.0 (2026-12-13)
 * (Azador) Admin translations moved to the short i18n file format
 * (Azador) Removed obsolete devDependencies eslint and @eslint/js
 * (Azador) Release script now pauses for a manual review before committing
 * (Azador) Dependabot now runs on a cron schedule
+* (Azador) Source, aspect ratio, color mode, gamma, frame interpolation, luminance and overscan can be changed; the states list the values of the EH-TW5650 and EH-LS12000
+* (Azador) New states `signal` (signal status) and `error_code` / `error` (error state of the projector)
+* (Azador) Fixed the power state reported by the projector on its own (IMEVENT): it was shown as `Cooldown` while the projector was on, and the prompt of the message was taken as reply to the pending command
+* (Azador) All data points are read again when the projector reports a change, e.g. of the input
+* (Azador) The adapter waits up to 60 s for a reply (the projector answers late e.g. during warmup or after switching the input or the lamp mode) instead of reconnecting after three timeouts of 10 s; late replies are no longer taken as reply to the next command
+* (Azador) Overscan "Auto" (code A0) is read correctly instead of being set to `null`
 
 ### 0.4.0 (2026-12-09)
 * (Azador) **Breaking:** State `projector.ht_soft_focus_detail` (EH-LS12000 only) renamed to `projector.hr_soft_focus_detail`; the old state is deleted unless it has custom settings (e.g. history)
@@ -87,11 +99,6 @@ Values that the projector does not support are set to `null` (numbers, switches)
 * (Azador) Timers use the adapter's own setTimeout/clearTimeout
 * (Azador) Added Ukrainian translation and translated device type names in the admin UI
 * (Azador) Tests also run on Node.js 26, fixed repository checker findings
-
-### 0.3.0 (2026-11-08)
-* (Azador) Requires Node.js >= 22 (Node.js 20 is end of life) and js-controller >= 7.2.2
-* (Azador) Updated dependencies
-* (Azador) Added tier and licenseInformation to io-package.json
 
 Older changes can be found in CHANGELOG_OLD.md
 

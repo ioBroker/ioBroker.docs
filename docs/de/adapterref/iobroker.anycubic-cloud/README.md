@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.anycubic-cloud/README.md
 title: ioBroker.anycubic-cloud
-hash: z3qnKsi28x6C5KX/iXplOklv80FV2gdHXuH3jEILmY0=
+hash: bdxLVRCADofzo/dugLu/UpDg6J7k9j8r33gYcl7kQF4=
 ---
 # ioBroker.anycubic-cloud
 
@@ -45,21 +45,35 @@ Voraussetzungen: Node.js 22.19 oder neuer, js-controller 6.0.11 oder neuer, Admi
 
 Anycubic bietet keine API-Anmeldung mit Benutzername und Passwort an. Der Adapter verwendet das Zugriffstoken, das Anycubic Slicer Next nach der Anmeldung speichert. Es ist etwa 90 Tage gültig.
 
-Unter Windows das Skript[`tools/get-token.ps1`](https://github.com/hwiedermann/ioBroker.anycubic-cloud/blob/main/tools/get-token.ps1) Es erledigt die Arbeit. Es ist nicht Teil des npm-Pakets, laden Sie es von GitHub herunter.
+Unter Windows erledigt das Skript [`tools/get-token.ps1`](https://github.com/hwiedermann/ioBroker.anycubic-cloud/blob/main/tools/get-token.ps1)
+die Arbeit. Es ist nicht Teil des npm-Pakets, laden Sie es von GitHub herunter. Es spricht Deutsch auf einem deutschen
+Windows und sonst Englisch.
 
-1. Starten Sie Anycubic Slicer Next und melden Sie sich an.
-2. Laufen `powershell -ExecutionPolicy Bypass -File .\get-token.ps1` Die
-3. Das Skript liest die Slicer-Konfiguration. Neuere Slicer-Versionen verschlüsseln diese; anschließend fordert das Skript eine Speicherabbilddatei an: Task-Manager, Registerkarte „Details“, Rechtsklick `AnycubicSlicerNext.exe` "Dump-Datei erstellen". Führen Sie das Skript erneut aus; es findet die Datei in `%TEMP%` Die
-4. Das Token wird in die Zwischenablage kopiert. Fügen Sie es in die Instanzeinstellungen ein.
-5. Löschen Sie die Dump-Datei anschließend, da sie Ihre Slicer-Anmeldung enthält.
+1. Starten Sie Anycubic Slicer Next und melden Sie sich an (der Drucker muss dort erscheinen).
+2. Führen Sie `powershell -ExecutionPolicy Bypass -File .\get-token.ps1` aus (oder klicken Sie mit der rechten Maustaste und wählen Sie "Mit PowerShell ausführen").
+3. Das Skript führt Sie durch drei Schritte und fragt nach, wenn es Ihre Mitwirkung braucht:
+   - **Token finden:** Das Skript liest die Konfiguration des Slicers. Neuere Slicer-Versionen verschlüsseln sie; dann erklärt das Skript, wie Sie eine Dump-Datei erstellen (Task-Manager, Registerkarte "Details", Rechtsklick auf
+     `AnycubicSlicerNext.exe`, "Abbilddatei erstellen") und wartet darauf. Es findet die Datei in `%TEMP%` und
+     zeigt ihr Alter an: Verwenden Sie nur eine Dump-Datei, die nach Ihrer letzten Anmeldung im Slicer erstellt wurde.
+   - **Online prüfen (optional, Enter = ja):** Das Skript meldet sich einmal bei der Anycubic-Cloud an, so wie der Adapter es bei jedem Start tut, damit Sie sofort wissen, ob das Token funktioniert. Dazu lädt es die Zugangsdaten der Slicer-App aus dem PyPI-Paket `anycubic-cloud-api`, genau wie der Adapter. Das Token wird nur an Anycubic gesendet. Können PyPI oder die Cloud nicht erreicht werden, teilt das Skript dies deutlich mit und fragt, ob das Token ungeprüft kopiert werden soll.
+   - **Kopieren:** Das Token wird in die Zwischenablage kopiert. Fügen Sie es in die Instanzeinstellungen ein.
+4. Löschen Sie die Dump-Datei anschließend, da sie Ihre Slicer-Anmeldung enthält.
 
-Das Skript liest große Dump-Dateien (mehrere GB) Block für Block ein. Es liest nur Dateien und sendet nichts über das Netzwerk. Das Skript ist nicht signiert, daher kann Windows eine Bestätigung verlangen (`Unblock-File .\get-token.ps1` oder "Weitere Informationen" und dann "Trotzdem ausführen").
+Das Skript ist nicht signiert, daher fragt Windows möglicherweise nach einer Bestätigung (`Unblock-File .\get-token.ps1` oder
+"Weitere Informationen, Trotzdem ausführen"). Es liest große Dump-Dateien (mehrere GB) blockweise ein.
 
-Ohne das Skript: Ältere Slicer-Versionen speichern das Token im Klartext. `%APPDATA%\AnycubicSlicerNext\AnycubicSlicerNext.conf` (`anycubic_cloud.access_token` In einer Dump-Datei ist das Token eine lange Zeichenkette, die mit einem Buchstaben beginnt. `eyJ` und zwei Punkte enthaltend.
+Ohne das Skript: Ältere Slicer-Versionen speichern das Token im Klartext in
+`%APPDATA%\AnycubicSlicerNext\AnycubicSlicerNext.conf` (`anycubic_cloud.access_token`). In einer Dump-Datei
+ist das Token eine lange Zeichenkette, die mit `eyJ` beginnt und zwei Punkte enthält. Eine Dump-Datei enthält das Token oft mehrfach, teilweise abgeschnitten oder gefolgt von anderen Zeichen; nur eine Kopie, deren letzter Teil (die Signatur) genau 342, 512 oder 683 Zeichen lang ist, ist vollständig.
 
 ### Token abgelehnt
 
-Anycubic kann Tokens vor ihrem Ablaufdatum ungültig machen (im Dezember 2026 geschehen, vermutlich nach einem Zertifikatswechsel). Das Protokoll zeigt dann `token exchange rejected` und `info.status` ist `token rejected`; außerdem ist `info.tokenExpiring` gesetzt. Melden Sie sich in der Slicer-Software (eine aktuelle Version) an und holen Sie sich wie oben beschrieben ein neues Token.
+Das Protokoll zeigt dann `token exchange rejected` und `info.status` ist `token rejected`; `info.tokenExpiring` ist ebenfalls
+gesetzt. Holen Sie sich wie oben beschrieben ein neues Token und nutzen Sie die Online-Prüfung des Skripts.
+
+Im Dezember 2026 wurde dies beim Slicer 2.0.0.7 gemeldet, obwohl das Token nicht abgelaufen war (#49). Die
+Ursache war das damalige Token-Skript: Aus einer Dump-Datei dieser Slicer-Version konnte es eine Kopie mit
+zusätzlichen Zeichen am Ende auswählen. Laden Sie das aktuelle `tools/get-token.ps1` herunter und führen Sie es erneut aus.
 
 ## Staaten
 
@@ -93,6 +107,11 @@ Der Drucker sendet Temperaturdaten häufig nur, solange die App oder der Slicer 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (hwiedermann) `tools/get-token.ps1`: picks only a complete token (exact signature length); with Slicer 2.0.0.7 it could take a copy with extra characters, which the cloud rejected (#49)
+- (hwiedermann) `tools/get-token.ps1`: optional online check of the token, guided steps, German or English by system language, no longer fails on dump files over 2 GB
+
 ### 0.3.8 (2026-12-06)
 
 - (hwiedermann) Kobra X: the ACE 2 Pro is read instead of the channels built into the print head (#43)

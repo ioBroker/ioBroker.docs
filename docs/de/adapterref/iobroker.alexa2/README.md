@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.alexa2/README.md
 title: ioBroker.alexa2
-hash: JEWWHupXF4FZZLpQnqxUJO5h3BlcmJAR4Ugtgm1Cs6M=
+hash: 0mqq+nWvQxaxE28vbp10KLr0zjeHaJP6AUkEK5oCE/A=
 ---
 ![Logo](../../../en/adapterref/iobroker.alexa2/admin/alexa.png)
 
-![Anzahl der Installationen](http://iobroker.live/badges/alexa2-stable.svg)
-![NPM-Version](http://img.shields.io/npm/v/iobroker.alexa2.svg)
-![Test und Freigabe](https://github.com/Apollon77/iobroker.alexa2/workflows/Test%20and%20Release/badge.svg)
+![Anzahl der Installationen](https://iobroker.live/badges/alexa2-stable.svg)
+![NPM-Version](https://img.shields.io/npm/v/iobroker.alexa2.svg)
+![Testen und Release](https://github.com/Apollon77/iobroker.alexa2/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/alexa2/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.alexa2.svg)
 
@@ -116,6 +116,7 @@ Mit Sprachbefehlen können Sie Aktionen auf Ihrem Alexa-Gerät auslösen. Wenn S
 | Verkehr                  | Verkehrsmeldungen                                                                                                                                                                                                         | Taste                                                                                                                                                                  |
 | Wetter                   | Wetternachrichten                                                                                                                                                                                                         | Taste                                                                                                                                                                  |
 | Gerät stoppen            | Alle Aktionen auf dem Gerät stoppen.                                                                                                                                                                                      | Taste                                                                                                                                                                  |
+| Neustart                 | Gerät neu starten. Nur für Geräte verfügbar, die dies unterstützen                                                                                                                                                        | Taste                                                                                                                                                                  |
 | Benachrichtigung         | Sende eine SMS-Benachrichtigung an den Kunden des Geräts                                                                                                                                                                  | Text, optional Titel angeben "title;text"                                                                                                                              |
 | Bekanntmachung           | Ansage abspielen (ähnlich wie sprechen, aber mit Bing vor dem Text)<br> _Hinweis: Funktioniert nur, wenn Benachrichtigungen (für dieses Gerät) aktiviert sind und sich das Gerät nicht im „Nicht stören“-Modus befindet._ | Text                                                                                                                                                                   |
 | ssml                     | SSML-XML-Zeichenkette sprechen<br> _Hinweis: Funktioniert nur, wenn Benachrichtigungen (für dieses Gerät) aktiviert sind und sich das Gerät nicht im „Nicht stören“-Modus befindet._                                      | Text                                                                                                                                                                   |
@@ -296,7 +297,7 @@ Ist dieses Alexa-Gerät online und mit der Amazon-Cloud verbunden?
 | Erstellungszeit       | Datum dieses Verlaufseintrags; neue Verlaufseinträge werden erst berücksichtigt, wenn sie nach diesem Zeitpunkt liegen.                                                                                     | Information                                                                                                                                                                                                                     |
 | domainApplicationId   | Zusätzliche Informationen wie Skill-ID oder Ähnliches sind optional.                                                                                                                                        | Information                                                                                                                                                                                                                     |
 | Domänenanwendungsname | Zusätzliche Informationen wie z. B. der Name der Fertigkeit sind optional.                                                                                                                                  | Information                                                                                                                                                                                                                     |
-| JSON                  | JSON-Daten des letzten Befehls, um alle Informationen z. B. in eigenen JavaScripts verarbeiten zu können.                                                                                                   | JSON                                                                                                                                                                                                                            |
+| json                  | JSON-Daten des letzten Befehls, um alle Informationen z. B. in eigenen JavaScripts verarbeiten zu können.                                                                                                   | JSON                                                                                                                                                                                                                            |
 | Name                  | Name des Geräts, das die letzte Anfrage erhalten hat                                                                                                                                                        | Information                                                                                                                                                                                                                     |
 | Seriennummer          | Seriennummer des Geräts, das die letzte Anfrage erhalten hat                                                                                                                                                | Information                                                                                                                                                                                                                     |
 | Status                | Status des letzten Alexa-Befehls                                                                                                                                                                            | ERFOLG / FEHLER / VERWORFENE\_NICHT\_GERÄTE\_DIREKTE\_ABSICHT; Letzteres wird generiert, wenn das Gerät durch Sprechen des Aktivierungsworts aktiviert wird oder wenn das Gerät die Eingabe als "nicht für mich" verworfen hat. |
@@ -529,7 +530,13 @@ Falls Ihre Region nicht aufgeführt ist und Sie den Wert ermitteln, zögern Sie 
 
 ## Changelog
 
-<!-- ### **WORK IN PROGRESS** -->
+### **WORK IN PROGRESS**
+* (@Apollon77, @reloxx13, @fkhr79) Optimize cookie, login and cookie refresh handling
+* (@GermanBluefox, @Apollon77) Fix lost push updates, e.g. for player state and media
+* (@Apollon77) Detect a lost push connection and reconnect, and retry when the first push connection fails
+* (@dmunozfer) Fix updating of list items
+* (@Voodoo2man) Add `Commands.reboot` to restart Echo devices that support it
+
 ### 3.28.3 (2026-07-06)
 * (@Apollon77) Fix the proxy login process when no static port is specified
 

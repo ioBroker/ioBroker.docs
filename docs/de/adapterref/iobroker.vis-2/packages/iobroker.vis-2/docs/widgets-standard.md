@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.vis-2/README.md":{"title":{"en":"Next generation visualization for ioBroker: vis-2"},"content":"en/adapterref/iobroker.vis-2/README.md"},"en/adapterref/iobroker.vis-2/packages/iobroker.vis-2/docs/widgets-standard.md":{"title":{"en":"Standard widgets"},"content":"en/adapterref/iobroker.vis-2/packages/iobroker.vis-2/docs/widgets-standard.md"},"en/adapterref/iobroker.vis-2/packages/iobroker.vis-2/docs/widgets-jQui.md":{"title":{"en":"jQui widgets - jQuery UI widgets"},"content":"en/adapterref/iobroker.vis-2/packages/iobroker.vis-2/docs/widgets-jQui.md"},"en/adapterref/iobroker.vis-2/packages/iobroker.vis-2/docs/web-components.md":{"title":{"en":"ioBroker web components in vis-2 (preview)"},"content":"en/adapterref/iobroker.vis-2/packages/iobroker.vis-2/docs/web-components.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.vis-2/README.md":{"title":{"en":"Next generation visualization for ioBroker: vis-2"},"content":"en/adapterref/iobroker.vis-2/README.md"},"en/adapterref/iobroker.vis-2/packages/iobroker.vis-2/docs/widgets-standard.md":{"title":{"en":"Standard widgets"},"content":"en/adapterref/iobroker.vis-2/packages/iobroker.vis-2/docs/widgets-standard.md"},"en/adapterref/iobroker.vis-2/packages/iobroker.vis-2/docs/widgets-jQui.md":{"title":{"en":"jQui widgets - jQuery UI widgets"},"content":"en/adapterref/iobroker.vis-2/packages/iobroker.vis-2/docs/widgets-jQui.md"}}}
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis-2/packages/iobroker.vis-2/docs/widgets-standard.md
 title: Standard-Widgets
-hash: 6QVcGMPLXN0xOLFLkBx1WVKHfd8UFq2nE4cz5z3XPdU=
+hash: 2otfqiJPbpvFIzBZMhMxbai9EOcp/HqIwa7+sJJ2RNs=
 ---
 # Standard-Widgets
 
@@ -64,15 +64,15 @@ Der Pegel wird als Höhe und nicht als Zahl abgelesen, daher stehen die Markieru
 
 Neben seinen eigenen Zuständen enthält jedes Widget beider Mengen folgende Informationen:
 
-| Attribut      | Nimmt            | Was es tut                                                                                                                                                 |
-| ------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `layout`      | wählen           | Layout —`default` Name oben, Wert unten, `compact` Eine Reihe, `card` Farbige Kachel (Standard) `default`)                                                   |
-| `widgetTitle` | Text             | Name                                                                                                                                                       |
-| `icon`        | Symbol           | Symbol                                                                                                                                                     |
+| Attribut      | Nimmt            | Was es tut                                                                                                                                                  |
+| ------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `layout`      | wählen           | Layout —`default` Name oben, Wert unten, `compact` Eine Reihe, `card` Farbige Kachel (Standard) `default`)                                                  |
+| `widgetTitle` | Text             | Name                                                                                                                                                        |
+| `icon`        | Symbol           | Symbol                                                                                                                                                      |
 | `iconSize`    | Text             | Größe des Symbols: Eine Zahl in Pixeln, `60%` einen Anteil – der kürzeren Seite der Karte, des Markers, für das Foto einer Person des Zimmers, das Foto hat |
-| `noCard`      | Kontrollkästchen | Ohne Rahmen                                                                                                                                                |
-| `header`      | wählen           | Kopfzeile —`full` Symbol und Name, `name` Nur der Name, `icon` Nur das Symbol, `none` Nichts (Standardeinstellung) `full` (Nur relative Werte)                 |
-| `valueSize`   | Nummer           | Größe des Wertes in Pixeln; leerer Wert entspricht der Größe der Menge (nur relativ zur Menge).                                                            |
+| `noCard`      | Kontrollkästchen | Ohne Rahmen                                                                                                                                                 |
+| `header`      | wählen           | Kopfzeile —`full` Symbol und Name, `name` Nur der Name, `icon` Nur das Symbol, `none` Nichts (Standardeinstellung) `full` (Nur relative Werte)              |
+| `valueSize`   | Nummer           | Größe des Wertes in Pixeln; leerer Wert entspricht der Größe der Menge (nur relativ zur Menge).                                                             |
 
 Was die Kopfzeile auslässt, schafft Platz für den Inhalt: Ohne den Namen rückt das Symbol vor den Wert und die Zeile nach oben, sodass eine Kachel eine Zeile hoch weiterhin Symbol, Wert und Schalter anzeigt; ohne Name und Symbol beginnt der Inhalt am oberen Rand. Über einer Zeichnung – beispielsweise einer Jalousie oder einem Drehknopf – behält das Symbol eine eigene Zeile. Der Name kann weiterhin festgelegt werden: Er wird sowohl im Diagramm der Karte als auch im Editor verwendet. `name` Lediglich das Symbol wird weggelassen, bei einer Karte, deren Bild bereits alles sagt, was sie darstellt.
 
@@ -87,11 +87,11 @@ Die Werte von `layout` Die Mengen unterscheiden sich, weil die Formen unterschie
 
 Alles, was etwas ändert, kann vorher fragen – und zwar nach einer PIN:
 
-| Attribut      | Nimmt  | Was es tut                                                                                                                       |
-| ------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| Attribut      | Nimmt  | Was es tut                                                                                                                          |
+| ------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `confirm`     | wählen | Vor dem Wechsel nachfragen —`none` Niemals, `on` Beim Einschalten `off` Beim Ausschalten `both` Immer (Standardeinstellung) `none`) |
-| `confirmText` | Text   | Frage                                                                                                                            |
-| `pin`         | Text   | STIFT                                                                                                                            |
+| `confirmText` | Text   | Frage                                                                                                                               |
+| `pin`         | Text   | STIFT                                                                                                                               |
 
 Jedes Attribut jedes Widgets kann an einen Zustand gebunden werden, anstatt einen Wert zu erhalten; siehe _Bindungen von Objekten_ in der [README-Datei](https://github.com/iobroker/iobroker.vis-2/blob/master/packages/README.md) .
 
@@ -130,16 +130,16 @@ Der Assistent wählt dieses Widget für die Gerätetypen aus `socket`, `light`, 
 
 Eine Lampe mit mehr Funktionen als nur Ein/Aus: Ein Schalter zum Ein- und Ausschalten und ein Schieberegler zur Helligkeitsregulierung. Funktioniert mit einer Skala von 0 bis 100 sowie von 0 bis 255.
 
-| Attribut      | Nimmt   | Was es tut                                                                                                                   |
-| ------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `oid`         | Zustand | Objekt-ID                                                                                                                    |
-| `oidActual`   | Zustand | Rückmeldung                                                                                                                  |
-| `oidSwitch`   | Zustand | An und aus                                                                                                                   |
-| `min`         | Nummer  | Minimum                                                                                                                      |
-| `max`         | Nummer  | Maximal                                                                                                                      |
-| `step`        | Nummer  | Schritt                                                                                                                      |
+| Attribut      | Nimmt   | Was es tut                                                                                                                    |
+| ------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `oid`         | Zustand | Objekt-ID                                                                                                                     |
+| `oidActual`   | Zustand | Rückmeldung                                                                                                                   |
+| `oidSwitch`   | Zustand | An und aus                                                                                                                    |
+| `min`         | Nummer  | Minimum                                                                                                                       |
+| `max`         | Nummer  | Maximal                                                                                                                       |
+| `step`        | Nummer  | Schritt                                                                                                                       |
 | `onBehaviour` | wählen  | Wenn eingeschaltet —`last` Zurück an seinen ursprünglichen Platz, `preset` Auf einen festgelegten Wert (Standardwert) `last`) |
-| `onValue`     | Nummer  | Dieser Wert (%) (Standardwert) `100`)                                                                                        |
+| `onValue`     | Nummer  | Dieser Wert (%) (Standardwert) `100`)                                                                                         |
 
 Der Assistent wählt dieses Widget für die Gerätetypen aus `dimmer` Die
 
@@ -151,20 +151,20 @@ Der Assistent wählt dieses Widget für die Gerätetypen aus `dimmer` Die
 
 Farblicht mit einem Farbrad, einem Helligkeitsregler und – sofern die Lampe dies unterstützt – Farbtemperatur und Weißkanal. Sechs Möglichkeiten, einer Lampe eine Farbe zuzuweisen.
 
-| Attribut        | Nimmt   | Was es tut                                                                                                                                                                                                                                  |
-| --------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Attribut        | Nimmt   | Was es tut                                                                                                                                                                                                                                       |
+| --------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `mode`          | wählen  | Wie der Lampe die Farbe mitgeteilt wird —`hex` Ein Staat, #rrggbb, `hexw` Ein Staat und weiß, `rgb` Rot, Grün und Blau, `rgbw` Rot, Grün, Blau und Weiß, `hue` Farbton, Sättigung und Helligkeit, `ct` Nur Weiß, warm bis kalt (Standard) `hex`) |
-| `oid`           | Zustand | Objekt-ID                                                                                                                                                                                                                                   |
-| `oidRed`        | Zustand | Rot                                                                                                                                                                                                                                         |
-| `oidGreen`      | Zustand | Grün                                                                                                                                                                                                                                        |
-| `oidBlue`       | Zustand | Blau                                                                                                                                                                                                                                        |
-| `oidWhite`      | Zustand | Weiß                                                                                                                                                                                                                                        |
-| `oidSaturation` | Zustand | Sättigung                                                                                                                                                                                                                                   |
-| `oidBrightness` | Zustand | Helligkeit                                                                                                                                                                                                                                  |
-| `oidSwitch`     | Zustand | An und aus                                                                                                                                                                                                                                  |
-| `oidCt`         | Zustand | Farbtemperatur                                                                                                                                                                                                                              |
-| `ctMin`         | Nummer  | Am wärmsten, in Kelvin                                                                                                                                                                                                                      |
-| `ctMax`         | Nummer  | Kälteste, in Kelvin                                                                                                                                                                                                                         |
+| `oid`           | Zustand | Objekt-ID                                                                                                                                                                                                                                        |
+| `oidRed`        | Zustand | Rot                                                                                                                                                                                                                                              |
+| `oidGreen`      | Zustand | Grün                                                                                                                                                                                                                                             |
+| `oidBlue`       | Zustand | Blau                                                                                                                                                                                                                                             |
+| `oidWhite`      | Zustand | Weiß                                                                                                                                                                                                                                             |
+| `oidSaturation` | Zustand | Sättigung                                                                                                                                                                                                                                        |
+| `oidBrightness` | Zustand | Helligkeit                                                                                                                                                                                                                                       |
+| `oidSwitch`     | Zustand | An und aus                                                                                                                                                                                                                                       |
+| `oidCt`         | Zustand | Farbtemperatur                                                                                                                                                                                                                                   |
+| `ctMin`         | Nummer  | Am wärmsten, in Kelvin                                                                                                                                                                                                                           |
+| `ctMax`         | Nummer  | Kälteste, in Kelvin                                                                                                                                                                                                                              |
 
 Der Assistent wählt dieses Widget für die Gerätetypen aus `rgb`, `rgbSingle`, `rgbwSingle`, `hue`, `ct`, `cie` Die
 
@@ -176,18 +176,18 @@ Der Assistent wählt dieses Widget für die Gerätetypen aus `rgb`, `rgbSingle`,
 
 Wie der Raum aktuell ist, wie er sein sollte und wie die Heizung darauf reagiert. Bewegen Sie den Drehknopf entlang der Skala; die Modi stammen vom Gerät, unabhängig davon, wie der Hersteller sie bezeichnet.
 
-| Attribut    | Nimmt   | Was es tut                                                                                    |
-| ----------- | ------- | --------------------------------------------------------------------------------------------- |
-| `oid`       | Zustand | Solltemperatur                                                                                |
-| `oidActual` | Zustand | Gemessene Temperatur                                                                          |
-| `oidMode`   | Zustand | Modus                                                                                         |
-| `oidPower`  | Zustand | An und aus                                                                                    |
-| `unit`      | Text    | Einheit                                                                                       |
-| `presets`   | Text    | Werte als Schaltflächen                                                                       |
+| Attribut    | Nimmt   | Was es tut                                                                                      |
+| ----------- | ------- | ----------------------------------------------------------------------------------------------- |
+| `oid`       | Zustand | Solltemperatur                                                                                  |
+| `oidActual` | Zustand | Gemessene Temperatur                                                                            |
+| `oidMode`   | Zustand | Modus                                                                                           |
+| `oidPower`  | Zustand | An und aus                                                                                      |
+| `unit`      | Text    | Einheit                                                                                         |
+| `presets`   | Text    | Werte als Schaltflächen                                                                         |
 | `controls`  | wählen  | Was gezeigt wird —`dial` Das Zifferblatt, `presets` Die Knöpfe, `both` Beide (Standard) `dial`) |
-| `min`       | Nummer  | Minimum                                                                                       |
-| `max`       | Nummer  | Maximal                                                                                       |
-| `step`      | Nummer  | Schritt                                                                                       |
+| `min`       | Nummer  | Minimum                                                                                         |
+| `max`       | Nummer  | Maximal                                                                                         |
+| `step`      | Nummer  | Schritt                                                                                         |
 
 Der Assistent wählt dieses Widget für die Gerätetypen aus `thermostat`, `airCondition` Die
 
@@ -199,21 +199,21 @@ Der Assistent wählt dieses Widget für die Gerätetypen aus `thermostat`, `airC
 
 Jede manuell eingestellte Zahl, die keine Leuchte angibt: die Lautstärke, die Lüftergeschwindigkeit, der Öffnungsgrad eines Ventils. Sie kann als Drehknopf aus der Ferne oder als Schieberegler zum Speichern der Höhe in einer Liste verwendet werden.
 
-| Attribut    | Nimmt   | Was es tut                                                                                   |
-| ----------- | ------- | -------------------------------------------------------------------------------------------- |
-| `oid`       | Zustand | Objekt-ID                                                                                    |
-| `oidActual` | Zustand | Rückmeldung                                                                                  |
-| `shape`     | wählen  | Gedreht oder geschoben —`dial` Knopf, `slider` Schieberegler (Standardeinstellung) `dial`)    |
-| `unit`      | Text    | Einheit                                                                                      |
-| `presets`   | Text    | Werte als Schaltflächen                                                                      |
+| Attribut    | Nimmt   | Was es tut                                                                                     |
+| ----------- | ------- | ---------------------------------------------------------------------------------------------- |
+| `oid`       | Zustand | Objekt-ID                                                                                      |
+| `oidActual` | Zustand | Rückmeldung                                                                                    |
+| `shape`     | wählen  | Gedreht oder geschoben —`dial` Knopf, `slider` Schieberegler (Standardeinstellung) `dial`)     |
+| `unit`      | Text    | Einheit                                                                                        |
+| `presets`   | Text    | Werte als Schaltflächen                                                                        |
 | `controls`  | wählen  | Was gezeigt wird —`control` Der Knauf `presets` Die Knöpfe, `both` Beide (Standard) `control`) |
-| `min`       | Nummer  | Minimum                                                                                      |
-| `max`       | Nummer  | Maximal                                                                                      |
-| `step`      | Nummer  | Schritt                                                                                      |
-| `digits`    | Nummer  | Dezimalzahlen                                                                                |
-| `ticks`     | Nummer  | Markierungen auf der Skala                                                                   |
-| `color`     | Farbe   | Farbe der Schuppe                                                                            |
-| `colorTo`   | Farbe   | Farbe im oberen Bereich                                                                      |
+| `min`       | Nummer  | Minimum                                                                                        |
+| `max`       | Nummer  | Maximal                                                                                        |
+| `step`      | Nummer  | Schritt                                                                                        |
+| `digits`    | Nummer  | Dezimalzahlen                                                                                  |
+| `ticks`     | Nummer  | Markierungen auf der Skala                                                                     |
+| `color`     | Farbe   | Farbe der Schuppe                                                                              |
+| `colorTo`   | Farbe   | Farbe im oberen Bereich                                                                        |
 
 Der Assistent wählt dieses Widget für die Gerätetypen aus `slider`, `volume`, `volumeGroup`, `percentage` Die
 
@@ -239,18 +239,18 @@ Messwerte wie Temperatur, Luftfeuchtigkeit und Stromverbrauch werden angezeigt. 
 
 **Geschichte**
 
-| Attribut         | Nimmt            | Was es tut                                                                                                             |
-| ---------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `chart`          | Kontrollkästchen | Diagramm im Hintergrund (Standard) `true`)                                                                             |
-| `chartSmoothing` | wählen           | Glättung —`0` Keiner, `60` 1 Minute `300` 5 Minuten, `900` 15 Minuten `3600` 1 Stunde (Standard) `0`)                      |
+| Attribut         | Nimmt            | Was es tut                                                                                                                  |
+| ---------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `chart`          | Kontrollkästchen | Diagramm im Hintergrund (Standard) `true`)                                                                                  |
+| `chartSmoothing` | wählen           | Glättung —`0` Keiner, `60` 1 Minute `300` 5 Minuten, `900` 15 Minuten `3600` 1 Stunde (Standard) `0`)                       |
 | `chartHours`     | wählen           | Zeitraum des Diagramms —`1` 1 Stunde, `6` 6 Stunden, `12` 12 Stunden, `24` 1 Tag `72` 3 Tage, `168` 7 Tage (Standard) `24`) |
-| `chartSpline`    | Kontrollkästchen | Glatte Linie                                                                                                           |
-| `chartClick`     | Kontrollkästchen | Diagramm bei Klick öffnen (Standardeinstellung) `true`)                                                                |
-| `trend`          | Kontrollkästchen | Trendpfeil                                                                                                             |
+| `chartSpline`    | Kontrollkästchen | Glatte Linie                                                                                                                |
+| `chartClick`     | Kontrollkästchen | Diagramm bei Klick öffnen (Standardeinstellung) `true`)                                                                     |
+| `trend`          | Kontrollkästchen | Trendpfeil                                                                                                                  |
 | `trendHours`     | wählen           | Zeitraum des Trends —`1` 1 Stunde, `6` 6 Stunden, `12` 12 Stunden, `24` 1 Tag `72` 3 Tage, `168` 7 Tage (Standard) `1`)     |
-| `trendThreshold` | Nummer           | Änderungen, die kleiner als                                                                                            |
-| `trendUpColor`   | Farbe            | Farbe beim Aufgehen                                                                                                    |
-| `trendDownColor` | Farbe            | Farbe beim Fallen                                                                                                      |
+| `trendThreshold` | Nummer           | Änderungen, die kleiner als                                                                                                 |
+| `trendUpColor`   | Farbe            | Farbe beim Aufgehen                                                                                                         |
+| `trendDownColor` | Farbe            | Farbe beim Fallen                                                                                                           |
 
 Der Assistent wählt dieses Widget für die Gerätetypen aus `temperature`, `humidity`, `illuminance`, `pressure`, `airQuality`, `flow`, `electricity`, `info` Die
 
@@ -268,18 +268,18 @@ _eine Zahl mit `buttons` eingeschaltet_
 
 Ein manuell definierter Zustand: ein Feld, ein Dropdown-Menü oder ein Häkchen. Für alles, was ein Haus hat und was kein Gerätetyp abdeckt – eine Skriptvariable, ein von jemandem entwickelter Modus, ein Sollwert. Die Steuerung ergibt sich aus dem Objekt und kann überschrieben werden; ein Zustand, der nicht beschrieben werden kann, zeigt nur seinen Wert an.
 
-| Attribut  | Nimmt            | Was es tut                                                                                                                            |
-| --------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `oid`     | Zustand          | Objekt-ID                                                                                                                             |
+| Attribut  | Nimmt            | Was es tut                                                                                                                                |
+| --------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `oid`     | Zustand          | Objekt-ID                                                                                                                                 |
 | `kind`    | wählen           | Eingetragen mit —`auto` Aus dem Objekt heraus `text` Textfeld `number` Zahlenfeld `select` Auswahl, `checkbox` Häkchen (Standard) `auto`) |
-| `unit`    | Text             | Einheit                                                                                                                               |
-| `min`     | Nummer           | Minimum                                                                                                                               |
-| `max`     | Nummer           | Maximal                                                                                                                               |
-| `step`    | Nummer           | Schritt                                                                                                                               |
-| `buttons` | Kontrollkästchen | Minus und Plus daneben                                                                                                                |
-| `options` | Text             | Eigene Entscheidungen                                                                                                                 |
-| `textOn`  | Text             | Das Wort ist zwar wahr                                                                                                                |
-| `textOff` | Text             | Wort während falsch                                                                                                                   |
+| `unit`    | Text             | Einheit                                                                                                                                   |
+| `min`     | Nummer           | Minimum                                                                                                                                   |
+| `max`     | Nummer           | Maximal                                                                                                                                   |
+| `step`    | Nummer           | Schritt                                                                                                                                   |
+| `buttons` | Kontrollkästchen | Minus und Plus daneben                                                                                                                    |
+| `options` | Text             | Eigene Entscheidungen                                                                                                                     |
+| `textOn`  | Text             | Das Wort ist zwar wahr                                                                                                                    |
+| `textOff` | Text             | Wort während falsch                                                                                                                       |
 
 ## Füllstand
 
@@ -289,14 +289,15 @@ Ein manuell definierter Zustand: ein Feld, ein Dropdown-Menü oder ein Häkchen.
 
 Eine Zisterne, ein Öltank, ein Pelletlager, eine Batterie: eine Messlatte mit einer Skala daneben, denn niemand liest den Füllstand als Zahl ab – man liest ihn als Höhe. Stellt man einen Warnpegel ein, leuchtet die Anzeige rot auf, bevor der Tank leer ist.
 
-| Attribut        | Nimmt   | Was es tut                                                                                                                                  |
-| --------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `oid`           | Zustand | Objekt-ID                                                                                                                                   |
-| `unit`          | Text    | Einheit                                                                                                                                     |
-| `min`           | Nummer  | Leer bei                                                                                                                                    |
-| `max`           | Nummer  | Vollständig bei                                                                                                                             |
-| `low`           | Nummer  | Warnung unten                                                                                                                               |
-| `digits`        | Nummer  | Dezimalzahlen                                                                                                                               |
+| Attribut        | Nimmt   | Was es tut                                                                                                                                      |
+| --------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `oid`           | Zustand | Objekt-ID                                                                                                                                       |
+| `unit`          | Text    | Einheit                                                                                                                                         |
+| `min`           | Nummer  | Leer bei                                                                                                                                        |
+| `max`           | Nummer  | Vollständig bei                                                                                                                                 |
+| `low`           | Nummer  | Warnung unten                                                                                                                                   |
+| `high`          | Nummer  | Oben stehende Warnung beachten                                                                                                                  |
+| `digits`        | Nummer  | Dezimalzahlen                                                                                                                                   |
 | `valuePosition` | wählen  | Wo die Zahl steht —`right` Daneben `top` Darüber hinaus, `bottom` Darunter, `inside` An der Bar, `none` Nirgends (Standardeinstellung) `right`) |
 
 Der Assistent wählt dieses Widget für die Gerätetypen aus `fillLevel` Die
@@ -329,19 +330,19 @@ Ein Kreis, dessen Zustand nicht angegeben ist, wird mit seinen Linien weggelasse
 
 Ein Zustand, der immer nur eines von zwei Dingen sein kann: ein Fenster, eine Tür, Bewegung, Rauch, Wasser. Sagt man ihm, was er beobachtet, findet er sein Symbol und seine Worte; kennzeichnet man ihn als Alarm, leuchtet er rot auf, wenn er auslöst.
 
-| Attribut    | Nimmt            | Was es tut                                                                                                                                                                                                         |
-| ----------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `oid`       | Zustand          | Objekt-ID                                                                                                                                                                                                          |
+| Attribut    | Nimmt            | Was es tut                                                                                                                                                                                                                 |
+| ----------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `oid`       | Zustand          | Objekt-ID                                                                                                                                                                                                                  |
 | `kind`      | wählen           | Was es überwacht —`contact` Kontakt, `window` Fenster, `door` Tür, `motion` Bewegung, `smoke` Rauch oder Feuer, `water` Wasser, `light` Licht, `person` Person (Anwesenheit), `generic` Alles andere (Standard) `contact`) |
-| `iconPhoto` | Bild             | Foto (nur mit `kind` =`person`)                                                                                                                                                                                    |
-| `alarm`     | Kontrollkästchen | Als Alarm behandeln                                                                                                                                                                                                |
-| `inverted`  | Kontrollkästchen | Umgekehrt                                                                                                                                                                                                          |
-| `textOn`    | Text             | Das Wort ist zwar wahr                                                                                                                                                                                             |
-| `textOff`   | Text             | Wort während falsch                                                                                                                                                                                                |
-| `iconOn`    | Symbol           | Symbol, wenn aktiv                                                                                                                                                                                                 |
-| `iconOff`   | Symbol           | Symbol im inaktiven Zustand                                                                                                                                                                                        |
-| `colorOn`   | Farbe            | Farbe bei Aktivität                                                                                                                                                                                                |
-| `colorOff`  | Farbe            | Farbe im inaktiven Zustand                                                                                                                                                                                         |
+| `iconPhoto` | Bild             | Foto (nur mit `kind` =`person`)                                                                                                                                                                                            |
+| `alarm`     | Kontrollkästchen | Als Alarm behandeln                                                                                                                                                                                                        |
+| `inverted`  | Kontrollkästchen | Umgekehrt                                                                                                                                                                                                                  |
+| `textOn`    | Text             | Das Wort ist zwar wahr                                                                                                                                                                                                     |
+| `textOff`   | Text             | Wort während falsch                                                                                                                                                                                                        |
+| `iconOn`    | Symbol           | Symbol, wenn aktiv                                                                                                                                                                                                         |
+| `iconOff`   | Symbol           | Symbol im inaktiven Zustand                                                                                                                                                                                                |
+| `colorOn`   | Farbe            | Farbe bei Aktivität                                                                                                                                                                                                        |
+| `colorOff`  | Farbe            | Farbe im inaktiven Zustand                                                                                                                                                                                                 |
 
 Mit `kind` =`person` Der Sensor ist die Anwesenheitserkennung: das Foto der Person in einem großen Kreis, in Farbe, wenn sie zu Hause ist, und in Graustufen, wenn sie abwesend ist. Ohne Foto wird das eigene Symbol des Widgets angezeigt (`iconOn` /`iconOff`) steht im Kreis, und außerhalb davon die Initialen des Namens. Eine schmale Karte zeigt den Kreis zwischen dem Namen und dem Wert; eine Karte, die mindestens anderthalbmal so breit wie hoch ist, zeigt ihn daneben, über ihre gesamte Höhe. `compact` Und `card`, die keinen Körper haben, zeigen ihn anstelle des Symbols an, und ein Kennzeichen des _absoluten_ Satzes ist das Gesicht selbst. `iconSize` verkleinert den Kreis: in Pixeln bis zur Größe des Raumes, wobei % den Anteil dieses Raumes angibt.
 
@@ -355,13 +356,13 @@ Der Assistent wählt dieses Widget für die Gerätetypen aus `window`, `windowTi
 
 Ein Fenster oder eine Tür, die als Einheit gezeichnet ist: geschlossen, gekippt oder offen. Die Form wird quer durch den Raum erkannt, noch bevor jemand ein Wort liest.
 
-| Attribut    | Nimmt            | Was es tut                                                         |
-| ----------- | ---------------- | ------------------------------------------------------------------ |
-| `oid`       | Zustand          | Objekt-ID                                                          |
+| Attribut    | Nimmt            | Was es tut                                                          |
+| ----------- | ---------------- | ------------------------------------------------------------------- |
+| `oid`       | Zustand          | Objekt-ID                                                           |
 | `kind`      | wählen           | Was es überwacht —`window` Fenster, `door` Tür (Standard) `window`) |
 | `handle`    | wählen           | Griff am —`right` Rechts, `left` Links (Standard) `right`)          |
-| `tiltValue` | Text             | Wert für geneigt                                                   |
-| `inverted`  | Kontrollkästchen | Umgekehrt                                                          |
+| `tiltValue` | Text             | Wert für geneigt                                                    |
+| `inverted`  | Kontrollkästchen | Umgekehrt                                                           |
 
 Der Assistent wählt dieses Widget für die Gerätetypen aus `window`, `windowTilt`, `door` Die
 
@@ -371,14 +372,14 @@ Der Assistent wählt dieses Widget für die Gerätetypen aus `window`, `windowTi
 
 Wie viele Zustände einer Gruppe sind aktiv und welche: _3 Fenster geöffnet_ , _2 Lichter an_ , _1 Batterie schwach_ ? Der Satz enthält die Anzahl, ein weiterer Satz für „keiner“, eine Farbe, wenn einige aktiv sind, und die Namen der aktiven Zustände als kleine Symbole darunter. Ein Zustand zählt als aktiv, wenn er `true`, eine andere Zahl als 0 oder ein anderer Text als `false`, `off` oder `closed` - also ein Fenstergriff mit 0, 1 und 2 Zählwerten, der sich gleichermaßen neigt und öffnet.
 
-| Attribut     | Nimmt            | Was es tut                                                                                                |
-| ------------ | ---------------- | --------------------------------------------------------------------------------------------------------- |
-| `states`     | Nummer           | Staaten (Standard) `3`)                                                                                   |
-| `countText`  | Text             | Text —`%s` steht für die Zahl: `%s windows open`                                                          |
-| `zeroText`   | Text             | Text für "keinen Text", wie `All windows closed`; leer zeigt 0 an                                         |
-| `countColor` | Farbe            | Farbe, während einige eingeschaltet sind (Standardgelb)                                                   |
+| Attribut     | Nimmt            | Was es tut                                                                                                 |
+| ------------ | ---------------- | ---------------------------------------------------------------------------------------------------------- |
+| `states`     | Nummer           | Staaten (Standard) `3`)                                                                                    |
+| `countText`  | Text             | Text —`%s` steht für die Zahl: `%s windows open`                                                           |
+| `zeroText`   | Text             | Text für "keinen Text", wie `All windows closed`; leer zeigt 0 an                                          |
+| `countColor` | Farbe            | Farbe, während einige eingeschaltet sind (Standardgelb)                                                    |
 | `alarm`      | Kontrollkästchen | Als Alarm behandeln – rot, solange einige eingeschaltet sind; `card` Layout und Markierung sind ausgefüllt |
-| `showList`   | Kontrollkästchen | Namen anzeigen (Standard) `true`)                                                                         |
+| `showList`   | Kontrollkästchen | Namen anzeigen (Standard) `true`)                                                                          |
 
 **Gezählte Zustände** – diese Felder existieren einmal pro Zeile und sind nummeriert: `oidCount1`, `oidCount2`, …
 
@@ -398,21 +399,21 @@ _ohne Wettervorhersage (`days` = 0)_
 
 Das aktuelle Wetter und seine zukünftige Entwicklung. Jeder Wetteradapter zeigt dieselben Messwerte unter unterschiedlichen Bezeichnungen an. Jeder Messwert entspricht einem Feld, dessen Bezeichnung auf der Karte angezeigt wird: Bei nur einer Temperaturangabe handelt es sich um ein Thermometer, bei allen Messwerten um eine Wetterstation. Die Symbole entsprechen denen des jeweiligen Adapters – ein Widget mit eigenen Symbolen würde die zugehörige Vorhersage nicht wiedergeben.
 
-| Attribut           | Nimmt            | Was es tut                                                                                  |
-| ------------------ | ---------------- | ------------------------------------------------------------------------------------------- |
+| Attribut           | Nimmt            | Was es tut                                                                                   |
+| ------------------ | ---------------- | -------------------------------------------------------------------------------------------- |
 | `source`           | wählen           | Woher das Wetter kommt —`manual` Von Hand, `instance` Aus einer Instanz (Standard) `manual`) |
-| `instance`         | Beispiel         | Wetteradapter                                                                               |
-| `oid`              | Zustand          | Temperatur jetzt                                                                            |
-| `oidText`          | Zustand          | Was der Himmel tut                                                                          |
-| `oidIcon`          | Zustand          | Bild vom Wetter                                                                             |
-| `oidFeelsLike`     | Zustand          | Fühlt sich an wie                                                                           |
-| `oidHumidity`      | Zustand          | Luftfeuchtigkeit                                                                            |
-| `oidWind`          | Zustand          | Wind                                                                                        |
-| `oidPrecipitation` | Zustand          | Regenwahrscheinlichkeit                                                                     |
-| `unit`             | Text             | Einheit                                                                                     |
-| `windUnit`         | Text             | Einheit des Windes                                                                          |
-| `days`             | Nummer           | Tage der Vorhersage (Standard) `0`)                                                         |
-| `plain`            | Kontrollkästchen | Einfache Karte                                                                              |
+| `instance`         | Beispiel         | Wetteradapter                                                                                |
+| `oid`              | Zustand          | Temperatur jetzt                                                                             |
+| `oidText`          | Zustand          | Was der Himmel tut                                                                           |
+| `oidIcon`          | Zustand          | Bild vom Wetter                                                                              |
+| `oidFeelsLike`     | Zustand          | Fühlt sich an wie                                                                            |
+| `oidHumidity`      | Zustand          | Feuchtigkeit                                                                                 |
+| `oidWind`          | Zustand          | Wind                                                                                         |
+| `oidPrecipitation` | Zustand          | Regenwahrscheinlichkeit                                                                      |
+| `unit`             | Text             | Einheit                                                                                      |
+| `windUnit`         | Text             | Einheit des Windes                                                                           |
+| `days`             | Nummer           | Tage der Vorhersage (Standard) `0`)                                                          |
+| `plain`            | Kontrollkästchen | Einfache Karte                                                                               |
 
 **Prognose** – diese Felder existieren einmal pro Zeile und sind nummeriert: `oidDayIcon1`, `oidDayIcon2`, …
 
@@ -464,18 +465,18 @@ Eine Zone zeigt ihren Namen über die gesamte Breite ihrer Kachel an, gegebenenf
 
 Eine Jalousie mit dem Fenster, in dem sie hängt: Sie lässt sich mit der Maus ziehen oder mit den Pfeiltasten „Hoch“, „Stopp“ und „Runter“ bedienen. Angezeigt wird der aktuelle Zustand, der in ioBroker die einfallende Lichtmenge angibt.
 
-| Attribut    | Nimmt            | Was es tut                                                                                                                                 |
-| ----------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Attribut    | Nimmt            | Was es tut                                                                                                                                   |
+| ----------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `mode`      | wählen           | Kontrolle -`auto` Soweit die Bundesstaaten dies zulassen, `level` Schieberegler und Position, `buttons` Nur Schaltflächen (Standard) `auto`) |
-| `oid`       | Zustand          | Objekt-ID                                                                                                                                  |
-| `oidActual` | Zustand          | Rückmeldung                                                                                                                                |
-| `oidUp`     | Zustand          | Hoch                                                                                                                                       |
-| `oidStop`   | Zustand          | Stoppen                                                                                                                                    |
-| `oidDown`   | Zustand          | Runter                                                                                                                                     |
-| `min`       | Nummer           | Minimum                                                                                                                                    |
-| `max`       | Nummer           | Maximal                                                                                                                                    |
-| `step`      | Nummer           | Schritt                                                                                                                                    |
-| `inverted`  | Kontrollkästchen | Umgekehrt                                                                                                                                  |
+| `oid`       | Zustand          | Objekt-ID                                                                                                                                    |
+| `oidActual` | Zustand          | Rückmeldung                                                                                                                                  |
+| `oidUp`     | Zustand          | Hoch                                                                                                                                         |
+| `oidStop`   | Zustand          | Stoppen                                                                                                                                      |
+| `oidDown`   | Zustand          | Runter                                                                                                                                       |
+| `min`       | Nummer           | Minimum                                                                                                                                      |
+| `max`       | Nummer           | Maximal                                                                                                                                      |
+| `step`      | Nummer           | Schritt                                                                                                                                      |
+| `inverted`  | Kontrollkästchen | Umgekehrt                                                                                                                                    |
 
 Der Assistent wählt dieses Widget für die Gerätetypen aus `blind`, `blindButtons`, `gate` Die
 
@@ -506,13 +507,13 @@ _Das Bild hier ist nur ein Platzhalter, es zeigt keine Kamera._
 
 Das Bild, das eine Kamera aufnimmt: vom Kameraadapter, von einer Türklingel über HTTP oder direkt von einem System, das es überträgt. Ein Standbild muss erneut abgerufen werden, um aktuell zu bleiben; dafür ist das Intervall vorgesehen. Auf einem Grundriss ist die Kamera ein Punkt – der Klick öffnet die Karte, und dort befindet sich das Bild.
 
-| Attribut  | Nimmt   | Was es tut                                                                                                      |
-| --------- | ------- | --------------------------------------------------------------------------------------------------------------- |
-| `src`     | Text    | Adresse des Bildes                                                                                              |
-| `oid`     | Zustand | Bild aus einem Bundesstaat                                                                                      |
-| `refresh` | Nummer  | Alle (s) ein neues Bild (Standardeinstellung) `10`)                                                             |
+| Attribut  | Nimmt   | Was es tut                                                                                                       |
+| --------- | ------- | ---------------------------------------------------------------------------------------------------------------- |
+| `src`     | Text    | Adresse des Bildes                                                                                               |
+| `oid`     | Zustand | Bild aus einem Bundesstaat                                                                                       |
+| `refresh` | Nummer  | Alle (s) ein neues Bild (Standardeinstellung) `10`)                                                              |
 | `fit`     | wählen  | Wie es die Box ausfüllt —`cover` Füllen und beschneiden, `contain` Alles anzeigen (Standardeinstellung) `cover`) |
-| `rotate`  | wählen  | Umgedreht von —`0` Gar nicht, `90` 90°, `180` 180°, `270` 270° (Standard) `0`)                                     |
+| `rotate`  | wählen  | Umgedreht von —`0` Gar nicht, `90` 90°, `180` 180°, `270` 270° (Standard) `0`)                                   |
 
 Der Assistent wählt dieses Widget für die Gerätetypen aus `camera`, `image` Die
 
@@ -554,7 +555,7 @@ Was gerade läuft und welche vier Tasten man benutzt. Welche Tasten ein Spieler 
 | `oidPause`    | Zustand | Pause                |
 | `oidPrev`     | Zustand | Vorheriger Titel     |
 | `oidNext`     | Zustand | Nächster Titel       |
-| `oidVolume`   | Zustand | Volumen              |
+| `oidVolume`   | Zustand | Lautstärke           |
 | `oidMute`     | Zustand | Stumm                |
 | `oidElapsed`  | Zustand | Bisher gespielt (s)  |
 | `oidDuration` | Zustand | Länge der Strecke(n) |
@@ -571,17 +572,17 @@ Der Assistent wählt dieses Widget für die Gerätetypen aus `media` Die
 
 Das einzige Gerät im Haus, das nur aus einem einzigen Grund beachtet wird: ob es schon fertig ist. Der Ring zeigt den Fortschritt des Programms an, die Mitte die verbleibende Zeit und darunter die voraussichtliche Endzeit. Alle Statusanzeigen sind optional – ein Gerät, das nur die verbleibenden Minuten anzeigt, hat statt eines Rings eine sich drehende Trommel.
 
-| Attribut        | Nimmt   | Was es tut                                                                                                                 |
-| --------------- | ------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `oid`           | Zustand | Status                                                                                                                     |
-| `runValue`      | Text    | Wert während des Betriebs                                                                                                  |
-| `oidRunning`    | Zustand | Läuft                                                                                                                      |
-| `oidProgram`    | Zustand | Programm                                                                                                                   |
-| `oidRemaining`  | Zustand | Übrige Zeit                                                                                                                |
+| Attribut        | Nimmt   | Was es tut                                                                                                                    |
+| --------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `oid`           | Zustand | Status                                                                                                                        |
+| `runValue`      | Text    | Wert während des Betriebs                                                                                                     |
+| `oidRunning`    | Zustand | Läuft                                                                                                                         |
+| `oidProgram`    | Zustand | Programm                                                                                                                      |
+| `oidRemaining`  | Zustand | Übrige Zeit                                                                                                                   |
 | `remainingUnit` | wählen  | Die verbleibende Zeit zählt —`minutes` Minuten, `seconds` Sekunden `hours` Std, `clock` Stunden:Minuten (Standard) `minutes`) |
-| `oidStart`      | Zustand | Begann bei                                                                                                                 |
-| `oidEnd`        | Zustand | Bereit bei                                                                                                                 |
-| `kind`          | wählen  | Maschine —`washer` Waschmaschine, `dryer` Wäschetrockner `dishwasher` Geschirrspüler (Standard) `washer`)                    |
+| `oidStart`      | Zustand | Begann bei                                                                                                                    |
+| `oidEnd`        | Zustand | Bereit bei                                                                                                                    |
+| `kind`          | wählen  | Maschine —`washer` Waschmaschine, `dryer` Wäschetrockner `dishwasher` Geschirrspüler (Standard) `washer`)                     |
 
 ## Taste
 
@@ -597,17 +598,17 @@ _zeigt eine Seite über derjenigen, auf der sie steht._
 
 Beim Drücken passiert etwas, und danach wird nichts angezeigt: eine Szene, ein Skript, eine Türklingel, ein Tor. Bei einem als Impulsrelais geschalteten Relais kann es einen Moment später einen zweiten Wert schreiben und so ein Skript speichern, das nur für diesen Moment existiert. Es kann vor dem Auslösen eine PIN anfordern.
 
-| Attribut       | Nimmt     | Was es tut                                                                                                                              |
-| -------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Attribut       | Nimmt     | Was es tut                                                                                                                                |
+| -------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `action`       | wählen    | Auf der Presse —`value` Gib einen Wert ein, `navigate` Gehe zu einer Seite, `dialog` Diese Seite über dieser anzeigen (Standard) `value`) |
-| `oid`          | Zustand   | Objekt-ID                                                                                                                               |
-| `view`         | Ansichten | Seite                                                                                                                                   |
-| `dialogSize`   | wählen    | Größe des Dialogs —`small` Klein, `medium` Medium, `large` Groß, `full` Das gesamte Fenster (Standard) `medium`)                           |
-| `text`         | Text      | Wort auf den Knopf                                                                                                                      |
-| `value`        | Text      | Wert zu schreiben                                                                                                                       |
-| `releaseValue` | Text      | Wert nach dem Loslassen                                                                                                                 |
-| `releaseAfter` | Nummer    | Nach (ms)                                                                                                                               |
-| `color`        | Farbe     | Farbe                                                                                                                                   |
+| `oid`          | Zustand   | Objekt-ID                                                                                                                                 |
+| `view`         | Ansichten | Seite                                                                                                                                     |
+| `dialogSize`   | wählen    | Größe des Dialogs —`small` Klein, `medium` Medium, `large` Groß, `full` Das gesamte Fenster (Standard) `medium`)                          |
+| `text`         | Text      | Wort auf den Knopf                                                                                                                        |
+| `value`        | Text      | Wert zu schreiben                                                                                                                         |
+| `releaseValue` | Text      | Wert nach dem Loslassen                                                                                                                   |
+| `releaseAfter` | Nummer    | Nach (ms)                                                                                                                                 |
+| `color`        | Farbe     | Farbe                                                                                                                                     |
 
 Der Assistent wählt dieses Widget für die Gerätetypen aus `button` Die
 
@@ -625,20 +626,20 @@ Mehrere Zustände auf einer Karte, jeweils in einer eigenen Zeile: Schalter, Sch
 
 **Zeilen** – diese Felder existieren einmal pro Zeile und sind nummeriert: `oidRow1`, `oidRow2`, …
 
-| Attribut      | Nimmt   | Was es tut                                                                                                                                                                          |
-| ------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `oidRow`      | Zustand | Zustand                                                                                                                                                                             |
-| `rowName`     | Text    | Name                                                                                                                                                                                |
-| `rowIcon`     | Symbol  | Symbol                                                                                                                                                                              |
+| Attribut      | Nimmt   | Was es tut                                                                                                                                                                                |
+| ------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `oidRow`      | Zustand | Zustand                                                                                                                                                                                   |
+| `rowName`     | Text    | Name                                                                                                                                                                                      |
+| `rowIcon`     | Symbol  | Symbol                                                                                                                                                                                    |
 | `rowKind`     | wählen  | Betrieben mit —`auto` Aus dem Objekt heraus `switch` Schalten, `slider` Schieberegler `select` Auswahl, `value` Nur zum Lesen `button` Taste, `delimiter` Trennzeichen (Standard) `auto`) |
-| `rowText`     | Text    | Beschriftung des Buttons                                                                                                                                                            |
-| `rowTextOn`   | Text    | Das Wort ist zwar wahr                                                                                                                                                              |
-| `rowTextOff`  | Text    | Wort während falsch                                                                                                                                                                 |
-| `rowIconOn`   | Symbol  | Symbol, wenn aktiv                                                                                                                                                                  |
-| `rowIconOff`  | Symbol  | Symbol im inaktiven Zustand                                                                                                                                                         |
-| `rowColorOn`  | Farbe   | Farbe bei Aktivität                                                                                                                                                                 |
-| `rowColorOff` | Farbe   | Farbe im inaktiven Zustand                                                                                                                                                          |
-| `rowUnit`     | Text    | Einheit                                                                                                                                                                             |
+| `rowText`     | Text    | Beschriftung des Buttons                                                                                                                                                                  |
+| `rowTextOn`   | Text    | Das Wort ist zwar wahr                                                                                                                                                                    |
+| `rowTextOff`  | Text    | Wort während falsch                                                                                                                                                                       |
+| `rowIconOn`   | Symbol  | Symbol, wenn aktiv                                                                                                                                                                        |
+| `rowIconOff`  | Symbol  | Symbol im inaktiven Zustand                                                                                                                                                               |
+| `rowColorOn`  | Farbe   | Farbe bei Aktivität                                                                                                                                                                       |
+| `rowColorOff` | Farbe   | Farbe im inaktiven Zustand                                                                                                                                                                |
+| `rowUnit`     | Text    | Einheit                                                                                                                                                                                   |
 
 ## Tisch
 
@@ -648,35 +649,35 @@ Mehrere Zustände auf einer Karte, jeweils in einer eigenen Zeile: Schalter, Sch
 
 Die Zeilen, die ein Status als JSON speichert: die nächsten Abfahrten, die offenen Alarme, die Geräte eines Gateways. Welche Spalten angezeigt werden, kann den Daten überlassen oder einzeln benannt werden, mit Überschrift, Breite, Ausrichtung und dem Text vor und hinter jeder Zelle.
 
-| Attribut         | Nimmt            | Was es tut                                                                                                                                |
-| ---------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `oid`            | Zustand          | Staat mit den Zeilen                                                                                                                      |
-| `withHead`       | Kontrollkästchen | Überschriftenzeile (Standard) `true`)                                                                                                     |
-| `zebra`          | Kontrollkästchen | Jede zweite Zeile schattiert (Standard) `true`)                                                                                           |
-| `headColor`      | Farbe            | Farbe der Überschrift                                                                                                                     |
-| `headBackground` | Farbe            | Hintergrund der Überschrift                                                                                                               |
-| `maxRows`        | Nummer           | Höchstens so viele Reihen                                                                                                                 |
+| Attribut         | Nimmt            | Was es tut                                                                                                                                   |
+| ---------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `oid`            | Zustand          | Staat mit den Zeilen                                                                                                                         |
+| `withHead`       | Kontrollkästchen | Überschriftenzeile (Standard) `true`)                                                                                                        |
+| `zebra`          | Kontrollkästchen | Jede zweite Zeile schattiert (Standard) `true`)                                                                                              |
+| `headColor`      | Farbe            | Farbe der Überschrift                                                                                                                        |
+| `headBackground` | Farbe            | Hintergrund der Überschrift                                                                                                                  |
+| `maxRows`        | Nummer           | Höchstens so viele Reihen                                                                                                                    |
 | `rowFilter`      | wählen           | Zeilen anzeigen —`""` Alle, `upcoming` Noch nicht vorbei. `today` Heute, `todayUpcoming` Rest des heutigen Tages (Standardeinstellung) `""`) |
-| `filterKey`      | Brauch           | Beginnen Sie mit den Daten.                                                                                                               |
-| `filterEndKey`   | Brauch           | Ende in den Daten                                                                                                                         |
-| `columns`        | Nummer           | Beschriebene Spalten (Standard) `3`)                                                                                                      |
+| `filterKey`      | Brauch           | Beginnen Sie mit den Daten.                                                                                                                  |
+| `filterEndKey`   | Brauch           | Ende in den Daten                                                                                                                            |
+| `columns`        | Nummer           | Beschriebene Spalten (Standard) `3`)                                                                                                         |
 
 **Spalten** – diese Felder existieren einmal pro Zeile und sind nummeriert: `columnKey1`, `columnKey2`, …
 
-| Attribut           | Nimmt  | Was es tut                                                                                                                                                                                                                          |
-| ------------------ | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `columnKey`        | Brauch | Geben Sie die Daten ein.                                                                                                                                                                                                            |
-| `columnTitle`      | Text   | Überschrift                                                                                                                                                                                                                         |
-| `columnAlign`      | wählen | Ausrichtung -`left` Links, `center` Zentriert, `right` Rechts (Standard) `left`)                                                                                                                                                      |
-| `columnWidth`      | Text   | Breite                                                                                                                                                                                                                              |
-| `columnPrefix`     | Text   | vor dem Wert                                                                                                                                                                                                                        |
-| `columnSuffix`     | Text   | Hinter dem Wert                                                                                                                                                                                                                     |
+| Attribut           | Nimmt  | Was es tut                                                                                                                                                                                                                                 |
+| ------------------ | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `columnKey`        | Brauch | Geben Sie die Daten ein.                                                                                                                                                                                                                   |
+| `columnTitle`      | Text   | Überschrift                                                                                                                                                                                                                                |
+| `columnAlign`      | wählen | Ausrichtung -`left` Links, `center` Zentriert, `right` Rechts (Standard) `left`)                                                                                                                                                           |
+| `columnWidth`      | Text   | Breite                                                                                                                                                                                                                                     |
+| `columnPrefix`     | Text   | vor dem Wert                                                                                                                                                                                                                               |
+| `columnSuffix`     | Text   | Hinter dem Wert                                                                                                                                                                                                                            |
 | `columnFormat`     | wählen | Schreiben Sie als —`""` So wie es ist, `time` Zeit, `date` Datum, `dateShort` Tag und Monat, `datetime` Datum und Uhrzeit, `weekdayTime` Wochentag und Uhrzeit, `relative` Heute / morgen / Datum `custom` Eigenes Muster (Standard) `""`) |
-| `columnPattern`    | Text   | Muster (nur mit `columnFormat` =`custom`)                                                                                                                                                                                           |
-| `columnWords`      | Text   | Ein Wort pro Wert                                                                                                                                                                                                                   |
-| `columnColor`      | Farbe  | Farbe                                                                                                                                                                                                                               |
-| `columnBackground` | Farbe  | Hintergrund                                                                                                                                                                                                                         |
-| `columnRules`      | Brauch | Farbe nach Wert                                                                                                                                                                                                                     |
+| `columnPattern`    | Text   | Muster (nur mit `columnFormat` =`custom`)                                                                                                                                                                                                  |
+| `columnWords`      | Text   | Ein Wort pro Wert                                                                                                                                                                                                                          |
+| `columnColor`      | Farbe  | Farbe                                                                                                                                                                                                                                      |
+| `columnBackground` | Farbe  | Hintergrund                                                                                                                                                                                                                                |
+| `columnRules`      | Brauch | Farbe nach Wert                                                                                                                                                                                                                            |
 
 Eine Spalte, die eine Zeitangabe enthält – als Text wie `2026-11-11T14:30:00` oder als Unix-Zeitangabe - kann als eine solche geschrieben werden: `columnFormat` bietet die üblichen Formulare an, `relative` sagt _heute 14:30 Uhr_ und _morgen 09:00 Uhr_ , und `custom` nimmt die Buchstaben einer Bindung (`YYYY`, `MM`, `DD`, `hh`, `mm`, `ss`) plus `WW` Und `W` für Wochentage, lange und kurze.
 
@@ -690,16 +691,16 @@ Eine Spalte, die eine Zeitangabe enthält – als Text wie `2026-11-11T14:30:00`
 
 Was ein Wert als eigenständige Karte bewirkt: zwei Zustände im Vergleich, ein Heiztag, die Leistung der letzten Woche. Der Messwert trägt seine Geschichte hinter seiner Zahl; dies gilt, wenn der Verlauf selbst im Vordergrund steht. Er erfasst nur das, was ein Verlaufsadapter aufzeichnet.
 
-| Attribut  | Nimmt            | Was es tut                                                                                                             |
-| --------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `oid`     | Zustand          | Objekt-ID                                                                                                              |
-| `oid2`    | Zustand          | Zweiter Wert                                                                                                           |
+| Attribut  | Nimmt            | Was es tut                                                                                                                  |
+| --------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `oid`     | Zustand          | Objekt-ID                                                                                                                   |
+| `oid2`    | Zustand          | Zweiter Wert                                                                                                                |
 | `hours`   | wählen           | Zeitraum des Diagramms —`1` 1 Stunde, `6` 6 Stunden, `12` 12 Stunden, `24` 1 Tag `72` 3 Tage, `168` 7 Tage (Standard) `24`) |
-| `toolbar` | Kontrollkästchen | Schaltflächen für den Zeitraum (Standard) `true`)                                                                      |
-| `step`    | Kontrollkästchen | Wert beibehalten                                                                                                       |
-| `spline`  | Kontrollkästchen | Glatte Linie                                                                                                           |
-| `color`   | Farbe            | Farbe der Linie                                                                                                        |
-| `color2`  | Farbe            | Farbe der zweiten Linie                                                                                                |
+| `toolbar` | Kontrollkästchen | Schaltflächen für den Zeitraum (Standard) `true`)                                                                           |
+| `step`    | Kontrollkästchen | Wert beibehalten                                                                                                            |
+| `spline`  | Kontrollkästchen | Glatte Linie                                                                                                                |
+| `color`   | Farbe            | Farbe der Linie                                                                                                             |
+| `color2`  | Farbe            | Farbe der zweiten Linie                                                                                                     |
 
 Der Assistent wählt dieses Widget für die Gerätetypen aus `chart` Die
 
@@ -717,12 +718,12 @@ _Hände_
 
 Das einzige Element auf dem Armaturenbrett, das kein Gerät ist. Ein Tablet an der Wand dient den Großteil des Tages als Uhr, und eine, deren Datum man in der Ecke der Systemleiste ablesen muss, ist keine richtige Uhr. Ob mit Zeigern oder Ziffern, mit dem Datum darunter – die Karte selbst trägt kein Symbol. Ihr Zifferblatt zeigt an, was sie ist – es sei denn, eines ist unter „Einstellung“ festgelegt. `icon` Die
 
-| Attribut      | Nimmt            | Was es tut                                                               |
-| ------------- | ---------------- | ------------------------------------------------------------------------ |
+| Attribut      | Nimmt            | Was es tut                                                                |
+| ------------- | ---------------- | ------------------------------------------------------------------------- |
 | `mode`        | wählen           | Hände oder Finger —`analog` Hände, `digital` Ziffern (Standard) `analog`) |
-| `withSeconds` | Kontrollkästchen | Mit Sekunden                                                             |
-| `withDate`    | Kontrollkästchen | Mit dem Datum                                                            |
-| `color`       | Farbe            | Farbe der Hände                                                          |
+| `withSeconds` | Kontrollkästchen | Mit Sekunden                                                              |
+| `withDate`    | Kontrollkästchen | Mit dem Datum                                                             |
+| `color`       | Farbe            | Farbe der Hände                                                           |
 
 ## Seitenkachel
 
@@ -748,16 +749,16 @@ Eine Karte, die irgendwohin führt: zu einer anderen Seite dieses Projekts oder 
 
 Wörter, die kein Gestaltungselement darstellen: eine Überschrift über einem Abschnitt, ein Raumname auf einem Grundriss, eine Notiz. Sie können nach ihrem Text den Wert eines Zustands tragen und sind nicht von einer Karte umgeben – eine Überschrift in einem Rahmen ist keine Überschrift.
 
-| Attribut | Nimmt            | Was es tut                                                                                                           |
-| -------- | ---------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `text`   | Text             | Text                                                                                                                 |
-| `icon`   | Symbol           | Symbol                                                                                                               |
-| `oid`    | Zustand          | Nach dem Text angeben                                                                                                |
-| `unit`   | Text             | Einheit                                                                                                              |
+| Attribut | Nimmt            | Was es tut                                                                                                              |
+| -------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `text`   | Text             | Text                                                                                                                    |
+| `icon`   | Symbol           | Symbol                                                                                                                  |
+| `oid`    | Zustand          | Nach dem Text angeben                                                                                                   |
+| `unit`   | Text             | Einheit                                                                                                                 |
 | `size`   | wählen           | Größe -`header` Überschrift, `title` Titel, `normal` Normal, `small` Klein (Standard) `title`)                          |
 | `align`  | wählen           | Ausrichtung -`left` Links, `center` Zentriert, `right` Rechts, `between` Text links, Wert rechts (Standardwert) `left`) |
-| `bold`   | Kontrollkästchen | Fett (Standard) `true`)                                                                                              |
-| `color`  | Farbe            | Farbe                                                                                                                |
+| `bold`   | Kontrollkästchen | Fett (Standard) `true`)                                                                                                 |
+| `color`  | Farbe            | Farbe                                                                                                                   |
 
 ## Webseite
 
@@ -783,8 +784,8 @@ Eine Webseite innerhalb eines Widgets: eine Kamera, eine Karte eines anderen Ada
 
 Ein Dashboard in einem Flur wird bei Tag und Nacht genutzt, und welches Design dafür verwendet werden soll, kann das Projekt nicht vorhersehen. Die Umschaltung ändert die Laufzeitumgebung selbst, sodass sich alle Karten, Markierungen und das Menü entsprechend anpassen. Die Auswahl wird im Browser gespeichert. Eine Ansicht, die immer im Dunkelmodus angezeigt werden soll, verwendet stattdessen ein bestimmtes Design, während eine Ansicht, die dem Rest des Geräts entsprechen soll, dem Browserdesign folgt.
 
-| Attribut    | Nimmt            | Was es tut                                                                                                                    |
-| ----------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Attribut    | Nimmt            | Was es tut                                                                                                                      |
+| ----------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `mode`      | wählen           | Was es bewirkt —`toggle` Schalten, `fixed` Immer dieses Thema, `system` Folgen Sie dem Browser (Standardeinstellung). `toggle`) |
-| `themeName` | wählen           | Thema —`light` Licht, `dark` Dunkel, `modernLight` Licht (neues Design), `modernDark` Dunkel (neues Design) (Standard) `dark`)   |
-| `hideText`  | Kontrollkästchen | Ohne die Bezeichnung Hell / Dunkel: nur das Symbol und der Schalter.                                                          |
+| `themeName` | wählen           | Thema —`light` Licht, `dark` Dunkel, `modernLight` Licht (neues Design), `modernDark` Dunkel (neues Design) (Standard) `dark`)  |
+| `hideText`  | Kontrollkästchen | Ohne die Bezeichnung Hell / Dunkel: nur das Symbol und der Schalter.                                                            |

@@ -3,7 +3,7 @@ translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/privacy.md
 title: Privacy Policy
-hash: Ivh/Ba/TMRIe19mfXW6B5fXdkZ/A87gSsnhW/mCgdXg=
+hash: CqSeN8KrG+tuJoV26x0wRRwiiWIDk2Zyu5QbGowbmR4=
 ---
 # Privacy Policy
 
@@ -76,23 +76,23 @@ The adapter `ioBroker.screensaver` Google Photos can display photos from Google 
 
 ## ioBroker for ChatGPT (Remote MCP)
 
-The "ioBroker" plugin for ChatGPT connects ChatGPT to your own ioBroker installation through our service mcp.iobroker.in. The service runs on Amazon Web Services (AWS) in the EU and only forwards requests. The content of requests and responses, such as device states, readings or switching commands, is not stored.
+The "ioBroker" plugin for ChatGPT connects ChatGPT via our service mcp.iobroker.in with your own ioBroker installation. The service runs on Amazon Web Services (AWS) in the EU and only forwards requests. The contents of requests and responses, such as device states, measured values or switching commands, are not stored.
 
-Only the data needed for signing in (OAuth) is stored:
+Only the data required for sign-in (OAuth) is stored:
 
-- **Sign-in:** You sign in with your ioBroker.pro account. Your password is only passed to the sign-in service Amazon Cognito. It is not stored and not sent to ChatGPT.
-- **Sign-in process:** The sign-in request is stored for at most 10 minutes, the authorization code for at most 60 seconds. Both are then deleted automatically.
-- **Tokens:** ChatGPT receives an access token that is valid for 1 hour and a refresh token that is valid for 30 days. The access token is not stored anywhere. The refresh token is managed by Amazon Cognito; it becomes invalid after 30 days.
+- **Sign-in:** You sign in with your ioBroker.pro account. Your password is only passed on to the sign-in service Amazon Cognito. It is not stored and not transmitted to ChatGPT.
+- **Sign-in process:** The sign-in request is stored for at most 10 minutes, the authorization code for at most 60 seconds. After that, both are deleted automatically.
+- **Tokens:** ChatGPT receives an access token that is valid for 1 hour, and a refresh token that is valid for 30 days. The access token is not stored anywhere. The refresh token is managed by Amazon Cognito; after 30 days it loses its validity.
 - **Registered applications:** The name and the redirect address of the application, for example ChatGPT, are stored. These entries contain no personal data.
-- **Logs:** Sign-in attempts with the email address and the result, as well as errors while forwarding, are logged and deleted automatically after 3 days. Passwords, tokens and the content of requests are not logged.
+- **Logs:** Sign-in attempts with e-mail address and result, as well as errors during forwarding, are logged and automatically deleted after 3 days. Passwords, tokens and request contents are not logged.
 
 ### No use beyond the plugin
 
-- **Purpose:** We process the data listed above only to sign you in and to forward the requests of ChatGPT to your ioBroker.
+- **Purpose:** We process the data mentioned above exclusively to sign you in and to forward ChatGPT's requests to your ioBroker.
 - **No tracking:** The sign-in page sets no cookies and contains no analytics or tracking tools.
-- **No advertising, no profiling, no sale:** We do not use the data for advertising, do not create user profiles and do not sell any data.
+- **No advertising, no profiling, no sale:** We do not use the data for advertising, do not create user profiles and do not sell data.
 - **No AI training:** We do not use the data to train AI models.
-- **Sharing:** The data is only passed to Amazon Web Services (AWS) as a processor for operating the service (hosting and sign-in). It is not shared with any other third party.
-- **ChatGPT:** ChatGPT only receives the responses to the requests it sends to your ioBroker on your behalf. What OpenAI does with your chats and these responses is governed by the [OpenAI privacy policy](https://openai.com/policies/privacy-policy).
-- **Your installation:** Data in your ioBroker, such as history and logs, stays in your installation. How long it is kept there and which actions ChatGPT may perform is up to you (in the history adapter and in the MCP adapter).
-- **Disconnecting:** Remove the plugin in ChatGPT or switch off Remote in the ioBroker.iot adapter. After that, no more requests are forwarded to your ioBroker.
+- **Disclosure:** The data is only passed on to Amazon Web Services (AWS) as a processor for operating the service (hosting and sign-in). No other disclosure to third parties takes place.
+- **ChatGPT:** Only the responses to the requests that ChatGPT makes to your ioBroker on your behalf are sent to ChatGPT. What OpenAI does with your chats and these responses is governed by the [OpenAI privacy policy](https://openai.com/policies/privacy-policy).
+- **Your installation:** Data in your ioBroker, such as histories and logs, remains in your installation. You determine how long it is stored there and which actions ChatGPT may perform (in the history adapter and in the MCP adapter, respectively).
+- **Disconnecting:** Remove the plugin in ChatGPT or switch off Remote in the ioBroker.iot adapter. After that, no requests are forwarded to your ioBroker anymore.

@@ -82,7 +82,10 @@ The settings have six tabs. Two of them are enough to start.
 3. **Power (W)**: select the power datapoint of the plug, e.g. `hm-rpc.1.<serial>.6.POWER`.
 4. Save. Below the empty fields **Energy meter**, **Switch datapoint** and **Reachability** the adapter then shows
    matching datapoints of the same plug ("💡 found: …"). **Insert** applies one, **💡 Apply all suggestions** applies
-   all of them.
+   all of them. The adapter looks only next to the power datapoint: in its folder, then one folder up (there only
+   datapoints whose name contains the device name, e.g. `Schalter-Trockner`; if the power lies in a channel such as
+   `hm-rpc.1.<serial>.6` or `shelly.0.<id>.Relay0`, the whole device counts). An alias is also followed to its target
+   device. If nothing fits, the field stays empty: choose by hand.
 5. Under **Notifications**, tick which events the adapter speaks (🔊) and which it writes (💬).
 
 **General tab**: enter the **electricity price per kWh**, otherwise the cost is always 0. If the currency field stays
@@ -828,10 +831,14 @@ Building, tests and the release process are described in [DEVELOPMENT.md](/#/doc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.3.10
 
 - Compact mode allowed (the adapter can run inside the js-controller process)
 - Type checking of the JavaScript sources with TypeScript (`npm run check`, also in GitHub Actions); typed adapter settings
+- Datapoint suggestions (energy meter, switch, reachability) search only next to the power datapoint: its folder, then one
+  folder up with the device name in the datapoint name; aliases are followed to their target device. Deeply nested
+  structures (e.g. `alias.0.House.Floor.Room.Dryer.Power`) no longer get datapoints of other devices suggested; if nothing
+  fits, the hint says so
 
 ### 0.3.9
 

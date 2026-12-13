@@ -64,7 +64,7 @@ Inhalt schon. Der Datenpunkt cmd.send sendet ihn erneut."
 |---|---|
 | `Tag <label>: assigned layout <id> does not exist` (`content.warning` `layoutMissing: <id>`) | Das zugewiesene Layout wurde gelöscht oder umbenannt. Im Etikett-Dialog ein anderes wählen. |
 | `Tag <label>: state <id> does not exist` / `... has no value yet` (`content.warning` `missing: ...; noValue: ...`) | Ein Datenpunkt des Layouts fehlt oder hat noch keinen Wert. ID im Layout oder in den Parametern prüfen. Das Element zeigt seinen Ersatztext. |
-| `Tag <mac>: trigger not active, layout not usable: <message>` | Das Layout lässt sich nicht verwenden (zum Beispiel Pflicht-Parameter ohne Wert). Parameter im Etikett-Dialog ergänzen. |
+| `Tag <mac>: trigger not active, layout not usable: <message>` | Das Layout lässt sich nicht verwenden. Fehlt ein Pflicht-Parameter, ihn im Etikett-Dialog ergänzen. Lautet `<message>` `Not exists` (eine Sendung schreibt dann `layout not usable: Not exists` in `content.lastError`), gibt es das zugewiesene Layout nicht mehr (gelöscht oder umbenannt): im Etikett-Dialog ein vorhandenes Layout wählen. |
 | `layout <id> is assigned to <tags>` | Ein Layout, das Etiketten benutzen, lässt sich nur nach Rückfrage löschen. |
 | "Die Änderungen wurden nicht gespeichert: das gespeicherte Layout hat Version ..." | Jemand hat das Layout in einem anderen Fenster gespeichert. Den Entwurf sichern, dann die gespeicherte Fassung laden. |
 | "Vorschau ohne gültigen Wert für: ... Testwerte oder Vorgaben eintragen." | Ein Parameter hat weder Testwert noch Vorgabe. Unter **Testwerte** einen Wert eintragen. |

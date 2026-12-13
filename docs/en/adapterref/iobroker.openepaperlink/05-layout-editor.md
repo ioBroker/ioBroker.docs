@@ -4,13 +4,13 @@ translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/adapterref/iobroker.openepaperlink/05-layout-editor.md
 title: Layout Editor and Library
-hash: nPFWvlRsyhf6rE329C2xUX2t9Q5ZFAUKHa3HmI0pPZo=
+hash: VFy1kZ0O6zWXLjUTafRUrVez+JvuWXoXiiZxzgQZBiw=
 ---
 # Layout Editor and Library
 
 [Back to overview](/#/adapters/openepaperlink) | Back: [Labels](/#/docs/adapterref/iobroker.openepaperlink/04-tags.md) | Next: [Images](/#/docs/adapterref/iobroker.openepaperlink/06-images.md)
 
-A layout describes what a label shows: texts, values from states, shapes, symbols, images and curves. You design it in the **Layouts** tab of the instance settings. Each layout is saved as a JSON file in the file storage `openepaperlink.0.layouts`.
+A layout describes what a label displays: texts, values from data points, shapes, symbols, images and curves. You design it in the **Layouts** tab of the instance settings. Each layout is saved as a JSON file in the file storage `openepaperlink.0.layouts`. You can see the layout files in the admin under the **Files** tab. In the **Objects** tab, `openepaperlink.0.layouts` appears only as a folder without a value; this is not an error.
 
 ![Layout editor with a selected text element](../../../de/docs/images/de/editor.png)
 
@@ -58,8 +58,10 @@ For value and level indicator, select "State" as the **Source** and then the ID 
 
 ## Test values, live values and target label
 
+The editor starts with **Live values**. Your choice is kept when switching between layouts; if you reopen the editor, it starts again with live values. For templates without reachable data points, for example freshly taken from the library, switch to **Test values**; otherwise the preview shows notes about missing data points.
+
 - **Test values:** The preview takes the values you enter under the properties in the "Test values" section, or the test values of a template from the library. States then show 01.01.1970 as the timestamp.
-- **Live values:** The preview reads the real states.
+- **Live values:** The preview reads the real data points. Parameters (`param.*`) continue to use their test values.
 - **Target label:** The size, colors and firmware of the label and its rendering AP determine the preview and the traffic light. Without a target label, some limits cannot be checked.
 - **Send to label** immediately sends the saved version of the layout to the target label, even if nothing has changed. Parameters then take their default values; the parameters from the label's assignment do not apply here. The transmission counts against the daily limit. The label's assignment remains: the next transmission of the assigned layout overwrites the test image. If a parameter has no default value, the transmission fails.
 

@@ -133,7 +133,28 @@ Notes:
 - If an option is switched off again, the adapter creates the data points again at its next start.
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 2.6.2 (2026-12-13)
+
+- the adapter now requires Node.js 22 or newer, js-controller 6.0.11 or newer and admin 7.6.17 or newer.
+- fix: errors while writing objects/states (e.g. a DB call failing, unexpected array elements) are logged with the state id and no longer crash the adapter
+- fix: arrays of booleans create boolean states instead of empty channels
+- fix: when an array in the API response gets shorter, becomes a single value or null, or has a null entry, the states it no longer has are set to null once instead of keeping old values
+- fix: installations are fetched again on the next poll when the fetch at start failed, and the events are read then; an empty installation list is checked once an hour; info.connection is only true while installations are known (#103, #138)
+- fix: a failed login is retried, at start and after a failed token refresh: temporary failures after 1, 2, 4 ... min up to hourly, logins rejected by Viessmann (wrong password, client not registered) hourly with one error line per streak; no polls while a login is pending; no token request without an authorization code (#45, #27)
+- fix: with several installations, one without a gateway at gatewayIndex no longer stops the others; an invalid gatewayIndex falls back to the first gateway (#80)
+- fix: after HTTP 429 all API requests pause until the limit resets; several commands in a row trigger one refresh (#138)
+- fix: multi-parameter commands keep the value types of the JSON (true, "", "0815"); invalid JSON is no longer sent as {}
+- fix: tokens and authorization code no longer appear in the debug log
+- fix: API requests time out after 30 s; a request the API does not answer is one info line and is retried at the next poll, instead of error lines
+- fix: installation and gateway states such as aggregatedStatus are refreshed about once an hour with the same ids as at start, unless the daily request budget is nearly used up (#51); devices read at start only are named in the log
+- fix: one-time cleanup of disabled features keeps objects with history settings
+- fix: no timers or requests are started after the adapter was stopped
+- fix: commands are only sent to the Viessmann API host
+- fix: setValue is acknowledged when the command was executed, never over a newer value
+- fix: the refresh token is kept when a token refresh answer carries none; the token refresh interval falls back to 3500 s without a usable expires_in
+- fix: a response with a single feature is now stored under the feature name and the filters apply to it; for devices that deliver exactly one feature the ids move (e.g. features.properties.value.value -> features.device.serial.properties.value.value), the old objects stay but are no longer updated (#141, #105)
+
+### 2.6.1 (2026-12-12)
 
 - fix: no warning on every poll when the API changes the shape of a value (#145, #146): `null` is no longer written into a channel created for a former object, a single value replaces such a channel by a state, a `common.type` that is missing or does not fit the value is corrected (`mixed` if it keeps changing)
 - fix: numbers with 16-17 significant digits (e.g. `1566.1000000000001`) are no longer stored as strings
@@ -151,30 +172,6 @@ Notes:
 ### 2.4.5 (2026-05-01)
 
 - remove logbook from objects
-
-### 2.4.4 (2025-12-16)
-
-- fix for depreacted endpoint
-
-### 2.4.3 (2025-08-10)
-
-- fix for new role preventing data update
-
-### 2.4.2 (2025-07-11)
-
-- change api host name
-
-### 2.4.1 (2025-03-31)
-
-- Update to new viessmann api
-
-### 2.4.0
-
-- Add allow list to prevent rate limit with ViCare Einzelraumsteuerung
-
-### 2.3.2
-
-- (TA2k) Fix Login flow
 
 ## License
 

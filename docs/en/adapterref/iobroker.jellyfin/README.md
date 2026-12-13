@@ -49,7 +49,7 @@ Every device has three folders:
 
 | Folder | Content |
 |---|---|
-| `info` | name, app, user, whether it is connected (`reachable`) and whether it accepts commands right now (`remoteControl`) |
+| `info` | name, app, user, whether it is connected (`reachable`, and the opposite `unreachable`) and whether it accepts commands right now (`remoteControl`) |
 | `media` | what is playing: `state` (`play` / `pause` / `stop`), `title`, `series`, `season`, `episode`, `artist`, `album`, `cover`, `elapsed`, `duration` – and the values you can change: `seek`, `volume`, `mute`, `repeat`, `shuffle` |
 | `command` | buttons (`play`, `pause`, `playPause`, `stop`, `next`, `previous`, `forward`, `rewind`, `volumeUp`, `volumeDown`, `toggleMute`) and text fields to start something or to show a message |
 
@@ -164,6 +164,7 @@ Something else? Please open an [issue](https://github.com/Schimi1983/ioBroker.je
 | `info.client` / `info.version` | string | read | app and version |
 | `info.user` | string | read | Jellyfin user |
 | `info.reachable` | boolean | read | session exists on the server |
+| `info.unreachable` | boolean | read | opposite of `info.reachable` (for vis, iot and device lists) |
 | `info.remoteControl` | boolean | read | the session accepts commands right now |
 | `info.lastActivity` | number | read | last activity (timestamp in ms) |
 | `media.state` | string | read | `play`, `pause`, `stop` |
@@ -236,6 +237,10 @@ Jellyfin is a free software project. This adapter is not affiliated with or endo
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.4.0 (2026-12-12)
+
+- (Schimi1983) New state `info.unreachable` per device (opposite of `info.reachable`), so vis, iot and device lists detect offline devices (closes #14)
+
 ### 0.3.1 (2026-11-30)
 
 - (Schimi1983) Playlists on DLNA speakers did not start (server answered 400, the DLNA session has no user) – the playlist is now read as its owner
@@ -259,11 +264,6 @@ Jellyfin is a free software project. This adapter is not affiliated with or endo
 ### 0.1.7 (2026-11-20)
 
 - (Schimi1983) The elapsed time (`media.elapsed`, `media.seek`) now counts on every second while playing, instead of jumping with each report of the server
-
-### 0.1.6 (2026-11-16)
-
-- (Schimi) Outdated value lists of states are replaced without `setObject()` (repository checker S5054)
-- (Schimi) Errors while marking devices as not connected after a lost connection are logged instead of being swallowed
 
 ## License
 

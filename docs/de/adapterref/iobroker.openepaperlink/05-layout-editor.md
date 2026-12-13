@@ -7,7 +7,8 @@ chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{
 
 Ein Layout beschreibt, was ein Etikett zeigt: Texte, Werte aus Datenpunkten, Formen, Symbole, Bilder und Kurven. Du
 gestaltest es im Reiter **Layouts** der Instanzeinstellungen. Gespeichert wird jedes Layout als JSON-Datei in der
-Dateiablage `openepaperlink.0.layouts`.
+Dateiablage `openepaperlink.0.layouts`. Die Layout-Dateien siehst du im Admin im Reiter **Dateien**. Im Reiter
+**Objekte** erscheint `openepaperlink.0.layouts` nur als Ordner ohne Wert; das ist kein Fehler.
 
 ![Layout-Editor mit gewähltem Text-Element](../../docs/images/de/editor.png)
 
@@ -71,9 +72,13 @@ Datenpunkt oder hat er keinen Wert, zeigt das Element den Ersatztext und der Ada
 
 ## Testwerte, Live-Werte und Ziel-Etikett
 
+Der Editor startet mit **Live-Werten**. Deine Wahl bleibt beim Wechsel zwischen Layouts erhalten; öffnest du den Editor
+neu, startet er wieder mit Live-Werten. Für Vorlagen ohne erreichbare Datenpunkte, etwa frisch aus der Bibliothek,
+schaltest du auf **Testwerte**; sonst zeigt die Vorschau Hinweise zu fehlenden Datenpunkten.
+
 - **Testwerte:** Die Vorschau nimmt Werte, die du unter den Eigenschaften im Bereich "Testwerte" einträgst, oder die
   Testwerte einer Vorlage aus der Bibliothek. Datenpunkte zeigen dann als Zeitstempel den 01.01.1970.
-- **Live-Werte:** Die Vorschau liest die echten Datenpunkte.
+- **Live-Werte:** Die Vorschau liest die echten Datenpunkte. Parameter (`param.*`) nehmen weiter ihre Testwerte.
 - **Ziel-Etikett:** Größe, Farben und Firmware des Etiketts und seines zeichnenden AP bestimmen die Vorschau und die
   Ampel. Ohne Ziel-Etikett lassen sich manche Grenzen nicht prüfen.
 - **Ans Etikett senden** sendet die gespeicherte Fassung des Layouts sofort an das Ziel-Etikett, auch wenn sich nichts

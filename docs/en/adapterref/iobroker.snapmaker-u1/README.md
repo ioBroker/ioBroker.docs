@@ -167,6 +167,10 @@ See [Spoolman setup, states and safe VIS migration](/#/docs/adapterref/iobroker.
 
 ## Changelog
 
+### 0.0.15 (2026-12-13)
+
+- (Negalein) Add the read-only `printer.info.unreachable` state as the inverse of `info.connection`. Klipper readiness and Spoolman connection status remain separate.
+
 ### 0.0.14 (2026-11-24)
 
 - (Negalein) Add native four-lane Spoolman API monitoring and configurable Telegram warnings. Publish data exclusively under `snapmaker-u1.N.spoolman`; migrate own VIS HTML Widget to these native states.

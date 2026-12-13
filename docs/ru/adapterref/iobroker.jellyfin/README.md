@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.jellyfin/README.md
 title: ioBroker.jellyfin
-hash: g1kG8wvVteDhEsaSZ9iyKLM3T4WnINTW0GREIjqvzR0=
+hash: 8Dx+OJ69f69Xsedwuzt64EkkpppwU/eeIsBtPDMTmRI=
 ---
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.jellyfin.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.jellyfin.svg)
@@ -57,7 +57,7 @@ hash: g1kG8wvVteDhEsaSZ9iyKLM3T4WnINTW0GREIjqvzR0=
 
 | Папка     | Содержание                                                                                                                                                                                                                              |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `info`    | имя, приложение, пользователь, подключено ли оно (`reachable`) и принимает ли оно команды в данный момент (`remoteControl`)                                                                                                             |
+| `info`    | имя, приложение, пользователь, подключено ли (`reachable`, а противоположное - `unreachable`) и принимает ли команды в данный момент (`remoteControl`)                                                                                  |
 | `media`   | что воспроизводится: `state` (`play` / `pause` / `stop`), `title`, `series`, `season`, `episode`, `artist`, `album`, `cover`, `elapsed`, `duration` - и значения, которые можно изменить: `seek`, `volume`, `mute`, `repeat`, `shuffle` |
 | `command` | кнопки (`play`, `pause`, `playPause`, `stop`, `next`, `previous`, `forward`, `rewind`, `volumeUp`, `volumeDown`, `toggleMute`) и текстовые поля для запуска чего-либо или показа сообщения                                              |
 
@@ -172,6 +172,7 @@ hash: g1kG8wvVteDhEsaSZ9iyKLM3T4WnINTW0GREIjqvzR0=
 | `info.client` / `info.version`                                                                                                           | нить       | читать        | приложение и версия                                                                                                                 |
 | `info.user`                                                                                                                              | нить       | читать        | Пользователь Jellyfin                                                                                                               |
 | `info.reachable`                                                                                                                         | логический | читать        | Сессия существует на сервере                                                                                                        |
+| `info.unreachable`                                                                                                                       | логический | читать        | противоположность `info.reachable` (для списков vis, iot и device)                                                                  |
 | `info.remoteControl`                                                                                                                     | логический | читать        | В данный момент сессия принимает команды.                                                                                           |
 | `info.lastActivity`                                                                                                                      | число      | читать        | Последняя активность (временная метка в мс)                                                                                         |
 | `media.state`                                                                                                                            | нить       | читать        | `play`, `pause`, `stop`                                                                                                             |
@@ -241,6 +242,10 @@ Jellyfin — это проект свободного программного �
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.4.0 (2026-12-12)
+
+- (Schimi1983) New state `info.unreachable` per device (opposite of `info.reachable`), so vis, iot and device lists detect offline devices (closes #14)
+
 ### 0.3.1 (2026-11-30)
 
 - (Schimi1983) Playlists on DLNA speakers did not start (server answered 400, the DLNA session has no user) – the playlist is now read as its owner
@@ -264,11 +269,6 @@ Jellyfin — это проект свободного программного �
 ### 0.1.7 (2026-11-20)
 
 - (Schimi1983) The elapsed time (`media.elapsed`, `media.seek`) now counts on every second while playing, instead of jumping with each report of the server
-
-### 0.1.6 (2026-11-16)
-
-- (Schimi) Outdated value lists of states are replaced without `setObject()` (repository checker S5054)
-- (Schimi) Errors while marking devices as not connected after a lost connection are logged instead of being swallowed
 
 ## License
 

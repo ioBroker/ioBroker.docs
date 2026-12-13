@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.signifylights/README.md
 title: ioBroker.signifylights
-hash: dIBw0hf2KZRPfruVvZOd/dohciiO+C1URwJfgoGa7uY=
+hash: wJYU6b1RQ6a+wrURvQbJd37XZW6kl6+wMW6i6Z1RHWA=
 ---
 ![Logo](../../../en/adapterref/iobroker.signifylights/admin/signifylights.png)
 
@@ -26,21 +26,37 @@ Fragen und Diskussionen dazu finden Sie hier: <https://forum.iobroker.net/topic/
 
 Dieses Projekt steht in keiner Verbindung zu WIZ, Signify oder Philips und wird weder von diesen Unternehmen finanziert noch ist es in irgendeiner Weise mit ihnen verbunden. Alle Marken- und Produktnamen sind Marken oder eingetragene Marken ihrer jeweiligen Inhaber. Die Nennung eines Unternehmens- oder Produktnamens stellt keine Empfehlung oder Befürwortung dieses Unternehmens oder Produkts unter Ausschluss anderer dar.
 
+## Aufstellen
+
+Die native Konfiguration erfordert **ioBroker Admin 7.6.20 oder neuer**.
+
+1. Wählen Sie in der WiZ-App das Zuhause aus und aktivieren Sie unter **Einstellungen → Sicherheit** die Option **Lokale Kommunikation**. Für unsignierte Steuerung erlauben Sie **Alle Steuerungen**. **Nur verifizierte Steuerungen** erfordert für Schreibzugriffe eine Signatur.
+2. Reservieren Sie in Ihrem Router für jede Lampe eine IPv4-Adresse. Öffnen Sie die Instanzkonfiguration in ioBroker und fügen Sie jede Lampe manuell unter **Geräte** hinzu. Alternativ können Sie einen Hostnamen verwenden, der vom Adapter-Host zu einer IPv4-Adresse aufgelöst wird. Verwenden Sie pro Lampe genau eine Adresse. Das Formular prüft auf mehrfach vorkommende Adressen und gleichwertige Schreibweisen von Hostnamen. DNS-Aliase für dieselbe Lampe können trotzdem wie unterschiedliche Einträge aussehen.
+3. Neue Instanzen lauschen auf allen IPv4-Schnittstellen (`0.0.0.0`), fragen alle 30 Sekunden ab und haben die Push-Registrierung deaktiviert. Speichern und starten Sie die Instanz. Bestehende Instanzen behalten ihre konfigurierten Werte, einschließlich ihrer Einstellung zur Push-Registrierung.
+4. Um eine Lampe zu prüfen, öffnen Sie deren Geräteeditor und wählen Sie **UDP-Verbindung testen**. Dabei wird die Adresse verwendet, die aktuell in der Gerätezeile steht, einschließlich nicht gespeicherter Änderungen, sowie die **gespeicherte** Bind-Adresse der Instanz. Bind-Änderungen müssen Sie vor dem Test speichern und übernehmen. Der Test sendet ein einziges, rein lesendes `getPilot` an UDP-Port 38899 von einem separaten, temporären Port und wartet bis zu 2,5 Sekunden, einschließlich der Adressauflösung. Eine passende Antwort bestätigt die Erreichbarkeit vom Adapterprozess aus. Der Test verändert weder den Zustand der Lampe noch die Zustände des Adapters und kann signierte Schreibvorgänge nicht verifizieren. Ältere Antworten enthalten möglicherweise keine Anfrage-ID, daher prüft der Test zusätzlich die Quell-IP, den Quellport und die Antwortmethode. Um den Test auszuführen, starten Sie eine gestoppte Instanz unter **Admin → Instanzen**.
+
+### Verbindung und Push-Updates
+
+- Lassen Sie im Bereich **Verbindung** den Wildcard-Bind bestehen, sofern der Adapter nicht eine bestimmte lokale Schnittstelle verwenden muss. Die laufende Instanz zeigt ihre eigenen IPv4-Schnittstellen an, auch auf einem entfernten ioBroker-Host oder innerhalb eines Containers. Wählen Sie die Schnittstelle aus, über die sich die Lampen erreichen lassen, oder geben Sie die Bind-Adresse manuell ein. Beim Auswählen einer Schnittstelle werden die Felder ausgefüllt, sodass Sie die Werte vor dem Speichern prüfen oder überschreiben können.
+- Um Push-Updates zu nutzen, aktivieren Sie **Geräte für Push-Updates registrieren**. Wählen Sie eine Schnittstelle aus oder legen Sie manuell die IPv4-Adresse und die MAC-Adresse fest, die die Lampen verwenden sollen (12 hexadezimale Ziffern, mit oder ohne Doppelpunkt-Trennzeichen). Eine Docker-Bridge stellt unter Umständen nur Container-Adressen bereit. Bei NAT oder gebrückten Containern tragen Sie die erreichbare, angekündigte IPv4- und MAC-Adresse ein, leiten eingehenden UDP-Verkehr auf Port 38900 an den Adapter weiter und binden an eine lokale Adresse innerhalb des Containers oder an `0.0.0.0`. Lassen Sie Push deaktiviert, wenn die Lampen nicht zurück zum Adapter routen können.
+- Erlauben Sie UDP-Verkehr zu den Lampen Port 38899 sowie die Antworten von dort, einschließlich des temporären Ports, der für den Test verwendet wird. Für Push müssen Sie zusätzlich eingehenden UDP-Verkehr auf Port 38900 zum Adapter erlauben. Prüfen Sie VLAN-Routing, die Client-Isolation im WLAN und Firewalls auf dem Host, auf dem der Adapter läuft.
+- Setzen Sie das Abfrageintervall auf `0`, um die periodische Abfrage zu deaktivieren. Der Adapter kann dann weiterhin Lesevorgänge beim Start senden. Unter **Erweitert** finden Sie die Ablaufzeit für den Online-Status und die Toleranz für Zeitabweichungen bei signierten Antworten.
+
 ## WiZ-Verbindung für lokale Steuerung verifiziert
 
 Für Geräte, die signierte UDP-Schreibvorgänge erfordern, konfigurieren Sie den Signaturschlüssel für das jeweilige WiZ-Zuhause:
 
 1. Wählen Sie in der WiZ-App das Zuhause aus und öffnen Sie **Einstellungen → Integrationen → Lokale Integrationen**. Erzeugen Sie den Exportlink für das Zuhause und öffnen Sie ihn in Ihrem eigenen Browser, um die JSON-Datei herunterzuladen. Der Link läuft nach 15 Minuten ab. Die lokale Kommunikation muss in den **Sicherheitseinstellungen** des Zuhauses aktiviert sein. Sie können **Nur verifizierte Steuerungen** für Geräte aktiviert lassen, die Signierung unterstützen. [Hilfe zu WiZ-Lokale Integrationen](https://faq.wizconnected.com/hc/en/7-wiz-v2/faq/1178-local-integrations/)
 2. Öffnen Sie die heruntergeladene JSON-Datei lokal und kopieren Sie nur den Wert von `udp_signing_key`, genau 32 hexadezimale Zeichen. Halten Sie Exportlink, JSON-Datei und Schlüssel privat. Nehmen Sie sie niemals in Protokolle, Screenshots oder Support-Anfragen auf.
-3. Fügen Sie in den **Haupteinstellungen** der ioBroker-Instanz den Schlüssel in das Feld **WiZ-Zuhause 1 UDP-Signaturschlüssel** ein. Wählen Sie in der Geräteadresstabelle unter **UDP-Signierung** für jedes Gerät, das signierte Schreibvorgänge mit diesem Schlüssel benötigt, **WiZ-Zuhause 1** aus. Speichern Sie die Einstellungen und halten Sie die Uhr des ioBroker-Hosts synchronisiert, zum Beispiel mit NTP.
+3. Fügen Sie den Schlüssel im Reiter **Geräte** der ioBroker-Instanz in das Feld **WiZ home 1 UDP-Signierschlüssel** ein. Wählen Sie im Geräteeditor unter **UDP-Signierung** für jedes Gerät, das signierte Schreibvorgänge mit diesem Schlüssel benötigt, **WiZ home 1** aus. Speichern Sie die Einstellungen und halten Sie die Uhr des ioBroker-Hosts synchron, zum Beispiel per NTP.
 
-Bestehende Geräte und Zeilen, die auf **Unsigniert** gesetzt sind, verwenden Legacy-Schreibvorgänge. Für ein zweites WiZ-Zuhause verwenden Sie das zweite Passwortfeld und wählen **WiZ-Zuhause 2** für dessen Geräte aus. Jede Geräteadresse sollte nur einmal vorkommen. Beide Schlüssel nutzen die verschlüsselten und geschützten nativen Einstellungen von ioBroker. Die Geräteliste speichert nur die Zuhause-Auswahl. Bei mehr als zwei Zuhause verwenden Sie zusätzliche Instanzen auf getrennten Hosts oder binden jede Instanz an eine eigene lokale IPv4-Adresse. Jede Instanz bindet die UDP-Ports 38899 und 38900, und eine Wildcard-Bindung (`0.0.0.0`) kollidiert mit anderen Instanzen auf demselben Host.
+Bestehende Geräte und Zeilen mit der Einstellung **Unsigniert** verwenden ältere, unsignierte Schreibvorgänge. Für ein zweites WiZ-Zuhause verwenden Sie das zweite Passwortfeld und wählen für dessen Geräte **WiZ home 2** aus. Jede Geräteadresse sollte nur einmal vorkommen. Beide Schlüssel werden in den verschlüsselten und geschützten nativen Einstellungen von ioBroker gespeichert. Jede Gerätezeile speichert nur die Auswahl des Zuhauses. Bei mehr als zwei Zuhause verwenden Sie zusätzliche Instanzen auf getrennten Hosts oder binden jede Instanz an eine eigene lokale IPv4-Adresse. Jede Instanz bindet die UDP-Ports 38899 und 38900. Ein Wildcard-Bind (`0.0.0.0`) kollidiert mit anderen Instanzen auf demselben Host.
 
 Die Signierung gilt für `setPilot`. Lesevorgänge und Registrierung verwenden weiterhin ihr bestehendes UDP-Format. Jeder Sendeversuch erzeugt eine neue Signatur. Ein signierter Schreibvorgang gilt nur dann als abgeschlossen, wenn der Adapter die HMAC über das kompakte `result`- bzw. `error`-Objekt der Antwort verifiziert. Eine authentifizierte Ablehnung stoppt die Wiederholungsversuche. Ist der Zuhause-Schlüssel falsch, kann selbst die Ablehnung der Lampe die Verifizierung scheitern lassen. Prüfen Sie bei Timeouts oder Ablehnungen das ausgewählte Zuhause, den Schlüssel, die Firmware und die Uhr des Hosts. Wiederholungsversuche verwenden immer Signierung. [Referenz zur pywizlight-Signierung](https://github.com/sbidy/pywizlight/pull/216) · [Firmware und Antwortformat](https://github.com/sbidy/pywizlight/issues/213)
 
 Signierte Schreibvorgänge lassen die Request-ID weg und laufen pro Gerät nacheinander ab. Nach Wiederholungen oder dem Erschöpfen eines Schreibvorgangs, der ein Datagramm gesendet hat, wartet der Adapter eine Sekunde, bevor er den nächsten Schreibvorgang sendet, damit verzögerte Antworten abfließen können.
 
-In den **Haupteinstellungen** der Instanz steuert **Toleranz für Uhrzeitabweichung signierter Antworten (s)**, wie viele volle Sekunden ein Zeitstempel einer Lampe älter sein darf als der erste Sendezeitpunkt des Befehls. Der Standardwert beträgt **60 Sekunden** für neue Instanzen und für bestehende Konfigurationen ohne diese Einstellung. Ungültige gespeicherte Werte fallen ebenfalls auf 60 Sekunden zurück. Ein Wert von `0` erlaubt nur Zeitstempel aus derselben Sekunde oder spätere. Der Adapter gibt für jede authentifizierte Antwort, die er wegen Überschreitung der Toleranz verwirft, eine Warnung aus, mit der gemessenen Differenz, der konfigurierten Toleranz und einem Hinweis, die Zeitsynchronisation und die Instanzeinstellungen zu prüfen. Eine höhere Toleranz berücksichtigt Lampen mit langsamer laufenden Uhren, vergrößert aber das Zeitfenster, in dem eine verzögerte oder wiederholte authentifizierte Antwort einem späteren Schreibvorgang zugeordnet werden kann.
+Im Reiter **Erweitert** der Instanz legt **Toleranz für Zeitabweichung bei signierten Antworten (s)** fest, um wie viele volle Sekunden ein Zeitstempel der Lampe älter sein darf als der erste Sendezeitpunkt des Befehls. Der Standardwert ist **60 Sekunden** für neue Instanzen und für bestehende Konfigurationen ohne diese Einstellung. Ungültige gespeicherte Werte fallen ebenfalls auf 60 Sekunden zurück. Ein Wert von `0` lässt nur Zeitstempel innerhalb derselben Sekunde oder später zu. Der Adapter protokolliert für jede authentifizierte Antwort, die wegen Überschreitung der Toleranz verworfen wird, eine Warnung mit der gemessenen Differenz, der konfigurierten Toleranz und einem Hinweis, die Zeitsynchronisation und die Instanzeinstellungen zu prüfen. Eine höhere Toleranz berücksichtigt Lampen mit langsamer laufenden Uhren, vergrößert aber das Zeitfenster, in dem eine verzögerte oder wiederholte authentifizierte Antwort zu einem späteren Schreibvorgang passen kann.
 
 Die Warteschlange hält bis zu 16 Befehle pro Gerät, einschließlich des aktiven Schreibvorgangs. Eine ausstehende Schiebereglter-Aktualisierung kann die direkt davor liegende ausstehende Aktualisierung desselben Reglers ersetzen. Wartende Befehle verfallen einzeln nach 10 Sekunden. Ein abhängiger Befehl wird übersprungen, wenn der vorangehende Farb- oder Szenenbefehl fehlgeschlagen ist oder verfallen ist. Bei voller Warteschlange kann ein neuer Ausschaltbefehl den letzten wartenden Befehl verdrängen. Der aktive Schreibvorgang behält seine Position.
 
@@ -79,16 +95,13 @@ Verworfener Verkehr von unerwarteten Ports wird auf Debug-Ebene mit einer Ratenb
 Jedes Gerät führt jeweils nur eine reguläre Statusabfrage aus. Die erste unbeantwortete Abfrage, die ihre Wiederholungsversuche erschöpft, protokolliert eine Warnung, auch beim Start. Weitere unbeantwortete Abfragen während desselben Ausfalls werden auf Debug-Ebene protokolliert. Eine validierte Geräteantwort oder ein Statuspush protokolliert die Wiederherstellung einmal auf Info-Ebene und verhindert, dass eine ältere Abfrage das Gerät als offline markiert. Befehls- und Protokollfehler behalten ihre diagnostische Protokollierung bei.
 
 ## Changelog
-### **WORK IN PROGRESS**
-- (disaster123) Added optional HMAC-signed local control for newer WiZ firmware, with protected signing keys and per-device home selection.
-- (disaster123) Improved UDP response diagnostics and handling of device rejections, missing request IDs and false offline states.
-- (disaster123) Added ordered signed writes and state readback, including switching between white and RGB modes using individual color channels.
-- (disaster123) Reduced WiZ startup log noise and accepted validated status pushes from unexpected UDP ports. (#153)
-- (disaster123) Fixed signed WiZ scene exits through individual RGB and white channel writes and the Color (scene 0) control. (#156)
-- (disaster123) Kept active scenes running on all-zero channel edits and refreshed reported states after signed color rejections. (#156)
-- (disaster123) Preserved remembered static RGB when leaving a signed WiZ scene through a white channel edit. (#156)
-- (disaster123) Log one periodic status polling warning per device outage and an info message on recovery. (#158)
-- (disaster123) Removed the upper limit on scene IDs for new and existing devices so they can use scenes such as 201. (#160)
+### 2.0.0 (2026-12-12)
+
+- (disaster123) **Upgrade:** Instance settings move to native JSON Config in ioBroker Admin 7.6.20 or newer. Existing device addresses and connection settings carry over. New instances poll every 30 seconds with push registration disabled. Enable it under **Connection** if you rely on push updates, for example when recreating an instance. The setup includes adapter-host interface selection, localized validation and a read-only UDP connection test. (#166)
+- (disaster123) Added optional signed local writes for WiZ devices that require verified controls. In **Devices**, enter the UDP signing key for the device's WiZ home and select that home in the device row. Device rows without a signing selection default to **Unsigned**. Signed writes run in order, verify device replies, and use configurable reply clock tolerance and color state readback. (#151, #154)
+- (disaster123) Individual RGB and white channel controls can switch signed lamps from scenes to static colors. A single RGB channel edit can also switch a signed lamp from white to static RGB. **Color (scene 0)** restores a static setting or uses a fallback color, and all-zero channel edits leave an active scene running. Mixed-color scene exits that restore remembered RGB still await physical lamp verification. (#156)
+- (disaster123) Improved matching for legacy UDP replies without request IDs and handling for device rejections and validated status pushes. Periodic polling logs one warning per device outage and an info message on recovery. (#147, #153, #158)
+- (disaster123) Removed the scene ID upper limit for new and existing device states, enabling scenes such as 201. (#160)
 
 ### 1.0.2 (2026-09-13)
 - (disaster123) Hue changes now preserve the current saturation and brightness.
@@ -106,9 +119,6 @@ Jedes Gerät führt jeweils nur eine reguläre Statusabfrage aus. Die erste unbe
   to automatically support new devices without the need to get added
 
 ### 0.4.5 (2025-04-21)
-* fix minimum deps
-
-### 0.4.4 (2025-04-21)
 * fix minimum deps
 
 ## License

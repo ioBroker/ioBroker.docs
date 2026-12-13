@@ -188,6 +188,7 @@ Which comfort commands actually appear depends on the detected vehicle model —
 ## Changelog
 
 ### **WORK IN PROGRESS**
+- (backfisch88) New: charging power in kW (`status.charging_power_kw`), shown in the dashboard charging chip
 - (backfisch88) Fix: trip end grace period counts from the last movement, trip end time = last movement
 - (backfisch88) New: charging chip in the dashboard shows the expected finish time
 

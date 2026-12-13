@@ -47,28 +47,41 @@ Anycubic offers no API login with username and password. The adapter uses the ac
 Slicer Next stores after you log in. It is valid for about 90 days.
 
 On Windows the script [`tools/get-token.ps1`](https://github.com/hwiedermann/ioBroker.anycubic-cloud/blob/main/tools/get-token.ps1)
-does the work. It is not part of the npm package, download it from GitHub.
+does the work. It is not part of the npm package, download it from GitHub. It talks German on a German
+Windows and English otherwise.
 
-1. Start Anycubic Slicer Next and log in.
-2. Run `powershell -ExecutionPolicy Bypass -File .\get-token.ps1`.
-3. The script reads the slicer configuration. Newer slicer versions encrypt it; the script then asks for
-   a dump file: Task Manager, tab "Details", right-click `AnycubicSlicerNext.exe`, "Create dump file".
-   Run the script again, it finds the file in `%TEMP%`.
-4. The token is copied to the clipboard. Paste it into the instance settings.
-5. Delete the dump file afterwards, it contains your slicer login.
+1. Start Anycubic Slicer Next and log in (the printer must show up there).
+2. Run `powershell -ExecutionPolicy Bypass -File .\get-token.ps1` (or right-click, "Run with PowerShell").
+3. The script guides you through three steps and asks when it needs you:
+   - **Find the token:** It reads the slicer configuration. Newer slicer versions encrypt it; then the
+     script explains how to create a dump file (Task Manager, tab "Details", right-click
+     `AnycubicSlicerNext.exe`, "Create dump file") and waits for it. It finds the file in `%TEMP%` and
+     shows its age: use only a dump file created after your last login in the slicer.
+   - **Check online (optional, Enter = yes):** The script logs in to the Anycubic cloud once, like the
+     adapter does at every start, so you know right away whether the token will work. For this it loads
+     the slicer app credentials from the PyPI package `anycubic-cloud-api`, exactly like the adapter. The
+     token is only sent to Anycubic. If PyPI or the cloud cannot be reached, the script says so clearly
+     and asks whether to copy the token unchecked.
+   - **Copy:** The token is copied to the clipboard. Paste it into the instance settings.
+4. Delete the dump file afterwards, it contains your slicer login.
 
-The script reads large dump files (several GB) block by block. It only reads files and sends nothing over the network. It is not signed, so Windows may ask
-for confirmation (`Unblock-File .\get-token.ps1` or "More info, Run anyway").
+The script is not signed, so Windows may ask for confirmation (`Unblock-File .\get-token.ps1` or
+"More info, Run anyway"). It reads large dump files (several GB) block by block.
 
 Without the script: older slicer versions keep the token in plain text in
 `%APPDATA%\AnycubicSlicerNext\AnycubicSlicerNext.conf` (`anycubic_cloud.access_token`). In a dump file
-the token is a long string starting with `eyJ` and containing two dots.
+the token is a long string starting with `eyJ` and containing two dots. A dump file often holds the token
+several times, partly cut off or followed by other characters; only a copy whose last part (the signature)
+is exactly 342, 512 or 683 characters long is complete.
 
 ### Token rejected
 
-Anycubic can invalidate tokens before they expire (happened in December 2026, probably after a certificate change). The
-log then shows `token exchange rejected` and `info.status` is `token rejected`; `info.tokenExpiring` is set
-as well. Log in to the slicer (a current version) and get a fresh token as described above.
+The log then shows `token exchange rejected` and `info.status` is `token rejected`; `info.tokenExpiring` is
+set as well. Get a fresh token as described above and use the online check of the script.
+
+In December 2026 this was reported with Slicer 2.0.0.7 although the token had not expired (#49). The
+cause was the token script up to then: from a dump file of this slicer version it could pick a copy with
+extra characters at the end. Download the current `tools/get-token.ps1` and run it again.
 
 ## States
 
@@ -104,6 +117,11 @@ The ACE temperature and humidity are taken from MQTT only: the REST response rep
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (hwiedermann) `tools/get-token.ps1`: picks only a complete token (exact signature length); with Slicer 2.0.0.7 it could take a copy with extra characters, which the cloud rejected (#49)
+- (hwiedermann) `tools/get-token.ps1`: optional online check of the token, guided steps, German or English by system language, no longer fails on dump files over 2 GB
+
 ### 0.3.8 (2026-12-06)
 
 - (hwiedermann) Kobra X: the ACE 2 Pro is read instead of the channels built into the print head (#43)

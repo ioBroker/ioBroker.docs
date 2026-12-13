@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.bosch-buderus-wp/README.md
 title: ioBroker.bosch-buderus-wp
-hash: W0x5+xh54WKHjdx1zL6FZWcNKJO0MjwlZQv5r9rGrzg=
+hash: 4TIAM6ypoh0dD5FvXmq2D//AvLxc1UPYbqV9XPZIbVs=
 ---
 ![Logo](../../../en/adapterref/iobroker.bosch-buderus-wp/admin/bosch-buderus-wp.png)
 
@@ -178,7 +178,7 @@ Der Adapter kann eine Seite anbieten, die den Betriebszustand der Wärmepumpe (H
 
 Der Adapter kann auf einer zweiten Seite den Verlauf von Werten über die Zeit zeigen, zum Beispiel die Temperaturen der letzten 12 Stunden. Der Adapter speichert die Werte **nicht** selbst: Die Seite liest sie aus einem bereits installierten History-Adapter (InfluxDB, History oder SQL). So bleibt der Verlauf der Werte auch nach einem Neustart erhalten.
 
-- Wählen Sie die History-Instanz in den Adapter-Einstellungen auf dem Reiter **Verlaufsdiagramme**. Dort richten Sie außerdem bis zu vier Diagramme ein (Titel, Linie oder Balken, Zeitraum beim Öffnen der Seite) und bis zu vier Datenpunkte pro Diagramm. Jedes Diagramm hat eine feste Nummer (1 bis 4; Sie wählen sie in der Tabelle der Datenpunkte) und ein Häkchen **Aktiv**: Schalten Sie es aus, um ein Diagramm auf der Seite auszublenden, ohne seine Datenpunkte zu löschen. Einige Beispiele sind bereits ausgefüllt. Ändern Sie sie nach Belieben und speichern Sie.
+- Wählen Sie die Adapter-Instanz im Tab **History charts** der Adapter-Einstellungen aus. Dort können Sie außerdem bis zu vier Diagramme einrichten (Titel, Linien- oder Balkendiagramm, Zeitraum beim Öffnen der Seite) und bis zu fünf Datenpunkte pro Diagramm festlegen. Jedes Diagramm hat eine feste Nummer (1 bis 4), die Sie in der Tabelle der Datenpunkte auswählen, sowie ein Häkchen **Active**: Deaktivieren Sie es, um ein Diagramm auf der Seite auszublenden, ohne seine Datenpunkte zu löschen. In der Spalte **Chart** der Tabelle der Datenpunkte können Sie **Off** wählen, um einen Datenpunkt in der Tabelle zu behalten, ohne ihn anzuzeigen. Einige Beispiele sind bereits eingetragen; ändern Sie sie nach Belieben und speichern Sie anschließend.
 - **Der History-Adapter muss die Datenpunkte aufzeichnen.** Schalten Sie die Aufzeichnung für jeden gewählten Datenpunkt selbst ein (Ansicht Objekte, Zahnradsymbol des Datenpunkts, dann Ihre History-Instanz). Der Adapter erledigt das nicht für Sie. Nur aufgezeichnete Datenpunkte liefern Werte.
 - Empfohlene Einstellungen für jeden aufgezeichneten Datenpunkt (im selben Dialog): Schalten Sie **nur Änderungen aufzeichnen** ein und setzen Sie **gleiche Werte trotzdem aufzeichnen (Sekunden)** auf **300**. Ohne die zweite Einstellung wird ein Wert, der sich nicht ändert, nicht erneut gespeichert, und die Linie im Diagramm kann unterbrochen aussehen. Die Blockzeit (zum Beispiel 60000 ms, also höchstens ein Wert pro Minute) ist optional und nur für Werte nützlich, die sich sehr schnell ändern, etwa die Drehzahl des Verdichters. Die genauen Namen der Felder hängen von Ihrem History-Adapter ab.
 - Wenn die Einstellungen gespeichert sind, schreibt der Adapter den Datenpunkt `calculated.charts` (einen kurzen JSON-Text mit der History-Instanz, den Diagrammen, den Namen und den Einheiten der Datenpunkte). Ohne History-Instanz wird er gelöscht.

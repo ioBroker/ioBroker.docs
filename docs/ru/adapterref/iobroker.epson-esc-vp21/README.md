@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.epson-esc-vp21/README.md
 title: ioBroker.epson-esc-vp21
-hash: U3/z6+cYi/sT0mH8/jUF5We5jxmFEo7dgeIJPWpwQkI=
+hash: wC3lX8jqVBAKQl/KLix8SKIlvWldHs/gUicDlzCbpXw=
 ---
 ![Логотип](../../../en/adapterref/iobroker.epson-esc-vp21/admin/epson-esc-vp21.png)
 
@@ -46,20 +46,21 @@ hash: U3/z6+cYi/sT0mH8/jUF5We5jxmFEo7dgeIJPWpwQkI=
 
 Все состояния создаются в разделе `epson-esc-vp21.<instance>.projector`:
 
-| Состояние                                                                        | Записываемый | Описание                                                                         |
-| -------------------------------------------------------------------------------- | ------------ | -------------------------------------------------------------------------------- |
-| `state`                                                                          | да           | Включение (`true`) / режим ожидания (`false`)                                    |
-| `power_state`                                                                    | нет          | Подробное состояние питания, например `Lamp on`, `Warmup`, `Standby, network on` |
-| `lamp_hours`, `operation_time`                                                   | нет          | Часы работы лампы / время работы в часах                                         |
-| `serial_number`, `source`, `aspect`, `color_mode`, `gamma`, ...                  | нет          | Информация, передаваемая проектором                                              |
-| `brightness`, `contrast`, `sharpness`, `color_temperature`, `tint`, ...          | да           | Настройки изображения (0 - 255)                                                  |
-| `auto_keystone`, `auto_source_search`, `illumination`, `horizontal_reverse`, ... | да           | Переключатели                                                                    |
-| `volume`, `horizontal_position`, `vertical_position`, `tracking`, ...            | да           | Только EH-TW5650                                                                 |
-| `zoom`, `focus`, `vertical_lens_shift`, `horizontal_lens_shift` (0 – 1023), ...  | да           | Только EH-LS12000                                                                |
+| Состояние                                                                               | Записываемый | Описание                                                                                                   |
+| --------------------------------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------- |
+| `state`                                                                                 | да           | Включение (`true`) / режим ожидания (`false`)                                                              |
+| `power_state`                                                                           | нет          | Подробное состояние питания, например `Lamp on`, `Warmup`, `Standby, network on`                           |
+| `lamp_hours`, `operation_time`                                                          | нет          | Часы работы лампы / время работы в часах                                                                   |
+| `serial_number`, `wfd_display_name`                                                     | нет          | Информация, передаваемая проектором                                                                        |
+| `signal`                                                                                | нет          | Статус сигнала, например, `0` нет сигнала, `1` 2D, `2` 3D, `255` не поддерживается                         |
+| `error_code`, `error`                                                                   | нет          | Код ошибки, сообщаемый проектором (`0` = нет ошибки), и его описание; не для EH-TW5650 (не поддерживается) |
+| `source`, `aspect`, `color_mode`, `gamma`, `frame_interpolation`, `luminance`, `ovscan` | да           | Выбранные значения, значения являются кодами проектора (см. ниже)                                          |
+| `brightness`, `contrast`, `sharpness`, `color_temperature`, `tint`, ...                 | да           | Настройки изображения (0 - 255)                                                                            |
+| `auto_keystone`, `auto_source_search`, `illumination`, `horizontal_reverse`, ...        | да           | Переключатели                                                                                              |
+| `volume`, `horizontal_position`, `vertical_position`, `tracking`, ...                   | да           | Только EH-TW5650                                                                                           |
+| `zoom`, `focus`, `vertical_lens_shift`, `horizontal_lens_shift` (0 – 1023), ...         | да           | Только EH-LS12000                                                                                          |
 
-Некоторые точки данных проектор возвращает только при включенном питании (например, у Epson EH-TW5650
-в режиме ожидания задаются только `state`, `power_state`, `lamp_hours` и `serial_number`).
-Значения, которые проектор не поддерживает, устанавливаются в `null` (числа, переключатели) или `n/a` (тексты).
+Некоторые данные возвращаются проектором только тогда, когда он включен (например, для Epson EH-TW5650 устанавливаются только `state`, `power_state`, `lamp_hours` и `serial_number`, пока проектор находится в режиме ожидания). Выборы используют коды параметров команды ESC/VP21, например, `30` для источника HDMI1 или `A0` для HDMI2 (`luminance` и `ovscan` - числа, `A0` - это `160`). Для типов устройств EH-TW5650 и EH-LS12000 состояния содержат список кодов с их названиями; для типа устройства `generic` можно записать любой двухзначный код. Значения, которые проектор не поддерживает, устанавливаются в `null` (числа, переключатели) или `n/a` (тексты).
 
 ## Changelog
 <!--
@@ -67,11 +68,17 @@ hash: U3/z6+cYi/sT0mH8/jUF5We5jxmFEo7dgeIJPWpwQkI=
     ### **WORK IN PROGRESS**
 
 -->
-### **WORK IN PROGRESS**
+### 0.5.0 (2026-12-13)
 * (Azador) Admin translations moved to the short i18n file format
 * (Azador) Removed obsolete devDependencies eslint and @eslint/js
 * (Azador) Release script now pauses for a manual review before committing
 * (Azador) Dependabot now runs on a cron schedule
+* (Azador) Source, aspect ratio, color mode, gamma, frame interpolation, luminance and overscan can be changed; the states list the values of the EH-TW5650 and EH-LS12000
+* (Azador) New states `signal` (signal status) and `error_code` / `error` (error state of the projector)
+* (Azador) Fixed the power state reported by the projector on its own (IMEVENT): it was shown as `Cooldown` while the projector was on, and the prompt of the message was taken as reply to the pending command
+* (Azador) All data points are read again when the projector reports a change, e.g. of the input
+* (Azador) The adapter waits up to 60 s for a reply (the projector answers late e.g. during warmup or after switching the input or the lamp mode) instead of reconnecting after three timeouts of 10 s; late replies are no longer taken as reply to the next command
+* (Azador) Overscan "Auto" (code A0) is read correctly instead of being set to `null`
 
 ### 0.4.0 (2026-12-09)
 * (Azador) **Breaking:** State `projector.ht_soft_focus_detail` (EH-LS12000 only) renamed to `projector.hr_soft_focus_detail`; the old state is deleted unless it has custom settings (e.g. history)
@@ -94,11 +101,6 @@ hash: U3/z6+cYi/sT0mH8/jUF5We5jxmFEo7dgeIJPWpwQkI=
 * (Azador) Timers use the adapter's own setTimeout/clearTimeout
 * (Azador) Added Ukrainian translation and translated device type names in the admin UI
 * (Azador) Tests also run on Node.js 26, fixed repository checker findings
-
-### 0.3.0 (2026-11-08)
-* (Azador) Requires Node.js >= 22 (Node.js 20 is end of life) and js-controller >= 7.2.2
-* (Azador) Updated dependencies
-* (Azador) Added tier and licenseInformation to io-package.json
 
 Older changes can be found in CHANGELOG_OLD.md
 

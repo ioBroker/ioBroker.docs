@@ -306,6 +306,14 @@ Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfis
 ## Changelog
 ### **WORK IN PROGRESS**
 - Changed: Bring! connection uses the timers of the adapter (repository checker S5005)
+- New: switches "restock first", "expiring first" and "opened first" also in the filter of the stock search
+- Changed: tapping the collapsed tab bar only expands it, the second tap scrolls to the top
+- Fixed: back from a product returns the list to where it was
+- New: the offer search of a product can be limited to chosen stores, and instead of the category of the store it can take one or more groups of ShelfMate (checked in ShelfMate, the scripts search all stores with the category of the store)
+- Changed: second look with the Bring! catalog: an offer of a general category ("Kühlregal") goes to the section of a word that stands alone in its name ("Feine Butter" is dairy, "Buttercroissant" is not)
+- Fixed: offers of general shop categories ("Kühlregal", "Frühstück") go by their name: butter is dairy, butter toast and "Bäckerkrönung" are bakery, coffee is a drink
+- Fixed: offers with a name that is not in the Bring! catalog go on the list with an item of the right section ("Fleisch", "Fisch", "Gemüse", "Getränke", "Süssigkeiten" …), the real name goes into the note; the category of the shop decides, an item of another section is not taken
+- Fixed: taking out (scan and booking page) takes the opened package first, also from another location (e.g. fridge before freezer)
 
 ### 0.7.5 (2026-12-07)
 - New: shopping list mode "Bring! directly" (Bring! login, no Bring! adapter needed, list from a drop-down; notes, labels, pictures and quantities can be switched)
