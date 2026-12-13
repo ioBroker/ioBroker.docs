@@ -1,0 +1,156 @@
+---
+chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"}}}
+---
+# Layout-Editor und Bibliothek
+
+[Zurück zur Übersicht](/#/adapters/openepaperlink) | Zurück: [Etiketten](/#/docs/adapterref/iobroker.openepaperlink/04-tags.md) | Weiter: [Bilder](/#/docs/adapterref/iobroker.openepaperlink/06-images.md)
+
+Ein Layout beschreibt, was ein Etikett zeigt: Texte, Werte aus Datenpunkten, Formen, Symbole, Bilder und Kurven. Du
+gestaltest es im Reiter **Layouts** der Instanzeinstellungen. Gespeichert wird jedes Layout als JSON-Datei in der
+Dateiablage `openepaperlink.0.layouts`.
+
+![Layout-Editor mit gewähltem Text-Element](../../docs/images/de/editor.png)
+
+Das Bild stammt aus einer Testumgebung mit anderen Grenzen für den JSON-Weg.
+
+## Aufbau
+
+- **Links, Layouts:** alle gespeicherten Layouts mit ID und Größe. **Neu** legt ein leeres Layout an (Name, ID, Größe
+  des Etiketts). Je Layout gibt es **Kopieren** und **Löschen**. Ein Layout, das Etiketten benutzen, lässt sich nur nach
+  Rückfrage löschen; diese Etiketten behalten ihr Bild, lassen sich aber nicht mehr neu rendern.
+- Darunter **Aus Bibliothek**, **Aus VIS importieren**, **Exportieren** und **Importieren**, dann die **Kacheln** und
+  **Elemente** zum Hinzufügen.
+- **Mitte:** die Vorschau in Originalgröße, gerendert vom Adapter, darunter **Größe und Weg**.
+- **Rechts, Ebenen:** alle Elemente von oben nach unten, mit Knöpfen zum Verschieben (eine Ebene oder ganz nach
+  oben/unten), waagrecht Zentrieren, Duplizieren, Gruppieren und Auflösen, Sperren und Löschen.
+  Der Punkt vor jedem Element zeigt, ob es als JSON geht (grün) oder das Layout zum Bild macht (rot). Darunter die
+  Eigenschaften des gewählten Elements.
+- **Oben:** **Speichern**, Rückgängig und Wiederholen, **Zoom** (1x bis 4x), **Einrasten** mit **Raster**,
+  **Testwerte**/**Live-Werte**, **Ziel-Etikett**, **Ans Etikett senden** und **Vollbild**.
+
+Elemente verschiebst du mit der Maus oder über X und Y in den Eigenschaften; die Griffe am Rand ändern die Größe. Mit
+gedrückter Umschalttaste wählst du mehrere Elemente.
+
+Ungespeicherte Änderungen bleiben als Entwurf erhalten, bis die Seite neu geladen wird. Hat jemand das Layout
+inzwischen anders gespeichert, speichert der Editor nicht und meldet die Versionen.
+
+## Kacheln und Elemente
+
+**Kacheln** sind fertige Gruppen: Kopfzeile, 1 Feld, 2 Felder, 4 Felder, Wert mit Trend, Füllstand und Kurve.
+
+**Elemente:**
+
+| Element | Wofür |
+|---|---|
+| Text | Fester Text oder Text aus einem Datenpunkt, mit Schrift, Größe, Farbe, Ausrichtung, Kürzen mit Auslassungspunkten |
+| Wert | Wert eines Datenpunkts mit Nachkommastellen, Faktor, Präfix, Einheit, Ersatztext; Datum und Uhrzeit mit Datumsformat |
+| Kasten | Rechteck mit Füllung, Rand und Eckenradius |
+| Linie, Kreis, Polygon | Formen |
+| Symbol | Symbol aus Material Design Icons oder Weather Icons |
+| Trend | Pfeil nach Vergleich mit dem Vorwert oder dem Verlauf |
+| Füllstand | Balken zwischen Minimum und Maximum |
+| Bild | PNG oder JPEG aus der Dateiablage (siehe [Bilder](/#/docs/adapterref/iobroker.openepaperlink/06-images.md)) |
+| KI-Bild | Bild von einem KI-Dienst (siehe [KI-Bild](/#/docs/adapterref/iobroker.openepaperlink/07-ai-picture.md)) |
+| Kurve | Verlauf eines oder mehrerer Datenpunkte aus `history`, `influxdb` oder `sql` |
+
+### Datenpunkte binden
+
+Bei Wert und Füllstand wählst du als **Quelle** "Datenpunkt" und dann die ID über den Auswahlknopf. Trend hat das
+Datenpunktfeld direkt, eine Kurve eines je Reihe. In einen Text setzt **Datenpunkt einfügen** den Platzhalter
+`{{state:<id>}}`.
+**Wert** bestimmt, was gezeigt wird: der Wert, "Aktualisiert (ts)" oder "Geändert (lc)" (Zeitstempel, mit
+**Datumsformat**). Fehlt ein
+Datenpunkt oder hat er keinen Wert, zeigt das Element den Ersatztext und der Adapter schreibt einen Hinweis in
+`content.warning` des Etiketts.
+
+### Farbe nach Bedingung und Sichtbarkeit
+
+- **Farbe nach Bedingung** und **Farbe nach eigenem Wert** färben ein Element je nach Wert, zum Beispiel rot über einem
+  Schwellwert.
+- **Sichtbar wenn** blendet ein Element nur bei erfüllten Bedingungen ein ("Alle (und)" oder "Eine davon (oder)").
+
+## Testwerte, Live-Werte und Ziel-Etikett
+
+- **Testwerte:** Die Vorschau nimmt Werte, die du unter den Eigenschaften im Bereich "Testwerte" einträgst, oder die
+  Testwerte einer Vorlage aus der Bibliothek. Datenpunkte zeigen dann als Zeitstempel den 01.01.1970.
+- **Live-Werte:** Die Vorschau liest die echten Datenpunkte.
+- **Ziel-Etikett:** Größe, Farben und Firmware des Etiketts und seines zeichnenden AP bestimmen die Vorschau und die
+  Ampel. Ohne Ziel-Etikett lassen sich manche Grenzen nicht prüfen.
+- **Ans Etikett senden** sendet die gespeicherte Fassung des Layouts sofort an das Ziel-Etikett, auch wenn sich nichts
+  geändert hat. Parameter nehmen dabei ihre Vorgaben; die Parameter aus der Zuweisung des Etiketts gelten hier nicht.
+  Die Sendung zählt gegen die Tagesgrenze. Die Zuweisung des Etiketts bleibt: Die nächste Sendung des zugewiesenen
+  Layouts überschreibt das Probebild. Hat ein Parameter keine Vorgabe, scheitert die Sendung.
+
+## Größe und Weg
+
+Ein Layout erreicht das Etikett auf einem von zwei Wegen:
+
+- **JSON:** Der Adapter sendet eine Beschreibung, die der AP selbst zeichnet. Klein, schnell, schont den AP-Speicher.
+- **Bild:** Der Adapter zeichnet das Etikett selbst und sendet ein JPEG in der Größe des Etiketts. Geht immer, ist
+  aber größer.
+
+Der Bereich **Größe und Weg** zeigt den Weg, die Größe als JSON, die Zahl der Elemente, die geschätzte Renderzeit am AP
+und die Größe des JPEG. Die Ampel davor:
+
+- **Grün:** geht als JSON.
+- **Gelb:** geht als JSON, aber eine Farbe ist keine Farbe des Etiketts; der AP rastert sie.
+- **Rot:** geht als Bild. Der Grund steht in der Zeile **Weg**, zum Beispiel ein Bild-Element, ein Symbol ohne
+  Symbolschrift auf dem AP oder eine überschrittene Grenze aus dem Reiter **Schutzgrenzen**.
+
+**JSON bevorzugen (kleiner Text bleibt JSON):** Kleine TrueType-Texte zeichnet der Adapter sonst als Bild, weil sie dort
+schärfer sind. Mit dem Schalter bleibt das Layout trotzdem JSON.
+
+Nach einer Bildübertragung vergleicht der Adapter die Vorschau des AP mit seinem eigenen Bild (`preview.pixelMatch`).
+
+## Schriften
+
+- **TrueType-Schriften auf dem AP:** Mitgeliefert sind Barlow und Signika. Für den JSON-Weg muss die Schrift auf allen
+  APs liegen; hochladen im Reiter **AP-Einstellungen** unter **Schriften und Platz**. Fehlt sie auf einem AP, geht das
+  Layout als Bild, bis sie hochgeladen ist.
+- **Pixelschriften** (Barlow SemiBold Pixel, Barlow Regular Pixel, ab 16 px Barlow SemiBold Pixel kräftig): Bitmap-Schriften
+  aus Barlow für kleine Texte, in ganzen Pixeln gezeichnet, ohne dass Striche wegfallen. Gewählt wird je Text und Wert
+  unter **Pixelschriften**. Ab Firmware 3.01 gehen sie als JSON: Der Adapter erzeugt je Größe (10 bis 40 px) eine
+  VLW-Datei und lädt sie nach Rückfrage hoch. Fehlen diese Dateien auf einem AP des Etiketts, geht das Layout als Bild.
+  Größere Pixelschriften (bis 80 px) gehen immer als Bild; unter 10 px zeichnet die TrueType-Schrift.
+- **Symbolschriften:** Symbole brauchen für den JSON-Weg ihre Symbolschrift auf dem AP: `oepl-mdi.ttf` (Material Design
+  Icons) oder `weathericons.ttf` (Weather Icons) (Hochladen im Editor oder unter **Schriften und Platz**). Ohne sie zeichnet der Adapter einfache Symbole als Formen
+  oder das Layout geht als Bild.
+- Der Textsatz folgt der Firmware des zeichnenden AP (TinyTTF ab Firmware 2.95), in der Vorschau und auf beiden Wegen.
+
+## Parameter und Vorlagen
+
+Ein Layout kann **Parameter** haben, zum Beispiel einen Titel oder einen Datenpunkt. So nutzen mehrere Etiketten
+dasselbe Layout mit eigenen Werten.
+
+- In den Eigenschaften eines Elements bindet **Als Parameter** einen Datenpunkt oder Text an einen Parameter. Das Feld
+  zeigt danach "Gebunden an Parameter ..." und den Platzhalter `{{param.<schlüssel>}}`.
+- Unter **Parameter** legst du Schlüssel, Name, Typ und Vorgabe fest. Ohne Vorgabe ist der Parameter Pflicht.
+- Welche Werte ein Etikett nimmt, stellst du im [Etikett-Dialog](/#/docs/adapterref/iobroker.openepaperlink/04-tags.md#layout-zuweisen) ein.
+
+## Bibliothek
+
+![Dialog "Vorlage aus der Bibliothek"](../../docs/images/de/library.png)
+
+**Aus Bibliothek** öffnet 15 fertige Layouts, jedes in 296x128 und 384x168: allgemeine Bausteine (Datum, Wert mit Trend,
+2 und 4 Felder, Füllstand, Kurve, Hinweis), vollständige Beispiele (Pegel, Pflanzenpflege, Gruß mit Erinnerung, Spruch
+des Tages, Türen und Fenster, Gerätestatus, Gerade läuft) und das KI-Wetterbild mit Temperatur. **In meine Layouts
+kopieren** legt eine Kopie an; danach wählst du die eigenen Datenpunkte, im Editor oder als Parameter im Etikett-Dialog.
+
+![Vorlagen der Bibliothek in 296x128 mit Beispielwerten](../../docs/images/library.png)
+
+Die Bilder zeigt der Renderer des Adapters mit den Testwerten der Vorlagen. Vorlagen mit Symbolen brauchen für den
+JSON-Weg die Symbolschrift auf dem AP.
+
+## Export und Import
+
+- **Exportieren** lädt die gespeicherte Fassung als JSON-Datei herunter. Datenpunkt-IDs und Bildpfade stehen nicht in
+  der Datei; sie werden zu Parametern ohne Vorgabe. So kannst du ein Layout weitergeben, ohne Pfade aus deinem System
+  zu verraten.
+- **Importieren** liest eine exportierte Datei. Ist die ID schon vergeben, bekommt das Layout eine neue.
+
+## Aus VIS importieren
+
+**Aus VIS importieren** übernimmt Ansichten eines VIS-1-Projekts als Startlayouts, mit Texten, Werten, Formen und Bildern
+aus der Dateiablage von VIS. Mit **Gleich aufgebaute Ansichten zu Vorlagen zusammenfassen** wird aus mehreren gleich
+aufgebauten Ansichten ein Layout mit Parametern. Was nicht übernommen wurde (Widget-Art nicht unterstützt, externes
+Bild, außerhalb der Ansicht), listet der Import unter "Hinweise des Imports".

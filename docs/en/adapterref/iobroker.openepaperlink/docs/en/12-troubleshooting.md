@@ -1,0 +1,152 @@
+---
+chapters: {"pages":{"en/adapterref/iobroker.openepaperlink/README.md":{"title":{"en":"ioBroker.openepaperlink"},"content":"en/adapterref/iobroker.openepaperlink/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/README.md":{"title":{"en":"OpenEPaperLink adapter: user guide"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md":{"title":{"en":"Requirements"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md"},"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md":{"title":{"en":"Installation"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md"},"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md":{"title":{"en":"Instance and access points"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md"},"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md":{"title":{"en":"Tags"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md"},"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md":{"title":{"en":"Layout editor and library"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md"},"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md":{"title":{"en":"Images"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md"},"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md":{"title":{"en":"AI picture"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md"},"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md":{"title":{"en":"States"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md"},"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md":{"title":{"en":"Monitoring"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md"},"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md":{"title":{"en":"Script interface"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md"},"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md":{"title":{"en":"Sentry and privacy"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md"},"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md":{"title":{"en":"Troubleshooting"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md"}}}
+---
+# Troubleshooting
+
+[Back to the overview](/#/docs/adapterref/iobroker.openepaperlink/docs/en/README.md) | Previous: [Sentry and privacy](/#/docs/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md)
+
+The messages of the adapter in the log are in English. They are written here word for word, with placeholders in angle
+brackets (`<mac>` is the MAC of the tag, `<key>` the key of the access point). Many warnings come only once per run, hour
+or day. Repeats are at level `debug`.
+
+Where to look:
+
+- **Log** of the instance (admin, **Logs**).
+- States of the tag: `content.lastError`, `content.warning`, `content.state`, `preview.apError`.
+- States of the AP: `aps.<key>.info.*` and `health.*`. For the AI picture: `ai.lastError`.
+- Reachability: `aps.<key>.info.online` and `tags.<MAC>.status.available`, the opposite in `info.unreachable` and
+  `status.unreachable` (since 0.6.0, see [States](/#/docs/adapterref/iobroker.openepaperlink/docs/en/08-states.md#notes-on-individual-states)).
+- Notifications (bell in the admin).
+
+## Connection and access points
+
+| Message | Meaning and remedy |
+|---|---|
+| `No access point configured` | No AP is entered in the tab **Access points**. Enter one and save. |
+| `AP <key> (<address>) not reachable: <reason>; retrying` | Appears when the instance starts and the AP does not answer after 30 s or two attempts. Check address, power and network. Open the web interface of the AP in the browser. The adapter keeps trying. |
+| `AP <key> (<address>) not reachable for 5 min: <reason>; retrying` | The connection to a running AP has been gone for 5 min. When it is back, `AP <key> reachable again after <n> min` appears in the log (level info). |
+| `UDP search failed: <message>` | The search in the network did not work (for example ioBroker in a container without broadcast). Enter the AP by hand. |
+| `AP key "<given>" is used as "<key>"` | The key contained characters other than a-z, 0-9 and `_`. The adapter uses the cleaned form. Adjust it in the tab **Access points**. |
+| `AP <key>: stopsleep=<n>, maxsleep=<n> keeps tags awake and drains their batteries; recommended: stopsleep 0, maxsleep 10` | A setting at the AP keeps the tags awake. In the tab **Access point settings**, switch off the shorter wait during setup and set the longest sleep to 10 min. |
+| `AP <key>: read back differs for <settings>` | The AP stored a setting differently from what was written. In the tab **Access point settings**, press **Read again**. |
+| `AP <key>: reboot blocked by the write guard` | The [send guard](/#/docs/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md#send-guard) is on. |
+| `Send guard active, allowed tags: <list>` | Hint at the start: the send guard is on, only these tags are written. |
+
+## Tags and sending
+
+| Message (log or `content.lastError`) | Meaning and remedy |
+|---|---|
+| `daily limit of <n> sends reached, triggers send again tomorrow (commands still send)` | The daily limit is reached. Automatic sends stop until midnight. Check the trigger (too many changes?), set a collection pause or a minimum interval, or raise the limit in the tab **Protection limits**. For the form `daily limit of <n> sends of this tag reached, ...`, the own limit from the tag dialog (**At most per day**) applies. |
+| `Tag <mac>: daily limit of <n> sends reached, sending anyway (command)` | A command (probe, `cmd.send`, script) still sends above the daily limit. Once a day as a warning. |
+| `Tag <mac>: command not sent, content unchanged and daily limit of <n> sends reached` | Above the daily limit, a command does not send unchanged content. |
+| `not shown in time (tag offline or transfer failed)` | The tag did not fetch the content in time. Is it offline (battery, range)? Is the transfer stuck at the drawing AP? See [Drawing AP](/#/docs/adapterref/iobroker.openepaperlink/docs/en/04-tags.md#drawing-ap). |
+| `transfer timeout reported by the AP` | The AP reports that the transfer broke off. Mostly radio: move the tag closer to the AP or change the AP. The next send tries again. |
+| `AP <ap> does not render between <from>:00 and <to>:00 (sleeptime)` | The quiet time "No updates between" of the AP is running. Also appears in `content.lastError` for automatic sends. The adapter catches those up after the quiet time ends. Commands (probe, `cmd.send`, script) fail with this message. |
+| `write to tag <mac> blocked by write guard` | The send guard is on, and the tag is not in `settings.sendAllowlist`. |
+| `no AP available for this tag` | No entered AP knows the tag. Check the pairing at the AP or enter the AP. |
+| `pending stuck at drawing AP <ap>, re-triggered 3 times today` | The transfer is stuck at the drawing AP, and re-triggering did not help three times. In the tag dialog, choose the linked AP as the drawing AP. |
+| `image deleted at the AP again (<reason>), re-sent <n> times today` | The adapter has already re-sent the image three times today because the AP no longer had the image file (`Not found`) or the tag restarted. The reason is in the brackets. Watch tag and AP (restarts, battery) and check the free memory of the AP. |
+| `Tag <mac>: content mode changed to <mode> on the AP, switching content source to "ap" (no further sends)` | Someone chose another content type at the AP. The adapter no longer sends in between. To get it back, choose "Layout from ioBroker" again in the tag dialog. |
+| `Tag <mac>: AP <apKey> kept the old image (same image)` | After a send without a change (for example `cmd.send`), the AP did not redraw the identical image. The tag shows the right content. For a real redraw, use the command **Redraw**. |
+| `Tag <mac>: AP <apKey> reports low memory while rendering (<text>)` | The AP runs out of memory while drawing. Simplify the layout or lower the JSON limits in the tab **Protection limits** so that it goes as an image. |
+| `Tag <mac>: minimum interval <n> min is shorter than maxsleep <n> min of the drawing AP; the tag fetches at most once per check-in, shorter intervals do not help` | Hint: a minimum interval shorter than the sleep time does not help. |
+| `Tag <mac>: cron "<expr>" never matches` | The cron expression of the trigger never matches. Correct it in the tag dialog. |
+| `Tag <mac>: content.trigger not accepted: <parse error>` | `content.trigger` does not contain a valid trigger. Save it again in the tag dialog. |
+| `Tag <mac>: drawingApWanted not accepted: <error>` | Only the AP that the tag is linked to is allowed as the wanted drawing AP. |
+
+In the tag dialog you also see hints such as "Not shown: the content waits at the drawing AP ..., but the tag is
+connected to .... Switch the drawing AP in the tag settings." or "Not sent: the tag already shows this content. The data
+point cmd.send sends it again."
+
+## Layouts and states
+
+| Message | Meaning and remedy |
+|---|---|
+| `Tag <label>: assigned layout <id> does not exist` (`content.warning` `layoutMissing: <id>`) | The assigned layout was deleted or renamed. Choose another one in the tag dialog. |
+| `Tag <label>: state <id> does not exist` / `... has no value yet` (`content.warning` `missing: ...; noValue: ...`) | A state of the layout is missing or has no value yet. Check the ID in the layout or in the parameters. The element shows its fallback text. |
+| `Tag <mac>: trigger not active, layout not usable: <message>` | The layout cannot be used (for example a required parameter without a value). Add the parameter in the tag dialog. |
+| `layout <id> is assigned to <tags>` | A layout that tags use can be deleted only after a confirmation question. |
+| "Your changes were not saved: the stored layout has version ..." | Someone saved the layout in another window. Keep your draft safe, then load the stored version. |
+| "Preview without a valid value for: ... Enter test values or defaults." | A parameter has neither a test value nor a default. Enter a value under **Test values**. |
+| `Tag <scope>: history data of element <id> not readable: <message>` | The chart gets no data. Is the state recorded? Is the history instance in the element correct? |
+
+## Images
+
+| Message | Meaning and remedy |
+|---|---|
+| `Image <key> not allowed (only own files, 0_userdata.0 and vis projects)` | The image is in a storage that is not allowed, or the path has an ending other than `.png`, `.jpg` or `.jpeg`, or characters other than letters without umlauts, digits, `_`, `.`, `/`, `-` and spaces. Rename the file or store it again with **Upload picture**. See [Images](/#/docs/adapterref/iobroker.openepaperlink/docs/en/06-images.md#insert-an-image). The warning appears on every render. |
+| Image element stays empty, nothing in the log | The file is missing, larger than 2 MB or 2048 pixels per side, or not a PNG/JPEG. Set the log level of the instance to `debug` and look for `Image <key> not readable`. Check adapter and path. |
+
+When uploading (button **Upload picture** or `uploadImage`):
+
+| Message | Meaning and remedy |
+|---|---|
+| "The picture is larger than 2 MB" (`picture is larger than <n> MB`) | The file is larger than 2 MB. Make it smaller. |
+| "Only PNG and JPEG pictures are supported" (`only PNG and JPEG pictures are supported`) | Other formats do not work. Save it as PNG. |
+| `image is <w> x <h> pixels, at most 2048 per side` | The image is too big. Make it at most 2048 pixels per side. |
+
+## Fonts
+
+| Message | Meaning and remedy |
+|---|---|
+| "Font ... is missing on at least one AP" / "Upload needed" | The layout goes as an image until the font is on all APs. Upload it in the tab **Access point settings** under **Fonts and space**. |
+| "Pixel font: drawn as image, firmware of AP ... unknown or below 3.01" | Pixel fonts go as JSON only from firmware 3.01. Update the firmware of the AP or accept the image. |
+| "Not enough free space" | There is no room for the font on the AP. Delete old files in the web interface of the AP. |
+| `Font upload of <apPath> to AP <ap> failed: <message>` | The upload broke off. Is the AP reachable? Try again. |
+
+## AI picture
+
+`ai.lastError` has the form `<kind>: <message>`:
+
+| Kind | Meaning and remedy |
+|---|---|
+| `key` | The provider rejects the key (text of the provider). Check the key in the tab **AI picture** and save. The instance then restarts and the block ends. Without a key, the adapter does not request at all. Only the editor shows this ("No key for the provider: ..."). |
+| `quota` | Credit or quota used up. Check the account with the provider (for Gemini: billing set up?). Blocked until midnight. |
+| `model` | The model does not exist (`model name "<name>" is not valid` or an answer of the provider). Check the model in the tab **AI picture**. This model is blocked until the restart. |
+| `rate` | Too many requests. Pause for as long as the provider demands, otherwise 15 minutes. |
+| `rejected` | The provider refused the prompt (`Gemini refused the prompt: ...` or text of the provider). Change the rule text. This prompt is blocked until midnight. A new attempt answers `this prompt was refused by the provider today`. |
+| `request` | The provider refused the request for another reason (text of the provider). This prompt is not requested again until the restart. Check the rule text. |
+| `unreachable` | Provider not reachable (`<provider> not reachable: <why>`). Check the internet connection. 15 minutes pause. |
+| `response` | Unexpected answer, for example without an image. Mostly temporary. 15 minutes pause. |
+
+More messages: `daily limit of <n> AI picture requests reached` (daily limit of requests, until midnight) and "No prompt:
+the source data point has no value or no rule matches." in the editor (check the source, add a rule without words as the
+last rule).
+
+## Monitoring
+
+| Message | Meaning |
+|---|---|
+| `AP "<key>": no tag checked in since <time> (<n> watched)` | No watched tag reports at this AP. Check radio module, channel and power of the AP. |
+| `Tag <mac or "alias" (mac)>: no check-in since <time>[, expected <time>]` | A single tag does not report. Check battery, range and pairing. |
+| `AP <key>: radio not online for <n> min` | The radio module of the AP is not online. Restart the AP. If that does not help, check radio module and firmware. |
+| `AP <key>: crashed and restarted at <time>: <text>` | The AP crashed and restarted. If crashes pile up, check firmware and power supply and report it to the OpenEPaperLink project. |
+
+See [Monitoring](/#/docs/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md).
+
+## Tag shows nothing new
+
+1. In the tab **Tags**, look at the card: mark "AP content"? Then choose "Layout from ioBroker" in the tag dialog and save
+   the assignment.
+2. Trigger "Only by command"? Then only **Send probe** or `cmd.send` sends.
+3. **Send probe** in the tag dialog: if "Not sent: the tag already shows this content" appears, the layout is unchanged.
+   `cmd.send` sends anyway.
+4. `content.state` stays `sent`? The tag has not checked in yet. A tag fetches content only at check-in, which can take up
+   to a few minutes depending on the sleep time of the AP.
+5. Read `content.lastError` and the log (tables above).
+
+## Report a problem
+
+If none of this helps, report it in the forum or as an issue:
+
+- Forum: [Test Adapter openepaperlink](https://forum.iobroker.net/topic/86065)
+- GitHub: [Issues](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/issues)
+
+Helpful details:
+
+- Version of the adapter, of the js-controller and the firmware of the AP (`aps.<key>.info.firmware`).
+- The lines from the log, best with log level `debug` of the instance (tab **Instances**, expert mode).
+- For display errors, an image of the preview in the editor and a photo of the tag.
+- The layout as an export (it contains no state IDs).
+
+Before publishing, replace MAC addresses, IP addresses and names from your home.

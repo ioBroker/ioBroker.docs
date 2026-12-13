@@ -462,6 +462,9 @@ The adapter communicates directly with Mill devices through their local HTTP API
 The availability of individual functions depends on the heater type and firmware.
 
 ## Changelog
+### **WORK IN PROGRESS**
+- (@webbummler) Synchronize admin translations.
+
 ### 0.6.0
 - (@webbummler) Improve state-write error handling and restore device values after failed writes.
 - (@webbummler) Restore device values when writes are rejected because the pending-write queue is full.

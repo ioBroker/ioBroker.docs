@@ -4,7 +4,7 @@ lastChanged: 04.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/cloud/matter.md
-hash: S9nk0hShJKEfx8o6kDxxfj80xjbt4S5yIzuRsu1Xq+k=
+hash: wSLXFXNNIg3LzBSdxQwmEyIjxs6iLOKH8oxf5TIerOU=
 ---
 # Matter
 

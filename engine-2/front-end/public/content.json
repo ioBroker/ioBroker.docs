@@ -577,15 +577,6 @@
           },
           "content": "viz/webui.md"
         },
-        "Visu app": {
-          "title": {
-            "en": "Visu app",
-            "de": "Visu App",
-            "ru": "Приложение Visu",
-            "zh-cn": "Visu 应用"
-          },
-          "content": "viz/app.md"
-        },
         "Photo frame and screensaver": {
           "title": {
             "en": "Photo frame and screensaver",

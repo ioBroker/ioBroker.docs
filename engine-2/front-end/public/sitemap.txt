@@ -365,6 +365,7 @@ https://www.iobroker.com/adapters/device-watcher
 https://www.iobroker.com/adapters/devices
 https://www.iobroker.com/adapters/deyeidc
 https://www.iobroker.com/adapters/digitalstrom
+https://www.iobroker.com/adapters/dirigera
 https://www.iobroker.com/adapters/discord
 https://www.iobroker.com/adapters/discovergy
 https://www.iobroker.com/adapters/discovery
@@ -679,6 +680,7 @@ https://www.iobroker.com/adapters/modbus
 https://www.iobroker.com/adapters/moma
 https://www.iobroker.com/adapters/monsieur-cuisine
 https://www.iobroker.com/adapters/motioneye
+https://www.iobroker.com/adapters/movieswipe
 https://www.iobroker.com/adapters/mpd
 https://www.iobroker.com/adapters/mqtt
 https://www.iobroker.com/adapters/mqtt-client
@@ -741,6 +743,7 @@ https://www.iobroker.com/adapters/onvif
 https://www.iobroker.com/adapters/opcua
 https://www.iobroker.com/adapters/open-meteo-weather
 https://www.iobroker.com/adapters/opendtu
+https://www.iobroker.com/adapters/openepaperlink
 https://www.iobroker.com/adapters/openhab
 https://www.iobroker.com/adapters/openknx
 https://www.iobroker.com/adapters/openligadb
@@ -753,6 +756,7 @@ https://www.iobroker.com/adapters/openweathermap
 https://www.iobroker.com/adapters/operating-hours
 https://www.iobroker.com/adapters/opi
 https://www.iobroker.com/adapters/oppoplayer
+https://www.iobroker.com/adapters/ortsnetz-auslastung
 https://www.iobroker.com/adapters/otlp
 https://www.iobroker.com/adapters/owfs
 https://www.iobroker.com/adapters/owntracks
@@ -1006,6 +1010,7 @@ https://www.iobroker.com/adapters/violet
 https://www.iobroker.com/adapters/virtualpowermeter
 https://www.iobroker.com/adapters/vis
 https://www.iobroker.com/adapters/vis-2
+https://www.iobroker.com/adapters/vis-2-widget-snapmaker-u1
 https://www.iobroker.com/adapters/vis-2-widgets-automatic-feeder
 https://www.iobroker.com/adapters/vis-2-widgets-collection
 https://www.iobroker.com/adapters/vis-2-widgets-energy
@@ -1048,6 +1053,7 @@ https://www.iobroker.com/adapters/vis-players
 https://www.iobroker.com/adapters/vis-plumb
 https://www.iobroker.com/adapters/vis-rgraph
 https://www.iobroker.com/adapters/vis-screensaver
+https://www.iobroker.com/adapters/vis-snapmaker-u1
 https://www.iobroker.com/adapters/vis-timeandweather
 https://www.iobroker.com/adapters/vis-weather
 https://www.iobroker.com/adapters/vis2-materialdesign

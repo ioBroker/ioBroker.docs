@@ -82,8 +82,9 @@ We welcome contributions and collaboration from the community to continue enhanc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
-- (crunchip77) Admin object browser: report where configured states are used (`getStateUsages`)
+### 2.2.4 (2026-12-12)
+- (crunchip77) Admin object browser: report where configured states are used (`getStateUsages`) (#395)
+- (crunchip77) Added to adapter authors in io-package.json (#394)
 
 ### 2.2.3 (2026-12-10)
 - (crunchip77) Linked wall switch on the same POWER datapoint as the target no longer cancels the motion off-timer (Tasmota telemetry / linked seconds 0) (#392)
@@ -111,24 +112,6 @@ We welcome contributions and collaboration from the community to continue enhanc
 - (GermanBluefox) Timers use adapter.setTimeout()/clearTimeout(), so they are cleared when the instance stops
 - (GermanBluefox) Admin translations moved to the short i18n format (admin/i18n/{lang}.json)
 - (GermanBluefox) Admin: the settings use the full height of the page (measured instead of a fixed offset)
-
-### 2.1.0 (2026-11-29)
-- (crunchip77) Accept valid 5-field cron triggers like `0 15 * * 1-5` again (fixes #281)
-- (crunchip77) Number comparators accept negatives and decimals (`<-200`, `>26,5`) (fixes #164)
-- (crunchip77) Boolean comparison values: accept 1/0/on/off; clearer error if the value column is empty (fixes #170)
-- (crunchip77) Honour "Do not verify" for target off on timer timeout; URL targets (always do-not-verify) now call the off URL on every motion timeout (fixes #7)
-- (crunchip77) Motion off-timer once per zone, restart on last PIR (fixes #147)
-- (crunchip77) Time triggers at 00:00 fire before midnight re-schedule (fixes #8)
-- (crunchip77) Admin: help markdown readable in light and dark ioBroker themes (fixes #5)
-- (crunchip77) Migrate to ESLint 9 and @iobroker/eslint-config (fixes #212)
-- (copilot) Adapter requires node.js >= 22.19.0 now
-- (copilot) Adapter requires node.js >= 22 now
-- (iobroker-bot) Adapter requires node.js >= 20 now.
-- (copilot) Adapter requires admin >= 7.7.22 now
-- (copilot) Adapter requires js-controller >= 6.0.11 now
-- (copilot) Adapter requires admin >= 7.6.17 now
-- (bluefox) Updated dependencies (adapter-core, release-script, testing, mocha) and repository checker fixes
-- (bluefox) `npm run test:js` works again and unit tests run in CI via `test:unit`
 
 ## License
 MIT License

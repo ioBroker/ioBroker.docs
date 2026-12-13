@@ -262,7 +262,7 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.evc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.6.2 (2026-12-12)
 
 - (Schimi1983) Fixed: false warning "reacts clearly slower than at its self test" during large power steps (e.g. grid charging at full power) - devices ramp such steps, so only steps of a size similar to the self test are compared now.
 
@@ -283,11 +283,6 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.evc
 ### 0.5.3 (2026-12-08)
 
 - (Schimi1983) Oscillation warning: swings that the house load explains (e.g. an induction hob pulsing) no longer count - it warned in the field while the control was only following the load.
-
-### 0.5.2 (2026-12-08)
-
-- (Schimi1983) External watchdog: `info.heartbeat` (time of the last control cycle) and `info.failsafe` (MQTT messages that set every battery to 0 W, built from all battery types), with an example in the README.
-- (Schimi1983) Fronius GEN24 template: warning when the revert timeout `InOutWRte_RvrtTms` is 0.
 
 Older changes: CHANGELOG_OLD.md
 

@@ -4,7 +4,7 @@ title: ioBroker visualization app for iPhone and Android
 lastChanged: 12.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
-hash: XL5NrhuAsBpLFXqqi15cn0MRJU1IaMSMn3x0o/kNaig=
+hash: TpConJh1wTWfXR7/Z2MErYf2GYoATzCC8z3GxLRhyMc=
 ---
 # ioBroker Visu: the app for iPhone and Android
 
@@ -93,6 +93,27 @@ setState('iot.0.app.message', JSON.stringify({
 
 The names of the phones are the **device names** from the app settings (section **Other**). When someone taps a button, ioBroker writes its `identifier` into the state `iot.0.app.devices.<Gerätename>.actionResponse`. A script that reacts to this state can then, for example, open the door. All options are described in the [documentation of the iot adapter](/adapters/iot).
 
+## Controlling the app from ioBroker
+
+If the app displays a vis-2 interface, it can be remotely controlled from ioBroker, for example to open the camera page when the doorbell rings. Each phone has its own **instance ID** for this; it can be found in the settings under **Application**.
+It is controlled via three states from vis-2:
+
+- `vis.0.control.instance`: the instance ID of the phone, or `FFFFFFFF` for all devices,
+- `vis.0.control.data`: the value for the command, such as the name of a page,
+- `vis.0.control.command`: the command itself. Only when this state is written does the app execute the command.
+
+Example for the JavaScript adapter that opens the page `Kamera` of the project `main` on a phone:
+
+```js
+setState('vis.0.control.instance', '5f.e5718');
+setState('vis.0.control.data', 'main/Kamera');
+setState('vis.0.control.command', 'changeView');
+```
+
+Other commands include `refresh` (reload the interface), `alert` (notification window), `dialog`, `popup` and `playSound`. The [vis-2 documentation](/adapters/vis-2) describes all commands.
+
+If the app reports battery level, location, brightness or device name under **Other** → **Telemetry**, ioBroker creates its own states for them under `vis.0.<Gerätename>`. With them you can, for example, detect presence or monitor a wall tablet at its charging station.
+
 ## The settings at a glance
 
 The settings are divided into five sections. At the top, you select the **project** they apply to. The menu next to it lets you create new projects and export or import settings; the pencil lets you rename a project.
@@ -125,7 +146,7 @@ vis-2, Aura, the interface of the Devices adapter, 3D Home and any other interfa
 Check whether the phone is on the same Wi-Fi network and whether the address with port is correct, and open the same address in the browser on your phone as a test. Further information can be found in the FAQ [I can't find ioBroker on the network](/docs/faq/_020_installation.md).
 
 **I still have the old Android app. Do I have to switch?**
-Yes. The older app is being removed from the Play Store and is no longer developed. Install the new **ioBroker Visu** and set it up using the QR code. The settings of the old app are still described on the page [Visu app (older Android app)](/docs/viz/app.md).
+Yes. The older app is being removed from the Play Store and is no longer being developed. Install the new **ioBroker Visu** and set it up using the QR code.
 
 ## Report a bug
 

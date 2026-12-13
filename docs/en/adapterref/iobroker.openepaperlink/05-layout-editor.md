@@ -1,0 +1,115 @@
+---
+chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"}}}
+translatedFrom: de
+translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
+editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/adapterref/iobroker.openepaperlink/05-layout-editor.md
+title: Layout Editor and Library
+hash: nPFWvlRsyhf6rE329C2xUX2t9Q5ZFAUKHa3HmI0pPZo=
+---
+# Layout Editor and Library
+
+[Back to overview](/#/adapters/openepaperlink) | Back: [Labels](/#/docs/adapterref/iobroker.openepaperlink/04-tags.md) | Next: [Images](/#/docs/adapterref/iobroker.openepaperlink/06-images.md)
+
+A layout describes what a label shows: texts, values from states, shapes, symbols, images and curves. You design it in the **Layouts** tab of the instance settings. Each layout is saved as a JSON file in the file storage `openepaperlink.0.layouts`.
+
+![Layout editor with a selected text element](../../../de/docs/images/de/editor.png)
+
+The image comes from a test environment with different limits for the JSON path.
+
+## Construction
+
+- **Left, Layouts:** all saved layouts with ID and size. **New** creates an empty layout (name, ID, size of the label). Each layout has **Copy** and **Delete**. A layout that labels use can only be deleted after a confirmation prompt; these labels keep their image, but can no longer be re-rendered.
+- Below that are **From library**, **Import from VIS**, **Export** and **Import**, followed by the **Tiles** and **Elements** for adding content.
+- **Center:** the preview at original size, rendered by the adapter, with **Size and path** below it.
+- **Right, Layers:** all elements from top to bottom, with buttons to move them (one layer or all the way to the top/bottom), center horizontally, duplicate, group and ungroup, lock and delete. The dot in front of each element shows whether it can be sent as JSON (green) or whether the layout is turned into an image (red). Below that are the properties of the selected element.
+- **Top:** **Save**, Undo and Redo, **Zoom** (1x to 4x), **Snap** with **Grid**, **Test values**/**Live values**, **Target label**, **Send to label** and **Fullscreen**.
+
+You move elements with the mouse or via X and Y in the properties; the handles at the edge change the size. Hold the Shift key to select multiple elements.
+
+Unsaved changes are kept as a draft until the page is reloaded. If someone has saved the layout differently in the meantime, the editor does not save and reports the versions.
+
+## Tiles and Elements
+
+**Tiles** are ready-made groups: header, 1 field, 2 fields, 4 fields, value with trend, level indicator and curve.
+
+**Elements:**
+
+| Element               | For what                                                                                                     |
+| --------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Text                  | Fixed text or text from a state, with font, size, color, alignment, truncation with ellipsis                 |
+| Value                 | Value of a state with decimal places, factor, prefix, unit, replacement text; date and time with date format |
+| Box                   | Rectangle with fill, border and corner radius                                                                |
+| Line, circle, polygon | Shapes                                                                                                       |
+| symbol                | Symbol from Material Design Icons or Weather Icons                                                           |
+| Trend                 | Arrow after comparison with the previous value or the history                                                |
+| Level indicator       | Bar between minimum and maximum                                                                              |
+| Image                 | PNG or JPEG from the file storage (see [Images](/#/docs/adapterref/iobroker.openepaperlink/06-images.md))    |
+| AI image              | Image from an AI service (see [AI image](/#/docs/adapterref/iobroker.openepaperlink/07-ai-picture.md))       |
+| Curve                 | History of one or more states from `history`, `influxdb` or `sql`                                            |
+
+### Binding states
+
+For value and level indicator, select "State" as the **Source** and then the ID via the selection button. Trend has the state field directly, a curve one per row. In a text, **Insert state** sets the placeholder `{{state:<id>}}`. **Value** determines what is shown: the value, "Updated (ts)" or "Changed (lc)" (timestamp, with a **Date format**). If a state is missing or has no value, the element shows the replacement text and the adapter writes a note to `content.warning` of the label.
+
+### Color by condition and visibility
+
+- **Color by condition** and **Color by own value** color an element depending on its value, for example red above a threshold.
+- **Visible if** shows an element only when conditions are met ("All (and)" or "One of them (or)").
+
+## Test values, live values and target label
+
+- **Test values:** The preview takes the values you enter under the properties in the "Test values" section, or the test values of a template from the library. States then show 01.01.1970 as the timestamp.
+- **Live values:** The preview reads the real states.
+- **Target label:** The size, colors and firmware of the label and its rendering AP determine the preview and the traffic light. Without a target label, some limits cannot be checked.
+- **Send to label** immediately sends the saved version of the layout to the target label, even if nothing has changed. Parameters then take their default values; the parameters from the label's assignment do not apply here. The transmission counts against the daily limit. The label's assignment remains: the next transmission of the assigned layout overwrites the test image. If a parameter has no default value, the transmission fails.
+
+## Size and path
+
+A layout reaches the label by one of two paths:
+
+- **JSON:** The adapter sends a description that the AP draws itself. Small, fast, saves AP memory.
+- **Image:** The adapter draws the label itself and sends a JPEG in the size of the label. Always works, but larger.
+
+The **Size and path** section shows the path, the size as JSON, the number of elements, the estimated rendering time on the AP and the size of the JPEG. The traffic light in front of it:
+
+- **Green:** goes as JSON.
+- **Yellow:** goes as JSON, but a color is not a color of the label; the AP rasterizes it.
+- **Red:** goes as an image. The reason is in the **Path** line, for example an image element, a symbol without a symbol font on the AP, or a limit exceeded from the **Protection limits** tab.
+
+**Prefer JSON (small text stays JSON):** Otherwise the adapter draws small TrueType texts as an image, because they look sharper there. With this switch the layout stays JSON anyway.
+
+After an image transfer, the adapter compares the preview of the AP with its own image (`preview.pixelMatch`).
+
+## Writings
+
+- **TrueType fonts on the AP:** Barlow and Signika are included. For the JSON route, the font must be present on all APs; upload it in the **AP settings** tab under **Fonts and space**. If the font is missing on an AP, the layout is rendered as an image until it is uploaded.
+- **Pixel fonts** (Barlow SemiBold Pixel, Barlow Regular Pixel, from 16 px Barlow SemiBold Pixel bold): bitmap fonts derived from Barlow for small texts, drawn in whole pixels so that no strokes drop out. The font is selected per text and value under **Pixel fonts**. From firmware 3.01 they are sent as JSON: the adapter generates a VLW file for each size (10 to 40 px) and uploads it after confirmation. If these files are missing on an AP of the label, the layout is rendered as an image. Pixel fonts larger than that (up to 80 px) are always rendered as an image; below 10 px the TrueType font draws the text.
+- **Symbol fonts:** For the JSON route, symbols need their symbol font on the AP: `oepl-mdi.ttf` (Material Design Icons) or `weathericons.ttf` (Weather Icons) (upload in the editor or under **Fonts and space**). Without them, the adapter draws simple symbols as shapes or the layout is rendered as an image.
+- Text setting follows the firmware of the AP doing the drawing (TinyTTF from firmware 2.95), both in the preview and on both routes.
+
+## Parameters and templates
+
+A layout can have **parameters**, for example a title or a data point. This way several labels can use the same layout with their own values.
+
+- In the properties of an element, **As parameter** binds a data point or text to a parameter. The field then shows "Bound to parameter ..." and the placeholder `{{param.<schlüssel>}}`.
+- Under **Parameters** you define the key, name, type and default value. Without a default value the parameter is mandatory.
+- You set which values a label takes in the [label dialog](/#/docs/adapterref/iobroker.openepaperlink/04-tags.md#layout-zuweisen).
+
+## Library
+
+!["Template from library" dialog](../../../de/docs/images/de/library.png)
+
+**From library** opens 15 ready-made layouts, each in 296x128 and 384x168: general building blocks (date, value with trend, 2 and 4 fields, fill level, curve, hint), complete examples (water level, plant care, greeting with reminder, saying of the day, doors and windows, device status, "Gerade läuft") and the AI weather image with temperature. **Copy into my layouts** creates a copy; afterwards you choose your own data points, either in the editor or as parameters in the label dialog.
+
+![Library templates in 296x128 with sample values](../../../de/docs/images/library.png)
+
+The images show the renderer of the adapter with the test values of the templates. Templates with symbols need the symbol font on the AP for the JSON route.
+
+## Export and import
+
+- **Export** downloads the saved version as a JSON file. Data point IDs and image paths are not contained in the file; they become parameters without a default value. This way you can pass on a layout without revealing paths from your system.
+- **Import** reads an exported file. If the ID is already taken, the layout receives a new one.
+
+## Import from VIS
+
+**Import from VIS** takes over views of a VIS-1 project as starting layouts, with texts, values, shapes and images from the VIS file storage. With **Combine views with the same structure into templates**, several views with the same structure become one layout with parameters. Anything not taken over (widget type not supported, external image, outside the view) is listed by the import under "Import notes".

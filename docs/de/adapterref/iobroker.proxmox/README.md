@@ -183,6 +183,7 @@ Erscheinen die neuen Widgets nach einem Update des Adapters nicht, hilft `iobrok
 - (bluefox) Added the vis-2 widget "Proxmox node" with the available updates and a button to refresh them
 - (bluefox) Added the widgets "Proxmox VM or container" and "Proxmox node" for the devices adapter and as web components for Aura and other UIs
 - (bluefox) Added a notice about the changed object IDs for users updating from 2.x (#717)
+- (bluefox) Added `declareUsedResources: false`, so js-controller 8 no longer registers the Proxmox API port as a port used by the adapter (#730)
 
 ### 3.0.0 (2026-11-08)
 - (copilot) Adapter requires node.js >= 22.19.0 now
