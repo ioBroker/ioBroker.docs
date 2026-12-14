@@ -625,10 +625,15 @@ id `system.host.<host>`
 
 #### Config
 #### Skript
-* `common.platform` - (obligatorisch) mögliche Werte` Javascript / Node.js` (weitere werden folgen)
-* `common.enabled` - (obligatorisch) ist skript aktiviert oder nicht
-* `common.source` - (obligatorisch) die Skript quelle
-* `common.engine` - (optional) *Skript-Engine* Instanz, die dieses Skript ausführen soll (z. B. 'javascript.0') - wenn die ausgelassene Engine automatisch ausgewählt wird
+Skripte werden von *Skript-Engine*-Adaptern ausgeführt: `javascript` (JavaScript, TypeScript, Blockly, Rules, FBD), `python` und weiteren.
+Der js-controller verteilt Skripte nicht. Jede Engine beobachtet die Skript-Objekte und wählt ihre eigenen anhand des ID-Präfixes und `common.engine` aus.
+Eine Engine muss die Skripte anderer Engines in Ruhe lassen: Sie darf sie weder starten noch ändern oder löschen.
+
+* ID - `script.<ext>.<Ordner>.<Name>`, wobei `<ext>` zu genau einer Engine gehört, z. B. `script.js.*` für `javascript`, `script.py.*` für `python`. Ordner sind `channel`-Objekte unter demselben Präfix
+* `common.engineType` - (obligatorisch) Sprache des Skripts. Der `javascript`-Adapter verwendet `Javascript/js`, `TypeScript/ts`, `Blockly`, `Rules` und `FBD`; andere Engines verwenden `<Sprache>/<ext>`, z. B. `Python/py`
+* `common.engine` - (obligatorisch) Instanz, die dieses Skript ausführt, als Objekt-ID, z. B. `system.adapter.javascript.0`. Eine Engine führt nur Skripte aus, deren `common.engine` ihre eigene Instanz ist
+* `common.enabled` - (obligatorisch) ist das Skript aktiviert oder nicht
+* `common.source` - (obligatorisch) der Quelltext des Skripts
 
 #### Nutzer
 * `common.name` - (obligatorisch) Name des Benutzers (Groß- und Kleinschreibung beachten)
