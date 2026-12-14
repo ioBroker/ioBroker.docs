@@ -1,10 +1,10 @@
 ---
 title: Diagrams
-lastChanged: 08.09.2026
+lastChanged: 14.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/tutorial/flot.md
-hash: 4io22R9ecslk+9zgmzF0lTrCeD8najWZfXUqFvv8WJw=
+hash: 6cfHi7Kl+LQiDvGZp7C2NJm1qk4vxFtH89OO5L63GGQ=
 ---
 # Diagrams
 
@@ -14,19 +14,19 @@ First, values must be recorded. Without recording, every diagram remains empty; 
 
 ## Which adapter
 
-| adapter     | note                                                                                                   |
-| ----------- | ------------------------------------------------------------------------------------------------------ |
-| **echarts** | The latest chart adapter. The first choice for new charts.                                             |
-| **fast**    | The older one. Still in use in many existing installations.                                            |
-| **Grafana** | Not an ioBroker adapter, but a separate program. Worthwhile for a large number of charts and analyses. |
+| adapter     | note                                                                                                                                                |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **echarts** | The latest chart adapter. The first choice for new charts.                                                                                          |
+| **flot**    | Obsolete. No longer in the repository, no further updates will be released. Existing diagrams still work, but should be switched over to `echarts`. |
+| **Grafana** | Not an ioBroker adapter, but a separate program. Worthwhile for a large number of charts and analyses.                                              |
 
-To begin with:`echarts` . He brings a separate tab to the admin panel where diagrams are compiled.
+To begin with: `echarts`. He brings a separate tab to the admin panel where diagrams are compiled.
 
 ## Build a diagram
 
 1. Install the adapter and create an instance.
 2. Open the new tab and create a diagram.
-3. Add a first **line** and assign it the recorded data point. The source of the data is also specified, i.e., from...`history` ,`influxdb` or`sql` .
+3. Add a first **line** and assign it the recorded data point. The source of the data is also specified, i.e., from... `history`, `influxdb` or `sql`.
 4. Set and save the time period and label.
 
 If the line remains empty, it is almost always due to one of three reasons: the data point is not being recorded at all, the wrong source has been selected, or the set time period is before the start of the recording.

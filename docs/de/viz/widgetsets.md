@@ -1,6 +1,6 @@
 ---
 title:       "Widgetsätze"
-lastChanged: "05.12.2026"
+lastChanged: "14.12.2026"
 ---
 
 # Widgetsätze
@@ -331,8 +331,8 @@ Drei Sätze mit ähnlichem Zweck. Welcher passt, ist vor allem Geschmackssache.
 | [`vis-history`](/adapters/vis-history): Tabelle und Balken aus aufgezeichneten Werten | ![History](media/widgets/vis-history.jpg) | 10/2019 |
 | [`vis-bars`](/adapters/vis-bars): schlichte Balkenanzeigen | ![Bars](media/widgets/vis-bars.jpg) | 05/2017 |
 
-Für richtige Diagramme sind die Adapter `echarts` oder `flot` die bessere Wahl;
-beide bringen eigene Bausteine für vis mit.
+Für richtige Diagramme ist der Adapter `echarts` die bessere Wahl; er bringt
+eigene Bausteine für vis und vis-2 mit.
 
 ### Karten
 

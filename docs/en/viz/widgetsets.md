@@ -1,10 +1,10 @@
 ---
 title: Widget sets
-lastChanged: 05.12.2026
+lastChanged: 14.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/viz/widgetsets.md
-hash: PnwcmhYcEy1czyb3FZm2CFcfIQWWO9pZ2aw9t7pFIY8=
+hash: e967Ox+v9t0Ituw1xG2fjeeQyKkodTTgIt9ntT1li/0=
 ---
 # Widget sets
 
@@ -262,7 +262,7 @@ Three sentences with a similar purpose. Which one is suitable is primarily a mat
 | [`vis-history`](/adapters/vis-history) Table and bar chart of recorded values | ![History](../../de/viz/media/widgets/vis-history.jpg) | 10/2019 |
 | [`vis-bars`](/adapters/vis-bars) : simple bar graphs                          | ![Bars](../../de/viz/media/widgets/vis-bars.jpg)       | 05/2017 |
 
-The adapters are needed for correct diagrams. `echarts` or `flot` the better choice; both bring their own building blocks for vis.
+For proper charts, the `echarts` adapter is the better choice; it comes with its own building blocks for vis and vis-2.
 
 ### maps
 

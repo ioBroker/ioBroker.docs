@@ -1,6 +1,6 @@
 ---
 title:       "Visualisierung"
-lastChanged: "05.12.2026"
+lastChanged: "14.12.2026"
 ---
 
 # Visualisierung
@@ -67,7 +67,7 @@ Die Anleitung dazu steht in der
 
 **Aufgezeichnete Werte**, wenn Diagramme gezeigt werden sollen. Ein Datenpunkt
 kennt nur seinen aktuellen Wert. Den Verlauf liefern `history`, `influxdb` oder
-`sql`, dargestellt wird er mit `echarts` oder `flot`.
+`sql`, dargestellt wird er mit `echarts`.
 
 **Zugriff von unterwegs**, falls die Oberfläche nicht nur zu Hause erreichbar
 sein soll. Der Weg dorthin steht unter

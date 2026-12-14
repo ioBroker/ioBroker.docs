@@ -1,10 +1,10 @@
 ---
 title: Visualization
-lastChanged: 05.12.2026
+lastChanged: 14.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/viz/README.md
-hash: JuXOsW6CA/5mHFJ3p8+Pa/kpdRCtPfnlAhtGoFgPUYo=
+hash: W7vHFoeGfWuZYfQu/mrXkEeDPd0wc5gM8MaZq/uuTOw=
 ---
 # Visualization
 
@@ -39,7 +39,7 @@ Several of these can be run in parallel. This is handy when experimenting: one i
 
 **A web server.** vis, vis-2 and webui do not have their own. They are served through an instance of the `web` adapter, and that is also where [login](/docs/config/login.md) is switched on. Lovelace brings its own. Aura has its own web server on port 8095 in the version in the `stable` (1.0). From 1.10, so far only in the `latest`, it runs under `/aura/` in the `web` adapter. Anyone switching must adjust bookmarks, kiosk devices and a reverse proxy. The instructions for this are in the [Aura documentation](https://hdering.github.io/ioBroker.aura/).
 
-**Recorded values**, if charts are to be shown. A state only knows its current value. The history is supplied by `history`, `influxdb` or `sql`, and it is displayed with `echarts` or `flot`.
+**Recorded values**, if charts are to be shown. A state only knows its current value. The history is provided by `history`, `influxdb` or `sql`, and it is displayed with `echarts`.
 
 **Access from outside**, if the interface should not only be reachable at home. The way to do this is described under [Visualisations via the cloud](/docs/cloud/viz.md).
 

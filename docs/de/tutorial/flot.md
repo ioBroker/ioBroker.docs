@@ -1,6 +1,6 @@
 ---
 title:       "Diagramme"
-lastChanged: "08.09.2026"
+lastChanged: "14.12.2026"
 ---
 
 # Diagramme
@@ -17,7 +17,7 @@ Diagramm leer, siehe
 | Adapter | Anmerkung |
 | --- | --- |
 | **echarts** | Der aktuelle Diagrammadapter. Für neue Diagramme die erste Wahl. |
-| **flot** | Der ältere. In vielen bestehenden Installationen noch im Einsatz. |
+| **flot** | Veraltet. Nicht mehr im Repository, Updates kommen keine mehr. Vorhandene Diagramme laufen noch, gehören aber auf `echarts` umgestellt. |
 | **grafana** | Kein ioBroker-Adapter, sondern ein eigenes Programm. Lohnt sich bei sehr vielen Diagrammen und Auswertungen. |
 
 Für den Anfang: `echarts`. Er bringt einen eigenen Reiter in den Admin mit, in

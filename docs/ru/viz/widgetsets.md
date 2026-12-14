@@ -1,10 +1,10 @@
 ---
 title: Наборы виджетов
-lastChanged: 05.12.2026
+lastChanged: 14.12.2026
 translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/viz/widgetsets.md
-hash: PnwcmhYcEy1czyb3FZm2CFcfIQWWO9pZ2aw9t7pFIY8=
+hash: e967Ox+v9t0Ituw1xG2fjeeQyKkodTTgIt9ntT1li/0=
 ---
 # Наборы виджетов
 
@@ -262,7 +262,7 @@ jkvarel · Последнее обновление 06/2026 · [Подробно�
 | [`vis-history`](/adapters/vis-history) Таблица и столбчатая диаграмма зарегистрированных значений | ![История](../../de/viz/media/widgets/vis-history.jpg) | 10/2019 |
 | [`vis-bars`](/adapters/vis-bars) простые столбчатые диаграммы                                     | ![Бары](../../de/viz/media/widgets/vis-bars.jpg)       | 05/2017 |
 
-Для корректного отображения схем необходимы адаптеры. `echarts` или `flot` лучший выбор; оба варианта предоставляют свои собственные строительные блоки для визуализации.
+Для полноценных диаграмм лучше подходит адаптер `echarts`: он содержит собственные компоненты для vis и vis-2.
 
 ### карты
 
