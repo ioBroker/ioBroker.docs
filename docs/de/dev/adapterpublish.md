@@ -43,7 +43,7 @@ Sollte der Adapter auf einer bestimmten Versionsnummer stabil laufen, darf diese
 9. Die durch den Adapter erstellten States, sollten valide Angaben für ihre [Rollen](/docs/dev/stateroles.md) `role` unter common haben.
 Das Nutzen der Rolle `state` sollte vermieden werden.
 
-10. Der Adapter muss die Tests aus dem Gerüst über **GitHub Actions** laufen lassen, mindestens Paket- und Integrationstest, also Installieren und Starten. Die Arbeitsabläufe dafür bringt der [Adapter Creator](https://adapter-creator.iobroker.in/) bereits mit, sie liegen im Ordner `.github/workflows`. Weiteres unter [Adaptertests](/docs/dev/adaptertesting.md).
+10. Der Adapter muss die Tests aus dem Gerüst über **GitHub Actions** laufen lassen, mindestens Paket- und Integrationstest, also Installieren und Starten. Die Arbeitsabläufe dafür bringt der [Adapter Creator](https://iobroker.github.io/create-adapter/) bereits mit, sie liegen im Ordner `.github/workflows`. Weiteres unter [Adaptertests](/docs/dev/adaptertesting.md).
 
    Gerne kann der Testumfang durch den Entwickler erweitert werden.
 

@@ -42,7 +42,7 @@ How an instance is started is determined by...`common.mode` fixed: permanently o
 
 **1. Check if it already exists.** A half-finished adapter that needs a partner is more valuable than a twelfth attempt at the same device. The [adapter list](/adapters) and [adapter requests](https://github.com/ioBroker/AdapterRequests/issues) provide this information.
 
-**2. Create the framework.** The [Adapter Creator](https://adapter-creator.iobroker.in/) prompts for name, type, and operating mode and delivers a complete package including tests and GitHub configuration. The same can be done on the command line with
+**2. Create the framework.** The [Adapter Creator](https://iobroker.github.io/create-adapter/) prompts for name, type, and operating mode and delivers a complete package including tests and GitHub configuration. The same can be done on the command line with
 
 ```bash
 npx @iobroker/create-adapter@latest
@@ -70,7 +70,7 @@ If you've never written an adapter before, it's best to read in this order:
 
 | Tool                                                    | For what reason                                                                                   |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| [Adapter Creator](https://adapter-creator.iobroker.in/) | Framework via a web form.                                                                         |
+| [Adapter Creator](https://iobroker.github.io/create-adapter/) | Framework via a web form.                                                                         |
 | [Adapter Checker](https://adapter-check.iobroker.in/)   | Check the repository against the requirements of the ioBroker repository.                         |
 | [Translator](https://translator.iobroker.in/)           | Translates the adapter's text into the supported languages.                                       |
 | `@iobroker/adapter-dev`                                 | Translation and construction as npm scripts in the project:`npm run translate` ,`npm run build` . |
