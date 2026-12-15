@@ -11,7 +11,7 @@ Punkte sind nach dem Ärger sortiert, den sie ersparen.
 
 ## Nicht bei null anfangen
 
-Der [Adapter Creator](https://adapter-creator.iobroker.in/) erzeugt ein Gerüst
+Der [Adapter Creator](https://iobroker.github.io/create-adapter/) erzeugt ein Gerüst
 mit der üblichen Verzeichnisstruktur, Tests und Übersetzungsdateien. Das ist
 kein Anfängerwerkzeug, sondern der schnellste Weg zu einer Struktur, die andere
 wiedererkennen. Weitere Werkzeuge stehen unter

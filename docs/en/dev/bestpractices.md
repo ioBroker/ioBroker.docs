@@ -12,7 +12,7 @@ An adapter can run on other systems for years without anyone noticing. Much of w
 
 ## Don't start from scratch
 
-The [Adapter Creator](https://adapter-creator.iobroker.in/) generates a framework with the standard directory structure, tests, and translation files. It's not a beginner's tool, but rather the fastest way to create a structure that others will recognize. Additional tools are available under [Custom Adapter](/docs/dev/adapterdev.md) .
+The [Adapter Creator](https://iobroker.github.io/create-adapter/) generates a framework with the standard directory structure, tests, and translation files. It's not a beginner's tool, but rather the fastest way to create a structure that others will recognize. Additional tools are available under [Custom Adapter](/docs/dev/adapterdev.md) .
 
 For access to ioBroker always`@iobroker/adapter-core` Never use the databases directly.
 

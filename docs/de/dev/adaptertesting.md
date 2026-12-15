@@ -20,7 +20,7 @@ auf. Automatische Tests holen einen Teil davon vor die Veröffentlichung.
 
 Die ersten beiden liefert das Paket
 [`@iobroker/testing`](https://github.com/ioBroker/testing). Es ist in dem
-Gerüst, das der [Adapter Creator](https://adapter-creator.iobroker.in/) erzeugt,
+Gerüst, das der [Adapter Creator](https://iobroker.github.io/create-adapter/) erzeugt,
 bereits eingerichtet. Wer einen älteren Adapter übernimmt, ergänzt es.
 
 ?> Die Startprüfung ist die wertvollste der drei. Sie findet die Fehler, die

@@ -46,12 +46,12 @@ Router eingerichtet werden.
 
 ## Werkzeuge für Entwickler
 
-Diese Adressen laufen unter **iobroker.in**. Sie werden von Hand im Browser
-benutzt, nicht von Ihrer Installation.
+Die meisten dieser Adressen laufen unter **iobroker.in**. Sie werden von Hand
+im Browser benutzt, nicht von Ihrer Installation.
 
 | Adresse | Wozu |
 | ------- | ---- |
-| **adapter-creator.iobroker.in** | Erzeugt das Grundgerüst eines neuen Adapters. Siehe [Empfehlungen](/docs/dev/bestpractices.md). |
+| **iobroker.github.io/create-adapter** | Erzeugt das Grundgerüst eines neuen Adapters, direkt im Browser. Siehe [Empfehlungen](/docs/dev/bestpractices.md). |
 | **adapter-check.iobroker.in** | Prüft ein Adapter-Repository vor der Veröffentlichung auf die üblichen Fehler. Siehe [Adapter veröffentlichen](/docs/dev/adapterpublish.md). |
 | **translator.iobroker.in** | Übersetzt die Texte eines Adapters in die unterstützten Sprachen. |
 | **weblate.iobroker.net** | Die Übersetzungsplattform des Projekts. Dort werden die Texte von Kern und Adaptern gepflegt, ohne dass man dafür programmieren können muss. Siehe [Mitmachen](/docs/community/project.md). |

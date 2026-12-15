@@ -39,11 +39,11 @@ Once the cloud service is running, the connection to **iobroker.pro** is establi
 
 ## Tools for developers
 
-These addresses are hosted on **iobroker.in** . They are used manually in the browser, not by your installation.
+Most of these addresses are hosted on **iobroker.in** . They are used manually in the browser, not by your installation.
 
 | address                         | For what reason                                                                                                                                                                         |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **adapter-creator.iobroker.in** | Creates the basic structure of a new adapter. See [recommendations](/docs/dev/bestpractices.md) .                                                                                       |
+| **iobroker.github.io/create-adapter** | Creates the basic structure of a new adapter, right in the browser. See [recommendations](/docs/dev/bestpractices.md) .                                                                 |
 | **adapter-check.iobroker.in**   | Check an adapter repository for common errors before publishing. See [Publishing adapters](/docs/dev/adapterpublish.md) .                                                               |
 | **translator.iobroker.in**      | Translates the text of an adapter into the supported languages.                                                                                                                         |
 | **weblate.iobroker.net**        | The project's translation platform. Texts from the core and adapters are maintained there without requiring any programming knowledge. See [Get Involved](/docs/community/project.md) . |

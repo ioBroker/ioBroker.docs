@@ -59,7 +59,7 @@ Die [Adapterliste](/adapters) und die
 Auskunft.
 
 **2. Das Gerüst erzeugen.** Der
-[Adapter Creator](https://adapter-creator.iobroker.in/) fragt Namen, Art und
+[Adapter Creator](https://iobroker.github.io/create-adapter/) fragt Namen, Art und
 Betriebsart ab und liefert ein vollständiges Paket samt Tests und
 GitHub-Konfiguration. Auf der Kommandozeile geht dasselbe mit
 
@@ -103,7 +103,7 @@ Reihenfolge:
 
 | Werkzeug | Wozu |
 | -------- | ---- |
-| [Adapter Creator](https://adapter-creator.iobroker.in/) | Gerüst über ein Webformular. |
+| [Adapter Creator](https://iobroker.github.io/create-adapter/) | Gerüst über ein Webformular. |
 | [Adapter Checker](https://adapter-check.iobroker.in/) | Prüft das Repository gegen die Anforderungen des ioBroker-Repositories. |
 | [Translator](https://translator.iobroker.in/) | Übersetzt die Texte des Adapters in die unterstützten Sprachen. |
 | `@iobroker/adapter-dev` | Übersetzung und Bau als npm-Skripte im Projekt: `npm run translate`, `npm run build`. |

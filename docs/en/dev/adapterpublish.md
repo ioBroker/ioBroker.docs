@@ -46,7 +46,7 @@ _**Further current requirements can be found here:**_ <https://github.com/ioBrok
 
 9. The states created by the adapter should contain valid information for their [roles](/docs/dev/stateroles.md) . `role` under common. Using the role `state` should be avoided.
 
-10. The adapter must run the tests from the framework via **GitHub Actions** , at least package and integration tests (i.e., installation and startup). The workflows for this are already included in the [Adapter Creator](https://adapter-creator.iobroker.in/) and are located in the folder. `.github/workflows` Further information can be found under [Adapter Tests](/docs/dev/adaptertesting.md) .
+10. The adapter must run the tests from the framework via **GitHub Actions** , at least package and integration tests (i.e., installation and startup). The workflows for this are already included in the [Adapter Creator](https://iobroker.github.io/create-adapter/) and are located in the folder. `.github/workflows` Further information can be found under [Adapter Tests](/docs/dev/adaptertesting.md) .
 
 The developer is welcome to expand the scope of the test.
 
