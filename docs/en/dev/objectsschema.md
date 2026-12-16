@@ -769,10 +769,15 @@ ID: `system.host.<host>`
 #### config
 
 #### script
-* `common.platform`   - (mandatory) possible Values `Javascript/Node.js` (more to come)
+Scripts are run by *script engine* adapters: `javascript` (JavaScript, TypeScript, Blockly, Rules, FBD), `python`, and others.
+js-controller does not route scripts. Every engine watches the script objects and picks its own by ID prefix and `common.engine`.
+An engine must leave the scripts of other engines alone: it must not start, change or delete them.
+
+* ID                  - `script.<ext>.<folder>.<name>`, where `<ext>` belongs to one engine, e.g. `script.js.*` for `javascript`, `script.py.*` for `python`. Folders are `channel` objects under the same prefix
+* `common.engineType` - (mandatory) language of the script. The `javascript` adapter uses `Javascript/js`, `TypeScript/ts`, `Blockly`, `Rules` and `FBD`; other engines use `<Language>/<ext>`, e.g. `Python/py`
+* `common.engine`     - (mandatory) instance that runs this script, as its object ID, e.g. `system.adapter.javascript.0`. An engine runs only scripts whose `common.engine` is its own instance
 * `common.enabled`    - (mandatory) is a script activated or not
 * `common.source`     - (mandatory) the script source
-* `common.engine`     - (optional) *script engine* instance that should run this script (e.g. 'javascript.0') - if omitted engine is automatically selected
 
 #### user
 * `common.name`       - (mandatory) Name of user (Case sensitive)
