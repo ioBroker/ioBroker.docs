@@ -1,6 +1,6 @@
 ---
 title:       "io-package.json"
-lastChanged: "05.12.2026"
+lastChanged: "17.12.2026"
 ---
 
 # Die Datei io-package.json
@@ -159,6 +159,13 @@ Beschreibung der eigenen Befehle (siehe
 [Die Nachricht help für KI-Agenten](/docs/dev/adapterhelp.md)). Sobald
 `supportedMessages` ein Objekt ist, liest der js-controller `messagebox` nicht
 mehr; das Nachrichtenfach entsteht, sobald ein Eintrag darin nicht `false` ist.
+
+Zwei Einträge fragt Admin ab: `"health": true` für Befunde im Systemzustand
+(siehe [Die Nachricht getHealth](/docs/dev/adapterhealth.md)) und
+`"stateUsages": true` dafür, wo der Adapter Zustände verwendet (siehe
+[Die Nachricht getStateUsages](/docs/dev/adapterstateusages.md)). Für Adapter,
+deren Instanz nicht läuft, nennt `common.stateUsagesCollector` eine Datei, die
+der js-controller dafür startet.
 
 ## Übersetzungen
 

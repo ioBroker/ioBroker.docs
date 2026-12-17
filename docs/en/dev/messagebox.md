@@ -1,10 +1,10 @@
 ---
 title: Messages between instances
-lastChanged: 05.12.2026
+lastChanged: 17.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/dev/messagebox.md
-hash: X+uCWIC/K3HjWEQn/EaS+oJjNW9SUMh6ZyhQpS8uyyA=
+hash: 7G/4F3f2EpTzZxHJPs3r8nGwy7nd9PgqRAc9q7WoUOQ=
 ---
 # Messages between instances
 
@@ -109,6 +109,13 @@ The instance must be **running** for this to work. A stopped instance has no mes
 Which commands an adapter understands, with which parameters and which response, is so far only described in its readme. An AI agent such as pi-agent or the MCP server cannot look this up and has to guess. For this reason, an adapter answers the message `help` with a description of all its commands and reports this in the `io-package.json` with `common.supportedMessages.help: true`. What the response looks like is described under [The message help for AI agents](/docs/dev/adapterhelp.md).
 
 Adapters of the same kind (messengers, cameras, media players, displays ...) should also offer the same commands with the same names. The catalog for this: [Common commands](/docs/dev/sharedcommands.md).
+
+## Messages that admin sends to adapters
+
+Two more messages are asked by admin itself, from every instance that declares them in `common.supportedMessages`:
+
+- `getHealth` (`"health": true`): what only the adapter knows and is wrong, such as a license that expires or a rejected login. Admin shows it on the page "System health". See [The message getHealth for the system health](/docs/dev/adapterhealth.md).
+- `getStateUsages` (`"stateUsages": true`): where the adapter uses states and objects, in scripts, views, scenes ... Admin shows it in the objects tab and warns with it before deleting. See [The message getStateUsages](/docs/dev/adapterstateusages.md).
 
 ## To the host instead of an instance
 

@@ -1,10 +1,10 @@
 ---
 title: io-package.json
-lastChanged: 05.12.2026
+lastChanged: 17.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/dev/iopackage.md
-hash: bnTR4k3jixH1JAhDm2cUJu8EuRVcg4kP04bWPCd4WAQ=
+hash: e0yxJ+UxZSYbMCsKwhpgyeolt1mQ4rn27Cz9fGCl4bE=
 ---
 # The file io-package.json
 
@@ -126,6 +126,8 @@ Example from BackItUp:
 `common.messagebox: true` Creates a message box for each instance. Without this entry, no message will arrive. `sendTo` See [Inter-Instance Messages](/docs/dev/messagebox.md) .
 
 Newer adapters instead write `common.supportedMessages`, an object containing the messages they understand, for example `"help": true` for describing their own commands (see [The help message for AI agents](/docs/dev/adapterhelp.md)). As soon as `supportedMessages` is an object, the js-controller no longer reads `messagebox`; the message folder is created as soon as an entry in it is not `false`.
+
+Admin asks for two entries: `"health": true` for findings in the system health (see [The message getHealth](/docs/dev/adapterhealth.md)) and `"stateUsages": true` for where the adapter uses states (see [The message getStateUsages](/docs/dev/adapterstateusages.md)). For adapters whose instance does not run, `common.stateUsagesCollector` names a file that the js-controller starts for it.
 
 ## Translations
 

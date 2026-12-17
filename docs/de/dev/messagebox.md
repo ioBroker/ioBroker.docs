@@ -1,6 +1,6 @@
 ---
 title:       "Nachrichten zwischen Instanzen"
-lastChanged: "05.12.2026"
+lastChanged: "17.12.2026"
 ---
 
 # Nachrichten zwischen Instanzen
@@ -140,6 +140,20 @@ Antwort aussieht, steht unter
 Adapter derselben Art (Messenger, Kameras, Mediaplayer, Bildschirme …) sollten
 außerdem dieselben Befehle mit denselben Namen anbieten. Der Katalog dazu:
 [Gemeinsame Befehle](/docs/dev/sharedcommands.md).
+
+## Nachrichten, die Admin an Adapter schickt
+
+Zwei weitere Nachrichten fragt Admin selbst bei allen Instanzen ab, die sie in
+`common.supportedMessages` anmelden:
+
+- `getHealth` (`"health": true`): was nur der Adapter weiß und nicht stimmt,
+  etwa eine ablaufende Lizenz oder eine abgelehnte Anmeldung. Admin zeigt es auf
+  der Seite „System health“. Siehe
+  [Die Nachricht getHealth für den Systemzustand](/docs/dev/adapterhealth.md).
+- `getStateUsages` (`"stateUsages": true`): wo der Adapter Zustände und Objekte
+  verwendet, in Skripten, Views, Szenen … Admin zeigt es im Objekte-Tab und warnt
+  damit vor dem Löschen. Siehe
+  [Die Nachricht getStateUsages](/docs/dev/adapterstateusages.md).
 
 ## An den Host statt an eine Instanz
 
