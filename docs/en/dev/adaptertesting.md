@@ -1,6 +1,6 @@
 ---
 title: Test adapter
-lastChanged: 08.09.2026
+lastChanged: 17.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/dev/adaptertesting.md
@@ -35,7 +35,18 @@ How these cases are handled is what distinguishes an adapter that operates conti
 
 ## Run automatically
 
-The generated framework includes a configuration for GitHub Actions. This allows tests to run with every change and across multiple Node.js versions. This is more important than it sounds: ioBroker runs on very different systems, and an adapter that only works with the developer's Node.js version would generate a lot of forum posts.
+The generated framework includes a configuration for GitHub Actions. This runs the package check and the startup check with every change and across multiple Node.js versions. This is more important than it sounds: ioBroker runs on very different systems, and an adapter that only works with the developer's Node.js version would generate a lot of forum posts.
+
+!> Your own tests do not run there by themselves. Of the test scripts, the actions only call `npm run test:package` and `npm run test:integration`, plus `npm run test:unit` if that script exists, but never `npm test`. Up to and including version 4.2.1, the Adapter Creator sets up your own tests as `test:js` or `test:ts`. Locally they run with `npm test`, in GitHub Actions they do not: the step "Run unit tests" only reports "No unit tests defined, skipping...", and the run stays green anyway.
+
+The fix: rename the script in `package.json` to `test:unit` and call it from `test`, for example in a TypeScript adapter:
+
+```json
+"test:unit": "mocha --config test/mocharc.custom.json src/**/*.test.ts",
+"test": "npm run test:unit && npm run test:package"
+```
+
+If you want to keep the name, set the inputs `unit-test-check-pattern` and `unit-test-command` (or `extra-tests`) for `ioBroker/testing-action-adapter` in the workflow file. Afterwards check the log of the run: under "Run unit tests" it must say "Unit test script found", followed by the output of mocha.
 
 ## Try it by hand
 
