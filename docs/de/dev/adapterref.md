@@ -1,6 +1,6 @@
 ---
 title: Adapterreferenz
-lastChanged: "09.09.2026"
+lastChanged: "17.12.2026"
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/dev/adapterref.md
 ---
 
@@ -218,6 +218,16 @@ Der Adapter hat seine eigenen Zustände abonniert, erkennt am fehlenden `ack`
 einen Befehl und schaltet das Gerät. Das Gerät meldet zurück, der Adapter
 schreibt `{val: true, ack: true}`. Diese zweite Änderung führt er nicht
 nochmals aus.
+
+Jeder Befehl wird bestätigt, auch einer, den das Gerät ablehnt oder nicht
+ausführen kann: Dann schreibt der Adapter den Wert, den das Gerät tatsächlich
+hat, mit `ack: true`, im Beispiel `{val: false, ack: true}`, wenn die Lampe aus
+geblieben ist. Bleibt ein Befehl ohne `ack`, meldet die Seite „System health“
+von Admin (Menüpunkt „Gesundheit“) ihn nach 10 Minuten als nicht bestätigt.
+Das gilt für Zustände eines Geräts, die geschrieben und gelesen werden können
+(`write: true`, nicht `read: false`), nicht für Buttons (Rolle `button*`), die
+keinen Wert zum Bestätigen haben. Siehe die
+[Beschreibung der Prüfungen](https://github.com/ioBroker/ioBroker.admin/blob/master/docs/systemHealth.md).
 
 !> Der eigene `stateChange`-Handler bekommt auch die eigenen Schreibvorgänge
 zu sehen. Ohne die Abfrage auf `state.ack` entsteht eine Endlosschleife.
