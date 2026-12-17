@@ -1,6 +1,6 @@
 ---
 title:       "Adapter testen"
-lastChanged: "08.09.2026"
+lastChanged: "17.12.2026"
 ---
 
 # Adapter testen
@@ -44,10 +44,32 @@ unterscheidet, der nach zwei Wochen stehen bleibt.
 ## Automatisch mitlaufen lassen
 
 Das erzeugte Gerüst bringt eine Konfiguration für GitHub Actions mit. Damit
-laufen die Tests bei jeder Änderung und für mehrere Node.js-Versionen. Das ist
-wichtiger, als es klingt: ioBroker läuft auf sehr unterschiedlichen Systemen,
-und ein Adapter, der nur mit der Node-Version des Entwicklers funktioniert,
-macht viel Arbeit im Forum.
+laufen Paketprüfung und Startprüfung bei jeder Änderung und für mehrere
+Node.js-Versionen. Das ist wichtiger, als es klingt: ioBroker läuft auf sehr
+unterschiedlichen Systemen, und ein Adapter, der nur mit der Node-Version des
+Entwicklers funktioniert, macht viel Arbeit im Forum.
+
+!> Die eigenen Tests laufen dort nicht von selbst mit. Von den Test-Skripten
+rufen die Actions nur `npm run test:package` und `npm run test:integration`
+auf, dazu `npm run test:unit`, wenn es dieses Skript gibt, aber nie
+`npm test`. Der Adapter Creator legt die eigenen Tests bis einschließlich
+Version 4.2.1 als `test:js` bzw. `test:ts` an. Lokal laufen sie mit
+`npm test`, in GitHub Actions nicht: der Schritt „Run unit tests“ meldet nur
+„No unit tests defined, skipping...“, und der Lauf bleibt trotzdem grün.
+
+Abhilfe: das Skript in `package.json` in `test:unit` umbenennen und von `test`
+aus aufrufen, zum Beispiel bei einem Adapter in TypeScript:
+
+```json
+"test:unit": "mocha --config test/mocharc.custom.json src/**/*.test.ts",
+"test": "npm run test:unit && npm run test:package"
+```
+
+Wer den Namen behalten will, setzt in der Workflow-Datei bei
+`ioBroker/testing-action-adapter` die Eingaben `unit-test-check-pattern` und
+`unit-test-command` (oder `extra-tests`). Danach im Protokoll des Laufs
+nachsehen: unter „Run unit tests“ muss „Unit test script found“ stehen und
+darunter die Ausgabe von mocha.
 
 ## Von Hand ausprobieren
 
