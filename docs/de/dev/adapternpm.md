@@ -1,6 +1,6 @@
 ---
 title:       "Auf npm veröffentlichen (Trusted Publishing)"
-lastChanged: "17.11.2026"
+lastChanged: "17.12.2026"
 ---
 
 # Adapter auf npm veröffentlichen (Trusted Publishing)
@@ -132,7 +132,7 @@ Hier legt man fest, dass nur der Workflow `test-and-release.yml` aus dem eigenen
 
 !> **Innerhalb von 2 Tagen releasen.** Eine neue Konfiguration verfällt, wenn sie nicht binnen zwei Tagen einmal erfolgreich veröffentlicht hat. Dann löschen und neu anlegen. Also Schritt 5 erst machen, wenn das Alpha-Release (Schritt 7) direkt folgen kann.
 
-npm prüft die Eingaben beim Speichern nicht. Ein Tippfehler zeigt sich erst beim Release als Fehler `404`. Groß- und Kleinschreibung beachten.
+npm prüft die Eingaben beim Speichern nicht. Ein Tippfehler zeigt sich erst beim Release als Fehler `ENEEDAUTH`. Groß- und Kleinschreibung beachten.
 
 Optional, sobald das erste Release über GitHub geklappt hat: unter **Publishing access** die Option **Require two-factor authentication and disallow bypass 2fa tokens (recommended)** wählen und mit **Update Package Settings** speichern. Tokens sind dann gesperrt, Trusted Publishing läuft weiter. Ein altes Secret `NPM_TOKEN` im GitHub-Repository kann gelöscht werden.
 
@@ -208,7 +208,7 @@ npm run release prepatch alpha -- --dry
 npm run release prepatch alpha
 ```
 
-Aus `0.0.1` wird `0.0.2-alpha.0`. Das Plugin `manual-review` hält vor dem Commit an, damit man die Änderungen prüfen kann. Mit Enter geht es weiter.
+Aus `0.0.1` wird `0.0.2-alpha.0`. Das Plugin `manual-review` hält vor dem Commit an, damit man die Änderungen prüfen kann. Es fragt **Are you done?**, vorausgewählt ist `no`: mit der Pfeiltaste `yes` wählen, dann Enter drücken. Enter allein antwortet `no`, und die Frage kommt wieder.
 
 **5. Workflow beobachten.** Im Repository auf **Actions** gehen. Der Lauf zum Tag `v0.0.2-alpha.0` führt erst die Tests aus, dann den Job `deploy`.
 
@@ -248,8 +248,8 @@ Quelle der Befehle: [AlCalzone/release-script](https://github.com/AlCalzone/rele
 
 | Meldung im Log | Ursache | Lösung |
 | --- | --- | --- |
-| `E404 Not Found` bei `npm publish` im Workflow | Owner, Repository oder Workflow-Dateiname im Trusted Publisher falsch geschrieben | Einträge in Schritt 5 mit dem Repo vergleichen, Groß- und Kleinschreibung beachten |
-| `ENEEDAUTH` im Workflow | `id-token: write` fehlt im Job `deploy` | Berechtigung ergänzen (Schritt 6) |
+| `ENEEDAUTH` im Workflow, davor die Warnung `No npm-token provided and no OIDC token available` | `id-token: write` fehlt im Job `deploy` | Berechtigung ergänzen (Schritt 6) |
+| `ENEEDAUTH` bei `npm publish` im Workflow, ohne diese Warnung | Trusted Publisher fehlt oder ist verfallen, oder Owner, Repository oder Workflow-Dateiname darin falsch geschrieben | Einträge in Schritt 5 mit dem Repo vergleichen, Groß- und Kleinschreibung beachten; einen verfallenen löschen und neu anlegen |
 | `E403`, Veröffentlichen nicht erlaubt | Bei **Allowed actions** fehlt **Allow npm publish** | Häkchen setzen, speichern, Release erneut anstoßen |
 | Trusted Publisher lässt sich nicht mehr bearbeiten | Konfiguration ist nach 2 Tagen ohne Release verfallen | Löschen, neu anlegen, sofort releasen |
 | Workflow startet beim Alpha-Tag nicht | Tag-Muster für Vorabversionen fehlt unter `on: push: tags:` | `"v[0-9]+.[0-9]+.[0-9]+-**"` ergänzen |
