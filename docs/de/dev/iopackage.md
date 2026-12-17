@@ -103,8 +103,14 @@ steht es als `this.config.<feld>` bereit.
 
 !> Jedes Passwort und jedes Zugangsmerkmal gehört in **beide** Listen:
 `encryptedNative` **und** `protectedNative`. Das erste sorgt dafür, dass der
-Wert verschlüsselt in der Datenbank liegt, das zweite dafür, dass kein anderer
-Adapter ihn lesen kann. Wer nur das eine setzt, hat eine Lücke.
+Wert verschlüsselt in der Datenbank liegt, sobald er in der Konfiguration
+gespeichert wird, das zweite dafür, dass kein anderer Adapter ihn lesen kann.
+Wer nur das eine setzt, hat eine Lücke.
+
+Die Voreinstellung dieser Felder in `native` bleibt leer. Ein Wert, der schon
+gespeichert war, bevor sein Feld in `encryptedNative` kam, bleibt Klartext, bis
+der Adapter ihn selbst umstellt, siehe
+[Sicherheit](/docs/dev/adaptersecurity.md#encryptednative-existing-values).
 
 Beispiel aus BackItUp:
 

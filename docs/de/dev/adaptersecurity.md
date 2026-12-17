@@ -1,7 +1,7 @@
 ---
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/dev/adaptersecurity.md
 title: Sicherheitsrelevante Funktionen für Adapterentwickler
-lastChanged: "09.09.2026"
+lastChanged: "17.12.2026"
 ---
 # Sicherheitsrelevante Funktionen für Adapterentwickler
 ## Verhindern Sie den Zugriff anderer Adapter auf sensible Daten
@@ -44,10 +44,38 @@ __Beispiel__:
     "password"
 ],
 "native": {
-  "password": "topSecret"
+  "password": ""
 }
 ...
 ```
+
+Lassen Sie die Voreinstellung jedes Attributs aus `encryptedNative` leer. Eine neue Instanz übernimmt `native` unverändert, also unverschlüsselt, aus der `io-package.json`, und der Adapter entschlüsselt das Attribut beim Start trotzdem: Ein nicht verschlüsselter Wert wird als altes Format gelesen, und in `this.config.password` steht dann ohne Fehlermeldung Datenmüll.
+
+<a id="encryptednative-existing-values"></a>
+### Ein Attribut in einer neuen Version zu `encryptedNative` hinzufügen
+Kommt ein Attribut in einer neuen Version zu `encryptedNative` hinzu, werden die bereits gespeicherten Werte nicht verschlüsselt. Beim Update übernimmt der js-controller die neue Liste in die vorhandenen Instanzen und ergänzt in `native` nur die Attribute, die dort fehlen. Der Adapter entschlüsselt dann beim Start den gespeicherten Klartext und erhält Datenmüll, bis der Benutzer das Passwort neu eingibt.
+
+Der Adapter muss den Wert deshalb einmal umstellen, bevor er ihn verwendet: sein eigenes Instanzobjekt lesen und den gespeicherten Wert, wenn er nicht leer ist und nicht mit `$/aes-192-cbc:` beginnt, an `updateConfig()` übergeben. `updateConfig()` verschlüsselt alle Attribute aus `encryptedNative` und startet die Instanz neu.
+
+- `updateConfig()` verschlüsselt erst ab js-controller 5.0.12. Ältere Versionen schreiben die Werte unverschlüsselt zurück, deshalb `js-controller >= 5.0.12` in `common.dependencies` verlangen.
+- Alle Attribute aus `encryptedNative`, die noch im Klartext vorliegen, in diesem einen Aufruf übergeben. `updateConfig()` entschlüsselt die gespeicherten Werte vor dem Zusammenführen, ein nicht übergebener Klartext wird also als verschlüsselter Datenmüll gespeichert.
+- Ist das Systemgeheimnis (`native.secret` in `system.config`) keine 48-stellige Hexadezimalzahl, schreibt auch `encrypt()` das alte Format ohne Präfix. Dann die Umstellung auslassen, sonst startet die Instanz immer wieder neu.
+
+```javascript
+// at the beginning of onReady(), before the password is used
+const instance = await this.getForeignObjectAsync(`system.adapter.${this.namespace}`);
+const stored = instance?.native?.password;
+if (typeof stored === 'string' && stored && !stored.startsWith('$/aes-192-cbc:')) {
+    const systemConfig = await this.getForeignObjectAsync('system.config');
+    if (/^[0-9a-f]{48}$/.test(systemConfig?.native?.secret || '')) {
+        this.config.password = stored;
+        // encrypts all attributes of encryptedNative, then the instance restarts
+        await this.updateConfig({ password: stored });
+    }
+}
+```
+
+Weitere Fallstricke und wie man die Umstellung testet: [Eintrag in der Wissensbasis](https://github.com/ioBroker/ai-knowledge/blob/main/knowledge/dev/adding-encryptednative-to-a-released-adapter-turns-stored-pl.md) (englisch).
 
 ## Sensible Daten manuell verschlüsseln und entschlüsseln
 Wir stellen außerdem Adaptermethoden zur Verfügung, mit denen Sie Daten manuell in Ihrem Code verschlüsseln können.
