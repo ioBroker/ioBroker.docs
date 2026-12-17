@@ -40,10 +40,38 @@ __Example__:
     "password"
 ],
 "native": {
-  "password": "topSecret"
+  "password": ""
 }
 ...
 ```
+
+Leave the default of every attribute in `encryptedNative` empty. A new instance takes `native` from `io-package.json` as it is, unencrypted, and the adapter decrypts the attribute on start anyway: a value that is not encrypted is read as the old format, and `this.config.password` then contains garbage, without any error.
+
+<a id="encryptednative-existing-values"></a>
+### Adding an attribute to `encryptedNative` in a new version
+Adding an attribute to `encryptedNative` does not encrypt the values that are already stored. On upgrade, js-controller copies the new list into the existing instances and only adds the attributes of `native` that are missing there. The adapter then decrypts the stored plain text on start and gets garbage, until the user enters the password again.
+
+So the adapter has to migrate the value once, before it uses it: read its own instance object, and if the stored value is not empty and does not start with `$/aes-192-cbc:`, pass it to `updateConfig()`. `updateConfig()` encrypts all attributes of `encryptedNative` and restarts the instance.
+
+- `updateConfig()` encrypts only since js-controller 5.0.12. Older versions write the values back unencrypted, so require `js-controller >= 5.0.12` in `common.dependencies`.
+- Pass every attribute of `encryptedNative` that is still plain text in this one call. `updateConfig()` decrypts the stored values before it merges them, so a plain-text value that is not passed is stored as encrypted garbage.
+- If the system secret (`native.secret` of `system.config`) is not 48 hex digits, `encrypt()` writes the old format without the prefix, too. Skip the migration then, otherwise the instance restarts again and again.
+
+```javascript
+// at the beginning of onReady(), before the password is used
+const instance = await this.getForeignObjectAsync(`system.adapter.${this.namespace}`);
+const stored = instance?.native?.password;
+if (typeof stored === 'string' && stored && !stored.startsWith('$/aes-192-cbc:')) {
+    const systemConfig = await this.getForeignObjectAsync('system.config');
+    if (/^[0-9a-f]{48}$/.test(systemConfig?.native?.secret || '')) {
+        this.config.password = stored;
+        // encrypts all attributes of encryptedNative, then the instance restarts
+        await this.updateConfig({ password: stored });
+    }
+}
+```
+
+More pitfalls and how to test the migration: [knowledge entry](https://github.com/ioBroker/ai-knowledge/blob/main/knowledge/dev/adding-encryptednative-to-a-released-adapter-turns-stored-pl.md).
 
 ## Manually encrypt and decrypt sensitive data
 We also provide adapter methods to encrypt data manually inside your code.

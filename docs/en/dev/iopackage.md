@@ -82,7 +82,9 @@ These three pieces of information are often forgotten. They only take three line
 
 Everything under `native` This is the default configuration setting. At runtime, it is as follows: `this.config.<feld>` ready.
 
-Every password and every access credential belongs in **both** lists: `encryptedNative` **and** `protectedNative` The first setting ensures that the value is encrypted in the database, the second prevents any other adapter from reading it. Setting only one setting creates a vulnerability.
+Every password and every access credential belongs in **both** lists: `encryptedNative` **and** `protectedNative` The first setting ensures that the value is encrypted in the database as soon as it is saved in the configuration, the second prevents any other adapter from reading it. Setting only one setting creates a vulnerability.
+
+The default of these fields in `native` stays empty. A value that was stored before its field was added to `encryptedNative` stays plain text until the adapter migrates it itself, see [Security](/docs/dev/adaptersecurity.md#encryptednative-existing-values).
 
 Example from BackItUp:
 
