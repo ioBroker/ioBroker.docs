@@ -1,10 +1,10 @@
 ---
 title: io-package.json
-lastChanged: 05.12.2026
+lastChanged: 17.12.2026
 translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/dev/iopackage.md
-hash: bnTR4k3jixH1JAhDm2cUJu8EuRVcg4kP04bWPCd4WAQ=
+hash: e0yxJ+UxZSYbMCsKwhpgyeolt1mQ4rn27Cz9fGCl4bE=
 ---
 # Файл io-package.json
 
@@ -126,6 +126,13 @@ hash: bnTR4k3jixH1JAhDm2cUJu8EuRVcg4kP04bWPCd4WAQ=
 `common.messagebox: true` Создает диалоговое окно для каждого экземпляра. Без этой записи сообщение не будет получено. `sendTo` См. [Межэкземплярные сообщения](/docs/dev/messagebox.md) .
 
 Новые адаптеры вместо этого пишут `common.supportedMessages` в виде объекта с сообщениями, которые они понимают, например `"help": true` для описания собственных команд (см. [Сообщение help для ИИ-агентов](/docs/dev/adapterhelp.md)). Как только `supportedMessages` становится объектом, js-controller перестаёт читать `messagebox`; почтовый ящик сообщений появляется, как только в нём появляется запись, которая не является `false`.
+
+Два элемента запрашивает Admin: `"health": true` для результатов проверки состояния системы
+(см. [Сообщение getHealth](/docs/dev/adapterhealth.md)) и
+`"stateUsages": true` для того, где адаптер использует состояния (см.
+[Сообщение getStateUsages](/docs/dev/adapterstateusages.md)). Для адаптеров,
+экземпляр которых не запущен, `common.stateUsagesCollector` называет файл, который
+js-controller для этого запускает.
 
 ## Переводы
 

@@ -4,7 +4,7 @@ lastChanged: 08.09.2026
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/dev/adapterpublish.md
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
-hash: Wf8YBdMV85JdNNvZr+12B8lajVwoU/6iM7+aUiWMT9A=
+hash: 8nAOl3LBlP4aRSeVc/u6QTCGKqIa/wKeVCPdXVMmzkk=
 ---
 # Publishing an adapter
 
@@ -141,7 +141,7 @@ Example:
   }
 ```
 
-The `published` The date represents the date of first publication and should no longer be changed.
+The `published` The date represents the date of first publication and should not be changed.
 
 ### Stable
 

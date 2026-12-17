@@ -4,7 +4,7 @@ lastChanged: 08.09.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/dev/bestpractices.md
-hash: ALi3Fu8ZVUkYbaVUkTLyJlM9vSa0R1rKwhc4werP6Dw=
+hash: OI01OtTU3MIwihQDdw8gsXbcjFJajzr/BxDhrtXpbxs=
 ---
 # Best practices for adapters
 
@@ -14,7 +14,7 @@ An adapter can run on other systems for years without anyone noticing. Much of w
 
 The [Adapter Creator](https://iobroker.github.io/create-adapter/) generates a framework with the standard directory structure, tests, and translation files. It's not a beginner's tool, but rather the fastest way to create a structure that others will recognize. Additional tools are available under [Custom Adapter](/docs/dev/adapterdev.md) .
 
-For access to ioBroker always`@iobroker/adapter-core` Never use the databases directly.
+For access to ioBroker always `@iobroker/adapter-core` Never use the databases directly.
 
 ## Clean up when you finish
 
@@ -32,25 +32,25 @@ The user notices a wasteful adapter when their Raspberry Pi gets warm and the SD
 
 ## Setting roles and units correctly
 
-The [role](/docs/dev/stateroles.md) of a data point determines whether visualizations, voice assistants, and automatic device recognition can do anything with it.`state` It is allowed, but it is the answer for when you don't know any better.
+The [role](/docs/dev/stateroles.md) of a data point determines whether visualizations, voice assistants, and automatic device recognition can do anything with it. `state` It is allowed, but it is the answer for when you don't know any better.
 
-Likewise,`type` ,`unit` ,`min` ,`max` ,`read` and`write` maintained. A data point without a unit is a meaningless number.
+Likewise, `type`, `unit`, `min`, `max`, `read` and `write` maintained. A data point without a unit is a meaningless number.
 
 ## Protect secrets
 
-Passwords and access keys should be encrypted and stored in the configuration.`protectedNative` Protected from other adapters. How this works is explained under [Security](/docs/dev/adaptersecurity.md) .
+Passwords and access keys should be encrypted and stored in the configuration. `protectedNative` Protected from other adapters. How this works is explained under [Security](/docs/dev/adaptersecurity.md) .
 
-Never write access data to the log, not even at this level.`debug` Excerpts from the minutes end up in forum posts.
+Never write access data to the log, not even at this level. `debug` Excerpts from the minutes end up in forum posts.
 
 ## Properly document everything
 
-`info` This is for normal operation: start, stop, connection established or lost. Everything else belongs after.`debug` An adapter that writes a line every second during normal operation renders the log unusable for all others. See [Logging](/docs/dev/logging.md) for details.
+`info` This is for normal operation: start, stop, connection established or lost. Everything else belongs after. `debug` An adapter that writes a line every second during normal operation renders the log unusable for all others. See [Logging](/docs/dev/logging.md) for details.
 
-Error messages are meant to tell you what to do.`Error: undefined` It doesn't help anyone.
+Error messages are meant to tell you what to do. `Error: undefined` It doesn't help anyone.
 
 ## Place files in the correct location
 
-Your own files belong in the ioBroker [file storage](/docs/dev/filestorage.md) , not in a directory you created yourself under`/opt/iobroker` This is the only way they are included in a [data backup](/docs/config/backup.md) and survive an update.
+Your own files belong in the ioBroker [file storage](/docs/dev/filestorage.md) , not in a directory you created yourself under `/opt/iobroker` This is the only way they are included in a [data backup](/docs/config/backup.md) and survive an update.
 
 ## Translate
 
@@ -62,4 +62,4 @@ Automated tests catch precisely those errors that you wouldn't see during manual
 
 ## Before the adapter is released
 
-The conditions for inclusion in the official repository, including category, connection type, and details in the`io-package.json` , are listed under [Publish Adapters](/docs/dev/adapterpublish.md) . The project maintains a list of requested adapters under [AdapterRequests](https://github.com/ioBroker/AdapterRequests/issues) .
+The conditions for inclusion in the official repository, including category, connection type, and details in the `io-package.json`, are listed under [Publish Adapters](/docs/dev/adapterpublish.md) . The project maintains a list of requested adapters under [AdapterRequests](https://github.com/ioBroker/AdapterRequests/issues) .

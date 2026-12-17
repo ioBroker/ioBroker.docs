@@ -4,7 +4,7 @@ lastChanged: 08.09.2026
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/dev/adapterpublish.md
 translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
-hash: Wf8YBdMV85JdNNvZr+12B8lajVwoU/6iM7+aUiWMT9A=
+hash: 8nAOl3LBlP4aRSeVc/u6QTCGKqIa/wKeVCPdXVMmzkk=
 ---
 # Публикация адаптера
 

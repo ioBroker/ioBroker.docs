@@ -4,7 +4,7 @@ lastChanged: 08.09.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/dev/adapterdev.md
-hash: tjZ0IpeQA9cVp+SfHS+M3QMUoynw7Xeo8DVzEuxg1UE=
+hash: XLDEtan7FLryyfXaaiOCFG+qDc6yaEOfBDCn2VEgzlk=
 ---
 # Develop your own adapter
 
@@ -31,12 +31,12 @@ An adapter is not executed once, but rather operated as an **instance** . There 
 
 The usual procedure in the program:
 
-- **`ready`** The instance starts. The configuration is read here (`this.config.<feld>` ), the connection was established and the user's own objects were created.
-- **`stateChange`** Someone has written a value that the instance has subscribed to. Usually a command that is passed on to the device.
-- **`message`** Another instance or script sends a request. See [Inter-instance messaging](/docs/dev/messagebox.md) .
-- **`unload`** The instance will terminate. Stop the timer, close the connections, then call the callback. Skipping this step will leave processes that refuse to die.
+- ** `ready` ** The instance starts. The configuration is read here (`this.config.<feld>`), the connection was established and the user's own objects were created.
+- ** `stateChange` ** Someone has written a value that the instance has subscribed to. Usually a command that is passed on to the device.
+- ** `message` ** Another instance or script sends a request. See [Inter-instance messaging](/docs/dev/messagebox.md) .
+- ** `unload` ** The instance will terminate. Stop the timer, close the connections, then call the callback. Skipping this step will leave processes that refuse to die.
 
-How an instance is started is determined by...`common.mode` fixed: permanently ongoing (`daemon` ), according to schedule (`schedule` ), one-time (`once` ) and a few more special cases.
+How an instance is started is determined by... `common.mode` fixed: permanently ongoing (`daemon`), according to schedule (`schedule`), one-time (`once`) and a few more special cases.
 
 ## The path from idea to adapter
 
@@ -68,12 +68,12 @@ If you've never written an adapter before, it's best to read in this order:
 
 ## Further tools
 
-| Tool                                                    | For what reason                                                                                   |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Tool                                                          | For what reason                                                                                   |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | [Adapter Creator](https://iobroker.github.io/create-adapter/) | Framework via a web form.                                                                         |
-| [Adapter Checker](https://adapter-check.iobroker.in/)   | Check the repository against the requirements of the ioBroker repository.                         |
-| [Translator](https://translator.iobroker.in/)           | Translates the adapter's text into the supported languages.                                       |
-| `@iobroker/adapter-dev`                                 | Translation and construction as npm scripts in the project:`npm run translate` ,`npm run build` . |
-| [dev-server](/docs/dev/devserver.md)                    | Development environment in the project folder.                                                    |
+| [Adapter Checker](https://adapter-check.iobroker.in/)         | Check the repository against the requirements of the ioBroker repository.                         |
+| [Translator](https://translator.iobroker.in/)                 | Translates the adapter's text into the supported languages.                                       |
+| `@iobroker/adapter-dev`                                       | Translation and construction as npm scripts in the project: `npm run translate`, `npm run build`. |
+| [dev-server](/docs/dev/devserver.md)                          | Development environment in the project folder.                                                    |
 
 Questions about development belong in the [forum](https://forum.iobroker.net/category/8/entwicklung) , not in an issue on a different adapter. That's where the people who have already had the same problems hang out.

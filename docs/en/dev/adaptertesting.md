@@ -4,7 +4,7 @@ lastChanged: 08.09.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/dev/adaptertesting.md
-hash: L9AFSE8LOcgZQdyRZHdD0GU/TzQ3OPUG1Su4Ck2FeaQ=
+hash: WbSxdVTbBDd+SqD3/j1kWJgxrxRauD/fRdp99rxPMb4=
 ---
 # Test adapter
 
@@ -14,7 +14,7 @@ An adapter almost always works on the developer's system. Their own device respo
 
 | Art                    | What she discovers                                                                                                                                                                         |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Package inspection** | Whether`package.json` and`io-package.json` check that they fit together, that all mandatory information is present, that the versions are correct, and that the translations are complete. |
+| **Package inspection** | Whether `package.json` and `io-package.json` check that they fit together, that all mandatory information is present, that the versions are correct, and that the translations are complete. |
 | **Starting test**      | Whether the adapter starts up against a real js-controller, reports back, and can be cleanly terminated.                                                                                   |
 | **Our own tests**      | Only someone familiar with the adapter can say whether the device data analysis is correct.                                                                                                |
 
