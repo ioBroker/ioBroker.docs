@@ -16,6 +16,45 @@ that a script was stopped because of errors, that a device needs a firmware upda
 page "System health", counts them in the score and reports an error as an ioBroker notification, like its own
 findings.
 
+## What belongs in the system health
+
+The system health answers one question: does ioBroker work as it should, and if not, what does the user have to do?
+It is not a second way to tell what happens in the house. What a device measures or reports about the house goes into
+states, and the user decides with scripts, scenes and notification adapters who is told about it, and how.
+
+A finding belongs in the system health if all of this is true:
+
+1. **It is about the installation:** the adapter, its configuration, its account or license, its connection to a
+   service or a device, or a device as a part of the installation (it cannot be reached, it is not supported, its
+   firmware). Not what the device reports about the house.
+2. **Somebody has to act,** in ioBroker, at the device or at the provider, and the message says what to do. What the
+   adapter repairs itself within minutes, e.g. a new connection, is no finding. If it still does not work after that,
+   it is one.
+3. **It lasts:** a condition, not an event (see the rules below).
+4. **An hour later is soon enough.** admin asks once an hour by default. What needs a reaction within minutes (water,
+   smoke, a burglar) is an alarm: a state that the automation of the user reacts to, never only a finding.
+5. **admin does not see it itself** in the states (see the rules below).
+
+Rule of thumb: if the user would build a notification for it in a script, it is about the house and does not belong
+here. If the user would otherwise ask in the forum why something does not work, it does.
+
+| Situation                                                                                                | In the system health?                                                                                                                      |
+|----------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| The printer (adapter ipp) runs out of paper or toner                                                     | No: states of the device, e.g. the level of the toner, for scripts and notifications.                                                     |
+| A water sensor detects water                                                                             | No: an alarm. The adapter sets the state at once (e.g. role `sensor.alarm.flood`), the automation of the user reacts to it.               |
+| The water sensor has an empty battery or has not reported for a day                                      | Yes, but admin finds that itself when the adapter writes the battery and reachability states with their roles. No finding of its own then. |
+| The washing machine is done and the laundry has been in it for too long                                  | No: what happens in the house, for scripts and notifications.                                                                              |
+| The adapter (e.g. shelly) found a new device                                                             | No: it appears in the objects or in the device manager.                                                                                    |
+| A device reports to the adapter, but the adapter cannot use it (unknown model, firmware it does not know) | Yes: `info` or `warning` in `devices`, with what to do (update the adapter or the firmware, report the model).                            |
+| The cloud no longer accepts the login                                                                    | Yes: `error` in `running`.                                                                                                                 |
+| The license or the subscription ends in two weeks                                                        | Yes: `warning`, an `error` once it has ended.                                                                                              |
+| The provider refuses requests until tomorrow because the daily limit is used up                          | Yes: `warning` in `running`, e.g. with the advice to poll less often.                                                                      |
+| A request failed once and worked on the next try                                                         | No: the log.                                                                                                                               |
+| A firmware update for a device is available                                                              | `info` in `devices`; `warning` in `security` if it closes a known security hole.                                                          |
+| The configuration cannot work: a required field is empty, a configured device does not exist             | Yes: `error` or `warning` in `config`.                                                                                                     |
+| Objects of devices that the adapter no longer knows                                                      | Yes: `info` in `tidy`, with a link to where they are deleted.                                                                              |
+| A device that the user switched off in the settings of the adapter                                       | No: the user knows it.                                                                                                                     |
+
 ## io-package.json
 
 ```json
@@ -88,13 +127,54 @@ lists the instance with this error and without findings.
   long is done by the adapter on its own schedule (e.g. the license once a day), and `getHealth` answers from what
   it found then.
 - **Do not report what admin sees itself:** an instance that does not run, a lost connection to js-controller,
-  `info.connection` = `false`. Those are already in the system health; a second finding only counts twice.
+  `info.connection` = `false`. For devices: not reachable (`indicator.unreach`, `indicator.reachable`), a low battery
+  (`indicator.lowbat`, or a level below 15 %), a sensor that has not reported for more than 25 hours, a command
+  without `ack` after 10 minutes, a weak radio signal (`value.rssi`). Those are already in the system health; a second
+  finding only counts twice. Write these states with their roles instead: then admin checks them, and scripts and
+  views can use them too.
+- **Few findings, with the severity they deserve.** `error` only when something the user set up does not work now:
+  it becomes an ioBroker notification and keeps the score below 80. `warning` when it will soon stop working or works
+  badly, `info` for the rest. One finding per kind and object, not one per state. When many objects have the same
+  cause, e.g. all devices after a change at the provider, one finding that names the number says more than 20 single
+  ones.
 - **Texts in the language of the user.** Give `title` and `message` in all languages (`{ en, de, ... }`, `en` at
   least), or as a plain string in the language `lang` of the request. admin shows the language of the user if it is
   there, otherwise English.
 - **No secrets in the texts.** Every user of admin sees the same report: no passwords, tokens or keys, also not in a
   quoted error message of a server.
-- Keep `check` stable between versions: the user switches off kinds of findings by it.
+- Keep `check` stable between versions: the user switches off kinds of findings by it (see below).
+
+## Switching findings off
+
+The user switches findings off in admin, not in each adapter. In "What Mio checks" on the page "System health", an
+administrator switches off:
+
+- an adapter with all its findings: it is not asked anymore,
+- one kind of findings of an adapter, by its `check`,
+- one finding with "Don't report again", by instance, `check` and `subject`: it is listed under "Not reported" and can
+  be reported again from there,
+- objects under "Exceptions": a finding whose `subject` is such an object ID, or matches a pattern like `shelly.0.*`,
+  is left out.
+
+That is one place for all adapters, and it shows what was switched off. So an adapter does not need a setting of its
+own to switch off its findings, and should not get one only for that: the user would have to search two places for why
+something is not reported, and a finding switched off in the adapter cannot be switched on again on the page "System
+health". The adapter makes the switches of admin work instead:
+
+- **One `check` per kind that the user may want to switch off on its own:** `firmwareUpdate` and `deviceUnsupported`,
+  not one `problems` for everything. Who does not care about firmware updates switches off that kind and keeps the
+  others.
+- **`check` and `subject` stay the same as long as the problem is the same.** A `subject` with a value in it
+  ("battery at 12 %") is a new finding at every change, and "Don't report again" does not hold. The value goes into
+  `message`.
+- **The object ID as `subject`** where there is one, e.g. the ID of the device (`shelly.0.SHSW-1#1234#1`) or of the
+  script: then the user can put it under "Exceptions", also by a pattern. The name of the device for people goes into
+  `message`.
+- **What the user set in the adapter counts:** a device that is disabled in the settings of the adapter, or that the
+  user marked as switched off for the winter, is not reported.
+
+A setting in the adapter is right when it changes what the adapter checks, not whether it reports: e.g. how many days
+before the end of the license it warns.
 
 ## Example
 
@@ -161,6 +241,8 @@ same `check` they are shown together under one title, one line per script.
 
 - If the adapter answers [`help`](/docs/dev/adapterhelp.md), add `getHealth` to its list of commands, with
   `write: false`.
+- List the kinds of findings in the README, each with what it means and what to do about it: the user decides by
+  that which kinds to switch off.
 - Changelog, e.g.: `Added the message "getHealth": the system health of admin shows when the login is rejected or the license expires (common.supportedMessages.health)`.
 
 How admin itself checks the system, and what the user can switch off, is described in the documentation of admin:
