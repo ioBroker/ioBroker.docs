@@ -1,6 +1,6 @@
 ---
 title:       "Updaten"
-lastChanged: "23.11.2026"
+lastChanged: "18.12.2026"
 ---
 
 # Updates durchführen
@@ -25,6 +25,9 @@ wird (`sudo apt update && sudo apt full-upgrade`).
    und js-controller werden wie gewohnt im Admin bzw. auf der Konsole im
    Container aktualisiert. Siehe [Docker](/docs/install/docker.md) und die
    [buanet-Dokumentation](https://docs.buanet.de/de/iobroker-docker-image/).
+   Ab js-controller 8.1 lässt sich der Container auch aus dem Admin
+   aktualisieren, über den
+   [iob-docker-agent](/docs/install/docker.md#docker-update-from-admin).
 
 ## Vor jedem Update: sichern
 
