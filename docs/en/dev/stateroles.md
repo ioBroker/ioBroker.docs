@@ -1,7 +1,7 @@
 ---
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/dev/stateroles.md
 title: State roles
-lastChanged: "05.12.2026"
+lastChanged: "20.12.2026"
 ---
 
 # State roles
@@ -154,6 +154,7 @@ Button events triggering onChange on an adapter should be confirmed with ACK = T
 * `value.gps`             - longitude and latitude together like '5.56;43.45'  (`common.type=string`)
 * `value.gps.accuracy`    - accuracy of current gps measurement
 * `value.gps.radius`      - radius of current gps measurement
+* `value.room`            - room in which a person, pet or device currently is, e.g. from indoor positioning (`common.type=string`). The value is the ID of the ioBroker room (`enum.rooms.living_room`); any other value, e.g. an empty string, means that it is in no known room. Not for the room a device is assigned to, that is the enum itself
 * ~~`value.power.consumption` - energy consumption (unit=Wh or KWh)~~
 * ~~`value.power.production` - energy production (unit=Wh or KWh)~~
 * `value.energy`          - energy (unit=Wh, kWh or m³ for gas)
