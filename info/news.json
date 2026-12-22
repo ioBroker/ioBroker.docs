@@ -1195,55 +1195,5 @@
     "fa-icon": "gift",
     "created": "2026-12-13T11:00:00.000Z",
     "date-end": "2027-01-10T23:00:00.000Z"
-  },
-  {
-    "title": {
-      "en": "Shelly Cloud security incident: please disable automatic firmware updates",
-      "de": "Sicherheitsvorfall bei der Shelly Cloud: automatische Firmware-Updates bitte deaktivieren",
-      "ru": "Инцидент безопасности в Shelly Cloud: отключите автоматическое обновление прошивки",
-      "pt": "Incidente de segurança na Shelly Cloud: desative as atualizações automáticas de firmware",
-      "nl": "Beveiligingsincident bij de Shelly Cloud: schakel automatische firmware-updates uit",
-      "fr": "Incident de sécurité sur le Shelly Cloud : désactivez les mises à jour automatiques du firmware",
-      "it": "Incidente di sicurezza nello Shelly Cloud: disattivare gli aggiornamenti automatici del firmware",
-      "es": "Incidente de seguridad en Shelly Cloud: desactive las actualizaciones automáticas de firmware",
-      "pl": "Incydent bezpieczeństwa w Shelly Cloud: wyłącz automatyczne aktualizacje oprogramowania układowego",
-      "uk": "Інцидент безпеки в Shelly Cloud: вимкніть автоматичне оновлення прошивки",
-      "zh-cn": "Shelly Cloud 安全事件：请关闭固件自动更新"
-    },
-    "content": {
-      "en": "Shelly has reported unauthorized access to parts of the Shelly Cloud infrastructure. The ioBroker.shelly adapter itself is not directly affected: it communicates locally with your devices and uses neither the Shelly account nor its password. As a precaution, Shelly has paused firmware updates while its update system is being rebuilt. If the option \"Auto update of new firmware\" is enabled in your shelly instance (tab \"General settings\"), please disable it until Shelly gives the all-clear, and install firmware updates deliberately via the web interface of the device or the official Shelly app. If you use the Shelly Cloud or the Shelly app, change your Shelly password and do not follow links in emails that claim to come from Shelly.",
-      "de": "Shelly hat einen unbefugten Zugriff auf Teile der Infrastruktur der Shelly Cloud gemeldet. Der Adapter ioBroker.shelly selbst ist nicht direkt betroffen: Er kommuniziert lokal mit den Geräten und benötigt weder das Shelly-Konto noch dessen Passwort. Shelly hat Firmware-Updates vorsorglich pausiert, während das Update-System neu aufgebaut wird. Falls in der shelly-Instanz die Option „Automatisches Aktualisieren von neuer Firmware“ (Reiter „Allgemeine Einstellungen“) aktiviert ist, diese bitte deaktivieren, bis Shelly Entwarnung gibt, und Firmware-Updates gezielt über die Weboberfläche des Geräts oder die offizielle Shelly-App installieren. Wer die Shelly Cloud oder die Shelly-App nutzt, sollte das Shelly-Passwort ändern und keinen Links aus E-Mails folgen, die angeblich von Shelly stammen.",
-      "ru": "Компания Shelly сообщила о несанкционированном доступе к части инфраструктуры Shelly Cloud. Сам адаптер ioBroker.shelly напрямую не затронут: он обменивается данными с устройствами локально и не использует ни учётную запись Shelly, ни её пароль. В качестве меры предосторожности Shelly приостановила обновления прошивки на время перестройки своей системы обновлений. Если в экземпляре shelly включена опция «Автообновление новой прошивки» (вкладка «Общие настройки»), отключите её, пока Shelly не сообщит, что угроза устранена, и устанавливайте обновления прошивки осознанно через веб-интерфейс устройства или официальное приложение Shelly. Если вы пользуетесь Shelly Cloud или приложением Shelly, смените пароль Shelly и не переходите по ссылкам из писем, якобы отправленных Shelly.",
-      "pt": "A Shelly informou um acesso não autorizado a partes da infraestrutura da Shelly Cloud. O adaptador ioBroker.shelly em si não é diretamente afetado: ele se comunica localmente com os dispositivos e não utiliza nem a conta Shelly nem a sua senha. Por precaução, a Shelly suspendeu as atualizações de firmware enquanto o seu sistema de atualização é reconstruído. Se a opção \"Atualização automática de novo firmware\" estiver ativada na instância shelly (aba \"Configurações Gerais\"), desative-a até que a Shelly dê o sinal verde e instale as atualizações de firmware de forma deliberada pela interface web do dispositivo ou pelo aplicativo oficial da Shelly. Se você usa a Shelly Cloud ou o aplicativo Shelly, altere a sua senha da Shelly e não siga links em e-mails que afirmam vir da Shelly.",
-      "nl": "Shelly heeft ongeautoriseerde toegang tot delen van de infrastructuur van de Shelly Cloud gemeld. De adapter ioBroker.shelly zelf is niet direct getroffen: hij communiceert lokaal met de apparaten en gebruikt noch het Shelly-account noch het wachtwoord daarvan. Uit voorzorg heeft Shelly firmware-updates gepauzeerd terwijl het updatesysteem opnieuw wordt opgebouwd. Als in de shelly-instantie de optie \"Automatische update van nieuwe firmware\" (tabblad \"Algemene instellingen\") is ingeschakeld, schakel deze dan uit totdat Shelly het sein veilig geeft, en installeer firmware-updates bewust via de webinterface van het apparaat of de officiële Shelly-app. Gebruik je de Shelly Cloud of de Shelly-app, wijzig dan je Shelly-wachtwoord en volg geen links in e-mails die zogenaamd van Shelly afkomstig zijn.",
-      "fr": "Shelly a signalé un accès non autorisé à une partie de l'infrastructure du Shelly Cloud. L'adaptateur ioBroker.shelly lui-même n'est pas directement concerné : il communique localement avec les appareils et n'utilise ni le compte Shelly ni son mot de passe. Par précaution, Shelly a suspendu les mises à jour du firmware pendant la reconstruction de son système de mise à jour. Si l'option « Mise à jour automatique du nouveau firmware » est activée dans l'instance shelly (onglet « Réglages généraux »), veuillez la désactiver jusqu'à ce que Shelly lève l'alerte, et installez les mises à jour du firmware de manière délibérée via l'interface web de l'appareil ou l'application officielle Shelly. Si vous utilisez le Shelly Cloud ou l'application Shelly, changez votre mot de passe Shelly et ne suivez pas les liens contenus dans des e-mails prétendant provenir de Shelly.",
-      "it": "Shelly ha segnalato un accesso non autorizzato a parti dell'infrastruttura dello Shelly Cloud. L'adattatore ioBroker.shelly in sé non è direttamente interessato: comunica localmente con i dispositivi e non utilizza né l'account Shelly né la relativa password. Per precauzione, Shelly ha sospeso gli aggiornamenti del firmware mentre il suo sistema di aggiornamento viene ricostruito. Se nell'istanza shelly è attiva l'opzione \"Aggiornamento automatico del nuovo firmware\" (scheda \"Impostazioni generali\"), disattivarla finché Shelly non darà il via libera e installare gli aggiornamenti del firmware in modo consapevole tramite l'interfaccia web del dispositivo o l'app ufficiale Shelly. Chi utilizza lo Shelly Cloud o l'app Shelly dovrebbe cambiare la propria password Shelly e non seguire i link contenuti in e-mail che affermano di provenire da Shelly.",
-      "es": "Shelly ha informado de un acceso no autorizado a partes de la infraestructura de Shelly Cloud. El adaptador ioBroker.shelly en sí no está directamente afectado: se comunica localmente con los dispositivos y no utiliza ni la cuenta de Shelly ni su contraseña. Como medida de precaución, Shelly ha pausado las actualizaciones de firmware mientras reconstruye su sistema de actualizaciones. Si en la instancia shelly está activada la opción \"Actualización automática de nuevo firmware\" (pestaña \"Configuración general\"), desactívela hasta que Shelly dé luz verde e instale las actualizaciones de firmware de forma deliberada a través de la interfaz web del dispositivo o de la aplicación oficial de Shelly. Si utiliza Shelly Cloud o la aplicación Shelly, cambie su contraseña de Shelly y no siga enlaces de correos electrónicos que digan proceder de Shelly.",
-      "pl": "Firma Shelly zgłosiła nieautoryzowany dostęp do części infrastruktury Shelly Cloud. Sam adapter ioBroker.shelly nie jest bezpośrednio dotknięty: komunikuje się z urządzeniami lokalnie i nie korzysta ani z konta Shelly, ani z jego hasła. Shelly zapobiegawczo wstrzymało aktualizacje oprogramowania układowego na czas przebudowy systemu aktualizacji. Jeśli w instancji shelly włączona jest opcja „Automatyczna aktualizacja nowego oprogramowania układowego” (karta „Ustawienia główne”), wyłącz ją, dopóki Shelly nie odwoła alarmu, i instaluj aktualizacje świadomie przez interfejs WWW urządzenia lub oficjalną aplikację Shelly. Jeśli korzystasz z Shelly Cloud lub aplikacji Shelly, zmień hasło do Shelly i nie klikaj linków w wiadomościach e-mail rzekomo pochodzących od Shelly.",
-      "uk": "Компанія Shelly повідомила про несанкціонований доступ до частини інфраструктури Shelly Cloud. Сам адаптер ioBroker.shelly безпосередньо не постраждав: він обмінюється даними з пристроями локально й не використовує ні обліковий запис Shelly, ні його пароль. З міркувань безпеки Shelly призупинила оновлення прошивки на час перебудови своєї системи оновлень. Якщо в екземплярі shelly увімкнено опцію «Автоматичне оновлення нової прошивки» (вкладка «Загальні налаштування»), вимкніть її, доки Shelly не повідомить, що загрозу усунено, і встановлюйте оновлення прошивки свідомо через вебінтерфейс пристрою або офіційний застосунок Shelly. Якщо ви користуєтеся Shelly Cloud або застосунком Shelly, змініть пароль Shelly й не переходьте за посиланнями з листів, які нібито надіслала Shelly.",
-      "zh-cn": "Shelly 报告称，有人未经授权访问了 Shelly Cloud 的部分基础设施。ioBroker.shelly 适配器本身并未直接受到影响：它在本地与设备通信，既不使用 Shelly 账户，也不使用其密码。出于谨慎，Shelly 已暂停固件更新，同时正在重建其更新系统。如果在 shelly 实例中启用了“自动更新新固件”选项（“常规设置”选项卡），请在 Shelly 宣布解除警报之前将其关闭，并通过设备的网页界面或官方 Shelly 应用有选择地安装固件更新。如果您使用 Shelly Cloud 或 Shelly 应用，请更改您的 Shelly 密码，并且不要点击声称来自 Shelly 的电子邮件中的链接。"
-    },
-    "linkTitle": {
-      "en": "Details in the forum (German)",
-      "de": "Details im Forum",
-      "ru": "Подробности на форуме (на немецком)",
-      "pt": "Detalhes no fórum (em alemão)",
-      "nl": "Details op het forum (Duits)",
-      "fr": "Détails sur le forum (en allemand)",
-      "it": "Dettagli nel forum (in tedesco)",
-      "es": "Detalles en el foro (en alemán)",
-      "pl": "Szczegóły na forum (po niemiecku)",
-      "uk": "Подробиці на форумі (німецькою)",
-      "zh-cn": "论坛中的详细信息（德语）"
-    },
-    "link": "https://forum.iobroker.net/topic/86117/shelly-unbefugter-zugriff-auf-die-cloud",
-    "id": "shelly-cloud-incident-2026-12",
-    "class": "warning",
-    "fa-icon": "exclamation-circle",
-    "created": "2026-12-19T17:00:00.000Z",
-    "date-end": "2027-02-28T23:00:00.000Z",
-    "conditions": {
-      "shelly": "installed"
-    }
   }
 ]
