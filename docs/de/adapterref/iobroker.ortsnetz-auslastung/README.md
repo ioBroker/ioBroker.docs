@@ -9,6 +9,9 @@ BADGE-PayPal: https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logo
 ---
 # ioBroker.ortsnetz-auslastung – Anleitung
 
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Schimi1983)
+[![PayPal](https://img.shields.io/badge/PayPal-Spenden-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
+
 [ortsnetz-auslastung.de](https://www.ortsnetz-auslastung.de/) sammelt Spannungsmessungen, die Menschen freiwillig von ihrem Hausanschluss teilen (Deutschland, Österreich, Schweiz), und zeigt auf einer Karte, wie stark die Ortsnetze ausgelastet sind. Dieser Adapter nimmt die Spannung, die dein Zähler in ioBroker schon misst, und sendet sie alle 5 Minuten dorthin. Zurück bekommst du:
 
 - eine **Ampel** je Phase und gesamt (grün = normal, gelb = Warnung, rot = kritisch),
@@ -58,6 +61,7 @@ Er kennt den Tibber Pulse, Leseköpfe des Smartmeter-Adapters und Shelly 3EM. Be
 
 **Was wird gesendet? (Datenschutz)**
 Der Standort, die Messwerte und – einmal nach jedem Start – Zählermodell, PV-Leistung und Akkukapazität, falls du sie eingetragen hast. Keine Zählernummern, Gerätekennungen, Zählerstände oder IP-Adressen. Die öffentliche Karte zeigt Standorte auf etwa 100 m gerundet. Leerst du später eines dieser Felder, löscht der Adapter den Wert auch auf dem Server.
+Akkukapazität, Ladestand und Netzleistung erscheinen nur dann öffentlich an deinem Punkt auf der Karte, wenn du **Akku- und Netzdaten öffentlich zeigen** einschaltest (Reiter **Für Fortgeschrittene**, standardmäßig aus). Ausschalten blendet auch den bisherigen Verlauf aus.
 
 **Meine Spannung kommt aus einem Skript oder Alias.**
 Der Adapter nimmt nur bestätigte Werte (`ack: true`), so wie Adapter sie schreiben. Im Skript schreibst du den Wert mit `setState(id, wert, true)`.
@@ -84,7 +88,7 @@ Alles auf dem Reiter **Für Fortgeschrittene** ist freiwillig:
 
 Übliche Einheiten rechnet der Adapter selbst um (kW → W, mA → A, % → Leistungsfaktor, Wh → kWh). Den Wert `-1`, den z. B. der Tibber Pulse für eine Phase meldet, die er nicht bekommt, wertet er als „nicht gemessen“.
 
-- **Senden:** Minimum/Maximum/Mittelwert von Spannung und Frequenz zwischen zwei Übertragungen (zeigt kurze Einbrüche und Spitzen), maximales Alter der Werte (Standard 10 Minuten; Ladestand und PV-Prognose dürfen 24 Stunden alt sein) und ein Testbetrieb, der nur ins Log schreibt.
+- **Senden:** Minimum/Maximum/Mittelwert von Spannung und Frequenz zwischen zwei Übertragungen (zeigt kurze Einbrüche und Spitzen), ob Akku- und Netzdaten öffentlich an deinem Punkt auf der Karte erscheinen (standardmäßig aus), maximales Alter der Werte (Standard 10 Minuten; Ladestand und PV-Prognose dürfen 24 Stunden alt sein) und ein Testbetrieb, der nur ins Log schreibt.
 
 Weitere Datenpunkte: Redispatch-Details (`redispatch.affectedUnits`, `redispatch.activeMeasures`, `redispatch.dataUpdated`), `info.lastUpload` (Zeit der letzten angenommenen Messung), `info.lastPayload` (zuletzt gesendete Daten), `info.sentSiteData` (auf dem Server gespeicherte Anlagendaten).
 
@@ -103,6 +107,10 @@ Fehlermeldungen und Ideen in den [Issues](https://github.com/Schimi1983/ioBroker
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.4.0 (2026-12-14)
+
+- (Schimi1983) New option (Advanced, off by default): show battery and grid data publicly at your measuring point on the map (`publish_energy_data`, sent with every measurement)
+
 ### 0.3.8 (2026-12-10)
 
 - (Schimi1983) Measurements keep the 5-minute rhythm when a timer fires a little late (no 10-minute gaps)

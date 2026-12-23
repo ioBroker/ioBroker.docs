@@ -13,7 +13,7 @@ You can find videos how to use the widgets [here](https://www.youtube.com/playli
 
 Videos wie die Widgets benutzt werden können, kann man [hier](https://www.youtube.com/playlist?list=PLddhldeLVrtl5Bhj6AAbkLabuIuyV0bVe) finden.
 
-## Kommerzielle Nutzung
+## Lizenz erforderlich
 Bitte beachten Sie, dass dieser Adapter keine kostenlose Version bietet. Für die Nutzung der Widgets ist der Erwerb einer Lizenz erforderlich (aktueller Preis: 50 € inkl. MwSt.).
 Die Installation und das Testen im Editor sind jedoch kostenlos möglich.
 

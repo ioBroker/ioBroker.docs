@@ -3,14 +3,14 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.jellyfin/README.md
 title: ioBroker.jellyfin
-hash: 8Dx+OJ69f69Xsedwuzt64EkkpppwU/eeIsBtPDMTmRI=
+hash: xG/tfVgUoTTiked3VRANcmYqYbtGnInCBBlMFGWvNwk=
 ---
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.jellyfin.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.jellyfin.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/jellyfin-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/jellyfin-stable.svg)
-![Testen und Release](https://github.com/Schimi1983/ioBroker.jellyfin/workflows/Test%20and%20Release/badge.svg)
-![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/jellyfin-stable.svg)
+![Testen und Veröffentlichen](https://github.com/Schimi1983/ioBroker.jellyfin/workflows/Test%20and%20Release/badge.svg)
+![GitHub-Sponsoren](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)
 ![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white)
 
 <img src="admin/jellyfin.png" alt="Logo" width="100">
@@ -78,8 +78,8 @@ Tragen Sie den Namen in das passende Feld unterhalb von `jellyfin.0.<device>.com
 | eines davon, zufällig gemischt                    | `playShuffled` | Name einer Wiedergabeliste, eines Albums, eines Künstlers oder einer Serie |
 
 - **Reihenfolge:** Wiedergabelisten werden so abgespielt, wie Sie sie in Jellyfin angelegt haben, Alben nach Titelnummer, ein Künstler Album für Album. Eine Serie beginnt mit ihrer ersten Episode.
-- ** `playTitle` findet alles** - auch Alben, Künstler und Wiedergabelisten. Hat ein Titel denselben Namen wie sein Album, wählt er unter Umständen den Titel aus. Verwenden Sie dann `playAlbum`.
-- ** `playShuffled` ist kein Schalter:** Das Feld startet die Liste einmal in zufälliger Reihenfolge. Für die normale Reihenfolge starten Sie erneut mit `playPlaylist` oder `playAlbum`.
+- **Die Suche mit `playTitle` findet alles** – Alben, Interpreten und Playlists ebenfalls. Wenn ein Titel denselben Namen trägt wie sein Album, wählt sie unter Umständen den Titel aus. Verwenden Sie dann stattdessen `playAlbum`.
+- ** `playShuffled` ist kein Schalter:** Das Feld startet die Liste einmalig in zufälliger Reihenfolge. Für die normale Reihenfolge starten Sie erneut mit `playPlaylist` oder `playAlbum`.
 - **Wiedergabeliste auswählen:** `playPlaylist` bietet alle Wiedergabelisten Ihres Servers als Liste an, sodass Sie sie direkt als Dropdown in VIS verwenden können. Eine neue Wiedergabeliste erscheint innerhalb von 10 Minuten in der Liste; über ihren Namen können Sie sie sofort starten.
 - Der Adapter sendet die Titel direkt an das Gerät. Deshalb funktioniert das auch bei Geräten ohne eigene Wiedergabelisten-Funktion, z. B. bei Lautsprechern über DLNA. Sehr lange Listen werden nach 1000 Titeln abgeschnitten.
 
@@ -226,15 +226,15 @@ Sichtbar in den Instanzeinstellungen, wenn der Expertenmodus aktiviert ist: Aktu
 
 </details>
 
+## Haftungsausschluss
+
+Jellyfin ist ein freies Softwareprojekt. Dieser Adapter steht in keiner Verbindung zum Jellyfin-Projekt und wird von diesem auch nicht unterstützt. Das Jellyfin-Logo ist © den Jellyfin-Mitwirkenden ( [jellyfin-ux](https://github.com/jellyfin/jellyfin-ux) ) und unter der Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) lizenziert.
+
 ## Unterstützung
 
 Der Adapter ist und bleibt kostenlos. Wenn er Ihnen nützlich ist und Sie sich bedanken möchten, können Sie die Entwicklung unterstützen:
 
 Fehlerberichte und Ideen in den [Issues](https://github.com/Schimi1983/ioBroker.jellyfin/issues) sind genauso hilfreich.
-
-## Haftungsausschluss
-
-Jellyfin ist ein freies Softwareprojekt. Dieser Adapter steht in keiner Verbindung zum Jellyfin-Projekt und wird von diesem auch nicht unterstützt. Das Jellyfin-Logo ist © den Jellyfin-Mitwirkenden ( [jellyfin-ux](https://github.com/jellyfin/jellyfin-ux) ) und unter der Lizenz [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) lizenziert.
 
 ## Changelog
 

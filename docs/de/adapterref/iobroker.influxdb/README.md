@@ -256,6 +256,19 @@ Die Beschreibung einer Installation einer influxDB-Datenbank folgt.
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (seaspotter) Fixed: measurement names with spaces or commas were escaped twice with `influx` 5.13.1, so every write was rejected with `400 Bad Request: incorrect influx line` (e.g. by VictoriaMetrics). Requires `influx` 5.13.1 or newer now
+
+### 5.6.0 (2026-12-19)
+* (GermanBluefox) Reports to the system health of admin 8.4: a token or password that cannot be read or is rejected, values that wait in the buffer because writing fails, a retention that could not be set, and datapoints with a type conflict
+* (GermanBluefox) Fixed: the alias target state was logged by itself when all states were subscribed (#609)
+* (seb2010) Added: aggregation into an even time grid on the write side (avg time weighted, integral, min, max, first, last, sum, count) with optional intermediate writes
+* (GermanBluefox) Added: the database login (1.x) or token (2.x/3.x) can be selected from the central credential storage of admin (Settings → Credentials). Changing the credential restarts the instance. Requires admin 7.9.0 or newer (#631)
+* (GermanBluefox) Fixed: a datapoint that was enabled while the instance was starting (e.g. in the admin or by `enableHistory`) was not logged until the next restart
+* (GermanBluefox) Fixed: InfluxDB 2.x with metadata stored as tags: aggregated values (average, percentile, min, max, count, integral and so on) were calculated separately for every combination of `q`, `ack` and `from`, so `getHistory` returned several values for one interval
+* (GermanBluefox) Changed: the admin password of the self-hosted Grafana can no longer be read by other adapters, the unused dependency `tar-fs` was removed, and some findings of the repository checker were fixed (#636)
+* (GermanBluefox) Updated dependencies: `@iobroker/plugin-docker` 1.5.0 and `influx` 5.13.0
+
 ### 5.5.2 (2026-11-28)
 * (GermanBluefox) Fixed: `getHistory` for a datapoint that is not enabled in this instance no longer enables writing of this datapoint until restart (#603)
 * (GermanBluefox) Fixed: InfluxDB 2.x: with more than 20 buckets in the organization the configured bucket was not found, and the adapter tried to create it again every 10 seconds (#605)
@@ -274,12 +287,6 @@ Die Beschreibung einer Installation einer influxDB-Datenbank folgt.
 ### 5.4.0 (2026-11-19)
 * (GermanBluefox) Fixed: `delete` / `deleteRange` without a valid `ts` or range no longer deletes all values of the state. A single `{id, state: {start, end}}`, a state without `ts` or with `ts: 0` deleted everything (InfluxDB 1.x since 2000, 2.x since 1970, 3.x the whole table), an unparsable `start` everything up to `end`. Such a message is refused now with an error and nothing is deleted; `{id, state: {start, end}}` and `{id, start, end}` delete the range, `ts: 0` the value at 0
 * (GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
-
-### 5.3.1 (2026-11-17)
-* (GermanBluefox) Fixed: timed relog leaked timers and wrote the skipped value multiple times when a state was set twice in quick succession (#595)
-* (GermanBluefox) Data browser: the values of a datapoint can be exported as CSV (e.g. for Excel) or as JSON (the format of `storeState`) for the selected time range
-- (copilot) Adapter requires node.js >= 22.19.0 now
-* (GermanBluefox) InfluxDB 2.x: the `query` command with several Flux queries separated by `;` works again. Since 5.0 the queries were sent as one broken statement and InfluxDB answered with "invalid statement: ,". When one of several queries fails, the error names the failing query (#580)
 
 ## License
 

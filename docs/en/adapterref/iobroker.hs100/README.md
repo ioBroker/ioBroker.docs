@@ -20,8 +20,16 @@ plug hs100
 plug hs110
 bulb LBxxx
 
+Newer Kasa firmware (for example HS100 hardware 4.x) no longer answers on port 9999 and is controlled
+over KLAP (HTTP, port 80) instead. Each device has a Protocol setting: Auto tries port 9999 first and moves
+to KLAP when the device refuses it, or choose Legacy or KLAP. KLAP needs the TP-Link account the device was
+set up with (Main Settings); devices never added to an account accept the Kasa setup login without it.
+
 ------------------------------------------------------------------------------
 ## Changelog
+### **WORK IN PROGRESS**
+* (AlanSRU) Support Kasa devices that use KLAP (HTTP, port 80) instead of port 9999: per-device protocol (auto, legacy, KLAP) and an optional TP-Link account
+
 ### 3.1.0 (2026-11-27)
 * (arteck) Dependencies have been updated
 * (copilot) Adapter requires node.js >= 22 now

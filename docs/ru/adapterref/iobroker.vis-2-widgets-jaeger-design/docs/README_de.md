@@ -4,12 +4,12 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis-2-widgets-jaeger-design/docs/README_de.md
 title: Специальные виджеты Jaeger Design для ioBroker.vis 2.0
-hash: 4zTzTQ/lEYgl1oH0LAN9mtwqy1Y5iRuMe3Y1/rdpRk0=
+hash: 1WrA6PAtQpqSlIZisnC9nmYNWp/skzYJ7xyfcUBU6gw=
 ---
 ![Логотип](../../../../en/adapterref/iobroker.vis-2-widgets-jaeger-design/admin/vis-2-widgets-jaeger-design.png)
 
 ![Количество установок](https://iobroker.live/badges/vis-2-widgets-jaeger-design-stable.svg)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.vis-2-widgets-jaeger-design.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.vis-2-widgets-jaeger-design.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.vis-2-widgets-jaeger-design.svg)
 
 # Специальные виджеты Jaeger Design для ioBroker.vis 2.0
@@ -20,7 +20,7 @@ hash: 4zTzTQ/lEYgl1oH0LAN9mtwqy1Y5iRuMe3Y1/rdpRk0=
 
 Видео с виджетами benutzt werden können, kann man [hier](https://www.youtube.com/playlist?list=PLddhldeLVrtl5Bhj6AAbkLabuIuyV0bVe) finden.
 
-## Kommerzielle Nutzung
+## Требуется лицензия
 
 Используйте этот переходник для более дорогой версии. Для настройки виджетов требуется дополнительная лицензия (действительная цена: 50 евро, включая MwSt.). Установка и тестирование в редакторе могут оказаться очень полезными.
 

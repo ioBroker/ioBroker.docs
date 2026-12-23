@@ -15,6 +15,7 @@
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
 - (@GermanBluefox) Added state `<thingId>.unreachable` with role `indicator.maintenance.unreach` (#176)
 
 ### 0.4.4 (2026-12-03)

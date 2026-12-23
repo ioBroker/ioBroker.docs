@@ -3,36 +3,35 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.powerfox2/README.md
 title: ioBroker.powerfox2
-hash: 8mzUPbIOLs652fYmIQ7fL1NqcNOl4662zjo3UfoD6qA=
+hash: n/PA9td+CeZfLheXfg7o/ZqpnIbx1pDhXNXMsctj/aU=
 ---
 ![Логотип](../../../en/adapterref/iobroker.powerfox2/admin/powerfox2.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.powerfox2.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.powerfox2.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.powerfox2.svg)
 ![Количество установок](https://iobroker.live/badges/powerfox2-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/powerfox2-stable.svg)
-![Статус зависимости](https://img.shields.io/david/ax-led/iobroker.powerfox2.svg)
-![НПМ](https://nodei.co/npm/iobroker.powerfox2.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/powerfox2-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.powerfox2.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/ax-led/ioBroker.powerfox2/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.powerfox2
 
 ## адаптер powerfox2 для ioBroker
 
-Этот адаптер получает данные из облака PowerFox ( <https://www.powerfox.energy/> ) и делает их доступными для использования в iobroker.
+Этот адаптер получает данные из облака Powerfox (<https://www.powerfox.energy/>) и делает их доступными в ioBroker.
 
 ## Changelog
-<!--
-	Placeholder for the next version (at the beginning of the line):
-	### **WORK IN PROGRESS**
--->
+
+### 0.0.16 (2026-12-16)
+- Updated dependencies and improved compatibility
+
 ### 0.0.15 (2026-03-14)
-- changed from schedule to deamon
+- changed from schedule to daemon
 - added "Counter Type" as a column in the settings
 - added configurable interval
 - added night time with separately configurable interval
 - Code optimizations
-- (iobroker-bot) Adapter requires node.js >= 20 now.
+- (iobroker-bot) Adapter requires node.js >= 22 now.
 
 ### 0.0.14 (2023-11-19)
 - further code optimizations
@@ -59,25 +58,25 @@ hash: 8mzUPbIOLs652fYmIQ7fL1NqcNOl4662zjo3UfoD6qA=
 -   (Ax-LED) translated log and debug messages
 
 ### 0.0.7 (2021-11-23)
-* (Ax-LED) minor changes
+- (Ax-LED) minor changes
 
 ### 0.0.6 (2021-11-22)
-* (Ax-LED) minor changes
+- (Ax-LED) minor changes
 
 ### 0.0.5 (2021-11-22)
-* (Ax-LED) minor changes
+- (Ax-LED) minor changes
 
 ### 0.0.4 (2021-11-22)
-* (Ax-LED) minor changes
+- (Ax-LED) minor changes
 
 ### 0.0.3 (2021-11-15)
-* (Ax-LED) minor changes
+- (Ax-LED) minor changes
 
 ### 0.0.2 (2021-11-12)
-* (Ax-LED) minor changes
+- (Ax-LED) minor changes
 
 ### 0.0.1 (2021-11-08)
-* (Ax-LED) initial release
+- (Ax-LED) initial release
 
 ## License
 MIT License

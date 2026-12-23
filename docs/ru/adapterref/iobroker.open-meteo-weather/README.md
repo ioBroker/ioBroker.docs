@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.open-meteo-weather/README.md
 title: ioBroker.open-meteo-weather
-hash: CGWGIK4Ie7Vi3pZZK1FGsu68wOwaF49Lzg3x7G5mog0=
+hash: qrpQpP58b9UX9C9J7H9/4nHQHa5Wg9xkZDtqfLFD5b8=
 ---
-![Версия NPM](https://img.shields.io/npm/v/iobroker.open-meteo-weather.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.open-meteo-weather.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.open-meteo-weather.svg)
 ![Количество установок](https://iobroker.live/badges/open-meteo-weather-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/open-meteo-weather-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.open-meteo-weather.svg?data=d)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/open-meteo-weather-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.open-meteo-weather.svg?data=d)
 ![Тестирование и выпуск](https://github.com/H5N1v2/iobroker.open-meteo-weather/workflows/Test%20and%20Release/badge.svg)
 ![node-lts](https://img.shields.io/node/v-lts/iobroker.open-meteo-weather?style=flat-square)
 
@@ -281,12 +281,18 @@ hash: CGWGIK4Ie7Vi3pZZK1FGsu68wOwaF49Lzg3x7G5mog0=
 
 1. **Имя:** Уникальный идентификатор (прошедший очистку по идентификатору объекта).
 2. **Широта/долгота:** координаты GPS (необязательно: в противном случае используются системные значения).
-3. **Наклон:** угол наклона модулей (0° = горизонтальное положение, 90° = вертикальное положение).
-4. **Азимут:** Ориентация (-180° до 180°, 0° = Юг, -90° = Восток, 90° = Запад).
+3. **Наклон:** Угол наклона модуля, измеряемый от горизонтальной плоскости (0° = горизонтально, 90° = вертикально).
+4. **Азимут:** Ориентация модуля, измеряемая от юга (от -180° до +180°):
+
+- 0° = юг
+- -90° = восток
+- +90° = запад
+- ±180° = север
+
 5. **Мощность (кВтп):** установленная пиковая мощность системы.
 6. **Часовой пояс:** Выбор местного часового пояса (по умолчанию: Авто).
 
-![Логотип](../../../en/adapterref/iobroker.open-meteo-weather/admin/img/doc.png)
+<img src="admin/img/doc2.png" alt="Banner" width="60%">
 
 ### Глобальные параметры, настраиваемые только при наличии нескольких местоположений!
 
@@ -320,6 +326,10 @@ hash: CGWGIK4Ie7Vi3pZZK1FGsu68wOwaF49Lzg3x7G5mog0=
 - **Данные о погоде:** Все данные о погоде предоставлены сайтом [Open-Meteo.com](https://open-meteo.com/) . Пожалуйста, ознакомьтесь с их условиями использования для коммерческих целей.
 
 ## Changelog
+### 3.4.1 (2026-12-20)
+* (H5N1v2) New doc image added, the previous one was incorrect.
+* (H5N1v2) Update dependencies
+
 ### 3.4.0 (2026-11-13)
 
 * (H5N1v2) fix: PV service timers are now properly cleaned up when the adapter stops. The PV service instance is stored and destroyed in `onUnload`, so the sunrise/interval/retry timers are cleared on shutdown.
@@ -346,13 +356,6 @@ hash: CGWGIK4Ie7Vi3pZZK1FGsu68wOwaF49Lzg3x7G5mog0=
 ### 3.3.1 (2026-10-10)
 * (H5N1v2) Added `showers` datapoint to 15-minute forecast.
 * (H5N1v2) Update dependencies.
-
-### 3.3.0 (2026-09-20)
-* (H5N1v2) Adding some weather keys, in hourly: showers, in daily: showers_sum, in current: rain, showers, snowfall
-* (H5N1v2) Automatic role migration: When `role_mapping.ts` is updated, existing 
-  ioBroker objects are automatically updated with the new roles on the next adapter start – 
-  no manual deletion of the object tree required.
-* (H5N1v2) Update dependencies
 
 ## License
 This project is licensed under the **MIT License** - see the [LICENSE](https://github.com/H5N1v2/ioBroker.open-meteo-weather/blob/main/LICENSE) file for details.

@@ -40,6 +40,11 @@ Additionally, the messages to messengers could be sent only if the alarm mode is
 Use case:
 - E.g., door sensor can send the messages only if nobody is home. Else the events about door opening will be only collected in the event list.  
 
+## Messengers
+The events of a state can be sent to Telegram, WhatsApp-CMB and Pushover, either to the default messengers of the instance settings or to own instances of the state.
+
+With `Send telegram silently` the Telegram messages arrive without a notification sound (`disable_notification` of the telegram adapter). The option exists for the default messengers in the instance settings and for every state that has its own Telegram instances.
+
 ## Messages
 Beside the event list, which logs what happened, the adapter keeps a list of what is *standing*: a
 message comes when a condition becomes true, it goes when the condition becomes false, and it leaves
@@ -509,6 +514,17 @@ The generated report will be stored for instance 0 in `eventlist/report.pdf`, bu
 -->
 
 ## Changelog
+### 3.2.1 (2026-12-21)
+* (@GermanBluefox) Requires admin 8.0.1 or newer: older versions cannot load the settings of a state in the object browser
+
+### 3.2.0 (2026-12-20)
+* (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
+* (@GermanBluefox) Fixed: sendTo() did not reach the adapter because of an empty `supportedMessages` (#692)
+* (@GermanBluefox) Fixed: the adapter crashed when single values of an enum state were disabled (#644)
+* (@GermanBluefox) Added the option `Send telegram silently` to send Telegram messages without notification sound (#230)
+* (@GermanBluefox) Requires js-controller 6.0.11, admin 7.6.20 and Node.js 22.19.0 or newer
+* (@GermanBluefox) Updated packages
+
 ### 3.1.0 (2026-12-04)
 * (@GermanBluefox) Added devices widget
 * (@GermanBluefox) Added messages with levels, coming and going, and acknowledgement
@@ -561,13 +577,6 @@ The generated report will be stored for instance 0 in `eventlist/report.pdf`, bu
 * (maeb3) Correction for handover of a message to pushover
 * (bluefox) The packages were updated
 * (bluefox) GUI migrated to vite
-
-### 2.0.1 (2024-02-11)
-* (bluefox) Translated the duration
-
-### 2.0.0 (2023-10-12)
-* (bluefox) Caught errors by subscribe
-* (bluefox) Minimum node.js version is 16
 
 ## License
 MIT License

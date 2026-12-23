@@ -3,27 +3,44 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.hs100/README.md
 title: ioBroker.hs100
-hash: TgawJlOaGLCKjed8TXDPOYUS0JGHiQQRrXcIb1mDoZ8=
+hash: YkPZUxB4ikDMU9S8K9EPIYwJRMuXvDQluEO/2OHfQB0=
 ---
 ![Логотип](../../../en/adapterref/iobroker.hs100/admin/hs100.png)
 
-![Количество установок](http://iobroker.live/badges/hs100-stable.svg)
-![версия НПМ](http://img.shields.io/npm/v/iobroker.hs100.svg)
+![Количество установок](https://iobroker.live/badges/hs100-stable.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.hs100.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.hs100.svg)
-![НПМ](https://nodei.co/npm/iobroker.hs100.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.hs100.png?downloads=true)
 
-# IoBroker.hs100
-=================
+# ioBroker.hs100
 
-Адаптер TP-Link для ioBroker -------------------------------------------------------------------------------
+\=================
 
-с поддержкой TP-Link Plug and Bulb
+## Адаптер TP-Link для ioBroker
 
-Устройства: вилка hs100 вилка hs110 лампочка LBxxx
+с поддержкой розеток и ламп TP-Link
 
-------------------------------------------------------------------------------
+Устройства:
+розетка hs100
+розетка hs110
+лампа LBxxx
+
+Новые прошивки Kasa (например, для HS100 с аппаратной версией 4.x) больше не отвечают на порту 9999 и вместо этого управляются по протоколу KLAP (HTTP, порт 80). У каждого устройства есть настройка Protocol: режим Auto сначала пробует порт 9999 и переходит на KLAP, когда устройство отказывает в этом подключении, также можно выбрать Legacy или KLAP. Для KLAP нужна учетная запись TP-Link, к которой было привязано устройство (Main Settings); устройства, которые никогда не добавлялись в учетную запись, принимают вход с логином для настройки Kasa и без нее.
+
+---
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (AlanSRU) Support Kasa devices that use KLAP (HTTP, port 80) instead of port 9999: per-device protocol (auto, legacy, KLAP) and an optional TP-Link account
+
+### 3.1.0 (2026-11-27)
+* (arteck) Dependencies have been updated
+* (copilot) Adapter requires node.js >= 22 now
+* (arteck) redesign
+
+### 3.0.6 (2026-04-14)
+* (arteck) Dependencies have been updated
+
 ### 3.0.5 (2025-05-16)
 * (arteck) dependency update
 
@@ -33,28 +50,10 @@ hash: TgawJlOaGLCKjed8TXDPOYUS0JGHiQQRrXcIb1mDoZ8=
 ### 3.0.3 (2025-04-02)
 (arteck) correct translations
 
-### 3.0.2 (2025-04-01)
-(simatec) Responsive design
-
-### 3.0.1 (2025-04-01)
-* (arteck) add i18n folder
-
-### 3.0.0 (2025-01-05)
-* (arteck) switch to jsonConfig
-
-### 2.2.2 (2024-10-22)
-* (arteck) dependency update
-
-### 2.2.1 (2024-10-18)
-* (arteck) experimental crash correction (bug)
-
-### 2.2.0 (2023-10-27)
-* switch to intervall
-
 ## License
 The MIT License (MIT)
 
-Copyright (c) 2014-2025 Arthur Rupp arteck@outlook.com
+Copyright (c) 2014-2026 Arthur Rupp arteck@outlook.com
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

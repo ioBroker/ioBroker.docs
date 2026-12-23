@@ -379,8 +379,9 @@ signature before closing the old client, then creates a new client and
 subscribes again. Account token refreshes share the existing in-flight request
 and encrypted persistence path; a newer token from another device can be reused.
 
-A planned switch is logged at debug level. Unexpected disconnects are warnings
-with the remaining session-token lifetime. Failed renewal uses the existing
+A planned switch is logged at debug level. An unexpected outage lasting 60 seconds
+produces one warning with the remaining session-token lifetime. Shorter outages
+and their recovery are logged at debug level. Failed renewal uses the existing
 bounded reconnect path. Pending commands are rejected with an unknown outcome
 and are not replayed. Disconnect and shutdown cancel the renewal timer and
 ignore late credential responses.

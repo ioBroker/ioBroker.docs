@@ -49,6 +49,8 @@ Connects to Autodarts and exposes ioBroker states for home automation:
 - **`trigger.isMiss`**: Boolean flag that is true when the dart does not hit any valid scoring segment (pure miss, no score)
 
 ### Board Status
+- **`online`**: Board reachable (`indicator.reachable`, kept for compatibility)
+- **`unreachable`**: Board not reachable — logical inverse of `online` (`indicator.maintenance.unreach`, for typedetector / vis / iot)
 - **`status.boardStatus`**: Status indicator of board event (e.g. `"Stopped"`, `"Calibration finished"`, `"Started"`).
 - **`status.trafficLightColor`**: HEX color of current board status
 - **`status.trafficLightState`**: Status indicator
@@ -153,22 +155,23 @@ In **HELP & FAQ** you will find general information and help about the adapter a
 - This adapter is designed to work only with your own dartboard.
 
 ## Changelog
+<!--
+    ### **WORK IN PROGRESS**
+-->
+### 1.3.1 (2026-12-21)
+- (skvarel) Raised minimum js-controller dependency to 7.0.7
+
+### 1.3.0 (2026-12-21)
+- (skvarel) Created missing `info` channel above `info.connection`
+
+### 1.2.1 (2026-12-14)
+- (skvarel) Added `unreachable` state with role `indicator.maintenance.unreach` as inverse of `online` (fixes #117)
+
 ### 1.2.0 (2026-10-15)
 - (skvarel) Added `system.cams.calibrate` button to start auto camera calibration via local Board Manager API
 
 ### 1.1.1 (2026-10-03)
 - (skvarel) Listed cloudPassword in protectedNative and replaced plain setTimeout in tools pulse helper (fixes #94)
-
-### 1.1.0 (2026-09-26)
-- (skvarel) Documented Autodarts v2 incompatibility for local throw detection
-- (skvarel) Added optional cloud connection mode for Autodarts v2 throw events
-- (skvarel) Documented how to find the Autodarts board ID for cloud / v2 setup
-
-### 1.0.12 (2026-06-28)
-- (skvarel) Fixed admin i18n labels flagged as untranslated by the repository checker (fixes #67)
-
-### 1.0.11 (2026-06-10)
-- (skvarel) Added meta object types for adapter and instance namespace
 
 ## License
 MIT License

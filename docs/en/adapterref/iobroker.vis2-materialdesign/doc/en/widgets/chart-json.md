@@ -93,6 +93,15 @@ The widget uses `axisLabels` as categories. Use
 [Line history chart](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/chart-line-history.md) for a real time axis loaded directly
 from a history instance.
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: bars, grid lines and legend.
+- **Lines** – lines instead of bars, for graphs without a type of their own.
+- **Without grid** – no grid lines behind the graphs.
+- **Without legend** – the chart gets the whole width.
+
+While the datapoint holds no graph, the preview shows a sample week.
+
 ## Design style
 
 The **Classic** (left) and **Material 3** (right) style side by side, see

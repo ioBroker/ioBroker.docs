@@ -51,6 +51,13 @@ left [%]** places it.
 
 <img src="../../media/vis2_checkbox_editor_lock.png" width="340" alt="Locking group icon field">
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: text to the right of the control.
+- **Settings row** – text on the left, control at the right edge; for a list of settings.
+- **Control only** – no text; the widget can be narrow.
+- **Large text** – text at 20 px.
+
 ## Read only, locking and PIN
 
 **Read only** can be bound to a state: the checkbox next to it and vis-2's binding symbol switch the field to a binding. `{0_userdata.0.automatik}` blocks the widget while the state is on; `{a:0_userdata.0.automatik;!a}` inverts that and blocks it while the state is off. A bound string `true` or `1` counts as on. Read only always wins over the lock: a read-only widget reacts to nothing and opens no PIN pad. A read-only widget shows no lock icon. Autofill ticks the box only for a non-writable object and never overwrites a binding.

@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.nmea/README.md
 title: ioBroker.nmea
-hash: oZbE/CJrWLMH9S/H3xmDSRlTaNMHaMNiUtgo8z0/uSY=
+hash: tMbLYzqUQ5qu0A3nzPDXXrZvKs6tpzc6GcbCm+WdpS0=
 ---
 ![Логотип](../../../en/adapterref/iobroker.nmea/admin/nmea.png)
 
@@ -41,7 +41,7 @@ PiCAN M — это компактная дополнительная плата,
 
 ### Установка
 
-Более подробная информация содержится в главе 3 [Руководства пользователя PiCAN-M](https://github.com/ioBroker/ioBroker.nmea/blob/master/img/pican-m_UGB_10.pdf) , но вот краткое изложение:
+Более подробная информация содержится в главе 3 [Руководства пользователя PiCAN-M](img/pican-m_UGB_10.pdf) , но вот краткое изложение:
 
 Редактировать файл `/boot/config.txt` (с `sudo nano /boot/config.txt`) и добавьте следующие строки в конец файла:
 
@@ -122,20 +122,107 @@ iobroker ALL=(ALL) timedatectl set-timezone
 
 ## Веб-компоненты
 
-Помимо виджетов vis-2 и виджетов устройств, адаптер предлагает веб-компоненты для Aura и других хостов. `common.webComponents`, `admin/webcomponents/` Каждый из них представляет собой отдельный модуль и отображает то же самое, что и соответствующий ему виджет:
+Помимо виджетов vis-2 и виджетов устройств, адаптер предлагает веб-компоненты для Aura и других хостов
+(`common.webComponents`, `admin/webcomponents/`). Каждый из них представляет собой один модуль и выглядит так же, как его нативный виджет;
+картплоттер существует только как веб-компонент:
 
-| Ярлык                      | Шоу                                                                                                                                                                                                          | Настройки                                                                                                          |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| `iob-nmea-wind`            | Ветроизмерительные приборы: кажущийся и истинный ветер, курс, курс, заход на посадку и снос, предпосылочная скорость, целевая скорость ветра, скорость ветра на попутном ветре, скорость ветра на юге и юге. | например, история изменения направления ветра, зона попутного ветра, единица измерения скорости, настройка паруса. |
-| `iob-nmea-history-chart`   | График состояния в реальном времени с линиями минимального/среднего/максимального значений, заполняемый на основе истории по умолчанию.                                                                      | состояние, метка, единица измерения, временной интервал, ось Y, линии, десятичные знаки, цвет                      |
-| `iob-nmea-autopilot`       | Режим автопилота, фиксированный курс, руль направления и кнопки управления (значительные изменения требуют подтверждения).                                                                                   | например, AWA, рулевая планка                                                                                      |
-| `iob-nmea-ais-radar`       | Система AIS наводит курсор на собственную лодку на морской карте, используя траектории и векторы центра тяжести.                                                                                             | экземпляр, диапазон, скрыть после, векторы, курс вверх, собственный MMSI                                           |
-| `iob-nmea-anchor-position` | На карте отображаются сигналы тревоги: якорь, лодка, качели, рельсы и якорь; в диалоговом окне устанавливается якорь и сигнал тревоги.                                                                       | например, положение якоря/лодки, длина цепи, глубина при сбросе, стиль карты.                                      |
-| `iob-nmea-instrument`      | До четырех значений, как на морском приборе, по одному за раз.                                                                                                                                               | по значению: штат, название, единица измерения, цифры, цвет, знак плюс, изменение мигания                          |
-| `iob-nmea-compass`         | Компас с указанием курса относительно земли, истинного направления ветра и руля направления (окно «Навигация» виджета vis-2 «Комплекс»)                                                                      | например, руль                                                                                                     |
-| `iob-nmea-rudder`          | Индикатор угла руля, позволяющий увеличить масштаб при малых углах (окно «Руль» виджета «Комплекс» в vis-2).                                                                                                 | экземпляр, полный диапазон, порог масштабирования, гистерезис                                                      |
+| Ярлык                      | Шоу                                                                                                                                                                                                          | Настройки                                                                                                                                           |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `iob-nmea-wind`            | Ветроизмерительные приборы: кажущийся и истинный ветер, курс, курс, заход на посадку и снос, предпосылочная скорость, целевая скорость ветра, скорость ветра на попутном ветре, скорость ветра на юге и юге. | например, история изменения направления ветра, зона попутного ветра, единица измерения скорости, настройка паруса.                                  |
+| `iob-nmea-history-chart`   | График состояния в реальном времени с линиями минимального/среднего/максимального значений, заполняемый на основе истории по умолчанию.                                                                      | состояние, метка, единица измерения, временной интервал, ось Y, линии, десятичные знаки, цвет                                                       |
+| `iob-nmea-autopilot`       | Режим автопилота, фиксированный курс, руль направления и кнопки управления (значительные изменения требуют подтверждения).                                                                                   | например, AWA, рулевая планка                                                                                                                       |
+| `iob-nmea-ais-radar`       | Система AIS наводит курсор на собственную лодку на морской карте, используя траектории и векторы центра тяжести.                                                                                             | экземпляр, диапазон, скрыть после, векторы, курс вверх, собственный MMSI                                                                            |
+| `iob-nmea-anchor-position` | На карте отображаются сигналы тревоги: якорь, лодка, качели, рельсы и якорь; в диалоговом окне устанавливается якорь и сигнал тревоги.                                                                       | например, положение якоря/лодки, длина цепи, глубина при сбросе, стиль карты.                                                                       |
+| `iob-nmea-chart-plotter`   | Морская карта с глубинами, морскими знаками, маршрутом, треком и целями AIS, а рядом - глубина, скорость, курс, ветер или автопилот, руль и направление к путевой точке                                      | экземпляр, масштаб, карта или собственная карта, безопасная глубина, слои, CPA/TCPA, векторы, трек, ветер или автопилот, курс наверху, ночные цвета |
+| `iob-nmea-instrument`      | До четырех значений, как на морском приборе, по одному за раз.                                                                                                                                               | по значению: штат, название, единица измерения, цифры, цвет, знак плюс, изменение мигания                                                           |
+| `iob-nmea-compass`         | Компас с указанием курса относительно земли, истинного направления ветра и руля направления (окно «Навигация» виджета vis-2 «Комплекс»)                                                                      | например, руль                                                                                                                                      |
+| `iob-nmea-rudder`          | Индикатор угла руля, позволяющий увеличить масштаб при малых углах (окно «Руль» виджета «Комплекс» в vis-2).                                                                                                 | экземпляр, полный диапазон, порог масштабирования, гистерезис                                                                                       |
+
+### Картплоттер
+
+`iob-nmea-chart-plotter` предназначен для отдельной страницы, например, на планшете у штурвала; кнопка открывает его на весь экран.
+**Он не предназначен для навигации**: он не заменяет официальные карты и надлежащее наблюдение за обстановкой.
+
+- **Карта**: OpenStreetMap или спутниковая, глубины в виде цветных областей ([EMODnet Bathymetry](https://emodnet.ec.europa.eu/en/bathymetry),
+  только для морей Европы, сетка около 115 м) и морские знаки из [OpenSeaMap](https://www.openseamap.org). Самый темный
+  синий цвет соответствует глубине меньше _безопасной глубины_, следующие цвета заканчиваются на 2, 4 и 8 значениях этой глубины. Если безопасная глубина не задана в
+  настройках компонента, она равна осадке лодки плюс 1 м, или 3 м, если осадка неизвестна.
+- **Собственная карта**: URL тайлов (`{z}`, `{x}`, `{y}`, или `{-y}` для TMS) или WMS (`{bbox}`, EPSG:3857) заменяет карту, например,
+  сервер тайлов на борту, который работает без интернета, или официальная карта, как та, что предоставляется для Норвегии:
+  `https://cache.kartverket.no/v1/wmts/1.0.0/sjokartraster/default/webmercator/{z}/{y}/{x}.png`
+- **Предупреждение о столкновении**: судно, которое окажется ближе, чем _CPA_, в течение _TCPA_, окрашивается в красный цвет и называется над картой, при этом самое срочное - первым. Расчет ведется по курсу и скорости обоих судов, и предупреждение показывается только пока открыта страница.
+- **Маршрут**: активный маршрут и путевая точка, которые картплоттер или навигационная программа передают на шину (PGN 129284 и 129285).
+- **Трек**: путь с момента открытия страницы, а до этого - из стандартного экземпляра истории, если он ведет журнал `gnssPositionData.latitude` и `gnssPositionData.longitude`.
+- **Ветер**: желтая капля у лодки показывает истинный ветер: она лежит со стороны, откуда дует ветер, а ее острие указывает, куда он дует. В ней указана скорость (TWS) в узлах.
+- **Приборы**: циферблат рядом с картой - это циферблат ветрового прибора. Касание к нему или к надписям над ним переключает на циферблат автопилота и обратно. Он показывает только то, что делает автопилот, и не управляет рулем. Ниже обоих - руль. Цветная точка рядом с "Автопилот" сообщает, что он управляет курсом.
+- **Собственная лодка**: парусная лодка, моторная лодка или катамаран, как только адаптер узнает об этом (см. ниже), и в её реальном размере, если карта достаточно крупная.
+- **Нажмите** на судно, чтобы увидеть его данные с CPA и TCPA, или на воду, чтобы получить позицию, пеленг, расстояние и глубину на карте. Компас переключает режим между севером наверху и курсом наверху; два пальца или колесико мыши меняют масштаб.
+- **Копирование позиции**: нажатие на позицию под приборами или на позицию отмеченного места копирует её в буфер обмена, например, `54°18.000' N 010°06.000' E`.
+- Значения, которые шина больше не передает, отображаются как `—` через 90 секунд (со стандартными настройками экземпляра), а все сразу - если связь потеряна.
 
 Источники находятся в `src-webcomponents/`; `npm run build:wc` строит их.
+
+## Используемые состояния
+
+admin запрашивает у каждого экземпляра, с помощью сообщения `getStateUsages`, какие состояния он использует, и показывает их в браузере объектов (вкладка "Usage") и перед удалением объекта. nmea называет чужие состояния в своих настройках: источники симуляции (чтение; не активны, когда симуляция выключена), вспомогательная позиция сигнализации якоря (чтение, её изменение проверяется относительно радиуса тревоги) и длина цепи трекера якоря (чтение, её изменение фиксирует постановку на якорь и позицию дна; устанавливается в 0, когда лодка движется с выпущенной цепью).
+
+## Собственная лодка в AIS
+
+Собственный транспондер AIS также передает данные на шину и сообщает о лодке, как о любом другом судне. nmea распознает его и игнорирует его сообщения: лодка не является целью AIS ни в объектах, ни на карте, радаре или в Signal K. Если она все же появляется, укажите её MMSI в настройках.
+
+Название, MMSI и позывной лодки находятся в `info.boatName`, `info.mmsi` и `info.callSign`: из настроек или, если поле там пустое, из транспондера. Картплоттер показывает название над своими приборами, а Signal K передает их другим программам.
+
+Что представляет собой лодка, также берется оттуда:
+
+| Состояние                  | Содержание                                                                                                                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `info.boatType`            | `sail` или `motor`                                                                                                                                                                          |
+| `info.catamaran`           | `true` для двухкорпусных судов, парусных или моторных лодок. Если в настройках это не указано: AIS не знает катамаранов, но яхта, ширина которой почти вдвое меньше длины, является таковой |
+| `info.length`, `info.beam` | м                                                                                                                                                                                           |
+| `info.draft`               | м. Только транспондеры класса A передают её, поэтому обычно её нужно вводить в настройках                                                                                                   |
+
+Неизвестное значение обозначается как `null`.
+
+## Подменяющие значения
+
+Если датчик выходит из строя по пути или шлюз вообще недоступен, nmea может продолжить работу со значениями из других источников: ветер от метеослужбы, позиция, курс и скорость второго GPS и так далее. Включите это в настройках на вкладке "Подменяющие значения" и укажите, откуда брать значения. Если у значения несколько источников, используется первый из них, имеющий актуальное значение.
+
+| Значение                    | Состояние                    | Без собственного источника                                  |
+| --------------------------- | ---------------------------- | ----------------------------------------------------------- |
+| Скорость истинного ветра    | `windData.windSpeedTrue`     | никто                                                       |
+| Направление истинного ветра | `windData.windDirectionTrue` | никто                                                       |
+| Курс (истинный)             | `vesselHeading.headingTrue`  | компас автопилота, иначе курс над грунтом, начиная с 1,5 уз |
+| Курс над грунтом            | `cogSogRapidUpdate.cogTrue`  | курс, начиная с 1,5 уз относительно воды                    |
+| Скорость над грунтом        | `cogSogRapidUpdate.sog`      | скорость относительно воды                                  |
+| Скорость относительно воды  | `speed.speedWaterReferenced` | скорость над грунтом                                        |
+| Глубина воды                | `waterDepth.waterDepthTrue`  | никто                                                       |
+| Позиция                     | `gnssPositionData.*`         | вспомогательная позиция сигнализации якоря                  |
+
+Угол к ветру и кажущийся ветер вычисляются по истинному ветру, курсу и скорости лодки.
+Значения, не имеющие собственного источника, заменяются только на лодке, которая уже имела этот датчик.
+
+- Значение заменяется, если шина не передавала его в течение 10 секунд (настраивается), и измеренное значение снова используется, как только оно возвращается.
+- Замещающие значения записываются в те же состояния, что и измеренные значения, с качеством `0x40` (замещающее значение экземпляра). Поэтому все визуализации их показывают. Веб-компоненты для картплоттера, ветра, компаса и отдельного значения помечают их `≈`.
+- Значение источника используется в течение 5 минут, значение ветра - в течение 2 часов, поскольку сервис погоды обновляет его редко. Это время можно задать для каждого источника. Единица измерения скорости берется из состояния или из настроек (kn, m/s, km/h, mph, bft).
+- Если замещающего значения нет, состояние становится `null` с качеством `0x82` (датчик не подключен). Остается только последняя известная позиция.
+- `substitute.active` показывает, используется ли замещающее значение, а `substitute.values` перечисляет все отсутствующие значения с их источником и временем, с которого они отсутствуют.
+- Замещающие значения никогда не отправляются на шину или на сервер Signal K, а автопилот не управляет лодкой по ним.
+
+**Ветер из сервиса погоды - это прогноз для района, а не измерение на лодке. Порывы и локальные эффекты отсутствуют.**
+
+## Состояние системы
+
+admin (8.4 или новее) отправляет каждому экземпляру сообщение `getHealth`, чтобы узнать, что не так, о чем знает только адаптер, и показывает это на своей странице "Health"; ошибка также передается как уведомление ioBroker. То, что шина не подключена или что состояние в настройках не существует, admin определяет сам. nmea сообщает:
+
+| Проверять            | Степень тяжести | Когда                                                                                                                                                                                                               | Что делать                                                                                         |
+| -------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `anchorPosition`     | ошибка          | вспомогательная позиция сигнала тревоги якоря не является позицией, имеет долготу и широту в неправильном порядке или находится более чем в 1 км от позиции на шине                                                 | выберите состояние, которое дает `latitude;longitude`, или ничего, чтобы использовать позицию шины |
+| `anchorNotification` | ошибка          | экземпляр, который отправляет сигнал тревоги якоря, не существует или выключен                                                                                                                                      | включите его или выберите другой                                                                   |
+| `tankCapacity`       | Предупреждение  | уровень бака поступает в литрах, но его вместимость не задана: на шину отправляется неверный уровень                                                                                                                | введите вместимость в симуляции                                                                    |
+| `sensorFailed`       | Предупреждение  | шина подключена, но больше не передает значение, и замещающее значение используется более одной минуты                                                                                                              | проверьте датчик и его кабель                                                                      |
+| `substituteSource`   | Предупреждение  | источник замещающих значений не смог помочь: у него нет пригодного значения, неизвестная единица измерения скорости, он не обновлялся в течение суток или его позиция находится более чем в 1 км от позиции на шине | выберите другое состояние или его единицу измерения                                                |
+
+Из скрипта: `sendTo('nmea.0', 'getHealth', {}, findings => log(JSON.stringify(findings)));`
 
 ## Благодарности
 
@@ -146,49 +233,32 @@ iobroker ALL=(ALL) timedatectl set-timezone
 -->
 
 ## Changelog
-
 ### **WORK IN PROGRESS**
-- (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
+- (@ioSofting) Substitute values: if a sensor fails or the gateway is not connected, the values are taken from other states, e.g. the wind of a weather service or a second GPS
+- (@ioSofting) The wind is calculated also without a compass, and at a wind speed of 0
+- (@ioSofting) The values of the bus have the right type (number or string) instead of `mixed`, so admin offers the chart for them
+- (@ioSofting) nmea reports wrong settings and failed sensors to the page "Health" of admin
+- (@ioSofting) The name, the MMSI and the call sign of the boat can be entered in the settings. The own boat is no AIS target anymore, its objects are deleted
+- (@ioSofting) nmea knows what the boat is: sailing or motor boat, catamaran, length, beam and draft (`info.*`), from the own AIS transponder or from the settings
+- (@ioSofting) New web component `iob-nmea-chart-plotter`: a sea chart with depths, sea marks, route, track, the true wind at the boat and AIS targets with collision warning (CPA/TCPA) that look like sailing boats, motor boats, catamarans, ferries, freighters and so on, and beside it depth, speed, course, the dial of the wind or of the autopilot, the rudder and the way to the waypoint
 
-### 3.1.1 (2026-11-09)
-- (@GermanBluefox) Web components: the heading of the wind display no longer covers a compass label, and the label of the outer ring of the AIS radar no longer sits on the "N"
+### 3.4.2 (2026-12-17)
+- (@GermanBluefox) Commands to the media player, the autopilot and the anchor alarm are confirmed with ack
 
-### 3.1.0 (2026-11-08)
-- (copilot) Adapter requires node.js >= 22.19.0 now
-- (@GermanBluefox) The maps of the AIS radar and the anchor position work again: CARTO asks for an API key now, they use Esri Dark Gray and OpenStreetMap
-- (@GermanBluefox) Added the web components `iob-nmea-wind`, `iob-nmea-history-chart`, `iob-nmea-autopilot`, `iob-nmea-ais-radar`, `iob-nmea-anchor-position`, `iob-nmea-instrument`, `iob-nmea-compass` and `iob-nmea-rudder` for Aura and other hosts (`common.webComponents`)
-- (@GermanBluefox) The switch of the anchor position widget now arms the anchor watch instead of showing the alarm, which turns the alarm circle red; the widget "Instrument" is no longer a musical instrument in Chinese
-- (@GermanBluefox) The anchor position widget can be given the chain length and the depth at drop for its swing circle; its settings show proper labels and help texts
-- (@GermanBluefox) The anchor position widget speaks all languages, shows the anchor of the anchor alarm when no anchor position is chosen and loads the track from the history also for the own GNSS position; the settings "split view" and "sail trim" of the wind and autopilot widgets are translated into all languages
+### 3.4.1 (2026-12-13)
+- (@GermanBluefox) devices: the AIS radar widget can be shown as 2×2 tile and over the whole width of the page (one or two rows high; the full width needs devices >= 4.4.3)
 
-### 3.0.2 (2026-10-27)
-- (@GermanBluefox) Deleted the states without object at the start, e.g. the AIS data of old vessels left by versions before 1.0.0 (needs js-controller 7.2.3 or newer)
+### 3.4.0 (2026-12-13)
+- (@GermanBluefox) admin shows which states the instance uses (message `getStateUsages`): the sources of the simulation, the auxiliary position of the anchor alarm and the chain length of the anchor tracker
 
-### 3.0.1 (2026-10-19)
-- (@GermanBluefox) Migrated widgets to React 19
+### 3.3.2 (2026-12-13)
+- (@GermanBluefox) Signal K: the values of the NMEA 2000 PGNs reach the Signal K server again. The mappers read the fields by their canboat names (`Speed Water Referenced`), but canboatjs delivers them by their ids (`speedWaterReferenced`), so no PGN gave a value. Also fixed: the wind with the references "True (ground referenced to North)", "True (water referenced)" and "True (boat referenced)" (now `angleTrueGround`), the date as ISO date, the fuel rate in m³/s, the tank capacity in m³, the tank types with the names of Signal K (`freshWater`, `wasteWater`, ...), the humidity as `relativeHumidity` and the trim as ratio in `drive.trimState`
 
-### 2.0.0 (2026-08-04)
-- (bluefox) Migrated to devices V3
+### 3.3.1 (2026-12-13)
+- (@GermanBluefox) A water depth of more than 11 km in PGN 128267 is no measurement (an echo sounder that finds no bottom sends e.g. 0xFFFFFFFC × 0.01 m = 42 949 672.92 m, which canboat decodes): `waterDepth.depth` and `waterDepth.waterDepthTrue` are set to null instead of 42 949 673 m, and the anchor tracker does not use it
 
 ## License
-The MIT License (MIT)
+Copyright (c) 2026 ioSofting GmbH <iosofting@gmail.com>
 
-Copyright (c) 2024-2026 bluefox <dogafox@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
+Licensed under [CC BY-NC-ND 4.0](LICENSE) (Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International).
+Commercial use needs a separate permission of the copyright holder.

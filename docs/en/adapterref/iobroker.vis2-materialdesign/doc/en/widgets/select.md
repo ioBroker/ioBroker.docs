@@ -99,6 +99,16 @@ each take an icon or an image plus size and color.
 
 <img src="../../media/vis2_select_editor_icons.png" width="340" alt="Select icon fields">
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: a line under the field.
+- **Outlined** – frame around the field, label in the frame.
+- **Filled** – field on a tinted surface with a line underneath.
+- **Search field** – rounded field on its own surface, like a search bar.
+- **Compact** – smaller text and label; for narrow places.
+
+The [Input](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/input.md) uses the same presets, so a mixed selection of the three takes one.
+
 ## Keyboard (Autocomplete)
 
 The focus stays in the input field; the list is operated with one highlight.

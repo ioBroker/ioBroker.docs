@@ -113,6 +113,24 @@ var standard = '{"mon":[{"start":"00:00","end":"24:00","mode":"standard","positi
 setState("viessmannapi.0.xxxxxxx.0.features.ventilation.schedule.commands.setSchedule.setValue", JSON.parse(standard));
 ```
 
+## Data point ids, installations and gateways
+
+The ids of the devices have one of two layouts, chosen on the page "Polling" under "Data point ids":
+
+- **Ids with gateway serial**: `viessmannapi.0.<installation>.<gateway serial>.<device>`. The ids depend only on the installation id and the gateway serial, so two gateways that both have a device `0` do not collide, and neither the order nor the number of gateways the API returns changes them.
+- **Previous ids**: `viessmannapi.0.<installation>.<device>`, as in version 2.6.2 and before.
+- **Automatic** (default): decided once, at the first start after the API delivered the installations (before that, nothing is created), and then stored in the instance settings; js-controller restarts the instance once after storing. An instance that already has devices at `<installation>.<device>`, or data points left of them at `<installation>.<device>.features…` / `.general…` (for example states kept because of their history settings), keeps the previous ids, a new instance uses the ids with gateway serial. Existing installations therefore keep their ids after the update without doing anything, and deleting objects later does not change the ids. The log names the layout in use at every start (`Data point ids ...`). If the settings cannot be stored, a warning is logged and the layout is detected again at the next start.
+
+To change the layout later, select it explicitly. Switching creates the data points under the new ids; the old objects stay but are no longer updated (delete them by hand, adapt scripts and visualisations). A re-installation of the adapter starts with "Automatic" again and, without objects, chooses the ids with gateway serial: to get the old ids back, set "Previous ids" before the first start.
+
+On the same page three lists choose what the adapter reads. They are only filled while the instance is running and logged in: first save the credentials, let the adapter start, then select.
+
+- **Installations**: empty = all installations. Installations that are not selected are neither requested nor created; their existing data points stay untouched.
+- **Gateways**: empty = with the ids with gateway serial all gateways, also those that are offline at adapter start; with the previous ids one gateway per installation, the online gateway at "Gateway number" (1 = first online gateway, as in 2.6.2). Otherwise exactly the selected gateways are read, below their serial, and "Gateway number" is not used. A gateway read by serial that is offline at adapter start is read anyway (one info line in the log); its values update once it answers, its errors are logged once until it answers again. A selected gateway that no longer exists is skipped (one info line in the log), no other gateway takes its place.
+- **Gateways that keep their previous data points** (previous ids only): a selected gateway listed here keeps its devices at `viessmannapi.0.<installation>.<device>`. At most one per installation; if several are listed, the one with the lowest value `<installation>:<serial>` counts (a warning names it). While it is gone, these ids are not updated, no other gateway is written there.
+
+Commands (`setValue`) go to the gateway the device belongs to. Each read device costs one API call per update (the free plan allows 1450 calls per day), so reading all gateways of an installation costs more calls than reading one; the device allowlist applies to the devices of all gateways. If the regular calls exceed 1450 per day, a warning at start names the number of polled devices, the interval and the calls per day.
+
 ## Reduce the number of data points
 
 The Viessmann API delivers a lot of data points. In the instance settings their number can be reduced on the page "Data points".
@@ -133,6 +151,15 @@ Notes:
 - If an option is switched off again, the adapter creates the data points again at its next start.
 
 ## Changelog
+### **WORK IN PROGRESS**
+
+- the adapter now requires admin 7.6.20 or newer.
+- feat: new instances read all gateways with ids `<installation>.<gateway serial>.<device>`; existing instances keep `<installation>.<device>` (detected once and stored in the setting "Data point ids"); installations and gateways can be selected in the settings (#80, #53)
+- feat: warning at start when the regular requests exceed 1450 per day
+- fix: update intervals are limited to 1440 minutes; longer ones stopped the adapter at start
+- fix: help texts of the installation and gateway selection are translated
+- fix: empty objects in the API answer (e.g. `commands: {}`) no longer create empty channels; empty channels that already exist stay and can be deleted by hand (#132)
+
 ### 2.6.2 (2026-12-13)
 
 - the adapter now requires Node.js 22 or newer, js-controller 6.0.11 or newer and admin 7.6.17 or newer.

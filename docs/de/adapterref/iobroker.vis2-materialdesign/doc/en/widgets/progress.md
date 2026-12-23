@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/progress.md
 title: Fortschritt
-hash: W4BzwpqIQx2bdksfxX/p38kdAauVGEgWvE2Ge4VjfEU=
+hash: n9Ro4i9/STdwOFqhEwb0iyYYrKu+fxgTvZhA7FMQw7s=
 ---
 # Fortschritt
 
@@ -52,6 +52,16 @@ Der Screenshot zeigt die erweiterten Gruppen **„Allgemein“** , **„Layout�
 - **Bedingung für den Fortschritt von Farbe 1 \[>] / Fortschritt von Farbe 1** und das gleiche Paar für Farbe 2 – die Bedingung ist ein **Prozentsatz** , nicht der Zustandswert: oberhalb der ersten Bedingung gilt Farbe 1, oberhalb der zweiten Farbe 2.
 
 Die Gruppe **„streifig“** schaltet sich ein und formatiert ein Streifenmuster ( **gestreift** , **Streifenwinkel** , drei Streifenbreiten und **Streifenabstand** ).
+
+**Voreinstellungen** (siehe [Eine Voreinstellung verwenden](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** - zurück zu den Vorgaben: abgerundeter Balken, Wert rechts.
+- **Quadratisch** - Balken mit quadratischen Enden.
+- **Gestreift** - diagonale Streifen auf dem Balken.
+- **Wert zentriert** - der Wert in der Mitte des Balkens.
+- **Nur Balken** - kein Wert auf dem Balken.
+
+Die Vorschau zeigt 40 % des Bereichs, während der Datenpunkt keinen Wert hat.
 
 ## Designstil
 

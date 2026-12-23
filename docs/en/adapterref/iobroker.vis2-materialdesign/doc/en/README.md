@@ -35,12 +35,31 @@ Theme use is optional:
 2. Configure light and dark colors, fonts and font sizes in the **Theme Editor**,
    then save.
 3. Select a widget in the VIS 2 editor.
-4. Choose **Theme → use theme** and confirm.
+4. In the **Common** group, click **Apply…** next to **use theme** and confirm.
 
 This places the matching theme references in the selected widget. Widget values
 changed afterwards remain individual overrides. The global JavaScript script in
 the adapter configuration is only needed when scripts must access theme values
 directly.
+
+## Use a preset
+
+A preset sets the look of a widget in one step: layout, font sizes, icon size and
+similar options. It never changes colors (they come from the theme) or content
+(name, unit and icon come from the datapoint).
+
+1. Select one or more widgets of the same kind in the VIS 2 editor.
+2. In the **Common** group, click **Choose…** next to **Preset**.
+3. The dialog shows every preset as a preview of the selected widget. Empty fields
+   show sample values, so the difference is visible before a datapoint is set.
+4. Click a preset. If it would overwrite values you set yourself, the editor lists
+   them and asks first.
+
+The widget stays an ordinary widget: every option can be changed afterwards, and
+**Undo** in the editor takes the preset back. **Standard** returns the options the
+presets use to their defaults. A preset does not change the widget's size.
+
+<img src="../media/vis2_presets_dialog.png" width="640" alt="Preset dialog of a Value widget">
 
 ## Migrate from vis-materialdesign
 
@@ -258,7 +277,7 @@ binding editor, which helps with formatting (decimals, conversion, conditions).
 - **Widget set is missing:** verify that `vis2-materialdesign` and VIS 2 are
   installed, then reload the VIS 2 editor.
 - **Theme remains unchanged:** save the adapter configuration, run
-  **Theme → use theme** again and reload runtime mode.
+  **Common → use theme → Apply…** again and reload runtime mode.
 - **Changes are hidden after reinstalling the same version:** perform a hard
   browser reload.
 - **Widget does not write:** check whether the object is writable and whether

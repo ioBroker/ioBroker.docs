@@ -28,6 +28,10 @@ respective owners and are used here only to name the cameras the widgets work wi
 The dialog of the event popup and the snapshot takes its title, size, colours and font from the
 "Dialog" attribute group.
 
+eusec offers all four preset slots of a camera, also the empty ones, and does not report which
+slot holds a position. Every widget therefore shows four preset buttons; switch off the unused
+ones with the attributes Show "Preset 1" to Show "Preset 4".
+
 In every widget, pick the camera (`eusec.0.<station>.cameras.<camera>`) as "Camera"; all
 states are found from there.
 
@@ -70,6 +74,13 @@ All widgets and their settings stay as they are.
     ### **WORK IN PROGRESS**
 -->
 
+### 1.2.0 (2026-12-16)
+
+- (typhosj) New attributes Show "Preset 1" to Show "Preset 4": switch off the button of a preset slot. The widgets showed a button for each of the four slots eusec offers, also for empty ones, because nobody reports which slot holds a position (reported in the forum)
+- (typhosj) The three widgets show an icon in the widget palette of the editor. They had none
+- (typhosj) The tooltip in the widget palette describes what each widget does
+- (typhosj) A newly placed live or snapshot widget starts at 320 × 180 px, the 16:9 of a camera picture
+
 ### 1.1.0 (2026-12-10)
 
 - (typhosj) The object dialog of the "Camera" attribute lists the cameras. It offered only channels, but eusec creates each camera as a device, so no camera could be picked (reported in the forum)
@@ -100,10 +111,6 @@ All widgets and their settings stay as they are.
 
 - (typhosj) The widgets are translated into all eleven languages of ioBroker
 - (typhosj) The keyboard focus stays inside the livestream dialog while it is open
-
-### 0.1.0 (2026-10-13)
-
-- (typhosj) Initial version: live player, event popup and snapshot widget
 
 ## License
 

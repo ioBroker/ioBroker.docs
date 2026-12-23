@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/top-app-bar.md
 title: App-Leiste oben
-hash: /nJLL+DZ84A/n+T/BOsCtovicNOdeqRW56qfjcY/ybE=
+hash: eR0Mk1XygKpZMXltJDRwExlEQyqQIkHZ3rlmqoy8iVE=
 ---
 # App-Leiste oben
 
@@ -56,12 +56,21 @@ Die Menüeinträge stammen aus den Daten- und Artikelgruppen:
 
 <img src="../../media/vis2_top_app_bar_editor_2.png" width="340" alt="Top app bar menu data and item options">
 
-- **Eingabemethode für die Navigationselemente** - **über Editor** (die indizierte Gruppe **Element der Navigationsleiste**) oder **JSON-String**. Bei JSON entfällt die indizierte Gruppe, und **JSON-String für Navigationselemente** enthält ein Array von `{ "text", "menuId", "icon", "iconColor", "subMenuIconColor", "header",
-  "divider", "subMenus", "url", "urlTarget" }`. ` subMenuIconColor` färbt die Symbole aller darunterliegenden Untermenü-Einträge, bis ein tieferer Eintrag seine eigene Farbe setzt.
+- **Eingabemethode für die Navigationspunkte** - **über den Editor** (die indizierte Gruppe **item of navigation bar**) oder **JSON-String**. Bei JSON entfällt die indizierte Gruppe, und **JSON-String für Navigationspunkte** enthält ein Array aus `{ "text", "menuId", "icon", "iconColor", "subMenuIconColor", "header",
+  "divider", "subMenus", "url", "urlTarget" }`. ` subMenuIconColor` färbt die Icons aller darunterliegenden Untermenüeinträge, bis ein tieferer Eintrag eine eigene Farbe festlegt.
 - **Menüpunkt-ID** – der Wert, den die zweite Objekt-ID für diesen Eintrag erhält. Der Index in der ersten Objekt-ID ist davon unabhängig.
 - **Beschriftung / Überschrift / Trennlinie** – Eintragstext, eine Abschnittsüberschrift oberhalb des Eintrags und eine Trennlinie darunter.
 - **Symbol** mit seinen Farben und **Untermenüs** - Letzteres ist ein JSON-Array im gleichen Format wie oben. Ein Untermenü-Eintrag kann eigene `"subMenus"` haben (Gebäude → Erdgeschoss → Wohnzimmer, bis zu zehn Ebenen); jede Ebene ab der zweiten wird einen Schritt weiter eingerückt. Eine Ebene zeigt höchstens 100 Einträge und das gesamte Menü höchstens 1000; darüber hinausgehende Einträge werden weggelassen. Ein Untermenü-Eintrag erhält sein Symbol aus `"icon"` (Farbe `"iconColor"`, andernfalls die Eigenschaft **Farbe des Untermenü-Symbols** des Eintrags) und einen Trennstrich darunter aus `"divider": true`, zum Beispiel `[{ "text": "Living room", "icon": "sofa", "divider": true }, { "text": "Kitchen", "icon": "fridge" }]`. Ein Eintrag mit Untermenü klappt nur per Klick auf. **Wert beim Klick auf Element setzen, das Untermenü umschaltet** schreibt seinen Index beim Öffnen und beim Schließen gleichermaßen, auch in der horizontalen Leiste.
 - **URL** / **URL öffnen in** – Ein Eintrag mit einer URL öffnet diese Seite, anstatt eine Ansicht auszuwählen. `new tab` oder die `same tab` Es wird nichts in die Objekt-IDs geschrieben. Im JSON-String lautet dies: `"url"` mit `"urlTarget": "_self"` für denselben Tab, auch für Untermenüeinträge. Nur Webadressen, `mailto:` Und `tel:` offen; eine relative Adresse wie z. B. `/vis-2/?main#car` bleibt auf diesem Server.
+
+**Voreinstellungen** (siehe [Eine Voreinstellung verwenden](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** - zurück zu den Vorgaben: 64 px hohe Leiste mit Titel, Menü in der seitlichen Navigationsleiste.
+- **Kompakt** - Leiste 48 px hoch.
+- **Einträge in der Leiste** - die Menüeinträge nebeneinander in der Leiste; auf schmalen Bildschirmen die seitliche Navigationsleiste.
+- **Nur Menüschaltfläche** - keine Leiste, nur die Schaltfläche, die die seitliche Navigationsleiste öffnet.
+
+Die Vorschau zeichnet die Leiste bei geschlossener Navigationsleiste. Solange kein Eintrag eine Beschriftung hat, werden zwei Beispieleinträge angezeigt.
 
 ## Designstil
 

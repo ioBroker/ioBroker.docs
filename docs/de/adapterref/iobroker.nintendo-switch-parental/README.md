@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.nintendo-switch-parental/README.md
 title: ioBroker.nintendo-switch-parental
-hash: lI8fpxMHEzV7CnQhAgCJZ7HEK6JWS7sOxeFK5DseHh4=
+hash: EJBNbfwnGvd0KDz3xuB8INCmWnYsAX1nv+3ozzYERWA=
 ---
 ![Logo](../../../en/adapterref/iobroker.nintendo-switch-parental/admin/nintendo-switch-parental.png)
 
@@ -61,8 +61,8 @@ Pro Konsole unter `devices.<deviceId>`:
 
 | Zustand                     | Zugang | Beschreibung                                                                                                                                  |
 | --------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`, `model`, `firmware` | R      | Name der Konsole, Modell (Switch / Switch 2) und Firmware                                                                                     |
-| `lastSync`                  | R      | Letzter Zeitpunkt, zu dem die Konsole ihre Einstellungen mit Nintendo synchronisiert hat                                                      |
+| `name`, `model`, `firmware` | R      | Konsolenbezeichnung, Modell (Switch / Switch 2) und Firmware (leer, wenn Nintendo sie nicht meldet)                                           |
+| `lastSync`                  | R      | Zeitpunkt der letzten Synchronisierung der Einstellungen der Konsole mit Nintendo (`0`, wenn Nintendo ihn nicht meldet)                       |
 | `lastUpdate`                | R      | Letzter Zeitpunkt, zu dem der Adapter neue Daten von Nintendo erhalten hat                                                                    |
 | `playTimeToday`             | R      | Heute gespielte Minuten (alle Personen)                                                                                                       |
 | `timeRemaining`             | R      | Heute verbleibende Minuten, berücksichtigt Limit, Zusatzzeit und Schlafenszeit                                                                |
@@ -76,7 +76,7 @@ Pro Konsole unter `devices.<deviceId>`:
 | `suspendSoftware`           | R/W    | `true`: Software wird angehalten, wenn die Zeit abgelaufen ist, `false`: nur Alarm                                                            |
 | `timerMode`                 | R/W    | `DAILY` oder `EACH_DAY_OF_THE_WEEK`                                                                                                           |
 | `restrictionLevel`          | R/W    | `NONE`, `CHILDREN`, `YOUNG_TEENS`, `OLDER_TEENS` oder `CUSTOM`                                                                                |
-| `alarmsEnabled`             | R      | Ob Alarme auf der Konsole angezeigt werden                                                                                                    |
+| `alarmsEnabled`             | R      | Ob Wecker auf der Konsole angezeigt werden (`false`, wenn Nintendo dies nicht meldet, zählt die Schlafenszeit trotzdem für `timeRemaining`)   |
 | `saveTemplate`              | W      | Schaltfläche, speichert die aktuellen Spielzeitregeln als Vorlage                                                                             |
 | `restoreTemplate`           | W      | Schaltfläche, schreibt die Vorlage auf die Konsole zurück                                                                                     |
 | `restoreDaily`              | R/W    | Schalter, schreibt die Vorlage jede Nacht kurz nach Mitternacht zurück                                                                        |
@@ -117,6 +117,15 @@ Jede Nacht kurz nach Mitternacht vergleicht der Adapter die Regeln bei Nintendo 
 Die Cloud-API und der Anmeldeablauf folgen [pynintendoparental](https://github.com/pantherale0/pynintendoparental) (MIT, Justin Hammond) und [pynintendoauth](https://pypi.org/project/pynintendoauth/).
 
 ## Changelog
+
+### 0.1.8 (2026-12-20)
+- (backfisch88) Change: shortened the news list in `io-package.json`
+
+### 0.1.7 (2026-12-20)
+- (backfisch88) Fix: `timeRemaining` counts the bedtime again when Nintendo's `/v3/` console list does not report the alarm setting
+
+### 0.1.6 (2026-12-20)
+- (backfisch88) Fix: Nintendo moved the console list and setting to `/v3/`, the adapter now falls back between `/v2/` and `/v3/` on its own
 
 ### 0.1.5 (2026-11-27)
 - (backfisch88) Fix: Nintendo rejected the old app version (`update_required`), now sends 2.7.0 (740)

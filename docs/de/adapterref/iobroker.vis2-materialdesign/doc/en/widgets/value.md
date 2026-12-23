@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/value.md
 title: Wert
-hash: VADyQ5fQL22u6VAcauDBSDDzrzIv6FhJMaDY2hMgiVw=
+hash: b6cuMlwQ7zO1tKmILca8dG08dQLLIwHSYojp7nMGhrU=
 ---
 # Wert
 
@@ -64,6 +64,12 @@ Die Screenshots zeigen die Gruppen, die die Ausgabe beeinflussen. Nicht aufgefü
 - **Aktiviert** – hebt den Wert bei jeder Änderung kurz hervor, mit eigener **Schriftfarbe** , **Schriftgröße** und **Effektdauer** (standardmäßig 750 ms). Die Effektfarbe ist so lange sichtbar, wie der Effekt anhält.
 
 Die Gruppen **„Layout“** , **„Boolesche Formatierung“** , **„Verknüpfter Wert“** und **„Wertänderungseffekt“** werden nur angezeigt, wenn **die erweiterten Optionen aktiviert sind** – unabhängig vom Zieltyp. Ein Widget, das bereits solche Werte enthält, zeigt diese auch ohne Aktivierung an.
+
+**Voreinstellungen** (siehe [Eine Voreinstellung verwenden](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** - zurück zu den Vorgaben: Name links, direkt dahinter der Wert.
+- **Kompakt** - kleines Symbol, kleiner Text, Wert am Ende; für lange Listen.
+- **Hervorgehoben** - großer Wert und großes Symbol, blinkt bei einer Änderung; benötigt etwa 40 px Höhe.
 
 ## Designstil
 

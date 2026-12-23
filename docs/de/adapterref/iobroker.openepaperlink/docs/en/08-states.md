@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.openepaperlink/README.md":{"title":{"en":"ioBroker.openepaperlink"},"content":"en/adapterref/iobroker.openepaperlink/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/README.md":{"title":{"en":"OpenEPaperLink adapter: user guide"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md":{"title":{"en":"Requirements"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md"},"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md":{"title":{"en":"Installation"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md"},"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md":{"title":{"en":"Instance and access points"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md"},"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md":{"title":{"en":"Tags"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md"},"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md":{"title":{"en":"Layout editor and library"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md"},"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md":{"title":{"en":"Images"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md"},"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md":{"title":{"en":"AI picture"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md"},"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md":{"title":{"en":"States"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md"},"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md":{"title":{"en":"Monitoring"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md"},"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md":{"title":{"en":"Script interface"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md"},"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md":{"title":{"en":"Sentry and privacy"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md"},"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md":{"title":{"en":"Troubleshooting"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.openepaperlink/README.md":{"title":{"en":"ioBroker.openepaperlink"},"content":"en/adapterref/iobroker.openepaperlink/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/README.md":{"title":{"en":"OpenEPaperLink adapter: user guide"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md":{"title":{"en":"Requirements"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md"},"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md":{"title":{"en":"Installation"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md"},"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md":{"title":{"en":"Instance and access points"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md"},"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md":{"title":{"en":"Tags"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md"},"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md":{"title":{"en":"Layout editor and library"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md"},"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md":{"title":{"en":"Images"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md"},"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md":{"title":{"en":"AI picture"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md"},"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md":{"title":{"en":"States"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md"},"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md":{"title":{"en":"Monitoring"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md"},"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md":{"title":{"en":"Script interface"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md"},"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md":{"title":{"en":"Sentry and privacy"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md"},"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md":{"title":{"en":"Troubleshooting"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md"},"en/adapterref/iobroker.openepaperlink/docs/en/13-examples.md":{"title":{"en":"Examples"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/13-examples.md"},"en/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md":{"title":{"en":"Buttons and LED"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md"},"en/adapterref/iobroker.openepaperlink/docs/en/15-pages.md":{"title":{"en":"Pages"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/15-pages.md"},"en/adapterref/iobroker.openepaperlink/docs/en/16-notice-blockly-image.md":{"title":{"en":"Notice, Blockly and tag image"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/16-notice-blockly-image.md"}}}
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.openepaperlink/docs/en/08-states.md
 title: Staaten
-hash: SPsbbYqJoMDwekdoJ9HFhtlryeKUhrDL1BWGvFlL++U=
+hash: vFth+SKQulJx7Vu8RY+ZOnUTnykdaks6uQAVohFdmuU=
 ---
 # Staaten
 
@@ -21,15 +21,19 @@ Alle Objekte liegen unter `openepaperlink.0`. Für jeden Access Point gibt es `a
 
 ## Beispiel
 
-| Zustand                  | Bedeutung                                                                                                                                                                                   | Typ                        |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| `info.connection`        | Alle Access Points erreichbar                                                                                                                                                               | boolescher Wert            |
-| `settings.sendAllowlist` | Sendeschutz: Tags, die beschrieben werden dürfen (JSON-Liste mit MACs), siehe [Sendeschutz](/#/docs/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md#send-guard) | Zeichenkette, beschreibbar |
-| `ai.requestsToday`       | Anfragen an den KI-Bilddienst heute                                                                                                                                                         | Nummer                     |
-| `ai.costToday`           | Geschätzte Kosten der KI-Bilder heute (USD)                                                                                                                                                 | Nummer                     |
-| `ai.lastImage`           | Zeitpunkt des letzten neuen KI-Bilds                                                                                                                                                        | Nummer                     |
-| `ai.lastError`           | Letzter Fehler des KI-Bilddienstes                                                                                                                                                          | Zeichenkette               |
-| `ai.blockedUntil`        | Anfragen pausiert bis (0: nicht pausiert, -1: bis zum Neustart)                                                                                                                             | Nummer                     |
+| Zustand                   | Bedeutung                                                                                                                                                                                   | Typ                        |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| `info.connection`         | Alle Access Points erreichbar                                                                                                                                                               | boolescher Wert            |
+| `info.libraryLanguage`    | Sprache, in der die Vorlagentexte der Layouts zuletzt vorlagen (leer vor der ersten Änderung)                                                                                               | Zeichenkette               |
+| `settings.sendAllowlist`  | Sendeschutz: Tags, die beschrieben werden dürfen (JSON-Liste mit MACs), siehe [Sendeschutz](/#/docs/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md#send-guard) | Zeichenkette, beschreibbar |
+| `ai.requestsToday`        | Anfragen an den KI-Bilddienst heute                                                                                                                                                         | Nummer                     |
+| `ai.costToday`            | Geschätzte Kosten der KI-Bilder heute (USD)                                                                                                                                                 | Nummer                     |
+| `ai.lastImage`            | Zeitpunkt des letzten neuen KI-Bilds                                                                                                                                                        | Nummer                     |
+| `ai.lastError`            | Letzter Fehler des KI-Bilddienstes                                                                                                                                                          | Zeichenkette               |
+| `ai.blockedUntil`         | Anfragen pausiert bis (0: nicht pausiert, -1: bis zum Neustart)                                                                                                                             | Nummer                     |
+| `info.monitorOpen`        | Offene Vorfälle der Überwachung, siehe [Nachrichten über einen Messaging-Adapter](/#/docs/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md#messages-through-a-messaging-adapter) | Nummer                     |
+| `info.monitorSentToday`   | Eigene Nachrichten der Überwachung heute                                                                                                                                                    | Nummer                     |
+| `info.monitorLastMessage` | Zeit und Text der letzten eigenen Nachricht, ohne Empfänger                                                                                                                                 | Zeichenkette               |
 
 ## Access Points
 
@@ -153,70 +157,111 @@ Der Adapter füllt `display.*` nur für Access Points mit eigenem Display. Ander
 
 ### `tags.<MAC>.status.*`
 
-| Zustand              | Bedeutung                                                          | Typ             |
-| -------------------- | ------------------------------------------------------------------ | --------------- |
-| `available`          | Erreichbar                                                         | boolescher Wert |
-| `unreachable`        | Nicht erreichbar (immer das Gegenteil von `available`, seit 0.6.0) | boolescher Wert |
-| `lastSeen`           | Letzte Meldung                                                     | Nummer          |
-| `noCheckin`          | Keine Meldung lange nach dem erwarteten Check-in                   | boolescher Wert |
-| `nextCheckin`        | Nächster Check-in                                                  | Nummer          |
-| `nextUpdate`         | Nächste Aktualisierung                                             | Nummer          |
-| `battery`            | Batterie                                                           | Zahl, %         |
-| `batteryVoltage`     | Batteriespannung                                                   | Zahl, V         |
-| `lowBat`             | Batterie schwach                                                   | boolescher Wert |
-| `rssi`               | Signal                                                             | Zahl, dBm       |
-| `lqi`                | Verbindungsqualität                                                | Nummer          |
-| `temperature`        | Temperatur                                                         | Zahl, °C        |
-| `pending`            | Ausstehende Aufträge                                               | Nummer          |
-| `updateCount`        | Übertragungen                                                      | Nummer          |
-| `wakeupReason`       | Grund des Aufwachens                                               | Nummer          |
-| `linkAp`             | Verknüpfter AP                                                     | Zeichenkette    |
-| `drawingAp`          | Zeichnender AP (gemeldet)                                          | Zeichenkette    |
-| `suggestedDrawingAp` | Vorgeschlagener zeichnender AP (Funkweg hat sich geändert)         | Zeichenkette    |
+| Zustand               | Bedeutung                                                                                                                                                                 | Typ             |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| `available`           | Erreichbar                                                                                                                                                                | boolescher Wert |
+| `unreachable`         | Nicht erreichbar (immer das Gegenteil von `available`, seit 0.6.0)                                                                                                        | boolescher Wert |
+| `lastSeen`            | Letzte Meldung                                                                                                                                                            | Nummer          |
+| `noCheckin`           | Keine Meldung lange nach dem erwarteten Check-in                                                                                                                          | boolescher Wert |
+| `nextCheckin`         | Nächster Check-in                                                                                                                                                         | Nummer          |
+| `nextUpdate`          | Nächste Aktualisierung                                                                                                                                                    | Nummer          |
+| `battery`             | Batterie                                                                                                                                                                  | Zahl, %         |
+| `batteryVoltage`      | Batteriespannung                                                                                                                                                          | Zahl, V         |
+| `lowBat`              | Batterie schwach                                                                                                                                                          | boolescher Wert |
+| `rssi`                | Signal                                                                                                                                                                    | Zahl, dBm       |
+| `lqi`                 | Verbindungsqualität                                                                                                                                                       | Nummer          |
+| `temperature`         | Temperatur                                                                                                                                                                | Zahl, °C        |
+| `pending`             | Ausstehende Aufträge                                                                                                                                                      | Nummer          |
+| `updateCount`         | Übertragungen                                                                                                                                                             | Nummer          |
+| `wakeupReason`        | Grund des Aufwachens                                                                                                                                                      | Nummer          |
+| `linkAp`              | Verknüpfter AP                                                                                                                                                            | Zeichenkette    |
+| `drawingAp`           | Zeichnender AP (gemeldet)                                                                                                                                                 | Zeichenkette    |
+| `suggestedDrawingAp`  | Vorgeschlagener zeichnender AP (Funkweg hat sich geändert)                                                                                                                | Zeichenkette    |
+| `ledActive`           | LED-Regel aktiv (nur mit LED, ab 0.9.0)                                                                                                                                   | boolescher Wert |
+| `ledMinutesToday`     | Minuten, die die LED heute durch die Regel geblinkt hat                                                                                                                   | Zahl, min       |
+| `batteryForecast`     | Batterie hält (Monate), kein Wert ohne Zahl, siehe [Batterieprognose](/#/docs/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md#battery-forecast) (seit 0.10.0) | Zahl, Monate    |
+| `batteryForecastMin`  | Batterie hält mindestens (Monate), unteres Ende des Bereichs                                                                                                              | Zahl, Monate    |
+| `batteryForecastMax`  | Batterie hält höchstens (Monate), oberes Ende des Bereichs                                                                                                                | Zahl, Monate    |
+| `batteryForecastText` | Prognose als Text in der Systemsprache, außerdem Schritttext oder "keine Aussage" mit dem Grund                                                                           | Zeichenkette    |
+| `batteryChanged`      | Zeitpunkt des zuletzt erkannten Batteriewechsels                                                                                                                          | Nummer          |
+| `signalCheck`         | Funkprüfung: `ok`, `weak` oder `unknown`, siehe [Funkprüfung](/#/docs/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md#radio-check)                            | Zeichenkette    |
+| `weakSignal`          | Schwacher Funk (`signalCheck` ist `weak`)                                                                                                                                 | boolescher Wert |
+| `rssiMedian`          | Median des Signals über 7 Tage                                                                                                                                            | Zahl, dBm       |
 
 ### `tags.<MAC>.settings.*`
 
-| Zustand           | Bedeutung                                             | Typ                           |
-| ----------------- | ----------------------------------------------------- | ----------------------------- |
-| `alias`           | Name                                                  | Zeichenkette, beschreibbar    |
-| `contentMode`     | Inhaltstyp                                            | Zahl, beschreibbar            |
-| `modeConfig`      | Inhaltsparameter                                      | Zeichenkette, beschreibbar    |
-| `rotate`          | Drehung                                               | Zahl, beschreibbar            |
-| `lut`             | Aktualisierungsmodus                                  | Zahl, beschreibbar            |
-| `invert`          | Farben invertieren                                    | boolescher Wert, beschreibbar |
-| `drawingAp`       | Zeichnender AP (Einstellung)                          | Zeichenkette, beschreibbar    |
-| `drawingApWanted` | Gewünschter zeichnender AP (mit der nächsten Sendung) | Zeichenkette, beschreibbar    |
+| Zustand           | Bedeutung                                                                                                                                                                                                                        | Typ                           |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| `alias`           | Name                                                                                                                                                                                                                             | Zeichenkette, beschreibbar    |
+| `contentMode`     | Inhaltstyp                                                                                                                                                                                                                       | Zahl, beschreibbar            |
+| `modeConfig`      | Inhaltsparameter                                                                                                                                                                                                                 | Zeichenkette, beschreibbar    |
+| `rotate`          | Drehung in Vierteldrehungen: 0 oder 2 (180°), bei quadratischen Tags auch 1 und 3. Bei einem Layout für [gedrehte Montage](/#/docs/adapterref/iobroker.openepaperlink/docs/en/04-tags.md#mount-a-tag-turned) die Montagerichtung | Zahl, beschreibbar            |
+| `lut`             | Aktualisierungsmodus                                                                                                                                                                                                             | Zahl, beschreibbar            |
+| `invert`          | Farben invertieren                                                                                                                                                                                                               | boolescher Wert, beschreibbar |
+| `drawingAp`       | Zeichnender AP (Einstellung)                                                                                                                                                                                                     | Zeichenkette, beschreibbar    |
+| `drawingApWanted` | Gewünschter zeichnender AP (mit der nächsten Sendung)                                                                                                                                                                            | Zeichenkette, beschreibbar    |
+| `buttons`         | Aktionen der Tasten (JSON, nur mit Taste, ab 0.9.0)                                                                                                                                                                              | Zeichenkette, beschreibbar    |
+| `led`             | LED-Regel (JSON, nur mit LED, ab 0.9.0)                                                                                                                                                                                          | Zeichenkette, beschreibbar    |
 
 ### `tags.<MAC>.content.*`
 
-| Zustand          | Bedeutung             | Typ                        |
-| ---------------- | --------------------- | -------------------------- |
-| `source`         | Herkunft des Inhalts  | Zeichenkette               |
-| `layout`         | Layout                | Zeichenkette, beschreibbar |
-| `params`         | Layout-Parameter      | Zeichenkette, beschreibbar |
-| `trigger`        | Auslösen              | Zeichenkette, beschreibbar |
-| `state`          | Zustand des Inhalts   | Zeichenkette               |
-| `path`           | Übertragung           | Zeichenkette               |
-| `bytes`          | Größe des Inhalts     | Zahl, B                    |
-| `elements`       | Elemente              | Nummer                     |
-| `renderEstimate` | Geschätzte Renderzeit | Zahl, s                    |
-| `sendsToday`     | Sendungen heute       | Nummer                     |
-| `lastSent`       | Zuletzt gesendet      | Nummer                     |
-| `lastShown`      | Zuletzt angezeigt     | Nummer                     |
-| `expectedAt`     | Erwartete Anzeige     | Nummer                     |
-| `lastError`      | Letzter Fehler        | Zeichenkette               |
-| `warning`        | Hinweis zum Inhalt    | Zeichenkette               |
+| Zustand           | Bedeutung                                                                                                                                                                | Typ                        |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- |
+| `source`          | Herkunft des Inhalts                                                                                                                                                     | Zeichenkette               |
+| `layout`          | Layout                                                                                                                                                                   | Zeichenkette, beschreibbar |
+| `params`          | Layout-Parameter                                                                                                                                                         | Zeichenkette, beschreibbar |
+| `trigger`         | Auslösen                                                                                                                                                                 | Zeichenkette, beschreibbar |
+| `state`           | Zustand des Inhalts                                                                                                                                                      | Zeichenkette               |
+| `path`            | Übertragung                                                                                                                                                              | Zeichenkette               |
+| `bytes`           | Größe des Inhalts                                                                                                                                                        | Zahl, B                    |
+| `elements`        | Elemente                                                                                                                                                                 | Nummer                     |
+| `renderEstimate`  | Geschätzte Renderzeit                                                                                                                                                    | Zahl, s                    |
+| `sendsToday`      | Sendungen heute                                                                                                                                                          | Nummer                     |
+| `sendsTodayAuto`  | Automatische Sendungen heute (Teil von `sendsToday`, der Rest kam von Hand: Probe, Editor, Befehl)                                                                       | Nummer                     |
+| `sendsTodayPress` | Bilder nach einem Tastendruck oberhalb des Tageslimits heute (nur mit Taste)                                                                                             | Nummer                     |
+| `lastSent`        | Zuletzt gesendet                                                                                                                                                         | Nummer                     |
+| `lastShown`       | Zuletzt angezeigt                                                                                                                                                        | Nummer                     |
+| `expectedAt`      | Erwartete Anzeige                                                                                                                                                        | Nummer                     |
+| `lastError`       | Letzter Fehler                                                                                                                                                           | Zeichenkette               |
+| `warning`         | Hinweis zum Inhalt                                                                                                                                                       | Zeichenkette               |
+| `turned`          | Das Bild auf dem Tag ist für die Montage um 90° gedreht                                                                                                                  | boolescher Wert            |
+| `pages`           | Seiten 2 bis 8 als JSON (ab 0.10.0), siehe [Seiten](/#/docs/adapterref/iobroker.openepaperlink/docs/en/15-pages.md)                                                      | Zeichenkette, beschreibbar |
+| `page`            | Angezeigte Seite (0 = nicht bekannt); Schreiben ändert die Seite                                                                                                         | Zahl, beschreibbar         |
+| `pageCount`       | Anzahl der Seiten                                                                                                                                                        | Nummer                     |
+| `pageName`        | Name der angezeigten Seite                                                                                                                                               | Zeichenkette               |
+| `notice`          | Laufende Mitteilung als JSON (ab 0.10.0), leer ohne Mitteilung, siehe [Mitteilung](/#/docs/adapterref/iobroker.openepaperlink/docs/en/16-notice-blockly-image.md#states) | Zeichenkette               |
+| `noticesToday`    | Mitteilungen heute (ab 0.10.0)                                                                                                                                           | Nummer                     |
 
 ### `tags.<MAC>.cmd.*`
 
-| Zustand     | Bedeutung                | Typ                           |
-| ----------- | ------------------------ | ----------------------------- |
-| `send`      | Jetzt rendern und senden | boolescher Wert, beschreibbar |
-| `refresh`   | Neu zeichnen             | boolescher Wert, beschreibbar |
-| `clear`     | Warteschlange leeren     | boolescher Wert, beschreibbar |
-| `reboot`    | Tag neu starten          | boolescher Wert, beschreibbar |
-| `scan`      | Kanäle scannen           | boolescher Wert, beschreibbar |
-| `deepSleep` | Tiefschlaf               | boolescher Wert, beschreibbar |
+| Zustand     | Bedeutung                                                                                                                                                             | Typ                           |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- |
+| `send`      | Jetzt rendern und senden                                                                                                                                              | boolescher Wert, beschreibbar |
+| `refresh`   | Neu zeichnen                                                                                                                                                          | boolescher Wert, beschreibbar |
+| `clear`     | Warteschlange leeren                                                                                                                                                  | boolescher Wert, beschreibbar |
+| `reboot`    | Tag neu starten                                                                                                                                                       | boolescher Wert, beschreibbar |
+| `scan`      | Kanäle scannen                                                                                                                                                        | boolescher Wert, beschreibbar |
+| `deepSleep` | Tiefschlaf                                                                                                                                                            | boolescher Wert, beschreibbar |
+| `led`       | LED blinken lassen (JSON, nur mit LED, ab 0.9.0), siehe [LED aus Skripten](/#/docs/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md#led-from-scripts) | Zeichenkette, beschreibbar    |
+| `ledStop`   | LED anhalten (nur mit LED, ab 0.9.0)                                                                                                                                  | boolescher Wert, beschreibbar |
+| `pageNext`  | Nächste Seite (ab 0.10.0)                                                                                                                                             | boolescher Wert, beschreibbar |
+| `pagePrev`  | Vorherige Seite (ab 0.10.0)                                                                                                                                           | boolescher Wert, beschreibbar |
+| `pageHome`  | Seite des Plans (ab 0.10.0)                                                                                                                                           | boolescher Wert, beschreibbar |
+| `notice`    | Eine Mitteilung anzeigen (Text oder JSON, leer beendet sie, ab 0.10.0)                                                                                                | Zeichenkette, beschreibbar    |
+
+### `tags.<MAC>.events.*`
+
+Nur für Tags mit Taste (`nfc` beim ersten Ereignis), ab 0.9.0, siehe [Tasten und LED](/#/docs/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md#buttons).
+
+| Zustand              | Bedeutung                                                                                        | Typ                |
+| -------------------- | ------------------------------------------------------------------------------------------------ | ------------------ |
+| `button1`, `button2` | Zeit des letzten Drucks dieser Taste; `button3` bis `button10` erscheinen mit ihrem ersten Druck | Nummer             |
+| `lastButton`         | Letzte Taste                                                                                     | Nummer             |
+| `buttonCount`        | Tastendrücke (Zähler über alle Tasten)                                                           | Nummer             |
+| `acknowledged`       | Zuletzt bestätigt                                                                                | Zahl, beschreibbar |
+| `nfc`                | Telefon an den Tag gehalten                                                                      | Nummer             |
+| `imageDue`           | Bild nach einem Druck steht noch aus                                                             | boolescher Wert    |
+| `lastError`          | Letzter Fehler einer Aktion, leer nach einem Druck ohne Fehler                                   | Zeichenkette       |
 
 ### `tags.<MAC>.preview.*`
 
@@ -237,4 +282,5 @@ Der Adapter füllt `display.*` nur für Access Points mit eigenem Display. Ander
   Nach dem Update auf 0.6.0 legt der Adapter beim Start für alle vorhandenen Tags und Access Points die neuen Datenpunkte an und setzt sie auf den Gegenwert des alten Werts. Ein Tag ohne Wert in `status.available` bleibt ohne Wert in `status.unreachable`, bis die erste Synchronisation mit den Access Points erfolgt.
 - `tags.<MAC>.content.warning`: `layoutMissing: <id>` (das zugewiesene Layout existiert nicht mehr) und/oder `missing: <ids>; noValue: <ids>` (Datenpunkte ohne Objekt oder ohne Wert).
 - `tags.<MAC>.cmd.send` wird auch ohne Änderung des Inhalts gesendet. Ein solcher Sendevorgang zählt auf das Tageslimit und wird oberhalb des Limits verworfen.
+- `tags.<MAC>.settings.buttons` und `settings.led` sind JSON-Texte. Einfacher setzen Sie sie im [Dialog des Tags](/#/docs/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md). Beispiele: `{"1":{"acknowledge":true,"set":{"id":"0_userdata.0.light","mode":"toggle"}},"2":{"set":{"id":"0_userdata.0.scene","mode":"value","value":3}}}` und `{"when":{"source":{"state":"0_userdata.0.alarm"},"op":"==","value":true},"color":"#ff0000","maxMinutesPerDay":240,"quiet":true}`. Der Adapter weist ungültige Eingaben mit einer Warnung zurück und stellt den alten Wert wieder her.
 - `tags.<MAC>.settings.drawingApWanted`: der AP, der ab dem nächsten Senden zeichnen soll. Nur der AP, mit dem der Tag verknüpft ist, ist zulässig.

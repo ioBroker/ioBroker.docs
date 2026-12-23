@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.e3oncan/lib/data-points.md
 title: ioBroker.e3oncan
-hash: u0QcBpayislxNg1hwgqzqsofXlBnT1SB/6+J15WjZAA=
+hash: 7ikMMWOR0DWjTs0qOfwrHBw7w8I5gizFRVRzKiPCfBA=
 ---
 ![Логотип](../../../../en/adapterref/iobroker.e3oncan/lib/admin/e3oncan_small.png)
 
@@ -217,27 +217,42 @@ hash: u0QcBpayislxNg1hwgqzqsofXlBnT1SB/6+J15WjZAA=
 
 ## Список изменений в определениях точек данных
 
-### В РАЗРАБОТКЕ
+### v1.5.1
+
+**Общие точки данных (didsE3.json, v20261212)**
+
+- **DID 2540 `NoiseReductionSettings` **: декодирован (ранее был raw), доступ изменён на `rw`, поэтому снижение шума можно включать и выключать, как в приложении. `Release` - это параметр установщика 2540.0 (0: режим отключён, 1: временная программа задаётся оператором, 2: только установщиком). `Enabled` включает и выключает временную программу. `Level` - уровень активной временной фазы (0: нет, 1: немного снижен, 2: максимум) и задаётся устройством. Всегда записывайте все поля, то есть используйте состояние `json`: запись только `Enabled` на одном устройстве не имела эффекта и не давала ошибки. См. open3e discussion #216.
+- **DID 1439–1445 `NoiseReductionTimeSchedule<Day>` **: декодированы (ранее были raw) как временные расписания с `Start`, `Stop` и `Level`.
+- **DID 2369 `HeatPumpCompressorStatistical` **: минимальная, максимальная и средняя скорость компрессора с последнего запуска декодированы (`RpsMin`, `RpsMax`, `RpsAvg`).
+- **DID 2369 и 2370 `AdditionalElectricHeaterStatistical` **: `starts` и `hours` теперь 32-битные значения; их имена не изменились. Поля `Unknown2` и `Unknown3` удалены (у 2369 также `Unknown1`).
+
+Объекты `tree` этих точек данных пересоздаются при запуске адаптера, см. [Что происходит при запуске адаптера и после обновлений](#what-happens-on-adapter-start-and-after-updates).
+
+**Кодеки**
+
+- Значения времени в расписаниях: конец суток `24:00` отображается и записывается именно так. Раньше он отображался как `00:00:00`, а при обратной записи расписания на устройстве менялся на 0:00.
+
+### v1.5.0 (2026-12-05)
 
 **Общие точки данных (didsE3.json, v20261128)**
 
-- **DIDs 631-634 `CentralHeating…CircuitName` **: общая длина изменена с 12 на 40 байт, как и для 627-630.
-- **DIDs 627-634 `CentralHeating…CircuitName` **: доступ изменен на `rw`.
-- **DIDs 873 `LegionellaProtectionActivation`, 875 `LegionellaProtectionStartTime`, 876 `LegionellaProtectionWeekday` **: доступ изменен на `rw` (программа гигиены приложения ViCare). См. open3e PR #418.
+- **DID 631–634 `CentralHeating…CircuitName` **: общая длина изменена с 12 на 40 байт, как у 627–630.
+- **DID 627–634 `CentralHeating…CircuitName` **: доступ изменён на `rw`.
+- **DID 873 `LegionellaProtectionActivation`, 875 `LegionellaProtectionStartTime`, 876 `LegionellaProtectionWeekday` **: доступ изменён на `rw` (программа гигиены приложения ViCare). См. open3e PR #418.
 
 **Точки данных вариантов (didsE3var.json, v20261127)**
 
-- **DIDs 627-634 `CentralHeating…CircuitName` **: варианты длиной 12 байт для 627-630 заменены одним вариантом с **переменной длиной** (длина 0) для каждой из DIDs 627-634. Некоторые устройства (например, Vitodens) передают название контура с длиной этого названия плюс завершающий нуль, и длина меняется при изменении названия в ViCare. До сих пор эти названия сохранялись как необработанные точки данных `DeviceSpecific`. При запуске адаптера существующие определения переключаются на новый вариант, а состояния `DeviceSpecific` заменяются именованными состояниями. Определения, сохраненные с точно общей длиной (40 байт, устройства с фиксированной длиной), вместо этого переключаются на общее определение, чтобы значения дополнялись при записи. Точки данных с переменной длиной не записываются с помощью службы 0x77. Доступ `rw`. См. обсуждение open3e #415 и PR #417.
+- **DID 627–634 `CentralHeating…CircuitName` **: 12-байтные варианты 627–630 заменены одним вариантом с **переменной длиной** (длина 0) для каждого из 627–634. Некоторые устройства (например, Vitodens) передают имя контура длиной имени плюс завершающий ноль, и длина меняется при изменении имени в ViCare. Такие имена до сих пор хранились как точки данных raw `DeviceSpecific`. При запуске адаптера существующие определения переключаются на новый вариант, состояния `DeviceSpecific` заменяются именованными состояниями. Определения, сохранённые ровно с общей длиной (40 байт, устройства с фиксированной длиной), вместо этого переключаются на общее определение, поэтому при записи значения дополняются. Точки данных с переменной длиной не записываются с помощью сервиса 0x77. Доступ `rw`. См. open3e discussion #415 и PR #417.
 
 ### v1.4.0 (2026-11-25)
 
 **Общие точки данных (didsE3.json, v20261124)**
 
-- **DID 1238 `AvailableActorSensorComponents` **: теперь декодируется (ранее необработанные данные) как список исполнительных механизмов и датчиков, установленных в устройстве, заданных номерами их точек данных, например 381 (насос центрального отопления), 1842 (перекидной клапан), 491 (циркуляционный насос). Декодирование найдено boonkerz в open3e-esp32.
-- Добавлен новый **DID 3737 `AllengraSensorOutdoorUnit` **: расход в контуре теплоносителя отопления, измеряемый на наружном блоке. Некоторые устройства возвращают 0 в DID 1043 `AllengraSensor` и вместо этого передают расход здесь; в описании DID 1043 теперь об этом сказано.
-- Ранее сырые **DID 2808 `InverterInternalPowerModuleTemperature` ** (датчик температуры с текущим, минимальным, максимальным и средним значениями и статусом датчика) и **DID 3119 `RefrigerantCircuitFourWayValveStatistical` ** (`Count` и `Duration` в с) декодированы по данным, полученным на Vitocal 200-A.
-- **Единицы измерения:** датчики давления **318 `WaterPressureSensor`, 322 `CompressorInletPressureSensor` и 325 `CompressorOutletPressureSensor` ** теперь показывают `bar` вместо `hPa`; значения всегда были в барах. Датчики температуры **3015, 3017, 3018 и 3019** получили единицу `°C`, **2626 `MaximumPowerElectricalHeater` ** и **3384 `ElectricalActivePowerConsumptionLimitationDefaultValue` ** получили единицу `W`, поле `Actual` у **381 `CentralHeatingPump` ** получило единицу `%`.
-- **Возможность записи:** кривые отопления контуров смесителя с 1 по 4 (**880-883 `Mixer…CircuitCentralHeatingCurve` **) изменились с режима только для чтения на чтение и запись; Vitocal 250-A принимает запись в них. Новые флаги вступят в силу при следующем сканировании точек данных.
+- **DID 1238 `AvailableActorSensorComponents` **: декодирован (ранее был raw) как список установленных на устройстве исполнительных механизмов и датчиков, заданный номерами их точек данных, например 381 (циркуляционный насос центрального отопления), 1842 (переключающий клапан), 491 (циркуляционный насос). Декодирование найдено boonkerz в open3e-esp32.
+- Добавлена новая **DID 3737 `AllengraSensorOutdoorUnit` **: расход в контуре теплоносителя отопления, измеряемый на наружном блоке. Некоторые устройства возвращают 0 в DID 1043 `AllengraSensor` и вместо этого передают расход здесь; описание DID 1043 теперь об этом сообщает.
+- Ранее raw-данные **DID 2808 `InverterInternalPowerModuleTemperature` ** (датчик температуры с текущим, минимальным, максимальным и средним значениями и статусом датчика) и **DID 3119 `RefrigerantCircuitFourWayValveStatistical` ** (`Count` и `Duration` в секундах) теперь декодированы по результатам измерений на Vitocal 200-A.
+- **Единицы измерения:** датчики давления **318 `WaterPressureSensor`, 322 `CompressorInletPressureSensor` и 325 `CompressorOutletPressureSensor` ** теперь показывают `bar` вместо `hPa`; значения всегда были в барах. Датчики температуры **3015, 3017, 3018 и 3019** получили единицу `°C`, **2626 `MaximumPowerElectricalHeater` ** и **3384 `ElectricalActivePowerConsumptionLimitationDefaultValue` ** - единицу `W`, поле `Actual` у **381 `CentralHeatingPump` ** - единицу `%`.
+- **Возможность записи:** кривые отопления смесительных контуров с 1 по 4 (**880–883 `Mixer…CircuitCentralHeatingCurve` **) переведены из только для чтения в доступные для записи; Vitocal 250-A принимает их запись. Новые флаги вступают в силу с следующим сканированием точек данных.
 
 **Перечисления (enums.js, v20261116)**
 
@@ -247,13 +262,13 @@ hash: u0QcBpayislxNg1hwgqzqsofXlBnT1SB/6+J15WjZAA=
 
 - В значения перечисления добавлены **новые устройства** .
 - **Устройства ZigBee** : декодировано `Hardware-Version` (ранее в сыром виде, в **40) `ZigBee*DeviceProperty` DID-ы** ) и устройство `ConnectionState` (ранее в сыром виде, в **80) `ZigBee*DeviceCurrentValues` определения** (как 57-байтовые, так и 68-байтовые варианты) с новым перечислением `ZigBeeConnectionStates` См. запрос на слияние № 402.
-- ** `OpStates` **: исправлено по issue #145 - предыдущее декодирование (взятое из старой версии приложения viGuide) было подтверждено как ошибочное на практике; новые значения сверены с двумя независимыми сообщениями (систематическое тестирование Philip-Wiege на Vitocal 250-A и наблюдение wangnick за значением 255 на неиспользуемых контурах отопления) и с данными текущего приложения viGuide
-- ** `Errors` **: расширен с 1098 до 1351 записи на основе каталога ошибок текущего приложения viGuide; исправлены две записи, которые ошибочно стояли на позициях 1095/1096 (`WallboxGeneralError`/`EebusConfigurationIncorrect`). Теперь они находятся на фактических позициях 65533/65534 вместе с двумя специальными значениями (`ViewedErrorList`/`ErrorHasBeenConfirmed`), которые раньше отображались там
-- Добавлены недостающие значения перечислений, найденные при сравнении с текущим приложением viGuide: ** `GasTypes` ** (+1: `BioGas`), ** `BusTypes` ** (+2: `PWM`, `IP`), ** `RemoteControls` ** (+5), ** `DigitalInputConfigurations` ** (+6), ** `PowerStates` ** (+1)
-- **DID 1718 `ElectricalEnergySystemConfiguration` **: оба ранее сырых байта декодированы как `InverterType` и `SystemType`, с новыми перечислениями `ElectricalEnergySystemInverterTypes` и `EnergyManagementControlUnitTypes` на основе сопоставления структуры из текущего приложения viGuide
-- Добавлены новые **DID 3369 `ElectricalActivePowerConsumptionLimitationSettings` ** (селектор режима ограничения нагрузки по §14a EnWG, новое перечисление `FourteenAConfigurationModes`) и **DID 3370 `ElectricalActivePowerConsumptionLimitationSettingsConfiguration` ** (сырая 4-байтовая битовая маска флагов поддержки для пяти режимов DID 3369), найденные в текущем приложении viGuide
-- **Vitoair FS 300 (VCU)**: добавлены варианты длиной 6 байт для **DID 1006/1007 `TargetQuickMode`/`CurrentQuickMode` ** и **DID 2605 `QuickModeRuntime` **, см. PR #398
-- **Vitoair FS 300 (VCU)**: ранее сырые **DID 2489 `FrostProtectionStatus`, 2493 `VentilationBypassPosition`, 2608 `FilterSettings`, 2759 `EnergyRecoveredCrossHeatExchanger`, 2946 `EnergyConsumptionElectricalPreHeater` ** декодированы, а также добавлены новые **DID 2846 `VentilationBypassDynamicVentilationLevel`, 3206 `FilterPercentageBlocked` **, см. PR #399
+- ** `OpStates` **: исправлено по issue #145 - прежнее декодирование (взятое из более старой версии приложения viGuide) на практике оказалось неверным; новые значения сверены с двумя независимыми сообщениями (систематическое тестирование Philip-Wiege на Vitocal 250-A и наблюдение wangnick значения 255 на неиспользуемых контурах отопления) и с данными текущего приложения viGuide
+- ** `Errors` **: расширено с 1098 до 1351 записи на основе каталога ошибок текущего приложения viGuide; исправлены две записи, ошибочно находившиеся на позициях 1095/1096 (`WallboxGeneralError`/`EebusConfigurationIncorrect`), теперь они стоят на своих настоящих позициях 65533/65534 вместе с двумя специальными значениями (`ViewedErrorList`/`ErrorHasBeenConfirmed`), которые отображались там раньше
+- Добавлены недостающие значения перечислений, выявленные при сравнении с текущим приложением viGuide: ** `GasTypes` ** (+1: `BioGas`), ** `BusTypes` ** (+2: `PWM`, `IP`), ** `RemoteControls` ** (+5), ** `DigitalInputConfigurations` ** (+6), ** `PowerStates` ** (+1)
+- **DID 1718 `ElectricalEnergySystemConfiguration` **: оба ранее необработанных байта теперь декодируются как `InverterType` и `SystemType`, добавлены новые перечисления `ElectricalEnergySystemInverterTypes` и `EnergyManagementControlUnitTypes` на основе структуры, используемой в текущем приложении viGuide
+- Добавлены новый **DID 3369 `ElectricalActivePowerConsumptionLimitationSettings` ** (селектор режима ограничения нагрузки по §14a EnWG, новое перечисление `FourteenAConfigurationModes`) и **DID 3370 `ElectricalActivePowerConsumptionLimitationSettingsConfiguration` ** (необработанная битовая маска поддерживаемых флагов из 4 байт для пяти режимов DID 3369), найденные в текущем приложении viGuide
+- **Vitoair FS 300 (VCU)**: добавлены 6-байтовые варианты для **DID 1006/1007 `TargetQuickMode`/`CurrentQuickMode` ** и **DID 2605 `QuickModeRuntime` **, см. PR #398
+- **Vitoair FS 300 (VCU)**: ранее необработанные **DID 2489 `FrostProtectionStatus`, 2493 `VentilationBypassPosition`, 2608 `FilterSettings`, 2759 `EnergyRecoveredCrossHeatExchanger`, 2946 `EnergyConsumptionElectricalPreHeater` ** теперь декодируются, а также добавлены новые **DID 2846 `VentilationBypassDynamicVentilationLevel`, 3206 `FilterPercentageBlocked` **, см. PR #399
 
 ### v1.2.0 (15.10.2026)
 

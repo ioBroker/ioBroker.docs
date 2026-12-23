@@ -35,6 +35,18 @@ If you want to support the work I would appreciate a small donation. This is 100
 use of the adapter. You find a link at the top.
 
 ## Changelog
+### 0.7.0 (2026-12-21)
+* (holomekc) Fixed: thermostats added later could end up without states and stopped the detection of all devices (#1137)
+* (holomekc) Starts even if the controller is not reachable, shows the connection in info.connection and syncs everything as soon as the controller is back
+* (holomekc) Stays up to date: new devices, rooms and renamed rooms are picked up while running, devices deleted in the Bosch app are removed
+* (holomekc) Faster start and event handling
+* (holomekc) New state BatteryLevel.lowBattery and value lists for many states
+* (holomekc) Writing false no longer triggers automations, climate schedules or muting of the water alarm
+* (holomekc) Fixed room humidity, open doors/windows, automations, backup and smaller errors
+
+### 0.6.4 (2026-12-20)
+* (holomekc) Update dependencies
+
 ### 0.6.3 (2026-05-15)
 
 * (holomekc) Migrate from yarn to npm
@@ -52,19 +64,7 @@ use of the adapter. You find a link at the top.
 * (holomekc) adapter post install step
 * Dependencies updated
 
-### 0.6.0
-
-* (holomekc) semantic-release
-* (holomekc) release
-* (holomekc) yarn
-* (holomekc) update dependencies and fix missing room bug
-* Dependencies updated
-
-### 0.5.2
-
-* Dependencies updated
-
-Older changelogs can be found there## License
+## License
 
 The MIT License (MIT)
 

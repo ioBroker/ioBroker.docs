@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"}}}
+chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"},"de/adapterref/iobroker.openepaperlink/13-examples.md":{"title":{"de":"Beispiele"},"content":"de/adapterref/iobroker.openepaperlink/13-examples.md"},"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md":{"title":{"de":"Tasten und LED"},"content":"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md"},"de/adapterref/iobroker.openepaperlink/15-pages.md":{"title":{"de":"Seiten"},"content":"de/adapterref/iobroker.openepaperlink/15-pages.md"},"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md":{"title":{"de":"Hinweis, Blockly und Etikettbild"},"content":"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md"}}}
 translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.openepaperlink/09-monitoring.md
 title: Мониторинг
-hash: pd8YIqoiziD2OPOI52IquW5gJbFJzFv4bJfzoiPxe1c=
+hash: HN2ou1rSlSq7Ilx7LF02wzJvaeiGKJP1lBQesvJo6uk=
 ---
 # наблюдение
 
@@ -15,10 +15,13 @@ hash: pd8YIqoiziD2OPOI52IquW5gJbFJzFv4bJfzoiPxe1c=
 
 - точка доступа аварийно завершает работу,
 - её радиомодуль остаётся офлайн,
-- ни одна метка больше не выходит на связь через точку доступа или
-- одна отдельная метка молчит.
+- адаптер Access Point недоступен,
+- на Access Point больше не отзывается ни одна метка,
+- одна метка молчит или
+- батарея метки разряжена.
 
-Настраивать ничего не нужно. Переключатели находятся на вкладке **Мониторинг** в настройках экземпляра.
+Настраивать ничего не нужно. Переключатели находятся на вкладке **Мониторинг** в настройках экземпляра. По желанию адаптер может сам отправлять уведомления через адаптер-оповещатель, например Telegram ([Собственные сообщения](#eigene-nachrichten)).
+Для каждой метки он оценивает, сколько ещё прослужит батарея ([Прогноз батареи](#batterie-prognose)), и проверяет радиосвязь ([Проверка радиосвязи](#funk-check)).
 
 ![Вкладка "Мониторинг"](../../../de/docs/images/de/monitoring.png)
 
@@ -37,11 +40,56 @@ hash: pd8YIqoiziD2OPOI52IquW5gJbFJzFv4bJfzoiPxe1c=
 | Точка доступа аварийно завершила работу (`apCrash`) | Точка доступа перезапустилась после сбоя.                                                 |
 | Радиомодуль не в сети (`apRadioDown`)               | Радиомодуль точки доступа не в сети дольше 10 мин.                                        |
 | Метка не выходит на связь (`tagNoCheckin`)          | Метка молчит, в то время как другие метки на той же точке доступа выходят на связь.       |
+| Батарея разряжена (`tagLowBattery`)                 | Напряжение метки ниже порога из вкладки **Соединение** (один раз за каждый случай).       |
+| Access Point недоступен (`apUnreachable`)           | Адаптер не может связаться с AP дольше заданного срока (по умолчанию 10 мин).             |
 | Изображение ИИ требует внимания (`aiImage`)         | См. [Изображение ИИ](/#/docs/adapterref/iobroker.openepaperlink/07-ai-picture.md#fehler). |
 
-Адаптер `notification-manager` может пересылать их, например в Telegram (область `openepaperlink`). Примечание:
-`notification-manager` удаляет уведомление из админки после пересылки, а `telegram` доставляет его только пользователям
-с включёнными системными уведомлениями; в противном случае оно теряется без ошибки.
+Адаптер `notification-manager` может переслать их, например в Telegram (область `openepaperlink`). Примечание:
+`notification-manager` удаляет сообщение из админки после пересылки, а `telegram` доставляет его только пользователям с включёнными системными сообщениями; в остальных случаях оно теряется без ошибки. Проще использовать собственную отправку адаптера (следующий раздел).
+
+## Собственные сообщения
+
+В разделе **Сообщения** на вкладке **Мониторинг** выберите **способ отправки**:
+
+- **Только уведомления ioBroker** (по умолчанию): как описано выше, адаптер ничего не отправляет наружу.
+- **Собственные сообщения через адаптер-оповещатель**: адаптер сам отправляет сообщения через экземпляр `telegram`, `pushover`, `signal-cmb`, `whatsapp-cmb`, `email`, `pushsafer` или `gotify`.
+
+![Раздел "Сообщения"](../../../de/docs/images/de/monitoring-messages.png)
+
+| Поле                                                          | Значение по умолчанию      | Значение                                                                                                                                                                    |
+| ------------------------------------------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Экземпляр оповещателя                                         | пустой                     | Экземпляр адаптера-оповещателя                                                                                                                                              |
+| Получатели                                                    | пустой                     | Формат адаптера-оповещателя; для Telegram - имя, имя пользователя только если экземпляр Telegram использует имена пользователей; пусто: все получатели адаптера-оповещателя |
+| Дополнительно уведомления ioBroker                            | вкл.                       | Колокольчик получает сообщения дальше                                                                                                                                       |
+| Батарея разряжена, метка не отзывается, проблемы Access Point | вкл.                       | События можно отключать по отдельности, в том числе для колокольчика                                                                                                        |
+| Снова на связи (только собственные сообщения)                 | вкл.                       | Одно сообщение, когда случай закончился                                                                                                                                     |
+| AP недоступен через (мин)                                     | 10                         | Срок для "AP недоступен", от 3 до 120                                                                                                                                       |
+| Не более сообщений в час                                      | 6                          | от 1 до 30                                                                                                                                                                  |
+| Задерживать сообщения о батарее ночью                         | включено, с 22:00 до 07:00 | Сообщения о батарее из ночного режима приходят по его окончании                                                                                                             |
+
+С помощью **Отправить тестовое сообщение** можно проверить экземпляр и получателей, в том числе до сохранения. Ниже указано количество текущих случаев.
+
+Регулировать:
+
+- **Одно сообщение на каждый случай** и, с **Снова на связи**, ещё одно, когда он закончился. Перезапуск адаптера ничего не повторяет. При включении собственной отправки и при новом получателе приходит одно общее сообщение с текущими случаями.
+- События за одну минуту отправляются вместе одним сообщением, не более 1000 символов. Если превышен лимит в час, они ждут следующего часа; после 24 сообщений за день до полуночи ничего не отправляется.
+- Если метка или AP за день пропадает и появляется более трёх раз, до следующего дня она сообщает только в колокольчик.
+- **AP недоступен** приходит по истечении срока, а не при ночной перезагрузке AP (примерно 1 мин). Пока AP недоступен, отдельные сообщения его меток не приходят.
+- **Батарея разряжена** считается закончившейся, если напряжение 48 ч подряд не ниже порога на 0,1 В или больше, либо сразу после замены батареи. Метки, которые передают напряжение ступенями (M2), измеряют максимум "не ниже 2,6 В"; для них мониторинг использует порог не выше 2,55 В.
+- Сообщения называют метку по имени, а без имени - по MAC. IP-адреса и имена хостов в них никогда не указываются. AP без собственного ключа (ключ из адреса) называется в них по его строке в списке AP, например "AP 1".
+- Если адаптер-оповещатель не работает, сообщение ждёт до 15 мин. Если он его отклоняет, адаптер предупреждает один раз в час в журнале и не повторяет попытку.
+
+Примеры:
+
+```
+Etikett Pinnwand (AP nord): Batterie schwach, 2,35 V (Grenze 2,4 V). Bald wechseln.
+AP nord: nicht erreichbar seit 14:02.
+Wieder da: AP nord wieder erreichbar (nach 12 min).
+```
+
+При `notification-manager` и включённых **Дополнительно уведомления ioBroker** сообщения приходят дважды. В разделе появится подсказка: отключите колокольчик или `notification-manager` для области `openepaperlink`.
+
+Числа также доступны в состояниях: `info.monitorOpen` (текущие случаи), `info.monitorSentToday` (сообщений сегодня), `info.monitorLastMessage` (время и текст последнего сообщения, без получателя).
 
 ## Ни одна метка не выходит на связь через точку доступа
 
@@ -63,6 +111,47 @@ hash: pd8YIqoiziD2OPOI52IquW5gJbFJzFv4bJfzoiPxe1c=
 метка привязана к другой точке доступа.
 
 Значение -1 в поле "Предупреждать, если ни одна метка на точке доступа не выходит на связь" отключает оба предупреждения (о точке доступа и об отдельной метке). Значение в минутах заменяет только автоматический запас времени для предупреждения о точке доступа; предупреждение об отдельной метке остаётся при 60 мин.
+
+## Прогноз батареи
+
+Адаптер записывает для каждой метки одно значение в день: напряжение на конец дня, минимальное и максимальное напряжение, температуру и сигнал. Учитываются только сообщения, которые метка передала напрямую AP. Запись хранится в папке данных экземпляра (`iobroker-data/openepaperlink.0/monitor/`, для каждой метки не более 400 дней и 64 КиБ) и удаляется вместе с меткой.
+
+Результат находится в диалоге метки в разделе **Батарея и связь**, на карточке в строке **Прогноз** ("примерно 5 мес." или "заменить") и в `tags.<MAC>.status.batteryForecast*`.
+
+![Раздел "Батарея и связь"](../../../de/docs/images/de/battery-radio.png)
+
+Как адаптер считает:
+
+- По дневным значениям за последние 90 дней (Тейл-Сен, медиана всех попарных наклонов) с диапазоном, который с вероятностью 80 % содержит истинный наклон. Время до 2,2 В и есть прогноз, например "Хватит примерно на 5 месяцев (от 3 до 9)".
+- Дни, у которых минимальная температура более чем на 5 °C ниже медианы, не учитываются: холод временно снижает напряжение.
+- Число появляется только после 28 дней с как минимум 14 дневными значениями, то есть не раньше чем через четыре недели после обновления. До этого выводится "нет данных, мало истории".
+- Замена **батарейки** — это перезапуск метки с напряжением хотя бы на 0,1 В выше. После этого прогноз начинается заново. Если напряжение растёт без перезапуска (восстановление после холода), диалог показывает только «возможная замена».
+- Прямая занижает крутой конец разряда элементов. Нижнее значение диапазона важнее.
+
+По типам:
+
+| Тип                        | Что сообщает метка                                             | Реклама                                                                               |
+| -------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| M3 (nRF) и BLE             | Напряжение в мВ, измеренное без нагрузки                       | Число с диапазоном и пометкой «измерено без нагрузки, конец часто наступает внезапно» |
+| Chroma                     | Напряжение в мВ; ниже примерно 2,65 В — значение под нагрузкой | Число с диапазоном выше 2,65 В; ниже — «батарея на границе»                           |
+| M2 со ступенями напряжения | только шесть ступеней от 2,15 до 2,6 В                         | Текст ступени, без числа                                                              |
+| M2 с UC8151                | только «хорошо» (3,0 В) или «слабо» (2,1 В)                    | «Батарея хорошая» или «Батарея слабая»                                                |
+
+**Почему у M2 нет числа:** эти метки сообщают только ступени, и почти весь срок службы показывается «не менее 2,6 В». Между первой ступенью ниже и отказом часто проходит всего несколько дней, потому что напряжение элемента в конце резко падает. Прямая по ступеням поэтому ничего не говорит. Тексты: 2,6 В — «не менее 2,6 В, признаков близкого конца нет»; 2,55 и 2,45 В — «последняя фаза, приготовьте замену»; 2,35 и 2,25 В — «скоро заменить»; 2,15 В — «заменить сейчас».
+
+Конечное напряжение 2,2 В для Chroma взято из вики OpenEPaperLink; для M3 и BLE это допущение (тот же элемент).
+
+**Резервная копия:** резервная копия ioBroker (`iobroker backup`, так же как резервная копия ioBroker от `backitup`) не включает папку данных экземпляра. После восстановления прогноз начинается заново, а мониторинг один раз заново отправляет текущие события батарей в колокольчик.
+
+## Проверка радиосвязи
+
+Значение `RSSI` измеряет сама метка, если её слышит AP. Проверка радиосвязи берёт для каждого дня медиану сообщений (только дни с минимум 12 сообщениями):
+
+- **плохо доступна**, если медиана минимум в 3 из последних 7 дней ниже -85 dBm,
+- снова **хорошо**, если ниже порога не более 1 дня и медиана за 7 дней составляет минимум -82 dBm,
+- **нет данных** при меньше чем 3 пригодных днях.
+
+Граница -85 dBm совпадает с подсказкой «weak signal» в веб-интерфейсе AP и не является измеренной связью с отказами; для Chroma (суб-ГГц) шкала не проверена. Результат: `tags.<MAC>.status.signalCheck`, `weakSignal`, `rssiMedian`, в диалоге и на карте как «радио слабое». Для этого нет отдельного сообщения. Помощь: другой AP или другое место; AP меняется в диалоге метки в поле **Передающий AP**.
 
 ## Перезапуски и аварийные завершения
 

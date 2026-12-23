@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/buttons.md
 title: Кнопки
-hash: HbF+U1rQaxBPgoiOPxQE0er8o94TYgeOZJOW+UbWDRc=
+hash: /RL33oUb8aJTbgWwY3WcAaWoIhUx5j5d9I2ejQbIitY=
 ---
 # Кнопки
 
@@ -62,6 +62,14 @@ hash: HbF+U1rQaxBPgoiOPxQE0er8o94TYgeOZJOW+UbWDRc=
 
 - _Основной цвет_ имеет приоритет _над фоном_ ; _активный фон_ имеет приоритет.
 - _Вторичный цвет_ переопределяет _цвет изображения_ (и цвет метки, если он не задан).
+
+**Пресеты** (см. [Использование пресета](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Стандартный** – возврат к стилю и размерам по умолчанию.
+- **Тонкий** – заливка без тени; в Material 3 мягкий вторичный цвет.
+- **С контуром** – только контур, без заливки.
+- **Только текст** – без контура и заливки; для кнопок на карточке.
+- **Большой** – крупнее значок и текст; требуется высота около 40 px.
 
 ## Только для чтения, блокировка и PIN-код
 

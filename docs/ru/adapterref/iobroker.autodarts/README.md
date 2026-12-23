@@ -3,18 +3,18 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.autodarts/README.md
 title: Адаптер ioBroker для AUTODARTS
-hash: R9zbxsnz1nlG6J8F0QOmnWWRkNovqzE8/WFEYQWHCv8=
+hash: FhO7sHZTuTo+/ZwnlsvsLpZKW9GPMQt4BoyW+SpXbP0=
 ---
 ![Логотип](../../../en/adapterref/iobroker.autodarts/admin/autodarts.svg)
 
 ![Количество установок](https://iobroker.live/badges/autodarts-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/autodarts-stable.svg)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/autodarts-stable.svg)
 ![Версия NPM](https://nodei.co/npm/iobroker.autodarts.svg?style=shields&data=v,u,d&color=orange)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.autodarts.svg)
 ![СООБЩЕСТВО](https://img.shields.io/badge/community%20-ioBroker%20|%20forum-blue.svg)
 ![ОБСЛУЖИВАЮЩИЙ](https://img.shields.io/badge/maintainer-skvarel%20@%20inventwo-yellowgreen.svg)
-![ИИ](https://img.shields.io/badge/ai%20assisted-cursor-blue.svg)
-![Пожертвование через PayPal](https://img.shields.io/badge/paypal-donate%20|%20spenden-green.svg)
+![AI](https://img.shields.io/badge/ai%20assisted-cursor-blue.svg)
+![Paypal Donation](https://img.shields.io/badge/paypal-donate%20|%20spenden-green.svg)
 
 # Адаптер ioBroker для AUTODARTS
 
@@ -48,44 +48,46 @@ hash: R9zbxsnz1nlG6J8F0QOmnWWRkNovqzE8/WFEYQWHCv8=
 
 ### Состояние игры и броски
 
-- ** `visit.score` ** : Общий балл за последний полный визит (3 броска)
-- ** `throw.current` ** Числовой результат последнего брошенного дротика
-- ** `trigger.isTriple` ** : Логический флаг для тройных попаданий в пределах настраиваемого диапазона сегментов (по умолчанию: 1–20)
-- ** `trigger.isDouble` ** Логический флаг, указывающий только на двойные попадания (все сегменты).
-- ** `trigger.isBullseye` ** Логический флаг, указывающий только на попадание в цель.
-- ** `trigger.isMiss` ** Логический флаг, который принимает значение true, если дротик не попадает ни в один допустимый сегмент для набора очков (чистый промах, нет очков).
+- ** `visit.score` **: Общая сумма очков за последний завершенный подход (3 дротика)
+- ** `throw.current` **: Числовое значение очков последнего брошенного дротика
+- ** `trigger.isTriple` **: Логический флаг попаданий в тройные сегменты в настраиваемом диапазоне сегментов (по умолчанию: 1-20)
+- ** `trigger.isDouble` **: Логический флаг только для попаданий в двойные сегменты (все сегменты)
+- ** `trigger.isBullseye` **: Логический флаг только для попаданий в бычий глаз
+- ** `trigger.isMiss` **: Логический флаг, который равен true, когда дротик не попадает ни в один допустимый сегмент для подсчета очков (чистый промах, без очков)
 
 ### Статус доски
 
-- ** `status.boardStatus` ** Индикатор состояния события на плате (например) `"Stopped"`, `"Calibration finished"`, `"Started"`).
-- ** `status.trafficLightColor` ** : HEX-код цвета текущего состояния платы
-- ** `status.trafficLightState` ** Индикатор состояния
+- ** `online` **: Доска доступна (`indicator.reachable`, сохранено для совместимости)
+- ** `unreachable` **: Доска недоступна, логическая инверсия `online` (`indicator.maintenance.unreach`, для typedetector / vis / iot)
+- ** `status.boardStatus` **: Индикатор статуса события доски (например, `"Stopped"`, `"Calibration finished"`, `"Started"`).
+- ** `status.trafficLightColor` **: HEX-цвет текущего статуса доски
+- ** `status.trafficLightState` **: Индикатор статуса
   - `green` = Игрок может бросать
   - `yellow` = Удалите дротики
   - `red` = Плата недоступна/ошибка
 
 ### Информация о системе
 
-- ** `system.software.*` ** : Версии Autodarts (boardVersion, desktopVersion), сведения об ОС и платформе
-- ** `system.hardware.*` ** : модель процессора, архитектура ядра, имя хоста
-- ** `system.cams.cam0/1/2` ** : Конфигурация камеры (ширина, высота, частота кадров) в формате JSON
-- ** `system.cams.calibrate` ** Кнопка для запуска автоматической калибровки камеры через локальный API менеджера платы. `POST /api/config/calibration/auto` Использует IP-адрес и **порт** **платы** из настроек (работает в локальном и облачном режимах, если...). `:3180` доступен).
+- ** `system.software.*` **: Версии Autodarts (boardVersion, desktopVersion), сведения об ОС и платформе
+- ** `system.hardware.*` **: Модель процессора, архитектура ядра, имя хоста
+- ** `system.cams.cam0/1/2` **: Конфигурация камеры (ширина, высота, fps) в формате JSON
+- ** `system.cams.calibrate` **: Кнопка запуска автоматической калибровки камеры через локальный API Board Manager (`POST /api/config/calibration/auto`). Использует **Board host/IP** и **Port** из Options (работает в локальном и облачном режиме, если `:3180` доступен).
 
 ### Управление оборудованием
 
-- ** `system.hardware.light` ** : Подсветка панели управления (двунаправленная, с внешними индикаторами состояния)
-- ** `system.hardware.power` ** : Управление питанием платы (двунаправленное с внешними состояниями)
+- ** `system.hardware.light` **: Управление подсветкой доски (двунаправленное, с внешними состояниями)
+- ** `system.hardware.power` **: Управление питанием доски (двунаправленное, с внешними состояниями)
 
 ### Конфигурация во время выполнения
 
-- ** `config.tripleMinScore/tripleMaxScore` ** : Настройте пороговые значения тройного срабатывания во время выполнения.
-- ** `config.triggerResetSec` ** : Время автоматического сброса для тройных/двойных/точечных/промахов
+- ** `config.tripleMinScore/tripleMaxScore` **: Настройка пороговых значений срабатывания тройного сегмента во время работы
+- ** `config.triggerResetSec` **: Время автоматического сброса флагов тройного и двойного попадания, бычьего глаза и промаха
 
 ### Интеграция инструментов и дополнений
 
-- ** `tools.RAW` ** : Состояние ввода, используемое для получения событий от браузерных инструментов (например, busted, gameon, gameshot, 180, matchshot, takeout).
-- ** `trigger.is180/isBusted/isGameon/isGameshot/isMatchshot/isTakeout` ** Флаги запуска, доступные только для чтения, устанавливаются при получении соответствующих событий. `tools.RAW`.
-- ** `tools.config.url*` ** : Предварительно сгенерированные HTTP-адреса (простые вызовы API), которые можно скопировать в расширение Tools for Autodarts для браузера.
+- ** `tools.RAW` **: Входное состояние для получения событий из браузерных инструментов (например, busted, gameon, gameshot, 180, matchshot, takeout).
+- ** `trigger.is180/isBusted/isGameon/isGameshot/isMatchshot/isTakeout` **: Флаги-триггеры только для чтения, которые устанавливаются при получении соответствующих событий через `tools.RAW`.
+- ** `tools.config.url*` **: Заранее сформированные HTTP-URL (вызовы simple-api), которые можно скопировать в расширение браузера Tools for Autodarts.
 
 ## Что этот адаптер НЕ делает
 
@@ -165,22 +167,23 @@ hash: R9zbxsnz1nlG6J8F0QOmnWWRkNovqzE8/WFEYQWHCv8=
 - Этот адаптер предназначен для работы только с вашей собственной мишенью для дартса.
 
 ## Changelog
+<!--
+    ### **WORK IN PROGRESS**
+-->
+### 1.3.1 (2026-12-21)
+- (skvarel) Raised minimum js-controller dependency to 7.0.7
+
+### 1.3.0 (2026-12-21)
+- (skvarel) Created missing `info` channel above `info.connection`
+
+### 1.2.1 (2026-12-14)
+- (skvarel) Added `unreachable` state with role `indicator.maintenance.unreach` as inverse of `online` (fixes #117)
+
 ### 1.2.0 (2026-10-15)
 - (skvarel) Added `system.cams.calibrate` button to start auto camera calibration via local Board Manager API
 
 ### 1.1.1 (2026-10-03)
 - (skvarel) Listed cloudPassword in protectedNative and replaced plain setTimeout in tools pulse helper (fixes #94)
-
-### 1.1.0 (2026-09-26)
-- (skvarel) Documented Autodarts v2 incompatibility for local throw detection
-- (skvarel) Added optional cloud connection mode for Autodarts v2 throw events
-- (skvarel) Documented how to find the Autodarts board ID for cloud / v2 setup
-
-### 1.0.12 (2026-06-28)
-- (skvarel) Fixed admin i18n labels flagged as untranslated by the repository checker (fixes #67)
-
-### 1.0.11 (2026-06-10)
-- (skvarel) Added meta object types for adapter and instance namespace
 
 ## License
 MIT License

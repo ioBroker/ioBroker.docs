@@ -4,23 +4,23 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.heatingcontrol/README.md
 title: ioBroker.HeatingControl
-hash: plYMiskmU8DrFQSJcV0aIEcGLEinB7gUZpFBUx2pZV8=
+hash: NUkDcimo3S+d7RU/TuWikeXYzwR0woGjPZDikQNPZmw=
 ---
 ![Logo](../../../en/adapterref/iobroker.heatingcontrol/admin/heatingcontrol.png)
 
-![Anzahl der Installationen](http://iobroker.live/badges/heatingcontrol-stable.svg)
+![Anzahl der Installationen](https://iobroker.live/badges/heatingcontrol-stable.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.heatingcontrol.svg)
-![NPM-Version](http://img.shields.io/npm/v/iobroker.heatingcontrol.svg)
+![NPM-Version](https://img.shields.io/npm/v/iobroker.heatingcontrol.svg)
 ![Bekannte Schwachstellen](https://snyk.io/test/github/rg-engineering/ioBroker.heatingcontrol/badge.svg)
 ![GitHub Actions](https://github.com/rg-engineering/ioBroker.heatingcontrol/workflows/Test%20and%20Release/badge.svg)
 ![NPM](https://nodei.co/npm/iobroker.heatingcontrol.png?downloads=true)
 ![node-lts](https://img.shields.io/node/v-lts/iobroker.heatingcontrol?style=flat-square)
 ![Libraries.io-Abhängigkeitsstatus für die neueste Version](https://img.shields.io/librariesio/release/npm/iobroker.heatingcontrol?label=npm%20dependencies&style=flat-square)
 ![GitHub](https://img.shields.io/github/license/rg-engineering/ioBroker.heatingcontrol?style=flat-square)
-![GitHub-Repository-Größe](https://img.shields.io/github/repo-size/rg-engineering/ioBroker.heatingcontrol?logo=github&style=flat-square)
+![GitHub repo size](https://img.shields.io/github/repo-size/rg-engineering/ioBroker.heatingcontrol?logo=github&style=flat-square)
 ![GitHub-Commit-Aktivität](https://img.shields.io/github/commit-activity/m/rg-engineering/ioBroker.heatingcontrol?logo=github&style=flat-square)
-![Letzter Commit auf GitHub](https://img.shields.io/github/last-commit/rg-engineering/ioBroker.heatingcontrol?logo=github&style=flat-square)
-![GitHub-Probleme](https://img.shields.io/github/issues/rg-engineering/ioBroker.heatingcontrol?logo=github&style=flat-square)
+![GitHub last commit](https://img.shields.io/github/last-commit/rg-engineering/ioBroker.heatingcontrol?logo=github&style=flat-square)
+![GitHub-Issues](https://img.shields.io/github/issues/rg-engineering/ioBroker.heatingcontrol?logo=github&style=flat-square)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/heatingcontrol/svg-badge.svg)
 
 # ioBroker.HeatingControl
@@ -223,6 +223,11 @@ zu tun
 
 Sobald die Sperrzeit des Energieversorgers erreicht ist, werden alle Aktoren abgeschaltet und nach Ablauf der Sperrzeit wieder eingeschaltet. Der Status ändert sich zu „EVU Sperrzeit“ / „Stromunterbrechung“. Ziel: Gezieltes Ab- und Wiedereinschalten der elektrischen Heizungen, um die Belastung der Schütze und die Einschaltströme zu minimieren. Konfiguration: Start- und Endzeit der EVU-Sperrzeit; mehrere Zeiträume können konfiguriert werden.
 
+## Nachrichten für Skripte und KI-Agenten
+
+Die Nachricht `help` (`sendTo("heatingcontrol.0", "help", {}, result => ...)`) liefert eine Beschreibung des Adapters, seiner Profile, Zustände und Nachrichten (`saveProfile`, `loadProfile`...), verfasst für KI-Agenten (z. B. pi-agent) und Skriptautoren.
+Die Antwort `{ help, commands }` listet außerdem alle Befehle auf, jeweils mit `write: true`, sofern sie etwas ändern.
+
 ## Probleme und Funktionswünsche
 
 - Falls Sie auf Fehler stoßen oder Funktionswünsche für diesen Adapter haben, erstellen Sie bitte ein Issue im GitHub-Issue-Bereich des Adapters auf [GitHub](https://github.com/rg-engineering/ioBroker.heatingcontrol/issues) . Wir freuen uns über jedes Feedback, das zur Verbesserung des Adapters beiträgt.
@@ -245,6 +250,10 @@ Wenn der Adapter abstürzt oder ein anderer Codefehler auftritt, wird diese Fehl
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 --->
+### **WORK IN PROGRESS**
+* (GermanBluefox) Added the message "help": a description of the profiles, states and all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
+* (GermanBluefox) Fixed: the messages "listRooms" and "listFunctions" now answer (with an error, they are no longer implemented) and "Test" answers, so the sender no longer waits forever
+
 ### 3.3.1 (2026-09-12)
 * (René) dependencies updated
 * (GermanBluefox) readme updated

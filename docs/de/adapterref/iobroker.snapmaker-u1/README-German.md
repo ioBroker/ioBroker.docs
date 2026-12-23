@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.snapmaker-u1/README-German.md
 title: ioBroker.snapmaker-u1
-hash: BEdxNeqd8H9ymD8YT0SECvflm8DJrblrcYeEa8YeelQ=
+hash: a9ktWJ4DyeHr93ouWS5P2Nf8tYbkLGODd6j/100ZLP8=
 ---
 ![Logo](../../../en/adapterref/iobroker.snapmaker-u1/admin/snapmaker-u1.png)
 
@@ -19,6 +19,8 @@ Deutscher ioBroker-Adapter zur lokalen Überwachung eines [Snapmaker U1](https:/
 
 > **Frühe Entwicklungsversion:** Steuerfunktionen sind nur für den ausdrücklich gewählten Modus **PAXX12** vorgesehen. Die Original-Firmware wurde für Steuerbefehle nicht validiert. Den Drucker während jeder Steuerung beaufsichtigen.
 
+> **Sicherheitshinweis:** Manuelle X/Y/Z-Fahrten und Referenzfahrten (einschließlich Home All) wurden entfernt. Beim Test konnte das Druckbett bei einer manuellen Z-Fahrt am Druckkopf anschlagen. Gemeldete Koordinaten und Verfahrgrenzen garantieren keinen sicheren Abstand. Positionsanzeige und Druckauftragssteuerung bleiben verfügbar.
+
 ## Funktionen
 
 - Lokale Moonraker-Verbindung über konfigurierbaren Host und Port (Standard: `7125`).
@@ -29,7 +31,7 @@ Deutscher ioBroker-Adapter zur lokalen Überwachung eines [Snapmaker U1](https:/
 - Kameraerkennung und Druckvorschau-URL. Die ETA bleibt auch bei deaktivierter Vorschau verfügbar.
 - Automatisch erkannte, schreibgeschützte Lüfter-/RPM- und Temperatursensorwerte unter `printer.fans.*` und `printer.sensors.*` Die
 - AFC-/Spoolman-Status und Lane-Metadaten via Moonraker; native Spoolman-API für Restgewichte und Warnungen unter `snapmaker-u1.N.spoolman`.
-- Abgesicherte Home-, Jog-, Druck-, Toolhead- und Extrusionssteuerung für PAXX12.
+- Abgesicherte Druck-, Toolhead- und Extrusionssteuerung für PAXX12.
 
 ## Kameras, Vorschau und Lüfter
 
@@ -39,20 +41,26 @@ Mit **Kameras erkennen und auswählen** werden aktive Moonraker-Kameras ausgeles
 
 Die Deckellüfter werden über `printer.cover.circulation.speed` und `printer.cover.exhaust.speed` gesteuert. Einen Prozentwert 0–100 mit `ack=false` schreiben. Befehle sind serialisiert und ungültige Werte werden abgelehnt.
 
+## Druckraumbeleuchtung
+
+Wenn Klipper bereit ist und `led cavity_led` meldet, zeigt `printer.light.available` die Verfügbarkeit und `printer.light.on` den gemeldeten Weißkanal. Über `printer.light.set` kann mit einem booleschen Wert und `ack=false` ein- oder ausgeschaltet werden. Vor jedem Befehl prüft der Adapter Bereitschaft, vorhandenes Licht und Status; anschließend überprüft er die Rückmeldung. Fehler stehen unter `printer.light.lastError`. Die Funktion erfordert den PAXX12-Modus. Ein- und Ausschalten sowie die Statusrückmeldung wurden an einem PAXX12-Snapmaker U1 über VIS 1 und VIS 2 praktisch geprüft.
+
 ## PAXX12-Sicherheit
 
-Zum Aktivieren der Steuerung den **Firmware-Modus** auf **PAXX12-Firmware** setzen. `auto` und `original` Lehnen Sie sich bewusst alle Home-, Jog- und Drucksteuerungsanfragen ab.
+Zum Aktivieren der Steuerung den **Firmware-Modus** auf **PAXX12-Firmware** setzen. `auto` und `original` lehnen bewusst alle Drucksteuerungsanfragen ab.
 
 Jede Anfrage holt zunächst einen frischen Moonraker-Status und durchläuft eine Sicherheitsprüfung. Der Adapter sendet ausschließlich feste, intern erzeugte Klipper-Befehle; Es gibt keinen frei beschreibbaren G-Code-Datenpunkt.
 
-- `printer.control.home.all`, `.x`, `.y` und `.z` verwenden `G28` und sind nur im Leerlauf erlaubt.
-- Jog-Befehle sind auf **0,1–25 mm** bei **1–100 mm/s** begrenzt. Sie verlangen referenzierte Achsen und gültige Moonraker-Achsgrenzen.
 - `Pause` ist nur beim Drucken, `Resume` nur bei Pause und `Cancel` nur beim Drucken oder bei Pause verfügbar.
 - Fehler und abgelehnte Anfragen stehen in `printer.control.lastError` Die
 
 Für Toolheads erkennt der Adapter die tatsächlichen Klipper-Objekte und sichere Laufzeitgrenzen. Bei vorhandenen PAXX12-AFC-Lite-Makros werden ausschließlich PAXX12-AFC-Lite-Makros verwendet `CHANGE_TOOL LANE=E0` bis `E3` und `LANE_UNLOAD LANE=E0` bis `E3` verwendet. Einzelne Solltemperaturen und manuelle Extrusion werden zusätzlich gegen Live-Temperatur, Extruderstatus und gemeldete Grenzen geprüft. Eine Parkfunktion bleibt deaktiviert, bis ein sicheres U1-/PAXX12-Parkmakro validiert ist.
 
 Die Makros werden anhand [der PAXX12-AFC-Lite-Konfiguration](https://github.com/paxx12-snapmaker-u1/SnapmakerU1-Extended-Firmware/blob/main/overlays/firmware-extended/31-feature-afc-lite/root/usr/local/share/firmware-config/tweaks/klipper/afc.cfg) überprüft. Die Daten werden über Moonrakers [Printer-Object-Endpunkte](https://moonraker.readthedocs.io/en/latest/external_api/printer/) abgefragt; Temperaturbefehle basieren auf Klippers [G-Code-Dokumentation](https://www.klipper3d.org/G-Codes.html) .
+
+## Druckhistorie
+
+Der schreibgeschützte Datenpunkt `printer.history.jobs` enthält bis zu zehn Einträge aus dem optionalen [Moonraker-Druckverlauf](https://moonraker.readthedocs.io/en/latest/external_api/history/). Er wird etwa alle 30 Sekunden aktualisiert; der Adapter legt keinen eigenen Verlauf an. Jeder Eintrag enthält ID, Dateiname, Ergebnis und gemeldete Dauer. Bei aktivierter Druckvorschau wird auch ein Vorschaubild ausgegeben, wenn die ursprüngliche Datei noch vorhanden ist und passende Metadaten vorliegen. Eine leere Historie ist `[]`; ist der Verlauf nicht verfügbar, bleibt der Wert leer.
 
 ## Konfiguration
 
@@ -107,7 +115,26 @@ Ein veröffentlichter GitHub-Release ist nur gültig, wenn sein Tag zur Version 
 
 Snapmaker und U1 sind Marken ihrer jeweiligen Inhaber. Dies ist ein unabhängiges Community-Projekt und weder mit Snapmaker verbunden noch von Snapmaker unterstützt.
 
+Bei fehlender Druckerverbindung werden schreibgeschützte Live-Messwerte auf `null` mit ioBroker-Qualität `0x42` (Gerät nicht verbunden) gesetzt. Nach Wiederverbindung erscheinen neue Messwerte. Historische Daten und schreibbare Steuerungen einschließlich der beiden kombinierten Lüftergeschwindigkeits-Datenpunkte bleiben erhalten. Skripte müssen bei Live-Werten `null` berücksichtigen.
+
 ## Änderungsprotokoll
+
+### 0.0.20 (2026-12-21)
+
+- Live-Messwerte bei Verbindungsverlust als nicht verfügbar markieren und nach Wiederverbindung aktualisieren.
+
+### 0.0.19 (2026-12-20)
+
+- Erkannte Druckraumbeleuchtung anzeigen und ein- oder ausschalten (PAXX12).
+
+### 0.0.18 (2026-12-18)
+
+- Repository-Metadaten und Copyright-Hinweis in der README korrigiert.
+- Indirekte Abhängigkeiten für Entwicklung und CI aktualisiert.
+
+### 0.0.17 (2026-12-16)
+
+- Schreibgeschützte Historie für bis zu zehn Moonraker-Drucke mit Ergebnis, Dauer und optionalem Vorschaubild.
 
 ### 0.0.14 (2026-11-24)
 

@@ -32,6 +32,9 @@ For more details and for information how to disable the error reporting see [Sen
 ## Adapter Settings
 ![Adapter](img/settings.png)
 
+### credential
+User name and password of the broker can also come from the central credential storage of the admin (`Settings` -> `Credentials`): select a credential with login and password in the field "Credential". User name and password of the instance are then not used. The same credential can be used by several adapters, e.g. by the broker of the `mqtt` adapter and by this client. When the selected credential is changed, deleted or created later, the instance restarts.
+
 ### on connect topic and message
 The ```on connect message``` is published to the ```on connect topic``` every time the client connects or reconnects to the server.
 
@@ -112,6 +115,10 @@ If two state-IDs derive to the same topic (e.g. `a#b` and `a+b`), a warning is l
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+* (@Brainbug01) Added: user name and password can be selected from the central credential storage of the admin (`Settings` -> `Credentials`) (#611)
+* (@Brainbug01) Adapter requires admin >= 7.9.0 now (the first version with the credential storage)
+
 ### 4.1.2 (2026-11-30)
 * (@GermanBluefox) Version 4.1.1 was not published, because its integration tests failed with js-controller 8. This version contains its changes (`@iobroker/testing` 6.3.4)
 

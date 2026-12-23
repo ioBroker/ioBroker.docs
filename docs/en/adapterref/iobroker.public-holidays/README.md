@@ -211,7 +211,7 @@ Error reporting via Sentry is active by default; what it sends and how to switch
     ### **WORK IN PROGRESS**
 -->
 
-### 0.20.0 (2026-10-02)
+### 0.20.0 (2026-10-02) — stable
 
 - Changed: While a holiday lasting several days is running, the next holiday is its next day (day 2, day 3 …) instead of the following holiday.
 

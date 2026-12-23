@@ -118,29 +118,6 @@ zum Beispiel
   },
 ```
 
-### Verfügbare Updates
-Mit der Option **Verfügbare Updates abfragen** liest der Adapter die verfügbaren Paket-Updates (apt) jedes Nodes, der online ist.
-Das geschieht in der ersten Abfrage nach dem Start und danach im eingestellten Intervall (Standard 60 Minuten, mindestens 10 Minuten).
-
-Die separate Option **Auf neue Kernel-Versionen prüfen** prüft alle Nodes beim Start und danach alle 60 Minuten.
-`info.newUpdate` enthält die verfügbare Proxmox-Kernel-Paketversion oder eine leere Zeichenkette, wenn kein Update
-verfügbar ist. Bei unterschiedlichen Versionen werden diese durch Kommas getrennt. Ist ein Node offline oder schlägt
-eine Anfrage fehl, bleibt der letzte Wert erhalten. Das Abschalten der Option leert den Wert.
-Die Prüfung benötigt `Sys.Audit` und liest die vorhandene Paketliste, ohne sie zu aktualisieren oder Updates zu installieren.
-
-| State | Beschreibung |
-| --- | --- |
-| `node_<name>.updates.count` | Anzahl der verfügbaren Updates |
-| `node_<name>.updates.list` | Die Updates als JSON, zum Beispiel `[{"package": "pve-manager", "oldVersion": "9.0.1", "version": "9.0.2", "origin": "Proxmox"}]` |
-| `node_<name>.updates.refresh` | Button: aktualisiert die Paketliste des Nodes (wie `apt-get update`) und liest die Updates neu |
-
-Proxmox aktualisiert die Paketliste selbst einmal am Tag. Den Button braucht es nur, wenn neue Updates sofort erscheinen sollen.
-Im Device Manager stehen die Updates in den Details eines Nodes.
-
-Benötigte Rechte des Proxmox-Benutzers auf `/nodes/<name>`: `Sys.Audit` zum Lesen, `Sys.Modify` für den Button.
-
-Erkannt werden nur die Updates des Proxmox-Hosts. Was in einem Container oder einer VM installiert ist, liefert die Proxmox-API nicht.
-
 ## vis-2-Widget
 
 Der Widget-Satz „Proxmox“ enthält ein Widget für eine VM oder einen Container. Wähle die Maschine aus der Liste aus. Das Widget zeigt Zustand, Laufzeit, CPU und RAM und hat Tasten zum Starten und Stoppen.
@@ -184,6 +161,7 @@ Erscheinen die neuen Widgets nach einem Update des Adapters nicht, hilft `iobrok
 - (bluefox) Added the widgets "Proxmox VM or container" and "Proxmox node" for the devices adapter and as web components for Aura and other UIs
 - (bluefox) Added a notice about the changed object IDs for users updating from 2.x (#717)
 - (bluefox) Added `declareUsedResources: false`, so js-controller 8 no longer registers the Proxmox API port as a port used by the adapter (#730)
+- (Brainbug01) Filled the `smart` state of SATA disks with a tab-separated table of their SMART attributes (ID, name, value, worst, threshold, fail, raw). Before, only NVMe and SAS disks got this state
 
 ### 3.0.0 (2026-11-08)
 - (copilot) Adapter requires node.js >= 22.19.0 now

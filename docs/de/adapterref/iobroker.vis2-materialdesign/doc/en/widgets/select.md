@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/select.md
 title: Auswählen und Autovervollständigen
-hash: YpdxWXbENCAhP+3Xn528+sJVCm77gzt5CVPxAfSY8XQ=
+hash: 1TdkvaD0bjh/IZzIM70VlN2zo3bK1TdXXs3QLy8Q8Og=
 ---
 # Auswählen und Autovervollständigen
 
@@ -68,6 +68,16 @@ Die **Layout-Eingabegruppe** (`regular`, `solo`, `solo-rounded`, `solo-shaped`, 
 Das **Textlöschsymbol** , das **Menüöffnungssymbol** (der Pfeil zum Zusammenklappen), das **vorangestellte Symbol** , das **innere vorangestellte Symbol** und das **äußere angehängte Symbol** bestehen jeweils aus einem Symbol oder Bild sowie Größe und Farbe.
 
 <img src="../../media/vis2_select_editor_icons.png" width="340" alt="Select icon fields">
+
+**Voreinstellungen** (siehe [Eine Voreinstellung verwenden](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** - zurück zu den Vorgaben: eine Linie unter dem Feld.
+- **Outlined** - Rahmen um das Feld, Beschriftung im Rahmen.
+- **Filled** - Feld auf einer getönten Fläche mit einer Linie darunter.
+- **Search field** - abgerundetes Feld auf einer eigenen Fläche, wie eine Suchleiste.
+- **Compact** - kleinerer Text und kleinere Beschriftung; für schmale Stellen.
+
+Die [Eingabe](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/input.md) verwendet dieselben Voreinstellungen, daher ergibt eine gemischte Auswahl aus allen drei ebenfalls eine.
 
 ## Tastatur (Autovervollständigung)
 

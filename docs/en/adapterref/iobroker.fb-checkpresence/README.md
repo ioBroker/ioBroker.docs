@@ -94,6 +94,9 @@ If your FRITZ!Box uses a valid certificate from a trusted CA, enable **Verify ce
 ### Polling intervals
 The adapter has separate polling intervals for family members and FRITZ!Box devices. Both can be set between 10 and 3600 seconds. Each polling cycle starts after the previous cycle has finished.
 
+### Host list timeout
+The timeout for downloading the FRITZ!Box host list can be set between 5 and 120 seconds. It defaults to 20 seconds and applies only to the host list download; other FRITZ!Box requests keep their existing timeout.
+
 ### Filter time
 When a family member's status changes to absent, the adapter waits for the configured filter delay and checks the status again. The absent status is set only if the member is still absent. A change to present is applied immediately.
 
@@ -286,11 +289,14 @@ Contain the member's arrival and departure information. The state ID `comming` i
 Contain the member's history for the current day.
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 1.6.0 (2026-12-21)
+* (afuerhoff) Reduced sensitive data in logs: sensitive configuration values are reported by configuration status, runtime IP and MAC addresses are partially masked while remaining distinguishable, and raw SOAP response data is omitted from errors
+* (afuerhoff) Log expected request cancellations during adapter shutdown at debug level; keep warnings for actual failures
 * (afuerhoff) Added the `fb-devices.<device>.unreachable` state with the `indicator.maintenance.unreach` role, complementing the existing `active` state (#452)
 * (Brainbug01) Fixed crash with js-controller 8 when history is used: own sendToAsync overrode the adapter method and caused endless recursion (#453)
 * (Brainbug01) Retry mesh list download once on timeout; warn only after 3 consecutive failures
 * (Brainbug01) Admin family member table: download the host list once for parallel requests instead of once per field
+* (afuerhoff) Added a configurable timeout for downloading the FRITZ!Box host list (5-120 seconds, default 20)
 * (afuerhoff) Updated the integration test harness to initialize correctly with js-controller 8
 * (afuerhoff) Fixed FRITZ!Box device cleanup scheduling for retention periods longer than 24 days (issue #444)
 * (afuerhoff) Fixed legacy `presenceFiltered` states that did not update
@@ -348,11 +354,6 @@ Contain the member's history for the current day.
 * (afuerhoff) enhancement  [#336](https://github.com/afuerhoff/ioBroker.fb-checkpresence/issues/336)
 * (afuerhoff) issue [#337](https://github.com/afuerhoff/ioBroker.fb-checkpresence/issues/337)
 * (afuerhoff) issue [#335](https://github.com/afuerhoff/ioBroker.fb-checkpresence/issues/335)
-
-### 1.3.1 (2025-03-02)
-* (afuerhoff) dependencies updated
-* (afuerhoff) bug fixed [#333](https://github.com/afuerhoff/ioBroker.fb-checkpresence/issues/333)
-* (afuerhoff) bug fixed [#305](https://github.com/afuerhoff/ioBroker.fb-checkpresence/issues/305)
 
 ## License
 MIT License

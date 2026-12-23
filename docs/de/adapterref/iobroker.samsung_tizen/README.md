@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.samsung_tizen/README.md
 title: ioBroker.samsung_tizen
-hash: lPV0xhmcYhsN6JkQEXky/I7+GWuCvmcBCicpBKjJgls=
+hash: CLiiedxaknKsxVGjpWVHj/eLQeGCaayuLouyvR1VEpw=
 ---
 ![Logo](../../../en/adapterref/iobroker.samsung_tizen/admin/samsung.png)
 
@@ -97,9 +97,11 @@ Wake-on-LAN kann mit dem Wert „0“ deaktiviert werden.
 
 ### 1.6. Fernseh-Umfragen auf Landesebene
 
+Der Netzwerkstatus des Fernsehers wird über die REST-API des TVs (`PowerState` in `http://<ip>:8001/api/v2/`, `on` oder `standby`) abgefragt. Das ist die Methode, die neuere Fernseher verwenden und die auch vom Einrichtungsassistenten angezeigt wird. Der unten genannte Abfrage-Port wird nur bei älteren Fernsehern geprüft, die `PowerState` nicht melden. Der Status wird einmal beim Start der Instanz und danach in jedem Abfrageintervall abgefragt.
+
 #### Wahllokal
 
-Der Port, der zum Abfragen des Energiestatus verwendet wurde.
+Der Port, der zur Abfrage des Netzwerkstatus älterer Fernseher geprüft wird, die `PowerState` nicht melden.
 
 Standardwert: 9110
 
@@ -135,12 +137,23 @@ Der Reiter „Fernbedienung“ in den Einstellungen zeigt eine Fernbedienung mit
 
 `sendTo('samsung_tizen.0', 'help', {})` Beantwortet eine Beschreibung der Nachrichten und Zustände des Adapters für KI-Agenten (z. B. ioBroker.pi-agent) und Skriptautoren: `{ help, commands }`, Wo `commands` listet jede Nachricht auf `write` (ob es etwas ändert). Skripte können verwendet werden `apps` (die bekannten, auf dem Fernseher installierten Apps), `launchApp` (`{ app: 'YOUTUBE' }`), `remote` (`{ key: 'KEY_HOME' }`), `wake`, `scenes` Und `runScene` (`{ scene: '<id>' }`).
 
+### 2.5. Zustände
+
+Die Zustände sind in den Kanälen `control` (Fernbedienungstasten), `command` (Tastenfolgen), `apps` (installierte Apps), `config` (Token) und `scenes` gruppiert. Ein gesamter Kanal, z. B. `samsung_tizen.0.control`, kann einem Raum oder einer Funktion zugewiesen werden.
+
 ## Changelog
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (Gaspode69) Added Amazon Music to the known Samsung TV apps
+- (GermanBluefox) Fixed: `powerOn` stayed `false` on TVs that do not open the polling port; the power state is now read from the REST API of the TV (`PowerState`) and the polling port is only checked for older TVs. The state is also asked right at the start of the instance (#348)
+- (GermanBluefox) The folders control, command, apps and config are now created as channels, so they can be assigned to rooms and functions (#349)
+
+### 2.2.1 (2026-12-04)
+- (GermanBluefox) The port of the TV (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
+- (Gaspode69) Fixed app discovery on TVs that cannot handle concurrent REST requests
 - (GermanBluefox) The pairing token is no longer written to the log (startup config, websocket URL, getToken)
 
 ### 2.2.0 (2026-11-19)
@@ -171,9 +184,6 @@ Der Reiter „Fernbedienung“ in den Einstellungen zeigt eine Fernbedienung mit
 ### 1.1.0 (2024-04-26)
 * (mcm1957) Adapter requires node.js >= 18 and js-controller >= 5 now
 * (mcm1957) Dependencies have been updated
-
-### 1.0.0 (2023-09-30)
-- (mcm1957) An official release has been created
 
 ## License
 

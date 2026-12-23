@@ -49,6 +49,9 @@ For details see the documentation referenced below.
 <!--
    ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Added state `info.unreachable` with role `indicator.maintenance.unreach` for every device (#774)
+
 ### 4.0.1 (2026-10-22)
 - (@GermanBluefox) The UDP port of the trap receiver is reported to js-controller 8 as occupied (`registerUsedResource`), and a warning is logged before the start if another instance has registered it already
 

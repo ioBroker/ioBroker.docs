@@ -77,6 +77,16 @@ each other without building a JSON first, the [List](/#/docs/adapterref/iobroker
 its row texts is the shorter way, see
 [Show values inside texts](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#show-values-inside-texts).
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: table with a header row, without a card.
+- **Card** – the table on a raised card.
+- **Outlined** – the table in a thin frame.
+- **Compact** – lower rows, more of them fit.
+- **Without header** – only the rows, no column titles.
+
+While the table has no rows, the preview shows three sample rows.
+
 ## Design style
 
 The **Classic** (left) and **Material 3** (right) style side by side, see

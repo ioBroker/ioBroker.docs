@@ -67,7 +67,7 @@ This adapter uses the open source EEBUS implementation of enbility, see https://
 
 ### Configuration
 
-Configure the connection to the gRPC server on the BaseConfig tab of the admin UI and save the configuration. If the adapter can connect to the gRPC server it will show a list of discovered EEBUS devices in a table on this tab. Serial number can be anything you like, it is the serial number of your custom energy manager, which can be seen by the controlbox. Do not change after you have paired with a control box. Default heartbeat timeout of 30 seconds should be good for most (if not all) cases.
+Configure the connection to the gRPC server on the BaseConfig tab of the admin UI and save the configuration. If the adapter can connect to the gRPC server it will show a list of discovered EEBUS devices in a table on this tab. Serial number can be anything you like, it is the serial number of your custom energy manager, which can be seen by the controlbox. Do not change after you have paired with a control box. Default heartbeat timeout of 60 seconds should be good for most (if not all) cases.
 
 #### Remote Docker hosts and security
 The Docker API URL may point to a Docker host other than the one running ioBroker. In that case the adapter manages the container there, but the gRPC target is no longer implied. Three addresses are involved:
@@ -180,6 +180,10 @@ WEB_ADDR=192.168.171.49 ./device-tester -p 4815 -c cert.pem -k key.pem
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- fix: on heartbeat timeout of an EEBUS guard the EG heartbeat is now actually stopped, so the device enters failsafe. When the device's heartbeat returns, the EG heartbeat is restarted and a limit is written so the device leaves failsafe. This also ends the endless "Heartbeat timeout" warnings.
+- change: default heartbeat timeout raised from 30 to 60 seconds
+
 ### 1.5.3 (2026-12-11)
 - fix: translate the new remote Docker admin strings (#113)
 

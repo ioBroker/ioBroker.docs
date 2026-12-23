@@ -65,7 +65,7 @@ the table gets every request; what the car rejects is asked again once a day. Yo
 | SCENIC E-TECH                           | XCB1SE | yes     | yes     | yes     | yes            | no            | yes           | yes           | no            | ?      |
 | TWINGO III                              | X071VE | yes     | yes     | ?       | ?              | ?             | ?             | ?             | no            | ?      |
 | ZOE phase 1                             | X101VE | yes     | yes     | yes     | yes            | ?             | no            | ?             | no            | ?      |
-| ZOE phase 2                             | X102VE | yes     | yes     | yes     | yes            | yes           | no            | no            | yes           | ?      |
+| ZOE phase 2                             | X102VE | yes     | yes     | yes     | yes            | no            | no            | no            | yes           | ?      |
 
 ### Dacia
 
@@ -134,6 +134,9 @@ in `general.vehicleDetails.model.code`):
 
 - A button the model does not support is not created. Models that cannot stop charging remotely,
   for example the Megane E-Tech, Renault 4, Renault 5 and Alpine A290, have no `chargingStop`.
+  Neither has the Zoe phase 2: the cloud accepts the request that renault-api lists for it, but
+  the car keeps charging. To end a charge at a certain level, switch off the power of the wallbox
+  or the charging cable, for example with a smart plug that is rated for the continuous current.
 - Renault 4, Renault 5, Alpine A290, Scenic E-Tech and Master E-Tech charge by schedule. On these
   models `chargingStart` **switches off all charge programs**, as the My Renault app does; switch
   them on again in the app.
@@ -193,6 +196,11 @@ above; the adapter does not create it, and removes it if an older version had cr
   ### **WORK IN PROGRESS**
 -->
 
+### 1.2.0 (2026-12-18)
+
+- The Zoe phase 2 no longer gets the `chargingStop` button. The car ignored the request and kept charging. The button is removed on the next start; see the README for another way to end a charge.
+- On the "Health" page of admin 8.4.0 and later, the adapter tells why it is not working: email or password missing, login rejected, login code by email needed, or request quota used up.
+
 ### 1.1.1 (2026-12-07)
 
 - The buttons that read the battery, climate control or location status no longer fail now and then with a timeout error.
@@ -244,10 +252,6 @@ above; the adapter does not create it, and removes it if an older version had cr
 - (typhosj) no longer write password, session cookie, id token or account data into the log
 - (typhosj) add missing admin translations, remove unused dependencies
 - (typhosj) require Node.js 22 or newer, test with Node.js 26, update dependencies
-
-### 0.0.24
-
-- (TA2k) add Alpine support: brand selection (Alpine accounts use the same Renault Gigya/Kamereon tenant, only product/account type MYALPINE differs)
 
 ## License
 

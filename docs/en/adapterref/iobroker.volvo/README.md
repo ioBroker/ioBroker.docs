@@ -39,6 +39,7 @@ This adapter connects your Volvo car to ioBroker using the [Volvo Connected Vehi
 2. Enter your **Volvo ID email** and **password** (the same credentials you use in the Volvo Cars app).
 3. Paste the **VCC API Key**.
 4. Set the **update interval** (default: 5 minutes).
+5. Choose the **Volvo ID region**: "Europe and rest of the world" (default) or "Americas" if your Volvo ID belongs to Volvo ID Americas. Volvo asks for it before the login. The Americas option is untested, please report problems in a GitHub issue.
 
 ### 3. Login with OTP
 
@@ -108,6 +109,16 @@ Data points under `volvo.0.wallbox.<EVSE ID>` (characters like `*` are replaced 
 
 ## Changelog
 
+### 4.0.2
+- Fix: "Start Login (Send OTP)" failed with "Unexpected Volvo login page: region-select". Volvo now asks for the region of the Volvo ID before the login form, see [#175](https://github.com/TA2k/ioBroker.volvo/issues/175)
+- New: setting "Volvo ID region" (Europe and rest of the world by default, Americas untested)
+- Change: a failed "Start Login" is now also logged as a warning, not only shown in the settings dialog
+- Chore: dependency updates
+  - `axios` 1.21.0 → 1.22.0
+  - `qs` 6.17.1 → 6.17.2
+  - dev: `@iobroker/testing` 6.3.2 → 6.3.6 (required by ioBroker, older versions break the CI), `@tsconfig/node22` 22.0.8, `@types/node` 22.20.8
+  - transitive: `cross-spawn` 7.0.6 → 7.1.2, `node-forge` 1.4.3 → 1.4.5, `semver` 6.3.2
+
 ### 4.0.1
 - Fix: remote commands (lock, unlock, climatization, …) failed with error 415, Volvo now requires a JSON body for commands
 
@@ -143,14 +154,6 @@ Data points under `volvo.0.wallbox.<EVSE ID>` (characters like `*` are replaced 
   - `json2iob` 2.6.22 → 2.6.25
   - dev: `@iobroker/testing` 5.3.0, `@tsconfig/node22` 22.0.6, `@types/node` 22.20.1, `@alcalzone/release-script` 5.2.1, `@alcalzone/release-script-plugin-license` 5.2.2
   - transitive: `brace-expansion`, `adm-zip`, `deepl-node`, `browserslist`, `js-yaml`, `form-data`
-
-### 3.0.1
-- Fix: address ioBroker repo checker findings:
-  - `eslint.config.mjs` now imports `@iobroker/eslint-config`
-  - Added `prettier.config.mjs`
-  - License copyright line updated to `(c)` format
-  - All `setInterval`/`setTimeout` migrated to `this.setInterval`/`this.setTimeout`
-  - i18n migrated to short format (`{lang}.json`)
 
 Older changes: CHANGELOG_OLD.md
 

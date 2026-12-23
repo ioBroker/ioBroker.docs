@@ -4,11 +4,11 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.philips-air-cloud/README.md
 title: ioBroker.philips-air-cloud
-hash: wycQ1I5GSlL/KNY/SFnvuzfo2B8GR1njhIfzXEpufbk=
+hash: blIfmV83m/9oZzpgPAGCRCcOGSKVb+waaETjkPLO41A=
 ---
 ![Logo](../../../en/adapterref/iobroker.philips-air-cloud/admin/philips-air.png)
 
-![Testen und Release](https://github.com/reloxx13/ioBroker.philips-air-cloud/actions/workflows/test-and-release.yml/badge.svg)
+![Testen und Veröffentlichen](https://github.com/reloxx13/ioBroker.philips-air-cloud/actions/workflows/test-and-release.yml/badge.svg)
 
 # ioBroker.philips-air-cloud
 
@@ -75,12 +75,17 @@ Diese Auswahl gilt für lokale HTTP- / CoAP-Verbindungen. Cloud-Profile werden a
 | ---------------------------------------------------------------------------------------------------------------- | ------------------- |
 | AC2889 und die anderen klassischen Luftreiniger, zum Beispiel AC1214, AC2729, AC2939, AC3059, AC3829 oder AC4236 | `AC2889`            |
 | AC3221                                                                                                           | `AC3221`            |
+| AC3421/13 2-in-1 Luftreiniger/Luftbefeuchter                                                                     | `AC3421`            |
 | AC3737/10 2-in-1 Luftreiniger/Luftbefeuchter                                                                     | `AC3737`            |
 | Standventilator CX3550/01                                                                                        | `CX3550`            |
 | CX7550/01 Turmventilator                                                                                         | `CX7550`            |
 | Alles andere, oder wenn Sie sich unsicher sind                                                                   | `Generic`           |
 
-Die klassischen Wasserreiniger melden alle die gleichen einfachen Schlüssel (`pwr`, `om`, `mode` und so weiter), weshalb ein Eintrag die gesamte Familie abdeckt. Bisher auf realer Hardware bestätigt: AC2729, AC2889, AC3221, AC3829, AC4236/14, CX3550/01 und CX7550/01. `AC3737` Der Eintrag wurde aus einem vollständigen Status-Frame eines AC3737/10 (GitHub #407) erstellt und anschließend auf diesem Gerät bestätigt: Die Messwerte stimmen mit der App überein, und das Schreiben des Modus und des Feuchtigkeitsziels von ioBroker wurde vom Gerät korrekt umgesetzt. Zwei Anmerkungen speziell zu diesem 2-in-1-Gerät: Alle drei Filterpaare sind zugeordnet, jedoch nicht so, wie sie bei den anderen Modellen der neuen Generation bezeichnet werden – das 4800-h-Paar ist hier der Befeuchterfilter (Dochtfilter) und das 2400-h-Paar der Luftfilter (`hepaFilter*`), beides wurde anhand der von der App angezeigten Prozentsätze bestätigt. Und `status.waterTankPresent` bedeutet eigentlich „Tank eingesetzt“: mit eingesetztem, aber leerem Tank bleibt er stehen `true`, während `device.error` wechselt zu `no water` Die
+Die klassischen Luftreiniger melden alle dieselben einfachen Schlüssel (`pwr`, `om`, `mode` usw.), weshalb ein Eintrag die ganze Familie abdeckt. Bisher auf echter Hardware bestätigt: AC2729, AC2889, AC3221, AC3421/13, AC3829, AC4236/14, CX3550/01 und CX7550/01. Der Eintrag `AC3737` wurde aus einem vollständigen Statusframe eines AC3737/10 (GitHub #407) erstellt und anschließend an diesem Gerät bestätigt: Die Messwerte stimmen mit der App überein, und sowohl das Schreiben des Modus als auch des Feuchtigkeitsziels aus ioBroker wurde vom Gerät umgesetzt. Zwei Hinweise speziell zu diesem 2-in-1-Gerät: Alle drei Filterpaare sind belegt, jedoch nicht so, wie es bei den anderen Geräten der neuen Generation benannt ist. Das Filterpaar mit 4800 h ist hier der Befeuchter-Filter (Docht), das Filterpaar mit 2400 h ist der Luftfilter (`hepaFilter*`). Beides wurde anhand der Prozentwerte überprüft, die die App anzeigt. Und `status.waterTankPresent` bedeutet tatsächlich "Tank eingesetzt": Ist der Tank eingesetzt, aber leer, bleibt der Wert bei `true`, und erst wenn Wasser eingefüllt ist, wechselt `device.error` zu `no water`.
+
+Der Eintrag `AC3421` kam auf dieselbe Weise von einem AC3421/13 (GitHub #423) und wurde auf diesem Gerät bestätigt: Er meldet dieselben Register wie der AC3221 und zusätzlich einen beschreibbaren Feuchtigkeitssollwert (40 - 70 %) sowie das dritte Filterpaar. Achten Sie beim Vergleich der beiden 2-in-1-Modelle auf die Filterlaufzeiten, denn sie melden _dieselben_ Registerpaare mit vertauschter Bedeutung. `D05212/D05213` ist beim AC3421/13 das Befeuchtungselement (2400 h), beim AC3737/10 dagegen der HEPA-Filter (2400 h). `D05408/D0540E` ist beim AC3421/13 der HEPA-Filter (9600 h), beim AC3737/10 dagegen das Befeuchtungselement (4800 h). Beide Zuordnungen wurden anhand der Prozentwerte abgeglichen, die die App für jedes Gerät anzeigt. Deshalb gehören die Filterbezeichnungen zur gerätespezifischen Tabelle und nicht zur gemeinsamen.
+
+Bei diesen Geräten ergibt sich eine Frage zur Benennung: `preFilterCleanInHours` zählt die 720 h (30 Tage) bis zur nächsten Reinigung des Vorfilters herunter, die App zeigt jedoch gar keinen eigenen Vorfilter an. Beim AC3421/13 führt sie die Reinigung unter dem Luftfilter auf, neben der verbleibenden Lebensdauer dieses Filters. Das liegt daran, dass der Vorfilter eine _Schicht_ des FY3400-Filters ist und kein eigenständiges Bauteil. Philips trennt beide ebenso, wie es der Adapter tut: Die Vorfilterschicht ist der Teil, den Sie reinigen (unter fließendem Wasser oder mit dem Staubsauger), während der Filter selbst nicht waschbar ist und ausgetauscht werden muss. Daher ist `preFilter*` die Reinigungserinnerung und `hepaFilter*` die Lebensdauer des Filters, auch dort, wo die App beides unter einer Überschrift zeigt.
 
 Die Modellnummer allein sagt nichts über den Registersatz aus: Der AC4236/14 hat eine höhere Nummer als der AC3221, ist aber dennoch ein klassisches Gerät und benötigt `AC2889` Wählen Sie den Eintrag, der mit den von Ihrem Gerät gemeldeten Schlüsseln übereinstimmt, und nicht den, der dem Namen am ähnlichsten sieht.
 
@@ -108,6 +113,15 @@ Weitere Einrichtungsanleitungen und technische Referenzen: [Dokumentation](/#/do
 Dank gilt [GermanBluefox](https://github.com/GermanBluefox) für den ursprünglichen Adapter sowie [tt-tom17](https://github.com/tt-tom17), [ioBroker Community Adapters](https://github.com/iobroker-community-adapters) und den [Upstream-Mitwirkenden](https://github.com/iobroker-community-adapters/ioBroker.philips-air/graphs/contributors) für die Pflege und Verbesserung des Codes, auf dem dieser Fork aufbaut.
 
 ## Changelog
+### 2.6.0 (2026-12-14)
+- (tt-tom17) Added local AC3421/13 support with a writable humidity target (40–70%), five fan speeds and model-specific filter assignments. Numeric states now include configured minimum, maximum and step values.
+- (tt-tom17) AC3221, AC3421 and AC3737 now show combined device warnings in plain text. Cloud devices retain their numeric `statusBits` state.
+- (GermanBluefox, tt-tom17, reloxx13) Local and cloud controls now warn when the device keeps reporting a different value after a command. HTTP devices poll again within two seconds.
+- (reloxx13) Added a per-device `info.unreachable` indicator for cloud devices. It mirrors the inverse of `info.connection` so existing dashboards and scripts keep working.
+- (reloxx13) Short cloud MQTT outages now log at debug level. Longer outages trigger one warning after 60 seconds and a recovery message. Failed initial reads are retried once and reported together.
+- (dependabot) Updated nine transitive dependencies, including @grpc/grpc-js, adm-zip and node-forge.
+- (reloxx13) Raised the minimum @iobroker/testing version to 6.3.5 for integration tests with js-controller 8.
+
 ### 2.5.6 (2026-11-25)
 - (reloxx13) Clarified Philips Air+ setup and capabilities in the README and credited upstream contributors.
 - (dependabot) Updated the transitive development dependency fast-uri to 3.1.9.

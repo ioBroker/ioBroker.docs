@@ -373,6 +373,11 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The line under the selected tab in the settings is visible again with the modern light theme of admin
+* (@GermanBluefox) Reports to the system health of admin 8.4: web extensions that could not be started or did not report that they are ready
+* (@GermanBluefox) Login page now uses the settings for background color and background image (#768)
+
 ### 10.0.2 (2026-12-05)
 * (@GermanBluefox) Fixed: long requests over the socket, such as the export of a large vis-2 project, ended after 30 seconds with "timeout", and the export stopped without a message. The server now reports every 5 seconds the requests that are still being worked on, and the browser keeps waiting for them, up to 10 minutes (ws-server-library 5.1.0, ioBroker/ioBroker.vis-2#760)
 

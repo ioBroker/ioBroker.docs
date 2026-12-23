@@ -41,6 +41,11 @@ Normally, all devices that deliver NMEA data via serial or USB should work. Here
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### 1.1.1 (2026-12-13)
+* (@GermanBluefox) The received NMEA sentences are processed strictly in the order they arrive, so an older position can no longer overwrite a newer one
+* (@GermanBluefox) The reconnect timer and the wait of the port test are cleared when the adapter stops
+* (@GermanBluefox) Fixed the integration test and the issues reported by the repository checker
+
 ### 1.1.0 (2026-11-05)
 * (@GermanBluefox) Added options to limit the updates of the GPS values: a minimal update interval, a minimal position change, a minimal direction change and a minimal speed for the direction
 * (@GermanBluefox) The settings are split into tabs. The new tab "Current position" shows the position on an OpenStreetMap map and the current GPS values. Admin 7.7.28+ is required
@@ -48,10 +53,8 @@ Normally, all devices that deliver NMEA data via serial or USB should work. Here
 ### 1.0.2 (2026-10-13)
 * (@GermanBluefox) Admin 7.6.20+ is required. Corrected the roles of some states. Fixed the integration test
 * (@GermanBluefox) The adapter reports the serial port it has open (and in test mode the UDP port 50547) to js-controller 8, which keeps a per-host registry of the occupied resources (`system.host.<name>.usedResources`). A second instance configured for the same GPS receiver is visible as a conflict, and the log names the other instance before the port is opened. An older js-controller is unaffected
-
-### 1.0.1 (2026-10-07)
-- (iobroker-bot) Adapter requires node.js >= 22 now.
-- (@GermanBluefox) By test of the port that already used by same instance, the port will be released for tests.
+* (iobroker-bot) Adapter requires node.js >= 22 now (prepared as 1.0.1, which was never published)
+* (@GermanBluefox) By test of the port that already used by same instance, the port will be released for tests
 
 ### 1.0.0 (2026-05-29)
 - (@GermanBluefox) Added possibility to select GPS device by name instead of path

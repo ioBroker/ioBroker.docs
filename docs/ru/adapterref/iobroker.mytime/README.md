@@ -1,17 +1,18 @@
 ---
+chapters: {"pages":{"en/adapterref/iobroker.mytime/README.md":{"title":{"en":"ioBroker.mytime"},"content":"en/adapterref/iobroker.mytime/README.md"},"en/adapterref/iobroker.mytime/documentation\\flipclock-light.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.mytime/documentation\\flipclock-light.md"}}}
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.mytime/README.md
 title: ioBroker.mytime
-hash: 67yDSjHojqhf+/Wu8Xa3JltuQbiLxDUy8uFlL2KrUdw=
+hash: oV2oiknFY3xutoum5Vxm9lHKzIXh5Heb96ni7ZiEWIg=
 ---
 ![Логотип](../../../en/adapterref/iobroker.mytime/admin/mytime.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.mytime.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.mytime.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.mytime.svg)
 ![Количество установок](https://iobroker.live/badges/mytime-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/mytime-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.mytime.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/mytime-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.mytime.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/oweitman/ioBroker.mytime/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.mytime
@@ -206,7 +207,7 @@ hash: 67yDSjHojqhf+/Wu8Xa3JltuQbiLxDUy8uFlL2KrUdw=
 
 Начиная с версии 1.2.0, виджеты должны быть совместимы с vis1 и vis2.
 
-#### Виджет обратного отсчета (простой)
+#### Виджет обратного отсчета простой
 
 ![Виджет обратного отсчета простой](../../../en/adapterref/iobroker.mytime/admin/mytime-plain-countdown.png)
 
@@ -343,7 +344,7 @@ hash: 67yDSjHojqhf+/Wu8Xa3JltuQbiLxDUy8uFlL2KrUdw=
 
 Действительны: год, месяц, день | час, минута, секунда. Недействительны: год, минута, секунда.
 
-Размер отображаемого изображения можно контролировать с помощью CSS. `font-size` параметр.
+Размер экрана можно регулировать с помощью CSS. `font-size` параметр.
 
 **Фактическое состояние действия (cdstop, cdrun, cdpause, cdend) обратного отсчета доступно в виде селектора CSS-класса:**
 
@@ -355,6 +356,10 @@ hash: 67yDSjHojqhf+/Wu8Xa3JltuQbiLxDUy8uFlL2KrUdw=
     color: green;
 }
 ```
+
+Для яркого дисплея выполните следующие инструкции:
+
+[flipclock-light](/#/docs/adapterref/iobroker.mytime/documentation\flipclock-light.md)
 
 #### Виджет обратного отсчета NixieClock
 
@@ -422,12 +427,12 @@ hash: 67yDSjHojqhf+/Wu8Xa3JltuQbiLxDUy8uFlL2KrUdw=
 
 ##### Свойства виджета «Часы»
 
-| Атрибут              | Описание                                                                                                   |
-| -------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Атрибут              | Описание                                                                                                     |
+| -------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `clock_time_source`  | Выбирает `client` для времени работы браузера или `server` для синхронизированного времени сервера ioBroker. |
-| `clock_format`       | Определяет формат даты и времени. По умолчанию используется следующий формат: `DD.MM.YYYY HH:mm:ss`.       |
-| `clock_html_prepend` | Текст или HTML-код, вставленный перед отформатированными датой и временем.                                 |
-| `clock_html_append`  | Текст или HTML-код, добавляемый после отформатированных даты и времени.                                    |
+| `clock_format`       | Определяет формат даты и времени. По умолчанию используется следующий формат: `DD.MM.YYYY HH:mm:ss`.         |
+| `clock_html_prepend` | Текст или HTML-код, вставленный перед отформатированными датой и временем.                                   |
+| `clock_html_append`  | Текст или HTML-код, добавляемый после отформатированных даты и времени.                                      |
 
 В следующих примерах можно использовать заполнители. `clock_format`:
 
@@ -435,11 +440,11 @@ hash: 67yDSjHojqhf+/Wu8Xa3JltuQbiLxDUy8uFlL2KrUdw=
 | ----------- | ---------------------------------- |
 | `YYYY`      | Четырехзначный год                 |
 | `YY`        | Двузначный год                     |
-| `MM` /`M`   | Месяц с ведущим нулем / без него   |
-| `DD` /`D`   | День с ведущим нулем / без него    |
-| `HH` /`H`   | Часы с ведущим нулем / без него    |
-| `mm` /`m`   | Минуты с ведущим нулем / без него  |
-| `ss` /`s`   | Секунды с ведущим нулем / без него |
+| `MM` / `M`  | Месяц с ведущим нулем / без него   |
+| `DD` / `D`  | День с ведущим нулем / без него    |
+| `HH` / `H`  | Часы с ведущим нулем / без него    |
+| `mm` / `m`  | Минуты с ведущим нулем / без него  |
+| `ss` / `s`  | Секунды с ведущим нулем / без него |
 
 Размер экрана можно регулировать с помощью CSS. `font-size` параметр.
 
@@ -451,21 +456,25 @@ hash: 67yDSjHojqhf+/Wu8Xa3JltuQbiLxDUy8uFlL2KrUdw=
 
 ##### Свойства виджета Clock FlipClock
 
-| Атрибут                  | Описание                                                                                                   |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Атрибут                  | Описание                                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------ |
 | `clock_time_source`      | Выбирает `client` для времени работы браузера или `server` для синхронизированного времени сервера ioBroker. |
-| `clock_date_order`       | Выбирает `DMY`, `MDY`, или `YMD` в порядке следования компонентов даты.                                     |
-| `clock_showyear`         | Отображает двузначный номер года.                                                                          |
-| `clock_showmonth`        | Отображает компонент месяца.                                                                               |
-| `clock_showday`          | Отображает компонент дня.                                                                                  |
-| `clock_showhours`        | Отображает компонент часов.                                                                                |
-| `clock_showminutes`      | Отображает компонент минут.                                                                                |
-| `clock_showseconds`      | Отображает компонент секунд.                                                                               |
-| `clock_color`            | Задает цвет цифр.                                                                                          |
-| `clock_background_color` | Задает цвет фона карточек-перевертышей.                                                                    |
-| `clock_dot_color`        | Задает цвет разделителей между компонентами.                                                               |
+| `clock_date_order`       | Выбирает `DMY`, `MDY`, или `YMD` в порядке следования компонентов даты.                                      |
+| `clock_showyear`         | Отображает двузначный компонент года.                                                                        |
+| `clock_showmonth`        | Отображает компонент месяца.                                                                                 |
+| `clock_showday`          | Отображает компонент дня.                                                                                    |
+| `clock_showhours`        | Отображает компонент часов.                                                                                  |
+| `clock_showminutes`      | Отображает компонент минут.                                                                                  |
+| `clock_showseconds`      | Отображает компонент секунд.                                                                                 |
+| `clock_color`            | Задает цвет цифр.                                                                                            |
+| `clock_background_color` | Задает цвет фона карточек-перевертышей.                                                                      |
+| `clock_dot_color`        | Задает цвет разделителей между компонентами.                                                                 |
 
 Компоненты времени всегда отображаются после выбранных компонентов даты в порядке часы, минуты, секунды. Размер отображения можно контролировать с помощью CSS. `font-size` параметр.
+
+Для яркого дисплея выполните следующие инструкции:
+
+[flipclock-light](/#/docs/adapterref/iobroker.mytime/documentation\flipclock-light.md)
 
 #### Widget Clock NixieClock
 
@@ -475,20 +484,20 @@ hash: 67yDSjHojqhf+/Wu8Xa3JltuQbiLxDUy8uFlL2KrUdw=
 
 ##### Свойства виджета часов NixieClock
 
-| Атрибут                  | Описание                                                                                                   |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Атрибут                  | Описание                                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------ |
 | `clock_time_source`      | Выбирает `client` для времени работы браузера или `server` для синхронизированного времени сервера ioBroker. |
-| `clock_date_order`       | Выбирает `DMY`, `MDY`, или `YMD` в порядке следования компонентов даты.                                     |
-| `clock_showyear`         | Отображает двузначный компонент года.                                                                      |
-| `clock_showmonth`        | Отображает компонент месяца.                                                                               |
-| `clock_showday`          | Отображает компонент дня.                                                                                  |
-| `clock_showhours`        | Отображает компонент часов.                                                                                |
-| `clock_showminutes`      | Отображает компонент минут.                                                                                |
-| `clock_showseconds`      | Отображает компонент секунд.                                                                               |
-| `clock_color_active`     | Задает цвет активных цифр газоразрядных индикаторов.                                                       |
-| `clock_color_inactive`   | Задает цвет неактивных цифр газоразрядных индикаторов.                                                     |
-| `clock_opacity_inactive` | Задает прозрачность неактивных цифр.                                                                       |
-| `clock_glowcolor`        | Задает цвет подсветки вокруг активных цифр.                                                                |
+| `clock_date_order`       | Выбирает `DMY`, `MDY`, или `YMD` в порядке следования компонентов даты.                                      |
+| `clock_showyear`         | Отображает двузначный компонент года.                                                                        |
+| `clock_showmonth`        | Отображает компонент месяца.                                                                                 |
+| `clock_showday`          | Отображает компонент дня.                                                                                    |
+| `clock_showhours`        | Отображает компонент часов.                                                                                  |
+| `clock_showminutes`      | Отображает компонент минут.                                                                                  |
+| `clock_showseconds`      | Отображает компонент секунд.                                                                                 |
+| `clock_color_active`     | Задает цвет активных цифр газоразрядных индикаторов.                                                         |
+| `clock_color_inactive`   | Задает цвет неактивных цифр газоразрядных индикаторов.                                                       |
+| `clock_opacity_inactive` | Задает прозрачность неактивных цифр.                                                                         |
+| `clock_glowcolor`        | Задает цвет подсветки вокруг активных цифр.                                                                  |
 
 Компоненты времени всегда отображаются после выбранных компонентов даты в порядке часы, минуты, секунды. Размер отображения можно контролировать с помощью CSS. `font-size` параметр.
 
@@ -549,6 +558,10 @@ hash: 67yDSjHojqhf+/Wu8Xa3JltuQbiLxDUy8uFlL2KrUdw=
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 3.0.6 (2026-12-16)
+
+- fix position and size of th divider in widget the clock flipclock
+
 ### 3.0.5 (2026-09-01)
 
 - prepare for stable release
@@ -570,13 +583,6 @@ hash: 67yDSjHojqhf+/Wu8Xa3JltuQbiLxDUy8uFlL2KrUdw=
 ### 2.5.1 (2026-07-24)
 
 - seperate flipclock css classes from timeandweather adapter
-
-### 2.5.0 (2026-07-21)
-
-- Flip clock size is now adjustable via font-size.
-- Defined better initial sizes and defaults for various widgets.
-
-[Older changelogs can be found there](https://github.com/oweitman/ioBroker.mytime/blob/main/CHANGELOG_OLD.md)
 
 ## License
 

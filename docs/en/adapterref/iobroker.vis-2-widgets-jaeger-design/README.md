@@ -15,7 +15,7 @@ Videos wie die Widgets benutzt werden können, kann man [hier](https://www.youtu
 
 Für deutsche Version sehe [hier](/#/docs/adapterref/iobroker.vis-2-widgets-jaeger-design/docs/README_de.md)
 
-## Commercial use
+## License required
 Please note that there is no free version of this adapter. A license must be purchased to use these widgets (current price: €50 incl. VAT).  
 However, you can install them and try them out in the editor for free.
 
@@ -158,6 +158,14 @@ The JAEGER design was developed by Dr.-Ing. Marc Jäger, [JAEGER Wohn- & Gebäud
     ### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+* (bluefox) Corrected the license type in io-package.json to "paid": the widgets always require a license (https://github.com/ioBroker/ioBroker.vis-2-widgets-jaeger-design/issues/154)
+
+### 1.5.11 (2026-12-19)
+* (bluefox) A menu item can hide the title of its page ("Hide title"): https://github.com/ioBroker/ioBroker.vis-2-widgets-jaeger-design/issues/149
+* (bluefox) Added the font sizes of the page title and subtitle to the layout settings. The labels of the other sizes now say what they change: the title and subtitle of scenes and actions, and the values of thermostat and dimmer
+* (bluefox) The icon ratio of the layout settings works with the built-in themes too
+
 ### 1.5.10 (2026-12-01)
 * (bluefox) "Show info" of floors and pages works again when the info is switched off on the home page: https://github.com/ioBroker/ioBroker.vis-2-widgets-jaeger-design/issues/150
 
@@ -174,9 +182,6 @@ The JAEGER design was developed by Dr.-Ing. Marc Jäger, [JAEGER Wohn- & Gebäud
 ### 1.5.7 (2026-11-04)
 * (bluefox) Copying a submenu gives its items new IDs, so the copied pages no longer take the settings (e.g., included or excluded scenes) of the original pages
 * (bluefox) Menu items with the same ID are repaired when the layout settings are opened or imported from JSON
-
-### 1.5.6 (2026-11-03)
-* (bluefox) Scene widgets placed in a page no longer get a too big font and save button on mobile phones
 
 Older changes can be found in CHANGELOG_OLD.md
 

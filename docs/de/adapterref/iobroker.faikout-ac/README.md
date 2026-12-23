@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.faikout-ac/README.md
 title: ioBroker.faikout-ac
-hash: NpJ1XkbEczKy0vEqNUOo7FzUk7KZ1ijx0W0MtrjsIoM=
+hash: 6MH/mBka0QCJqDjvs6ATcDuDewoJ0Fp+fhIWTlsBkKc=
 ---
 # ioBroker.faikout-ac
 
@@ -22,6 +22,134 @@ Der Adapter verbindet sich über MQTT mit einem oder mehreren Faikout-Geräten u
 ## Gestaltungsprinzipien
 
 Der Adapter kommuniziert mit Faikout-Geräten über deren native Schnittstellen: MQTT für Echtzeitdaten und teilweise HTTP für die Geräteerkennung. **Es besteht keine Abhängigkeit von Implementierungsdetails einer anderen Plattform.** Der bereits im Netzwerk laufende MQTT-Broker wird direkt genutzt; zusätzliche Infrastruktur ist nicht erforderlich. Das Faikout-Gerät bleibt gleichzeitig für andere Automatisierungsplattformen erreichbar, im Sinne eines offenen Plattformansatzes statt einer gerätespezifischen Standalone-Lösung.
+
+## Anforderungen
+
+- ioBroker mit js-controller >= 6.0.11 und Admin >= 7.6.17, Node.js >= 22
+- Vom ioBroker erreichbarer MQTT-Broker (z. B. Mosquitto)
+- Faikout-Gerät(e) im lokalen Netzwerk, die Daten an diesen Broker senden
+
+## Installation
+
+Installation über den ioBroker Admin:
+
+1. ioBroker Admin -> **Adapter** -> nach `faikout-ac` suchen -> auf **Installieren** klicken
+2. Eine **Faikout**-Instanz hinzufügen (`faikout-ac.0`)
+
+## Aufstellen
+
+1. Reiter **MQTT Connection**: Broker-Host, Port und Zugangsdaten eingeben
+2. Reiter **Devices**: Für jedes Faikout-Gerät eine Zeile hinzufügen (Name + IP-Adresse); bei Bedarf die Checkboxen **Demand Control** und/oder **Humidity Control** pro Gerät aktivieren; bei Multi-Split-Systemen alle Inneneinheiten derselben Außeneinheit derselben Gruppe (A-E) zuweisen
+3. **Speichern** Sie die Konfiguration
+4. Klicken Sie für jedes Gerät auf **Discover**. Die Erkennung fragt das Gerät per HTTP ab und kann pro Gerät bis zu 20 Sekunden dauern.
+5. Datenpunkte erscheinen unter `faikout-ac.0.<Name>.*`
+
+## Staaten
+
+Nach der Erkennung erscheinen die Datenpunkte unter `faikout-ac.0.<DeviceName>.*`. Es werden nur Datenpunkte angelegt, die vom angeschlossenen Gerät unterstützt werden. Jeder Datenpunkt besitzt eine Beschreibung, die im ioBroker-Objektbaum sichtbar ist. Nur lesbare Datenpunkte werden mit einem Schlosssymbol angezeigt und können nicht beschrieben werden.
+
+### Steuerung (`<DeviceName>.` - beschreibbar)
+
+| Zustand    | Beschreibung                                                                                                                                                                                                 |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `power`    | Schaltet die Klimaanlage ein oder aus.                                                                                                                                                                       |
+| `mode`     | Betriebsmodus: `H` = Heizen, `C` = Kühlen, `A` = Auto, `D` = Entfeuchten, `F` = Nur Lüfter.                                                                                                                  |
+| `temp`     | Zieltemperatur, wie sie am Daikin-Gerät eingestellt ist (°C). Kann beschrieben werden, um den Sollwert direkt zu ändern.                                                                                     |
+| `fan`      | Lüfterstufe: `A` = Auto, `Q` = Leise/Nacht, `1`-`5` = manuelle Stufen.                                                                                                                                       |
+| `swingv`   | Vertikale Lamellenschwenkung ein/aus.                                                                                                                                                                        |
+| `swingh`   | Horizontale Lamellenschwenkung ein/aus.                                                                                                                                                                      |
+| `powerful` | Powerful-Modus: erhöht vorübergehend die Leistung für schnelles Heizen oder Kühlen.                                                                                                                          |
+| `econo`    | Economy-Modus: begrenzt den Stromverbrauch.                                                                                                                                                                  |
+| `demand`   | Begrenzung der Kompressorlast (0-100 %). Wird von Demand Control verwendet oder kann manuell gesetzt werden, um die Leistungsaufnahme der Außeneinheit zu begrenzen, z. B. für eine solargeführte Steuerung. |
+| `comfort`  | Komfortmodus (gerätespezifische Funktion).                                                                                                                                                                   |
+| `streamer` | Luftreiniger-/Streamer-Entladung ein/aus (gerätespezifisch).                                                                                                                                                 |
+| `led`      | Display-LED ein/aus.                                                                                                                                                                                         |
+| `quiet`    | Flüsterbetrieb für die Außeneinheit ein/aus.                                                                                                                                                                 |
+| `humidify` | Befeuchtereinstellung (gerätespezifisch, Werte: `X`/`L`/`S`/`H`/`C`).                                                                                                                                        |
+
+### Faikout Auto-Modus (`<DeviceName>.` - beschreibbar)
+
+Diese Datenpunkte steuern die eingebaute Automatik des Faikout-Controllers selbst. Sie sind nur vorhanden, wenn das Gerät im Auto-Modus betrieben wird.
+
+| Zustand   | Beschreibung                                                                                                                                                                                                                                                                                                                                                                               |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `autot`   | Zieltemperatur für den Faikout-Auto-Modus (°C). Der Controller hält den Raum innerhalb eines Bereichs um diesen Wert.                                                                                                                                                                                                                                                                      |
+| `autor`   | Hysterese/Toleranz um den Zielwert (°C). Ein Wert von `0` deaktiviert den Auto-Modus.                                                                                                                                                                                                                                                                                                      |
+| `autoe`   | Aktiviert oder deaktiviert den Auto-Modus.                                                                                                                                                                                                                                                                                                                                                 |
+| `autop`   | Automatisches Ein- und Ausschalten: Das Gerät schaltet sich selbst ein, wenn die Raumtemperatur den Zielbereich verlässt, und wieder aus, wenn sie in den Bereich zurückkehrt.                                                                                                                                                                                                             |
+| `auto0`   | Geplante Ausschaltzeit (`HH:MM`). `00:00` = deaktiviert.                                                                                                                                                                                                                                                                                                                                   |
+| `auto1`   | Geplante Einschaltzeit (`HH:MM`). `00:00` = deaktiviert.                                                                                                                                                                                                                                                                                                                                   |
+| `env_set` | Raumtemperaturreferenz, die an das Faikout-Gerät gesendet wird (°C). Das Gerät verwendet diesen Wert für seinen Auto-Modus anstelle des eigenen Sensors. Kann über den Reiter **External Sensor** in der Adapterkonfiguration gesetzt oder direkt von Skripten und Automationen geschrieben werden (muss regelmäßig aktualisiert werden, läuft auf dem Gerät nach `tcontrol` Sekunden ab). |
+
+### Sensoren (`<DeviceName>.` - nur lesbar)
+
+| Zustand       | Beschreibung                                                                                                                      |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `home`        | Vom Daikin-Gerät gemessene Innentemperatur (°C).                                                                                  |
+| `outside`     | Vom Daikin-Gerät gemeldete Außentemperatur (°C).                                                                                  |
+| `temp`        | Aktuelle Zieltemperatur, wie vom Gerät bestätigt (°C).                                                                            |
+| `env`         | Auf dem Gerät aktuell aktive Raumtemperaturreferenz (°C). Zeigt, welchen Wert das Gerät für den Auto-Modus tatsächlich verwendet. |
+| `liquid`      | Temperatur der Kältemittelflüssigkeit (°C), sofern unterstützt.                                                                   |
+| `inlet`       | Ansauglufttemperatur (°C), sofern unterstützt.                                                                                    |
+| `hum`         | Relative Luftfeuchtigkeit (%), sofern ein Feuchtesensor angeschlossen ist.                                                        |
+| `comp`        | Kompressordrehzahl (U/min), sofern vom Gerät gemeldet.                                                                            |
+| `fanrpm`      | Drehzahl des Innenlüfters (U/min), sofern gemeldet.                                                                               |
+| `consumption` | Aktuelle Leistungsaufnahme (W).                                                                                                   |
+| `Whheating`   | Kumulierte Heizenergie (Wh) - bleibt über Neustarts hinweg auf dem Gerät erhalten.                                                |
+| `Whcooling`   | Kumulierte Kühlenergie (Wh).                                                                                                      |
+| `Whoutside`   | Energiezähler der Außeneinheit (Wh).                                                                                              |
+| `anglev`      | Aktueller Winkel der vertikalen Lamellen.                                                                                         |
+| `angleh`      | Aktueller Winkel der horizontalen Lamellen.                                                                                       |
+| `antifreeze`  | Frostschutz aktiv. Das Gerät arbeitet in einem Schutzmodus und folgt nicht den normalen Befehlen.                                 |
+| `autob`       | MAC-Adresse des BLE-Sensors, der als Referenzgerät zugewiesen ist.                                                                |
+
+### BLE-Sensor (`<DeviceName>.` - nur lesbar)
+
+Nur vorhanden, wenn ein Bluetooth-BLE-Sensor mit dem Faikout-Gerät gekoppelt ist.
+
+| Zustand    | Beschreibung                                   |
+| ---------- | ---------------------------------------------- |
+| `ble_temp` | Vom BLE-Sensor gemessene Temperatur (°C).      |
+| `ble_hum`  | Relative Luftfeuchtigkeit des BLE-Sensors (%). |
+| `ble_bat`  | Batteriestand des BLE-Sensors (%).             |
+| `ble_volt` | Batteriespannung des BLE-Sensors (V).          |
+
+### Geräteinformationen (`<DeviceName>.info` - nur lesbar)
+
+Diagnosedatenpunkte, die automatisch für jedes Gerät angelegt werden.
+
+| Zustand           | Beschreibung                                                                                                                               |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `info.connection` | `true`, wenn das Gerät aktiv per MQTT sendet. Wird auf `false` gesetzt, wenn die MQTT-Verbindung verloren geht oder das Gerät offline ist. |
+| `info.deviceId`   | Eindeutige Hardware-ID des Faikout-Geräts (MAC-basiert).                                                                                   |
+| `info.appName`    | Vom Gerät gemeldeter Name der Firmware-Anwendung.                                                                                          |
+| `info.ip`         | IP-Adresse des Faikout-Geräts im lokalen Netzwerk.                                                                                         |
+| `info.protocol`   | Mit dem Daikin-Gerät ausgehandelte Protokollversion (z. B. `S21`, `CN_WIRED`).                                                             |
+| `info.fantype`    | Im Gerät konfigurierter Lüftertypcode (beeinflusst die verfügbaren Lüfterstufen).                                                          |
+| `info.lastUpdate` | Zeitstempel der zuletzt empfangenen MQTT-Statusnachricht.                                                                                  |
+| `info.lastError`  | Letzte vom Gerät per MQTT gemeldete Fehlermeldung, sofern vorhanden.                                                                       |
+
+### Demand-Control-Datenpunkte (`<DeviceName>.demand_ctrl` - nur, wenn Demand Control aktiviert ist)
+
+Diese Datenpunkte werden nur angelegt, wenn Demand Control für ein Gerät in der Adapterkonfiguration aktiviert ist. Sie zeigen den aktuellen Zustand der automatischen Regelung der Kompressorlast.
+
+| Zustand                       | R/W | Beschreibung                                                                                                                                                                                                       |
+| ----------------------------- | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `demand_ctrl.active`          | R   | `true`, solange Demand Control für dieses Gerät läuft.                                                                                                                                                             |
+| `demand_ctrl.demand_calc`     | R   | Der von der Regelkurve aktuell berechnete Bedarfswert (%), vor einer Boost- oder Taper-Korrektur. Nützlich zur Überwachung und für die Diagrammdarstellung.                                                        |
+| `demand_ctrl.outdoor_temp`    | R   | Der Außentemperaturwert, der für den letzten Berechnungszyklus verwendet wurde.                                                                                                                                    |
+| `demand_ctrl.room_temp`       | R   | Der Raumtemperaturwert, der für den letzten Berechnungszyklus verwendet wurde.                                                                                                                                     |
+| `demand_ctrl.guard_active`    | R   | `true`, wenn der Guard-Modus aktiv ist, d. h. die Raumtemperatur die Guard-Schwelle überschritten hat und das System auf einen höheren Heatback-Wert umgeschaltet hat, um den Raum vor Überhitzung zu schützen.    |
+| `demand_ctrl.override_active` | R/W | Auf `true` setzen, um die automatische Bedarfsberechnung auszusetzen und stattdessen `override_value` zu verwenden. Nützlich für vorübergehende manuelle Eingriffe, ohne die Funktion vollständig zu deaktivieren. |
+| `demand_ctrl.override_value`  | R/W | Der feste Bedarfswert (%), der an das Gerät gesendet wird, während `override_active` auf `true` steht.                                                                                                             |
+
+### Gerätekonfiguration (`<DeviceName>.config` - Erweitert)
+
+> **Wichtig:** Schreibvorgänge auf Datenpunkte in diesem Ordner senden Einstellungsbefehle direkt über MQTT an das Faikout-Gerät. Änderungen wirken sofort auf die Hardware. Diese Datenpunkte sollten nur geändert werden, wenn Sie wissen, was Sie tun. Falsche Werte können das Verhalten der Klimaanlage oder des Faikout-Controllers beeinflussen.
+
+Der Ordner `config` enthält die Geräteeinstellungen, die der Adapter während der Erkennung vom Faikout-Gerät liest und über MQTT zurückschreiben kann. Dazu gehören Betriebsparameter wie MQTT-Topic-Präfixe, Sensorzuweisungen, Timer-Schwellenwerte, BLE-Konfiguration sowie interne Faikout-Einstellungen wie `livestatus` und `fixstatus`.
+
+Diese Datenpunkte sind für fortgeschrittene Anwender gedacht, die Geräteeinstellungen über Skripte automatisieren oder überwachen möchten. Für die normale Nutzung werden alle relevanten Einstellungen über die Konfigurationsreiter des Adapters verwaltet.
 
 ## Demand Control
 
@@ -56,27 +184,13 @@ Mehrere Inneneinheiten an einer Außeneinheit können zu einer Gruppe zusammenge
 - Zeitplan: wochentagsabhängige Schaltzeiten pro Gerät mit mehreren Aktionen (Power, Lüfter, Powerful, Sollwert, manueller Demand-Wert)
 - Externer Temperatursensor: Ein beliebiger ioBroker-Datenpunkt wird zyklisch als Raumtemperatur (`env`) an das Faikout-Gerät weitergeleitet
 
-## Anforderungen
-
-- ioBroker mit js-controller >= 6.0.11 und Admin >= 7.6.17, Node.js >= 22
-- Vom ioBroker erreichbarer MQTT-Broker (z. B. Mosquitto)
-- Faikout-Gerät(e) im lokalen Netzwerk, die Daten an diesen Broker senden
-
-## Installation
-
-Installation über den ioBroker Admin:
-
-1. ioBroker Admin -> **Adapter** -> nach `faikout-ac` suchen -> auf **Installieren** klicken
-2. Eine **Faikout**-Instanz hinzufügen (`faikout-ac.0`)
-
-## Aufstellen
-
-1. Reiter **MQTT Connection**: Broker-Host, Port und Zugangsdaten eingeben
-2. Reiter **Devices**: Für jedes Faikout-Gerät eine Zeile hinzufügen (Name + IP-Adresse); bei Bedarf die Checkboxen **Demand Control** und/oder **Humidity Control** pro Gerät aktivieren; bei Multi-Split-Systemen alle Inneneinheiten derselben Außeneinheit derselben Gruppe (A-E) zuweisen
-3. Speichern, dann für jedes Gerät auf **Erkennen** klicken
-4. Datenpunkte erscheinen unter `faikout-ac.0.<Name>.*`
-
 ## Changelog
+
+### 0.1.994
+- Set fixstatus=true on discovery: MQTT status payload always contains single values instead of min/max arrays or fractional booleans
+
+### 0.1.993
+- Device password support in discovery (POST auth for all settings pages), unique MQTT client-ID via stored host token, improved discovery error messages (4 distinct cases), MQTT activity warning after discovery, Info tab wording corrections
 
 ### 0.1.992
 - Fix MQTT client-ID uniqueness (host-scoped), foreign state read for env sensor, lockmode state sync, English log messages

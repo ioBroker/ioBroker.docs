@@ -66,6 +66,13 @@ only has an effect while **frame** is not set to `none`.
 The state must contain a JSON array. Invalid JSON is shown as an error in the
 widget. An empty state shows nothing at all.
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: filled messages, close together.
+- **Outlined** – messages in a thin frame, without shadow.
+- **Side stripe** – a colored stripe on the left of every message.
+- **Roomy** – more space inside every message.
+
 ## Design style
 
 The **Classic** (left) and **Material 3** (right) style side by side, see

@@ -1,6 +1,6 @@
 ---
-BADGE-Number of Installations: http://iobroker.live/badges/pushover-stable.svg
-BADGE-NPM version: http://img.shields.io/npm/v/iobroker.pushover.svg
+BADGE-Number of Installations: https://iobroker.live/badges/pushover-stable.svg
+BADGE-NPM version: https://img.shields.io/npm/v/iobroker.pushover.svg
 BADGE-Test and Release: https://github.com/ioBroker/iobroker.pushover/workflows/Test%20and%20Release/badge.svg
 BADGE-Translation status: https://weblate.iobroker.net/widgets/adapters/-/pushover/svg-badge.svg
 BADGE-Downloads: https://img.shields.io/npm/dm/iobroker.pushover.svg
@@ -8,7 +8,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.pushover/README.md
 title: ioBroker.pushover
-hash: EZHsab2p2VAuyiKlJzHsrpUH4kff2JwFVRVa/UbQNHY=
+hash: 4YFJzhEPpQffFHylZqmRF6NSZ+k6+4CG2vzb+e0i+gw=
 ---
 ![Логотип](../../../en/admin/pushover.png)
 
@@ -25,6 +25,8 @@ hash: EZHsab2p2VAuyiKlJzHsrpUH4kff2JwFVRVa/UbQNHY=
 ![API-токен](../../../en/adapterref/iobroker.pushover/img/pushover-appkey.png)
 
 ![Групповой или пользовательский токен](../../../en/adapterref/iobroker.pushover/img/pushover-userkey.png)
+
+Вместо того чтобы вводить их в экземпляре, ключ группы или пользователя и токен также могут быть взяты из центрального хранилища учетных данных администратора (`Settings` -> `Credentials`): создайте учетные данные с ключом (а не логином и паролем) для каждого из них и выберите их в полях "Учетные данные для ключа группы или пользователя" и "Учетные данные для токена". Каждое из этих полей необязательно - ключ без учетных данных берется из поля экземпляра. Ключ пользователя, который используется несколькими экземплярами Pushover, достаточно сохранить только один раз. При изменении, удалении или последующем создании выбранных учетных данных экземпляр перезапускается.
 
 ## Использование
 
@@ -75,6 +77,22 @@ sendTo('pushover', {
 });
 ```
 
+## Сквозное шифрование (E2EE)
+
+Pushover может шифровать сообщения сквозным образом ([pushover.net/api#e2ee](https://pushover.net/api#e2ee)): текст шифруется в ioBroker, и прочитать его могут только приложения Pushover (iOS и Android) с тем же ключом, но не серверы Pushover. Введите ключ ваших приложений Pushover (64 шестнадцатеричных символа) в поле "Ключ для сквозного шифрования (E2EE)" экземпляра. Начиная с этого момента текст, заголовок и ссылка (`message`, `title`, `url`, `url_title`) каждого сообщения пользователю или группе экземпляра шифруются; кнопка "Тест" использует ключ из формы. Если ключ в настройках недействителен, сообщение не отправляется (даже в незашифрованном виде).
+
+Не шифруются: изображение (`file`), остальные поля (`sound`, `priority`, `device`, ...) и Glances. Сообщение другому пользователю (`user` в сообщении) не шифруется ключом экземпляра, поскольку приложения этого пользователя используют другой ключ - укажите его ключ с помощью `e2eeKey`:
+
+```javascript
+// with its own key, e.g. for another user
+sendTo('pushover', { message: 'Secret', user: 'OTHER_USER_KEY', token: 'TOKEN', e2eeKey: '64 hex characters' });
+
+// this message unencrypted, although a key is in the settings
+sendTo('pushover', { message: 'Not secret', encrypted: 0 });
+```
+
+`encrypted: 1` означает, что скрипт сам зашифровал поля: сообщение передается без изменений.
+
 ## Системные уведомления
 
 Адаптер может получать системные уведомления от ioBroker (например, «адаптер слишком часто перезапускался» или «диск переполнен») через менеджер уведомлений. Выберите экземпляр pushover в конфигурации адаптера менеджера уведомлений. Сообщение содержит имя и описание категории, хост и самое новое сообщение для каждого затронутого экземпляра.
@@ -101,6 +119,26 @@ sendTo('pushover', 'glances', {
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Reports to the system health of admin 8.4: an E2EE key in the settings that is not valid and a message that could not be sent
+
+### 6.4.0 (2026-12-15)
+* (@GermanBluefox) Added the end-to-end encryption of Pushover (E2EE): with a key in the settings (or `e2eeKey` in the message) text, title and link are encrypted, so that only the Pushover apps can read them (#610)
+* (@Brainbug01) Added: the group or user key and the token can be selected from the central credential storage of the admin (`Settings` -> `Credentials`) (#665)
+* (@Brainbug01) Adapter requires admin >= 7.9.0 now (the first version with the credential storage)
+* (@GermanBluefox) Updated packages
+* (@GermanBluefox) Added the missing translations of the Blockly blocks and of the settings (incl. Ukrainian)
+* (@GermanBluefox) Fixed: a picture from the ioBroker files without content is answered with a clear error
+
+### 6.3.0 (2026-11-23)
+* (@GermanBluefox) Added the full-name standard command of the shared catalog `message.send` (`{text, recipient?, title?, file?, priority?}`, one picture as `{data, contentType}`, data URL, `iobfile://` or URL; answers `{ok, sent}` or `{error, reason}`); `send` keeps its answer
+* (@GermanBluefox) The message `send` also takes `text` and `recipient` (= `device`), the names of the shared catalog of message commands, and answers a double message with `{error, reason: "DUPLICATE"}`
+* (@GermanBluefox) Fixed: the message `send` with `user` and `token` answers the error in `error` like the other messages (`err` is kept)
+* (@GermanBluefox) Fixed: the message `send` answers the text of a network error instead of an empty `error` object
+
+### 6.2.0 (2026-11-19)
+* (@GermanBluefox) Added the message `help`: a description of all messages for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
+
 ### 6.1.0 (2026-09-23)
 * (BenAhrdt) Added support for the system notifications (notification-manager)
 * (BenAhrdt) `user` and `token` can be overwritten per message
@@ -113,20 +151,7 @@ sendTo('pushover', 'glances', {
 * (@GermanBluefox) Blockly migrated to TypeScript
 * (@GermanBluefox) Dropped support for Node.js lower than 22
 
-### 5.0.0 (2026-03-12)
-* (@GermanBluefox) Updated packages
-* (@GermanBluefox) Dropped support for node 18
-* (@GermanBluefox) Migrated to TypeScript
-* (@GermanBluefox) Added the lowest priority to messages
-
-### 4.1.1 (2025-05-19)
-* (robseh) Added a field "tags" to hand over a tag to pushover-service
-* (@GermanBluefox) Updated packages
-
-### 4.1.0 (2024-08-17)
-* (isi07) added HTML/monospace options to blockly
-* (isi07) fixed issue that blockly block is invalid when different priority other than normal is selected
-* (isi07) fixed the error when log level selected by duplicate quotes
+Older changes: CHANGELOG_OLD.md
 
 ## License
 

@@ -202,6 +202,13 @@ This adapter is a private project and is not affiliated with Bosch Thermotechnik
 
 ## Changelog
 
+### 0.3.3 (2026-12-18)
+
+- (septa-cr) Plant diagram: coloured icons in front of the values in the value list; the heat spreads TC3-TC0 and TC1-TC0 are shown in the diagram and in the list
+- (septa-cr) History charts: a button on each chart opens only this chart in its own window; up to five data points per chart (further ones are reported in the log)
+- (septa-cr) Settings: the choice "Off" for data points in the chart column, the note about the charts above the table, and the hint that the instance must be running to request the token
+- (septa-cr) Display texts for more fixed values (system type, device types, variable tariff)
+
 ### 0.3.2 (2026-12-01)
 
 - (septa-cr) History charts: the lines are no longer redrawn at every renewal of the values, so the page stays calm; the default titles are empty (the page shows "Chart 1" to "Chart 4")

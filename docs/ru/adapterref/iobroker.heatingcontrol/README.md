@@ -4,23 +4,23 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.heatingcontrol/README.md
 title: ioBroker.HeatingControl
-hash: plYMiskmU8DrFQSJcV0aIEcGLEinB7gUZpFBUx2pZV8=
+hash: NUkDcimo3S+d7RU/TuWikeXYzwR0woGjPZDikQNPZmw=
 ---
 ![Логотип](../../../en/adapterref/iobroker.heatingcontrol/admin/heatingcontrol.png)
 
-![Количество установок](http://iobroker.live/badges/heatingcontrol-stable.svg)
+![Количество установок](https://iobroker.live/badges/heatingcontrol-stable.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.heatingcontrol.svg)
-![Версия NPM](http://img.shields.io/npm/v/iobroker.heatingcontrol.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.heatingcontrol.svg)
 ![Известные уязвимости](https://snyk.io/test/github/rg-engineering/ioBroker.heatingcontrol/badge.svg)
 ![GitHub Actions](https://github.com/rg-engineering/ioBroker.heatingcontrol/workflows/Test%20and%20Release/badge.svg)
-![НПМ](https://nodei.co/npm/iobroker.heatingcontrol.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.heatingcontrol.png?downloads=true)
 ![node-lts](https://img.shields.io/node/v-lts/iobroker.heatingcontrol?style=flat-square)
-![Статус зависимостей Libraries.io для последней версии](https://img.shields.io/librariesio/release/npm/iobroker.heatingcontrol?label=npm%20dependencies&style=flat-square)
+![Статус зависимостей Libraries.io для последнего релиза](https://img.shields.io/librariesio/release/npm/iobroker.heatingcontrol?label=npm%20dependencies&style=flat-square)
 ![GitHub](https://img.shields.io/github/license/rg-engineering/ioBroker.heatingcontrol?style=flat-square)
-![размер репозитория GitHub](https://img.shields.io/github/repo-size/rg-engineering/ioBroker.heatingcontrol?logo=github&style=flat-square)
-![активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/rg-engineering/ioBroker.heatingcontrol?logo=github&style=flat-square)
-![Последний коммит на GitHub](https://img.shields.io/github/last-commit/rg-engineering/ioBroker.heatingcontrol?logo=github&style=flat-square)
-![Проблемы на GitHub](https://img.shields.io/github/issues/rg-engineering/ioBroker.heatingcontrol?logo=github&style=flat-square)
+![Размер репозитория GitHub](https://img.shields.io/github/repo-size/rg-engineering/ioBroker.heatingcontrol?logo=github&style=flat-square)
+![Активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/rg-engineering/ioBroker.heatingcontrol?logo=github&style=flat-square)
+![GitHub last commit](https://img.shields.io/github/last-commit/rg-engineering/ioBroker.heatingcontrol?logo=github&style=flat-square)
+![GitHub issues](https://img.shields.io/github/issues/rg-engineering/ioBroker.heatingcontrol?logo=github&style=flat-square)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/heatingcontrol/svg-badge.svg)
 
 # ioBroker.HeatingControl
@@ -189,7 +189,7 @@ hash: plYMiskmU8DrFQSJcV0aIEcGLEinB7gUZpFBUx2pZV8=
 `heatingcontrol.0.Profiles.1.CopyProfile
 heatingcontrol.0.Profiles.1.Room.CopyProfile`
 
-и
+а также
 
 `heatingcontrol.0.Profiles.1.Küche.Fri.CopyPeriods`
 
@@ -223,6 +223,11 @@ heatingcontrol.0.Profiles.1.Room.CopyProfile`
 
 Когда истекает время блокировки, установленное поставщиком электроэнергии, все исполнительные механизмы отключаются и снова включаются по окончании времени блокировки. Статус переходит в состояние "EVU Sperrzeit" / "PowerInterruption". Цель: целенаправленное отключение и повторное включение электрических нагревателей для минимизации нагрузки на контакторы и пусковых токов. Конфигурация: время начала/окончания времени блокировки EVU, можно настроить несколько периодов.
 
+## Сообщения для скриптов и агентов искусственного интеллекта.
+
+Сообщение `help` (`sendTo("heatingcontrol.0", "help", {}, result => ...)`) возвращает описание адаптера, его профилей, состояний и сообщений (`saveProfile`, `loadProfile`...), написанное для ИИ-агентов (например, pi-agent) и авторов скриптов.
+Ответ `{ help, commands }` также перечисляет все команды, каждая с `write: true`, если она что-то меняет.
+
 ## Проблемы и пожелания по улучшению
 
 - Если вы обнаружили какие-либо ошибки или у вас есть пожелания по улучшению этого адаптера, пожалуйста, создайте заявку в разделе Issues на [GitHub](https://github.com/rg-engineering/ioBroker.heatingcontrol/issues) . Любые отзывы приветствуются и помогут улучшить этот адаптер.
@@ -245,6 +250,10 @@ heatingcontrol.0.Profiles.1.Room.CopyProfile`
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 --->
+### **WORK IN PROGRESS**
+* (GermanBluefox) Added the message "help": a description of the profiles, states and all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
+* (GermanBluefox) Fixed: the messages "listRooms" and "listFunctions" now answer (with an error, they are no longer implemented) and "Test" answers, so the sender no longer waits forever
+
 ### 3.3.1 (2026-09-12)
 * (René) dependencies updated
 * (GermanBluefox) readme updated

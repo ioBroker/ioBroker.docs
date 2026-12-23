@@ -420,6 +420,16 @@ setState('iot.0.app.message', JSON.stringify({
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### 7.2.1 (2026-12-18)
+- (@GermanBluefox) The adapter does not crash anymore if the DNS name of the cloud cannot be resolved during an internet outage (#1325)
+
+### 7.2.0 (2026-12-17)
+- (@GermanBluefox) Reports to the system health of admin 8.4: a license that ends soon or has ended, a rejected login and an account that another system uses
+- (@GermanBluefox) `app.title`, `app.expire` and `app.priority` are confirmed with `ack`, and messages to the app are sent also when the URL key cannot be read
+
+### 7.1.13 (2026-12-13)
+- (@GermanBluefox) Alisa: fixed discovery failing when one object produced several devices with the same id (#1321)
+
 ### 7.1.12 (2026-12-11)
 - (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
 - (@GermanBluefox) Updated packages
@@ -427,23 +437,6 @@ setState('iot.0.app.message', JSON.stringify({
 
 ### 7.1.11 (2026-12-02)
 - (@GermanBluefox) A license that has ended is not reported as "about to expire" anymore, but as expired
-
-### 7.1.10 (2026-12-02)
-- (@GermanBluefox) Removed unused blood sugar settings from the configuration (#759)
-- (@GermanBluefox) Custom skill: the intent queryIntentFillWords does not add "Fill Words" to the recognized words anymore (#675)
-- (@GermanBluefox) [GHOME] Scenes (and reboot and camera stream) are not included in the state report anymore, so Google does not reject the whole report with INVALID_ARGUMENT (#1308)
-- (@GermanBluefox) Admin 7.6.17 or newer is required, and `process.env` is not used anymore (repository checker E1090, E5049)
-- (@GermanBluefox) [GHOME] A scene can be deactivated, and a command for several scenes acts on all of them in the same way
-
-### 7.1.9 (2026-11-21)
-- (@GermanBluefox) Alexa V3: discovery size limit is now checked against the compressed size, so large installations are no longer truncated (#1294)
-- (@GermanBluefox) [GHOME] Ignored devices (smartName = false) are logged as debug instead of warn, message clarified (#450)
-- (@GermanBluefox) Added `lastResponse` to `smart.lastCommandObj` with the last text spoken by Alexa in the current custom skill session (#574)
-
-### 7.1.8 (2026-11-03)
-- (@GermanBluefox) Google Home: values are converted into the units and ranges of Google (brightness and position in %, color temperature from mired or % into Kelvin within the range of the device), and a state report contains no internal names anymore. This fixes the error "Cannot updateState: INVALID_ARGUMENT"
-- (@GermanBluefox) Google Home: lights with hue and saturation or with separate red, green and blue states report and set the color correctly, and a new color does not change the brightness anymore
-- (@GermanBluefox) Google Home: blinds report the position from ACTUAL instead of SET
 
 ## License
 

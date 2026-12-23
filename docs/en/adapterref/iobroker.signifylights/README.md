@@ -127,6 +127,10 @@ poll from marking the device offline. Command and protocol failures retain
 their diagnostic logging.
 
 ## Changelog
+### 2.0.1 (2026-12-13)
+
+- (disaster123) Log extra successful WiZ UDP replies from configured devices at debug level when no sent request for that method is pending. This includes extra status replies after a polling retry.
+
 ### 2.0.0 (2026-12-12)
 
 - (disaster123) **Upgrade:** Instance settings move to native JSON Config in ioBroker Admin 7.6.20 or newer. Existing device addresses and connection settings carry over. New instances poll every 30 seconds with push registration disabled. Enable it under **Connection** if you rely on push updates, for example when recreating an instance. The setup includes adapter-host interface selection, localized validation and a read-only UDP connection test. (#166)
@@ -149,9 +153,6 @@ their diagnostic logging.
 * signifylights is now stable
 * replaced the old device specific code with generic code
   to automatically support new devices without the need to get added
-
-### 0.4.5 (2025-04-21)
-* fix minimum deps
 
 ## License
 MIT License

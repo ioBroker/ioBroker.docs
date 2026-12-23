@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.hm-rpc/README.md
 title: ioBroker HomeMatic RPC-Adapter
-hash: 7D8XOemGbGbO7FleQzfAPrK6g10QUFvOO4VWRy7VweE=
+hash: 4a3hkoQ08OBNES1pW0X4cmU4pGIG7nD1mSHOhwf3L/g=
 ---
 ![Logo](../../../en/adapterref/iobroker.hm-rpc/admin/homematic.png)
 
@@ -154,7 +154,7 @@ Wenn die Option „https verwenden“ aktiviert ist, geben Sie hier den Benutzer
 
 ### openccu-lite
 
-[openccu-lite](https://github.com/openccu-lite/openccu-lite) ist eine CCU-Firmware ohne ReGaHSS. Ihre Schnittstellenprozesse werden über _Lite-RPC_ erreicht: Die Anfragen werden mit einem Token über den Webport des Systems gesendet, und die Ereignisse kommen als vom Adapter geöffneter Datenstrom an – ohne Callback-Server, Callback-Adresse oder Ähnliches. `init` Der Adapter kann also hinter einem Router oder in einem Docker-Container ohne Portweiterleitung betrieben werden.
+[openccu-lite](https://openccu-lite.de) ist eine CCU-Firmware ohne ReGaHSS. Ihre Schnittstellenprozesse werden über _Lite-RPC_ erreicht: Die Anfragen werden mit einem Token über den Webport des Systems gesendet, und die Ereignisse kommen als vom Adapter geöffneter Datenstrom an – ohne Callback-Server, Callback-Adresse oder Ähnliches. `init` Der Adapter kann also hinter einem Router oder in einem Docker-Container ohne Portweiterleitung betrieben werden.
 
 Wählen Sie den Daemon **openccu-lite** aus und geben Sie die Systemadresse unter „HomeMatic-Adresse“ ein (der Port richtet sich nach der Option „https verwenden“: 443 oder 80). Anschließend:
 
@@ -338,7 +338,7 @@ npm run update-images
 
 ### 4.3.0 (2026-11-18)
 - (copilot) Adapter requires node.js >= 22.19.0 now
-- (@hobbyquaker) New daemon `openccu-lite`: connects an interface of an [openccu-lite](https://github.com/openccu-lite/openccu-lite) system through its lite-rpc (requests with a token, events as a stream - no callback server). The pairing runs from the instance settings: press "Pair", approve the six-digit code on the Status page of the system, the token and the certificate fingerprint are stored by themselves. The names of the devices, channels and states, the rooms and functions come from the system's metadata and follow its changes live
+- (@hobbyquaker) New daemon `openccu-lite`: connects an interface of an [openccu-lite](https://openccu-lite.de) system through its lite-rpc (requests with a token, events as a stream - no callback server). The pairing runs from the instance settings: press "Pair", approve the six-digit code on the Status page of the system, the token and the certificate fingerprint are stored by themselves. The names of the devices, channels and states, the rooms and functions come from the system's metadata and follow its changes live
 - (@gcaruso73) New option "Suppress interim levels of moving channels": the LEVEL of the acknowledgement of a dimmer or blind (`WORKING = true` / `PROCESS = NOT_STABLE`) is not written, so the state no longer jumps to the start value of the ramp before the final value arrives
 
 ### 4.2.4 (2026-10-22)

@@ -261,7 +261,7 @@ Corrections after the fact (the normal case on the road — ioBroker isn't avail
 
 `energy.monthByTariff` breaks the current month down per tariff/provider (`{"EnBW": {"kWh": …, "cost": …}}`) — the roaming overview without spreadsheet.
 
-Robustness rules: a session settles only after two consecutive idle polls (grace against single stale polls splitting one charge into fragments) and only while plugged in — SoC jumps without a cable never become sessions. Power samples recorded while the car moves are excluded from the energy integration (plug power cannot flow while driving — such readings are stale API values). Fragments less than 15 minutes apart merge back into one session record (totals stay exact). Month totals reset automatically when the calendar month flips. One-time self-heal on update: tariff shares for legacy days are rebuilt from sessions when the sums match, and empty session states are filled from the last session.
+Robustness rules: a session started via the `isCharging` flag settles after two idle polls, as soon as the car is unplugged, or when it drives off (public chargers often unplug right after charging); a charge missed between polls is reconstructed from a stationary SoC jump (>=1% while plugged, >=5% while unplugged, or >=10% on immediate drive-off); charging while plugged without the flag is detected after a >=1% rise within 15 min. Small SoC drift while parked unplugged is ignored. Power samples recorded while the car moves are excluded from the energy integration (plug power cannot flow while driving — such readings are stale API values). Fragments less than 15 minutes apart merge back into one session record (totals stay exact). Month totals reset automatically when the calendar month flips. One-time self-heal on update: tariff shares for legacy days are rebuilt from sessions when the sums match, and empty session states are filled from the last session.
 
 `isHome` reflects the configured home zone. With `smartChargeEnabled` and a departure time, the adapter starts/pauses charging via `RCS` so the car charges in the cheapest matching window before departure (`smartCharge.state` shows `charge`/`wait`/`idle`).
 
@@ -311,7 +311,7 @@ Writable control states react to direct writes: set a button state (for example 
 
 ### Experimental commands (borconi/openzeekr research)
 
-Additional buttons marked `(experimental)` come from Smali research in [borconi/openzeekr](https://github.com/borconi/openzeekr) and are **unverified**: trunk/frunk, charge lid, defrost, sunroof, sentry mode, remote engine start/stop, wake, battery preheat, seat/steering-wheel heat, fridge, cabin vent. They only add new actions; proven defaults are unchanged.
+Additional buttons marked `(experimental)` come from Smali research in [borconi/openzeekr](https://github.com/borconi/openzeekr) and are **unverified**: trunk/frunk, charge lid, defrost, sunroof, sentry mode, remote engine start/stop, wake, battery preheat, seat/steering-wheel heat, seat ventilation, fridge, cabin vent. They only add new actions; proven defaults are unchanged.
 
 Confirmed since the last update (openzeekr moved to the same values, conflicts resolved):
 
@@ -319,6 +319,7 @@ Confirmed since the last update (openzeekr moved to the same values, conflicts r
 - trunk unlock: `start`/`RDU`/`target=trunk` (upstream #162, live-tested on 7X — our `stop` corrected)
 - climate/comfort: unified `ZAF` service (`AC`, `DF`, `SH.11`, `SW`) — our values were correct
 - flash/honk: lowercase `rhl` key — our values were correct
+- seat ventilation (cooling) is a separate service from heating: `RCE_2` + `rce.ventilation.<pos>` = level (openzeekr 0.3.2, matches the manufacturer app path; `ZAF SV.*` never actuated) — added as `seatVentOn`/`seatVentOff`, heating untouched
 - fridge (ZAE/carFridge): payload shape per official app capture (upstream ev-api#50, HA #181/#182) — start/change sends `zae.model` (`1` = cool, `0` = heat) + plain `temp`, stop sends only `zae.model`. Status comes from `/status/carFridge` (`status.fridgeActive/fridgeMode/fridgeTemp/fridgeCurrentTemp`, raw in `status.carFridgeRaw`); VTM-only cars are unaffected. Control via `control.fridgeOn/fridgeHeat/fridgeOff` plus `control.fridgeMode` (`cool`/`heat`) and `control.fridgeTemp` (-6…20 cool, 35…50 heat). Requires zeekr-ev-api with `get_car_fridge_status` (falls back gracefully on older versions). Verified on Zeekr X (MY26, upstream); **7GT has no factory fridge** — `carFridgeRaw` stays empty there and the buttons have no effect.
 
 Known caveats:

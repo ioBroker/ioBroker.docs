@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/chart-json.md
 title: JSON-Diagramm
-hash: /ABwL+l8JX+fzjRid2H8ywU5fZsAWgksBP+LTtjxErQ=
+hash: YKu5P+16qd7Gs1jo5YnqkVc4NLsdApfKkA7usReL9f8=
 ---
 # JSON-Diagramm
 
@@ -58,24 +58,24 @@ Das Kartenlayout und die gemeinsam genutzten **Legenden-** und **Tooltip-** Grup
 
 ## Eigenschaften des Datensatzes
 
-| Eigentum                 | Bedeutung                                                                                                                            |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Eigentum                 | Bedeutung                                                                                                                             |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
 | `data`                   | Werte übereinstimmen `axisLabels` Bestellung; Nummer oder `{ "y": number }`                                                           |
-| `type`                   | `bar` oder `line`; überschreibt den globalen Diagrammtyp                                                                             |
-| `legendText`             | In der Legende abgebildete Bezeichnung                                                                                               |
-| `color`                  | Linien- oder Balkenfarbe                                                                                                             |
-| `line_Thickness`         | Linienbreite; alternativ auch für die Balkenrahmenbreite                                                                             |
-| `line_steppedLine`       | Verbindet Linienwerte mithilfe von Schritten                                                                                         |
+| `type`                   | `bar` oder `line`; überschreibt den globalen Diagrammtyp                                                                              |
+| `legendText`             | In der Legende abgebildete Bezeichnung                                                                                                |
+| `color`                  | Linien- oder Balkenfarbe                                                                                                              |
+| `line_Thickness`         | Linienbreite; alternativ auch für die Balkenrahmenbreite                                                                              |
+| `line_steppedLine`       | Verbindet Linienwerte mithilfe von Schritten                                                                                          |
 | `line_spanGaps`          | verbindet Punkte über `null` Lücken                                                                                                   |
-| `line_UseFillColor`      | füllt den Bereich unterhalb einer Linie aus                                                                                          |
-| `line_FillColor`         | benutzerdefinierte Füllfarbe; andernfalls eine transparente Variante `color`                                                         |
-| `barBorderWidth`         | Balkenrahmenbreite                                                                                                                   |
-| `barIsStacked`           | ermöglicht das Stapeln des Datensatzes und seiner Y-Achse                                                                            |
-| `barStackId`             | Datensätze mit derselben ID bilden einen Stapel.                                                                                     |
+| `line_UseFillColor`      | füllt den Bereich unterhalb einer Linie aus                                                                                           |
+| `line_FillColor`         | benutzerdefinierte Füllfarbe; andernfalls eine transparente Variante `color`                                                          |
+| `barBorderWidth`         | Balkenrahmenbreite                                                                                                                    |
+| `barIsStacked`           | ermöglicht das Stapeln des Datensatzes und seiner Y-Achse                                                                             |
+| `barStackId`             | Datensätze mit derselben ID bilden einen Stapel.                                                                                      |
 | `barPattern`             | `hatch` füllt die Balken mit diagonalen Streifen in `color` zum Beispiel der Grid-Import innerhalb einer gestapelten Verbrauchsleiste |
-| `yAxis_id`               | Datensätze mit derselben ID teilen sich eine Y-Achse; ausgelassene Werte verwenden alle die ID. `0`                                  |
-| `yAxis_position`         | platziert diese Y-Achse links oder rechts                                                                                            |
-| `yAxis_min`, `yAxis_max` | Feste Grenzwerte für diese Y-Achse; leere Werte behalten die automatische Skalierung bei.                                            |
+| `yAxis_id`               | Datensätze mit derselben ID teilen sich eine Y-Achse; ausgelassene Werte verwenden alle die ID. `0`                                   |
+| `yAxis_position`         | platziert diese Y-Achse links oder rechts                                                                                             |
+| `yAxis_min`, `yAxis_max` | Feste Grenzwerte für diese Y-Achse; leere Werte behalten die automatische Skalierung bei.                                             |
 
 ## Gemischte Diagramme und Achsen
 
@@ -84,6 +84,15 @@ Der globale Diagrammtyp gilt nur für Datensätze ohne eigene `type` Dies ermög
 Weisen Sie unterschiedliche `yAxis_id` Werte in verschiedenen Einheiten, zum Beispiel `0` für kW auf der linken Seite und `1` für Prozentangaben auf der rechten Seite. Datensätze mit derselben Einheit sollten eine gemeinsame ID verwenden, um doppelte Achsen zu vermeiden.
 
 Das Widget verwendet `axisLabels` als Kategorien. Verwenden Sie [ein Linienverlaufsdiagramm](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/chart-line-history.md) für eine Echtzeitachse, die direkt aus einer Verlaufsinstanz geladen wird.
+
+**Voreinstellungen** (siehe [Eine Voreinstellung verwenden](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** - zurück zu den Voreinstellungen: Balken, Gitternetzlinien und Legende.
+- **Linien** - Linien statt Balken, für Diagramme ohne eigenen Typ.
+- **Ohne Gitter** - keine Gitternetzlinien hinter den Diagrammen.
+- **Ohne Legende** - das Diagramm nutzt die gesamte Breite.
+
+Solange der Datenpunkt kein Diagramm enthält, zeigt die Vorschau eine Beispielwoche.
 
 ## Designstil
 

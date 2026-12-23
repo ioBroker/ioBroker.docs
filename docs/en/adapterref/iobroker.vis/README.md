@@ -216,6 +216,10 @@ Notice that these settings are valid only for reconnection and not for the first
     ### **WORK IN PROGRESS**
 -->
 ## Changelog
+### 1.6.2 (2026-12-21)
+* (bluefox) Corrected `io-package.json`: license information and format of the welcome screen links
+* (bluefox) The installation directly from GitHub is blocked, because the built files are only in the npm package
+
 ### 1.6.1 (2026-11-20)
 * (bluefox) Added support of ioBroker web components (`@iobroker/web-components`): the components of the installed adapters are shown as widgets of the set "webcomponents"
 
@@ -235,15 +239,6 @@ Notice that these settings are valid only for reconnection and not for the first
 
 ### 1.5.5 (2024-04-12)
 * (bluefox) Corrected small warning
-
-### 1.5.4 (2023-11-29)
-* (agav99) added the new binding operation for getting property of JSON or object
-* (agav99) Checked the initialization of the `local_` variables
-* (agav99) fixed subscribeOidAtRuntime
-* (stephanritscher) Added dynamic web manifest
-* (agav99) Optimization for basic-view in widget8
-* (oweitman) Changed binding regex to accept umlauts
-* (mcm1957) Corrected first installation of vis
 
 ## License
 The MIT License (MIT)

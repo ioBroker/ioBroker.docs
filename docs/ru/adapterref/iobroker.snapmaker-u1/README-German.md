@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.snapmaker-u1/README-German.md
 title: ioBroker.snapmaker-u1
-hash: BEdxNeqd8H9ymD8YT0SECvflm8DJrblrcYeEa8YeelQ=
+hash: a9ktWJ4DyeHr93ouWS5P2Nf8tYbkLGODd6j/100ZLP8=
 ---
 ![Логотип](../../../en/adapterref/iobroker.snapmaker-u1/admin/snapmaker-u1.png)
 
@@ -19,6 +19,8 @@ Deutscher ioBroker-адаптер для локального использов
 
 > **Первая версия:** Steuerfunktionen sind nur für den ausdrücklich gewählten Modus **PAXX12** vorgesehen. Оригинальная прошивка недействительна. Друкер был в восторге от хороших результатов.
 
+> **Предупреждение о безопасности:** ручные перемещения по осям X/Y/Z и возврат в исходное положение (включая Home All) удалены. Во время тестирования при ручном перемещении по оси Z стол мог удариться о печатающую головку. Сообщаемые координаты и конечные положения не гарантируют безопасного расстояния. Индикация положения и управление заданиями печати остаются доступными.
+
 ## Функции
 
 - Lokale Moonraker-Verbindung über configurierbaren Host und Port (Стандарт: `7125`).
@@ -29,7 +31,7 @@ Deutscher ioBroker-адаптер для локального использов
 - Kameraerkennung und Druckvorschau-URL. ETA будет отключено, если вы отключите его.
 - Автоматическое управление, регулировка люфта/об/мин и датчик температуры `printer.fans.*` унд `printer.sensors.*`.
 - Статус AFC-/Spoolman и метаданные полос через Moonraker; нативный API Spoolman для остатков веса и предупреждений по адресу `snapmaker-u1.N.spoolman`.
-- Abgesicherte Home-, Jog-, Druck-, Toolhead- und Extrusionssteuerung für PAXX12.
+- Защищённое управление печатью, головкой (toolhead) и экструзией для PAXX12.
 
 ## Kameras, Vorschau und Lüfter
 
@@ -39,20 +41,26 @@ Deutscher ioBroker-адаптер для локального использов
 
 Die Deckellüfter werden über `printer.cover.circulation.speed` унд `printer.cover.exhaust.speed` жест. Эйнен Прозентверт 0–100 минут `ack=false` шрайбен. Befehle Sind Serialisiert und Ungültige Werte Werden Abgelehnt.
 
+## Освещение камеры печати
+
+Когда Klipper готов и сообщает `led cavity_led`, `printer.light.available` показывает доступность и `printer.light.on` сообщаемый белый канал. С помощью `printer.light.set` можно включать и выключать освещение логическим значением `ack=false`. Перед каждой командой адаптер проверяет готовность, наличие освещения и состояние; затем он проверяет ответ. Ошибки отображаются в `printer.light.lastError`. Функция требует режима PAXX12. Включение и выключение, а также обратная связь о состоянии были практически проверены на PAXX12 Snapmaker U1 через VIS 1 и VIS 2.
+
 ## PAXX12-Sicherheit
 
-Активируйте **режим** прошивки для **PAXX12-Firmware** setzen. `auto` унд `original` lehnen bewusst alle Home-, Jog- und Drucksteuerungsanfragen ab.
+Чтобы активировать управление, установите **режим прошивки** в значение **прошивка PAXX12**. `auto` и `original` намеренно отклоняют все запросы на управление печатью.
 
 Джеде Анфраге сохранил свой статус «Лунный гонщик» и сохранил его Sicherheitsprüfung. Der Adaptor sendet ausschließlich feste, стажер erzeugte Klipper-Befehle; es gibt keinen frei beschreibbaren G-Code-Datenpunkt.
 
-- `printer.control.home.all`, `.x`, `.y` унд `.z` verwenden `G28` и sind nur im Leerlauf erlaubt.
-- Скорость вращения от **0,1–25 мм** до **1–100 мм/с** начинается. Sie verlangen Referenzierte Achsen und Gültige Moonraker-Achsgrenzen.
 - `Pause` ist nur beim Drucken, `Resume` nur bei Pause und `Cancel` nur beim Drucken или Bei Pause verfügbar.
 - Fehler und abgelehnte Anfragen stehen в `printer.control.lastError`.
 
 Головки инструментов предназначены для адаптера, указанного в качестве объекта для стрижки и безопасного использования. Bei vorhandenen PAXX12-AFC-Lite-Makros werden ausschließlich `CHANGE_TOOL LANE=E0` бис `E3` унд `LANE_UNLOAD LANE=E0` бис `E3` вервендет. При задании температуры и ручной экструзии можно установить постоянную температуру, состояние экструдера и получить желаемый результат. Функция парковки должна быть деактивирована, если вы используете функцию U1-/PAXX12-Parkmakro, и она действительна.
 
 Макрос может быть отключен [от PAXX12-AFC-Lite-Konfiguration](https://github.com/paxx12-snapmaker-u1/SnapmakerU1-Extended-Firmware/blob/main/overlays/firmware-extended/31-feature-afc-lite/root/usr/local/share/firmware-config/tweaks/klipper/afc.cfg) . Die Daten werden über Moonrakers [Printer-Object-Endpunkte](https://moonraker.readthedocs.io/en/latest/external_api/printer/) abgefragt; Температура воздуха в [документации по G-коду](https://www.klipper3d.org/G-Codes.html) Klippers.
+
+## История печати
+
+Доступное только для чтения состояние `printer.history.jobs` содержит до десяти записей из необязательной [истории печати Moonraker](https://moonraker.readthedocs.io/en/latest/external_api/history/). Оно обновляется примерно каждые 30 секунд; адаптер не создаёт собственной истории. Каждая запись содержит ID, имя файла, результат и сообщаемую длительность. Если включён предпросмотр печати, также выводится изображение предпросмотра, при условии что исходный файл ещё существует и есть подходящие метаданные. Пустая история - это `[]`; если история недоступна, значение остаётся пустым.
 
 ## Конфигурация
 
@@ -107,7 +115,26 @@ npm run build
 
 Snapmaker и U1 также являются маркировкой ювелирных изделий. Dies ist unabhängiges Community-Projekt und weder mit Snapmaker verbunden noch von Snapmaker unterstützt.
 
+При отсутствии соединения с принтером доступные только для чтения текущие значения измерений устанавливаются в `null` с качеством ioBroker `0x42` (устройство не подключено). После повторного подключения появляются новые значения. Исторические данные и управляемые состояния, включая два комбинированных состояния скорости вентиляторов, сохраняются. Скрипты при текущих значениях должны учитывать `null`.
+
 ## Änderungsprotokoll
+
+### 0.0.20 (2026-12-21)
+
+- Помечать текущие значения измерений как недоступные при потере соединения и обновлять их после повторного подключения.
+
+### 0.0.19 (2026-12-20)
+
+- Показывать обнаруженное освещение камеры печати и включать или выключать его (PAXX12).
+
+### 0.0.18 (2026-12-18)
+
+- Исправлены метаданные репозитория и уведомление об авторских правах в README.
+- Обновлены косвенные зависимости для разработки и CI.
+
+### 0.0.17 (2026-12-16)
+
+- Доступная только для чтения история до десяти печатей Moonraker с результатом, длительностью и необязательным изображением предпросмотра.
 
 ### 0.0.14 (2026-11-24)
 

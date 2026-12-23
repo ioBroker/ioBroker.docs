@@ -27,6 +27,7 @@ Retrieves data from FoxESS Cloud API for solar inverters (e.g., used in Enpal sy
 ## Features
 
 ### Power Values
+
 - **`pvPower`**: Current PV power generation (kW)
 - **`pv1Power` … `pv24Power`**: Individual PV string powers (kW) — only strings present on the device are created automatically
 - **`generationPower`**: Total generation/output power (kW)
@@ -35,37 +36,43 @@ Retrieves data from FoxESS Cloud API for solar inverters (e.g., used in Enpal sy
 - **`feedinPower`**: Power exported to grid (kW)
 
 ### Battery
+
 - **`soc`**: Battery state of charge (%)
 - **`batCharge`**: Battery charging power (kW)
 - **`batDischarge`**: Battery discharging power (kW)
 - **`batTemperature`**: Battery temperature (°C) — created automatically when the device reports a value
 
 ### Temperature & Status
+
 - **`invTemperature`**: Inverter internal temperature (°C) — created automatically when the device reports a value; warns in the log at ≥ 65 °C and ≥ 80 °C
 - **`runningState`**: Current inverter running state (string)
 
 ### Connection Status
+
 - **`info.connection`**: Connection status
 
 ### Energy Reporting (optional)
-When enabled in the *Reporting* tab, the adapter derives period totals from the lifetime cumulative values returned by the API:
-- **`report.day.*`**: Today's generation, feed-in and grid consumption (kWh)
+
+When enabled in the _Reporting_ tab, the adapter derives period totals from the lifetime cumulative values returned by the API:
+
+- **`report.day.*`**: Today's generation, feed-in, grid consumption, PV energy, battery charge/discharge and load consumption (kWh)
 - **`report.week.*`**: This week's totals (kWh)
 - **`report.month.*`**: This month's totals (kWh)
 - **`report.year.*`**: This year's totals (kWh)
 
 ### PV Power JSON Statistics (optional)
-When enabled in the *Statistics* tab, the adapter tracks accumulated PV energy and publishes JSON tables for use in VIS dashboards — see [PV Power JSON Statistics for VIS Dashboards](#pv-power-json-statistics-for-vis-dashboards) below.
+
+When enabled in the _Statistics_ tab, the adapter tracks accumulated PV energy and publishes JSON tables for use in VIS dashboards — see [PV Power JSON Statistics for VIS Dashboards](#pv-power-json-statistics-for-vis-dashboards) below.
 
 ### API rate limit (Open API)
 
 The [FoxESS Open API](https://www.foxesscloud.com/public/i18n/en/OpenApiDocument.html) allows **1440 calls per day per API key** (not per adapter instance). Usage in the FoxESS **app** or **web portal** does not count toward this Open API quota.
 
-| Setup | API calls per day (24 h) |
-|-------|--------------------------|
-| 1 instance @ 60 s interval | 1440 (full quota) |
+| Setup                             | API calls per day (24 h)                 |
+| --------------------------------- | ---------------------------------------- |
+| 1 instance @ 60 s interval        | 1440 (full quota)                        |
 | 2 instances @ 60 s (same API key) | ~2880 → limit often exceeded after ~12 h |
-| 1 instance @ 120 s interval | 720 |
+| 1 instance @ 120 s interval       | 720                                      |
 
 With the recommended **60 s** interval, a single instance uses the full daily quota (1440 minutes = 24 hours).
 
@@ -78,6 +85,7 @@ For additional inverters, create one adapter instance per device (one serial num
 The adapter creates the following data points:
 
 ### Real-time Power (always created)
+
 - `foxesscloud.0.pvPower` - PV Power (kW)
 - `foxesscloud.0.generationPower` - Generation Power/Output (kW)
 - `foxesscloud.0.soc` - Battery State of Charge (%)
@@ -90,25 +98,27 @@ The adapter creates the following data points:
 - `foxesscloud.0.info.connection` - Connection status
 
 ### Dynamic (lazy-created on first non-null value)
+
 - `foxesscloud.0.pv1Power` … `foxesscloud.0.pv24Power` - PV String 1–24 Power (kW)
 - `foxesscloud.0.invTemperature` - Inverter Internal Temperature (°C)
 - `foxesscloud.0.batTemperature` - Battery Temperature (°C)
 
-### Energy Reporting (if enabled in the *Reporting* tab)
-- `foxesscloud.0.report.day.generation` - Today's PV Generation (kWh)
-- `foxesscloud.0.report.day.feedin` - Today's Feed-in Energy (kWh)
-- `foxesscloud.0.report.day.gridConsumption` - Today's Grid Consumption (kWh)
-- `foxesscloud.0.report.week.generation` - This Week's PV Generation (kWh)
-- `foxesscloud.0.report.week.feedin` - This Week's Feed-in Energy (kWh)
-- `foxesscloud.0.report.week.gridConsumption` - This Week's Grid Consumption (kWh)
-- `foxesscloud.0.report.month.generation` - This Month's PV Generation (kWh)
-- `foxesscloud.0.report.month.feedin` - This Month's Feed-in Energy (kWh)
-- `foxesscloud.0.report.month.gridConsumption` - This Month's Grid Consumption (kWh)
-- `foxesscloud.0.report.year.generation` - This Year's PV Generation (kWh)
-- `foxesscloud.0.report.year.feedin` - This Year's Feed-in Energy (kWh)
-- `foxesscloud.0.report.year.gridConsumption` - This Year's Grid Consumption (kWh)
+### Energy Reporting (if enabled in the _Reporting_ tab)
 
-### PV Power JSON Statistics (if enabled in the *Statistics* tab)
+For each period `day`, `week`, `month` and `year` (shown for `day`):
+
+- `foxesscloud.0.report.day.generation` - Inverter output (AC) today (kWh)
+- `foxesscloud.0.report.day.feedin` - Feed-in Energy today (kWh)
+- `foxesscloud.0.report.day.gridConsumption` - Grid Consumption today (kWh)
+- `foxesscloud.0.report.day.pvEnergy` - PV Energy today incl. battery charging (kWh, created if reported by the device)
+- `foxesscloud.0.report.day.batCharge` - Battery Charge Energy today (kWh, created if reported by the device)
+- `foxesscloud.0.report.day.batDischarge` - Battery Discharge Energy today (kWh, created if reported by the device)
+- `foxesscloud.0.report.day.load` - Load Consumption today (kWh, created if reported by the device)
+
+See [Energy Reporting](#energy-reporting) for details.
+
+### PV Power JSON Statistics (if enabled in the _Statistics_ tab)
+
 - `foxesscloud.0.pvPowerJSON.daily` - Daily energy statistics (JSON format) - current week from Monday to Sunday
 - `foxesscloud.0.pvPowerJSON.weekly` - Weekly energy statistics (JSON format) - all weeks of the current month
 - `foxesscloud.0.pvPowerJSON.monthly` - Monthly energy statistics (JSON format) - all 12 months of the current year
@@ -118,18 +128,18 @@ The adapter creates the following data points:
 1. Install the adapter from the ioBroker admin interface
 2. Create a new instance
 3. Configure the **General** tab:
-   - **API Token**: Your API key from the [FoxCloud OpenPlatform](https://developer-eu.foxesscloud.com/)
-   - **Serial Number (SN)**: The serial number of your inverter
-   - **Update Interval**: Data refresh interval in seconds (default: 60, minimum: 60)
+    - **API Token**: Your API key from the [FoxCloud OpenPlatform](https://developer-eu.foxesscloud.com/)
+    - **Serial Number (SN)**: The serial number of your inverter
+    - **Update Interval**: Data refresh interval in seconds (default: 60, minimum: 60)
 4. Optionally configure the **Statistics** tab:
-   - **Enable PV Power JSON generation**: Activate JSON table generation for VIS widgets
-   - **Daily statistics**: Generate daily energy data for the current week (Monday-Sunday)
-   - **Weekly statistics**: Generate weekly energy data for all weeks of the current month
-   - **Monthly statistics**: Generate monthly energy data for all 12 months of the current year
-   - **Price per kWh**: Optional — enter your electricity price per kWh for cost calculations in the JSON tables
-   - **Daily / Weekly / Monthly start value**: Optional initial kWh values for the running periods if the adapter is enabled after production already started
+    - **Enable PV Power JSON generation**: Activate JSON table generation for VIS widgets
+    - **Daily statistics**: Generate daily energy data for the current week (Monday-Sunday)
+    - **Weekly statistics**: Generate weekly energy data for all weeks of the current month
+    - **Monthly statistics**: Generate monthly energy data for all 12 months of the current year
+    - **Price per kWh**: Optional — enter your electricity price per kWh for cost calculations in the JSON tables
+    - **Daily / Weekly / Monthly start value**: Optional initial kWh values for the running periods if the adapter is enabled after production already started
 5. Optionally configure the **Reporting** tab:
-   - **Enable energy reporting**: Activate period-based energy reporting (day / week / month / year)
+    - **Enable energy reporting**: Activate period-based energy reporting (day / week / month / year)
 6. Save and start the instance
 
 ### How to get your API credentials
@@ -153,14 +163,14 @@ The JSON tables contain energy data with the following structure:
 
 ```json
 [
-  {"date": "Monday", "value": "1.904", "price": "0.58"},
-  {"date": "Tuesday", "value": "4.653", "price": "1.42"},
-   {"date": "Wednesday", "value": "0.417", "price": "0.13"},
-   {"date": "Thursday", "value": "0", "price": "0"},
-   {"date": "Friday", "value": "0", "price": "0"},
-   {"date": "Saturday", "value": "0", "price": "0"},
-   {"date": "Sunday", "value": "0", "price": "0"},
-  {"date": "Total", "value": "6.843", "price": "2.09"}
+	{ "date": "Monday", "value": "1.904", "price": "0.58" },
+	{ "date": "Tuesday", "value": "4.653", "price": "1.42" },
+	{ "date": "Wednesday", "value": "0.417", "price": "0.13" },
+	{ "date": "Thursday", "value": "0", "price": "0" },
+	{ "date": "Friday", "value": "0", "price": "0" },
+	{ "date": "Saturday", "value": "0", "price": "0" },
+	{ "date": "Sunday", "value": "0", "price": "0" },
+	{ "date": "Total", "value": "6.843", "price": "2.09" }
 ]
 ```
 
@@ -177,6 +187,7 @@ The JSON tables contain energy data with the following structure:
 If the adapter is enabled while production is already running, you can configure optional start values for the current day, current week, and current month. These values are added once at the beginning of the respective running period.
 
 The language of date labels (day/week/month names) automatically adapts to your ioBroker system language:
+
 - **German** (de): Montag, Dienstag, January, Februar, etc.
 - **English** (en): Monday, Tuesday, Januar, Februar, etc.
 
@@ -185,42 +196,52 @@ The language of date labels (day/week/month names) automatically adapts to your 
 1. Enable PV Power JSON generation in adapter configuration
 2. Add a JSON widget to your VIS dashboard
 3. Bind the widget to one of these states:
-   - `foxesscloud.0.pvPowerJSON.daily` for daily statistics
-   - `foxesscloud.0.pvPowerJSON.weekly` for weekly statistics
-   - `foxesscloud.0.pvPowerJSON.monthly` for monthly statistics
+    - `foxesscloud.0.pvPowerJSON.daily` for daily statistics
+    - `foxesscloud.0.pvPowerJSON.weekly` for weekly statistics
+    - `foxesscloud.0.pvPowerJSON.monthly` for monthly statistics
 4. Configure the widget to display the energy/price data in a table format
 
 ## Energy Reporting
 
-When *Enable energy reporting* is activated in the **Reporting** tab, the adapter derives period totals (day / week / month / year) from the lifetime cumulative values returned by the FoxESS Cloud API. No additional API calls are required — the values are piggy-backed on the regular real-time query.
+When _Enable energy reporting_ is activated in the **Reporting** tab, the adapter derives period totals (day / week / month / year) from the lifetime cumulative values returned by the FoxESS Cloud API. No additional API calls are required — the values are piggy-backed on the regular real-time query.
 
 ### How it works
 
-On each poll the adapter reads three lifetime values from the API:
-- `generation` — total energy generated since installation (kWh)
-- `feedin` — total energy fed into the grid since installation (kWh)
-- `gridConsumption` — total energy consumed from the grid since installation (kWh)
+On each poll the adapter reads the following lifetime values from the API:
+
+| API variable           | Report state      | Description                                                                       |
+| ---------------------- | ----------------- | --------------------------------------------------------------------------------- |
+| `generation`           | `generation`      | Energy delivered by the inverter (AC output) since installation                   |
+| `feedin`               | `feedin`          | Energy fed into the grid since installation                                       |
+| `gridConsumption`      | `gridConsumption` | Energy consumed from the grid since installation                                  |
+| `PVEnergyTotal`        | `pvEnergy`        | Total PV energy produced, **including PV energy that charges the battery via DC** |
+| `chargeEnergyToTal`    | `batCharge`       | Energy charged into the battery                                                   |
+| `dischargeEnergyToTal` | `batDischarge`    | Energy discharged from the battery                                                |
+| `loads`                | `load`            | Energy consumed by the loads (house consumption)                                  |
+
+The last four states (`pvEnergy`, `batCharge`, `batDischarge`, `load`) are only created if your device reports the corresponding value (for example, battery values are missing on inverters without a battery).
+
+> **Note:** On hybrid inverters with a battery, `generation` is lower than the PV production shown in the FoxESS app, because PV energy charging the battery directly (DC) is not part of the inverter's AC output. Use `pvEnergy` if you want the same value as in the FoxESS app.
 
 At the start of each period (new day / new ISO week / new calendar month / new year) the current lifetime values are stored as a baseline. The reported state value is always `current lifetime value − baseline`.
 
-Baselines are persisted in `report._baselines` so they survive adapter restarts.
+Baselines are persisted in `report._baselines` so they survive adapter restarts. For a variable that is reported for the first time (for example after updating the adapter), the baseline starts with the first reading, so the values of the current day / week / month / year are incomplete until the next period starts.
 
 ### Report States
 
-| State | Description |
-|-------|-------------|
-| `foxesscloud.0.report.day.generation` | PV generation today (kWh) |
-| `foxesscloud.0.report.day.feedin` | Energy fed into the grid today (kWh) |
-| `foxesscloud.0.report.day.gridConsumption` | Energy consumed from the grid today (kWh) |
-| `foxesscloud.0.report.week.generation` | PV generation this ISO week (kWh) |
-| `foxesscloud.0.report.week.feedin` | Feed-in this ISO week (kWh) |
-| `foxesscloud.0.report.week.gridConsumption` | Grid consumption this ISO week (kWh) |
-| `foxesscloud.0.report.month.generation` | PV generation this month (kWh) |
-| `foxesscloud.0.report.month.feedin` | Feed-in this month (kWh) |
-| `foxesscloud.0.report.month.gridConsumption` | Grid consumption this month (kWh) |
-| `foxesscloud.0.report.year.generation` | PV generation this year (kWh) |
-| `foxesscloud.0.report.year.feedin` | Feed-in this year (kWh) |
-| `foxesscloud.0.report.year.gridConsumption` | Grid consumption this year (kWh) |
+Each state exists for the periods `day`, `week` (ISO week), `month` and `year`. Example for `day`:
+
+| State                                      | Description                                            |
+| ------------------------------------------ | ------------------------------------------------------ |
+| `foxesscloud.0.report.day.generation`      | Inverter output today (kWh)                            |
+| `foxesscloud.0.report.day.feedin`          | Energy fed into the grid today (kWh)                   |
+| `foxesscloud.0.report.day.gridConsumption` | Energy consumed from the grid today (kWh)              |
+| `foxesscloud.0.report.day.pvEnergy`        | PV energy produced today, incl. battery charging (kWh) |
+| `foxesscloud.0.report.day.batCharge`       | Battery charge energy today (kWh)                      |
+| `foxesscloud.0.report.day.batDischarge`    | Battery discharge energy today (kWh)                   |
+| `foxesscloud.0.report.day.load`            | Load consumption today (kWh)                           |
+
+The same states are available under `report.week.*`, `report.month.*` and `report.year.*`.
 
 ## Privacy & Data Handling
 
@@ -228,23 +249,29 @@ Baselines are persisted in `report._baselines` so they survive adapter restarts.
 - Your API token is stored encrypted in the ioBroker database
 
 ## Changelog
+
 <!--
 	### **WORK IN PROGRESS**
 -->
+### 0.8.1 (2026-12-21)
+
+- (skvarel) Raised the minimum js-controller requirement to 7.0.7
+
+### 0.8.0 (2026-12-21)
+
+- (skvarel) Created missing parent channel objects for `report`, `report.day|week|month|year` and `pvPowerJSON` so the admin health check no longer reports missing folders
+
+### 0.7.0 (2026-12-14)
+
+- (skvarel) Added PV energy (including DC battery charging), battery charge/discharge energy and load consumption to the energy reporting (`report.<period>.pvEnergy|batCharge|batDischarge|load`)
+
 ### 0.6.7 (2026-10-09)
+
 - (skvarel) Fixed repository checker warnings W5605 (outdated i18n keys) and updated @iobroker/testing to 6.3.0
 
 ### 0.6.6 (2026-10-08)
+
 - (skvarel) Updated API key instructions to FoxCloud OpenPlatform (developer-eu.foxesscloud.com) in README and admin UI, including a help box and portal link
-
-### 0.6.5 (2026-08-20)
-- (skvarel) Fixed repository checker warnings W9008 by aligning .gitignore with tracked test, .env.example and .vscode/settings.json files
-
-### 0.6.4 (2026-06-10)
-- (skvarel) Added meta object types for adapter and instance namespace
-
-### 0.6.3 (2026-06-05)
-- (skvarel) Fixed repository checker error E0036
 
 ## License
 

@@ -259,7 +259,7 @@ After an API-accepted command, inspect
 | `INTERRUPTED` | A configured adapter restart ended an unfinished observation from the previous process. No command is automatically resent. |
 
 Groups are `charging`, `airConditioning`, `auxiliaryHeating`, `activeVentilation`,
-`chargingLimit`, `chargingMode` and `chargingProfiles.<id>`. Each holds the latest
+`chargingLimit`, `chargingMode`, `chargingCurrent` and `chargingProfiles.<id>`. Each holds the latest
 **accepted** command for that control; this is not a command history. A newly accepted
 command replaces the previous observation in the same group. Other groups and vehicles
 remain independent. Repeated coalesced writes do not extend the confirmation deadline.
@@ -333,6 +333,22 @@ The adapter accepts `MANUAL`, `TIMER`, `TIMER_CHARGING_WITH_CLIMATISATION`,
 `charging.settings.availableChargeModes`**. A successful poll is required after
 startup. Unknown, unavailable or non-string values fail locally without spending
 quota. The existing mode state becomes writable on the first poll after the upgrade.
+
+### AC charging current
+
+After a successful poll, the adapter enables writing for the setting advertised
+by the vehicle under `setChargingCurrent`. Write with `ack: false` using the applicable
+state under `<vin>.charging.settings`.
+
+| State | Accepted values |
+| --- | --- |
+| `maxChargeCurrentAc` | `REDUCED`, `MAXIMUM` (strings) |
+| `maxChargeCurrentAcAmpere` | `5`, `10`, `13`, `32` (numbers in amperes) |
+
+Unsupported settings and invalid values are rejected locally. Charging-current
+changes share a queue entry independently of the charging limit, mode and start/stop.
+Check `info.commandConfirmation.chargingCurrent.status` for confirmation from a
+newer vehicle poll after the API accepts the command.
 
 ### Charging profiles
 
@@ -438,7 +454,7 @@ sent, the update fails locally. Read the latest profile and submit your changes 
 Changes made in the app after the last poll can still race with a write: the API has
 no conditional-update mechanism, so avoid editing the same profile concurrently.
 
-Mode, charging limit, start/stop and each profile have independent queue entries.
+Charging mode, current, limit, start/stop and each profile have independent queue entries.
 New writes replace pending updates for the same setting or profile; identical reported
 or pending accepted values are coalesced. Invalid input leaves pending valid commands
 untouched and reports `FAILED` without an acknowledgement. `ack: true` means API
@@ -470,9 +486,8 @@ What this API cannot give you, no matter how it is configured:
 - **No second-by-second monitoring.** 20 requests per hour is one every three minutes,
   and that is the whole budget.
 - **No immediate notification when charging ends.** You learn about it at the next poll.
-- **No current modulation in amperes.** The API can set a target state of charge,
-  a charging mode and a profile's `REDUCED`/`MAXIMUM` preset. It cannot continuously
-  adjust amperage, so the surplus-charging example uses on/off control.
+- **Discrete charging-current settings.** The vehicle advertises presets or fixed
+  amperage values. The surplus-charging example uses on/off control within the request budget.
 
 ## PV surplus charging
 
@@ -484,10 +499,9 @@ every PV setup has different state IDs and meter semantics.
 
 Two things decide whether this works for you:
 
-- **Set the AC charging current to `REDUCED` in the MyŠkoda app or in the applicable
-  charging profile.** Profile updates support `settings.maxChargingCurrent`; there is
-  no dedicated command for the global current setting or arbitrary amperage. At
-  `MAXIMUM` the vehicle pulls whatever the wallbox offers, and a small surplus cannot cover it.
+- **Choose a low AC charging current.** Use the vehicle's [charging-current setting](#ac-charging-current),
+  the MyŠkoda app or the applicable charging profile. A small surplus may fall below
+  the power the vehicle draws at `MAXIMUM`.
 - **Measure what your vehicle actually draws** (`charging.status.chargePowerInKw`) and
   set your thresholds from that number, not from the label on the wallbox.
 
@@ -531,6 +545,11 @@ themselves. The adapter icon is original, brand-neutral project artwork and does
 reproduce the official Škoda logo; it is distributed under this project's MIT license.
 
 ## Changelog
+
+### 0.1.14 (2026-12-20)
+
+- Update the MyŠkoda OpenAPI snapshot and regenerate the adapter types.
+- Add vehicle-dependent AC charging-current control with input validation and confirmation from a later poll.
 
 ### 0.1.13 (2026-11-28)
 

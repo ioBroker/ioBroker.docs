@@ -70,7 +70,7 @@ Welche Modi verfügbar sind, hängt von der Gerätekonfiguration ab. Weitere Det
 ## Was ist neu in v1.5.0
 
 - **Bus-Guard:** Der Adapter sendet keine Anfragen, solange ein anderes Gerät ein Steuergerät programmiert (Inbetriebnahme, Software-Update), z. B. am internen CAN-Bus der Vitocal 200-A ie. Die Funktion ist dieselbe wie in open3e und open3e-esp32. Sie ist standardmäßig eingeschaltet; der Zustand steht in `info.busguard`, die Einstellungen sind auf dem Tab **CAN Adapter**. Mit dem Gateway wird dessen eigener Bus-Guard angezeigt und genutzt. Siehe [Bus-Guard](#bus-guard).
-- **Namen der Heizkreise** (DIDs 627–634) werden in jeder Länge bis 40 Byte dekodiert, auch nach einer Umbenennung in ViCare, und können geschrieben werden. Auf manchen Geräten (z. B. Vitodens) wurden diese Namen bisher als rohe Datenpunkte `06xx_DeviceSpecific` gespeichert. Sie werden beim Start des Adapters auf `06xx_CentralHeating…CircuitName` umgestellt - **bitte Skripte prüfen, die die alten Namen verwenden**. Details siehe [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#work-in-progress).
+- **Namen der Heizkreise** (DIDs 627–634) werden in jeder Länge bis 40 Byte dekodiert, auch nach einer Umbenennung in ViCare, und können geschrieben werden. Auf manchen Geräten (z. B. Vitodens) wurden diese Namen bisher als rohe Datenpunkte `06xx_DeviceSpecific` gespeichert. Sie werden beim Start des Adapters auf `06xx_CentralHeating…CircuitName` umgestellt - **bitte Skripte prüfen, die die alten Namen verwenden**. Details siehe [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#v150-2026-12-05).
 - Weitere Änderungen siehe [Changelog](#changelog).
 
 ---

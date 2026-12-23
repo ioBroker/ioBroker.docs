@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/list.md
 title: Список
-hash: pnP69tGFNmhksk6YCWkT8IYPLe9NWOGNLHjImK0fAl4=
+hash: D+/OgYdDC/YSBduNVrcHSdc7bhOz/F975MqbSHBVOHo=
 ---
 # Список
 
@@ -71,6 +71,16 @@ hash: pnP69tGFNmhksk6YCWkT8IYPLe9NWOGNLHjImK0fAl4=
 | `buttonLink`                       | Ссылка на кнопку: URL                   |
 
 Ключи, оставленные без присмотра, останутся пустыми; без них `text` в строке написано `Item n` Все записи, превышающие 100, обрезаются, а в случае некорректного JSON вместо списка отображается красная строка с ошибкой.
+
+**Пресеты** (см. [Использование пресета](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – возврат к настройкам по умолчанию: строки без рамки.
+- **Card** – строки на приподнятой карточке.
+- **Outlined** – строки в тонкой рамке.
+- **Compact** – строки высотой 40 пикселей, для длинных списков.
+- **Roomy** – строки высотой 64 пикселя, удобно нажимать.
+
+Пока ни у одной строки нет собственной метки, в предварительном просмотре отображаются три примерные строки. Список из JSON показывает содержимое точки данных.
 
 ## Стиль дизайна
 

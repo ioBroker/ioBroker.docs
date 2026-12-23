@@ -58,6 +58,22 @@ The **Slider** variant turns the button into a circular value slider:
 Material Design icon names, local image paths, URLs and data URLs are supported.
 Single-color SVGs can be recolored with the icon color.
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the default variant and icon size.
+- **Filled** – filled circle in the primary color; Material 3 only.
+- **Subtle** – circle in the soft secondary color; Material 3 only.
+- **Outlined** – ring around the icon, no fill; Material 3 only.
+- **Large icon** – 32 px icon instead of 26 px.
+
+The *Slider* variant has presets of its own:
+
+- **Standard** – back to the defaults: full ring, shown on hover or touch.
+- **Ring always** – the ring stays visible and shows the value at a glance.
+- **Gauge** – visible ring with a gap at the bottom, like a dial.
+- **Bold** – visible, thicker ring.
+- **Dimming** – the icon fades with the value, as a light dims.
+
 ## Design style
 
 The **Classic** (left) and **Material 3** (right) style side by side, see

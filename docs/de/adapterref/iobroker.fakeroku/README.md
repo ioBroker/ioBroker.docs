@@ -239,7 +239,7 @@ Die Fehlermeldung über Sentry ist ab Werk aktiv; was sie sendet und wie man sie
 	### **WORK IN PROGRESS**
 -->
 
-### 1.11.0 (2026-11-05)
+### 1.11.0 (2026-11-05) — stable
 
 - (krobipd) New: every emulated Roku shows in the object tree whether it is a player or a TV.
 - (krobipd) Improved: the documentation describes what happens when the chosen network address is missing on the host.

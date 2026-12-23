@@ -91,6 +91,16 @@ image plus size and color.
 
 To pick from a list of values use the [Select](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/select.md) widget instead.
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: a line under the field.
+- **Outlined** – frame around the field, label in the frame.
+- **Filled** – field on a tinted surface with a line underneath.
+- **Search field** – rounded field on its own surface, like a search bar.
+- **Compact** – smaller text and label; for narrow places.
+
+Select and Autocomplete use the same presets, so a mixed selection of the three takes one.
+
 ## Read only, locking and PIN
 
 **Read only** can be bound to a state: the checkbox next to it and vis-2's binding symbol switch the field to a binding. `{0_userdata.0.automatik}` blocks the widget while the state is on; `{a:0_userdata.0.automatik;!a}` inverts that and blocks it while the state is off. A bound string `true` or `1` counts as on. A read-only field shows no lock icon. Read only always wins over the lock: a read-only widget reacts to nothing and opens no PIN pad. Autofill ticks the box only for a non-writable object and never overwrites a binding.

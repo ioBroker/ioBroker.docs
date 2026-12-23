@@ -11,6 +11,21 @@ chapters: {"pages":{"en/adapterref/iobroker.enigma2/README.md":{"title":{"en":"i
 - (Adapter only runs on one host! with a client installation there's currently still problems.)
 
 ----
+### Remote control (web component)
+The adapter brings the web component `iob-enigma2-remote`: a remote control with the current channel, its picon and
+programme, power and the power menu (standby, restart of the GUI, reboot, deep standby), volume and mute, the
+navigation, number, colour and media keys, a message on the TV, the information of the receiver and the lists of the
+channels (by bouquet, with the current event), the timers (delete them) and the recordings (play them).
+
+- In admin it is a tab of each instance (admin >= 8.3.10), in the menu on the left.
+- vis-2, devices, aura and every other host of [web components](https://github.com/ioBroker/web-components) offer it
+  in their palette. Its settings choose the instance, the parts it shows (programme, number, colour and media keys,
+  lists), the bouquet of the channel list and whether the power menu asks before a reboot.
+
+It takes the width it gets: one column on a phone, the remote beside the programme from 640 px, and the lists as a
+third column from 1000 px.
+
+----
 ### Functions
 - BOX_IP
 - NETWORK
@@ -40,7 +55,7 @@ chapters: {"pages":{"en/adapterref/iobroker.enigma2/README.md":{"title":{"en":"i
 - WEB_IF_VERSION
 - isRecording
 - Timer_is_set
-- MOVIE_LIST (only openwebif)
+- MOVIE_LIST (only openwebif, and only while it is switched on in the settings)
 - TIMER_LIST
 - CHANNEL_PICON (Picon path - only openwebif)
 
@@ -50,6 +65,8 @@ chapters: {"pages":{"en/adapterref/iobroker.enigma2/README.md":{"title":{"en":"i
 
 ----
 ### Command
+The buttons send their key when they are set to `true`; setting them back to `false` sends nothing.
+
 - command.CHANNEL_DOWN
 - command.CHANNEL_UP
 - command.DOWN
@@ -60,8 +77,7 @@ chapters: {"pages":{"en/adapterref/iobroker.enigma2/README.md":{"title":{"en":"i
 - command.MENU
 - command.MUTE_TOGGLE
 - command.OK
-- command.PAUSE
-- command.PLAY
+- command.PLAY_PAUSE
 - command.RADIO
 - command.REC
 - command.REMOTE-CONTROL
@@ -73,7 +89,7 @@ chapters: {"pages":{"en/adapterref/iobroker.enigma2/README.md":{"title":{"en":"i
 - command.UP
 - command.VOLUME_DOWN
 - command.VOLUME_UP
-- command.ZAP = send an invalid servicereference
+- command.ZAP = zap to a service reference, e.g. the value of enigma2.CHANNEL_SERVICEREFERENCE or the path of a recording
 
 ----
 ### Main Command
@@ -108,6 +124,8 @@ chapters: {"pages":{"en/adapterref/iobroker.enigma2/README.md":{"title":{"en":"i
 
 [> Blockly Import <](/#/docs/adapterref/iobroker.enigma2/admin/Blockly_Import.md)
 
+If `timeout` or `msgType` is missing, the values of `Message.Timeout` and `Message.Type` are used.
+
 #### in JavaScript
 
 ```js
@@ -118,12 +136,55 @@ sendTo('enigma2.0', 'send', {
 });
 ```
 
+#### Lists of the receiver
+The web component reads the lists with these commands; scripts can use them as well. The answer is the list, or
+`{ error }` when the receiver does not answer.
+
+| Command       | Message                         | Answer                                                                                   |
+|---------------|---------------------------------|------------------------------------------------------------------------------------------|
+| `getBouquets` | -                               | `[{ value, label }]`: service reference and name of each bouquet                        |
+| `getChannels` | `{ bouquet }` (empty: the first) | `[{ value, label, event, start, duration, picon }]`; `picon` only with OpenWebif        |
+| `getTimers`   | -                               | `[{ serviceRef, channel, name, description, begin, end, state, disabled }]`, times in s |
+| `getMovies`   | `{ dirname }` (optional)        | `[{ serviceRef, title, description, channel, time, length }]`, the newest first        |
+| `deleteTimer` | `{ serviceRef, begin, end }`    | `{ result: true }`                                                                       |
+
+```js
+const channels = await sendToAsync('enigma2.0', 'getChannels', { bouquet: '' });
+setState('enigma2.0.command.ZAP', channels[1].value);
+```
+
+----
+### Expert mode
+These states are shown in the object browser only in the expert mode, because they are dangerous, raw or technical:
+`main_command.DEEP_STANDBY`, `main_command.REBOOT`, `main_command.RESTART_GUI`, `command.REMOTE-CONTROL`,
+`Message.Type`, `Message.Timeout`, `enigma2.CHANNEL_SERVICEREFERENCE`, `enigma2.WEB_IF_VERSION` and
+`enigma2.NETWORK`. They work as before.
+
 ## Changelog
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.5.0 (2026-12-20)
+- (GermanBluefox) Added: web component `iob-enigma2-remote`, a remote control with channel, programme, power menu, volume, all keys, messages and the lists of channels, timers and recordings; also shown as a tab of the instance in admin
+- (GermanBluefox) Added: `sendTo` commands `getBouquets`, `getChannels`, `getTimers`, `getMovies` and `deleteTimer`
+- (GermanBluefox) Fixed: no more warnings "has no existing object" for `enigma2.MOVIE_LIST` while the movie list is switched off, and for `enigma2.CHANNEL_PICON` with the Dream web interface; values left without object are deleted at the start (#449)
+- (GermanBluefox) The movie list is read only while it is switched on, and only with OpenWebif
+- (GermanBluefox) Dangerous, raw and technical states are shown only in the expert mode
+- (GermanBluefox) The volume is read at once after mute and the volume keys, the channel at once after `command.ZAP`
+- (GermanBluefox) Adapter requires admin >= 8.3.10 now
+
+### 2.4.0 (2026-12-20)
+- (GermanBluefox) Fixed: `command.ZAP` with the path of a recording no longer crashes the adapter; an empty value is ignored (#447)
+- (GermanBluefox) Fixed: buttons send their key only when set to `true`, so a client that resets them to `false` no longer presses them twice (#447)
+- (GermanBluefox) Fixed: `Alexa_Command.Mute` only toggles mute when the sound has to change (#447)
+- (GermanBluefox) Fixed: the movie list of OpenWebif (`enigma2.MOVIE_LIST`) is filled again
+- (GermanBluefox) Fixed: stopping the adapter no longer waits for the stop timeout of js-controller
+- (GermanBluefox) Fixed: a request that the receiver does not answer is given up after 30 s, polling does not pile up
+- (GermanBluefox) Fixed: a message of the Blockly block without timeout or type no longer crashes the adapter
+- (GermanBluefox) The password is stored encrypted and no longer written into the debug log; a stored password is converted at the first start
+- (GermanBluefox) `Message.Type` shows its values, `Message.Timeout` has the unit s
+- (GermanBluefox) Adapter rewritten in TypeScript; it can no longer be installed from GitHub, only from npm
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (copilot) Adapter requires node.js >= 22 now
 
@@ -139,16 +200,6 @@ sendTo('enigma2.0', 'send', {
 ### 2.2.2 (2024-12-22)
 * (mcm1957) States 'message.*' are writeable again now. [#273]
 * (mcm1957) Dependencies have been updated.
-
-### 2.2.1 (2024-11-13)
-* (mcm1957) Adapter requires js-controller 5.0.19 and admin 6.17.14 now.
-* (mcm1957) Message states have been added. [#229]
-* (simatec) Adapter changed to meet Responsive Design rules.
-* (mcm1957) Several issues reported by adapter checker have been fixed.
-* (mcm1957) Dependencies have been updated.
-
-### 2.1.1 (2024-06-09)
-* (klein0r) Updated Blockly definitions
 
 ## License
 MIT License

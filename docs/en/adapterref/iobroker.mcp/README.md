@@ -115,6 +115,14 @@ All options that change the system are **off** by default; turn on only what the
 - **Allow download/upload links** (`transferLinks`): Tools may hand out short-lived links for data that is too large
   for an MCP message, see [Large results and files](#large-results-and-files). Default: **on**.
 
+**Tools tab**
+- **Only reading tools** (`readOnly`): Offer only the tools that read, whatever the options of the Permissions tab
+  allow. A quick way to let a client look without changing anything. Default: **off**.
+- **A switch per tool** (`tools`): Untick a tool to not offer it. The tools are grouped (states and objects, rooms,
+  files, scripts, instances and adapters, system), and each one says what it may do: *reads only*, *changes things*
+  or *can overwrite or delete*. A tool that an option of the Permissions tab or "Only reading tools" turns off anyway
+  is greyed out. Default: all ticked.
+
 **Developers**
 - **Allow installing packages (developers only)** (`allowPackageInstall`): Offer the `install_package` tool, which
   installs an adapter package on an ioBroker host - from npm, GitHub, a URL or a `.tgz` file - the same way as
@@ -145,6 +153,13 @@ Every call of a changing tool is logged at info level with the user, the tool an
 the same details. Long values are shortened; file contents, script code and `send_to` payloads are replaced by
 their size.
 
+### Installation notes
+Free text for AI assistants about your installation (up to 2000 characters), e.g. naming conventions, which adapter is
+the source of truth for what, rooms or devices with a special meaning, or what must not be touched. MCP clients offer
+it as the prompt `installation_notes` and the resource `iobnotes://installation`; you decide in the client whether to
+add it to a chat. Every user who can connect to the MCP server can read it, so do not put passwords or other secrets
+there. Empty: nothing is offered.
+
 ### SSL/TLS Configuration
 - **Enable HTTPS**: Enable HTTPS/SSL for secure connections
 - **Public Certificate**: Path to the public certificate file
@@ -153,8 +168,9 @@ their size.
 
 ## Connecting ChatGPT and Claude
 
-There is no official ioBroker app in the connector directories of Claude and ChatGPT yet. Until then, add ioBroker
-as a **custom connector**. There are two ways to reach your installation:
+In Claude, ioBroker is listed in the [connectors directory](https://claude.ai/directory/iobroker) and connects via
+ioBroker Remote (A). ChatGPT has no official ioBroker app yet: there, in Claude Code and for a direct connection (B),
+add ioBroker as a **custom connector**. There are two ways to reach your installation:
 
 |              | A: via ioBroker Remote (recommended)                                     | B: directly to your server                               |
 |--------------|--------------------------------------------------------------------------|----------------------------------------------------------|
@@ -171,7 +187,8 @@ as a **custom connector**. There are two ways to reach your installation:
    not have to be reachable from the internet.
 2. In the settings of **ioBroker.iot** (logged in with your ioBroker.pro account) enable **Allow remote access** and
    select this instance as **MCP instance**. Save.
-3. Add the connector in Claude or ChatGPT (see below) with the URL `https://mcp.iobroker.in/mcp`.
+3. Add ioBroker in Claude from the directory, or as a custom connector with the URL `https://mcp.iobroker.in/mcp`
+   (see below).
 4. A login page "Connect to ioBroker" opens: enter the e-mail and password of your ioBroker.pro account and click
    **Sign in and allow**. Only allow the connection if you have just set it up yourself.
 
@@ -195,7 +212,17 @@ Good to know:
 
 ### Claude (claude.ai, Claude Desktop)
 
-Custom connectors are available on all plans, the Free plan is limited to one custom connector.
+**From the directory** (via ioBroker Remote):
+
+1. Open the [ioBroker listing](https://claude.ai/directory/iobroker), or search for **ioBroker** under
+   **Customize → Connectors**, and click **Connect**.
+2. Log in with your ioBroker.pro account (see A, step 4).
+3. In a chat, click **+** (lower left) → **Connectors** and enable **ioBroker**.
+
+Team and Enterprise: an owner may have to allow the connector under **Organization settings → Connectors** first.
+
+**As a custom connector** (direct connection B): custom connectors are available on all plans, the Free plan is
+limited to one custom connector.
 
 1. Open **Customize → Connectors**, click **+** and select **Add custom connector**.
 2. Enter a name (e.g. `ioBroker`) and the server URL. The **Advanced settings** (OAuth client ID and secret) stay
@@ -377,6 +404,12 @@ tools rather than as subscribable resources.)
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.11.0 (2026-12-16)
+* (@GermanBluefox) New tab "Installation notes": notes about the installation that MCP clients get as the prompt `installation_notes` and the resource `iobnotes://installation`
+* (@GermanBluefox) New Tools tab: a switch per tool, grouped, with what each tool may do, and "Only reading tools"
+* (@GermanBluefox) New tools of `@iobroker/mcp-server` 1.12.0: `diagnose` finds common problems of the installation, `check_script` checks a script before it is saved (`set_script` checks first), `find_usages` finds where an ID is used and `replace_id` replaces it everywhere; `list_adapter_updates` returns the release notes, the writing tools return what they replaced and refuse stale changes, and `delete_object` tells where the object was still used
+* (@GermanBluefox) New tools of `@iobroker/mcp-server` 1.13.0: `explain_state` explains why a state changed or did not change, `storage_usage` shows what fills the databases, `list_backups` and `start_backup` list and start the backups of backitup, `repair_history` deletes or shifts stored values of a state in history, sql or influxdb; `diagnose` checks the security of the installation (scope `security`), `get_logs` reads the rotated log files of the previous days (js-controller 8.0.0 or newer) and `install_package` gives a large `.tgz` to the own host by its path; all new tools have a switch in the Tools tab
+
 ### 1.10.3 (2026-12-13)
 * (@GermanBluefox) Tool descriptions only describe the tools: no instructions to the model and no curl commands, as the Claude connector directory requires (`@iobroker/mcp-server` 1.11.2)
 
@@ -388,9 +421,6 @@ tools rather than as subscribable resources.)
 
 ### 1.10.0 (2026-12-05)
 * (@GermanBluefox) States `info.sessions`, `info.lastRequest` and `info.clients` show open sessions and the last access (`@iobroker/mcp-server` 1.11.0)
-
-### 1.9.6 (2026-12-04)
-* (@GermanBluefox) The used port is reported to js-controller 8, which warns when a port is used twice. As a web extension the adapter uses the port of the web instance, so then nothing is reported
 
 ## License
 

@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/input.md
 title: Eingang
-hash: 9DRAVMmYER7g62BVRxK7iWkSlNE56DUNgHgFMi4PTD4=
+hash: bEtUPQDIeN4HodymkBAdMl3vyT/84vsOjwDQAEBvP/Y=
 ---
 # Eingang
 
@@ -67,6 +67,16 @@ Das **Textlöschsymbol** , das **vorangestellte Symbol** , das **innere voranges
 <img src="../../media/vis2_input_editor_icons.png" width="340" alt="Input icon fields">
 
 Um aus einer Liste von Werten auszuwählen, verwenden Sie stattdessen das [Select-](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/select.md) Widget.
+
+**Voreinstellungen** (siehe [Eine Voreinstellung verwenden](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** - zurück zu den Vorgaben: eine Linie unter dem Feld.
+- **Outlined** - Rahmen um das Feld, Beschriftung im Rahmen.
+- **Filled** - Feld auf einer getönten Fläche mit einer Linie darunter.
+- **Search field** - abgerundetes Feld auf einer eigenen Fläche, wie eine Suchleiste.
+- **Compact** - kleinerer Text und kleinere Beschriftung; für schmale Stellen.
+
+Select und Autocomplete verwenden dieselben Vorgaben, daher wird bei einer gemischten Auswahl aus diesen drei eine einzige Vorgabe übernommen.
 
 ## Nur lesend, gesperrt und PIN-geschützt
 

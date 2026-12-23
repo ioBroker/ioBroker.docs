@@ -23,6 +23,9 @@ This adapter retrieves weather forecast data from the free [Open-Meteo API](http
 ### Weather notifications via ioBroker notification manager
 The adapter sends individual notifications for configurable weather events — storm warnings, thunderstorm alerts, and official warnings from national meteorological services (DWD for Germany, MeteoAlarm for Europe). They go to the **ioBroker notification system** (forwarded by the notification manager) and/or directly to messengers: Telegram, e-mail, Pushover, Pushsafer, Gotify, WhatsApp and Signal (CallMeBot), SMS (gsmsms, seven.io), Discord, MAX, the ioBroker Visu app (iot) and Synology Chat — each in its own format with the fields it needs (recipient, phone number, channel, …). Only installed messengers are offered; any other messenger can be used via the notification manager.
 
+### Daily weather image
+Every day at a time of your choice the adapter sends a picture of today's forecast to Telegram: temperature curve over the day with weather symbols, precipitation amount per hour and probability, high and low, wind with gusts, UV index, sunshine hours, sunrise and sunset. The picture is drawn by the adapter itself (SVG, rendered to PNG with [resvg](https://github.com/yisibl/resvg-js) as WebAssembly) — no browser, no Puppeteer, nothing to compile. Light or dark design: the weather icons of every icon set are adapted automatically (white clouds get a soft shadow on the light design, black line symbols are inverted on the dark one). Set it up under *Notifications → Daily weather images*: one row per picture (e.g. one per location) with time, location, icon set, design, Telegram instance and optionally a user or chat (without Telegram the section stays greyed out); "Send now" sends one at once. The curves need hourly values (*hourly days* at least 1).
+
 ### Configurable HTML widget
 The adapter generates a ready-to-use HTML data point (`widget`) that can be embedded directly in VIS, vis-2 or any ioBroker dashboard — no external tools or manual CSS needed. Theme (light/dark), background transparency, card transparency, font size and card color are all configurable directly in the adapter settings.
 
@@ -297,6 +300,7 @@ The widgets show the short-range forecast without changing their size (option pe
 - **Meteocons** by [Bas Milius](https://github.com/basmilius/weather-icons) – MIT License
 - **amCharts Weather Icons** by [amCharts](https://www.amcharts.com/free-animated-svg-weather-icons/) – [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **WMO meteorological symbols** by [OGC MetOcean DWG](https://github.com/OGCMetOceanDWG/WorldWeatherSymbols) – CC BY 4.0
+- **Roboto** font (daily weather image) by [The Roboto Project Authors](https://github.com/googlefonts/roboto-classic) – [SIL Open Font License 1.1](https://github.com/ipod86/ioBroker.openmeteo-notify/blob/main/lib/fonts/OFL.txt)
 
 ## Disclaimer
 
@@ -313,7 +317,8 @@ This adapter is an independent community project and is not affiliated with or e
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.8.0 (2026-12-14)
+* (ipod86) feat: daily weather image – every morning a picture of today's forecast to Telegram (light or dark, icon set of your choice), drawn without a browser
 * (ipod86) fix: the settings page is shown in all eleven languages (before only English and German were loaded); missing messenger texts translated
 * (ipod86) fix: ioBroker Visu app (iot): messages only go to the devices entered in the row (the device list was in the wrong place, so every phone got them)
 
@@ -331,18 +336,6 @@ This adapter is an independent community project and is not affiliated with or e
 
 ### 0.5.1 (2026-11-12)
 * (ipod86) fix: build script of the web components throws instead of process.exit (repochecker E5050)
-
-### 0.5.0 (2026-11-09)
-* (ipod86) chore: clearer adapter title ("Open-Meteo Weather & Severe Weather Alerts") and keywords for existing features (pollen, air quality, UV, astronomy, no API key)
-* (ipod86) docs: widget overview and animated icon set images in the README
-* (ipod86) feat: option to hide excluded official warnings in widgets and screensaver too (data points unchanged)
-* (ipod86) fix: negative frost threshold can be typed in the settings
-* (ipod86) fix: excluded official warnings no longer send "lifted" or update messages
-* (ipod86) feat: widgets (web components) for AURA (0.106.0+), vis-2 (2.20.7+), devices (4.3.0+) and other visualisations – weather widget and screensaver
-* (ipod86) feat: own icon set per widget (web component)
-* (ipod86) fix: a widget never draws more days than the forecast has (empty second row)
-* (ipod86) fix: WMO symbols light on dark backgrounds with an own text color
-* (ipod86) fix: wind chart showed NaN where a view has no gust values
 
 Older changelogs are available in CHANGELOG_OLD.md.
 

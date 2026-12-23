@@ -78,6 +78,16 @@ differ from the editor fields: `objectId`, `text`, `subText`, `image`,
 `visibilityConditionValue` are named as in the editor. Anything past 100 entries
 is cut off.
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: icon above the text, without a frame.
+- **Cards** – every entry on a card of its own.
+- **Outlined** – every entry in a thin frame.
+- **Icon beside text** – icon on the left, text on the right; needs wider entries.
+- **Large icons** – icons at 36 px.
+
+While no row has a label of its own, the preview shows three sample rows. A list from JSON shows what the datapoint holds.
+
 ## Read only, locking and PIN
 
 **Read only** can be bound to a state: the checkbox next to it and vis-2's binding symbol switch the field to a binding. `{0_userdata.0.automatik}` blocks the widget while the state is on; `{a:0_userdata.0.automatik;!a}` inverts that and blocks it while the state is off. A bound string `true` or `1` counts as on. Applies per entry. Read only always wins over the lock: a read-only widget reacts to nothing and opens no PIN pad. A read-only widget shows no lock icon. Autofill ticks the box only for a non-writable object and never overwrites a binding.

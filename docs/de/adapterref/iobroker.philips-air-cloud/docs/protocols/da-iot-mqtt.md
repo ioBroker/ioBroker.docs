@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.philips-air-cloud/docs/protocols/da-iot-mqtt.md
 title: Philips DA IoT Cloud-Verbindungen
-hash: 5MBAVKzBlTaGDPSg7Xx+H3kgj4Ch50bDK3PZqKfiK/M=
+hash: FOcetGctrbJWtwGdBg71HJ9pU0tYe/1vRiA4wZ5v5xY=
 ---
 # Philips DA IoT-Cloud-Verbindungen
 
@@ -229,7 +229,7 @@ Laufzeit-Freigabecodes, Codes zur Kontoverknüpfung und signierte URLs sind kein
 
 Der Adapter plant die Erneuerung 60 Sekunden, bevor das Zugriffstoken abläuft, das von jeder MQTT-Sitzung verwendet wird. Er bezieht aktuelle Kontodaten und eine passende Signatur, bevor er den alten Client schließt, und erstellt dann einen neuen Client und abonniert erneut. Aktualisierungen der Konto-Token nutzen gemeinsam die bereits laufende Anfrage und den verschlüsselten Persistenzpfad; ein neueres Token von einem anderen Gerät kann wiederverwendet werden.
 
-Ein geplanter Wechsel wird auf Debug-Ebene protokolliert. Unerwartete Verbindungsabbrüche sind Warnungen mit der verbleibenden Lebensdauer des Sitzungs-Tokens. Fehlgeschlagene Erneuerungen nutzen den vorhandenen begrenzten Wiederverbindungspfad. Ausstehende Befehle werden mit unbekanntem Ergebnis abgelehnt und nicht erneut ausgeführt. Trennung und Herunterfahren brechen den Erneuerungs-Timer ab und ignorieren verspätete Antworten mit Zugangsdaten.
+Ein geplanter Wechsel wird auf der Debug-Ebene protokolliert. Ein unerwarteter Ausfall von 60 Sekunden erzeugt eine einzige Warnung mit der verbleibenden Lebensdauer des Session-Tokens. Kürzere Ausfälle und deren Wiederherstellung werden auf der Debug-Ebene protokolliert. Schlägt die Erneuerung fehl, wird der bestehende, begrenzte Reconnect-Pfad verwendet. Ausstehende Befehle werden mit unbekanntem Ergebnis abgelehnt und nicht erneut gesendet. Beim Trennen der Verbindung und beim Herunterfahren wird der Erneuerungs-Timer abgebrochen, und späte Antworten zu den Zugangsdaten werden ignoriert.
 
 Dies ist das Verhalten des Adapters, getrennt vom oben geprüften App-Lebenszyklus.
 

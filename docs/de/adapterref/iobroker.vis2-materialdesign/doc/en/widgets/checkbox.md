@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/checkbox.md
 title: Kontrollkästchen
-hash: IwhvvDyEbKQbgmBHx0fB+CTFqhL9e0yVjQ2Rf08SnwM=
+hash: RUJOvHml1p+kwL+k954kWZSQD2DxApVHLc1Viwb1DX0=
 ---
 # Kontrollkästchen
 
@@ -40,6 +40,13 @@ Die **Farbgruppe** steuert **die Farbe des Kontrollkästchens** , **die Rahmenfa
 **Die Sperrfunktion** schützt das Widget: **Aktivieren Sie die Sperre** , ein Klick auf das Symbol entsperrt sie, und **die automatische Sperre nach \[s]** (Standard: 10) sperrt das Widget wieder. **Ein Graufilter** (Standard: 30 %) blendet das gesperrte Widget aus. Für das **Symbol** können Sie ein Symbol oder ein Bild auswählen und **dessen Position durch den Abstand vom oberen/linken Rand \[%]** festlegen.
 
 <img src="../../media/vis2_checkbox_editor_lock.png" width="340" alt="Locking group icon field">
+
+**Voreinstellungen** (siehe [Eine Voreinstellung verwenden](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** - zurück zu den Vorgaben: Text rechts neben dem Bedienelement.
+- **Einstellungszeile** - Text links, Bedienelement am rechten Rand; für eine Liste von Einstellungen.
+- **Nur Bedienelement** - kein Text; das Widget kann schmal sein.
+- **Großer Text** - Text mit 20 px.
 
 ## Nur lesend, gesperrt und PIN-geschützt
 

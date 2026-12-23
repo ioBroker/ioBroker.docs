@@ -3,11 +3,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.volvo/README.md
 title: ioBroker.volvo
-hash: slYG5A/JKM+Vw8tSYHn5/ghv5VJpzkgG3yMovIJmrOw=
+hash: uGvAm+3s3fimG6xaDxLXqbgWG0QCacZ8P9lztgXJn4Q=
 ---
 ![Логотип](../../../en/adapterref/iobroker.volvo/admin/volvo.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.volvo.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.volvo.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.volvo.svg)
 
 # ioBroker.volvo
@@ -46,6 +46,7 @@ hash: slYG5A/JKM+Vw8tSYHn5/ghv5VJpzkgG3yMovIJmrOw=
 2. Введите адрес электронной почты и **пароль** от вашей **учетной записи Volvo ID** (те же учетные данные, которые вы используете в приложении Volvo Cars).
 3. Вставьте **ключ API VCC** .
 4. Установите **интервал обновления** (по умолчанию: 5 минут).
+5. Выберите **регион Volvo ID**: «Европа и остальной мир» (по умолчанию) или «Америка», если ваш Volvo ID относится к Volvo ID Americas. Volvo запрашивает его до входа в систему. Вариант «Америка» не тестировался; если возникнут проблемы, сообщите о них в GitHub issue.
 
 ### 3. Вход с помощью OTP (одноразового пароля)
 
@@ -99,21 +100,31 @@ API Volvo использует двухфакторную аутентифика
 
 Точки данных под `volvo.0.wallbox.<EVSE ID>` (персонажи, подобные `*` заменяются на `_`):
 
-| Путь                                                    | Описание                            |
-| ------------------------------------------------------- | ----------------------------------- |
-| `info.*`                                                | Информация о настенном блоке из API |
-| `chargingSessions.count` /`totalEnergy` /`json`         | Сеансы зарядки за последние 7 дней  |
-| `chargingSessions.last.*`                               | Последняя сессия зарядки            |
-| `remote.start` /`remote.pause`                          | Начать или приостановить зарядку    |
-| `remote.chargingAmpLimit` /`remote.dischargingAmpLimit` | Запишите текущий лимит в A.         |
-| `remote.refresh`                                        | Обновите данные настенного блока.   |
-| `remote.lastCommandStatus`                              | Результат последней команды (JSON)  |
+| Путь                                                     | Описание                            |
+| -------------------------------------------------------- | ----------------------------------- |
+| `info.*`                                                 | Информация о настенном блоке из API |
+| `chargingSessions.count` / `totalEnergy` / `json`        | Сеансы зарядки за последние 7 дней  |
+| `chargingSessions.last.*`                                | Последняя сессия зарядки            |
+| `remote.start` / `remote.pause`                          | Начать или приостановить зарядку    |
+| `remote.chargingAmpLimit` / `remote.dischargingAmpLimit` | Запишите текущий лимит в A.         |
+| `remote.refresh`                                         | Обновите данные настенного блока.   |
+| `remote.lastCommandStatus`                               | Результат последней команды (JSON)  |
 
 > **Примечание:** Поддержка настенных зарядных устройств была реализована на основе документации API Volvo без тестового устройства. Пожалуйста, сообщайте о проблемах в разделе Issues на GitHub.
 
 ---
 
 ## Changelog
+
+### 4.0.2
+- Fix: "Start Login (Send OTP)" failed with "Unexpected Volvo login page: region-select". Volvo now asks for the region of the Volvo ID before the login form, see [#175](https://github.com/TA2k/ioBroker.volvo/issues/175)
+- New: setting "Volvo ID region" (Europe and rest of the world by default, Americas untested)
+- Change: a failed "Start Login" is now also logged as a warning, not only shown in the settings dialog
+- Chore: dependency updates
+  - `axios` 1.21.0 → 1.22.0
+  - `qs` 6.17.1 → 6.17.2
+  - dev: `@iobroker/testing` 6.3.2 → 6.3.6 (required by ioBroker, older versions break the CI), `@tsconfig/node22` 22.0.8, `@types/node` 22.20.8
+  - transitive: `cross-spawn` 7.0.6 → 7.1.2, `node-forge` 1.4.3 → 1.4.5, `semver` 6.3.2
 
 ### 4.0.1
 - Fix: remote commands (lock, unlock, climatization, …) failed with error 415, Volvo now requires a JSON body for commands
@@ -150,14 +161,6 @@ API Volvo использует двухфакторную аутентифика
   - `json2iob` 2.6.22 → 2.6.25
   - dev: `@iobroker/testing` 5.3.0, `@tsconfig/node22` 22.0.6, `@types/node` 22.20.1, `@alcalzone/release-script` 5.2.1, `@alcalzone/release-script-plugin-license` 5.2.2
   - transitive: `brace-expansion`, `adm-zip`, `deepl-node`, `browserslist`, `js-yaml`, `form-data`
-
-### 3.0.1
-- Fix: address ioBroker repo checker findings:
-  - `eslint.config.mjs` now imports `@iobroker/eslint-config`
-  - Added `prettier.config.mjs`
-  - License copyright line updated to `(c)` format
-  - All `setInterval`/`setTimeout` migrated to `this.setInterval`/`this.setTimeout`
-  - i18n migrated to short format (`{lang}.json`)
 
 Older changes: CHANGELOG_OLD.md
 

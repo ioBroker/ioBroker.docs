@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.faikout/README.md":{"title":{"en":"ioBroker.faikout"},"content":"en/adapterref/iobroker.faikout/README.md"},"en/adapterref/iobroker.faikout/docs/en/README.md":{"title":{"en":"Faikout – climate control"},"content":"en/adapterref/iobroker.faikout/docs/en/README.md"},"en/adapterref/iobroker.faikout/vis-templates/README.md":{"title":{"en":"vis templates for ioBroker.faikout"},"content":"en/adapterref/iobroker.faikout/vis-templates/README.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.faikout/README.md":{"title":{"en":"ioBroker.faikout"},"content":"en/adapterref/iobroker.faikout/README.md"},"en/adapterref/iobroker.faikout/docs/en/datapoints.md":{"title":{"en":"Data points"},"content":"en/adapterref/iobroker.faikout/docs/en/datapoints.md"},"en/adapterref/iobroker.faikout/docs/en/README.md":{"title":{"en":"Faikout – climate control"},"content":"en/adapterref/iobroker.faikout/docs/en/README.md"},"en/adapterref/iobroker.faikout/vis-templates/README.md":{"title":{"en":"vis templates for ioBroker.faikout"},"content":"en/adapterref/iobroker.faikout/vis-templates/README.md"}}}
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.faikout/docs/en/README.md
 title: Faikout - Klimasteuerung
-hash: hnqHCiTdNyKFzh8rx3iKWkVyb4gHBs+06OYV9lRRpTM=
+hash: wAE/unbrkwIdlwuqteUqFFGCfDzDL1k+C8wSBiWcMVA=
 ---
 # Faikout - Klimasteuerung
 
@@ -122,6 +122,10 @@ Temperaturstufen (früher "scenes") befinden sich im Tab **Zeitpläne**, dort, w
 
 Die Stufen der Vorlage gelten für alle Geräte ohne eigene Stufen. Die eigenen Stufen eines Geräts werden im Tab _Schedules_ neben seinem Wochenplan eingestellt ("Adjust levels"): Sie entstehen, sobald Sie dort eine Stufe ändern, und gelten wie die Vorlage erst nach "Save" der Instanz. "Reset to the template" verwirft sie wieder. Verwendet der Wochenplan des Geräts Stufen, die in der Vorlage nicht existieren, fragt die Seite zuerst pro Stufe nach einem Ersatz (vorgeschlagen wird die Vorlagenstufe mit der nächstliegenden Temperatur). Der Plan wird beim "Save" damit neu geschrieben.
 
+**Leistungsstark beim Start der Stufe:** Meldet eine Einheit `control.powerful`, zeigt die Stufenkarte dieses Kontrollkästchen (standardmäßig deaktiviert; bestehende Zeitpläne ändern sich nicht). Ist es gesetzt, schaltet der Adapter den Modus Leistungsstark **einmalig** ein, sobald der Wochenzeitplan in die Stufe eintritt und die Einheit im Modus der Stufe läuft. Er hält ihn nicht aufrecht: Die Einheit beendet den Modus Leistungsstark nach etwa 20 Minuten selbstständig. Während dieser Zeit sendet der Adapter 100 % als Leistungsbegrenzung - eine Begrenzung und Leistungsstark würden einander widersprechen -, danach übernimmt wieder die Bedarfsregelung. Leistungsstark, Econo und der leise Modus der Außeneinheit schließen sich an der Einheit gegenseitig aus (es gilt der zuletzt gewählte); der Adapter verändert Econo nicht. Manuelle Übersteuerung, Frostschutz, ein laufender Feuchteeingriff und "Faikout-Modul steuert selbst" haben Vorrang.
+
+**Mehrere Einheiten:** Ab zwei Einheiten beginnt der Reiter mit einer Übersicht (Name, Wochenzeitplan aktiv oder aus, aktuelle Stufe); ein Klick springt zur Einheit. Jede Einheit ist ein eigener Block mit ihrem Namen in der Kopfzeile. "Raumsensor und Schutz" lässt sich pro Einheit aufklappen und ist bei mehreren Einheiten zunächst zugeklappt.
+
 ### Sensorquellen und Frostschutz
 
 Wählbar für Außentemperatur, Raumtemperatur und Luftfeuchtigkeit:
@@ -140,8 +144,25 @@ Unter jedem Diagramm (Kurve, Temperaturstufen, Luftfeuchtigkeit, Wochenplan) gib
 ## 3. Für alle Geräte
 
 - **Manuelle Übersteuerung:** Wird das Gerät am Gerät selbst oder in einer App bedient, warten Plan und Temperaturstufen - bis zum nächsten Schaltzeitpunkt, für eine feste Zeit oder gar nicht. Bedarfs- und Feuchteregelung laufen weiter. "End manual override" auf der Karte beendet das Warten sofort. Die erste Meldung nach einem Adapterstart, einem Broker-Wechsel, einer Wiederverbindung oder wenn ein Modul wieder online ist, zählt nicht als manuelle Übersteuerung: Der Adapter übernimmt den Zustand und stellt seinen Sollwert wieder her.
-- **Feuchte und Taupunkt:** ΔDP (Taupunktspanne) ist der Abstand zwischen Raumtemperatur und Taupunkt. Wird er zu klein oder die Luftfeuchtigkeit zu hoch, schaltet der Adapter je nach Einstellung in den Trockenmodus, senkt beim Kühlen das Ziel um 1 K oder meldet nur - jeweils mit einer Mindestlaufzeit und einer Pause.
+- **Feuchte und Taupunkt:** ΔDP (Taupunktabstand) ist der Abstand zwischen Raumtemperatur und Taupunkt. Wird dieser zu klein oder die Feuchte zu hoch, schaltet der Adapter in den Trockenmodus, senkt beim Kühlen den Sollwert um 1 K oder meldet nur - je nach Einstellung, mit einer Mindestlaufzeit und einer Pause.
+  **Nachlauf des Lüfters** (Feineinstellung im Reiter _Klimaregelung_, 0 = standardmäßig aus): Nach dem Entfeuchten läuft die Einheit für die eingestellte Zeit (höchstens 60 Min.) im Lüftermodus weiter, um den Wärmetauscher zu trocknen, und kehrt danach zu dem zurück, was vorher galt (Stufe des Zeitplans oder der vorherige Modus). Der Nachlauf übersteht einen Neustart, läuft innerhalb der Pause und entfällt, wenn der Zeitplan die Einheit ausschaltet oder heizen möchte, bei einer manuellen Übersteuerung, Frostschutz, einem laufenden Solarüberschuss, "Faikout-Modul steuert selbst" und - bei einem Multi-Split - während eine andere Inneneinheit an derselben Außeneinheit heizt.
 - **Feiertage:** An Feiertagen kann der Sonntagsplan gelten (bundesweite deutsche Feiertage und eigene Termine).
+
+### Kälte- und Wärmewächter
+
+Der Reiter **Wächter** überwacht pro Klimagerät eine Raumtemperatur - unabhängig von der Klimaregelung, also auch während des Trockenlaufs oder ganz ohne Regelung. Alles ist standardmäßig deaktiviert; nur der Schalter des Reiters und das Kontrollkästchen in einer Zeile aktivieren einen Wächter.
+
+- **Zeile:** Klimagerät, Datenpunkt der Raumtemperatur (leer = die Raumtemperatur, die die Einheit meldet), Kältewächter "zu kalt unter ... °C länger als ... Minuten", Wärmewächter "zu warm über ... °C länger als ... Minuten". Pro Einheit sind mehrere Zeilen möglich, zum Beispiel "unter 18 °C sofort" und "unter 19,5 °C länger als 20 Minuten, nur während der Stufe Komfort".
+- **Meldung:** eine pro Kälte- oder Wärmephase - als Warnung im Protokoll, als ioBroker-Benachrichtigung (Admin; mit dem Adapter Notification-Manager auch als Push oder E-Mail) sowie in `<unit>.guard.cold`/`heat` (`true`, solange die Phase andauert), `state`, `message`, `lastTrigger`, `temperature`. Der Wächter wird wieder scharfgeschaltet, wenn der Raum 0,5 °C über die Grenze hinaus wieder im Bereich liegt.
+- **Aktion (nur bei "Melden und Klimagerät einschalten"):** Der Adapter schaltet genau dieses Gerät ein und stellt bei Bedarf auf Heizen (Kälte) bzw. Kühlen (Wärme) um. Sollwert und Leistungsbegrenzung bleiben unverändert; **der Wächter greift niemals in den Trockenlauf oder in eine andere Einstellung ein.** Für die Klimaregelung ist dies eine manuelle Übersteuerung (Zeitplan und Stufen warten wie nach einem manuellen Betrieb). Ist das Gerät eine Stunde später wieder aus und der Raum weiterhin außerhalb der Grenze, wird es erneut eingeschaltet.
+- **Lüften:** Ein Fensterkontakt (optional) pausiert beide Wächter der Zeile, solange das Fenster geöffnet ist. Ohne Kontakt erkennt der Kältewächter Lüften an einem schnellen Temperaturabfall (1 °C innerhalb von 10 Minuten). Danach wartet er die eingestellte Zeit (Standard 30 Minuten), bevor er wieder zählt.
+- **Sensor:** Viele Sensoren melden nur Änderungen; ein Wert gilt daher bis zu 24 Stunden. Fehlt er länger, zeigt `state` `noSensor` an und es wird nichts ausgelöst.
+
+Der Frostschutz der Klimaregelung (Abschnitt "Sensorquellen und Frostschutz") ist davon nicht betroffen.
+
+### Abtau-Protokoll
+
+Der Adapter erfasst jeden Abtauzyklus: Beginn, Dauer, Außentemperatur zu Beginn, Heizzeit seit dem vorherigen Zyklus, Strom des Zyklus (aus der gemeldeten Leistung) sowie Anzahl und Dauer pro Tag - unterhalb von `<unit>.defrost.*`, die letzten 50 Zyklen in `listJson`. Bei Inneneinheiten, die im Reiter _Multi-Split_ einer Außeneinheit zugeordnet sind, wird er einmal pro Außeneinheit gezählt (`outdoorUnits.<unit>.defrost.*`). Die Quelle ist zuerst die Meldung des Moduls (`action` = `defrosting` oder `antifreeze`), andernfalls die Schätzung aus den Messwerten (das Gerät heizt, der Verdichter läuft, die Lamellen sind kälter als die Raumluft); `source` zeigt, woher der letzte Zyklus stammte. Auf häufiges Abtauen wird bewusst nicht gewarnt: Zwischen 0 und 5 °C und bei feuchter Luft ist das normal.
 
 ## 4. Gerätekarten
 
@@ -222,6 +243,8 @@ Standardmäßig betreibt der Adapter einen **eigenen MQTT-Broker** - es muss nic
 Das Widget "Climate control (display)" zeigt Zustand, Temperaturstufe und nächsten Schaltzeitpunkt, die Kennlinie mit Arbeitspunkt, die Leistungsbegrenzung und welche Steuerungen für ein Gerät laufen. Es dient nur der Anzeige; die Bedienung erfolgt über die anderen Widgets oder die Gerätekarte. Das einzige benötigte Attribut ist das Geräteobjekt, z. B. `faikout.0.Livingroom`.
 
 ## 8. Datenpunkte
+
+Die vollständige Liste aller Datenpunkte mit Bedeutung, Einheit und Zugriff steht in [datapoints.md](/#/docs/adapterref/iobroker.faikout/docs/en/datapoints.md).
 
 Alles, was die Oberfläche anzeigt, ist auch als Datenpunkte unterhalb von `<unit>.regulation.*` verfügbar, darunter die Kanäle `demand` (Leistungsbegrenzung), `schedule` (Wochenplan), `humidity`, `manual` (manuelle Übersteuerung), `target` (Tasten wärmer/kühler) und `sensors`. Ob das Gerät eine Leistungsbegrenzung akzeptiert, wird in `<unit>.info.demandCapable` (`unknown`, `yes`, `no`) angezeigt.
 
@@ -346,7 +369,7 @@ COP (cooling: EER) = heat ÷ electricity
 ```
 
 - **Ansaugluft** ist `status.achome`, **Flüssigkeit** ist der Kältemittelfühler des Innengeräts (`status.liquid`), **Strom** stammt aus der gemeldeten Leistung `status.consumption` (der Energiezähler `status.energy` zählt nur in 100-Wh-Schritten und dient als Ersatz).
-- Der **Luftstrom** folgt der Lüfterstufe oder der gemeldeten Lüfterdrehzahl (`status.fanfreq`) über die Kennlinie des Modells (Datenblatt, Heizen und Kühlen getrennt). Hat eine feste Stufe einige Minuten gelaufen, merkt sich der Adapter deren Drehzahl. Danach rechnet er auch bei "auto" anhand der Drehzahl.
+- Der **Luftstrom** folgt der gemeldeten Lüfterdrehzahl (`status.fanfreq`) und nicht nur der gewählten Lüfterstufe: Selbst bei einer festen Stufe passt das Gerät die Lüfterdrehzahl selbst an (je nach Verdichterlast z. B. 650, 750 oder 950 U/min auf derselben Stufe). Die Kennlinie des Modells (Datenblatt, Heizen und Kühlen getrennt) liefert den Luftstrom je Stufe. Für jede feste Stufe lernt der Adapter deren typische Drehzahl (Median über viele Betriebsstunden, höchstens eine Messung pro Minute) und wendet das Lüfter-Affinitätsgesetz `airflow = airflow of the level × speed ÷ typical speed of the level` an. Bei "auto" gilt die Kennlinie über die gelernten Drehzahlen aller Stufen. Nur solange noch keine Drehzahl gelernt wurde (die ersten Minuten auf einer Stufe) oder das Gerät keine meldet, zählt allein die Stufe.
 - **ε** gibt an, wie genau die Luft dem Wärmetauscher folgt. Ohne Messung stammt ε aus dem Datenblatt (Bypass-Faktor der Leistungstabelle; ohne Modell ein allgemeiner Wert). `liquid` sitzt an der Flüssigkeitsleitung und nicht in der Mitte der Spule. ε ist daher ein empirischer Faktor und kann über 1 liegen. Genau wird er erst durch **Kalibrierung**.
 
 **Ehrlich gesagt:** Ohne Kalibrierung ist die Ausgabe eine Schätzung mit etwa ±25-35 %, kalibriert etwa ±10-20 %. Der Adapter gibt die Unsicherheit jedes Werts an (`efficiency.uncertainty`) und leitet sie aus den tatsächlichen Anteilen ab (ε, Luftstrom, Temperaturdifferenz, Restfehler der Kalibrierung). Bei sehr kleiner Last, direkt nach dem Start und bei "auto" ohne gelernte Drehzahl wird ein Hinweis angezeigt.

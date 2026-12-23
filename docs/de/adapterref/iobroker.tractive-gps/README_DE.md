@@ -4,20 +4,20 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.tractive-gps/README_DE.md
 title: ioBroker.tractive-gps
-hash: vdg9JssR8ObtSa+BhI65RR55ljSbegMdhVqOMjB/jTM=
+hash: /tbtdXSAL3UMhRFkkUf9/VoT4Na11SVuyWViy1+1fTM=
 ---
 ![Logo](../../../en/adapterref/iobroker.tractive-gps/admin/tractive-gps.png)
 
 ![GitHub-Lizenz](https://img.shields.io/github/license/iobroker-community-adapters/ioBroker.tractive-gps)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.tractive-gps.svg)
-![GitHub-Repository-Größe](https://img.shields.io/github/repo-size/iobroker-community-adapters/ioBroker.tractive-gps)
+![GitHub repo size](https://img.shields.io/github/repo-size/iobroker-community-adapters/ioBroker.tractive-gps)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/tractive-gps/svg-badge.svg)
 ![GitHub-Commit-Aktivität](https://img.shields.io/github/commit-activity/m/iobroker-community-adapters/ioBroker.tractive-gps)
-![GitHub-Commits seit der letzten Veröffentlichung (nach Datum)](https://img.shields.io/github/commits-since/iobroker-community-adapters/ioBroker.tractive-gps/latest)
-![Letzter Commit auf GitHub](https://img.shields.io/github/last-commit/iobroker-community-adapters/ioBroker.tractive-gps)
-![GitHub-Probleme](https://img.shields.io/github/issues/iobroker-community-adapters/ioBroker.tractive-gps)
+![GitHub-Commits seit dem letzten Release (nach Datum)](https://img.shields.io/github/commits-since/iobroker-community-adapters/ioBroker.tractive-gps/latest)
+![GitHub last commit](https://img.shields.io/github/last-commit/iobroker-community-adapters/ioBroker.tractive-gps)
+![GitHub-Issues](https://img.shields.io/github/issues/iobroker-community-adapters/ioBroker.tractive-gps)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.tractive-gps.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/tractive-gps-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/tractive-gps-stable.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/tractive-gps-installed.svg)
 
 # ioBroker.tractive-gps
@@ -69,12 +69,12 @@ Die Adapterinstanz öffnen und folgende Einstellungen vornehmen:
 | ------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | E-Mail                                | E-Mail-Adresse des Tractive-Kontos.                                                                        |
 | Passwort                              | Passwort des Tractive-Kontos. Es wird mit dem ioBroker-Standardverfahren verschlüsselt gespeichert.        |
-| Aktualisierungsintervall              | Zeit zwischen den regulären Positionsabfragen. Zur Auswahl stehen 2 bis 60 Minuten.                        |
+| Aktualisierungsintervall              | Zeit zwischen den regulären Positionsabfragen in Sekunden, von 120 bis 3600 (2 bis 60 Minuten).            |
 | Koordinaten in einer Adresse auflösen | Ruft eine lesbare Adresse zu den aktuellen Koordinaten ab. Deaktivieren, wenn keine Adresse benötigt wird. |
 
 Mit **Verbindung testen** können die eingegebenen Zugangsdaten geprüft werden. Alle Einstellungen werden anschließend mit dem normalen ioBroker-Button **Speichern** am unteren Ende der Konfigurationsseite gespeichert.
 
-Nach dem ersten Speichern bleibt das Passwort unverändert, wenn das Passwortfeld leer gelassen wird. Passwörter im älteren ioBroker-Verschlüsselungsformat werden beim nächsten Speichern automatisch in das aktuelle AES-Format umgewandelt.
+Das gespeicherte Passwort wird im Passwortfeld verdeckt angezeigt und ändert sich nur, wenn ein neues eingegeben wird.
 
 ### Aktualisierung der Daten
 

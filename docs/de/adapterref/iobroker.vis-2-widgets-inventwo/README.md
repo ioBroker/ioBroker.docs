@@ -1,23 +1,23 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md":{"title":{"en":"inventwo Widgets for ioBroker vis 2.0"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md":{"title":{"en":"vis-2-widgets-inventwo — Documentation"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/themes.md":{"title":{"en":"Themes"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/themes.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/theme-customizer-widget.md":{"title":{"en":"Theme Customizer Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/theme-customizer-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/design-presets.md":{"title":{"en":"Presets"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/design-presets.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md":{"title":{"en":"Universal Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md":{"title":{"en":"Universal Widget — Interaction Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md":{"title":{"en":"Universal Widget — Content Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md":{"title":{"en":"Universal Widget — Styling and Shapes"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md":{"title":{"en":"Example View – Hexagonal Smart-Home Dashboard"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md":{"title":{"en":"Example View - Smart Home Dashboard (3x3 Grid)"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md":{"title":{"en":"Universal Widget – Design Examples"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md":{"title":{"en":"Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md":{"title":{"en":"Radial Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md":{"title":{"en":"Switch Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md":{"title":{"en":"Checkbox Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md":{"title":{"en":"Dropdown Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md":{"title":{"en":"Table Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md":{"title":{"en":"Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md":{"title":{"en":"Event Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md":{"title":{"en":"Marquee Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md":{"title":{"en":"Value List Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md":{"title":{"en":"Migrating inventwo vis-1 widgets"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md":{"title":{"en":"inventwo Widgets for ioBroker VIS 2 — User Guide"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md":{"title":{"en":"inventwo Widgets for ioBroker vis 2.0"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md":{"title":{"en":"vis-2-widgets-inventwo — Documentation"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/themes.md":{"title":{"en":"Themes"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/themes.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/theme-customizer-widget.md":{"title":{"en":"Theme Customizer Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/theme-customizer-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/design-presets.md":{"title":{"en":"Presets"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/design-presets.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md":{"title":{"en":"Universal Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md":{"title":{"en":"Universal Widget — Interaction Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/interaction-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md":{"title":{"en":"Universal Widget — Content Types"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/content-types.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md":{"title":{"en":"Universal Widget — Styling and Shapes"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/universal/styling-and-shapes.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md":{"title":{"en":"Example View – Hexagonal Smart-Home Dashboard"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/hexagonal-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md":{"title":{"en":"Example View - Smart Home Dashboard (3x3 Grid)"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/example-views/rectangle-view.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md":{"title":{"en":"Universal Widget – Design Examples"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/universal-widget-design-examples.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md":{"title":{"en":"Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md":{"title":{"en":"Radial Slider Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/thermostat-widget.md":{"title":{"en":"Thermostat Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/thermostat-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md":{"title":{"en":"Switch Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/switch-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md":{"title":{"en":"Checkbox Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/checkbox-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md":{"title":{"en":"Dropdown Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/dropdown-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md":{"title":{"en":"Table Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/input-widget.md":{"title":{"en":"Input Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/input-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md":{"title":{"en":"Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md":{"title":{"en":"Event Calendar Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/event-calendar-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md":{"title":{"en":"Marquee Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md":{"title":{"en":"Value List Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/effects-widget.md":{"title":{"en":"Effects Widget"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/effects-widget.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md":{"title":{"en":"Migrating inventwo vis-1 widgets"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/migration.md"},"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md":{"title":{"en":"inventwo Widgets for ioBroker VIS 2 — User Guide"},"content":"en/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/index.md"}}}
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis-2-widgets-inventwo/README.md
 title: inventwo Widgets für ioBroker vis 2.0
-hash: ON9oAoo2WogbEtyX9n61CiVpA4xo99jCVhSBDJJVeE4=
+hash: 1YO9vjN3xhXa4pHxZEqc9Pb6CDokTy+m2jjSrTrJ8uw=
 ---
 ![Logo](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/admin/vis-2-widgets-inventwo.png)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/vis-2-widgets-inventwo-stable.svg)
-![NPM Version](https://nodei.co/npm/iobroker.vis-2-widgets-inventwo.svg?style=shields&data=v,u,d&color=orange)
+![NPM-Version](https://nodei.co/npm/iobroker.vis-2-widgets-inventwo.svg?style=shields&data=v,u,d&color=orange)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.vis-2-widgets-inventwo.svg)
-![Paypal-Spende](https://img.shields.io/badge/paypal-donate%20|%20spenden-green.svg)
+![PayPal-Spende](https://img.shields.io/badge/paypal-donate%20|%20spenden-green.svg)
 
 # inventwo Widgets für ioBroker vis 2.0
 
-**Erstellen Sie Dashboards, die genau so aussehen, wie Sie es möchten.** Eine Sammlung von 12 Widgets für **ioBroker vis 2.0** mit einer Idee: Jedes Widget lässt sich bis ins letzte Detail gestalten - Farben und Verläufe, Formen, Schatten, Rahmen, Schriften, Größen - ohne eine einzige Zeile CSS.
+**Dashboards bauen, die genau so aussehen, wie Sie es möchten.** Eine Sammlung von Widgets für **ioBroker vis 2.0** mit einer Grundidee: Jedes Widget lässt sich bis ins letzte Detail gestalten - Farben und Verläufe, Formen, Schatten, Rahmen, Schriften, Größen - ganz ohne eine Zeile CSS.
 
-**Neu: [Themes](#themes) und [Presets](#presets).** Gestalten Sie das gesamte Dashboard mit einem Klick neu - zwölf integrierte Themes, eigene Themes und ein Theme-Customizer-Widget, mit dem Sie Theme und Farben direkt am Wand-Tablet ändern können. Presets geben jedem Widget eine fertige Form, von Karten und Kacheln bis zu Uhren, Anzeigen und Ringen.
+**Neu: [Themes](#themes) und [Presets](#presets).** Gestalten Sie das gesamte Dashboard mit einem Klick neu - dreizehn eingebaute Themes, eigene Themes und ein Widget "Theme Customizer", mit dem Sie Theme und Farben direkt am Wand-Tablet ändern können. Presets geben jedem Widget eine fertige Form, von Karten und Kacheln bis zu Uhren, Gauges und Ringen.
 
 ![Dunkles Dashboard, erstellt mit inventwo-Widgets](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/showcase_dark.png)
 
@@ -27,7 +27,8 @@ hash: ON9oAoo2WogbEtyX9n61CiVpA4xo99jCVhSBDJJVeE4=
 
 ## Warum diese Widgets?
 
-- 🌗 **Themes mit Live-Customizer** - verknüpfen Sie Widgets mit einem Theme und wechseln Sie das Aussehen des gesamten Dashboards auf einmal: zwölf integrierte Themes, eigene Themes im Theme-Manager und ein [Theme Customizer](#theme-customizer)-Widget für Änderungen zur Laufzeit.
+- 🌗 **Themes mit Live-Customizer** - koppeln Sie Widgets an ein Theme und wechseln Sie das Erscheinungsbild des gesamten Dashboards auf einmal: dreizehn eingebaute Themes, eigene Themes in einem Theme-Manager und ein Widget [Theme Customizer](#theme-customizer) für Änderungen zur Laufzeit.
+- ✨ **Leben im Dashboard** - das Widget [Effects](#effects) fügt Schnee, Regen, Konfetti, Aurora und mehr hinzu, und Universal-Kacheln erhalten animierte Rahmen und Klickanimationen.
 - 🧱 **Presets** - fertige Formen für jedes Widget (Karten, Kacheln, Segmentschalter, Uhren, Farbrad, Anzeigen, Ringe, Agenda …), die Sie aus einer Galerie einfügen, dazu eigene Presets, die Sie überall wiederverwenden können.
 - 🎨 **Volle Gestaltungsfreiheit** - Verläufe, Leuchteffekt, Glas, Neumorphismus, Sechsecke, Sterne oder ein eigenes Polygon. Jedes Farbfeld akzeptiert jede CSS-Farbe, einschließlich `linear-gradient(...)`.
 - 🧩 **Ein Widget, viele Aufgaben** - das [Universal-Widget](#universal) ist Schalter, Taste, Navigationskachel, Statusanzeige, Dialogöffner, Farbwähler, Uhr und mehr, mit eigenem Aussehen für jeden Zustand.
@@ -66,13 +67,13 @@ Eine Gerätetabelle mit Zahlen- und Zeitformaten und bedingten Zeilenfarben, Anz
 
 ## Themen
 
-![Dasselbe Dashboard in allen zwölf integrierten Themes](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/themes_overview.png)
+![Dasselbe Dashboard in den eingebauten Themes](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/themes_overview.png)
 
-_Ein Dashboard, zwölf Looks - verändert wurde nur das Theme._
+_Ein Dashboard, viele Erscheinungsbilder - es wurde nur das Theme geändert._
 
 Ein Theme ist ein gemeinsamer Satz aus **Farben, Ecken, Rahmen, Schatten und Schrift**. Verknüpfen Sie ein Widget in der Attributgruppe **inventwo - Theme** mit einem Theme, dann bezieht es sein Aussehen von dort; ändern Sie das Theme, folgt jedes verknüpfte Widget sofort - im Editor und auf jedem Display.
 
-- **Zwölf integrierte Themes:** Graphite, Linen, Ocean, Glass, Retro 98, Neo Brutal, Synthwave, Terminal, Soft Pastel, Night Vision, High Contrast und Forest
+- **Dreizehn eingebaute Themes:** Graphite, Linen, Ocean, Glass, Retro 98, Neo Brutal, Synthwave, Terminal, Soft Pastel, Night Vision, High Contrast, Forest und Frost (mit fallendem Schnee)
 - **Eigene Werte haben immer Vorrang** - überschreiben Sie eine einzelne Farbe bei einem Widget, der Rest folgt weiterhin dem Theme; das Entkoppeln behält das aktuelle Aussehen bei
 - **Theme-Manager** im Editor: Themes anlegen, duplizieren, umbenennen, mit Live-Vorschau bearbeiten, exportieren und importieren, integrierte Themes auf das Original zurücksetzen
 - **Jeder Theme-Wert ist ein Datenpunkt** unter `vis-2-widgets-inventwo.0.themes` - wechseln Sie per Skript bei Sonnenuntergang zu einem dunklen Theme oder ändern Sie die Akzentfarbe von überall aus
@@ -95,7 +96,7 @@ Das Widget **[Theme Customizer](#theme-customizer)** bringt all dies direkt ins 
 Presets speichern die **Form** eines Widgets - Layout, Größen, Abstände, Form, Winkel, Rückmeldung - während das Theme die Farben liefert. Öffnen Sie **Presets** in der Widget-Palette, um sie mit Vorschaubildern zu durchsuchen, und fügen Sie mit einem Klick ein neues Widget ein.
 
 - **Integrierte Presets für jeden Widget-Typ**, z. B. Card, Tile, Segmented Buttons, Neumorphic, Hexagon, Slider, Thermostat, Needle Gauge, Table und Month Calendar
-- **Fertige Vorlagen**, die das Widget auch für Sie einrichten: Analog Clock, Minimal Clock, Color Wheel, White Tone, Plus/Minus Buttons, Popup Tile, Shutter, Half Gauge, Progress Ring, Dimmer Ring, Vertical Ticker und Agenda - wählen Sie einfach den Datenpunkt aus
+- **Fertige Vorlagen**, die das Widget zusätzlich für Sie einrichten: Analoguhr, Minimal Clock, Farbrad, White Tone, Plus/Minus-Buttons, Popup-Kachel, Rollladen, Halb-Gauge, Fortschrittsring, Dimmer-Ring, Vertikaler Ticker, Agenda, Digitaluhr, Flip Clock und Segment Clock - wählen Sie einfach den Datenpunkt aus
 - **Eigene Presets:** speichern Sie das Design eines beliebigen Widgets, wenden Sie es auf viele Widgets gleichzeitig an, kopieren und fügen Sie Designs ein, exportieren und importieren Sie sie als Datei; sie werden auf dem Server gespeichert und sind in allen Projekten verfügbar
 - Datenpunkte, Texte, Aktionen und Passwörter sind niemals Bestandteil eines Presets
 
@@ -110,14 +111,17 @@ Presets speichern die **Form** eines Widgets - Layout, Größen, Abstände, Form
 | [**Universal**](#universal)               | Der Alleskönner: Schalter, Taste, Navigation, reine Anzeige, Dialog, +/- Wert, HTTP-Anfrage, Farbwähler, analoge Uhr |
 | [**Slider**](#slider)                     | Horizontaler oder vertikaler Schieberegler und Balkenanzeige, mit Skala und Farbzonen                                |
 | [**Radial Slider**](#radial-slider)       | Kreisförmiger Schieberegler und Anzeige mit Skala, Zeiger, zweitem Wert und Farbzonen                                |
+| [**Thermostat**](#thermostat)             | Vollständige Heizungskachel: Soll- und Ist-Temperatur, Auto/Manuell, Fensterkontakt, Presets, Luftfeuchtigkeit       |
 | [**Switch**](#switch)                     | Schalter mit eigenen Werten und Beschriftungen                                                                       |
 | [**Checkbox**](#checkbox)                 | Checkbox mit eigenen Werten und Beschriftungen                                                                       |
 | [**Dropdown**](#dropdown)                 | Auswahlliste, die mit den Zuständen eines Datenpunkts befüllt wird, mit bedingtem Hintergrund                        |
+| [**Eingabe**](#input)                     | Eingabefeld für Text, Zahlen, Uhrzeit, Datum oder Datum und Uhrzeit                                                  |
 | [**Tabelle**](#table)                     | JSON-Daten als Tabelle: Formate, Sortierung, Filter, Seitennummerierung, Zeilenfarben                                |
 | [**Kalender**](#calendar)                 | Monatskalender als Datumsauswahl oder Datumsanzeige                                                                  |
 | [**Event Calendar**](#event-calendar)     | Ansicht im Stil von Google Kalender für Termine (Monat, Woche, Tag, Jahr, Listen)                                    |
 | [**Lauftext**](#marquee)                  | Laufschrift in beliebiger Richtung                                                                                   |
 | [**Werteliste**](#value-list)             | Aufzählungsliste aus einem Text oder Datenpunkt                                                                      |
+| [**Effekte**](#effects)                   | Schnee, Regen, Konfetti, Aurora und mehr - in einer Kachel, vor oder hinter der Ansicht                              |
 | [**Theme Customizer**](#theme-customizer) | Theme, Farben, Ecken, Rahmen, Schatten und Schrift zur Laufzeit ändern                                               |
 
 > Jede Widget-Seite in der [Dokumentation](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/README.md) listet alle Einstellungen im Detail auf.
@@ -128,7 +132,7 @@ Presets speichern die **Form** eines Widgets - Layout, Größen, Abstände, Form
 
 _Das Vorzeige-Widget._ Eine Kachel, die auf Ihre Daten reagiert und in jedem Zustand anders aussieht.
 
-![Vorschau des universellen Widgets](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_universal_widget.png)
+<img src="https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/readme_universal.png" alt="Universal widget" width="360">
 
 **Was beim Klick passiert (Typ)**
 
@@ -152,6 +156,8 @@ _Das Vorzeige-Widget._ Eine Kachel, die auf Ihre Daten reagiert und in jedem Zus
 **Design**
 
 - Formen: Rechteck, Dreieck, Raute, Fünfeck, Sechseck, Siebeneck, Achteck, Stern oder ein **benutzerdefiniertes Polygon**, mit Drehung und Eckenradius
+- **Animierter Rahmen** (rotierender Verlauf, Funke, marschierende Ameisen, Puls) und **Klickanimationen**
+- Digitaluhr mit einer **7-Segment-Anzeige**
 - Abgerundete oder abgeschrägte Ecken, Rahmen, mehrere äußere und innere Schatten, Verlaufshintergründe, Abstand und Ausrichtung
 
 ![Formen in der Vorschau anzeigen](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_shapes.png)
@@ -163,7 +169,7 @@ _Das Vorzeige-Widget._ Eine Kachel, die auf Ihre Daten reagiert und in jedem Zus
 
 ## Schieberegler
 
-![Vorschau-Slider](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_sliders.png)
+<img src="https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/readme_slider.png" alt="Slider" width="260">
 
 Horizontal oder vertikal, mit Min/Max, Schritt, Skala (automatisch oder benutzerdefinierte Markierungen) und Wertbeschriftung. Funktioniert als Eingabe oder als **reine Balkenanzeige**.
 
@@ -174,7 +180,7 @@ Horizontal oder vertikal, mit Min/Max, Schritt, Skala (automatisch oder benutzer
 
 ## Radialschieber
 
-![Radialschieberegler in der Vorschau](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/src-widgets/public/img/vis-widget-inventwo-radial-slider.png)
+<img src="https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/readme_radial_slider.png" alt="Radial Slider" width="190">
 
 Ein kreisförmiger Schieberegler, der zugleich als **Messanzeige** für Temperaturen, Leistung, Luftfeuchtigkeit und mehr dient.
 
@@ -185,9 +191,23 @@ Ein kreisförmiger Schieberegler, der zugleich als **Messanzeige** für Temperat
 
 📖 [Radial-Slider-Dokumentation](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/radial-slider-widget.md)
 
+## Thermostat
+
+<img src="https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/readme_thermostat.png" alt="Thermostat" width="190">
+
+Eine vollständige Heizungskachel in einem Widget - **jedes Element ist optional** und wird nur angezeigt, wenn sein Datenpunkt gesetzt ist.
+
+- Soll-Temperatur als **Bogen**, **Schieber**, **Plus/Minus-Buttons** oder beides; der Wert wird geschrieben, sobald Sie loslassen (Plus/Minus bündelt schnelle Klicks zu einem Schreibvorgang)
+- **Ist-Temperatur**, freier Text (z. B. Raumname) und **Luftfeuchtigkeit**
+- **Auto/Manuell-Button**, **Fenster-/Türanzeige** und eine **Heizungsanzeige** (Leuchten um Bogen oder Symbol)
+- Beliebig viele **Preset-Buttons**, die feste Werte setzen - oder in einen eigenen Datenpunkt schreiben, z. B. für einen Aus-Button
+- Farbzonen, Kartengestaltung, "Vom Widget", Themes und eingebaute Presets
+
+📖 [Thermostat-Dokumentation](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/thermostat-widget.md)
+
 ## Schalten
 
-![Vorschau-Schalter](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_switches.png)
+<img src="https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/readme_switch.png" alt="Switch" width="200">
 
 Schalter für boolesche oder beliebige Zweizustands-Datenpunkte: eigene Werte für Ein/Aus, Texte pro Zustand, Beschriftungsposition sowie vollständig gestaltete Spur und Griff (Farben, Größe, Radius, Schatten, Verläufe).
 
@@ -195,7 +215,7 @@ Schalter für boolesche oder beliebige Zweizustands-Datenpunkte: eigene Werte f�
 
 ## Kontrollkästchen
 
-![Vorschau-Kontrollkästchen](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_checkbox.png)
+<img src="https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/readme_checkbox.png" alt="Checkbox" width="200">
 
 Checkbox mit eigenen Wahr/Falsch-Werten, Texten pro Zustand, Beschriftungsposition sowie benutzerdefinierter Kästchengröße und -farben.
 
@@ -203,7 +223,7 @@ Checkbox mit eigenen Wahr/Falsch-Werten, Texten pro Zustand, Beschriftungspositi
 
 ## Runterfallen
 
-![Vorschau-Dropdown](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/src-widgets/public/img/vis-widget-inventwo-dropdown.png)
+<img src="https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/readme_dropdown.png" alt="Dropdown" width="220">
 
 Auswahlliste, die ihre Optionen aus der Zustandsliste des Datenpunkts oder aus einer eigenen Werteliste bezieht. Optionaler Titel, Nur-Lese-Modus, **Hintergrundfarbe nach Bedingung** sowie volle Kontrolle über Schrift, Farben, Rahmen, Radius und Schatten.
 
@@ -211,24 +231,37 @@ Auswahlliste, die ihre Optionen aus der Zustandsliste des Datenpunkts oder aus e
 
 ## Tisch
 
-![Vorschautabelle](https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/preview_table.png)
+<img src="https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/readme_table.png" alt="Table" width="340">
 
 Macht aus einem JSON-Datenpunkt eine Tabelle.
 
 - Spalten mit Titel, Breite, Ausrichtung, Präfix/Suffix und **Formaten**: Text, Zahl, Boolean, Datum/Uhrzeit, Bild, Link, IP-Adresse; berechnete Spalten über Formeln
 - **Sortierung** (auch nach mehreren Spalten), **Spaltenfilter**, Seitennummerierung, fixierte Kopfzeile, Summenzeile
 - **Zeilenfarben nach Bedingung** - Fehler, Warnungen und Grenzwerte hervorheben
+- **Zellfarbbedingungen** - färben Sie einzelne Zellen (Text und Hintergrund) abhängig vom Wert derselben oder einer anderen Spalte
 - Gestaltung von Kopfzeile und Zeilen, Rahmen, abgerundete Ecken, Schatten
 
 📖 [Tabellen-Dokumentation](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/table-widget.md)
 
+## Eingang
+
+<img src="https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/readme_input.png" alt="Input" width="230">
+
+Ein Eingabefeld für **Text, Zahlen, Uhrzeit, Datum oder Datum und Uhrzeit**. Maximale Länge, Präfix und Suffix, Minimum, Maximum, Schrittweite, Nachkommastellen, Anzeige- und Wertformate sowie ein Nur-Lese-Modus; vollständig gestaltbar, mit Themes und Presets.
+
+📖 [Eingabe-Dokumentation](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/input-widget.md)
+
 ## Kalender
+
+<img src="https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/readme_calendar.png" alt="Calendar" width="250">
 
 Ein Monatskalender als **Datumsauswahl**, reine Datumsanzeige oder Markierung für "heute". Zeitstempel oder ISO-Datum, Sperre für Vergangenheit/Zukunft, Kalenderwochen, einstellbare Tagesgröße und vollständige Farbgestaltung pro Bereich (Kopfzeile, Wochentage, Tage, ausgewählter Tag, heute).
 
 📖 [Kalender-Dokumentation](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/calendar-widget.md)
 
 ## Veranstaltungskalender
+
+<img src="https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/readme_event_calendar.png" alt="Event Calendar" width="400">
 
 Ansicht von Terminen im Stil von Google Kalender, gespeist aus einem JSON-Datenpunkt (z. B. vom **ical**-Adapter).
 
@@ -240,15 +273,27 @@ Ansicht von Terminen im Stil von Google Kalender, gespeist aus einem JSON-Datenp
 
 ## Festzelt
 
+<img src="https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/readme_marquee.png" alt="Marquee" width="260">
+
 Laufschrift für lange Texte und Benachrichtigungen: aus einem Datenpunkt oder festem Text, Richtung links/rechts/oben/unten, Geschwindigkeit, Abstand, Pause bei Mausberührung, Hintergrund.
 
 📖 [Lauftext-Dokumentation](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/marquee-widget.md)
 
 ## Werteliste
 
+<img src="https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/readme_value_list.png" alt="Value List" width="220">
+
 Aufzählungsliste aus einem einzelnen Textwert mit beliebigem Trennzeichen. Aufzählungstypen (Punkt, Kreis, Quadrat, Strich, Pfeil, Zahlen, benutzerdefiniertes Zeichen), Farbe der Aufzählungszeichen, Abstand und Innenabstand.
 
 📖 [Werteliste-Dokumentation](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/value-list-widget.md)
+
+## Effekte
+
+<img src="https://github.com/inventwo/ioBroker.vis-2-widgets-inventwo/raw/main/img/readme_effects.png" alt="Effects" width="240">
+
+Animierte Effekte für Ihr Dashboard: Schnee, Regen, Herbstblätter, Konfetti, Blasen, Glühwürmchen, Sterne, Matrix, Glut, Herzen, Warp, Scanlines sowie die Hintergründe Aurora, fließender Verlauf, Sonnenuntergang, Wellen, Synthwave-Gitter, Nebel und Lavalampe. Platzieren Sie sie innerhalb einer Kachel, vor dem Bildschirm oder hinter der Ansicht, mit eigenen Farben, Formen, Emojis, Größe und Bewegung. Speichern Sie eigene Effekte und lassen Sie ein Theme automatisch einen Effekt anzeigen.
+
+📖 [Effekte-Dokumentation](/#/docs/adapterref/iobroker.vis-2-widgets-inventwo/docs/en/widgets/effects-widget.md)
 
 ## Theme Customizer
 
@@ -294,41 +339,49 @@ Kann in CHANGELOG\_OLD.md gefunden werden.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 3.1.0 (2026-11-30)
-- Themes: three new values "Font size" (default for all widgets) and "Font size (cards)" (Universal widget with background "Card") and "Line height"; widgets coupled to a theme take their font size from the theme if they have none of their own; also available in the Theme Customizer and as CSS variables `--iw-font-size`, `--iw-font-size-card` and `--iw-line-height`
-- Universal: in the "separated buttons" mode, shadows and glow of the buttons are no longer cut off at the edge of the widget
+### **WORK IN PROGRESS**
+- New widget **Thermostat**: complete heating tile with arc, slider or plus/minus control, actual temperature, humidity, auto/manual button, window/door indicator, heating indicator and any number of preset buttons; every element is optional; supports themes, design presets (three built-in presets) and "From widget"
+- Slider and Radial Slider: a datapoint value outside of min/max is drawn at the nearer end of the slider or arc; the shown number stays the datapoint value
+- Radial Slider: the arc drawing is shared with the Thermostat widget
+- Radial Slider: new "Lock datapoint" (optionally inverted) to block operation at runtime; "Read only" now also works with bindings (#374)
+- Radial Slider and Thermostat: on touch devices the dial is dragged at the thumb and a tap on the track sets the value, so swiping across the widget scrolls the page instead of changing it (#374)
+- New widget **Input**: one input field for text, numbers, time, date or date and time; with maximum length, prefix and suffix, minimum, maximum, step, decimals, value and display formats and read-only mode; fully styleable, supports themes and design presets
+- Universal: the digital clock has a new design "7-segment display" with colors for lit and unlit segments, pointed or rectangular segments, rounding, thickness, gap and slant
+- Design presets: new built-in presets "Digital Clock", "Flip Clock" and "Segment Clock" for the Universal widget
+- Table: new cell color conditions - color single cells (text and background) depending on the value of the same or another column; all matching rules apply
+- Migration: the thresholds of the vis-1 JSON table (number columns) are now taken over as cell conditions of the Table widget
 
-### 3.0.1 (2026-11-27)
-- Marquee widget: border radius, border and outer shadow (also usable via themes and presets), so it can look like the Universal widget
-- Universal: an empty outer shadow color now means no shadow (before, the default card shadow of MUI was shown)
-- Presets on theme-coupled widgets: values that use the theme CSS variables (`var(--iw-…)`, e.g. a shadow color with `color-mix(...)`) are applied now instead of being left out; empty theme fields of a coupled widget are no longer stored as "not set", so applying the preset does not clear them in other widgets
-- **Themes:** new theme color **Icons / content** (`icon`, CSS variable `--iw-icon`) for the icons and content of the Universal widget and the calendar header arrows, separate from **Secondary text**; built-in themes start with their previous secondary text color, themes without the value fall back to it
-- **Themes:** new theme colors **Icons on accent** (`onAccentIcon`), **Shadow color (tiles & buttons)** (`shadowTile`, the previous shadow color is now for cards; in the built-in themes both start with the same value) and **Glow** (`glow`, defaults to the accent color with 40 % opacity); Universal widget: new settings **Active state** (accent fill or subtle with accent icon), **Glow in active state** and **Label** (text or secondary text) in the group "inventwo - Theme"; with theme background "None" the theme sets no shadow; Universal presets save and apply these settings (never the theme coupling itself)
+### 3.4.2 (2026-12-12)
+- Fixed: Universal widget crashed on load when "click through" was enabled and the widget element was not available yet
 
-### 3.0.0 (2026-11-26)
-- **Themes:** couple any inventwo widget to a theme (colors, corners, border, shadow, font) in the new attribute group "inventwo - Theme"; own values always win, decoupling keeps the current look. Twelve built-in themes: Graphite, Linen, Ocean, Glass, Retro 98, Neo Brutal, Synthwave, Terminal, Soft Pastel, Night Vision, High Contrast, Forest
-- Every theme value is a datapoint under `vis-2-widgets-inventwo.0.themes` (active theme in `themes.active`), so scripts can switch themes or change single values; the active theme is also available as CSS variables (`--iw-*`, e.g. `var(--iw-background)` as view background)
-- New theme manager (palette entry "Themes"): create, duplicate, rename and delete themes, edit all values with live preview, set the active theme, export and import theme files; built-in themes are marked "Built-in" (or "Built-in · modified") and can be reset to the original
-- New widget **Theme Customizer**: switch the theme and adjust every theme value at runtime (colors with suggestions and a color picker, corners, border incl. 3D styles, shadow, font), for all devices or only the current device
-- **Presets** for all inventwo widgets: save, apply, copy/paste, export and import the design of a widget with a preview picture; stored on the server and available in all projects; datapoints, texts, actions and passwords are never transferred; on theme-coupled widgets the fields controlled by the theme are left out
-- New palette entry "Presets": gallery of all presets by widget type, inserts a new widget with the preset into the current view, imports preset files
-- Built-in presets for all widget types (one per form, e.g. Card, Tile, Segmented Buttons, Hexagon, Thermostat, Needle Gauge, Striped Table), read-only; templates also set up the widget and its size: Analog Clock, Minimal Clock, Color Wheel, White Tone, Plus/Minus Buttons, Popup Tile, Shutter, Half Gauge, Progress Ring, Dimmer Ring, Vertical Ticker, Agenda
-- Universal and Table: the border style "outset" can be selected again (the option set "inset" before)
-- Marquee, Table and Universal widgets: subscriptions are cleaned up correctly when the widget is removed
+### 3.4.1 (2026-12-11)
+- Universal widget: click animations (press, ripple, glow, bounce, shake) with duration, strength and color; also selectable in themes
+- Fixed: Effects widget with "Full screen (foreground)" stayed behind the widgets when the runtime was switched on in the editor
+- Fixed: Universal widget: a state compared by view never became active when the number of states was saved as text, and a single state ignored the view chosen with "compare by view" (#370)
 
-### 2.4.1 (2026-11-25)
-- Dropdown Widget: the opened option list looked different on Safari/iPadOS (rounded, inset and blue selected item); items now span the full width with square corners and use the configured highlight color
+### 3.4.0 (2026-12-09)
+- Fixed: Universal widget "view in dialog": releasing the press that opened the dialog could trigger a button lying under the finger/cursor inside the dialog
+- Fixed: the selection frame of the Dropdown and Marquee widgets could stay behind in the editor
+- New widget **Effects**: snow, rain, autumn leaves, confetti, bubbles, fireflies, stars, matrix, embers, hearts, warp, scanlines and the backgrounds aurora, flowing gradient, sunset, waves, synthwave grid, fog and lava lamp inside a tile, in front of the screen or behind the view, with own colors, shapes, emojis, size and movement
+- Effects: save own effects under a name, rename and delete them, and use them in every effects widget and as effect of a theme
+- Theme manager: new tab **Effects** with an editor for own effects, up to three layers (e.g. for animated backgrounds), live preview on a theme, import and export; theme exports include the own effects they use
+- Themes: existing themes get the datapoints of values added by an update when the theme manager is opened
+- Themes: new values for a foreground and a background effect (datapoints), shown automatically at runtime for the active theme
+- Themes: new built-in theme **Frost** with falling snow
+- Universal widget: new group **Animated border** with a rotating gradient, a running spark, marching ants, a pulse or a color shift, optionally only while the tile is active or hovered; works for rectangles and every shape
 
-### 2.4.0 (2026-11-24)
-- Calendar Widget: the day, today, selected and month/year colors had no effect with the current MUI X version (renamed CSS classes), so the theme text color was used instead; fixed
-- Checkbox Widget: true/false values default to `true`/`false` when left empty (like the Switch Widget), so a checkbox without custom values reflects and toggles boolean datapoints
-- Universal Widget: no more white border when the border color is left empty (border is now transparent instead of falling back to the text color) (#353)
-- Dropdown Widget: the opened list no longer shows a rounded border on iOS (explicit square paper without border/outline) (#350)
-- Build: `mf-manifest.json` and `mf-stats.json` are now copied into `widgets/` and thus included in the npm package (fixes 404 errors in the browser) (#349)
-- README: new overview with showcase screenshots
-- New preview images for all widgets in the vis-2 editor, rendered from real widgets (Radial Slider now shows the gauge look with color zones and scale); the Marquee Widget got a preview image for the first time
-- Fixed order of the widgets in the vis-2 editor palette (`visOrder`); before, the order depended on which widget finished loading first
-- Universal Widget: new optional hover colors (content, background incl. gradients, text, border, outer/inner shadow) with "From widget" support; empty fields leave the color unchanged, mouse only (no sticky hover on touch devices); the migration assistant now takes over the vis-1 hover colors
+### 3.3.0 (2026-12-08)
+- Instance settings: fixed the missing texts on the vis-1 migration page (translation keys were shown instead, since 3.0.0)
+- Universal: new content type "Digital clock" as text or flip clock, with time zone, 12/24 hours, seconds, date line and automatic scaling to the tile
+- Universal: the analog clock has a time zone setting
+- Migration: vis-1 digital clocks are converted to the new digital clock, the time zone of vis-1 clocks is taken over
+- Universal: "Reset value after (ms)" now writes back the value the datapoint had before the click instead of "Value false"
+- Universal: a newly added switch or button now works with a boolean datapoint without filling in "Value true" / "Value false"; empty value fields (also the value of a state) mean `true` / `false` for boolean datapoints and an empty text for string datapoints, for other types (e.g. numbers) nothing is written
+- Switch and Checkbox: the same rule applies; a value field that was filled in and cleared again no longer writes an invalid value, and empty fields no longer write `true` / `false` to string or number datapoints
+
+### 3.2.0 (2026-12-03)
+- Themes: a single Universal button with several states now applies the theme to all states (background, icon, text, border and shadow color, like the active state); before, only a button with exactly one state was themed
+- Dropdown: the corners no longer become rounded while the dropdown has focus (e.g. on iOS after tapping it); the configured border radius is now also used in the focused state
 
 ## License
 The MIT License (MIT)

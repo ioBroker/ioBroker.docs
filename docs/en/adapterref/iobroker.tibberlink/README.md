@@ -78,12 +78,27 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 7.5.3 (2026-12-21)
+
+- (HombachC) guard expensive `log.debug` formatting (`JSON.stringify`, array joins, SML hex formatting) behind `isDebugLogEnabled()` so it is skipped at normal log levels
+- (HombachC) replace `date-fns` with lightweight native `Date` helpers (`src/lib/dateUtils.ts`) and remove `date-fns` from dependencies
+- (HombachC) ProjectUtils: skip unchanged state writes for read-only states (write-on-change with 1 h TTL, invalidated on stale-value resets and object deletions) and avoid `JSON.stringify` in `isLikeEmpty()` to reduce CPU and IPC load
+- (Schimi1983) debug log: the homes answer of the Tibber API is logged without the account owner's name, e-mail, phone and address (#1020)
+- (HombachC) updated dependencies
+
+### 7.5.2 (2026-12-18)
+
+- (HombachC) local Pulse and live feed: when no new data arrives for about 1 minute (e.g. during a power or internet outage), the power states in W are set to 0 and marked with q = 2 (connection problem), other instantaneous values (current, voltage, ...) are reset to `null`; counters stay unchanged
+- (HombachC) updated dependencies
+- (Schimi1983) fewer state writes while tomorrow's prices are not published yet: the empty price states are only reset once, not again on every retry
+
 ### 7.5.1 (2026-12-10)
 
 - (HombachC) CI: fail if the committed `build/` does not match a fresh build of `src/`
 - (Schimi1983) calculator: states of removed channels (or channels moved to another home) are deleted on adapter start (#1014)
 - (HombachC) calculator: skip channel cleanup and log a warning when CalculatorList is not an array, so a corrupted config cannot delete all channel states
 - (Schimi1983) fewer object database requests: states that exist are remembered, so writing a state no longer checks its object every time (#1007)
+- (HombachC) updated @iobroker/adaptercore to 3.5.0
 
 ### 7.5.0 (2026-12-05)
 
@@ -103,21 +118,6 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
 - (Schimi1983) local Pulse: Bridge metrics (PulseInfo) are read every 5 minutes instead of every minute - the Pulse only sends new metrics every 5 minutes
 - (Schimi1983) fewer Tibber requests on adapter start: prices are fetched once instead of again 4-6 minutes later, and tomorrow's prices are not retried before 13:00 (they are not published yet)
 - (HombachC) updated dependencies
-
-### 7.4.4 (2026-12-02)
-
-- (Schimi1983) live feed: connections are now closed when the adapter stops, reconnects are handled by tibber-api with backoff, and info.connection is only true when all live feeds are connected
-- (Schimi1983) Tibber Data API (vehicles and chargers): requests now send the same User-Agent as the other Tibber connections
-- (HombachC) updated dependencies
-
-### 7.4.3 (2026-11-29)
-
-- (HombachC) updated @iobroker/testing to 6.3.4
-- (Schimi1983) fixed calculator channels not being calculated right after the adapter start
-- (HombachC) local Pulse states now use the official ioBroker roles (e.g. value.power, value.energy.consumed); existing objects are updated once on start
-- (HombachC) updated dependencies
-- (Schimi1983) the User-Agent sent to Tibber now contains ioBroker and adapter version plus an anonymous installation id instead of parts of the API token, as required by Tibber
-- (Schimi1983) calculator: all output states of a channel are created before the first calculation, and block states are removed when a channel no longer uses them
 
 ### Old Changes see CHANGELOG OLD
 

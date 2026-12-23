@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/input.md
 title: Вход
-hash: 9DRAVMmYER7g62BVRxK7iWkSlNE56DUNgHgFMi4PTD4=
+hash: bEtUPQDIeN4HodymkBAdMl3vyT/84vsOjwDQAEBvP/Y=
 ---
 # Вход
 
@@ -67,6 +67,16 @@ hash: 9DRAVMmYER7g62BVRxK7iWkSlNE56DUNgHgFMi4PTD4=
 <img src="../../media/vis2_input_editor_icons.png" width="340" alt="Input icon fields">
 
 Для выбора значения из списка используйте виджет [«Выбрать»](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/select.md) .
+
+**Пресеты** (см. [Использование пресета](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Стандартный** - возврат к настройкам по умолчанию: линия под полем.
+- **С обводкой** - рамка вокруг поля, метка внутри рамки.
+- **Заполненный** - поле на тонированном фоне с линией снизу.
+- **Поле поиска** - скругленное поле на собственном фоне, как строка поиска.
+- **Компактный** - более мелкий текст и метка; для узких мест.
+
+Select и Autocomplete используют одни и те же пресеты, поэтому при смешанном выборе из этих трех берется один из них.
 
 ## Только для чтения, блокировка и PIN-код
 

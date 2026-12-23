@@ -3,11 +3,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.openmeteo-notify/README.md
 title: ioBroker.openmeteo-notify
-hash: jeC9DXrQ6FHchVaeeKHANU9pMfLR863KbyNNkwJXbHw=
+hash: thSMjBClX8e0zDflzk6Gaz23CNg/GDpkiqPVw3QKFl4=
 ---
 ![Логотип](../../../en/adapterref/iobroker.openmeteo-notify/admin/openmeteo-notify.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.openmeteo-notify.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.openmeteo-notify.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.openmeteo-notify.svg)
 ![Количество установок](https://iobroker.live/badges/openmeteo-notify-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/openmeteo-notify-stable.svg)
@@ -29,6 +29,10 @@ hash: jeC9DXrQ6FHchVaeeKHANU9pMfLR863KbyNNkwJXbHw=
 ### Уведомления о погоде через менеджер уведомлений ioBroker
 
 Адаптер отправляет индивидуальные уведомления о настраиваемых погодных явлениях — предупреждениях о штормах, оповещениях о грозах и официальных предупреждениях национальных метеорологических служб (DWD для Германии, MeteoAlarm для Европы). Они поступают в **систему уведомлений ioBroker** (пересылаются менеджером уведомлений) и/или напрямую в мессенджеры: Telegram, электронная почта, Pushover, Pushsafer, Gotify, WhatsApp и Signal (CallMeBot), SMS (gsmsms, seven.io), Discord, MAX, приложение ioBroker Visu (iot) и Synology Chat — каждый в своем формате с необходимыми полями (получатель, номер телефона, канал и т. д.). Предлагаются только установленные мессенджеры; любой другой мессенджер можно использовать через менеджер уведомлений.
+
+### Ежедневное погодное изображение
+
+Каждый день в выбранное вами время адаптер отправляет в Telegram изображение с прогнозом погоды на сегодня: график температуры в течение дня с погодными символами, количество осадков по часам и вероятность осадков, максимум и минимум, ветер с порывами, УФ-индекс, количество часов солнечного сияния, время восхода и заката. Изображение рисует сам адаптер (SVG, преобразуется в PNG с помощью [resvg](https://github.com/yisibl/resvg-js) в виде WebAssembly) - без браузера, без Puppeteer, ничего не нужно компилировать. Светлое или тёмное оформление: иконки погоды всех наборов иконок адаптируются автоматически (белые облака получают мягкую тень на светлом оформлении, чёрные линейные символы инвертируются на тёмном). Настройка выполняется в разделе _Уведомления → Ежедневные изображения погоды_: одна строка на каждое изображение (например, по одной на местоположение) с указанием времени, местоположения, набора иконок, оформления, экземпляра Telegram и, по желанию, пользователя или чата (без Telegram этот раздел неактивен). Кнопка "Отправить сейчас" отправляет изображение немедленно. Для построения графиков необходимы почасовые значения (_почасовые дни_ не менее 1).
 
 ### Настраиваемый HTML-виджет
 
@@ -313,6 +317,7 @@ _(Создается только при включенной функции "О
 - **Meteocons** от [Баса Милиуса](https://github.com/basmilius/weather-icons) – Лицензия MIT
 - **Иконки погоды amCharts** от [amCharts](https://www.amcharts.com/free-animated-svg-weather-icons/) – [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **Метеорологические символы ВМО** предоставлены [OGC MetOcean DWG](https://github.com/OGCMetOceanDWG/WorldWeatherSymbols) – CC BY 4.0
+- Шрифт **Roboto** (ежедневное изображение погоды) принадлежит [The Roboto Project Authors](https://github.com/googlefonts/roboto-classic) - [SIL Open Font License 1.1](https://github.com/ipod86/ioBroker.openmeteo-notify/blob/main/lib/fonts/OFL.txt)
 
 ## Отказ от ответственности
 
@@ -329,6 +334,11 @@ _(Создается только при включенной функции "О
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.8.0 (2026-12-14)
+* (ipod86) feat: daily weather image – every morning a picture of today's forecast to Telegram (light or dark, icon set of your choice), drawn without a browser
+* (ipod86) fix: the settings page is shown in all eleven languages (before only English and German were loaded); missing messenger texts translated
+* (ipod86) fix: ioBroker Visu app (iot): messages only go to the devices entered in the row (the device list was in the wrong place, so every phone got them)
+
 ### 0.7.0 (2026-12-02)
 * (ipod86) feat: web components – location and widget are chosen from a list (selectSendTo; AURA 0.113.2+, vis-2 2.20.10+), widgets set up before keep working
 
@@ -343,18 +353,6 @@ _(Создается только при включенной функции "О
 
 ### 0.5.1 (2026-11-12)
 * (ipod86) fix: build script of the web components throws instead of process.exit (repochecker E5050)
-
-### 0.5.0 (2026-11-09)
-* (ipod86) chore: clearer adapter title ("Open-Meteo Weather & Severe Weather Alerts") and keywords for existing features (pollen, air quality, UV, astronomy, no API key)
-* (ipod86) docs: widget overview and animated icon set images in the README
-* (ipod86) feat: option to hide excluded official warnings in widgets and screensaver too (data points unchanged)
-* (ipod86) fix: negative frost threshold can be typed in the settings
-* (ipod86) fix: excluded official warnings no longer send "lifted" or update messages
-* (ipod86) feat: widgets (web components) for AURA (0.106.0+), vis-2 (2.20.7+), devices (4.3.0+) and other visualisations – weather widget and screensaver
-* (ipod86) feat: own icon set per widget (web component)
-* (ipod86) fix: a widget never draws more days than the forecast has (empty second row)
-* (ipod86) fix: WMO symbols light on dark backgrounds with an own text color
-* (ipod86) fix: wind chart showed NaN where a view has no gust values
 
 Older changelogs are available in CHANGELOG_OLD.md.
 

@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/slider.md
 title: Schieberegler
-hash: HDhewimKzSW3WlNJcEACLiAx4Abt2e65ArsCW9bUXAU=
+hash: IIIJU3oZAGREh9zPAORzlozz73m+BCOrr4bBS4wVKXY=
 ---
 # Schieberegler
 
@@ -48,6 +48,15 @@ Die Screenshots zeigen die Gruppen, die das Verhalten und die Beschriftung besti
 - **Etikett anzeigen** –`don't display`, `show when operated` oder `always show` Die
 - **Regeln des Textes beachten** – die Daumenbeschriftung verwendet die Ersetzungstexte der Wertangabe; ohne sie wird immer nur die Zahl angezeigt.
 - Größe des Knopfs, Hintergrund, Schriftfarbe, Schriftart und Schriftgröße folgen. Ohne Schriftfarbe übernimmt der Text die Farbe, die auf dem Hintergrund des Knopfs am besten lesbar ist.
+
+**Voreinstellungen** (siehe [Eine Voreinstellung verwenden](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** - zurück zu den Voreinstellungen: kleiner Regler, Wert neben dem Balken.
+- **Großer Regler** - größerer Regler, leichter auf einem Touchscreen zu treffen.
+- **Wert auf dem Regler** - der Wert steht auf dem Regler statt neben dem Balken; oberhalb des Balkens wird etwas Platz benötigt.
+- **Nur Balken** - kein Wert neben dem Balken; der Balken erhält den gesamten Platz.
+
+Die Vorschau zeigt 40 % des Bereichs, während der Datenpunkt keinen Wert hat.
 
 ## Nur lesend, gesperrt und PIN-geschützt
 

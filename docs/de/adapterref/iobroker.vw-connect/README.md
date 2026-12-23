@@ -3,14 +3,14 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vw-connect/README.md
 title: ioBroker.vw-connect
-hash: B7i/9n5V3BEd18cRTFtDaCW0Ix1voAzAYfcrL9ee6u4=
+hash: u8v/ypykz4r/p8GRRRbZ1pxqp0Nf41FikEz7JZvzBrk=
 ---
 ![Logo](../../../en/adapterref/iobroker.vw-connect/admin/vw-connect.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.vw-connect.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.vw-connect.svg)
 ![Abhängigkeitsstatus](https://img.shields.io/david/ta2k/iobroker.vw-connect.svg)
-![Bekannte Sicherheitslücken](https://snyk.io/test/github/ta2k/ioBroker.vw-connect/badge.svg)
+![Bekannte Schwachstellen](https://snyk.io/test/github/ta2k/ioBroker.vw-connect/badge.svg)
 ![NPM](https://nodei.co/npm/iobroker.vw-connect.png?downloads=true)
 ![Travis-CI](https://img.shields.io/travis/ta2k/ioBroker.vw-connect/master.svg)
 
@@ -107,7 +107,7 @@ Wiederholte Importe desselben Messwerts mit bekannter Quellzeit behalten den urs
 
 ### Eigenständige Diagnose der Anmeldung beim EU Data Act
 
-Führen Sie die **echte `EuDataActClient` ** des Adapters aus, ohne ioBroker zu starten (Node.js und die npm-Abhängigkeiten des Repositorys werden benötigt):
+Führen Sie den **echten `EuDataActClient` ** des Adapters aus, ohne ioBroker zu starten (Node.js und die npm-Abhängigkeiten des Repositorys sind erforderlich):
 
 ```sh
 EUDA_EMAIL='you@example.com' EUDA_PASSWORD='secret' \
@@ -125,8 +125,8 @@ Exitcodes: **0** = Datensatz mit Datenpunkten heruntergeladen; **1** = Fehler be
 
 ### Fehlerbehebung (nur EU Data Act - diese betreffen niemals den klassischen Ablauf)
 
-- ** `EU Data Act ... no data request configured` **: Sie haben die oben beschriebene Einrichtung auf der Portalseite noch nicht durchgeführt. Die klassische Anmeldung funktioniert in der Zwischenzeit weiter.
-- ** `portal has N dataset(s) but all are '_no_content_found'` **: Das Auto war bei jedem Abtastzeitpunkt im Ruhezustand. Synchronisieren Sie das Fahrzeug über die VW-App manuell oder fahren Sie einfach einmal.
+- ** `EU Data Act ... no data request configured` **: Sie haben das portalseitige Setup oben noch nicht durchgeführt. Der klassische Login funktioniert in der Zwischenzeit weiterhin.
+- ** `portal has N dataset(s) but all are '_no_content_found'` **: Das Auto war bei jedem Abfrage-Zeitfenster im Ruhezustand. Synchronisieren Sie das Auto über die VW-App manuell oder fahren Sie einfach einmal damit.
 - **Kanal `<vin>.statuseudata` fehlt**: Das Portal hat noch keine Inhalts-Datensätze - gleiche Lösung wie oben.
 - **HTTP 400 direkt nach der Aktivierung**: Das Portal bereitet Ihre Datenanfrage noch vor. Das Problem behebt sich nach einigen Stunden von selbst.
 - **Veraltete Werte**: Das Portal führt mehrere Berichts-Snapshots zu einem flachen Array pro Datensatz zusammen. Der Adapter wählt für monotone Felder wie den Kilometerstand den größten brauchbaren Wert und für andere Felder das letzte brauchbare Vorkommen. Der `ts` jedes Fahrzeugzustands gibt den Messzeitpunkt des ausgewählten Werts an; `0` bedeutet unbekannt.
@@ -154,6 +154,20 @@ Die Klimatisierungstemperatur können Sie einstellen unter
 ```
 
 ### **IN BEARBEITUNG**
+
+### 0.10.4 (2026-12-19)
+
+- MySkoda: Wenn Škoda den klassischen Login ablehnt (HTTP 403 beim Token-Austausch, der Fall für Drittanbieter-Clients seit dem 24. November 2026), meldet der Adapter dies einmalig und deaktiviert den klassischen Login bis zum nächsten Neustart, anstatt alle 30 Minuten neu zu starten. Der EU Data Act liefert die Daten weiterhin; falls dessen Einrichtung fehlgeschlagen ist, weil das Portal nicht erreichbar war, wird sie erneut versucht. Befehle und Status greifen nicht mehr auf die Legacy-Endpunkte zurück, die ohnehin fehlgeschlagen wären und den Adapter neu gestartet hätten.
+- MySkoda: Die gespeicherten Public-API-Schlüssel werden für alle parallelen Anfragen einmalig gelesen, sodass eine Abfrage, die parallel zu einem Befehl läuft, keinen zusätzlichen Schlüssel mehr erzeugt.
+
+### 0.10.3 (2026-12-19)
+
+- EU Data Act: Die Anmeldung beginnt jetzt am Portal, weshalb sich die Marken, die zu group.identity.vwgroup.io gewechselt sind (Audi, Škoda, Bentley), erneut anmelden müssen. Schlägt eine Sitzungserneuerung fehl, pausiert die Abfrage, anstatt die Zugangsdaten erneut zu übermitteln (#482, Dank an @robbieffm).
+- EU Data Act: Die Seiten für Land, Nutzungsbedingungen und Einwilligung nach dem Login werden mit ihren echten Transaktionsdaten übermittelt, und Ketten von Marketing-Einwilligungen werden übersprungen, ohne zuzustimmen. Behebt den HTTP-500-Fehler auf der Einwilligungsseite, der die Logins bei Škoda und Audi unterbrochen hat.
+- EU Data Act: Behebt den Fehler "Cannot read properties of undefined (reading 'error')" beim Import des Datensatzes, durch den der Adapter bei jeder Abfrage denselben Datensatz erneut herunterlud.
+- EU Data Act: HTTP 429 Retry-After wird berücksichtigt: Kurze Wartezeiten werden einmal abgewartet, längere pausieren das Fahrzeug. Ein Rate-Limit bei der Erneuerung der Sitzung stoppt die Abfrage nicht mehr.
+- EU Data Act: Der Messzeitpunkt wird in den nativen Zeitstempel des Datenpunkts geschrieben. Unbekannte Zeitpunkte werden mit schlechter Qualität markiert und niemals als 1970 geschrieben (#472, #476, #477, Dank an @fuchs-1978 und @ninja-warrior).
+- Škoda: Seit dem 24. November 2026 lehnt Škoda den klassischen MySkoda-Login für Drittanbieter-Clients ab (HTTP 403 "Access Denied"). Mit dem Typ MySkoda stammen die Daten nun aus dem Portal des EU Data Act.
 
 ### 0.10.2 (2026-11-16)
 
@@ -272,7 +286,7 @@ Die Klimatisierungstemperatur können Sie einstellen unter
 
 ### 0.7.13 (2025-11-09)
 
-- Skoda-Anmeldung repariert
+- Fehlerbehebung für die Skoda-Anmeldung
 
 ### 0.7.12 (2025-05-05)
 

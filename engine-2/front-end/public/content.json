@@ -1304,6 +1304,24 @@
               },
               "content": "dev/adapterhelp.md"
             },
+            "getHealth for the system health": {
+              "title": {
+                "en": "getHealth for the system health",
+                "de": "getHealth für den Systemzustand",
+                "ru": "GetHealth для состояния системы",
+                "zh-cn": "用于系统健康状况的 getHealth"
+              },
+              "content": "dev/adapterhealth.md"
+            },
+            "getStateUsages - where states are used": {
+              "title": {
+                "en": "getStateUsages - where states are used",
+                "de": "getStateUsages - wo Zustände verwendet werden",
+                "ru": "GetStateUsages - где используются состояния",
+                "zh-cn": "getStateUsages - 状态的使用位置"
+              },
+              "content": "dev/adapterstateusages.md"
+            },
             "Shared commands": {
               "title": {
                 "en": "Shared commands",

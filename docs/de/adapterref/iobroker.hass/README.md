@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.hass/README.md
 title: ioBroker.hass
-hash: hTDBG/25gJpUEVN96JivdMUmu8k2RjwMZWV9wBvVBos=
+hash: DROei4t2HhPUVskkVbAy0GqSg1RL8oUnq701zHWJFN0=
 ---
 ![Logo](../../../en/adapterref/iobroker.hass/admin/hass.svg)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/hass-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.hass.svg)
-![Testen und Release](https://github.com/ioBroker/ioBroker.hass/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/ioBroker/ioBroker.hass/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/hass/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.hass.svg)
 
@@ -124,6 +124,22 @@ Dienste, die Daten zurückgeben (z. B. `weather.get_forecasts`, `calendar.get_ev
 
 Dienste, die Home Assistant nicht mehr meldet, werden gelöscht, und alle Dienstobjekte werden gelöscht, wenn die Option deaktiviert wird (außer Objekten mit benutzerdefinierten Einstellungen, z. B. Verlauf). Einzelne Dienste oder Domänen können mit Objektpfad-Mustern ausgeschlossen werden, z. B. `services.notify.*` (siehe [Entitäts-Ausschlussfilter](#entity-exclude-filter)).
 
+### Entitäten nach Gerät gruppieren
+
+Standardmäßig werden alle Entitäten unter `entities.<entity_id>` angelegt, sodass die Entitäten eines Geräts auf mehrere Domains verteilt sind. Aktivieren Sie **Entitäten nach Home-Assistant-Gerät gruppieren**, um die Entitäten eines Geräts unterhalb eines Geräteobjekts zu platzieren. Dieses wird nach dem Gerät in Home Assistant benannt (dem vom Benutzer vergebenen Namen, sofern gesetzt):
+
+```
+hass.0.entities.5e8440f65355cab29dcced160630662e                          (device "Coffee machine")
+hass.0.entities.5e8440f65355cab29dcced160630662e.switch_coffee_machine    (channel, entity switch.coffee_machine)
+hass.0.entities.5e8440f65355cab29dcced160630662e.switch_coffee_machine.state
+hass.0.entities.5e8440f65355cab29dcced160630662e.sensor_coffee_machine_power
+hass.0.entities.zone.home                                                 (entity without device: unchanged)
+```
+
+Der Schlüssel des Geräts ist seine `device_id` in Home Assistant und ändert sich daher nicht, wenn das Gerät umbenannt wird. Der Adapter liest dafür die Entitäts- und Geräteregistrierung von Home Assistant aus. Können diese nicht gelesen werden, wird die Synchronisation übersprungen (mit einer Warnung), sodass keine Objekte verschoben oder gelöscht werden.
+
+**Das Umschalten der Option ändert die Objekt-IDs.** Nach dem nächsten Start werden die Objekte der alten Struktur gelöscht und in der neuen Struktur angelegt. Objekte mit benutzerdefinierten Einstellungen (z. B. history, influxdb, sql) bleiben in der alten Struktur erhalten, und im Log erscheint ein Hinweis: Stellen Sie die benutzerdefinierten Einstellungen auf den neuen Objekten erneut ein und löschen Sie die alten manuell. Bei aktivierter Option beziehen sich Objektpfad-Muster des [Entitäten-Ausschlussfilters](#entity-exclude-filter) auf den neuen Pfad, z. B. `entities.*.sensor_*.device_class`.
+
 ## Konfiguration
 
 Es gibt einen guten Artikel über diesen Zusammenhang.
@@ -188,6 +204,9 @@ Der js-controller gibt eine Warnung aus, wenn eine Adapterinstanz mehr Objekte e
 -->
 
 ## Changelog
+### 2.4.1 (2026-12-18)
+
+- (GermanBluefox) New option "Group entities by Home Assistant device": the entities of a device are created below a device object `entities.<device_id>` (default off, the object IDs stay unchanged). Switching the option changes the object IDs (#245)
 
 ### 2.4.0 (2026-12-06)
 
@@ -210,12 +229,6 @@ Der js-controller gibt eine Warnung aus, wenn eine Adapterinstanz mehr Objekte e
 ### 2.2.1 (2026-11-18)
 
 - (GermanBluefox) Avoid unhandled promise rejections (DB closed) during shutdown (#184)
-
-### 2.2.0 (2026-11-15)
-
-- (@GermanBluefox) State changes received during a resync or after a reconnect are no longer overwritten by the older snapshot
-- (@GermanBluefox) An invalid access token stops the connection attempts instead of retrying every 3 seconds
-- (@GermanBluefox) Requests pending when the connection is lost now fail with "connection lost" instead of never being answered
 
 Older changes can be found in CHANGELOG_OLD.md.
 

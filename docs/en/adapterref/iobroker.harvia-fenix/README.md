@@ -35,6 +35,9 @@ For more information about Harvia and their sauna control units, please visit th
 ---
 
 ## Installation
+> [!IMPORTANT]
+> This adapter cannot be installed directly from GitHub. Please install it via the official ioBroker repositories (Stable / Latest) or npm.
+
 The adapter is available in the official ioBroker repository. You can install it directly via the ioBroker Admin web interface.
 
 ### Via ioBroker Admin
@@ -238,6 +241,10 @@ on({ id: 'harvia-fenix.0.info.heatingAnomaly', change: 'ne', val: true }, functi
 
 ## Changelog
 ### **WORK IN PROGRESS**
+* (meistermopper) Set nogit flag in io-package.json and note non-GitHub install in README
+* (meistermopper) Update protobufjs override to ^7.6.6 (Dependabot #99)
+* (meistermopper) Update @iobroker/dev-server to 0.9.2 and remove patch-ps-tree workaround
+* (meistermopper) Temporarily disable macos-latest CI runner (linux/win32)
 * (meistermopper) Align workflow concurrency with repochecker (W3009, #110)
 
 ### 1.3.0 (2026-12-10)

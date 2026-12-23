@@ -119,6 +119,22 @@ Services that return data (e.g. `weather.get_forecasts`, `calendar.get_events`, 
 
 Services that Home Assistant does not report anymore are deleted, and all service objects are deleted when the option is disabled (except objects with custom settings, e.g. history). Single services or domains can be excluded with object path patterns, e.g. `services.notify.*` (see [Entity exclude filter](#entity-exclude-filter)).
 
+### Group entities by device
+
+By default, all entities are created under `entities.<entity_id>`, so the entities of one device are spread over several domains. Enable **Group entities by Home Assistant device** to put the entities of a device below a device object, named after the device in Home Assistant (the name given by the user, if set):
+
+```
+hass.0.entities.5e8440f65355cab29dcced160630662e                          (device "Coffee machine")
+hass.0.entities.5e8440f65355cab29dcced160630662e.switch_coffee_machine    (channel, entity switch.coffee_machine)
+hass.0.entities.5e8440f65355cab29dcced160630662e.switch_coffee_machine.state
+hass.0.entities.5e8440f65355cab29dcced160630662e.sensor_coffee_machine_power
+hass.0.entities.zone.home                                                 (entity without device: unchanged)
+```
+
+The key of the device is its `device_id` in Home Assistant, so it does not change when the device is renamed. The adapter reads the entity and device registry of Home Assistant for this. If they cannot be read, the synchronization is skipped (with a warning), so no objects are moved or deleted.
+
+**Switching the option changes the object IDs.** After the next start, the objects in the old structure are deleted and created in the new one. Objects with custom settings (e.g. history, influxdb, sql) are kept in the old structure with an info in the log: set the custom settings again on the new objects and delete the old ones manually. With the option enabled, object path patterns of the [Entity exclude filter](#entity-exclude-filter) refer to the new path, e.g. `entities.*.sensor_*.device_class`.
+
 ## Configuration
 
 There is a good article about the connection.
@@ -202,6 +218,9 @@ with object path patterns (see above).
 -->
 
 ## Changelog
+### 2.4.1 (2026-12-18)
+
+- (GermanBluefox) New option "Group entities by Home Assistant device": the entities of a device are created below a device object `entities.<device_id>` (default off, the object IDs stay unchanged). Switching the option changes the object IDs (#245)
 
 ### 2.4.0 (2026-12-06)
 
@@ -224,12 +243,6 @@ with object path patterns (see above).
 ### 2.2.1 (2026-11-18)
 
 - (GermanBluefox) Avoid unhandled promise rejections (DB closed) during shutdown (#184)
-
-### 2.2.0 (2026-11-15)
-
-- (@GermanBluefox) State changes received during a resync or after a reconnect are no longer overwritten by the older snapshot
-- (@GermanBluefox) An invalid access token stops the connection attempts instead of retrying every 3 seconds
-- (@GermanBluefox) Requests pending when the connection is lost now fail with "connection lost" instead of never being answered
 
 Older changes can be found in CHANGELOG_OLD.md.
 

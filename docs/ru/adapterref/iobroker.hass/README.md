@@ -3,12 +3,12 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.hass/README.md
 title: ioBroker.hass
-hash: hTDBG/25gJpUEVN96JivdMUmu8k2RjwMZWV9wBvVBos=
+hash: DROei4t2HhPUVskkVbAy0GqSg1RL8oUnq701zHWJFN0=
 ---
 ![Логотип](../../../en/adapterref/iobroker.hass/admin/hass.svg)
 
 ![Количество установок](https://iobroker.live/badges/hass-stable.svg)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.hass.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.hass.svg)
 ![Тестирование и выпуск](https://github.com/ioBroker/ioBroker.hass/workflows/Test%20and%20Release/badge.svg)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/hass/svg-badge.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.hass.svg)
@@ -124,6 +124,22 @@ to `hass.0.services.dreame_vacuum.vacuum_clean_segment`. `entity_id`, `device_id
 
 Сервисы, которые Home Assistant больше не сообщает, удаляются, а все объекты сервисов удаляются при отключении опции (кроме объектов с пользовательскими настройками, например истории). Отдельные сервисы или домены можно исключить с помощью шаблонов путей объектов, например `services.notify.*` (см. [Entity exclude filter](#entity-exclude-filter)).
 
+### Группировка сущностей по устройствам
+
+По умолчанию все сущности создаются в `entities.<entity_id>`, поэтому сущности одного устройства распределяются по нескольким доменам. Чтобы объединить сущности устройства в один объект, включите опцию **Group entities by Home Assistant device**. Тогда сущности устройства будут размещены под объектом устройства, название которого соответствует имени устройства в Home Assistant (если пользователь задал его, используется это имя):
+
+```
+hass.0.entities.5e8440f65355cab29dcced160630662e                          (device "Coffee machine")
+hass.0.entities.5e8440f65355cab29dcced160630662e.switch_coffee_machine    (channel, entity switch.coffee_machine)
+hass.0.entities.5e8440f65355cab29dcced160630662e.switch_coffee_machine.state
+hass.0.entities.5e8440f65355cab29dcced160630662e.sensor_coffee_machine_power
+hass.0.entities.zone.home                                                 (entity without device: unchanged)
+```
+
+Ключом устройства служит его `device_id` в Home Assistant, поэтому при переименовании устройства ключ не меняется. Для этого адаптер читает реестр сущностей и реестр устройств Home Assistant. Если эти реестры не удаётся прочитать, синхронизация пропускается (с предупреждением), поэтому никакие объекты не перемещаются и не удаляются.
+
+**Переключение опции меняет ID объектов.** После следующего запуска объекты в старой структуре будут удалены и созданы заново в новой. Объекты с пользовательскими настройками (например, history, influxdb, sql) сохраняются в старой структуре, и в журнале появляется соответствующее сообщение: настройте их заново для новых объектов и удалите старые вручную. Если опция включена, шаблоны путей объектов в [Entity exclude filter](#entity-exclude-filter) указывают на новый путь, например `entities.*.sensor_*.device_class`.
+
 ## Конфигурация
 
 Есть хорошая статья об этой связи.
@@ -188,6 +204,9 @@ js-controller выдает предупреждение, если экземпл
 -->
 
 ## Changelog
+### 2.4.1 (2026-12-18)
+
+- (GermanBluefox) New option "Group entities by Home Assistant device": the entities of a device are created below a device object `entities.<device_id>` (default off, the object IDs stay unchanged). Switching the option changes the object IDs (#245)
 
 ### 2.4.0 (2026-12-06)
 
@@ -210,12 +229,6 @@ js-controller выдает предупреждение, если экземпл
 ### 2.2.1 (2026-11-18)
 
 - (GermanBluefox) Avoid unhandled promise rejections (DB closed) during shutdown (#184)
-
-### 2.2.0 (2026-11-15)
-
-- (@GermanBluefox) State changes received during a resync or after a reconnect are no longer overwritten by the older snapshot
-- (@GermanBluefox) An invalid access token stops the connection attempts instead of retrying every 3 seconds
-- (@GermanBluefox) Requests pending when the connection is lost now fail with "connection lost" instead of never being answered
 
 Older changes can be found in CHANGELOG_OLD.md.
 

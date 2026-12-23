@@ -65,6 +65,27 @@
 
 <img src="/img/collection-echarts.png" height="150">
 
+### Heating
+
+<img src="/src-widgets/documentation/img/collection-heating-widgets.png" width="700">
+
+Room thermostat, Room overview, Floor heating, Service messages, Device status, Boost and holiday and History: [Heating widgets in the wiki](https://github.com/Steiger04/ioBroker.vis-2-widgets-collection/wiki/En-Heating-Overview)
+([Deutsch](https://github.com/Steiger04/ioBroker.vis-2-widgets-collection/wiki/De-Heating-Overview)).
+
+### Date & time
+
+<img src="/src-widgets/documentation/img/collection-datetime-widgets.png" width="700">
+
+Clock and day view, Day ring, Points in time, World clock, Alarm clock, Period, Calendar and Sun & moon: [Date & time widgets in the wiki](https://github.com/Steiger04/ioBroker.vis-2-widgets-collection/wiki/En-DateTime-Overview)
+([Deutsch](https://github.com/Steiger04/ioBroker.vis-2-widgets-collection/wiki/De-DateTime-Overview)).
+
+### House
+
+<img src="/src-widgets/documentation/img/collection-house-widgets.png" width="700">
+
+House, Room, Front door, Good night, Light trace, Still open and Garden: [House widgets in the wiki](https://github.com/Steiger04/ioBroker.vis-2-widgets-collection/wiki/En-House-Widgets)
+([Deutsch](https://github.com/Steiger04/ioBroker.vis-2-widgets-collection/wiki/De-House-Widgets)).
+
 ---
 
 ## Notes
@@ -93,40 +114,33 @@ reads them from there.
 
 ## Changelog
 
-### 3.4.0 (2026-12-02)
+### 3.6.2 (2026-12-17)
 
-- (steiger04) vis-2 2.20.5 or newer is required
-- (steiger04) Seven new heating widgets: room thermostat, room overview, floor heating, boost and holiday, history, device status and service messages; picking a set point fills in the other data points of the device
-- (steiger04) The vis-2 AI assistant can build the heating widgets if you name the set `vis-2-widgets-collection-heating`
-- (steiger04) Theme Studio: 20 presets, a glass look and color gradients; large rounded corners no longer cut off contents
-- (steiger04) Many fixes across all widgets
+- (steiger04) A long smoke alarm message can be read to its end in the house widgets
+- (steiger04) The house setup names everything that is still missing for a device
 
-### 3.3.1 (2026-11-17)
+### 3.6.1 (2026-12-17)
 
-- (steiger04) Same content as 3.3.0, whose release build failed before it reached npm
+- (steiger04) The house widgets say that everything is off only after every garden valve has answered
+- (steiger04) The house widgets notice a stuck valve on every screen, even after a second stop
+- (steiger04) Small fixes in the house widgets
 
-### 3.3.0 (2026-11-17)
+### 3.6.0 (2026-12-17)
 
-- (steiger04) Theme Studio: the new "Widget frame" section sets the frame of all widgets at once
-- (steiger04) Attribute panel: frame settings show the value they inherit from the theme
-- (steiger04) Existing widgets keep their frame settings and look unchanged
-- (steiger04) The vis-2 AI assistant can set the widget frame of all widgets with the theme
-- (steiger04) A widget without card no longer shows a shadow
+- (steiger04) Seven new house widgets: house, room, front door, good night, light trace, still open and garden
+- (steiger04) One window sets up the rooms and devices for all house widgets and searches for devices
+- (steiger04) The vis-2 AI assistant can build the house widgets if you name the set `vis-2-widgets-collection-house`
+- (steiger04) The configurators keep unsaved changes if vis-2 closes their window
+- (steiger04) Small fixes in the heating and the time and date widgets
 
-### 3.2.0 (2026-11-15)
+### 3.5.2 (2026-12-14)
 
-- (steiger04) Node.js 22 or newer is required
-- (steiger04) Light: new light type `dimmer` for lamps that only dim (#22)
+- (steiger04) The colon of the clocks now sits in the middle of the digits
+- (steiger04) The colon of the day view, the day ring and the world clock can blink at three speeds
 
-### 3.1.0 (2026-11-15)
+### 3.5.1 (2026-12-13)
 
-- (steiger04) The vis-2 AI assistant can now build pages with these widgets
-- (steiger04) The vis-2 AI assistant can now also change the theme if you name the set `vis-2-widgets-collection`
-- (steiger04) Every widget shows a short tooltip in the palette
-- (steiger04) Grid layout: widgets keep the height of their grid rows
-- (steiger04) The theme now accepts only hex, `rgb()` and `hsl()` colors
-- (steiger04) An open theme studio without unsaved changes now follows theme changes made elsewhere
-- (steiger04) Many fixes across all widgets
+- (steiger04) Same content as 3.5.0, whose release build failed before it reached npm
 
 ## License
 

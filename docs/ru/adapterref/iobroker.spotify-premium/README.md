@@ -3,20 +3,20 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.spotify-premium/README.md
 title: ioBroker.spotify-premium
-hash: zobam6jmI4Y6R2Pyf62K94Dc1EH83++MtkkGqhmoS80=
+hash: lkxA87t7HJ/9UpbqsAtJcPTagqlXzwmrG7TCq9WlQGg=
 ---
 ![Логотип](../../../en/adapterref/iobroker.spotify-premium/admin/spotify-premium.png)
 
 ![Лицензия GitHub](https://img.shields.io/github/license/iobroker-community-adapters/ioBroker.spotify-premium)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.spotify-premium.svg)
-![размер репозитория GitHub](https://img.shields.io/github/repo-size/iobroker-community-adapters/ioBroker.spotify-premium)
+![Размер репозитория GitHub](https://img.shields.io/github/repo-size/iobroker-community-adapters/ioBroker.spotify-premium)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/spotify-premium/svg-badge.svg)
-![активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/iobroker-community-adapters/ioBroker.spotify-premium)
-![Количество коммитов на GitHub с момента последнего релиза (по дате)](https://img.shields.io/github/commits-since/iobroker-community-adapters/ioBroker.spotify-premium/latest)
-![Последний коммит на GitHub](https://img.shields.io/github/last-commit/iobroker-community-adapters/ioBroker.spotify-premium)
-![Проблемы на GitHub](https://img.shields.io/github/issues/iobroker-community-adapters/ioBroker.spotify-premium)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.spotify-premium.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/spotify-premium-stable.svg)
+![Активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/iobroker-community-adapters/ioBroker.spotify-premium)
+![Коммиты GitHub с момента последнего релиза (по дате)](https://img.shields.io/github/commits-since/iobroker-community-adapters/ioBroker.spotify-premium/latest)
+![GitHub last commit](https://img.shields.io/github/last-commit/iobroker-community-adapters/ioBroker.spotify-premium)
+![GitHub issues](https://img.shields.io/github/issues/iobroker-community-adapters/ioBroker.spotify-premium)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.spotify-premium.svg)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/spotify-premium-stable.svg)
 ![Количество установок](https://iobroker.live/badges/spotify-premium-installed.svg)
 ![Тестирование и выпуск](https://github.com/iobroker-community-adapters/ioBroker.spotify-premium/actions/workflows/test-and-release.yml/badge.svg)
 ![CodeQL](https://github.com/iobroker-community-adapters/ioBroker.spotify-premium/actions/workflows/codeql.yml/badge.svg)
@@ -67,12 +67,18 @@ hash: zobam6jmI4Y6R2Pyf62K94Dc1EH83++MtkkGqhmoS80=
 
 Скрипты, другие адаптеры (например, ioBroker.assistant) и агенты ИИ могут искать сообщения и взаимодействовать с ними. На каждое сообщение дается ответ; на сообщение об ошибке также дается ответ. `{error, reason}`.
 
-| Сообщение      | Данные                                                                               | Отвечать                                                                                      |
-| -------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| `search`       | `{query?, track?, artist?, album?, year?, genre?, type?, limit?, offset?}` или текст | `{items: [{type, uri, id, name, artists, album, ...}]}`                                       |
-| `play`         | `{uri?, offset?, positionMs?, device?}` или URI                                      | `{ok: true, device: {id, name}}`                                                              |
-| `getDevices`   | -                                                                                    | `{devices: [{id, name, type, isActive, isRestricted, volume, supportsVolume}]}`               |
-| `getPlaylists` | `{search?}`                                                                          | `{playlists: [{uri, id, name, ownerId, tracksTotal, image}]}`                                 |
+| Сообщение      | Данные                                                                               | Отвечать                                                                                     |
+| -------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| `search`       | `{query?, track?, artist?, album?, year?, genre?, type?, limit?, offset?}` или текст | `{items: [{type, uri, id, name, artists, album, ...}]}`                                      |
+| `play`         | `{uri?, offset?, positionMs?, device?}` или URI                                      | `{ok: true, device: {id, name}}`                                                             |
+| `getDevices`   | -                                                                                    | `{devices: [{id, name, type, isActive, isRestricted, volume, supportsVolume}]}`              |
+| `getPlaylists` | `{search?}`                                                                          | `{playlists: [{uri, id, name, ownerId, tracksTotal, image}]}`                                |
+| `getQueue`     | -                                                                                    | `{current, items}`: что играет и что будет дальше                                            |
+| `addToQueue`   | `{uri}`                                                                              | `{ok: true}`                                                                                 |
+| `getLibrary`   | `{list, limit?, offset?}`                                                            | `{items, total, next}`                                                                       |
+| `getContent`   | `{uri, limit?, offset?}`                                                             | `{item, items, total, next}`                                                                 |
+| `isSaved`      | `{uris}`                                                                             | `{saved: {uri: true/false}}`                                                                 |
+| `setSaved`     | `{uris, saved}`                                                                      | `{ok: true, saved}`                                                                          |
 | `help`         | -                                                                                    | `{help, commands}`: состояния и сообщения, описываемые для агента искусственного интеллекта. |
 
 `help` Он предназначен для агентов искусственного интеллекта (например, ioBroker.pi-agent) и авторов скриптов: в нем описываются состояния и сообщения. `commands` перечисляет все сообщения, на которые отвечает экземпляр. `write: true` для тех, кто что-то меняет.
@@ -80,6 +86,14 @@ hash: zobam6jmI4Y6R2Pyf62K94Dc1EH83++MtkkGqhmoS80=
 - `search`: `query` это свободный текст, `track`, `artist`, `album`, `year` и `genre` сузить область поиска. `type` является `track` (по умолчанию), `album`, `artist`, `playlist`, `show`, `episode` или `audiobook` Разделенные несколькими запятыми. Spotify выдает не более 10 результатов на запрос с февраля 2026 года. `limit` 1-10 (по умолчанию 5), сначала выбирается наилучшее совпадение.
 - `play`: `uri` является ли это URI Spotify или `open.spotify.com` ссылка. Трек или эпизод воспроизводится отдельно, альбом, исполнитель, плейлист или шоу целиком; массив URI треков воспроизводит их подряд. `offset` Это номер трека в нем (0 = первый) или URI трека в нем. `device` Это имя или идентификатор устройства Spotify Connect; без него воспроизведение ведётся с активного устройства. Без него воспроизведение не происходит. `uri` Воспроизведение возобновляется. Если устройство, которое некоторое время не воспроизводило музыку, отклоняет команду, воспроизведение сначала передается на него. `reason` ошибка: `NO_ACTIVE_DEVICE`, `DEVICE_NOT_FOUND`, `DEVICE_NOT_CONTROLLABLE`, `PREMIUM_REQUIRED`, `NOT_AUTHORIZED`, `RATE_LIMITED`, `BAD_REQUEST`, ...
 - `getDevices` Теперь запрашивает информацию у Spotify (и обновляет данные о состоянии устройства). Устройство известно только тогда, когда оно подключено к сети: телефон или компьютер, пока открыто приложение Spotify, колонка, пока оно включено.
+- `getLibrary`: `list` - это `tracks` (понравившиеся треки), `albums`, `artists`, `shows`, `recent` (недавно прослушанные), `topTracks` или
+  `topArtists`. `next` - это `offset` следующей страницы, `null` в конце.
+- `getContent`: треки плейлиста или альбома, серии шоу, альбомы и некоторые песни исполнителя.
+  Spotify показывает треки только в плейлистах, которыми вы владеете или которые вы редактируете; остальные возвращают `restricted: true`, однако воспроизводить их все равно можно.
+- `isSaved` и `setSaved`: поставить лайк песне, сохранить альбом или шоу, подписаться на исполнителя или отменить это с помощью `saved: false`.
+- `getLibrary`, `isSaved` и `setSaved` требуют разрешений, которые адаптер запрашивает начиная с версии 3.4.0. Если вы
+  авторизовали его раньше, авторизуйте его снова в настройках экземпляра; до этого они возвращают причину
+  `INSUFFICIENT_SCOPE`.
 
 ```js
 sendTo('spotify-premium.0', 'search', { track: 'Bohemian Rhapsody', artist: 'Queen', limit: 3 }, result => {
@@ -90,6 +104,33 @@ sendTo('spotify-premium.0', 'search', { track: 'Bohemian Rhapsody', artist: 'Que
     }
 });
 ```
+
+### Веб-компонент
+
+`<iob-spotify-player>` - это плеер в оформлении приложения Spotify для каждого хоста
+[`@iobroker/web-components`](https://github.com/ioBroker/web-components), например vis-2, ioBroker.devices, admin и Aura. Адаптер перечисляет его в `common.webComponents`, файлы находятся в `admin/webcomponents/`. В настройках экземпляра он отображается на вкладке "Player".
+
+Макет определяется размером элемента, или вы можете выбрать его в настройках:
+
+| Макет   | Шоу                                                                                                             |
+| ------- | --------------------------------------------------------------------------------------------------------------- |
+| `bar`   | одна строка: обложка, название, элементы управления, позиция, устройство и громкость                            |
+| `card`  | обложка слева, название и элементы управления справа                                                            |
+| `tile`  | обложка над названием и элементами управления                                                                   |
+| `phone` | приложение для телефона: плеер на всю высоту, главная, поиск и медиатека                                        |
+| `app`   | настольное приложение: медиатека, страницы, поиск, текущий трек или очередь либо устройства справа, плеер внизу |
+
+- Плейлисты, альбомы, исполнители, подкасты, понравившиеся треки, недавно прослушанные, а также ваши топ-треки и топ-исполнители; поиск с фильтрами;
+  очередь; лайк и сохранение; добавление в очередь; перенос воспроизведения на другое устройство. В небольших макетах они открываются в диалоговом окне:
+  нажмите в любом месте рядом с кнопками и ползунками.
+- Если ни одно устройство не активно, плеер запрашивает его или воспроизводит на _предпочтительном устройстве_ из своих настроек.
+- Фон может иметь цвет обложки, быть темным или прозрачным с цветом текста хоста.
+- Медиатеке и лайкам нужны новые разрешения: если вы авторизовали адаптер с версией 3.3.1 или старше, авторизуйте его снова в
+  настройках экземпляра. Плеер без этого работает.
+- Spotify не предоставляет текст песен другим приложениям, а громкость меняется только во время воспроизведения.
+
+Исходники находятся в `src-webcomponents/`: сначала `npm ci`, затем `npm run build:wc` в основной папке. `npm run demo` в
+`src-webcomponents/` показывает все макеты с вымышленными данными, без ioBroker и Spotify.
 
 ### Примеры использования VIS
 
@@ -148,6 +189,18 @@ sendTo('spotify-premium.0', 'search', { track: 'Bohemian Rhapsody', artist: 'Que
 -->
 
 ## Changelog
+### 3.4.1 (2026-12-21)
+- (GermanBluefox) Fixed: after a network error such as a DNS server that refuses the question for the IPv6 address of Spotify (ENOTIMP), the status and the devices were no longer polled until the restart. If the DNS cache fails, the resolver of the system answers now
+
+### 3.4.0 (2026-12-21)
+- (GermanBluefox) Added the state `player.unreach` (role `indicator.maintenance.unreach`, true = not reachable), the inverse of `player.reachable`, so the type-detector recognizes the reachability. `player.reachable` stays as it is (#655)
+- (GermanBluefox) Added the web component `<iob-spotify-player>` for vis-2, devices, admin and other hosts: a player in the look of the Spotify app with library, search, queue, likes and device selection
+- (GermanBluefox) The settings of the instance have tabs, one of them shows the player. Admin 8.3.10 or newer is required
+- (GermanBluefox) Added the messages `getQueue`, `addToQueue`, `getLibrary`, `getContent`, `isSaved` and `setSaved`. Library and likes need new permissions: authorize the adapter again in its settings to use them
+- (GermanBluefox) Commands and messages overtake the requests of the polling, so they no longer wait for them
+- (GermanBluefox) Fixed: after an expired token or "too many requests" the queue of the requests could wait for itself, and the adapter sent nothing more until its restart
+- (GermanBluefox) Fixed: a volume of 0 was shown as 100
+- (GermanBluefox) Packages have been updated
 
 ### 3.3.1 (2026-11-20)
 - (GermanBluefox) Code formatting fixed: 3.3.0 failed the lint check and was not published, this version has the same changes
@@ -163,17 +216,6 @@ sendTo('spotify-premium.0', 'search', { track: 'Bohemian Rhapsody', artist: 'Que
 ### 3.2.0 (2026-11-19)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (GermanBluefox) Added the message "help": a description of the states for AI agents (e.g. pi-agent), and common.supportedMessages.help
-
-### 3.1.0 (2026-10-26)
-* (GermanBluefox) Use /playlists/{id}/items instead of the removed /tracks endpoint (Spotify API change Feb 2026); 403 on single playlists no longer sets the instance to error (#630)
-* (GermanBluefox) Handle expired/revoked refresh tokens (`invalid_grant`, Spotify limits refresh tokens to 6 months since July 2026): the token is discarded, polling stops and the user is asked to authorize again instead of retrying the refresh (#588)
-* (GermanBluefox) State roles corrected according to the ioBroker role definitions (e.g. `text`, `indicator`, `json` instead of `value`), existing objects are updated on start (#628)
-* (GermanBluefox) Podcast episodes are shown in the player states (episode as track, show as album, publisher as artist); `player.playUri` also accepts single track or episode URIs like `spotify:episode:...` (#260)
-* (GermanBluefox) Timers and waits use the adapter methods (`this.setTimeout`, `this.delay`), so they are cleaned up when the adapter stops
-
-### 3.0.1 (2026-06-21)
-- (mcm1957) Linter issues fixed blocking release process
-- (mcm1957) Dependencies have been updated
 
 ## License
 The MIT License (MIT)

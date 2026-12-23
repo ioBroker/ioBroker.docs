@@ -4,11 +4,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.e3oncan/README.de.md
 title: ioBroker.e3oncan
-hash: guK+VHuSFFWlp3jNeJUl7CNNFycWFxX5nCygHelrFTA=
+hash: 7LD7++yKJ/nofrQ1bFZkhkqU9+7HGlsOWalJrTTsd/w=
 ---
 ![Логотип](../../../en/adapterref/iobroker.e3oncan/admin/e3oncan_small.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.e3oncan.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.e3oncan.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.e3oncan.svg)
 ![Количество установок](https://iobroker.live/badges/e3oncan-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/e3oncan-stable.svg)
@@ -73,7 +73,7 @@ Welche Modi verfügbar sind, hängt von der Geräteconfiguration ab. Подро�
 ## Что нового в v1.5.0
 
 - **Bus-Guard:** Адаптер не отправляет запросы, пока другое устройство программирует блок управления (ввод в эксплуатацию, обновление ПО), например, на внутренней шине CAN Vitocal 200-A ie. Функция работает так же, как в open3e и open3e-esp32. По умолчанию она включена; состояние отображается в `info.busguard`, настройки находятся на вкладке **CAN Adapter**. При использовании шлюза отображается и используется собственный Bus-Guard шлюза. См. [Bus-Guard](#bus-guard).
-- **Названия отопительных контуров** (DID 627–634) декодируются в любой длине до 40 байт, в том числе после переименования в ViCare, и могут быть записаны. На некоторых устройствах (например, Vitodens) эти названия ранее сохранялись как необработанные точки данных `06xx_DeviceSpecific`. При запуске адаптера они переводятся в `06xx_CentralHeating…CircuitName` - **пожалуйста, проверьте скрипты, которые используют старые названия**. Подробности см. в [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#work-in-progress).
+- **Названия отопительных контуров** (DID 627–634) декодируются в любой длине до 40 байт, в том числе после переименования в ViCare, и могут быть записаны. На некоторых устройствах (например, Vitodens) эти названия ранее сохранялись как необработанные точки данных `06xx_DeviceSpecific`. При запуске адаптера они переводятся в `06xx_CentralHeating…CircuitName` - **пожалуйста, проверьте скрипты, которые используют старые названия**. Подробности см. в [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#v150-2026-12-05).
 - Другие изменения см. в [Changelog](#changelog).
 
 ---

@@ -53,6 +53,15 @@ The **colors** group (**background**, **color before regulator**, **color of
 regulator**, **color after regulator**, **text color of value**) only appears
 once **show advanced options** is ticked in **Common**.
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: three-quarter ring, open at the bottom.
+- **Half circle** – arc over the top, like a gauge; the lower half stays empty.
+- **Full circle** – closed ring starting at the top.
+- **Bold** – wider ring and larger handle.
+
+The preview shows 40 % of the range while the datapoint has no value.
+
 ## Read only, locking and PIN
 
 **Read only** can be bound to a state: the checkbox next to it and vis-2's binding symbol switch the field to a binding. `{0_userdata.0.automatik}` blocks the widget while the state is on; `{a:0_userdata.0.automatik;!a}` inverts that and blocks it while the state is off. A bound string `true` or `1` counts as on. Only the binding is new; the round slider shows no lock icon while read-only. Read only always wins over the lock: a read-only widget reacts to nothing and opens no PIN pad. Autofill ticks the box only for a non-writable object and never overwrites a binding.

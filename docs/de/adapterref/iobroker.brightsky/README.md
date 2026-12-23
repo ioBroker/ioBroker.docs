@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.brightsky/README.md
 title: ioBroker.brightsky
-hash: sMizeJLJQLULDskj9Ydj8DRDkKsxL03i/TY4SVDtdU4=
+hash: 9kbypFpjexMp5EIJQ9I6m1Urfz9E8g5//419Zrj/6Y4=
 ---
 ![Logo](../../../en/adapterref/iobroker.brightsky/admin/brightsky.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.brightsky.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.brightsky.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/brightsky-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/brightsky-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/brightsky-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.brightsky.png?downloads=true)
-![Test und Freigabe](https://github.com/ticaki/ioBroker.brightsky/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/ticaki/ioBroker.brightsky/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.brightsky
 
@@ -41,6 +41,12 @@ Hier folgt eine detailliertere Erklärung:
 ## Welche Daten können im Vergleich zu anderen Adaptern verwendet werden?
 
 Die aktuellen Wetterdaten werden vom Deutschen Wetterdienst (DWD) zweimal stündlich aktualisiert. Dabei werden die Daten der nächstgelegenen DWD-Wetterstation berücksichtigt. Sollten keine Wetterdaten verfügbar sein, werden diese automatisch durch Daten der zweit-, dritt- usw. entferntesten Wetterstation ersetzt. Die entsprechenden Ersatzdaten finden Sie im Adapter.
+
+### DWD-/WMO-Station statt einer Position
+
+Ist eine DWD- oder WMO-Stations-ID konfiguriert, werden alle Daten von dieser Station bezogen. Viele Stationen messen nicht jeden Wert - z. B. misst Bad Nauheim (03442) weder die Wetterbedingungen, die Bewölkung noch den Wind. Bright Sky liefert für diese Werte dann keine Daten, und das aktuelle Wettersymbol zeigt immer `clear-day` an.
+
+Mit der Option **"Fehlende Werte von anderen Stationen ergänzen"** (Standard: aktiviert, nur sichtbar, wenn eine Station konfiguriert ist) werden diese Werte des **aktuellen Wetters** von anderen Stationen innerhalb der konfigurierten maximalen Entfernung bezogen - vergleichbar mit einer Abfrage über eine Position. Werte, die die konfigurierte Station selbst misst, werden immer von ihr bezogen. Beachten Sie, dass die andere Station weit entfernt sein oder auf einer sehr anderen Höhe liegen kann (z. B. eine Bergstation), weshalb Wind- oder Bewölkungswerte von Ihrem Standort abweichen können. Welche Werte von welcher Station stammen (Name, ID, Entfernung), wird nach dem Start des Adapters einmalig protokolliert. Die Vorhersagen (`hourly`, `daily`) sind davon nicht betroffen.
 
 Neben der hohen Qualität der Daten sind insbesondere die Solardaten von Interesse:
 
@@ -80,6 +86,18 @@ Die Daten lauten wie folgt:<img width="183" height="156" alt="image" src="https:
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.4.0 (2026-12-15)
+- (ticaki) Added: sun and moon data in `daily.XX`: civil, nautical and astronomical twilight, solar noon, day and night length, moonrise, moonset, lunar transit, moon visibility duration, moon phase, moon illumination and the name of the moon phase
+- (ticaki) Changed: all data points have clear names in 11 languages; difficult values (e.g. averages, medians, radar values, probabilities) are explained in the object description
+- (ticaki) Fixed: `current.fallback_source_ids.*` contain station IDs and no longer carry the unit and role of the measured value; substituted values like `temperature` or `wind_speed_10` are no longer created as data points without a name
+- (ticaki) Fixed: `daily.XX.day` and `daily.XX.night` showed the names of the daily values (e.g. "daily total")
+
+### 1.3.0 (2026-12-15)
+- (ticaki) Fixed: if the daily forecast update fails (e.g. Bright Sky outage at midnight), it is retried after 15/30/60 minutes instead of waiting until 5:00 or 18:00 - previously the forecast could show the previous day until the evening
+- (ticaki) Fixed: on days around the daylight saving time switch, hours were assigned to the wrong day in `daily.XX` (e.g. the 00:00 or 23:00 hour belonged to the neighbouring day)
+- (ticaki) Added: optional time zone setting for day boundaries, time labels and the daily update times - useful if ioBroker runs in UTC (e.g. Docker). Default: system time zone, nothing changes
+- (ticaki) Fixed: with a configured DWD/WMO station the current weather (e.g. `current.icon`, `current.condition`, `current.cloud_cover`) no longer shows "clear-day"/empty values when the station does not measure them; missing values are now filled from other stations within the maximum distance. New option "Fill missing values from other stations" (default on, only with a configured station); the stations used are logged once after the adapter start (fixes #154)
+
 ### 1.2.1 (2026-08-10)
 - (ticaki) Fixed: radar `max_precipitation_forecast.*_sum` cumulative values were inflated because precipitation was summed across whole grid columns and scaled with `radarDistance`; the cumulative forecast now accumulates each grid cell over time and reports the maximum single location
 - (ticaki) Changed: radar precipitation forecasts now report `null` instead of `-1` when no radar data is available
@@ -100,10 +118,27 @@ Die Daten lauten wie folgt:<img width="183" height="156" alt="image" src="https:
 - (cavernerg) Added configurable number of forecast days (`forecastDays`, default 7)
 - (cavernerg) Admin UI restructured into labeled sections (Location, Forecast, Current Weather, Radar)
 
-### 1.0.1 (2026-02-20)
-- (ticaki) sunrise and sunset fixed
+Older changes can be found in CHANGELOG_OLD.md
 
-### 1.0.0 (2026-01-10)
-- (ticaki) fixed: states/timezone/translation
-- (ticaki) Customisable update interval for Daily (expert)
-- (ticaki) BREAKING: remove forHomoran states
+## License
+MIT License
+
+Copyright (c) 2025-2026 ticaki <github@renopoint.de>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

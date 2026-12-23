@@ -3,15 +3,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.ems-esp/README.md
 title: ioBroker.ems-esp
-hash: dN1nTTQMgzzdR9Hw5gilFT0Mi7yc02LYreC/+Tl1A3U=
+hash: WMF0+Fj8P+IlT4gkZKltKZZlFJ6zRpVxDSNzKB421Lk=
 ---
 ![Логотип](../../../en/adapterref/iobroker.ems-esp/admin/ems-esp.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.ems-esp.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.ems-esp.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.ems-esp.svg)
-![Количество установок (последние)](https://iobroker.live/badges/ems-esp-installed.svg)
-![Количество установок (стабильных)](https://iobroker.live/badges/ems-esp-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.ems-esp.png?downloads=true)
+![Количество установок (последнее)](https://iobroker.live/badges/ems-esp-installed.svg)
+![Количество установок (стабильная версия)](https://iobroker.live/badges/ems-esp-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.ems-esp.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/tp1de/ioBroker.ems-esp/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.ems-esp
@@ -43,30 +43,35 @@ hash: dN1nTTQMgzzdR9Hw5gilFT0Mi7yc02LYreC/+Tl1A3U=
 >
 > **Я не могу гарантировать, что адаптер будет по-прежнему работать.** **Не ждите от меня быстрой реакции!!!**
 
-## Changelog
+### 7.1.1 (2026-12-22)
+
+- KM200 last12m recordings add invalid room/function enum members with duplicate adapter namespace #381
+- Удаление дублирующихся записей enum при запуске экземпляра
+
+### 7.1.0 (2026-12-15)
+
+- Обновление для ems-esp 3.10.x
+
+### 7.0.10 (2026-12-13)
+
+- Обновление для ems-esp 3.10.x - чтение с API-ключом обязательно!
+- Я не могу проверить обратную совместимость для версий <3.10.x
+- Не устанавливайте эту версию, если ваша версия ems-esp все еще 3.9.x
+- Порт сервера syslog передается в js-controller 8, который выдает предупреждение, если порт используется дважды
 
 ### 7.0.9 (2026-11-13)
-* Update for ems-esp 3.10.x
-* dependabot updates
+
+- Обновление для ems-esp 3.10.x
+- Обновления dependabot
 
 ### 7.0.8 (2026-07-05)
-* fixing issues detected by repository checker
 
-### 7.0.7 (2026-06-29)
-* dependabot updates
-* fixing issues detected by repository checker
-
-### 7.0.6 (2026-06-20)
-* dependabot updates 
-* fixing errors while restarting adapter
-
-### 7.0.4 (2026-06-20)
-* fixing issue on main
+- Исправление проблем, обнаруженных средством проверки репозитория
 
 ## License
 MIT License
 
-Copyright (c) 2025-2026 Thomas Petrick (tp1de)
+Copyright (c) 2025-2026 Thomas Petrick (tp1de) tp1de@gmx.de
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

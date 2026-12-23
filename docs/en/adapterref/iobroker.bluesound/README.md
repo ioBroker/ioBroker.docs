@@ -40,6 +40,7 @@ The following functions are implemented:
 - Shuffle Playlist (triggered by setting _'control.shuffle'_ to true, toggle mode)
 - Playlist forward (triggered by setting _'control.forward'_ to true)
 - Playlist backward (triggered by setting _'control.backward'_ to true)
+- Playlist clear (triggered by setting _'control.clearplaylist'_ to true)
 
 Library browsing for LocalMusic is added. A dynamic menu list is available in _'info.list'_. This object should be set as the 'Object ID' for a json-table to visualize the current menu. The object _'control.command'_ is used to pass the next command to the player. It is updated by defining it as the 'Selected ID' of that table. The table header itself is updated by using _'info.listheader'_ via object binding for the first headers' name. For better visualization only the first header should be shown and its width should be set to 100%.
 
@@ -99,9 +100,16 @@ The contents of the current playlist is available in the object _'info.playlist'
 ```
 
 ## Changelog
+### 1.6.0 (2026-12-21)
 
-### **WORK IN PROGRESS**
-
+- (Uwe Nagel) Add control.clearplaylist
+- (Uwe Nagel) Fix issue #236 (Cope with empty playlist)
+- (dependabot) Bump semver to 6.3.2
+- (dependabot) Bump axios to 1.22.0
+- (dependabot) Bump @tsconfig/node22 to 22.0.7
+- (dependabot) Bump @types/node to 22.20.7
+- (dependabot) Bump node-forge to 1.4.4
+- (dependabot) Bump cross-spawn to 7.1.2
 - (Uwe Nagel) Update @iobroker/testing to 6.3.4
 - (Uwe Nagel) Fix issues detected by repository checker
 - (dependabot) Bump node-forge to 1.4.3
@@ -166,27 +174,6 @@ The contents of the current playlist is available in the object _'info.playlist'
 - (Uwe Nagel) Function readPlaylist added
 - (Uwe Nagel) Add info.playlist
 - (Uwe Nagel) Library browsing added
-
-### 1.2.1 (2025-10-18)
-
-- (Uwe Nagel) Add info.list and control.command
-- (Uwe Nagel) Changes according to ioBroker Check
-- (Uwe Nagel) Bump @types/node from 24.5.2 to 24.6.1
-- (Uwe Nagel) Bump chai from 6.0.1 to 6.2.0
-- (Uwe Nagel) Bump typescript from 5.9.2 to 5.9.3
-- (Uwe Nagel) Bump mocha from 11.7.2 to 11.7.3
-- (Uwe Nagel) Correct error in main.js, update package-lock.json
-- (Uwe Nagel) Update io-package.json and package.json
-- (Uwe Nagel) Update .vscode/jsonConfig.json and .gitignore
-- (Uwe Nagel) Resolve dependency errors
-- (Uwe Nagel) Bump mocha from 11.1.0 to 11.7.1
-- (Uwe Nagel) Bump globals from 16.2.0 to 16.3.0
-- (Uwe Nagel) Bump @types/node from 24.0.8 to 24.1.0
-- (Uwe Nagel) Bump typescript from 5.7.3 to 5.9.2
-- (Uwe Nagel) Bump chai from 5.2.0 to 5.2.1
-- (Uwe Nagel) Further code cleaning (apiclient, getStateAsync)
-- (Uwe Nagel) @types/xml2js added
-- (Uwe Nagel) Move to eslint 9 and fix subsequent issues
 
 ## License
 

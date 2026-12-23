@@ -4,9 +4,9 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/value.md
 title: Ценить
-hash: VADyQ5fQL22u6VAcauDBSDDzrzIv6FhJMaDY2hMgiVw=
+hash: b6cuMlwQ7zO1tKmILca8dG08dQLLIwHSYojp7nMGhrU=
 ---
-# Ценить
+# Значение
 
 [Руководство пользователя](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md) › [Каталог виджетов](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/README.md) · [Немецкий](https://github.com/typhosj/ioBroker.vis2-materialdesign/blob/master/doc/de/widgets/value.md)
 
@@ -64,6 +64,12 @@ hash: VADyQ5fQL22u6VAcauDBSDDzrzIv6FhJMaDY2hMgiVw=
 - **Включено** – кратковременно подсвечивает значение при каждом изменении, при этом значение подсвечивается собственным **цветом шрифта** , **размером шрифта** и **длительностью эффекта** (по умолчанию 750 мс). Цвет эффекта сохраняется, пока длится эффект.
 
 Группы параметров **макета** , **логического форматирования** , **связанных значений** и **изменения значений** отображаются только при **включении расширенных параметров отображения** — независимо от типа целевого элемента. Виджет, который уже содержит такие значения, отображает их без включения этого параметра.
+
+**Пресеты** (см. [Использование пресета](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Стандартный** – возврат к настройкам по умолчанию: название слева, значение сразу за ним.
+- **Компактный** – маленький значок, мелкий текст, значение в конце; для длинных списков.
+- **Выразительный** – крупное значение и значок, мигает при изменении; требует около 40 px по высоте.
 
 ## Стиль дизайна
 

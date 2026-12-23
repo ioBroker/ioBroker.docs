@@ -4,17 +4,17 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.harvia-fenix/README.md
 title: ioBroker.harvia-fenix
-hash: zLKkzUdOAba59oiLGf54GO0+NmEyaxbS27L/wr+I2j0=
+hash: ybK+cxQMU59fB6+f0uXXOnllFtG4JPE19OqG9etJWzc=
 ---
 ![Downloads](https://img.shields.io/npm/dm/iobroker.harvia-fenix.svg)
-![node](https://img.shields.io/node/v/iobroker.harvia-fenix.svg)
+![Node](https://img.shields.io/node/v/iobroker.harvia-fenix.svg)
 ![Lizenz](https://img.shields.io/npm/l/iobroker.harvia-fenix.svg)
 ![GitHub-Issues](https://img.shields.io/github/issues/meistermopper/ioBroker.harvia-fenix.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/harvia-fenix-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/harvia-fenix-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/harvia-fenix-stable.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/harvia-fenix/svg-badge.svg)
 ![NPM](https://nodei.co/npm/iobroker.harvia-fenix.png?downloads=true)
-![Testen und Release](https://github.com/meistermopper/ioBroker.harvia-fenix/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/meistermopper/ioBroker.harvia-fenix/workflows/Test%20and%20Release/badge.svg)
 
 <p align="center">
   <img src="admin/fenix.png" alt="Logo" width="200" />
@@ -40,6 +40,9 @@ Weitere Informationen zu Harvia und deren Sauna-Steuereinheiten finden Sie auf d
 ---
 
 ## Installation
+
+> \[!IMPORTANT]
+> Dieser Adapter kann nicht direkt von GitHub installiert werden. Bitte installieren Sie ihn über die offiziellen ioBroker-Repositories (Stable / Latest) oder über npm.
 
 Der Adapter ist im offiziellen ioBroker-Repository verfügbar. Sie können ihn direkt über die ioBroker-Admin-Weboberfläche installieren.
 
@@ -248,7 +251,7 @@ _Hinweis: Diese Zustände werden automatisch zurückgesetzt auf `false` wenn die
 - ** `Action blocked (403 Forbidden). Remote start authorization (Safety Loop) at panel might not be active.` **
   - **Grund:** Die europäische Sicherheitsnorm verlangt, dass die Fernstartfunktion nur aktiviert werden kann, wenn der Sicherheitskreis/Türsensor geschlossen ist und die Fernstartfunktion am Saunabedienfeld physisch aktiviert wurde.
   - **Lösung:** Schließen Sie die Saunatür und drücken Sie die Taste **„Fernstart“** an Ihrem Harvia-Bedienfeld. Das Fernbedienungssymbol auf dem Bildschirm muss aktiv sein. Anschließend können Sie die Sauna über den Adapter steuern.
-- ** `Cloud lock: Device busy, command discarded.` (als Debug protokolliert)**
+- ** `Cloud lock: Device busy, command discarded.` (Als Debug protokolliert)**
   - **Grund:** Die API von Harvia begrenzt die Anzahl der Befehle, die in schneller Folge gesendet werden (z. B. durch schnelles Klicken in der Benutzeroberfläche), um die Hardware zu schützen.
   - **Lösung:** Warten Sie einige Sekunden zwischen den Befehlen. Der Adapter verwirft automatisch Befehle, die zu schnell gesendet werden, um eine Blockierung der API zu verhindern.
 
@@ -262,6 +265,13 @@ _Hinweis: Diese Zustände werden automatisch zurückgesetzt auf `false` wenn die
 ---
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (meistermopper) Set nogit flag in io-package.json and note non-GitHub install in README
+* (meistermopper) Update protobufjs override to ^7.6.6 (Dependabot #99)
+* (meistermopper) Update @iobroker/dev-server to 0.9.2 and remove patch-ps-tree workaround
+* (meistermopper) Temporarily disable macos-latest CI runner (linux/win32)
+* (meistermopper) Align workflow concurrency with repochecker (W3009, #110)
+
 ### 1.3.0 (2026-12-10)
 * (meistermopper) Add unreach state (indicator.maintenance.unreach) (#108)
 * (meistermopper) Update dependency overrides for Dependabot security alerts

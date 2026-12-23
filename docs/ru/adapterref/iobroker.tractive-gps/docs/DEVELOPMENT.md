@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.tractive-gps/docs/DEVELOPMENT.md
 title: Документация для разработчиков по ioBroker.tractive-gps
-hash: fftmMgTIxNgKh7vxCASNXolLGx3KbCTpiSsoCvMGlX4=
+hash: N4dUEg3YhHKKe0iuV5Y7ct1dfvs5fGwhbFbfjC4J0WA=
 ---
 # Документация для разработчиков по ioBroker.tractive-gps
 
@@ -35,13 +35,15 @@ src/
 │   └── services/dataAggregation.ts API normalization and synchronization
 └── types/types.ts                  Shared backend types
 
-src-admin/                          React-based Admin 8 configuration
 src-widgets/                        VIS 2 PetTrackerCard widget
-admin/                              Built Admin files and translations
-widgets/                            Built VIS 2 files and classic VIS 1 widget sources
-build/                              Compiled adapter backend
-test/                               Package and integration tests
+admin/                              JsonConfig settings page, translations, and icons
+widgets/                            Classic VIS 1 widget registration (tractive-gps.html)
+build/                              Compiled adapter backend (build output, not in Git)
+widgets/tractive-gps/               Built VIS 2 and VIS 1 widget files (build output, not in Git)
+test/                               Package, build, and integration tests
 ```
+
+Результаты сборки не фиксируются в репозитории. `io-package.json` задаёт `common.nogit`, поэтому адаптер устанавливается только из npm: пакет npm содержит результаты сборки до `files` в `package.json`. Выполните `npm run build` перед локальным запуском адаптера.
 
 ## жизненный цикл адаптера
 
@@ -73,7 +75,7 @@ test/                               Package and integration tests
 
 ## Реквизиты для входа
 
-Административное приложение использует `AdminConnection` от `@iobroker/socket-client` Обычная кнопка «Сохранить» в ioBroker обращается к серверной части. `encrypt()` Этот метод позволяет записывать пароли в формате конфигурации AES, используемом в ioBroker.
+Страница настроек представляет собой JsonConfig. Администратор расшифровывает пароль для формы и шифрует его повторно при сохранении, поскольку он указан в `encryptedNative`.
 
 `io-package.json` указывает пароль в обоих случаях `encryptedNative` и `protectedNative` Адаптер получает расшифрованное значение от js-контроллера во время выполнения.
 
@@ -97,9 +99,7 @@ test/                               Package and integration tests
 
 ## Административный интерфейс
 
-Приложение Admin 8 находится в `src-admin/` и использует React, TypeScript, Material UI. `@iobroker/gui-components`, и `AdminConnection`.
-
-Конфигурация сохраняется исключительно с помощью стандартного процесса сохранения ioBroker. Переводы необходимо обновить для каждой локали. `admin/i18n/` который также используется в административной сборке.
+Страница настроек - это `admin/jsonConfig.json`. Её тексты являются ключами `admin/i18n/<lang>.json`; при изменении текста обновляйте все локали. Кнопка **Test connection** отправляет несохранённые адрес электронной почты и пароль командой `testConnection`. Адаптер отвечает `result` или `error`, оба являются ключами `admin/i18n/`, которые и отображает кнопка.
 
 ## Виджеты VIS
 
@@ -132,17 +132,17 @@ npm run build
 Отдельные команды:
 
 ```bash
-npm run test:ts
+npm run test:unit
 npm run test:package
+npm run test:build        # checks the build output, run it after npm run build
 npm run test:integration
 npm run build:ts
-npm run build:admin
 npm run build:widgets
 ```
 
 ## Процесс выпуска
 
-В корневом пакете адаптера, а также в частных рабочих областях Admin и VIS используется фиксированное версионирование Lerna. Сохраняйте версии в `package.json`, `src-admin/package.json`, `src-widgets/package.json`, `io-package.json`, и `lerna.json` синхронизировано.
+Корневой пакет адаптера и приватное рабочее пространство VIS используют фиксированное версионирование Lerna. Следите за тем, чтобы версии в `package.json`, `src-widgets/package.json`, `io-package.json` и `lerna.json` были синхронизированы.
 
 Документы на выпуск должны быть подготовлены на основе чистых и актуальных данных. `main` Ветвь. Сначала выполните пробный запуск с соответствующим повышением семантической версии:
 

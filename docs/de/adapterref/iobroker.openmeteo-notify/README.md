@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.openmeteo-notify/README.md
 title: ioBroker.openmeteo-notify
-hash: jeC9DXrQ6FHchVaeeKHANU9pMfLR863KbyNNkwJXbHw=
+hash: thSMjBClX8e0zDflzk6Gaz23CNg/GDpkiqPVw3QKFl4=
 ---
 ![Logo](../../../en/adapterref/iobroker.openmeteo-notify/admin/openmeteo-notify.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.openmeteo-notify.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.openmeteo-notify.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/openmeteo-notify-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/openmeteo-notify-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/openmeteo-notify-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.openmeteo-notify.png?downloads=true)
-![Testen und Release](https://github.com/ipod86/ioBroker.openmeteo-notify/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/ipod86/ioBroker.openmeteo-notify/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.openmeteo-notify
 
@@ -29,6 +29,10 @@ Dieser Adapter ruft Wettervorhersagedaten von der kostenlosen [OpenMeteo-API](ht
 ### Wetterbenachrichtigungen über den ioBroker-Benachrichtigungsmanager
 
 Der Adapter versendet individuelle Benachrichtigungen für konfigurierbare Wetterereignisse – Sturmwarnungen, Gewitterwarnungen und offizielle Warnungen nationaler Wetterdienste (DWD für Deutschland, MeteoAlarm für Europa). Diese werden an das **ioBroker-Benachrichtigungssystem** (weitergeleitet vom Benachrichtigungsmanager) und/oder direkt an Messenger wie Telegram, E-Mail, Pushover, Pushsafer, Gotify, WhatsApp und Signal (CallMeBot), SMS (gsmsms, seven.io), Discord, MAX, die ioBroker Visu App (iot) und Synology Chat gesendet – jeweils im eigenen Format mit den benötigten Feldern (Empfänger, Telefonnummer, Kanal usw.). Es werden nur installierte Messenger unterstützt; andere Messenger können über den Benachrichtigungsmanager verwendet werden.
+
+### Tägliches Wetterbild
+
+Der Adapter sendet jeden Tag zu einer frei wählbaren Uhrzeit ein Bild der heutigen Vorhersage an Telegram: den Temperaturverlauf über den Tag mit Wettersymbolen, die Niederschlagsmenge pro Stunde und die Niederschlagswahrscheinlichkeit, Höchst- und Tiefstwerte, Wind mit Böen, UV-Index, Sonnenscheindauer sowie Sonnenaufgang und Sonnenuntergang. Das Bild zeichnet der Adapter selbst (SVG, mit [resvg](https://github.com/yisibl/resvg-js) als WebAssembly zu PNG gerendert) - kein Browser, kein Puppeteer, nichts zu kompilieren. Helles oder dunkles Design: Die Wettersymbole aller Icon-Sets werden automatisch angepasst (weiße Wolken erhalten auf dem hellen Design einen weichen Schatten, schwarze Linien-Symbole werden auf dem dunklen Design invertiert). Eingerichtet wird das unter _Benachrichtigungen → Tägliche Wetterbilder_: eine Zeile pro Bild (z. B. eine pro Standort) mit Uhrzeit, Standort, Icon-Set, Design, Telegram-Instanz und optional einem Benutzer oder Chat (ohne Telegram bleibt der Bereich ausgegraut); mit "Jetzt senden" wird sofort ein Bild verschickt. Die Kurven benötigen stündliche Werte (_stündliche Tage_ mindestens 1).
 
 ### Konfigurierbares HTML-Widget
 
@@ -313,6 +317,7 @@ _(Wird nur erstellt, wenn „Offizielle Wetterwarnungen“ aktiviert sind und ei
 - **Meteocons** von [Bas Milius](https://github.com/basmilius/weather-icons) – MIT-Lizenz
 - **amCharts-Wettersymbole** von [amCharts](https://www.amcharts.com/free-animated-svg-weather-icons/) – [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **Meteorologische Symbole der WMO** von [OGC MetOcean DWG](https://github.com/OGCMetOceanDWG/WorldWeatherSymbols) – CC BY 4.0
+- Schriftart **Roboto** (tägliches Wetterbild) von [The Roboto Project Authors](https://github.com/googlefonts/roboto-classic) - [SIL Open Font License 1.1](https://github.com/ipod86/ioBroker.openmeteo-notify/blob/main/lib/fonts/OFL.txt)
 
 ## Haftungsausschluss
 
@@ -329,6 +334,11 @@ Dieser Adapter ist ein unabhängiges Community-Projekt und steht in keiner Verbi
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.8.0 (2026-12-14)
+* (ipod86) feat: daily weather image – every morning a picture of today's forecast to Telegram (light or dark, icon set of your choice), drawn without a browser
+* (ipod86) fix: the settings page is shown in all eleven languages (before only English and German were loaded); missing messenger texts translated
+* (ipod86) fix: ioBroker Visu app (iot): messages only go to the devices entered in the row (the device list was in the wrong place, so every phone got them)
+
 ### 0.7.0 (2026-12-02)
 * (ipod86) feat: web components – location and widget are chosen from a list (selectSendTo; AURA 0.113.2+, vis-2 2.20.10+), widgets set up before keep working
 
@@ -343,18 +353,6 @@ Dieser Adapter ist ein unabhängiges Community-Projekt und steht in keiner Verbi
 
 ### 0.5.1 (2026-11-12)
 * (ipod86) fix: build script of the web components throws instead of process.exit (repochecker E5050)
-
-### 0.5.0 (2026-11-09)
-* (ipod86) chore: clearer adapter title ("Open-Meteo Weather & Severe Weather Alerts") and keywords for existing features (pollen, air quality, UV, astronomy, no API key)
-* (ipod86) docs: widget overview and animated icon set images in the README
-* (ipod86) feat: option to hide excluded official warnings in widgets and screensaver too (data points unchanged)
-* (ipod86) fix: negative frost threshold can be typed in the settings
-* (ipod86) fix: excluded official warnings no longer send "lifted" or update messages
-* (ipod86) feat: widgets (web components) for AURA (0.106.0+), vis-2 (2.20.7+), devices (4.3.0+) and other visualisations – weather widget and screensaver
-* (ipod86) feat: own icon set per widget (web component)
-* (ipod86) fix: a widget never draws more days than the forecast has (empty second row)
-* (ipod86) fix: WMO symbols light on dark backgrounds with an own text color
-* (ipod86) fix: wind chart showed NaN where a view has no gust values
 
 Older changelogs are available in CHANGELOG_OLD.md.
 

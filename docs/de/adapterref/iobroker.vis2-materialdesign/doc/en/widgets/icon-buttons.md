@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/icon-buttons.md
 title: Symbolschaltflächen
-hash: BOg+ft5DQr0ssjh9k86nMybaPeLZRevB32n9nvD2X9E=
+hash: iDP2fUhT/n7//UbeXzvAZN4e+T1YlkzWY0wtfdQ/sl4=
 ---
 # Symbolschaltflächen
 
@@ -48,6 +48,22 @@ Die **Slider-** Variante wandelt den Button in einen kreisförmigen Wertschieber
 - **Colorize** / **Colorize factor** - verdunkelt das Symbol, wenn der Wert sinkt; der Faktor (standardmäßig 0,5) legt fest, wie stark das geschieht; das Symbol verblasst nie unter 20 %.
 
 Material-Design-Symbolnamen, lokale Bildpfade, URLs und Daten-URLs werden unterstützt. Einfarbige SVGs können mit der Symbolfarbe eingefärbt werden.
+
+**Voreinstellungen** (siehe [Eine Voreinstellung verwenden](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** - zurück zur Standardvariante und Standard-Symbolgröße.
+- **Gefüllt** - gefüllter Kreis in der Primärfarbe; nur Material 3.
+- **Dezent** - Kreis in der weichen Sekundärfarbe; nur Material 3.
+- **Umrandet** - Ring um das Symbol, ohne Füllung; nur Material 3.
+- **Großes Symbol** - 32 px großes Symbol statt 26 px.
+
+Die Variante _Schieberegler_ hat eigene Voreinstellungen:
+
+- **Standard** - zurück zu den Vorgaben: voller Ring, sichtbar bei Mauszeiger über dem Element oder bei Berührung.
+- **Ring immer anzeigen** - der Ring bleibt sichtbar und zeigt den Wert auf einen Blick an.
+- **Anzeigeinstrument** - sichtbarer Ring mit einer Lücke unten, wie bei einer Skala.
+- **Fett** - sichtbarer, dickerer Ring.
+- **Abdunkeln** - das Symbol verblasst mit dem Wert, wie ein dimmbares Licht.
 
 ## Designstil
 

@@ -648,6 +648,11 @@ Hier eine Liste der bisher aufgetretenen Probleme und deren Lösungen (sofern vo
 ---
 
 ## Changelog
+### 5.0.4 (2026-12-16)
+* (simatec) Fix Dropbox token refresh giving up after outage or restart
+* (simatec) Dependencies updated
+* (bluefox) Reports to the system health of admin 8.4 (message "getHealth", common.supportedMessages.health): too little disk space for a backup, a cloud storage that does not accept the authorization any more, backups only on this system, parts of the last backup that failed
+
 ### 5.0.3 (2026-11-29)
 * (bluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
 * (hobbyquaker) backup openccu-lite through its backup API
@@ -687,11 +692,6 @@ Hier eine Liste der bisher aufgetretenen Probleme und deren Lösungen (sofern vo
 * (bluefox) Clear error message if the InfluxDB program (`influx`/`influxd`) is not installed
 * (bluefox) The Homematic tile is only shown if the CCU backup is enabled
 * (bluefox) Updated `@iobroker/gui-components` to 10.4.0
-
-### 4.0.4 (2026-09-13)
-* (bluefox) Fix path
-* (simatec) dependencies updated
-* (simatec) Adaptercheck for Node.js 26 added
 
 ## License
 

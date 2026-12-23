@@ -3,12 +3,12 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.pi-agent/README.md
 title: ioBroker.pi-agent
-hash: ypAktikL3wO0nz1pNuEqawI3eXbTbdkA3/ODwlqE8fQ=
+hash: /YQa4ZNPGATd4io1bMkaSRVgTtc2BlViA/JwPjzvSIE=
 ---
 ![Логотип](../../../en/adapterref/iobroker.pi-agent/admin/pi-agent.png)
 
 ![Стабильный](https://iobroker.live/badges/pi-agent-stable.svg)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.pi-agent.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.pi-agent.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.pi-agent.svg)
 ![Лицензия](https://img.shields.io/github/license/sadam6752-tech/ioBroker.pi-agent.svg)
 ![NPM](https://nodei.co/npm/iobroker.pi-agent.png?downloads=true)
@@ -119,6 +119,8 @@ sendTo('pi-agent.0', 'ask', {
 
 Переписка ведется для каждого отправителя (`pi-agent.0.telegram.chats` перечисляет их как `sendTo:<instance>/<conversation>`). Измененные инструкции вступают в силу со следующего запроса в ходе беседы.
 
+Вопрос, который не требует истории, например сводка, которую вызывающая сторона запрашивает снова и снова, отправляется с `once: true`: его разговор начинается заново, как при «Новом разговоре» в чате администратора, поэтому предыдущие вопросы и ответы с ним не передаются. Если они остаются в истории, модель повторяла свои прежние ответы, а затем выдавала искажённый текст. Без `conversation` такой вопрос использует `once` разговор вызывающей стороны. Старый разговор удаляется из хранилища при следующем запуске экземпляра.
+
 Запрос может содержать изображения; ioBroker.assistant передает фотографии, отправленные пользователями Telegram-боту, следующим образом:
 
 ```js
@@ -155,8 +157,8 @@ sendTo('pi-agent.0', 'ask', {
 
 Два лимита останавливают запрос до того, как он будет отправлен модели, поэтому неконтролируемый запрос не требует токенов:
 
-- **Запросы в минуту на один разговор** (по умолчанию 10): цикл, например скрипт или другой адаптер, который снова запрашивает сразу после каждого ответа, останавливается на запросе, превысившем лимит. Каждый разговор считается отдельно (чат мессенджера, пользователь чата администратора, satellite или разговор вызывающего sendTo, фоновое задание), поэтому человек не достигает 10 запросов в минуту. Отклонённый запрос получает ошибку `Too many requests from this conversation (at most 10
-  per minute) `, а в журнал записывается одно предупреждение на запуск с именем разговора, например ` sendTo:assistant.0/chat`. Запросы, продолженные после перезапуска, не учитываются.
+- **Запросы в минуту на разговор** (по умолчанию 10): цикл, например скрипт или другой адаптер, который снова спрашивает сразу после каждого ответа, останавливается на запросе сверх лимита. Каждый разговор учитывается отдельно (чат в мессенджере, пользователь чата администратора, спутник или разговор вызывающей стороны sendTo, фоновое задание); один человек не достигает 10 запросов в минуту. Отклонённый запрос получает ошибку `Too many requests from this conversation (at most 10
+  per minute) `, а в журнале за один запуск появляется одно предупреждение с именем разговора, например ` sendTo:assistant.0/chat`. Запросы, продолженные после перезапуска, не учитываются.
 - **Количество токенов в день** (по умолчанию 0 = выключено): когда количество токенов с полуночи (`usage.tokensToday`) Достигнув заданного числа, на каждый запрос будет дан ответ. `The daily token limit (…) is reached; the agent answers again after midnight` До полуночи в журнале появляется одно предупреждение, и `usage.limitReached` является `true` до первого запроса после полуночи. Запрос, начатый до достижения лимита, завершается, поэтому день может закончиться немного выше него. Ответы на вопросы с ✅/❌ продолжают работать, им не нужна модель. При достижении 80%, 90% и 99% лимита пользователь, задавший вопрос, получает предупреждение один раз в день под ответом (в административном чате в виде заметки, в мессенджере, в задании или `chat.answer` в конце ответа), и в журнале появляется предупреждение; `sendTo` Звонящий получает это на месте `warning` Ответ не содержится в тексте ответа (его бы произнес спутник). Чтения из кэша не учитываются: каждый запрос отправляет весь диалог заново (инструкции, описания инструментов, сообщения и результаты работы инструментов на данный момент), и провайдер считывает из своего кэша ту часть, которую он уже видел, примерно за десятую часть цены. В полном объеме они составили более 90% токенов за день. Новый диалог после смены темы позволяет поддерживать небольшой объем запросов.
 - **Токены на запрос (контекст)** (по умолчанию 0 - до окна модели): каждый запрос содержит инструкции, описания инструментов (вместе около 5-10 тысяч токенов) и историю разговора. Без ограничения история растёт, пока окно модели почти не заполнится (при 128 тысячах токенов - примерно до 100 тысяч на запрос), и только тогда суммируется. С ограничением, например 40000, более старая часть разговора суммируется, как только запрос превышает три четверти лимита: **после ответа**, в фоне, поэтому ни один ответ не ждёт этого (голосовой запрос остаётся быстрым); следующий запрос начинается с более короткой истории. Лимит является целевым значением: суммируется только запрос, который не поместился бы в окно модели, и это происходит до ответа (об этом есть информационная строка в журнале). Запрос, поступивший во время выполнения суммирования, получает ответ с историей в её текущем виде; сводка размещается после него. Последние 30 % лимита сохраняются дословно. Это делает каждый запрос дешевле, прежде всего первый после паузы, когда кэш провайдера уже недоступен и каждый токен стоит полную цену. Суммирование - это один дополнительный вызов модели. Минимальное значение - 24000; 32000-48000 подходит для голоса и чата. Разговор с сателлитом, который живёт неделями, получает наибольшую выгоду.
   Журнал отладки показывает каждый вызов модели, например `Model call deepseek/deepseek-flash: context 41234 tokens (39000 from the cache = 95 %, 2234 new), answer 85, cost $0.00091`, `Summarising the older part of a conversation (after the answer): 58 messages`, когда суммирование начинается, и `Summarised in background in 8.4 s`, когда оно завершено.
@@ -321,6 +323,10 @@ for (const room of rooms.rows) {
 
 **Её ограничение, честно:** проверка находит то, что известно, или то, что выглядит подозрительно. Она не доказывает, что система чиста, и она предупреждает, а не защищает: вредоносный адаптер работает с теми же правами, что и pi-agent, и может скрыться от него.
 
+**Полностью отключено** при «Проверка безопасности включена» (вкладка **Безопасность**, включено по умолчанию): у агента тогда нет инструментов безопасности (`security_check`, `security_review`, `security_accept`), нет ежедневной проверки и нет наблюдения за портами, соединениями и загрузкой ЦП. На OSV.dev ничего не отправляется.
+
+**Страница «Состояние системы» администратора** (администратор с состоянием системы, `getHealth`): результаты последней полной проверки, ежедневной или запрошенной в чате, также показываются там в разделе «Безопасность» и учитываются в его оценке: критические как ошибка, высокие и средние как предупреждение, низкие как информация; заметки не учитываются. Администратор проверяет серверы без входа или HTTPS, а также сам Node.js, поэтому pi-agent здесь их исключает. Принятые результаты не учитываются, при выключенной проверке ничего не отправляется, а администратор получает ответ сразу, без новой проверки.
+
 - **Пакеты:** все установленные пакеты и их версии из `package-lock.json` в корне ioBroker на хосте, с адаптерами, которые подтягивают каждый из них (без сети).
 - **Известные вредоносные и уязвимые версии** (область `full`): список сверяется с [OSV.dev](https://osv.dev) (`querybatch`, экосистема npm). Отправляются только имена пакетов и версии. Известная вредоносная версия (`MAL-…`, вредоносные пакеты OpenSSF) получает статус **критичная**; уязвимости считаются начиная с уровня **высокий** (серьёзность по базе данных или оценка CVSS 3), с указанием версии, которая их устраняет. Одна находка на версию пакета содержит все его рекомендации. Адаптер без включённого экземпляра на этом хосте помечается как `(off)`. Ответы хранятся сутки.
   Проверку можно отключить на вкладке **Безопасность** («Проверять версии пакетов через OSV.dev», по умолчанию включено). Если osv.dev недоступен, отчёт сообщает об этом в разделе `notChecked`, а не завершается ошибкой.
@@ -411,29 +417,29 @@ for (const room of rooms.rows) {
     ### **WORK IN PROGRESS**
 -->
 
+### 0.15.6 (2026-12-22)
+
+- (GermanBluefox) `sendTo` "ask" takes `once: true`: the conversation starts anew, without the earlier questions in the history
+
+### 0.15.5 (2026-12-21)
+
+- (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.8.0 to 1.10.0. 0.15.4 and older cannot continue the conversations after that; at the first start the conversations are saved first (`pi-agent-preupgrade-….sqlite.gz`), to go back install 0.15.4 and restore this copy
+- (sadam6752-tech) Code mode: the instructions no longer repeat the descriptions of all tools, which makes each request of a new conversation shorter; a script looks them up when it needs them
+
+### 0.15.4 (2026-12-16)
+
+- (sadam6752-tech) Security check: the findings of the last full check are shown on the page "Health" of admin (message `getHealth`, area "Security"), without the settings admin checks itself and without notes and accepted findings
+- (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.7.0 to 1.8.0. The store of the conversations gets schema 3, which 0.15.3 and older cannot use; at the first start the conversations are saved first (`pi-agent-preupgrade-….sqlite.gz`), to go back install 0.15.3 and restore this copy
+
+### 0.15.3 (2026-12-14)
+
+- (sadam6752-tech) Security check: the new setting "Security check on" (tab **Security**, on by default) switches it off completely: no security tools for the agent, no daily check, no watch of ports, connections and CPU
+- (sadam6752-tech) The deletion of old conversations and of old pictures in the store also works with schema 3 of the store (Pi Durable 1.8)
+
 ### 0.15.2 (2026-12-09)
 
 - (sadam6752-tech) Security check, stage 4: the tool `security_review` lets a model explain one package, file or script on request, in a separate call without tools, with the code as marked data; a file changed without a new version is compared with the same version on npm
 - (sadam6752-tech) Security check: findings can be accepted (tool `security_accept`, confirmed in the chat), the messages can be in the language of each chat (setting "Messages in the language of the chat"), the answer names the time of the last check
-
-### 0.15.1 (2026-12-09)
-
-- (sadam6752-tech) Security check, stage 2: a hash of every code file of every installed package is kept, and a file changed without a new version of its package is reported (high); what is new since the last check is marked `new` (adapters and versions, packages with an install script, javascript scripts with risky calls). With the new setting "Check every day and report new findings" (tab **Security**, on by default, 06:30) pi-agent checks by itself every day and 10 minutes after an adapter was installed or updated, and reports new findings to the notifications of ioBroker (bell in admin) and to the messenger chats
-- (sadam6752-tech) Security check, stage 3 (Linux): new open ports and processes, new networks of outgoing connections, connections to ports of mining pools, and a long high CPU load, from `/proc` every 5 minutes after a time of learning (new setting "Watch ports, connections and CPU", on by default); on Windows and macOS the long high CPU load of the instances from `system.adapter.<instance>.cpu`
-
-### 0.15.0 (2026-12-09)
-
-- (sadam6752-tech) Security check (tool `security_check`, stage 1): known malicious (`MAL-`, critical) and vulnerable (high, critical) versions of all installed packages from OSV.dev (only names and versions are sent; can be switched off in the new tab **Security**), adapters from outside npm or the ioBroker repository (notes), and risky settings (admin or web without login, no HTTPS on all interfaces, root, outdated Node.js or js-controller). Only the host of pi-agent; it only reads and warns
-- (sadam6752-tech) A vulnerable package is one finding per version with all its advisories and the version that fixes them; adapters without an enabled instance are marked "(off)"; the time of the check is given in the time zone of the house. The agent does not promise that an update fixes a finding: only an adapter version that ships the fixed package helps
-
-### 0.14.1 (2026-12-08)
-
-- (sadam6752-tech) With a context limit (Tokens per request) a conversation is summarised after the answer, in the background, instead of before the request: a voice request that crossed the limit no longer waits 8-10 s for the summary. Before the answer only when the context would not fit the window of the model; a request during a running summary is answered with the old history. The debug log tells how long a summary took
-- (sadam6752-tech) `remind_me` has an optional `notify` (`here`, `voice`, `messenger`, `admin`, the same words as `create_job`): a reminder asked on a voice satellite can be sent to the messenger chat ("send me in Telegram in one minute") instead of becoming a timer on the satellite, and one asked in a messenger chat can be spoken by the voice assistant. The target is kept with the reminder (survives restarts) and shown by `list_scheduled`; without a configured messenger the model gets a clear error
-
-### 0.14.0 (2026-12-08)
-
-- (sadam6752-tech) Commands of the shared command catalog of ioBroker (`standard: 'media.play'` in the help answer of an adapter) are shown to the model with their mark, `play [media.play]`, with the rule that the same mark means the same command on every adapter; `list_instances` names the marks of each instance and filters by mark or family (`standard`)
 
 Older changes are listed in CHANGELOG_OLD.md.
 

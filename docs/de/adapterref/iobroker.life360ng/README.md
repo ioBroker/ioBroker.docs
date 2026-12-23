@@ -4,18 +4,18 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.life360ng/README.md
 title: ioBroker-Adapter für Life360 (nächste Generation)
-hash: mWZmA9uE7GmmX72H3EsHfFR5D+eJEGdoDUs8fblsuRs=
+hash: AiZlz8fRI5rzz8m7NVqji72C3+ZgW2Ygcvlxz775Xts=
 ---
 ![Logo](../../../en/adapterref/iobroker.life360ng/admin/Life360ng.svg)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/life360ng-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/life360ng-stable.svg)
-![NPM Version](https://nodei.co/npm/iobroker.life360ng.svg?style=shields&data=v,u,d&color=orange)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/life360ng-stable.svg)
+![NPM-Version](https://nodei.co/npm/iobroker.life360ng.svg?style=shields&data=v,u,d&color=orange)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.life360ng.svg)
 ![COMMUNITY](https://img.shields.io/badge/community%20-ioBroker%20|%20forum-blue.svg)
-![BETREUER](https://img.shields.io/badge/maintainer-skvarel%20@%20inventwo-yellowgreen.svg)
-![AI](https://img.shields.io/badge/ai%20assisted-cursor-blue.svg)
-![Paypal-Spende](https://img.shields.io/badge/paypal-donate%20|%20spenden-green.svg)
+![MAINTAINER](https://img.shields.io/badge/maintainer-skvarel%20@%20inventwo-yellowgreen.svg)
+![KI](https://img.shields.io/badge/ai%20assisted-cursor-blue.svg)
+![PayPal-Spende](https://img.shields.io/badge/paypal-donate%20|%20spenden-green.svg)
 
 # ioBroker-Adapter für Life360 (nächste Generation)
 
@@ -144,27 +144,28 @@ Struktur: `myplaces.<placeName>.<memberName>.*`
 
 Jedes Mitglied des Life360-Kreises erhält einen eigenen Kanal unter `people.<id>`, wobei `<id>` die Life360-UUID des Mitglieds ist.
 
-| Zustand                         | Typ                  | Beschreibung                                    |
-| ------------------------------- | -------------------- | ----------------------------------------------- |
-| `people.<id>.avatar`            | text.url             | URL des Profilbilds                             |
-| `people.<id>.battery`           | value.battery        | Akkustand in %                                  |
-| `people.<id>.createdAt`         | Datum                | Erstellungsdatum des Kontos                     |
-| `people.<id>.disconnected`      | Indikator            | App ist ausdrücklich getrennt                   |
-| `people.<id>.firstName`         | Text                 | Vorname                                         |
-| `people.<id>.gps-coordinates`   | value.gps            | GPS-Position als JSON `{"lat":..,"lng":..}`     |
-| `people.<id>.id`                | Text                 | Life360-Mitglieds-UUID                          |
-| `people.<id>.isConnected`       | Indikator.Erreichbar | App ist verbunden und erreichbar                |
-| `people.<id>.isSharingLocation` | Indikator            | Standortfreigabe ist aktiv                      |
-| `people.<id>.lastName`          | Text                 | Nachname                                        |
-| `people.<id>.lastPositionAt`    | Datum                | Zeitstempel der letzten Positionsaktualisierung |
-| `people.<id>.latitude`          | value.gps.latitude   | Aktueller Breitengrad                           |
-| `people.<id>.locationName`      | Text                 | Aktueller Ortsname (z. B. `Home`)               |
-| `people.<id>.longitude`         | value.gps.longitude  | Aktueller Längengrad                            |
-| `people.<id>.status`            | Text                 | Verbindungsstatus (z. B. `Ok`)                  |
-| `people.<id>.timestamp`         | Datum                | Zeitstempel der letzten Datenaktualisierung     |
-| `people.<id>.urlMap`            | text.url             | OpenStreetMap-Link zur aktuellen Position       |
-| `people.<id>.urlMapIframe`      | text.url             | Google-Maps-einbettbare URL                     |
-| `people.<id>.urlMapOsmIframe`   | text.url             | OpenStreetMap-einbettbare URL (iFrame)          |
+| Zustand                         | Typ                           | Beschreibung                                           |
+| ------------------------------- | ----------------------------- | ------------------------------------------------------ |
+| `people.<id>.avatar`            | text.url                      | URL des Profilbilds                                    |
+| `people.<id>.battery`           | value.battery                 | Akkustand in %                                         |
+| `people.<id>.createdAt`         | Datum                         | Erstellungsdatum des Kontos                            |
+| `people.<id>.disconnected`      | Indikator                     | App ist ausdrücklich getrennt                          |
+| `people.<id>.firstName`         | Text                          | Vorname                                                |
+| `people.<id>.gps-coordinates`   | value.gps                     | GPS-Position als JSON `{"lat":..,"lng":..}`            |
+| `people.<id>.id`                | Text                          | Life360-Mitglieds-UUID                                 |
+| `people.<id>.isConnected`       | Indikator.Erreichbar          | App ist verbunden und erreichbar                       |
+| `people.<id>.isSharingLocation` | Indikator                     | Standortfreigabe ist aktiv                             |
+| `people.<id>.lastName`          | Text                          | Nachname                                               |
+| `people.<id>.lastPositionAt`    | Datum                         | Zeitstempel der letzten Positionsaktualisierung        |
+| `people.<id>.latitude`          | value.gps.latitude            | Aktueller Breitengrad                                  |
+| `people.<id>.locationName`      | Text                          | Aktueller Ortsname (z. B. `Home`)                      |
+| `people.<id>.longitude`         | value.gps.longitude           | Aktueller Längengrad                                   |
+| `people.<id>.status`            | Text                          | Verbindungsstatus (z. B. `Ok`)                         |
+| `people.<id>.timestamp`         | Datum                         | Zeitstempel der letzten Datenaktualisierung            |
+| `people.<id>.unreachable`       | indicator.maintenance.unreach | App ist nicht erreichbar (Umkehrung von `isConnected`) |
+| `people.<id>.urlMap`            | text.url                      | OpenStreetMap-Link zur aktuellen Position              |
+| `people.<id>.urlMapIframe`      | text.url                      | Google-Maps-einbettbare URL                            |
+| `people.<id>.urlMapOsmIframe`   | text.url                      | OpenStreetMap-einbettbare URL (iFrame)                 |
 
 > **Hinweis:** `isConnected` gibt an, ob die Life360-App erreichbar ist, während `disconnected` einen ausdrücklichen Trennungszustand anzeigt. Beide können während eines Verbindungsverlusts gleichzeitig `false` sein.
 
@@ -233,7 +234,7 @@ Das URL-Format lautet:
 
 > **Hinweis:** Die Tracker-Karten werden vom [ioBroker-Web-Adapter](https://github.com/ioBroker/ioBroker.web) bereitgestellt. Stellen Sie sicher, dass er installiert und gestartet ist. Der Datenpunkt `urlLocal` wird automatisch aus der IP-Adresse des Servers und dem Port des Web-Adapters (Standard: 8082) gebildet.
 >
-> Die erzeugten HTML-, CSS- und JS-Dateien werden im ioBroker-Dateisystem gespeichert und können unter **Admin → Dateien → `life360ng.<instance>/tracker/` ** eingesehen werden.
+> Die generierten HTML-, CSS- und JS-Dateien werden im Dateisystem von ioBroker gespeichert und können unter **Admin → Dateien → `life360ng.<instance>/tracker/` ** eingesehen werden.
 
 #### Funktionen der Karte
 
@@ -318,6 +319,13 @@ Dieses Repository enthält Optimierungen und weitere Entwicklungen.<br>
 Hinweis: Das ursprüngliche [Repository](https://github.com/MiGoller/ioBroker.life360) ist archiviert und wird nicht mehr gepflegt.
 
 ## Changelog
+
+<!--
+    ### **WORK IN PROGRESS**
+-->
+### 1.14.0 (2026-12-14)
+- (skvarel) Add `people.<id>.unreachable` (role `indicator.maintenance.unreach`, inverse of `isConnected`) for typedetector/vis/iot compatibility (#55)
+
 ### 1.13.0 (2026-12-02)
 - (skvarel) Tracker map design: optional datapoints for page background, header background and header divider (theme switching, e.g. inventwo widgets; accepts hex and rgb/rgba)
 
@@ -330,10 +338,6 @@ Hinweis: Das ursprüngliche [Repository](https://github.com/MiGoller/ioBroker.li
 
 ### 1.11.9 (2026-11-18)
 - (skvarel) Skip Life360 places API calls when places processing is disabled; refresh circles less often in that case (60 min); persist circle IDs across restarts and still fetch members if /circles is rate-limited (fixes #48 follow-ups)
-
-### 1.11.8 (2026-11-15)
-- (skvarel) Reduce Life360 API load: refresh circles/places at most every 15 minutes and fetch member locations every poll; after a Cloudflare 429 keep a 4× poll interval for 60 minutes instead of returning to full rate immediately (helps with frequent HTTP 429 / error 1015)
-- (skvarel) Updated @iobroker/testing dependency from 6.3.0 to 6.3.2
 
 ## License
 

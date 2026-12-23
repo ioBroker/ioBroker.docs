@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.bee/README.md
 title: ioBroker.bee
-hash: 0U4sZZAUrRPnm1XtemNnZV9bw03gNOXzOLkQbQcKRXQ=
+hash: jNmNOoV6525qxTDYneg9rWIe0I1NlSnro29M197vvGg=
 ---
 ![Логотип](../../../en/adapterref/iobroker.bee/admin/bee.svg)
 
@@ -103,6 +103,14 @@ MCP-сервер запускается с первым запросом и ос
 - Файлы журналов: агент перечисляет файлы в каталогах файловых транспортов `iobroker.json` (`iobroker-data/iobroker.json`, найденных так, как их находит js-controller; без файлового транспорта `log` ниже каталога ioBroker; только `*.log` и `*.gz`, без символических ссылок вроде `iobroker.current.log`), и по запросу загружает один из них на свой сервер, сжатый gzip (файл `.gz` загружается как есть), с одноразовым тикетом запроса и не более 50 МБ в сжатом виде. URL загрузки должен принадлежать серверу регистрации или брокеру. Это работает и во время задания, по одной загрузке за раз.
 - Настройка экземпляра (команда `config`, начиная с 0.12.0): для случаев, когда администратор работает слишком медленно. Портал считывает объект экземпляра один раз (без `ts`, `from` и `user`) и сохраняет его; пользователь редактирует его там, и обратно возвращаются только изменения, каждое с тем значением, которое видел портал. Агент отклоняет все изменения, если одно из этих значений уже не совпадает с тем, что есть на устройстве, или если изменение выходит за пределы `common` и `native`, либо касается имени, версии или источника экземпляра. Секреты (`encryptedNative` и `protectedNative`, в том числе в таблицах) никогда не покидают устройство: портал получает маску, которая указывает, где находится секрет, а маска, вернувшаяся обратно, снова становится сохраненным секретом, даже если её строка в таблице переместилась. Новое значение `encryptedNative` шифруется системным секретом, так же как это делает администратор. Агент читает объект через представление экземпляров, поскольку `getForeignObject` исключает `protectedNative`, а запись такого объекта удалила бы секреты. js-controller перезапускает экземпляр после записи. Настройки самого `bee` являются согласием владельца: портал может их читать, но никогда не изменять. Чтение возможно и во время задания; запись - нет, и одновременно выполняется только одна команда.
 
+### Репозиторий поставщика
+
+Начиная с версии 0.13.0. Если портал включает его для группы системы, агент добавляет репозиторий адаптера поставщика в настройки системы ioBroker:
+
+- Это первая строка репозиториев в admin, и она активна. В `common.activeRepo` она последняя, потому что js-controller объединяет активные репозитории в этом порядке, и последний выигрывает: версии поставщика имеют приоритет над версиями stable и beta, а адаптеры, которые есть только там, остаются видимыми. Первый активный репозиторий также определяет автоматические обновления адаптеров, поэтому они остаются такими, какими были.
+- Если кто-то перемещает, удаляет или деактивирует эту строку, агент восстанавливает её, но не более 20 раз в час и не во время аварийной остановки.
+- Строка, которую владелец создал для того же адреса, используется и никогда не удаляется. Строка агента удаляется, когда портал его выключает; если она была единственной активной, активным становится stable.
+
 ### Медленные каналы связи: частые измерения, редкая отправка
 
 Начиная с 0.12.0. В портале менеджер парка задает для каждого актива способ подключения (_Verbindungsart_: обычный, мобильная связь, радио) и, соответственно, how часто агент измеряет каждую группу значений и как часто их отправляет; портал предлагает значения для каждого типа, и их можно изменить. Они поступают вместе с желаемым состоянием. Без них агент работает как прежде: heartbeat с интервалом экземпляра (вкладка _Advanced_), без выборок.
@@ -186,10 +194,11 @@ npm test          # unit tests of planner, preflight and diff
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.13.0 (2026-12-21)
 
 - Offline update from a USB stick: the agent finds a signed folder of the fleet management (mounting the stick read-only if needed), copies what the system needs and runs the update from a local package source, also of Node.js and js-controller; over radio the stick releases the waiting profile
 - Updates of the operating system from a USB stick: the inventory reports the Debian packages, holds and apt sources (once, then only changes); the job installs the newer packages of the stick right after the backup with `apt-get full-upgrade` from the source of the stick alone, after a simulation (nothing is removed, nothing changes if a package is missing), and restarts the system after the job for a new kernel if the stick allows it
+- Vendor repository: if the portal switches it on for the group, the agent keeps the repository of the vendor as the first row of the repositories in admin, active and with priority over stable and beta, and removes it again when it is switched off
 
 ### 0.12.0 (2026-12-06)
 
@@ -219,10 +228,6 @@ npm test          # unit tests of planner, preflight and diff
 ### 0.7.0 (2026-11-28)
 
 - Fleet backup: once a day `iobroker backup`, encrypted on the device and uploaded straight into the storage of the fleet management, only when the configuration changed (hash of objects, `iobroker.json` and files, without states); a current fleet backup counts as backup outside the device for the Node.js update
-
-### 0.6.0 (2026-11-27)
-
-- Web interfaces in the network: a table of name and `IP:port` in the tab *Remote access*; the fleet management opens each device by its name in the browser, through the tunnel, and only the addresses of this table (private addresses or this system)
 
 ## License
 

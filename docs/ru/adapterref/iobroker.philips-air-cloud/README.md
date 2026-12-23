@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.philips-air-cloud/README.md
 title: ioBroker.philips-air-cloud
-hash: wycQ1I5GSlL/KNY/SFnvuzfo2B8GR1njhIfzXEpufbk=
+hash: blIfmV83m/9oZzpgPAGCRCcOGSKVb+waaETjkPLO41A=
 ---
 ![Логотип](../../../en/adapterref/iobroker.philips-air-cloud/admin/philips-air.png)
 
@@ -73,12 +73,17 @@ Cloud поддерживает несколько устройств аккау�
 | ----------------------------------------------------------------------------------------------------- | ----------------- |
 | AC2889 и другие классические очистители, например, AC1214, AC2729, AC2939, AC3059, AC3829 или AC4236. | `AC2889`          |
 | AC3221                                                                                                | `AC3221`          |
+| AC3421/13 2-в-1 очиститель/увлажнитель                                                                | `AC3421`          |
 | AC3737/10 2-в-1 очиститель/увлажнитель воздуха                                                        | `AC3737`          |
 | Напольный вентилятор CX3550/01                                                                        | `CX3550`          |
 | башенный вентилятор CX7550/01                                                                         | `CX7550`          |
 | Что-нибудь еще, или если вы не уверены?                                                               | `Generic`         |
 
-Все классические очистители воздуха выдают одни и те же простые сигналы (`pwr`, `om`, `mode` и так далее), поэтому одна запись охватывает все семейство. На данный момент подтверждено на реальном оборудовании: AC2729, AC2889, AC3221, AC3829, AC4236/14, CX3550/01 и CX7550/01. `AC3737` Запись была создана на основе полного кадра состояния AC3737/10 (GitHub #407), а затем подтверждена на этом устройстве: показания совпадают с данными приложения, и устройство выполнило операцию записи режима и целевого значения влажности из ioBroker. Два замечания, касающиеся этой модели «2 в 1»: назначены все три пары фильтров, но не так, как в других моделях нового поколения — пара 4800 ч здесь относится к фильтру увлажнителя (фитилю), а пара 2400 ч — к воздушному фильтру. `hepaFilter*`), оба показателя подтвердились, судя по процентам, отображаемым приложением. `status.waterTankPresent` На самом деле это означает «бак установлен»: бак находится внутри, но пуст, и остается на месте. `true`, пока `device.error` переключается на `no water`.
+Классические очистители сообщают одни и те же простые ключи (`pwr`, `om`, `mode` и так далее), поэтому одна запись охватывает всё семейство. На реальном оборудовании подтверждены пока следующие модели: AC2729, AC2889, AC3221, AC3421/13, AC3829, AC4236/14, CX3550/01 и CX7550/01. Запись `AC3737` была составлена по полному кадру состояния AC3737/10 (GitHub #407) и затем подтверждена на этом устройстве: показания совпадают с приложением, а запись режима и целевой влажности из ioBroker устройство выполнило. Две особенности именно этого 2-в-1: все три пары фильтров назначены, но не так, как это сделано у других моделей нового поколения. Пара на 4800 ч здесь - фильтр увлажнителя (фитиль), а пара на 2400 ч - воздушный фильтр (`hepaFilter*`); оба назначения подтверждены по процентам, которые показывает приложение. Кроме того, `status.waterTankPresent` действительно означает "резервуар установлен": при установленном, но пустом резервуаре значение остаётся `true`, а при `device.error` оно переключается на `no water`.
+
+Запись `AC3421` получена таким же образом от AC3421/13 (GitHub #423) и подтверждена на этом устройстве: он сообщает те же регистры, что и AC3221, а сверх них - записываемую целевую влажность (40 - 70 %) и третью пару фильтров. При сравнении двух 2-в-1 моделей учитывайте время работы фильтров: они сообщают _одни и те же_ пары регистров с переставленным смыслом. `D05212/D05213` - это элемент увлажнения у AC3421/13 (2400 ч), но HEPA-фильтр у AC3737/10 (2400 ч), а `D05408/D0540E` - HEPA-фильтр у AC3421/13 (9600 ч), но элемент увлажнения у AC3737/10 (4800 ч). Оба назначения сверены с процентами, которые приложение показывает для каждого устройства, поэтому названия фильтров относятся к таблице для конкретной модели, а не к общей.
+
+Здесь возникает вопрос с названиями: `preFilterCleanInHours` отсчитывает 720 ч (30 дней) до следующей очистки предварительного фильтра, но приложение вообще не показывает отдельный предварительный фильтр. На AC3421/13 очистка указана под воздушным фильтром, рядом с оставшимся ресурсом этого фильтра. Так получается потому, что предварительный фильтр - это _слой_ фильтра FY3400, а не самостоятельная деталь. Philips разделяет эти понятия так же, как и адаптер: слой предварительного фильтра - это та часть, которую вы чистите (под краном или пылесосом), тогда как сам фильтр не моется и подлежит замене. Поэтому `preFilter*` - это напоминание об очистке, а `hepaFilter*` - срок службы, даже если приложение показывает оба под одним заголовком.
 
 Номер модели сам по себе ничего не говорит о наборе регистров: AC4236/14 имеет более высокий номер, чем AC3221, но это классическое устройство, и для его работы требуется... `AC2889` Выберите запись, которая соответствует ключам, отображаемым вашим устройством, а не ту, которая наиболее близка по названию.
 
@@ -106,6 +111,15 @@ Cloud поддерживает несколько устройств аккау�
 Благодарим [GermanBluefox](https://github.com/GermanBluefox) за оригинальный адаптер, а также [tt-tom17](https://github.com/tt-tom17), [ioBroker Community Adapters](https://github.com/iobroker-community-adapters) и [участников upstream-проекта](https://github.com/iobroker-community-adapters/ioBroker.philips-air/graphs/contributors) за поддержку и улучшение кода, на котором основан этот форк.
 
 ## Changelog
+### 2.6.0 (2026-12-14)
+- (tt-tom17) Added local AC3421/13 support with a writable humidity target (40–70%), five fan speeds and model-specific filter assignments. Numeric states now include configured minimum, maximum and step values.
+- (tt-tom17) AC3221, AC3421 and AC3737 now show combined device warnings in plain text. Cloud devices retain their numeric `statusBits` state.
+- (GermanBluefox, tt-tom17, reloxx13) Local and cloud controls now warn when the device keeps reporting a different value after a command. HTTP devices poll again within two seconds.
+- (reloxx13) Added a per-device `info.unreachable` indicator for cloud devices. It mirrors the inverse of `info.connection` so existing dashboards and scripts keep working.
+- (reloxx13) Short cloud MQTT outages now log at debug level. Longer outages trigger one warning after 60 seconds and a recovery message. Failed initial reads are retried once and reported together.
+- (dependabot) Updated nine transitive dependencies, including @grpc/grpc-js, adm-zip and node-forge.
+- (reloxx13) Raised the minimum @iobroker/testing version to 6.3.5 for integration tests with js-controller 8.
+
 ### 2.5.6 (2026-11-25)
 - (reloxx13) Clarified Philips Air+ setup and capabilities in the README and credited upstream contributors.
 - (dependabot) Updated the transitive development dependency fast-uri to 3.1.9.

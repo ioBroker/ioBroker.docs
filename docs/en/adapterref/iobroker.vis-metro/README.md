@@ -47,6 +47,11 @@ Every widget with its settings and pictures: [English](/#/docs/adapterref/iobrok
     ### __WORK IN PROGRESS__
 -->
 ## Changelog
+### 1.3.1 (2026-12-20)
+* (GermanBluefox) Removed the dependency on vis, the adapter works with vis or vis-2 (#86)
+* (GermanBluefox) Fixed the adapter metadata reported by the repository checker: mode, localLinks, translations, license and release-script versions (#86)
+* (GermanBluefox) The adapter can no longer be installed from GitHub, because the vis-2 widgets have to be built first. Install it from npm
+
 ### 1.3.0 (2026-12-02)
 * (bluefox) All widgets were ported to vis-2 as React widgets; vis-2 uses them instead of the vis-1 widgets, and
   projects keep working unchanged
@@ -68,9 +73,6 @@ Every widget with its settings and pictures: [English](/#/docs/adapterref/iobrok
 ### 1.1.1 (2017-05-27)
 * (mctom) 2 Widgets added
 * (buanet) fix tplMetroTileStateNumber
-
-### 1.1.0 (2016-11-12)
-* (bluefox) Support of new concept by vis
 
 ## License
  Copyright (c) 2013-2026 hobbyquaker https://github.com/hobbyquaker, bluefox https://github.com/GermanBluefox

@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.philips-tv/README.md
 title: ioBroker.philips-tv
-hash: 25mnmVxmaTVYryzUCgYIUilKV6zsHE0mzZOP6ZWGUbQ=
+hash: de/08ij8ahqO+2SK0DQ0DDuaS3iFc9re1YVK+grHHeI=
 ---
 ![Logo](../../../en/adapterref/iobroker.philips-tv/admin/philips-tv.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.philips-tv.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.philips-tv.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/philips-tv-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/philips-tv-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/philips-tv-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.philips-tv.png?downloads=true)
-![Test und Freigabe](https://github.com/AlCalzone/ioBroker.philips-tv/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/iobroker-community-adapters/ioBroker.philips-tv/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.philips-tv
 
@@ -24,11 +24,27 @@ Adapter zur Steuerung von Philips-Fernsehern über das Netzwerk
 
 Die Entwickler dieses Moduls stehen in keiner Verbindung zu Koninklijke Philips NV oder deren Tochtergesellschaften, Logos oder Marken und werden von diesen auch nicht unterstützt.
 
+## Credits
+
+Dieser Adapter wäre ohne die großartige Arbeit von @AlCalzone (<https://github.com/alcalzone>) nicht möglich gewesen, der die früheren Versionen dieses Adapters erstellt hat.
+
 ## Changelog
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.0.0 (2026-12-16)
+- (bluefox) The build toolchain was modernized: TypeScript 6, ESLint 9 with `@iobroker/eslint-config`, `@iobroker/testing` without chai
+- (bluefox) The configuration dialog is responsive now and uses translation files (added Ukrainian)
+- (bluefox) After submitting the PIN, the configuration dialog takes over the credentials and asks to save, so an IP address that was not saved yet is no longer lost (#446)
+- (bluefox) Errors of the pairing were answered twice to the configuration dialog
+- (bluefox) TVs without power state endpoint (e.g. API v1) no longer log an error on every poll, they count as on while the API answers (#433, #456)
+- (bluefox) HTTP errors of the TV are logged as short message with status and URL instead of the whole response
+- (copilot) Adapter requires js-controller >= 7.2.5 now
+- (copilot) Adapter requires admin >= 8.3.5 now
+- (copilot) Adapter requires Node.js >= 22.19.0 now
+- (mcm1957) Adapter has been migrated to iobroker-community-adapters organisation
+
 ### 0.5.4 (2024-07-29)
 * (foxriver76) fixed the pairing process due to changes in json config
 * (foxriver76) stability improvements
@@ -43,42 +59,10 @@ Please delete `customAmbilightCommand` manually
 ### 0.5.1 (2022-10-17)
 * (foxriver76) fix `ESOCKETTIMEDOUT` on post requests
 
-### 0.5.0 (2022-10-17)
-* (foxriver76) added new state `hdmiInput` without relying on Google Assistant
-
-### 0.4.5 (2022-10-06)
-* (foxriver76) fixed communication with API
-
-### 0.4.4 (2022-10-06)
-* (foxriver76) fix build
-
-### 0.4.3 (2022-10-06)
-* (foxriver76) try to fix `ESOCKETTIMEDOUT`
-
-### 0.4.0 (2022-09-17)
-* (foxriver76) marked state definitions of launch commands to be read-only
-* (foxriver76) we now use the real device name for the device object
-* (foxriver76) workaround to switch hdmi input via Google Assistant
-
-### 0.3.2 (2022-09-17)
-* (foxriver76) corrected button `PlayPause` to lowercase `playPause`
-
-### 0.3.1 (2022-09-16)
-* (foxriver76) added admin v5 dependency
-
-### 0.3.0 (2022-09-12)
-* (foxriver76) adapter rework to support Android and JointSpace V6 API
-* __BREAKING__: Please use the adapter config to configure this instance properly
-
-### 0.2.0
-* (AlCalzone) Support sending key presses
-
-### 0.1.0
-* (AlCalzone) Initial release
-
 ## License
 MIT License
 
+Copyright (c) 2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
 Copyright (c) 2022 Moritz Heusinger <moritz.heusinger@gmail.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

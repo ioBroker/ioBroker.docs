@@ -222,6 +222,16 @@ Leave it off if you only want to read data.
 
 ## Troubleshooting
 
+### Health page in admin
+
+Admin 8.4.0 and later have a page "Health" that asks adapters for their problems. The adapter lists there what is wrong right now, from its last poll and without an extra request to the inverter:
+
+* a missing or unusable inverter IP address in the instance settings, with the reason (area "Configuration");
+* an active inverter fault from `RunningData.ErrorMessage`, by the names in `RunningData.ErrorMessageActive` (area "Devices"). While `RunningData.WorkMode` is off-grid, the missing grid ("Utility Loss") is the operating mode and is not reported;
+* an active battery alarm from `BMSInfo.ErrorCode`, by the names in `BMSInfo.ErrorCodeActive` (area "Devices").
+
+All of them are errors, so admin also raises its notification about new errors. An entry goes away by itself once the problem is gone. While the inverter does not answer, the adapter reports no faults, as its values may be old; admin itself reports the lost connection. Older admin versions do not ask, and nothing changes there.
+
 ### Inverter not found or not reachable
 
 The adapter talks to the inverter directly, without the GoodWe cloud: over UDP port 8899, or over Modbus TCP on port 502 when `transport` is `tcp`. If the search finds nothing or the IP check fails, go through these points:
@@ -253,8 +263,10 @@ Recurring `retry` messages on debug level mean single UDP answers are getting lo
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.5.0 (2026-12-19)
 - Modbus TCP is no longer marked as experimental: users have confirmed it on the WiFi/LAN dongle 2.0 (#59).
+- A missing or unusable inverter address, active inverter faults and battery alarms show on the page "Health" of admin 8.4.0 and later.
+- An unusable inverter address is logged as an error with the reason, no longer as a missing address.
 
 ### 1.4.0 (2026-11-26)
 - The battery discharge current can be written when inverter control is on, so a script can restore a lower limit after a reboot of the inverter (#60).
@@ -286,11 +298,6 @@ Recurring `retry` messages on debug level mean single UDP answers are getting lo
 - The network discovery scans at most four subnets, starting with the one of the configured inverter address. Container bridges and VPN adapters no longer turn a scan into thousands of probes.
 - A register the inverter rejects is reported as a Modbus exception right away instead of running into the full timeout of every retry.
 - Reworked the poll cycle to cut the UDP traffic to the inverter. `pollCycle` now means the interval of the live data (`RunningData`, `ExtComData`, `BMSInfo`) and accepts values from 2 seconds, where it started at 10 before. The optional register groups other than the settings no longer run all at once every cycle but share one slot that is served round robin roughly every 30 seconds, and the static `DeviceInfo` is read once per connection instead of every cycle. With the default settings this is 32 register requests per minute instead of 54, and every request that is not sent is one whose answer cannot get lost. The small `BMSInfo` read now goes first in every cycle, because the first request after the idle gap loses the most answers.
-
-### 1.1.3 (2026-08-28)
-- Fixed the adapter crashing with `Cannot read properties of undefined (reading 'debug')`: the logger is now read when it is used instead of being captured before the adapter assigned it.
-- Fixed the adapter staying offline after a single lost UDP answer. The socket is rebound after a timeout, so a late answer can no longer be mistaken for the answer of the next register group.
-- The first failed reconnect is logged as a warning again, so an adapter that turned yellow no longer stays silent.
 
 ## License
 MIT License

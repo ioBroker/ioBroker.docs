@@ -4,22 +4,22 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.schlueter-thermostat/README.md
 title: ioBroker.schlueter-thermostat
-hash: KU2dcFVfQywWE9ekaB76wadKND4ImSnQmaGVDHrsSjo=
+hash: i4+Ib1DEE0Z082uZC4nBmhN741VTNxRntigR5MSbQJM=
 ---
 # ioBroker.schlueter-thermostat
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.schlueter-thermostat.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.schlueter-thermostat.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/schlueter-thermostat-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/schlueter-thermostat-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/schlueter-thermostat-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.schlueter-thermostat.png?downloads=true)
 ![ioBroker](https://img.shields.io/badge/ioBroker-Adapter-blue)
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22-green)
 ![Lizenz](https://img.shields.io/badge/License-MIT-lightgrey)
-![Test und Freigabe](https://github.com/patricknitsch/ioBroker.schlueter-thermostat/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/patricknitsch/ioBroker.schlueter-thermostat/workflows/Test%20and%20Release/badge.svg)
 ![Cloud-Architektur](https://img.shields.io/badge/Architecture-Cloud%20API%20Bridge-blue?style=for-the-badge&logo=cloudflare)
-![Konzept anwenden](https://img.shields.io/badge/Control-Apply%20Based-green?style=for-the-badge)
-![Modusunterstützung](https://img.shields.io/badge/Modes-Schedule%20|%20Comfort%20|%20Manual%20|%20Boost%20|%20Eco%20|%20Frost%20Protection%20|%20Vacation-orange?style=for-the-badge)
+![Apply Concept](https://img.shields.io/badge/Control-Apply%20Based-green?style=for-the-badge)
+![Modus-Unterstützung](https://img.shields.io/badge/Modes-Schedule%20|%20Comfort%20|%20Manual%20|%20Boost%20|%20Eco%20|%20Frost%20Protection%20|%20Vacation-orange?style=for-the-badge)
 
 ---
 
@@ -27,33 +27,36 @@ hash: KU2dcFVfQywWE9ekaB76wadKND4ImSnQmaGVDHrsSjo=
 
 ## 🌍 Übersicht
 
-<img align="left" src="admin/schlueter-thermostat.jpg" alt="image" width="128" /><p> Dieser Adapter integriert<strong> Schlüter / OJ Microline OWD5 Thermostate</strong> über den ioBroker<strong> offizielle Cloud-APIs</strong> Die
+<img align="left" src="admin/schlueter-thermostat.jpg" alt="image" width="128" /><p>
+Dieser Adapter bindet <strong>Schlüter / OJ Microline OWD5 Thermostate</strong> über die <strong>offiziellen Cloud-APIs</strong> in ioBroker ein.
 
-Es basiert auf der HA-Integration von @robbinjanssen. Weitere Informationen finden Sie in der Dokumentation.
+Er basiert auf der HA-Integration von @robbinjanssen. Weitere Informationen finden Sie in der Dokumentation.
 
-> Funktioniert sofort über die Cloud. Optionale **lokale Steuerung (in der Testphase)** : Der Adapter kann als Gerätegateway für die Thermostate in Ihrem LAN fungieren (Relay- oder lokaler Modus) – siehe Dokumentation.
+> Funktioniert nach der Installation direkt über die Cloud. Optional ist eine **lokale Steuerung** möglich: Der Adapter kann als Geräte-Gateway der Thermostate in Ihrem LAN fungieren (Relay- oder reiner Lokalbetrieb) - siehe Dokumentation.
 
 ##
 
-## 🚀 So geht's los
+## 🚀 Erste Schritte
 
 1. Adapter in ioBroker installieren
-2. Konfiguration der offenen Instanz
-3. Eingeben:
+2. Instanzkonfiguration öffnen
+3. Geben Sie ein:
 
-| Einstellung      | Beschreibung                                          |
-| ---------------- | ----------------------------------------------------- |
-| Benutzername     | Ihr Schlüter/OJ Cloud-Login                           |
-| Passwort         | Cloud-Passwort                                        |
-| API-Schlüssel    | Folgendes funktioniert in den meisten Fällen.         |
-| Kunden-ID        | Gefunden in den Thermostatinformationen (Standard: 3) |
-| Umfrageintervall | Standardwert: 60 Sekunden                             |
+| Einstellung      | Beschreibung                                                                   |
+| ---------------- | ------------------------------------------------------------------------------ |
+| Passwort         | Login Ihrer App                                                                |
+| Passwort         | Passwort Ihrer App                                                             |
+| OWD5-URL         | Abhängig von der App (Schlüter, OJ Microline, SWATT, Microtemp)                |
+| Kunden-ID        | Abhängig von der App (Schlüter: 3, OJ Microline: 1, SWATT: 99, Microtemp: 111) |
+| API-Schlüssel    | Der Standardwert funktioniert für alle WD5-Apps                                |
+| Umfrageintervall | Standardwert: 60 Sekunden                                                      |
 
-4. Adapter speichern und starten
+4. Speichern und Adapter starten
 
-Optionale lokale Steuerung (in der Testphase, für Benutzer mit DNS-Kenntnissen): siehe Dokumentation, Abschnitt _Lokale Steuerung_ .
+Optionale lokale Steuerung (für Nutzer, die sich mit DNS auskennen): siehe Dokumentation, Abschnitt _Lokale Steuerung_.
 
-Für den API-Schlüssel können Sie Folgendes versuchen: `f219aab4-9ac0-4343-8422-b72203e2fac9` Diesen Schlüssel finden Sie im Forum: `https://community.home-assistant.io/t/mwd5-wifi-thermostat-oj-electronics-microtemp/445601` Es sieht also nach einem globalen Schlüssel aus.
+Für den API-Key können Sie folgenden Wert ausprobieren: `f219aab4-9ac0-4343-8422-b72203e2fac9`.
+Diesen Key finden Sie im Forum: `https://community.home-assistant.io/t/mwd5-wifi-thermostat-oj-electronics-microtemp/445601`. Er sieht wie ein globaler Key aus.
 
 ##
 
@@ -65,9 +68,9 @@ Für den API-Schlüssel können Sie Folgendes versuchen: `f219aab4-9ac0-4343-842
 
 ##
 
-## Überblick über die kompakte Architektur
+## Kompakte Architekturübersicht
 
-### Architektur-Abzeichen
+### Architektur-Badges
 
 ![Lokale Steuerung](https://img.shields.io/badge/Local-Relay%20|%20Local%20only%20\(in%20testing\)-brightgreen?style=for-the-badge)
 
@@ -82,7 +85,7 @@ flowchart LR
   ADP -->|write| OCD5[OCD5 Cloud]
   OCD5 --> TH[Thermostat]
 
-  TH -->|DNS redirect, port 9513| GW[Local gateway - in testing]
+  TH -->|DNS redirect, port 9513 / 9533| GW[Local gateway]
   GW --> ADP
   GW -.->|relay| VG[Vendor device gateway]
 
@@ -91,7 +94,7 @@ flowchart LR
   OBJ --> AP[Apply Controls]
 ```
 
-### Interner Durchfluss (Mini)
+### Interner Ablauf (Mini)
 
 ```mermaid
 flowchart TB
@@ -112,10 +115,10 @@ flowchart TB
 
 ##
 
-## 📌 Notizen
+## 📌 Hinweise
 
-- Entwickelt und getestet mit einem einzigen Thermostat
-- Umgebungen mit mehreren Geräten werden unterstützt, Feedback ist jedoch willkommen.
+- Entwickelt und getestet mit einem einzelnen Thermostat
+- Umgebungen mit mehreren Geräten werden unterstützt, Rückmeldungen sind willkommen
 
 ##
 
@@ -125,37 +128,31 @@ flowchart TB
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### 0.9.0 (2026-11-19)
+### 0.12.1 (2026-12-18)
+* (patricknitsch) The adapter no longer reads `process.env` (repository checker E5049, compact mode): the one-time warning about `HTTPS_PROXY` without `NODE_USE_ENV_PROXY=1` is removed; the proxy hint stays in the documentation
 
-- (patricknitsch) Web component `iob-schlueter-thermostat-card` (ioBroker web-components): thermostat card in the look of the Device Manager with temperatures, status and controls, usable in vis-2, devices, admin and other hosts
-- (patricknitsch) Update Dependencies
+### 0.12.0 (2026-12-17)
+* (patricknitsch) The system health of admin shows what only the adapter knows: incomplete or rejected cloud login, local gateway not running, relay without vendor gateway, no thermostat at the local gateway and thermostats sent here by a stale DNS record (message `getHealth`, common.supportedMessages.health)
+* (patricknitsch) The objects tab of admin shows that the notifications use the Synology Chat state, also while the instance is stopped (message `getStateUsages`, common.supportedMessages.stateUsages and common.stateUsagesCollector)
 
-### 0.8.0 (2026-11-14)
+### 0.11.0 (2026-12-14)
+* (patricknitsch) Documentation: OWD5 URL, customer ID and device gateway (hostname, port) for each app / region (Schlüter, OJ Microline, SWATT, Microtemp, WG4 North America)
+* (patricknitsch) Thermostats going offline / online, lost or restored local connections, cloud connection loss and local control warnings are shown in the ioBroker notifications (bell in the admin, forwarded by notification-manager); can be switched off in the settings
+* (patricknitsch) Settings `apiKey` and `localUpstreamPin` renamed to `appKey` and `localUpstreamFingerprint` (values are public, not secrets); existing values are migrated automatically on the first start
+* (patricknitsch) Removed the "in testing" notes of local control from the settings, the log and the documentation
+* (patricknitsch) Cloud requests use the built-in `fetch` of Node.js instead of axios (one dependency less). Behind a proxy, set `NODE_USE_ENV_PROXY=1` in addition to `HTTPS_PROXY` (Node.js 22.21+ / 24+); the adapter warns if it is missing
 
-- (patricknitsch) Add Node.js 26 in test-and-release.yml
-- (patricknitsch) Update Dependencies
-- (patricknitsch) Change icon from png to jpg
-- (patricknitsch) Add experimental local control (BETA): own device gateway with relay and local-only mode, see docs
-- (patricknitsch) Remove the legacy cleanup (option "Legacy Cleanup"); no longer needed since 0.5.2
-- (patricknitsch) Docs: DNS redirect via CNAME
-- (patricknitsch) Local control: DNS check button, DNS check on start and warning when no thermostat connects
-- (patricknitsch) Device Manager: live status indicators on the cards (heating, temperatures, mode, vacation, energy, connection) and in the instance toolbar
-- (patricknitsch) Device Manager: compact single-page controls with thermostat and serial number; information tab removed
-- (patricknitsch) New state setpoint.active (setpoint of the current mode, in schedule mode of the current event), shown on the Device Manager card
-- (patricknitsch) Notifications when the local connection of a thermostat is lost / restored
-- (patricknitsch) Default customer ID is 3 for new instances
+### 0.10.2 (2026-12-10)
+* (patricknitsch) New state `unreachable` (role `indicator.maintenance.unreach`) for vis and iot, the inverse of `online`
 
-### 0.7.4 (2026-06-05)
-
-- (copilot) Fixes for Repo Checker
-
-### 0.7.3 (2026-05-25)
-
-- (copilot) Fixes for Repo Checker
-
-### 0.7.2 (2026-05-23)
-
-- (copilot) Add Icons for Notifications
+### 0.10.1 (2026-12-04)
+* (patricknitsch) Device Manager: small cards as in the Shelly adapter, every function under its own icon with a small dialog, compact info view
+* (patricknitsch) The active mode is shown in green, in the Device Manager and in the web component
+* (patricknitsch) Web component in the new design of the Device Manager card: small values, one icon per function with its own dialog, info list
+* (patricknitsch) Fix repository checker warning W5042: the web component build script moved to `scripts/` (refers to #133)
+* (patricknitsch) AI agents (MCP) can ask the adapter for help: it describes its states and how to control the thermostats
+* (patricknitsch) Updated test dependencies so that the automatic tests run again (refers to #130)
+* (@GermanBluefox) The used gateway port is reported to js-controller 8, which warns when a port is used twice
 
 **Older changelog entries can be found in CHANGELOG_OLD.md.**
 

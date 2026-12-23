@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.e3oncan/lib/data-points.md
 title: ioBroker.e3oncan
-hash: u0QcBpayislxNg1hwgqzqsofXlBnT1SB/6+J15WjZAA=
+hash: 7ikMMWOR0DWjTs0qOfwrHBw7w8I5gizFRVRzKiPCfBA=
 ---
 ![Logo](../../../../en/adapterref/iobroker.e3oncan/lib/admin/e3oncan_small.png)
 
@@ -193,7 +193,7 @@ Jeder Eintrag in `udsDidsSpecific` ist ein JSON-Objekt, das über die numerische
 
 **Schutz einer benutzerdefinierten Struktur vor dem Überschreiben (Adapter ≥ 1.0.3):**
 
-Wenn Sie die Struktur eines Varianten-Datenpunkts manuell definiert oder überprüft haben und verhindern möchten, dass der Adapter sie überschreibt, fügen Sie dem Eintrag in `udsDidsSpecific` ein `"protected": true`-Feld hinzu. Optional können Sie ein `"reason"`-Feld mit einer Freitextbeschreibung hinzufügen; dieser Text wird im Adapter-Log aufgenommen, sobald der Schutz angewendet wird.
+Wenn Sie die Struktur eines Variant-Datenpunkts manuell definiert oder überprüft haben und verhindern möchten, dass der Adapter sie überschreibt, fügen Sie dem Eintrag in `udsDidsSpecific` ein `"protected": true`-Feld hinzu. Optional können Sie ein `"reason"`-Feld mit einer Freitextbeschreibung ergänzen; dieser Text wird im Adapter-Log jedes Mal angezeigt, wenn der Schutz angewendet wird.
 
 Beispieleintrag für DID 2086:
 
@@ -217,27 +217,42 @@ Der Adapter protokolliert `Variant datapoint ... is protected by user. Update sk
 
 ## Änderungsprotokoll der Datenpunktdefinitionen
 
-### IN ARBEIT
+### v1.5.1
+
+**Gängige Datenpunkte (didsE3.json, v20261212)**
+
+- **DID 2540 `NoiseReductionSettings` **: jetzt dekodiert (vorher Rohdaten) und der Zugriff wurde auf `rw` geändert, sodass die Geräuschreduzierung wie in der App ein- und ausgeschaltet werden kann. `Release` ist der Installateurparameter 2540.0 (0: Modus deaktiviert, 1: Zeitprogramm durch den Betreiber festgelegt, 2: nur durch den Installateur). `Enabled` schaltet das Zeitprogramm ein und aus. `Level` ist die Stufe der aktiven Zeitphase (0: keine, 1: leicht reduziert, 2: maximal) und wird vom Gerät gesetzt. Schreiben Sie stets alle Felder, d. h. verwenden Sie den Zustand `json`: Das alleinige Schreiben von `Enabled` hatte bei einem Gerät ohne Fehlermeldung keine Wirkung. Siehe open3e-Diskussion #216.
+- **DIDs 1439–1445 `NoiseReductionTimeSchedule<Day>` **: jetzt dekodiert (vorher Rohdaten) als Zeitpläne mit `Start`, `Stop` und `Level`.
+- **DID 2369 `HeatPumpCompressorStatistical` **: Minimal-, Maximal- und Durchschnittsdrehzahl des Verdichters seit dem letzten Start werden dekodiert (`RpsMin`, `RpsMax`, `RpsAvg`).
+- **DIDs 2369 und 2370 `AdditionalElectricHeaterStatistical` **: `starts` und `hours` sind nun 32-Bit-Werte; ihre Namen bleiben unverändert. Die Felder `Unknown2` und `Unknown3` entfallen (bei 2369 zusätzlich `Unknown1`).
+
+Die `tree`-Objekte dieser Datenpunkte werden beim Start des Adapters neu erstellt, siehe [Was beim Start des Adapters und nach Updates passiert](#what-happens-on-adapter-start-and-after-updates).
+
+**Codecs**
+
+- Zeitwerte von Zeitplänen: Das Tagesende `24:00` wird als solches angezeigt und geschrieben. Bisher wurde es als `00:00:00` angezeigt, und beim Zurückschreiben des Zeitplans wurde es auf dem Gerät auf 0:00 geändert.
+
+### v1.5.0 (2026-12-05)
 
 **Gemeinsame Datenpunkte (didsE3.json, v20261128)**
 
-- **DIDs 631-634 `CentralHeating…CircuitName` **: generische Länge von 12 auf 40 Byte geändert, wie bei 627-630.
-- **DIDs 627-634 `CentralHeating…CircuitName` **: Zugriff geändert auf `rw`.
-- **DIDs 873 `LegionellaProtectionActivation`, 875 `LegionellaProtectionStartTime`, 876 `LegionellaProtectionWeekday` **: Zugriff geändert auf `rw` (Hygieneprogramm der ViCare-App). Siehe open3e PR #418.
+- **DIDs 631–634 `CentralHeating…CircuitName` **: generische Länge von 12 auf 40 Byte geändert, wie bei 627–630.
+- **DIDs 627–634 `CentralHeating…CircuitName` **: Zugriff geändert auf `rw`.
+- **DIDs 873 `LegionellaProtectionActivation`, 875 `LegionellaProtectionStartTime`, 876 `LegionellaProtectionWeekday` **: Zugriff geändert auf `rw` (Hygieneprogramm der ViCare-App). Siehe open3e-PR #418.
 
 **Varianten-Datenpunkte (didsE3var.json, v20261127)**
 
-- **DIDs 627-634 `CentralHeating…CircuitName` **: Die 12-Byte-Varianten von 627-630 werden durch je eine Variante mit **variabler Länge** (Länge 0) für jede der DIDs 627-634 ersetzt. Einige Geräte (z. B. Vitodens) senden den Namen des Heizkreises in der Länge des Namens plus einem abschließenden Null-Byte, und die Länge ändert sich, wenn der Name in ViCare geändert wird. Diese Namen wurden bisher als rohe `DeviceSpecific`-Datenpunkte gespeichert. Beim Start des Adapters werden bestehende Definitionen auf die neue Variante umgestellt, die `DeviceSpecific`-Zustände werden durch die benannten Zustände ersetzt. Definitionen, die mit genau der gemeinsamen Länge (40 Byte, Geräte mit fester Länge) gespeichert sind, werden stattdessen auf die gemeinsame Definition umgestellt, sodass Werte beim Schreiben aufgefüllt werden. Datenpunkte mit variabler Länge werden nicht über Service 0x77 geschrieben. Zugriff `rw`. Siehe open3e-Diskussion #415 und PR #417.
+- **DIDs 627–634 `CentralHeating…CircuitName` **: Die 12-Byte-Varianten von 627–630 wurden durch eine Variante mit **variabler Länge** (Länge 0) für jeden der DIDs 627–634 ersetzt. Einige Geräte (z. B. Vitodens) senden den Namen des Heizkreises in der Länge des Namens plus einem abschließenden Nullbyte, und die Länge ändert sich, wenn der Name in ViCare geändert wird. Diese Namen wurden bisher als Rohdatenpunkte `DeviceSpecific` gespeichert. Beim Start des Adapters werden bestehende Definitionen auf die neue Variante umgestellt, die `DeviceSpecific`-Zustände werden durch die benannten Zustände ersetzt. Definitionen, die mit exakt der gemeinsamen Länge (40 Byte, Geräte mit fester Länge) gespeichert wurden, werden stattdessen auf die gemeinsame Definition umgestellt, sodass Werte beim Schreiben aufgefüllt werden. Datenpunkte mit variabler Länge werden nicht mit Dienst 0x77 geschrieben. Zugriff `rw`. Siehe open3e-Diskussion #415 und PR #417.
 
 ### v1.4.0 (2026-11-25)
 
 **Gemeinsame Datenpunkte (didsE3.json, v20261124)**
 
-- **DID 1238 `AvailableActorSensorComponents` **: jetzt dekodiert (zuvor roh) als Liste der am Gerät verbauten Aktoren und Sensoren, angegeben durch ihre Datenpunktnummern, z. B. 381 (Zentralheizungspumpe), 1842 (Umschaltventil), 491 (Zirkulationspumpe). Die Dekodierung wurde von boonkerz in open3e-esp32 gefunden.
-- Neue **DID 3737 `AllengraSensorOutdoorUnit` ** hinzugefügt: Durchflussmenge im Heizwasserkreis, gemessen an der Außeneinheit. Einige Geräte liefern bei DID 1043 `AllengraSensor` den Wert 0 und stellen die Durchflussmenge stattdessen hier bereit; die Beschreibung von DID 1043 weist nun darauf hin.
-- Zuvor roh gelieferte **DID 2808 `InverterInternalPowerModuleTemperature` ** (Temperatursensor mit Ist-, Minimal-, Maximal-, Mittelwert und Sensorstatus) und **DID 3119 `RefrigerantCircuitFourWayValveStatistical` ** (`Count` und `Duration` in s) werden nun dekodiert, basierend auf Erkenntnissen an einer Vitocal 200-A.
-- **Einheiten:** Die Drucksensoren **318 `WaterPressureSensor`, 322 `CompressorInletPressureSensor` und 325 `CompressorOutletPressureSensor` ** zeigen nun `bar` statt `hPa` an; die Werte lagen schon immer in bar. Die Temperatursensoren **3015, 3017, 3018 und 3019** erhielten die Einheit `°C`, **2626 `MaximumPowerElectricalHeater` ** und **3384 `ElectricalActivePowerConsumptionLimitationDefaultValue` ** die Einheit `W`, das Feld `Actual` von **381 `CentralHeatingPump` ** die Einheit `%`.
-- **Schreibbarkeit:** Die Heizkennlinien der Mischerkreise 1 bis 4 (**880-883 `Mixer…CircuitCentralHeatingCurve` **) wurden von schreibgeschützt auf schreibbar geändert; eine Vitocal 250-A akzeptiert das Schreiben. Die neuen Kennzeichen werden mit dem nächsten Datenpunkt-Scan wirksam.
+- **DID 1238 `AvailableActorSensorComponents` **: jetzt dekodiert (vorher Rohdaten) als Liste der am Gerät angebrachten Aktoren und Sensoren, angegeben durch ihre Datenpunktnummern, z. B. 381 (Heizkreispumpe), 1842 (Umschaltventil), 491 (Zirkulationspumpe). Dekodierung gefunden von boonkerz in open3e-esp32.
+- Neuer **DID 3737 `AllengraSensorOutdoorUnit` ** hinzugefügt: Durchflussmenge im Heizwasserkreis, gemessen an der Außeneinheit. Einige Geräte liefern bei DID 1043 `AllengraSensor` den Wert 0 und stellen die Durchflussmenge stattdessen hier bereit; die Beschreibung von DID 1043 weist nun darauf hin.
+- Zuvor als Rohdaten vorliegende **DID 2808 `InverterInternalPowerModuleTemperature` ** (Temperatursensor mit Ist-, Minimal-, Maximal- und Durchschnittswert sowie Sensorstatus) und **DID 3119 `RefrigerantCircuitFourWayValveStatistical` ** (`Count` und `Duration` in s) sind nun dekodiert, basierend auf Erkenntnissen an einem Vitocal 200-A.
+- **Einheiten:** Die Drucksensoren **318 `WaterPressureSensor`, 322 `CompressorInletPressureSensor` und 325 `CompressorOutletPressureSensor` ** zeigen nun `bar` statt `hPa` an; die Werte waren immer in bar angegeben. Die Temperatursensoren **3015, 3017, 3018 und 3019** erhielten die Einheit `°C`, **2626 `MaximumPowerElectricalHeater` ** und **3384 `ElectricalActivePowerConsumptionLimitationDefaultValue` ** die Einheit `W`, das Feld `Actual` von **381 `CentralHeatingPump` ** die Einheit `%`.
+- **Schreibbarkeit:** Die Heizkennlinien der Mischerkreise 1 bis 4 (**880–883 `Mixer…CircuitCentralHeatingCurve` **) wurden von schreibgeschützt auf lesbar und schreibbar geändert; ein Vitocal 250-A akzeptiert das Schreiben. Die neuen Flags wirken mit dem nächsten Datenpunkt-Scan.
 
 **Aufzählungen (enums.js, v20261116)**
 
@@ -247,19 +262,19 @@ Der Adapter protokolliert `Variant datapoint ... is protected by user. Update sk
 
 - **Neue Geräte** zu den Aufzählungswerten hinzugefügt
 - **ZigBee-Geräte**: dekodiert `Hardware-Version` (zuvor roh, in **40 `ZigBee*DeviceProperty` DIDs**) und Gerät `ConnectionState` (zuvor roh, in **80 `ZigBee*DeviceCurrentValues` Definitionen**, sowohl 57- als auch 68-Byte-Varianten) mit neuer Aufzählung `ZigBeeConnectionStates`, siehe PR #402
-- ** `OpStates` **: korrigiert gemäß Issue #145 - die bisherige Dekodierung (aus einer älteren viGuide-App-Version übernommen) war im Feldtest nachweislich falsch; die neuen Werte wurden anhand zweier unabhängiger Berichte (systematische Tests von Philip-Wiege an einer Vitocal 250-A, Beobachtung des Werts 255 an ungenutzten Heizkreisen durch wangnick) und anhand der Daten der aktuellen viGuide-App gegengeprüft
-- ** `Errors` **: von 1098 auf 1351 Einträge erweitert, basierend auf dem aktuellen Fehlerkatalog der viGuide-App; zwei an den Positionen 1095/1096 falsch eingeordnete Einträge (`WallboxGeneralError`/`EebusConfigurationIncorrect`) korrigiert, die nun an ihren tatsächlichen Positionen 65533/65534 stehen, zusammen mit den zwei Sonderwerten (`ViewedErrorList`/`ErrorHasBeenConfirmed`), die dort zuvor angezeigt wurden
-- Fehlende Enum-Werte ergänzt, die beim Abgleich mit der aktuellen viGuide-App gefunden wurden: ** `GasTypes` ** (+1: `BioGas`), ** `BusTypes` ** (+2: `PWM`, `IP`), ** `RemoteControls` ** (+5), ** `DigitalInputConfigurations` ** (+6), ** `PowerStates` ** (+1)
-- **DID 1718 `ElectricalEnergySystemConfiguration` **: Beide zuvor als Rohbytes vorliegenden Werte werden nun als `InverterType` und `SystemType` dekodiert, mit neuen Enums `ElectricalEnergySystemInverterTypes` und `EnergyManagementControlUnitTypes`, basierend auf der Strukturzuordnung der aktuellen viGuide-App
-- Neue **DID 3369 `ElectricalActivePowerConsumptionLimitationSettings` ** (Auswahl des Lastbegrenzungsmodus nach §14a EnWG, neues Enum `FourteenAConfigurationModes`) und **DID 3370 `ElectricalActivePowerConsumptionLimitationSettingsConfiguration` ** (Roh-4-Byte-Bitmaske mit Unterstützungs-Flags für die fünf Modi der DID 3369) hinzugefügt, gefunden in der aktuellen viGuide-App
+- ** `OpStates` **: korrigiert gemäß Issue #145 - die bisherige Dekodierung (aus einer älteren viGuide-App-Version stammend) war durch Feldtests nachweislich falsch; die neuen Werte wurden gegen zwei unabhängige Berichte (Philip-Wiege's systematische Tests an einer Vitocal 250-A sowie wangnicks Beobachtung des Werts 255 bei ungenutzten Heizkreisen) und gegen die Daten der aktuellen viGuide-App geprüft
+- ** `Errors` **: erweitert von 1098 auf 1351 Einträge auf Basis des Fehlerkatalogs der aktuellen viGuide-App; zwei an den Positionen 1095/1096 falsch platzierte Einträge (`WallboxGeneralError`/`EebusConfigurationIncorrect`) wurden korrigiert und stehen nun an ihren tatsächlichen Positionen 65533/65534, zusammen mit den beiden Sonderwerten (`ViewedErrorList`/`ErrorHasBeenConfirmed`), die dort zuvor angezeigt wurden
+- Fehlende Enum-Werte ergänzt, die beim Vergleich mit der aktuellen viGuide-App gefunden wurden: ** `GasTypes` ** (+1: `BioGas`), ** `BusTypes` ** (+2: `PWM`, `IP`), ** `RemoteControls` ** (+5), ** `DigitalInputConfigurations` ** (+6), ** `PowerStates` ** (+1)
+- **DID 1718 `ElectricalEnergySystemConfiguration` **: die beiden bisher als Rohbytes ausgegebenen Werte wurden nun als `InverterType` und `SystemType` dekodiert, mit neuen Enums `ElectricalEnergySystemInverterTypes` und `EnergyManagementControlUnitTypes`, basierend auf der Strukturzuordnung der aktuellen viGuide-App
+- Neu hinzugefügt: **DID 3369 `ElectricalActivePowerConsumptionLimitationSettings` ** (Modusauswahl für die Lastbegrenzung nach §14a EnWG, neuer Enum `FourteenAConfigurationModes`) und **DID 3370 `ElectricalActivePowerConsumptionLimitationSettingsConfiguration` ** (unverarbeitete 4-Byte-Bitmaske mit Unterstützungsflags für die fünf Modi von DID 3369), gefunden in der aktuellen viGuide-App
 - **Vitoair FS 300 (VCU)**: 6-Byte-Varianten für **DIDs 1006/1007 `TargetQuickMode`/`CurrentQuickMode` ** und **DID 2605 `QuickModeRuntime` ** ergänzt, siehe PR #398
-- **Vitoair FS 300 (VCU)**: Zuvor als Rohdaten vorliegende **DIDs 2489 `FrostProtectionStatus`, 2493 `VentilationBypassPosition`, 2608 `FilterSettings`, 2759 `EnergyRecoveredCrossHeatExchanger`, 2946 `EnergyConsumptionElectricalPreHeater` ** werden nun dekodiert, und neue **DIDs 2846 `VentilationBypassDynamicVentilationLevel`, 3206 `FilterPercentageBlocked` ** ergänzt, siehe PR #399
+- **Vitoair FS 300 (VCU)**: bisher unverarbeitete **DIDs 2489 `FrostProtectionStatus`, 2493 `VentilationBypassPosition`, 2608 `FilterSettings`, 2759 `EnergyRecoveredCrossHeatExchanger`, 2946 `EnergyConsumptionElectricalPreHeater` ** nun dekodiert und neue **DIDs 2846 `VentilationBypassDynamicVentilationLevel`, 3206 `FilterPercentageBlocked` ** ergänzt, siehe PR #399
 
 ### v1.2.0 (2026-10-15)
 
 **Gemeinsame Datenpunkte (didsE3.json, v20261014)**
 
-- Dekodierung für **DID 1593 `BufferHysteresis` ** ergänzt
+- Dekodierung für **DID 1593 `BufferHysteresis` ** hinzugefügt
 - **Einheiten bei Unterfeldern:** Die Unterfelder von 250 zusammengesetzten Datenpunkten tragen nun ihre Einheiten, z. B. zeigen die Temperatursensoren `°C`, wo zuvor die Einheit leer war. 13 weitere Datenpunkte haben eine Einheit erhalten, z. B. `MainPowerSupplyValue` (`V`).
 - **Strukturierte Dekodierung:** 171 Datenpunkte, die zuvor als Rohbytes dekodiert wurden, haben nun eine Struktur: 147 als Listen (`O3EList`), 23 als zusammengesetzte Strukturen (`O3EComplexType`), z. B. `DaylightSavingTimeActive` (912), und 1 als Byte-Wert (`O3EByteVal`). Ihr Objektbaum ändert sich und wird beim nächsten Start des Adapters neu aufgebaut.
 - **Schreibbarkeit:** 18 Datenpunkte wurden von schreibgeschützt auf les- und schreibbar umgestellt, darunter `DaylightSavingTimeActive` (912), `DomesticHotWaterHysteresis` (1085), `CentralHeatingPumpPerformance` (1432), `IntervalStrategyProperties` (1606), `WaterPressureConfiguration` (1721) sowie die Raum-Eco- und Frostschutz-Einstellungen der vier Mischerkreise (2426-2429, 2855-2858). Ein Datenpunkt, `TargetDemandHeatProducer` (2353), wurde von les- und schreibbar auf schreibgeschützt umgestellt. Die neuen Flags wirken mit dem nächsten Datenpunkt-Scan.

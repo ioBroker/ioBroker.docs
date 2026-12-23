@@ -3,12 +3,12 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.modbus/README.md
 title: iobroker.modbus
-hash: R0q6uadWWfkcXvjWYhH8xCcSRkKhvqWCc8l4puC7vvQ=
+hash: fP5XltSr/btJ0UIPng63sMUZ8zcUlfFar5Hu9rvlqPY=
 ---
 ![Логотип](../../../en/adapterref/iobroker.modbus/admin/modbus.png)
 
 ![Количество установок](https://iobroker.live/badges/modbus-stable.svg)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.modbus.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.modbus.svg)
 ![Тестирование и выпуск](https://github.com/ioBroker/iobroker.modbus/workflows/Test%20and%20Release/badge.svg)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/modbus/svg-badge.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.modbus.svg)
@@ -47,6 +47,14 @@ hash: R0q6uadWWfkcXvjWYhH8xCcSRkKhvqWCc8l4puC7vvQ=
 - **"Illegal function" (исключение 1) при записи:** устройство не принимает код функции, который использовался для этого регистра. Задайте столбец "FC" регистра (экспертный режим) или включите [Try the other function code if a write fails](#try-the-other-function-code-if-a-write-fails).
 - **Странные значения (очень большие, отрицательные или случайные):** тип данных или порядок байтов не подходят, см. [Data types](#data-types). Если значения завышены в 10, 100 или 1000 раз, задайте коэффициент, например `0.1`.
 - **Значения не обновляются:** для holding-регистров, которые нужно считывать, должна быть включена опция "Poll".
+- **Исключение 0x0A или 0x0B (путь шлюза недоступен / целевое устройство не отвечает):** шлюз отвечает, но
+  устройство за ним - нет: оно выключено, имеет другой ID устройства или неверно подключена линия RS485. `info.connection`
+  (или при нескольких ID устройств `info.devices.<id>.connected`) тогда `false`, хотя соединение с
+  шлюзом работает.
+- **Что отправляется и что принимается:** установите уровень логирования экземпляра на `silly`. Тогда каждый кадр Modbus записывается в лог с
+  расшифровкой и необработанными байтами, например
+  `[modbus REQ] FC3 read holding registers, address 0, quantity 2 (txn 0x0001 unit 1) :: 00 01 00 00 00 06 01 03 00 00 00 02`.
+  После этого верните прежний уровень, так как лог быстро растёт.
 
 ## Поддержка SSL/TLS
 
@@ -69,6 +77,9 @@ ID устройства Modbus (также называемый unit ID или s
 ### Несколько ID устройств
 
 Только для master. Для шлюза или шины RS485 с несколькими устройствами: каждая строка регистров получает собственный "Slave ID". В разделе "Per-device timeouts" можно задать устройству, которое отвечает медленно, собственный таймаут чтения. ID устройства появляется там после того, как он использован в таблицах регистров; пустое поле означает использование общего "Read timeout".
+
+Каждое устройство получает состояние `info.devices.<id>.connected`: `true`, если оно ответило в последнем цикле опроса. Устройство считается ответившим на любой ответ, в том числе на исключение вроде "Illegal data address", но не на тайм-аут или исключения 0x0A/0x0B, которыми шлюз сообщает, что устройство за ним не отвечает. `info.connection` имеет значение
+`false` только в том случае, если не ответило ни одно устройство.
 
 ### Отдавать опрошенные данные как TCP slave
 
@@ -271,7 +282,7 @@ ID устройства Modbus (также называемый unit ID или s
 
 Этот коэффициент используется для умножения считанного значения с шины для статического масштабирования. Таким образом, расчет выглядит следующим образом. `val = x * Factor + Offset`.
 
-### Компенсировать
+### Смещение
 
 Это смещение добавляется к считанному значению после вышеуказанного умножения. Таким образом, вычисление выглядит следующим образом. `val = x * Factor + Offset`.
 
@@ -475,6 +486,13 @@ ID устройства Modbus (также называемый unit ID или s
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 9.8.0 (2026-12-19)
+* (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
+* (@GermanBluefox, @Schimi1983) A device that does not answer is shown (@iobroker/modbus issue #45): any answer counts, also an exception, but not a timeout or the exceptions 0x0A/0x0B of a gateway whose device is off. With multiple device IDs every device gets the state `info.devices.<id>.connected`. `info.connection` is `false` only if no device answered in the poll cycle, also for a single device behind a gateway that is off. One warning when a device stops answering, one info when it answers again
+* (@GermanBluefox) RTU (serial and RTU over TCP): an exception of the device (e.g. "Illegal data address") is reported at once and not after the read timeout
+* (@LoPromise, @GermanBluefox) With the log level `silly` every Modbus frame is logged with what it means and the raw bytes, for all connection types, master and slave
+* (@GermanBluefox) Updated `@iobroker/modbus` to 7.15.0
+
 ### 9.7.0 (2026-12-06)
 * (@Schimi1983) README: quick start, common problems, the settings that were missing (e.g. multiple device IDs, max address gap, serving the data as TCP slave) and how to read single bits. The SSL section describes the certificate selection of the settings
 * (@Schimi1983) Configuration: the role list of each register tab offers the roles that fit (on/off roles for coils and discrete inputs; number and text roles for registers, followed by the on/off roles for single bits). A new first row gets a fitting role instead of "level". A role that is set but not in the list stays visible and can still be imported in the TSV/CSV/JSON dialog
@@ -498,11 +516,6 @@ ID устройства Modbus (также называемый unit ID или s
 
 ### 9.5.1 (2026-11-28)
 * (@Schimi1983, @GermanBluefox) Updated `@iobroker/modbus` to 7.12.1: a coil or holding register that is not polled keeps the written value after a write. The state was acknowledged with `null`, and a cyclic write of such a register stopped after the first write
-
-### 9.5.0 (2026-11-19)
-* (@LoPromise, @GermanBluefox) Settings for retries of reads and writes after a timeout or a lost connection
-* (@GermanBluefox) Updated `@iobroker/modbus` to 7.12.0: pending requests are rejected at once when the connection closes; read and write retries
-* (@GermanBluefox) Template library: files marked as optional in the template (e.g. registers of a newer firmware) are not preselected
 
 ## License
 The MIT License (MIT)

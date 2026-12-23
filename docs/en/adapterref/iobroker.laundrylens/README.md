@@ -58,6 +58,8 @@ Each instance has the following settings:
 | Device name | Display name for this device |
 | Device type | `washing_machine`, `dishwasher`, `dryer`, `washer_dryer` or `washer_dishwasher` (affects phase detection logic, see [One plug for two machines](#one-plug-for-a-washing-machine-and-a-dishwasher)) |
 | Power sensor (W) | ioBroker data point providing watt values |
+| Switch-off data point | Optional. Set to `false` when a cycle ends, for example to switch off the plug of a vacuum cleaner charger. Cycles shorter than 2 minutes don't switch anything off. Switch the plug on again yourself, the next cycle starts when power flows |
+| Phases | Only for the device type Other. Name the phases by power: the phase shown is the one with the highest value in From (W) at or below the current power, for example 0 W = Trickle charge, 10 W = Charging. Without entries it shows Running |
 | Power threshold (W) | Minimum wattage to consider the device as running |
 | End power threshold (W) | Optional. A running cycle ends only when the power stays at or below this level for the off delay, for example 0 W for a dishwasher that draws a few watts in quiet phases. Empty = same as the power threshold |
 | Off delay (min) | Time to wait after power drops before ending the cycle |
@@ -158,6 +160,17 @@ This also works inside the conditional `[...]` blocks: `[🌡️ Outside: {state
 
 ### **WORK IN PROGRESS**
 
+### 0.8.0 (2026-12-20)
+- New: own phases for the device type Other (power from, name); without them the phase is Running instead of Washing
+- New: optional switch-off data point per device, set to false when a cycle ends (for example to switch off the plug of a charger)
+
+### 0.7.5 (2026-12-18)
+- Fix: backups did not include the learned programs, the cycle history with its traces and the notification settings, and a migration of the databases lost them by [Brainbug01](https://github.com/Brainbug01) ([#133](https://github.com/backfisch88/ioBroker.laundrylens/pull/133))
+- New: the export includes the notification settings of the device, and the import restores them by [Brainbug01](https://github.com/Brainbug01) ([#133](https://github.com/backfisch88/ioBroker.laundrylens/pull/133))
+
+### 0.7.4 (2026-12-18)
+- Maintenance: updated dev dependencies
+
 ### 0.7.3 (2026-11-29)
 - Fix: dryer anti-crease phase caused false starts when the cycle did not end with a clean power drop (#90)
 - Changed: a new cycle lifts the anti-crease lock after 6 min of activity without a pause
@@ -175,23 +188,6 @@ This also works inside the conditional `[...]` blocks: `[🌡️ Outside: {state
 - New: one plug for a washing machine and a dishwasher (device type `washer_dishwasher`, data point `appliance`) by [GermanBluefox](https://github.com/GermanBluefox) ([#66](https://github.com/backfisch88/ioBroker.laundrylens/pull/66))
 - New: widget for ioBroker.vis-2, tile for ioBroker.devices and the web component `<iob-laundrylens-device>` by [GermanBluefox](https://github.com/GermanBluefox) ([#66](https://github.com/backfisch88/ioBroker.laundrylens/pull/66))
 - Fix: checker findings (`common.adminUI.tab`, Dependabot for the widget folders)
-
-### 0.6.0 (2026-11-13)
-- BREAKING: requires ioBroker.admin 8 or newer
-- Changed: admin tab rebuilt with React 19 by [GermanBluefox](https://github.com/GermanBluefox) ([#65](https://github.com/backfisch88/ioBroker.laundrylens/pull/65)); follows the Admin theme, duotone icons, phone layout
-- Fix: dishwasher heating detected from 800 W (by GermanBluefox, [#66](https://github.com/backfisch88/ioBroker.laundrylens/pull/66))
-- Fix: renamed device kept the old name in its channel object (by GermanBluefox, [#66](https://github.com/backfisch88/ioBroker.laundrylens/pull/66))
-- Fix: `lastCycle` and `lastCycleProgram` after a correction (by GermanBluefox, [#66](https://github.com/backfisch88/ioBroker.laundrylens/pull/66))
-- Fix: some admin tab messages were always German
-
-### 0.5.0 (2026-11-12)
-- New: light/dark theme in the admin tab
-- Changed: SVG icons instead of emoji, new adapter icon
-- Fix: programs table on small screens
-
-### 0.4.44 (2026-11-08)
-- Fix: kWh when splitting, trimming and merging cycles
-- Fix: admin error messages translated
 
 Older changelog entries can be found in CHANGELOG_OLD.md.
 

@@ -136,6 +136,17 @@ This adapter is built with the help of `type-detector`. All possible devices cou
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 4.4.9 (2026-12-21)
+* (@GermanBluefox) Widgets: on a phone the widgets stand two to a row, so a 2×1 widget (weather, clock, map) fills the whole width; before, phones of 430 to 600 px got three columns and a 2×1 widget only two thirds of the width
+* (@GermanBluefox) Sensor widgets: big value beside the symbol in the 1×1 size of the ioBroker themes
+* (@GermanBluefox) Universal widget: decimal comma, decimal places and colour levels for states of type `mixed`
+* (@GermanBluefox) Universal widget: history of the state in the background
+* (@GermanBluefox) Info widget: values of devices with several values are shown at once
+* (@GermanBluefox) Widgets: sorted or grouped widgets can be deleted again
+* (@GermanBluefox) Added the device type `modeSelect`: the tile shows the mode and lets you choose another one
+* (@GermanBluefox) Slider widget: the choice of a mode opens in the ioBroker themes too
+* (@GermanBluefox) Updated packages
+
 ### 4.4.8 (2026-12-13)
 * (@GermanBluefox) Widgets: the web components of adapters that list them in the short form of `@iobroker/web-components` (an object with the manifest path in `manifest`, e.g. trips, flow, echarts) are offered as tiles too; up to now the backend passed only plain paths to the page
 * (@GermanBluefox) Widgets: the gauge shows the history of its state in the background of the tile, if the state is recorded; the period (or off) is chosen in the settings of the gauge
@@ -154,13 +165,6 @@ This adapter is built with the help of `type-detector`. All possible devices cou
 * (@GermanBluefox) Widgets: rooms get the modern line icons of gui-components that fit their name (sofa for the living room, pot for the kitchen, bed, bath, car, trees and more, also in English, Russian and other languages); in the ioBroker themes each kind of room has its own colour. The dated room icons of the admin give way to them, pictures and emojis picked by the user stay
 * (@GermanBluefox) Fixed the warnings of the repository checker: stray compiled files removed from `packages/dm-widgets/src`, the GUI notification uses an adapter timer, dependabot also watches `src-www` and `packages/dm-widgets`, the license is the last section of the README
 * (@GermanBluefox) Updated dependencies with security fixes (lodash, ws, follow-redirects, node-forge)
-
-### 4.4.4 (2026-12-12)
-* (@GermanBluefox) Widgets: new themes "ioBroker Dark" and "ioBroker Light" in the brand colours: calm surfaces instead of frames; a tile that is on is tinted in the colour of its kind (amber light, teal blinds, orange heating, red open window), its symbol sits on a round plate and its status takes the same colour
-* (@GermanBluefox) Widgets: new size 1×½, one column wide with the symbol on the left and name and status on the right, for switches, lights, sensors, alarms and the other device widgets; on dimmers and color lights a swipe sideways dims
-* (@GermanBluefox) Widgets: the settings dialog of dimmers, color lights, blinds, alarms and images shows the name of the widget instead of "Image settings"
-* (@GermanBluefox) Widgets: windows, doors and contacts can say "open is the good state" (e.g. shore power): the status line shows them green with the active text while open and red with the inactive text while closed, not as an open door
-* (@GermanBluefox) Updated @iobroker/gui-components to 10.4.15: line icons in the icon selector
 
 ## Third-party notices
 The Aura themes of the widgets take their look - the palette, the shadows and the tile animations - from

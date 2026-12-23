@@ -136,6 +136,13 @@ enpal.0.wallbox_control.<state>
 <!--
 	### **WORK IN PROGRESS**
 -->
+### 0.5.1 (2026-12-21)
+- (skvarel) Raised minimum js-controller dependency to 7.0.7 (repository checker E1057)
+
+### 0.5.0 (2026-12-21)
+- (skvarel) Updated @iobroker/testing to 6.3.4 (repository checker S0064)
+- (skvarel) Created missing `info` channel above `info.connection`
+
 ### 0.4.4 (2026-09-24)
 - (skvarel) Updated @iobroker/adapter-core to 3.4.3 (repository checker W0034)
 - (skvarel) Updated CI check action to testing-action-check@v2 (repository checker W3028)
@@ -148,15 +155,6 @@ enpal.0.wallbox_control.<state>
 - (skvarel) Fixed missing wallbox_help_readme translation in English and German admin UI
 - (skvarel) Replaced plain timers in wallbox client with adapter-core setInterval, setTimeout and delay helpers
 - (skvarel) Updated iobroker/types for js-controller 7.1 compatibility
-
-### 0.4.1 (2026-06-10)
-- (skvarel) Typed adapter and instance root namespaces as meta folders for a cleaner object tree
-
-### 0.4.0 (2026-06-07)
-- (skvarel) Added read-only wallbox state automaticChargeStatus (automatic charge on plug-in, from /deviceMessages)
-- (skvarel) Fixed connectorStatus normalization for OCPP values (e.g. SuspendedEV instead of Suspendedev)
-- (skvarel) Documented wallbox connector status values in README
-- (skvarel) Added conditional wallbox help tab with data point and status documentation
 
 ## License
 MIT License

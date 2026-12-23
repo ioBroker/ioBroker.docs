@@ -106,6 +106,9 @@ These states contain current status of the devices as follows. Some of the state
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.13.1 (2026-12-21)
+- Fixed: "Connection to Tahoma lost: Error: socket hang up" every minute and the event listener being registered again each time, since 0.12.0 (#504)
+
 ### 0.13.0 (2026-11-30)
 - (Breaking) Adapter requires admin >= 7.6.20 now
 - Removed the outdated admin UI files. The settings were already shown with jsonConfig
@@ -134,9 +137,6 @@ These states contain current status of the devices as follows. Some of the state
 
 ### 0.10.4 (2024-04-28)
 - Fixed: Warning resolved about invalid element in jsonConfig
-
-### 0.10.3 (2024-01-29)
-- Fixed: Some crashed caused by event-updates were fixed with a workaround.
 
 ## License
 

@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.telegrammenu2/README.md
 title: ioBroker.telegrammenu2
-hash: zmqJrYzY0CesXCmqfeNiofUjU3yx4DU1bcOjAEq6bjE=
+hash: +TkZvJ9mCVV6o6wYL67nVAFQ0muEU9lmQeSuZMfskDc=
 ---
 ![Logo](../../../en/adapterref/iobroker.telegrammenu2/admin/telegrammenu2.png)
 
@@ -51,7 +51,7 @@ Einen Telegram-Bot für Ihr Smart Home zu erstellen, bedeutet in der Regel, eine
 
 ## Globale Einstellungen
 
-Einige wenige Einstellungen gelten adapterweit und liegen als einfache Felder im Menü ** `main` ** (dem mit `menuKey: "main"`). Setzen Sie diese über den Abschnitt "Global settings" an diesem Knoten im Editor:
+Einige Einstellungen gelten für den gesamten Adapter und sind als einfache Felder im Menü ** `main` ** (dem mit `menuKey: "main"`) hinterlegt. Sie können diese im Editor im Abschnitt "Globale Einstellungen" dieses Knotens festlegen.
 
 | Feld                             | Standard                          | Wirkung                                                                                                                          |
 | -------------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -132,7 +132,7 @@ Die Menüs werden als einfache JSON-Objekte gespeichert, eines pro Schlüssel, u
 3. Füge einen **Menüknoten** hinzu, verbinde darunter einige **Toggle-** / **Command** -Buttons und klicke auf **„In ioBroker speichern“** .
 4. Sende deinem Bot eine Nachricht mit `/start` Die
 
-Sehen `registryExample.json` Ein ausgearbeitetes Beispiel (eine Wetterschaltfläche mit einer Nachrichtenvorlage, ein Untermenü mit datenpunktgebundenen Steuerelementen und ein statusabhängiges Symbol) können Sie über die Schaltfläche „JSON importieren“ des Editors importieren, um es auszuprobieren.
+Ein ausgearbeitetes Beispiel finden Sie unter `registryExample.json`. Es zeigt eine Wetter-Schaltfläche mit einer Nachrichtenvorlage, ein Untermenü mit an Datenpunkte gebundenen Steuerelementen und ein Symbol, das vom Status abhängt. Um es auszuprobieren, importieren Sie es über die Schaltfläche "Import" im Editor und speichern Sie anschließend.
 
 Ein Untermenü – erreichbar über das Hauptmenü, mit einer „Zurück“-/„Hauptmenü“-Kombinationstaste am Ende:
 
@@ -168,6 +168,11 @@ Keine Registrierung erforderlich – geben Sie einfach die Skript-ID und die Bef
 Der Editor-Quelltext befindet sich in `src-admin` Die `npm run build` baut es ein `admin/custom` Die
 
 ## Changelog
+
+### 0.4.0
+- New: choice button, JSON import in the editor, automatic menu keys, option to keep back/main buttons at the bottom
+- Changed: simpler editor (short hints, advanced section, one number range, permission inheritance)
+- Fixed: placeholders with hyphen or umlaut in datapoint ids
 
 ### 0.3.2
 - Removed: instance field in the editor (the adapter is a singleton)

@@ -21,8 +21,7 @@ Send push notifications from [ioBroker](https://iobroker.net/) to [Gotify](https
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-
-### **WORK IN PROGRESS**
+### 0.7.0 (2026-12-19)
 
 - (Thomas Pohl) Blockly now sends the priority "minimum" (0) instead of falling back to the application default
 - (Thomas Pohl) Notification-manager messages no longer contain leading whitespace
@@ -50,11 +49,6 @@ Send push notifications from [ioBroker](https://iobroker.net/) to [Gotify](https
 
 - (Thomas Pohl) Support for notification-manager was added
 - (Thomas Pohl) Blockly can now send messages with priority 10
-
-### 0.3.0
-
-- (Thomas Pohl) The token is stored now encrypted
-- (Thomas Pohl) node.js 22 is supported
 
 ## Requirements
 
@@ -169,7 +163,7 @@ When the ioBroker-adapter wants to push a notification it sends a POST request t
 
 ## License
 
-Licensed under the [Apache License, Version 2.0 (the "License")](https://github.com/ThomasPohl/ioBroker.gotify/blob/master/LICENSE);
+Licensed under the [Apache License, Version 2.0 (the "License")](https://github.com/ThomasPohl/ioBroker.gotify/blob/main/LICENSE);
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 

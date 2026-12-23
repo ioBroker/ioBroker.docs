@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/dev/adapterjsonconfig.md
 title: ioBroker JSON-Konfiguration: Ein Leitfaden für Anfänger
-hash: +q/Ab4D4EFnJW1pxITEm3VegvD17jdAFEyDk+Wrgy4g=
+hash: D0rrGL0TwDjBvq+RR+OJYbVwlT1VJB0k3hQYIk4mgfs=
 ---
 # ioBroker-JSON-Konfiguration: Ein Leitfaden für Einsteiger
 
@@ -138,7 +138,7 @@ Manche Elemente können weitere untergeordnete Elemente enthalten.
 Fast alle Komponenten sehen Sie in Aktion, wenn Sie diesen Adapter testen: [jsonconfig-demo](https://github.com/mcm4iob/ioBroker.jsonconfig-demo).\
 Sie können ihn über das GitHub-Symbol im Admin installieren, indem Sie `iobroker.jsonconfig-demo` auf dem npm-Tab eingeben.
 
-- [** `accordion`:**](#accordion) Akkordeon-Element für einklappbare Inhalte (Admin 6.6.0 oder neuer)
+- [** `accordion`:**](#accordion) Akkordeon-Element für einklappbaren Inhalt (Admin 6.6.0 oder neuer)
 - [** `alive`:**](#alive) Zeigt an, ob eine Instanz läuft (nur lesbar)
 - [** `autocomplete`:**](#autocomplete) Eingabefeld mit Autovervollständigungsvorschlägen
 - [** `autocompleteSendTo`:**](#autocompletesendto) Autovervollständigungs-Steuerelement mit Instanzwerten zum Senden von Daten
@@ -150,20 +150,20 @@ Sie können ihn über das GitHub-Symbol im Admin installieren, indem Sie `iobrok
 - [** `checkLicense`:**](#checklicense) Sehr spezielle Komponente zur Online-Prüfung der Lizenz
 - [** `chips`:**](#chips) Benutzer können Wörter eingeben, die einem Array hinzugefügt werden
 - [** `color`:**](#color) Farbauswahl
-- [** `coordinates`:**](#coordinates) Ermittelt den aktuellen Standort und verwendet `system.config`-Koordinaten, falls dies im Formular `latitude,longitude` nicht möglich ist
-- [** `credential`:**](#credential) Wählt ein Zugangsdatum aus dem zentralen Zugangsdatenspeicher aus (verwaltet in den Admin-Einstellungen)
-- [** `cron`:**](#cron) Konfiguriert Cron-Ausdrücke zur Planung von Aufgaben
-- [** `custom`:**](#custom) Integriert eigene Komponenten für bestimmte Funktionen (nur Admin 6) oder Web-Komponenten von `@iobroker/web-components`
-- [** `datePicker`:**](#datepicker) Ermöglicht es Benutzern, ein Datum auszuwählen
-- [** `deviceManager`:**](#devicemanager) Zeigt den Geräte-Manager an
+- [** `coordinates`:**](#coordinates) Ermittelt den aktuellen Standort und verwendet die `system.config`-Koordinaten, falls dies nicht in der Form `latitude,longitude` möglich ist.
+- [** `credential`:**](#credential) Wählt einen Zugang aus dem zentralen Zugangsspeicher aus (verwaltet in den Admin-Einstellungen)
+- [** `cron`:**](#cron) Konfiguriert Cron-Ausdrücke für die Planung von Aufgaben
+- [** `custom`:**](#custom) Integriert benutzerdefinierte Komponenten für bestimmte Funktionen (nur Admin 6), oder Web-Komponenten von `@iobroker/web-components`
+- [** `datePicker`:**](#datepicker) Ermöglicht Benutzern, ein Datum auszuwählen
+- [** `deviceManager`:**](#devicemanager) Gerätemanager anzeigen
 - [** `diskSelector`:**](#diskselector) Wählt eine Datei oder einen Ordner auf dem Datenträger des Hosts aus, auf dem die Instanz läuft (nur Admin)
 - [** `divider`:**](#divider) Erzeugt eine horizontale Trennlinie
-- [** `file`:**](#file) Eingabefeld mit Dateiauswahl und optionalen Upload- und Download-Funktionen (nur Admin 6)
-- [** `fileSelector`:**](#fileselector) Ermöglicht es Benutzern, Dateien aus dem System auszuwählen (nur Admin 6)
+- [** `file`:**](#file) Eingabefeld mit Dateiauswahl und optionalen Upload-/Download-Funktionen (nur Admin 6)
+- [** `fileSelector`:**](#fileselector) Ermöglicht Benutzern, Dateien aus dem System auszuwählen (nur Admin 6)
 - [** `func`:**](#func) Wählt eine Funktion aus der Liste enum.func aus (nur Admin 6)
-- [** `header`:**](#header) Erzeugt eine Überschrift in verschiedenen Größen (h1 bis h5)
-- [** `iframe`:**](#iframe) Zeigt ein Iframe mit der angegebenen URL an (Admin >= 7.7.28)
-- [** `iframeSendTo`:**](#iframe) Zeigt ein Iframe mit einer URL aus dem Backend an (Admin >= 7.7.28)
+- [** `header`:**](#header) Erzeugt eine Überschrift in verschiedenen Größen (h1-h5)
+- [** `iframe`:**](#iframe) Zeigt ein iFrame mit der angegebenen URL an (Admin >= 7.7.28)
+- [** `iframeSendTo`:**](#iframe) Zeigt ein iFrame mit einer URL aus dem Backend an (Admin >= 7.7.28)
 - [** `image`:**](#image) Lädt ein Bild hoch oder zeigt es an
 - [** `imageSendTo`:**](#imagesendto) Zeigt ein vom Backend empfangenes Bild an und sendet anhand eines Befehls Daten
 - [** `instance`:**](#instance) Wählt eine Adapterinstanz aus
@@ -172,33 +172,33 @@ Sie können ihn über das GitHub-Symbol im Admin installieren, indem Sie `iobrok
 - [** `jsonEditor`:**](#jsoneditor) JSON-Editor für komplexe Konfigurationsdaten
 - [** `language`:**](#language) Wählt die Sprache der Benutzeroberfläche aus
 - [** `license`:**](#license) Zeigt die Lizenzinformationen an, sofern sie noch nicht akzeptiert wurden.
-- [** `number`:**](#number) Numerisches Eingabefeld mit Minimal- und Maximalwerten sowie Schrittweite
-- [** `oauth2`:**](#oauth2) Führt die OAuth2-Authentifizierung für den Adapter durch (Admin 7.6.18 oder neuer)
+- [** `number`:**](#number) Numerisches Eingabefeld mit Min-/Max-Werten und Schrittweite
+- [** `oauth2`:**](#oauth2) Führt die OAuth2-Authentifizierung für den Adapter durch (ab Admin 7.6.18)
 - [** `objectId`:**](#objectid) Wählt eine Objekt-ID mit Name, Farbe und Symbol aus
-- [** `panel`:**](#panel) Tab mit Elementen
-- [** `password`:**](#password) Passworteingabefeld
+- [** `panel`:**](#panel) Registerkarte mit Elementen
+- [** `password`:**](#password) Passwort-Eingabefeld
 - [** `pattern`:**](#pattern) Schreibgeschütztes Feld, das ein Muster anzeigt (z. B. eine URL)
 - [** `port`:**](#port) Spezielle Eingabe für Ports
-- [** `qrCode`:**](#qrcode) Zeigt Daten als QR-Code an (Admin 7.0.18 oder neuer)
-- [** `qrCodeSendTo`:**](#qrcodesendto) Zeigt einen QR-Code mit Daten an, die vom Backend empfangen wurden
-- [** `room`:**](#room) Wählt einen Raum aus der `enum.room`-Liste aus (nur Admin 6)
+- [** `qrCode`:**](#qrcode) Zeigt Daten als QR-Code an (ab Admin 7.0.18)
+- [** `qrCodeSendTo`:**](#qrcodesendto) Zeigt einen QR-Code mit vom Backend empfangenen Daten an
+- [** `room`:**](#room) Wählt einen Raum aus der Liste `enum.room` aus (nur Admin 6)
 - [** `select`:**](#select) Dropdown-Menü mit vordefinierten Optionen
 - [** `selectSendTo`:**](#selectsendto) Dropdown-Menü mit Instanzwerten zum Senden von Daten
 - [** `sendTo`:**](#sendto) Schaltfläche, die eine Anfrage an eine Instanz sendet
 - [** `setState`:**](#setstate) Schaltfläche, die den Zustand einer Instanz setzt
 - [** `slider`:**](#slider) Schieberegler zur Auswahl eines Wertes innerhalb eines Bereichs (nur Admin 6)
-- [** `state`:**](#state) Zeigt eine Steuerung oder Information aus dem Datenpunkt an (Admin >= 7.1.0)
+- [** `state`:**](#state) Zeigt ein Steuerelement oder eine Information aus dem Datenpunkt an (Admin >= 7.1.0)
 - [** `staticImage`:**](#staticimage) Zeigt ein statisches Bild an
-- [** `staticInfo`:**](#staticinfo) Zeigt statische Informationen in vorformatierter Form an, etwa "Titel: Wert Einheit" (Admin >= 7.3.3)
+- [** `staticInfo`:**](#staticinfo) Zeigt statische Informationen in vorformatierter Form an, z. B. "Titel: Wert Einheit" (Admin >= 7.3.3)
 - [** `staticLink`:**](#staticlink) Erstellt einen statischen Link
 - [** `staticText`:**](#statictext) Zeigt statischen Text an (z. B. eine Beschreibung)
 - [** `table`:**](#table) Tabelle mit Zeilen, die hinzugefügt, gelöscht oder neu angeordnet werden können
 - [** `tabs`:**](#tabs) Tabs mit Elementen
-- [** `text`:**](#text) Einzeiliges oder mehrzeiliges Texteingabefeld
-- [** `textSendTo`:**](#textsendto) Zeigt eine schreibgeschützte Steuerung mit den vorgegebenen Werten der Instanz an.
+- [** `text`:**](#text) Ein- oder mehrzeiliges Texteingabefeld
+- [** `textSendTo`:**](#textsendto) Zeigt ein schreibgeschütztes Steuerelement mit den aus der Instanz übernommenen Werten an.
 - [** `timePicker`:**](#timepicker) Ermöglicht es Benutzern, eine Uhrzeit auszuwählen
 - [** `user`:**](#user) Wählt einen Benutzer aus der `system.user`-Liste aus
-- [** `uuid`:**](#uuid) Zeigt die UUID von ioBroker an
+- [** `uuid`:**](#uuid) Zeigt die ioBroker-UUID an
 - [** `yamlEditor`:**](#yamleditor) YAML-Editor für komplexe Konfigurationsdaten (Admin >= 7.7.30)
 
 Mit der JSON-Konfiguration lässt sich eine benutzerfreundliche und \
@@ -357,7 +357,7 @@ Text-Komponente
 
 | Eigentum          | Beschreibung                                                                                                           |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `maxLength`       | Maximale Länge des Textes im Feld                                                                                      |
+| `maxLength`       | maximale Länge des Textes im Feld                                                                                      |
 | `readOnly`        | Schreibgeschütztes Feld                                                                                                |
 | `copyToClipboard` | Schaltfläche zum Kopieren in die Zwischenablage anzeigen, aber nur, wenn disabled oder readOnly auf true gesetzt ist   |
 | `trim`            | Standard ist true. Setzen Sie dieses Attribut auf `false`, wenn kein Trimmen gewünscht ist.                            |
@@ -365,7 +365,7 @@ Text-Komponente
 | `maxRows`         | Maximale Zeilenanzahl des Textarea. Wird nur verwendet, wenn `minRows` > 1 ist.                                        |
 | `noClearButton`   | Wenn true, wird die Schaltfläche zum Leeren nicht angezeigt (Admin >= 6.17.13)                                         |
 | `validateJson`    | Wenn true, wird der Text als JSON validiert                                                                            |
-| `allowEmpty`      | Wenn true, wird das JSON nur validiert, wenn der Wert nicht leer ist                                                   |
+| `allowEmpty`      | Bei true wird das JSON nur dann validiert, wenn der Wert nicht leer ist                                                |
 | `time`            | Der Wert ist Zeit in ms oder ein String. Wird nur mit dem Flag readOnly verwendet                                      |
 | `translate`       | Der Wert ist ein i18n-Schlüssel, siehe unten                                                                           |
 
@@ -443,7 +443,7 @@ Raum aus `enum.room` auswählen (mit Farbe und Icon) - (nur Admin6)
 
 | Eigentum          | Beschreibung         |
 | ----------------- | -------------------- |
-| `short`           | Kein `enum.rooms.`   |
+| `short`           | Keine `enum.rooms.`  |
 | `allowDeactivate` | Leeren Raum zulassen |
 
 ### `func`
@@ -461,7 +461,7 @@ Funktion aus `enum.func` auswählen (mit Farbe und Icon) - (nur Admin6)
 | --------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `options`       | Objekt mit Beschriftungen, optionalen Übersetzungen, optionaler Gruppierung und Werten                                  |
 | `multiple`      | Mehrfachauswahl (ab 7.6.5)                                                                                              |
-| `showAllValues` | Element auch dann anzeigen, wenn dafür keine Beschriftung gefunden wurde (bei Mehrfachauswahl), Standard=`true`         |
+| `showAllValues` | Eintrag auch dann anzeigen, wenn für ihn keine Beschriftung gefunden wurde (bei Mehrfachauswahl), Standard=`true`       |
 | `format`        | Darstellungsformat: `"dropdown"` (Standard) oder `"radio"`, um Optionen als Radio-Buttons statt als Dropdown anzuzeigen |
 | `horizontal`    | Wenn `true`, werden Radio-Buttons horizontal angezeigt (gilt nur, wenn `format` auf `"radio"` gesetzt ist) (ab v8.3.3)  |
 
@@ -646,17 +646,17 @@ Objekt-ID: anzeigen mit Name, Farbe und Symbol
 
 ### `password`
 
-Dieser Feldtyp wirkt sich nur auf die Benutzeroberfläche aus.
-Passwörter und andere sensible Daten sollten verschlüsselt gespeichert werden.
-Dafür muss der Schlüssel in der io-package.json unter [nativeEncrypted](https://github.com/ioBroker/ioBroker.js-controller#automatically-encryptdecrypt-configuration-fields) angegeben werden.
-Außerdem können Sie diese Eigenschaft davor schützen, an andere Adapter ausgeliefert zu werden, außer an `admin` und `cloud`, indem Sie sie in der Datei `protectedNative` unter `io-package.json` hinzufügen.
+Dieser Feldtyp hat nur Auswirkungen auf die Benutzeroberfläche.
+Passwörter und andere sensible Daten sollten verschlüsselt gespeichert werden!
+Dazu muss der Schlüssel in der io-package.json unter [encryptedNative](https://github.com/ioBroker/ioBroker.js-controller#automatically-encryptdecrypt-configuration-fields) angegeben werden.
+Zusätzlich können Sie diese Eigenschaft davor schützen, an andere Adapter ausgeliefert zu werden, indem Sie sie in der `protectedNative`-Datei in `io-package.json` hinzufügen. `admin` und `cloud` ausgenommen.
 
 | Eigentum    | Beschreibung                                                                                                                 |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | `repeat`    | Das Wiederholungspasswort muss mit dem Passwort verglichen werden                                                            |
 | `visible`   | True, wenn das Anzeigen des Passworts über die Ansicht-Schaltfläche erlaubt ist (nur für ein neues Passwort bei der Eingabe) |
 | `readOnly`  | Das Nur-Lesen-Flag. Sichtbar wird automatisch auf true gesetzt, wenn readOnly true ist                                       |
-| `maxLength` | Maximale Länge des Textes im Feld                                                                                            |
+| `maxLength` | maximale Länge des Textes im Feld                                                                                            |
 
 ### `instance`
 
@@ -694,10 +694,10 @@ Nur Text mit einer Status-LED davor: Instanz läuft, Instanz läuft nicht. Die L
 
 Das schreibgeschützte Feld mit einem Muster wie 'https\://${data.ip}:${data.port}' (wird nicht in der Konfiguration gespeichert). Textfeld mit dem Schreibschutz-Flag, das ein Muster anzeigt.
 
-| Eigentum          | Beschreibung                       |
-| ----------------- | ---------------------------------- |
-| `copyToClipboard` | Wenn true - Schaltfläche anzeigen. |
-| `pattern`         | Mein Muster                        |
+| Eigentum          | Beschreibung                     |
+| ----------------- | -------------------------------- |
+| `copyToClipboard` | bei true - Schaltfläche anzeigen |
+| `pattern`         | Mein Muster                      |
 
 ### `sendTo`
 
@@ -720,7 +720,7 @@ Schaltfläche, die eine Anfrage an die aktuelle Instanz sendet (<https://github.
 | `timeout`       | Timeout für die Anfrage in ms: danach meldet die Schaltfläche einen Fehler, und eine später eintreffende Antwort der Instanz wird verworfen. Standard: keiner - die Schaltfläche wartet auf die Antwort, höchstens so lange, wie die Verbindung der GUI wartet (`callbackTimeout` des Sockets, 30 s im ws-Client von ioBroker, seit 8.3.14 10 Minuten in admin). |
 | `onLoaded`      | Die Schaltflächenlogik einmalig initial ausführen.                                                                                                                                                                                                                                                                                                               |
 | `controlStyle`  | Stile für die Schaltfläche.                                                                                                                                                                                                                                                                                                                                      |
-| `instance`      | Instanz, an die die Anfrage gesendet wird (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Wenn nicht definiert, wird die Anfrage an die aktuelle Adapterinstanz gesendet. Sie können das `${data.number}`-Muster im Text verwenden.                                                                                                                       |
+| `instance`      | Instanz, an die die Anfrage gesendet wird (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Wenn nicht definiert, wird die Anfrage an die aktuelle Adapter-Instanz gesendet. Sie können im Text das Muster `${data.number}` verwenden.                                                                                                                      |
 
 Die Schaltfläche bestätigt die Antwort der Instanz kurz: Bei Erfolg zeichnet sich ein Häkchen, bei einem Fehler ein Kreuz. Ein Erfolg ohne `result`, `openUrl` oder `copyDialog` wird nicht mehr mit einer "Ok"-Meldung bestätigt.
 
@@ -793,14 +793,14 @@ Tabelle mit Einträgen, die gelöscht, hinzugefügt, nach oben oder nach unten v
 | Eigentum              | Beschreibung                                                                                                                                                                                              |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `items`               | `[{"type": see above, "width": px or %, "title": {"en": "header"}, "attr": "name", "filter": false, "sort": true, "default": ""}]`                                                                        |
-| `noDelete`            | Boolescher Wert, ob Löschen oder Hinzufügen deaktiviert ist. Wenn `noDelete` falsch ist, sollten Hinzufügen, Löschen und Nach-oben/unten-Verschieben funktionieren                                        |
+| `noDelete`            | Boolescher Wert, ob Löschen oder Hinzufügen deaktiviert ist. Wenn `noDelete` auf false gesetzt ist, sollten Hinzufügen, Löschen und Nach-oben/Nach-unten-Verschieben funktionieren                        |
 | `allowReorder`        | \[optional] - Wenn `noDelete` wahr ist, werden die Schaltflächen zum Nach-oben/unten-Verschieben trotzdem angezeigt, sodass die Zeilen neu angeordnet, aber nicht hinzugefügt oder gelöscht werden können |
 | `objKeyName`          | (veraltete Einstellung, nicht mehr verwenden!) - Name des Schlüssels in `{"192.168.1.1": {delay: 1000, enabled: true}, "192.168.1.2": {delay: 2000, enabled: false}}`                                     |
 | `objValueName`        | (veraltete Einstellung, nicht mehr verwenden!) - Name des Werts in `{"192.168.1.1": "value1", "192.168.1.2": "value2"}`                                                                                   |
 | `allowAddByFilter`    | Ob Hinzufügen auch dann erlaubt ist, wenn ein Filter gesetzt ist                                                                                                                                          |
 | `showSecondAddAt`     | Anzahl der Zeilen, ab der am Tabellenende eine zweite Hinzufügen-Schaltfläche angezeigt wird. Standard 5                                                                                                  |
 | `showFirstAddOnTop`   | Erste Plus-Schaltfläche oben über der ersten Spalte statt links anzeigen.                                                                                                                                 |
-| `clone`               | \[optional] - Ob die Klonen-Schaltfläche angezeigt werden soll. Bei wahr wird die Klonen-Schaltfläche angezeigt. Bei einem Attributnamen muss dieser Name eindeutig sein.                                 |
+| `clone`               | \[optional] - ob die Schaltfläche zum Klonen angezeigt werden soll. Bei true wird die Klonen-Schaltfläche angezeigt. Wenn ein Attributname angegeben wird, wird dieser Name eindeutig sein.               |
 | `export`              | \[optional] - Ob die Exportieren-Schaltfläche angezeigt werden soll. Exportiert als CSV-Datei.                                                                                                            |
 | `import`              | \[optional] - Ob die Importieren-Schaltfläche angezeigt werden soll. Importiert aus einer CSV-Datei.                                                                                                      |
 | `uniqueColumns`       | \[optional] - Liste der Spalten angeben, deren Einträge eindeutig sein müssen                                                                                                                             |
@@ -957,7 +957,7 @@ const cred = await Credentials.getCredentials<Credentials.LoginPasswordCredentia
 
 ### `custom`
 
-nur Admin6
+Nur Admin6
 
 | Eigentum      | Beschreibung                                                                                                                               |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -1105,15 +1105,15 @@ Im Dialog wählt ein Klick einen Eintrag aus, ein Doppelklick öffnet einen Ordn
 
 zeigt das vom Backend empfangene Bild als Base64-String an
 
-| Eigentum           | Beschreibung                                                                                                                                                                                                                                   |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `width`            | Breite des QR-Codes in px                                                                                                                                                                                                                      |
-| `height`           | Höhe des QR-Codes in px                                                                                                                                                                                                                        |
-| `command`          | sendTo-Befehl                                                                                                                                                                                                                                  |
-| `jsonData`         | String - `{"subject1": "${data.subject}", "options1": {"host": "${data.host}"}}`. Diese Daten werden an das Backend gesendet                                                                                                                   |
-| `data`             | Objekt - `{"subject1": 1, "data": "static"}`. Sie können jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist.                                                         |
-| `sendFirstByClick` | Bild wird beim Klicken zuerst angezeigt. `true` - Standardtext (Zum Anzeigen klicken) oder spezifischer Text                                                                                                                                   |
-| `instance`         | Instanz, an die die Anfrage gesendet wird (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Ist sie nicht definiert, wird die Anfrage an die aktuelle Adapter-Instanz gesendet. Im Text können Sie das Muster `${data.number}` verwenden. |
+| Eigentum           | Beschreibung                                                                                                                                                                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `width`            | Breite des QR-Codes in px                                                                                                                                                                                                                   |
+| `height`           | Höhe des QR-Codes in px                                                                                                                                                                                                                     |
+| `command`          | sendTo-Befehl                                                                                                                                                                                                                               |
+| `jsonData`         | String - `{"subject1": "${data.subject}", "options1": {"host": "${data.host}"}}`. Diese Daten werden an das Backend gesendet                                                                                                                |
+| `data`             | Objekt - `{"subject1": 1, "data": "static"}`. Sie können jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist.                                                      |
+| `sendFirstByClick` | Bild wird beim Klicken zuerst angezeigt. `true` - Standardtext (Zum Anzeigen klicken) oder spezifischer Text                                                                                                                                |
+| `instance`         | Instanz, an die die Anfrage gesendet wird (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Wenn nicht definiert, wird die Anfrage an die aktuelle Adapter-Instanz gesendet. Sie können im Text das Muster `${data.number}` verwenden. |
 
 #### Beispiel für Code im Backend für `imageSendTo`
 
@@ -1134,18 +1134,18 @@ adapter.on("message", (obj) => {
 
 Sendet einen Befehl an die Adapter-Instanz und zeigt die zurückgegebene Zeichenkette als QR-Code an. Das Backend muss eine einfache Zeichenkette zurückgeben (die zu kodierenden Daten).
 
-| Eigentum           | Beschreibung                                                                                                                                                                                                                                   |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `command`          | sendTo-Befehl (Standard: `"send"`)                                                                                                                                                                                                             |
-| `alsoDependsOn`    | Array von Attributnamen - der QR-Code wird aktualisiert, sobald sich eines dieser Attribute ändert                                                                                                                                             |
-| `jsonData`         | String - `{"subject1": "${data.subject}", "options1": {"host": "${data.host}"}}`. Diese Daten werden an das Backend gesendet                                                                                                                   |
-| `data`             | Objekt - `{"subject1": 1, "data": "static"}`. Sie können jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist.                                                         |
-| `sendFirstByClick` | QR-Code erst nach einem Klick laden. `true` - Standardtext ("Zum Anzeigen klicken") oder ein eigener String bzw. Übersetzungsobjekt als Schaltflächenbeschriftung                                                                              |
-| `size`             | Größe des QR-Codes in px                                                                                                                                                                                                                       |
-| `fgColor`          | Vordergrundfarbe (Standard: `"#000000"`)                                                                                                                                                                                                       |
-| `bgColor`          | Hintergrundfarbe (Standard: `"#ffffff"`)                                                                                                                                                                                                       |
-| `level`            | Fehlerkorrekturstufe: `L`, `M`, `Q` oder `H` (Standard: `L`)                                                                                                                                                                                   |
-| `instance`         | Instanz, an die die Anfrage gesendet wird (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Ist sie nicht definiert, wird die Anfrage an die aktuelle Adapter-Instanz gesendet. Im Text können Sie das Muster `${data.number}` verwenden. |
+| Eigentum           | Beschreibung                                                                                                                                                                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `command`          | sendTo-Befehl (Standard: `"send"`)                                                                                                                                                                                                          |
+| `alsoDependsOn`    | Array von Attributnamen - der QR-Code wird aktualisiert, sobald sich eines dieser Attribute ändert                                                                                                                                          |
+| `jsonData`         | String - `{"subject1": "${data.subject}", "options1": {"host": "${data.host}"}}`. Diese Daten werden an das Backend gesendet                                                                                                                |
+| `data`             | Objekt - `{"subject1": 1, "data": "static"}`. Sie können jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist.                                                      |
+| `sendFirstByClick` | QR-Code erst nach einem Klick laden. `true` - Standardtext ("Zum Anzeigen klicken") oder ein eigener String bzw. Übersetzungsobjekt als Schaltflächenbeschriftung                                                                           |
+| `size`             | Größe des QR-Codes in px                                                                                                                                                                                                                    |
+| `fgColor`          | Vordergrundfarbe (Standard: `"#000000"`)                                                                                                                                                                                                    |
+| `bgColor`          | Hintergrundfarbe (Standard: `"#ffffff"`)                                                                                                                                                                                                    |
+| `level`            | Fehlerkorrekturstufe: `L`, `M`, `Q` oder `H` (Standard: `L`)                                                                                                                                                                                |
+| `instance`         | Instanz, an die die Anfrage gesendet wird (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Wenn nicht definiert, wird die Anfrage an die aktuelle Adapter-Instanz gesendet. Sie können im Text das Muster `${data.number}` verwenden. |
 
 #### Beispiel für Code im Backend für `qrCodeSendTo`
 
@@ -1188,12 +1188,12 @@ Zeigt ein iframe mit der angegebenen URL an. (ab Admin 7.7.28)
 
 Zeigt ein iframe mit einer vom Backend empfangenen URL an. (ab Admin 7.7.28)
 
-| Eigentum   | Beschreibung                                                                                                                                                                                                                                   |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `command`  | sendTo-Befehl                                                                                                                                                                                                                                  |
-| `jsonData` | String - `{"subject1": "${data.subject}", "options1": {"host": "${data.host}"}}`. Diese Daten werden an das Backend gesendet                                                                                                                   |
-| `data`     | Objekt - `{"subject1": 1, "data": "static"}`. Sie können jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist.                                                         |
-| `instance` | Instanz, an die die Anfrage gesendet wird (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Ist sie nicht definiert, wird die Anfrage an die aktuelle Adapter-Instanz gesendet. Im Text können Sie das Muster `${data.number}` verwenden. |
+| Eigentum   | Beschreibung                                                                                                                                                                                                                                |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `command`  | sendTo-Befehl                                                                                                                                                                                                                               |
+| `jsonData` | String - `{"subject1": "${data.subject}", "options1": {"host": "${data.host}"}}`. Diese Daten werden an das Backend gesendet                                                                                                                |
+| `data`     | Objekt - `{"subject1": 1, "data": "static"}`. Sie können jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist.                                                      |
+| `instance` | Instanz, an die die Anfrage gesendet wird (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Wenn nicht definiert, wird die Anfrage an die aktuelle Adapter-Instanz gesendet. Sie können im Text das Muster `${data.number}` verwenden. |
 
 Das Backend muss eine URL als String zurückgeben.
 
@@ -1223,17 +1223,17 @@ adapter.on("message", (obj) => {
 
 Zeigt das Dropdown-Menü mit den von der Instanz übergebenen Werten an.
 
-| Eigentum        | Beschreibung                                                                                                                                                                                                                                   |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `command`       | sendTo-Befehl                                                                                                                                                                                                                                  |
-| `jsonData`      | String - `{"subject1": "${data.subject}", "options1": {"host": "${data.host}"}}`. Diese Daten werden an das Backend gesendet                                                                                                                   |
-| `data`          | Objekt - `{"subject1": 1, "data": "static"}`. Sie können jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist.                                                         |
-| `manual`        | Manuelle Bearbeitung erlauben. Ohne Dropdown-Menü (wenn die Instanz offline ist). Standard `true`.                                                                                                                                             |
-| `multiple`      | Mehrfachauswahl                                                                                                                                                                                                                                |
-| `showAllValues` | Eintrag auch dann anzeigen, wenn für ihn keine Beschriftung gefunden wurde (bei Mehrfachauswahl), Standard=`true`                                                                                                                              |
-| `noTranslation` | Beschriftungen der Auswahlfelder nicht übersetzen. Um diese Option zu verwenden, muss Ihr Adapter einen Nachrichten-Handler implementieren. Das Ergebnis des Befehls muss ein Array der Form `[{"value": 1, "label": "one"}, ...]` sein        |
-| `alsoDependsOn` | Bei Änderung welcher Attribute der Befehl erneut gesendet werden muss                                                                                                                                                                          |
-| `instance`      | Instanz, an die die Anfrage gesendet wird (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Ist sie nicht definiert, wird die Anfrage an die aktuelle Adapter-Instanz gesendet. Im Text können Sie das Muster `${data.number}` verwenden. |
+| Eigentum        | Beschreibung                                                                                                                                                                                                                                |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `command`       | sendTo-Befehl                                                                                                                                                                                                                               |
+| `jsonData`      | string - `{"subject1": "${data.subject}", "options1": {"host": "${data.host}"}}`. Diese Daten werden an das Backend gesendet                                                                                                                |
+| `data`          | object - `{"subject1": 1, "data": "static"}`. Sie können jsonData oder data angeben, aber nicht beides. Diese Daten werden an das Backend gesendet, wenn jsonData nicht definiert ist.                                                      |
+| `manual`        | Manuelle Bearbeitung erlauben. Ohne Dropdown-Menü (wenn die Instanz offline ist). Standard `true`.                                                                                                                                          |
+| `multiple`      | Mehrfachauswahl                                                                                                                                                                                                                             |
+| `showAllValues` | Eintrag auch dann anzeigen, wenn für ihn keine Beschriftung gefunden wurde (bei Mehrfachauswahl), Standard=`true`                                                                                                                           |
+| `noTranslation` | Beschriftungen der Auswahlfelder nicht übersetzen. Um diese Option zu verwenden, muss Ihr Adapter einen Nachrichten-Handler implementieren. Das Ergebnis des Befehls muss ein Array der Form `[{"value": 1, "label": "one"}, ...]` sein     |
+| `alsoDependsOn` | Bei Änderung welcher Attribute der Befehl erneut gesendet werden muss                                                                                                                                                                       |
+| `instance`      | Instanz, an die die Anfrage gesendet wird (z. B. `"admin.0"`). Überschreibt `oContext.instance`. Wenn nicht definiert, wird die Anfrage an die aktuelle Adapter-Instanz gesendet. Sie können im Text das Muster `${data.number}` verwenden. |
 
 Wenn die Instanz nicht aktiv ist oder keine Antwort liefert, die eine Liste ist, zeigt das Steuerelement ein Textfeld (mit `manual: true`, dem Standard), sodass der Wert bearbeitbar bleibt.
 
@@ -1738,7 +1738,7 @@ Die folgenden Variablen stehen in der JS-Funktion in den Adaptereinstellungen zu
 - `_os` - Betriebssystem des Hosts, auf dem die Instanz läuft (`process.platform`), z. B. `linux`, `win32`, `darwin`. Leerer String, wenn unbekannt
 - `_arch` - Architektur des Hosts, auf dem die Instanz läuft, z. B. `x64`, `arm64`
 - `_host` - Informationen über den Host: `{id, os, osType, arch, release, nodeVersion, controllerVersion, docker, dockerVersion}`. `docker` ist `undefined`, wenn der Docker-Status nicht angefordert wurde oder der Host nicht geantwortet hat
-- `_states` - Werte der Datenpunkte aus [`dependsOnStates`](#show-or-disable-elements-depending-on-iobroker-states): `{<alias>: <state object>}`. `null`, wenn der Datenpunkt nicht existiert
+- `_states` - Werte der Zustände aus [`dependsOnStates`](#show-or-disable-elements-depending-on-iobroker-states): `{<alias>: <state object>}`. `null`, wenn der Zustand nicht existiert
 
 ### Dialog für benutzerdefinierte Einstellungen
 
@@ -1974,6 +1974,9 @@ Das Schema wird hier verwendet: <https://github.com/SchemaStore/schemastore/blob
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Schema: `instance` no longer requires `adapter`, so `adapters` alone is valid
+
 ### 10.1.27 (2026-11-28)
 - (@GermanBluefox) `accordion`: the new option `titleCheckbox` shows a checkbox item (e.g. "enabled") in the header of every section, so it can be switched without opening the section
 

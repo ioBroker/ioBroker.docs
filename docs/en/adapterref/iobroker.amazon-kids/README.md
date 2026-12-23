@@ -53,50 +53,51 @@ Pasted cookies are not renewed. When Amazon ends the session, the adapter logs a
 
 ## Datapoints
 
-| State                                                                         | Description                                                                                               |
-| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `info.connection`                                                             | Last request to the dashboard was successful                                                              |
-| `info.loginUrl`                                                               | Address of the login page while a login is pending                                                        |
-| `info.login`                                                                  | Button: start a new Amazon login                                                                          |
-| `info.discover`                                                               | Button: scan the dashboard page for its web endpoints and read a few of them (diagnosis, changes nothing) |
-| `info.endpoints`                                                              | Result of that scan as JSON                                                                               |
-| `children.<name>.limits.enabledToday`                                         | A total screen time limit is active today                                                                 |
-| `children.<name>.limits.minutesToday`                                         | Total screen time limit of today in minutes                                                               |
-| `children.<name>.limits.raw`                                                  | Complete time limit configuration as JSON                                                                 |
-| `children.<name>.today.allowedWindows`                                        | Time windows in which the devices may be used today, e.g. `06:00-07:30, 10:00-17:00`                      |
-| `children.<name>.today.allowedNow`                                            | The current time is inside one of these windows (updated every minute)                                    |
-| `children.<name>.today.nextChange`                                            | Next start or end of a time window today                                                                  |
-| `children.<name>.today.learnFirst`                                            | Learning goals have to be reached before entertainment                                                    |
-| `children.<name>.today.usedMinutes`                                           | Screen time used today                                                                                    |
-| `children.<name>.today.remainingMinutes`                                      | Screen time left today: limit plus bonus minus used time                                                  |
-| `children.<name>.today.usage`                                                 | What was used today, as JSON list with title, category and minutes                                        |
-| `children.<name>.today.goals.*`                                               | Daily learning goals in minutes per category                                                              |
-| `children.<name>.limits.bonusMinutes`                                         | Bonus time currently granted                                                                              |
-| `children.<name>.schedule.windowsToday`                                       | Write new time windows for this weekday, e.g. `06:00-07:30, 10:00-18:00`                                  |
-| `children.<name>.schedule.limitToday`                                         | Write a new total screen time limit for this weekday                                                      |
-| `children.<name>.schedule.learnFirstToday`                                    | Switch: learning goals have to be reached before entertainment on this weekday                            |
-| `children.<name>.schedule.limitEnabledToday`                                  | Switch: total screen time limit active on this weekday                                                    |
-| `children.<name>.schedule.goalAppToday`, `goalVideoToday`, `goalAudibleToday` | Write a new daily learning goal in minutes for this weekday                                               |
-| `children.<name>.schedule.saveTemplate`                                       | Button: save the current weekly rules as template                                                         |
-| `children.<name>.schedule.restoreTemplate`                                    | Button: write the template back to Amazon                                                                 |
-| `children.<name>.schedule.restoreDaily`                                       | Switch: restore the template every night shortly after midnight                                           |
-| `children.<name>.schedule.template`                                           | The saved template as JSON                                                                                |
-| `children.<name>.schedule.backup`                                             | Weekly rules before the last change by the adapter                                                        |
-| `children.<name>.control.pause`                                               | Write minutes to pause all devices of the child, 0 resumes. Returns to 0 after sending                    |
-| `children.<name>.control.paused`                                              | Devices are paused by a pause set through ioBroker                                                        |
-| `children.<name>.control.pausedUntil`                                         | End of that pause as timestamp, 0 if not paused                                                           |
-| `children.<name>.control.resume`                                              | Button: resume the devices                                                                                |
-| `children.<name>.control.bonusTime`                                           | Write minutes to add bonus time. Returns to 0 after sending                                               |
-| `children.<name>.control.clearBonus`                                          | Button: remove the granted bonus time                                                                     |
-| `children.<name>.access.smartHome`                                            | Switch: the child may control Alexa smart home devices                                                    |
-| `children.<name>.access.explicitFilter`                                       | Switch: explicit language filter of the child (Amazon cannot be read back, shows the last value sent)     |
-| `children.<name>.access.blockedWebsites`, `allowedWebsites`                   | Blocked and allowed websites as JSON list                                                                 |
-| `children.<name>.access.blockWebsite`, `unblockWebsite`                       | Write a website address to block or unblock it. Returns to empty after sending                            |
-| `children.<name>.access.allowWebsite`, `disallowWebsite`                      | Write a website address to add it to or remove it from the allowed list. Returns to empty after sending   |
-| `devices.<name>.volume`                                                       | Maximum volume of the Kids device, 10 to 100                                                              |
-| `devices.<name>.videoEnabled`, `musicEnabled`, `musicFilter`                  | Switches: Prime Video, music and explicit lyrics filter on the Kids device                                |
-| `household.pause`                                                             | Write minutes to pause the devices of all children, 0 resumes. Returns to 0 after sending                 |
-| `household.resume`                                                            | Button: resume the devices of all children                                                                |
+| State                                                                         | Description                                                                                                           |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `info.connection`                                                             | Last request to the dashboard was successful                                                                          |
+| `info.loginUrl`                                                               | Address of the login page while a login is pending                                                                    |
+| `info.login`                                                                  | Button: start a new Amazon login                                                                                      |
+| `info.discover`                                                               | Button: scan the dashboard page for its web endpoints and read a few of them (diagnosis, changes nothing)             |
+| `info.endpoints`                                                              | Result of that scan as JSON                                                                                           |
+| `children.<name>.limits.enabledToday`                                         | A total screen time limit is active today                                                                             |
+| `children.<name>.limits.minutesToday`                                         | Total screen time limit of today in minutes                                                                           |
+| `children.<name>.limits.raw`                                                  | Complete time limit configuration as JSON                                                                             |
+| `children.<name>.today.allowedWindows`                                        | Time windows in which the devices may be used today, e.g. `06:00-07:30, 10:00-17:00`                                  |
+| `children.<name>.today.allowedNow`                                            | The current time is inside one of these windows (updated every minute)                                                |
+| `children.<name>.today.nextChange`                                            | Next start or end of a time window today                                                                              |
+| `children.<name>.today.learnFirst`                                            | Learning goals have to be reached before entertainment                                                                |
+| `children.<name>.today.usedMinutes`                                           | Screen time used today                                                                                                |
+| `children.<name>.today.remainingMinutes`                                      | Screen time left today: limit plus bonus minus used time                                                              |
+| `children.<name>.today.usage`                                                 | What was used today, as JSON list with title, category and minutes                                                    |
+| `children.<name>.today.goals.*`                                               | Daily learning goals in minutes per category                                                                          |
+| `children.<name>.limits.bonusMinutes`                                         | Bonus time currently granted                                                                                          |
+| `children.<name>.schedule.windowsToday`                                       | Write new time windows for this weekday, e.g. `06:00-07:30, 10:00-18:00`                                              |
+| `children.<name>.schedule.limitToday`                                         | Total screen time limit of this weekday. 0 = locked with the window 02:00-02:01, -1 = no limit; shows the same values |
+| `children.<name>.schedule.limitTomorrow`                                      | Total screen time limit for the next day, starts with the template value, set at midnight. 0 = locked, -1 = no limit  |
+| `children.<name>.schedule.learnFirstToday`                                    | Switch: learning goals have to be reached before entertainment on this weekday                                        |
+| `children.<name>.schedule.limitEnabledToday`                                  | Switch: total screen time limit active on this weekday                                                                |
+| `children.<name>.schedule.goalAppToday`, `goalVideoToday`, `goalAudibleToday` | Write a new daily learning goal in minutes for this weekday                                                           |
+| `children.<name>.schedule.saveTemplate`                                       | Button: save the current weekly rules as template                                                                     |
+| `children.<name>.schedule.restoreTemplate`                                    | Button: write the template back to Amazon                                                                             |
+| `children.<name>.schedule.restoreDaily`                                       | Switch: restore the template every night shortly after midnight                                                       |
+| `children.<name>.schedule.template`                                           | The saved template as JSON                                                                                            |
+| `children.<name>.schedule.backup`                                             | Weekly rules before the last change by the adapter                                                                    |
+| `children.<name>.control.pause`                                               | Write minutes to pause all devices of the child, 0 resumes. Returns to 0 after sending                                |
+| `children.<name>.control.paused`                                              | Devices are paused by a pause set through ioBroker                                                                    |
+| `children.<name>.control.pausedUntil`                                         | End of that pause as timestamp, 0 if not paused                                                                       |
+| `children.<name>.control.resume`                                              | Button: resume the devices                                                                                            |
+| `children.<name>.control.bonusTime`                                           | Write minutes to add bonus time. Returns to 0 after sending                                                           |
+| `children.<name>.control.clearBonus`                                          | Button: remove the granted bonus time                                                                                 |
+| `children.<name>.access.smartHome`                                            | Switch: the child may control Alexa smart home devices                                                                |
+| `children.<name>.access.explicitFilter`                                       | Switch: explicit language filter of the child (Amazon cannot be read back, shows the last value sent)                 |
+| `children.<name>.access.blockedWebsites`, `allowedWebsites`                   | Blocked and allowed websites as JSON list                                                                             |
+| `children.<name>.access.blockWebsite`, `unblockWebsite`                       | Write a website address to block or unblock it. Returns to empty after sending                                        |
+| `children.<name>.access.allowWebsite`, `disallowWebsite`                      | Write a website address to add it to or remove it from the allowed list. Returns to empty after sending               |
+| `devices.<name>.volume`                                                       | Maximum volume of the Kids device, 10 to 100                                                                          |
+| `devices.<name>.videoEnabled`, `musicEnabled`, `musicFilter`                  | Switches: Prime Video, music and explicit lyrics filter on the Kids device                                            |
+| `household.pause`                                                             | Write minutes to pause the devices of all children, 0 resumes. Returns to 0 after sending                             |
+| `household.resume`                                                            | Button: resume the devices of all children                                                                            |
 
 ## Keeping the weekly rules
 
@@ -107,6 +108,8 @@ I change the times quite often for a single day and want the usual rules back th
 3. Switch `schedule.restoreDaily` on.
 
 Every night the adapter compares the rules at Amazon with the template and writes the template back if they differ.
+
+The times stay the same for me, but the screen time limit changes from day to day. `schedule.limitTomorrow` shows the limit of the next day from the template. I change it when the limit is different. 0 locks the tablet for that day with the window 02:00-02:01 and leaves the limit as it is, -1 switches the limit off. At midnight the adapter restores the template first and then sets this limit for the new day, if it differs from the template (without a template, from the value shown before). Afterwards the state shows the template value of the following day again. It also works with `schedule.restoreDaily` switched off, but then nothing sets the old limit back. To unlock a day that is locked with the window, restore the template.
 
 ## Limitations
 
@@ -120,7 +123,15 @@ Every night the adapter compares the rules at Amazon with the template and write
 
 ## Changelog
 
-### **WORK IN PROGRESS**
+### 0.1.4 (2026-12-20)
+
+- (backfisch88) New: `schedule.limitTomorrow` sets the screen time limit of the next day
+- (backfisch88) New: `schedule.limitToday` takes 0 (locked all day) and -1 (no limit)
+- (backfisch88) Fix: rejected commands start over with the login cookies, then renew the session
+- (backfisch88) Fix: a failing command no longer sets `info.connection` to false
+- (backfisch88) Fix: rejected or unchanged schedule values are acknowledged
+- (backfisch88) Fix: a failing error handling no longer stops polling
+- (backfisch88) Changed: smaller icon, `alexa-cookie2` limited to 5.0.x
 
 ### 0.1.3 (2026-11-27)
 

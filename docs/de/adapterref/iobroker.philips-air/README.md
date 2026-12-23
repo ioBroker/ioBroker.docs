@@ -1,16 +1,16 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.philips-air/README.md":{"title":{"en":"ioBroker.philips-air"},"content":"en/adapterref/iobroker.philips-air/README.md"},"en/adapterref/iobroker.philips-air/docs/CX3550.md":{"title":{"en":"Philips/Versuni CX3550/01"},"content":"en/adapterref/iobroker.philips-air/docs/CX3550.md"},"en/adapterref/iobroker.philips-air/docs/CX7550.md":{"title":{"en":"Philips/Versuni CX7550/01"},"content":"en/adapterref/iobroker.philips-air/docs/CX7550.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.philips-air/README.md":{"title":{"en":"ioBroker.philips-air"},"content":"en/adapterref/iobroker.philips-air/README.md"},"en/adapterref/iobroker.philips-air/docs/devices.md":{"title":{"en":"Devices and settings"},"content":"en/adapterref/iobroker.philips-air/docs/devices.md"},"en/adapterref/iobroker.philips-air/docs/devices_de.md":{"title":{"en":"Geräte und Einstellungen"},"content":"en/adapterref/iobroker.philips-air/docs/devices_de.md"},"en/adapterref/iobroker.philips-air/docs/CX3550.md":{"title":{"en":"Philips/Versuni CX3550/01"},"content":"en/adapterref/iobroker.philips-air/docs/CX3550.md"},"en/adapterref/iobroker.philips-air/docs/CX7550.md":{"title":{"en":"Philips/Versuni CX7550/01"},"content":"en/adapterref/iobroker.philips-air/docs/CX7550.md"}}}
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.philips-air/README.md
 title: ioBroker.philips-air
-hash: LP7Ms3BVQw0MPp+YjHI6c96idkCBo+wOdhEvsF68W+4=
+hash: on5GqdGLRZXFi1ORP1O4+GTUSU4Fjusb9qcwJhChj9U=
 ---
 ![Logo](../../../en/adapterref/iobroker.philips-air/admin/philips-air.png)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/philips-air-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.philips-air.svg)
-![Testen und Release](https://github.com/iobroker-community-adapters/ioBroker.philips-air/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/iobroker-community-adapters/ioBroker.philips-air/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/philips-air/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.philips-air.svg)
 
@@ -24,81 +24,14 @@ Verbindet Philips Luftreiniger und ausgewählte Philips/Versuni Ventilatoren mit
 
 [Link zur Philips-Website](https://www.philips.de/c-m-ho/luftreiniger-und-luftbefeuchter/kombi)
 
-## Verwendung
+## Dokumentation
 
-Geben Sie die IP-Adresse oder den Hostnamen Ihres Geräts ein. Sie finden diese Informationen in Ihrem Router, wo das Gerät häufig unter folgendem Namen angezeigt wird: `MiCO` Die meisten Geräte sind über CoAP erreichbar, was die Standardeinstellung ist. Einige ältere Geräte, wie z. B. der AC2729 und der AC3829, antworten nur über HTTP. Falls keine Verbindung hergestellt werden kann, ändern Sie das Protokoll in den Instanzeinstellungen. Wählen Sie anschließend Ihr Gerätemodell aus, damit der Adapter die passenden Steuerelemente für Ihr Gerät erstellt. Eine neue Instanz beginnt mit `Generic` Sie erhalten alle schreibgeschützten Werte, aber keine Steuerelemente, bis Sie ein Modell auswählen. `Generic` ist auch dann die richtige Wahl, wenn Ihr Modell nicht in der Liste enthalten ist. Es kann vorkommen, dass ein Gerät nicht alle Variablen meldet; diese bleiben im Objektbaum leer. Rohwerte, die der Adapter nicht erkennt, werden unter folgendem Pfad gesammelt: `unknownStates` Die
+Beim Einrichten einer Instanz werden die beiden Zeiteinstellungen, die Auswahl des Gerätemodells und die Hinweise zu den einzelnen Geräten separat dokumentiert:
 
-### Die beiden Zeiteinstellungen
+- **[Devices and settings](/#/docs/adapterref/iobroker.philips-air/docs/devices.md)** - English
+- **[Geräte und Einstellungen](/#/docs/adapterref/iobroker.philips-air/docs/devices_de.md)** - Deutsch
 
-Beide Werte werden in Millisekunden angegeben und müssen nur selten geändert werden.
-
-| Einstellung                | Standard | Was es tut                                                                                                                                                                                                                                                                                                                        |
-| -------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Auszeit                    | 30000    | Wie lange eine einzelne Anfrage an das Gerät dauern kann, bevor sie abgebrochen wird. Über HTTP entspricht dies dem Abfrageintervall.                                                                                                                                                                                             |
-| Wiederverbindungsintervall | 30000    | Wie lange soll nach einem Verbindungsabbruch vor dem ersten Wiederholungsversuch gewartet werden? Bei weiteren Fehlversuchen verdoppelt sich die Wartezeit auf maximal fünf Minuten, um ein nicht erreichbares Gerät nicht zu überlasten. Die Wartezeit darf nicht kürzer sein als das Timeout für den aktiven Verbindungsaufbau. |
-
-Über CoAP sendet das Gerät seinen Status selbstständig, ein Abfragen ist daher nicht erforderlich. Manche Geräte – beispielsweise der CX7550/01 – können stundenlang keine Statusmeldungen senden; der Adapter prüft die Verbindung dann direkt beim Gerät, anstatt sie neu aufzubauen.
-
-### Welches Gerätemodell soll ich auswählen?
-
-| Ihr Gerät                                                                                                        | Zu wählendes Modell |
-| ---------------------------------------------------------------------------------------------------------------- | ------------------- |
-| AC2889 und die anderen klassischen Luftreiniger, zum Beispiel AC1214, AC2729, AC2939, AC3059, AC3829 oder AC4236 | `AC2889`            |
-| AC3221                                                                                                           | `AC3221`            |
-| AC3421/13 2-in-1 Luftreiniger/Luftbefeuchter                                                                     | `AC3421`            |
-| AC3737/10 2-in-1 Luftreiniger/Luftbefeuchter                                                                     | `AC3737`            |
-| Standventilator CX3550/01                                                                                        | `CX3550`            |
-| CX7550/01 Turmventilator                                                                                         | `CX7550`            |
-| Alles andere, oder wenn Sie sich unsicher sind                                                                   | `Generic`           |
-
-Die klassischen Luftreiniger melden alle dieselben einfachen Schlüssel (`pwr`, `om`, `mode` usw.), weshalb ein Eintrag die ganze Familie abdeckt. Bisher auf echter Hardware bestätigt: AC2729, AC2889, AC3221, AC3421/13, AC3829, AC4236/14, CX3550/01 und CX7550/01. Der Eintrag `AC3737` wurde aus einem vollständigen Statusframe eines AC3737/10 (GitHub #407) erstellt und anschließend an diesem Gerät bestätigt: Die Messwerte stimmen mit der App überein, und sowohl das Schreiben des Modus als auch des Feuchtigkeitsziels aus ioBroker wurde vom Gerät umgesetzt. Zwei Hinweise speziell zu diesem 2-in-1-Gerät: Alle drei Filterpaare sind belegt, jedoch nicht so, wie es bei den anderen Geräten der neuen Generation benannt ist. Das Filterpaar mit 4800 h ist hier der Befeuchter-Filter (Docht), das Filterpaar mit 2400 h ist der Luftfilter (`hepaFilter*`). Beides wurde anhand der Prozentwerte überprüft, die die App anzeigt. Und `status.waterTankPresent` bedeutet tatsächlich "Tank eingesetzt": Ist der Tank eingesetzt, aber leer, bleibt der Wert bei `true`, und erst wenn Wasser eingefüllt ist, wechselt `device.error` zu `no water`.
-
-Der Eintrag `AC3421` kam auf dieselbe Weise von einem AC3421/13 (GitHub #423) und wurde auf diesem Gerät bestätigt: Er meldet dieselben Register wie der AC3221 und zusätzlich einen beschreibbaren Feuchtigkeitssollwert (40 - 70 %) sowie das dritte Filterpaar. Achten Sie beim Vergleich der beiden 2-in-1-Modelle auf die Filterlaufzeiten, denn sie melden _dieselben_ Registerpaare mit vertauschter Bedeutung. `D05212/D05213` ist beim AC3421/13 das Befeuchtungselement (2400 h), beim AC3737/10 dagegen der HEPA-Filter (2400 h). `D05408/D0540E` ist beim AC3421/13 der HEPA-Filter (9600 h), beim AC3737/10 dagegen das Befeuchtungselement (4800 h). Beide Zuordnungen wurden anhand der Prozentwerte abgeglichen, die die App für jedes Gerät anzeigt. Deshalb gehören die Filterbezeichnungen zur gerätespezifischen Tabelle und nicht zur gemeinsamen.
-
-Bei diesen Geräten ergibt sich eine Frage zur Benennung: `preFilterCleanInHours` zählt die 720 h (30 Tage) bis zur nächsten Reinigung des Vorfilters herunter, die App zeigt jedoch gar keinen eigenen Vorfilter an. Beim AC3421/13 führt sie die Reinigung unter dem Luftfilter auf, neben der verbleibenden Lebensdauer dieses Filters. Das liegt daran, dass der Vorfilter eine _Schicht_ des FY3400-Filters ist und kein eigenständiges Bauteil. Philips trennt beide ebenso, wie es der Adapter tut: Die Vorfilterschicht ist der Teil, den Sie reinigen (unter fließendem Wasser oder mit dem Staubsauger), während der Filter selbst nicht waschbar ist und ausgetauscht werden muss. Daher ist `preFilter*` die Reinigungserinnerung und `hepaFilter*` die Lebensdauer des Filters, auch dort, wo die App beides unter einer Überschrift zeigt.
-
-Die Modellnummer allein sagt nichts über den Registersatz aus: Der AC4236/14 hat eine höhere Nummer als der AC3221, ist aber dennoch ein klassisches Gerät und benötigt `AC2889` Wählen Sie den Eintrag, der mit den von Ihrem Gerät gemeldeten Schlüsseln übereinstimmt, und nicht den, der dem Namen am ähnlichsten sieht.
-
-Wenn Sie sich unsicher sind, wenden Sie sich an `Generic` Schauen Sie sich zunächst die Rohschlüssel unter `unknownStates`: einfache Namen wie `pwr` oder `pm25` gemeint ist ein klassisches Gerät, Tasten wie z. B. `D03102` Dies bedeutet, dass es sich um ein Gerät der nächsten Generation handelt. Sollte Ihr Gerät ein solches Modell sein, das nicht in der Liste aufgeführt ist, erstellen Sie bitte ein Ticket mit einem Debug-Log – so wurden beispielsweise der CX7550/01 und der AC3221 hinzugefügt.
-
-![Objekte](../../../en/adapterref/iobroker.philips-air/img/objects.png)
-
-## Philips/Versuni CX3550/01 Lüfter
-
-Der CX3550/01 wird über die lokale, verschlüsselte CoAP-Verbindung unterstützt. Es wird keine Cloud-API von Philips, Versuni oder HomeID verwendet.
-
-Getestete Funktionen des CX3550/01:
-
-- Ein-/Ausschalten
-- Lüfterstufe 1, 2 und 3
-- Schlafmodus
-- Natürliche Brise
-- Oszillation ein/aus
-- Piepton ein/aus
-- Statusablesung über lokales CoAP
-- Timer-Statusanzeige
-
-Die Timersteuerung wird für den CX3550/01 absichtlich nicht unterstützt. Lokale Timer-Schreibvorgänge können dazu führen, dass die Firmware die Timersteuerung aktiviert. `D03102` Zu `0` Dadurch wird der Lüfter abgeschaltet. Der Adapter stellt die Timer-Informationen des CX3550/01 daher nur als schreibgeschützten Status zur Verfügung.
-
-Weitere Details sind in [docs/CX3550.md](/#/docs/adapterref/iobroker.philips-air/docs/CX3550.md) dokumentiert.
-
-## Philips/Versuni CX7550/01 Turmventilator
-
-Der CX7550/01 („Smart Tower Fan 7000 Serie“) nutzt dieselbe lokale verschlüsselte CoAP-Verbindung, jedoch andere Rohwerte als der CX3550/01 – auswählen `CX7550` als Gerätemodell.
-
-Getestete Funktionen des CX7550/01:
-
-- Ein-/Ausschalten
-- Lüfterstufen 1 bis 12 und AutoAdapt
-- Schlafmodus
-- Natürliche Brise
-- Oszillation ein/aus
-- Timer (aus, 1 bis 12 Stunden) – auf diesem Modell beschreibbar
-- Piepton ein/aus
-- Bildschirmhelligkeit, Farbtemperaturanzeige und was das Display permanent anzeigt
-- Raumtemperatur
-
-Weitere Details sind in [docs/CX7550.md](/#/docs/adapterref/iobroker.philips-air/docs/CX7550.md) dokumentiert.
+Die Rohwerte der beiden Lüfter sind pro Modell dokumentiert: [CX3550/01](/#/docs/adapterref/iobroker.philips-air/docs/CX3550.md), [CX7550/01](/#/docs/adapterref/iobroker.philips-air/docs/CX7550.md).
 
 ## Changelog
 ### 2.5.0 (2026-12-10)

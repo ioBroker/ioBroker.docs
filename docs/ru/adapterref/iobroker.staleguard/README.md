@@ -3,11 +3,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.staleguard/README.md
 title: ioBroker.staleguard
-hash: wCXFP19uq9J14M4OYGKS3+J1BBr95k3PXkyIsKjc1II=
+hash: K+a2ucJ+D/pDExkhczz9qOt3cnnhYN512LJLDFLZ7N0=
 ---
 ![Логотип](../../../en/adapterref/iobroker.staleguard/admin/staleguard.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.staleguard.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.staleguard.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.staleguard.svg)
 ![Количество установок](https://iobroker.live/badges/staleguard-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/staleguard-stable.svg)
@@ -77,6 +77,10 @@ Staleguard генерирует уведомления ioBroker в рамках 
 
 Состояние сообщается один раз, когда оно затихает, и один раз, когда оно восстанавливается, а не при каждой проверке. Все состояния, изменяющиеся в одной проверке, отправляют одно уведомление на категорию, поэтому неисправный шлюз с 40 датчиками отправляет одно сообщение, а не 40; длинные списки обрезаются после 20 записей с подсчетом остальных. Состояние, получившее свое первое значение, не сообщается как восстановившееся, как и затихшее состояние, которое снова становится нормальным только потому, что вы повысили его крайний срок или изменили признаки активности. Затишье продолжительностью два часа и более указывается в часах, начиная с двух дней — в днях. Тексты пишутся на немецком языке в немецкой системе, в остальных случаях — на английском.
 
+### Страница «Health» в админке
+
+Admin 8.4.0 и более поздние версии имеют страницу «Health», которая запрашивает у адаптеров информацию о проблемах. Staleguard показывает там то, что неисправно прямо сейчас: каждое «тихое» состояние (silent state), каждый отслеживаемый объект, который был удалён, и каждую наблюдение (watch) с недопустимой настройкой. Запись остаётся, пока существует проблема, и исчезает без дополнительных действий. «Тихие» состояния отображаются в области «Devices», остальные - в области «Configuration»; ссылка в записи открывает настройки Staleguard для состояния. Все записи являются предупреждениями, потому что Staleguard отправляет собственные уведомления; иначе admin отправил бы второе уведомление. Admin показывает не более 20 записей одного адаптера; если записей больше, 20-я запись Staleguard учитывает оставшиеся. Более старые версии admin не запрашивают эти данные, и там ничего не меняется.
+
 ### Перезапуск экземпляра
 
 Если **количество перезапусков экземпляра при каждом отключении** превышает 0, Staleguard перезапускает экземпляр адаптера, к которому относится данное состояние. `<adapter>.<n>`):
@@ -119,6 +123,9 @@ Staleguard генерирует уведомления ioBroker в рамках 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.0 (2026-12-18)
+* (typhosj) Silent states, deleted watched objects and invalid watch settings show on the page "Health" of admin 8.4.0 and later
+
 ### 0.2.0 (2026-12-07)
 * (typhosj) A watched state without a value, for example one that expired, now counts as silent after its deadline; "missing" only means the watched object was deleted
 * (typhosj) Watches that showed "missing" while their object exists turn silent one deadline after the update and send a notification once; this is intended

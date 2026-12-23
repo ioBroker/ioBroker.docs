@@ -4,15 +4,15 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.millheater/README.md
 title: ioBroker.millheater
-hash: hLfX+zj/v/9hipUfuzNjKHpUZ/ZEVnC4N4GDiuoueMk=
+hash: EkX7et9JD1p0jvWWJKYfVjlgh+N1QuXqmHRy8uiz5sY=
 ---
 ![Logo](../../../en/adapterref/iobroker.millheater/admin/millheater.png)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/millheater-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/millheater-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/millheater-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.millheater.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.millheater.svg)
-![Testen und Release](https://github.com/webbummler/ioBroker.millheater/actions/workflows/test-and-release.yml/badge.svg)
+![Testen und Veröffentlichen](https://github.com/webbummler/ioBroker.millheater/actions/workflows/test-and-release.yml/badge.svg)
 
 # ioBroker.millheater
 
@@ -22,7 +22,7 @@ Der `millheater` Der Adapter integriert Mill-Heizgeräte in ioBroker mithilfe de
 
 Der Adapter ist für die intelligente Heizungsautomatisierung konzipiert. Er liefert die Werte und Steuerfunktionen, die zum Betrieb von Mill-Geräten von ioBroker benötigt werden, beispielsweise um überschüssigen Photovoltaikstrom (PV) zum Heizen zu nutzen.
 
-Wählen Sie dazu als Betriebsmodus am Heizgerät ** `Control individually` **. In diesem Modus folgt das Heizgerät der von ioBroker vorgegebenen Zieltemperatur statt seines Wochenprogramms oder seiner Timer. Je nach Heizgerätetyp kann ioBroker außerdem die verfügbare Heizleistung anpassen.
+Wählen Sie dazu als Betriebsmodus am Heizgerät ** `Control individually` **. In diesem Modus folgt das Heizgerät der von ioBroker eingestellten Zieltemperatur anstelle seines Wochenprogramms oder seiner Timer. Je nach Heizgerätetyp kann ioBroker außerdem die verfügbare Heizleistung anpassen.
 
 Dadurch ist es beispielsweise möglich, überschüssige PV-Leistung zum Heizen zu nutzen, indem die Heizstufe automatisch an den verfügbaren Überschuss angepasst wird.
 
@@ -39,6 +39,7 @@ Der Adapter unterstützt derzeit Millheat-Heizgeräte der Generation 3.
 - Gerätekarten im Geräte-Manager des Admins für den täglichen Betrieb
 - Gerätespezifische Leistungsregelung für Öl- und Plattenheizungen
 - Lokale Kommunikation mit Mill-Geräten; keine Cloud-Verbindung erforderlich
+- Manuelle Suche nach Mill-Geräten im lokalen Netzwerk
 - Mehrere Mill-Geräte in einer Adapterinstanz verwalten
 - Einstellungen zur Erkennung eines geöffneten Fensters
 - Optionale Abfrage bei ausgeschalteter Heizung
@@ -66,9 +67,11 @@ Der Adapter unterstützt derzeit Millheat-Heizgeräte der Generation 3.
 
 ## Konfiguration
 
-Konfigurieren Sie die Mill-Geräte in der Geräteliste des Adapters. Geben Sie für jedes Gerät die IP-Adresse oder den Hostnamen ein, optional gefolgt von einem TCP-Port von 1 bis 65535 (zum Beispiel `192.0.2.10:8080`). Eine Adapter-Instanz kann bis zu 84 Geräte verwalten.
+Konfigurieren Sie Ihre Mill-Geräte in der Geräteliste des Adapters. Geben Sie die IP-Adresse oder den Hostnamen jedes Geräts ein, optional gefolgt von einem TCP-Port von 1 bis 65535 (zum Beispiel `192.0.2.10:8080`). Die lokale Mill-API verwendet standardmäßig den TCP-Port 80. Wenn ein Gerät einen anderen API-Port ankündigt, verwendet der Adapter diesen Port. Eine Adapter-Instanz kann bis zu 84 Geräte verwalten.
 
-Verwenden Sie eine feste IP-Adresse, eine DHCP-Reservierung oder einen Hostnamen, der zuverlässig zum Heizgerät auflöst. Die MAC-Adresse dient dazu, das physische Gerät unabhängig von seiner Netzwerkadresse zu identifizieren. Ändert sich die IP-Adresse, aktualisieren Sie sie in der Adapterkonfiguration; der Adapter kann das Gerät dann anhand seiner MAC-Adresse wiedererkennen.
+Verwenden Sie **Mill-Geräte suchen**, um Geräte in Ihrem lokalen Netzwerk zu finden. Die Suche dauert etwa acht Sekunden und wird manuell gestartet; der Adapter führt keine automatischen Hintergrundsuchen durch. Gefundene Geräte werden vor dem Hinzufügen geprüft, und Geräte, die bereits konfigurierten Hosts zugewiesen sind, werden übersprungen. Neu hinzugefügte Einträge werden mit **Neu** markiert, bis Sie die Konfiguration speichern. Kommt ein Name mehrfach vor, hängt der Adapter an jeden betroffenen neu gefundenen Eintrag `#` und die vollständige MAC-Adresse an. Bestehende Einträge behalten ihre Namen. Der schreibgeschützte Datenpunkt `info.discoveryRunning` zeigt an, wann diese Suche aktiv ist.
+
+Die mDNS-Erkennung funktioniert normalerweise nur innerhalb desselben lokalen Netzwerks. Geräte in anderen VLANs, gerouteten Netzwerken oder Docker-Bridge-Netzwerken werden unter Umständen nicht erreicht, sofern keine mDNS-Weiterleitung konfiguriert ist. Ein Gerät, das über seinen Hostnamen konfiguriert ist, kann vorübergehend auch unter seiner IP-Adresse erscheinen, bis der Adapter es zuverlässig identifizieren kann.
 
 ### Konfigurationsparameter
 
@@ -149,7 +152,7 @@ Der Datenpunkt `control-status.operation_mode` zeigt den aktuellen Betriebsmodus
 | `Off`                  | Das Gerät ist ausgeschaltet.                                                                                       |
 | `Weekly program`       | Das Heizgerät folgt seinem Wochenplan.                                                                             |
 
-Verwenden Sie für die Steuerung durch ioBroker, insbesondere für die PV-Überschussautomatisierung, ** `Control individually` **. So wird verhindert, dass das Wochenprogramm oder Timer die von Ihrer Automatisierung verwaltete Zieltemperatur verändern.
+Verwenden Sie für die Steuerung durch ioBroker, insbesondere für die Automatisierung bei PV-Überschuss, ** `Control individually` **. So wird verhindert, dass das Wochenprogramm oder die Timer die von Ihrer Automatisierung verwaltete Zieltemperatur verändern.
 
 Die Zieltemperatur wird über `control-status.set_temperature` gesetzt. Werte von 5 °C bis 35 °C werden akzeptiert. Die Zieltemperatur kann auch geändert werden, während das Heizgerät ausgeschaltet ist. Je nach Gerät meldet das Heizgerät den neuen Wert unter Umständen erst zurück, wenn es wieder eingeschaltet wird.
 
@@ -164,7 +167,7 @@ Der Adapter verwendet die MAC-Adresse, um jedes physische Mill-Gerät zu identif
 - Zuvor bekannte Geräte können anhand ihrer MAC-Adresse wiedererkannt werden.
 - Falls eine MAC-Adresse fehlt oder ungültig ist, wird eine bereits festgelegte Geräteidentität beibehalten.
 
-Der Adapter durchsucht das Netzwerk nicht automatisch nach Geräten unter unbekannten Adressen. Melden zwei konfigurierte Geräte dieselbe MAC-Adresse, wird das doppelte Gerät deaktiviert, damit es die Daten des Geräts, das dieser MAC-Adresse bereits zugeordnet ist, nicht überschreibt.
+Die Netzwerkerkennung ist nur verfügbar, wenn sie in den Instanzeinstellungen angefordert wird; der Adapter scannt nicht im Hintergrund. Melden zwei konfigurierte Geräte dieselbe MAC-Adresse, wird das doppelte Gerät deaktiviert, damit es die Daten des Geräts, das dieser MAC-Adresse bereits zugewiesen ist, nicht überschreibt.
 
 ## Datenpunkte
 
@@ -175,7 +178,8 @@ Die folgende Übersicht zeigt den grundlegenden Aufbau:
 ```text
 millheater.0
 ├── info
-│   └── connection
+│   ├── connection
+│   └── discoveryRunning
 └── <device MAC address>
     ├── control-status
     │   ├── ambient_temperature
@@ -193,7 +197,8 @@ millheater.0
     │   ├── connection
     │   ├── deviceType
     │   ├── host
-    │   └── name
+    │   ├── name
+    │   └── unreachable
     ├── settings
     │   ├── non_repeatable_timers
     │   │   ├── active
@@ -241,7 +246,7 @@ millheater.0
         └── timezone_offset
 ```
 
-Der Datenpunkt `millheater.0.info.connection` auf Instanzebene hat den Wert `true`, sobald mindestens ein konfiguriertes Gerät verbunden ist. Jedes Gerät besitzt zusätzlich einen eigenen Datenpunkt `info.connection`.
+Der Instanz-Datenpunkt `millheater.0.info.connection` ist `true`, sobald mindestens ein konfiguriertes Gerät verbunden ist. Der schreibgeschützte Datenpunkt `millheater.0.info.discoveryRunning` ist `true`, solange die manuelle mDNS-Suche aktiv ist; Admin verwendet ihn, um die Fortschrittsmeldung anzuzeigen und die Geräteliste vorübergehend auszublenden. Jedes Gerät hat zwei Erreichbarkeitsdatenpunkte: `info.unreachable` ist der offizielle Offline-Indikator (`indicator.maintenance.unreach`; `true`, wenn das Gerät nicht erreicht werden kann), während `info.connection` aus Kompatibilitätsgründen für seine veraltete Rolle `indicator.reachable` beibehalten wird und den umgekehrten Wert enthält (`true`, wenn das Gerät online ist). Verwenden Sie in neuen Skripten und Automatisierungen `info.unreachable`.
 
 ### Aktuelle Werte – `control-status`
 
@@ -261,12 +266,13 @@ Der Datenpunkt `millheater.0.info.connection` auf Instanzebene hat den Wert `tru
 
 ### Geräteinformationen – `info`
 
-| Zustand      | Beschreibung                                                                                    |
-| ------------ | ----------------------------------------------------------------------------------------------- |
-| `connection` | Verbindung zur lokalen API des Heizgeräts; unabhängig davon, ob das Heizgerät eingeschaltet ist |
-| `deviceType` | Erkannter Typ: `Convection`, `Oil`, `Panel`, `Storage`, `Unknown` oder `Wi-Fi Socket`           |
-| `host`       | Konfigurierte IP-Adresse oder konfigurierter Hostname                                           |
-| `name`       | Im Adapter für dieses Gerät konfigurierter Name                                                 |
+| Zustand       | Beschreibung                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------ |
+| `connection`  | Veraltet, aus Kompatibilitätsgründen mit umgekehrtem Wert; `true`, wenn das Heizgerät online ist |
+| `deviceType`  | Erkannter Typ: `Convection`, `Oil`, `Panel`, `Storage`, `Unknown` oder `Wi-Fi Socket`            |
+| `host`        | Konfigurierte IP-Adresse oder konfigurierter Hostname                                            |
+| `name`        | Im Adapter für dieses Gerät konfigurierter Name                                                  |
+| `unreachable` | Offizieller Offline-Indikator; `true`, wenn das Heizgerät nicht erreicht werden kann             |
 
 ### Einmalige Timer – `settings.non_repeatable_timers`
 
@@ -279,7 +285,7 @@ Der schreibgeschützte Datenpunkt `active` zeigt an, ob einmalige Timer aktiv si
 ]
 ```
 
-Verwenden Sie das lokale Datums-/Uhrzeitformat `DD.MM.YYYY HH:mm` in der Zeitzone des ioBroker-Hosts. Die zulässigen Typen sind `AlwaysHeating`, `Normal` und `Off`. Es werden bis zu 84 einmalige Timer unterstützt; jedes Datum/jede Uhrzeit muss eindeutig sein. Das Schreiben des Arrays ersetzt die Timerliste; zum Leeren schreiben Sie `[]`. Einmalige Timer werden im Modus ** `Independent device` ** verwendet.
+Verwenden Sie das lokale Datums-/Zeitformat `DD.MM.YYYY HH:mm` in der Zeitzone des ioBroker-Hosts. Zulässige Typen sind `AlwaysHeating`, `Normal` und `Off`. Es werden bis zu 84 einmalige Timer unterstützt; jedes Datum/jede Uhrzeit muss eindeutig sein. Das Schreiben des Arrays ersetzt die Timer-Liste; schreiben Sie `[]`, um sie zu leeren. Einmalige Timer werden im Modus ** `Independent device` ** verwendet.
 
 ### Erkennung offener Fenster – `settings.open_window`
 
@@ -345,7 +351,7 @@ Der schreibgeschützte Datenpunkt `active` zeigt an, ob das Wochenprogramm aktiv
 ]
 ```
 
-Die zulässigen Typen sind `AlwaysHeating`, `Away`, `Comfort`, `Normal`, `Off` und `Sleep`. Es werden bis zu 84 Schaltpunkte (12 pro Tag) unterstützt. Jede Kombination aus Wochentag und Uhrzeit muss eindeutig sein. Das Schreiben des Arrays ersetzt das Wochenprogramm; zum Leeren schreiben Sie `[]`. Um den Zeitplan auf der Heizung zu aktivieren, wählen Sie ** `Weekly program` ** als Betriebsmodus.
+Zulässige Typen sind `AlwaysHeating`, `Away`, `Comfort`, `Normal`, `Off` und `Sleep`. Es werden bis zu 84 Schaltpunkte (12 pro Tag) unterstützt. Eine Kombination aus Wochentag und Uhrzeit muss eindeutig sein. Das Schreiben des Arrays ersetzt das Wochenprogramm; schreiben Sie `[]`, um es zu löschen. Um den Zeitplan am Heizgerät zu aktivieren, wählen Sie als Betriebsmodus ** `Weekly program` **.
 
 ### Allgemeine Einstellungen – `settings`
 
@@ -399,7 +405,7 @@ Damit eine Änderung wirksam wird, ist ein Neustart der Heizung erforderlich. Ve
 
 Jedes konfigurierte Gerät hat eine Karte im Geräte-Manager des Admins (Reiter _Geräte_, Admin 7.6.20 oder neuer). Die Karten dienen nur dem täglichen Betrieb; das Hinzufügen oder Entfernen von Geräten sowie alle Einstellungen erfolgen weiterhin in den Instanzeinstellungen und im Objektbaum.
 
-- **Statuszeile:** Erreichbarkeit (`info.connection`), Fehlermeldung (`status.operation_key`, wird als Warnung angezeigt, wenn nicht leer), ein Ein/Aus-Schalter, eine Heizungsanzeige und der Status des offenen Fensters.
+- **Statuszeile:** Erreichbarkeit (`info.unreachable`; `true` bedeutet offline), Fehlermeldung (`status.operation_key`, als Warnung angezeigt, wenn nicht leer), ein Ein-/Aus-Schalter, eine Heizungsanzeige und der Status des offenen Fensters.
 - **Ein/Aus:** Ein Klick fragt nach einer Bestätigung und schreibt `control-status.operation_mode`. Das Ausschalten setzt `Off`; das Einschalten stellt den zuletzt verwendeten Thermostatmodus wieder her (`Control individually`, `Weekly program` oder `Independent device`), Standard ist `Control individually`. Der Adapter speichert diesen Modus in `native.lastThermostatMode` des Geräteobjekts, sodass er einen Neustart übersteht; das Objekt wird nur geschrieben, wenn sich der Modus ändert.
 - **Heizung:** Die Anzeige verwendet den für jeden Heizungstyp passenden Wert: Ölheizungen verwenden `control-status.current_power`, Paneel- und Speicherheizungen verwenden `control-status.control_signal`. WLAN-Steckdosen und Konvektionsheizungen verwenden `control_signal`, sofern verfügbar, andernfalls `current_power`.
 - **Werte und Steuerelemente:** Raumtemperatur, Betriebsmodus (Auswahl), Zieltemperatur, Heizleistung. Der Schieberegler für die Zieltemperatur schreibt `control-status.set_temperature` und wird nur in `Control individually` angezeigt, da dort die angezeigte Zieltemperatur genau die Temperatur ist, die der Schieberegler einstellt. In `Off` meldet das Gerät 0 °C als Solltemperatur; in diesem Fall blendet die Karte die Zieltemperatur aus.
@@ -463,6 +469,17 @@ Der Adapter kommuniziert direkt über die lokale HTTP-API mit Mill-Geräten. Fü
 Die Verfügbarkeit einzelner Funktionen hängt vom Heizungstyp und der Firmware ab.
 
 ## Changelog
+### 0.8.0
+- (@webbummler) Add a manual search in Admin to find Mill devices on the local network. Newly found devices are marked as **New** until the configuration is saved. The adapter does not search automatically.
+- (@webbummler) Skip devices that are already configured. If a newly found device has a name that is already in use, its MAC address is added to distinguish it. Existing device names remain unchanged.
+- (@webbummler) Show a status message in Admin while the device search is running.
+- (@webbummler) Correct the roles of existing data points to follow ioBroker standards and ensure that online/offline indicators are displayed correctly. Existing device values and settings are preserved.
+- (@webbummler) Update project dependencies.
+
+### 0.7.0
+- (@webbummler) Add the official ioBroker `info.unreachable` state for each device and use it in the Device Manager and VIS widgets; retain `info.connection` for backward compatibility.
+- (@webbummler) Synchronize Admin translations, including host validation messages across all supported languages.
+
 ### 0.6.0
 - (@webbummler) Improve state-write error handling and restore device values after failed writes.
 - (@webbummler) Restore device values when writes are rejected because the pending-write queue is full.
@@ -481,18 +498,6 @@ Die Verfügbarkeit einzelner Funktionen hängt vom Heizungstyp und der Firmware 
 
 ### 0.4.0
 - (@SmarthomeElektroniker) Add vis 1 widgets (set millheater) and ready-made vis views in vis-templates.
-
-### 0.3.1
-
-- (@SmarthomeElektroniker) Device Manager: derive the heating indicator per device type. Oil heaters show heating (current power > 0) and the set heating level instead of the control signal, which stays at 100 % there.
-- (@SmarthomeElektroniker) Accept both `value` and `heating_level_percentage` when reading the oil heater power level.
-- (@SmarthomeElektroniker) Treat the time-zone offset as optional: if a firmware does not support it or fails to answer (e.g. HTTP 503 from firmware 0x260422), it is logged once and no longer polled until the firmware changes; the device stays online.
-- (@SmarthomeElektroniker) Fix an additional error log entry for every failed API request.
-- (@webbummler) Update project dependencies.
-
-### 0.3.0
-
-- (@SmarthomeElektroniker) Add Device Manager cards for everyday operation: device status, on/off control, heating indicator, operating mode, target temperature and heating power.
 
 Older changelogs can be found in CHANGELOG_OLD.md.
 

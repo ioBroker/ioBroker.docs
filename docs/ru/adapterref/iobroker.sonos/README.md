@@ -3,12 +3,12 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.sonos/README.md
 title: ioBroker.sonos
-hash: e3N+Zie65wcvgKOFZf9R4WooyBvJeF5HSVcPqBYxuMQ=
+hash: j4QqlLU3qooHIvNJJxXC8L5sh9KEDXXzKFF5yVjMSWo=
 ---
 ![Логотип](../../../en/adapterref/iobroker.sonos/admin/sonos.png)
 
 ![Количество установок](https://iobroker.live/badges/sonos-stable.svg)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.sonos.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.sonos.svg)
 ![Тестирование и выпуск](https://github.com/ioBroker/ioBroker.sonos/workflows/Test%20and%20Release/badge.svg)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/sonos/svg-badge.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.sonos.svg)
@@ -130,18 +130,18 @@ http://<ioBroker>:8082/sonos/
 Каждый динамик проверяется каждые 30 секунд на предмет того, принимает ли он подключение. Результат отображают два состояния:
 
 - ** `alive` **: `true`, пока динамик доступен (роль `indicator.reachable`)
-- ** `unreach` **: обратное значение `alive`, `true`, пока динамик недоступен (роль `indicator.maintenance.unreach`). Детектор типов читает это состояние для устройств и панелей управления; он объявил устаревшим `indicator.reachable`
+- ** `unreach` **: обратное значение `alive`, `true`, пока динамик недоступен (роль `indicator.maintenance.unreach`). Детектор типов читает это состояние для устройств и дашбордов; состояние `indicator.reachable` устарело.
 
 `alive` становится `false` только после двух неудачных проверок подряд, поэтому одна потерянная пакетная посылка в Wi-Fi не переключает его.
 
 ## Работа с группами
 
 - Штаты, принимающие решения по работе с группами SONOS:
-  - ** `coordinator` **: получение и установка координатора, то есть SONOS-устройства, которое является главным и координирует группу. Требуется IP-адрес (имя канала) SONOS-устройства, которое должно быть координатором, но с подчеркиваниями `_` вместо точек `.`, например `192_168_0_100` для IP-адреса `192.168.0.100`. Если устройство не входит ни в одну группу, значение равно собственному имени канала (IP).
+  - ** `coordinator` **: чтение и установка координатора, то есть устройства SONOS, которое является главным и управляет группой. Требуется IP-адрес (имя канала) устройства SONOS-координатора, но с подчеркиваниями `_` вместо точек `.`, например `192_168_0_100` для IP-адреса `192.168.0.100`. Если устройство не входит ни в одну группу, значение равно его собственному имени канала (IP).
   - ** `group_volume` **: громкость группы
   - ** `group_muted` **: состояние отключения звука группы.
-  - ** `add_to_group` **: добавляет определенное SONOS-устройство в группу SONOS-устройства, к которому относится это состояние. Используйте IP-адрес с подчеркиваниями (см. выше).
-  - ** `remove_from_group` **: удаляет определенное SONOS-устройство из группы SONOS-устройства, к которому относится это состояние. Используйте IP-адрес с подчеркиваниями (см. выше).
+  - ** `add_to_group` **: добавляет определенное устройство SONOS к устройству SONOS, к которому относится это состояние. Используйте IP-адрес с подчеркиваниями (см. выше).
+  - ** `remove_from_group` **: удаляет определенное устройство SONOS из устройства SONOS, к которому относится это состояние. Используйте IP-адрес с подчеркиваниями (см. выше).
 
 \*) Эти состояния будут обновлены при внесении изменений в приложение SONOS.
 
@@ -149,8 +149,8 @@ http://<ioBroker>:8082/sonos/
 
 В приложении SONOS подключены две колонки, объединенные в пару для одной комнаты — одна воспроизводит левый сигнал, другая правый — управление осуществляется только одной из них, SONOS скрывает вторую. Для каждого канала отображается информация о том, входит ли колонка в пару:
 
-- ** `pair_role` **: `left` или `right` для колонки из стереопары, в остальных случаях пусто
-- ** `pair_partner` **: другая колонка пары в виде IP-адреса с подчеркиваниями, например `coordinator`, то есть `192_168_1_21`
+- ** `pair_role` **: `left` или `right` для динамика стереопары, в остальных случаях пусто
+- ** `pair_partner` **: второй динамик пары в виде IP-адреса с подчеркиваниями, например `coordinator`, например `192_168_1_21`
 
 Канал сопряженного динамика также получает описание в дереве объектов, в котором указывается имя его партнера и сообщается, кто из двух управляет парой. Скрытый динамик не сообщает о воспроизведении и громкости и не принимает команд: используйте канал своего партнера. Ему не нужен собственный канал; если он у него есть, то только `alive` и то, что относится к самому устройству -`led`, `button_lock` Батарея — работает там.
 
@@ -158,16 +158,16 @@ http://<ioBroker>:8082/sonos/
 
 Колонки с аккумулятором — Move и Roam — получают еще два дополнительных состояния сразу после их сообщения:
 
-- ** `battery_level` **: заряд в процентах
-- ** `battery_charging` **: `true`, пока колонка стоит на зарядной подставке или питается от USB
+- ** `battery_level` **: уровень заряда в процентах
+- ** `battery_charging` **: `true`, пока динамик находится на зарядной подставке или подключен к питанию по USB
 
 Состояние батареи считывается каждые 5 минут. Динамик, находящийся в спящем режиме, сохраняет последние значения. `alive` показывает, актуальны ли они. Только прошивка S2 отображает состояние батареи таким образом.
 
 ## Светодиодный индикатор состояния, блокировка кнопок и таймер сна.
 
-- ** `led` **: включает или выключает световой индикатор состояния колонки
-- ** `button_lock` **: `true` блокирует кнопки на колонке
-- ** `sleep_timer` **: минуты до остановки воспроизведения группой. Запишите количество минут, чтобы установить таймер сна, `0`, чтобы его отменить. Таймер принадлежит группе, поэтому каждая колонка группы показывает одно и то же время, а запись на любой из них устанавливает его для всей группы.
+- ** `led` **: включает или выключает светодиод состояния на динамике
+- ** `button_lock` **: `true` блокирует кнопки на динамике
+- ** `sleep_timer` **: минуты до остановки воспроизведения в группе. Запишите количество минут, чтобы установить таймер сна, или `0`, чтобы отменить его. Таймер принадлежит группе, поэтому каждый динамик группы показывает одно и то же время, а запись на любом из них устанавливает его для всей группы.
 
 `led` и `button_lock` Они создаются, как только устройство сообщает о них, поэтому устройство без кнопок не получает никаких данных. `button_lock` Их читают каждые 5 минут. `sleep_timer` каждую минуту.
 
@@ -180,15 +180,15 @@ http://<ioBroker>:8082/sonos/
 Каждый сигнал тревоги имеет эти состояния, все, кроме одного. `next_start` можно записать:
 
 - ** `enabled` **: включает или выключает будильник
-- ** `time` **: время начала в виде `hh:mm`, по местному времени домохозяйства SONOS
-- ** `recurrence` **: `ONCE`, `DAILY`, `WEEKDAYS`, `WEEKENDS` или `ON_`, за которым следуют дни недели, 0 - воскресенье: `ON_135` звонит по понедельникам, средам и пятницам
+- ** `time` **: время начала в формате `hh:mm`, по местному времени домохозяйства SONOS
+- ** `recurrence` **: `ONCE`, `DAILY`, `WEEKDAYS`, `WEEKENDS` или `ON_`, за которым следуют дни, 0 - воскресенье: `ON_135` звонит по понедельникам, средам и пятницам
 - ** `duration` **: как долго играет будильник, `hh:mm`
 - ** `volume` **: от 0 до 100
-- ** `room` **: комната, в которой играет будильник; запишите имя или IP-адрес другой колонки, чтобы перенести будильник туда
+- ** `room` **: комната, в которой играет будильник; запишите имя или IP-адрес другого динамика, чтобы перенести будильник туда
 - ** `source` **: что воспроизводит будильник; запишите название избранного SONOS, URI или `SONOS Chime`
 - ** `play_mode` **: `NORMAL`, `REPEAT_ALL`, `SHUFFLE_NOREPEAT` или `SHUFFLE` (перемешивание и повтор)
 - ** `include_grouped` **: комнаты, сгруппированные с этой комнатой, тоже воспроизводят будильник
-- ** `next_start` **: когда будильник сработает в следующий раз, в виде метки времени в мс; `null`, пока он отключен
+- ** `next_start` **: когда будильник сработает в следующий раз, в виде метки времени в миллисекундах; `null`, пока он отключен
 - ** `delete` **: удаляет будильник
 
 Для создания будильника напишите JSON-данные. `sonos.0.alarms.create`. Только `room` и `time` являются обязательными, остальные настройки названы так же, как и состояния, указанные выше:
@@ -199,7 +199,7 @@ http://<ioBroker>:8082/sonos/
 
 Если какие-либо настройки не указаны, то в начале устанавливается ежедневный режим на один час с уровнем громкости звукового сигнала SONOS 20.
 
-У каждой колонки также есть ** `alarm_next` **: когда сработает следующий включенный будильник ее комнаты. Скрипт может использовать его, например, чтобы за десять минут до начала музыки включить свет пробуждения:
+Каждый динамик также имеет состояние ** `alarm_next` **: когда в его комнате сработает следующий включенный будильник. Скрипт может использовать его, например, чтобы включить световой будильник за десять минут до начала музыки:
 
 ```js
 let timer;
@@ -236,7 +236,7 @@ sayIt записывает URL-адрес MP3-файла в `sonos.X.root.<speak
 
 Используйте состояния `favorites_list_html` и `queue_html` Для отображения плейлистов и текущей очереди воспроизведения с помощью простого HTML-виджета в VIS. При нажатии на строку плейлист или трек будут воспроизведены немедленно.
 
-Запись в `favorites_set` или `playlist_set` запускает избранное или плейлист. Установите ** `autoplay` ** динамика в `false`, чтобы только загрузить его без запуска воспроизведения (по умолчанию `true`).
+Запись `favorites_set` или `playlist_set` запускает избранное или плейлист. Установите ** `autoplay` ** динамика в значение `false`, чтобы только загрузить его без запуска воспроизведения (по умолчанию `true`).
 
 Для собственного пользовательского интерфейса доступны те же списки в формате JSON: `favorites_list_array`, `playlist_list_array` и `queue_array`. `queue` соединяет дорожки запятой и не может быть надежно разделена обратно, поэтому используйте `queue_array` - он несет один `{ artist, title, album, cover }` для каждой дорожки, а индекс записи — это значение для `current_track_number` Отформатируйте таблицу, используя следующие CSS-классы:
 
@@ -352,6 +352,13 @@ npm run build:all      # the same as build, in a single tasks.mts run
 - Затухание (text2speech) — интервал в миллисекундах, в течение которого громкость снижается в конце объявления. Значение 0 отключает затухание. (По умолчанию 0)
 - Библиотека Sonos — какая клиентская библиотека взаимодействует с колонками, см. ниже.
 - Порт событий - только для `@svrooij/sonos`: TCP-порт, на который динамики отправляют свои события. Изменяйте его только в том случае, если другая программа уже его использует. (По умолчанию 6329)
+- Household ID - \[необязательно] система SONOS, к которой подключается экземпляр, см. ниже
+
+### Несколько систем SONOS в одной сети
+
+Если в одной сети есть две системы SONOS (домохозяйства), например S1 и S2, обе отвечают на обнаружение. Поэтому при запуске адаптер запрашивает у настроенных динамиков их домохозяйство и подключается только к домохозяйству того из них, кто ответил первым; в журнале указано, какому именно (`Using SONOS household ... (from <ip>)`). Поле `Household ID` в настройках переопределяет это поведение, оставьте его пустым, чтобы считывать значение с настроенных динамиков.
+
+Чтобы управлять обеими системами, используйте по одному экземпляру на каждое домохозяйство, настроив каждый с динамиками своего домохозяйства.
 
 ### Динамики с новым IP-адресом
 
@@ -378,6 +385,16 @@ npm run build:all      # the same as build, in a single tasks.mts run
 -->
 
 ## Changelog
+### 4.9.2 (2026-12-19)
+* (@GermanBluefox) The adapter no longer stops (UNCAUGHT_EXCEPTION) when a speaker does not answer a request of sonos-discovery in time or answers with an error; it logs a warning instead (#432)
+
+### 4.9.1 (2026-12-19)
+* (@GermanBluefox) TTS: if the transport of the speaker is not the queue (e.g. a soundbar falling back to the direct URI of the last announcement), the announcement is set via the transport URI and the previous transport URI is restored afterwards (#465)
+* (@GermanBluefox) Fixed: `remove_from_group` did nothing without a log entry for some speakers (#464)
+* (@GermanBluefox) Radio favorites (e.g. x-rincon-mp3radio) are started directly with their metadata, so the station artwork is kept (#463)
+* (@GermanBluefox) With several SONOS systems (e.g. S1 and S2) in one network, the adapter attaches only to the household of the configured speakers instead of the first one that answers the discovery; an optional `Household ID` in the settings overrides it (#462)
+* (@GermanBluefox) `speech.playSound` with a file from the ioBroker file storage that is empty or missing answers `NOT_FOUND` instead of failing; updated `@iobroker/types` to 8.0.0
+
 ### 4.9.0 (2026-12-05)
 * (@GermanBluefox) Added the state `unreach` (role `indicator.maintenance.unreach`), the inverse of `alive`: the type-detector reads `unreach` for every device type and has deprecated `indicator.reachable`, which it still reads only for media players. `alive` stays as it is
 * (@GermanBluefox) Fixed Spotify playlists and albums from `media_browse` failing with HTTP 500: they are played via the queue now and use the account serial that the speakers report (#458)
@@ -390,14 +407,6 @@ npm run build:all      # the same as build, in a single tasks.mts run
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
 * (@GermanBluefox) Fixed the adapter stopping with "XmlError: Attribute value expected" when a speaker reports `<Cloud queue error>` (a queue of a streaming service started from the SONOS app that cannot be resumed): the value is kept as text and the rest of the event is processed. Reported to the library as [svrooij/node-sonos-ts#235](https://github.com/svrooij/node-sonos-ts/issues/235)
 * (@GermanBluefox) Added the message `help`: describes the states, groups, media browsing, announcements, alarms and messages for an AI agent (e.g. ioBroker.pi-agent); an unknown message answers with an error and the list of messages instead of the message itself; declared with `common.supportedMessages.help`
-
-### 4.6.0 (2026-11-09)
-* (@GermanBluefox) Added the web components `<iob-sonos-player>` and `<iob-sonos-rooms>` (`common.webComponents`): the SONOS player and SONOS rooms widgets for Aura and every other host of `@iobroker/web-components`
-* (@GermanBluefox) Added a SONOS control centre for Aura and other dashboards: all speakers with player, group and library in one place
-* (@GermanBluefox) Fixed wrong translations of the vis-2 widgets and the web components, e.g. "Show rooms" read as "showroom" in Italian, Spanish, Ukrainian and Chinese
-
-### 4.5.1 (2026-11-04)
-* (@GermanBluefox) Fixed "Cannot process transport-state: Parameter "timeout" needs to be of type "number"": settings saved by the old admin page hold the update interval of the elapsed time as a string, which js-controller rejects. The error aborted every update of the playback, so title, artist and cover stayed at the first track after a restart
 
 Older changes can be found in CHANGELOG_OLD.md
 

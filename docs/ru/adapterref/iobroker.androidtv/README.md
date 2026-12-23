@@ -10,7 +10,7 @@ translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.androidtv/README.md
 title: ioBroker.androidtv - Инструкции
-hash: ZYG8kL0c90KvDi/tB5INdpV7hnpqoXzZ71zq+iGW1Ak=
+hash: Gys4vJ+tQ9ZPF2f3Esl67iTGNBe2HqULE3faajNj7Pw=
 ---
 ![логотип](../../../de/admin/androidtv.png)
 
@@ -103,7 +103,9 @@ hash: ZYG8kL0c90KvDi/tB5INdpV7hnpqoXzZ71zq+iGW1Ak=
 
 ## Поддерживать
 
-Сообщения об ошибках и идеи: [Проблемы](https://github.com/Schimi1983/ioBroker.androidtv/issues) · Вопросы и отзывы: [форум ioBroker](https://forum.iobroker.net/topic/85827/test-adapter-androidtv-v0.2.x-latest)
+Адаптер бесплатный и останется таким. Если он вам полезен и вы хотите поблагодарить, можно поддержать разработку:
+
+Сообщения об ошибках и идеи в [Issues](https://github.com/Schimi1983/ioBroker.androidtv/issues) тоже помогут. Вопросы и отчеты о тестировании: [форум ioBroker](https://forum.iobroker.net/topic/85827/test-adapter-androidtv-v0.2.x-latest)
 
 ## Changelog
 
@@ -111,7 +113,12 @@ hash: ZYG8kL0c90KvDi/tB5INdpV7hnpqoXzZ71zq+iGW1Ak=
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.4.1 (2026-12-22)
+
+- (Schimi) Playback info (title, play/pause) works with newer Android versions again (#22)
+- (Schimi) Device type "with title and play/pause": the running app is now read via ADB, which is more reliable (#22)
+
+### 0.4.0 (2026-12-09)
 
 - (@Voodoo2man) Added remote buttons (colour keys, guide, inputs/HDMI 1–4, TV, subtitles, audio track, enter) and `sendNumber` for channel numbers
 - (@Voodoo2man) Added the button "Search devices": finds Android TV / Google TV devices in the network and fills in the device settings
@@ -142,16 +149,6 @@ hash: ZYG8kL0c90KvDi/tB5INdpV7hnpqoXzZ71zq+iGW1Ak=
 ### 0.2.2 (2026-10-31)
 
 - (Schimi) Object names translated into all 11 languages
-
-### 0.2.1 (2026-10-31)
-
-- (Schimi) Clearer error text for an invalid MAC address, translated into all languages
-- (Schimi) Fast forward and rewind buttons use the official roles `button.fastforward` / `button.fastreverse`
-
-### 0.2.0 (2026-10-29)
-
-- (Schimi) Wake-on-LAN: `power` = on also switches on devices in deep standby without network (enter the MAC address in the device settings; optional broadcast address in the expert settings)
-- (Schimi) Faster reconnect after Wake-on-LAN
 
 Older changes: CHANGELOG_OLD.md
 

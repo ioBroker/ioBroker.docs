@@ -68,6 +68,18 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 2.5.0 (2026-12-17)
+* (patricknitsch) Backups without their own directory are kept in the data directory of the instance (as the settings say), so an adapter update no longer deletes them. Backups made with older versions in the adapter directory are lost with this update: download them on the Backup tab beforehand if you need them
+* (patricknitsch) Values waiting for InfluxDB are kept in the data directory of the instance, so an adapter update no longer loses them
+* (patricknitsch) Admin "System health" shows what is wrong in the instance: incomplete or rejected InfluxDB settings, no enabled sensor, a filling buffer, implausible values, stale sources and failing formulas
+* (patricknitsch) Admin "Used in" also lists the Synology Chat state of the notifications and works while the instance is stopped
+
+### 2.4.0 (2026-12-14)
+* (patricknitsch) Updated the development guidelines for AI agents
+* (patricknitsch) Internal rename of the setting for the selected InfluxDB credential; the existing selection is taken over automatically (refers to #303)
+* (patricknitsch) Admin 8.3.28 / js-controller 8: the objects tab shows where the adapter uses a state ("Used in"): sources of sensors and inputs of the formula engine, a click opens the matching settings tab
+* (patricknitsch) InfluxDB connection errors, sensors without updates, implausible values and missing JSON fields are shown in the ioBroker notifications (bell in the admin, forwarded by notification-manager); can be switched off in the settings
+
 ### 2.3.3 (2026-12-10)
 * (patricknitsch) Agents (MCP, e.g. pi-agent) can ask the adapter for help: it describes its sensor values, states and commands
 * (patricknitsch) Updated test dependencies so that the automatic tests run again (refers to #278)
@@ -77,15 +89,6 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 
 ### 2.3.1 (2026-11-19)
 * (patricknitsch) Adjustable delay for the InfluxDB connection failure notification: short outages no longer send a failure and a restored message (refers to #259)
-* (patricknitsch) Update Dependencies
-
-### 2.3.0 (2026-10-21)
-* **ADAPTER MEETS ioBroker SECRETS**
-* (patricknitsch) ioBroker secrets (credentials of the Admin settings, Admin 8 and newer) can now be used for the InfluxDB connection: a credential "Login & password" provides URL (login) and token (password)
-* (patricknitsch) The InfluxDB port now has its own field (default 8086); existing settings are taken over automatically
-
-### 2.2.2 (2026-10-19)
-* (patricknitsch) Backups can now also be stored on a WebDAV server (e.g. Nextcloud) and restored from there
 * (patricknitsch) Update Dependencies
 
 **Older changelog entries can be found in CHANGELOG_OLD.md.**

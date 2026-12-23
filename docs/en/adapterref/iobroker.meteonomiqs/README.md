@@ -9,6 +9,9 @@
 [![License](https://img.shields.io/github/license/Schimi1983/ioBroker.meteonomiqs)](LICENSE)
 [![Test and Release](https://github.com/Schimi1983/ioBroker.meteonomiqs/actions/workflows/test-and-release.yml/badge.svg)](https://github.com/Schimi1983/ioBroker.meteonomiqs/actions/workflows/test-and-release.yml)
 
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Schimi1983)
+[![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
+
 [![NPM](https://nodei.co/npm/iobroker.meteonomiqs.png?downloads=true)](https://nodei.co/npm/iobroker.meteonomiqs/)
 
 **Deutsche Anleitung:** [docs/de/README.md](https://github.com/Schimi1983/ioBroker.meteonomiqs/blob/main/docs/de/README.md)
@@ -139,17 +142,6 @@ Other questions: [ioBroker forum](https://forum.iobroker.net/topic/85314) or [Gi
 
 ---
 
-## Support
-
-The adapter is free and stays free. If it is useful to you and you want to say thanks, you can support the development:
-
-[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Schimi1983)
-[![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
-
-Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.meteonomiqs/issues) help just as much.
-
----
-
 <details>
 <summary><b>For advanced users</b></summary>
 
@@ -204,6 +196,15 @@ npm test
 ---
 
 Weather data © [wetter.com GmbH / Meteonomiqs](https://www.meteonomiqs.com). This adapter is not affiliated with wetter.com.
+
+## Support
+
+The adapter is free and stays free. If it is useful to you and you want to say thanks, you can support the development:
+
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Schimi1983)
+[![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
+
+Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.meteonomiqs/issues) help just as much.
 
 ## Changelog
 

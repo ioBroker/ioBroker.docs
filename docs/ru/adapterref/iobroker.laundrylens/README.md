@@ -3,11 +3,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.laundrylens/README.md
 title: ioBroker.laundrylens
-hash: yTR9/c5d4lU4JeJuSCswRDRRLZHXaMkSG4s7J+hz4ZA=
+hash: AuKnxvj1vMmmJoxYxZZr8Dy0bkKf1PCS2XDFPnKL+6E=
 ---
 ![Логотип](../../../en/adapterref/iobroker.laundrylens/admin/icon.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.laundrylens.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.laundrylens.svg)
 ![Лицензия: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 # ioBroker.laundrylens
@@ -63,8 +63,10 @@ LaundryLens записывает кривую энергопотребления
 | Параметр                                | Описание                                                                                                                                                                                                                                                                                  |
 | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Название устройства                     | Отображаемое имя для этого устройства                                                                                                                                                                                                                                                     |
-| Тип устройства                          | `washing_machine`, `dishwasher`, `dryer`, `washer_dryer` или `washer_dishwasher` (влияет на логику определения фазы, см. [Один разъем для двух машин](#one-plug-for-a-washing-machine-and-a-dishwasher) )                                                                                  |
+| Тип устройства                          | `washing_machine`, `dishwasher`, `dryer`, `washer_dryer` или `washer_dishwasher` (влияет на логику определения фазы, см. [Один разъем для двух машин](#one-plug-for-a-washing-machine-and-a-dishwasher) )                                                                                 |
 | Датчик мощности (Вт)                    | Данные ioBroker, предоставляющие значения мощности в ваттах.                                                                                                                                                                                                                              |
+| Точка данных отключения питания         | Необязательный параметр. Устанавливается в `false`, когда цикл завершается, например, чтобы выключить вилку зарядного устройства пылесоса. Циклы короче 2 минут ничего не выключают. Включите вилку снова вручную, следующий цикл начнётся, когда пойдёт питание                          |
+| Фазы                                    | Только для типа устройства Other. Назовите фазы по мощности: отображается та фаза, у которой наибольшее значение в поле From (W) не превышает текущую мощность, например 0 W = Trickle charge, 10 W = Charging. Без записей отображается Running                                          |
 | Пороговая мощность (Вт)                 | Минимальная мощность, при которой устройство считается работающим.                                                                                                                                                                                                                        |
 | Пороговая мощность (Вт)                 | Необязательно. Рабочий цикл завершается только тогда, когда уровень мощности остается на этом уровне или ниже в течение задержки выключения, например, 0 Вт для посудомоечной машины, потребляющей несколько ватт в тихом режиме. Пусто = то же самое, что и пороговое значение мощности. |
 | Задержка выключения (мин)               | После отключения электроэнергии следует подождать, прежде чем завершать цикл.                                                                                                                                                                                                             |
@@ -95,24 +97,24 @@ LaundryLens записывает кривую энергопотребления
 
 ## Количество точек данных на устройство
 
-| Точка данных        | Тип           | Описание                                                                                                                                                                                        |
-| ------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `state`             | нить          | выключено / запуск / выполняется / приостановлено / завершение (языконейтральная внутренняя клавиша, предназначенная для автоматизации)                                                         |
+| Точка данных        | Тип           | Описание                                                                                                                                                                                         |
+| ------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `state`             | нить          | выключено / запуск / выполняется / приостановлено / завершение (языконейтральная внутренняя клавиша, предназначенная для автоматизации)                                                          |
 | `stateText`         | нить          | То же самое, что и `state` но в виде готового к отображению локализованного текста (например, "Running ⚙️" / "Läuft ⚙️") - см.[`displayLanguage`](#configuration)                                |
-| `running`           | логический    | Простой индикатор включения/выключения                                                                                                                                                          |
+| `running`           | логический    | Простой индикатор включения/выключения                                                                                                                                                           |
 | `appliance`         | нить          | Запуск машины как языково-независимая клавиша: тип устройства или использование общего разъема. `washing_machine` /`dishwasher` как только программа станет известна (до этого она будет пустой) |
-| `program`           | нить          | Обнаружено название программы                                                                                                                                                                   |
-| `programText`       | нить          | То же самое, что и `program` но с `detecting...` Заполнитель локализован (подтвержденная программа — это ваше собственное сохраненное имя, переданное без изменений)                              |
-| `confidence`        | число         | Достоверность совпадения в %                                                                                                                                                                    |
-| `timeRemaining`     | число         | Примерное оставшееся время в секундах                                                                                                                                                           |
-| `totalDuration`     | число         | Расчетная общая продолжительность цикла в секундах                                                                                                                                              |
-| `cycleProgress`     | число         | Прогресс цикла 0–100 %                                                                                                                                                                          |
-| `phase`             | нить          | Текущая фаза цикла (языко-нейтральная внутренняя клавиша, например) `washing`, `dryer_drying`)                                                                                                  |
+| `program`           | нить          | Обнаружено название программы                                                                                                                                                                    |
+| `programText`       | нить          | То же самое, что и `program` но с `detecting...` Заполнитель локализован (подтвержденная программа — это ваше собственное сохраненное имя, переданное без изменений)                             |
+| `confidence`        | число         | Достоверность совпадения в %                                                                                                                                                                     |
+| `timeRemaining`     | число         | Примерное оставшееся время в секундах                                                                                                                                                            |
+| `totalDuration`     | число         | Расчетная общая продолжительность цикла в секундах                                                                                                                                               |
+| `cycleProgress`     | число         | Прогресс цикла 0–100 %                                                                                                                                                                           |
+| `phase`             | нить          | Текущая фаза цикла (языко-нейтральная внутренняя клавиша, например) `washing`, `dryer_drying`)                                                                                                   |
 | `phaseText`         | нить          | То же самое, что и `phase` но в виде готового к отображению локализованного текста с эмодзи (например, "🫧 Washing" / "🫧 Wäscht")                                                               |
-| `lastCycleProgram`  | нить          | Программа последнего завершенного цикла                                                                                                                                                         |
-| `lastCycleDuration` | число         | Продолжительность последнего цикла в минутах                                                                                                                                                    |
-| `lastCycleEnergy`   | число         | Энергия, потребленная в последнем цикле (Вт·ч)                                                                                                                                                  |
-| `availablePrograms` | строка (JSON) | Массив всех сохраненных названий программ, например, для внешних выпадающих списков.                                                                                                            |
+| `lastCycleProgram`  | нить          | Программа последнего завершенного цикла                                                                                                                                                          |
+| `lastCycleDuration` | число         | Продолжительность последнего цикла в минутах                                                                                                                                                     |
+| `lastCycleEnergy`   | число         | Энергия, потребленная в последнем цикле (Вт·ч)                                                                                                                                                   |
+| `availablePrograms` | строка (JSON) | Массив всех сохраненных названий программ, например, для внешних выпадающих списков.                                                                                                             |
 
 `phase` /`state` /`program` Они предназначены для автоматизации/скриптов и используют фиксированные, не зависящие от языка значения, которые никогда не меняются в зависимости от языка вашего ioBroker — используйте соответствующий параметр. `*Text` В качестве точки данных используйте другой подход, если хотите отображать статус непосредственно на панели мониторинга VIS без создания собственной таблицы переводов. Язык для `phaseText` /`stateText` /`programText` По умолчанию используется системный язык ioBroker, который можно переопределить для каждого устройства с помощью параметра "Язык отображения".
 
@@ -179,6 +181,26 @@ LaundryLens записывает кривую энергопотребления
 
 ### **WORK IN PROGRESS**
 
+### 0.8.0 (2026-12-20)
+- New: own phases for the device type Other (power from, name); without them the phase is Running instead of Washing
+- New: optional switch-off data point per device, set to false when a cycle ends (for example to switch off the plug of a charger)
+
+### 0.7.5 (2026-12-18)
+- Fix: backups did not include the learned programs, the cycle history with its traces and the notification settings, and a migration of the databases lost them by [Brainbug01](https://github.com/Brainbug01) ([#133](https://github.com/backfisch88/ioBroker.laundrylens/pull/133))
+- New: the export includes the notification settings of the device, and the import restores them by [Brainbug01](https://github.com/Brainbug01) ([#133](https://github.com/backfisch88/ioBroker.laundrylens/pull/133))
+
+### 0.7.4 (2026-12-18)
+- Maintenance: updated dev dependencies
+
+### 0.7.3 (2026-11-29)
+- Fix: dryer anti-crease phase caused false starts when the cycle did not end with a clean power drop (#90)
+- Changed: a new cycle lifts the anti-crease lock after 6 min of activity without a pause
+
+### 0.7.2 (2026-11-28)
+- New: delete button in the review list
+- Changed: suggested settings only appear when cycles were split or very short, and no longer come back for old cycles
+- Fix: applying a suggested setting for an additional device (`devices` list) wrote to the wrong place
+
 ### 0.7.1 (2026-11-20)
 - New: optional end power threshold per device, for appliances with quiet phases of a few watts ([#76](https://github.com/backfisch88/ioBroker.laundrylens/issues/76))
 - Fix: recipient "All (broadcast)" showed an empty field ([#77](https://github.com/backfisch88/ioBroker.laundrylens/issues/77))
@@ -187,29 +209,6 @@ LaundryLens записывает кривую энергопотребления
 - New: one plug for a washing machine and a dishwasher (device type `washer_dishwasher`, data point `appliance`) by [GermanBluefox](https://github.com/GermanBluefox) ([#66](https://github.com/backfisch88/ioBroker.laundrylens/pull/66))
 - New: widget for ioBroker.vis-2, tile for ioBroker.devices and the web component `<iob-laundrylens-device>` by [GermanBluefox](https://github.com/GermanBluefox) ([#66](https://github.com/backfisch88/ioBroker.laundrylens/pull/66))
 - Fix: checker findings (`common.adminUI.tab`, Dependabot for the widget folders)
-
-### 0.6.0 (2026-11-13)
-- BREAKING: requires ioBroker.admin 8 or newer
-- Changed: admin tab rebuilt with React 19 by [GermanBluefox](https://github.com/GermanBluefox) ([#65](https://github.com/backfisch88/ioBroker.laundrylens/pull/65)); follows the Admin theme, duotone icons, phone layout
-- Fix: dishwasher heating detected from 800 W (by GermanBluefox, [#66](https://github.com/backfisch88/ioBroker.laundrylens/pull/66))
-- Fix: renamed device kept the old name in its channel object (by GermanBluefox, [#66](https://github.com/backfisch88/ioBroker.laundrylens/pull/66))
-- Fix: `lastCycle` and `lastCycleProgram` after a correction (by GermanBluefox, [#66](https://github.com/backfisch88/ioBroker.laundrylens/pull/66))
-- Fix: some admin tab messages were always German
-
-### 0.5.0 (2026-11-12)
-- New: light/dark theme in the admin tab
-- Changed: SVG icons instead of emoji, new adapter icon
-- Fix: programs table on small screens
-
-### 0.4.44 (2026-11-08)
-- Fix: kWh when splitting, trimming and merging cycles
-- Fix: admin error messages translated
-
-### 0.4.43 (2026-11-08)
-- Changed: merge with the previous cycle via one button
-
-### 0.4.42 (2026-11-08)
-- New: merge 2-3 cycles into one (Cycles tab)
 
 Older changelog entries can be found in CHANGELOG_OLD.md.
 

@@ -139,7 +139,7 @@ Make sure the Service Account has adequate permissions to write to the spreadshe
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.2.0 (2026-12-19)
 - (Thomas Pohl) Fixed Blockly blocks "delete rows" and "delete sheets", which were rejected by the adapter
 - (Thomas Pohl) Fixed Blockly block "create sheet" with a variable or expression as sheet name
 - (Thomas Pohl) Fixed writeCells with the deprecated fields sheetName/data
@@ -147,6 +147,7 @@ Make sure the Service Account has adequate permissions to write to the spreadshe
 - (Thomas Pohl) getLastRow returns 0 for an empty sheet instead of 'Message received'
 - (Thomas Pohl) Documentation updated to match the actual parameters and results
 - (Thomas Pohl) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
+
 ### 1.1.0 (2026-09-28)
 - (Thomas Pohl) Adapter requires node.js >= 22 now
 - (Thomas Pohl) Added getLastRow feature to retrieve the last non-empty row
@@ -166,10 +167,6 @@ Make sure the Service Account has adequate permissions to write to the spreadshe
 - (Thomas Pohl) Added blockly block for deleteSheets
 - (Thomas Pohl) Add write cells functionality (write multiple cells in one call)
 - (Thomas Pohl) Added blockly block for writeCells
-
-### 0.5.0
-* (Thomas Pohl) Minimum node.js version is now 20
-* (Thomas Pohl) Display connection state
 
 ## License
 

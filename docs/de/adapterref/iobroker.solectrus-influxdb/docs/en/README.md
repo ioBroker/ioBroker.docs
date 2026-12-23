@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.solectrus-influxdb/docs/en/README.md
 title: SOLECTRUS InfluxDB-Adapter - Dokumentation
-hash: IzIPHzd1tMbhhIKs3DT67W9uOPiVqDGmJRq/d3pUOAI=
+hash: BnDWbTq/d9CQxiPYPNNjgBirQ/aHuzvZGgnyCVn+usg=
 ---
 # SOLECTRUS InfluxDB-Adapter – Dokumentation
 
@@ -26,6 +26,7 @@ hash: IzIPHzd1tMbhhIKs3DT67W9uOPiVqDGmJRq/d3pUOAI=
 14. [Benachrichtigungen](#14-notifications)
 15. [Backup](#15-backup)
 16. [MCP- und Agenten-Hilfe](#16-mcp-and-agent-help)
+17. [Systemzustand von Admin](#17-system-health-of-admin)
 
 ---
 
@@ -47,6 +48,8 @@ URL und Token werden zentral unter _Systemeinstellungen → Anmeldeinformationen
 - **Passwort** = API-Token
 
 Die Felder für URL und Token werden anschließend gesperrt. Anmeldeinformationen der Form „ _Schlüssel“_ werden nicht unterstützt. Wenn die Anmeldeinformationen in der Administration geändert werden, wird der Adapter neu gestartet.
+
+Die Instanz speichert nur die Auswahl (einen Verweis auf den Zugangsdaten-Eintrag), nicht die URL oder das Token selbst. Die Auswahl ist daher Bestandteil von Backups und bleibt bei Updates von Versionen bis 2.3.x erhalten.
 
 ### Felder
 
@@ -167,6 +170,18 @@ Felder, die im JSON nicht vorhanden sind, werden automatisch übersprungen.
 4. Unmittelbar nach dem Sammeln wird der Puffer in InfluxDB geleert ( **Flush** ).
 
 Sensoren, die als **intern** gekennzeichnet sind, werden weiterhin gespiegelt unter `solectrus-influxdb.X.sensors.*` und bleiben Teil der Überwachung von aktiven/maximalen Zuständen, sind aber von InfluxDB-Schreibvorgängen ausgeschlossen.
+
+### Verwendung im Tab Objekte
+
+Ab **admin 8.3.28 mit js-controller 8** zeigt der Tab Objekte, wo ein Datenpunkt verwendet wird (Objekt bearbeiten → Tab **Verwendet in**, Spalte _Verwendet in_ im Objektbaum). Der Adapter meldet jeden Datenpunkt, den er liest:
+
+| Angezeigt als                                                                                                                                 | Zugang                       | Ein Klick öffnet           |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | -------------------------- |
+| `Sensors › group › sensor name`                                                                                                               | liest, löst bei Änderung aus | Tab **Sensoren**           |
+| `Data-SOLECTRUS › group › item › Source` oder `› Inputs / formula` (Eingaben, `s()`/`v()`/`jp()` von Formeln und Regeln der Zustandsmaschine) | liest                        | Tab **Datenwerte**         |
+| `Notifications › Synology Chat` (der Datenpunkt `message` des gewählten Kanals)                                                               | schreibt                     | Tab **Benachrichtigungen** |
+
+Deaktivierte Sensoren und Einträge werden ausgegraut dargestellt, ebenso der Datenpunkt für Synology Chat, solange Benachrichtigungen ausgeschaltet sind. Formel-Einträge erscheinen nur, während die Formel-Engine aktiviert ist. Die Liste wird auch angezeigt, wenn die Instanz gestoppt ist: js-controller liest sie dann aus den Einstellungen (`lib/stateUsagesCollector.js`).
 
 ### Architektur sammeln & spülen
 
@@ -545,7 +560,7 @@ Die berechneten Werte werden unter `solectrus-influxdb.X.ds.*` mit diagnostische
 
 ### Pufferverhalten
 
-- Die Werte werden dauerhaft auf der Festplatte zwischengespeichert (`buffer.json`)
+- Werte werden dauerhaft auf der Festplatte zwischengespeichert (`buffer.json` im Datenverzeichnis der Instanz, z. B. `iobroker-data/solectrus-influxdb.0/`), sodass sie Adapter-Updates übersteht.
 - Maximale Puffergröße: 100.000 Punkte
 - Das Leeren der Datenbank erfolgt nur, wenn eine **aktive InfluxDB-Verbindung** bestätigt wird (`ensureInflux()` (prüft vor jedem Spülvorgang)
 - Bei einem Ausfall von InfluxDB erhöhen sich die Wiederholungsintervalle exponentiell (bis zu 5 Minuten).
@@ -591,6 +606,8 @@ Der **Benachrichtigungs-** Tab ist standardmäßig ausgeblendet. Aktivieren Sie 
 1. Wählen Sie die gewünschten Triggerereignisse aus.
 2. Konfigurieren Sie mindestens einen Benachrichtigungsanbieter.
 
+Daneben macht **In den ioBroker-Benachrichtigungen anzeigen** (standardmäßig aktiviert) den Tab ebenfalls sichtbar.
+
 ### Auslöser
 
 | Ereignis                                                   | Beschreibung                                                                                                                                                                                                                                                                                                                   |
@@ -600,6 +617,17 @@ Der **Benachrichtigungs-** Tab ist standardmäßig ausgeblendet. Aktivieren Sie 
 | **Formel lebt Auszeit**                                    | **⚠️** Wird gesendet, wenn ein Eingabeparameter eines Formelelements mit eigenem Timeout (nicht von einem aktivierten Sensor verwendet) innerhalb des Timeouts keine Aktualisierung liefert (nur für Werte ungleich Null); gleiche Optionen und Drosselung wie für Sensoren                                                    |
 | **Maximalwert überschritten** (`notifyOnMaxValueExceeded`) | **⚠️** Wird gesendet, wenn ein Sensorwert den konfigurierten Maximalwert überschreitet; maximal einmal pro Stunde und Sensor.                                                                                                                                                                                                  |
 | **JSON-Feld fehlt** (`notifyOnJsonFieldMissing`)           | **⚠️** Wird einmal pro Sitzung gesendet, wenn ein bekanntes JSON-Feld (`y`, `clearsky`, `temp`) fehlt vollständig in den Quelldaten – dies bedeutet, dass das Backend dieses Feld nicht bereitstellt (z. B. `clearsky` /`temp` (pvnode erforderlich). Die Benachrichtigung wird zurückgesetzt, wenn das Feld wieder erscheint. |
+
+### ioBroker-Benachrichtigungen
+
+Mit **In den ioBroker-Benachrichtigungen anzeigen** (Tab InfluxDB, standardmäßig aktiviert) erscheinen die ausgewählten Auslöser auch im Benachrichtigungssystem von ioBroker (Glocke im Admin) – ohne Anbieter. Der Adapter notification-manager kann sie weiterleiten. Ein andauerndes Problem wird einmal angezeigt, nicht bei jeder Wiederholung; es wird erneut angezeigt, nachdem es vorbei war.
+
+| ioBroker-Kategorie         | Schwere         | Auslöser                                                     |
+| -------------------------- | --------------- | ------------------------------------------------------------ |
+| InfluxDB-Verbindung        | Alarm           | Verbindungsfehler (einmal pro Ausfall) und Wiederherstellung |
+| Sensor ohne Aktualisierung | benachrichtigen | Sensor / Formel: Zeitüberschreitung für Lebenszeichen        |
+| Unplausibler Wert          | benachrichtigen | Maximalwert überschritten                                    |
+| JSON-Feld fehlt            | benachrichtigen | JSON-Feld fehlt                                              |
 
 ### Unterstützte Anbieter
 
@@ -637,9 +665,9 @@ Jeder Anbieter verfügt über eine Dropdown-Liste **mit Instanzen** . Verfügbar
 - Data-SOLECTRUS-Elemente (Berechnungen/Formeln) und ihre Ordner
 - Alle von dieser Instanz erstellten Objektordner/Kanäle/Zustände
 
-Backups werden lokal auf diesem ioBroker-Host gespeichert. Standardmäßig befinden sie sich im Datenverzeichnis dieser Instanz. Sie können jedoch über das Feld „Backup-Verzeichnis“ einen benutzerdefinierten Speicherort auswählen (z. B. eine andere Festplatte oder eine eingebundene Netzwerkfreigabe). Mit dem Feld „Letzte N Backups behalten“ legen Sie fest, wie viele der aktuellsten Backups automatisch gespeichert werden. Ältere Backups werden gelöscht, sobald ein neues Backup erstellt wird. Durch das Wiederherstellen eines Backups wird die Instanz automatisch neu gestartet, sodass die wiederhergestellte Konfiguration wirksam wird.
+Backups werden lokal auf diesem ioBroker-Host gespeichert. Standardmäßig werden sie im Ordner `backups` des Datenverzeichnisses dieser Instanz abgelegt (z. B. `iobroker-data/solectrus-influxdb.0/backups/`), den Adapter-Updates beibehalten; ein relativer Pfad wird relativ zum Datenverzeichnis aufgelöst. Über das Feld "Backup-Verzeichnis" können Sie einen eigenen Speicherort wählen (z. B. eine andere Festplatte oder eine eingehängte Netzwerkfreigabe). Mit dem Feld "Letzte N Backups behalten" steuern Sie, wie viele der neuesten Backups automatisch aufbewahrt werden; ältere werden bei jeder Erstellung eines neuen Backups gelöscht. Das Wiederherstellen eines Backups startet die Instanz automatisch neu, damit die wiederhergestellte Konfiguration wirksam wird.
 
-> **Hinweis:** Das InfluxDB-Token ist eine geschützte/verschlüsselte Einstellung und wird niemals in diese Backups aufgenommen. Nach einer Wiederherstellung muss es manuell im **InfluxDB** -Tab erneut eingegeben werden.
+> **Hinweis:** Das InfluxDB-Token ist eine geschützte/verschlüsselte Einstellung und wird nie in diese Backups aufgenommen. Nach einer Wiederherstellung muss es manuell auf dem Tab **InfluxDB** erneut eingegeben werden. Bei Option B (ioBroker-Zugangsdaten) ist dies nicht nötig: Die Auswahl der Zugangsdaten ist Bestandteil des Backups, URL und Token werden zentral im Admin verwaltet.
 
 ### WebDAV-Speicher
 
@@ -665,4 +693,28 @@ Der Adapter antwortet auf die Nachricht `help` (`common.supportedMessages.help`)
 sendTo('solectrus-influxdb.0', 'help', {}, response => log(response.help));
 ```
 
-Die Antwort enthält den Text `help` und die Liste `commands`: `{ command: 'help', write: false }` und, wenn die Formel-Engine aktiviert ist, `{ command: 'evalFormulaPreview', write: false }`. Dieser Befehl berechnet eine Formel einmalig mit den übergebenen Werten (`{ expr, vars }`) und ändert nichts.
+Die Antwort enthält den Text `help` und die Liste `commands`: `{ command: 'help', write: false }`,
+`{ command: 'getStateUsages', write: false }` (die Datenpunkte, die der Adapter liest, siehe [Verwendung im Tab Objekte](#usage-in-the-objects-tab)) und, bei aktivierter
+Formel-Engine, `{ command: 'evalFormulaPreview', write: false }`. Dieser Befehl berechnet eine Formel einmalig
+mit gegebenen Werten (`{ expr, vars }`) und ändert nichts. `{ command: 'getHealth', write: false }` liefert die Befunde
+des [Systemzustands](#17-system-health-of-admin). Die Backup-Befehle des Tabs Backup (`bkp*`) sind mit
+`write: true` gekennzeichnet, wo sie Backups oder die Konfiguration ändern. Unbekannte Befehle werden mit `{ error }` beantwortet.
+
+---
+
+## 17. Systemzustand von Admin
+
+Admin zeigt auf seiner Seite **Systemzustand**, was in der Installation nicht in Ordnung ist. Neben eigenen Prüfungen (Instanz läuft, `info.connection`, …) fragt er den Adapter (Nachricht `getHealth`, `common.supportedMessages.health`) nach Zuständen, die nur der Adapter kennt. Ein Befund wird so lange angezeigt, wie der Zustand zutrifft:
+
+| Befund                                     | Schwere          | Wann                                                                                                                                           |
+| ------------------------------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| InfluxDB-Einstellungen unvollständig       | Fehler           | URL, Token, Organisation oder Bucket fehlt, es wird nichts geschrieben                                                                         |
+| InfluxDB lehnt das Token ab                | Fehler           | InfluxDB antwortet mit HTTP 401/403 (falsches Token oder keine Schreibberechtigung für das Bucket)                                             |
+| InfluxDB-Bucket nicht gefunden             | Fehler           | InfluxDB antwortet mit HTTP 404 (Organisation oder Bucket existiert nicht)                                                                     |
+| Kein Sensor aktiviert                      | Warnung          | kein Sensor ist aktiviert                                                                                                                      |
+| Werte warten auf InfluxDB                  | Warnung / Fehler | der Puffer enthält die Hälfte seiner 100 000 Punkte / ist voll und verwirft die ältesten Werte                                                 |
+| Sensoren mit unplausiblen Werten           | Warnung          | der letzte Wert eines Sensors lag über seinem Maximum (pro Sensor)                                                                             |
+| Sensoren ohne aktuelle Werte               | Warnung          | die Quelle oder die Formel-Eingaben eines Sensors wurden nicht innerhalb seiner Zeitüberschreitung für Lebenszeichen aktualisiert (pro Sensor) |
+| Formeln, die nicht berechnet werden können | Warnung          | die letzte Berechnung eines Formel-Eintrags ist fehlgeschlagen (pro Eintrag)                                                                   |
+
+Ein reiner Verbindungsverlust zu InfluxDB wird hier nicht gemeldet; Admin zeigt ihn in `info.connection` an. Die Texte sind in Englisch und Deutsch verfügbar.

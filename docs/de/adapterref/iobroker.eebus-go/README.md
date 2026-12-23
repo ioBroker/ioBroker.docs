@@ -4,16 +4,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.eebus-go/README.md
 title: ioBroker.eebus-go
-hash: agIjAZ7gEgHOqCDpthqv5Gd78LiVBWhykr8ad8xEqNQ=
+hash: Ps0o4bDhABOf6kKI2V/iaG0YHnBLKd/qVpv12BkAXug=
 ---
 ![Logo](../../../en/adapterref/iobroker.eebus-go/admin/eebus-go.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.eebus-go.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.eebus-go.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/eebus-go-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/eebus-go-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/eebus-go-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.eebus-go.png?downloads=true)
-![Testen und Release](https://github.com/FernetMenta/ioBroker.eebus-go/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/FernetMenta/ioBroker.eebus-go/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.eebus-go
 
@@ -69,7 +69,7 @@ Dieser Adapter nutzt die Open-Source-EEBUS-Implementierung von Enable (siehe [ht
 
 ### Konfiguration
 
-Konfigurieren Sie die Verbindung zum gRPC-Server auf der Registerkarte „BaseConfig“ der Admin-Benutzeroberfläche und speichern Sie die Konfiguration. Wenn der Adapter eine Verbindung zum gRPC-Server herstellen kann, wird auf dieser Registerkarte eine Liste der erkannten EEBUS-Geräte in einer Tabelle angezeigt. Die Seriennummer kann beliebig gewählt werden; es handelt sich um die Seriennummer Ihres benutzerdefinierten Energiemanagers, die von der Steuereinheit erkannt wird. Ändern Sie diese nicht, nachdem Sie den Adapter mit einer Steuereinheit gekoppelt haben. Ein standardmäßiges Heartbeat-Timeout von 30 Sekunden ist für die meisten (wenn nicht alle) Anwendungsfälle ausreichend.
+Konfigurieren Sie die Verbindung zum gRPC-Server auf dem Tab BaseConfig der Admin-Oberfläche und speichern Sie die Konfiguration. Wenn der Adapter eine Verbindung zum gRPC-Server herstellen kann, zeigt er auf diesem Tab eine Tabelle mit den erkannten EEBUS-Geräten an. Die Seriennummer kann beliebig gewählt werden. Es handelt sich um die Seriennummer Ihres selbst gebauten Energiemanagers, die über die Controlbox eingesehen werden kann. Ändern Sie sie nach dem Pairing mit einer Controlbox nicht mehr. Der Standardwert von 60 Sekunden für das Heartbeat-Timeout sollte für die meisten (wenn nicht sogar alle) Fälle passen.
 
 #### Entfernte Docker-Hosts und Sicherheit
 
@@ -186,6 +186,10 @@ WEB_ADDR=192.168.171.49 ./device-tester -p 4815 -c cert.pem -k key.pem
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- fix: on heartbeat timeout of an EEBUS guard the EG heartbeat is now actually stopped, so the device enters failsafe. When the device's heartbeat returns, the EG heartbeat is restarted and a limit is written so the device leaves failsafe. This also ends the endless "Heartbeat timeout" warnings.
+- change: default heartbeat timeout raised from 30 to 60 seconds
+
 ### 1.5.3 (2026-12-11)
 - fix: translate the new remote Docker admin strings (#113)
 

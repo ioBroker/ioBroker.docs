@@ -44,6 +44,7 @@ days (1-6), and optionally the IDs of a real temperature and humidity sensor. Th
 
 ### **WORK IN PROGRESS**
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
+* (@GermanBluefox) Corrected state roles according to the ioBroker role catalogue (#776)
 
 ### 2.3.0 (2026-11-08)
 * (@GermanBluefox) Added the web component `iob-openweathermap-weather` for Aura and other hosts (`common.webComponents`)

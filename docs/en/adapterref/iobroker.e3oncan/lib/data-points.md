@@ -211,7 +211,22 @@ The adapter will log `Variant datapoint ... is protected by user. Update skipped
 
 ## Changelog of Data Point Definitions
 
-### WORK IN PROGRESS
+### v1.5.1
+
+**Common data points (didsE3.json, v20261212)**
+
+* **DID 2540 `NoiseReductionSettings`**: decoded (previously raw) and access changed to `rw`, so noise reduction can be switched on and off like in the app. `Release` is the installer parameter 2540.0 (0: mode disabled, 1: time program set by operator, 2: by installer only). `Enabled` switches the time program on and off. `Level` is the level of the active time phase (0: none, 1: slightly reduced, 2: maximum) and is set by the device. Always write all fields, i.e. use the `json` state: writing only `Enabled` had no effect on one device, without an error. Refer to open3e discussion #216.
+* **DIDs 1439–1445 `NoiseReductionTimeSchedule<Day>`**: decoded (previously raw) as time schedules with `Start`, `Stop` and `Level`.
+* **DID 2369 `HeatPumpCompressorStatistical`**: minimum, maximum and average compressor speed since the last start are decoded (`RpsMin`, `RpsMax`, `RpsAvg`).
+* **DIDs 2369 and 2370 `AdditionalElectricHeaterStatistical`**: `starts` and `hours` are 32 bit values now; their names are unchanged. The fields `Unknown2` and `Unknown3` are gone (2369: also `Unknown1`).
+
+The `tree` objects of these data points are recreated on adapter start, refer to [What happens on adapter start and after updates](#what-happens-on-adapter-start-and-after-updates).
+
+**Codecs**
+
+* Time values of time schedules: the end of day `24:00` is shown and written as such. So far it was shown as `00:00:00`, and writing the schedule back changed it to 0:00 on the device.
+
+### v1.5.0 (2026-12-05)
 
 **Common data points (didsE3.json, v20261128)**
 

@@ -18,7 +18,7 @@ Quelle: <https://public.api.connect.skoda-auto.cz/docs>, eingecheckte Spec unter
 | Key-Bindung | an die bei der Erstellung ausgewählten VINs |
 | Basis-URL | `https://public.api.connect.skoda-auto.cz/api/v1` |
 | Lese-Endpunkte | genau einer: `GET /vehicles/{vin}` (optional `?include=`) |
-| Schreib-Endpunkte | 8 POSTs für Start/Stop plus 3 PUTs für Ladelimit, Lademodus und Ladeprofile |
+| Schreib-Endpunkte | 8 POSTs für Start/Stop plus 4 PUTs für Ladelimit, Lademodus, Ladestrom und Ladeprofile |
 | Rate-Limit | **20 Requests/Stunde pro VIN** |
 | Quota-Verbrauch | alle Antworten **außer** 401, 403, 429 |
 | Rückmeldung auf Befehle | `202 Accepted`, **kein Operation-Status-Endpunkt** |
@@ -27,7 +27,8 @@ Quelle: <https://public.api.connect.skoda-auto.cz/docs>, eingecheckte Spec unter
 
 Nicht in der API enthalten und daher unmöglich: Ver-/Entriegeln, Hupe/Lichthupe,
 Setzen eines beliebigen Ladestroms in Ampere und automatische Key-Rotation. Ziel-SoC,
-Lademodus und vollständige Ladeprofile sind als Schreib-States verfügbar. In einem
+Lademodus, AC-Ladestrom und vollständige Ladeprofile sind als Schreib-States verfügbar.
+Für den AC-Ladestrom meldet das Fahrzeug die unterstützte Eingabeform. In einem
 Ladeprofil kann `maxChargingCurrent` auf `REDUCED` oder `MAXIMUM` gesetzt werden.
 
 ## Entscheidungen
@@ -53,9 +54,9 @@ Terminologie folgt Škoda ("MyŠkoda Public API").
 ### E3 — Anwendungsfälle
 Monitoring/VIS, Vorklimatisierung, zeit-/preisgesteuertes Laden, sowie
 **eingeschränktes PV-Überschussladen** per Bang-Bang.
-**Bekannte Einschränkung:** Ohne Strommodulation (API kann sie nicht) ist
-Überschussladen nur sinnvoll, wenn der AC-Ladestrom in der MyŠkoda-App auf
-`REDUCED` (z. B. 10 A ≈ 2,3 kW einphasig) steht. Die Wallbox (Bosch) hängt an
+**Bekannte Einschränkung:** Für die Ein/Aus-Regelung muss der feste AC-Ladestrom
+zum verfügbaren Überschuss passen. Der Ladestrom lässt sich je nach Fahrzeug
+über den Adapter, die MyŠkoda-App oder ein Ladeprofil einstellen. Die Wallbox (Bosch) hängt an
 einem fremden Lademanagement und scheidet als Regelorgan aus.
 
 ### E4 — Regellogik lebt außerhalb des Adapters

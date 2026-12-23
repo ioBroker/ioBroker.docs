@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.ble-gateway/README.md
 title: ioBroker.ble-gateway
-hash: tN0bAY/KBIuIVtVpeTopb6DzeCewHzyfCKaCHeAGjpU=
+hash: 33895M6Z4PR9/gH5wZHKGwXiADMfvmaOzYMpizuHkL0=
 ---
 <img src="admin/ble-gateway.png" width="100" />
 
@@ -35,7 +35,61 @@ Andere Adapter abonnieren mit einem Paketfilter (MAC, Service-UUID, Namenspräfi
 
 ## Konfiguration
 
-Wählen Sie auf der Registerkarte **Haupteinstellungen** den **Bluetooth-Adapter** über seine MAC-Adresse (BD\_ADDR - bleibt nach Neustarts stabil, anders als die `hciX`-Nummerierung). Die Registerkarte **Diagnose** bietet einen einmaligen Scan zur Überprüfung des Controllers sowie eine Schaltfläche mit dem Status der aktiven Abonnements.
+Wählen Sie auf dem Tab **Haupteinstellungen** den **Bluetooth-Adapter** über seine MAC-Adresse aus
+(BD\_ADDR - bleibt nach Neustarts stabil, anders als die `hciX`-Nummerierung), oder **Keiner**, um
+nur entfernte Funkgeräte zu nutzen (siehe unten) - dann benötigt das Gateway überhaupt kein Bluetooth auf
+dem Host. Der Tab **Diagnose** bietet einen einmaligen Scan, um den Controller zu prüfen, sowie eine Statusschaltfläche, die aktive Abonnements und Funkgeräte anzeigt.
+
+## Entfernte Funkgeräte
+
+Eine App kann nach dem Gateway suchen: ioBroker.visu für Android tut dies, während sie lokal verbunden ist. Ihre Advertisements erreichen die Abonnenten wie die des eigenen Controllers, wobei `radio` angibt, woher sie stammen (`"local"` für den eigenen Controller). Die App kommuniziert mit dem Gateway über den Socket des Web-Adapters, bei dem sie angemeldet ist - ohne eigenen Port, eigene Anmeldedaten oder eigenes Zertifikat:
+
+```
+  app ── clientSubscribe('ble-gateway.0', 'radio', hello) ──▶ web.0 ──▶ js-controller ──▶ uiClientSubscribe
+      ◀─ { accepted: true, heartbeat: 60000, token, radioId } ───────────
+  app ── the same clientSubscribe every heartbeat / 3 ──▶ (answered by js-controller: "clientSubscribe")
+  app ── sendTo('ble-gateway.0', 'radio:advertisements', { token, items }) ──▶
+      ◀─ { ok: true, accepted, rejected } | { error, code: 'UNREGISTERED' | 'INVALID_PAYLOAD' }
+  ble-gateway.0 ── sendToUI({ clientId, data: { op: 'bye', … } }) ──▶ app (socket event im)
+```
+
+- `hello` ist `{ id, name?, device?, app? }`; `id` ist die stabile ID des Funkgeräts (1-64 Buchstaben, Ziffern, `_`, `-`, nicht `local`). Jede App kommt als `web.N` an, sodass die `token` angibt, von welchem Funkgerät eine Nachricht stammt.
+- Ein Eintrag besteht aus `{ address, rssi, addressType?, connectable?, data }`, `data` den rohen AD-Strukturen in Base64 (Advertisement und Scan Response aneinandergehängt) - dem Eintrag von `gateway:advertisements` des ioBroker.ble. Maximal 500 pro Nachricht.
+- Der js-controller übernimmt die Abonnementverwaltung für den Adapter: Das erste `clientSubscribe` eines Sockets erreicht das Gateway, das mit dem Token antwortet; die Erneuerungen alle `heartbeat / 3` werden vom js-controller selbst beantwortet, ohne Ergebnis (der Socket übergibt der App lediglich die nackte Zeichenkette `"clientSubscribe"`), und starten nur den Heartbeat-Timer neu - das Token bleibt gültig. Ein Funkgerät wird entfernt, wenn sein Socket geschlossen wird, wenn es sich abmeldet und wenn ein Heartbeat ohne Erneuerung verstreicht. `UNREGISTERED` bedeutet: erneut registrieren (das Gateway wurde neu gestartet); ein Socket, der bei seiner ersten Registrierung die nackte Zeichenkette erhält, meldet sich ab und abonniert erneut.
+- `radios.<id>.connected` zeigt jedes Funkgerät an, `info.radios` gibt an, wie viele verbunden sind. Bei **Keiner** ist `info.connection` so lange wahr, wie mindestens eines verbunden ist.
+
+### GATT über ein entfernt es Funkgerät
+
+Ein Funkgerät kann auch Geräte für das Gateway verbinden - die Befehle des [GATT-Proxys](#gatt-proxy) laufen dann auf dem Tablet. Zwei Seiten müssen einander zustimmen:
+
+- Die App bietet dies an: Ihr `hello` enthält `gatt: true`, einen `key` (16-128 Buchstaben, Ziffern, `_`, `-`; das eigene Geheimnis der App, einmal erzeugt), `maxConnections` (1-16, Standard 4) und, falls sie die Operation dieses Namens kennt, `writeAndSubscribe: true` (0.4.0, siehe unten);
+- Der Benutzer des Gateways erlaubt es: `radios.<id>.allowGatt` (zusammen mit dem Funkgerät erstellt, anfangs `false`). Das Gateway speichert einen Hash des Schlüssels im Objekt des Funkgeräts; ein Funkgerät, das sich mit derselben ID, aber einem anderen Schlüssel registriert, verliert die Freigabe wieder, sodass ein zweites Gerät, das die ID übernimmt, nichts erhält.
+
+`gattConnect` legt fest, wer verbindet: `radio: "local"` oder die ID eines Funkgeräts oder, ohne `radio`, anhand dessen, was in den letzten 30 s empfangen wurde - der eigene Controller, wenn er das Gerät gehört hat, es sei denn, ein erlaubtes Funkgerät hat es mindestens 10 dB lauter gehört; andernfalls das Funkgerät, das es am lautesten gehört hat; andernfalls wie bisher der eigene Controller. Ein Tablet ist die weniger verlässliche Verbindung, daher bleiben die Geräte, die der Host erreicht, beim Host.
+Ohne eigenen Controller wartet das Gateway bis zu `discoverTimeoutMs` darauf, dass ein erlaubtes Funkgerät das Gerät hört. Die Antwort nennt es in `radio`; `getStatus` listet jede Verbindung mit ihrem `radio` auf. Die Verbindung eines Funkgeräts funktioniert wie die eigene - der Besitzer erhält `gattNotify` und `gattDisconnected` auf dieselbe Weise, und das Gateway schließt die Verbindungen eines Funkgeräts, wenn dieses verschwindet, wenn `allowGatt` zurückgezogen wird und wenn ihr Besitzer aufhört.
+
+Zwischen Gateway und App, über denselben Socket:
+
+```
+  ble-gateway.0 ── sendToUI({ op: 'connect', req, address, connectTimeoutMs, mtu? }) ──▶ app
+  ble-gateway.0 ── sendToUI({ op: 'write' | 'subscribe' | …, req, conn, characteristic, service?, … }) ──▶ app
+  app ── sendTo('ble-gateway.0', 'radio:result', { token, req, ok: true, conn?, characteristics?, mtu?, data?, descriptors? }) ──▶
+      or { token, req, error }       ◀─ { ok: true } | { error, code: 'STALE' } (nothing waits for it any more)
+  app ── sendTo('ble-gateway.0', 'radio:notify', { token, conn, service, characteristic, data }) ──▶
+  app ── sendTo('ble-gateway.0', 'radio:disconnected', { token, conn, reason }) ──▶
+  ble-gateway.0 ── sendToUI({ op: 'gatt', allowed }) ──▶ app            allowGatt changed
+```
+
+** `writeAndSubscribe` ** (0.4.0) ist das, was Matter-Geräte benötigen. Es handelt sich um eine einzige Operation:
+
+```
+  { op: 'writeAndSubscribe', req, conn, characteristic, service?, data /* HEX */, withoutResponse: false,
+    subscribeCharacteristic, subscribeService? }
+```
+
+Die App schreibt `data` nach `characteristic`, wartet auf die Schreibantwort, aktiviert sofort die Benachrichtigungen oder Indikationen von `subscribeCharacteristic` und antwortet anschließend mit einer einzigen `radio:result`. Dazwischen fragt sie das Gateway nicht an. Unter Android: `writeCharacteristic`, in `onCharacteristicWrite` ohne Verzögerung `setCharacteristicNotification(…, true)` und `writeDescriptor` von `2902` (`ENABLE_INDICATION_VALUE`, sofern die Charakteristik nur Indikationen sendet), in `onDescriptorWrite` das Ergebnis. Werte können davor eintreffen und werden sofort als `radio:notify` gesendet. Das Gateway sendet die Operation nur an eine App, die `writeAndSubscribe: true` gemeldet hat; es ersetzt sie nicht durch einen Schreibvorgang und ein Abonnement.
+
+`conn` ist die Nummer einer Verbindung der App, `req` die Nummer einer Anfrage des Gateways; `gattAllowed` in der Antwort auf die Registrierung gibt an, ob das Funkmodul in diesem Moment Geräte verbinden darf. Eine App, die `STALE` als Ergebnis eines `connect` erhält, trennt die von ihr selbst aufgebaute Verbindung.
 
 ## Nachrichtenprotokoll (für Adapterentwickler)
 
@@ -58,6 +112,8 @@ sendTo('ble-gateway.0', 'subscribe', {
 
 Alle Filterkriterien sind per UND verknüpft; innerhalb einer Liste gilt ODER. Ein leerer Filter passt auf **jedes** Gerät (es wird eine Warnung protokolliert).
 
+Das Gateway registriert das Abonnement, bevor es auf seinen Bluetooth-Controller wartet. Trifft in dieser Zeit ein `unsubscribe` oder ein neues `subscribe` mit derselben ID ein, lautet die Antwort `{ error: 'Unsubscribed or replaced while subscribing' }`, und das Abonnement bleibt entfernt bzw. ersetzt.
+
 ### `unsubscribe`
 
 ```js
@@ -69,7 +125,8 @@ sendTo('ble-gateway.0', 'unsubscribe', {});                            // all of
 
 ```js
 sendTo('ble-gateway.0', 'getStatus', null, res => console.log(res));
-// { controller: {hciId, powerState, scanning}, subscribers, subscriptions: [...] }
+// { features: ['gattWriteAndSubscribe'], controller: {hciId, powerState, scanning}, subscribers, subscriptions: [...] }
+// `features` (0.4.0): commands that older gateways do not know. They do not answer an unknown command.
 ```
 
 ### Pakete empfangen - `blePacket` (Gateway → Ihr Adapter)
@@ -83,6 +140,7 @@ Implementieren Sie in Ihrem Adapter einen `message`-Handler. Binäre Felder komm
     addressType: 'public',
     rssi: -67,
     ts: 1717000000000,
+    radio: 'local',                            // or the id of the remote radio that heard it (0.3.0)
     connectable: true,
     localName: 'Govee_1234',
     txPowerLevel: -59,
@@ -96,22 +154,24 @@ Implementieren Sie in Ihrem Adapter einen `message`-Handler. Binäre Felder komm
 
 Jede Verbindung gehört der Instanz, die sie geöffnet hat; nur diese Instanz kann sie nutzen. Das Gateway schließt alle Verbindungen einer Instanz, wenn diese beendet wird (ihr `alive`-Zustand wird false) oder wenn `unsubscribe {}` gesendet wird. Binärwerte sind **HEX-Zeichenketten**, UUIDs dürfen kurz (`fff1`) oder lang sein. Jeder Befehl antwortet mit `{ ok: true, … }` oder `{ error: '…' }`.
 
-| Befehl                | Payload                                                              | Antwort                                                 |
-| --------------------- | -------------------------------------------------------------------- | ------------------------------------------------------- |
-| `gattConnect`         | `{ address, discoverTimeoutMs?, connectTimeoutMs?, mtu? }`           | `{ ok, connectionId, address, characteristics[], mtu }` |
-| `gattSubscribe`       | `{ connectionId, characteristic, service?, passive? }`               | `{ ok }`                                                |
-| `gattUnsubscribe`     | `{ connectionId, characteristic, service? }`                         | `{ ok }`                                                |
-| `gattWrite`           | `{ connectionId, characteristic, service?, data, withoutResponse? }` | `{ ok }`                                                |
-| `gattRead`            | `{ connectionId, characteristic, service? }`                         | `{ ok, data }`                                          |
-| `gattDescriptors`     | `{ connectionId, characteristic, service? }`                         | `{ ok, descriptors[] }`                                 |
-| `gattReadDescriptor`  | `{ connectionId, characteristic, service?, descriptor }`             | `{ ok, data }`                                          |
-| `gattWriteDescriptor` | `{ connectionId, characteristic, service?, descriptor, data }`       | `{ ok }`                                                |
-| `gattDisconnect`      | `{ connectionId }`                                                   | `{ ok }`                                                |
+| Befehl                  | Payload                                                                                                          | Antwort                                                        |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `gattConnect`           | `{ address, discoverTimeoutMs?, connectTimeoutMs?, mtu?, radio?, writeAndSubscribe? }`                           | `{ ok, connectionId, address, characteristics[], mtu, radio }` |
+| `gattSubscribe`         | `{ connectionId, characteristic, service?, passive? }`                                                           | `{ ok }`                                                       |
+| `gattUnsubscribe`       | `{ connectionId, characteristic, service? }`                                                                     | `{ ok }`                                                       |
+| `gattWrite`             | `{ connectionId, characteristic, service?, data, withoutResponse? }`                                             | `{ ok }`                                                       |
+| `gattWriteAndSubscribe` | `{ connectionId, characteristic, service?, data, withoutResponse?, subscribeCharacteristic, subscribeService? }` | `{ ok }`                                                       |
+| `gattRead`              | `{ connectionId, characteristic, service? }`                                                                     | `{ ok, data }`                                                 |
+| `gattDescriptors`       | `{ connectionId, characteristic, service? }`                                                                     | `{ ok, descriptors[] }`                                        |
+| `gattReadDescriptor`    | `{ connectionId, characteristic, service?, descriptor }`                                                         | `{ ok, data }`                                                 |
+| `gattWriteDescriptor`   | `{ connectionId, characteristic, service?, descriptor, data }`                                                   | `{ ok }`                                                       |
+| `gattDisconnect`        | `{ connectionId }`                                                                                               | `{ ok }`                                                       |
 
 - `gattConnect` wartet, bis das Gerät wirbt (`discoverTimeoutMs`, Standard 15 s), verbindet sich dann (`connectTimeoutMs`, Standard 15 s) und ermittelt alle Services. `characteristics` listet `{ serviceUuid, uuid, properties }` auf. Für die Antwort sollten etwa 45 s eingeplant werden.
 - **MTU**: `mtu` (23…517) ist die anzufragende ATT-MTU, Standard 256. Die Verbindung verwendet den kleineren Wert aus dieser und der MTU des Geräts; die Antwort `mtu` meldet das Ergebnis. Ein `gattWrite` mit `withoutResponse` transportiert höchstens `mtu - 3` Byte (längere Daten werden abgelehnt); ein längerer Schreibauftrag wird als Long Write (vorbereitete Schreibvorgänge) gesendet. Gateways vor 0.2.0 melden `mtu` nicht.
 - `service` wird nur benötigt, wenn eine Characteristic-UUID in mehreren Services vorkommt.
 - `passive: true` hört nur auf die Benachrichtigungen der Characteristic, ohne deren CCCD zu schreiben - für Geräte, die ohne CCCD benachrichtigen. Ein normales `gattSubscribe` auf einer solchen Characteristic schlägt mit `ATT error 0x0a (attribute not found)` fehl, daher kann ein Client mit `passive` erneut versuchen.
+- `gattWriteAndSubscribe` (0.4.0) schreibt, wartet auf die Schreibantwort und aktiviert danach die Benachrichtigungen oder Indikationen von `subscribeCharacteristic`, alles in einem Schritt direkt am Funkmodul. Dazwischen kommt nichts, weder ein weiterer Befehl der Verbindung noch der Nachrichtenbus. Handshakes, deren Antwort als Indikation kommt, benötigen das, etwa Matters BTP (C1 schreiben, C2 abonnieren): Bei zwei separaten Befehlen antwortet das Gerät oder gibt auf, bevor das Abonnement steht. Ein Wert darf als `gattNotify` eintreffen, bevor der Befehl beantwortet ist. Setzen Sie `writeAndSubscribe: true` auf `gattConnect`, falls die Verbindung das benötigt: Dann werden entfernte Funkmodule übergangen, deren App das nicht kann.
 - `gattDescriptors` listet die Descriptor-UUIDs einer Characteristic auf (z. B. `["2902", "2901"]`); `descriptor` darf kurz oder lang sein.
 - Eine Fehlerantwort des Geräts (z. B. _Schreiben nicht erlaubt_) lässt den Befehl sofort mit `ATT error 0x03 (write not permitted) on …` fehlschlagen, statt bis zum Timeout zu warten.
 
@@ -126,7 +186,7 @@ Vom Gateway an den Besitzer gesendet (es wird keine Antwort erwartet):
 
 ## Client-Helfer
 
-`src/lib/ble-gateway-client.ts` ist ein kleiner, abhängigkeitsfreier Helfer, den Sie **in Ihren eigenen Adapter kopieren** können. Er übernimmt das Abonnieren und Abmelden, wandelt HEX-Werte zurück in `Buffer` um und abonniert automatisch erneut, falls das Gateway neu startet (er überwacht `system.adapter.ble-gateway.0.alive`, daher muss `stateChange` an `handleStateChange()` weitergeleitet werden). Ist das Gateway noch nicht gestartet, werden Abonnements gesendet, sobald es startet; offene GATT-Verbindungen werden beim Stoppen über `onDisconnect` gemeldet. Ein optionales drittes Konstruktorargument `onConnectionChange(connected)` informiert Sie, wenn das Gateway ein Abonnement bestätigt oder nicht mehr verfügbar ist. Seine Timeouts laufen auf dem eigenen `setTimeout`/`clearTimeout` des Adapters, die js-controller beim Beenden des Adapters löscht; ein Mock-Adapter in Ihren Unit-Tests benötigt daher diese beiden Methoden ebenfalls.
+`src/lib/ble-gateway-client.ts` ist ein kleiner, abhängigkeitsfreier Helfer, den Sie **in Ihren eigenen Adapter kopieren** können. Er übernimmt Subscribe und Unsubscribe, wandelt HEX zurück in `Buffer` um und abonniert automatisch erneut, wenn das Gateway neu startet (er überwacht `system.adapter.ble-gateway.0.alive`, daher muss `stateChange` an `handleStateChange()` weitergeleitet werden). Läuft das Gateway noch nicht, werden Abonnements gesendet, sobald es startet; offene GATT-Verbindungen werden beim Stoppen über `onDisconnect` gemeldet. Ein optionales drittes Konstruktor-Argument `onConnectionChange(connected)` meldet, wann das Gateway ein Abonnement bestätigt hat oder nicht mehr verfügbar ist. Seine Timeouts laufen über die eigenen `setTimeout`/`clearTimeout` des Adapters, die js-controller beim Stoppen des Adapters löscht; ein Mock-Adapter in Ihren Unit-Tests benötigt diese beiden Methoden ebenfalls. Verwenden Sie pro Gateway in einem Adapter genau einen Client und senden Sie `subscribe` nicht selbst zusätzlich an das Gateway: Das Gateway kennt die Abonnements pro Adapter-Instanz, und der Client meldet jedes Abonnement ab, zu dem er Pakete erhält, das er aber nicht kennt.
 
 ```ts
 import { BleGatewayClient } from './lib/ble-gateway-client';
@@ -170,12 +230,15 @@ try {
 
 ## Staaten
 
-| Zustand              | Typ             | Beschreibung                       |
-| -------------------- | --------------- | ---------------------------------- |
-| `info.connection`    | boolescher Wert | Controller öffnen und Scannen      |
-| `info.subscribers`   | Nummer          | Anzahl der abonnierten Adapter     |
-| `info.subscriptions` | Zeichenkette    | JSON-Liste der aktiven Abonnements |
-| `info.connections`   | Nummer          | Offene GATT-Verbindungen           |
+| Zustand                 | Typ             | Beschreibung                                                   |
+| ----------------------- | --------------- | -------------------------------------------------------------- |
+| `info.connection`       | boolescher Wert | Controller öffnen und Scannen                                  |
+| `info.subscribers`      | Nummer          | Anzahl der abonnierten Adapter                                 |
+| `info.subscriptions`    | Zeichenkette    | JSON-Liste der aktiven Abonnements                             |
+| `info.connections`      | Nummer          | Offene GATT-Verbindungen                                       |
+| `info.radios`           | Nummer          | Verbundene entfernte Funkmodule                                |
+| `radios.<id>.connected` | boolescher Wert | Ein entferntes Funkmodul ist registriert                       |
+| `radios.<id>.allowGatt` | boolescher Wert | Das Funkmodul darf Geräte verbinden (vom Benutzer eingestellt) |
 
 ## Anforderungen
 
@@ -188,6 +251,21 @@ try {
    Placeholder for the next version (at the beginning of the line):
    ### **WORK IN PROGRESS**
 -->
+### 0.4.1 (2026-12-22)
+* (@Apollon77) Fixed a scan subscription that stayed active when the `unsubscribe` arrived while the `subscribe` waited for the Bluetooth controller
+* (@Apollon77) Fixed a failed `subscribe` that put back a subscription whose own `subscribe` had not finished
+* (@Apollon77) Fixed the client throwing on an invalid gateway message, and a subscription that kept sending packets after the client removed it
+
+### 0.4.0 (2026-12-21)
+* (@GermanBluefox) GATT proxy: new command `gattWriteAndSubscribe` writes a characteristic and subscribes to another one on the write response, in one step on the own controller and in the app of a remote radio. Matter devices need it for their handshake (BTP). `getStatus` lists it in `features`, `gattConnect` accepts `writeAndSubscribe` to pass over radios that cannot do it
+* (@GermanBluefox) `unsubscribe` without a subscription id also closes the GATT connections made through remote radios
+
+### 0.3.0 (2026-12-17)
+* (@GermanBluefox) Remote radios: apps (ioBroker.visu for Android) register through the web adapter's socket and deliver the advertisements they receive; subscribers get them like those of the own controller, `blePacket.radio` names the radio
+* (@GermanBluefox) New Bluetooth adapter setting "None": the gateway uses only remote radios and needs no Bluetooth on the host
+* (@GermanBluefox) `getStatus` lists the remote radios; new states `info.radios` and `radios.<id>.connected`
+* (@GermanBluefox) GATT through remote radios: a radio that offers it and that the user allowed (`radios.<id>.allowGatt`) connects devices for the gateway; `gattConnect` keeps a device the own controller hears on it unless a radio hears it 10 dB louder, takes a radio where the own controller does not hear it, or the one named in `radio`
+
 ### 0.2.1 (2026-12-02)
 * (@GermanBluefox) The settings page is translated into all languages (the translation files held texts of another adapter)
 * (@GermanBluefox) The controller is passed to noble directly instead of through the environment variable `NOBLE_HCI_DEVICE_ID`
@@ -199,23 +277,6 @@ try {
 * (@GermanBluefox) GATT proxy: an error response of the device fails the command at once instead of after a timeout; an "Invalid PDU" response no longer blocks the connection, and a failed long write is cancelled instead of committing the parts already sent
 * (@GermanBluefox) 16-bit UUIDs below 0x1000 are reported with leading zeros (`00ff` instead of `ff`)
 * (@GermanBluefox) Name prefixes of a subscription filter are compared case-insensitively as documented; before, a prefix with capital letters (e.g. `Govee`) never matched
-
-### 0.1.3 (2026-11-28)
-* (@GermanBluefox) The Bluetooth controller is registered as used with js-controller 8, so other adapters (e.g. bluetooth-player) leave it alone. Controllers that other instances use are marked in the list and give a warning
-
-### 0.1.2 (2026-11-23)
-* (@GermanBluefox) Updated packages
-
-### 0.1.1 (2026-11-23)
-* (@GermanBluefox) Corrected the translations of the 0.1.0 release notes; releases are published to npm with trusted publishing now.
-
-### 0.1.0 (2026-11-23)
-* (@GermanBluefox) Initial version — passive advertisement gateway with message-based subscribe/unsubscribe.
-* (@GermanBluefox) GATT proxy: other adapters can connect, read, write and receive notifications through the gateway.
-* (@GermanBluefox) Fixed: the configured controller MAC was sometimes not found (HCI sockets were closed twice), and concurrent subscribers could start the scan twice.
-* (@GermanBluefox) The gateway recovers by itself when the controller drops off or the scan stops delivering advertisements.
-* (@GermanBluefox) Packets carry the `connectable` flag, and the `serviceUuids` filter also matches service data UUIDs (needed by the ble adapter).
-* (GermanBluefox) Replaced the telegram project context in the Copilot instructions and fixed the duplicate-issue check of the Copilot template workflow (#51)
 
 Older changes are in CHANGELOG_OLD.md.
 

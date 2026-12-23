@@ -67,6 +67,13 @@ in /opt/iobroker/node_modules/iobroker.ebus/lib/scripts you can find a scripts t
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 4.0.7 (2026-12-22)
+* (copilot) Improve admin UI theme compatibility and visibility for tabs, hints, tables, and scrollbars.
+* (copilot) Correct the ebusd settings adapter name and remove the unused tab animation wrapper.
+
+### 4.0.6 (2026-12-21)
+* (René) Update dependencies
+
 ### 4.0.5 (2026-09-12)
 * (René) Update dependencies
 
@@ -76,14 +83,6 @@ in /opt/iobroker/node_modules/iobroker.ebus/lib/scripts you can find a scripts t
 
 ### 4.0.3 (2026-04-12)
 * (René): bug fix see issue #517: avoid crash when using external command
-
-### 4.0.2 (2026-04-11)
-* (René): bug fix see issue #513: under some conditions admin page was not available
-
-### 4.0.1 (2026-04-06)
-* (René): admin rewitten based on react
-* (René): see issue #470: table of polled datapoints can now be filled from existing datapoints in ebusd again
-* (René): adapter rewritten in typescript
 
 ## License
 MIT License

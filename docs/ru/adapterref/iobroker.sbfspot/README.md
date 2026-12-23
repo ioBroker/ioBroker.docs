@@ -3,23 +3,23 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.sbfspot/README.md
 title: ioBroker.sbfspot
-hash: XP9YI3UO/h0/wl0proKxEj/ykCCqFbJnLdHAzFQw6Sc=
+hash: UKcC/lD6WbfBU5ytNc3zGaiyqgQGDePNODEKppm76+0=
 ---
 ![Логотип](../../../en/adapterref/iobroker.sbfspot/admin/sbfspot.png)
 
-![Количество установок](http://iobroker.live/badges/sbfspot-stable.svg)
+![Количество установок](https://iobroker.live/badges/sbfspot-stable.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.sbfspot.svg)
-![Версия NPM](http://img.shields.io/npm/v/iobroker.sbfspot.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.sbfspot.svg)
 ![Известные уязвимости](https://snyk.io/test/github/rg-engineering/ioBroker.sbfspot/badge.svg)
 ![GitHub Actions](https://github.com/rg-engineering/ioBroker.sbfspot/workflows/Test%20and%20Release/badge.svg)
-![НПМ](https://nodei.co/npm/iobroker.sbfspot.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.sbfspot.png?downloads=true)
 ![node-lts](https://img.shields.io/node/v-lts/iobroker.sbfspot?style=flat-square)
-![Статус зависимостей Libraries.io для последней версии](https://img.shields.io/librariesio/release/npm/iobroker.sbfspot?label=npm%20dependencies&style=flat-square)
+![Статус зависимостей Libraries.io для последнего релиза](https://img.shields.io/librariesio/release/npm/iobroker.sbfspot?label=npm%20dependencies&style=flat-square)
 ![GitHub](https://img.shields.io/github/license/rg-engineering/ioBroker.sbfspot?style=flat-square)
-![размер репозитория GitHub](https://img.shields.io/github/repo-size/rg-engineering/ioBroker.sbfspot?logo=github&style=flat-square)
-![активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/rg-engineering/ioBroker.sbfspot?logo=github&style=flat-square)
-![Последний коммит на GitHub](https://img.shields.io/github/last-commit/rg-engineering/ioBroker.sbfspot?logo=github&style=flat-square)
-![Проблемы на GitHub](https://img.shields.io/github/issues/rg-engineering/ioBroker.sbfspot?logo=github&style=flat-square)
+![Размер репозитория GitHub](https://img.shields.io/github/repo-size/rg-engineering/ioBroker.sbfspot?logo=github&style=flat-square)
+![Активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/rg-engineering/ioBroker.sbfspot?logo=github&style=flat-square)
+![GitHub last commit](https://img.shields.io/github/last-commit/rg-engineering/ioBroker.sbfspot?logo=github&style=flat-square)
+![GitHub issues](https://img.shields.io/github/issues/rg-engineering/ioBroker.sbfspot?logo=github&style=flat-square)
 
 # ioBroker.sbfspot
 
@@ -46,7 +46,9 @@ hash: XP9YI3UO/h0/wl0proKxEj/ykCCqFbJnLdHAzFQw6Sc=
 
 ## известные проблемы
 
-- Пожалуйста, создавайте запросы на [GitHub](https://github.com/rg-engineering/ioBroker.sbfspot/issues) , если обнаружите ошибки или пожелаете добавить новые функции.
+Внимание: виджеты для vis1 будут объявлены устаревшими в будущих выпусках. Пожалуйста, используйте виджеты vis2 вместо них.
+
+- Пожалуйста, создавайте задачи на [github](https://github.com/rg-engineering/ioBroker.sbfspot/issues), если вы обнаружите ошибки или хотите предложить новые функции.
 
 ## Changelog
 
@@ -54,6 +56,11 @@ hash: XP9YI3UO/h0/wl0proKxEj/ykCCqFbJnLdHAzFQw6Sc=
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 5.0.11 (2026-12-21)
+* (René) update dependencies
+* (René) see issue #641: icon format changed
+* (René) see issue #660: fixed wrong time format in sqlite queries in DB_CalcHistory_Today
+
 ### 5.0.10 (2026-09-12)
 * (René) downgrade of better-sql due to known issues especially in Windows environments
 
@@ -67,9 +74,6 @@ hash: XP9YI3UO/h0/wl0proKxEj/ykCCqFbJnLdHAzFQw6Sc=
 
 ### 5.0.6 (2026-04-06)
 * (René) changes based on adapter checker
-
-### 5.0.5 (2026-03-17)
-* (René) update dependencies + changes based on adapter checker
 
 ## License
 MIT License

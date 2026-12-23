@@ -1,12 +1,12 @@
 ---
-chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"}}}
+chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"},"de/adapterref/iobroker.openepaperlink/13-examples.md":{"title":{"de":"Beispiele"},"content":"de/adapterref/iobroker.openepaperlink/13-examples.md"},"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md":{"title":{"de":"Tasten und LED"},"content":"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md"},"de/adapterref/iobroker.openepaperlink/15-pages.md":{"title":{"de":"Seiten"},"content":"de/adapterref/iobroker.openepaperlink/15-pages.md"},"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md":{"title":{"de":"Hinweis, Blockly und Etikettbild"},"content":"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md"}}}
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/adapterref/iobroker.openepaperlink/08-states.md
 title: Data points
-hash: 7VTCuom7LoKOR7mvo8TSL/tfaunvDbPSNiSvfoZPZLY=
+hash: xWhSJi8BVibwQ2OMjX3JVO3AQ2mYKSzl2skJ6MpOgPM=
 ---
-# Datapoints
+# States
 
 [Back to overview](/#/adapters/openepaperlink) | Back: [AI image](/#/docs/adapterref/iobroker.openepaperlink/07-ai-picture.md) | Next: [Monitoring](/#/docs/adapterref/iobroker.openepaperlink/09-monitoring.md)
 
@@ -21,15 +21,19 @@ All objects are located under `openepaperlink.0`. For each access point there is
 
 ## Instance
 
-| State                    | Meaning                                                                                                                                                              | type             |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| `info.connection`        | All access points reachable                                                                                                                                          | boolean          |
-| `settings.sendAllowlist` | Send lock: tags that may be written to (JSON list of MACs), see [Send lock](/#/docs/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md#sendesperre) | string, writable |
-| `ai.requestsToday`       | Requests to the image AI service today                                                                                                                               | number           |
-| `ai.costToday`           | Estimated cost of AI images today (USD)                                                                                                                              | number           |
-| `ai.lastImage`           | Time of the last new AI image                                                                                                                                        | number           |
-| `ai.lastError`           | Last error of the image AI service                                                                                                                                   | string           |
-| `ai.blockedUntil`        | Requests paused until (0: not paused, -1: until restart)                                                                                                             | number           |
+| State                     | Meaning                                                                                                                                                              | type             |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| `info.connection`         | All access points reachable                                                                                                                                          | boolean          |
+| `info.libraryLanguage`    | Language in which the template texts of the layouts were last set (empty before the first change)                                                                    | string           |
+| `settings.sendAllowlist`  | Send lock: tags that may be written to (JSON list of MACs), see [Send lock](/#/docs/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md#sendesperre) | string, writable |
+| `ai.requestsToday`        | Requests to the image AI service today                                                                                                                               | number           |
+| `ai.costToday`            | Estimated cost of AI images today (USD)                                                                                                                              | number           |
+| `ai.lastImage`            | Time of the last new AI image                                                                                                                                        | number           |
+| `ai.lastError`            | Last error of the image AI service                                                                                                                                   | string           |
+| `ai.blockedUntil`         | Requests paused until (0: not paused, -1: until restart)                                                                                                             | number           |
+| `info.monitorOpen`        | Ongoing incidents of the monitoring, see [Own messages](/#/docs/adapterref/iobroker.openepaperlink/09-monitoring.md#eigene-nachrichten)                              | number           |
+| `info.monitorSentToday`   | Own messages of the monitoring today                                                                                                                                 | number           |
+| `info.monitorLastMessage` | Time and text of the last own message, without recipient                                                                                                             | string           |
 
 ## Access Points
 
@@ -153,70 +157,111 @@ All objects are located under `openepaperlink.0`. For each access point there is
 
 ### `tags.<MAC>.status.*`
 
-| State                | Meaning                                                         | type        |
-| -------------------- | --------------------------------------------------------------- | ----------- |
-| `available`          | Reachable                                                       | boolean     |
-| `unreachable`        | Not reachable (always the opposite of `available`, since 0.6.0) | boolean     |
-| `lastSeen`           | Last check-in                                                   | number      |
-| `noCheckin`          | No message long after the expected check-in                     | boolean     |
-| `nextCheckin`        | Next check-in                                                   | number      |
-| `nextUpdate`         | Next update                                                     | number      |
-| `battery`            | Battery                                                         | number, %   |
-| `batteryVoltage`     | Battery voltage                                                 | number, V   |
-| `lowBat`             | Battery low                                                     | boolean     |
-| `rssi`               | signal                                                          | number, dBm |
-| `lqi`                | Connection quality                                              | number      |
-| `temperature`        | Temperature                                                     | number, °C  |
-| `pending`            | Pending jobs                                                    | number      |
-| `updateCount`        | Transmissions                                                   | number      |
-| `wakeupReason`       | Wake-up reason                                                  | number      |
-| `linkAp`             | Connecting AP                                                   | string      |
-| `drawingAp`          | Drawing AP (reported)                                           | string      |
-| `suggestedDrawingAp` | Suggested drawing AP (radio path changed)                       | string      |
+| State                 | Meaning                                                                                                                                                                    | type           |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| `available`           | Reachable                                                                                                                                                                  | boolean        |
+| `unreachable`         | Not reachable (always the opposite of `available`, since 0.6.0)                                                                                                            | boolean        |
+| `lastSeen`            | Last check-in                                                                                                                                                              | number         |
+| `noCheckin`           | No message long after the expected check-in                                                                                                                                | boolean        |
+| `nextCheckin`         | Next check-in                                                                                                                                                              | number         |
+| `nextUpdate`          | Next update                                                                                                                                                                | number         |
+| `battery`             | Battery                                                                                                                                                                    | number, %      |
+| `batteryVoltage`      | Battery voltage                                                                                                                                                            | number, V      |
+| `lowBat`              | Battery low                                                                                                                                                                | boolean        |
+| `rssi`                | signal                                                                                                                                                                     | number, dBm    |
+| `lqi`                 | Connection quality                                                                                                                                                         | number         |
+| `temperature`         | Temperature                                                                                                                                                                | number, °C     |
+| `pending`             | Pending jobs                                                                                                                                                               | number         |
+| `updateCount`         | Transmissions                                                                                                                                                              | number         |
+| `wakeupReason`        | Wake-up reason                                                                                                                                                             | number         |
+| `linkAp`              | Connecting AP                                                                                                                                                              | string         |
+| `drawingAp`           | Drawing AP (reported)                                                                                                                                                      | string         |
+| `suggestedDrawingAp`  | Suggested drawing AP (radio path changed)                                                                                                                                  | string         |
+| `ledActive`           | LED rule active (only with LED, from 0.9.0)                                                                                                                                | boolean        |
+| `ledMinutesToday`     | Minutes the LED blinked today according to the rule                                                                                                                        | number, min    |
+| `batteryForecast`     | Battery lasts still (months), without value no number, see [Battery forecast](/#/docs/adapterref/iobroker.openepaperlink/09-monitoring.md#batterie-prognose) (from 0.10.0) | number, months |
+| `batteryForecastMin`  | Battery lasts at least (months), lower limit of the range                                                                                                                  | number, months |
+| `batteryForecastMax`  | Battery lasts at most (months), upper limit of the range                                                                                                                   | number, months |
+| `batteryForecastText` | Forecast as text in the system language, also level text or "no statement" with reason                                                                                     | string         |
+| `batteryChanged`      | Time of the most recently detected battery change                                                                                                                          | number         |
+| `signalCheck`         | Radio check: `ok`, `weak` or `unknown`, see [Radio check](/#/docs/adapterref/iobroker.openepaperlink/09-monitoring.md#funk-check)                                          | string         |
+| `weakSignal`          | Radio weak (`signalCheck` is `weak`)                                                                                                                                       | boolean        |
+| `rssiMedian`          | Median of the signal over 7 days                                                                                                                                           | number, dBm    |
 
 ### `tags.<MAC>.settings.*`
 
-| State             | Meaning                                         | type              |
-| ----------------- | ----------------------------------------------- | ----------------- |
-| `alias`           | name                                            | string, writable  |
-| `contentMode`     | Content type                                    | number, writable  |
-| `modeConfig`      | Content parameters                              | string, writable  |
-| `rotate`          | Rotation                                        | number, writable  |
-| `lut`             | Update type                                     | number, writable  |
-| `invert`          | Invert colors                                   | boolean, writable |
-| `drawingAp`       | Drawing AP (setting)                            | string, writable  |
-| `drawingApWanted` | Desired drawing AP (with the next transmission) | string, writable  |
+| State             | Meaning                                                                                                                                                                                                               | type              |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| `alias`           | name                                                                                                                                                                                                                  | string, writable  |
+| `contentMode`     | Content type                                                                                                                                                                                                          | number, writable  |
+| `modeConfig`      | Content parameters                                                                                                                                                                                                    | string, writable  |
+| `rotate`          | Rotation in quarter turns: 0 or 2 (180°), for square labels also 1 and 3. For a layout for [rotated mounting](/#/docs/adapterref/iobroker.openepaperlink/04-tags.md#etikett-gedreht-montieren) the mounting direction | number, writable  |
+| `lut`             | Update type                                                                                                                                                                                                           | number, writable  |
+| `invert`          | Invert colors                                                                                                                                                                                                         | boolean, writable |
+| `drawingAp`       | Drawing AP (setting)                                                                                                                                                                                                  | string, writable  |
+| `drawingApWanted` | Desired drawing AP (with the next transmission)                                                                                                                                                                       | string, writable  |
+| `buttons`         | Actions of the buttons (JSON, only with button, from 0.9.0)                                                                                                                                                           | string, writable  |
+| `led`             | LED rule (JSON, only with LED, from 0.9.0)                                                                                                                                                                            | string, writable  |
 
 ### `tags.<MAC>.content.*`
 
-| State            | Meaning               | type             |
-| ---------------- | --------------------- | ---------------- |
-| `source`         | Origin of the content | string           |
-| `layout`         | layout                | string, writable |
-| `params`         | Layout parameters     | string, writable |
-| `trigger`        | Triggers              | string, writable |
-| `state`          | State of the content  | string           |
-| `path`           | Transmission path     | string           |
-| `bytes`          | Size of the content   | number, B        |
-| `elements`       | Elements              | number           |
-| `renderEstimate` | Estimated render time | number, s        |
-| `sendsToday`     | Transmissions today   | number           |
-| `lastSent`       | Last sent             | number           |
-| `lastShown`      | Last shown            | number           |
-| `expectedAt`     | Expected display      | number           |
-| `lastError`      | Last error            | string           |
-| `warning`        | Note on the content   | string           |
+| State             | Meaning                                                                                                                                                     | type             |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| `source`          | Origin of the content                                                                                                                                       | string           |
+| `layout`          | layout                                                                                                                                                      | string, writable |
+| `params`          | Layout parameters                                                                                                                                           | string, writable |
+| `trigger`         | Triggers                                                                                                                                                    | string, writable |
+| `state`           | State of the content                                                                                                                                        | string           |
+| `path`            | Transmission path                                                                                                                                           | string           |
+| `bytes`           | Size of the content                                                                                                                                         | number, B        |
+| `elements`        | Elements                                                                                                                                                    | number           |
+| `renderEstimate`  | Estimated render time                                                                                                                                       | number, s        |
+| `sendsToday`      | Transmissions today                                                                                                                                         | number           |
+| `sendsTodayAuto`  | Automatic transmissions today (part of `sendsToday`, the rest was sent manually: test, editor, command)                                                     | number           |
+| `sendsTodayPress` | Images after a button press above the day limit today (only with button)                                                                                    | number           |
+| `lastSent`        | Last sent                                                                                                                                                   | number           |
+| `lastShown`       | Last shown                                                                                                                                                  | number           |
+| `expectedAt`      | Expected display                                                                                                                                            | number           |
+| `lastError`       | Last error                                                                                                                                                  | string           |
+| `warning`         | Note on the content                                                                                                                                         | string           |
+| `turned`          | The image on the label is for a mounting rotated by 90°                                                                                                     | boolean          |
+| `pages`           | Pages 2 to 8 as JSON (from 0.10.0), see [Pages](/#/docs/adapterref/iobroker.openepaperlink/15-pages.md)                                                     | string, writable |
+| `page`            | Page shown (0 = not known); writing switches the page                                                                                                       | number, writable |
+| `pageCount`       | Number of pages                                                                                                                                             | number           |
+| `pageName`        | Name of the page shown                                                                                                                                      | string           |
+| `notice`          | Current notice as JSON (from 0.10.0), empty without notice, see [Notice](/#/docs/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md#datenpunkte) | string           |
+| `noticesToday`    | Notices today (from 0.10.0)                                                                                                                                 | number           |
 
 ### `tags.<MAC>.cmd.*`
 
-| State       | Meaning             | type              |
-| ----------- | ------------------- | ----------------- |
-| `send`      | Render and send now | boolean, writable |
-| `refresh`   | Redraw              | boolean, writable |
-| `clear`     | Empty queue         | boolean, writable |
-| `reboot`    | Restart tag         | boolean, writable |
-| `scan`      | Search channels     | boolean, writable |
-| `deepSleep` | Deep sleep          | boolean, writable |
+| State       | Meaning                                                                                                                                                | type              |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------- |
+| `send`      | Render and send now                                                                                                                                    | boolean, writable |
+| `refresh`   | Redraw                                                                                                                                                 | boolean, writable |
+| `clear`     | Empty queue                                                                                                                                            | boolean, writable |
+| `reboot`    | Restart tag                                                                                                                                            | boolean, writable |
+| `scan`      | Search channels                                                                                                                                        | boolean, writable |
+| `deepSleep` | Deep sleep                                                                                                                                             | boolean, writable |
+| `led`       | LED blink (JSON, only with LED, from 0.9.0), see [LED from scripts](/#/docs/adapterref/iobroker.openepaperlink/14-buttons-and-led.md#led-aus-skripten) | string, writable  |
+| `ledStop`   | LED stop (only with LED, from 0.9.0)                                                                                                                   | boolean, writable |
+| `pageNext`  | Next page (from 0.10.0)                                                                                                                                | boolean, writable |
+| `pagePrev`  | Previous page (from 0.10.0)                                                                                                                            | boolean, writable |
+| `pageHome`  | Page of the plan (from 0.10.0)                                                                                                                         | boolean, writable |
+| `notice`    | Show notice (text or JSON, empty ends it, from 0.10.0)                                                                                                 | string, writable  |
+
+### `tags.<MAC>.events.*`
+
+Only with labels that have a button (`nfc` at the first event), from 0.9.0, see [Buttons and LED](/#/docs/adapterref/iobroker.openepaperlink/14-buttons-and-led.md#tasten).
+
+| State                | Meaning                                                                                 | type             |
+| -------------------- | --------------------------------------------------------------------------------------- | ---------------- |
+| `button1`, `button2` | Time of the last press of this button; `button3` to `button10` arise at the first press | number           |
+| `lastButton`         | Last pressed button                                                                     | number           |
+| `buttonCount`        | Button presses (counter across all buttons)                                             | number           |
+| `acknowledged`       | Last acknowledged                                                                       | number, writable |
+| `nfc`                | Phone held against the label                                                            | number           |
+| `imageDue`           | Image after a press is still pending                                                    | boolean          |
+| `lastError`          | Last error of an action, empty after an error-free press                                | string           |
 
 ### `tags.<MAC>.preview.*`
 
@@ -235,4 +280,5 @@ All objects are located under `openepaperlink.0`. For each access point there is
 - `aps.<schlüssel>.info.online` and `tags.<MAC>.status.available` (role `indicator.reachable`) have each had a partner with the opposite since 0.6.0: `info.unreachable` and `status.unreachable` (role `indicator.maintenance.unreach`). A label is considered unreachable if its check-in is overdue for longer than **Label offline after overdue check-in (min)**. After updating to 0.6.0, the adapter creates the new data points for all existing labels and access points on start and sets them to the opposite of the old value; a label without a value in `status.available` remains without a value in `status.unreachable` until the first comparison with the access points.
 - `tags.<MAC>.content.warning`: `layoutMissing: <id>` (the assigned layout no longer exists) and/or `missing: <ids>; noValue: <ids>` (data points without an object or without a value).
 - `tags.<MAC>.cmd.send` also sends without a change of content. Such a transmission counts against the daily limit and is dropped above it.
+- `tags.<MAC>.settings.buttons` and `settings.led` are JSON texts. It is easier to set them in the [label dialog](/#/docs/adapterref/iobroker.openepaperlink/14-buttons-and-led.md). Examples: `{"1":{"acknowledge":true,"set":{"id":"0_userdata.0.licht","mode":"toggle"}},"2":{"set":{"id":"0_userdata.0.szene","mode":"value","value":3}}}` and `{"when":{"source":{"state":"0_userdata.0.alarm"},"op":"==","value":true},"color":"#ff0000","maxMinutesPerDay":240,"quiet":true}`. Invalid entries are rejected by the adapter with a warning, and the old value is restored.
 - `tags.<MAC>.settings.drawingApWanted`: the AP that should draw from the next transmission on. Only the AP to which the label is connected is allowed.

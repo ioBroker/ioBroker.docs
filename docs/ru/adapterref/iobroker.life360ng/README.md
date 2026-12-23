@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.life360ng/README.md
 title: Адаптер ioBroker для Life360 (нового поколения)
-hash: mWZmA9uE7GmmX72H3EsHfFR5D+eJEGdoDUs8fblsuRs=
+hash: AiZlz8fRI5rzz8m7NVqji72C3+ZgW2Ygcvlxz775Xts=
 ---
 ![Логотип](../../../en/adapterref/iobroker.life360ng/admin/Life360ng.svg)
 
@@ -13,9 +13,9 @@ hash: mWZmA9uE7GmmX72H3EsHfFR5D+eJEGdoDUs8fblsuRs=
 ![Версия NPM](https://nodei.co/npm/iobroker.life360ng.svg?style=shields&data=v,u,d&color=orange)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.life360ng.svg)
 ![СООБЩЕСТВО](https://img.shields.io/badge/community%20-ioBroker%20|%20forum-blue.svg)
-![СОПРОВОДИТЕЛЬ](https://img.shields.io/badge/maintainer-skvarel%20@%20inventwo-yellowgreen.svg)
-![ИИ](https://img.shields.io/badge/ai%20assisted-cursor-blue.svg)
-![Пожертвование через PayPal](https://img.shields.io/badge/paypal-donate%20|%20spenden-green.svg)
+![ОБСЛУЖИВАЮЩИЙ](https://img.shields.io/badge/maintainer-skvarel%20@%20inventwo-yellowgreen.svg)
+![AI](https://img.shields.io/badge/ai%20assisted-cursor-blue.svg)
+![Paypal Donation](https://img.shields.io/badge/paypal-donate%20|%20spenden-green.svg)
 
 # Адаптер ioBroker для Life360 (нового поколения)
 
@@ -143,27 +143,28 @@ Life360 объединяет в своем каталоге связанные �
 
 Каждый участник сообщества Life360 получает свой собственный канал. `people.<id>`, где `<id>` это UUID участника Life360.
 
-| Состояние                       | Тип                  | Описание                                            |
-| ------------------------------- | -------------------- | --------------------------------------------------- |
-| `people.<id>.avatar`            | текст.url            | URL изображения профиля                             |
-| `people.<id>.battery`           | значение.батарея     | Уровень заряда батареи в %                          |
-| `people.<id>.createdAt`         | дата                 | Дата создания учетной записи                        |
-| `people.<id>.disconnected`      | индикатор            | Приложение явно отключено.                          |
-| `people.<id>.firstName`         | текст                | Имя                                                 |
-| `people.<id>.gps-coordinates`   | значение.gps         | GPS-координаты в формате JSON `{"lat":..,"lng":..}` |
-| `people.<id>.id`                | текст                | UUID участника Life360                              |
-| `people.<id>.isConnected`       | индикатор.доступен   | Приложение подключено и доступно.                   |
-| `people.<id>.isSharingLocation` | индикатор            | Функция обмена местоположением активна.             |
-| `people.<id>.lastName`          | текст                | Фамилия                                             |
-| `people.<id>.lastPositionAt`    | дата                 | Отметка времени последнего обновления позиции       |
-| `people.<id>.latitude`          | значение.gps.широта  | Текущая широта                                      |
-| `people.<id>.locationName`      | текст                | Текущее название места (например) `Home`)           |
-| `people.<id>.longitude`         | значение.gps.долгота | Текущая долгота                                     |
-| `people.<id>.status`            | текст                | статус подключения (например) `Ok`)                 |
-| `people.<id>.timestamp`         | дата                 | Отметка времени последнего обновления данных        |
-| `people.<id>.urlMap`            | текст.url            | Ссылка на текущее местоположение в OpenStreetMap    |
-| `people.<id>.urlMapIframe`      | текст.url            | URL-адрес для встраивания Google Maps               |
-| `people.<id>.urlMapOsmIframe`   | текст.url            | Встраиваемая ссылка на OpenStreetMap (iFrame)       |
+| Состояние                       | Тип                           | Описание                                            |
+| ------------------------------- | ----------------------------- | --------------------------------------------------- |
+| `people.<id>.avatar`            | текст.url                     | URL изображения профиля                             |
+| `people.<id>.battery`           | значение.батарея              | Уровень заряда батареи в %                          |
+| `people.<id>.createdAt`         | дата                          | Дата создания учетной записи                        |
+| `people.<id>.disconnected`      | индикатор                     | Приложение явно отключено.                          |
+| `people.<id>.firstName`         | текст                         | Имя                                                 |
+| `people.<id>.gps-coordinates`   | значение.gps                  | GPS-координаты в формате JSON `{"lat":..,"lng":..}` |
+| `people.<id>.id`                | текст                         | UUID участника Life360                              |
+| `people.<id>.isConnected`       | индикатор.доступен            | Приложение подключено и доступно.                   |
+| `people.<id>.isSharingLocation` | индикатор                     | Функция обмена местоположением активна.             |
+| `people.<id>.lastName`          | текст                         | Фамилия                                             |
+| `people.<id>.lastPositionAt`    | дата                          | Отметка времени последнего обновления позиции       |
+| `people.<id>.latitude`          | значение.gps.широта           | Текущая широта                                      |
+| `people.<id>.locationName`      | текст                         | Текущее название места (например) `Home`)           |
+| `people.<id>.longitude`         | значение.gps.долгота          | Текущая долгота                                     |
+| `people.<id>.status`            | текст                         | статус подключения (например) `Ok`)                 |
+| `people.<id>.timestamp`         | дата                          | Отметка времени последнего обновления данных        |
+| `people.<id>.unreachable`       | indicator.maintenance.unreach | Приложение недоступно (инверсия `isConnected`)      |
+| `people.<id>.urlMap`            | текст.url                     | Ссылка на текущее местоположение в OpenStreetMap    |
+| `people.<id>.urlMapIframe`      | текст.url                     | URL-адрес для встраивания Google Maps               |
+| `people.<id>.urlMapOsmIframe`   | текст.url                     | Встраиваемая ссылка на OpenStreetMap (iFrame)       |
 
 > **Примечание:** `isConnected` показывает, доступно ли приложение Life360, а также `disconnected` указывает на явное состояние отключения. Оба варианта могут быть `false` одновременно при потере соединения.
 
@@ -232,7 +233,7 @@ Life360 объединяет в своем каталоге связанные �
 
 > **Примечание:** Карты трекеров предоставляются [веб-адаптером ioBroker](https://github.com/ioBroker/ioBroker.web) . Убедитесь, что он установлен и запущен. `urlLocal` Состояние автоматически формируется на основе IP-адреса сервера и порта веб-адаптера (по умолчанию: 8082).
 >
-> Сгенерированные файлы HTML, CSS и JS хранятся в файловой системе ioBroker и доступны для просмотра в разделе **Admin → Files → `life360ng.<instance>/tracker/` **.
+> Сгенерированные HTML, CSS и JS файлы хранятся в файловой системе ioBroker и доступны для просмотра в разделе **Admin → Files → `life360ng.<instance>/tracker/` **.
 
 #### Особенности карты
 
@@ -314,6 +315,13 @@ Life360 объединяет в своем каталоге связанные �
 Данный адаптер создан на основе оригинальной работы [МиГоллера](https://github.com/MiGoller) .<br> Большое спасибо за первоначальную реализацию и идею! В этом репозитории содержатся оптимизации и дальнейшая разработка.<br> Примечание: Оригинальный [репозиторий](https://github.com/MiGoller/ioBroker.life360) заархивирован и больше не поддерживается.
 
 ## Changelog
+
+<!--
+    ### **WORK IN PROGRESS**
+-->
+### 1.14.0 (2026-12-14)
+- (skvarel) Add `people.<id>.unreachable` (role `indicator.maintenance.unreach`, inverse of `isConnected`) for typedetector/vis/iot compatibility (#55)
+
 ### 1.13.0 (2026-12-02)
 - (skvarel) Tracker map design: optional datapoints for page background, header background and header divider (theme switching, e.g. inventwo widgets; accepts hex and rgb/rgba)
 
@@ -326,10 +334,6 @@ Life360 объединяет в своем каталоге связанные �
 
 ### 1.11.9 (2026-11-18)
 - (skvarel) Skip Life360 places API calls when places processing is disabled; refresh circles less often in that case (60 min); persist circle IDs across restarts and still fetch members if /circles is rate-limited (fixes #48 follow-ups)
-
-### 1.11.8 (2026-11-15)
-- (skvarel) Reduce Life360 API load: refresh circles/places at most every 15 minutes and fetch member locations every poll; after a Cloudflare 429 keep a 4× poll interval for 60 minutes instead of returning to full rate immediately (helps with frequent HTTP 429 / error 1015)
-- (skvarel) Updated @iobroker/testing dependency from 6.3.0 to 6.3.2
 
 ## License
 

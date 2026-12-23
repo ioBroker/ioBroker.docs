@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.salus/README.md
 title: ioBroker.salus
-hash: FR7UYd0eGV1uX8OkbWuWNevKgboqGf7rwR7SsjJsC3Y=
+hash: hugbLumQfAPORHooI+MBzzEXNxcLM+qegyA1w6gFTho=
 ---
 ![Logo](../../../en/adapterref/iobroker.salus/admin/salus.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.salus.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.salus.svg)
-![Testen und Release](https://github.com/2K-Darkness/ioBroker.salus/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/2K-Darkness/ioBroker.salus/workflows/Test%20and%20Release/badge.svg)
 ![Lizenz](https://img.shields.io/badge/license-MIT-blue.svg)
 
 # ioBroker.salus
@@ -31,7 +31,7 @@ Kommuniziert **zu 100 % lokal** mit dem Salus Gateway über die verschlüsselte 
   - **Betriebsmodus / Haltetyp** (`level.mode.thermostat`: Auto/Zeitplan, Permanenter Halt, Standby/Aus)
   - **Tastensperre**-Status und -Steuerung (`switch.lock`)
   - **Batteriestand** (für kabellose Thermostate mit Batterie)
-  - **Online-/Erreichbarkeitsstatus** (`indicator.reachable`)
+  - **Online-/Erreichbarkeitsstatus** (`indicator.reachable` & `indicator.maintenance.unreach`)
 - **Fußbodenheizungs-Verteilerzentralen (it600WC / KL08RF / KL04RF):**
   - Online-Status und RF-Verbindungswerte (RSSI / LQI)
   - Fehler- und Fehlercodeanzeige (`ErrorCodeWC_d`)
@@ -69,27 +69,29 @@ Im ioBroker-Admin-Panel für die `salus`-Instanz:
 
 ### Thermostate (`salus.0.thermostats.<uniId>.*`)
 
-| Zustand              | Typ             | Rolle                   | R/W | Einheit | Beschreibung                                |
-| -------------------- | --------------- | ----------------------- | --- | ------- | ------------------------------------------- |
-| `currentTemperature` | Nummer          | `value.temperature`     | R   | °C      | Aktuelle Raumtemperatur                     |
-| `targetTemperature`  | Nummer          | `level.temperature`     | R/W | °C      | Soll-Heiztemperatur (5,0 - 35,0 °C)         |
-| `humidity`           | Nummer          | `value.humidity`        | R   | %       | Relative Raumluftfeuchtigkeit               |
-| `heating`            | boolescher Wert | `indicator.working`     | R   | -       | `true`, wenn der Heizkreis aktiv ist        |
-| `holdType`           | Nummer          | `level.mode.thermostat` | R/W | -       | 0 = Zeitplan, 2 = Permanenter Halt, 7 = Aus |
-| `locked`             | boolescher Wert | `switch.lock`           | R/W | -       | Tastensperre aktiv / umschalten             |
-| `online`             | boolescher Wert | `indicator.reachable`   | R   | -       | Zigbee-Online-Status des Thermostats        |
-| `battery`            | Nummer          | `value.battery`         | R   | %       | Batteriestand (batteriebetriebene Modelle)  |
-| `model`              | Zeichenkette    | `info.model`            | R   | -       | Modellkennung (z. B. `SQ610`)               |
-| `firmware`           | Zeichenkette    | `info.firmware`         | R   | -       | Installierte Firmware-Version               |
+| Zustand              | Typ             | Rolle                           | R/W | Einheit | Beschreibung                                                |
+| -------------------- | --------------- | ------------------------------- | --- | ------- | ----------------------------------------------------------- |
+| `currentTemperature` | Nummer          | `value.temperature`             | R   | °C      | Aktuelle Raumtemperatur                                     |
+| `targetTemperature`  | Nummer          | `level.temperature`             | R/W | °C      | Soll-Heiztemperatur (5,0 - 35,0 °C)                         |
+| `humidity`           | Nummer          | `value.humidity`                | R   | %       | Relative Raumluftfeuchtigkeit                               |
+| `heating`            | boolescher Wert | `indicator.working`             | R   | -       | `true`, wenn der Heizkreis aktiv ist                        |
+| `holdType`           | Nummer          | `level.mode.thermostat`         | R/W | -       | 0 = Zeitplan, 2 = Permanenter Halt, 7 = Aus                 |
+| `locked`             | boolescher Wert | `switch.lock`                   | R/W | -       | Tastensperre aktiv / umschalten                             |
+| `online`             | boolescher Wert | `indicator.reachable`           | R   | -       | Zigbee-Online-Status des Thermostats                        |
+| `unreachable`        | boolescher Wert | `indicator.maintenance.unreach` | R   | -       | Invertierter Online-Status (`true` bei Nichterreichbarkeit) |
+| `battery`            | Nummer          | `value.battery`                 | R   | %       | Batteriestand (batteriebetriebene Modelle)                  |
+| `model`              | Zeichenkette    | `info.model`                    | R   | -       | Modellkennung (z. B. `SQ610`)                               |
+| `firmware`           | Zeichenkette    | `info.firmware`                 | R   | -       | Installierte Firmware-Version                               |
 
 ### Verteilerzentralen (`salus.0.wiringCenters.<uniId>.*`)
 
-| Zustand     | Typ             | Rolle                 | R/W | Beschreibung                                 |
-| ----------- | --------------- | --------------------- | --- | -------------------------------------------- |
-| `online`    | boolescher Wert | `indicator.reachable` | R   | Erreichbarkeitsstatus                        |
-| `errorCode` | Zeichenkette    | `info.status`         | R   | Hardware-Fehlercode (`0000` = normal)        |
-| `hasError`  | boolescher Wert | `indicator.alarm`     | R   | `true`, wenn ein Hardwarefehler erkannt wird |
-| `rssi`      | Nummer          | `value.rssi`          | R   | Signalstärke der letzten Nachricht (dBm)     |
+| Zustand       | Typ             | Rolle                           | R/W | Beschreibung                                                |
+| ------------- | --------------- | ------------------------------- | --- | ----------------------------------------------------------- |
+| `online`      | boolescher Wert | `indicator.reachable`           | R   | Erreichbarkeitsstatus                                       |
+| `unreachable` | boolescher Wert | `indicator.maintenance.unreach` | R   | Invertierter Online-Status (`true` bei Nichterreichbarkeit) |
+| `errorCode`   | Zeichenkette    | `info.status`                   | R   | Hardware-Fehlercode (`0000` = normal)                       |
+| `hasError`    | boolescher Wert | `indicator.alarm`               | R   | `true`, wenn ein Hardwarefehler erkannt wird                |
+| `rssi`        | Nummer          | `value.rssi`                    | R   | Signalstärke der letzten Nachricht (dBm)                    |
 
 ---
 
@@ -104,6 +106,10 @@ Da dieser Adapter den offiziellen ioBroker-Rollen folgt:
 ---
 
 ## Changelog
+
+### 0.1.10 (2026-12-16)
+* (2K-Darkness) Add `unreachable` states (`indicator.maintenance.unreach`) for thermostats, wiring centers, and gateway
+* (2K-Darkness) Update `@iobroker/testing` dependency, migrate `.npmignore` to `package.json` `files`, and add ESLint configuration
 
 ### 0.1.9 (2026-11-14)
 * (2K-Darkness) Prune old news entries and remove unpublished 0.1.7 for repository builder compliance

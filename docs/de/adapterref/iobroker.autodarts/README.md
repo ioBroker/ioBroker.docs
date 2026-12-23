@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.autodarts/README.md
 title: ioBroker-Adapter für AUTODARTS
-hash: R9zbxsnz1nlG6J8F0QOmnWWRkNovqzE8/WFEYQWHCv8=
+hash: FhO7sHZTuTo+/ZwnlsvsLpZKW9GPMQt4BoyW+SpXbP0=
 ---
 ![Logo](../../../en/adapterref/iobroker.autodarts/admin/autodarts.svg)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/autodarts-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/autodarts-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/autodarts-stable.svg)
 ![NPM-Version](https://nodei.co/npm/iobroker.autodarts.svg?style=shields&data=v,u,d&color=orange)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.autodarts.svg)
-![GEMEINSCHAFT](https://img.shields.io/badge/community%20-ioBroker%20|%20forum-blue.svg)
-![WARTUNGSKRAFT](https://img.shields.io/badge/maintainer-skvarel%20@%20inventwo-yellowgreen.svg)
+![COMMUNITY](https://img.shields.io/badge/community%20-ioBroker%20|%20forum-blue.svg)
+![MAINTAINER](https://img.shields.io/badge/maintainer-skvarel%20@%20inventwo-yellowgreen.svg)
 ![KI](https://img.shields.io/badge/ai%20assisted-cursor-blue.svg)
 ![PayPal-Spende](https://img.shields.io/badge/paypal-donate%20|%20spenden-green.svg)
 
@@ -48,44 +48,46 @@ Verbindet sich mit Autodarts und stellt ioBroker-Zustände für die Hausautomati
 
 ### Spielstand & Würfe
 
-- ** `visit.score` ** Gesamtpunktzahl des letzten vollständigen Besuchs (3 Darts)
-- ** `throw.current` ** : Numerische Punktzahl des zuletzt geworfenen Dartpfeils
-- ** `trigger.isTriple` ** : Boolescher Wert für drei Treffer innerhalb eines konfigurierbaren Segmentbereichs (Standard: 1–20)
-- ** `trigger.isDouble` ** : Boolescher Wert für Doppeltreffer (alle Segmente)
-- ** `trigger.isBullseye` ** : Boolescher Wert für nur Volltreffer
-- ** `trigger.isMiss` ** : Boolescher Wert, der auf „true“ gesetzt ist, wenn der Dartpfeil kein gültiges Wertungssegment trifft (rein verfehlt, keine Punkte).
+- ** `visit.score` **: Gesamtpunktzahl des letzten vollständigen Besuchs (3 Darts)
+- ** `throw.current` **: Numerischer Wert des zuletzt geworfenen Darts
+- ** `trigger.isTriple` **: Boolescher Wert für Dreifach-Treffer innerhalb eines konfigurierbaren Segmentbereichs (Standard: 1–20)
+- ** `trigger.isDouble` **: Boolescher Wert für ausschließlich Doppel-Treffer (alle Segmente)
+- ** `trigger.isBullseye` **: Boolescher Wert für ausschließlich Bullseye-Treffer
+- ** `trigger.isMiss` **: Boolescher Wert, der true ist, wenn der Dart kein gültiges Wertungssegment trifft (reiner Fehlwurf, keine Punkte)
 
 ### Vorstandsstatus
 
-- ** `status.boardStatus` ** : Statusanzeige eines Ereignisses im Vorstand (z. B. `"Stopped"`, `"Calibration finished"`, `"Started"`).
-- ** `status.trafficLightColor` ** : HEX-Farbe des aktuellen Platinenstatus
-- ** `status.trafficLightState` ** : Statusanzeige
+- ** `online` **: Board erreichbar (`indicator.reachable`, aus Kompatibilitätsgründen beibehalten)
+- ** `unreachable` **: Board nicht erreichbar - logisches Gegenteil von `online` (`indicator.maintenance.unreach`, für typedetector / vis / iot)
+- ** `status.boardStatus` **: Statusanzeige des Board-Ereignisses (z. B. `"Stopped"`, `"Calibration finished"`, `"Started"`).
+- ** `status.trafficLightColor` **: HEX-Farbe des aktuellen Board-Status
+- ** `status.trafficLightState` **: Statusanzeige
   - `green` Der Spieler darf werfen
   - `yellow` = Pfeile entfernen
   - `red` = Board offline/Fehler
 
 ### Systeminformationen
 
-- ** `system.software.*` ** Autodarts-Versionen (Board-Version, Desktop-Version), Betriebssystem- und Plattformdetails
-- ** `system.hardware.*` ** : CPU-Modell, Kernel-Architektur, Hostname
-- ** `system.cams.cam0/1/2` ** : Kamerakonfiguration (Breite, Höhe, fps) als JSON
-- ** `system.cams.calibrate` ** : Schaltfläche zum Starten der automatischen Kamerakalibrierung über die lokale Board Manager API (`POST /api/config/calibration/auto` Verwendet **Host-/IP-Adresse** und **Port** des Boards aus den Optionen (funktioniert im lokalen und Cloud-Modus, wenn `:3180` ist erreichbar).
+- ** `system.software.*` **: Autodarts-Versionen (boardVersion, desktopVersion), Betriebssystem- und Plattformdetails
+- ** `system.hardware.*` **: CPU-Modell, Kernel-Architektur, Hostname
+- ** `system.cams.cam0/1/2` **: Kamerakonfiguration (Breite, Höhe, fps) als JSON
+- ** `system.cams.calibrate` **: Schaltfläche zum Starten der automatischen Kamerakalibrierung über die lokale Board-Manager-API (`POST /api/config/calibration/auto`). Verwendet **Board-Host/IP** und **Port** aus den Optionen (funktioniert im lokalen und Cloud-Modus, wenn `:3180` erreichbar ist).
 
 ### Hardwaresteuerung
 
-- ** `system.hardware.light` ** : Beleuchtung der Steuereinheit (bidirektional mit externen Zuständen)
-- ** `system.hardware.power` ** : Stromversorgung der Steuerplatine (bidirektional mit externen Zuständen)
+- ** `system.hardware.light` **: Steuert die Beleuchtung des Boards (bidirektional mit externen Zuständen)
+- ** `system.hardware.power` **: Steuert die Stromversorgung des Boards (bidirektional mit externen Zuständen)
 
 ### Laufzeitkonfiguration
 
-- ** `config.tripleMinScore/tripleMaxScore` ** : Dreifach-Trigger-Schwellenwerte während der Laufzeit anpassen
-- ** `config.triggerResetSec` ** Automatische Rücksetzzeit für Dreifach-/Doppel-/Volltreffer-/Fehlschuss-Flaggen
+- ** `config.tripleMinScore/tripleMaxScore` **: Passt die Schwellenwerte für die Dreifach-Auslösung zur Laufzeit an
+- ** `config.triggerResetSec` **: Automatische Rücksetzzeit für die Flags Dreifach/Doppel/Bullseye/Fehlwurf
 
 ### Tools-Addon-Integration
 
-- ** `tools.RAW` ** : Eingabestatus, der zum Empfangen von Ereignissen von Browser-Tools verwendet wird (z. B. busted, gameon, gameshot, 180, matchshot, takeout).
-- ** `trigger.is180/isBusted/isGameon/isGameshot/isMatchshot/isTakeout` ** : Schreibgeschützte Trigger-Flags werden gesetzt, wenn entsprechende Ereignisse über empfangen werden `tools.RAW` Die
-- ** `tools.config.url*` ** : Vorgefertigte HTTP-URLs (einfache API-Aufrufe), die in die Browsererweiterung Tools for Autodarts kopiert werden können.
+- ** `tools.RAW` **: Eingangszustand zum Empfang von Ereignissen aus Browser-Tools (z. B. busted, gameon, gameshot, 180, matchshot, takeout).
+- ** `trigger.is180/isBusted/isGameon/isGameshot/isMatchshot/isTakeout` **: Schreibgeschützte Trigger-Flags, die gesetzt werden, wenn entsprechende Ereignisse über `tools.RAW` empfangen werden.
+- ** `tools.config.url*` **: Vorgenerierte HTTP-URLs (simple-api-Aufrufe), die in die Tools für die Autodarts-Browsererweiterung kopiert werden können.
 
 ## Was dieser Adapter NICHT leistet
 
@@ -165,22 +167,23 @@ Unter **HILFE & FAQ** finden Sie allgemeine Informationen und Hilfestellungen zu
 - Dieser Adapter ist nur für die Verwendung mit Ihrer eigenen Dartscheibe konzipiert.
 
 ## Changelog
+<!--
+    ### **WORK IN PROGRESS**
+-->
+### 1.3.1 (2026-12-21)
+- (skvarel) Raised minimum js-controller dependency to 7.0.7
+
+### 1.3.0 (2026-12-21)
+- (skvarel) Created missing `info` channel above `info.connection`
+
+### 1.2.1 (2026-12-14)
+- (skvarel) Added `unreachable` state with role `indicator.maintenance.unreach` as inverse of `online` (fixes #117)
+
 ### 1.2.0 (2026-10-15)
 - (skvarel) Added `system.cams.calibrate` button to start auto camera calibration via local Board Manager API
 
 ### 1.1.1 (2026-10-03)
 - (skvarel) Listed cloudPassword in protectedNative and replaced plain setTimeout in tools pulse helper (fixes #94)
-
-### 1.1.0 (2026-09-26)
-- (skvarel) Documented Autodarts v2 incompatibility for local throw detection
-- (skvarel) Added optional cloud connection mode for Autodarts v2 throw events
-- (skvarel) Documented how to find the Autodarts board ID for cloud / v2 setup
-
-### 1.0.12 (2026-06-28)
-- (skvarel) Fixed admin i18n labels flagged as untranslated by the repository checker (fixes #67)
-
-### 1.0.11 (2026-06-10)
-- (skvarel) Added meta object types for adapter and instance namespace
 
 ## License
 MIT License

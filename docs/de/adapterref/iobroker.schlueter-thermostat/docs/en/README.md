@@ -4,11 +4,12 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.schlueter-thermostat/docs/en/README.md
 title: ioBroker.schlueter-thermostat
-hash: dX2X0Jyceqgbe1zF/tTSBwdAZ1LuGvSktVPSnaw+Zzo=
+hash: yQ7ssLeY2ID1xbPgbRXXHa+pej8rBaPRl336QF7suBM=
 ---
 # ioBroker.schlueter-thermostat
 
-Fußbodenheizung mit **Schlüter DITRA-HEAT / OJ Microline WD5** (OWD5 / MWD5) in ioBroker – über die Hersteller-Cloud und optional **lokal in Ihrem eigenen Netzwerk** (in der Testphase).
+Fußbodenheizung mit **Schlüter DITRA-HEAT / OJ Microline WD5** (OWD5 / MWD5) in ioBroker – über die Herstellercloud und
+optional **lokal in Ihrem eigenen Netzwerk**.
 
 ---
 
@@ -19,7 +20,8 @@ Fußbodenheizung mit **Schlüter DITRA-HEAT / OJ Microline WD5** (OWD5 / MWD5) i
 - 📅 Wochenplan, ⚡ Energieverbrauch
 - 🖥️ Gerätemanager mit Live-Ansicht und kompakten Steuerelementen
 - 🔔 Benachrichtigungen (Telegram, Pushover, WhatsApp, E-Mail, Signal, Matrix, Synology Chat)
-- 🏠 **Lokale Steuerung (in der Testphase):** Der Adapter übernimmt die Rolle des Hersteller-Gateways – schneller und bei Bedarf ohne Cloud.
+- 🏠 **Lokale Steuerung:** Der Adapter übernimmt die Rolle des Gateways des Herstellers – schneller und auf Wunsch
+  ganz ohne Cloud
 
 ---
 
@@ -30,7 +32,7 @@ Fußbodenheizung mit **Schlüter DITRA-HEAT / OJ Microline WD5** (OWD5 / MWD5) i
 ioBroker ── adapter ─────┤  OWD5 API (read) · OCD5 API (write)              ├── thermostat
             │            └──────────────────────────────────────────────────┘
             │
-            └─ Local gateway (port 9513) ◄──── thermostat (redirected by a DNS record)
+            └─ Local gateway (port 9513 / 9533) ◄──── thermostat (redirected by a DNS record)
                   │
                   └─ Relay: forwards to the vendor cloud (the app keeps working)
 ```
@@ -44,12 +46,22 @@ Cloud- und lokale Verbindungen füllen **dieselben** Zustände. Solange ein Ther
 1. Installieren Sie den Adapter und öffnen Sie die Instanz.
 2. Geben Sie die Zugangsdaten ein:
 
-| Einstellung             | Notiz                                        |
-| ----------------------- | -------------------------------------------- |
-| Benutzername / Passwort | Anmeldung bei der Schlüter / OJ App          |
-| API-Schlüssel           | Der Standardwert funktioniert normalerweise. |
-| Kunden-ID               | Standardwert: **3**                          |
-| Umfrageintervall        | Standardwert: 60 s (mindestens 10 s)         |
+| Einstellung                | Notiz                                                                        |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| Benutzername / Passwort    | Anmeldung in Ihrer App                                                       |
+| OWD5 Basis-URL / Kunden-ID | Je nach Ihrer App, siehe Tabelle unten (Standard: Kunden-ID **3**, Schlüter) |
+| API-Schlüssel              | Der Standardwert funktioniert für alle WD5-Apps                              |
+| Umfrageintervall           | Standardwert: 60 s (mindestens 10 s)                                         |
+
+| App / Region                                                | OWD5 Basis-URL                             | Kunden-ID | Geräte-Gateway (lokale Steuerung)                    |
+| ----------------------------------------------------------- | ------------------------------------------ | --------- | ---------------------------------------------------- |
+| Schlüter HEAT CONTROL, Europa (WD5)                         | `https://owd5-sl003-app.ojelectronics.com` | 3         | `owd5-sl003-thermostat.ojelectronics.com`, Port 9513 |
+| OJ Microline App (WD5, OWD5)                                | Standard-URL                               | 1         | `owd5-oj001-thermostat.ojelectronics.com`, Port 9513 |
+| SWATT App (WD5)                                             | Standard-URL                               | 99        | `owd5-r1099-thermostat.ojelectronics.com`, Port 9513 |
+| Microtemp (WD5)                                             | `https://owd5-mh015-app.ojelectronics.com` | 111       | –                                                    |
+| OJ Microline mythermostat.info / Schlüter Nordamerika (WG4) | –                                          | –         | `na-thermos.ojelectronics.com`, Port 9533            |
+
+Standard-URL = die voreingestellte `https://owd5-mh015-app.ojelectronics.com`. Alle WD5-Apps nutzen einen gemeinsamen API-Schlüssel (der Standardwert).
 
 3. Speichern – die Thermostate erscheinen unter `groups.<group>.thermostats.<thermostat>` und im Geräte-Manager.
 
@@ -176,7 +188,36 @@ sendTo('schlueter-thermostat.0', 'help', {}, response => log(response.help));
 | Antwort    | Inhalt                                                                                                                                             |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `help`     | Text: Suche nach einem Thermostat, schreibgeschützte Datenpunkte, Übernahme-Ordner, aktueller lokaler Modus, was vor einer Übernahme zu prüfen ist |
-| `commands` | `[{ command: 'help', write: false }]`                                                                                                              |
+| `commands` | `help`, `getHealth`, `getStateUsages`, `getThermostats`, `checkLocalDns`, alle mit `write: false`                                                  |
+
+---
+
+## 🩺 Systemzustand von Admin
+
+Der Adapter beantwortet die Nachricht `getHealth` (`common.supportedMessages.health`). Admin zeigt die Befunde auf der Seite
+"Systemzustand" an und meldet einen Fehler als ioBroker-Benachrichtigung. Nur das, was Admin selbst nicht ohne Anfrage
+an die Cloud oder einen Thermostat sehen kann; ein Befund verschwindet, sobald der Zustand vorbei ist. Ein verlorener Cloud-Verbindung und offline
+Thermostate werden von Admin gemeldet.
+
+| Überprüfen           | Schwere | Wann                                                                                                                                    |
+| -------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `credentialsMissing` | Fehler  | Benutzername, Passwort, App-Schlüssel oder Kunden-ID fehlt                                                                              |
+| `loginRejected`      | Fehler  | die OJ-Cloud lehnt die Anmeldung ab                                                                                                     |
+| `localStartFailed`   | Fehler  | lokale Steuerung ist aktiv, aber das lokale Gateway konnte nicht starten (z. B. Port belegt)                                            |
+| `localNoUpstream`    | Fehler  | Modus "Relay" ohne Hostname oder IP des Gateways des Herstellers                                                                        |
+| `localNoThermostat`  | Warnung | seit 10 Minuten ist kein Thermostat mit dem lokalen Gateway verbunden                                                                   |
+| `localStaleDns`      | Warnung | lokale Steuerung ist deaktiviert, aber ein Thermostat (IP) versucht weiterhin, sich hier zu verbinden (innerhalb der letzten 2 Stunden) |
+
+```javascript
+sendTo('schlueter-thermostat.0', 'getHealth', { lang: 'en' }, findings => log(JSON.stringify(findings)));
+```
+
+## 🔗 Wo Datenpunkte verwendet werden
+
+Der Adapter beantwortet die Nachricht `getStateUsages` (`common.supportedMessages.stateUsages`) für den Objekte-Reiter von Admin
+("Verwendet in"). Der einzige fremde Datenpunkt der Einstellungen ist der `message`-Datenpunkt der Synology-Chat-Instanz der
+Benachrichtigungen (`<instance>.<channel>.message`, ohne Kanal `<instance>.#.message`). Während die Instanz
+gestoppt ist, gibt js-controller ≥ 8.0.1 dieselbe Antwort mit `lib/stateUsagesCollector.js` (`common.stateUsagesCollector`).
 
 ---
 
@@ -203,11 +244,21 @@ Ein lokal angeschlossener Thermostat wird als online betrachtet – der lokale M
 | ⚠️ / ✅ Cloud-Verbindung verloren / wiederhergestellt  | Der Adapter kann die Cloud nicht mehr erreichen / wieder                                                                                |
 | ⚠️ / ✅ Lokale Verbindung verloren / wiederhergestellt | **Relais und nur lokal:** Thermostat ohne lokale Verbindung für 2 Minuten oder ohne angeschlossene Verbindung 10 Minuten nach dem Start |
 
+**ioBroker-Benachrichtigungen** (Option _In den ioBroker-Benachrichtigungen anzeigen_, standardmäßig aktiv): Dieselben Meldungen erscheinen auch im ioBroker-Benachrichtigungssystem (Glocke in Admin) – auch ohne Kanal; der Adapter notification-manager kann sie weiterleiten. Die Ereignisschalter oben gelten für beides.
+
+| ioBroker-Kategorie            | Schwere         | Nachrichten                                                                                                            |
+| ----------------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Thermostat offline/online     | benachrichtigen | Thermostat offline / online, lokale Verbindung verloren / wiederhergestellt                                            |
+| Cloud-Verbindung              | benachrichtigen | Cloud-Verbindung verloren / wiederhergestellt                                                                          |
+| Warnung zur lokalen Steuerung | Alarm           | Kein Thermostat mit dem lokalen Gateway verbunden, Thermostat umgeleitet, während die lokale Steuerung deaktiviert ist |
+
 ---
 
 ## 🏠 Lokale Kontrolle
 
-> **Im Test** - für Personen, die sich mit DNS und Hostnamen auskennen. Auf einem **OWD5** (Firmware 1013W220) in allen Modi bestätigt; Heizungsstatus zusätzlich auf Firmware 1013W213 geprüft. Die WG4-Serie (Nordamerika) wird unterstützt, aber nicht an echter Hardware getestet. Rückmeldungen sind willkommen.
+> Für Nutzer, die sich mit DNS und Hostnamen auskennen.
+> Bestätigt auf einem **OWD5** (Firmware 1013W220) in allen Modi; der Heizungsstatus wurde zusätzlich auf Firmware 1013W213 geprüft. Die Serie WG4 (Nordamerika) wird unterstützt, ist aber
+> nicht an echter Hardware getestet. Rückmeldungen sind willkommen.
 
 Das Thermostat behält seine eigene Verbindung zum **Geräte-Gateway** des Herstellers. Ein DNS-Eintrag leitet die Verbindung zum ioBroker-Host um – am Thermostat selbst wird nichts geändert. Löschen Sie den DNS-Eintrag, bleibt alles wie zuvor.
 
@@ -222,12 +273,15 @@ Das Thermostat behält seine eigene Verbindung zum **Geräte-Gateway** des Herst
 ### Aufstellen
 
 1. Weisen Sie dem ioBroker-Host eine **feste IP-Adresse** zu.
-2. Umleiten `owd5-sl003-thermostat.ojelectronics.com` zum ioBroker-Host in Ihrem DNS (Pi-hole, AdGuard, Router) (prüfen Sie ggf. den Hostnamen im DNS-Protokoll des Thermostats):
+2. Das Geräte-Gateway Ihrer App finden Sie in der Tabelle unter [Schnellstart](#-quick-start). Unsicher? Das DNS-Protokoll des
+   Thermostats (Pi-hole, AdGuard, Router) zeigt den Hostnamen, den er abfragt.
+3. Leiten Sie diesen Hostnamen in Ihrem DNS (Pi-hole, AdGuard, Router) auf den ioBroker-Host um:
    - **Empfohlen – CNAME-Eintrag** auf den Namen des ioBroker-Hosts (z. B. `iobroker.lan` Der Host behält seinen Namen; ein einfacher A-Record bewirkt, dass Pi-hole den ioBroker-Host unter dem Namen des Thermostats anzeigt. Pi-hole: _Lokaler DNS → CNAME-Records_ ; Pi-hole muss das Ziel selbst kennen (eigener DNS-Record oder DHCP).
-   - Alternativ: Aufzeichnung `owd5-sl003-thermostat.ojelectronics.com` → **IP-Adresse des ioBroker-Hosts** .
-3. Registerkarte **Lokal** : Modus **Relay** , "Befehle lokal senden" ein, speichern.
-4. **Schalten Sie** das Thermostat aus und wieder ein.
-5. Überprüfen Sie die Symbolleiste:<img src="../images/home.svg" width="20"> **1** = verbunden.<img src="../images/home-warning.svg" width="20"> "Kein Thermostat" = Der DNS-Eintrag funktioniert nicht.
+   - Alternativ: Eintrag mit dem Hostnamen → **IP des ioBroker-Hosts**.
+4. Reiter **Lokal**: Modus **Relay**, Hostname und Port des Geräte-Gateways eintragen (Listen-Port = derselbe Port),
+   "Befehle lokal senden" aktivieren, speichern.
+5. **Schalten Sie** das Thermostat aus und wieder ein.
+6. Überprüfen Sie die Symbolleiste:<img src="../images/home.svg" width="20"> **1** = verbunden.<img src="../images/home-warning.svg" width="20"> "Kein Thermostat" = Der DNS-Eintrag funktioniert nicht.
 
 Die Schaltfläche **„DNS prüfen“** zeigt an, wohin der Name aus Sicht von ioBroker verweist. Wenn ioBroker in Docker mit eigenem DNS ausgeführt wird, kann dort „cloud“ angezeigt werden, obwohl die Weiterleitung für das Thermostat funktioniert.
 
@@ -236,10 +290,10 @@ Die Schaltfläche **„DNS prüfen“** zeigt an, wohin der Name aus Sicht von i
 - **Läuft lokal:** Zeitplan, manuell, Komfort, Boost, Eco, Urlaub, Wochenplan (WD5). Der Name läuft immer über die Cloud (im reinen Lokalmodus wird er abgelehnt).
 - **Schlägt ein lokaler Befehl fehl** → wird er automatisch über die Cloud gesendet. Ausnahme: der Wochenplan ist nur lokal möglich.
 - **Die Energie im rein lokalen Modus** stammt nicht aus der Cloud; sie wird aus der Aufheizzeit × Last geschätzt.
-- **Port 9513** muss frei und vom Thermostat erreichbar sein (Docker: Port veröffentlichen, VLAN: Firewall).
+- **Port 9513** (WG4: **9533**) muss frei und vom Thermostat erreichbar sein (Docker: Port veröffentlichen, VLAN: Firewall).
 - **Mehrere Thermostate:** ein DNS-Eintrag für alle (noch nicht mit mehreren realen Geräten getestet).
 - **Zurück zur Cloud:** Modus „Aus“, DNS-Eintrag löschen, Thermostat neu starten. Falls der Eintrag aktiv bleibt, warnt der Adapter.
-- **Sicherheitshinweis:** Jedes Gerät im Netzwerk kann Port 9513 erreichen – verwenden Sie ihn daher nur in einem vertrauenswürdigen Netzwerk.
+- **Sicherheit:** Jedes Gerät im Netzwerk kann das Gateway-Port erreichen – verwenden Sie es nur in einem vertrauenswürdigen Netzwerk.
 
 ---
 
@@ -247,7 +301,8 @@ Die Schaltfläche **„DNS prüfen“** zeigt an, wohin der Name aus Sicht von i
 
 | Problem                                                                                        | Lösung                                                                                                                                         |
 | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Symbolleiste<img src="../images/home-warning.svg" width="20"> "Kein Thermostat"                | Ist der DNS-Eintrag aktiv? Wurde der Thermostat neu gestartet? Ist Port 9513 erreichbar?                                                       |
+| Symbolleiste<img src="../images/home-warning.svg" width="20"> "Kein Thermostat"                | DNS-Eintrag aktiv? Thermostat neu gestartet? Hostname und Port des richtigen Geräte-Gateways? Port 9513 / 9533 erreichbar?                     |
 | Thermostat offline im Modus "Aus"                                                              | Der DNS-Eintrag ist noch aktiv – löschen Sie ihn und schalten Sie das Thermostat neu aus.                                                      |
 | Karte zeigt<img src="../images/cloud.svg" width="20"> Cloud, obwohl das Relais eingestellt ist | Der Thermostat ist nicht an den Adapter angeschlossen (siehe oben).                                                                            |
+| Keine Cloud-Verbindung hinter einem Proxy                                                      | Node.js verwendet `HTTPS_PROXY` nur zusammen mit `NODE_USE_ENV_PROXY=1` (Node.js 22.21+ / 24+), z. B. in der Umgebung des ioBroker-Dienstes    |
 | Ich benötige Details.                                                                          | Protokollierungsstufe „ **Debug“** : alle Cloud-Anfragen und – mit lokaler Steuerung – jede Nachricht (`Thermostat (…)` /`Vendor gateway (…)`) |

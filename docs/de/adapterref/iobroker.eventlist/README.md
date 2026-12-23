@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.eventlist/README.md
 title: ioBroker.eventlist
-hash: MjmQUnRpbJ5V7ByrisS+KFrAv5DGaqztkJBkgB+JcyY=
+hash: H1jNg0TVIWHAIRE9gSEKSDw2x3cexFcNXiGFcHg+kto=
 ---
 ![Logo](../../../en/adapterref/iobroker.eventlist/admin/eventlist.png)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/eventlist-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.eventlist.svg)
-![Testen und Release](https://github.com/ioBroker/iobroker.eventlist/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/ioBroker/iobroker.eventlist/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/eventlist/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.eventlist.svg)
 
@@ -44,6 +44,12 @@ Darüber hinaus können Nachrichten an Messenger nur dann gesendet werden, wenn 
 Anwendungsfall:
 
 - Beispielsweise kann der Türsensor nur dann Benachrichtigungen senden, wenn niemand zu Hause ist. Andernfalls werden Ereignisse über das Öffnen der Tür lediglich in der Ereignisliste erfasst.
+
+## Boten
+
+Die Ereignisse eines Datenpunkts können an Telegram, WhatsApp-CMB und Pushover gesendet werden, entweder an die Standard-Messenger der Instanz-Einstellungen oder an eigene Instanzen des Datenpunkts.
+
+Mit `Send telegram silently` werden Telegram-Nachrichten ohne Benachrichtigungston zugestellt (`disable_notification` des Telegram-Adapters). Die Option steht für die Standard-Messenger in den Instanz-Einstellungen sowie für jeden Datenpunkt zur Verfügung, der eigene Telegram-Instanzen besitzt.
 
 ## Nachrichten
 
@@ -453,6 +459,17 @@ Der generierte Bericht wird beispielsweise unter 0 gespeichert. `eventlist/repor
 -->
 
 ## Changelog
+### 3.2.1 (2026-12-21)
+* (@GermanBluefox) Requires admin 8.0.1 or newer: older versions cannot load the settings of a state in the object browser
+
+### 3.2.0 (2026-12-20)
+* (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
+* (@GermanBluefox) Fixed: sendTo() did not reach the adapter because of an empty `supportedMessages` (#692)
+* (@GermanBluefox) Fixed: the adapter crashed when single values of an enum state were disabled (#644)
+* (@GermanBluefox) Added the option `Send telegram silently` to send Telegram messages without notification sound (#230)
+* (@GermanBluefox) Requires js-controller 6.0.11, admin 7.6.20 and Node.js 22.19.0 or newer
+* (@GermanBluefox) Updated packages
+
 ### 3.1.0 (2026-12-04)
 * (@GermanBluefox) Added devices widget
 * (@GermanBluefox) Added messages with levels, coming and going, and acknowledgement
@@ -505,13 +522,6 @@ Der generierte Bericht wird beispielsweise unter 0 gespeichert. `eventlist/repor
 * (maeb3) Correction for handover of a message to pushover
 * (bluefox) The packages were updated
 * (bluefox) GUI migrated to vite
-
-### 2.0.1 (2024-02-11)
-* (bluefox) Translated the duration
-
-### 2.0.0 (2023-10-12)
-* (bluefox) Caught errors by subscribe
-* (bluefox) Minimum node.js version is 16
 
 ## License
 MIT License

@@ -4,7 +4,7 @@ lastChanged: 17.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/dev/iopackage.md
-hash: e0yxJ+UxZSYbMCsKwhpgyeolt1mQ4rn27Cz9fGCl4bE=
+hash: Cw+99eOsSQWSuuOc5nSOq5yBqFBHQQLj8QEdbxcphrU=
 ---
 # The file io-package.json
 
@@ -17,7 +17,7 @@ The file has few blocks at the top level:
 | block             | Contents                                                                          |
 | ----------------- | --------------------------------------------------------------------------------- |
 | `common`          | The main part: name, operating mode, interface, dependencies.                     |
-| `native`          | The configuration defaults. At runtime as `this.config.<feld>` readable.           |
+| `native`          | The configuration defaults. At runtime as `this.config.<feld>` readable.          |
 | `encryptedNative` | fields from `native`, which are stored in encrypted form.                         |
 | `protectedNative` | fields from `native`, which only the adapter itself is allowed to read.           |
 | `objects`         | Objects that are created once per system.                                         |
@@ -38,14 +38,14 @@ The file has few blocks at the top level:
 
 `common.mode` Determines how ioBroker starts the instance:
 
-| mode        | Behave                                                                                                                   |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `daemon`    | It runs continuously. It restarts when the process ends. This is the normal behavior.                                    |
-| `schedule`  | It runs according to a schedule; the schedule is stored in the instance object and can be changed in the admin panel.    |
-| `once`      | It runs once after every change to the instance object and is not restarted afterwards.                                  |
+| mode        | Behave                                                                                                                    |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `daemon`    | It runs continuously. It restarts when the process ends. This is the normal behavior.                                     |
+| `schedule`  | It runs according to a schedule; the schedule is stored in the instance object and can be changed in the admin panel.     |
+| `once`      | It runs once after every change to the instance object and is not restarted afterwards.                                   |
 | `subscribe` | Starts when `.alive` It is set to true, and ends when it goes to false.                                                   |
 | `extension` | It is not started by ioBroker, but loaded from a web instance. This is how it works. `simple-api` and similar extensions. |
-| `none`      | It doesn't start any process at all.                                                                                     |
+| `none`      | It doesn't start any process at all.                                                                                      |
 
 At `schedule` The default setting belongs to `common.schedule` as a CRON expression.
 
@@ -82,9 +82,10 @@ These three pieces of information are often forgotten. They only take three line
 
 Everything under `native` This is the default configuration setting. At runtime, it is as follows: `this.config.<feld>` ready.
 
-Every password and every access credential belongs in **both** lists: `encryptedNative` **and** `protectedNative` The first setting ensures that the value is encrypted in the database as soon as it is saved in the configuration, the second prevents any other adapter from reading it. Setting only one setting creates a vulnerability.
+!> Every password and every access credential belongs in **both** lists:
+`encryptedNative` **and** `protectedNative`. The first ensures that the value is stored encrypted in the database as soon as it is saved in the configuration, the second ensures that no other adapter can read it. Setting only one of them leaves a gap.
 
-The default of these fields in `native` stays empty. A value that was stored before its field was added to `encryptedNative` stays plain text until the adapter migrates it itself, see [Security](/docs/dev/adaptersecurity.md#encryptednative-existing-values).
+The default for these fields in `native` remains empty. A value that was already saved before its field was added to `encryptedNative` remains in plain text until the adapter itself converts it, see [Security](/docs/dev/adaptersecurity.md#encryptednative-existing-values).
 
 Example from BackItUp:
 

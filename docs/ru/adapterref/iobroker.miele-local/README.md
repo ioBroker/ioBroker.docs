@@ -4,11 +4,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.miele-local/README.md
 title: ioBroker.miele-local
-hash: tJI6peY1ymEKA65ezYGpw8BUFyEH/ReS19sLiVWIWe0=
+hash: 7fHZboY52xSHqcGQhiIju+6xSEAXmhbCs1rXXwwvbtQ=
 ---
 ![Логотип](../../../en/adapterref/iobroker.miele-local/admin/miele-local.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.miele-local.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.miele-local.svg)
 ![Лицензия: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 # ioBroker.miele-local
@@ -26,7 +26,7 @@ _Читать на другом языке: [Немецкая документа
 ## Быстрый старт
 
 1. Установите адаптер и создайте экземпляр.
-2. На вкладке **Вход** выберите вашу страну и выполните три шага, описанные ниже.
+2. На вкладке **Login** выберите свою страну и выполните три описанных ниже шага - на компьютере, в настольном браузере, телефон не нужен.
 3. Вставьте скопированный адрес `miele://…` и нажмите **Получить GroupKey**.
 4. Сохраните. Адаптер найдет ваши устройства и создаст их состояния.
 
@@ -34,7 +34,10 @@ _Читать на другом языке: [Немецкая документа
 
 ### Вход, пошагово
 
-Конечный адрес использует схему `miele://` мобильного приложения. Настольные браузеры не могут его открыть, поэтому страница зависает на крутящемся индикаторе, и адрес нужно скопировать из браузера самостоятельно.
+**Весь вход выполняется на компьютере, в настольном браузере** (Chrome, Edge, Brave или Firefox).
+Телефон и приложение Miele не нужны, достаточно адреса электронной почты и пароля вашей учетной записи Miele.
+
+Конечный адрес входа начинается с `miele://` - это форма, предназначенная для мобильного приложения, но само приложение не требуется. Настольные браузеры не могут открыть такие адреса, поэтому страница останавливается на вращающемся колесе, и адрес вы считываете из браузера самостоятельно.
 
 1. **Подготовка DevTools.** Нажмите **Открыть страницу входа** - откроется новая вкладка. Нажмите там **F12**, перейдите на вкладку **Network** (Сеть) и сохраните журнал:
    - **Chrome / Edge / Brave:** установите флажок **Preserve log** (Сохранять журнал).
@@ -100,6 +103,9 @@ GroupID и GroupKey сохраняются в конфигурации экзе�
 `connected`, `techType`, `fabNumber`, `matNumber`, `deviceType`, `xkmType`, `xkmVersion`,
 `localControl`, `protocolVersion`, `operatingHours`, а также счётчики опросов `pollTotal`,
 `pollErrors`, `pollRetries`, `pollErrorRate`. `lastError` содержит причину, по которой последний запрос завершился ошибкой.
+
+`connected` истинно, пока Wi-Fi модуль бытового прибора отвечает на запросы. На известных на данный момент приборах модуль остается доступным даже при выключенном приборе, поэтому `connected` остается истинным; включен прибор или выключен, показывает `state.status`, если прибор сообщает об этом.
+`unreachable` всегда является инверсией `connected` (роль `indicator.maintenance.unreach`, используется детектором типов в vis и iot).
 
 `localControl` выводится из `xkmType` и позволяет сразу понять, можно ли управлять прибором локально: `no` для класса EK057 только для чтения (каждая запись DOP2 получает ответ 404), `yes` для
 класса EK057S (DOP2 и команды принимаются), `unknown` для других или отсутствующих типов модулей. Если тип модуля ничего не говорит, то завершённое сканирование дерева, в котором ни один адрес не ответил (и как минимум один был отклонён с ответом 404), также устанавливает `no`: такой модуль вообще не работает по DOP2.
@@ -212,7 +218,7 @@ Miele отвечает `{"time":<Unix seconds>}`. Устройство **без 
 
 **Сбор данных.** Записывает один набор данных на каждую завершённую программу: модель, программу, все сырые поля и в конце итоговое состояние каждого ответившего листа. Чтобы превратить это в сопоставление, адаптеру нужно эталонное значение: либо из облачного адаптера, либо введённое вручную в `collection.inputEnergy` и `collection.inputWater` после программы. `collection.progress` показывает, чего ещё не хватает, а `collection.finding` содержит результат: какое поле подходит, с каким делителем и насколько точно.
 
-**Сканирование листов.** DOP2 адресует данные как `unit/attribute`, и лишь немногие из этих адресов где-либо задокументированы. Сканирование перебирает адресное пространство достаточно аккуратно, чтобы не перегрузить модуль; `collection.scanJson` собирает всё, что ответило, включая серийный номер, MAC-адрес, IP-адрес и имя Wi-Fi-сети. **Для передачи данных используйте `collection.scanJsonAnonym` **: те же данные, но с замаскированными этими сведениями. Адреса, ответ которых адаптер пока не может декодировать, сохраняются как ответившие с текстом ошибки и сырыми байтами, поэтому сканирование всегда завершается. `collection.trendLeaf` подробно записывает один лист во время работы программы — поле, значение которого растёт с расходом, и есть то, что вы ищете.
+**Сканирование листьев.** DOP2 адресует данные как `unit/attribute`, и лишь немногие из этих адресов где-либо задокументированы. Сканирование последовательно проходит адресное пространство достаточно мягко, чтобы не перегрузить модуль; `collection.scanJson` собирает всё, что ответило, включая серийный номер, MAC-адрес, IP-адрес и название Wi-Fi сети. **Для передачи другим используйте `collection.scanJsonAnonym` **: те же данные, но с замаскированными значениями. Адреса, ответ на которые адаптер пока не может декодировать, сохраняются как ответившие, с текстом ошибки и исходными байтами, поэтому сканирование всегда завершается. `collection.trendLeaf` подробно записывает один лист во время выполнения программы - поле, значение которого растет с потреблением, именно то, что вы ищете.
 
 **Экспорт в CSV.** Кнопка на вкладке «Диагностика» записывает две таблицы в файловую область экземпляра и открывает первую:
 
@@ -248,6 +254,18 @@ Miele отвечает `{"time":<Unix seconds>}`. Устройство **без 
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.7.5 (2026-12-19)
+- (SmarthomeElektroniker) Appliance type names fixed: the table behind the object name was shifted from type 16 on. Type 27 is the induction hob (it was named "microwave", e.g. KMDA7876), 18 the cooker hood, 19-21 the fridges/freezers, 23 the robot vacuum, 25 the warming drawer, 67 the dialog oven; types 3-9, 14, 31-34, 45, 68, 73 and 74 now have a name too. Hobs (14, 27, 74) no longer get power, start/stop or light buttons on the device card, and commands written to `control.*` of a hob are refused (issue #35). Thanks to LeideX
+
+### 0.7.4 (2026-12-18)
+- (SmarthomeElektroniker) New state `info.unreachable` per appliance (role `indicator.maintenance.unreach`), always the inverse of `info.connected`. The type detector used by vis and iot no longer evaluates the role `indicator.reachable`; `info.connected` stays unchanged for existing scripts (issue #34)
+- (SmarthomeElektroniker) Login help (Login tab and README): it now says up front that the login is done on a computer in a desktop browser and that neither a phone nor the Miele app is needed. Thanks to deta
+
+### 0.7.3 (2026-12-06)
+- (SmarthomeElektroniker) Programme phases that are in no known table are now reported once per appliance and value in the log (info), e.g. 11000, which the tumble dryer TE100CWP reports from switching on until the end of the programme. The raw value stays in `state.programPhase`, the text reads „Phase 11000“ - the adapter does not invent a name. If you know what your appliance shows in such a phase, please report it. Thanks to Merlin123
+- (SmarthomeElektroniker) Phase tables updated from Home Assistant: tumble dryer 525 (hygiene drying), washing machine 11052 (paused) and 11053 (cancelled), including German names and the translations for the device cards
+- (SmarthomeElektroniker) Privacy: info, warning and error lines in the log no longer contain the full serial number - only the model and the last four digits („TE100CWP …1746“), like the debug lines since 0.7.0. This also covers serial numbers inside error messages and object IDs and the long fabrication number some appliances append to TechType. The object IDs keep the full serial number. Thanks to Merlin123
+
 ### 0.7.2 (2026-12-04)
 - (GermanBluefox) The TCP ports of the push listener (`pushPort`, only with push enabled) and of the Miele time server (`timeServerPort`/`timeServerBind`, only when it is enabled) are reported to js-controller 8 once they listen (`common.declareUsedResources`). js-controller lists them per host and warns when a port is used twice; older js-controller versions are not affected
 

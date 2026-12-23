@@ -4,11 +4,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.eebus-go/README.md
 title: ioBroker.eebus-go
-hash: agIjAZ7gEgHOqCDpthqv5Gd78LiVBWhykr8ad8xEqNQ=
+hash: Ps0o4bDhABOf6kKI2V/iaG0YHnBLKd/qVpv12BkAXug=
 ---
 ![Логотип](../../../en/adapterref/iobroker.eebus-go/admin/eebus-go.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.eebus-go.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.eebus-go.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.eebus-go.svg)
 ![Количество установок](https://iobroker.live/badges/eebus-go-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/eebus-go-stable.svg)
@@ -69,7 +69,7 @@ hash: agIjAZ7gEgHOqCDpthqv5Gd78LiVBWhykr8ad8xEqNQ=
 
 ### Конфигурация
 
-На вкладке BaseConfig административного интерфейса настройте подключение к gRPC-серверу и сохраните конфигурацию. Если адаптер может подключиться к gRPC-серверу, на этой вкладке в таблице отобразится список обнаруженных устройств EEBUS. Серийный номер может быть любым, это серийный номер вашего пользовательского менеджера энергопотребления, который виден блоку управления. Не меняйте его после сопряжения с блоком управления. Время ожидания подтверждения связи по умолчанию, равное 30 секундам, должно быть достаточным для большинства (если не для всех) случаев.
+Настройте подключение к gRPC-серверу на вкладке BaseConfig административного интерфейса и сохраните конфигурацию. Если адаптер может подключиться к gRPC-серверу, на этой вкладке в таблице будет показан список обнаруженных устройств EEBUS. Серийный номер может быть любым, это серийный номер вашего самодельного менеджера энергии, который можно посмотреть в controlbox. Не меняйте его после сопряжения с controlbox. Значение тайм-аута heartbeat по умолчанию, 60 секунд, подходит для большинства (если не для всех) случаев.
 
 #### Удаленные хосты Docker и безопасность
 
@@ -186,6 +186,10 @@ WEB_ADDR=192.168.171.49 ./device-tester -p 4815 -c cert.pem -k key.pem
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- fix: on heartbeat timeout of an EEBUS guard the EG heartbeat is now actually stopped, so the device enters failsafe. When the device's heartbeat returns, the EG heartbeat is restarted and a limit is written so the device leaves failsafe. This also ends the endless "Heartbeat timeout" warnings.
+- change: default heartbeat timeout raised from 30 to 60 seconds
+
 ### 1.5.3 (2026-12-11)
 - fix: translate the new remote Docker admin strings (#113)
 

@@ -1,9 +1,10 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.openepaperlink/README.md":{"title":{"en":"ioBroker.openepaperlink"},"content":"en/adapterref/iobroker.openepaperlink/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/README.md":{"title":{"en":"OpenEPaperLink adapter: user guide"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md":{"title":{"en":"Requirements"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md"},"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md":{"title":{"en":"Installation"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md"},"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md":{"title":{"en":"Instance and access points"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md"},"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md":{"title":{"en":"Tags"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md"},"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md":{"title":{"en":"Layout editor and library"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md"},"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md":{"title":{"en":"Images"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md"},"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md":{"title":{"en":"AI picture"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md"},"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md":{"title":{"en":"States"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md"},"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md":{"title":{"en":"Monitoring"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md"},"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md":{"title":{"en":"Script interface"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md"},"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md":{"title":{"en":"Sentry and privacy"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md"},"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md":{"title":{"en":"Troubleshooting"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.openepaperlink/README.md":{"title":{"en":"ioBroker.openepaperlink"},"content":"en/adapterref/iobroker.openepaperlink/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/README.md":{"title":{"en":"OpenEPaperLink adapter: user guide"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md":{"title":{"en":"Requirements"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md"},"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md":{"title":{"en":"Installation"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md"},"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md":{"title":{"en":"Instance and access points"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md"},"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md":{"title":{"en":"Tags"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md"},"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md":{"title":{"en":"Layout editor and library"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md"},"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md":{"title":{"en":"Images"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md"},"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md":{"title":{"en":"AI picture"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md"},"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md":{"title":{"en":"States"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md"},"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md":{"title":{"en":"Monitoring"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md"},"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md":{"title":{"en":"Script interface"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md"},"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md":{"title":{"en":"Sentry and privacy"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md"},"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md":{"title":{"en":"Troubleshooting"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md"},"en/adapterref/iobroker.openepaperlink/docs/en/13-examples.md":{"title":{"en":"Examples"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/13-examples.md"},"en/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md":{"title":{"en":"Buttons and LED"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md"},"en/adapterref/iobroker.openepaperlink/docs/en/15-pages.md":{"title":{"en":"Pages"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/15-pages.md"},"en/adapterref/iobroker.openepaperlink/docs/en/16-notice-blockly-image.md":{"title":{"en":"Notice, Blockly and tag image"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/16-notice-blockly-image.md"}}}
 ---
 # Troubleshooting
 
-[Back to the overview](/#/docs/adapterref/iobroker.openepaperlink/docs/en/README.md) | Previous: [Sentry and privacy](/#/docs/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md)
+[Back to the overview](/#/docs/adapterref/iobroker.openepaperlink/docs/en/README.md) | Previous: [Sentry and privacy](/#/docs/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md) | Next:
+[Examples](/#/docs/adapterref/iobroker.openepaperlink/docs/en/13-examples.md)
 
 The messages of the adapter in the log are in English. They are written here word for word, with placeholders in angle
 brackets (`<mac>` is the MAC of the tag, `<key>` the key of the access point). Many warnings come only once per run, hour
@@ -39,7 +40,8 @@ Where to look:
 | `daily limit of <n> sends reached, triggers send again tomorrow (commands still send)` | The daily limit is reached. Automatic sends stop until midnight. Check the trigger (too many changes?), set a collection pause or a minimum interval, or raise the limit in the tab **Protection limits**. For the form `daily limit of <n> sends of this tag reached, ...`, the own limit from the tag dialog (**At most per day**) applies. |
 | `Tag <mac>: daily limit of <n> sends reached, sending anyway (command)` | A command (probe, `cmd.send`, script) still sends above the daily limit. Once a day as a warning. |
 | `Tag <mac>: command not sent, content unchanged and daily limit of <n> sends reached` | Above the daily limit, a command does not send unchanged content. |
-| `not shown in time (tag offline or transfer failed)` | The tag did not fetch the content in time. Is it offline (battery, range)? Is the transfer stuck at the drawing AP? See [Drawing AP](/#/docs/adapterref/iobroker.openepaperlink/docs/en/04-tags.md#drawing-ap). |
+| `not shown in time (tag offline or transfer failed)` | The tag did not fetch the content in time. Is it offline (battery, range)? Is the transfer stuck at the drawing AP? See [Drawing AP](/#/docs/adapterref/iobroker.openepaperlink/docs/en/04-tags.md#drawing-ap). Since version 0.7.1 this message no longer appears when the AP dropped the content as an identical image, so the tag already shows it (before, after `cmd.send` with unchanged content, for image content and for changed content that is drawn the same). For this the adapter needs the log of the AP (connection over WebSocket). |
+| `Tag <mac>: content unchanged, sending "refresh" to AP <ap> so that the tag draws it again` | Info after `cmd.send` (or a send with `force`) without a change of the content, since version 0.8.0 also for image content with `/current/<MAC>.raw` on the AP: the AP draws the content again, the tag fetches it at its next check-in. If the AP drew the content before this `refresh` and dropped it as an identical image, `drew the content before the "refresh" took effect, sending "refresh" again` follows after 5 seconds. |
 | `transfer timeout reported by the AP` | The AP reports that the transfer broke off. Mostly radio: move the tag closer to the AP or change the AP. The next send tries again. |
 | `AP <ap> does not render between <from>:00 and <to>:00 (sleeptime)` | The quiet time "No updates between" of the AP is running. Also appears in `content.lastError` for automatic sends. The adapter catches those up after the quiet time ends. Commands (probe, `cmd.send`, script) fail with this message. |
 | `write to tag <mac> blocked by write guard` | The send guard is on, and the tag is not in `settings.sendAllowlist`. |
@@ -47,9 +49,13 @@ Where to look:
 | `pending stuck at drawing AP <ap>, re-triggered 3 times today` | The transfer is stuck at the drawing AP, and re-triggering did not help three times. In the tag dialog, choose the linked AP as the drawing AP. |
 | `image deleted at the AP again (<reason>), re-sent <n> times today` | The adapter has already re-sent the image three times today because the AP no longer had the image file (`Not found`) or the tag restarted. The reason is in the brackets. Watch tag and AP (restarts, battery) and check the free memory of the AP. |
 | `Tag <mac>: content mode changed to <mode> on the AP, switching content source to "ap" (no further sends)` | Someone chose another content type at the AP. The adapter no longer sends in between. To get it back, choose "Layout from ioBroker" again in the tag dialog. |
-| `Tag <mac>: AP <apKey> kept the old image (same image)` | After a send without a change (for example `cmd.send`), the AP did not redraw the identical image. The tag shows the right content. For a real redraw, use the command **Redraw**. |
+| `Tag <mac>: AP <apKey> kept the old image (same image), ...` | Info: the AP dropped the drawn content as an identical image, the tag already shows it. After a command (`cmd.send`), `sending "refresh" so that the tag draws it again` follows and the tag draws it again; for image content only if the AP has `/current/<MAC>.raw` (otherwise `no /current/<MAC>.raw on the AP to draw it again`). After automatic sends and without this file, the line ends with `the tag shows this content` and `content.state` becomes `shown`. If the line ends with `but its hash differs from AP <ap>`, the drawing AP probably missed the last transfer; then the content does not count as shown. To redraw anyway, use the command **Redraw** (`cmd.refresh`). With AP firmware 3.01 or later the line counts only if the next tag message of this AP (right after the line) names this tag; otherwise the adapter drops it (debug log `not confirmed by a tag message`). |
 | `Tag <mac>: AP <apKey> reports low memory while rendering (<text>)` | The AP runs out of memory while drawing. Simplify the layout or lower the JSON limits in the tab **Protection limits** so that it goes as an image. |
 | `Tag <mac>: minimum interval <n> min is shorter than maxsleep <n> min of the drawing AP; the tag fetches at most once per check-in, shorter intervals do not help` | Hint: a minimum interval shorter than the sleep time does not help. |
+| `Tag <mac>: rotate not written: only 0 and 2 (0° and 180°) work on a display that is not square; ...` | 90° and 270° break the image on tags that are not square. The state goes back. For a tag mounted turned, assign a layout with width and height swapped, see [Mount a tag turned](/#/docs/adapterref/iobroker.openepaperlink/docs/en/04-tags.md#mount-a-tag-turned). |
+| Image is upside down after turned mounting | Choose the other **Mounting direction** in the tag dialog. The adapter then sends the image again once. |
+| Time at the edge of a tag mounted turned is sideways | The AP draws its timestamp itself, always in the orientation of the tag type. Switch off the timestamp at the AP. |
+| After a step back to 0.8.0 a turned layout is cut off | Versions up to 0.8.0 do not know turned layouts. Assign a layout in the normal size or update again. Translated texts stay readable. |
 | `Tag <mac>: cron "<expr>" never matches` | The cron expression of the trigger never matches. Correct it in the tag dialog. |
 | `Tag <mac>: content.trigger not accepted: <parse error>` | `content.trigger` does not contain a valid trigger. Save it again in the tag dialog. |
 | `Tag <mac>: drawingApWanted not accepted: <error>` | Only the AP that the tag is linked to is allowed as the wanted drawing AP. |
@@ -57,6 +63,22 @@ Where to look:
 In the tag dialog you also see hints such as "Not shown: the content waits at the drawing AP ..., but the tag is
 connected to .... Switch the drawing AP in the tag settings." or "Not sent: the tag already shows this content. The data
 point cmd.send sends it again."
+
+## Buttons and LED
+
+| Message or observation | Meaning and remedy |
+|---|---|
+| A press does not arrive | Is the AP connected by WebSocket (tab **Connection**)? With polling, most presses are lost. Two presses within one second count as one. |
+| A press counts twice | The tag did not receive the answer of the AP and reported again. Write a fixed value instead of "Toggle", see [Buttons and LED](/#/docs/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md#buttons). |
+| `Tag <mac>: button <n>: <id> does not exist` (also in `events.lastError`) | The state of the button is missing, read-only or does not fit the value. Correct it in the tag dialog under **Buttons**. The other actions run. |
+| `Tag <mac>: button <n>: message not sent: <reason>` | The messaging adapter rejected the message. Is the instance running, is the recipient right? Check with **Send test message**. |
+| `<instance> did not confirm the message` | Info: the message is handed over, the messaging adapter did not answer within 10 s. |
+| `Tag <mac>: button <n> was pressed more than 5 min ago, state and message left out` | The press fell into a connection gap. The adapter only writes the times and acknowledges. |
+| `Tag <mac>: <n> images after a button press above the daily limit sent today, the next one comes tomorrow` | Info: the limit of images after a press is reached. Actions continue, the image comes on the next day. |
+| `Tag <mac>: LED rule waits, no value in <ids>` | A state of the LED condition is missing or has no value. Nothing flashes until then. |
+| `Tag <mac>: LED rule stopped for today after <n> minutes of flashing` | Info: **At most per day (min)** is reached. |
+| `this tag has no LED` | The tag type names no LED. |
+| The LED flashes only after a while | The tag fetches the command at its next check-in, and an open image goes first. |
 
 ## Layouts and states
 
@@ -67,6 +89,9 @@ point cmd.send sends it again."
 | `Tag <mac>: trigger not active, layout not usable: <message>` | The layout cannot be used. If a required parameter has no value, add it in the tag dialog. If `<message>` is `Not exists` (a send then writes `layout not usable: Not exists` to `content.lastError`), the assigned layout no longer exists (deleted or renamed): choose an existing layout in the tag dialog. |
 | `layout <id> is assigned to <tags>` | A layout that tags use can be deleted only after a confirmation question. |
 | "Your changes were not saved: the stored layout has version ..." | Someone saved the layout in another window. Keep your draft safe, then load the stored version. |
+| `Layout <id>: unchanged template texts now in <language>: "..." to "..."` | Info: the adapter changed unedited texts of a copied template to the system language. Switch off and change back with the checkbox **Keep the texts of the library templates in English**, see [Language of the template texts](/#/docs/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md#language-of-the-template-texts). |
+| `Layout <id>: no text in <language> fits for "...", it stays` | Info: the translated text does not fit the width of the element, the old one stays. Enter a text of your own in the editor. |
+| `Layout <id> skipped, its texts stay as they are: <message>` | The layout file is not readable or not valid. The adapter changes nothing in it. |
 | "Preview without a valid value for: ... Enter test values or defaults." | A parameter has neither a test value nor a default. Enter a value under **Test values**. |
 | `Tag <scope>: history data of element <id> not readable: <message>` | The chart gets no data. Is the state recorded? Is the history instance in the element correct? |
 
@@ -123,6 +148,23 @@ last rule).
 | `AP <key>: crashed and restarted at <time>: <text>` | The AP crashed and restarted. If crashes pile up, check firmware and power supply and report it to the OpenEPaperLink project. |
 
 See [Monitoring](/#/docs/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md).
+
+## Daily limit reached by noon
+
+In the tag dialog, **At most per day** shows how many sends today were automatic and how many by hand.
+
+- **Many automatic sends:** below the trigger fields, the dialog shows how often the tag sends at most.
+  - The minimum interval is shorter than expected: if it is empty and 0 in the tab **Protection limits**, the sleep time
+    of the AP applies, and if that is 0 at the AP, it is 1 minute.
+  - A chart under "On change" is also redrawn at the pace of its time sections, for 24 hours on 250 pixels about every
+    6 minutes. Up to version 0.7.0 this also applied under "In an interval", on top of the interval.
+  - With **Time alone triggers** and a time in the layout, every send goes out, even if nothing else has changed.
+  - Remedy: set a **Minimum interval (min)** at the tag, for example 15. Only tick **Time alone triggers** if the time in
+    the layout should always be right.
+- **Many sends by hand:** probe, editor and `cmd.send` count too. While building a layout, that adds up quickly; the
+  limit starts again at midnight.
+
+See the section "Triggers" in [Tags](/#/docs/adapterref/iobroker.openepaperlink/docs/en/04-tags.md) and [Battery protection](/#/docs/adapterref/iobroker.openepaperlink/docs/en/04-tags.md#battery-protection).
 
 ## Tag shows nothing new
 

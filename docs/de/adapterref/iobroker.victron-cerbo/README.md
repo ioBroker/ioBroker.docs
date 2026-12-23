@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.victron-cerbo/README.md
 title: ioBroker Victron Cerbo
-hash: 4GamJ7PCeP6dCYznEVNNOIiLTjNxS1145UhK0McuAC8=
+hash: 3fEBAc6W/zzvR76KZRV1eEQYpnEtWNPyOWc8tQycT2k=
 ---
 ![Logo](../../../en/adapterref/iobroker.victron-cerbo/admin/victron-cerbo.svg)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/victron-cerbo-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.victron-cerbo.svg)
-![Test und Freigabe](https://github.com/ioBroker/ioBroker.victron-cerbo/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/ioBroker/ioBroker.victron-cerbo/workflows/Test%20and%20Release/badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.victron-cerbo.svg)
 
 # ioBroker Victron Cerbo
@@ -24,7 +24,7 @@ Der Victron Cerbo GX ist eine fortschrittliche Überwachungs- und Steuerungszent
 
 - **IP** : IP-Adresse des MQTT-Brokers
 - **Port** : MQTT-Broker-Port (Standard: 1883)
-- **Benutzername/Passwort** : MQTT-Authentifizierungsdaten
+- **Benutzer/Passwort**: MQTT-Authentifizierungsdaten. Bei der Sicherheitsstufe `Weak` von Venus OS wird nur das Passwort geprüft, und jeder Benutzername wird akzeptiert. MQTT erlaubt kein Passwort ohne Benutzernamen. Ist der Benutzer leer und ein Passwort gesetzt, verwendet der Adapter daher `iobroker` als Benutzernamen.
 - **Client-Timeout** : Timeout in Sekunden für MQTT-Clientverbindungen
 
 ## Web-Oberfläche von Cerbo
@@ -42,6 +42,9 @@ GUI v2 verbindet sich mit dem MQTT-Websocket im Stammverzeichnis des Hosts (`/we
 -->
 
 ## Changelog
+### 1.0.3 (2026-12-18)
+- (@GermanBluefox) Fixed: endless reconnect when a password was set without a user (#82)
+
 ### 1.0.2 (2026-11-05)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (@GermanBluefox) ioBroker.web can stop the web extension and start it again with new settings instead of restarting itself (`supportsHotReload`, with a version of web that supports it). When it is stopped, the web extension now also closes the connections of GUI v2 to the Cerbo
@@ -58,9 +61,6 @@ GUI v2 verbindet sich mit dem MQTT-Websocket im Stammverzeichnis des Hosts (`/we
 
 ### 0.2.1 (2026-04-12)
 * (@GermanBluefox) Implemented the tests
-
-### 0.1.0 (2026-04-11)
-* (@GermanBluefox) Corrected some states
 
 ## License
 

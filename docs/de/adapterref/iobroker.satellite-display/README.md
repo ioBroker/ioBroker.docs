@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.satellite-display/README.md
 title: ioBroker.satellite-display
-hash: 52gLu2S6v59U7gEaiH/El2HbmZE8GARs0O7bI1to2to=
+hash: y9w/FMeJlz0TiRw34M3BFmHhp5uBd27ykGibiwvEIPo=
 ---
 ![Logo](../../../en/adapterref/iobroker.satellite-display/admin/satellite-display.png)
 
@@ -11,7 +11,7 @@ hash: 52gLu2S6v59U7gEaiH/El2HbmZE8GARs0O7bI1to2to=
 ![Downloads](https://img.shields.io/npm/dm/iobroker.satellite-display.svg)
 ![Lizenz](https://img.shields.io/github/license/sadam6752-tech/ioBroker.satellite-display.svg)
 ![NPM](https://nodei.co/npm/iobroker.satellite-display.png?downloads=true)
-![Testen und Release](https://github.com/sadam6752-tech/ioBroker.satellite-display/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/sadam6752-tech/ioBroker.satellite-display/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.satellite-display
 
@@ -187,6 +187,7 @@ Tablets zeigen alle vier Arten sowie Fragen (nachdem die Web-App einmal neu gela
 | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `info.connection`                                               | Alle Satelliten sind verbunden und verfügen über ihre Kacheln (nur bei Tablets: die Web-App läuft).                           |
 | `satellites.<name>.connected`                                   | Dieser Satellit ist verbunden und verfügt über seine Kacheln (Rolle) `indicator.reachable`)                                   |
+| `satellites.<name>.unreachable`                                 | das Gegenteil von `connected` (Rolle `indicator.maintenance.unreach`, für den Type-Detector von vis und iot)                  |
 | `satellites.<name>.lastTouch`                                   | die letzte Berührung einer Kachel, als JSON (`page`, `slot`, `input`, `value`, `ts`)                                          |
 | `satellites.<name>.resend`                                      | Schaltfläche: Sendet alle Kacheln erneut                                                                                      |
 | `satellites.<name>.locked`                                      | Der Bildschirm ist gesperrt; schreiben `true` /`false` zum Sperren oder Entsperren (nur bei einer Bildschirmsperre)           |
@@ -202,7 +203,7 @@ Tablets zeigen alle vier Arten sowie Fragen (nachdem die Web-App einmal neu gela
 | `satellites.<name>.firmware.updating`, `.progress`              | Der Satellit installiert jetzt ein Update, und wie weit (0-100 %, sobald die Firmware es meldet)                              |
 | `satellites.<name>.firmware.check`                              | Schaltfläche: jetzt nach einer neuen Firmware suchen                                                                          |
 | `satellites.<name>.firmware.install`                            | Schaltfläche: die angebotene Firmware installieren (der Satellit startet neu)                                                 |
-| `tablets.<name>.connected`                                      | Dieses Tablet ist vernetzt und verfügt über seine Tiles (ein Schlaftablet hingegen nicht).                                    |
+| `tablets.<name>.connected`, `.unreachable`                      | dieses Tablet ist verbunden und hat seine Kacheln (ein schlafendes Tablet nicht), und das Gegenteil                           |
 | `tablets.<name>.lastTouch`, `.resend`, `.locked`, `.failedPins` | was einen Satelliten betrifft                                                                                                 |
 
 Der Satellit speichert kein Layout: Nach einem Neustart oder einem Verbindungsverlust sendet der Adapter alle Kacheln und ihre Werte selbstständig erneut.
@@ -225,6 +226,11 @@ Older changes: CHANGELOG_OLD.md
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.5.1 (2026-12-14)
+
+- (sadam6752-tech) Every satellite and tablet also has `unreachable` (role `indicator.maintenance.unreach`), the inverse
+  of `connected`, so the type detector of vis and iot sees whether the display is online; `connected` stays (#29)
 
 ### 0.5.0 (2026-12-08)
 
@@ -257,25 +263,6 @@ Older changes: CHANGELOG_OLD.md
 ### 0.4.2 (2026-11-19)
 
 - (sadam6752-tech) The adapter declares that it answers `help` (`common.supportedMessages.help`, js-controller PR #3638), and the answer lists the commands with whether they change something (`commands: [{command, write}]`), so agents such as ioBroker.pi-agent find and use them
-
-### 0.4.1 (2026-11-17)
-
-- (GermanBluefox) "Pair a tablet" (tab Tablets and Device Manager): a one-time QR code that the ioBroker Visu app scans;
-  the tablet enters itself in the settings with its name and screen size and gets its link
-- (GermanBluefox) The web app of the tablets runs without a tablet entered too, so that one can pair itself
-- (GermanBluefox) The links and QR codes of the tablets name the LAN address of the host, no longer the first address of
-  its list, which was the one of Tailscale (100.x) on a host with Tailscale
-- (GermanBluefox) Four new tile types, on the satellites (firmware 2.4.0) and the tablets: group (up to four values
-  in one tile), tank (fill level, optional litres), battery (charge, bolt while charging, optional power) and status
-  (an icon that lights up while on); the tile editor draws them, the commands `addTile`/`updateTile` take them
-- (GermanBluefox) Tablet web app: the name of a value tile is no longer bold, and the toggle of a wide switch sits in
-  the middle of its line instead of half cut off at the bottom edge
-- (GermanBluefox) Four tile types for tablets only: map (OpenStreetMap with the boat, its track, AIS targets and the
-  anchor circle of ioBroker.nmea, seamarks of OpenSeaMap), energy flow (solar, battery, grid, consumption), history
-  chart (up to four series with axes, the period switched on the tablet) and camera (a picture or an MJPEG stream,
-  fetched by the adapter, so the address with its password stays in ioBroker); two more sizes on a tablet, 3 × 2 and
-  4 × 3
-- (GermanBluefox) Tablet web app: a tap on a page dot in the bar goes to that page
 
 ## License
 

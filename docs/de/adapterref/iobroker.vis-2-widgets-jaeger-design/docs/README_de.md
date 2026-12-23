@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis-2-widgets-jaeger-design/docs/README_de.md
 title: Spezielle Jaeger Design-Widgets für ioBroker.vis 2.0
-hash: 4zTzTQ/lEYgl1oH0LAN9mtwqy1Y5iRuMe3Y1/rdpRk0=
+hash: 1WrA6PAtQpqSlIZisnC9nmYNWp/skzYJ7xyfcUBU6gw=
 ---
 ![Logo](../../../../en/adapterref/iobroker.vis-2-widgets-jaeger-design/admin/vis-2-widgets-jaeger-design.png)
 
@@ -20,7 +20,7 @@ hash: 4zTzTQ/lEYgl1oH0LAN9mtwqy1Y5iRuMe3Y1/rdpRk0=
 
 Videos wie die Widgets verwendet werden können, kann man [hier](https://www.youtube.com/playlist?list=PLddhldeLVrtl5Bhj6AAbkLabuIuyV0bVe) finden.
 
-## Kommerzielle Nutzung
+## Lizenz erforderlich
 
 Bitte beachten Sie, dass dieser Adapter keine kostenlose Version bietet. Für die Nutzung der Widgets ist der Erwerb einer Lizenz erforderlich (aktueller Preis: 50 € inkl. MwSt.). Die Installation und das Testen im Editor sind jedoch kostenlos möglich.
 

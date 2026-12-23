@@ -78,6 +78,7 @@ All states are **read-only**.
 | `device.model` | `string` | Device model |
 | `device.name` | `string` | Device name |
 | `device.online` | `boolean` | Whether the device is online in the BLUETTI cloud |
+| `device.unreachable` | `boolean` | True when the device is offline in the BLUETTI cloud (inverse of `device.online`, role `indicator.maintenance.unreach`) |
 | `device.workMode` | `string` | Current working mode as reported by the device (raw enum, e.g. `workmode_3`) |
 
 ### `battery`
@@ -149,6 +150,7 @@ Architecture and research notes:
 
 <!-- markdownlint-disable-next-line MD024 -->
 ### **WORK IN PROGRESS**
+- Added `device.unreachable` (role `indicator.maintenance.unreach`), always the inverse of `device.online`, so typedetector-based visualisations and iot detect an unreachable station. `device.online` is unchanged (#202).
 - Fixed a single glitched poll writing 0 across all telemetry (soc, gridInput, acOutput, dischargeRemaining): BLUETTI occasionally answers an otherwise successful poll with the device marked offline and/or an empty stateList, which the adapter wrote through as zeros, so the history showed a phantom empty battery and any soc/gridInput alarm would fire. Such a non-authoritative snapshot now holds the last-known values and flags `health.socStale`/`health.telemetryFresh` instead of overwriting them, and the held poll is logged as a warning (#185).
 
 <!-- markdownlint-disable-next-line MD024 -->

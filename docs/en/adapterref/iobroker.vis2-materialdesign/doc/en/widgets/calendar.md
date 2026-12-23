@@ -106,6 +106,16 @@ Event display and date formats have their own groups:
 
 The state must contain a JSON array.
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: month view with week numbers and the buttons above.
+- **Week** – opens in the week view with its hours.
+- **Compact** – short weekday names, no week numbers, for narrow widgets.
+- **Outlined buttons** – the buttons above the calendar in a thin frame.
+- **Without buttons** – only the calendar, without the buttons to page and switch the view.
+
+The preview shows the view of the preset around today. While the datapoint holds no event, it shows three sample events today.
+
 ## ical adapter
 
 The state `ical.0.data.table` can be used directly. The widget reads the field

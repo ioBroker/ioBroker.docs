@@ -59,6 +59,16 @@ the ioBroker system language, so the screenshots are German.
 The **striped** group turns on and styles a stripe pattern (**striped**,
 **Stripe angle**, three stripe widths and **Stripe distance**).
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: rounded bar, value at the right.
+- **Square** – bar with square ends.
+- **Striped** – diagonal stripes on the bar.
+- **Value centered** – the value in the middle of the bar.
+- **Bar only** – no value on the bar.
+
+The preview shows 40 % of the range while the datapoint has no value.
+
 ## Design style
 
 The **Classic** (left) and **Material 3** (right) style side by side, see

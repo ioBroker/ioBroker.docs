@@ -42,6 +42,8 @@ ausgewertet.
 Von diesem Adapter wird auch das "Service Request" unterstützt, welches in einigen Wählgeräten auch beim alten VdS2465-Protokoll aktiviert werden kann.
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The used port is reported to js-controller 8, which warns when a port is used twice
 ### 1.1.2
 * (Hirsch-DE) devDependencies updated
 * (Hirsch-DE) Add node.js version 26 in testing

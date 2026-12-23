@@ -9,7 +9,7 @@
 
 [![NPM](https://nodei.co/npm/iobroker.cloudflare.png?downloads=true)](https://nodei.co/npm/iobroker.cloudflare/)
 
-**Tests:** ![Test and Release](https://github.com/Marco15453/ioBroker.cloudflare/workflows/Test%20and%20Release/badge.svg)
+**Tests:** ![Test and Release](https://github.com/IfNotPetya/ioBroker.cloudflare/workflows/Test%20and%20Release/badge.svg)
 
 ## Cloudflare Adapter for ioBroker
 Automatically updates the registered domain name at Cloudflare with your public IP address for your ioBroker. Dynamic DNS
@@ -19,6 +19,11 @@ Automatically updates the registered domain name at Cloudflare with your public 
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 1.2.18 (2026-12-15)
+* Added Sponserships
+* Fixed Wrong Repository URLs
+* Fixed errors
+
 ### 1.2.17 (2026-12-07)
 * Fixed issues with workflow and issues detexcted by ioBroker-Bot
 * Updated Packages
@@ -35,15 +40,10 @@ Automatically updates the registered domain name at Cloudflare with your public 
 ### 1.2.14 (2026-09-18)
 * Fixed workflow issues
 
-### 1.2.13 (2026-09-18)
-* Fixed some issues with npm
-* Fixed S5004
-* Converted Translations
-
 ## License
 MIT License
 
-Copyright (c) 2025-2026 Marco15453 <contact@marco15453.dev>
+Copyright (c) 2025-2026 IfNotPetya <contact@marco15453.dev>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

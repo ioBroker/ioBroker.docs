@@ -33,7 +33,7 @@ Adapters can bring widgets as *web components* (the same ones vis-2 and other vi
 ![Alarm panel of home-guard and weather widget of openmeteo-notify as Lovelace cards](../de/media/web-components.png)
 
 * In the card picker every web component of the installed adapters has an entry of its own (`ioBroker: <name>`). Pick it, and set it up in the card editor: the settings are the ones of the component, with the same lists and fields as in vis-2.
-* The height follows the content; `height: 500` fixes it.
+* The height follows the content; `height: 500` fixes it. A component whose manifest has `size.autoHeight` gets `autoHeight = true` and shows itself in its natural height, so the card grows when a section is opened and shrinks back.
 * The card uses the connection Lovelace has anyway, with the rights of the logged-in user - no second connection to the web adapter.
 
 ```yaml

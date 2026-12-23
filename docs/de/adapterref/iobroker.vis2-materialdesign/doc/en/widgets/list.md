@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/list.md
 title: Liste
-hash: pnP69tGFNmhksk6YCWkT8IYPLe9NWOGNLHjImK0fAl4=
+hash: D+/OgYdDC/YSBduNVrcHSdc7bhOz/F975MqbSHBVOHo=
 ---
 # Liste
 
@@ -71,6 +71,16 @@ Mit dem `JSON string` Die Methode speichert den Zustand als ein Array von Objekt
 | `buttonLink`                       | Link zum Button: URL              |
 
 Schlüssel, die man liegen lässt, bleiben leer; ohne `text` Eine Zeile lautet: `Item n` Alles über 100 Einträge hinaus wird abgeschnitten, und ungültiges JSON zeigt anstelle der Liste eine rote Fehlerzeile an.
+
+**Voreinstellungen** (siehe [Eine Voreinstellung verwenden](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** - zurück zu den Standardeinstellungen: Zeilen ohne Rahmen.
+- **Card** - die Zeilen auf einer erhöhten Karte.
+- **Outlined** - die Zeilen in einem dünnen Rahmen.
+- **Compact** - Zeilen mit 40 px Höhe, für lange Listen.
+- **Roomy** - Zeilen mit 64 px Höhe, einfach zu antippen.
+
+Solange keine Zeile eine eigene Bezeichnung hat, zeigt die Vorschau drei Beispielzeilen. Eine Liste aus JSON zeigt an, was der Datenpunkt enthält.
 
 ## Designstil
 

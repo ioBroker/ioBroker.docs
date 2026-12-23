@@ -1,5 +1,5 @@
 ---
-chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"}}}
+chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"},"de/adapterref/iobroker.openepaperlink/13-examples.md":{"title":{"de":"Beispiele"},"content":"de/adapterref/iobroker.openepaperlink/13-examples.md"},"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md":{"title":{"de":"Tasten und LED"},"content":"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md"},"de/adapterref/iobroker.openepaperlink/15-pages.md":{"title":{"de":"Seiten"},"content":"de/adapterref/iobroker.openepaperlink/15-pages.md"},"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md":{"title":{"de":"Hinweis, Blockly und Etikettbild"},"content":"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md"}}}
 ---
 # Etiketten
 
@@ -70,21 +70,60 @@ ein Layout zuweist und danach ein Auslöser kommt (Änderung, Takt) oder du **Pr
 | **Im Takt** | **Zeitplan** "Alle n Minuten" mit **Takt (min)** oder "Cron-Ausdruck" (`Minute Stunde Tag Monat Wochentag`, zum Beispiel `*/15 6-22 * * *`). Gesendet wird nur, wenn sich das Ergebnis geändert hat. |
 | **Nur per Befehl** | Nur über **Probe senden**, den Editor, den Datenpunkt `cmd.send` oder ein Skript. |
 
-Enthält das Layout eine Kurve, zeichnet der Adapter sie bei "Bei Änderung" und "Im Takt" zusätzlich im Takt ihrer
-Zeitabschnitte neu (nicht öfter als der Mindestabstand); gesendet wird nur, wenn sich das Bild geändert hat.
+Enthält das Layout eine Kurve, wird sie bei jeder Sendung mit den aktuellen Daten gezeichnet.
+
+- **Bei Änderung:** Der Adapter zeichnet die Kurve zusätzlich im Takt ihrer Zeitabschnitte neu, damit sie auch ohne
+  neue Werte weiterläuft. Ein Zeitabschnitt ist die Dauer der Kurve geteilt durch ihre Breite in Pixeln, bei 24 Stunden
+  auf 250 Pixeln also etwa 6 Minuten, nicht öfter als der Mindestabstand. Gesendet wird nur, wenn sich das Bild
+  geändert hat.
+- **Im Takt:** Die Kurve löst keine eigenen Sendungen aus. Sie läuft mit dem Takt weiter.
 
 Für "Bei Änderung" und "Im Takt" gibt es zusätzlich:
 
-- **Mindestabstand (min):** leer = Wert der Instanz (Reiter **Schutzgrenzen**); nur längere Werte wirken.
+- **Mindestabstand (min):** leer = Wert der Instanz (Reiter **Schutzgrenzen**); nur längere Werte wirken. Er gilt
+  auch für den Takt: Takt 15 mit Mindestabstand 20 sendet höchstens alle 20 Minuten.
 - **Höchstens pro Tag:** eigene Tagesgrenze dieses Etiketts; nur Werte unter dem Instanzwert wirken.
 - **Ruhezeit (keine automatischen Sendungen, danach nachgeholt):** von HH:MM bis HH:MM.
 - **Uhrzeit allein löst aus:** Ohne diesen Haken sendet der Adapter nicht, wenn sich im Layout nur eine Uhrzeit oder ein
-  Datum geändert hat (spart Batterie). Mit dem Haken zählt auch das als Änderung.
+  Datum geändert hat (spart Batterie). Mit dem Haken zählt auch das als Änderung: Steht eine Uhrzeit im Layout, geht
+  dann jede Sendung des Takts hinaus, auch wenn sich sonst nichts geändert hat.
+
+Unter den Feldern steht, wie oft das Etikett höchstens automatisch sendet: der Takt oder die Änderungen, angehoben
+durch den Mindestabstand, der wirklich gilt (Instanz, Schlafzeit des AP oder Etikett). Bei "Bei Änderung" mit Kurve
+steht dort auch, wie oft die Kurve neu zeichnet. Bei **Höchstens pro Tag** steht, wie viele Sendungen heute automatisch
+waren und wie viele von Hand (Probe, Editor, Befehl). Beide zählen zur Tagesgrenze. Hat `content.sendsTodayAuto` noch keinen
+Wert von heute (etwa direkt nach dem Update auf 0.8.0), steht dort nur die Summe mit dem Hinweis "noch nicht gezählt".
 
 ### Etikett-Einstellungen und Befehle
 
 Unter der Zuweisung stehen die Einstellungen des Etiketts am AP: **Drehung**, **Aktualisierungsart** (Standard, Immer
 voll, Schnell ohne Rot, Schnell) und **Invertieren**. **Etikett-Einstellungen speichern** schreibt sie an den AP.
+
+### Tasten und LED
+
+Hat das Etikett Tasten oder eine LED, zeigt der Dialog dafür eigene Abschnitte, siehe [Tasten und LED](/#/docs/adapterref/iobroker.openepaperlink/14-buttons-and-led.md). Jeder hat
+einen eigenen Knopf zum Speichern.
+
+### Seiten
+
+Unter dem Layout richtet der Abschnitt **Seiten** weitere Layouts für dasselbe Etikett ein, die per Taste, Zeitplan oder Bedingung
+wechseln (ab 0.10.0), siehe [Seiten](/#/docs/adapterref/iobroker.openepaperlink/15-pages.md). Jeder Seitenwechsel ist eine Sendung.
+
+### Etikett gedreht montieren
+
+- **Auf dem Kopf (180°):** **Drehung** auf 180° stellen. Das zugewiesene Layout bleibt gleich.
+- **Um 90° gedreht (hochkant statt quer oder umgekehrt):** ein Layout zuweisen, bei dem Breite und Höhe getauscht sind, zum
+  Beispiel 128x296 für ein Etikett mit 296x128. Vorlagen dafür gibt es in der
+  [Bibliothek](/#/docs/adapterref/iobroker.openepaperlink/05-layout-editor.md#bibliothek) mit **Montage: um 90° gedreht**. Statt **Drehung** steht dann im
+  Etikett-Dialog **Montagerichtung**: "Gegen den Uhrzeigersinn (rechte Kante oben)" oder "Im Uhrzeigersinn (linke Kante
+  oben)". Gemeint ist die Kante, die oben liegt, wenn das Etikett hängt. Steht das Bild auf dem Kopf, die andere Richtung
+  wählen.
+
+Ein gedrehtes Layout geht immer als Bild an das Etikett. Nach einer Änderung von Drehung oder Montagerichtung sendet der
+Adapter ein Bild einmal neu, höchstens dreimal am Tag. Diese Sendung zählt wie ein Befehl: Sie steht in der Zahl des Tages,
+geht aber auch in der Ruhezeit des Etiketts und über der Tagesgrenze hinaus. Das gilt auch, wenn ein anderes Programm ein Bild
+mit anderer Drehung an ein Etikett schickt, dem ein Layout zugewiesen ist: Der Adapter ersetzt es durch sein Bild. 90° und
+270° als Drehung nimmt der Adapter nur bei quadratischen Etiketten an, bei allen anderen zerstört der AP damit das Bild.
 
 **Befehle** erreichen das Etikett beim nächsten Check-in: **Neu zeichnen**, **Warteschlange leeren**, **Tiefschlaf** und
 **Einstellungen zurücksetzen** (mit Rückfrage). **Neustart** und **Kanal suchen** gibt es nur, wenn das Etikett mit einem
@@ -99,11 +138,14 @@ Jede Übertragung kostet Batterie. Für automatische Sendungen (Auslöser "Bei �
 - Kein Bild wird zweimal gesendet: Gleicher Inhalt, keine Sendung.
 - **Sammelpause:** mehrere Änderungen kurz hintereinander werden zu einer Sendung.
 - **Mindestabstand:** höchstens eine Sendung je Abstand. Vorgabe 0 = die längste Schlafzeit, die am AP eingestellt
-  ist. Kürzer bringt nichts: Das Etikett holt höchstens einmal je Check-in.
+  ist; steht sie am AP auf 0, ist es 1 Minute. Kürzer bringt nichts: Das Etikett holt höchstens einmal je Check-in.
 - **Ruhezeit** je Etikett und die Zeit "Keine Updates zwischen" des AP: keine Sendungen, danach nachgeholt.
 - **Tagesgrenze:** höchstens 48 Sendungen je Etikett und Tag (Instanzeinstellung). Jede Sendung zählt, auch Probe,
-  Editor und Befehl. An der Grenze stoppen bis Mitternacht die automatischen Sendungen; `cmd.send` sendet dann nur noch
-  neuen Inhalt.
+  Editor und Befehl (`content.sendsToday`, davon automatisch: `content.sendsTodayAuto`). An der Grenze stoppen bis Mitternacht die automatischen Sendungen; `cmd.send` sendet dann nur noch
+  neuen Inhalt. Nach einem Tastendruck gehen darüber noch bis zu 20 Bilder hinaus (`content.sendsTodayPress`).
+
+Ein [Tastendruck](/#/docs/adapterref/iobroker.openepaperlink/14-buttons-and-led.md#das-bild-nach-dem-druck) zählt nicht als automatische Sendung: Mindestabstand und Ruhezeit
+bremsen sein Bild nicht.
 
 Für alle Sendungen gilt: Solange eine Übertragung offen ist, sendet der Adapter nicht; er hebt das neueste Ergebnis auf
 und sendet es danach.
@@ -116,6 +158,8 @@ und sendet es danach.
 |---|---|---|
 | Mindestabstand automatischer Sendungen (min, 0 = längste Schlafzeit laut AP) | 0 | siehe oben |
 | Sendungen je Etikett und Tag | 48 | Tagesgrenze |
+| Bilder je Etikett und Tag nach einem Tastendruck, über der Tagesgrenze (0 = keine) | 20 | siehe [Tasten und LED](/#/docs/adapterref/iobroker.openepaperlink/14-buttons-and-led.md#das-bild-nach-dem-druck) |
+| Hinweise je Etikett und Tag (0 = keine) | 10 | siehe [Hinweis](/#/docs/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md#grenzen) (ab 0.10.0) |
 | Layout als JSON höchstens (Bytes) | 32768 | Darüber geht das Layout als Bild. |
 | Layout als JSON höchstens (Elemente) | 1200 | Darüber geht das Layout als Bild. |
 | Geschätzte Renderzeit am AP höchstens (s) | 4,8 | Darüber geht das Layout als Bild. |

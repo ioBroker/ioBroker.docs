@@ -113,12 +113,14 @@ https://www.iobroker.com/docs/dev/adapterdev.md
 https://www.iobroker.com/docs/dev/adapterdocs.md
 https://www.iobroker.com/docs/dev/adapterdocstyleguide.md
 https://www.iobroker.com/docs/dev/adapterdoctemplate.md
+https://www.iobroker.com/docs/dev/adapterhealth.md
 https://www.iobroker.com/docs/dev/adapterhelp.md
 https://www.iobroker.com/docs/dev/adapterjsonconfig.md
 https://www.iobroker.com/docs/dev/adapternpm.md
 https://www.iobroker.com/docs/dev/adapterpublish.md
 https://www.iobroker.com/docs/dev/adapterref.md
 https://www.iobroker.com/docs/dev/adaptersecurity.md
+https://www.iobroker.com/docs/dev/adapterstateusages.md
 https://www.iobroker.com/docs/dev/adaptertemplate.md
 https://www.iobroker.com/docs/dev/adaptertesting.md
 https://www.iobroker.com/docs/dev/adaptertranslate.md
@@ -267,6 +269,7 @@ https://www.iobroker.com/adapters/apsystems-ez1
 https://www.iobroker.com/adapters/aquaclean-bridge
 https://www.iobroker.com/adapters/artnet
 https://www.iobroker.com/adapters/artnet-recorder
+https://www.iobroker.com/adapters/arylic
 https://www.iobroker.com/adapters/assistant
 https://www.iobroker.com/adapters/assistant-satellite
 https://www.iobroker.com/adapters/asterisk
@@ -303,6 +306,7 @@ https://www.iobroker.com/adapters/blebox
 https://www.iobroker.com/adapters/blink
 https://www.iobroker.com/adapters/bluelink
 https://www.iobroker.com/adapters/bluesound
+https://www.iobroker.com/adapters/bluetooth-player
 https://www.iobroker.com/adapters/bluetti
 https://www.iobroker.com/adapters/blustream-acm
 https://www.iobroker.com/adapters/blustream-mfp
@@ -625,6 +629,7 @@ https://www.iobroker.com/adapters/luxtronik1
 https://www.iobroker.com/adapters/luxtronik2
 https://www.iobroker.com/adapters/luxtronik2-controller
 https://www.iobroker.com/adapters/mach
+https://www.iobroker.com/adapters/maro
 https://www.iobroker.com/adapters/material
 https://www.iobroker.com/adapters/matrix-org
 https://www.iobroker.com/adapters/matter
@@ -751,10 +756,12 @@ https://www.iobroker.com/adapters/openmediavault
 https://www.iobroker.com/adapters/openmeteo-notify
 https://www.iobroker.com/adapters/opensmartcity
 https://www.iobroker.com/adapters/opentherm
+https://www.iobroker.com/adapters/openwa
 https://www.iobroker.com/adapters/openwb2
 https://www.iobroker.com/adapters/openweathermap
 https://www.iobroker.com/adapters/operating-hours
 https://www.iobroker.com/adapters/opi
+https://www.iobroker.com/adapters/opnsense
 https://www.iobroker.com/adapters/oppoplayer
 https://www.iobroker.com/adapters/ortsnetz-auslastung
 https://www.iobroker.com/adapters/otlp
@@ -770,10 +777,12 @@ https://www.iobroker.com/adapters/parcel
 https://www.iobroker.com/adapters/parcelapp
 https://www.iobroker.com/adapters/parser
 https://www.iobroker.com/adapters/pegelalarm
+https://www.iobroker.com/adapters/pfsense
 https://www.iobroker.com/adapters/ph803w
 https://www.iobroker.com/adapters/phantomjs
 https://www.iobroker.com/adapters/philips-air
 https://www.iobroker.com/adapters/philips-air-cloud
+https://www.iobroker.com/adapters/philips-hue
 https://www.iobroker.com/adapters/philips-tv
 https://www.iobroker.com/adapters/pi-agent
 https://www.iobroker.com/adapters/pi-hole
@@ -816,6 +825,7 @@ https://www.iobroker.com/adapters/radar2
 https://www.iobroker.com/adapters/radiohead
 https://www.iobroker.com/adapters/rainbird
 https://www.iobroker.com/adapters/rct
+https://www.iobroker.com/adapters/recorder
 https://www.iobroker.com/adapters/refoss
 https://www.iobroker.com/adapters/remeha-home
 https://www.iobroker.com/adapters/remko
@@ -880,6 +890,7 @@ https://www.iobroker.com/adapters/signifylights
 https://www.iobroker.com/adapters/siku
 https://www.iobroker.com/adapters/simple-api
 https://www.iobroker.com/adapters/simple-proxy-manager
+https://www.iobroker.com/adapters/sip-phone
 https://www.iobroker.com/adapters/skiinfo
 https://www.iobroker.com/adapters/skoda-order-status
 https://www.iobroker.com/adapters/skoda-public-api
@@ -937,6 +948,7 @@ https://www.iobroker.com/adapters/sun2000
 https://www.iobroker.com/adapters/sun2000-modbus
 https://www.iobroker.com/adapters/sunenergyxt500
 https://www.iobroker.com/adapters/sungrow-local
+https://www.iobroker.com/adapters/sungrow-wifi-v31-local
 https://www.iobroker.com/adapters/sunseeker
 https://www.iobroker.com/adapters/sureflap
 https://www.iobroker.com/adapters/suru-watermonitor
@@ -978,6 +990,7 @@ https://www.iobroker.com/adapters/tradfri
 https://www.iobroker.com/adapters/trashschedule
 https://www.iobroker.com/adapters/trivum
 https://www.iobroker.com/adapters/tronity
+https://www.iobroker.com/adapters/ts-presence
 https://www.iobroker.com/adapters/tunnelbroker-endpoint-updater
 https://www.iobroker.com/adapters/tuya
 https://www.iobroker.com/adapters/tvprogram
@@ -1070,8 +1083,10 @@ https://www.iobroker.com/adapters/waipu
 https://www.iobroker.com/adapters/wallpanel
 https://www.iobroker.com/adapters/wamo
 https://www.iobroker.com/adapters/warp
+https://www.iobroker.com/adapters/wastemanager
 https://www.iobroker.com/adapters/waterkotte-easycon
 https://www.iobroker.com/adapters/wattcycle
+https://www.iobroker.com/adapters/weather-insights
 https://www.iobroker.com/adapters/weather-warnings
 https://www.iobroker.com/adapters/weatherflow-tempest-api
 https://www.iobroker.com/adapters/weatherflow_udp
@@ -1090,6 +1105,7 @@ https://www.iobroker.com/adapters/whatsapp-cmb
 https://www.iobroker.com/adapters/wiegand-tcpip
 https://www.iobroker.com/adapters/wiffi-wz
 https://www.iobroker.com/adapters/wifilight
+https://www.iobroker.com/adapters/wifiwhirl
 https://www.iobroker.com/adapters/wiim
 https://www.iobroker.com/adapters/winctrl
 https://www.iobroker.com/adapters/wiobrowser

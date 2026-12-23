@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis-2-widgets-eusec/README.md
 title: ioBroker.vis-2-widgets-eusec
-hash: X0aviBcthaKtgyKINA99ADV2wHa9JEbF2gYnwgLlwnU=
+hash: g7LufeLMWtlmUHXgu5hkqurhvjpcsP3dEMazvQu5sGM=
 ---
 ![Логотип](../../../en/adapterref/iobroker.vis-2-widgets-eusec/admin/vis-2-widgets-eusec.png)
 
@@ -20,6 +20,8 @@ hash: X0aviBcthaKtgyKINA99ADV2wHa9JEbF2gYnwgLlwnU=
 - **Снимок** : последнее изображение с камеры и её возраст. Одно касание открывает прямую трансляцию.
 
 Диалоговое окно события и снимок экрана получают свой заголовок, размер, цвета и шрифт из группы атрибутов "Диалог".
+
+eusec предлагает все четыре слота предустановок камеры, в том числе пустые, и не сообщает, какой слот содержит позицию. Поэтому каждый виджет показывает четыре кнопки предустановок; отключите неиспользуемые с помощью атрибутов Show "Preset 1" - Show "Preset 4".
 
 В каждом виджете выберите камеру (`eusec.0.<station>.cameras.<camera>`) в качестве "Camera"; все состояния берутся из неё.
 
@@ -55,6 +57,13 @@ hash: X0aviBcthaKtgyKINA99ADV2wHa9JEbF2gYnwgLlwnU=
     ### **WORK IN PROGRESS**
 -->
 
+### 1.2.0 (2026-12-16)
+
+- (typhosj) New attributes Show "Preset 1" to Show "Preset 4": switch off the button of a preset slot. The widgets showed a button for each of the four slots eusec offers, also for empty ones, because nobody reports which slot holds a position (reported in the forum)
+- (typhosj) The three widgets show an icon in the widget palette of the editor. They had none
+- (typhosj) The tooltip in the widget palette describes what each widget does
+- (typhosj) A newly placed live or snapshot widget starts at 320 × 180 px, the 16:9 of a camera picture
+
 ### 1.1.0 (2026-12-10)
 
 - (typhosj) The object dialog of the "Camera" attribute lists the cameras. It offered only channels, but eusec creates each camera as a device, so no camera could be picked (reported in the forum)
@@ -85,10 +94,6 @@ hash: X0aviBcthaKtgyKINA99ADV2wHa9JEbF2gYnwgLlwnU=
 
 - (typhosj) The widgets are translated into all eleven languages of ioBroker
 - (typhosj) The keyboard focus stays inside the livestream dialog while it is open
-
-### 0.1.0 (2026-10-13)
-
-- (typhosj) Initial version: live player, event popup and snapshot widget
 
 ## License
 

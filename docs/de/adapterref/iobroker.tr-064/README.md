@@ -3,11 +3,11 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.tr-064/README.md
 title: ioBroker.tr-064
-hash: ejCQ+9Mab5MQptknWCwcF0efzD8MCU5fHndvHQYSt4g=
+hash: NfLxRjqlnjDmrgV5JgwZvrR08RlG/43EFcuudsGFFlw=
 ---
 ![Anzahl der Installationen](https://iobroker.live/badges/tr-064-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.tr-064.svg)
-![Testen und Release](https://github.com/iobroker-community-adapters/iobroker.tr-064/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/iobroker-community-adapters/iobroker.tr-064/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/tr-064/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.tr-064.svg)
 
@@ -96,6 +96,7 @@ Der Reiter „Personen“ zeigt Personen anstelle einzelner Geräte an. Jede Zei
 | `persons.<name>.history`                                             | Die letzten Einträge als JSON, die neuesten zuerst: `[{"ts": 1791799596991, "present": false}]`                     |
 | `present`, `allPresent`                                              | Alle sind zu Hause                                                                                                  |
 | `presentCount`, `absentCount`, `presentNames`, `absentNames`, `json` | Wer ist zu Hause und wer nicht?                                                                                     |
+| `presentNamesAll`                                                    | die anwesenden Personen sowie die Namen der aktiven Gerätegäste (Option "Gäste erkennen")                           |
 | `groups.<group>.*`                                                   | Gleiches gilt wie oben für die Personen einer Gruppe                                                                |
 | `guests.present`, `count`, `names`, `json`                           | aktive Geräte des Gastnetzwerks (Option "Gäste erkennen")                                                           |
 | `unknown.present`, `count`, `names`, `json`                          | Aktive Geräte, die weder unter „Geräte“ noch unter „Personen“ aufgeführt sind (Option „Unbekannte Geräte erkennen“) |
@@ -213,6 +214,32 @@ Eine detaillierte Beschreibung der Aktionen und Parameter von TAM finden Sie hie
 
 `sendTo('tr-064.0', 'help', {})` Antworten `{ help, commands }`: eine Beschreibung aller Nachrichten (`presence`, `discovery`, `mesh`, `guestWlan`, `setHostName`, ...) und der zu schaltenden Zustände, geschrieben für KI-Agenten (z. B. ioBroker.pi-agent) und Skriptautoren; `commands` listet jede Nachricht auf `write: true` Wenn es etwas ändert.
 
+### Systemzustand von Admin
+
+Der Adapter beantwortet die Nachricht `getHealth` (`common.supportedMessages.health`). Admin fragt sie bei seiner Prüfung des Systemzustands ab und zeigt die Ergebnisse auf der Seite "Systemzustand" an; ein Fehler wird außerdem als ioBroker-Benachrichtigung gemeldet. Die Antwort enthält nur das, was Admin nicht selbst sehen kann, und wird aus den Informationen erstellt, die der Adapter bereits kennt, ohne eine Anfrage an die FRITZ!Box. Antwortet die FRITZ!Box nicht (`info.connection`), meldet Admin dies; solange sie nicht antwortet, werden nur die Anmeldeergebnisse angegeben. Ein Ergebnis verschwindet, sobald der Zustand nicht mehr besteht. Geräte und Personen werden anhand ihrer Namen in der Konfiguration benannt, niemals anhand von MAC- oder IP-Adresse.
+
+| Überprüfen              | Schwere | Bereich       | Wann                                                                                                                                                                                                        |
+| ----------------------- | ------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `credentialsInvalid`    | Fehler  | Konfiguration | das gespeicherte Passwort kann nicht entschlüsselt werden, oder das Benutzerkonto von `Settings` -> `Credentials` kann nicht gelesen werden oder hat kein Passwort: Der Adapter stellt keine Verbindung her |
+| `loginRejected`         | Fehler  | Betrieb       | die FRITZ!Box lehnt Benutzer und Passwort ab (auch ein Benutzer ohne jegliche Rechte oder gesperrte Anmeldungen nach fehlgeschlagenen Versuchen)                                                            |
+| `settingsRightMissing`  | Fehler  | Konfiguration | der FRITZ!Box-Benutzer hat nicht das Recht "FRITZ!Box-Einstellungen", aber Geräte, Personen, Gäste, unbekannte Geräte oder das Ereignisprotokoll sind eingerichtet                                          |
+| `callMonitorPortClosed` | Fehler  | Konfiguration | der Anrufmonitor ist eingeschaltet, aber die FRITZ!Box verweigert Port 1012, und seit dem Start wurde keine Verbindung hergestellt: Wählen Sie `#96*5*`                                                     |
+| `hostListMissing`       | Warnung | Konfiguration | die FRITZ!Box liefert keine Host-Liste, aber Personen mit IP-Adressen oder Host-Namen, Gäste oder unbekannte Geräte sind eingerichtet                                                                       |
+| `personHostNameUnknown` | Warnung | Konfiguration | die FRITZ!Box hat kein Gerät mit einem der Host-Namen einer Person (ein Ergebnis pro Person)                                                                                                                |
+| `deviceUnknown`         | Warnung | Konfiguration | keine der MAC-Adressen eines Geräts im Reiter "Geräte" befindet sich in der Host-Liste der FRITZ!Box (ein Ergebnis pro Gerät; nur bei einer Host-Liste der letzten Stunde)                                  |
+| `callListUnreadable`    | Warnung | Betrieb       | die Anrufliste konnte 3-mal hintereinander nicht gelesen werden                                                                                                                                             |
+| `meshUnreadable`        | Warnung | Betrieb       | die Mesh-Liste konnte 3-mal hintereinander nicht gelesen werden (nicht bei einer FRITZ!Box ohne Mesh-Liste)                                                                                                 |
+| `deviceLogUnreadable`   | Warnung | Betrieb       | das Ereignisprotokoll ist eingeschaltet, konnte aber 3-mal hintereinander nicht gelesen werden                                                                                                              |
+| `upnpStatusOff`         | Hinweis | Konfiguration | die FRITZ!Box bietet keinen UPnP-Status an, externe IP-Adressen und WAN-Datenverkehr fehlen: Aktivieren Sie "Statusinformationen über UPnP übertragen" in der FRITZ!Box                                     |
+| `firmwareUpdate`        | Hinweis | Geräte        | ein neues FRITZ!OS ist verfügbar (wird stündlich geprüft)                                                                                                                                                   |
+| `servicesUnavailable`   | Hinweis | Geräte        | die FRITZ!Box hat die Beschreibung eines Dienstes nicht geliefert (z. B. bei einer FRITZ!OS-Labor-Version), dessen Funktionen fehlen                                                                        |
+
+Mehr als 5 Personen oder Geräte mit demselben Ergebnis werden als ein Ergebnis mit ihrer Anzahl gemeldet.
+
+```javascript
+sendTo('tr-064.0', 'getHealth', { lang: 'en' }, findings => log(JSON.stringify(findings)));
+```
+
 ### Schalten Sie den Anrufmonitor ein.
 
 Bevor Sie den Anrufmonitor verwenden können, müssen Sie ihn in der AVM Fritz!Box aktivieren. Um den Anrufmonitor zu aktivieren, wählen Sie `#96*5*` auf einem angeschlossenen Telefon. Die Fritz!Box öffnet dann den TCP/IP-Port 1012. Um den Port zu schließen, wählen Sie `#96*4*` Die
@@ -240,6 +267,10 @@ Wenn Sie vom Adapter tr-064-community wechseln, können Sie die vollständige Ge
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 5.7.0 (2026-12-19)
+* (@GermanBluefox) Added: state presence.presentNamesAll with the present persons and the active guest devices (#828)
+* (@GermanBluefox) Added: the message "getHealth": the system health of admin shows when the FRITZ!Box refuses the login, the user lacks the right "FRITZ!Box Settings", the call monitor is not enabled (`#96*5*`), devices or host names of persons are unknown to the FRITZ!Box, a list cannot be read or a new FRITZ!OS is available (common.supportedMessages.health)
+
 ### 5.6.0 (2026-12-12)
 * (@Brainbug01) Added: user and password can be selected from the central credential storage of the admin (`Settings` -> `Credentials`) (#819)
 * (@EvilEls) Fixed: with the call lists switched off, a call of the call monitor crashed the adapter when the stored call lists of an older version had no ports (#821)
@@ -257,9 +288,6 @@ Wenn Sie vom Adapter tr-064-community wechseln, können Sie die vollständige Ge
 
 ### 5.4.0 (2026-11-08)
 * (GermanBluefox) Added web components for Aura and other hosts (`common.webComponents`): FRITZ!Box, mesh topology, presence, person and Wi-Fi QR code
-
-### 5.3.2 (2026-11-04)
-* (GermanBluefox) Widget "FRITZ!Box Presence" in the mode "Devices" shows the devices again instead of "0 of 0": the object of a device below `devices` is a state, not a channel (#777)
 
 ## License
 The MIT License (MIT)

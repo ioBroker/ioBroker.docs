@@ -47,6 +47,15 @@ language, so the screenshots are German.
 - **use rules of the text** – the thumb label reuses the replacement texts of the value caption; without it, it always shows the bare number.
 - Thumb size, background, font color, font and font size follow. Without a font color the text takes the color that reads best on the thumb background.
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: small knob, value next to the bar.
+- **Large knob** – bigger knob, easier to hit on a touch screen.
+- **Value on the knob** – the value sits on the knob instead of next to the bar; needs some room above the bar.
+- **Bar only** – no value next to the bar; the bar gets the room.
+
+The preview shows 40 % of the range while the datapoint has no value.
+
 ## Read only, locking and PIN
 
 **Read only** can be bound to a state: the checkbox next to it and vis-2's binding symbol switch the field to a binding. `{0_userdata.0.automatik}` blocks the widget while the state is on; `{a:0_userdata.0.automatik;!a}` inverts that and blocks it while the state is off. A bound string `true` or `1` counts as on. Only the binding is new; the slider shows no lock icon while read-only. Read only always wins over the lock: a read-only widget reacts to nothing and opens no PIN pad. Autofill ticks the box only for a non-writable object and never overwrites a binding.

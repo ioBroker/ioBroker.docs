@@ -270,7 +270,7 @@ Die Fehlermeldung über Sentry ist ab Werk aktiv; was sie sendet und wie man sie
     ### **WORK IN PROGRESS**
 -->
 
-### 2.0.0 (2026-11-20)
+### 2.0.0 (2026-11-20) — stable
 
 - New: Two new options decide whether a vanished datapoint you record is deleted and whether its recorded data goes too.
 - Changed: The bridge now answers only clients in its own networks, with a chosen address only those in that network.

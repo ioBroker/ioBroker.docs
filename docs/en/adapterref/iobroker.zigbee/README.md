@@ -163,6 +163,7 @@ Other topics related to this adapter are also documented in the associated [wiki
 
 ## Changelog
 ### **WORK IN PROGRESS**
+* (ray87) Fix adapter crash when device_query or a composite state is written without a `from` (e.g. via `iobroker state set`)
 
 ### 3.6.3 (2026-12-07)
 * (asgothian) Fix crash at startup

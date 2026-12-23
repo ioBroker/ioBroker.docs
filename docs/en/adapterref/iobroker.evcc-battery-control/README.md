@@ -9,6 +9,9 @@
 
 **Tests:** ![Test and Release](https://github.com/Schimi1983/ioBroker.evcc-battery-control/workflows/Test%20and%20Release/badge.svg)
 
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Schimi1983)
+[![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
+
 **🇩🇪 German manual: [doc/de/README.md](https://github.com/Schimi1983/ioBroker.evcc-battery-control/blob/main/doc/de/README.md)**
 
 Connects your home batteries with [evcc](https://evcc.io) and keeps the power at your grid meter at **0 W**: when the house draws power from the grid, the batteries discharge; when your solar system feeds into the grid, they charge. Works with one or several batteries, also of different makes. evcc decides what the batteries should do (e.g. charge cheaply from the grid at night, don't discharge while the car charges fast). Without evcc the adapter does plain zero feed-in.
@@ -23,8 +26,8 @@ Connects your home batteries with [evcc](https://evcc.io) and keeps the power at
 
 - A **grid meter** in ioBroker that shows the power at the house connection in watts: **positive = drawing from the grid, negative = feeding in** – e.g. a Shelly 3EM, a Tibber Pulse (local) or a reading head on the electricity meter (smartmeter adapter).
 - One or more **batteries whose power can be set in ioBroker**, for example:
-    - **Zendure** (SolarFlow 2400 AC / AC+, 800 Pro, Hyper 2000 …) with Zendure's official local MQTT connection: switch it on in the Zendure app and let it point to an MQTT broker in ioBroker (e.g. the MQTT adapter as server). No cloud, no Zendure account. Zendure can change this interface with a firmware update.
-    - a battery that **another adapter** already integrates: zendure-solarflow, victron-gx or Fronius GEN24 via the modbus adapter,
+    - **Zendure** (SolarFlow 2400 AC / AC+, 800 Pro, Hyper 2000 …) with Zendure's official local MQTT connection: switch it on in the Zendure app and let it point to an MQTT broker in ioBroker (e.g. the MQTT adapter as server). No cloud, no Zendure account. Zendure can change this interface with a firmware update. If the log reports missing command topics (e.g. `Zendure/select/<serial>/acMode/set`), enter them in the MQTT instance under "Create topics at start".
+    - a battery that **another adapter** already integrates: zendure-solarflow, victron-gx, Fronius GEN24 or Marstek Venus via the modbus adapter,
     - **any other battery** whose state of charge you can read and whose power you can set in ioBroker.
 - Optional: **evcc** connected to ioBroker via MQTT.
 
@@ -49,23 +52,24 @@ One entry per battery – create it with **+**:
    | Zendure via adapter **zendure-solarflow** | the device from the list; switch off that adapter's own automation for the device |
    | Victron GX via adapter **victron-gx** | the device from the list; ESS mode 3 (external control), "Modbus control" on in victron-gx; single-phase systems |
    | Fronius GEN24 via the **modbus** adapter | the device from the list; storage control enabled, Fronius GEN24 template of the modbus adapter, `StorCtl_Mod` = 3; evcc must not control this battery. The SunSpec scale factors (`…_SF` registers) are applied automatically if they are polled, so no factor needs to be entered in the modbus adapter |
+   | Marstek Venus via the **modbus** adapter (untested) | the device from the list. Only one program should access the Marstek via Modbus at a time (e.g. not evcc or a script as well). In the modbus adapter: registers 42000, 42010, 42020, 42021 (writable) and the state of charge – 34002 for generation 3 (Venus E 3.0), 32104 for Venus E / E Gen 2.0 / Venus C and for Venus A / Venus D; optionally the power (30006 for Venus E 3.0, A and D, otherwise 32202). They are found by their address. While the control runs, the adapter takes over the battery (RS485 control, force mode); when you switch the control off, the battery goes back to its own mode. evcc must not control this battery |
    | Other – choose data points yourself | the data points, see [Own data points](#own-data-points) |
-   | Regulates itself (only observe) | a battery that its own inverter already controls, e.g. Fronius GEN24 with BYD controlled by evcc; see [Battery that regulates itself](#battery-that-regulates-itself) |
+   | Regulates itself - only observe | a battery that its own inverter already controls, e.g. Fronius GEN24 with BYD controlled by evcc; see [Battery that regulates itself](#battery-that-regulates-itself) |
 
    With a device from a list, data points, sign and units are filled in for you. The adapter templates are marked *untested* until a user with the device has confirmed them.
 3. **Power and capacity:** maximum charge/discharge power (Zendure: 0 = what the device can do), **capacity** (usable, e.g. `8.04` kWh – comma or point), and for all except Zendure **min./max. charge** in %.
 4. **Priority** (only with several batteries): batteries with *first* take the power first, the next ones only get what is left – e.g. when the first one is full or empty. All the same = balanced by state of charge.
-5. **Control this battery:** untick to leave a battery alone (e.g. for maintenance) – the entry stays.
+5. **Include this battery:** untick to leave a battery out (e.g. for maintenance) – the entry stays.
 
 > Coming from 0.4.x? Your entries from the old tabs "Zendure" and "Other batteries" are moved to "Batteries" automatically at the first start – names and values stay the same.
 
 #### Zendure
 
-- **IP address** (recommended): the adapter then respects a charge power you lowered in the Zendure app (the device does not report it via MQTT) and checks directly at the device that smartMode stays on. If the log reports HTTP 404, the device has no local interface – leave the field empty.
+- **IP address** (recommended): the adapter then respects a charge power you lowered in the Zendure app (the device does not report it via MQTT) and checks directly at the device that smartMode stays on. With newer firmware (the device then shows its own web page at this address) the adapter also reads the energy counters and reports errors and restarts of the device in the log. If the log reports HTTP 404, the device has no local interface – leave the field empty.
 - If your device is missing from the list, enter it by hand as `<MQTT folder>.<serial number>`, e.g. `mqtt.0.Zendure.ABC123`.
 - **smartMode** is switched on by the adapter itself: the device keeps the frequent changes in its working memory and does not wear out its flash memory.
 - **Devices without smartMode** (older models, e.g. Hyper 2000 or ACE 1500) write every command to their flash. The adapter recognises this and then sends commands at most every 20 s and only for changes of 30 W or more – the control is slower, a warning in the log tells you.
-- **What you additionally see** under `devices.<name>`: model and firmware, battery state and remaining time as reported by the device, coldest/warmest battery pack and the difference of the cell voltages. Under `devices.<name>.packs.<serial>` there are the values of each battery pack. These values are for information only; the control does not use them.
+- **What you additionally see** under `devices.<name>`: model and firmware, battery state and remaining time as reported by the device, coldest/warmest battery pack and the difference of the cell voltages. With newer firmware and an IP address also `energyFromGrid` (kWh charged from the grid) and `energyToHome` (kWh delivered to the house) – counted by the device itself, e.g. for statistics or the efficiency. Under `devices.<name>.packs.<serial>` there are the values of each battery pack. These values are for information only; the control does not use them.
 
 #### Own data points
 
@@ -73,12 +77,14 @@ One entry per battery – create it with **+**:
 |---|---|
 | State of charge | state with the charge level in % |
 | Control via | **one setpoint (+/-)**: one value in watts, + charge / − discharge (tick "Invert" if your device expects + discharge) – or **charge + discharge**: one value each |
-| Measured power | optional but recommended: calmer control at full/empty batteries, and the test buttons can check the direction |
+| Measured power | optional but recommended: calmer control at full/empty batteries, and the test buttons can check the direction. One value + charge / − discharge, or – with **Power comes as** "two data points" – one value each for charging and discharging |
 | Advanced → setpoint unit | watts, or **percent** of a reference power ("100 % equals") – for devices that expect percent |
 | Advanced → write again every | 0 = only on changes; for devices that fall back to their own control after a timeout, set it shorter than that timeout |
 | Advanced → change direction only via 0 W | for devices with a relay between charging and discharging: the battery goes to 0 W first, the new direction follows when the measured power is near 0 W (set automatically for the zendure-solarflow template) |
 
-**Test the direction** before the first start (all types except Zendure): switch the control off (`control.enabled` = false) and press **Test: charge 100 W** / **Test: discharge 100 W**. The battery runs at 100 W for 30 s and goes back to 0 W; the adapter tells you whether it went the right way or whether you have to tick "Invert". Saving is not needed for this.
+**Smallest power and steps:** Some devices only accept certain values, e.g. an EcoFlow charges with 200 W or more in steps of 100 W. If you use one data point each for charging and discharging and they state such limits (minimum, maximum, step), the adapter keeps to them by itself – nothing to set. Solar surplus below the smallest power is not charged. A value of 0 W still means "stop"; ioBroker may log a "less than min" warning for it, which you can ignore.
+
+**Test the direction** before the first start (all types except Zendure): switch the control off (`control.enabled` = false) and press **Test: charge 100 W** / **Test: discharge 100 W**. The battery runs at 100 W (or its smallest power, if that is more) for 30 s and goes back to 0 W; the adapter tells you whether it went the right way or whether you have to tick "Invert". Saving is not needed for this.
 
 #### Battery that regulates itself
 
@@ -89,7 +95,7 @@ For a house battery that already has its own control (e.g. a BYD on a Fronius GE
 - **Hysteresis** (default 3 %) keeps them from switching on and off all the time around these values.
 - Between these values the house battery does everything on its own and the other batteries stay at 0 W.
 - Energy is never moved from one battery into the other: while this battery discharges, the others do not charge, and vice versa. For this, enter its **measured power** (one value +/− or one value each for charging and discharging).
-- If its values are missing or its adapter loses the connection, the other batteries go to 0 W.
+- If its values are missing or its adapter loses the connection, the other batteries go to 0 W. Optionally also if its values were not updated for a while (**Values outdated after**, 0 = off) – only for adapters that report regularly, e.g. modbus.
 - A fixed evcc mode (charge from the grid, hold …) applies to the other batteries in any case.
 
 | Field | What to enter |
@@ -105,7 +111,7 @@ Tick **Use evcc** and choose evcc and its battery from the lists. What evcc need
 
 ### 4. Save
 
-The log shows which batteries were found and what the control does. Then measure each battery once (see [Self test](#self-test)).
+The log shows which batteries were found and what the control does. Then measure each battery once: button **Start self test** in its entry (see [Self test](#self-test)).
 
 ## Everyday use
 
@@ -122,7 +128,7 @@ All values are in the object tree under `evcc-battery-control.0`:
 | `status.grid` | grid power the control works with (+ import / − export) |
 | `status.gridSensor` | `OK` or why the grid meter is not trusted right now |
 | `devices.<name>.*` | power, charge level, status and limits per battery |
-| `devices.<name>.test.start` | measure this battery (see [Self test](#self-test)) |
+| `devices.<name>.test.start` / `.stop` | start / stop the self test of this battery (also via the button in the settings, see [Self test](#self-test)) |
 | `status.tuning` | where the control settings come from (self test or settings) |
 | `info.heartbeat` / `info.failsafe` | time of the last control cycle (about every 10 s while the adapter controls) and the MQTT messages that set all batteries to 0 W – for an [external watchdog](#external-watchdog-optional) |
 | `devices.<name>.capacity` | capacity from the settings (kWh) |
@@ -170,9 +176,9 @@ done
 Every battery reacts with a different delay - a local device within seconds, a battery controlled via a cloud much slower. The self test measures this, and the adapter then sets up the control to suit the **slowest** battery, so it does not oscillate.
 
 1. Choose a quiet moment: no cooking, washing or car charging. If evcc keeps the battery in a fixed mode (e.g. hold), switch `control.followOptimizer` off for the test and on again afterwards.
-2. Press `devices.<name>.test.start` (one battery after another).
-3. The battery charges and discharges a few times with a small power (up to 400 W, at most half of what it can do); the other batteries keep their power. This takes about 5–10 minutes. `devices.<name>.test.state` shows the progress.
-4. The results are in `devices.<name>.test.*`. Once **all** batteries are measured, the control uses them automatically (`status.tuning`). Do not delete this folder: without the results the control falls back to the value from the settings.
+2. Press **Start self test** in the entry of the battery (tab "Batteries") – or set `devices.<name>.test.start`. The control must be on. You can start several batteries right away: they are measured one after the other (`test.state` of the waiting ones shows "waiting").
+3. The battery charges and discharges a few times with a small power (up to 400 W, at most half of what it can do); the other batteries keep their power. Zendure devices then also get very small powers (10, 20, 30 W …) to find out from which power on they really charge and discharge. This takes about 5–15 minutes. `devices.<name>.test.state` shows the progress.
+4. The results are in `devices.<name>.test.*`. Once **all** batteries are measured, the control uses them automatically (`status.tuning`, see below). Do not delete this folder: without the results the control falls back to the values from the settings.
 
 | Result | Meaning |
 |---|---|
@@ -180,6 +186,17 @@ Every battery reacts with a different delay - a local device within seconds, a b
 | `responseTime` | seconds until the meter shows about two thirds - the control is tuned with this value |
 | `settleTime` | seconds until 90 % |
 | `gain` | how much of the commanded power arrives at the meter (about 100 % is right; much less: check limits, units or sign) |
+| `meterNoise` | how far the grid meter swings to both sides while the house is quiet (W) |
+| `meterInterval` | seconds between two values of the grid meter |
+| `minCharge`, `minDischarge` | Zendure only: smallest power the device really charges / discharges with. The control keeps one step above it for safety (e.g. 40 W at a measured 30 W) – some devices stop at the measured value when the power is lowered. Smaller powers are sent as 0 or as that minimum. Without a measurement 50 W apply (the value the firmware states). |
+
+With "Tune automatically" (on by default) the adapter sets up the control from these results:
+
+- **Integral factor (KI)** to suit the slowest battery, so the control does not oscillate.
+- **Dead band**: the largest of 15 W, `meterNoise` and half the smallest power of the batteries (Zendure: the minimum used by the control, without measurement 50 W), at most 50 W. Smaller deviations are ignored – otherwise the control would chase the restlessness of the meter or switch a battery between 0 W and its minimum all the time.
+- **Control cycle**: `meterInterval`, at least 1 s and at most 5 s. A faster cycle would only see the same meter value again.
+
+`status.tuning` shows the values in use and where each comes from. Results of a self test from version 0.8.0 or older have no meter values yet: then dead band and cycle stay at the settings until the next self test.
 
 The test stops on its own if a consumer switches on several times, the grid meter is not plausible, evcc requests a fixed mode or the control is switched off. `devices.<name>.test.stop` stops it by hand. Repeat it after a firmware update or when you change the grid meter.
 
@@ -218,18 +235,18 @@ meters:
     batterymode:
       source: mqtt
       topic: evcc-battery-control/0/control/evccMode
-    batterymodes: [normal, hold, charge, holdcharge, discharge]
+    batterymodes: [normal, holddischarge, charge, holdcharge, discharge]
 ```
 
 A [battery that regulates itself](#battery-that-regulates-itself) is not part of this battery: evcc reads it itself (e.g. a Fronius GEN24 with BYD as its own meter), so nothing is counted twice and evcc keeps controlling it as before.
 
-The topics depend on the settings of your MQTT adapter. `batterymodes` tells evcc which modes the battery offers (needed for an MQTT battery mode, see the [evcc documentation](https://docs.evcc.io/en/user-defined-devices)). Remove `discharge` if your device must not feed into the grid.
+The topics depend on the settings of your MQTT adapter. `batterymodes` tells evcc which modes the battery offers (needed for an MQTT battery mode, see the [evcc documentation](https://docs.evcc.io/en/user-defined-devices)). Remove `discharge` if your device must not feed into the grid. `batterymodes` must have the same indentation as `batterymode` (not below it) - otherwise evcc reports "invalid keys: batterymodes". Older evcc versions do not know `batterymodes` at all: then update evcc.
 
 Further values for evcc: `evcc.maxChargePower`, `evcc.maxDischargePower`, `evcc.minSoc`, `evcc.maxSoc`, `evcc.pvPower`.
 
 ## Expert settings
 
-Usually nothing to change: after the self test the control tunes itself ("Tune automatically", on by default). The defaults (KP 0.3, KI 0.1, dead band 15 W, cycle 2 s) were tested with Zendure devices and a Shelly 3EM, where it takes 5–6 s from a command until the meter shows it.
+Usually nothing to change: after the self test the control tunes itself ("Tune automatically", on by default: KI, dead band and cycle, see [Self test](#self-test); KP stays at the setting). The values only show up on the settings page when you switch "Tune automatically" off. The defaults (KP 0.3, KI 0.1, dead band 15 W, cycle 2 s) were tested with Zendure devices and a Shelly 3EM, where it takes 5–6 s from a command until the meter shows it.
 
 ### Zendure on an own MQTT broker (experimental)
 
@@ -264,29 +281,35 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.evc
 -->
 ### **WORK IN PROGRESS**
 
-- (Schimi1983) Settings: the Zendure hint shows both ways as a list and links to maxclaudi's forum thread for the own broker.
+- (Schimi1983) Settings page: cycle, dead band, KP and KI are hidden while "Tune automatically" is on.
 
-### 0.6.2 (2026-12-12)
+### 0.13.1 (2026-12-22)
 
-- (Schimi1983) Fixed: false warning "reacts clearly slower than at its self test" during large power steps (e.g. grid charging at full power) - devices ramp such steps, so only steps of a size similar to the self test are compared now.
+- (Schimi1983) Marstek Venus A and Venus D: the instructions now name their registers (untested).
+- (Schimi1983) Direction test: takes over the control of the battery before anything else is written (Marstek), repeats the command once if the battery does not react, and writes the measured power to the log.
 
-### 0.6.1 (2026-12-10)
+### 0.13.0 (2026-12-22)
 
-- (Schimi1983) Settings of a battery that regulates itself: own switch "Take this battery into account" instead of "Control this battery", and the hint about the self test now names the correct tab ("Expert").
+- (Schimi1983) Own data points, one each for charging and discharging: the adapter keeps to the smallest and largest power and the step they state (e.g. EcoFlow: 200-2900 W in steps of 100 W).
 
-### 0.6.0 (2026-12-10)
+### 0.12.3 (2026-12-22)
 
-- (Schimi1983) New device type "Regulates itself (only observe)" for a house battery with its own control (e.g. Fronius GEN24 with BYD controlled by evcc): the other batteries charge only when it is full and discharge only when it is empty, with hysteresis, and never move energy between the batteries. It is not part of the evcc battery of the adapter, so nothing is counted twice ([#2](https://github.com/Schimi1983/ioBroker.evcc-battery-control/issues/2)).
-- (Schimi1983) New state `control.externalStop`: an external watchdog can stop all batteries until the state is reset.
+- (Schimi1983) A battery whose "Include this battery" is unticked keeps its data points (incl. the self-test results); only batteries removed from the settings are deleted.
+- (Schimi1983) When no battery is reachable, evcc keeps the last state of charge instead of 0 %.
+- (Schimi1983) Fewer write commands: full batteries during grid charging, Zendure with own MQTT broker, own data points in percent or with a scale factor.
+- (Schimi1983) Own data points: a battery that stops reporting stays marked offline until it reports again; without a power data point a slowly changing state of charge no longer counts as a failure.
+- (Schimi1983) Direction test: correct test power for Fronius, works before the settings are complete, test power is stopped on a restart.
+- (Schimi1983) Device templates: each template is defined in one place; a test checks settings page, translations and README for every template.
 
-### 0.5.4 (2026-12-10)
+### 0.12.2 (2026-12-21)
 
-- (Schimi1983) Fixed: Fronius GEN24 template ignored the SunSpec scale factors - with the raw modbus values (e.g. `ChaState` 790 = 7.9 %, `InWRte` 10000 = 100 %) the state of charge and the setpoints were wrong by a factor of 100. The `…_SF` registers are now applied unless a factor is already entered in the modbus adapter.
-- (Schimi1983) Battery names in object ids now only use letters, digits, `_` and `-` (umlauts and other special characters are replaced, e.g. `Küche` → `Kueche`), so the ids stay valid in future ioBroker versions. Batteries that already exist keep their ids, so scripts and history keep working.
+- (Schimi1983) evcc optimizer automatic: when the plan ends grid charging/discharging a few seconds before evcc changes its battery mode, the planned power is kept instead of jumping to full power for a moment (avoids a short grid peak).
+- (Schimi1983) evcc plan with feed-in: when all batteries are full, they keep their small top-up allowance while evcc allows charging (none while charging is blocked); the surplus estimate uses the measured battery power.
 
-### 0.5.3 (2026-12-08)
+### 0.12.1 (2026-12-18)
 
-- (Schimi1983) Oscillation warning: swings that the house load explains (e.g. an induction hob pulsing) no longer count - it warned in the field while the control was only following the load.
+- (Schimi1983) Marstek Venus: the device list now also finds the Marstek if the modbus adapter does not put the address into the object IDs (registers are found by the address of their objects); a wrong entry in "Device" gets a clear log message.
+- (Schimi1983) Marstek Venus: removed the hint that Modbus only works by LAN cable (not confirmed for all models).
 
 Older changes: CHANGELOG_OLD.md
 

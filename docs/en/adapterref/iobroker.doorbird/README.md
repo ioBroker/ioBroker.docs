@@ -94,6 +94,9 @@ onFile('doorbird.0', 'TakeSnapshot_1.jpg', true, (id, fileName, size, fileData, 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (Bluefox) Added missing roles for info.firmware, info.build and info.type
+
 ### 3.2.0 (2026-12-05)
 - (@GermanBluefox) The used port is reported to js-controller 8, which warns when a port is used twice
 - (copilot) Adapter requires node.js >= 22.19.0 now

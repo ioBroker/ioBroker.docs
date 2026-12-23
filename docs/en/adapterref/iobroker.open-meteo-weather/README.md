@@ -257,12 +257,17 @@ Optionally selectable if needed, otherwise the DP are included in the weather.
 The following values must be defined for each location:
 1.  **Name:** Unique identifier (sanitized for the object ID).
 2.  **Latitude/Longitude:** GPS position (optional: uses system values otherwise).
-3.  **Tilt:** Angle of the modules (0° = flat, 90° = vertical).
-4.  **Azimuth:** Orientation (-180° to 180°, 0° = South, -90° = East, 90° = West).
+3.  **Tilt:** Module inclination measured from the horizontal plane (0° = horizontal, 90° = vertical)..
+4.  **Azimuth:** Module orientation measured from South
+   (-180° to +180°):
+   - 0° = South
+   - -90° = East
+   - +90° = West
+   - ±180° = North
 5.  **Power (kWp):** Installed peak capacity of the system.
 6.  **Timezone:** Selection of the local timezone (Default: Auto).
 
-![Logo](admin/img/doc.png)
+<img src="admin/img/doc2.png" alt="Banner" width="60%">
 
 ### Global Options, only adjustable if you have multiple Locations!
 * **Total Sum (Daily):** Creates the channel `sum_peak_locations_Daily`, summing the yields of all systems.
@@ -284,7 +289,8 @@ The adapter uses the **Faiman model** to estimate the module temperature. This m
 After a new adapter update, it is recommended to delete the entire directory tree and let it be recreated.
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 3.4.1 (2026-12-20)
+* (H5N1v2) New doc image added, the previous one was incorrect.
 * (H5N1v2) Update dependencies
 
 ### 3.4.0 (2026-11-13)
@@ -313,13 +319,6 @@ After a new adapter update, it is recommended to delete the entire directory tre
 ### 3.3.1 (2026-10-10)
 * (H5N1v2) Added `showers` datapoint to 15-minute forecast.
 * (H5N1v2) Update dependencies.
-
-### 3.3.0 (2026-09-20)
-* (H5N1v2) Adding some weather keys, in hourly: showers, in daily: showers_sum, in current: rain, showers, snowfall
-* (H5N1v2) Automatic role migration: When `role_mapping.ts` is updated, existing 
-  ioBroker objects are automatically updated with the new roles on the next adapter start – 
-  no manual deletion of the object tree required.
-* (H5N1v2) Update dependencies
 
 ## Legal & Copyright
 

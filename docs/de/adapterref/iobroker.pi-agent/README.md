@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.pi-agent/README.md
 title: ioBroker.pi-Agent
-hash: ypAktikL3wO0nz1pNuEqawI3eXbTbdkA3/ODwlqE8fQ=
+hash: /YQa4ZNPGATd4io1bMkaSRVgTtc2BlViA/JwPjzvSIE=
 ---
 ![Logo](../../../en/adapterref/iobroker.pi-agent/admin/pi-agent.png)
 
@@ -12,7 +12,7 @@ hash: ypAktikL3wO0nz1pNuEqawI3eXbTbdkA3/ODwlqE8fQ=
 ![Downloads](https://img.shields.io/npm/dm/iobroker.pi-agent.svg)
 ![Lizenz](https://img.shields.io/github/license/sadam6752-tech/ioBroker.pi-agent.svg)
 ![NPM](https://nodei.co/npm/iobroker.pi-agent.png?downloads=true)
-![Testen und Release](https://github.com/sadam6752-tech/ioBroker.pi-agent/actions/workflows/test-and-release.yml/badge.svg)
+![Testen und Veröffentlichen](https://github.com/sadam6752-tech/ioBroker.pi-agent/actions/workflows/test-and-release.yml/badge.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/pi-agent-installed.svg)
 
 # ioBroker.pi-Agent
@@ -119,6 +119,8 @@ Ein Anrufer, der sendet `language` gibt die Antworten aus (ioBroker.assistant). 
 
 Die Konversationen werden pro sendender Instanz gespeichert (`pi-agent.0.telegram.chats` listet sie auf als `sendTo:<instance>/<conversation>` Die geänderten Anweisungen gelten ab der nächsten Anfrage im Gespräch.
 
+Eine Frage, die keine Vorgeschichte braucht, etwa eine Zusammenfassung, die ein Aufrufer immer wieder stellt, wird mit `once: true` gesendet: Ihre Unterhaltung beginnt neu, so wie bei "Neue Unterhaltung" im Admin-Chat, und die früheren Fragen und Antworten werden nicht mitgeschickt. Mit diesen in der Historie wiederholte ein Modell seine früheren Antworten und schrieb danach unverständlichen Text. Ohne `conversation` verwendet eine solche Frage die Unterhaltung `once` des Aufrufers. Die alte Unterhaltung wird beim nächsten Start der Instanz aus dem Speicher gelöscht.
+
 Eine Anfrage kann Bilder enthalten; ioBroker.assistant leitet die von Nutzern gesendeten Fotos auf folgende Weise an den Telegram-Bot weiter:
 
 ```js
@@ -159,8 +161,8 @@ Eine solche Konversation verfügt über keine Schaltflächen, daher sind Schreib
 
 Zwei Beschränkungen verhindern eine Anfrage, bevor das Modell abgefragt wird, sodass ein unkontrollierter Ausfall keine Token kostet:
 
-- **Anfragen pro Minute und Unterhaltung** (Standard 10): Eine Schleife, z. B. ein Skript oder ein anderer Adapter, der direkt nach jeder Antwort erneut fragt, wird bei der Anfrage über dem Limit gestoppt. Jede Unterhaltung zählt für sich (ein Messenger-Chat, ein Benutzer des Admin-Chats, ein Satellit oder eine Unterhaltung eines sendTo-Aufrufers, ein Hintergrundjob); eine Person erreicht nicht 10 Anfragen pro Minute. Die abgelehnte Anfrage erhält den Fehler `Too many requests from this conversation (at most 10
-  per minute) `, und das Protokoll erhält pro Lauf eine Warnung mit dem Namen der Unterhaltung, z. B. ` sendTo:assistant.0/chat`. Nach einem Neustart fortgesetzte Anfragen werden nicht mitgezählt.
+- **Anfragen pro Minute und Unterhaltung** (Standard 10): Eine Schleife, zum Beispiel ein Skript oder ein anderer Adapter, der direkt nach jeder Antwort erneut fragt, wird bei der Anfrage über dem Limit gestoppt. Jede Unterhaltung zählt für sich (ein Messenger-Chat, ein Benutzer des Admin-Chats, ein Satellit oder eine Unterhaltung eines sendTo-Aufrufers, ein Hintergrundjob); eine Person erreicht 10 Anfragen pro Minute nicht. Die abgelehnte Anfrage erhält den Fehler `Too many requests from this conversation (at most 10
+  per minute) `, und das Log enthält pro Lauf eine Warnung mit dem Namen der Unterhaltung, z. B. ` sendTo:assistant.0/chat`. Nach einem Neustart fortgesetzte Anfragen zählen nicht.
 - **Tokens pro Tag** (Standardwert 0 = aus): wenn die Tokens seit Mitternacht (`usage.tokensToday`) wenn die Nummer erreicht wird, wird jede Anfrage beantwortet mit `The daily token limit (…) is reached; the agent answers again after midnight` Bis Mitternacht erhält das Protokoll eine Warnung, und `usage.limitReached` Ist `true` Bis zur ersten Anfrage nach Mitternacht. Eine Anfrage, die vor Erreichen des Limits gestartet wurde, wird abgeschlossen, sodass der Tag etwas darüber hinausgehen kann. Antworten auf ✅/❌-Fragen funktionieren weiterhin; sie benötigen kein Modell. Bei 80 %, 90 % und 99 % des Limits erhält der anfragende Nutzer einmal täglich eine Warnung unter der Antwort (im Admin-Chat als Notiz, im Messenger, in einem Job oder `chat.answer` am Ende der Antwort), und das Protokoll gibt eine Warnung aus; ein `sendTo` Der Anrufer erhält es im Feld `warning` Die Antwort selbst wird nicht im Antworttext (sondern von einem Satelliten gesprochen) übermittelt. Cache-Lesezugriffe werden nicht berücksichtigt: Jede Anfrage sendet die gesamte Konversation erneut (Anweisungen, Werkzeugbeschreibungen, bisherige Nachrichten und Ergebnisse), und der Anbieter liest den bereits gelesenen Teil aus seinem Cache – für etwa ein Zehntel des Preises. Insgesamt machten sie über 90 % der Token eines Tages aus. Eine neue Konversation nach einem Themenwechsel hält die Anzahl der Anfragen gering.
 - **Tokens pro Anfrage (Kontext)** (Standard 0 = bis zum Fenster des Modells): Jede Anfrage enthält die
   Anweisungen, die Werkzeugbeschreibungen (zusammen etwa 5-10k Tokens) und den Verlauf der Unterhaltung. Ohne
@@ -348,6 +350,10 @@ Befunden, die schlimmsten zuerst, jeweils mit dem, was zu tun ist. Er liest nur 
 **Seine Grenze, ehrlich gesagt:** Die Prüfung findet, was bekannt ist oder verdächtig aussieht. Sie beweist nicht, dass das System
 sauber ist, und sie warnt nur, sie schützt nicht: Ein bösartiger Adapter läuft mit denselben Rechten wie pi-agent und könnte sich vor ihm verbergen.
 
+**Vollständig abgeschaltet** mit "Sicherheitsprüfung an" (Reiter **Sicherheit**, standardmäßig an): Der Agent hat dann keine Sicherheitswerkzeuge (`security_check`, `security_review`, `security_accept`), und es gibt keine tägliche Prüfung und keine Überwachung von Ports, Verbindungen und CPU. Es wird nichts an OSV.dev gesendet.
+
+**Seite "Health" des Admins** (Admin mit Systemzustand, `getHealth`): Die Ergebnisse der letzten vollständigen Prüfung, der täglichen oder einer im Chat angeforderten, werden dort ebenfalls im Bereich "Sicherheit" angezeigt und fließen in dessen Bewertung ein: kritisch als Fehler, hoch und mittel als Warnung, niedrig als Information; Hinweise nicht. Der Admin prüft Server ohne Anmeldung oder HTTPS sowie Node.js selbst, weshalb pi-agent diese dort auslässt. Akzeptierte Ergebnisse werden ausgelassen, es wird nichts gesendet, wenn die Prüfung aus ist, und der Admin erhält die Antwort sofort, ohne eine neue Prüfung.
+
 - **Pakete:** alle installierten Pakete und Versionen aus `package-lock.json` im ioBroker-Stammverzeichnis des Hosts, mit den
   Adaptern, die jedes Paket einbinden (ohne Netzwerkzugriff).
 - **Bekannte bösartige und verwundbare Versionen** (Umfang `full`): Die Liste wird mit
@@ -447,29 +453,29 @@ Die Staaten `backup.last`, `backup.size`, `backup.lastRemote` Und `backup.remote
     ### **WORK IN PROGRESS**
 -->
 
+### 0.15.6 (2026-12-22)
+
+- (GermanBluefox) `sendTo` "ask" takes `once: true`: the conversation starts anew, without the earlier questions in the history
+
+### 0.15.5 (2026-12-21)
+
+- (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.8.0 to 1.10.0. 0.15.4 and older cannot continue the conversations after that; at the first start the conversations are saved first (`pi-agent-preupgrade-….sqlite.gz`), to go back install 0.15.4 and restore this copy
+- (sadam6752-tech) Code mode: the instructions no longer repeat the descriptions of all tools, which makes each request of a new conversation shorter; a script looks them up when it needs them
+
+### 0.15.4 (2026-12-16)
+
+- (sadam6752-tech) Security check: the findings of the last full check are shown on the page "Health" of admin (message `getHealth`, area "Security"), without the settings admin checks itself and without notes and accepted findings
+- (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.7.0 to 1.8.0. The store of the conversations gets schema 3, which 0.15.3 and older cannot use; at the first start the conversations are saved first (`pi-agent-preupgrade-….sqlite.gz`), to go back install 0.15.3 and restore this copy
+
+### 0.15.3 (2026-12-14)
+
+- (sadam6752-tech) Security check: the new setting "Security check on" (tab **Security**, on by default) switches it off completely: no security tools for the agent, no daily check, no watch of ports, connections and CPU
+- (sadam6752-tech) The deletion of old conversations and of old pictures in the store also works with schema 3 of the store (Pi Durable 1.8)
+
 ### 0.15.2 (2026-12-09)
 
 - (sadam6752-tech) Security check, stage 4: the tool `security_review` lets a model explain one package, file or script on request, in a separate call without tools, with the code as marked data; a file changed without a new version is compared with the same version on npm
 - (sadam6752-tech) Security check: findings can be accepted (tool `security_accept`, confirmed in the chat), the messages can be in the language of each chat (setting "Messages in the language of the chat"), the answer names the time of the last check
-
-### 0.15.1 (2026-12-09)
-
-- (sadam6752-tech) Security check, stage 2: a hash of every code file of every installed package is kept, and a file changed without a new version of its package is reported (high); what is new since the last check is marked `new` (adapters and versions, packages with an install script, javascript scripts with risky calls). With the new setting "Check every day and report new findings" (tab **Security**, on by default, 06:30) pi-agent checks by itself every day and 10 minutes after an adapter was installed or updated, and reports new findings to the notifications of ioBroker (bell in admin) and to the messenger chats
-- (sadam6752-tech) Security check, stage 3 (Linux): new open ports and processes, new networks of outgoing connections, connections to ports of mining pools, and a long high CPU load, from `/proc` every 5 minutes after a time of learning (new setting "Watch ports, connections and CPU", on by default); on Windows and macOS the long high CPU load of the instances from `system.adapter.<instance>.cpu`
-
-### 0.15.0 (2026-12-09)
-
-- (sadam6752-tech) Security check (tool `security_check`, stage 1): known malicious (`MAL-`, critical) and vulnerable (high, critical) versions of all installed packages from OSV.dev (only names and versions are sent; can be switched off in the new tab **Security**), adapters from outside npm or the ioBroker repository (notes), and risky settings (admin or web without login, no HTTPS on all interfaces, root, outdated Node.js or js-controller). Only the host of pi-agent; it only reads and warns
-- (sadam6752-tech) A vulnerable package is one finding per version with all its advisories and the version that fixes them; adapters without an enabled instance are marked "(off)"; the time of the check is given in the time zone of the house. The agent does not promise that an update fixes a finding: only an adapter version that ships the fixed package helps
-
-### 0.14.1 (2026-12-08)
-
-- (sadam6752-tech) With a context limit (Tokens per request) a conversation is summarised after the answer, in the background, instead of before the request: a voice request that crossed the limit no longer waits 8-10 s for the summary. Before the answer only when the context would not fit the window of the model; a request during a running summary is answered with the old history. The debug log tells how long a summary took
-- (sadam6752-tech) `remind_me` has an optional `notify` (`here`, `voice`, `messenger`, `admin`, the same words as `create_job`): a reminder asked on a voice satellite can be sent to the messenger chat ("send me in Telegram in one minute") instead of becoming a timer on the satellite, and one asked in a messenger chat can be spoken by the voice assistant. The target is kept with the reminder (survives restarts) and shown by `list_scheduled`; without a configured messenger the model gets a clear error
-
-### 0.14.0 (2026-12-08)
-
-- (sadam6752-tech) Commands of the shared command catalog of ioBroker (`standard: 'media.play'` in the help answer of an adapter) are shown to the model with their mark, `play [media.play]`, with the rule that the same mark means the same command on every adapter; `list_instances` names the marks of each instance and filters by mark or family (`standard`)
 
 Older changes are listed in CHANGELOG_OLD.md.
 

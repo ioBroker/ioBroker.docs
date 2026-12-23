@@ -3,12 +3,12 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.victron-cerbo/README.md
 title: ioBroker Victron Cerbo
-hash: 4GamJ7PCeP6dCYznEVNNOIiLTjNxS1145UhK0McuAC8=
+hash: 3fEBAc6W/zzvR76KZRV1eEQYpnEtWNPyOWc8tQycT2k=
 ---
 ![Логотип](../../../en/adapterref/iobroker.victron-cerbo/admin/victron-cerbo.svg)
 
 ![Количество установок](https://iobroker.live/badges/victron-cerbo-stable.svg)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.victron-cerbo.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.victron-cerbo.svg)
 ![Тестирование и выпуск](https://github.com/ioBroker/ioBroker.victron-cerbo/workflows/Test%20and%20Release/badge.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.victron-cerbo.svg)
 
@@ -24,7 +24,7 @@ Victron Cerbo GX — это современный центр мониторин
 
 - **IP** : IP-адрес MQTT-брокера
 - **Порт** : Порт брокера MQTT (по умолчанию: 1883)
-- **Пользователь/Пароль** : учетные данные для аутентификации MQTT
+- **Пользователь/Пароль**: учетные данные для аутентификации MQTT. В профиле безопасности `Weak` Venus OS проверяется только пароль, и принимается любое имя пользователя. MQTT не допускает пароль без имени пользователя, поэтому, если имя пользователя не задано, а пароль установлен, адаптер использует `iobroker` в качестве имени пользователя.
 - **Таймаут клиента** : время ожидания в секундах для подключений MQTT-клиента.
 
 ## Веб-интерфейс Сербо
@@ -42,6 +42,9 @@ GUI v2 подключается к веб-сокету MQTT в корневом 
 -->
 
 ## Changelog
+### 1.0.3 (2026-12-18)
+- (@GermanBluefox) Fixed: endless reconnect when a password was set without a user (#82)
+
 ### 1.0.2 (2026-11-05)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (@GermanBluefox) ioBroker.web can stop the web extension and start it again with new settings instead of restarting itself (`supportsHotReload`, with a version of web that supports it). When it is stopped, the web extension now also closes the connections of GUI v2 to the Cerbo
@@ -58,9 +61,6 @@ GUI v2 подключается к веб-сокету MQTT в корневом 
 
 ### 0.2.1 (2026-04-12)
 * (@GermanBluefox) Implemented the tests
-
-### 0.1.0 (2026-04-11)
-* (@GermanBluefox) Corrected some states
 
 ## License
 

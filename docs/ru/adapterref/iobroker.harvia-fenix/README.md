@@ -4,12 +4,12 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.harvia-fenix/README.md
 title: ioBroker.harvia-fenix
-hash: zLKkzUdOAba59oiLGf54GO0+NmEyaxbS27L/wr+I2j0=
+hash: ybK+cxQMU59fB6+f0uXXOnllFtG4JPE19OqG9etJWzc=
 ---
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.harvia-fenix.svg)
-![узел](https://img.shields.io/node/v/iobroker.harvia-fenix.svg)
+![node](https://img.shields.io/node/v/iobroker.harvia-fenix.svg)
 ![Лицензия](https://img.shields.io/npm/l/iobroker.harvia-fenix.svg)
-![Issues на GitHub](https://img.shields.io/github/issues/meistermopper/ioBroker.harvia-fenix.svg)
+![GitHub issues](https://img.shields.io/github/issues/meistermopper/ioBroker.harvia-fenix.svg)
 ![Количество установок](https://iobroker.live/badges/harvia-fenix-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/harvia-fenix-stable.svg)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/harvia-fenix/svg-badge.svg)
@@ -40,6 +40,9 @@ hash: zLKkzUdOAba59oiLGf54GO0+NmEyaxbS27L/wr+I2j0=
 ---
 
 ## Установка
+
+> \[!IMPORTANT]
+> Этот адаптер нельзя установить напрямую из GitHub. Установите его через официальные репозитории ioBroker (Stable / Latest) или npm.
 
 Адаптер доступен в официальном репозитории ioBroker. Вы можете установить его непосредственно через веб-интерфейс администратора ioBroker.
 
@@ -248,7 +251,7 @@ _Примечание: Эти состояния будут автоматиче
 - ** `Action blocked (403 Forbidden). Remote start authorization (Safety Loop) at panel might not be active.` **
   - **Причина:** Европейский стандарт безопасности требует, чтобы дистанционный запуск мог быть активирован только в том случае, если защитная петля/датчик двери замкнуты и дистанционный запуск физически активирован на панели управления сауны.
   - **Решение:** Закройте дверь сауны и нажмите кнопку **дистанционного запуска / Fernstart** на физической панели управления Harvia. Значок пульта на экране должен быть активен. После этого вы сможете управлять сауной через адаптер.
-- ** `Cloud lock: Device busy, command discarded.` (записывается в журнал как debug)**
+- ** `Cloud lock: Device busy, command discarded.` (записывается как debug)**
   - **Причина:** API Harvia ограничивает скорость отправки команд, если они отправляются с большой частотой (например, при быстром нажатии кнопок в пользовательском интерфейсе), чтобы защитить оборудование.
   - **Решение:** Подождите несколько секунд между командами. Адаптер автоматически отбрасывает команды, отправленные слишком быстро, чтобы предотвратить блокировку API.
 
@@ -263,6 +266,10 @@ _Примечание: Эти состояния будут автоматиче
 
 ## Changelog
 ### **WORK IN PROGRESS**
+* (meistermopper) Set nogit flag in io-package.json and note non-GitHub install in README
+* (meistermopper) Update protobufjs override to ^7.6.6 (Dependabot #99)
+* (meistermopper) Update @iobroker/dev-server to 0.9.2 and remove patch-ps-tree workaround
+* (meistermopper) Temporarily disable macos-latest CI runner (linux/win32)
 * (meistermopper) Align workflow concurrency with repochecker (W3009, #110)
 
 ### 1.3.0 (2026-12-10)

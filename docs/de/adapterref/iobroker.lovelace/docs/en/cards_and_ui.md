@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.lovelace/docs/en/cards_and_ui.md
 title: Benutzerdefinierte Karten, Designs & UI-Tipps
-hash: p6PUoN1cCXugIqsRdzPA1MT7QcXsydaoTWrAHj5Y8hA=
+hash: /1m5hmnM4P7/1eAlQLiEtO808nEM0ZPrTvsX82ijVwA=
 ---
 ![Logo](../../../../../en/adapterref/iobroker.lovelace/admin/lovelace.png)
 
@@ -41,7 +41,7 @@ Adapter können Widgets als _Web-Komponenten_ mitbringen (dieselben, die vis-2 u
 ![Alarmpanel von home-guard und Wetter-Widget von openmeteo-notify als Lovelace-Karten](../../../../../en/adapterref/iobroker.lovelace/docs/de/media/web-components.png)
 
 - Im Karten-Auswahldialog hat jede Web-Komponente der installierten Adapter einen eigenen Eintrag (`ioBroker: <name>`). Wählen Sie ihn aus und konfigurieren Sie ihn im Karteneditor: Die Einstellungen entsprechen denen der Komponente, mit denselben Listen und Feldern wie in vis-2.
-- Die Höhe richtet sich nach dem Inhalt; `height: 500` fixiert sie.
+- Die Höhe folgt dem Inhalt; `height: 500` legt sie fest. Eine Komponente, deren Manifest `size.autoHeight` enthält, erhält `autoHeight = true` und zeigt sich in ihrer natürlichen Höhe, sodass die Karte beim Öffnen eines Abschnitts wächst und danach wieder schrumpft.
 - Die Karte nutzt die ohnehin vorhandene Verbindung von Lovelace mit den Rechten der angemeldeten Person. Es gibt keine zweite Verbindung zum Web-Adapter.
 
 ```yaml

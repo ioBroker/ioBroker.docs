@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.philips-air-cloud/docs/cloud.md
 title: Philips Cloud-Verbindung
-hash: tius0CwgsSZiSfxobTaG4lYDNYqgxyjUv48Mm05DI0M=
+hash: bxOUYiM9ts91/wgoeO9MUBHI2oYLEjamvohEr4fGEsA=
 ---
 # Philips-Cloud-Verbindung
 
@@ -26,11 +26,11 @@ Die Einstellungen zeigen den gespeicherten Anmeldestatus und das Ablaufdatum des
 
 `info.cloudTokenExpiresAt` stellt das Ablaufdatum des Zugriffstokens als Unix-Zeitstempel in Millisekunden für Skripte und Visualisierungen bereit. Null bedeutet, dass beim Start kein gespeichertes Token verfügbar ist. Dies bedeutet nicht das Ende der Konto-Sitzung: Das Zugriffstoken wird bei Bedarf automatisch erneuert.
 
-Bevor das Zugriffstoken der MQTT-Sitzung abläuft, besorgt der Adapter aktuelle Anmeldedaten und verbindet die Geräte-Sitzung neu. Dies führt zu einer kurzen Verbindungsunterbrechung, ohne dass der Adapter neu gestartet wird. Geplante Erneuerungen werden auf Debug-Ebene protokolliert; unerwartete Verbindungsabbrüche werden als Warnungen protokolliert.
+Bevor das Zugriffstoken der MQTT-Sitzung abläuft, holt sich der Adapter aktuelle Zugangsdaten und stellt die Geräteverbindung neu her. Dies führt zu einer kurzen Unterbrechung der Verbindung, ohne dass der Adapter neu gestartet werden muss. Geplante Erneuerungen werden auf Debug-Ebene protokolliert. Der Verbindungsindikator ändert sich bei einer Trennung weiterhin sofort.
 
 ## Mehrere Geräte und lokale Verbindungen
 
-Eine Cloud-Instanz erkennt beim Start alle Geräte des angemeldeten Kontos. Jedes Gerät hat einen eigenen `devices.<deviceId>`-Objektbaum mit eigenen Kanälen `control`, `status`, `device`, `filter`, `unknownStates` und `info`. Nicht unterstützte Zeichen in Geräte-IDs werden für sichere, stabile Objekt-IDs kodiert. Steuerungen wirken immer auf das jeweilige Gerät. `devices.<deviceId>.info.connection` zeigt die Verbindung dieses Geräts; der `info.connection` der Instanz ist true, solange mindestens ein Gerät verbunden ist. Um den Ausfall einzelner Geräte zu erkennen, überwachen Sie den Verbindungsstatus jedes Geräts. Starten Sie die Instanz neu, um neu gekoppelte Geräte zu erkennen. Bereits erstellte Objekte bleiben erhalten.
+Eine Cloud-Instanz erkennt beim Start alle Geräte im angemeldeten Konto. Jedes Gerät besitzt einen eigenen `devices.<deviceId>`-Objektbaum mit eigenen Kanälen `control`, `status`, `device`, `filter`, `unknownStates` und `info`. Nicht unterstützte Zeichen in Geräte-IDs werden für sichere und stabile Objekt-IDs kodiert. Steuerelemente wirken immer auf das zugehörige Gerät. `devices.<deviceId>.info.connection` zeigt die Verbindung dieses Geräts an. Sein Gegenstück `info.unreachable` ist der Kehrwert. Der `info.connection`-Datenpunkt der Instanz ist true, solange mindestens ein Gerät verbunden ist. Um einen Ausfall einzelner Geräte zu erkennen, überwachen Sie den Verbindungsstatus jedes Geräts. Starten Sie die Instanz neu, um neu gekoppelte Geräte zu erkennen. Zuvor erstellte Objekte bleiben erhalten.
 
 HTTP und CoAP verbinden pro Instanz jeweils ein konfiguriertes lokales Gerät. Verwenden Sie für jedes weitere lokale Gerät eine eigene Instanz. Ein Wechsel des Protokolls behält vorhandene Objekte und Benutzeranpassungen bei.
 
@@ -54,7 +54,9 @@ Reset-Schaltflächen erscheinen erst, nachdem ein gültiges zugehöriges Filterz
 
 ## Verbindungsprobleme
 
-Fehlgeschlagene Geräteverbindungen und fehlgeschlagene Geräteerkennung beim Start werden automatisch mit zunehmenden Verzögerungen wiederholt, maximal alle fünf Minuten. Warnmeldungen werden nach den ersten fünf aufeinanderfolgenden Fehlern nicht mehr ausgegeben; die Wiederholungsversuche laufen weiter, bis die Verbindung wiederhergestellt ist oder der Adapter heruntergefahren wird. Ungültige Anmeldedaten können dennoch eine erneute Anmeldung erforderlich machen. Ein Befehl mit unbekanntem Ergebnis wird nicht automatisch wiederholt.
+Fehlgeschlagene Geräteverbindungen und fehlgeschlagene Geräteerkennungen beim Start werden automatisch mit zunehmenden Verzögerungen wiederholt, wobei die Verzögerung auf maximal fünf Minuten begrenzt ist. Jedes Gerät protokolliert kurze MQTT-Ausfälle auf Debug-Ebene. Nach 60 Sekunden Offline-Zeit erscheint einmalig eine Warnung, und die Wiederherstellung wird auf Info-Ebene protokolliert, sobald das MQTT-Abonnement erfolgreich ist. Bei der Geräteerkennung beim Start werden die ersten fünf Fehlversuche weiterhin als Warnung gemeldet.
+
+Nach dem Verbinden wiederholt der Adapter fehlgeschlagene initiale Lesevorgänge einmal nach fünf Sekunden und fasst verbleibende Fehler pro Gerät in einer einzigen Warnung zusammen. Ungültige Zugangsdaten können weiterhin erfordern, dass Sie sich erneut anmelden. Ein Befehl mit unbekanntem Ergebnis wird nicht automatisch wiederholt.
 
 Wenn gespeicherte Anmeldedaten nicht geladen werden können, melden Sie sich in den Instanzeinstellungen erneut an. Bewahren Sie ioBroker-Backups auf, damit Anmeldedaten und Konfiguration gemeinsam wiederhergestellt werden können.
 

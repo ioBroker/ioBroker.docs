@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/iconlist.md
 title: IconList
-hash: mH3FIBA+wFwJwh6vJqy8r9fJnZIkP9IUirtFGMR0pBc=
+hash: BtyyoU1aQWemE2e8Y7+HhCqocBNWyvwtY0wwxa0VhUw=
 ---
 # IconList
 
@@ -59,6 +59,16 @@ hash: mH3FIBA+wFwJwh6vJqy8r9fJnZIkP9IUirtFGMR0pBc=
 Иконки принимают названия иконок и источники изображений в стиле Material Design.
 
 С `JSON string` В этом методе состояние содержит массив объектов, ключи которых отличаются от полей редактора: `objectId`, `text`, `subText`, `image`, `imageColor`, `imageActive`, `imageActiveColor`, `background`, `buttonBackgroundColor`, `buttonBackgroundActiveColor`, `buttonStateValue`, `buttonToggleValueTrue`, `buttonToggleValueFalse`, `buttonNavView`, `buttonLink`; `listType`, `minWidth`, `usePercentOfRow`, `readOnly`, `showValueLabel`, `valueAppendix`, `statusBarColor`, `statusBarColorActive`, `statusBarText`, `statusBarTextActive`, `lockEnabled`, `visibilityOid`, `visibilityCondition` и `visibilityConditionValue` Записи названы так, как указано в редакторе. Записи, превышающие 100, обрезаются.
+
+**Пресеты** (см. [Использование пресета](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – возврат к настройкам по умолчанию: значок над текстом, без рамки.
+- **Cards** – каждая запись на отдельной карточке.
+- **Outlined** – каждая запись в тонкой рамке.
+- **Icon beside text** – значок слева, текст справа; требует более широких записей.
+- **Large icons** – значки размером 36 px.
+
+Пока ни у одной строки нет собственной метки, в предварительном просмотре отображаются три примерные строки. Список из JSON показывает содержимое точки данных.
 
 ## Только для чтения, блокировка и PIN-код
 

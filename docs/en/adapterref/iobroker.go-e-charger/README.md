@@ -50,6 +50,7 @@ For more information about the go-e Charger hardware, visit the manufacturer's w
 
 - switching between 1-phase and 3-phase charging (hardware generation 3 and newer)
 - energy statistics per RFID card (card name, ID, and charged energy)
+- diagnostic datapoints per charger: temperatures, error code and text, the charger's own charging reason (`modelStatus`), current, power and power factor per phase, cable coding and lock, WiFi and serial number – see [Diagnostic datapoints](#diagnostic-datapoints)
 - read-only mode per wallbox – monitor a charger purely, without sending **any** control commands to it (no charge release, no charging current, no phase switching), e.g. when charging is controlled elsewhere or access is managed via RFID tags
 
 Tested with firmware V033, V040.0, V041.0, V054.7, V054.11, V055.5, V055.7, V055.8, V56.1, V56.2, V56.8, V56.9, V56.11, V57.0, V57.1, V59.4, V60.0, V60.1, V60.2, V60.4, V60.5, V60.6 and with up to 3 chargers operated in parallel.
@@ -210,7 +211,7 @@ After the adapter has started, use the writable states below. Replace instance `
 
 For surplus charging, set `ChargeManager` to `true`. ChargeNOW charges at the configured `ChargeCurrent` without considering the available surplus. The two modes are exclusive: switching one on switches the other off.
 
-ChargeNOW ends by itself and switches off when the vehicle is unplugged, or, with **withdraw release when the vehicle stops charging** enabled for the wallbox, when the vehicle draws no power for 5 minutes. Switching ChargeNOW on before plugging in is fine: it waits for the vehicle without waking the charger.
+ChargeNOW ends by itself and switches off when the vehicle is unplugged, or, with **withdraw release when the vehicle stops charging** enabled for the wallbox, when the vehicle draws no power for 5 minutes after it has charged in the session. A vehicle that has not started charging yet, e.g. while it warms up its battery, keeps ChargeNOW until it charges or is unplugged. Switching ChargeNOW on before plugging in is fine: it waits for the vehicle without waking the charger.
 
 #### One-phase and three-phase charging
 
@@ -281,6 +282,28 @@ While the budget is active, the adapter also **follows the actually measured cha
 
 > This is a conservative per-phase-agnostic model: every ampere counts against one budget regardless of which phase it lands on. It never exceeds the fuse rating, but with loads spread across phases it may leave some capacity unused.
 
+## Diagnostic datapoints
+
+Besides the main states, the adapter publishes read-only diagnostic states for every charger below `Wallbox_X`. They come from the status reads the adapter makes anyway (the keys were added to the existing requests), so the charger is not polled more often. A state is only created when the charger delivers its value: gen 1/2 chargers have no API v2 (no `modelStatus`, cable lock state or WiFi signal), a go-e CORE / PRO has no API v1 (no controller temperature) and, with firmware 60.4, reports only the error code, `modelStatus` and the `nrg` values of these (no temperatures, WiFi, serial number or cable lock state), and firmware versions differ. A missing value is not an error and is not logged. Values are only written when they change, and while a charger is unreachable the live values are reset to `null`.
+
+| State                                         | Unit | go-e key               | Notes                                                                                                         |
+| --------------------------------------------- | ---- | ---------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `info.temperature1`, `info.temperature2`, …   | °C   | `tma` (array)          | one state per temperature sensor, as many as the charger reports                                              |
+| `info.temperatureController`                  | °C   | `tmp` (API v1)         | temperature of the controller                                                                                 |
+| `info.errorCode`, `info.errorCodeString`      |      | `err`                  | 0 = no error; text for the codes of go-e (API v2 codes, API v1 codes on chargers that only answer on API v1)  |
+| `info.modelStatus`, `info.modelStatusString`  |      | `modelStatus` (API v2) | the charger's own reason why it charges or not, e.g. "Charging: PV surplus"; the number states list all texts |
+| `Power.CurrentL1` … `Power.CurrentL3`         | A    | `nrg`                  | measured current per phase (`Power.MeasuredMaxPhaseCurrent` is still the maximum of the three)                |
+| `Power.PowerL1` … `Power.PowerL3`             | W    | `nrg`                  | measured power per phase                                                                                      |
+| `Power.PowerFactorL1` … `Power.PowerFactorL3` | %    | `nrg`                  | only on chargers with API v1: go-e does not document the unit of the API v2 power factor                      |
+| `Power.VoltageN`                              | V    | `nrg`                  | voltage of the neutral conductor (the voltages of L1-L3 are `Power.VoltageL1` … `L3`)                         |
+| `info.cableCurrentLimit`                      | A    | `cbl`                  | current limit coded in the plugged cable, 0 = no cable (already included in `info.hardwareMaxChargeCurrent`)  |
+| `info.cableLockState`                         |      | `cus` (API v2)         | cable lock: unknown, unlocked, unlock failed, locked, lock failed, lock/unlock power-out                      |
+| `info.wifiState`                              |      | `wst`                  | WiFi connection status, e.g. 3 = connected                                                                    |
+| `info.wifiSignal`                             | dBm  | `rssi` (API v2)        | WiFi signal strength                                                                                          |
+| `info.serialNumber`                           |      | `sse`                  | serial number                                                                                                 |
+
+The per-phase values come from the same `nrg` array as `Power.Charge`. The error codes of API v1 and API v2 are different, so the code is always interpreted with the API the charger answers on; once a charger answers on API v2, its API v2 error code is used.
+
 ## Migrating from the go-e adapter
 
 Coming from the adapter [ioBroker.go-e](https://github.com/MK-2001/ioBroker.go-e)? The migration guide maps datapoints and settings, answers common questions (go-e app mode, HTTP API v1/v2, sign of the input values, running both adapters in parallel with read-only mode) and lists what is not supported yet:
@@ -299,12 +322,23 @@ If you enjoyed this project – or are just feeling generous – consider buying
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 1.13.1 (2026-12-21)
 
-### **WORK IN PROGRESS**
+- (HombachC) less HTTP traffic and CPU load: gen 3+ chargers with HTTP API v2 enabled are now polled in a single `/api/status` request per cycle instead of polling both API v1 (`/status`) and API v2 (`/api/status`), while preserving automatic API v1 fallback for gen 1/2 or when API v2 is disabled
+- (HombachC) fixed writable settings (e.g. Settings.Charge3Phase) staying unacknowledged after a restart when never changed; startup now confirms or seeds them with ack=true
+- (HombachC) less memory and database load: per-instance HTTP client with interceptor cleanup on unload (fixes compact-mode leak), and periodic ChargeManager/statistics polling now reads subscribed foreign states and own wallbox metrics from memory instead of querying js-controller every cycle
+- (HombachC) less CPU and database load: states are created only once (object cache) and read-only states are only written when their value changes; faster empty check for state reads
+- (HombachC) updated dependencies
+- (HombachC) updated iobroker/adapter-core to 3.5.0
 
+### 1.13.0 (2026-12-14)
+
+- (HombachC) new read-only datapoints per charger from the existing status reads: temperatures (`info.temperature1…`), error code and text, `modelStatus` and text, current, power and power factor per phase, neutral voltage, cable current limit and cable lock state, WiFi state and signal strength and serial number; only for values the charger delivers (#922)
 - (typhosj) ChargeManager: optional supply limit for the PV generation and house consumption surplus source (off by default). It lowers the charging current while the house draws from the grid although the calculated surplus looks sufficient, e.g. at the AC limit of a hybrid inverter or the discharge limit of the home battery, and reads the grid power object of the grid meter input (#930)
 - (HombachC) updated @iobroker/testing to 6.3.4
 - (HombachC) updated dependencies
+- (typhosj) an adapter restart no longer resets the ChargeNOW charging current (`Settings.ChargeCurrent`) to the minimum - a running ChargeNOW charge went on at 6 A after the restart until the current was set again
+- (typhosj) ChargeNOW no longer switches itself off when a vehicle has not started charging within 5 minutes of being plugged in, e.g. while it warms up its battery. With "withdraw release when the vehicle stops charging", only a vehicle that has already charged in the session ends ChargeNOW by drawing no power
 
 ### 1.12.2 (2026-11-26)
 
@@ -327,22 +361,6 @@ If you enjoyed this project – or are just feeling generous – consider buying
 - (HombachC) fixed ChargeNOW and ChargeManager never starting with the total current budget (`maxAmpTotal`) active when the charger reported car state 4 (charge finished / paused): the budget took only car states 2 and 3 as a connected vehicle, withdrew the release and logged "waiting for vehicle", and without a release the charger stays at car state 4; car state 4 now counts as a connected vehicle, as everywhere else in the adapter
 - (HombachC) the maximum total charging current across all wallboxes accepts 0 (budget disabled) again in the admin page, as its label and help say; values 1-5 A are refused; it is placed next to the maximum charging current per wallbox
 - (HombachC) clarified the labels and help texts of the maximum charging current per wallbox (`maxChargeCurrent`): it is the upper limit and default for each individual wallbox, not the installation fuse; a tighter per-box limit is set in the wallbox list, and the summed current is limited by the maximum total charging current
-
-### 1.11.0 (2026-11-22)
-
-- (HombachC) added grid meter input for ChargeManager: one signed grid power value (import positive, export negative) instead of PV generation and house consumption, with Negate, Ack-only and maximum age options (#919)
-- (HombachC) added Negate options for the solar power and home power consumption objects (#919)
-- (HombachC) reorganized the ChargeManager configuration page into the logical blocks surplus input, home battery and surplus control: options are placed next to the object they belong to, settings that do not apply to the selected surplus source or home battery mode are hidden, and all value fields show their unit (#919)
-- (HombachC) added support for chargers without HTTP API v1 (e.g. go-e Charger CORE / PRO, firmware 60.x): they are detected automatically and read and controlled over HTTP API v2 only; HTTP error answers (e.g. 404 for a disabled API, 401/403 for probable password protection) are now logged with a hint instead of asking to verify the IP address; a charger waiting for RFID/app authorization is logged once, and the new charger option "Start transaction without RFID on API-v2-only chargers (trx=0)" (off by default) can authorize it; rejections of API v2 writes are logged with the charger's reason; car states "Initializing" and "Unknown" are no longer shown as "Error"; these chargers are no longer asked for `ast`, `cbl` and `cards` (the go-e CORE 60.4 has none of them, and unknown keys are ignored); the cause of an HTTP 400 on a go-e CORE 60.4 is unknown, and as a safety net a charger that refuses the filtered status with HTTP 400 is read without filter; every HTTP request to a charger is logged at debug level with URL, HTTP status, duration and response length (#939)
-- (HombachC) a charger set to its own automatic phase switching (`psm` 0) is still switched to the fixed phase mode of the adapter on purpose - this is now logged once; `Power.EnabledPhases` shows the phases in use instead of 0 while the charger is set to automatic phase switching
-- (HombachC) moved the Sentry notice near the top of README.md to satisfy the repository checker (#938)
-- (HombachC) updated iobroker/testing
-- (HombachC) updated dependencies
-
-### 1.10.2 (2026-11-01)
-
-- (HombachC) added a migration guide from the go-e adapter (ioBroker.go-e) in English and German
-- (HombachC) fixed the RFID card energy (statistics.RFID<n>.chargedEnergy) on gen 3+ chargers freezing at the value read at adapter start: it is now read from the API V2 card keys in Wh precision, with an API V1 fallback refreshed every cycle (#889)
 
 ## License
 

@@ -151,6 +151,40 @@ Keep the adapter setting `Store metadata information as tags` as it was in 2.x: 
 - InfluxDB 3 Core allows only a few databases (5 by default); a deleted database still counts. Migrate everything into the one database of the adapter.
 - Delete the line protocol file afterwards, it contains all of your data.
 
+## Aggregation into a time grid (write side)
+
+For states that are updated very often (inverters, battery systems, energy meters via MQTT) you can let the
+adapter write one aggregated point per interval instead of every update. Set **Aggregation interval** in the
+settings of the state (1 s ... 60 min, divisors of one hour). It is offered for every state type except
+object/array/json/file: numeric strings (e.g. from MQTT states of type `mixed`) are converted, booleans count as 1/0. Every update is taken into account, but only one
+point per interval is written, with the timestamp of the **start** of the interval (an even grid: 10:00:00.000,
+10:01:00.000, ...).
+
+Methods:
+- `avg` - time-weighted average: a value counts from its timestamp until the next update, so the result does not
+  depend on how often the source sends.
+- `integral` - value x time, e.g. W -> Wh (unit "value x hours") or kWh ("value x hours / 1000").
+- `min`, `max` (of the course, including the value held from before), `first`, `last`.
+- `sum`, `count` - of the updates (sum is only meaningful for values that are deltas).
+
+**Write running value every (s)**: 0 writes the point once, when the interval is over (after the wait for late
+updates). Otherwise the point of the running interval is written every x seconds and overwritten until it is final
+(InfluxDB replaces a point with the same timestamp).
+
+**Wait for late updates (s)**: an interval is closed this long after its end (default 2 s), so that updates
+that arrive a little late (their timestamp is in the interval) still count. Later ones are dropped and logged.
+An update that is older than the last one of the running interval counts for `min`, `max`, `first`, `sum` and
+`count`, but does not replace the newer value. A timestamp in the future (clock of the source ahead) counts from
+the time the update arrived.
+
+**Hold last value max. (s)**: without updates, the last value is held at most this long (default 300 s, 0 =
+unlimited). After that, no points are written until the next update, so a dead source leaves a gap instead of a
+constant line. The time the adapter was stopped is never filled with a held value.
+
+On stop, the value of the running interval is written and the state of the aggregation is saved together with the
+buffer (`influxdata.json`); after a restart the interval is continued. With aggregation, de-bounce time, block time
+and "log changes only" are not used. The message `getAggregationStatus` returns the state of every aggregation.
+
 ## Retention Policy
 While Influx 1.x supports the concept of multiple **retention policies** for one database, Influx 2 by design allows only one **retention period** per bucket. Therefore, it is only possible to set one policy for the whole database/bucket with this adapter via _Default Settings -> Storage retention_. The retention selected here will be applied on the fly and can be changed at any time. Retention policies set by the adapter will never be deleted, but instead altered if required, as otherwise Influx 1.x would delete all data that the policy applied to.
 
@@ -210,6 +244,15 @@ Enable authentication by editing /etc/influxdb/influxdb.conf:
  https-certificate = "/etc/ssl/influxdb.pem"  
 ```
 - Restart service: ``` service influxdb restart ```
+
+### Login from the central credential storage (optional)
+Since admin 7.9.0, logins can be stored centrally under Settings → Credentials. Instead of entering the login in the instance settings,
+such a credential can be selected in the field "Credentials":
+- InfluxDB 1.x uses the login and the password of the credential.
+- InfluxDB 2.x and 3.x use the key of the credential (or, if it has no key, its password) as token.
+
+If no credential is selected, the fields of the instance settings are used as before. When the selected credential is changed, the instance restarts.
+The credential storage needs a js-controller that supports it. The option is not used with the self-hosted docker image.
 
 ## Self-hosted docker image for InfluxDB
 This version of the adapter could start a self-hosted docker image of InfluxDB 2.x (not 3.x) and, optionally, Grafana next to it.
@@ -744,6 +787,19 @@ sendTo('influxdb.0', 'cleanupOrphaned', {
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (seaspotter) Fixed: measurement names with spaces or commas were escaped twice with `influx` 5.13.1, so every write was rejected with `400 Bad Request: incorrect influx line` (e.g. by VictoriaMetrics). Requires `influx` 5.13.1 or newer now
+
+### 5.6.0 (2026-12-19)
+* (GermanBluefox) Reports to the system health of admin 8.4: a token or password that cannot be read or is rejected, values that wait in the buffer because writing fails, a retention that could not be set, and datapoints with a type conflict
+* (GermanBluefox) Fixed: the alias target state was logged by itself when all states were subscribed (#609)
+* (seb2010) Added: aggregation into an even time grid on the write side (avg time weighted, integral, min, max, first, last, sum, count) with optional intermediate writes
+* (GermanBluefox) Added: the database login (1.x) or token (2.x/3.x) can be selected from the central credential storage of admin (Settings → Credentials). Changing the credential restarts the instance. Requires admin 7.9.0 or newer (#631)
+* (GermanBluefox) Fixed: a datapoint that was enabled while the instance was starting (e.g. in the admin or by `enableHistory`) was not logged until the next restart
+* (GermanBluefox) Fixed: InfluxDB 2.x with metadata stored as tags: aggregated values (average, percentile, min, max, count, integral and so on) were calculated separately for every combination of `q`, `ack` and `from`, so `getHistory` returned several values for one interval
+* (GermanBluefox) Changed: the admin password of the self-hosted Grafana can no longer be read by other adapters, the unused dependency `tar-fs` was removed, and some findings of the repository checker were fixed (#636)
+* (GermanBluefox) Updated dependencies: `@iobroker/plugin-docker` 1.5.0 and `influx` 5.13.0
+
 ### 5.5.2 (2026-11-28)
 * (GermanBluefox) Fixed: `getHistory` for a datapoint that is not enabled in this instance no longer enables writing of this datapoint until restart (#603)
 * (GermanBluefox) Fixed: InfluxDB 2.x: with more than 20 buckets in the organization the configured bucket was not found, and the adapter tried to create it again every 10 seconds (#605)
@@ -762,12 +818,6 @@ sendTo('influxdb.0', 'cleanupOrphaned', {
 ### 5.4.0 (2026-11-19)
 * (GermanBluefox) Fixed: `delete` / `deleteRange` without a valid `ts` or range no longer deletes all values of the state. A single `{id, state: {start, end}}`, a state without `ts` or with `ts: 0` deleted everything (InfluxDB 1.x since 2000, 2.x since 1970, 3.x the whole table), an unparsable `start` everything up to `end`. Such a message is refused now with an error and nothing is deleted; `{id, state: {start, end}}` and `{id, start, end}` delete the range, `ts: 0` the value at 0
 * (GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
-
-### 5.3.1 (2026-11-17)
-* (GermanBluefox) Fixed: timed relog leaked timers and wrote the skipped value multiple times when a state was set twice in quick succession (#595)
-* (GermanBluefox) Data browser: the values of a datapoint can be exported as CSV (e.g. for Excel) or as JSON (the format of `storeState`) for the selected time range
-- (copilot) Adapter requires node.js >= 22.19.0 now
-* (GermanBluefox) InfluxDB 2.x: the `query` command with several Flux queries separated by `;` works again. Since 5.0 the queries were sent as one broken statement and InfluxDB answered with "invalid statement: ,". When one of several queries fails, the error names the failing query (#580)
 
 ## License
 

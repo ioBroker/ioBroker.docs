@@ -59,6 +59,12 @@ FRITZ!, FRITZ!Box, FRITZ!OS und MyFRITZ! sind Marken der FRITZ! GmbH. Dieses Pro
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.1.4 (2026-12-20)
+* (Flyor) Notifications via Matrix (adapter matrix-org)
+* (jolichter) The WPS check was the wrong way round on some boxes and now works correctly
+* (Flyor) The overview is no longer sent twice on the same day
+* (Flyor) The settings page shows a clear hint instead of an error in the log while address, user or password are missing
+
 ### 0.1.3 (2026-11-03)
 * (Flyor) Messages and states are available in all ioBroker languages
 * (Flyor) Summaries and vendor checks run at a random time, so not all systems access the services at once

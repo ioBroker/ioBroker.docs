@@ -3,11 +3,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.electrolux-aeg/README.md
 title: ioBroker.electrolux-aeg
-hash: vW1AenR+WVae58DkWEbJLpLQkdP1mH/2jCT86H/Cp0Y=
+hash: xHeGu1s8aEJ/9B40c9skuD2TvjYazBxgOqpVCB3JkJs=
 ---
 ![Логотип](../../../en/adapterref/iobroker.electrolux-aeg/admin/electrolux-aeg.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.electrolux-aeg.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.electrolux-aeg.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.electrolux-aeg.svg)
 ![Количество установок](https://iobroker.live/badges/electrolux-aeg-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/electrolux-aeg-stable.svg)
@@ -37,11 +37,13 @@ hash: vW1AenR+WVae58DkWEbJLpLQkdP1mH/2jCT86H/Cp0Y=
 
 electrolux-aeg.0.XXXX.remote
 
+Двойная духовка имеет кнопки для каждой камеры, например `remote.upperOven_START` и `remote.bottomOven_STOPRESET`.
+
 ## Настройки
 
 electrolux-aeg.0.XXXX.control
 
-Каждая доступная для записи функция, о которой сообщает устройство, становится состоянием в этом канале: выпадающие списки для функций с фиксированным списком значений, переключатели для функций ВКЛ/ВЫКЛ, числа с допустимым диапазоном и кнопки для запуска только записи. Функции, вложенные в контейнер, имеют имена. `container_capability`, например `userSelections_analogTemperature` Запись состояния отправляет изменение на устройство, и значение отражается обратно с устройства при следующем обновлении.
+Каждая доступная для записи возможность, которую сообщает прибор, становится состоянием в этом канале: выпадающие списки для возможностей с фиксированным набором значений, переключатели для возможностей ВКЛ/ВЫКЛ, числа с допустимым диапазоном и кнопки для одноразовых команд. Возможности, вложенные в контейнер, называются `container_capability`, например `userSelections_analogTemperature`. Пределы температуры духовки зависят от выбранной программы. Запись состояния отправляет изменение на прибор, а значение возвращается с прибора при следующем обновлении.
 
 Большинство бытовых приборов принимают только команды, в том числе `remote.START` После того, как функция дистанционного запуска была активирована на самом устройстве, адаптер не может её включить; он регистрирует предупреждение, когда устройство сообщает, что дистанционное управление выключено.
 
@@ -59,13 +61,28 @@ electrolux-aeg.0.XXXX.events
 
 Адаптер вычисляет несколько вспомогательных состояний на основе исходных данных, поэтому скриптам это делать не нужно. Они располагаются рядом с исходными значениями. `electrolux-aeg.0.XXXX.status`:
 
-| Состояние       | Значение                                                                                                                                                                                                                                                                                                                                                                                                      |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `running`       | Программа выполняется. `PAUSED`, `DELAYED_START`, `PREHEATING`, `RINSE_HOLD` и `WRINKLE_GUARD` считаются выполняющимися.                                                                                                                                                                                                                                                                                      |
-| `finishTime`    | Расчетное время окончания выполняющейся программы в миллисекундах с начала эпохи. Пусто, если программа не выполняется или прибор не сообщает оставшееся время. Духовка сообщает его только после того, как на самом приборе задана продолжительность приготовления; таймер кухни в облако не передается. Значение перезаписывается только тогда, когда расчетная оценка изменяется более чем на одну минуту. |
-| `cycleFinished` | `true` для единственного обновления, в котором программа остановилась. Срабатывает при изменении `true`. Не позволяет определить, завершилась ли программа или была прервана вручную: прибор сообщает оба случая одинаково, поэтому не используйте это как признак того, что "блюдо готово".                                                                                                                  |
+| Состояние       | Значение                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `running`       | Программа выполняется. `PAUSED`, `DELAYED_START`, `PREHEATING`, `RINSE_HOLD` и `WRINKLE_GUARD` считаются выполняющимися.                                                                                                                                                                                                                                                                                                                            |
+| `finishTime`    | Расчетное время окончания текущей программы в миллисекундах с начала эпохи (Unix time). Пусто, если программа не запущена или прибор не сообщает оставшееся время. Духовка сообщает его только после того, как на приборе задана продолжительность приготовления; таймер кухни в облако не передается. При отложенном старте значение включает время ожидания. Перезаписывается только тогда, когда расчетное время изменяется более чем на минуту. |
+| `cycleFinished` | `true` для единственного обновления, в котором программа остановилась. Срабатывает при изменении `true`. Не позволяет определить, завершилась ли программа или была прервана вручную: прибор сообщает оба случая одинаково, поэтому не используйте это как признак того, что "блюдо готово".                                                                                                                                                        |
+
+Двойная духовка имеет их для каждой камеры, например `status.upperOven_running`.
+
+## Состояние системы
+
+Начиная с admin 8.4.0, страница **Health** в admin также показывает то, что известно только этому адаптеру: настройки, с которыми он не может запуститься, вход в систему, который облако отклонило, или сессию, которую облако больше не принимает (для каждого случая указано, что делать), а также все приборы, которые облако сообщает как отключенные. Проблема исчезает из списка, как только она устранена.
 
 ## Changelog
+### **WORK IN PROGRESS**
+- Fixed `status.finishTime` for a delayed start: it now includes the wait instead of only the duration of the program.
+- Double ovens now have start and stop buttons as well as `running`, `finishTime` and `cycleFinished` for each cavity. The ice maker of a fridge can be switched on and off.
+- Target temperatures in Fahrenheit now have the unit °F instead of °C.
+- The minimum, maximum and step of an oven temperature now follow the selected program.
+
+### 1.1.0 (2026-12-21)
+- The page **Health** of admin 8.4.0 and later now shows settings the adapter cannot start with, a failed login or a session the cloud no longer accepts, and appliances that are not connected to the cloud.
+
 ### 1.0.1 (2026-12-07)
 - A failed login now says what to check instead of "Login failed #1" or "Login failed #2": a wrong email or password or the wrong app, another account problem, or no answer from the account service, each with the restart that follows.
 - Added a **Test login** button to the settings page. It checks email, password and the app with the values on the page before saving. The page also shows whether the instance is connected.
@@ -98,12 +115,6 @@ electrolux-aeg.0.XXXX.events
 ### 0.0.13 (2026-07-04)
 
 - Trim old `common.news` entries for repository review.
-
-### 0.0.12 (2026-07-04)
-
-- Exclude `CHANGELOG_OLD.md` and test files from npm publishing.
-- Tighten object ID sanitization to replace commas.
-- Remove stale commented-out logout code and document raw/sanitized appliance ID mapping.
 
 Older changes are documented in CHANGELOG_OLD.md.
 

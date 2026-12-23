@@ -29,22 +29,22 @@ This adapter allows you to set up a home alarm system without extensive programm
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 5.5.0 (2026-12-20)
+* (@GermanBluefox) Admin shows below every object ID the current value of the state and how long ago it was updated last (live, details in the tooltip); an ID that does not exist or is no state is marked
+
+### 5.4.0 (2026-12-15)
+* (@misanorot) Fixed password disarming during delayed activation (as well as night rest and panic) no longer falsely reporting a wrong password, and resetting the mode to disarmed when aborting delayed activation
+* (@misanorot) Alarm panel widgets (vis-2, devices tile, web component): added option to optionally hide the "Night" button (`showNight`)
+
+### 5.3.0 (2026-12-14)
+* (@GermanBluefox) Activation with open circuits now says which ones are still open (phrase 1). Closing such a circuit later is announced (new phrase "c"), logged and sent: it is monitored from then on. When the last one is closed, the system is no longer "activated with warnings"
+* (@GermanBluefox) Admin shows which states the circuits, shortcuts, other alarms, zones, presence devices and speech outputs use (message `getStateUsages`)
+
 ### 5.2.1 (2026-11-16)
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
 
 ### 5.2.0 (2026-11-09)
 * (@GermanBluefox) Added the alarm panel as web component `<iob-alarm-panel>` for Aura and other hosts (`common.webComponents`)
-
-### 5.1.2 (2026-10-29)
-* (@GermanBluefox) feat: panel remembers whether the details are unfolded
-
-### 5.1.1 (2026-10-28)
-* (@GermanBluefox) Alarm panel: today's log is shown as a list instead of one line with visible `<br>`
-* (@GermanBluefox) Devices tile: the size dialog no longer shows 2×2 while the tile is stored as 1×1; the panel adapts its buttons to 1×1 and 2×½ tiles
-
-### 5.1.0 (2026-10-27)
-* (@GermanBluefox) Added an alarm panel widget for vis-2 and for the devices adapter
-* (@GermanBluefox) States from the configuration whose object does not exist (e.g. of a deleted Echo) are no longer written, but reported once as a warning
 
 ## License
 [MIT License](https://github.com/misanorot/ioBroker.alarm/blob/master/LICENSE)

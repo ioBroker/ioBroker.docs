@@ -452,6 +452,18 @@ Enable **Objects → Tagesstatistiken** for kWh tiles; enable **Leistungsflüsse
 
 ## Changelog
 
+### 0.10.117
+
+- **Fix (#33):** C300X / PPS — first poll after restart always loads device details + MQTT; MQTT session checked every poll and missing devices re-registered
+- **Fix (#33):** Hide `pps_max_soc` / `pps_min_soc` when the device does not report them (C300X/A1723)
+- **Fix (#33):** MQTT push creates missing states (e.g. `pps_ac_output_power`) instead of writing into a missing object
+- **Fix (#33):** PPS `ac_input_limit` requires a successful MQTT command (no silent cloud fallback)
+
+### 0.10.116
+
+- **Fix (#31):** Stop logging `Python dependencies already OK` on every poll — cache successful deps check; routine line at debug
+- **Deps (#29/#28):** `@iobroker/testing` ^6.3.4
+
 ### 0.10.115
 
 - **Fix (#27):** Repo checker **E1144** — translate `common.news` locales for 0.10.114 (and ship localized 0.10.115 news)

@@ -65,6 +65,7 @@ This adapter would not have been possible without the great work of Peter Baumer
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (jkl2e) Renew UniFi OS session proactively to avoid periodic "authorization failure" errors
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (copilot) Adapter requires node.js >= 22 now
 - (copilot) Adapter requires admin >= 7.7.22 now

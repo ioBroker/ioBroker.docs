@@ -25,7 +25,8 @@ programme with its consumption, and — if you allow it — starts, stops and pa
 ## Quick start
 
 1. Install the adapter and create an instance.
-2. On the **Login** tab pick your country and follow the three steps below.
+2. On the **Login** tab pick your country and follow the three steps below - on a computer in a
+   desktop browser, no phone needed.
 3. Paste the captured `miele://…` address and click **Fetch GroupKey**.
 4. Save. The adapter finds your appliances and creates their states.
 
@@ -34,8 +35,12 @@ enter the IP addresses by hand on the **Appliances** tab. See [Network](#network
 
 ### The login, step by step
 
-The final address uses the `miele://` scheme of the mobile app. Desktop browsers cannot open it,
-so the page stops at a spinning wheel and you read the address out of the browser yourself.
+**The whole login is done on a computer, in a desktop browser** (Chrome, Edge, Brave or Firefox).
+You do not need a phone or the Miele app, only the email address and password of your Miele account.
+
+The final address of the login starts with `miele://` - a form meant for the mobile app, but the
+app itself is not needed. Desktop browsers cannot open such addresses, so the page stops at a
+spinning wheel and you read the address out of the browser yourself.
 
 1. **Prepare DevTools.** Click **Open login page** — a new tab opens. Press **F12** there, switch
    to the **Network** tab and keep the log:
@@ -137,6 +142,12 @@ values apply again.
 `connected`, `techType`, `fabNumber`, `matNumber`, `deviceType`, `xkmType`, `xkmVersion`,
 `localControl`, `protocolVersion`, `operatingHours`, and the poll counters `pollTotal`,
 `pollErrors`, `pollRetries`, `pollErrorRate`. `lastError` holds the reason the last request failed.
+
+`connected` is true while the Wi-Fi module of the appliance answers. On the appliances known so far
+the module stays reachable when the appliance is switched off, so `connected` stays true; whether the
+appliance is on or off is shown by `state.status`, as far as the appliance reports it.
+`unreachable` is always the inverse of `connected` (role `indicator.maintenance.unreach`, used by
+the type detector of vis and iot).
 
 `localControl` is derived from `xkmType` and tells you at a glance whether the appliance can be
 controlled locally: `no` for the read-only EK057 class (every DOP2 write answers 404), `yes` for
@@ -383,6 +394,13 @@ engineering work of the projects `MieleRESTServer` (akappner),
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.7.5 (2026-12-19)
+- (SmarthomeElektroniker) Appliance type names fixed: the table behind the object name was shifted from type 16 on. Type 27 is the induction hob (it was named "microwave", e.g. KMDA7876), 18 the cooker hood, 19-21 the fridges/freezers, 23 the robot vacuum, 25 the warming drawer, 67 the dialog oven; types 3-9, 14, 31-34, 45, 68, 73 and 74 now have a name too. Hobs (14, 27, 74) no longer get power, start/stop or light buttons on the device card, and commands written to `control.*` of a hob are refused (issue #35). Thanks to LeideX
+
+### 0.7.4 (2026-12-18)
+- (SmarthomeElektroniker) New state `info.unreachable` per appliance (role `indicator.maintenance.unreach`), always the inverse of `info.connected`. The type detector used by vis and iot no longer evaluates the role `indicator.reachable`; `info.connected` stays unchanged for existing scripts (issue #34)
+- (SmarthomeElektroniker) Login help (Login tab and README): it now says up front that the login is done on a computer in a desktop browser and that neither a phone nor the Miele app is needed. Thanks to deta
+
 ### 0.7.3 (2026-12-06)
 - (SmarthomeElektroniker) Programme phases that are in no known table are now reported once per appliance and value in the log (info), e.g. 11000, which the tumble dryer TE100CWP reports from switching on until the end of the programme. The raw value stays in `state.programPhase`, the text reads „Phase 11000“ - the adapter does not invent a name. If you know what your appliance shows in such a phase, please report it. Thanks to Merlin123
 - (SmarthomeElektroniker) Phase tables updated from Home Assistant: tumble dryer 525 (hygiene drying), washing machine 11052 (paused) and 11053 (cancelled), including German names and the translations for the device cards

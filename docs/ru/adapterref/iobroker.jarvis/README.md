@@ -3,19 +3,22 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.jarvis/README.md
 title: ioBroker.jarvis
-hash: TJ0FtTaA0UUoICEQ1c/RqxFA+ETLTr9sRg68x77v49o=
+hash: /3iYnlVMpStJOTGnH7mS5NWfUOc3QFEKtg2WTyZpAlk=
 ---
 ![Логотип](../../../en/adapterref/iobroker.jarvis/admin/jarvis.png)
 
 ![github](https://img.shields.io/github/package-json/v/Zefau/ioBroker.jarvis/master?color=orange&label=github)
-![последние](https://img.shields.io/npm/v/iobroker.jarvis.svg?color=blue&label=latest)
+![последний](https://img.shields.io/npm/v/iobroker.jarvis.svg?color=blue&label=latest)
 ![стабильный](https://iobroker.live/badges/jarvis-stable.svg)
 ![установлено](https://iobroker.live/badges/jarvis-installed.svg)
 ![Коммиты с момента последнего релиза](https://img.shields.io/github/commits-since/Zefau/ioBroker.jarvis/latest.svg)
 ![Тестирование и выпуск](https://github.com/Zefau/ioBroker.jarvis/actions/workflows/test-and-release.yml/badge.svg)
 ![открытые запросы на новые функции](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20is%3Aopen%20type%3AFeature&label=open%20feature%20requests&color=purple)
 ![открытые ошибки](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20is%3Aopen%20type%3ABug&label=open%20bugs&color=red)
-![v4](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20label%3A%22v4.0%22%20is%3Aopen&label=v4&color=1D76DB)
+![закрытие запросов на функции через v4](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20is%3Aopen%20type%3AFeature%20label%3A%22v4.0%22&label=closing%20feature%20requests%20via%20v4&color=1D76DB)
+![...](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20is%3Aopen%20type%3ABug%20label%3A%22v4.0%22&label=closing%20bugs%20via%20v4&color=1D76DB)
+![Всего запросов на новые функции через v4](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20type%3AFeature%20label%3A%22v4.0%22&label=total%20feature%20requests%20via%20v4&color=1D76DB)
+![всего ошибок через v4](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20type%3ABug%20label%3A%22v4.0%22&label=total%20bugs%20via%20v4&color=1D76DB)
 
 # ioBroker.jarvis
 
@@ -30,45 +33,22 @@ hash: TJ0FtTaA0UUoICEQ1c/RqxFA+ETLTr9sRg68x77v49o=
 
 ## Changelog
 
-### v4.0.0-alpha.33 (2026-12-11)
-
-#### HIGHLIGHTS of this Release (2 changes)
-- added `Auto-Import / synchronize newly created devices from iobroker to jarvis` (`System: Device Management`, [#3002](https://github.com/Zefau/ioBroker.jarvis/issues/3002))
-- added `Rethink and refactor Device Management` (`usability`, `System: Device Management`, [#2998](https://github.com/Zefau/ioBroker.jarvis/issues/2998))
-
-#### Features added (6 changes)
-- added `Feature: Layout Filterung der Geräte -> zusätzliche Anzeige von Flur / Raum / Tags` (`System: Device Management`, [#2907](https://github.com/Zefau/ioBroker.jarvis/issues/2907))
-- added `Feature: Importer einheitlich auf UUID setzen` (`AdapterImport`, `System: Device Management`, [#2906](https://github.com/Zefau/ioBroker.jarvis/issues/2906))
-- added `Import von neuen Geräten` (`AdapterImport`, [#1873](https://github.com/Zefau/ioBroker.jarvis/issues/1873))
-- added `Neues kopiertes Gerät erkenntlich machen` (`System: Device Management`, [#1468](https://github.com/Zefau/ioBroker.jarvis/issues/1468))
-- added `DeviceConfiguration: Merge different devices into one` (`System: Device Management`, [#502](https://github.com/Zefau/ioBroker.jarvis/issues/502))
-- added `Mark discarded devices in device list` (`AdapterImport`, `System: Device Management`, [#329](https://github.com/Zefau/ioBroker.jarvis/issues/329))
-
-### v4.0.0-alpha.32 (2026-12-10)
+### v4.0.0-beta.4 (2026-12-22)
 No changelog available for this release.
 
-### v4.0.0-alpha.31 (2026-12-10)
+### v4.0.0-beta.2 (2026-12-22)
+No changelog available for this release.
 
-#### Features added (4 changes)
-- added `Passwort Authentifizierung kann nicht aktiviert werden ohne SSL` (`System: Login`, [#2850](https://github.com/Zefau/ioBroker.jarvis/issues/2850))
-- added `Parameter "notEqual" im json` (`pro`, `binding :link:`, [#2249](https://github.com/Zefau/ioBroker.jarvis/issues/2249))
-- added `Update documentation` (`documentation :blue_book:`, [#504](https://github.com/Zefau/ioBroker.jarvis/issues/504))
-- added `Update documentation` (`documentation :blue_book:`, [#261](https://github.com/Zefau/ioBroker.jarvis/issues/261))
-
-### v4.0.0-alpha.30 (2026-12-09)
-
-#### Features added (3 changes)
-- added `Datenpunkt Stil basierend auf Ack flag` (`pro`, `binding :link:`, [#2860](https://github.com/Zefau/ioBroker.jarvis/issues/2860))
-- added `Binding für CustomTextBody einführen` (`pro`, `binding :link:`, `Component: CustomTextBody`, [#2564](https://github.com/Zefau/ioBroker.jarvis/issues/2564))
-- added `Text als Body Datenpunkt darstellen` (`binding :link:`, `Component: CustomTextBody`, [#1078](https://github.com/Zefau/ioBroker.jarvis/issues/1078))
-
-### v4.0.0-alpha.29 (2026-12-09)
+### v4.0.0-beta.1 (2026-12-20)
 
 #### HIGHLIGHTS of this Release (1 changes)
-- added `Button Confirmation pop up` (`Component: ButtonAction`, [#2382](https://github.com/Zefau/ioBroker.jarvis/issues/2382))
+- added `PWA Installieren geht nicht unter Android` (`App: Android :robot:`, [#2876](https://github.com/Zefau/ioBroker.jarvis/issues/2876))
 
-#### Features added (1 changes)
-- added `v3: InputAction Option Secure Input` (`Component: InputAction`, [#1136](https://github.com/Zefau/ioBroker.jarvis/issues/1136))
+### v4.0.0-beta.0 (2026-12-18)
+No changelog available for this release.
+
+### v4.0.0-alpha.43 (2026-12-18)
+No changelog available for this release.
 
 ### v3.1.6 (2023-05-22)
 

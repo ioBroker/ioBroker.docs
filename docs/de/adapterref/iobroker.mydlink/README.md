@@ -89,13 +89,14 @@ der Adapter holt sich (über den offenen telnet Port) alle Informationen von dem
 Gerät, die er braucht.
 
 ## Changelog
-
-### **WORK IN PROGRESS**
+### 2.1.1 (2026-12-15)
 - (copilot) Adapter requires node.js >= 22.19.0 now
+- (Garfonso) Dependencies have been updated
 <!-- 
 	Placeholder for next versions (this needs to be indented):
 	### **WORK IN PROGRESS**
 -->
+
 ### 2.1.0 (2026-10-12)
 - (Garfonso) feat: sensitivity, backoff time and detection of motion detectors can be changed with states
 - (Garfonso) feat: NTP server of older devices (DSP-W215, DCH-S150) can be set in the device manager
@@ -129,9 +130,6 @@ Gerät, die er braucht.
 
 ### 1.3.5 (2023-10-30)
 * fixed: wrong type warnings with legacy devices
-
-### 1.3.4 (2023-08-18)
-* fixed: missing build...
 
 ## License
 MIT License

@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.nmea/README.md
 title: ioBroker.nmea
-hash: oZbE/CJrWLMH9S/H3xmDSRlTaNMHaMNiUtgo8z0/uSY=
+hash: tMbLYzqUQ5qu0A3nzPDXXrZvKs6tpzc6GcbCm+WdpS0=
 ---
 ![Logo](../../../en/adapterref/iobroker.nmea/admin/nmea.png)
 
@@ -41,7 +41,7 @@ Aufgrund des hohen Strombedarfs des Raspberry Pi empfehlen wir, ihn über eine e
 
 ### Installation
 
-Weitere Einzelheiten finden Sie in Kapitel 3 des [PiCAN-M-Benutzerhandbuchs](https://github.com/ioBroker/ioBroker.nmea/blob/master/img/pican-m_UGB_10.pdf) , hier jedoch eine kurze Zusammenfassung:
+Weitere Einzelheiten finden Sie in Kapitel 3 des [PiCAN-M-Benutzerhandbuchs](img/pican-m_UGB_10.pdf) , hier jedoch eine kurze Zusammenfassung:
 
 Datei bearbeiten `/boot/config.txt` (mit `sudo nano /boot/config.txt`) und fügen Sie die folgenden Zeilen am Ende der Datei hinzu:
 
@@ -122,20 +122,107 @@ Verwenden `windDatumDisplay` zur Visualisierung und `windDatum` für Berechnunge
 
 ## Webkomponenten
 
-Neben den vis-2-Widgets und den Geräte-Widgets bietet der Adapter Webkomponenten für Aura und andere Hosts (`common.webComponents`, `admin/webcomponents/` Jedes Modul stellt ein einzelnes Element dar und zeigt dasselbe an wie sein natives Widget:
+Neben den vis-2-Widgets und den Geräte-Widgets bietet der Adapter Web-Komponenten für Aura und andere Hosts
+(`common.webComponents`, `admin/webcomponents/`). Jede davon ist ein einzelnes Modul und zeigt dasselbe wie das jeweilige native Widget;
+der Kartenplotter existiert nur als Web-Komponente:
 
-| Etikett                    | Shows                                                                                                                | Einstellungen                                                                       |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| `iob-nmea-wind`            | Windinstrumente: scheinbarer und wahrer Wind, Kurs, COG, Strömung und Drift, AWS, TWS, STW, SOG                      | Beispiel: Winddrehungsverlauf, Amwindzone, Geschwindigkeitseinheit, Segeltrimm      |
-| `iob-nmea-history-chart`   | Live-Diagramm eines Zustands mit Min-/Avg-/Max-Linien, gefüllt aus der Standard-Verlaufsinstanz                      | Zustand, Beschriftung, Einheit, Zeitfenster, Y-Achse, Linien, Dezimalstellen, Farbe |
-| `iob-nmea-autopilot`       | Autopilotmodus, Kurs fixiert, Seitenruder und die Tasten zum Steuern (größere Änderungen erfordern eine Bestätigung) | Beispiel: AWA, Ruderstange                                                          |
-| `iob-nmea-ais-radar`       | AIS-Ziele rund um das eigene Boot auf einer Seekarte, mit Spuren und COG-Vektoren                                    | Instanz, Bereich, ausblenden nach, Vektoren, Kurs nach oben, eigene MMSI            |
-| `iob-nmea-anchor-position` | Anker, Boot, Schwenkkreis, Kurs und Ankeralarm auf einer Karte; im Dialog werden Anker und Alarm eingestellt.        | Beispiele: Anker-/Bootsposition, Kettenlänge, Tiefe beim Absetzen, Kartenstil       |
-| `iob-nmea-instrument`      | Bis zu vier Werte wie bei einem Schiffsinstrument, jeweils einer nach dem anderen                                    | pro Wert: Bundesstaat, Name, Einheit, Ziffern, Farbe, Pluszeichen, Blinken ändern   |
-| `iob-nmea-compass`         | Kompass mit Kurs über Grund, wahrer Windrichtung und Ruder (das "Navigationsfenster" des vis-2-Widgets "Komplex")    | zum Beispiel Ruder                                                                  |
-| `iob-nmea-rudder`          | Ruderwinkelanzeige mit Zoomfunktion für kleine Winkel (das Fenster „Ruder“ des vis-2-Widgets „Complex“)              | Instanz, voller Bereich, Zoomschwelle, Hysterese                                    |
+| Etikett                    | Shows                                                                                                                                                        | Einstellungen                                                                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `iob-nmea-wind`            | Windinstrumente: scheinbarer und wahrer Wind, Kurs, COG, Strömung und Drift, AWS, TWS, STW, SOG                                                              | Beispiel: Winddrehungsverlauf, Amwindzone, Geschwindigkeitseinheit, Segeltrimm                                                                 |
+| `iob-nmea-history-chart`   | Live-Diagramm eines Zustands mit Min-/Avg-/Max-Linien, gefüllt aus der Standard-Verlaufsinstanz                                                              | Zustand, Beschriftung, Einheit, Zeitfenster, Y-Achse, Linien, Dezimalstellen, Farbe                                                            |
+| `iob-nmea-autopilot`       | Autopilotmodus, Kurs fixiert, Seitenruder und die Tasten zum Steuern (größere Änderungen erfordern eine Bestätigung)                                         | Beispiel: AWA, Ruderstange                                                                                                                     |
+| `iob-nmea-ais-radar`       | AIS-Ziele rund um das eigene Boot auf einer Seekarte, mit Spuren und COG-Vektoren                                                                            | Instanz, Bereich, ausblenden nach, Vektoren, Kurs nach oben, eigene MMSI                                                                       |
+| `iob-nmea-anchor-position` | Anker, Boot, Schwenkkreis, Kurs und Ankeralarm auf einer Karte; im Dialog werden Anker und Alarm eingestellt.                                                | Beispiele: Anker-/Bootsposition, Kettenlänge, Tiefe beim Absetzen, Kartenstil                                                                  |
+| `iob-nmea-chart-plotter`   | Seekarte mit Tiefen, Seezeichen, Route, Track und AIS-Zielen sowie daneben Tiefe, Geschwindigkeit, Kurs, Wind oder Autopilot, Ruder und der Weg zum Wegpunkt | Instanz, Reichweite, Karte oder eigene Karte, Sicherheitstiefe, Ebenen, CPA/TCPA, Vektoren, Track, Wind oder Autopilot, Kurs oben, Nachtfarben |
+| `iob-nmea-instrument`      | Bis zu vier Werte wie bei einem Schiffsinstrument, jeweils einer nach dem anderen                                                                            | pro Wert: Bundesstaat, Name, Einheit, Ziffern, Farbe, Pluszeichen, Blinken ändern                                                              |
+| `iob-nmea-compass`         | Kompass mit Kurs über Grund, wahrer Windrichtung und Ruder (das "Navigationsfenster" des vis-2-Widgets "Komplex")                                            | zum Beispiel Ruder                                                                                                                             |
+| `iob-nmea-rudder`          | Ruderwinkelanzeige mit Zoomfunktion für kleine Winkel (das Fenster „Ruder“ des vis-2-Widgets „Complex“)                                                      | Instanz, voller Bereich, Zoomschwelle, Hysterese                                                                                               |
+
+### Kartenplotter
+
+`iob-nmea-chart-plotter` ist für eine eigene Seite gedacht, z. B. auf einem Tablet am Ruder; ein Button zeigt sie im Vollbild an.
+**Er dient nicht der Navigation**: Er ersetzt weder amtliche Seekarten noch einen sorgfältigen Ausguck.
+
+- **Karte**: OpenStreetMap oder Satellit, die Tiefen als farbige Flächen ([EMODnet Bathymetry](https://emodnet.ec.europa.eu/en/bathymetry),
+  nur für die Meere Europas, Raster von etwa 115 m) und die Seezeichen von [OpenSeaMap](https://www.openseamap.org). Das dunkelste
+  Blau ist flacher als die _Sicherheitstiefe_, die nächsten Farben enden bei 2, 4 und 8 Mal diesem Wert. Ohne eine Sicherheitstiefe
+  in den Einstellungen der Komponente gilt der Tiefgang des Bootes plus 1 m, oder 3 m, wenn der Tiefgang unbekannt ist.
+- **Eigene Karte**: Die URL von Kacheln (`{z}`, `{x}`, `{y}`, oder `{-y}` für TMS) oder eines WMS (`{bbox}`, EPSG:3857) ersetzt die Karte, z. B.
+  ein Kachelserver an Bord, der ohne Internet funktioniert, oder eine amtliche Seekarte wie die von Norwegen:
+  `https://cache.kartverket.no/v1/wmts/1.0.0/sjokartraster/default/webmercator/{z}/{y}/{x}.png`
+- **Kollisionswarnung**: Ein Schiff, das näher als _CPA_ innerhalb von _TCPA_ kommt, wird rot und oberhalb der Karte benannt, die dringendsten zuerst. Sie wird aus Kurs und Geschwindigkeit beider Schiffe berechnet und nur angezeigt, solange die Seite geöffnet ist.
+- **Route**: Die aktive Route und der Wegpunkt, die der Plotter oder die Navigationssoftware auf dem Bus senden (PGN 129284 und 129285).
+- **Track**: Der Weg seit dem Öffnen der Seite und davor aus der Standard-Verlaufsinstanz, sofern diese `gnssPositionData.latitude` und `gnssPositionData.longitude` protokolliert.
+- **Wind**: Der gelbe Tropfen am Boot zeigt den wahren Wind: Er liegt auf der Seite, aus der der Wind kommt, und seine Spitze zeigt, wohin er weht. Darin steht die Geschwindigkeit (TWS) in Knoten.
+- **Instrumente**: Das Rundinstrument neben der Karte ist das des Windinstruments. Ein Tipp darauf oder auf die Namen darüber wechselt zum Rundinstrument des Autopiloten und zurück. Es zeigt nur, was der Autopilot tut, es steuert nicht selbst. Darunter das Ruder. Ein farbiger Punkt neben "Autopilot" zeigt an, dass er steuert.
+- **Eigenes Boot**: ein Segelboot, ein Motorboot oder ein Katamaran, sobald der Adapter es kennt (siehe unten), und in seiner realen Größe, sofern die Karte groß genug ist.
+- **Tippen** Sie auf ein Schiff für dessen Daten mit CPA und TCPA oder auf das Wasser für Position, Peilung, Entfernung und Tiefe auf der Karte. Der Kompass wechselt zwischen Norden oben und Kurs oben; zwei Finger oder das Mausrad ändern die Reichweite.
+- **Position kopieren**: Ein Tipp auf die Position unterhalb der Instrumente oder auf die eines getippten Ortes kopiert sie in die Zwischenablage, z. B. `54°18.000' N 010°06.000' E`.
+- Werte, die der Bus nicht mehr sendet, werden nach 90 Sekunden als `—` angezeigt (mit den Standardeinstellungen der Instanz), alle auf einmal, wenn die Verbindung verloren geht.
 
 Die Quellen sind in `src-webcomponents/`; `npm run build:wc` baut sie.
+
+## Verwendete Datenpunkte
+
+admin fragt jede Instanz mit der Nachricht `getStateUsages` ab, welche Datenpunkte sie verwendet, und zeigt sie im Objektbrowser (Reiter "Verwendung") sowie vor dem Löschen eines Objekts an. nmea nennt die fremden Datenpunkte in seinen Einstellungen: die Quellen der Simulation (lesend; nicht aktiv, solange die Simulation aus ist), die Hilfsposition des Ankeralarms (lesend, ihre Änderung wird gegen den Alarmradius geprüft) und die Kettenlänge des Ankerwächters (lesend, ihre Änderung protokolliert das Ausbringen und die Position auf Grund; auf 0 gesetzt, wenn sich das Boot mit ausgebrachter Kette bewegt).
+
+## Das eigene Boot im AIS
+
+Der eigene AIS-Transponder ist ebenfalls auf dem Bus und meldet das Boot wie jedes andere Schiff. nmea erkennt ihn und ignoriert seine Meldungen: Das Boot ist kein AIS-Ziel, weder in den Objekten noch auf der Karte, im Radar oder in Signal K. Erscheint es dennoch, tragen Sie seine MMSI in die Einstellungen ein.
+
+Name, MMSI und Rufzeichen des Bootes stehen in `info.boatName`, `info.mmsi` und `info.callSign`: aus den Einstellungen oder, falls dort ein Feld leer ist, aus dem Transponder. Der Kartenplotter zeigt den Namen über seinen Instrumenten, und Signal K gibt sie an andere Programme weiter.
+
+Was das Boot ist, kommt ebenfalls von dort:
+
+| Zustand                    | Inhalt                                                                                                                                                                                               |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `info.boatType`            | `sail` oder `motor`                                                                                                                                                                                  |
+| `info.catamaran`           | `true` für Boote mit zwei Rümpfen, bei Segel- oder Motorbooten. Wenn die Einstellungen es nicht angeben: AIS kennt keine Katamarane, aber eine Yacht, die fast halb so breit wie lang ist, ist einer |
+| `info.length`, `info.beam` | M                                                                                                                                                                                                    |
+| `info.draft`               | m. Nur Transponder der Klasse A senden ihn, daher muss er meist in den Einstellungen eingetragen werden                                                                                              |
+
+Ein unbekannter Wert wird als `null` angezeigt.
+
+## Ersatzwerte
+
+Fällt unterwegs ein Sensor aus oder ist das Gateway gar nicht erreichbar, kann nmea mit Werten von anderer Stelle weiterarbeiten: dem Wind eines Wetterdienstes, der Position, dem Kurs und der Geschwindigkeit eines zweiten GPS und so weiter. Schalten Sie dies in den Einstellungen auf dem Reiter "Ersatzwerte" ein und tragen Sie ein, woher die Werte kommen. Hat ein Wert mehrere Quellen, wird die erste mit einem aktuellen Wert verwendet.
+
+| Wert                          | Zustand                      | Ohne eigene Quelle                                           |
+| ----------------------------- | ---------------------------- | ------------------------------------------------------------ |
+| Wahre Windgeschwindigkeit     | `windData.windSpeedTrue`     | keiner                                                       |
+| Wahre Windrichtung            | `windData.windDirectionTrue` | keiner                                                       |
+| Kurs (rechtweisend)           | `vesselHeading.headingTrue`  | Kompass des Autopiloten, sonst der Kurs über Grund ab 1,5 kn |
+| Kurs über Grund               | `cogSogRapidUpdate.cogTrue`  | Kurs, ab 1,5 kn durchs Wasser                                |
+| Geschwindigkeit über Grund    | `cogSogRapidUpdate.sog`      | Geschwindigkeit durchs Wasser                                |
+| Geschwindigkeit durchs Wasser | `speed.speedWaterReferenced` | Geschwindigkeit über Grund                                   |
+| Wassertiefe                   | `waterDepth.waterDepthTrue`  | keiner                                                       |
+| Position                      | `gnssPositionData.*`         | Hilfsposition des Ankeralarms                                |
+
+Der Winkel zum Wind und der scheinbare Wind werden aus dem wahren Wind, dem Kurs und der Geschwindigkeit des Bootes berechnet.
+Werte ohne eigene Quelle werden nur auf einem Boot ersetzt, das vorher den Sensor hatte.
+
+- Ein Wert wird ersetzt, wenn der Bus ihn 10 Sekunden lang nicht geliefert hat (einstellbar), und der gemessene Wert wird wieder verwendet, sobald er zurück ist.
+- Die Ersatzwerte werden in dieselben Datenpunkte geschrieben wie die gemessenen Werte, mit der Qualität `0x40` (Ersatzwert einer Instanz). Daher zeigt jede Visualisierung sie an. Die Web-Komponenten für den Kartenplotter, den Wind, den Kompass und einen einzelnen Wert kennzeichnen sie mit `≈`.
+- Ein Wert einer Quelle wird 5 Minuten lang verwendet, der des Windes 2 Stunden lang, da ein Wetterdienst ihn nur selten aktualisiert. Dies kann für jede Quelle eingestellt werden. Die Einheit einer Geschwindigkeit stammt aus dem Datenpunkt oder aus den Einstellungen (kn, m/s, km/h, mph, bft).
+- Gibt es keinen Ersatzwert, wird der Datenpunkt `null` mit der Qualität `0x82` (Sensor nicht verbunden). Nur die zuletzt bekannte Position bleibt erhalten.
+- `substitute.active` zeigt an, ob ein Ersatzwert verwendet wird, und `substitute.values` listet alle fehlenden Werte mit ihrer Quelle und seit wann sie fehlen auf.
+- Ersatzwerte werden niemals an den Bus oder an den Signal-K-Server gesendet, und der Autopilot steuert nicht anhand dieser Werte.
+
+**Der Wind eines Wetterdienstes ist eine Vorhersage für das Gebiet und keine Messung am Boot. Böen und lokale Effekte fehlen.**
+
+## Systemzustand
+
+admin (8.4 oder neuer) fragt jede Instanz mit der Nachricht `getHealth` ab, was nicht stimmt, was nur der Adapter weiß, und zeigt es auf seiner Seite "Health" an; ein Fehler wird außerdem als ioBroker-Benachrichtigung gemeldet. Dass der Bus nicht verbunden ist oder ein Datenpunkt der Einstellungen nicht existiert, erkennt admin selbst. nmea meldet:
+
+| Überprüfen           | Schwere | Wann                                                                                                                                                                                                                                 | Was zu tun                                                                                                          |
+| -------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `anchorPosition`     | Fehler  | die Hilfsposition des Ankeralarms ist keine Position, hat Längen- und Breitengrad in der falschen Reihenfolge oder ist mehr als 1 km von der Position auf dem Bus entfernt                                                           | wählen Sie einen Datenpunkt, der `latitude;longitude` liefert, oder keinen, um die Position des Busses zu verwenden |
+| `anchorNotification` | Fehler  | die Instanz, die den Ankeralarm sendet, existiert nicht oder ist ausgeschaltet                                                                                                                                                       | schalten Sie sie ein oder wählen Sie eine andere                                                                    |
+| `tankCapacity`       | Warnung | der Füllstand eines Tanks kommt in Litern, aber seine Kapazität ist nicht eingestellt: ein falscher Füllstand wird an den Bus gesendet                                                                                               | geben Sie die Kapazität in der Simulation ein                                                                       |
+| `sensorFailed`       | Warnung | der Bus ist verbunden, liefert aber keinen Wert mehr, und ein Ersatzwert wird seit mehr als einer Minute verwendet                                                                                                                   | prüfen Sie den Sensor und sein Kabel                                                                                |
+| `substituteSource`   | Warnung | eine Quelle der Ersatzwerte konnte nicht helfen: sie hat keinen brauchbaren Wert, eine unbekannte Geschwindigkeitseinheit, wurde seit einem Tag nicht aktualisiert oder ihre Position ist mehr als 1 km von der auf dem Bus entfernt | wählen Sie einen anderen Datenpunkt oder dessen Einheit                                                             |
+
+Aus einem Skript: `sendTo('nmea.0', 'getHealth', {}, findings => log(JSON.stringify(findings)));`
 
 ## Danksagungen
 
@@ -146,49 +233,32 @@ NMEA 2000-Dekodierung durch [canboatjs](https://github.com/canboat/canboatjs) un
 -->
 
 ## Changelog
-
 ### **WORK IN PROGRESS**
-- (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
+- (@ioSofting) Substitute values: if a sensor fails or the gateway is not connected, the values are taken from other states, e.g. the wind of a weather service or a second GPS
+- (@ioSofting) The wind is calculated also without a compass, and at a wind speed of 0
+- (@ioSofting) The values of the bus have the right type (number or string) instead of `mixed`, so admin offers the chart for them
+- (@ioSofting) nmea reports wrong settings and failed sensors to the page "Health" of admin
+- (@ioSofting) The name, the MMSI and the call sign of the boat can be entered in the settings. The own boat is no AIS target anymore, its objects are deleted
+- (@ioSofting) nmea knows what the boat is: sailing or motor boat, catamaran, length, beam and draft (`info.*`), from the own AIS transponder or from the settings
+- (@ioSofting) New web component `iob-nmea-chart-plotter`: a sea chart with depths, sea marks, route, track, the true wind at the boat and AIS targets with collision warning (CPA/TCPA) that look like sailing boats, motor boats, catamarans, ferries, freighters and so on, and beside it depth, speed, course, the dial of the wind or of the autopilot, the rudder and the way to the waypoint
 
-### 3.1.1 (2026-11-09)
-- (@GermanBluefox) Web components: the heading of the wind display no longer covers a compass label, and the label of the outer ring of the AIS radar no longer sits on the "N"
+### 3.4.2 (2026-12-17)
+- (@GermanBluefox) Commands to the media player, the autopilot and the anchor alarm are confirmed with ack
 
-### 3.1.0 (2026-11-08)
-- (copilot) Adapter requires node.js >= 22.19.0 now
-- (@GermanBluefox) The maps of the AIS radar and the anchor position work again: CARTO asks for an API key now, they use Esri Dark Gray and OpenStreetMap
-- (@GermanBluefox) Added the web components `iob-nmea-wind`, `iob-nmea-history-chart`, `iob-nmea-autopilot`, `iob-nmea-ais-radar`, `iob-nmea-anchor-position`, `iob-nmea-instrument`, `iob-nmea-compass` and `iob-nmea-rudder` for Aura and other hosts (`common.webComponents`)
-- (@GermanBluefox) The switch of the anchor position widget now arms the anchor watch instead of showing the alarm, which turns the alarm circle red; the widget "Instrument" is no longer a musical instrument in Chinese
-- (@GermanBluefox) The anchor position widget can be given the chain length and the depth at drop for its swing circle; its settings show proper labels and help texts
-- (@GermanBluefox) The anchor position widget speaks all languages, shows the anchor of the anchor alarm when no anchor position is chosen and loads the track from the history also for the own GNSS position; the settings "split view" and "sail trim" of the wind and autopilot widgets are translated into all languages
+### 3.4.1 (2026-12-13)
+- (@GermanBluefox) devices: the AIS radar widget can be shown as 2×2 tile and over the whole width of the page (one or two rows high; the full width needs devices >= 4.4.3)
 
-### 3.0.2 (2026-10-27)
-- (@GermanBluefox) Deleted the states without object at the start, e.g. the AIS data of old vessels left by versions before 1.0.0 (needs js-controller 7.2.3 or newer)
+### 3.4.0 (2026-12-13)
+- (@GermanBluefox) admin shows which states the instance uses (message `getStateUsages`): the sources of the simulation, the auxiliary position of the anchor alarm and the chain length of the anchor tracker
 
-### 3.0.1 (2026-10-19)
-- (@GermanBluefox) Migrated widgets to React 19
+### 3.3.2 (2026-12-13)
+- (@GermanBluefox) Signal K: the values of the NMEA 2000 PGNs reach the Signal K server again. The mappers read the fields by their canboat names (`Speed Water Referenced`), but canboatjs delivers them by their ids (`speedWaterReferenced`), so no PGN gave a value. Also fixed: the wind with the references "True (ground referenced to North)", "True (water referenced)" and "True (boat referenced)" (now `angleTrueGround`), the date as ISO date, the fuel rate in m³/s, the tank capacity in m³, the tank types with the names of Signal K (`freshWater`, `wasteWater`, ...), the humidity as `relativeHumidity` and the trim as ratio in `drive.trimState`
 
-### 2.0.0 (2026-08-04)
-- (bluefox) Migrated to devices V3
+### 3.3.1 (2026-12-13)
+- (@GermanBluefox) A water depth of more than 11 km in PGN 128267 is no measurement (an echo sounder that finds no bottom sends e.g. 0xFFFFFFFC × 0.01 m = 42 949 672.92 m, which canboat decodes): `waterDepth.depth` and `waterDepth.waterDepthTrue` are set to null instead of 42 949 673 m, and the anchor tracker does not use it
 
 ## License
-The MIT License (MIT)
+Copyright (c) 2026 ioSofting GmbH <iosofting@gmail.com>
 
-Copyright (c) 2024-2026 bluefox <dogafox@gmail.com>
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
+Licensed under [CC BY-NC-ND 4.0](LICENSE) (Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International).
+Commercial use needs a separate permission of the copyright holder.

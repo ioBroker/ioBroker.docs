@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.samsung_tizen/README.md
 title: ioBroker.samsung_tizen
-hash: lPV0xhmcYhsN6JkQEXky/I7+GWuCvmcBCicpBKjJgls=
+hash: CLiiedxaknKsxVGjpWVHj/eLQeGCaayuLouyvR1VEpw=
 ---
 ![Логотип](../../../en/adapterref/iobroker.samsung_tizen/admin/samsung.png)
 
@@ -97,9 +97,11 @@ MAC-адрес вашего телевизора Samsung используетс�
 
 ### 1.6. Телевизионные опросы общественного мнения
 
+Состояние питания считывается через REST API телевизора (`PowerState` в `http://<ip>:8001/api/v2/`, `on` или `standby`) - именно это сообщают новые телевизоры и что показывает помощник настройки. Порт опроса, указанный ниже, проверяется только для старых телевизоров, которые не сообщают `PowerState`. Состояние запрашивается один раз при запуске экземпляра, а затем с каждым интервалом опроса.
+
 #### Избирательный пункт
 
-Порт, используемый для запроса состояния питания.
+Порт, который проверяется для запроса состояния питания старых телевизоров, которые не сообщают `PowerState`.
 
 По умолчанию: 9110
 
@@ -135,12 +137,23 @@ MAC-адрес вашего телевизора Samsung используетс�
 
 `sendTo('samsung_tizen.0', 'help', {})` Отвечает на описание сообщений и состояний адаптера для агентов ИИ (например, ioBroker.pi-agent) и авторов скриптов: `{ help, commands }`, где `commands` перечисляет все сообщения с `write` (Изменит ли это что-нибудь). Скрипты могут использовать `apps` (известные приложения, установленные на телевизоре), `launchApp` (`{ app: 'YOUTUBE' }`), `remote` (`{ key: 'KEY_HOME' }`), `wake`, `scenes` и `runScene` (`{ scene: '<id>' }`).
 
+### 2.5. Состояния
+
+Состояния сгруппированы в каналы `control` (клавиши пульта дистанционного управления), `command` (последовательности клавиш), `apps` (установленные приложения), `config` (токен) и `scenes`. Весь канал, например `samsung_tizen.0.control`, можно назначить комнате или функции.
+
 ## Changelog
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (Gaspode69) Added Amazon Music to the known Samsung TV apps
+- (GermanBluefox) Fixed: `powerOn` stayed `false` on TVs that do not open the polling port; the power state is now read from the REST API of the TV (`PowerState`) and the polling port is only checked for older TVs. The state is also asked right at the start of the instance (#348)
+- (GermanBluefox) The folders control, command, apps and config are now created as channels, so they can be assigned to rooms and functions (#349)
+
+### 2.2.1 (2026-12-04)
+- (GermanBluefox) The port of the TV (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
+- (Gaspode69) Fixed app discovery on TVs that cannot handle concurrent REST requests
 - (GermanBluefox) The pairing token is no longer written to the log (startup config, websocket URL, getToken)
 
 ### 2.2.0 (2026-11-19)
@@ -171,9 +184,6 @@ MAC-адрес вашего телевизора Samsung используетс�
 ### 1.1.0 (2024-04-26)
 * (mcm1957) Adapter requires node.js >= 18 and js-controller >= 5 now
 * (mcm1957) Dependencies have been updated
-
-### 1.0.0 (2023-09-30)
-- (mcm1957) An official release has been created
 
 ## License
 

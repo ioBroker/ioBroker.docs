@@ -107,6 +107,10 @@ If you want to support this adapter or say thank you, you can:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (ylabonte) Dev tooling: update `@iobroker/adapter-dev` to 2.x and lift vulnerable transitive dev dependencies (glob, minimatch, semver, zod, node-forge) that Dependabot could not update on its own.
+
 ### 1.9.1 (2026-10-08)
 
 - Node.js 26 (the new LTS) is now the reference platform in CI: it is tested on Linux, Windows and macOS, while Node.js 22 and 24 keep being tested on Linux.

@@ -5,7 +5,6 @@
 [![Downloads](https://img.shields.io/npm/dm/iobroker.powerfox2.svg)](https://www.npmjs.com/package/iobroker.powerfox2)
 ![Number of Installations](https://iobroker.live/badges/powerfox2-installed.svg)
 ![Current version in stable repository](https://iobroker.live/badges/powerfox2-stable.svg)
-[![Dependency Status](https://img.shields.io/david/ax-led/iobroker.powerfox2.svg)](https://david-dm.org/ax-led/iobroker.powerfox2)
 
 [![NPM](https://nodei.co/npm/iobroker.powerfox2.png?downloads=true)](https://nodei.co/npm/iobroker.powerfox2/)
 
@@ -13,20 +12,20 @@
 
 ## powerfox2 adapter for ioBroker
 
-This adapter fetches data from the powerfox cloud (https://www.powerfox.energy/) and makes it usable in iobroker.
+This adapter retrieves data from the Powerfox cloud (https://www.powerfox.energy/) and makes it available in ioBroker.
 
 ## Changelog
-<!--
-	Placeholder for the next version (at the beginning of the line):
-	### **WORK IN PROGRESS**
--->
+
+### 0.0.16 (2026-12-16)
+- Updated dependencies and improved compatibility
+
 ### 0.0.15 (2026-03-14)
-- changed from schedule to deamon
+- changed from schedule to daemon
 - added "Counter Type" as a column in the settings
 - added configurable interval
 - added night time with separately configurable interval
 - Code optimizations
-- (iobroker-bot) Adapter requires node.js >= 20 now.
+- (iobroker-bot) Adapter requires node.js >= 22 now.
 
 ### 0.0.14 (2023-11-19)
 - further code optimizations
@@ -53,25 +52,25 @@ This adapter fetches data from the powerfox cloud (https://www.powerfox.energy/)
 -   (Ax-LED) translated log and debug messages
 
 ### 0.0.7 (2021-11-23)
-* (Ax-LED) minor changes
+- (Ax-LED) minor changes
 
 ### 0.0.6 (2021-11-22)
-* (Ax-LED) minor changes
+- (Ax-LED) minor changes
 
 ### 0.0.5 (2021-11-22)
-* (Ax-LED) minor changes
+- (Ax-LED) minor changes
 
 ### 0.0.4 (2021-11-22)
-* (Ax-LED) minor changes
+- (Ax-LED) minor changes
 
 ### 0.0.3 (2021-11-15)
-* (Ax-LED) minor changes
+- (Ax-LED) minor changes
 
 ### 0.0.2 (2021-11-12)
-* (Ax-LED) minor changes
+- (Ax-LED) minor changes
 
 ### 0.0.1 (2021-11-08)
-* (Ax-LED) initial release
+- (Ax-LED) initial release
 
 ## License
 MIT License

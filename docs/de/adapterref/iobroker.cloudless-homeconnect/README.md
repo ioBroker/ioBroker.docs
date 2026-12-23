@@ -164,6 +164,10 @@ Hier können allgemeine Einstellungen des Geräts vorgenommen werden. Beispielsw
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 1.7.3 (2026-12-15)
+
+- (eifel-tech) Dependency update (Issue #608)
+
 ### 1.7.2 (2026-11-27)
 
 - (eifel-tech) Flag for selecting program without starting it
@@ -179,10 +183,6 @@ Hier können allgemeine Einstellungen des Geräts vorgenommen werden. Beispielsw
 ### 1.6.4 (2026-03-13)
 
 - (eifel-tech) Dependency updates and required Admin-Version >= 7.6.20
-
-### 1.6.3 (2025-09-15)
-
-- (eifel-tech) Try to replace access=none in some options (Issue #333)
 
 ## License
 

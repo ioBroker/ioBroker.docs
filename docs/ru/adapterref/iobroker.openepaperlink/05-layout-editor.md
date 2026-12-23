@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"}}}
+chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"},"de/adapterref/iobroker.openepaperlink/13-examples.md":{"title":{"de":"Beispiele"},"content":"de/adapterref/iobroker.openepaperlink/13-examples.md"},"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md":{"title":{"de":"Tasten und LED"},"content":"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md"},"de/adapterref/iobroker.openepaperlink/15-pages.md":{"title":{"de":"Seiten"},"content":"de/adapterref/iobroker.openepaperlink/15-pages.md"},"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md":{"title":{"de":"Hinweis, Blockly und Etikettbild"},"content":"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md"}}}
 translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.openepaperlink/05-layout-editor.md
 title: Редактор макетов и библиотека
-hash: VFy1kZ0O6zWXLjUTafRUrVez+JvuWXoXiiZxzgQZBiw=
+hash: oZK34fCkWi+rHeVqjiyXUZ1CC7pNe55HB4OJxPoQNVM=
 ---
 # Редактор макетов и библиотека
 
@@ -65,11 +65,24 @@ hash: VFy1kZ0O6zWXLjUTafRUrVez+JvuWXoXiiZxzgQZBiw=
 **Форматом даты**). Если точка данных отсутствует или не имеет значения, элемент показывает текст замены, а адаптер записывает
 предупреждение в `content.warning` этикетки.
 
+### Время назад
+
+Если значение обозначает момент времени (метку времени в миллисекундах, текстовую дату, "Обновлено" или "Изменено"), формат **Время назад** превращает его в текст на языке системы. Начиная с версии 0.9.0:
+
+| Выбор                                     | Реклама                                         |
+| ----------------------------------------- | ----------------------------------------------- |
+| **По дням**                               | сегодня, вчера, 3 дня назад; меняется в полночь |
+| **По часам**                              | 5 часов назад, менее часа - время суток         |
+| **В первый день по часам, затем по дням** | оба варианта по очереди                         |
+
+Языки берутся из [текстов шаблонов](#sprache-der-vorlagentexte), в остальных случаях используется английский. При триггере "При изменении" адаптер перерисовывает ярлык, как только текст меняется, с учетом минимального интервала, времени покоя и границы суток. Версии до 0.8.0 вместо этого показывают дату.
+
 ### Цвет по условию и видимость
 
 - **Цвет по условию** и **Цвет по собственному значению** окрашивают элемент в зависимости от значения, например в красный
   над пороговым значением.
 - **Видим, если** показывает элемент только при выполнении условий ("Все (и)" или "Одно из них (или)").
+- **Дней с момента** сравнивает календарные дни с момента времени, например "Дней с момента >= 7" для "не выполнено уже неделю". Версии до 0.8.0 сравнивают там саму метку времени; условие тогда обычно истинно.
 
 ## Тестовые значения, живые значения и целевая этикетка
 
@@ -109,7 +122,8 @@ hash: VFy1kZ0O6zWXLjUTafRUrVez+JvuWXoXiiZxzgQZBiw=
 
 - **Шрифты TrueType на AP:** В комплекте поставляются Barlow и Signika. Для пути JSON шрифт должен находиться на всех AP; загрузите его на вкладке **Настройки AP** в разделе **Шрифты и место**. Если шрифта на AP нет, макет выводится как изображение, пока он не будет загружен.
 - **Пиксельные шрифты** (Barlow SemiBold Pixel, Barlow Regular Pixel, от 16 px Barlow SemiBold Pixel жирный): растровые шрифты на основе Barlow для мелких текстов, нарисованные целыми пикселями, без выпадения штрихов. Выбор производится для каждого текста и значения в разделе **Пиксельные шрифты**. Начиная с прошивки 3.01 они передаются как JSON: адаптер создаёт для каждого размера (от 10 до 40 px) файл VLW и после запроса загружает его. Если этих файлов нет на AP этикетки, макет выводится как изображение. Пиксельные шрифты большего размера (до 80 px) всегда выводятся как изображение; до 10 px текст рисует шрифт TrueType.
-- **Символьные шрифты:** Для пути JSON символам нужен их символьный шрифт на AP: `oepl-mdi.ttf` (Material Design Icons) или `weathericons.ttf` (Weather Icons) (загрузка в редакторе или в разделе **Шрифты и место**). Без них адаптер рисует простые символы как фигуры, либо макет выводится как изображение.
+- **Символьные шрифты:** для пути через JSON символам нужны их символьные шрифты на AP: `oepl-mdi.ttf` и `oepl-mdi-2.ttf`
+  (Material Design Icons, второй с версии 0.7.0) или `weathericons.ttf` (Weather Icons) (загрузка в редакторе или в **Шрифты и место**). Без них адаптер рисует простые символы как фигуры или макет уходит как изображение.
 - Набор текста соответствует прошивке рисующего AP (TinyTTF начиная с прошивки 2.95), как в предпросмотре, так и на обоих путях.
 
 ## Параметры и шаблоны
@@ -124,9 +138,31 @@ hash: VFy1kZ0O6zWXLjUTafRUrVez+JvuWXoXiiZxzgQZBiw=
 
 ![Диалог «Шаблон из библиотеки»](../../../de/docs/images/de/library.png)
 
-**Из библиотеки** открывает 15 готовых макетов, каждый в размерах 296x128 и 384x168: общие блоки (дата, значение с трендом, 2 и 4 поля, уровень заполнения, кривая, подсказка), полные примеры (уровень воды, уход за растениями, приветствие с напоминанием, мысль дня, двери и окна, состояние устройства, «Что сейчас идёт») и ИИ-изображение погоды с температурой. **Копировать в мои макеты** создаёт копию; после этого вы выбираете собственные точки данных в редакторе или как параметры в диалоге этикетки.
+**Из библиотеки** открывает 29 готовых макетов: общие блоки (дата, значение с трендом, 2 и 4 поля, уровень заполнения, кривая, подсказка), полные примеры (уровень воды, уход за растениями, приветствие с напоминанием, цитата дня, двери и окна, состояние устройства, что сейчас идет), [Подтверждение](/#/docs/adapterref/iobroker.openepaperlink/14-buttons-and-led.md#vorlage-quittieren) для ярлыков с кнопкой, погодное изображение ИИ с температурой и шаблоны для [примеров](/#/docs/adapterref/iobroker.openepaperlink/13-examples.md) со скриптами (план питания, список покупок Bring и Alexa, доска объявлений, мусор и события, погода на день, обратный отсчет, солнечная энергия, отопление по комнатам, подсказка о проветривании, контроль батареи, термометр для гриля, состояние сервера). Они есть во всех 44 размерах ярлыков OpenEPaperLink.
 
-![Шаблоны библиотеки в размере 296x128 с примерами значений](../../../de/docs/images/library.png)
+- **Сначала размер:** если в редакторе выбран целевой ярлык, сверху показан его размер с пометкой "Размер выбранного ярлыка", а список показывает шаблоны этого размера. Без ярлыка размер выбирается самостоятельно ("Выбрать размер ярлыка"): сначала размеры ваших ярлыков, затем все размеры OpenEPaperLink с количеством типов.
+- **Монтаж:** если ярлык висит повернутым на 90°, выберите "Повернуто на 90°". Тогда список показывает шаблоны с поменянными местами шириной и высотой, и копия подходит к этому ярлыку. Направление поворота, влево или вправо, задается в [диалоге ярлыка](/#/docs/adapterref/iobroker.openepaperlink/04-tags.md#etikett-gedreht-montieren). У квадратных ярлыков это поле отсутствует.
+- Маленькие ярлыки показывают меньше (более короткие подписи, меньше элементов), большие используют место более крупным шрифтом.
+- Если шаблон не помещается в размер, он отображается серым с пометкой "В этом размере недоступно".
+- **Размеры вне списка** (собственные или новые типы ярлыков) диалог предлагает начиная с 128x64: длинная сторона не меньше 128, короткая не меньше 64 пикселей, с пометкой "Размер не входит в проверенный список". Более мелкие ярлыки шаблонов не получают.
+- **Копировать в мои макеты** создает копию; затем вы выбираете свои точки данных в редакторе или как параметры в диалоге ярлыка. Копия - это самостоятельный макет: обновление адаптера в ней меняет максимум язык текстов шаблонов, см. ниже.
+
+![Шаблоны для ярлыка 296x128, смонтированного повернутым на 90°](../../../de/docs/images/de/library-turned.png)
+
+### Язык текстов шаблонов
+
+Заголовки, подписи и примерные тексты шаблонов берутся на языке системы ioBroker: немецкий, английский, испанский, французский, итальянский, нидерландский, польский и португальский. Для русского, украинского, китайского и любого другого языка они остаются английскими: в шрифтах шаблонов нет этих символов.
+
+- **Имеющиеся копии** адаптер один раз переключает на 0.9 при первом запуске после обновления, а затем - когда меняется язык системы. Он меняет только тексты, которые все еще звучат точно так, как он их вставил. Самостоятельно измененные тексты, размер, положение, шрифт и точки данных сохраняются. Лог называет каждый измененный текст.
+- Если переведенный текст не помещается в свою ширину, адаптер берет более короткий вариант или оставляет старый текст.
+- Собственные и импортированные макеты адаптер не меняет. Исключение: копию шаблона, импортированную до обновления, он при первом запуске распознает как собственную.
+- **Оставить английский:** галочка **Оставлять тексты шаблонов на английском** в [настройках экземпляра](/#/docs/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md#reiter-verbindung). Она также возвращает измененные тексты.
+
+**Цвет Акцент:** "Двери и окна" показывает открытые контакты цветом **Акцент**: красным на ярлыках с красным, желтым на ярлыках с желтым, иначе черным. Акцент доступен в каждом цветовом поле редактора. Адаптеры до 0.6.1 не знают Акцента: они отправляют такой макет как изображение и рисуют Акцент черным.
+
+![Шаблоны в нескольких размерах, двери и окна с красным и с желтым](../../../de/docs/images/de/library-sizes.png)
+
+![Шаблоны библиотеки в размере 296x128 с примерами значений](../../../de/docs/images/de/library-templates.png)
 
 Изображения показывает рендерер адаптера с тестовыми значениями шаблонов. Шаблонам с символами для пути JSON нужен символьный шрифт на AP.
 

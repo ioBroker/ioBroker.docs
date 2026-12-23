@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis-2-widgets-jaeger-design/README.md
 title: Spezielle Jaeger Design-Widgets für ioBroker.vis 2.0
-hash: rvC+PoZFDecayjkq8j3ylS4HVLm8JbwoHABGmsbMlro=
+hash: zS1tj+bmv6JLtB/BOH47BfSCJwtw/MLglptIRCjwOzA=
 ---
 ![Logo](../../../en/adapterref/iobroker.vis-2-widgets-jaeger-design/admin/vis-2-widgets-jaeger-design.png)
 
@@ -22,7 +22,7 @@ Videos wie die Widgets verwendet werden können, kann man [hier](https://www.you
 
 Die englische Version finden Sie [hier](/#/docs/adapterref/iobroker.vis-2-widgets-jaeger-design/docs/README_de.md)
 
-## Kommerzielle Nutzung
+## Lizenz erforderlich
 
 Bitte beachten Sie, dass es für diesen Adapter keine kostenlose Version gibt. Zum Verwenden dieser Widgets muss eine Lizenz erworben werden (aktueller Preis: 50 € inkl. MwSt.).\
 &#x20;Sie können sie jedoch kostenlos installieren und im Editor ausprobieren.
@@ -170,6 +170,14 @@ Das JAEGER-Design wurde von Dr.-Ing. Marc Jäger entwickelt, [JAEGER Wohn- & Geb
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (bluefox) Corrected the license type in io-package.json to "paid": the widgets always require a license (https://github.com/ioBroker/ioBroker.vis-2-widgets-jaeger-design/issues/154)
+
+### 1.5.11 (2026-12-19)
+* (bluefox) A menu item can hide the title of its page ("Hide title"): https://github.com/ioBroker/ioBroker.vis-2-widgets-jaeger-design/issues/149
+* (bluefox) Added the font sizes of the page title and subtitle to the layout settings. The labels of the other sizes now say what they change: the title and subtitle of scenes and actions, and the values of thermostat and dimmer
+* (bluefox) The icon ratio of the layout settings works with the built-in themes too
+
 ### 1.5.10 (2026-12-01)
 * (bluefox) "Show info" of floors and pages works again when the info is switched off on the home page: https://github.com/ioBroker/ioBroker.vis-2-widgets-jaeger-design/issues/150
 
@@ -186,9 +194,6 @@ Das JAEGER-Design wurde von Dr.-Ing. Marc Jäger entwickelt, [JAEGER Wohn- & Geb
 ### 1.5.7 (2026-11-04)
 * (bluefox) Copying a submenu gives its items new IDs, so the copied pages no longer take the settings (e.g., included or excluded scenes) of the original pages
 * (bluefox) Menu items with the same ID are repaired when the layout settings are opened or imported from JSON
-
-### 1.5.6 (2026-11-03)
-* (bluefox) Scene widgets placed in a page no longer get a too big font and save button on mobile phones
 
 Older changes can be found in CHANGELOG_OLD.md
 

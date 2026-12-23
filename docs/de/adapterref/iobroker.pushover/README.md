@@ -21,6 +21,8 @@ BADGE-Downloads: https://img.shields.io/npm/dm/iobroker.pushover.svg
 
 ![Group or User Token](./img/pushover-userkey.png)
 
+Statt sie in der Instanz einzutragen, können Gruppen- oder Benutzerschlüssel und Token auch aus der zentralen Zugangsdatenverwaltung des Admins kommen (`Einstellungen` -> `Zugangsdaten`): Lege für jeden Wert Zugangsdaten mit einem Schlüssel (nicht Login und Passwort) an und wähle sie unter „Zugangsdaten für den Gruppen- oder Benutzerschlüssel“ und „Zugangsdaten für das Token“ aus. Beide sind optional - ein Wert ohne Zugangsdaten wird aus dem Feld der Instanz genommen. Einen Benutzerschlüssel, den mehrere Pushover-Instanzen verwenden, musst Du so nur einmal pflegen. Werden ausgewählte Zugangsdaten geändert, gelöscht oder später angelegt, startet die Instanz neu.
+
 ## Usage
 
 Push-Notifications mit dem JavaScript-Adapter zu versenden:
@@ -70,6 +72,30 @@ sendTo('pushover', {
 });
 ```
 
+## Ende-zu-Ende-Verschlüsselung (E2EE)
+
+Pushover kann die Nachrichten Ende-zu-Ende verschlüsseln ([pushover.net/api#e2ee](https://pushover.net/api#e2ee)): Der
+Text wird in ioBroker verschlüsselt, und nur die Pushover-Apps (iOS und Android) mit demselben Schlüssel können ihn
+lesen - nicht die Server von Pushover. Trage den Schlüssel Deiner Pushover-Apps (64 Hex-Zeichen) in der Instanz unter
+„Schlüssel für Ende-zu-Ende-Verschlüsselung (E2EE)“ ein. Ab dann werden Text, Titel und Link (`message`, `title`,
+`url`, `url_title`) jeder Nachricht an den Benutzer oder die Gruppe der Instanz verschlüsselt; der Button „Test“
+verwendet den Schlüssel aus dem Formular. Ist der Schlüssel in den Einstellungen ungültig, wird keine Nachricht
+gesendet (auch nicht unverschlüsselt).
+
+Nicht verschlüsselt werden: das Bild (`file`), die übrigen Felder (`sound`, `priority`, `device`, ...) und Glances.
+Eine Nachricht an einen anderen Benutzer (`user` in der Nachricht) wird nicht mit dem Schlüssel der Instanz
+verschlüsselt, weil dessen Apps einen anderen Schlüssel haben - gib seinen Schlüssel mit `e2eeKey` an:
+
+```javascript
+// mit eigenem Schlüssel, z. B. für einen anderen Benutzer
+sendTo('pushover', { message: 'Geheim', user: 'OTHER_USER_KEY', token: 'TOKEN', e2eeKey: '64 Hex-Zeichen' });
+
+// diese Nachricht unverschlüsselt, obwohl ein Schlüssel in den Einstellungen steht
+sendTo('pushover', { message: 'Nicht geheim', encrypted: 0 });
+```
+
+`encrypted: 1` bedeutet, dass das Skript die Felder selbst verschlüsselt hat: Die Nachricht wird unverändert weitergegeben.
+
 ## Systembenachrichtigungen
 
 Der Adapter kann die Systembenachrichtigungen von ioBroker (z. B. "Adapter wurde zu oft neu gestartet"
@@ -99,6 +125,17 @@ sendTo('pushover', 'glances', {
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Reports to the system health of admin 8.4: an E2EE key in the settings that is not valid and a message that could not be sent
+
+### 6.4.0 (2026-12-15)
+* (@GermanBluefox) Added the end-to-end encryption of Pushover (E2EE): with a key in the settings (or `e2eeKey` in the message) text, title and link are encrypted, so that only the Pushover apps can read them (#610)
+* (@Brainbug01) Added: the group or user key and the token can be selected from the central credential storage of the admin (`Settings` -> `Credentials`) (#665)
+* (@Brainbug01) Adapter requires admin >= 7.9.0 now (the first version with the credential storage)
+* (@GermanBluefox) Updated packages
+* (@GermanBluefox) Added the missing translations of the Blockly blocks and of the settings (incl. Ukrainian)
+* (@GermanBluefox) Fixed: a picture from the ioBroker files without content is answered with a clear error
+
 ### 6.3.0 (2026-11-23)
 * (@GermanBluefox) Added the full-name standard command of the shared catalog `message.send` (`{text, recipient?, title?, file?, priority?}`, one picture as `{data, contentType}`, data URL, `iobfile://` or URL; answers `{ok, sent}` or `{error, reason}`); `send` keeps its answer
 * (@GermanBluefox) The message `send` also takes `text` and `recipient` (= `device`), the names of the shared catalog of message commands, and answers a double message with `{error, reason: "DUPLICATE"}`
@@ -120,11 +157,7 @@ sendTo('pushover', 'glances', {
 * (@GermanBluefox) Blockly migrated to TypeScript
 * (@GermanBluefox) Dropped support for Node.js lower than 22
 
-### 5.0.0 (2026-03-12)
-* (@GermanBluefox) Updated packages
-* (@GermanBluefox) Dropped support for node 18
-* (@GermanBluefox) Migrated to TypeScript
-* (@GermanBluefox) Added the lowest priority to messages
+Older changes: CHANGELOG_OLD.md
 
 ## License
 

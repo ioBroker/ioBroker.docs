@@ -65,12 +65,12 @@ Die Adapterinstanz öffnen und folgende Einstellungen vornehmen:
 | ------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
 | E-Mail                               | E-Mail-Adresse des Tractive-Kontos.                                                                        |
 | Passwort                             | Passwort des Tractive-Kontos. Es wird mit dem ioBroker-Standardverfahren verschlüsselt gespeichert.        |
-| Aktualisierungsintervall             | Zeit zwischen den regulären Positionsabfragen. Zur Auswahl stehen 2 bis 60 Minuten.                        |
+| Aktualisierungsintervall             | Zeit zwischen den regulären Positionsabfragen in Sekunden, von 120 bis 3600 (2 bis 60 Minuten).            |
 | Koordinaten in eine Adresse auflösen | Ruft eine lesbare Adresse zu den aktuellen Koordinaten ab. Deaktivieren, wenn keine Adresse benötigt wird. |
 
 Mit **Verbindung testen** können die eingegebenen Zugangsdaten geprüft werden. Alle Einstellungen werden anschließend mit dem normalen ioBroker-Button **Speichern** am unteren Ende der Konfigurationsseite gespeichert.
 
-Nach dem ersten Speichern bleibt das Passwort unverändert, wenn das Passwortfeld leer gelassen wird. Passwörter im älteren ioBroker-Verschlüsselungsformat werden beim nächsten Speichern automatisch in das aktuelle AES-Format umgewandelt.
+Das gespeicherte Passwort wird im Passwortfeld verdeckt angezeigt und ändert sich nur, wenn ein neues eingegeben wird.
 
 ### Aktualisierung der Daten
 
