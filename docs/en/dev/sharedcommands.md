@@ -1,7 +1,7 @@
 ---
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/dev/sharedcommands.md
 title: Shared commands
-lastChanged: "05.12.2026"
+lastChanged: "19.12.2026"
 ---
 
 # Shared commands for ioBroker adapters
@@ -864,6 +864,8 @@ Existing: none (states). Candidates: dwd, nina.
 Answer `{persons: [{id, name, kind?, present, room?, lastArrival, lastDeparture}]}`. `kind`: `person` (default),
 `guest` or `pet` (the presence table of ioBroker.assistant has the same three); `room` where the adapter knows it
 (indoor location).
+
+A state that tells whether a person is there (`true`) or not (`false`) has the role `sensor.presence`.
 
 Existing:
 
