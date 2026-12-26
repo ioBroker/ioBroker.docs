@@ -5102,7 +5102,8 @@ https://github.com/iobroker-community-adapters/ioBroker.sony-bravia
 
 **New features and fixes since 1.1.0:**
 
-- (bluefox) Adapter refactored to TypeScript and JsonConfig; replaced deprecated equest library with xios
+- (bluefox) Adapter refactored to TypeScript and JsonConfig; replaced deprecated 
+equest library with xios
 - (bluefox) Fixed buttons PicOff, PictureOff, Teletext and WirelessSubwoofer (IRCC codes with + or /)
 - (bluefox) Apps and channels with non-latin titles no longer abort creation of remaining objects
 - (bluefox) IP field now offers TVs found in the network
@@ -5497,6 +5498,12 @@ https://github.com/chrmenne/ioBroker.aurora-nowcast
 - (chrmenne) Dependabot auto-merge set up (#44)
 - (chrmenne) Fixed various vulnerabilities
 - (chrmenne) Re-release with provenance attestation (no code changes)
+
+
+### THIS FILE IS NO LONGER MAINTAIND
+
+Information of new Adapters is no longer added to this file whenever an adapter is accepted at leatest repository or updated at stabel.
+
 
 <!--  ######################## keep these lines at end of file as a reminder ######################## -->
 <!--  #####   ATTENTION: use https://raw.githubusercontent.com/... address for icons !            ### -->
