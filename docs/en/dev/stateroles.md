@@ -1,7 +1,7 @@
 ---
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/dev/stateroles.md
 title: State roles
-lastChanged: "19.12.2026"
+lastChanged: "26.12.2026"
 ---
 
 # State roles
@@ -155,6 +155,8 @@ Button events triggering onChange on an adapter should be confirmed with ACK = T
 * `value.gps`             - longitude and latitude together like '5.56;43.45'  (`common.type=string`)
 * `value.gps.accuracy`    - accuracy of current gps measurement
 * `value.gps.radius`      - radius of current gps measurement
+* `value.room`            - room in which a person, pet or device currently is, e.g. from indoor positioning (`common.type=string`). The value is the ID of the ioBroker room (`enum.rooms.living_room`); any other value, e.g. an empty string, means that it is in no known room. Not for the room a device is assigned to, that is the enum itself
+* `value.coordinates`     - position in a coordinate system other than the geographic one (for that see `value.gps`), e.g. of a person in a floor plan or of a vacuum cleaner on its map, as JSON object like `{"x":3.42,"y":3.9,"z":-1.85,"reference":"home3d.0/default/main"}` (`common.type=string`). `x`, `y`, `z`: at least two of them, in metres unless the reference defines something else. `reference` (optional): the coordinate system, starting with the instance of the adapter that defines it, e.g. `home3d.0/default/main`; that system defines the axes, the height and the unit if not metres. Without `reference` the system is unknown and the position must not be used without an assignment by the user
 * ~~`value.power.consumption` - energy consumption (unit=Wh or KWh)~~
 * ~~`value.power.production` - energy production (unit=Wh or KWh)~~
 * `value.energy`          - energy (unit=Wh, kWh or m³ for gas)
