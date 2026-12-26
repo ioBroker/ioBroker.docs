@@ -64,6 +64,14 @@ This adapter would not have been possible without the great work of Peter Baumer
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 2.1.1 (2026-12-26)
+* (GermanBluefox) The realtime connection uses the configured port now. Before, it always used port 443
+
+### 2.1.0 (2026-12-26)
+* (GermanBluefox) The configuration dialog was migrated to jsonConfig. All settings are kept
+* (GermanBluefox) Show a hint if the image of the last motion cannot be downloaded, because its state is not selected
+* (GermanBluefox) New instances create the states of the last motion event again. The default selection used old names
+
 ### 2.0.0 (2026-12-26)
 * (copilot, arteck) BREAKING: Adapter requires node.js >= 22.19.0, js-controller >= 6.0.11 and admin >= 7.7.22 now
 * (GermanBluefox) Old motion events are deleted again. Current Protect versions use UUIDs as event IDs, so the events and their images filled up the states database
@@ -84,22 +92,6 @@ This adapter would not have been possible without the great work of Peter Baumer
 * (mcm1957) BREAKING: Adapter requires node.js 18 and js-controller >= 5 now
 * (mcm1957) Adapter has been moved to iobroker-community-adapters organisation
 * (mcm1957) Dependencies have been updated
-
-### 0.0.13 (2023-01-23)
-* dependencies updates
-* first implementation of realtime updates api
-* lastMotion, lastRing, lcdMessage and smartDetectZone in realTimeEvents
-* (Scrounger) Button to take manual snapshot added
-* (Scrounger) real time events datapoints for every cam added
-* (Scrounger) take snapshot and thumbnail for real time events added (base64 images)
-* (Scrounger) thumbnail image for list of motion events added (base64 images)
-* (Scrounger) small thumbnail image for list of motion events and real time events added (base64 images)
-* (Scrounger) camera name for list of motion events added
-
-### 0.0.12 (2021-03-14)
-* added smart detections
-* fixed some lastMotion stuff
-* added UnifiOs Support for CloudKey
 
 ## Code Usage
 The code in [protect_api](https://github.com/iobroker-community-adapters/ioBroker.unifi-protect/blob/master/protect_api) is mostly copied from [hjdhjd's homebridge-unifi-protect](https://github.com/hjdhjd/homebridge-unifi-protect).

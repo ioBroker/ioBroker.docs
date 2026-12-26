@@ -406,6 +406,15 @@
             "ru": "Доступ ИИ (MCP)"
           },
           "content": "admin/mcp.md"
+        },
+        "Docs search for AI (RAG)": {
+          "title": {
+            "en": "Docs search for AI (RAG)",
+            "de": "Doku-Suche für KI (RAG)",
+            "ru": "Поиск по документации для ИИ (RAG)",
+            "zh-cn": "面向 AI 的文档搜索 (RAG)"
+          },
+          "content": "admin/rag.md"
         }
       }
     },

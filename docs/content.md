@@ -48,6 +48,7 @@
   * [en:Credentials;de:Zugangsdaten;ru:Учётные данные;zh-cn:凭据](admin/credentials)
   * [en:AI assistant;de:KI-Assistent;ru:ИИ-ассистент;zh-cn:AI 助手](admin/assistant)
   * [en:AI access (MCP);de:KI-Zugang (MCP);ru:Доступ ИИ (MCP)](admin/mcp)
+  * [en:Docs search for AI (RAG);de:Doku-Suche für KI (RAG);ru:Поиск по документации для ИИ (RAG);zh-cn:面向 AI 的文档搜索 (RAG)](admin/rag)
 
 * en:Tutorials;de:Tutorials;ru:Уроки;zh-cn:教程文档
   * [en:Overview;de:Überblick;ru:Обзор;zh-cn:概览](tutorial/README)

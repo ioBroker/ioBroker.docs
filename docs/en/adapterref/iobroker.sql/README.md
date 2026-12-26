@@ -713,7 +713,7 @@ cd src-admin && npm start   # development server on http://localhost:4173
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 4.10.0 (2026-12-26)
 * (@GermanBluefox) Reports to the system health of admin 8.4: values kept in memory because the database does not take them, requests refused by the full queue, and datapoints whose values the database refuses
 * (@ticaki) Three or more values of one datapoint within the same millisecond each get their own timestamp; before, every second one collided with an earlier value and was dropped by the database. A late value keeps its timestamp, unless that is already taken as well
 * (@Schimi1983) Every message is answered: also an unknown command, a list in `storeState` with an empty entry and a failed connection test. `getHistory` with the ID `*`, `enableHistory` and `disableHistory` report the reason of an error. `getDpOverview` writes its results to the log only with log level debug
@@ -743,11 +743,6 @@ cd src-admin && npm start   # development server on http://localhost:4173
 ### 4.8.2 (2026-12-04)
 * (@GermanBluefox) js-controller 8 no longer lists the port of the database server as a port used by the instance: the adapter only connects to it. Listed are the ports of the MySQL and phpMyAdmin containers, if they are enabled
 * (@Schimi1983) Settings: every setting has a short explanation below its field; the README starts with a short guide for beginners. Port limit 65535, a `getHistory` for a datapoint that was never logged no longer logs a warning (#587)
-
-### 4.8.1 (2026-11-28)
-* (@Schimi1983) While the database is not reachable, the values are kept for the next write without trying a new connection for every value, and without an error line per value; writes waiting for a connection no longer stay in memory until the database is back. The regular flush of the buffers and the stop use at most 10 connections at once instead of up to 100 (#587)
-* (@Schimi1983) Fewer lost values in special setups: PostgreSQL restarts (`57P01`, `57P03`, ...) and aborted connections count as connection errors, so the values are kept for the next write; SQLite waits up to 5 s instead of 1 s for a file that another program has locked; the PostgreSQL database name keeps its upper case letters and may contain `-`; an MS SQL server given as IPv6 address works, with a port in brackets: `[2001:db8::1]:1433` (#587)
-* (@GermanBluefox) PostgreSQL: a connection whose session the server ended (e.g. terminated by an administrator, server restart) is no longer put back into the pool, so the next statement no longer fails once with "Connection terminated unexpectedly"
 
 ## License
 

@@ -33,6 +33,14 @@ Discussion:
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
+### __WORK IN PROGRESS__
+
+- Isolate commands and credential subscriptions when MELCloud instances share a compact-mode process.
+- Retry transient login and polling failures with increasing delays, honor MELCloud rate limits and cancel pending requests on shutdown.
+- Acknowledge repeated controls, restore the last known device value on command failure and reset report buttons after each request.
+- Removed session keys, request and response bodies, personal names and raw errors from adapter logs.
+- Keep device objects until a device is missing from three consecutive valid, non-empty MELCloud inventories. Only remove the exact device and its children.
+
 ### 4.0.1 (2026-12-10)
 
 - Added a deviceUnreachable state for ioBroker device detection while retaining deviceOnline for existing scripts and visualizations.

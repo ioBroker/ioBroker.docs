@@ -12749,7 +12749,6 @@
             "ru": "acme"
           },
           "content": "adapterref/iobroker.acme/README.md",
-          "icon": "adapterref/iobroker.acme/acme.png",
           "keywords": "certificate, SSL, ACME",
           "authors": "Robin Rainton <robin@rainton.com>, iobroker-community-adapters <iobroker-community-adapters@gmx.de>",
           "license": "MIT",
@@ -12791,7 +12790,8 @@
           "weekDownloads": 730,
           "stars": 3,
           "issues": 8,
-          "score": 1
+          "score": 1,
+          "icon": "adapterref/iobroker.acme/acme.png"
         },
         "admin": {
           "title": {
@@ -14401,7 +14401,6 @@
             "ru": "adb"
           },
           "content": "adapterref/iobroker.adb/README.md",
-          "icon": "adapterref/iobroker.adb/adb.png",
           "keywords": "ioBroker, adb, android",
           "authors": "om2804 <om2804@mail.ru>",
           "license": "MIT",
@@ -14442,7 +14441,8 @@
           "weekDownloads": 86,
           "stars": 6,
           "issues": 2,
-          "score": 1
+          "score": 1,
+          "icon": "adapterref/iobroker.adb/adb.png"
         },
         "amazon-dash": {
           "title": {

@@ -69,6 +69,7 @@ https://www.iobroker.com/docs/admin/log.md
 https://www.iobroker.com/docs/admin/mcp.md
 https://www.iobroker.com/docs/admin/objects.md
 https://www.iobroker.com/docs/admin/overview.md
+https://www.iobroker.com/docs/admin/rag.md
 https://www.iobroker.com/docs/admin/README.md
 https://www.iobroker.com/docs/admin/settings.md
 https://www.iobroker.com/docs/admin/users.md

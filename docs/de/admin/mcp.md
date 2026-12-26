@@ -1,6 +1,6 @@
 ---
 title:       "KI-Zugang (MCP)"
-lastChanged: "04.12.2026"
+lastChanged: "26.12.2026"
 ---
 
 # KI-Zugang über MCP
@@ -19,6 +19,11 @@ Dort ruft ioBroker ein Sprachmodell auf und braucht dafür einen API-Schlüssel.
 KI-Anbieters, ein API-Schlüssel ist nicht nötig.
 
 <img src="media/mcp_claude.webp" width="900" alt="Claude Desktop fragt über MCP die Temperaturhistorie eines Raums ab" />
+
+?> Soll die KI in der ioBroker-Dokumentation nachschlagen, statt auf die eigene
+Installation zuzugreifen, ist ein anderer Server zuständig: die
+[Doku-Suche für KI (RAG)](/docs/admin/rag.md). Beide lassen sich gleichzeitig
+verbinden.
 
 ## Wo der MCP-Server herkommt
 

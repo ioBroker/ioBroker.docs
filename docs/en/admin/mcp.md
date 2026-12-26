@@ -1,10 +1,10 @@
 ---
 title: AI access (MCP)
-lastChanged: 04.12.2026
+lastChanged: 26.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/admin/mcp.md
-hash: v/OJlwi9w0ml6sIr5G99KK7ttbSYKNP1whj36d+W0hw=
+hash: tE/KudMR5zRW0gOcYYn31mbwNixjF5eGb81tA5eEr1E=
 ---
 # AI access via MCP
 
@@ -22,6 +22,8 @@ Via MCP, the AI calls ioBroker. The normal chat subscription of the
 AI provider is sufficient for this; an API key is not required.
 
 <img src="media/mcp_claude.webp" width="900" alt="Claude Desktop fragt über MCP die Temperaturhistorie eines Raums ab" />
+
+?> If the AI should look up information in the ioBroker documentation instead of accessing your own installation, a different server is responsible for this: the [documentation search for AI (RAG)](/docs/admin/rag.md). Both can be connected at the same time.
 
 ## Where the MCP server comes from
 

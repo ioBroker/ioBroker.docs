@@ -1,16 +1,16 @@
 ---
+chapters: {"pages":{"en/adapterref/iobroker.pollenflug/README.md":{"title":{"en":"Pollen risk index"},"content":"en/adapterref/iobroker.pollenflug/README.md"},"en/adapterref/iobroker.pollenflug/docs/en/biowetter.md":{"title":{"en":"Biowetter"},"content":"en/adapterref/iobroker.pollenflug/docs/en/biowetter.md"}}}
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.pollenflug/README.md
 title: Pollenrisikoindex
-hash: Rh772XEXObSX6V9KCK12DH//ECv09T4bqRk1Yy1y8Xg=
+hash: GQV/Ebx+3DlYtaxcvMBvGv90oWDKvzaVxz4YuGDB9+M=
 ---
 ![Logo](../../../en/adapterref/iobroker.pollenflug/admin/pollenflug.png)
 
-![Travis CI Build-Status](https://travis-ci.org/schmupu/ioBroker.pollenflug.svg?branch=master)
-![AppVeyor Build-Status](https://ci.appveyor.com/api/projects/status/github/schmupu/ioBroker.pollenflug?branch=master&svg=true)
-![Anzahl der Installationen](http://iobroker.live/badges/pollenflug-stable.svg)
-![NPM-Version](http://img.shields.io/npm/v/iobroker.pollenflug.svg)
+![Testen und Veröffentlichen](https://github.com/iobroker-community-adapters/ioBroker.pollenflug/actions/workflows/test-and-release.yml/badge.svg)
+![Anzahl der Installationen](https://iobroker.live/badges/pollenflug-stable.svg)
+![NPM-Version](https://img.shields.io/npm/v/iobroker.pollenflug.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.pollenflug.svg)
 ![NPM](https://nodei.co/npm/iobroker.pollenflug.png?downloads=true)
 
@@ -64,7 +64,7 @@ Bereitgestellte deutsche Landkreise:
   - Bayern Nördl. der Donau, o. Bayr. Wald, o. Mainfranken (Bezirk 123)
   - Mainfranken (Region 124)
 
-![ioBroker1](../../../en/adapterref/iobroker.pollenflug/docs/iobroker-pollenflug1.png)
+![ioBroker1](../../../en/adapterref/iobroker.pollenflug/docs/iobroker-pollenflug-config.png)
 
 Der ursprüngliche DWD-Risikoindex 0, 0-1, 1, 1-2, 2, 2-3 und 3 wird in 0, 1, 2, 3, 4, 5 und 6 geändert. Dieses Format lässt sich in ioBroker einfacher verwenden.
 
@@ -87,6 +87,59 @@ URL-Adresse der Pollenbilder von DWD
 
 ![ioBroker4](https://www.dwd.de/DWD/warnungen/medizin/pollen/pollen_1_0.png)
 
+## Biowetter
+
+Der Adapter kann außerdem die offizielle Biowetter-Vorhersage des DWD auslesen.
+`https://opendata.dwd.de/climate_environment/health/alerts/biowetter.json`.
+Diese Funktion ist standardmäßig aktiviert und kann in der Adapterkonfiguration deaktiviert werden.
+Wird sie deaktiviert, werden die Biowetter-Objekte entfernt.
+
+Der DWD veröffentlicht elf Zonen, unabhängig von der Pollenregion:
+
+- A Schleswig-Holstein, Hamburg, Norden von Niedersachsen, Bremen
+- B Mecklenburg-Vorpommern
+- C Südwesten von Niedersachsen, Nordrhein-Westfalen
+- D Osten und Süden von Niedersachsen
+- E Berlin, Brandenburg und Norden von Sachsen-Anhalt
+- F Hessen, Rheinland-Pfalz, Saarland
+- G Süden von Sachsen-Anhalt, Thüringen, Sachsen
+- H Baden
+- I Württemberg, Franken ohne den östlichen Teil von Oberfranken
+- J Niederbayern, Oberpfalz, östlicher Teil von Oberfranken
+- K Schwaben, Oberbayern
+
+Jede Zone hat fünf Zeiträume: `today_afternoon`, `tomorrow_morning`, `tomorrow_afternoon`,
+`dayafter_to_morning` und `dayafter_to_afternoon`.
+
+Objektbaum:
+
+- `pollenflug.0.biowetter.last_update` Und `next_update`
+- `pollenflug.0.biowetter#K.today_afternoon.asthma` DWD-Text
+- `pollenflug.0.biowetter#K.today_afternoon.asthma_index` 0 keine oder positiv, 1 niedrig, 2 mäßig, 3 hoch, -1 unbekannt
+- `pollenflug.0.biowetter#K.today_afternoon.general_sleep_quality` Text zu Teilwirkungen
+- `pollenflug.0.biowetter#K.today_afternoon.recommendation_general` DWD-Empfehlung
+
+![Biowetter-Objekte](../../../en/adapterref/iobroker.pollenflug/docs/iobroker-pollenflug-biowetter.png)
+
+Derselbe Adapter stellt zwei Web-Komponenten für AURA, vis, vis-2 und andere Hosts bereit:
+`iob-pollenflug-overview` und `iob-biowetter-overview`.
+Die Biowetter-Übersicht zeigt die sieben Hauptwirkungen und jede Empfehlung, die nicht `keine` ist.
+Teilwirkungen bleiben als Datenpunkte verfügbar.
+In vis und vis-2 behält der Widget-Rahmen eine feste Höhe; die Biowetter-Karte füllt nur ihren Inhalt aus (`:host` ist transparent).
+Verwenden Sie etwa 420 px Widget-Höhe, wenn bis zu vier Empfehlungen angezeigt werden können, belassen Sie den Widget-Hintergrund transparent, oder verringern Sie die Höhe manuell, wenn weniger Empfehlungen angezeigt werden.
+AURA kann die Widget-Höhe an den Inhalt anpassen (`size.autoHeight` im Manifest). Die Komponenten verwenden dann ihre natürliche Höhe und blenden den inneren Titel aus, da AURA den Widget-Titel bereits selbst darstellt.
+Die Listen für Region und Zone sind statische `select`-Felder, da vis 1.6.2 `selectSendTo` und `autocompleteSendTo` als Textfeld darstellt.
+Nach dem Start schränkt der Adapter die Liste der Pollenregionen auf die Regionen ein, die diese Instanz geladen hat.
+Lädt der Adapter nur ein Bundesland, zeigt er bei einer fehlenden Region oder Zone einen Hinweis an.
+
+![vis-2-Übersichts-Widgets](../../../en/adapterref/iobroker.pollenflug/docs/iobroker-pollenflug-vis2.png)
+
+![AURA-Übersichts-Widgets](../../../en/adapterref/iobroker.pollenflug/docs/iobroker-pollenflug-aura.png)
+
+Details: [docs/en/biowetter.md](/#/docs/adapterref/iobroker.pollenflug/docs/en/biowetter.md), [docs/de/biowetter.md](https://github.com/iobroker-community-adapters/ioBroker.pollenflug/blob/master/docs/de/biowetter.md).
+
+Urheberrecht der verwendeten Biowetter-Daten: © Deutscher Wetterdienst (Quelle: Deutscher Wetterdienst)
+
 ## Beispiel
 
 Wenn neue Daten von DWD eintreffen (das heutige Datum ändert sich), zeigt das Skript den Pollenrisikoindex für Hasel und Erle an.
@@ -105,17 +158,23 @@ on({id: "pollenflug.0.info.today"/*Today*/, change: "ne"}, (obj) => {
 Dieser Adapter wäre ohne die großartige Arbeit von schmupu ( <https://github.com/schmupu> ), der die Version 1.xx dieses Adapters erstellt hat, nicht möglich gewesen.
 
 ## Changelog
-<!--
-	Placeholder for the next version (at the beginning of the line):
-    ### **WORK IN PROGRESS**
--->
 
 ### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22 now
-- (iobroker-bot) Adapter requires node.js >= 20 now.
-- (copilot) Adapter requires admin >= 7.7.22 now
-- (copilot) Adapter requires js-controller >= 6.0.11 now
-- (copilot) Adapter requires admin >= 7.6.17 now
+- (crunchip77) Added screenshots of the adapter configuration, biowetter objects and overview widgets
+
+### 2.2.0 (2026-12-26)
+- (crunchip77) Added DWD biowetter states, numeric indexes, recommendations and overview web components for AURA, vis and vis-2
+
+### 2.1.1 (2026-12-24)
+- (crunchip77) Removed obsolete sentry_enable setting from admin configuration
+- (crunchip77) Removed unused lib/tools.js leftover from the old translation helper
+- (crunchip77) Replaced Travis and AppVeyor badges with the GitHub Actions badge
+- (crunchip77) Removed unused pollInterval setting; updates follow the DWD next_update time
+
+### 2.1.0 (2026-12-23)
+- (crunchip77) Admin UI migrated to jsonConfig
+- (crunchip77) Replaced deprecated request with native fetch
+- (copilot) Adapter requires Node.js >= 22.19.0, js-controller >= 6.0.11 and admin >= 7.7.22 now
 
 ### 2.0.0 (2024-07-24)
 * (mcm1957) This adapter hase been moved to iobroker-community-adapters organization
@@ -124,38 +183,6 @@ Dieser Adapter wäre ohne die großartige Arbeit von schmupu ( <https://github.c
 
 ### 1.0.6 (03.05.2019)
 * (Stübi) User can enable/disable sentry logging
-
-### 1.0.5 (29.04.2019)
-* (Stübi) Add Sentry to adapter
-
-### 1.0.4 (19.10.2019)
-* (Stübi) Bugfixing
-
-### 1.0.3 (12.04.2019)
-* (Stübi) Bugfixing, changing logo size
-
-### 1.0.2 (12.03.2019)
-* (Stübi) Bugfixing, of changing sepaation of entries in riskindex_x from ',' to ', '
-* (Stübi) unnecessary states will be deleted
-
-### 1.0.1 (11.03.2019)
-* (Stübi) Delete all states for day after tommorrow 
-* (Stübi) Changed type of object riskindex_x from number to string
-* (Stübi) Changed sepaation of entries in riskindex_x from ',' to ', '
-* (Stübi) Deleted in summary (json) alle -1 entries
-
-### 1.0.0 (10.03.2019)
-* (Stübi) Changed the pollen index for better use in VIS. Now you you values -1, 0, 1, 2, 3, 4, 5 ,6
-* (Stübi) Add summary for today, tomorrow and the day after tomorrow in json format for every region
-
-### 0.1.9 (25.02.2019)
-* (Stübi) Link to DWD Image of pollen flight added
-
-### 0.1.8 (24.02.2019)
-* (Stübi) Bugfixing deleting object
-
-### 0.1.6 (20.02.2019)
-* (Stübi) First Version of pollen index adapter
 
 ## License
 The MIT License (MIT)

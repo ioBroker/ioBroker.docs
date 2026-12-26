@@ -213,13 +213,13 @@ Select the daemon **openccu-lite** and enter the address of the system in "HomeM
   Node.js, or the system is reached over HTTP).
 - **Take names, rooms and functions from the system** (default on): the devices, channels and states are named as on
   the system (`<channel name>.<DATAPOINT>` for the states, as hm-rega names them), and the rooms and functions of the
-  system fill `enum.rooms` and `enum.functions` - live, whenever a name or a room changes on the system. The enums get
-  the ids hm-rega gives the rooms and functions of a CCU, so scripts and visualizations keep working after a move from a
-  CCU with hm-rega: the name as it is, only a dot (and a character an object id cannot hold) becomes `_` (room
-  "Living Room" → `enum.rooms.Living Room`). An enum that exists with that id - the one hm-rega made - is carried on:
-  its name, icon and the members of other adapters stay. The CCU's own rooms and functions that hm-rega named by their
-  key (`enum.rooms.LivingRoom`, `enum.functions.Light`, …) are taken for the rooms openccu-lite named "Wohnzimmer",
-  "Licht", … when no enum of that name exists. A room tree is flattened: every node becomes an enum of its own, a
+  system fill `enum.rooms` and `enum.functions` - live, whenever a name or a room changes on the system. New enum IDs
+  keep the case of the source name and replace whitespace, dots and forbidden characters with underscores
+  ("Living Room" → `enum.rooms.Living_Room`). Existing IDs with spaces such as `enum.rooms.Living Room` are reused
+  so scripts and visualizations keep working. The adapter sets the display name only when creating an enum.
+  Later syncs preserve custom names, icons and members of other adapters. The CCU's own rooms and functions that
+  hm-rega named by their key (`enum.rooms.LivingRoom`, `enum.functions.Light`, …) are taken for the rooms openccu-lite named
+  "Wohnzimmer", "Licht", … when no enum of that name exists. A room tree is flattened: every node becomes an enum of its own, a
   nested one named by the names along its path (`EG` / `Bad` → `enum.rooms.EG_Bad`), and a channel is a member of its
   innermost room only. A rename on the system gives a new enum, as with hm-rega. The adapter manages only the members
   of its own instance, and only in the enums it manages (the ones of the system's rooms and functions, and the ones it
@@ -410,9 +410,10 @@ npm run update-images
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 4.3.4 (2026-12-26)
 - (@GermanBluefox) Only a fixed list of technical states (e.g. `DUTY_CYCLE`, `CONFIG_PENDING`, `RSSI_DEVICE`, `ON_TIME`) is shown in expert mode only. Version 4.3.3 also hid main values like `VALVE_STATE` of HM-CC-VD, `STATE` of HM-Sec-RHS or the alarm of HmIP-SWSD: they are made visible again at start (#1602)
 - (@GermanBluefox) `common.expert: false` set by the user is respected: the state stays visible
+- (@agross) openccu-lite: the name of a room or function is set only when its enum is created, a name changed in ioBroker is kept. New enums get `_` instead of spaces in the id (`enum.rooms.Living_Room`), existing ids with spaces are still used (#1578)
 - (@GermanBluefox) Updated packages
 
 ### 4.3.3 (2026-12-03)
@@ -432,9 +433,6 @@ npm run update-images
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (@hobbyquaker) New daemon `openccu-lite`: connects an interface of an [openccu-lite](https://openccu-lite.de) system through its lite-rpc (requests with a token, events as a stream - no callback server). The pairing runs from the instance settings: press "Pair", approve the six-digit code on the Status page of the system, the token and the certificate fingerprint are stored by themselves. The names of the devices, channels and states, the rooms and functions come from the system's metadata and follow its changes live
 - (@gcaruso73) New option "Suppress interim levels of moving channels": the LEVEL of the acknowledgement of a dimmer or blind (`WORKING = true` / `PROCESS = NOT_STABLE`) is not written, so the state no longer jumps to the start value of the ramp before the final value arrives
-
-### 4.2.4 (2026-10-22)
-* (@GermanBluefox) Do not re-register every 5 minutes if events with an outdated interface id keep arriving (#1542)
 
 ### Older changelog
 [here](/#/docs/adapterref/iobroker.hm-rpc/OLD_CHANGELOG.md)

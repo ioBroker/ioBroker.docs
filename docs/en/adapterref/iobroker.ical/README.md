@@ -6,198 +6,241 @@ BADGE-Translation status: https://weblate.iobroker.net/widgets/adapters/-/ical/s
 BADGE-Downloads: https://img.shields.io/npm/dm/iobroker.ical.svg
 ---
 ![Logo](ical.png)
-# ioBroker.ical
-ioBroker.ical is an adapter for the ioBroker automation platform focusing on iCalendar files, widely used for storing and sharing calendar data. It allows users to read and parse iCalendar files locally or from a specified URL.  
+# ioBroker iCal adapter
 
-With ioBroker.ical, you can perform various actions based on calendar events, such as triggering smart home devices, sending notifications, or executing specific scripts or routines. For example, you could create automation rules that turn on the lights when a particular event is about to start or send a reminder notification for an upcoming appointment.  
+This adapter reads your calendars (for example from Google, Apple, Outlook or Nextcloud) and does two things with them:
 
-Sentry reporting, starting with js-controller 3.0, means that this adapter can use Sentry libraries to report exceptions and code errors to developers automatically. For more details and how to disable error reporting, see [Sentry-Plugin Documentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry). 
+- **Show events:** lists of the next events for the visualization and for scripts
+- **Switch with events:** states that are `true` as long as a certain event is running, for example "Vacation"
 
-## Usage
-ioBroker.ical reads calendar files in `.ics` format and writes events, in a predefined time interval, into the ioBroker variable. Alternatively, using a local .ics file by using the absolute path to the file instead of the URL is possible. They may be displayed in VIS using `basic html - String (unescaped)`.
+The adapter only reads. It cannot create or change events.
 
-The most important states are:
-- `data.table`, `data.html` and `data.text`: the events of the next days as a list, as HTML and as text
-- `data.count`, `data.countTomorrow` and `data.countYesterday`: number of events
-- `events.*`: one state for every configured event, see below
-- `info.connection`: `true` if all calendars could be read
-- `control.refresh`: press this button to read the calendars immediately
+## Quick start
 
-### When are the calendars read?
+1. Copy the address of your calendar, see [Find the address of your calendar](#find-the-address-of-your-calendar).
+2. Open the settings of the adapter, add a row in the tab **Calendars** and enter the address in "Calendar URL or file name". User name and password are only required if the calendar needs a login. Delete the example calendar `http://11111.ics`.
+3. Save. After a short time you find the events in `ical.0.data`, and `ical.0.info.connection` is `true`.
+
+## Find the address of your calendar
+
+The adapter needs a link to a calendar file in the "iCal" format (`.ics`). The link to the normal calendar view in the browser does not work.
+
+> **These addresses are secret:** Everyone who knows the link can read your events. The link can also be part of the ioBroker log. Remove it before you share a log.
+
+### Google Calendar
+1. Open [Google Calendar](https://calendar.google.com) on a computer and open the **Settings** with the gear icon.
+2. Select the calendar on the left under "Settings for my calendars" and click **Integrate calendar**.
+3. Copy the link below **Secret address in iCal format**. User name and password stay empty in the adapter.
+
+If the secret address is missing for a work or school account, the administrator has disabled sharing.
+
+### Apple iCloud
+1. Open [icloud.com/calendar](https://www.icloud.com/calendar) and open the calendar information of the calendar in the sidebar.
+2. Turn on **Public Calendar** and copy the link.
+
+The link starts with `webcal://` and can be used as it is. It is best to create a separate calendar for ioBroker, because everyone with the link can read all events of this calendar.
+
+### Outlook.com and Microsoft 365
+1. Open Outlook in the browser and select **Calendar** and then **Shared calendars** in the **Settings**.
+2. Select the calendar and the visible details below **Publish a calendar** and click **Publish**.
+3. Copy the **ICS** link, not the HTML link.
+
+In companies the administrator may have disabled this function.
+
+### Nextcloud
+1. Click the pencil (**Edit calendar**) next to the calendar in the app "Calendar".
+2. Right-click **Export** and copy the link. It looks like this: `https://<DOMAIN>/remote.php/dav/calendars/<USER>/<CALENDAR>/?export`. The `?export` at the end is important.
+3. Also enter the user name and the password in the adapter. It is best to create a separate app password in Nextcloud in "Settings" → "Security". This is required if two-factor authentication is active.
+
+### ownCloud
+The link has the same structure as in Nextcloud: `https://<DOMAIN>/remote.php/dav/calendars/<USER>/<CALENDAR>?export`. User name and password are required, too.
+
+### Baïkal
+Add `?export&accept=ical` to the address of the calendar, for example `https://<SERVER>/baikal/cal.php/calendars/<USER>/<CALENDAR>?export&accept=ical`. If the login does not work, change the "WebDAV authentication type" from `DIGEST` to `BASIC` in the "Settings" of Baïkal.
+
+### Local file
+Instead of an address you can enter the full path of an `.ics` file, for example `/opt/iobroker/calendar.ics`. The file must be on the computer that runs the adapter (with Docker inside of the container). Alternatively upload the file to the folder `ical.0` in the tab **Files** of the admin and only enter the file name, for example `calendar.ics`.
+
+## Settings
+
+### Options
+| Setting | Meaning |
+|---|---|
+| Poll interval | How often the calendars are downloaded, see [When are the calendars read?](#when-are-the-calendars-read) |
+| Preview days | Events are shown and evaluated this number of days in advance. `0` = only today |
+| Past days | Past events stay visible for this number of days. `0` = an event disappears as soon as it is over |
+| Ignore case for event-search | "vacation" also finds "Vacation" |
+| Exact Match for event-search | The title of the calendar event must be exactly the configured name. Otherwise it is sufficient if the title contains the name |
+
+### HTML settings
+These settings define how the events look like in `data.html`, `data.text` and in the field `date` of `data.table`.
+
+| Setting | Meaning |
+|---|---|
+| Language | Language of texts like "Today" or "Tomorrow" |
+| Replace 00:00 with | Text that is shown instead of the time for all-day events, for example "all day". With a space the time is omitted |
+| Default color for HTML | Color of all events that do not have another color |
+| Padding date with '0' | `03.01.` instead of `3.1.` |
+| Replace dates with words | "Today" or "Tomorrow" instead of the date. Running events show the remaining time |
+| Colorize HTML | Events of today are red, of tomorrow orange and of the day after tomorrow yellow |
+| Every calendar has own color | The title has the color of the calendar. Only works together with "Colorize HTML" |
+| Hide Start-End of events | All events are treated as all-day events. **Note:** This also affects the configured events, so `now` is `true` for the whole day |
+| Hide Year | `03.01.` instead of `03.01.2027` |
+| Add arrow for started events | Running events show an arrow and their end. Only works without "Replace dates with words" |
+| Use event color for box if available | A colored box in front of every event in the color of the event or of the calendar |
+
+### Calendars
+| Column | Meaning |
+|---|---|
+| Name | Any name, it is used in `data.table` and in the CSS classes |
+| Calendar URL or file name | See [Find the address of your calendar](#find-the-address-of-your-calendar) |
+| User name, Password | Only if the calendar needs a login |
+| Ignore SSL errors | Only for your own server with a self-signed certificate |
+| Color | See "Every calendar has own color" |
+| Filter | Hide events, see [Filter](#filter) |
+
+"Use custom user agent" is only required if a server rejects the adapter but not a browser.
+
+### Events
+See [Switch with events](#switch-with-events).
+
+## States
+
+| State | Content |
+|---|---|
+| `data.html` | List of the events for the visualization. Use the widget "String (unescaped)" in VIS |
+| `data.text` | List of the events as plain text, one line for every event with its location |
+| `data.table` | List of the events as JSON for table widgets and scripts |
+| `data.count`, `data.countTomorrow`, `data.countYesterday` | Number of events today, tomorrow and yesterday |
+| `events.*` | State of the configured events |
+| `info.connection` | `true` if all calendars could be read |
+| `control.refresh` | Button to read the calendars immediately |
+
+The most important fields in `data.table`:
+
+| Field | Content |
+|---|---|
+| `date` | Date and time as configured in the settings |
+| `event` | Title |
+| `location` | Location |
+| `_section` | Description |
+| `_date`, `_end` | Start and end (UTC) |
+| `_allDay` | `true` for all-day events |
+| `_calName`, `_calColor` | Name and color of the calendar |
+
+Example for the JavaScript adapter that logs the next event:
+
+```javascript
+const events = JSON.parse(getState('ical.0.data.table').val);
+const next = events.find(event => new Date(event._date) > new Date());
+if (next) {
+    log(`${next.event}, ${formatDate(new Date(next._date), 'DD.MM. hh:mm')}, location: ${next.location}`);
+}
+```
+
+## Switch with events
+
+In the tab **Events** you define which calendar events are important for ioBroker. The adapter searches for the name in the titles of all calendar events. So "Vacation" also finds "Vacation parents". If you do not want this, enable "Exact Match for event-search".
+
+These states exist for every configured event:
+
+| State | `true` if |
+|---|---|
+| `events.0.now.Vacation` | the event is running now |
+| `events.0.later.Vacation` | the event starts later today |
+| `events.0.today.Vacation` | the event takes place today and is not over yet. If "Past days" is greater than 0, it stays `true` until midnight |
+| `events.1.Vacation` | the event takes place tomorrow |
+| `events.2.Vacation` and more | the event takes place in 2 days, up to the last preview day |
+
+Spaces and some special characters of the name are omitted in the state.
+
+| Column | Meaning |
+|---|---|
+| Name | Text to search for in the title |
+| Active | Only active events are evaluated |
+| Set ID | Optional: one of your own states that is written when the event starts and ends |
+| ON, OFF | Values that are written to this state at the start and at the end, for example `true` and `false` or `21` and `18`. Please fill in both |
+| Set Ack | Off: the value is a command and switches a lamp, for example. On: the value is only stored as status |
+| Display | Off: the event is only evaluated and not part of the lists |
+
+**Example:** The heating should be set to 17 °C during the vacation and to 21 °C afterwards. Name `Vacation`, Active on, select the target temperature in "Set ID", ON `17`, OFF `21`, Set Ack off.
+
+## When are the calendars read?
 The adapter runs permanently. It downloads the calendars after its start and then in the configured **poll interval** (5 to 1440 minutes, 30 by default). There are no fixed times, and a small random delay is added. So not all installations ask the calendar servers at the same time. If a calendar cannot be read, the adapter uses the last known events and tries again after about 30 minutes at the latest.
 
 The events do not depend on this interval: `events.*` and `data.*` change exactly when an event starts or ends and at midnight. A short interval is only required if changes in the calendar should be noticed quickly.
 
 **Update from version 1.23 or older:** The former schedule of the instance is converted into a poll interval with the same number of downloads per day (at least every 24 hours, at most every 5 minutes). Please check the value in the settings. If you go back to an older version, you must set the mode of the instance back to `schedule` in the object `system.adapter.ical.0`.
 
-## Config file options
-
-- `preview`: 7 # means that appointments will display 7 days in advance
-- `colorize`: true # Today's appointments and appointments  currently running will be colored red, with tomorrow's appointments  orange. This option overrides the option everyCalOneColor
-- `debug`: false # if true, extended output writes to the ioBroker log
-- `defColor`:` white` # sets the default color of the calendar entries
-- `fulltime`: ` ` # determines which string will replace 00:00 for all-day appointments. For spaces (between the quotes), the time will omit for all-day appointments.
-- `replaceDates`: true # If true, today's date is replaced by the string todayString (for example, today). Tomorrow's appointments through the string tomorrowString
-- `everyCalOneColor`: false # If true, multiple calendars will have each calendar colored in a color to be specified. This will not work with the colorize option set!
-- `Calendar1`:
-    - "calURL": "http: //11111.ics", URL of the calendar
-    - "calColor": "white" color of the calendar, if the option "everyCalOneColor" is set.
-     
-  Users may enter any number of calendars. The standard config file contains two calendars.
-- `Events`:
-  - `name`:" vacation ":
-  - `enabled`: true # determines if the event will be edited
-  - `Set ID`: Can enter an additional state, which is updated when the event is active
-  - `On / Off`: Can write an alternative value to the state stored under 'Set ID'
-  - `display`: false # determines whether the event is also displayed in the iCalEvents, or only evaluated
-  - `Set Ack`: false # Ack "off" controls the state, e.g. to switch something. #true Ack "on" updates the value.
-  
-  By setting an event (in this example, "vacation"), the calendars search for the string "vacation".
-  If an appointment with the keyword "vacation" is in a calendar, then a state with the Name holiday is automatically set to True. If the appointment is over, the state will reset to false.
-  A status will create for each day of the preview period. Danger!
-  It will search for a substring, i. an entry in the calendar "vacation" is recognized as well as an
-  Entry "holiday parents". This must be taken into account when setting the events.  
-- Explanation of the states under ical.0.events.0:
-  - The event in the path ical.0.events.0.later sets to true if it is still happening today but has not started yet
-  - The event in path ical.0.events.0.now sets to true if it is currently active
-  - The event in the path ical.0.events.0.today sets to true if the event is active today
-  - Note: events from previous days are not displayed
-
-
-By adjusting the CSS in the VIS, the styles of today's (standard red) and tomorrow's dates (standard orange) can be set:
-- `iCalWarn` - Newline calendar entry today
-- `iCalPreWarn` - beginning of line calendar entry tomorrow
-- `iCalNormal` - end of line from today
-- `iCalNormal2` - tomorrow's end of line
-
-### Calendars
-#### Apple iCloud Calendar
-Apple iCloud calendars are viewable if previously shared. It's best to create your own calendar for Homematic, as the calendar will share with everyone.
-To do this, right-click on the calendar in the Calendar app and select Share Settings. Now check "Public Calendar" and copy the displayed URL. IMPORTANT: the URL starts with webcal: // p0X-cale .....
-` http` must replace `webcal`. Then enter this URL either in the settings at defaultURL, or specify it in `read URL`, eg. `readURL http: // p-03-calendarws.icloud.com / xxxxxxxxx`
-
-#### Google Calendar
-To include a Google Calendar, go to the Google Calendar calendar setting (mouse click on the "down arrow" next to the calendar). Find the calendar URL  by clicking the `ICAL` symbol next to the " Private address " field. Then enter this URL either in the settings at defaultURL or specify it in `read URL`, eg. `readURL https: // www.google.com / calendar / ical / xxxxxxxx / basic.ics`.
-
-#### OwnCloud Calendar
-To include a hardcooked calendar of an OwnCloud, you have to approve this calendar in the calendar view in OwnCloud as a hardcourt calendar and share the link. Add URL (https://&lt;DOMAIN&gt;/remote.php/dav/calendars/USER/xxxxxxx_shared_by_xxxxxx?export) in the ioBroker.ical adapter with username and password.
-
-#### NextCloud Calendar
-To include a NextCloud calendar, copy the download link of the  desired user calendar in the calendar view in NextCloud.
-To do this, log in to NextCloud as a user and go to 'Calendar'. In the left column, click on the desired calendar by the circle with three dots.
-In the menu that appears, hover with the mouse over 'Download' and right-click to copy the link.
-Example: https://&lt;DOMAN&gt;/remote.php/dav/calendars/MYCALENDAR/personal/?export (the link must contain "?export").
-
-Enter this URL into the ioBroker.ical adapter with the username and password, mandatory for all individual desired calendars of all users.
-
-#### Baikal lightweight CalDAV+CardDAV Server
-The Baikal server offers the "ics-export" plugin that allows exporting calendar as a single ICal file. This export plugin is selected with the URL and allows seamless integration with this ioBroker adaptor. Please add the export filter to the URL of your calendar (`https://SERVER/baikal/cal.php/calendars/path/to/calendar?export&accept=ical`). If you encounter authentication issues, please change the `WebDAV authentication type` from `DIGEST` to `BASIC` in the admin settings of the WebUI of the Baikal server.
-
-### CSS
-The generated HTML includes two kinds of CSS classes to allow design freedom.
-
-#### Timebased CSS classes
-* _iCalNormal_/_iCalNormal2_: The Event started before today (and is still running) or later as in 3 days, default color without CSS and without a calender color is the configured adapter color
-* _iCalWarn_/_iCalWarn2_: The Event starts today, default color without CSS and without a calendercolor is `red`
-* _iCalPreWarn_/_iCalPreWarn2_: The Event starts tomorrow, default color without CSS and  a calendercolor is `orange`
-* _iCalPrePreWarn_/_iCalPrePreWarn2_: The Event starts day after tomorrow, default color without CSS and without a calendercolor is `yellow`
-Uses the first CSS class (e.g. iCalNormal) for the date and time part of the HTML and the second CSS class (e.g. iCalNormal2) is used for the Event name.
-
-CSS example for those CSS classes to format the output a bit different (e.g. date/time left+bold and Eventname right ...):
-
-```
-.icalWarn{
-    color:red;
-    float:left;
-    font-size:12px;
-    font-weight:bold;
-}
-.icalWarn2{
-    color:white;
-    float:right;
-    font-size:12px;
-    font-weight:normal;
-}
-.icalPreWarn{
-    color:yellow;
-    float:left;
-    font-size:12px;
-    font-weight:bold;
-}
-.icalPreWarn2{
-    color:white;
-    float:right;
-    font-size:12px;
-    font-weight:normal;
-}
-.icalPrePreWarn{
-    color:white;
-    float:left;
-    font-size:12px;
-    font-weight:bold;
-}
-.icalPrePreWarn2{
-    color:white;
-    float:right;
-    font-size:12px;
-    font-weight:normal;
-}
-.icalNormal{
-    color:green;
-    float:left;
-    font-size:12px;
-    font-weight:bold;
-}
-.icalNormal2{
-    color:white;
-    float:right;
-    font-size:12px;
-    font-weight:normal;
-}
-```
-
-#### Calender-based CSS classes
-Each span also has a CSS class assigned based on the calendar's name. The event is in the "calendar name" defined in the adapter configuration for this (underscores replace spaces).
-
-* _iCal-<calendername>_: The date and time part of the HTML uses this class.
-* _iCal->calendername2>_: The Event name uses this class.
-
-To set these CSS classes, you need to use the time-based CSS class too, e.g. _.icalNormal2.iCal-<calendername>2_:
-
-```
-.icalNormal2.iCal-Google2{
-    color:white;
-    float:right;
-    font-size:12px;
-    font-weight:normal;
-}
-```
-
-#### Example of generated html
-
-```
-<span style="font-weight: bold; color:white"><span class="icalNormal iCal-calendar-today">&#8594; 3.1.2018 2:00</span></span><span style="font-weight: normal; color:white"><span class='icalNormal2 iCal-calendar-today2'> TestEvent</span></span><br/>
-<span style="font-weight: bold; color: red"><span class="icalWarn iCal-calendar-today">1.1.2018  ganzer Tag</span></span><span style="font-weight:normal;color:red"><span class='icalWarn2 iCal-calendar-today2'> Today Event</span></span><br/>
-```
-
 ## Filter
-In instance options, it is possible to maintain a filter per calendar, which must be a semicolon-separated list. Enabling the option `Filter as regular expression`, will interpret the filter as a regular expression. A calendar refresh will exclude all events that match by description, location or summary.
+The filter of a calendar hides events. They are missing in the lists and do not switch anything.
 
-The search pattern is:
+Separate several words with a semicolon. An event is hidden if its title, description or location contains one of them. The filter is case-sensitive.
+
+| Filter | Hides |
+|---|---|
+| `Garbage;Training` | all events that contain "Garbage" or "Training" |
+| `SUMMARY:Garbage` | events with a title that starts with "Garbage" |
+| `LOCATION:Office` | events with a location that starts with "Office" |
+| `DESCRIPTION:private` | events with a description that starts with "private" |
+
+Do not use a space behind the colon. Characters like `.` `?` `*` `+` `(` `)` have a special meaning, `/` is not allowed.
+
+**For advanced users:** Enable "Filter as regular expression" to enter a complete expression like `/garbage|training/i`. It is compared with this text:
+
 ```
-SUMMARY:MySummary
-DESCRIPTION:MyDescription
-LOCATION:MyLocation
+SUMMARY:Title
+DESCRIPTION:Description
+LOCATION:Location
 ```
 
-Blacklist: If you want to exclude all events of a specific location use `LOCATION:MyLocation` or simple `MyLocation` or 2 locations `LOCATION:MyLocation;LOCATION:SomewhereElse`.
-Whitelist: If you only want to include events of a specific location, use regular expression like `/^(SUMMARY:.*)\s*(DESCRIPTION:.*)\s*(LOCATION:(?!MyLocation).*)$/` or for 2 locations `/^(SUMMARY:.*)\s*(DESCRIPTION:.*)\s*(LOCATION:(?!((MyHomeLocation)|(MyWorkLocation))).*)$/`
+To only keep the events at a certain location, use `/^(SUMMARY:.*)\s*(DESCRIPTION:.*)\s*(LOCATION:(?!MyLocation).*)$/`. For two locations: `/^(SUMMARY:.*)\s*(DESCRIPTION:.*)\s*(LOCATION:(?!((Home)|(Office))).*)$/`.
+
+## Change the look with CSS
+You can add your own CSS rules in VIS to change the look of the list in `data.html`. Every event has two parts. The class without `2` belongs to date and time, the class with `2` belongs to the title.
+
+| Class | Event |
+|---|---|
+| `icalWarn`, `icalWarn2` | starts today, is running or is over |
+| `icalPreWarn`, `icalPreWarn2` | starts tomorrow |
+| `icalPrePreWarn`, `icalPrePreWarn2` | starts the day after tomorrow |
+| `icalNormal`, `icalNormal2` | starts later |
+| `iCal-<calendar name>`, `iCal-<calendar name>2` | belongs to this calendar. The first space of the name is replaced with `_` |
+
+The first three rows only apply if "Colorize HTML" is enabled. Otherwise the date of all events has the class `icalNormal`, and the title does not have its own class.
+
+Example: the date of the events of today in blue instead of red, the titles of the calendar "Google" in white:
+
+```css
+.icalWarn {
+    color: blue;
+}
+.iCal-Google2 {
+    color: white;
+}
+```
+
+## Troubleshooting
+
+- **`info.connection` is `false` or all events are missing:** You find the reason in the ioBroker log. Open the address in your browser for a test. It must download a file that starts with `BEGIN:VCALENDAR`.
+- **Error 401 in the log:** The user name or the password is wrong.
+- **Error 404 in the log:** The address is not valid anymore, for example because it was reset.
+- **All times are wrong by one or two hours:** Check the time zone of the computer that runs ioBroker. With Docker, set the variable `TZ`, for example to `Europe/Berlin`.
+- **An event is missing:** Is it within the preview days? Does the filter hide it? Does it belong to a configured event with "Display" disabled?
+- **A changed event does not appear:** Use `control.refresh` to read the calendars again. Some providers deliver changes with a delay.
 
 ## Changelog
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 1.24.2 (2026-12-26)
+* (Schimi1983) Rewrote the documentation, it still described options that no longer exist (#753)
+* (Schimi1983) A single date of a series is also shown if it was moved from a day outside of the displayed period (#987)
+
+### 1.24.1 (2026-12-26)
+* (GermanBluefox) `control.refresh` is no longer ignored if the calendars are being read at this moment
+
 ### 1.24.0 (2026-12-26)
 * (Schimi1983) The first date of a recurring series is always shown, even if the recurrence rule does not return it
 * (Schimi1983) The adapter runs permanently now (mode `daemon` instead of `schedule`): event states and `data.*` change exactly when an event starts or ends and at midnight
@@ -217,24 +260,6 @@ Whitelist: If you only want to include events of a specific location, use regula
 * (Schimi1983) Fixed translations of the remaining time of running events: correct Russian plural forms, Italian/French/Spanish no longer use "left" as a direction, Portuguese texts added
 * (Schimi1983) Fixed Russian texts for "in 3-6 days" (were one day off) and "four weeks left"
 * (Schimi1983) Polish can be selected as language for the HTML output
-
-### 1.22.0 (2026-12-19)
-* (Schimi1983) Calendar links starting with webcal:// (e.g. Apple iCloud) are supported now (#604)
-* (Schimi1983) Events later on the last preview day are recognized now, "later" also works with 0 preview days (#754)
-* (Schimi1983) An HTML page (e.g. a login page) is no longer read as an empty calendar, the cached calendar is used instead and the event states keep their values
-* (Schimi1983) Unreadable calendars and failed writes to configured target states are logged now
-* (Schimi1983) Event titles in data.html are escaped now, so calendar texts cannot inject HTML or scripts into visualizations
-* (Schimi1983) Calendar passwords are no longer readable by other adapters (protectedNative)
-* (GermanBluefox) Fixed 'get state error: Connection is closed' warning on scheduled runs (#630)
-* (copilot) Adapter requires node.js >= 22.19.0 now
-* (GermanBluefox) Updated node-ical from 0.27.3 to 0.27.7 and @iobroker/adapter-core to 3.5.0
-
-### 1.21.2 (2026-10-03)
-* (jens-maus) Change common.role to value for count data points
-* (jens-maus) Remove obsolete json-schema dependency
-* (jens-maus) Convert translations to short i18n format
-* (jens-maus) Bump iobroker/testing to 6.3.0
-* (jens-maus) Update node-ical from 0.27.2 to 0.27.3
 
 ## License
 

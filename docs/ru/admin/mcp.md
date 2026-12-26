@@ -1,10 +1,10 @@
 ---
 title: Доступ к ИИ (MCP)
-lastChanged: 04.12.2026
+lastChanged: 26.12.2026
 translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/admin/mcp.md
-hash: v/OJlwi9w0ml6sIr5G99KK7ttbSYKNP1whj36d+W0hw=
+hash: tE/KudMR5zRW0gOcYYn31mbwNixjF5eGb81tA5eEr1E=
 ---
 # Доступ к ИИ через MCP
 
@@ -13,6 +13,8 @@ MCP расшифровывается как _Model Context Protocol_, откры
 Путь противоположен [ИИ-ассистенту в admin](/docs/admin/assistant.md): там ioBroker вызывает языковую модель и для этого нужен API-ключ. Через MCP ИИ обращается к ioBroker. Для этого достаточно обычной подписки на чат у поставщика ИИ, API-ключ не нужен.
 
 <img src="media/mcp_claude.webp" width="900" alt="Claude Desktop fragt über MCP die Temperaturhistorie eines Raums ab" />
+
+?> Если ИИ должен искать ответы в документации ioBroker, а не обращаться к вашей собственной установке, за это отвечает другой сервер: [поиск по документации для ИИ (RAG)](/docs/admin/rag.md). Оба можно подключить одновременно.
 
 ## Откуда берётся MCP-сервер
 
