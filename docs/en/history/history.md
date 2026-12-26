@@ -5498,6 +5498,108 @@ https://github.com/chrmenne/ioBroker.aurora-nowcast
 - (chrmenne) Fixed various vulnerabilities
 - (chrmenne) Re-release with provenance attestation (no code changes)
 
+## androidtv (09.12.2026) – new adapter at stable repository
+https://github.com/Schimi1983/ioBroker.androidtv
+
+<img src="https://raw.githubusercontent.com/Schimi1983/ioBroker.androidtv/main/admin/androidtv.png" width="100" height="100" />
+
+Control NVIDIA SHIELD, Android TV / Google TV and Amazon Fire TV without a cloud account: power, apps, remote keys and what is playing. New in 0.3.0 (stable):
+
+- Devices are managed as cards in the tab "Devices" with quick controls, pairing and reconnect
+- `currentAppName` shows "Netflix" instead of `com.netflix.ninja`
+
+Already in latest (0.4.0 and newer):
+
+- Button "Search devices" finds Android TV / Google TV devices in the network and fills in name and IP address
+- More remote buttons (colour keys, guide, HDMI 1–4, subtitles, audio track) and `sendNumber` for channel numbers
+
+## evcc-battery-control (09.12.2026) – new adapter at beta (latest) repository
+https://github.com/Schimi1983/ioBroker.evcc-battery-control
+
+<img src="https://raw.githubusercontent.com/Schimi1983/ioBroker.evcc-battery-control/main/admin/evcc-battery-control.png" width="100" height="100" />
+
+One controller for all home batteries in the house, whatever the make, as long as their power can be set in ioBroker. The adapter watches the grid meter and sets the charging or discharging power of your batteries every few seconds so that as little power as possible flows to or from the grid (zero feed-in). Zendure SolarFlow is built in; other batteries (via Modbus, MQTT or their own adapter) are connected through their data points, and batteries that already regulate themselves can be included as "observed" so the adapter takes them into account.
+
+The special part: if you use evcc, its optimizer can act as the "brain". The optimizer plans the whole day with dynamic electricity prices, the PV forecast and your expected consumption and decides when the battery should hold its charge, charge cheaply from the grid or discharge at expensive hours (arbitrage). The adapter carries out these decisions locally and fast and spreads the power over all batteries. Without evcc it simply works as zero feed-in control.
+
+- Several batteries at once, balanced by state of charge
+- Self test per battery: measures how fast the battery reacts and how restless the grid meter is, and tunes the control automatically
+- Safety: batteries go to 0 W when the grid meter fails or the adapter stops; states for an external watchdog
+- ⚠️ Early version (0.x), use at your own risk – testers are welcome
+
+Test thread: https://forum.iobroker.net/topic/86054
+
+## ortsnetz-auslastung (11.12.2026) – new adapter at beta (latest) repository
+https://github.com/Schimi1983/ioBroker.ortsnetz-auslastung
+
+<img src="https://raw.githubusercontent.com/Schimi1983/ioBroker.ortsnetz-auslastung/main/admin/ortsnetz-auslastung.png" width="100" height="100" />
+
+Sends the grid voltage measured at your house connection every 5 minutes to the independent community project ortsnetz-auslastung.de (Germany, Austria, Switzerland) and shows what comes back: a traffic light for the load of your local grid, a recommendation when charging or discharging a home battery helps the grid, and whether PV or wind plants nearby were curtailed (redispatch). Works with any meter or data point that delivers the voltage.
+
+Test thread: https://forum.iobroker.net/topic/86068
+
+## netatmo (24.12.2026) – new features in the beta (latest) repository: ready for the new Netatmo request limit
+https://github.com/PArns/ioBroker.netatmo
+
+<img src="https://raw.githubusercontent.com/PArns/ioBroker.netatmo/master/admin/netatmo.png" width="100" height="100" />
+
+From March 1, 2027, Netatmo allows only 100 requests per user and hour instead of 500. Since 4.0 the adapter is prepared for this and plans its updates itself – there is nothing to set:
+
+- Weather station and Home Coach are read right after the device has sent new values to Netatmo (about every 10 minutes), so values arrive up to 10 minutes earlier than before with the same number of requests
+- Cameras, doorbell, smoke/CO alarms and shutters are updated as often as the remaining budget allows; the adapter uses at most 85 of the 100 requests and slows down by itself when you switch a lot or Netatmo reports the limit
+- Requests of the last hour and the current update plan are visible in the settings and in `info.requests.*`
+
+Old baggage was cleaned up as well:
+
+- Doorbell and camera pictures are stored in the ioBroker files, because Netatmo's picture links expire after a few hours
+- The client secret is stored encrypted, the leftovers of the old password login are gone and outdated libraries were replaced
+- Rewritten in TypeScript, compact mode works again
+- ⚠️ **Breaking in 5.1.0:** the shutter buttons `open`, `close` and `stop` react only to `true`
+- ⚠️ **Breaking in 5.0.0:** uniform object names (e.g. `LastUpdate` → `lastUpdate`) and times as timestamps; the adapter moves objects, last values and history settings automatically, scripts and vis must be adjusted
+- New `info.unreachable` for device lists and vis
+- The stable repository still has 3.2.0
+
+## denon (26.12.2026) – new stable release 2.0.6
+https://github.com/iobroker-community-adapters/ioBroker.denon
+
+<img src="https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.denon/master/admin/denon.png" width="100" height="100" />
+
+The adapter for Denon and Marantz AV receivers has been completely rebuilt and brought up to the current control protocol of today's receivers – with the friendly support of Denon & Marantz (D&M). It covers Denon and Marantz models alike, including the Marantz Cinema series. The adapter is now maintained in iobroker-community-adapters.
+
+- ⚠️ **Breaking:** all states have new names (e.g. `zoneMain.powerZone` → `main.power`). Scripts, vis and aliases must be adjusted – see "Upgrade from 1.x" in the README
+- Stable connection with automatic reconnect, new configuration page with receiver search
+- Input names are read from the receiver; states are only created for functions your receiver actually supports
+- New settings for current models: M-DAX, IMAX Enhanced, DAC filter, Bass Sync, Auto Lip Sync (Marantz Cinema), Bluetooth transmitter for headphones
+- On models with HEOS, use the HEOS adapter in addition for playback, now playing and cover
+- Already in latest (2.1): on request the receiver is switched on when you select an input
+- Requires at least Node.js 22.19, js-controller 7.2.5 and admin 8.3.5
+
+## evcc (17.12.2026) – new stable release 0.3.4
+https://github.com/Newan/ioBroker.evcc
+
+<img src="https://raw.githubusercontent.com/Newan/ioBroker.evcc/main/admin/evcc.png" width="100" height="100" />
+
+**New features since 0.2.4:**
+
+- Supports the current evcc versions: mode redesign of evcc 0.316 (`control.smart`, `control.alwaysCharge`) and the renamed battery mode `holddischarge` of evcc 0.320 (older evcc versions keep working)
+- Live values through evcc's live connection (WebSocket) instead of polling every 60 s; only changed values are written, so much less load on the ioBroker databases
+- New `control.batteryMode`: set the home battery mode in evcc (normal, hold, charge, discharge …) from scripts
+- New per loadpoint: battery boost, energy limit, priority; statistics of the last 24 h / 7 days as single values (energy, solar and battery share, cost)
+- Clean object tree with one device per loadpoint and vehicle, official state roles, reworked configuration page
+- Loadpoints and vehicles removed or renamed in evcc are cleaned up automatically
+- Many fixes (price limits, plans, thresholds, durations)
+
+## jellyfin (23.12.2026) – new stable release 0.4.0
+https://github.com/Schimi1983/ioBroker.jellyfin
+
+<img src="https://raw.githubusercontent.com/Schimi1983/ioBroker.jellyfin/main/admin/jellyfin.png" width="100" height="100" />
+
+**New features since 0.1.7:**
+
+- Start playlists, albums, artists or series by name, also shuffled (`command.playPlaylist`, `playAlbum`, `playArtist`, `playShuffled`); the playlist list works directly as a selection list in vis-2
+- Playlists keep their order, also on DLNA speakers (Sonos, Denon …)
+- New state `info.unreachable` per device, so vis, iot and device lists recognise offline players
+
 <!--  ######################## keep these lines at end of file as a reminder ######################## -->
 <!--  #####   ATTENTION: use https://raw.githubusercontent.com/... address for icons !            ### -->
 <!--  ######################## keep these lines at end of file as a reminder ######################## -->
