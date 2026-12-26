@@ -150,6 +150,15 @@ Menu entries come from the data and item groups:
   `tel:` open; a relative address such as `/vis-2/?main#car` stays on this
   server.
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: 64 px bar with title, menu in the side navigation bar.
+- **Compact** – bar 48 px high.
+- **Entries in the bar** – the menu entries side by side in the bar; on narrow screens the side navigation bar.
+- **Menu button only** – no bar, only the button that opens the side navigation bar.
+
+The preview draws the bar with the navigation bar closed. While no entry has a label, it shows two sample entries.
+
 ## Design style
 
 The **Classic** (left) and **Material 3** (right) style side by side, see

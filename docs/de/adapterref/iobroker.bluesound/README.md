@@ -3,17 +3,17 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.bluesound/README.md
 title: ioBroker.bluesound
-hash: hdKZDVC3uMzwvDzvLssArOYfRN/ixfYrY6m3GHRaSeI=
+hash: /k4jXvVxLr1Kobq67NGh3WyL4NFEPqxCEbyFFXilhd4=
 ---
 ![Logo](../../../en/adapterref/iobroker.bluesound/admin/bluesound.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.bluesound.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.bluesound.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/bluesound-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/bluesound-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/bluesound-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.bluesound.png?downloads=true)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/bluesound/svg-badge.svg)
-![Test und Freigabe](https://github.com/Uwe1958/ioBroker.bluesound/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/Uwe1958/ioBroker.bluesound/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.bluesound
 
@@ -43,6 +43,7 @@ Folgende Funktionen sind implementiert:
 - Zufallswiedergabe (ausgelöst durch Setzen _von 'control.shuffle'_ auf true, Umschaltmodus)
 - Wiedergabeliste vorwärts (ausgelöst durch Setzen _von 'control.forward'_ auf true)
 - Wiedergabeliste rückwärts abspielen (ausgelöst durch Setzen _von 'control.backward'_ auf true)
+- Playlist leeren (ausgelöst durch Setzen von _'control.clearplaylist'_ auf true)
 
 Die Bibliothekssuche für LocalMusic wurde hinzugefügt. Eine dynamische Menüliste ist in _„info.list“_ verfügbar. Dieses Objekt sollte als „Objekt-ID“ für eine JSON-Tabelle festgelegt werden, um das aktuelle Menü anzuzeigen. Das Objekt _„control.command“_ wird verwendet, um den nächsten Befehl an den Player zu übergeben. Es wird aktualisiert, indem es als „Ausgewählte ID“ dieser Tabelle definiert wird. Die Tabellenüberschrift selbst wird mithilfe von _„info.listheader“_ über Objektbindung für den Namen der ersten Überschrift aktualisiert. Für eine bessere Darstellung sollte nur die erste Überschrift angezeigt und ihre Breite auf 100 % gesetzt werden.
 
@@ -102,9 +103,31 @@ Der Inhalt der aktuellen Playlist ist im Objekt _„info.playlist“_ (JSON) ver
 ```
 
 ## Changelog
+### 1.6.0 (2026-12-21)
 
-### **WORK IN PROGRESS**
-
+- (Uwe Nagel) Add control.clearplaylist
+- (Uwe Nagel) Fix issue #236 (Cope with empty playlist)
+- (dependabot) Bump semver to 6.3.2
+- (dependabot) Bump axios to 1.22.0
+- (dependabot) Bump @tsconfig/node22 to 22.0.7
+- (dependabot) Bump @types/node to 22.20.7
+- (dependabot) Bump node-forge to 1.4.4
+- (dependabot) Bump cross-spawn to 7.1.2
+- (Uwe Nagel) Update @iobroker/testing to 6.3.4
+- (Uwe Nagel) Fix issues detected by repository checker
+- (dependabot) Bump node-forge to 1.4.3
+- (Uwe Nagel) Update package-lock.json via npm ci
+- (dependabot) Bump follow-redirects to 1.16.1
+- (Uwe Nagel) Update package-lock.json via npm i
+- (github-actions) Update from template: X0000-setupAutomergeDependabot
+- (dependabot) Bump @type/node to 22.20.5
+- (dependabot) Bump brace-expansion
+- (dependabot) Bump moment to 2.31.0
+- (dependabot) Bump @grpc/grpc-js to 1.14.5
+- (Uwe Nagel) Update @iobroker/testing to 6.3.0
+- (Uwe Nagel) Bump @tsconfig/node22 from 22.0.5 to 22.0.6
+- (Uwe Nagel) Bump @types/node from 22.20.0 to 22.20.1
+- (Uwe Nagel) Bump axios from 1.19.0 to 1.20.0
 - (Uwe Nagel) Add Testing for node.js 26
 - (Uwe Nagel) Update @iobroker/testing to 6.1.0
 - (Uwe Nagel) Fix issues detected by repository checker
@@ -154,29 +177,6 @@ Der Inhalt der aktuellen Playlist ist im Objekt _„info.playlist“_ (JSON) ver
 - (Uwe Nagel) Function readPlaylist added
 - (Uwe Nagel) Add info.playlist
 - (Uwe Nagel) Library browsing added
-
-### 1.2.1 (2025-10-18)
-
-- (Uwe Nagel) Add info.list and control.command
-- (Uwe Nagel) Changes according to ioBroker Check
-- (Uwe Nagel) Bump @types/node from 24.5.2 to 24.6.1
-- (Uwe Nagel) Bump chai from 6.0.1 to 6.2.0
-- (Uwe Nagel) Bump typescript from 5.9.2 to 5.9.3
-- (Uwe Nagel) Bump mocha from 11.7.2 to 11.7.3
-- (Uwe Nagel) Correct error in main.js, update package-lock.json
-- (Uwe Nagel) Update io-package.json and package.json
-- (Uwe Nagel) Update .vscode/jsonConfig.json and .gitignore
-- (Uwe Nagel) Resolve dependency errors
-- (Uwe Nagel) Bump mocha from 11.1.0 to 11.7.1
-- (Uwe Nagel) Bump globals from 16.2.0 to 16.3.0
-- (Uwe Nagel) Bump @types/node from 24.0.8 to 24.1.0
-- (Uwe Nagel) Bump typescript from 5.7.3 to 5.9.2
-- (Uwe Nagel) Bump chai from 5.2.0 to 5.2.1
-- (Uwe Nagel) Further code cleaning (apiclient, getStateAsync)
-- (Uwe Nagel) @types/xml2js added
-- (Uwe Nagel) Move to eslint 9 and fix subsequent issues
-
-[Older changelogs can be found there](https://github.com/Uwe1958/ioBroker.bluesound/blob/main/CHANGELOG_OLD.md)
 
 ## License
 

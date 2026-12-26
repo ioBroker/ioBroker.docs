@@ -115,24 +115,28 @@ setState('nspanel-lovelace-ui.0.panels.Panel1.cmd.buzzer', '2,3,5'); // 5 beeps
 #### 2. SendTo Interface
 
 ```javascript
-// Basic buzzer command
+// Basic buzzer command - panel = MQTT topic of the panel
 sendTo('nspanel-lovelace-ui.0', 'buzzer', {
-    panel: 'panelTopic',
+    panel: 'nspanel/kitchen',
     command: '1,2,3,0xF54',
 });
 
 // Button feedback sound
 sendTo('nspanel-lovelace-ui.0', 'buzzer', {
-    panel: 'kitchen_panel',
+    panel: 'nspanel/kitchen',
     command: '1',
 });
 
 // Urgent notification
 sendTo('nspanel-lovelace-ui.0', 'buzzer', {
-    panel: 'living_room',
+    panel: 'nspanel/livingroom',
     command: '3,5,10,0x800', // High-pitched, multiple beeps
 });
 ```
+
+`panel` must be the **MQTT topic** of the panel (a single string) – not its id or name and no array. The callback
+always gets `[]`, also when the panel is not found or the command is empty (only a warning in the log). The `sendTo`
+does not check `cmd.isBuzzerAllowed` – that switch only covers the buzzer of notifications and popups.
 
 ### Buzzer Command Format
 
@@ -158,6 +162,28 @@ The buzzer command follows Tasmota's format: `tone,duration,count,frequency`
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (ticaki) Panel initialization: detached hardware buttons no longer switch relay 2 on a double press (Tasmota SetOption13 1); existing panels: run the panel update again with adapter > 2.11.0 or enter `SetOption13 1` in the Tasmota console (with adapter <= 2.11.0 only the console helps)
+- (ticaki) Panel initialization/update: the TFT is only flashed if the display has no or an older version
+- (ticaki) js-controller 8: the adapter answers the message help with a description of its messages and states for AI agents and scripts
+- (ticaki) Hardware buttons: optional double press per button (admin), with the states buttons.leftDouble/rightDouble; without it a press acts immediately as before
+- (ticaki) Alexa media page: the speaker list no longer references the non-existent datapoint 0_userdata.0.test (reported by the admin as missing object)
+- (ticaki) Admin pages: the way back was missing when a page with prev and next leads to a page with a next of its own; between admin pages next now always sets the way back of its target (also over a prev entered there), prev only fills an empty next; no page drops out of a chain whose first page has no prev or when several pages share the same next
+
+### 2.11.0 (2026-12-15)
+- (ticaki) MQTT: random credentials keep the port of the running internal server; panel initialization and update are blocked while admin changes are unsaved
+- (ticaki) Tasmota tools: new button to relearn the MQTT TLS fingerprint (fixes "TLS connection error" e.g. after reinstalling the adapter); panel initialization relearns it too
+- (ticaki) Panels: new state info.unreachable (role indicator.maintenance.unreach) for typedetector/vis/iot; info.isOnline stays
+- (ticaki) Device item: the device page settings are always shown; short tap and long press choose independently whether they open it (e.g. short tap device page, long press detail page)
+- (ticaki) HMI 6.4.1 (comes later): device page "Control" with 1–3 status columns - wider name and narrower value in the info rows
+- (ticaki) HMI 6.4.1 (comes later): new icons for robot vacuums (side/main brush, sensor with alert/remove/check), hallway (coat rack) and tank fill levels (0–100 %)
+- (ticaki) admin: hovering a data point field shows "Go to data point" - opens the object in the admin object browser in a new tab
+- (ticaki) screensaver: bottom items can be pinned to their slot like the indicators
+- (ticaki) screensaver admin: the weather items are normal items of the bottom list - a tick puts one on the first empty place (or behind the last item), then it can be moved and deleted like any item (removing the tick deletes it); ticks of older entries are turned into such items when the entry is opened, scripts keep `weatherAddDefaultItems`
+- (ticaki) objects tab "Used in": weather items of a screensaver are named "Weather › <item>" and the link marks them in the screensaver editor
+- (ticaki) maintenance tab: the update hints for Tasmota and TFT show the offered version; the order is now Tasmota, Berry, TFT, script; corrected TFT update duration hint (4–20 min)
+- (ticaki) docs: installation page with current screenshots, panel update described, black display (lost Tasmota template) in pitfalls
+
 ### 2.10.1 (2026-12-12)
 - (ticaki) admin 8.3.28 / js-controller 8: the objects tab shows where the adapter uses a state (icon in the object tree and tab "Used in") - as page › item › field, screensaver › place › field or panel button; a click opens the page or screensaver editor with the item marked, a script page opens the script on the line of the item
 
@@ -195,18 +221,6 @@ The buzzer command follows Tasmota's format: `tone,duration,count,frequency`
 - (ticaki) device with details: masks for icloud, matter, sonos, alexa2, homepilot20, nuki-extended, tuya and wled - a matter device is the folder of its node, homepilot20 takes the device name from the state `name`, alexa2 has separate masks for Echo and smart home devices
 - (ticaki) cardThermo2: the heating circuit of an item is respected for state, navigation, raw and device items and for empty slots - before they showed up for every circuit and caused extra pages
 - (ticaki) screensaver: indicators, favorite and left items no longer send texts the display does not show - fewer display updates
-
-### 2.8.0 (2026-12-04)
-- (ticaki) screensaver items: the date format "Custom (JSON)" can now be selected, works without expert mode and reports invalid input
-- (ticaki) adapter crash fixed when several panels changed pages at the same time
-- (ticaki) web panel: heating circuits of cardThermo2 can be selected
-- (ticaki) web panel: tapping the mode text of cardThermo2 no longer sets the maximum temperature
-- (ticaki) cardThermo2: headline of a circuit with a multilingual channel name
-- (ticaki) cardThermo2: automatic items of a circuit no longer appear under the previous circuit after a circuit made of single states
-- (@GermanBluefox) the used ports (MQTT server, web panels) are reported to js-controller 8, which warns when a port is used twice
-- (ticaki) cardThermo2: default heating circuit per page, a page link can open another circuit
-- (ticaki) screensaver: values computed by a read function (e.g. date calculations) are now refreshed at least every hour
-- (ticaki) optimizations
 
 ## License
 

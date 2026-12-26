@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/switch.md
 title: Выключатель
-hash: fb6dHLinqij8qNXqD2ZGB4tijiDKYTJPeUJOpleN9j0=
+hash: cDXBr5GV7X6veNhMQkbSmubYseQQruNQHodr5zq6NNc=
 ---
 # Выключатель
 
@@ -37,6 +37,14 @@ hash: fb6dHLinqij8qNXqD2ZGB4tijiDKYTJPeUJOpleN9j0=
 Группа **«Цвета»** управляет цветами ползунка, дорожки, активного и наведенного курсора; в стиле Material 3 она также содержит **переключатель Material 3 со значком галочки** , который рисует галочку внутри включенного ползунка. **Блокировка** добавляет наложение разблокировки и задержку автоматической повторной блокировки; в качестве **значка** можно выбрать значок или изображение.
 
 <img src="../../media/vis2_switch_editor_lock.png" width="340" alt="Locking group icon field">
+
+**Пресеты** (см. [Использование пресета](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Стандартный** – возврат к значениям по умолчанию: текст справа от элемента управления.
+- **Строка настроек** – текст слева, элемент управления у правого края; используется для списка настроек.
+- **Только элемент управления** – без текста; виджет может быть узким.
+- **Крупный текст** – текст размером 20 px.
+- **С иконкой** - галочка в ручке; только Material 3.
 
 ## Только для чтения, блокировка и PIN-код
 

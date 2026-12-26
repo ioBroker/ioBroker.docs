@@ -41,11 +41,18 @@ German ioBroker forum: https://forum.iobroker.net/topic/45862/neuer-adapter-ems-
 > **Especially NOT any early versions !!!!**  
 >  
 > **I can not guarantee that the adpapter will still be working** 
-> **Do not expect me to react fast !!!**  
+> **Do not expect me to react fast !!!**
+### 7.1.1 (2026-12-22)
+* KM200 last12m recordings add invalid room/function enum members with duplicate adapter namespace #381
+* Instance start deletes double enum entries now
 
-## Changelog
+### 7.1.0 (2026-12-15)
+* Update for ems-esp 3.10.x
 
-### **WORK IN PROGRESS**
+### 7.0.10 (2026-12-13)
+* Update for ems-esp 3.10.x - read with api key is mandatory !
+* I can't test backward compatibility for versions <3.10.x 
+* Do not install this version, when your ems-esp version is still 3.9.x
 * The port of the syslog server is reported to js-controller 8, which warns when a port is used twice
 
 ### 7.0.9 (2026-11-13)
@@ -54,17 +61,6 @@ German ioBroker forum: https://forum.iobroker.net/topic/45862/neuer-adapter-ems-
 
 ### 7.0.8 (2026-07-05)
 * fixing issues detected by repository checker
-
-### 7.0.7 (2026-06-29)
-* dependabot updates
-* fixing issues detected by repository checker
-
-### 7.0.6 (2026-06-20)
-* dependabot updates 
-* fixing errors while restarting adapter
-
-### 7.0.4 (2026-06-20)
-* fixing issue on main
 
 ## License
 MIT License

@@ -1,5 +1,5 @@
 ---
-chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"}}}
+chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"},"de/adapterref/iobroker.openepaperlink/13-examples.md":{"title":{"de":"Beispiele"},"content":"de/adapterref/iobroker.openepaperlink/13-examples.md"},"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md":{"title":{"de":"Tasten und LED"},"content":"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md"},"de/adapterref/iobroker.openepaperlink/15-pages.md":{"title":{"de":"Seiten"},"content":"de/adapterref/iobroker.openepaperlink/15-pages.md"},"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md":{"title":{"de":"Hinweis, Blockly und Etikettbild"},"content":"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md"}}}
 ---
 # Datenpunkte
 
@@ -22,12 +22,16 @@ Alle Objekte liegen unter `openepaperlink.0`. Für jeden Access Point gibt es `a
 | Datenpunkt | Bedeutung | Typ |
 |---|---|---|
 | `info.connection` | Alle Access Points erreichbar | boolean |
+| `info.libraryLanguage` | Sprache, in der die Vorlagentexte der Layouts zuletzt standen (leer vor der ersten Umstellung) | string |
 | `settings.sendAllowlist` | Sendesperre: Etiketten, die beschrieben werden dürfen (JSON-Liste der MACs), siehe [Sendesperre](/#/docs/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md#sendesperre) | string, schreibbar |
 | `ai.requestsToday` | Anfragen an den Bild-KI-Dienst heute | number |
 | `ai.costToday` | Geschätzte Kosten der KI-Bilder heute (USD) | number |
 | `ai.lastImage` | Zeitpunkt des letzten neuen KI-Bildes | number |
 | `ai.lastError` | Letzter Fehler des Bild-KI-Dienstes | string |
 | `ai.blockedUntil` | Anfragen pausiert bis (0: nicht pausiert, -1: bis Neustart) | number |
+| `info.monitorOpen` | Laufende Vorfälle der Überwachung, siehe [Eigene Nachrichten](/#/docs/adapterref/iobroker.openepaperlink/09-monitoring.md#eigene-nachrichten) | number |
+| `info.monitorSentToday` | Eigene Nachrichten der Überwachung heute | number |
+| `info.monitorLastMessage` | Zeit und Text der letzten eigenen Nachricht, ohne Empfänger | string |
 
 ## Access Points
 
@@ -172,6 +176,16 @@ Alle Objekte liegen unter `openepaperlink.0`. Für jeden Access Point gibt es `a
 | `linkAp` | Verbindender AP | string |
 | `drawingAp` | Zeichnender AP (gemeldet) | string |
 | `suggestedDrawingAp` | Vorgeschlagener zeichnender AP (Funkweg geändert) | string |
+| `ledActive` | LED-Regel aktiv (nur mit LED, ab 0.9.0) | boolean |
+| `ledMinutesToday` | Minuten, die die LED heute nach der Regel geblinkt hat | number, min |
+| `batteryForecast` | Batterie hält noch (Monate), ohne Wert ohne Zahl, siehe [Batterie-Prognose](/#/docs/adapterref/iobroker.openepaperlink/09-monitoring.md#batterie-prognose) (ab 0.10.0) | number, Monate |
+| `batteryForecastMin` | Batterie hält mindestens (Monate), untere Grenze der Spanne | number, Monate |
+| `batteryForecastMax` | Batterie hält höchstens (Monate), obere Grenze der Spanne | number, Monate |
+| `batteryForecastText` | Prognose als Text in der Systemsprache, auch Stufentext oder "keine Aussage" mit Grund | string |
+| `batteryChanged` | Zeitpunkt des zuletzt erkannten Batteriewechsels | number |
+| `signalCheck` | Funk-Check: `ok`, `weak` oder `unknown`, siehe [Funk-Check](/#/docs/adapterref/iobroker.openepaperlink/09-monitoring.md#funk-check) | string |
+| `weakSignal` | Funk schwach (`signalCheck` ist `weak`) | boolean |
+| `rssiMedian` | Median des Signals über 7 Tage | number, dBm |
 
 ### `tags.<MAC>.settings.*`
 
@@ -180,11 +194,13 @@ Alle Objekte liegen unter `openepaperlink.0`. Für jeden Access Point gibt es `a
 | `alias` | Name | string, schreibbar |
 | `contentMode` | Inhaltsart | number, schreibbar |
 | `modeConfig` | Inhaltsparameter | string, schreibbar |
-| `rotate` | Drehung | number, schreibbar |
+| `rotate` | Drehung in Vierteldrehungen: 0 oder 2 (180°), bei quadratischen Etiketten auch 1 und 3. Bei einem Layout für [gedrehte Montage](/#/docs/adapterref/iobroker.openepaperlink/04-tags.md#etikett-gedreht-montieren) die Montagerichtung | number, schreibbar |
 | `lut` | Aktualisierungsart | number, schreibbar |
 | `invert` | Farben umkehren | boolean, schreibbar |
 | `drawingAp` | Zeichnender AP (Einstellung) | string, schreibbar |
 | `drawingApWanted` | Gewünschter zeichnender AP (mit der nächsten Sendung) | string, schreibbar |
+| `buttons` | Aktionen der Tasten (JSON, nur mit Taste, ab 0.9.0) | string, schreibbar |
+| `led` | LED-Regel (JSON, nur mit LED, ab 0.9.0) | string, schreibbar |
 
 ### `tags.<MAC>.content.*`
 
@@ -200,11 +216,20 @@ Alle Objekte liegen unter `openepaperlink.0`. Für jeden Access Point gibt es `a
 | `elements` | Elemente | number |
 | `renderEstimate` | Geschätzte Renderzeit | number, s |
 | `sendsToday` | Sendungen heute | number |
+| `sendsTodayAuto` | Automatische Sendungen heute (Teil von `sendsToday`, der Rest kam von Hand: Probe, Editor, Befehl) | number |
+| `sendsTodayPress` | Bilder nach einem Tastendruck über der Tagesgrenze heute (nur mit Taste) | number |
 | `lastSent` | Zuletzt gesendet | number |
 | `lastShown` | Zuletzt angezeigt | number |
 | `expectedAt` | Erwartete Anzeige | number |
 | `lastError` | Letzter Fehler | string |
 | `warning` | Hinweis zum Inhalt | string |
+| `turned` | Das Bild auf dem Etikett ist für eine um 90° gedrehte Montage | boolean |
+| `pages` | Seiten 2 bis 8 als JSON (ab 0.10.0), siehe [Seiten](/#/docs/adapterref/iobroker.openepaperlink/15-pages.md) | string, schreibbar |
+| `page` | Gezeigte Seite (0 = nicht bekannt); schreiben wechselt die Seite | number, schreibbar |
+| `pageCount` | Anzahl der Seiten | number |
+| `pageName` | Name der gezeigten Seite | string |
+| `notice` | Laufender Hinweis als JSON (ab 0.10.0), leer ohne Hinweis, siehe [Hinweis](/#/docs/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md#datenpunkte) | string |
+| `noticesToday` | Hinweise heute (ab 0.10.0) | number |
 
 ### `tags.<MAC>.cmd.*`
 
@@ -216,6 +241,26 @@ Alle Objekte liegen unter `openepaperlink.0`. Für jeden Access Point gibt es `a
 | `reboot` | Etikett neu starten | boolean, schreibbar |
 | `scan` | Kanäle suchen | boolean, schreibbar |
 | `deepSleep` | Tiefschlaf | boolean, schreibbar |
+| `led` | LED blinken (JSON, nur mit LED, ab 0.9.0), siehe [LED aus Skripten](/#/docs/adapterref/iobroker.openepaperlink/14-buttons-and-led.md#led-aus-skripten) | string, schreibbar |
+| `ledStop` | LED stoppen (nur mit LED, ab 0.9.0) | boolean, schreibbar |
+| `pageNext` | Nächste Seite (ab 0.10.0) | boolean, schreibbar |
+| `pagePrev` | Vorige Seite (ab 0.10.0) | boolean, schreibbar |
+| `pageHome` | Seite des Plans (ab 0.10.0) | boolean, schreibbar |
+| `notice` | Hinweis zeigen (Text oder JSON, leer beendet ihn, ab 0.10.0) | string, schreibbar |
+
+### `tags.<MAC>.events.*`
+
+Nur bei Etiketten mit Taste (`nfc` beim ersten Ereignis), ab 0.9.0, siehe [Tasten und LED](/#/docs/adapterref/iobroker.openepaperlink/14-buttons-and-led.md#tasten).
+
+| Datenpunkt | Bedeutung | Typ |
+|---|---|---|
+| `button1`, `button2` | Zeit des letzten Drucks dieser Taste; `button3` bis `button10` entstehen beim ersten Druck | number |
+| `lastButton` | Zuletzt gedrückte Taste | number |
+| `buttonCount` | Tastendrücke (Zähler über alle Tasten) | number |
+| `acknowledged` | Zuletzt quittiert | number, schreibbar |
+| `nfc` | Handy ans Etikett gehalten | number |
+| `imageDue` | Bild nach einem Druck steht noch aus | boolean |
+| `lastError` | Letzter Fehler einer Aktion, leer nach einem fehlerfreien Druck | string |
 
 ### `tags.<MAC>.preview.*`
 
@@ -250,5 +295,10 @@ Alle Objekte liegen unter `openepaperlink.0`. Für jeden Access Point gibt es `a
   `missing: <ids>; noValue: <ids>` (Datenpunkte ohne Objekt oder ohne Wert).
 - `tags.<MAC>.cmd.send` sendet auch ohne Änderung des Inhalts. Eine solche Sendung zählt gegen die Tagesgrenze und
   entfällt darüber.
+- `tags.<MAC>.settings.buttons` und `settings.led` sind JSON-Texte. Einfacher stellst du sie im
+  [Etikett-Dialog](/#/docs/adapterref/iobroker.openepaperlink/14-buttons-and-led.md) ein. Beispiele:
+  `{"1":{"acknowledge":true,"set":{"id":"0_userdata.0.licht","mode":"toggle"}},"2":{"set":{"id":"0_userdata.0.szene","mode":"value","value":3}}}`
+  und `{"when":{"source":{"state":"0_userdata.0.alarm"},"op":"==","value":true},"color":"#ff0000","maxMinutesPerDay":240,"quiet":true}`.
+  Ungültige Einträge lehnt der Adapter mit einer Warnung ab und stellt den alten Wert zurück.
 - `tags.<MAC>.settings.drawingApWanted`: der AP, der ab der nächsten Sendung zeichnen soll. Erlaubt ist nur der AP, mit
   dem das Etikett verbunden ist.

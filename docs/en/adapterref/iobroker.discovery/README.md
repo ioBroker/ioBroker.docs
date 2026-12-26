@@ -99,7 +99,7 @@ For more details and for information on how to disable the error reporting, see 
 - Jellyfin media servers (jellyfin)
 - Keba KeContact P30
 - KLF-200
-- KNX (disabled actually)
+- KNX IP gateways with tunnelling (knx)
 - Kodi
 - LaMetric
 - LGTV
@@ -107,17 +107,20 @@ For more details and for information on how to disable the error reporting, see 
 - Loxone
 - Lupusec
 - Luxtronik heat pump controller
+- MARO Model 1 espresso machine (maro)
 - Matter (mDNS, and devices waiting to be commissioned over Bluetooth)
 - MAX! Cube
 - MAX! CUL (Serial)
 - McLighting
 - MegaD
+- Mitsubishi Heavy Industries Air-Conditioner (WF-RAC)
 - Mi Home Smarthome
 - Miele
 - Miele Cloud Service
 - Miele@home appliances, local (miele-local)
 - Mikrotik
 - MiLight bridge (v6)
+- Mi Home vacuum robots of Xiaomi, Roborock, Dreame and Viomi (mihome-vacuum)
 - Möhlenhoff Alpha 2 floor heating base station (alpha2)
 - Mpd
 - Musiccast
@@ -137,6 +140,9 @@ For more details and for information on how to disable the error reporting, see 
 - OpenEPaperLink access points (openepaperlink)
 - OpenHAB
 - OpenKNX
+- OpenWA WhatsApp REST server (openwa, on its default port 2785)
+- OPNsense firewalls (opnsense, web GUI on https port 443)
+- pfSense firewalls (pfsense, web GUI on https port 443)
 - Philips HUE
 - Pi-hole
 - Ping
@@ -147,6 +153,7 @@ For more details and for information on how to disable the error reporting, see 
 - Reolink cameras
 - Resol / VBus
 - RFLink (Serial 57600baud)
+- Samsung TVs with Tizen (samsung_tizen)
 - SamsungTV
 - Schwörer VentCube
 - Shelly
@@ -295,6 +302,20 @@ Your device is not found? How to add the detection for an adapter is described i
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### 5.10.1 (2026-12-21)
+* (brewtalist) Detect the MARO Model 1 espresso machine from its `_maro._tcp` mDNS announcement, confirmed by a TLS handshake against the MARO Root CA, and propose one maro instance per machine with its address filled in - the API token is entered in the instance settings
+
+### 5.10.0 (2026-12-17)
+* (hacki11) Discover Mitsubishi Heavy Industries WF-RAC units via `_beaver._tcp` and add them to new or existing mhi-wfrac device lists
+* (AlanSRU) Detect OPNsense firewalls from the login page of their web GUI (https on port 443, title and theme path) and propose an opnsense instance with the address filled in, switched off until the API key is entered in its settings. A firewall answering on several addresses (CARP VIPs) is proposed once, recognised by its certificate
+* (AlanSRU) Detect pfSense firewalls from the login page of their web GUI (https on port 443, the pfSense script and login form) and propose a pfsense instance with the address filled in, switched off until the REST API package is installed and the API key is entered in its settings. A firewall answering on several addresses (CARP VIPs) is proposed once, recognised by its certificate
+* (ThorstenBoettler) Detect OpenWA WhatsApp REST servers from their public, read-only `GET /api/health/ready` answer on port 2785 and propose the openwa adapter with the server URL filled in - the session is asked in the dialog, the API key is entered in the instance settings
+* (GermanBluefox) KNX: find the gateways with a KNXnet/IP search request to 224.0.23.12, as openknx does, instead of a connect request to 255.255.255.255 - Linux refused that with `EACCES` on every scan, and where it went out it would have opened a tunnel on every gateway. The detection had been switched off by an early callback and proposes knx instances again, one per gateway that offers tunnelling (#504)
+
+### 5.9.0 (2026-12-17)
+* (GermanBluefox) Detect vacuum robots of Xiaomi, Roborock, Dreame and Viomi from their `_miio._udp` mDNS announcement and propose one mihome-vacuum instance per robot, with address and model filled in - the token comes from the Xiaomi Cloud login in the instance settings
+* (GermanBluefox) Detect Samsung TVs with Tizen (2016 and newer) from their Samsung UPnP answer, confirmed with a read-only `GET /api/v2/` on port 8001, and propose one samsung_tizen instance per TV with address, protocol, port and MAC address filled in - pairing is done in the instance settings
+
 ### 5.8.0 (2026-12-12)
 * (Flyor) Detect FRITZ!Box routers from their UPnP description and propose the fb-guard adapter, with the address filled in
 * (ChristianPeymann) Detect Theben CONEXA 3.0 gateways via their HTTPS/Digest fingerprint and propose a conexa instance with the gateway address prefilled
@@ -311,22 +332,6 @@ Your device is not found? How to add the detection for an adapter is described i
 * (GermanBluefox) The device table names the proposed adapter for every device of a shared proposal (shelly, esphome, wled, sonoff, matter, the Bluetooth devices, ...) - it did only for the first one, the further devices were listed in the proposal but showed none
 * (GermanBluefox) The number of devices found is written once more at the end of the search, so that a method that reports its devices only at its end (ble) is not shown with none
 * (GermanBluefox) Updated packages, among them node-ssdp 6: the UPnP search runs with one client now, which also receives the announcements on port 1900, and ends with a warning when that port cannot be bound
-
-### 5.6.0 (2026-11-26)
-* (GermanBluefox) Fixed crash of sma-em detection (addMembership EADDRINUSE) when several interfaces share the same IPv4 address (#513)
-* (@Schimi1983) Detect OpenDTU from its `_opendtu._tcp` mDNS announcement and propose one opendtu instance per OpenDTU, with its address filled in. The address is checked first, so an mDNS reflector never ends up as the OpenDTU's address
-* (Negalein) Detect Snapmaker U1 printers from their model-specific mDNS announcement or a read-only Moonraker system-info request, and propose one snapmaker-u1 instance per printer
-* (Schimi1983) Detect Android TV / Google TV devices (NVIDIA SHIELD, Google TV, Android TV sets) from their `_androidtvremote2._tcp` mDNS announcement and an open remote port 6466, and propose one androidtv instance with all of them as device type "standard" - pairing is done in the Devices tab of the adapter
-* (Schimi1983) Detect Jellyfin media servers by their client discovery on UDP 7359 (`who is JellyfinServer?`) and propose a jellyfin instance with the server address filled in - the API key still has to be entered
-* (SmarthomeElektroniker) Detect Sungrow WiNet-S/WiNet-S2 communication modules from their `WiNet-WebServer._http._tcp` mDNS announcement and propose a read-only sungrow-local instance with the module's address
-
-### 5.5.0 (2026-11-23)
-* (SmarthomeElektroniker) Detect Faikout (formerly Faikin) air-conditioner modules from their bare `_http._tcp` mDNS announcement and the RevK firmware footer of their start page (one `GET /`), and propose one faikout instance for all of them, with nothing pre-filled
-* (@Voodoo2man) Detect IPP and IPPS network printers from their `_ipp._tcp` / `_ipps._tcp` mDNS announcement and propose one ipp instance for all of them, with nothing pre-filled - the printers themselves are added in the Device Manager of the ipp adapter
-
-### 5.4.1 (2026-11-19)
-* (@GermanBluefox) The build checks that every adapter discovery can propose exists in the latest repository, and a weekly workflow opens an issue when one leaves it (#508). The detections for hue-extended, landroid and zwave are removed: none of these adapters exists any more
-* (@GermanBluefox) A scan runs the detection for an adapter only when the adapter is in the active repository. With several active repositories their adapters now add up (before, every detection ran), a change of the active repository applies from the next scan on, and "Propose only adapters that are installed here" also holds while the repository has not been downloaded yet
 
 ## License
 

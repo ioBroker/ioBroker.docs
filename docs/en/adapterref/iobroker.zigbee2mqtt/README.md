@@ -39,6 +39,9 @@ Enable **Always update received states, even when unchanged** in the instance co
 Missing fields are not refreshed. Zigbee2MQTT can include cached values, so `ts` does not guarantee a new physical measurement. Sensor reporting intervals and history settings are unaffected.
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Reports to the system health of admin 8.4: incompatible Zigbee2MQTT settings, pending restart, endless pairing, routers missing from the coordinator, unsupported devices and unfinished interviews
+
 ### 3.2.14 (2026-12-05)
 * (@GermanBluefox) The port of the internal MQTT server is reported to js-controller 8, which warns when a port is used twice
 

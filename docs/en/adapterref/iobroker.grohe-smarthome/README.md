@@ -46,6 +46,20 @@ Ideas and Concept came from the Home-Assistant Integration **ha-grohe_smarthome*
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.10.1 (2026-12-18)
+* (patricknitsch) The adapter no longer reads `process.env` (repository checker E5049, compact mode): the one-time warning about `HTTPS_PROXY` without `NODE_USE_ENV_PROXY=1` is removed; the proxy hint stays in the documentation
+
+### 0.10.0 (2026-12-17)
+* (patricknitsch) The system health of admin shows what only the adapter knows: missing or rejected Grohe login, Grohe limiting the requests, polling stopped by the raw states mode and firmware updates of appliances (message `getHealth`, common.supportedMessages.health)
+* (patricknitsch) The objects tab of admin shows that the notifications use the Synology Chat state, also while the instance is stopped (message `getStateUsages`, common.supportedMessages.stateUsages and common.stateUsagesCollector)
+* (patricknitsch) Device Manager: every request of the Device Manager is handled once; before, it was handled twice, so an action (e.g. opening or closing the valve) could be sent twice
+
+### 0.9.0 (2026-12-14)
+* (patricknitsch) Alarms, warnings, appliances going offline / online and Grohe cloud connection errors are shown in the ioBroker notifications (bell in the admin, forwarded by notification-manager); can be switched off in the settings
+* (patricknitsch) HTTP 408 on a valve command is handled: the valve state is read back and the command counts as done if the valve moved; otherwise a clear error and a warning notification. Failed commands are logged with an explanation instead of `Request failed with status code …`
+* (patricknitsch) Valve and control events (category 3) are shown in the ioBroker notifications too, with severity info, and can be selected without a messaging provider
+* (patricknitsch) Grohe API requests use the built-in `fetch` of Node.js instead of axios (one dependency less). Behind a proxy, set `NODE_USE_ENV_PROXY=1` in addition to `HTTPS_PROXY` (Node.js 22.21+ / 24+); the adapter warns if it is missing
+
 ### 0.8.2 (2026-12-10)
 * (patricknitsch) New state `status.unreachable` (role `indicator.maintenance.unreach`) for vis and iot, the inverse of `status.online` (refers to #148)
 
@@ -54,30 +68,6 @@ Ideas and Concept came from the Home-Assistant Integration **ha-grohe_smarthome*
 * (patricknitsch) Device Manager and web component: small cards as in the Shelly adapter, every function under its own icon with a small dialog, compact info view
 * (patricknitsch) Agents (MCP, e.g. pi-agent) can ask the adapter for help: it describes its states and controls
 * (patricknitsch) Fix repository checker warnings W5042 and W8905: build script moved to `scripts/`, Dependabot also covers `src-webcomponents/`
-
-### 0.8.0 (2026-11-19)
-* (patricknitsch) Web component `iob-grohe-device-card` (ioBroker web-components): Grohe Sense, Sense Guard and Blue as a card in the look of the Device Manager, with an Info tab and a Controls tab, usable in devices, vis-2, admin and other hosts
-* (patricknitsch) Web component: info button with general appliance information (IDs, notification details, consumption averages, pressure measurement, Blue maintenance and operating data)
-* (patricknitsch) Update Dependencies
-
-### 0.7.2 (2026-10-29)
-* (patricknitsch) Adapter no longer stays idle when the login fails on startup (e.g. no network at boot) – it retries with the regular backoff
-* (patricknitsch) Log in again with email/password when Grohe rejects the refresh token during runtime, instead of failing until a restart
-* (patricknitsch) Store renewed refresh tokens during runtime
-* (patricknitsch) Sense Guard: total water consumption is stored persistently (`consumption.totalWaterConsumptionSync`) – the history is fetched only once in calendar-year chunks, afterwards only the recent months once per day
-* (patricknitsch) Sense Guard: total water consumption keeps its last value when the Grohe API fails
-
-### 0.7.1 (2026-10-09)
-* (patricknitsch) Add Node.js 26 in test-and-release.yml
-* (patricknitsch) Update Dependencies
-* (patricknitsch) Sense Guard: config updates (sprinkler, withdrawal limit) send only the changed keys via PUT – no more extra `/details` request before writing
-* (patricknitsch) Sense Guard: sprinkler and withdrawal limit states are updated from the API response after saving
-* (patricknitsch) Sense Guard: config is synced from the dashboard data on every poll instead of every 10th poll
-* (patricknitsch) Sense Guard: new state `controls.sprinkler.pending` shows unsaved sprinkler changes; unsaved changes are no longer overwritten by polling
-* (patricknitsch) Device Manager: show sprinkler save status (saved / unsaved changes)
-* (patricknitsch) Sense Guard: withdrawal limit is sent 3 s after the last change instead of on every keystroke
-* (patricknitsch) Sense Guard: fix withdrawal limit and sprinkler values being reset by outdated config from the API right after writing
-* (patricknitsch) Fix total water consumption using the UTC date instead of the local date (wrong day shortly after midnight)
 
 **Older entries can be found in CHANGELOG_OLD.md.**
 

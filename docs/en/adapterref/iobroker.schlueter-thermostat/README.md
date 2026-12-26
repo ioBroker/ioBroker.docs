@@ -27,7 +27,7 @@ This adapter integrates <strong>Schlüter / OJ Microline OWD5 thermostats</stron
 
 It is based on the HA Integration from @robbinjanssen. For more informations see the documentation.
 
-> Works via the cloud out of the box. Optional **local control (in testing)**: the adapter can act as the thermostats' device gateway on your LAN (relay or local-only mode) – see the documentation.
+> Works via the cloud out of the box. Optional **local control**: the adapter can act as the thermostats' device gateway on your LAN (relay or local-only mode) – see the documentation.
 
 ##
 
@@ -37,17 +37,18 @@ It is based on the HA Integration from @robbinjanssen. For more informations see
 2. Open instance configuration
 3. Enter:
 
-| Setting       | Description                           |
-| ------------- | ------------------------------------- |
-| Username      | Your Schlüter/OJ cloud login          |
-| Password      | Cloud password                        |
-| API Key       | Below works in most cases             |
-| Customer ID   | Found in thermostat info (default: 3) |
-| Poll Interval | Default: 60 seconds                   |
+| Setting       | Description                                                       |
+| ------------- | ----------------------------------------------------------------- |
+| Username      | Login of your app                                                 |
+| Password      | Password of your app                                              |
+| OWD5 URL      | Depends on the app (Schlüter, OJ Microline, SWATT, Microtemp)     |
+| Customer ID   | Depends on the app (Schlüter: 3, OJ Microline: 1, SWATT: 99, Microtemp: 111) |
+| API Key       | The default value works for all WD5 apps                          |
+| Poll Interval | Default: 60 seconds                                               |
 
 4. Save & start adapter
 
-Optional local control (in testing, for users who know DNS): see the documentation, section _Local control_.
+Optional local control (for users who know DNS): see the documentation, section _Local control_.
 
 For API-Key you can try with: `f219aab4-9ac0-4343-8422-b72203e2fac9`.
 You can find this Key in Forum: `https://community.home-assistant.io/t/mwd5-wifi-thermostat-oj-electronics-microtemp/445601`, so it looks like a
@@ -83,7 +84,7 @@ flowchart LR
   ADP -->|write| OCD5[OCD5 Cloud]
   OCD5 --> TH[Thermostat]
 
-  TH -->|DNS redirect, port 9513| GW[Local gateway - in testing]
+  TH -->|DNS redirect, port 9513 / 9533| GW[Local gateway]
   GW --> ADP
   GW -.->|relay| VG[Vendor device gateway]
 
@@ -126,6 +127,20 @@ flowchart TB
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.12.1 (2026-12-18)
+* (patricknitsch) The adapter no longer reads `process.env` (repository checker E5049, compact mode): the one-time warning about `HTTPS_PROXY` without `NODE_USE_ENV_PROXY=1` is removed; the proxy hint stays in the documentation
+
+### 0.12.0 (2026-12-17)
+* (patricknitsch) The system health of admin shows what only the adapter knows: incomplete or rejected cloud login, local gateway not running, relay without vendor gateway, no thermostat at the local gateway and thermostats sent here by a stale DNS record (message `getHealth`, common.supportedMessages.health)
+* (patricknitsch) The objects tab of admin shows that the notifications use the Synology Chat state, also while the instance is stopped (message `getStateUsages`, common.supportedMessages.stateUsages and common.stateUsagesCollector)
+
+### 0.11.0 (2026-12-14)
+* (patricknitsch) Documentation: OWD5 URL, customer ID and device gateway (hostname, port) for each app / region (Schlüter, OJ Microline, SWATT, Microtemp, WG4 North America)
+* (patricknitsch) Thermostats going offline / online, lost or restored local connections, cloud connection loss and local control warnings are shown in the ioBroker notifications (bell in the admin, forwarded by notification-manager); can be switched off in the settings
+* (patricknitsch) Settings `apiKey` and `localUpstreamPin` renamed to `appKey` and `localUpstreamFingerprint` (values are public, not secrets); existing values are migrated automatically on the first start
+* (patricknitsch) Removed the "in testing" notes of local control from the settings, the log and the documentation
+* (patricknitsch) Cloud requests use the built-in `fetch` of Node.js instead of axios (one dependency less). Behind a proxy, set `NODE_USE_ENV_PROXY=1` in addition to `HTTPS_PROXY` (Node.js 22.21+ / 24+); the adapter warns if it is missing
+
 ### 0.10.2 (2026-12-10)
 * (patricknitsch) New state `unreachable` (role `indicator.maintenance.unreach`) for vis and iot, the inverse of `online`
 
@@ -137,35 +152,6 @@ flowchart TB
 * (patricknitsch) AI agents (MCP) can ask the adapter for help: it describes its states and how to control the thermostats
 * (patricknitsch) Updated test dependencies so that the automatic tests run again (refers to #130)
 * (@GermanBluefox) The used gateway port is reported to js-controller 8, which warns when a port is used twice
-
-### 0.10.0 (2026-11-27)
-
-- (patricknitsch) Local control (WD5): heating status read from the field that follows the heating on all known firmware; on firmware 1013W213 `heating` stayed off locally and the local energy estimate stayed at 0
-- (patricknitsch) Repository checker findings: local control settings translated into all admin languages, `@types/mocha` removed (part of `@iobroker/testing`), Dependabot also watches `src-webcomponents`
-- (patricknitsch) Local control: the gateway uses the adapter's timers (cleared by ioBroker on unload) instead of plain Node timers
-- (patricknitsch) Local control (WD5): edit the weekly schedule under `apply.scheduleProgram` (filled with the schedule the thermostat reports) and send it locally with `apply.scheduleProgram.apply`
-- (patricknitsch) Web component: pages Overview / Times / Schedule; the mode is chosen from a list (the mode buttons were hidden on small cards); the weekly schedule can be edited and sent
-- (patricknitsch) Device Manager: action "Weekly schedule" opens a page with a tab per day to edit and send the schedule
-
-### 0.9.0 (2026-11-19)
-
-- (patricknitsch) Web component `iob-schlueter-thermostat-card` (ioBroker web-components): thermostat card in the look of the Device Manager with temperatures, status and controls, usable in vis-2, devices, admin and other hosts
-- (patricknitsch) Update Dependencies
-
-### 0.8.0 (2026-11-14)
-
-- (patricknitsch) Add Node.js 26 in test-and-release.yml
-- (patricknitsch) Update Dependencies
-- (patricknitsch) Change icon from png to jpg
-- (patricknitsch) Add experimental local control (BETA): own device gateway with relay and local-only mode, see docs
-- (patricknitsch) Remove the legacy cleanup (option "Legacy Cleanup"); no longer needed since 0.5.2
-- (patricknitsch) Docs: DNS redirect via CNAME
-- (patricknitsch) Local control: DNS check button, DNS check on start and warning when no thermostat connects
-- (patricknitsch) Device Manager: live status indicators on the cards (heating, temperatures, mode, vacation, energy, connection) and in the instance toolbar
-- (patricknitsch) Device Manager: compact single-page controls with thermostat and serial number; information tab removed
-- (patricknitsch) New state setpoint.active (setpoint of the current mode, in schedule mode of the current event), shown on the Device Manager card
-- (patricknitsch) Notifications when the local connection of a thermostat is lost / restored
-- (patricknitsch) Default customer ID is 3 for new instances
 
 **Older changelog entries can be found in CHANGELOG_OLD.md.**
 

@@ -4,17 +4,17 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.squeezeboxrpc/README.md
 title: ioBroker Logitech/Lyrion Squeezebox Adapter über JSON/RPC-Protokoll
-hash: pVJHHLENnAPFwxeqxTa9J1oIq/mdo2hN+7bDe/k500k=
+hash: x/TibpXfPRkYGHIJ9++74MFO1FuMYIpE2KmCPhDhNWc=
 ---
 ![Logo](../../../en/adapterref/iobroker.squeezeboxrpc/admin/squeezeboxrpc.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.squeezeboxrpc.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.squeezeboxrpc.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/squeezeboxrpc-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/squeezeboxrpc-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/squeezeboxrpc-stable.svg)
 ![nycrc-Konfiguration auf GitHub](https://img.shields.io/nycrc/oweitman/ioBroker.squeezeboxrpc?preferredThreshold=functions)
 ![NPM](https://nodei.co/npm/iobroker.squeezeboxrpc.png?downloads=true)
-![Testen und Release](https://github.com/oweitman/ioBroker.squeezeboxrpc/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/oweitman/ioBroker.squeezeboxrpc/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker Logitech/Lyrion Squeezebox Adapter über JSON/RPC-Protokoll
 
@@ -187,37 +187,38 @@ Alle Unterebenen (Unterverzeichnisse) von Favoriten sind verfügbar.
 
 Für jeden Spieler zeigt der Modus an, ob der Wert geändert werden kann. Die durchgeführte Aktion wird im Attribut beschrieben.
 
-| Zustand                | Modus | Beschreibung                                                                                                                                                                                                                                             |
-| ---------------------- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Alarms`               | R/-   | Alle für diesen Player registrierten Alarme im JSON-Format                                                                                                                                                                                               |
-| `Album`                | R/-   | Name des aktuellen Albums                                                                                                                                                                                                                                |
-| `Announce`             | -/W   | Spielen Sie eine Audiodatei von einem absoluten Pfad oder einer HTTP(S)-URL ab und stellen Sie anschließend Wiedergabe und Lautstärke wieder her. Lokale Dateien benötigen die konfigurierte ioBroker-Web-URL (zum Beispiel `http://192.168.1.10:8082`). |
-| `Artist`               | R/-   | Name des Künstlers                                                                                                                                                                                                                                       |
-| `ArtworkUrl`           | R/-   | URL zum Kunstwerk                                                                                                                                                                                                                                        |
-| `Bitrate`              | R/-   | Bitrate des Titels                                                                                                                                                                                                                                       |
-| `Connected`            | R/-   | Verbindungsstatus des Spielers (0/1)                                                                                                                                                                                                                     |
-| `Duration`             | R/-   | Dauer des Titels                                                                                                                                                                                                                                         |
-| `Genre`                | R/-   | Genre des Titels                                                                                                                                                                                                                                         |
-| `IP`                   | R/-   | IP-Adresse des Spielers                                                                                                                                                                                                                                  |
-| `Mode`                 | R/-   | Wiedergabe / Pause / Stopp                                                                                                                                                                                                                               |
-| `Playername`           | R/-   | Name des Spielers                                                                                                                                                                                                                                        |
-| `PlayerID`             | R/-   | Spieler-ID                                                                                                                                                                                                                                               |
-| `Playlist`             | R/-   | Die eigentliche Playlist als JSON                                                                                                                                                                                                                        |
-| `PlaylistCurrentIndex` | R/W   | Um eine absolute Position anzusteuern, geben Sie den Trackindex an, oder verwenden Sie ein + oder - am Anfang, um eine relative Position zu erreichen. Beispiel: 10,-3,+2                                                                                |
-| `PlaylistRepeat`       | R/W   | Lied wiederholen (1)/Playlist wiederholen (2)/Nicht wiederholen (0)                                                                                                                                                                                      |
-| `PlaylistShuffle`      | R/W   | Wiedergabeliste zufällig wiedergeben (1) / Album zufällig wiedergeben (2) / Nicht zufällig wiedergeben (0)                                                                                                                                               |
-| `Power`                | R/W   | Energiestatus des Spielers abrufen/setzen: aus (0) / ein (1)                                                                                                                                                                                             |
-| `RadioName`            | R/-   | Name des Radiosenders                                                                                                                                                                                                                                    |
-| `Rate`                 | R/-   | Bewertung des Liedes                                                                                                                                                                                                                                     |
-| `Remote`               | R/-   | Wenn Remote-Stream (1)                                                                                                                                                                                                                                   |
-| `SyncMaster`           | R/-   | ID/MAC-Adresse des Syncmasters                                                                                                                                                                                                                           |
-| `SyncSlaves`           | R/-   | ID/MAC der Spieler in der Syncgroup                                                                                                                                                                                                                      |
-| `Time`                 | R/-   | verstrichene Liedzeit                                                                                                                                                                                                                                    |
-| `Title`                | R/-   | Songtitel                                                                                                                                                                                                                                                |
-| `Type`                 | R/-   | Medientyp (z. B. MP3-Radio)                                                                                                                                                                                                                              |
-| `Url`                  | R/-   | URL des Titels/Streams                                                                                                                                                                                                                                   |
-| `Volume`               | R/W   | Lautstärke des Players abrufen/einstellen (0-100)                                                                                                                                                                                                        |
-| `state`                | R/W   | Wiedergabestatus abrufen/setzen: Pause (0), Wiedergabe (1), Stopp (2)                                                                                                                                                                                    |
+| Zustand                 | Modus | Beschreibung                                                                                                                                                                                                                                             |
+| ----------------------- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Alarms`                | R/-   | Alle für diesen Player registrierten Alarme im JSON-Format                                                                                                                                                                                               |
+| `Album`                 | R/-   | Name des aktuellen Albums                                                                                                                                                                                                                                |
+| `Announce`              | -/W   | Spielen Sie eine Audiodatei von einem absoluten Pfad oder einer HTTP(S)-URL ab und stellen Sie anschließend Wiedergabe und Lautstärke wieder her. Lokale Dateien benötigen die konfigurierte ioBroker-Web-URL (zum Beispiel `http://192.168.1.10:8082`). |
+| `Artist`                | R/-   | Name des Künstlers                                                                                                                                                                                                                                       |
+| `ArtworkUrl`            | R/-   | URL zum Kunstwerk                                                                                                                                                                                                                                        |
+| `Bitrate`               | R/-   | Bitrate des Titels                                                                                                                                                                                                                                       |
+| `Connected`             | R/-   | Verbindungsstatus des Spielers (0/1)                                                                                                                                                                                                                     |
+| `Duration`              | R/-   | Dauer des Titels                                                                                                                                                                                                                                         |
+| `Genre`                 | R/-   | Genre des Titels                                                                                                                                                                                                                                         |
+| `IP`                    | R/-   | IP-Adresse des Spielers                                                                                                                                                                                                                                  |
+| `Mode`                  | R/-   | Wiedergabe / Pause / Stopp                                                                                                                                                                                                                               |
+| `Playername`            | R/-   | Name des Spielers                                                                                                                                                                                                                                        |
+| `PlayerID`              | R/-   | Spieler-ID                                                                                                                                                                                                                                               |
+| `Playlist`              | R/-   | Die eigentliche Playlist als JSON                                                                                                                                                                                                                        |
+| `PlaylistCurrentIndex`  | R/W   | Um eine absolute Position anzusteuern, geben Sie den Trackindex an, oder verwenden Sie ein + oder - am Anfang, um eine relative Position zu erreichen. Beispiel: 10,-3,+2                                                                                |
+| `PlaylistRepeat`        | R/W   | Lied wiederholen (1)/Playlist wiederholen (2)/Nicht wiederholen (0)                                                                                                                                                                                      |
+| `PlaylistShuffle`       | R/W   | Wiedergabeliste zufällig wiedergeben (1) / Album zufällig wiedergeben (2) / Nicht zufällig wiedergeben (0)                                                                                                                                               |
+| `PlaylistShuffleButton` | R/W   | Playlist zufällig abspielen (true) / nicht zufällig abspielen (false)                                                                                                                                                                                    |
+| `Power`                 | R/W   | Energiestatus des Spielers abrufen/setzen: aus (0) / ein (1)                                                                                                                                                                                             |
+| `RadioName`             | R/-   | Name des Radiosenders                                                                                                                                                                                                                                    |
+| `Rate`                  | R/-   | Bewertung des Liedes                                                                                                                                                                                                                                     |
+| `Remote`                | R/-   | Wenn Remote-Stream (1)                                                                                                                                                                                                                                   |
+| `SyncMaster`            | R/-   | ID/MAC-Adresse des Syncmasters                                                                                                                                                                                                                           |
+| `SyncSlaves`            | R/-   | ID/MAC der Spieler in der Syncgroup                                                                                                                                                                                                                      |
+| `Time`                  | R/-   | verstrichene Liedzeit                                                                                                                                                                                                                                    |
+| `Title`                 | R/-   | Songtitel                                                                                                                                                                                                                                                |
+| `Type`                  | R/-   | Medientyp (z. B. MP3-Radio)                                                                                                                                                                                                                              |
+| `Url`                   | R/-   | URL des Titels/Streams                                                                                                                                                                                                                                   |
+| `Volume`                | R/W   | Lautstärke des Players abrufen/einstellen (0-100)                                                                                                                                                                                                        |
+| `state`                 | R/W   | Wiedergabestatus abrufen/setzen: Pause (0), Wiedergabe (1), Stopp (2)                                                                                                                                                                                    |
 
 Die Wiedergabeliste bietet, sofern verfügbar, die folgenden Attribute: `LMS` Einige Attribute hängen vom Typ der Songs ab (Stream/Datei/...). Alle Attribute sind schreibgeschützt.
 
@@ -639,7 +640,7 @@ Falls Tester auf Fehler/Probleme oder fehlende Implementierungen stoßen, geben 
 
 ## SendTo-Befehle
 
-### helfen
+### help
 
 Gibt eine Beschreibung aller Befehle und der Datenpunkte zurück, die einen Player steuern, für KI-Agenten (z. B. ioBroker.pi-agent) und Skripte: `{ help, commands }`. `commands` listet jeden Befehl mit `write: true`, wenn er etwas verändern kann (nur `cmdGeneral`).
 
@@ -772,6 +773,22 @@ Weitere Optionen und detaillierte Beschreibungen der Parameter finden Sie in der
    ### **WORK IN PROGRESS**
 
 -->
+### 5.1.0 (2026-12-13)
+
+- add PlaylistShuffleButton with shuffle playlist (true) and dont shuffle (false)
+  for type detector
+- The role for the “PlaylistShuffle” data point has been changed and will be
+  taken into account during the automatic migration.
+
+### 5.0.1 (2026-12-12)
+
+- add declareUsedResources=false
+- update packages
+- improve datapoints for type detector
+- add migration of existing datapoints
+- improve cover-art handling
+- fix test
+
 ### 4.1.2 (2026-11-22)
 
 - fix test
@@ -785,15 +802,6 @@ Weitere Optionen und detaillierte Beschreibungen der Parameter finden Sie in der
 
 - The restoration of the status following an announcement has been optimized.
 - A delay for announcements has been added for slower LMS instances.
-
-### 4.0.0 (2026-11-03)
-
-- (@oweitman) Migrated to React 19 and `vis-2@2.20.x`
-  (vis-2 >= 2.20.0 is required now)
-
-### 3.0.1 (2026-09-08)
-
-- fix little regressions
 
 Older entries are in CHANGELOG_OLD.md.
 

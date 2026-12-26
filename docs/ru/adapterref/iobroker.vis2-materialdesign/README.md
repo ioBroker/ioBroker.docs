@@ -4,12 +4,12 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis2-materialdesign/README.md
 title: ioBroker.vis2-materialdesign
-hash: Ot5pYFeGVn0mvZIUime7+x0Hqlr1DV0HJJoWMjAgDyA=
+hash: cQFdtJpymXK7pdSHaGGF3slYx7j9r7DMJgs6sfId1Uo=
 ---
 ![Логотип](../../../en/adapterref/iobroker.vis2-materialdesign/admin/vis-materialdesign.png)
 
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/vis2-materialdesign-stable.svg)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.vis2-materialdesign.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.vis2-materialdesign.svg)
 ![Количество установок](https://iobroker.live/badges/vis2-materialdesign-installed.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.vis2-materialdesign.svg)
 ![Тесты](https://github.com/typhosj/ioBroker.vis2-materialdesign/actions/workflows/test-and-release.yml/badge.svg)
@@ -72,7 +72,7 @@ hash: Ot5pYFeGVn0mvZIUime7+x0Hqlr1DV0HJJoWMjAgDyA=
 4. На вкладке **«ВИДЖЕТ»** настройте идентификатор объекта и его поведение.
 5. Сохраните проект и протестируйте представление в режиме выполнения.
 
-Использование тем оформления необязательно. Настройте цвета и шрифты в **редакторе тем** адаптера, сохраните их, а затем используйте **команду «Тема» → «Использовать тему»** для выбранного виджета. Это скопирует соответствующие ссылки на темы в этот виджет; явные настройки виджета можно будет изменить и после этого.
+Использование темы необязательно. Настройте цвета и шрифты в **редакторе тем** адаптера, сохраните их, затем выберите виджет и используйте **Common → use theme → Apply…**. При этом соответствующие ссылки на тему копируются в этот виджет; явные настройки виджета можно изменить позже.
 
 ## Переход от визуального материального дизайна
 
@@ -92,6 +92,21 @@ hash: Ot5pYFeGVn0mvZIUime7+x0Hqlr1DV0HJJoWMjAgDyA=
 Отзывы о стиле Material 3 — о том, как он выглядит и ощущается по сравнению с тем, что вы знаете из оригинального адаптера, а не только о том, что вызывает сбои — имеют свою форму: [Отзывы о дизайне Material 3.](https://github.com/typhosj/ioBroker.vis2-materialdesign/issues/new?template=material3_feedback.md) Material 3 — это стиль, который получают новые виджеты; классический стиль остается полноценной опцией для каждого виджета и не устаревает, поэтому ничто из того, о чем вы сообщаете, не является причиной для ожидания обновления.
 
 ## Changelog
+### **WORK IN PROGRESS**
+
+- (typhosj) Added **presets** to the editor for the Value, the Icon, the button, icon button, input, slider, progress, list, table and chart widgets, the HTML card, the alerts, the calendar, the top app bar and the on-screen keyboard: **Choose…** next to **Preset** in the Common group opens a dialog that shows each preset as a preview of the selected widget, in its theme, and applies it to every selected widget; the editor asks before it overwrites values you have set. A preset sets only the look (layout, font and icon sizes), never colors or content; empty fields show sample values in the preview. Before, the same look took several options set one by one on every widget
+- (typhosj) Fixed the **Value** widget breaking the value and its unit onto two lines when the widget is narrow; both now stay together
+- (typhosj) Fixed the **Slider** cutting off the value label above the knob (**show thumb label**): vis-2 clips every widget at its box, and the label sits above it, so at the usual height only its tip was left. The slider now lets content beyond its box show, as the Switch and the Input already do (found while preparing the widget presets)
+
+### 2.1.0 (2026-12-16)
+
+- (typhosj) Fixed State buttons, State icon buttons, the Card and the button entries of the List and the Icon List writing a number, or nothing usable, into a **string** object when the configured value only looked like a number. A value such as `{instance}` resolves to the vis browser ID, and about one in fourteen of these IDs looks like a number (`3.141592`, `1.2e4567`); the second one even arrived as `null`. Such a value is now written unchanged as text into an object of type string; other objects are written as before. A value that would be infinite is no longer turned into a number at all (found on a wall tablet)
+- (typhosj) Changed the **On-screen Keyboard** to show the typed word in its suggestion bar: it used to stay empty as soon as the word was not learned yet. The word now comes first, in quotation marks while it is new; a tap fills it in with a space and learns it at once. The number of suggestions includes this place. In password fields the bar now stays empty, where it used to offer learned words
+- (typhosj) Changed the **On-screen Keyboard** to put the Enter key into the bottom right corner, twice as wide as a letter key and in the accent color, with two new options for its colors (a keyboard that already has colors of its own draws Enter inverted in them instead, so no foreign accent appears after the update); the key that closes the keyboard moved to the bottom left next to `?123`. Before, the close key took the corner and Enter looked like every other special key, so it had to be looked for
+- (typhosj) Fixed the **On-screen Keyboard** page of the live demo showing an empty stage after a variant was picked: the chip kept the focus, and the demo frame may not take it away, so the text field below stayed unfocused and the keyboard closed. The page now hands the focus to the field after a click; picking the variants with the arrow keys keeps the focus on the chips (found while checking the demo)
+- (typhosj) Changed the **use theme** and **refill fields from the object** buttons in the editor to one look: both are now blue outlined buttons one line high, labelled **Apply…** and **Refill…**, with the full text as a tooltip. Before, each button repeated the long label next to it in capitals, wrapped over up to four lines in the narrow column, and the two had different colors. The binding toggle next to them is gone, because a button cannot be bound. The icon picker button and its clear button lost some of their padding as well, so an icon field is about as high as the other rows; the icon itself keeps its size
+- (typhosj) Added a short description to every widget in the editor's widget palette: hovering a widget now says in one sentence what it does, in all eleven languages. Before, the tooltip showed only the preview
+
 ### 2.0.0 (2026-12-02)
 
 - (typhosj) Fixed **repeat while held** of State and Addition buttons not stopping when the release landed elsewhere: after Tab moved the focus while a key was held, or when the browser window lost the focus with the mouse button down, the button kept writing every 50–200 ms until it was pressed again. The repeat now also stops when the button or the window loses the focus or the page is hidden; a held push Toggle switches off in that case (found in a code review)
@@ -215,10 +230,6 @@ hash: Ot5pYFeGVn0mvZIUime7+x0Hqlr1DV0HJJoWMjAgDyA=
 - (typhosj) Changed every chart without a saved **position** in **tooltip layout** to anchor its tooltip at the nearest point ("nearest"), which is what the editor already showed. The Bar, Pie and Line History charts used the Chart.js "average" position before. A position you saved is kept
 - (typhosj) Fixed the legend of a Pie chart without a saved **legend position**: with the legend shown it is now placed to the right of the chart, as the editor shows; before, it was drawn on the left
 - (typhosj) Added the same card, legend, tooltip and value label options to every chart: Bar, Pie, Line History and JSON chart now offer the full set, so a setting you know from one chart is available in the others
-
-### 1.1.1 (2026-10-13)
-
-- (typhosj) Fixed the widget set failing to load in the upcoming vis-2 release that runs on React 19: the editor dropped the whole set with "Cannot read properties of undefined (reading 'ReactCurrentOwner')" and every placed widget showed as an unknown widget type. The bundle evaluated its own React 18 copy of the JSX runtime before asking vis-2 for the shared one, and that copy cannot run next to React 19. It is now only loaded when vis-2 does not provide the runtime itself, so the same build keeps working on the current vis-2 releases as well (ioBroker/ioBroker.vis-2#689)
 
 ## License
 

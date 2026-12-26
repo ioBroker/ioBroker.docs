@@ -578,22 +578,32 @@ The assistant picks this widget for the device types `vacuumCleaner`.
 
 What is playing, and the four buttons one reaches for. Which of them a given player has is its own business - some have one state that is play and pause at once, some have a button per action - so every one of them is a field and the card shows what it was given. Where there is a cover, that is what the card is mostly made of: a title in twelve point tells you what is playing, a cover tells you across the room.
 
-| Attribute     | Takes  | What it does            |
-| ------------- | ------ | ----------------------- |
-| `oid`         | state  | Playing or not          |
-| `oidTitle`    | state  | Title                   |
-| `oidArtist`   | state  | Artist                  |
-| `oidCover`    | state  | Cover                   |
-| `oidPlay`     | state  | Play                    |
-| `oidPause`    | state  | Pause                   |
-| `oidPrev`     | state  | Previous track          |
-| `oidNext`     | state  | Next track              |
-| `oidVolume`   | state  | Volume                  |
-| `oidMute`     | state  | Mute                    |
-| `oidElapsed`  | state  | Played so far (s)       |
-| `oidDuration` | state  | Length of the track (s) |
-| `min`         | number | Minimum                 |
-| `max`         | number | Maximum                 |
+| Attribute         | Takes  | What it does                                                         |
+| ----------------- | ------ | -------------------------------------------------------------------- |
+| `oid`             | state  | Playing or not                                                       |
+| `oidTitle`        | state  | Title                                                                |
+| `oidArtist`       | state  | Artist                                                               |
+| `oidAlbum`        | state  | Album, shown under the artist                                        |
+| `oidCover`        | state  | Cover                                                                |
+| `oidPlay`         | state  | Play                                                                 |
+| `oidPause`        | state  | Pause                                                                |
+| `oidStop`         | state  | Stop, the button writes `true`                                       |
+| `oidPrev`         | state  | Previous track                                                       |
+| `oidNext`         | state  | Next track                                                           |
+| `oidShuffle`      | state  | Shuffle, a boolean switched by its button                            |
+| `oidRepeat`       | state  | Repeat: the button goes round 0 (off), 1 (one track), 2 (all)        |
+| `oidVolume`       | state  | Volume                                                               |
+| `oidMute`         | state  | Mute                                                                 |
+| `oidElapsed`      | state  | Played so far (s)                                                    |
+| `oidDuration`     | state  | Length of the track (s)                                              |
+| `min`             | number | Minimum                                                              |
+| `max`             | number | Maximum                                                              |
+| `mediaTitleSize`  | number | Size of the title (px); empty keeps the size of the set              |
+| `mediaArtistSize` | number | Size of the artist (px); empty keeps the size of the set             |
+| `mediaAlbumSize`  | number | Size of the album (px); empty keeps the size of the set              |
+| `mediaButtonSize` | number | Size of the buttons (px), the icons grow with them; empty means 32px |
+
+A button whose state is not set is not shown.
 
 The assistant picks this widget for the device types `media`.
 

@@ -3,14 +3,14 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.renault/README.md
 title: ioBroker.renault
-hash: bp6/FR1ujfjRxdVjGOoZIxiG9+OLYQ+uVZQ92D6PIfU=
+hash: drkIXR+2o/Sgb/tB2O5JExA1swZAqMMHbhzw2UNAbZw=
 ---
 ![Логотип](../../../en/adapterref/iobroker.renault/admin/renault.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.renault.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.renault.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.renault.svg)
 ![Количество установок](https://iobroker.live/badges/renault-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/renault-stable.svg)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/renault-stable.svg)
 ![Тестирование и выпуск](https://github.com/TA2k/ioBroker.renault/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.renault
@@ -61,7 +61,7 @@ hash: bp6/FR1ujfjRxdVjGOoZIxiG9+OLYQ+uVZQ92D6PIfU=
 | SCENIC E-TECH                           | XCB1SE | да      | да            | да     | да             | нет               | да                    | да                     | нет              | ?          |
 | ТВИНГО III                              | X071VE | да      | да            | ?      | ?              | ?                 | ?                     | ?                      | нет              | ?          |
 | Фаза 1 ZOE                              | X101VE | да      | да            | да     | да             | ?                 | нет                   | ?                      | нет              | ?          |
-| Фаза 2 ZOE                              | X102VE | да      | да            | да     | да             | да                | нет                   | нет                    | да               | ?          |
+| Фаза 2 ZOE                              | X102VE | да      | да            | да     | да             | нет               | нет                   | нет                    | да               | ?          |
 
 ### Дасия
 
@@ -100,7 +100,7 @@ hash: bp6/FR1ujfjRxdVjGOoZIxiG9+OLYQ+uVZQ92D6PIfU=
 | `askForLocationRefresh` | логический | `button`            | Запросить у автомобиля данные о местоположении, считать местоположение через 30 секунд.          |
 | `refreshAll`            | логический | `button`            | Опросить все данные о транспортных средствах прямо сейчас                                        |
 | `refreshBattery`        | логический | `button`            | Теперь вы можете получать информацию о состоянии батареи из облака.                              |
-| `refreshClimate`        | логический | `button`            | проверить состояние системы климат-контроля (`hvac-status`) из облака сейчас                    |
+| `refreshClimate`        | логический | `button`            | проверить состояние системы климат-контроля (`hvac-status`) из облака сейчас                     |
 | `lastCommandError`      | нить       | `text`              | ошибка последней команды, пусто после успешной команды                                           |
 
 Кнопка нажимается путем написания. `true` Адаптер сбрасывает его до... `false` с `ack: true` как только команда была обработана; `lastCommandError` Это показывает, приняло ли облачное хранилище Renault запрос. Затем автомобиль выполняет его, и данные показывают результат после следующего опроса, например. `hvac-status.hvacStatus` и `battery-status.chargingStatus`.
@@ -113,7 +113,7 @@ hash: bp6/FR1ujfjRxdVjGOoZIxiG9+OLYQ+uVZQ92D6PIfU=
 
 Какой запрос отправляет команда и какие данные об автомобиле запрашивает адаптер, зависит от модели. Адаптер использует таблицу конечных точек [renault-api](https://github.com/hacf-fr/renault-api) (код модели в `general.vehicleDetails.model.code`):
 
-- Кнопка, которую модель не поддерживает, не создается. Модели, которые не могут дистанционно остановить зарядку, например, Megane E-Tech, Renault 4, Renault 5 и Alpine A290, не имеют такой кнопки. `chargingStop`.
+- Кнопка, которую модель не поддерживает, не создаётся. Модели, которые не могут остановить зарядку удалённо, например Megane E-Tech, Renault 4, Renault 5 и Alpine A290, не имеют `chargingStop`. То же относится к Zoe phase 2: облако принимает запрос, который renault-api указывает для неё, но автомобиль продолжает заряжаться. Чтобы остановить зарядку на определённом уровне, отключите питание wallbox или зарядного кабеля, например с помощью умной розетки, рассчитанной на непрерывный ток.
 - Для моделей Renault 4, Renault 5, Alpine A290, Scenic E-Tech и Master E-Tech зарядка осуществляется по расписанию. `chargingStart` **Отключает все программы зарядки** , как это делает приложение My Renault; включите их снова в приложении.
 - Данные, которые модель не предоставляет, не опрашиваются, что позволяет сократить количество запросов.
 - Если в списке поддерживаемых API Renault пока нет нужной модели, выполняются запросы по умолчанию: проверяется каждая команда и конечная точка, а запросы к неподдерживаемым конечным точкам отправляются повторно раз в день.
@@ -140,7 +140,7 @@ hash: bp6/FR1ujfjRxdVjGOoZIxiG9+OLYQ+uVZQ92D6PIfU=
 
 **В журнале указано, что квота запросов Renault исчерпана (429).** Учетная запись позволяет отправлять около 60 запросов в час, которые распределяются между приложением. Адаптер автоматически приостанавливается на 15, 30, а затем на 60 минут. Увеличьте интервал обновления и используйте `refreshAll` Редко; адаптер выдает предупреждение один раз, когда его настройки требуют больше запросов, чем позволяет квота.
 
-** `chargingStart` Я отключил расписание зарядки.** На Renault 4, Renault 5, Alpine A290, Scenic E-Tech и Master E-Tech зарядка запускается именно так, приложение делает то же самое. Включите программы зарядки снова в приложении.
+** `chargingStart` отключил моё расписание зарядки.** На Renault 4, Renault 5, Alpine A290, Scenic E-Tech и Master E-Tech зарядка запускается именно так, и приложение делает то же самое. Снова включите программы в приложении.
 
 **Отсутствует удаленное состояние.** Модель не поддерживает команду согласно приведенной выше таблице; адаптер не создает ее и удаляет, если она была создана в более старой версии.
 
@@ -151,9 +151,14 @@ hash: bp6/FR1ujfjRxdVjGOoZIxiG9+OLYQ+uVZQ92D6PIfU=
   ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 1.2.0 (2026-12-18)
 
-- The buttons refreshBattery, refreshClimate and refreshLocation no longer fail now and then with "Timeout (-1) is smaller than 0".
+- The Zoe phase 2 no longer gets the `chargingStop` button. The car ignored the request and kept charging. The button is removed on the next start; see the README for another way to end a charge.
+- On the "Health" page of admin 8.4.0 and later, the adapter tells why it is not working: email or password missing, login rejected, login code by email needed, or request quota used up.
+
+### 1.1.1 (2026-12-07)
+
+- The buttons that read the battery, climate control or location status no longer fail now and then with a timeout error.
 
 ### 1.1.0 (2026-10-22)
 
@@ -202,14 +207,6 @@ hash: bp6/FR1ujfjRxdVjGOoZIxiG9+OLYQ+uVZQ92D6PIfU=
 - (typhosj) no longer write password, session cookie, id token or account data into the log
 - (typhosj) add missing admin translations, remove unused dependencies
 - (typhosj) require Node.js 22 or newer, test with Node.js 26, update dependencies
-
-### 0.0.24
-
-- (TA2k) add Alpine support: brand selection (Alpine accounts use the same Renault Gigya/Kamereon tenant, only product/account type MYALPINE differs)
-
-### 0.0.23
-
-- (TA2k) align API headers with My Renault Android app, drop EOL Node 18/20, migrate admin UI to jsonConfig
 
 ## License
 

@@ -10,9 +10,11 @@ chapters: {"pages":{"en/adapterref/iobroker.snapmaker-u1/README.md":{"title":{"e
 
 German documentation: [README-German.md](/#/docs/adapterref/iobroker.snapmaker-u1/README-German.md).
 
-An ioBroker adapter for monitoring a [Snapmaker U1](https://www.snapmaker.com/) through its local Moonraker service, with top-cover fan control, AFC/Spoolman metadata, camera discovery, print-preview URLs and guarded PAXX12 motion, print and optional toolhead controls.
+An ioBroker adapter for monitoring a [Snapmaker U1](https://www.snapmaker.com/) through its local Moonraker service, with top-cover fan control, AFC/Spoolman metadata, camera discovery, print-preview URLs and guarded PAXX12 print and optional toolhead controls.
 
 > This is an early development version. The v0.0.3/v0.0.4 control points are deliberately restricted to an explicitly selected **PAXX12** firmware mode. They do not claim compatibility with the original Snapmaker firmware, which has not been validated. Use printer controls only while attending a clear, safe printer.
+
+> **Safety notice:** Manual X/Y/Z movement and homing (including Home All) have been removed. During testing, a manual Z move could bring the print bed into contact with the toolhead. Reported coordinates and travel limits do not guarantee physical clearance. Read-only positions and print-job controls remain available.
 
 ## Current functionality
 
@@ -38,25 +40,29 @@ Read-only status polling has been verified on PAXX12 `2.0.0-paxx12-24`:
 - `printer.chamber.temperature`: chamber temperature.
 - `printer.fans.*` and `printer.sensors.*`: dynamically discovered, read-only fan/RPM and temperature telemetry. Existing named cover-fan states remain unchanged.
 
-The monitoring states are read-only. The two fan speed states and the guarded PAXX12 control states described below are writable. Missing or invalid values are skipped. The owner has tested version 0.0.2 in ioBroker, including live printer data, cameras, AFC/Spoolman metadata and reconnection after power-off. Original firmware compatibility remains unverified.
+When the printer is offline, read-only live telemetry is set to `null` with ioBroker quality `0x42` (device not connected); fresh readings restore the values after reconnection. Historical data and writable controls, including the two combined fan speed control states, are retained. Scripts consuming live states must handle `null`.
+
+The monitoring states are read-only. The two fan speed states, the detected chamber-light command and the guarded PAXX12 control states described below are writable. Missing or invalid values are skipped. The owner has tested version 0.0.2 in ioBroker, including live printer data, cameras, AFC/Spoolman metadata and reconnection after power-off. Original firmware compatibility remains unverified.
 
 - Connects locally to Moonraker at a configurable host and port (default: `7125`).
 - Publishes `info.connection`, printer hostname, Klipper software version, status, and the last successful update. The existing state ID `printer.info.firmware` is retained.
 - Supports the original firmware and PAXX12 as selectable configuration modes; protocol-specific features will follow after validation against real devices.
 - Reads AFC and Spoolman metadata through Moonraker. Direct Spoolman inventory access is not implemented.
 
-### Motion and print control (PAXX12 only)
+### Chamber light (PAXX12 and detected cavity LED)
 
-Set **Firmware mode** to **PAXX12 firmware** to enable the control states. `auto` and `original` modes deliberately reject every Home, Jog, Pause, Resume and Cancel request. This avoids claiming support for the original firmware before it has been physically verified.
+When Klipper is ready and reports `led cavity_led`, `printer.light.available` is true and `printer.light.on` reflects its reported white channel. Write a boolean with `ack=false` to `printer.light.set` to request on or off. Each request checks printer readiness, detects the exact LED and reads its current state, sends a fixed `SET_LED` command, then verifies the reported result. Failed or unconfirmed requests appear in `printer.light.lastError`; an unavailable status never implies the light is off. Commands are rejected unless PAXX12 mode is selected. On/off requests and printer-reported status were tested on one PAXX12 Snapmaker U1 via VIS 1 and VIS 2.
 
-Each new motion/print control request first fetches a fresh Moonraker status and passes one central safety check. The adapter sends only fixed, internally generated Klipper commands; it does not expose a free-form G-code state.
+### Print-job control (PAXX12 only)
 
-- Home commands use `G28` or `G28 X`, `G28 Y`, `G28 Z` and are allowed only when `print_stats.state` is `standby`, `complete` or `cancelled`.
-- Jog commands are limited to **0.1–25 mm** at **1–100 mm/s**. They require an idle printer, a homed target axis, finite current coordinates, and Moonraker-reported `axis_minimum`/`axis_maximum` values that contain the target. The generated script saves and restores the Klipper G-code state.
+Set **Firmware mode** to **PAXX12 firmware** to enable the control states. `auto` and `original` modes deliberately reject every Pause, Resume and Cancel request. This avoids claiming support for the original firmware before it has been physically verified.
+
+Each new print-job control request first fetches a fresh Moonraker status and passes one central safety check. The adapter sends only fixed, internally generated Klipper commands; it does not expose a free-form G-code state.
+
 - `Pause` is permitted only while printing; `Resume` only while paused; and `Cancel` only while printing or paused.
 - Commands are serialized, buttons reset to `false` after handling, and rejected/failed requests are published in `printer.control.lastError`.
 
-The control commands and their safety rules are unit-tested, but the new motion and job-control paths still need validation on a physical PAXX12-equipped U1 before relying on them in everyday operation.
+The control commands and their safety rules are unit-tested, but the job-control paths still need validation on a physical PAXX12-equipped U1 before relying on them in everyday operation.
 
 ### Toolhead control (PAXX12 + detected capability only)
 
@@ -73,6 +79,10 @@ The current PAXX12 AFC Lite source documents the `CHANGE_TOOL` and `LANE_UNLOAD`
 Capability and error diagnostics are published below `printer.control.toolhead`: the detected macro names, whether `CHANGE_TOOL`/`LANE_UNLOAD` are usable, current command availability, a human-readable reason, and the latest rejected or failed control request. Existing AFC monitoring under `printer.afc` is retained; no AFC, Spoolman, camera, fan, or v0.0.3 control state is renamed or removed. In PAXX12 mode, AFC status is queried for the toolhead safety check even if the optional direct Spoolman integration is off; no Spoolman data is written.
 
 The supported AFC Lite macros are verified against [the PAXX12 AFC Lite configuration](https://github.com/paxx12-snapmaker-u1/SnapmakerU1-Extended-Firmware/blob/main/overlays/firmware-extended/31-feature-afc-lite/root/usr/local/share/firmware-config/tweaks/klipper/afc.cfg). Capability discovery uses Moonraker's documented [printer-object list and query endpoints](https://moonraker.readthedocs.io/en/latest/external_api/printer/). Target temperatures and active-extruder behavior use Klipper's documented [`SET_HEATER_TEMPERATURE` and multi-extruder commands](https://www.klipper3d.org/G-Codes.html). This adapter release has unit tests, not a physical validation of the v0.0.4 action paths: keep attendance and verify macro behaviour on the actual printer before routine use.
+
+## Print history
+
+The read-only `printer.history.jobs` state contains up to ten recent entries from the optional [Moonraker job history](https://moonraker.readthedocs.io/en/latest/external_api/history/). It is refreshed about every 30 seconds; the adapter does not store a separate history. Each entry contains an ID, filename, result and reported duration, plus a thumbnail when print previews are enabled and the original file is still available with usable metadata. An empty history is `[]`; an unavailable history is an empty string.
 
 ## Configuration
 
@@ -108,13 +118,9 @@ The supported AFC Lite macros are verified against [the PAXX12 AFC Lite configur
 | `printer.tools.tool0` … `.tool3`                                                                      | number/string  | Includes read-only heater power, pressure advance and smooth-time telemetry when reported.                |
 | `printer.bed.power`                                                                                    | number         | Read-only bed heater output in percent.                                                                   |
 | `printer.fans.*` / `printer.sensors.*`                                                                 | number         | Dynamically discovered read-only fan/RPM and temperature telemetry.                                       |
-| `printer.control.home.all`, `.x`, `.y`, `.z`                                                          | boolean button | Write `true` to home all axes or the selected axis. Resets to `false`.                                    |
-| `printer.control.jog.step`                                                                            | number         | Jog distance in mm (0.1–25).                                                                              |
-| `printer.control.jog.speed`                                                                           | number         | Jog speed in mm/s (1–100).                                                                                |
-| `printer.control.jog.xPositive`, `.xNegative`, `.yPositive`, `.yNegative`, `.zPositive`, `.zNegative` | boolean button | Write `true` to move by the configured step and speed. Resets to `false`.                                 |
 | `printer.control.job.pause`, `.resume`, `.cancel`                                                     | boolean button | Write `true` to control the current print when its current state permits it. Resets to `false`.           |
 | `printer.control.safety.enabled`                                                                      | boolean        | `true` only when PAXX12 mode was explicitly selected.                                                     |
-| `printer.control.safety.homingAllowed`, `.joggingAllowed`, `.jobControlAllowed`                       | boolean        | Current availability hints from the last Moonraker status. Every request is checked again before sending. |
+| `printer.control.safety.jobControlAllowed`                       | boolean        | Current availability hints from the last Moonraker status. Every request is checked again before sending. |
 | `printer.control.safety.reason`                                                                       | string         | Reason why control is unavailable or a reminder that individual requests are rechecked.                   |
 | `printer.control.lastCommand` / `printer.control.lastError`                                           | string         | Last accepted control state ID / latest rejected or failed request reason.                                |
 | `printer.control.toolhead.change.e0` … `.e3`                                                          | boolean button | Changes to and loads the selected AFC lane only when the matching `CHANGE_TOOL` capability is detected.   |
@@ -137,74 +143,37 @@ npm run lint
 npm run build
 ```
 
-The repository was generated with the official [`@iobroker/create-adapter`](https://github.com/ioBroker/create-adapter) tooling and uses TypeScript, JSON Config, adapter tests, and GitHub Actions.
-
-## Releases
-
-A version tag is accepted only when it matches the version in `package.json` and points to a commit on `main`. After all CI checks pass:
-
-- a stable tag such as `v0.0.4` is published to npm as `latest`, then a normal GitHub release is created;
-- a pre-release tag such as `v0.0.5-beta.1` is published to npm as `next`, then a GitHub pre-release is created.
-
-This keeps the GitHub **Latest** release and npm's `latest` tag aligned. Existing versions published before this automation are not changed retroactively.
-
-## Roadmap
-
-1. Validate v0.0.4 tool change, lane unload, temperature, and manual extrusion paths on a physical PAXX12 U1, then document the tested firmware/macro combination.
-2. Add a parking control only after a U1/PAXX12 parking macro and its safe preconditions are documented and physically validated.
-3. Validate Moonraker payloads and capabilities on a physical U1 running original firmware before enabling any control for it.
-4. Extend automated tests for print, material and media data.
-5. Validate shutdown and restart in compact mode.
-6. Complete hardware acceptance for the native Spoolman service before legacy script cutover.
-
-## Disclaimer
-
-Snapmaker and U1 are trademarks of their respective owners. This is an independent community project and is not affiliated with or endorsed by Snapmaker.
-
-## Native Spoolman integration
-
-See [Spoolman setup, states and safe VIS migration](/#/docs/adapterref/iobroker.snapmaker-u1/docs/spoolman.md). The legacy script remains active until successful hardware acceptance; native Telegram notifications are off by default. VIS widgets must use native adapter states directly.
+The repository was generated with the official [ioBroker adapter generator](https://github.com/ioBroker/create-adapter).
 
 ## Changelog
 
-### 0.0.15 (2026-12-13)
+### **WORK IN PROGRESS**
 
-- (Negalein) Add the read-only `printer.info.unreachable` state as the inverse of `info.connection`. Klipper readiness and Spoolman connection status remain separate.
+### 0.0.20 (2026-12-21)
 
-### 0.0.14 (2026-11-24)
+- Mark live printer telemetry unavailable when the printer disconnects and restore fresh readings on reconnection.
 
-- (Negalein) Add native four-lane Spoolman API monitoring and configurable Telegram warnings. Publish data exclusively under `snapmaker-u1.N.spoolman`; migrate own VIS HTML Widget to these native states.
-- (Negalein) Fix readable camera labels, reset Spoolman health on disconnect/stop, and refresh weights every 30 seconds by default.
-- Live Telegram delivery and the three VIS widgets still require acceptance on the active server.
+### 0.0.19 (2026-12-20)
 
-### 0.0.13 (2026-11-20)
+- Add capability-gated chamber light status and on/off control.
 
-- (Negalein) Align state roles with the ioBroker role model and add an optional help message for AI agents and script authors.
+### 0.0.18 (2026-12-18)
 
-### 0.0.12 (2026-11-15)
+- Correct repository metadata and the README copyright notice.
+- Refresh locked indirect dependencies for development and CI.
 
-- (Negalein) Use the official ioBroker release workflow and keep the seven newest published release notes.
+### 0.0.17 (2026-12-16)
 
-### 0.0.11 (2026-11-15)
+- Add read-only history for up to ten recent Moonraker print jobs, with results, duration and optional previews.
 
-- (Negalein) Fix the invalid acceleration state role and migrate existing installations.
+### 0.0.16 (2026-12-16)
 
-### 0.0.10 (2026-11-15)
+- Removed manual X/Y/Z motion and homing for safety.
 
-- (Negalein) Restore the tested tag-to-npm-to-GitHub-release workflow and publish the corrected documentation package.
-
-### 0.0.9 (2026-11-15)
-
-- (Negalein) Restore the English main README and add a separate German README.
-
-### 0.0.8 (2026-11-15)
-
-- (Negalein) Add the separate German README for GitHub and npm.
-
-Older entries are available in CHANGELOG_OLD.md.
+See CHANGELOG_OLD.md for older changes.
 
 ## License
 
 Copyright (c) 2026 Negalein <negalein@gmail.com>
 
-Licensed under the [MIT License](https://github.com/Negalein/ioBroker.snapmaker-u1/blob/main/LICENSE).
+MIT; see [LICENSE](https://github.com/Negalein/ioBroker.snapmaker-u1/blob/main/LICENSE).

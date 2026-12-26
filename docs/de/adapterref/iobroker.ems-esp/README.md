@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.ems-esp/README.md
 title: ioBroker.ems-esp
-hash: dN1nTTQMgzzdR9Hw5gilFT0Mi7yc02LYreC/+Tl1A3U=
+hash: WMF0+Fj8P+IlT4gkZKltKZZlFJ6zRpVxDSNzKB421Lk=
 ---
 ![Logo](../../../en/adapterref/iobroker.ems-esp/admin/ems-esp.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.ems-esp.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.ems-esp.svg)
-![Anzahl der Installationen (aktuell)](https://iobroker.live/badges/ems-esp-installed.svg)
+![Anzahl der Installationen (neueste)](https://iobroker.live/badges/ems-esp-installed.svg)
 ![Anzahl der Installationen (stabil)](https://iobroker.live/badges/ems-esp-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.ems-esp.png?downloads=true)
-![Test und Freigabe](https://github.com/tp1de/ioBroker.ems-esp/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/tp1de/ioBroker.ems-esp/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.ems-esp
 
@@ -43,30 +43,35 @@ Deutsches ioBroker-Forum: <https://forum.iobroker.net/topic/45862/neuer-adapter-
 >
 > **Ich kann nicht garantieren, dass der Adapter noch funktioniert.** **Erwarten Sie keine schnelle Reaktion von mir!**
 
-## Changelog
+### 7.1.1 (2026-12-22)
+
+- KM200 letzte 12 Monate Aufzeichnungen fügen ungültige Raum-/Funktions-Enum-Mitglieder mit doppeltem Adapter-Namensraum hinzu #381
+- Das Starten der Instanz löscht jetzt doppelte Enum-Einträge
+
+### 7.1.0 (2026-12-15)
+
+- Update für ems-esp 3.10.x
+
+### 7.0.10 (2026-12-13)
+
+- Update für ems-esp 3.10.x - Lesen mit API-Schlüssel ist zwingend erforderlich!
+- Ich kann die Abwärtskompatibilität für Versionen <3.10.x nicht testen
+- Installieren Sie diese Version nicht, wenn Ihre ems-esp-Version noch 3.9.x ist
+- Der Port des Syslog-Servers wird an js-controller 8 gemeldet, der warnt, wenn ein Port doppelt verwendet wird
 
 ### 7.0.9 (2026-11-13)
-* Update for ems-esp 3.10.x
-* dependabot updates
+
+- Update für ems-esp 3.10.x
+- Dependabot-Updates
 
 ### 7.0.8 (2026-07-05)
-* fixing issues detected by repository checker
 
-### 7.0.7 (2026-06-29)
-* dependabot updates
-* fixing issues detected by repository checker
-
-### 7.0.6 (2026-06-20)
-* dependabot updates 
-* fixing errors while restarting adapter
-
-### 7.0.4 (2026-06-20)
-* fixing issue on main
+- Behebung von Problemen, die vom Repository-Checker erkannt wurden
 
 ## License
 MIT License
 
-Copyright (c) 2025-2026 Thomas Petrick (tp1de)
+Copyright (c) 2025-2026 Thomas Petrick (tp1de) tp1de@gmx.de
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -3,14 +3,14 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis-2-widgets-collection/README.md
 title: Набор виджетов для ioBroker.vis 2.0
-hash: nrOXjgEW4PejV6NurAeakKdeAUJaZ279BVlzpKygasQ=
+hash: QT/YJjU3orQtSINKK6pJ+V2v/BZTeBku0mitJBfcKjo=
 ---
 ![Логотип](../../../en/adapterref/iobroker.vis-2-widgets-collection/admin/vis-2-widgets-collection.png)
 
 ![Количество установок](https://iobroker.live/badges/vis-2-widgets-collection-stable.svg)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.vis-2-widgets-collection.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.vis-2-widgets-collection.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.vis-2-widgets-collection.svg)
-![НПМ](https://nodei.co/npm/iobroker.vis-2-widgets-collection.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.vis-2-widgets-collection.png?downloads=true)
 
 # Набор виджетов для ioBroker.vis 2.0
 
@@ -72,6 +72,27 @@ hash: nrOXjgEW4PejV6NurAeakKdeAUJaZ279BVlzpKygasQ=
 
 <img src="/img/collection-echarts.png" height="150">
 
+### Обогрев
+
+<img src="/src-widgets/documentation/img/collection-heating-widgets.png" width="700">
+
+Виджеты термостата комнаты, Обзор комнаты, Напольное отопление, Сервисные сообщения, Статус устройства, Boost, Отпуск и История: [Виджеты отопления в вики](https://github.com/Steiger04/ioBroker.vis-2-widgets-collection/wiki/En-Heating-Overview)
+([Немецкий](https://github.com/Steiger04/ioBroker.vis-2-widgets-collection/wiki/De-Heating-Overview)).
+
+### Дата и время
+
+<img src="/src-widgets/documentation/img/collection-datetime-widgets.png" width="700">
+
+Часы и вид дня, Кольцо дня, Точки во времени, Мировое время, Будильник, Период, Календарь и Солнце и Луна: [Виджеты даты и времени в вики](https://github.com/Steiger04/ioBroker.vis-2-widgets-collection/wiki/En-DateTime-Overview)
+([Немецкий](https://github.com/Steiger04/ioBroker.vis-2-widgets-collection/wiki/De-DateTime-Overview)).
+
+### Дом
+
+<img src="/src-widgets/documentation/img/collection-house-widgets.png" width="700">
+
+Дом, Комната, Входная дверь, Спокойной ночи, След освещения, Всё еще открыто и Сад: [Виджеты дома в вики](https://github.com/Steiger04/ioBroker.vis-2-widgets-collection/wiki/En-House-Widgets)
+([Немецкий](https://github.com/Steiger04/ioBroker.vis-2-widgets-collection/wiki/De-House-Widgets)).
+
 ---
 
 ## Примечания
@@ -90,36 +111,33 @@ hash: nrOXjgEW4PejV6NurAeakKdeAUJaZ279BVlzpKygasQ=
 
 ## Changelog
 
-### 3.3.1 (2026-11-17)
+### 3.6.2 (2026-12-17)
 
-- (steiger04) Same content as 3.3.0, whose release build failed before it reached npm
+- (steiger04) A long smoke alarm message can be read to its end in the house widgets
+- (steiger04) The house setup names everything that is still missing for a device
 
-### 3.3.0 (2026-11-17)
+### 3.6.1 (2026-12-17)
 
-- (steiger04) Theme Studio: the new "Widget frame" section sets the frame of all widgets at once
-- (steiger04) Attribute panel: frame settings show the value they inherit from the theme
-- (steiger04) Existing widgets keep their frame settings and look unchanged
-- (steiger04) The vis-2 AI assistant can set the widget frame of all widgets with the theme
-- (steiger04) A widget without card no longer shows a shadow
+- (steiger04) The house widgets say that everything is off only after every garden valve has answered
+- (steiger04) The house widgets notice a stuck valve on every screen, even after a second stop
+- (steiger04) Small fixes in the house widgets
 
-### 3.2.0 (2026-11-15)
+### 3.6.0 (2026-12-17)
 
-- (steiger04) Node.js 22 or newer is required
-- (steiger04) Light: new light type `dimmer` for lamps that only dim (#22)
+- (steiger04) Seven new house widgets: house, room, front door, good night, light trace, still open and garden
+- (steiger04) One window sets up the rooms and devices for all house widgets and searches for devices
+- (steiger04) The vis-2 AI assistant can build the house widgets if you name the set `vis-2-widgets-collection-house`
+- (steiger04) The configurators keep unsaved changes if vis-2 closes their window
+- (steiger04) Small fixes in the heating and the time and date widgets
 
-### 3.1.0 (2026-11-15)
+### 3.5.2 (2026-12-14)
 
-- (steiger04) The vis-2 AI assistant can now build pages with these widgets
-- (steiger04) The vis-2 AI assistant can now also change the theme if you name the set `vis-2-widgets-collection`
-- (steiger04) Every widget shows a short tooltip in the palette
-- (steiger04) Grid layout: widgets keep the height of their grid rows
-- (steiger04) The theme now accepts only hex, `rgb()` and `hsl()` colors
-- (steiger04) An open theme studio without unsaved changes now follows theme changes made elsewhere
-- (steiger04) Many fixes across all widgets
+- (steiger04) The colon of the clocks now sits in the middle of the digits
+- (steiger04) The colon of the day view, the day ring and the world clock can blink at three speeds
 
-### 3.0.2 (2026-11-11)
+### 3.5.1 (2026-12-13)
 
-- (steiger04) Same content as 3.0.0; the release builds of 3.0.0 and 3.0.1 failed before they reached npm
+- (steiger04) Same content as 3.5.0, whose release build failed before it reached npm
 
 ## License
 

@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/alerts.md
 title: Warnmeldungen
-hash: qXOzi1dJVHCm+I5ieHC7JLLhGIFPZ4F/fx8yAWAX2Oc=
+hash: SfrbsH0TyAqHQA4t20r0uox+WLAi1P1Ywn2XwfW2Rd8=
 ---
 # Warnmeldungen
 
@@ -55,6 +55,13 @@ Im Editor werden zwei Beispielwarnungen in einer leeren Liste angezeigt, sodass 
 Alle Eigenschaften sind optional. `text` kann HTML enthalten (`<b>`, `<br>` Links); Skripte und Ereignisattribute werden vor der Anzeige entfernt. `borderColor` hat nur eine Auswirkung, solange **der Frame** nicht auf eingestellt ist. `none` Die
 
 Der Status muss ein JSON-Array enthalten. Ungültiges JSON wird im Widget als Fehler angezeigt. Ein leerer Status zeigt gar nichts an.
+
+**Voreinstellungen** (siehe [Voreinstellung verwenden](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** - zurück zu den Standardeinstellungen: gefüllte Nachrichten, eng beieinander.
+- **Umrandet** - Nachrichten in einem dünnen Rahmen, ohne Schatten.
+- **Seitenstreifen** - ein farbiger Streifen links an jeder Nachricht.
+- **Geräumig** - mehr Abstand innerhalb jeder Nachricht.
 
 ## Designstil
 

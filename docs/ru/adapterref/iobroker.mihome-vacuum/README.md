@@ -4,13 +4,13 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.mihome-vacuum/README.md
 title: ioBroker mihome-vacuum adapter
-hash: uNjZXmbNlISqI9f9XhPq4cPVc8xnSLrFyb6GPLAA8vE=
+hash: pDvIZL569W3zBnas7QWPaic+YErvLAldj/opXctEepw=
 ---
 ![Логотип](../../../en/adapterref/iobroker.mihome-vacuum/admin/mihome-vacuum.png)
 
-![Пожертвование через PayPal](https://img.shields.io/badge/paypal-donate%20%7C%20spenden-blue.svg)
+![Paypal Donation](https://img.shields.io/badge/paypal-donate%20%7C%20spenden-blue.svg)
 ![Количество установок](https://iobroker.live/badges/mihome-vacuum-stable.svg)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.mihome-vacuum.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.mihome-vacuum.svg)
 ![Тестирование и выпуск](https://github.com/iobroker-community-adapters/ioBroker.mihome-vacuum/workflows/Test%20and%20Release/badge.svg)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/mihome-vacuum/svg-badge.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.mihome-vacuum.svg)
@@ -246,6 +246,7 @@ Xiaomi Cloud является необязательным инструмент�
 | ------------------- | -------------------------------------------------------------------------------- |
 | `info.connection`   | Статус локального соединения                                                     |
 | `info.state`        | Числовое значение состояния робота с читаемыми метками состояния.                |
+| `info.is_cleaning`  | `true` пока робот убирает                                                        |
 | `info.error`        | Числовой код ошибки с читаемыми обозначениями ошибок.                            |
 | `info.battery`      | Уровень заряда батареи в процентах                                               |
 | `info.cleanedarea`  | Участок, очищенный во время текущей/последней работы.                            |
@@ -259,6 +260,8 @@ Xiaomi Cloud является необязательным инструмент�
 | `auth.expiresAt`    | Время истечения срока действия ссылки для входа                                  |
 
 `info.state` и `info.error` В определение объекта ioBroker следует включить перечисляемый текст. Неизвестные коды остаются видимыми, поэтому их можно отобразить без потери исходного значения.
+
+`info.is_cleaning` производится от `info.state` (от `control.run_state` для Viomi): уборка, локальная уборка, уборка зон и комнат, мытьё, ручной режим и дистанционное управление считаются уборкой; простой, пауза, возврат, зарядка, стыковка, опорожнение контейнера для пыли и мойка или сушка швабры к уборке не относятся.
 
 ## Виджеты VIS 1 и VIS 2
 
@@ -357,8 +360,13 @@ sudo apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev l
     ### **WORK IN PROGRESS**
     * ()
 -->
-### **WORK IN PROGRESS**
+### 6.4.0 (2026-12-17)
 
+* (@GermanBluefox) Added the state `info.is_cleaning`: `true` while the robot cleans, `false` while it is idle, paused, returning, charging or busy at the dock (#1347)
+
+### 6.3.0 (2026-12-05)
+
+* (@GermanBluefox) The used UDP port is reported to js-controller 8, which warns when a port is used twice
 * (bluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
 * (bluefox) Fixed: the message "cleanRooms" now cleans the room channels of the given ioBroker rooms instead of throwing a TypeError
 
@@ -385,51 +393,6 @@ sudo apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev l
 * (xXBJXx) VIS 1 widget: respect the configured widget size instead of forcing 1280x800 and label the map image correctly
 * (xXBJXx) Upgraded the Admin configuration and the VIS 2 widget to React 19, MUI 9, and `@iobroker/gui-components` 10 so the widget keeps working with upcoming VIS 2 releases while staying compatible with the current VIS 2
 * (xXBJXx) Updated `qs` to 6.16 and the VIS 2 type definitions and Module Federation tooling to their current versions
-
-### 6.0.1 (2026-09-07)
-
-* (xXBJXx) Remove install-time and prepublish build hooks, build explicitly in CI, and disable unsupported GitHub installations (#1223)
-* (xXBJXx) Start directly from `build/main.js` and generate Admin/VIS bundles for npm packages instead of tracking build output in Git
-* (xXBJXx) Verify script-free package installation, generated UI assets, direct startup, and Compact Mode
-* (xXBJXx) Remove unused Chai test plugins, add VS Code metadata schema support, and annotate the optional Canvas dependency for the repository checker (#1222)
-* (xXBJXx) Allow Dependabot updates of GitHub Actions and dependency versions without failing the package policy tests (#1235)
-* (xXBJXx) Restore the "Add Alexa/IoT states" option in the Admin configuration so `control.pauseResume` is no longer deleted on every start
-* (xXBJXx) Fix the `getCleaningSummary` message, which sent a consumable reset instead of requesting the cleaning summary
-* (xXBJXx) Answer the legacy `send` message only once and no longer forward it to the device manager
-* (xXBJXx) Reject map updates with a clear error when neither the Xiaomi Cloud map nor Valetudo is enabled instead of leaving the request pending
-* (xXBJXx) Track every pending internal delay separately so all of them are cancelled on unload, and remove a duplicated `control.goTo` definition
-* (kosmix1980) Apply the room fan, water and mop settings through miIO before queued and repeated room cleanings start instead of racing them against the start command (#1231)
-* (kosmix1980) Keep the native multi-pass segment cleaning lockout only for the current run instead of persisting it after a single error (#1231)
-* (xXBJXx) Continue starting the cleaning with a warning when a fan, water or mop parameter command fails
-
-### 6.0.0 (2026-08-26)
-
-* (xXBJXx) Align the Admin requirement with stable Admin 7.8.23 and remove the invalid empty instance-object declaration
-* (xXBJXx) Add the official ioBroker adapter development toolchain and allow compatible `qs` patch updates
-* (xXBJXx) Require Node.js 22.13 or newer, js-controller 7.2.2 or newer, and Admin 7.8.23 or newer
-* (xXBJXx) Build the productive runtime from TypeScript and start it through a Git-install-compatible bootstrap
-* (xXBJXx) Added a responsive React, Vite and TypeScript configuration UI with connection, general, map and timer settings
-* (xXBJXx) Added Xiaomi login-link authentication and the `auth.status`, `auth.loginUrl`, `auth.lastError`, and `auth.expiresAt` states
-* (xXBJXx) Added encrypted and protected persistence for the local device token and reusable Xiaomi Cloud session
-* (xXBJXx) Added opt-in advanced diagnostic logging with credential and personal-data redaction
-* (xXBJXx) Added TypeScript, protocol, lifecycle, multi-instance, admin-security, package and integration test coverage
-* (xXBJXx) Added clean package builds and a packed-runtime installation smoke test
-* (xXBJXx) Added redesigned VIS 1 and VIS 2 widgets with maps, rooms, maintenance and history
-* (xXBJXx) Added shared ioBroker/Weblate translations for Admin, VIS 1 and VIS 2
-* (xXBJXx) Completed all shipped translations and migrated Admin and VIS 2 to ioBroker's short i18n format
-* (xXBJXx) Migrated the adapter runtime and its Roborock, Viomi and Dreame managers from JavaScript to TypeScript
-* (xXBJXx) Updated the local UDP startup, request dispatching, timeout handling and shutdown lifecycle
-* (xXBJXx) Migrated runtime callbacks to unload-aware ioBroker timers and deprecated object writes to supported APIs
-* (xXBJXx) Isolated runtime state per adapter and manager instance for Compact Mode and multiple instances
-* (xXBJXx) Kept local IP/token control independent from Xiaomi Cloud authentication
-* (xXBJXx) Updated runtime and development dependencies, including `canvas` 3.2.3, `qs` 6.15.3 and the current ioBroker tooling
-* (xXBJXx) Updated CI to build and test the backend, admin UI and installation package on supported Node.js versions
-* (xXBJXx) Always create `control.clean_home`, independently of optional Alexa/IoT configuration
-* (xXBJXx) Prevent the first `miIO.info` request from being lost directly after the UDP connection event
-* (xXBJXx) Prevent timers and pending requests from writing states after adapter shutdown
-* (xXBJXx) Prevent delayed status callbacks from losing their manager context and terminating the adapter
-* (xXBJXx) Validate cloud sessions, cloud responses, room objects and optional configuration values before use
-* (xXBJXx) Redact device tokens, cloud sessions, cookies, login URLs and complete API payloads from normal logs
 
 ## License
 

@@ -91,6 +91,8 @@ This adapter would not have been possible without the great work of @foxriver76 
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (meistermopper) remove obsolete patch-ps-tree workaround (fixed in dev-server 0.9.1)
+* (meistermopper) temporarily disable macos-latest CI runner due to GitHub runner outages
 * (@GermanBluefox) The used port is reported to js-controller 8, which warns when a port is used twice
 * (meistermopper) update @iobroker/testing to 6.3.4 (#132)
 

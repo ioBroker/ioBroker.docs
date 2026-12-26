@@ -1,10 +1,10 @@
 ---
 title: Update
-lastChanged: 23.11.2026
+lastChanged: 18.12.2026
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/install/update.md
-hash: tLW3mDRc4qunQsD3jIVSgvU5ZqIEX64iVRd4z/XFdso=
+hash: a/tRXF0PbWuQ/va1iQJ6yK/+MKR7Tz9GqthZKSTJaIM=
 ---
 # Perform updates
 
@@ -18,7 +18,8 @@ An ioBroker installation consists of three layers, which are updated separately.
 
 In addition, there is the operating system itself, which is supplied according to its own rules (`sudo apt update && sudo apt full-upgrade`).
 
-**Under Docker** (buanet image), Node.js and the operating system come with the image. `iobroker nodejs-update` or `apt` A new image is created and the container is recreated (`docker pull` and recreate containers or `docker compose pull && docker compose up -d` The data remains in the volume under `/opt/iobroker` - Back it up beforehand anyway. Adapters and JS controllers are updated as usual in the admin panel or on the console in the container. See [Docker](/docs/install/docker.md) and the [buanet documentation](https://docs.buanet.de/de/iobroker-docker-image/) .
+?> **Under Docker** (image by buanet), Node.js and the operating system come with the image. Instead of `iobroker nodejs-update` or `apt`, a new image is pulled and the container is recreated (`docker pull` and recreate the container, or `docker compose pull && docker compose up -d`). The data remains in the volume under `/opt/iobroker` - still back it up beforehand. Adapters and js-controller are updated as usual in the admin or on the console inside the container. See [Docker](/docs/install/docker.md) and the [buanet documentation](https://docs.buanet.de/de/iobroker-docker-image/).
+From js-controller 8.1 onward, the container can also be updated from the admin, via the [iob-docker-agent](/docs/install/docker.md#docker-update-from-admin).
 
 ## Before every update: back up
 

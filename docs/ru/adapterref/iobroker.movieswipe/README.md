@@ -3,12 +3,12 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.movieswipe/README.md
 title: ioBroker.movieswipe
-hash: sboR74zHzxMyOn8Ax4qut5jfuXBMGW+4dKeDds9OoZU=
+hash: sHpYom+OV6EY+8MjcMYgKp+AabPt8s9NI6sUCf3Gd8M=
 ---
 ![Логотип](../../../en/adapterref/iobroker.movieswipe/admin/movieswipe.png)
 
 ![Стабильный](https://iobroker.live/badges/movieswipe-stable.svg)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.movieswipe.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.movieswipe.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.movieswipe.svg)
 ![Лицензия](https://img.shields.io/github/license/sadam6752-tech/ioBroker.movieswipe.svg)
 ![NPM](https://nodei.co/npm/iobroker.movieswipe.png?downloads=true)
@@ -50,7 +50,7 @@ hash: sboR74zHzxMyOn8Ax4qut5jfuXBMGW+4dKeDds9OoZU=
 
 - Статус подключения
 - Прогресс синхронизации (0-100%)
-- Общее количество фильмов в базе данных
+- Всего фильмов в базе данных
 - Использование запросов к API
 - Время последней синхронизации
 - Отчёты об ошибках
@@ -128,6 +128,7 @@ HTTP-порт остаётся открытым: плагин Lampa на тел�
 - `sync.foundMovies` - количество фильмов, найденных в текущей синхронизации
 - `sync.newMovies` - количество новых фильмов, добавленных в базу данных
 - `sync.totalMovies` - общее количество фильмов в базе данных
+- `sync.totalMoviesPoiskkino` / `sync.totalMoviesTmdb` - Фильмы в базе данных каждого источника (0 для базы данных, которая не ведется)
 
 ## ИИ-агенты
 
@@ -282,20 +283,22 @@ HTTP-порт остаётся открытым: плагин Lampa на тел�
 
 ### sync.\*
 
-| Состояние                | Тип        | Р/В | Описание                                                                                        |
-| ------------------------ | ---------- | --- | ----------------------------------------------------------------------------------------------- |
-| `sync.start`             | логический | В   | Триггер запуска синхронизации (кнопка только для записи)                                        |
-| `sync.stop`              | логический | В   | Триггер остановки синхронизации (кнопка только для записи)                                      |
-| `sync.status`            | нить       | Р   | Текущий статус (idle/running/error/completed)                                                   |
-| `sync.progress`          | число      | Р   | Процент выполнения (0-100)                                                                      |
-| `sync.currentStep`       | нить       | Р   | Текущий шаг синхронизации                                                                       |
-| `sync.totalMovies`       | число      | Р   | Всего фильмов в базе данных                                                                     |
-| `sync.newMovies`         | число      | Р   | Новых фильмов, добавленных при последней синхронизации                                          |
-| `sync.requestsUsed`      | число      | Р   | Использовано запросов к API                                                                     |
-| `sync.requestsRemaining` | число      | Р   | Осталось запросов к API на сегодня                                                              |
-| `sync.lastSync`          | нить       | Р   | Время последней синхронизации (ISO 8601)                                                        |
-| `sync.error`             | нить       | Р   | Сообщение об ошибке (если есть)                                                                 |
-| `sync.reloadApp`         | логический | Р   | `true` после синхронизации: приложение загружает новую базу данных кнопкой **Обновить каталог** |
+| Состояние                   | Тип        | Р/В | Описание                                                                                        |
+| --------------------------- | ---------- | --- | ----------------------------------------------------------------------------------------------- |
+| `sync.start`                | логический | В   | Триггер запуска синхронизации (кнопка только для записи)                                        |
+| `sync.stop`                 | логический | В   | Триггер остановки синхронизации (кнопка только для записи)                                      |
+| `sync.status`               | нить       | Р   | Текущий статус (idle/running/error/completed)                                                   |
+| `sync.progress`             | число      | Р   | Процент выполнения (0-100)                                                                      |
+| `sync.currentStep`          | нить       | Р   | Текущий шаг синхронизации                                                                       |
+| `sync.totalMovies`          | число      | Р   | Всего фильмов в базе данных                                                                     |
+| `sync.totalMoviesPoiskkino` | число      | Р   | Фильмы в базе данных PoiskKino                                                                  |
+| `sync.totalMoviesTmdb`      | число      | Р   | Фильмы в базе данных TMDB (основной язык)                                                       |
+| `sync.newMovies`            | число      | Р   | Новых фильмов, добавленных при последней синхронизации                                          |
+| `sync.requestsUsed`         | число      | Р   | Использовано запросов к API                                                                     |
+| `sync.requestsRemaining`    | число      | Р   | Осталось запросов к API на сегодня                                                              |
+| `sync.lastSync`             | нить       | Р   | Время последней синхронизации (ISO 8601)                                                        |
+| `sync.error`                | нить       | Р   | Сообщение об ошибке (если есть)                                                                 |
+| `sync.reloadApp`            | логический | Р   | `true` после синхронизации: приложение загружает новую базу данных кнопкой **Обновить каталог** |
 
 ### server.\*
 
@@ -387,6 +390,9 @@ HTTP-порт остаётся открытым: плагин Lampa на тел�
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.14.1
+- (sadam6752-tech) New states `sync.totalMoviesPoiskkino` and `sync.totalMoviesTmdb` count the movies of each database; `sync.totalMovies` still counts the chosen source. The README says the adapter is in the Latest repository
+
 ### 1.14.0
 - (sadam6752-tech) PoiskKino API keys are now issued at https://dashboard.poiskkino.dev: the settings and the README point there
 - (sadam6752-tech) Dependencies: protobufjs 7.6.6 in the lock file (a dependency of the development tools only)
@@ -406,9 +412,6 @@ HTTP-порт остаётся открытым: плагин Lampa на тел�
 ### 1.13.3
 - (sadam6752-tech) Review fixes for the repository PR: the PoiskKino API keys (table in the tab PoiskKino) are stored encrypted with the system secret, as the admin does it for an encrypted table column; keys saved before are encrypted once at the next start, and the adapter restarts once. Needs admin 8.3.6 and js-controller 7.0.7 or newer (repository checker W5062)
 - (sadam6752-tech) The state `server.running` has the role `indicator.connected` instead of the deprecated `indicator.reachable`; existing objects are changed at start. The README lists `sync.totalMovies` and `sync.newMovies` once
-
-### 1.13.2
-- (sadam6752-tech) Settings, tab Backup (SFTP): the field of the server fingerprint has the same width on medium and large screens (repository checker E5509)
 
 Older changes are in CHANGELOG_OLD.md.
 

@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis-2/packages/iobroker.vis-2/docs/widgets-standard.md
 title: Standard-Widgets
-hash: 2otfqiJPbpvFIzBZMhMxbai9EOcp/HqIwa7+sJJ2RNs=
+hash: lv2+BKpHOFEqx0rw2rPj3r/7G0+waP5up7UqOZilGRs=
 ---
 # Standard-Widgets
 
@@ -545,22 +545,32 @@ Der Assistent wählt dieses Widget für die Gerätetypen aus `vacuumCleaner` Die
 
 Was gerade läuft und welche vier Tasten man benutzt. Welche Tasten ein Spieler hat, ist individuell – manche haben einen Modus, der gleichzeitig Wiedergabe und Pause ermöglicht, andere haben für jede Aktion eine eigene Taste. Jede Taste bildet also ein Feld, und die Karte zeigt an, welche Tasten dem Spieler zugewiesen sind. Wo ein Cover vorhanden ist, besteht die Karte hauptsächlich aus diesem Element: Ein Titel in 12 Punkt verrät, was gerade läuft, das Cover zeigt an, welche Tasten man am anderen Ende des Raumes benutzt.
 
-| Attribut      | Nimmt   | Was es tut           |
-| ------------- | ------- | -------------------- |
-| `oid`         | Zustand | Spielen oder nicht   |
-| `oidTitle`    | Zustand | Titel                |
-| `oidArtist`   | Zustand | Künstler             |
-| `oidCover`    | Zustand | Abdeckung            |
-| `oidPlay`     | Zustand | Spielen              |
-| `oidPause`    | Zustand | Pause                |
-| `oidPrev`     | Zustand | Vorheriger Titel     |
-| `oidNext`     | Zustand | Nächster Titel       |
-| `oidVolume`   | Zustand | Lautstärke           |
-| `oidMute`     | Zustand | Stumm                |
-| `oidElapsed`  | Zustand | Bisher gespielt (s)  |
-| `oidDuration` | Zustand | Länge der Strecke(n) |
-| `min`         | Nummer  | Minimum              |
-| `max`         | Nummer  | Maximal              |
+| Attribut          | Nimmt   | Was es tut                                                                        |
+| ----------------- | ------- | --------------------------------------------------------------------------------- |
+| `oid`             | Zustand | Spielen oder nicht                                                                |
+| `oidTitle`        | Zustand | Titel                                                                             |
+| `oidArtist`       | Zustand | Künstler                                                                          |
+| `oidAlbum`        | Zustand | Album, wird unter dem Künstler angezeigt                                          |
+| `oidCover`        | Zustand | Abdeckung                                                                         |
+| `oidPlay`         | Zustand | Spielen                                                                           |
+| `oidPause`        | Zustand | Pause                                                                             |
+| `oidStop`         | Zustand | Stop, der Button schreibt `true`                                                  |
+| `oidPrev`         | Zustand | Vorheriger Titel                                                                  |
+| `oidNext`         | Zustand | Nächster Titel                                                                    |
+| `oidShuffle`      | Zustand | Shuffle, ein Boolean, der über seinen Button umgeschaltet wird                    |
+| `oidRepeat`       | Zustand | Repeat: der Button wechselt zyklisch zwischen 0 (aus), 1 (ein Titel) und 2 (alle) |
+| `oidVolume`       | Zustand | Lautstärke                                                                        |
+| `oidMute`         | Zustand | Stumm                                                                             |
+| `oidElapsed`      | Zustand | Bisher gespielt (s)                                                               |
+| `oidDuration`     | Zustand | Länge der Strecke(n)                                                              |
+| `min`             | Nummer  | Minimum                                                                           |
+| `max`             | Nummer  | Maximal                                                                           |
+| `mediaTitleSize`  | Nummer  | Größe des Titels (px); leer lässt die Größe aus dem Set                           |
+| `mediaArtistSize` | Nummer  | Größe des Künstlers (px); leer lässt die Größe aus dem Set                        |
+| `mediaAlbumSize`  | Nummer  | Größe des Albums (px); leer lässt die Größe aus dem Set                           |
+| `mediaButtonSize` | Nummer  | Größe der Buttons (px), die Icons wachsen mit ihnen mit; leer bedeutet 32px       |
+
+Ein Button, dessen Zustand nicht gesetzt ist, wird nicht angezeigt.
 
 Der Assistent wählt dieses Widget für die Gerätetypen aus `media` Die
 

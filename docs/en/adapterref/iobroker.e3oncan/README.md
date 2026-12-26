@@ -70,7 +70,7 @@ Which modes are available depends on your device topology. See the [device topol
 ## What's new in v1.5.0
 
 - **Bus guard:** The adapter sends no requests while another device is programming a control unit (commissioning, software update), e.g. on the internal CAN bus of Vitocal 200-A ie. The function is the same as in open3e and open3e-esp32. It is switched on by default; the state is shown in `info.busguard`, the settings are on the **CAN Adapter** tab. With the gateway, the gateway's own bus guard is shown and used. See [Bus guard](#bus-guard).
-- **Names of heating circuits** (DIDs 627–634) are decoded in any length up to 40 bytes, also after renaming in ViCare, and can be written. On some devices (e.g. Vitodens) these names were stored as raw `06xx_DeviceSpecific` data points so far. They are switched on adapter start to `06xx_CentralHeating…CircuitName` - **please check scripts using the old names**. Details see [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#work-in-progress).
+- **Names of heating circuits** (DIDs 627–634) are decoded in any length up to 40 bytes, also after renaming in ViCare, and can be written. On some devices (e.g. Vitodens) these names were stored as raw `06xx_DeviceSpecific` data points so far. They are switched on adapter start to `06xx_CentralHeating…CircuitName` - **please check scripts using the old names**. Details see [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#v150-2026-12-05).
 - Further changes see [Changelog](#changelog).
 
 ---
@@ -457,11 +457,15 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.5.1 (2026-12-18)
+* (MyHomeMyData) Update of list of data points for E3 devices to version 20261212 (common): noise reduction (DIDs 2540 and 1439–1445) is decoded and can be written, compressor speed statistics added to DID 2369, details see [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#v151). The tree objects of these data points and of DID 2370 are recreated on adapter start - pls. check scripts using the fields `Unknown…` or the raw values
+* (MyHomeMyData) Fix: the end time 24:00 of a time schedule was shown as 00:00:00, and writing the schedule back changed it to 0:00 on the device
+
 ### 1.5.0 (2026-12-05)
-* (MyHomeMyData) Names of heating circuits (DIDs 627–634) are decoded in any length up to 40 bytes, also after renaming in ViCare. So far, such names were stored as raw `DeviceSpecific` data points on some devices (e.g. Vitodens). Devices with fixed length (40 bytes) keep it, values are padded when writing. Existing installations are switched on adapter start: states `06xx_DeviceSpecific` are replaced by `06xx_CentralHeating…CircuitName` - pls. check scripts using the old names. Details see [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#work-in-progress)
+* (MyHomeMyData) Names of heating circuits (DIDs 627–634) are decoded in any length up to 40 bytes, also after renaming in ViCare. So far, such names were stored as raw `DeviceSpecific` data points on some devices (e.g. Vitodens). Devices with fixed length (40 bytes) keep it, values are padded when writing. Existing installations are switched on adapter start: states `06xx_DeviceSpecific` are replaced by `06xx_CentralHeating…CircuitName` - pls. check scripts using the old names. Details see [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#v150-2026-12-05)
 * (MyHomeMyData) Data point scan removes outdated variant definitions of a device when the device matches the common definition
 * (MyHomeMyData) Data points with variable length are not written using service 0x77
-* (MyHomeMyData) Update of list of data points for E3 devices to versions 20261128 (common) and 20261127 (variants): circuit names 627–634 and DIDs 873, 875, 876 (hygiene program of the ViCare app) are marked as writable (`rw`), details see [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#work-in-progress)
+* (MyHomeMyData) Update of list of data points for E3 devices to versions 20261128 (common) and 20261127 (variants): circuit names 627–634 and DIDs 873, 875, 876 (hygiene program of the ViCare app) are marked as writable (`rw`), details see [data-points.md](/#/docs/adapterref/iobroker.e3oncan/lib/data-points.md#v150-2026-12-05)
 * (MyHomeMyData) Text data points (e.g. circuit names) containing a NUL character are not written
 * (MyHomeMyData) Gateway: a device scan that did not complete (e.g. the gateway restarted during its scan) is reported as failed, incl. the reset reason reported by the gateway; the list of devices is not changed. Short periods without answer of the gateway (up to 30 s) are tolerated
 * (MyHomeMyData) Bus guard: no requests while another device is programming a control unit (commissioning, software update), e.g. on the internal CAN bus of Vitocal 200-A ie. Same function as in open3e and open3e-esp32; state in `info.busguard`, settings on the CAN Adapter tab. With the gateway, its own bus guard is shown and used. Details see [Bus guard](#bus-guard)
@@ -492,9 +496,6 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
 * (MyHomeMyData) Gateway: connection state follows the gateway's health; the adapter restarts itself when the gateway recovers
 * (MyHomeMyData) Requires Node.js 22.22.2 or newer, or Node.js 24.15 or newer. The adapter is tested with Node.js 22, 24 and 26
 * (MyHomeMyData) Fixed the connection state after a reconnect during the device scan: a local CAN bus that stops afterwards is now reported and sets the connection state to disconnected
-
-### 1.1.3 (2026-09-11)
-* (MyHomeMyData) Fixed CAN connection dropping unexpectedly and never recovering on a healthy bus (updated `socketcan` to 4.3.1, which stops treating a recoverable socket error the same as a real disconnect). Refer to issue #255.
 
 ### Older versions
 

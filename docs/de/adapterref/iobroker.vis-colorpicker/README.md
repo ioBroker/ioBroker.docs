@@ -306,6 +306,10 @@ Die React-Widgets tun dasselbe wie die vis-1-Widgets und haben dieselben Attribu
   *Kälteste* bei den beiden CT-Widgets.
 
 ## Changelog
+### 2.2.1 (2026-12-19)
+* (bluefox) The logo was resized to 512x512, as the repository checker requires
+* (bluefox) The adapter can no longer be installed from GitHub, because the vis-2 widgets have to be built first. Install it from npm
+
 ### 2.2.0 (2026-12-02)
 * (bluefox) All nine widgets were ported to vis-2 as React widgets, without jQuery, spectrum, jscolor and farbtastic
 * (bluefox) The widgets of a vis-1 project keep all their settings: same widget ids, same attribute names

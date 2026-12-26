@@ -304,7 +304,18 @@ It explains the web app, storage locations, product groups, minimum stock, best-
 Ideas, wishes or bugs are welcome as a [GitHub issue](https://github.com/backfisch88/ioBroker.shelfmate/issues).
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 0.7.6 (2026-12-18)
+- Changed: a product put on the shopping list only gets the offers of the stores chosen in the store filter (none chosen = all); the daily update keeps to them
+- Changed: an offer put on the list from the list of all offers goes on exactly as that offer, the daily update adds no other offers or notes
+- Changed: a product put on the list only gets its own offers and notes, not those of other products with the same list name ("Hackfleisch")
+- Fixed: the tick of a product and of an offer only shows for what was really put on the shopping list, not for other products with the same list name
+- Fixed: taking a product from the shopping list only takes its own part when other products were put on the same item ("Hackfleisch" with "Rind" and "Halb und Halb")
+- Fixed: taking one offer from an item that is on the list for its product only takes that offer, the update does not bring it back; choosing an offer for such an item adds it
+- Fixed: taking one offer from an item of single chosen offers no longer brings back the other offers of the product; an item that was taken from the list in Bring! forgets its old offers
+- Fixed: offer ticks follow the markets the product was put on the list with
+- Fixed: taking one offer off an item that was put on the list with chosen markets no longer brings the other markets' offers back
+- Changed: products with a best-before date soon are sorted by that date (expired first, then today, then soon)
+- Changed: the date bar and the "set date" button of the bulk best-before panel stay on screen while scrolling (card look at rest, glass once it sticks)
 - Changed: Bring! connection uses the timers of the adapter (repository checker S5005)
 - New: switches "restock first", "expiring first" and "opened first" also in the filter of the stock search
 - Changed: tapping the collapsed tab bar only expands it, the second tap scrolls to the top

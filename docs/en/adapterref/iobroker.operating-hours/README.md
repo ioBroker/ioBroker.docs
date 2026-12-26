@@ -22,6 +22,7 @@ To reset the counted operating hours just write one numeric state to 0.
 ### **WORK IN PROGRESS**
 - (BenAhrdt) Adapter requires node.js >= 22 now
 - (BenAhrdt) update @iobroker/testing to 6.3.1
+- (BenAhrdt) update @iobroker/testing to 6.3.4
 
 ### 1.5.1 (2026-04-06)
 * (BenAhrdt) remove debug logging

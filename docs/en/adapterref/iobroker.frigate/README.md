@@ -45,6 +45,17 @@ if it has an effect beyond returning information.
     Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 3.7.0 (2026-12-18)
+- (@GermanBluefox) `iob-frigate-history`: a click on the tile opens a big dialog with the live picture and the strip of the events below it, where an event is chosen and shown in the place of the live picture (clip or snapshot, ‹ › and the arrow keys go through the events and back to live). The events on the tile are an overview only, as they are too small to choose from; the click sends `frigate-camera-click` like the other components instead of `frigate-event-click`
+
+### 3.6.0 (2026-12-18)
+- (@GermanBluefox) The web components choose the camera from a list instead of an object ID: `frigate:getCameras` with `{ ids: true }` gives the cameras of all instances by their device, so tiles that are set up already keep their camera
+
+### 3.5.0 (2026-12-17)
+- (@GermanBluefox) The commands in `remote.*` and `notifications.*` (e.g. `pauseNotifications`) are confirmed with ack
+- (@GermanBluefox) Added the web component `iob-frigate-history` ("Frigate Camera with History"): the live picture of a camera with its last events as thumbnails; a click on an event plays its clip or shows its snapshot, with label, score, time, zones and the GenAI description. For it the adapter answers the new message `frigate:getEventPicture` (thumbnail or snapshot of an event over the socket), and the web extension serves the clip of an event at `<route><camera>/events/<id>/clip.mp4`
+- (@GermanBluefox) The web extension works with a web instance on another host: an address that only means "this machine" (`0.0.0.0` of Frigate in Docker, `localhost`) is replaced by the address of the host of the frigate instance
+
 ### 3.4.0 (2026-11-19)
 - (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
 - (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
@@ -54,15 +65,6 @@ if it has an effect beyond returning information.
 
 ### 3.3.0 (2026-11-08)
 - (@GermanBluefox) Added the web components `iob-frigate-snapshot` and `iob-frigate-live` - the devices widgets "Frigate Snapshot" and "Frigate Live" for Aura and other hosts (`common.webComponents`). The names of the devices widgets are translated now
-
-### 3.2.6 (2026-11-06)
-- (@GermanBluefox) `thumbnail` in the event history (`events.history.*`, `<camera>.history.*`, `events.history.json`) was the broken picture `data:image/jpeg;base64,null` with Frigate 0.14 and newer: Frigate keeps the thumbnails as files since then and no longer sends them with the events. It is now the address of the thumbnail (`http://<frigate>/api/events/<id>/thumbnail.jpg`), like `websnap` and `webclip`. Older Frigate versions that still send the picture keep it as before
-
-### 3.2.5 (2026-11-06)
-- (@GermanBluefox) The event history showed values of older events: the entries are numbered by position, and a field the new event at a position does not have (e.g. `sub_label` without a recognized name, a zone it did not enter) kept the value of the event that was there before. When Frigate returned fewer events than before (e.g. after its retention period), the positions beyond kept the old events. Such values are now set to `null`, also the ones left from before an update of the adapter
-
-### 3.2.4 (2026-11-06)
-- (@GermanBluefox) The event history (`events.history.*`, `<camera>.history.*`, `events.history.json`) is fetched again after every event, and nearly all of it was written again unchanged - several thousand writes within seconds, which every adapter subscribed to all states (e.g. MQTT with `*`, JavaScript) had to process as well. Now only values that changed are written, also after a restart. After an event only the overall history and the history of that camera are fetched, no longer those of all cameras. Live values from MQTT are written as before
 
 ## License
 

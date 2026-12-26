@@ -3,11 +3,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.satellite-display/README.md
 title: ioBroker.satellite-display
-hash: 52gLu2S6v59U7gEaiH/El2HbmZE8GARs0O7bI1to2to=
+hash: y9w/FMeJlz0TiRw34M3BFmHhp5uBd27ykGibiwvEIPo=
 ---
 ![Логотип](../../../en/adapterref/iobroker.satellite-display/admin/satellite-display.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.satellite-display.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.satellite-display.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.satellite-display.svg)
 ![Лицензия](https://img.shields.io/github/license/sadam6752-tech/ioBroker.satellite-display.svg)
 ![NPM](https://nodei.co/npm/iobroker.satellite-display.png?downloads=true)
@@ -187,6 +187,7 @@ PIN-код не покидает ioBroker: спутник получает ег�
 | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `info.connection`                                               | Все спутники подключены и имеют свои тайлы (только на планшетах: работает веб-приложение).                                                    |
 | `satellites.<name>.connected`                                   | Этот спутник подключен и имеет свои плитки (роль). `indicator.reachable`)                                                                     |
+| `satellites.<name>.unreachable`                                 | обратное для `connected` (роль `indicator.maintenance.unreach`, для детектора типов vis и iot)                                                |
 | `satellites.<name>.lastTouch`                                   | Последнее касание плитки в формате JSON (`page`, `slot`, `input`, `value`, `ts`)                                                              |
 | `satellites.<name>.resend`                                      | кнопка: отправляет все тайлы снова                                                                                                            |
 | `satellites.<name>.locked`                                      | Экран заблокирован; напишите `true` /`false` Заблокировать или разблокировать (только с помощью блокировки экрана)                            |
@@ -202,7 +203,7 @@ PIN-код не покидает ioBroker: спутник получает ег�
 | `satellites.<name>.firmware.updating`, `.progress`              | сателлит сейчас устанавливает обновление, и насколько далеко продвинулся (0-100 %, если прошивка сообщает это)                                |
 | `satellites.<name>.firmware.check`                              | кнопка: сейчас проверить наличие новой прошивки                                                                                               |
 | `satellites.<name>.firmware.install`                            | кнопка: установить предлагаемую прошивку (сателлит перезапустится)                                                                            |
-| `tablets.<name>.connected`                                      | Этот планшет подключен к сети и имеет свои собственные плитки (планшет для сна — нет).                                                        |
+| `tablets.<name>.connected`, `.unreachable`                      | этот планшет подключен и имеет свои плитки (спящий планшет - нет), и обратное                                                                 |
 | `tablets.<name>.lastTouch`, `.resend`, `.locked`, `.failedPins` | что касается спутника                                                                                                                         |
 
 Спутник не сохраняет свою конфигурацию: после перезагрузки или потери соединения адаптер самостоятельно отправляет все тайлы и их значения заново.
@@ -225,6 +226,11 @@ Older changes: CHANGELOG_OLD.md
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.5.1 (2026-12-14)
+
+- (sadam6752-tech) Every satellite and tablet also has `unreachable` (role `indicator.maintenance.unreach`), the inverse
+  of `connected`, so the type detector of vis and iot sees whether the display is online; `connected` stays (#29)
 
 ### 0.5.0 (2026-12-08)
 
@@ -257,25 +263,6 @@ Older changes: CHANGELOG_OLD.md
 ### 0.4.2 (2026-11-19)
 
 - (sadam6752-tech) The adapter declares that it answers `help` (`common.supportedMessages.help`, js-controller PR #3638), and the answer lists the commands with whether they change something (`commands: [{command, write}]`), so agents such as ioBroker.pi-agent find and use them
-
-### 0.4.1 (2026-11-17)
-
-- (GermanBluefox) "Pair a tablet" (tab Tablets and Device Manager): a one-time QR code that the ioBroker Visu app scans;
-  the tablet enters itself in the settings with its name and screen size and gets its link
-- (GermanBluefox) The web app of the tablets runs without a tablet entered too, so that one can pair itself
-- (GermanBluefox) The links and QR codes of the tablets name the LAN address of the host, no longer the first address of
-  its list, which was the one of Tailscale (100.x) on a host with Tailscale
-- (GermanBluefox) Four new tile types, on the satellites (firmware 2.4.0) and the tablets: group (up to four values
-  in one tile), tank (fill level, optional litres), battery (charge, bolt while charging, optional power) and status
-  (an icon that lights up while on); the tile editor draws them, the commands `addTile`/`updateTile` take them
-- (GermanBluefox) Tablet web app: the name of a value tile is no longer bold, and the toggle of a wide switch sits in
-  the middle of its line instead of half cut off at the bottom edge
-- (GermanBluefox) Four tile types for tablets only: map (OpenStreetMap with the boat, its track, AIS targets and the
-  anchor circle of ioBroker.nmea, seamarks of OpenSeaMap), energy flow (solar, battery, grid, consumption), history
-  chart (up to four series with axes, the period switched on the tablet) and camera (a picture or an MJPEG stream,
-  fetched by the adapter, so the address with its password stays in ioBroker); two more sizes on a tablet, 3 × 2 and
-  4 × 3
-- (GermanBluefox) Tablet web app: a tap on a page dot in the bar goes to that page
 
 ## License
 

@@ -18,6 +18,9 @@ BADGE-PayPal: https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logo
 
 **Tests:** ![Test and Release](https://github.com/Schimi1983/ioBroker.androidtv/workflows/Test%20and%20Release/badge.svg)
 
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Schimi1983)
+[![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
+
 **🇩🇪 Deutsche Anleitung: [docs/de/README.md](https://github.com/Schimi1983/ioBroker.androidtv/blob/main/docs/de/README.md)**
 
 Control your **NVIDIA SHIELD**, other **Android TV / Google TV** devices and **Amazon Fire TV** from ioBroker: switch on and off, start apps, press remote buttons and see what is playing.
@@ -150,9 +153,12 @@ Android TV, Google TV and Chromecast are trademarks of Google LLC, NVIDIA and SH
 
 ## Support
 
-The adapter is free. If you want to say thanks: [![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Schimi1983) [![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
+The adapter is free and stays free. If it is useful to you and you want to say thanks, you can support the development:
 
-Bugs and ideas: [issues](https://github.com/Schimi1983/ioBroker.androidtv/issues) · Questions and test reports: [ioBroker forum](https://forum.iobroker.net/topic/85827/test-adapter-androidtv-v0.2.x-latest)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Schimi1983)
+[![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
+
+Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.androidtv/issues) help just as much. Questions and test reports: [ioBroker forum](https://forum.iobroker.net/topic/85827/test-adapter-androidtv-v0.2.x-latest)
 
 ## Changelog
 
@@ -160,6 +166,11 @@ Bugs and ideas: [issues](https://github.com/Schimi1983/ioBroker.androidtv/issues
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.4.1 (2026-12-22)
+
+- (Schimi) Playback info (title, play/pause) works with newer Android versions again (#22)
+- (Schimi) Device type "with title and play/pause": the running app is now read via ADB, which is more reliable (#22)
+
 ### 0.4.0 (2026-12-09)
 
 - (@Voodoo2man) Added remote buttons (colour keys, guide, inputs/HDMI 1–4, TV, subtitles, audio track, enter) and `sendNumber` for channel numbers
@@ -191,11 +202,6 @@ Bugs and ideas: [issues](https://github.com/Schimi1983/ioBroker.androidtv/issues
 ### 0.2.2 (2026-10-31)
 
 - (Schimi) Object names translated into all 11 languages
-
-### 0.2.1 (2026-10-31)
-
-- (Schimi) Clearer error text for an invalid MAC address, translated into all languages
-- (Schimi) Fast forward and rewind buttons use the official roles `button.fastforward` / `button.fastreverse`
 
 Older changes: CHANGELOG_OLD.md
 

@@ -74,6 +74,16 @@ A [widget for Vis-2](https://github.com/rg-engineering/ioBroker.vis-2-widgets-we
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 4.6.4 (2026-12-22)
+* (copilot) Improve tab and scrollbar visibility across themes; remove the unused tab animation wrapper.
+
+### 4.6.3 (2026-12-21)
+* (René) dependency updates
+
+### 4.6.2 (2026-12-21)
+* (René) dependency updates
+* (René) fixed some lint reported problems in admin
+
 ### 4.6.1 (2026-10-11)
 * (René) bug fix see issue #631: wrong type of data point LastDownloadTime
 
@@ -82,16 +92,6 @@ A [widget for Vis-2](https://github.com/rg-engineering/ioBroker.vis-2-widgets-we
 * (Garfonso) better support of type detector
 * (René) **ATTENTION:** API key is stored encrypted now. You might need to re-enter the key in the adapter settings after update
 * (René) additional debug logs for symbol description
-
-### 4.5.10 (2026-09-12)
-* (René) dependency updates
-* (René) some bug fixes based on adapter checker recommendations
-
-### 4.5.9 (2026-07-05)
-* (René) dependency updates and translations
-
-### 4.5.6 (2026-06-17)
-* (René) see issue #574 and #571: state roles adapted
 
 ## License
 

@@ -327,6 +327,11 @@ This adapter is available at: [https://github.com/TA2k/ioBroker.bmw](https://git
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+
+- (HombachC) updated dependencies
+
 ### 5.1.0 (2026-12-10)
 
 - (FundF) add optional Spritmonitor.de charging log: each finished charge from BMW's charging history becomes one entry in the owner's vehicle on Spritmonitor.de, fetched once after the unplug

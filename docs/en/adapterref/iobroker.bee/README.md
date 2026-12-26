@@ -95,6 +95,14 @@ From the asset detail a technician (permission `operate`) can start, stop and re
 - Log files: the agent lists the files in the directories of the file transports of `iobroker.json` (`iobroker-data/iobroker.json`, found as js-controller finds it; without a file transport `log` below the ioBroker directory; only `*.log` and `*.gz`, no symbolic links like `iobroker.current.log`), and on request uploads one of them to its own server, compressed with gzip (a `.gz` file as it is), with the one-time ticket of the request and at most 50 MB compressed. The upload URL must belong to the server of the enrollment or the broker. This works also during a job, one upload at a time.
 - Configuration of an instance (command `config`, since 0.12.0): for links where admin is too slow. The portal reads the instance object once (without `ts`, `from` and `user`) and keeps it; the person edits it there, and only the changes come back, each with the value the portal saw. The agent refuses all of them if one of these values is no longer what is on the device, or if a change goes outside `common` and `native` or to the name, version or origin of the instance. Secrets (`encryptedNative` and `protectedNative`, also in tables) never leave the device: the portal gets a mask that names where the secret is, and a mask that comes back becomes the stored secret again, even if its row of a table moved. A new value of `encryptedNative` is encrypted with the system secret, as admin does it. The agent reads the object through the view of the instances, since `getForeignObject` leaves out `protectedNative` and a write of that would delete the secrets. js-controller restarts the instance after the write. The settings of `bee` itself are the consent of the owner: the portal can read them, never change them. Reading works also during a job; writing not, and one command at a time.
 
+### Vendor repository
+
+Since 0.13.0. If the portal switches it on for the group of the system, the agent enters the adapter repository of the vendor into the system settings of ioBroker:
+
+- It is the first row of the repositories in admin and active. In `common.activeRepo` it is the last one, because js-controller merges the active repositories in that order and the last one wins: the versions of the vendor have priority over those of stable and beta, adapters that are only there stay visible. The first active repository also decides about automatic upgrades of adapters, so they stay as they were.
+- When somebody moves, deletes or deactivates the row, the agent sets it again, at most 20 times an hour and not during the emergency stop.
+- A row that the owner made for the same address is used and never deleted. The row of the agent is removed when the portal switches it off; if it was the only active one, stable becomes active.
+
 ### Slow links: measuring often, sending rarely
 
 Since 0.12.0. In the portal the fleet manager sets per asset how it is connected (*Verbindungsart*: normal, Mobilfunk, Funk) and with it how often the agent measures each group of values and how often it sends them; the portal proposes values per kind and they can be changed. They come with the desired state. Without them the agent behaves as before: a heartbeat at the interval of the instance (tab *Advanced*), no samples.
@@ -178,10 +186,11 @@ npm test          # unit tests of planner, preflight and diff
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.13.0 (2026-12-21)
 
 - Offline update from a USB stick: the agent finds a signed folder of the fleet management (mounting the stick read-only if needed), copies what the system needs and runs the update from a local package source, also of Node.js and js-controller; over radio the stick releases the waiting profile
 - Updates of the operating system from a USB stick: the inventory reports the Debian packages, holds and apt sources (once, then only changes); the job installs the newer packages of the stick right after the backup with `apt-get full-upgrade` from the source of the stick alone, after a simulation (nothing is removed, nothing changes if a package is missing), and restarts the system after the job for a new kernel if the stick allows it
+- Vendor repository: if the portal switches it on for the group, the agent keeps the repository of the vendor as the first row of the repositories in admin, active and with priority over stable and beta, and removes it again when it is switched off
 
 ### 0.12.0 (2026-12-06)
 
@@ -211,10 +220,6 @@ npm test          # unit tests of planner, preflight and diff
 ### 0.7.0 (2026-11-28)
 
 - Fleet backup: once a day `iobroker backup`, encrypted on the device and uploaded straight into the storage of the fleet management, only when the configuration changed (hash of objects, `iobroker.json` and files, without states); a current fleet backup counts as backup outside the device for the Node.js update
-
-### 0.6.0 (2026-11-27)
-
-- Web interfaces in the network: a table of name and `IP:port` in the tab *Remote access*; the fleet management opens each device by its name in the browser, through the tunnel, and only the addresses of this table (private addresses or this system)
 
 ## License
 

@@ -2232,6 +2232,7 @@ This adapter would not have been possible without the great work of @o0Shojo0o (
 - (@GermanBluefox) Refactoring
 - (@GermanBluefox) Repository checker issues have been fixed (#566)
 - (@GermanBluefox) node.js 26 has been added to the test matrix (#566)
+- (@MountainMan22) Fixed page reload on iOS Safari when opening a dialog for the first time (popups no longer use history hash) (#584)
 
 ### 3.1.0 (2026-09-20)
 

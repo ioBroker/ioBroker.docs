@@ -66,6 +66,7 @@ existing projects keep their settings. A few things look different:
 | Minimum value / Maximum value | `min` / `max`      | 0 / 100 | Range of the scale. Values outside the range stop at its end.                                                                                                                                                                    |
 | Unit                          | `unit`             |         | Shown after the value.                                                                                                                                                                                                           |
 | Digits after comma            | `digitsAfterComma` |         | Empty: as many as needed, at most two. The labels of a scale show no more. The decimal separator follows the system settings of ioBroker.                                                                                        |
+| Factor                        | `factor`           |         | Radial, arc and linear gauge, thermometer and tank: the value of the object is multiplied by it before it is shown, e.g. `-1` to invert the sign. Empty: 1.                                                                      |
 
 The text color of the style of a widget (`color`) is used for the value if the widget has no text color of its own.
 

@@ -76,6 +76,16 @@ named differently from the editor fields:
 Keys you leave out stay empty; without `text` a row reads `Item n`. Anything past
 100 entries is cut off, and invalid JSON shows a red error row instead of the list.
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: rows without a frame.
+- **Card** – the rows on a raised card.
+- **Outlined** – the rows in a thin frame.
+- **Compact** – rows 40 px high, for long lists.
+- **Roomy** – rows 64 px high, easy to tap.
+
+While no row has a label of its own, the preview shows three sample rows. A list from JSON shows what the datapoint holds.
+
 ## Design style
 
 The **Classic** (left) and **Material 3** (right) style side by side, see

@@ -21,8 +21,8 @@ Each tablet talks to the adapter over either REST (the adapter polls the tablet)
 
 ## Requirements
 
-* FreeKiosk 2.0.0 or newer (tested with 2.0.0 and 2.1.0-beta.1)
-* Node.js 22.12 or newer
+* FreeKiosk 2.0.0 or newer, 2.1.1 or newer recommended: older versions lose the MQTT status after a reconnect and ignore some MQTT commands, and switching auto-brightness and opening the settings need 2.1.0 (see Known limits).
+* Node.js 22.19 or newer (required by the MQTT broker library aedes 2)
 * ioBroker admin 7.8.21 or newer (the tablet list is the Device Manager of the admin adapter)
 
 ## Setup over REST
@@ -47,9 +47,12 @@ Only over MQTT: motion detection, always-on motion detection, periodic screensho
 Tablets are managed in the ioBroker Device Manager, which is the tab "Tablets" of the instance settings and also the Device Manager entry in the admin sidebar. Every tablet is a card with its name, transport, host or topic ID and status. Use "Add tablet" to create one (up to 50), and the buttons on a card to edit, enable or disable and delete it. The REST and MQTT tabs keep their Save button, and saving them restarts the adapter.
 
 * Changes on the cards apply at once and need no restart: an added or enabled tablet starts, a disabled or deleted one stops.
+* The controls of a card (screen, screensaver, brightness, volume, reload) work only while the tablet is reachable. Admin 8.3.30 and later disables them while the tablet is offline; enable, edit and delete stay available.
 * The tablet list needs a running instance. While the instance is stopped, the tab shows "instance is not active". The adapter runs fine without tablets and without a broker, so this only matters after a crash.
 * Delete removes the tablet's objects and stored images. If one of its states has custom settings such as history, the adapter deletes nothing and tells you which states block it (the first 10 and the number of further ones); remove the custom settings, then delete the tablet again. The same protection applies to the MQTT-only states that the adapter removes when a tablet is switched to REST.
 * A tablet whose stored settings are missing or invalid (for example an object kept after a failed deletion, or one created by a script) is shown with its error on the card. Edit and delete still work; it does not run.
+* A REST tablet that answers 401 (API key missing or wrong) stops polling and shows this on its card. Correcting the key on the REST tab restarts the instance; after correcting it in FreeKiosk instead, disable and enable the tablet.
+* The page "Health" of admin 8.4.0 and later lists every enabled tablet that does not work, with the same reason as its card: invalid settings, a failed start, an MQTT broker that does not run, or a rejected API key. It also warns about every online tablet with less than 10 % free storage, from the last status. A tablet that is only offline is not listed there; admin reports offline devices itself.
 
 The fields of a tablet:
 
@@ -121,6 +124,17 @@ The adapter icon is derived from the FreeKiosk logo of [RushB-fr/freekiosk](http
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.0.1 (2026-12-21)
+* (typhosj) Requires Node.js 22.19 or newer: the MQTT broker library needs it since 1.0.0
+
+### 1.0.0 (2026-12-21)
+* (typhosj) First stable version, without breaking changes against 0.3.0
+* (typhosj) On the "Health" page of admin 8.4.0 and later, the adapter lists every enabled tablet that does not work and why: invalid settings, a failed start, an MQTT broker that does not run, or a rejected REST API key. It also warns about online tablets with less than 10 % free storage
+* (typhosj) While a tablet is offline, the Device Manager disables the controls of its card (admin 8.3.30 and later)
+* (typhosj) Requirements: FreeKiosk 2.1.1 or newer is recommended
+* (typhosj) Dependencies updated: @iobroker/dm-utils 3.3.0
+* (typhosj) REST: a tablet that answers 401 shows "API key rejected" or "API key required" on its Device Manager card
+
 ### 0.3.0 (2026-12-11)
 * (typhosj) (breaking) `info.online` is replaced by `info.unreachable` (role `indicator.maintenance.unreach`), so vis and iot recognize offline tablets (issue #10). The value is inverted: `true` means the tablet is offline. Adjust scripts and vis views that read `info.online`. A tablet deletes its `info.online` when it starts; a state with custom settings such as history is kept until the custom settings are removed.
 * (typhosj) `screen.autoBrightness` is now a switch, also on the Device Manager card (FreeKiosk 2.1.0 or newer)
@@ -153,9 +167,6 @@ The adapter icon is derived from the FreeKiosk logo of [RushB-fr/freekiosk](http
 * (typhosj) REST: a host with an IPv6 zone (such as `%wlan0`) is rejected, because no URL can be built from it
 * (typhosj) The objects and images of a tablet whose row was deleted from the device table are deleted at the next start
 * (typhosj) REST: a tablet that answers 401 while no API key is set is logged as "requires an API key"; error messages keep the HTTP status even when the tablet's error answer is too large
-
-### 0.0.1 (2026-11-03)
-* (typhosj) Initial release: REST and MQTT tablets, status, commands, screenshots, camera photos, motion detection
 
 Older changes: CHANGELOG_OLD.md
 

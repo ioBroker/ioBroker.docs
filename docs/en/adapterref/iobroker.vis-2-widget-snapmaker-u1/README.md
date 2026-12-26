@@ -2,9 +2,51 @@
 
 [Deutsch](https://github.com/Negalein/ioBroker.vis-2-widget-snapmaker-u1/blob/main/doc/de/README.md)
 
-Beta 0.0.12 for VIS 2. Printer overview, cameras and Spoolman are included.
+Beta 0.0.21 for VIS 2. Printer overview, cameras and Spoolman are included.
 
 [Snapmaker U1 product information](https://www.snapmaker.com/en/snapmaker-u1)
+
+> **Safety notice:** Manual X/Y/Z movement and homing (including Home All) have been removed. During testing, a manual Z move could bring the print bed into contact with the toolhead. Reported coordinates and travel limits do not guarantee physical clearance. Use main adapter v0.0.16 or newer to also disable old ioBroker axis commands. Print preview, Pause and Resume remain available.
+
+## Print history
+
+**Snapmaker U1 Print History** is a read-only list of up to ten recent Moonraker print jobs, with results, duration and thumbnails where available. Requires Snapmaker U1 adapter 0.0.17 or newer and its `printer.history.jobs` state. Moonraker must make its history available. No history is shown when the printer disconnects.
+
+## Print preview
+
+**Snapmaker U1 Print Preview** shows the current G-code thumbnail from the selected Snapmaker U1 instance, without a camera or a printer dashboard. Enable print preview in the main adapter; the file needs an embedded thumbnail and the display must be able to reach the image URL. The preview is read-only and can be enlarged to fullscreen.
+
+In Aura, set **Click on component** to **Component** to pass fullscreen clicks through.
+
+## Pause and resume
+
+**Snapmaker U1 Print Controls** sends Pause or Resume after an explicit confirmation through the main adapter. Requires Snapmaker U1 adapter 0.0.15 or newer, explicit PAXX12 mode and permission to write the corresponding job states. Only the matching action for the current job is available. The widget shows success only after the printer state changes; if there is no confirmation, verify the printer before retrying. No commands are sent in edit mode.
+
+In Aura, set **Click on component** to **Component** to pass button clicks through.
+
+## Chamber light
+
+The Print Controls widget offers a light button when the main adapter supports chamber lighting and the selected PAXX12 printer reports `led cavity_led`. The button is disabled if the printer or status is unavailable and in edit mode. It displays the printer-reported state; a request is confirmed only when that state changes. Chamber light control requires main adapter v0.0.19 or newer.
+
+## Temperature history
+
+**Snapmaker U1 Temperature History** shows live curves for four nozzles, the print bed and the enclosure, if the selected instance reports those temperatures. Set a display range of 5–60 minutes (30 by default). It samples every 10 seconds while mounted, stores readings only in the open widget, and shows gaps instead of connecting across an outage. There is no backfill after opening or reloading, and no History, SQL or InfluxDB adapter is needed. It does not control any heaters. Each curve and its legend marker share a configurable color under Appearance. Leave a color unset to use the theme default.
+
+The control widget’s **Hide title** and **Hide status text** options work independently. Confirmation prompts and errors remain visible. The editor previews the runtime layout with controls disabled. The printer overview shows unavailable values while the printer connection is offline or unknown.
+
+## Single camera
+
+**Snapmaker U1 Single Camera** displays one stream without a print preview. Add it twice to position and resize two cameras independently. In each widget, choose a state containing an HTTP(S) stream URL and the matching mode (**WebRTC / HTML** for an embedded camera page, or **MJPEG** for a direct image stream). The fullscreen button expands the selected camera when the browser permits fullscreen. The existing combined widget is still available.
+
+In Aura, set **Click on the component** to **Component** so the fullscreen button receives clicks.
+
+Select the Snapmaker U1 instance in the single-camera widget. Existing widgets without an instance selection use `snapmaker-u1.0`. When the selected adapter reports that the printer is offline, camera streams are replaced with a message and reloaded when it reconnects. An unknown connection state does not block the stream. This check monitors the printer connection, not the availability of an unrelated camera server; browsers do not reliably report cross-origin iframe failures.
+
+## Compact status tile
+
+**Snapmaker U1 Compact Status** shows the print status, filename, progress and remaining time in a compact, read-only tile. It updates live and hides stale print values when the connection is unavailable. Place it independently of the preview and cameras.
+
+In Aura, find the tile under **Web Components**. If the fullscreen buttons in the separate media widget do not respond, set **Click on the component** to **Component** in Aura. This replaces any tile click action.
 
 ## Requirements
 
@@ -26,6 +68,8 @@ The media widget shows the native print preview and up to two camera streams. Se
 
 Camera stream states may come from any adapter; the selected state must contain an HTTP(S) URL.
 
+The spool image size is adjustable from 40 to 240 pixels (default 120). In Print Controls, hide the title and job details for a compact layout; confirmations and important status messages remain visible.
+
 ## Appearance
 
 Each widget has its own appearance settings: automatic, light or dark base theme; panel, card, text, secondary text, warning and alarm colors; font selection or a custom font family, size, weight, italic and underline. Empty color fields use the base theme. A custom font family overrides the selection; the font must be installed or otherwise available on the display device. Filament colors continue to come from Spoolman. Check contrast when choosing custom colors.
@@ -43,6 +87,47 @@ For releases, add English changes under `WORK IN PROGRESS`, update the German RE
 ## Changelog
 
 ### **WORK IN PROGRESS**
+
+### 0.0.21 (2026-12-22)
+
+- Match the control widget's editor preview to the runtime layout and center the buttons.
+
+### 0.0.20 (2026-12-21)
+
+- Hide stale printer readings while offline and add an option to hide the print control title.
+
+### 0.0.19 (2026-12-20)
+
+- Show a camera placeholder when the selected printer is offline and reload the stream after reconnection.
+
+- Add optional chamber light control using the main adapter’s detected, confirmed light state.
+
+- Add adjustable spool size, improve the low-fill spool shape and allow hiding ordinary control status text.
+
+### 0.0.18 (2026-12-18)
+
+- Update repository metadata.
+
+### 0.0.17 (2026-12-16)
+
+- Add read-only history for up to ten recent Moonraker print jobs, with results, duration and optional previews.
+
+### 0.0.16 (2026-12-16)
+
+- Safety: Remove manual X/Y/Z movement and homing (Home All).
+- Add a dedicated print preview and confirmed Pause/Resume controls without manual axis movement.
+
+### 0.0.15
+
+- Add live temperature history for four nozzles, the print bed and the enclosure with configurable colors.
+
+### 0.0.14
+
+- Add a standalone camera widget with MJPEG, WebRTC / HTML and fullscreen.
+
+### 0.0.13
+
+- Add a compact, read-only Snapmaker U1 status tile.
 
 ### 0.0.12
 

@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.modbus/README.md
 title: iobroker.modbus
-hash: R0q6uadWWfkcXvjWYhH8xCcSRkKhvqWCc8l4puC7vvQ=
+hash: fP5XltSr/btJ0UIPng63sMUZ8zcUlfFar5Hu9rvlqPY=
 ---
 ![Logo](../../../en/adapterref/iobroker.modbus/admin/modbus.png)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/modbus-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.modbus.svg)
-![Testen und Release](https://github.com/ioBroker/iobroker.modbus/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/ioBroker/iobroker.modbus/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/modbus/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.modbus.svg)
 
@@ -47,6 +47,8 @@ Nur Register vom Typ "Haltregister" oder "Coil" können geschrieben werden. Schr
 - **"Illegal function" (Exception 1) beim Schreiben:** Das Gerät akzeptiert den Funktionscode nicht, der für dieses Register verwendet wurde. Setzen Sie die Spalte "FC" des Registers (Expertenmodus) oder aktivieren Sie [Anderen Funktionscode versuchen, wenn ein Schreibvorgang fehlschlägt](#try-the-other-function-code-if-a-write-fails).
 - **Seltsame Werte (sehr groß, negativ oder zufällig):** Der Datentyp oder die Byte-Reihenfolge passt nicht, siehe [Datentypen](#data-types). Sind die Werte um den Faktor 10, 100 oder 1000 zu groß, setzen Sie den Faktor, z. B. `0.1`.
 - **Werte werden nicht aktualisiert:** "Abfragen" muss für Haltregister aktiviert sein, die gelesen werden sollen.
+- **Exception 0x0A oder 0x0B (Gateway-Pfad nicht verfügbar / Zielgerät antwortet nicht):** Das Gateway antwortet, aber das Gerät dahinter nicht: Es ist ausgeschaltet, hat eine andere Geräte-ID oder die RS485-Verkabelung ist fehlerhaft. `info.connection` (oder bei mehreren Geräte-IDs `info.devices.<id>.connected`) ist dann `false`, obwohl die Verbindung zum Gateway funktioniert.
+- **Was gesendet und empfangen wird:** Setzen Sie das Log-Level der Instanz auf `silly`. Danach wird jeder Modbus-Frame mit seiner Bedeutung und den Rohbytes protokolliert, z. B. `[modbus REQ] FC3 read holding registers, address 0, quantity 2 (txn 0x0001 unit 1) :: 00 01 00 00 00 06 01 03 00 00 00 02`. Setzen Sie das Level anschließend wieder zurück, da das Log schnell anwächst.
 
 ## SSL/TLS-Unterstützung
 
@@ -69,6 +71,8 @@ Modbus-Geräte-ID (auch Unit-ID oder Slave-ID genannt). Wichtig, wenn eine TCP/M
 ### Mehrere Geräte-IDs
 
 Nur für einen Master. Bei einem Gateway oder einem RS485-Bus mit mehreren Geräten erhält jede Registerzeile ihre eigene "Slave-ID". Unter "Timeouts pro Gerät" kann ein Gerät, das langsam antwortet, einen eigenen Lese-Timeout erhalten. Eine Geräte-ID erscheint dort, nachdem sie in den Registertabellen verwendet wurde. Ein leeres Feld verwendet den globalen "Lese-Timeout".
+
+Jedes Gerät erhält den Status `info.devices.<id>.connected`: `true`, wenn es im letzten Abfragezyklus geantwortet hat. Ein Gerät gilt als antwortend bei jeder Antwort, auch bei einer Exception wie "Illegal data address", nicht aber bei einem Timeout oder bei den Exceptions 0x0A/0x0B, mit denen ein Gateway meldet, dass das Gerät dahinter nicht antwortet. `info.connection` ist nur dann `false`, wenn kein Gerät geantwortet hat.
 
 ### Abgefragte Daten als TCP-Slave bereitstellen
 
@@ -459,7 +463,7 @@ Mit der Export-/Importfunktion können Sie alle Registerdaten (nur eines Typs) i
 
 Sie können Ihre Schemas mit anderen Benutzern in [modbus-templates](https://github.com/ioBroker/modbus-templates) teilen oder dort einige registrierte Schemas finden.
 
-## Prüfen
+## Test
 
 Im Ordner befinden sich einige Programme. `test` zum Testen der TCP-Kommunikation:
 
@@ -472,6 +476,13 @@ Im Ordner befinden sich einige Programme. `test` zum Testen der TCP-Kommunikatio
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 9.8.0 (2026-12-19)
+* (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
+* (@GermanBluefox, @Schimi1983) A device that does not answer is shown (@iobroker/modbus issue #45): any answer counts, also an exception, but not a timeout or the exceptions 0x0A/0x0B of a gateway whose device is off. With multiple device IDs every device gets the state `info.devices.<id>.connected`. `info.connection` is `false` only if no device answered in the poll cycle, also for a single device behind a gateway that is off. One warning when a device stops answering, one info when it answers again
+* (@GermanBluefox) RTU (serial and RTU over TCP): an exception of the device (e.g. "Illegal data address") is reported at once and not after the read timeout
+* (@LoPromise, @GermanBluefox) With the log level `silly` every Modbus frame is logged with what it means and the raw bytes, for all connection types, master and slave
+* (@GermanBluefox) Updated `@iobroker/modbus` to 7.15.0
+
 ### 9.7.0 (2026-12-06)
 * (@Schimi1983) README: quick start, common problems, the settings that were missing (e.g. multiple device IDs, max address gap, serving the data as TCP slave) and how to read single bits. The SSL section describes the certificate selection of the settings
 * (@Schimi1983) Configuration: the role list of each register tab offers the roles that fit (on/off roles for coils and discrete inputs; number and text roles for registers, followed by the on/off roles for single bits). A new first row gets a fitting role instead of "level". A role that is set but not in the list stays visible and can still be imported in the TSV/CSV/JSON dialog
@@ -495,11 +506,6 @@ Im Ordner befinden sich einige Programme. `test` zum Testen der TCP-Kommunikatio
 
 ### 9.5.1 (2026-11-28)
 * (@Schimi1983, @GermanBluefox) Updated `@iobroker/modbus` to 7.12.1: a coil or holding register that is not polled keeps the written value after a write. The state was acknowledged with `null`, and a cyclic write of such a register stopped after the first write
-
-### 9.5.0 (2026-11-19)
-* (@LoPromise, @GermanBluefox) Settings for retries of reads and writes after a timeout or a lost connection
-* (@GermanBluefox) Updated `@iobroker/modbus` to 7.12.0: pending requests are rejected at once when the connection closes; read and write retries
-* (@GermanBluefox) Template library: files marked as optional in the template (e.g. registers of a newer firmware) are not preselected
 
 ## License
 The MIT License (MIT)

@@ -65,12 +65,12 @@ Open the adapter instance and configure the following settings:
 | --------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | Email                             | Email address of the Tractive account.                                                                   |
 | Password                          | Password of the Tractive account. It is stored using ioBroker's standard encrypted configuration format. |
-| Update interval                   | Time between regular position updates. Values between 2 and 60 minutes are available.                    |
+| Polling interval                  | Time between regular position updates in seconds, from 120 to 3600 (2 to 60 minutes).                    |
 | Resolve coordinates to an address | Requests a readable address for the current coordinates. Disable this option if no address is needed.    |
 
 Use **Test connection** to verify the entered credentials. Save all settings with the normal ioBroker **Save** button at the bottom of the configuration page.
 
-The password remains unchanged if the password field is left empty after the configuration has already been saved. Existing passwords using the older ioBroker encryption format are converted to the current AES format the next time the configuration is saved.
+The stored password is shown masked in the password field and only changes when you enter a new one.
 
 ### Data update schedule
 
@@ -200,6 +200,12 @@ To use the command switches, assign the corresponding `trackers.<tracker-id>.com
 Information for contributors is available in [Developer documentation](/#/docs/adapterref/iobroker.tractive-gps/docs/DEVELOPMENT.md).
 
 ## Changelog
+### 4.1.0 (2026-12-20)
+- (GermanBluefox) Trackers without active subscription (NO_SUBSCRIPTION) no longer cause a warning on every poll (#418)
+- (GermanBluefox) Trackers in power saving mode no longer cause the warning "invalid tracker hardware response" every 15 minutes; the last known battery and hardware values are kept (#453)
+- (GermanBluefox) The settings page uses the standard ioBroker configuration (JsonConfig) instead of an own React page
+- (GermanBluefox) The adapter is installed from npm only; an installation from GitHub is no longer possible, because the repository no longer contains the built files
+
 ### 4.0.1 (2026-11-05)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (mcm1957) The native VIS 2 widget requires VIS 2 >=2.20.x due to React 19/MUI 9 usage
@@ -253,14 +259,6 @@ Information for contributors is available in [Developer documentation](/#/docs/a
 - (xXBJXx) Updated repository metadata and schema configuration, superseding maintenance PRs #214, #215, #216, and #291.
 - (xXBJXx) Updated dependencies and workspace tooling, superseding PRs #91, #140, #147, #203, #211, #220, #256, #281, #298, #301, and #303.
 - (xXBJXx) Updated tests, documentation, and privacy safeguards.
-
-### 2.1.0 (2024-11-12)
-
-- (mcm1957) Adapter requires Node.js 20 now.
-- (mcm1957) Adapter requires js-controller 5.0.19 and Admin 6.17.14 now.
-- (simatec) Adapter changed to meet responsive design rules.
-- (mcm1957) Corrected an error in the jsonConfig reauthorization command.
-- (mcm1957) Dependencies have been updated.
 
 Earlier changes are documented in CHANGELOG_OLD.md.
 

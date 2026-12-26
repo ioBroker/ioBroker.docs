@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.volvo/README.md
 title: ioBroker.volvo
-hash: slYG5A/JKM+Vw8tSYHn5/ghv5VJpzkgG3yMovIJmrOw=
+hash: uGvAm+3s3fimG6xaDxLXqbgWG0QCacZ8P9lztgXJn4Q=
 ---
 ![Logo](../../../en/adapterref/iobroker.volvo/admin/volvo.png)
 
@@ -46,6 +46,7 @@ Dieser Adapter verbindet Ihr Volvo-Fahrzeug mit ioBroker über die [Volvo Connec
 2. Geben Sie Ihre **Volvo ID-E-Mail-Adresse** und **Ihr Passwort** ein (die gleichen Anmeldedaten, die Sie in der Volvo Cars App verwenden).
 3. Fügen Sie den **VCC-API-Schlüssel** ein.
 4. Stellen Sie das **Aktualisierungsintervall** ein (Standard: 5 Minuten).
+5. Wählen Sie die **Volvo-ID-Region**: "Europa und Rest der Welt" (Standard) oder "Amerika", falls Ihre Volvo-ID zu Volvo ID Americas gehört. Volvo fragt diese Angabe vor der Anmeldung ab. Die Option "Amerika" ist nicht getestet. Bitte melden Sie Probleme in einem GitHub-Issue.
 
 ### 3. Mit OTP anmelden
 
@@ -99,21 +100,31 @@ Wenn Sie nach Ihrer letzten Anmeldung eine Wallbox hinzufügen, melden Sie sich 
 
 Datenpunkte unter `volvo.0.wallbox.<EVSE ID>` (Charaktere wie `*` werden ersetzt durch `_`):
 
-| Weg                                                     | Beschreibung                         |
-| ------------------------------------------------------- | ------------------------------------ |
-| `info.*`                                                | Wallbox-Informationen aus der API    |
-| `chargingSessions.count` /`totalEnergy` /`json`         | Ladevorgänge der letzten 7 Tage      |
-| `chargingSessions.last.*`                               | Letzte Ladesitzung                   |
-| `remote.start` /`remote.pause`                          | Ladevorgang starten oder pausieren   |
-| `remote.chargingAmpLimit` /`remote.dischargingAmpLimit` | Schreiben Sie eine Stromgrenze in A. |
-| `remote.refresh`                                        | Aktualisieren Sie die Wallbox-Daten. |
-| `remote.lastCommandStatus`                              | Ergebnis des letzten Befehls (JSON)  |
+| Weg                                                      | Beschreibung                         |
+| -------------------------------------------------------- | ------------------------------------ |
+| `info.*`                                                 | Wallbox-Informationen aus der API    |
+| `chargingSessions.count` / `totalEnergy` / `json`        | Ladevorgänge der letzten 7 Tage      |
+| `chargingSessions.last.*`                                | Letzte Ladesitzung                   |
+| `remote.start` / `remote.pause`                          | Ladevorgang starten oder pausieren   |
+| `remote.chargingAmpLimit` / `remote.dischargingAmpLimit` | Schreiben Sie eine Stromgrenze in A. |
+| `remote.refresh`                                         | Aktualisieren Sie die Wallbox-Daten. |
+| `remote.lastCommandStatus`                               | Ergebnis des letzten Befehls (JSON)  |
 
 > **Hinweis:** Die Wallbox-Unterstützung wurde anhand der API-Dokumentation von Volvo ohne Testgerät implementiert. Bitte melden Sie Probleme in einem GitHub-Issue.
 
 ---
 
 ## Changelog
+
+### 4.0.2
+- Fix: "Start Login (Send OTP)" failed with "Unexpected Volvo login page: region-select". Volvo now asks for the region of the Volvo ID before the login form, see [#175](https://github.com/TA2k/ioBroker.volvo/issues/175)
+- New: setting "Volvo ID region" (Europe and rest of the world by default, Americas untested)
+- Change: a failed "Start Login" is now also logged as a warning, not only shown in the settings dialog
+- Chore: dependency updates
+  - `axios` 1.21.0 → 1.22.0
+  - `qs` 6.17.1 → 6.17.2
+  - dev: `@iobroker/testing` 6.3.2 → 6.3.6 (required by ioBroker, older versions break the CI), `@tsconfig/node22` 22.0.8, `@types/node` 22.20.8
+  - transitive: `cross-spawn` 7.0.6 → 7.1.2, `node-forge` 1.4.3 → 1.4.5, `semver` 6.3.2
 
 ### 4.0.1
 - Fix: remote commands (lock, unlock, climatization, …) failed with error 415, Volvo now requires a JSON body for commands
@@ -150,14 +161,6 @@ Datenpunkte unter `volvo.0.wallbox.<EVSE ID>` (Charaktere wie `*` werden ersetzt
   - `json2iob` 2.6.22 → 2.6.25
   - dev: `@iobroker/testing` 5.3.0, `@tsconfig/node22` 22.0.6, `@types/node` 22.20.1, `@alcalzone/release-script` 5.2.1, `@alcalzone/release-script-plugin-license` 5.2.2
   - transitive: `brace-expansion`, `adm-zip`, `deepl-node`, `browserslist`, `js-yaml`, `form-data`
-
-### 3.0.1
-- Fix: address ioBroker repo checker findings:
-  - `eslint.config.mjs` now imports `@iobroker/eslint-config`
-  - Added `prettier.config.mjs`
-  - License copyright line updated to `(c)` format
-  - All `setInterval`/`setTimeout` migrated to `this.setInterval`/`this.setTimeout`
-  - i18n migrated to short format (`{lang}.json`)
 
 Older changes: CHANGELOG_OLD.md
 

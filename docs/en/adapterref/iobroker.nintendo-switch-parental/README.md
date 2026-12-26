@@ -54,8 +54,8 @@ Per console under `devices.<deviceId>`:
 
 | State | Access | Description |
 |-------|--------|-------------|
-| `name`, `model`, `firmware` | R | Console label, model (Switch / Switch 2) and firmware |
-| `lastSync` | R | Last time the console synced its settings with Nintendo |
+| `name`, `model`, `firmware` | R | Console label, model (Switch / Switch 2) and firmware (empty if Nintendo does not report it) |
+| `lastSync` | R | Last time the console synced its settings with Nintendo (`0` if Nintendo does not report it) |
 | `lastUpdate` | R | Last time the adapter got fresh data from Nintendo |
 | `playTimeToday` | R | Minutes played today (all players) |
 | `timeRemaining` | R | Minutes left today, considers limit, extra time and bedtime |
@@ -69,7 +69,7 @@ Per console under `devices.<deviceId>`:
 | `suspendSoftware` | R/W | `true`: software is suspended when time is up, `false`: alarm only |
 | `timerMode` | R/W | `DAILY` or `EACH_DAY_OF_THE_WEEK` |
 | `restrictionLevel` | R/W | `NONE`, `CHILDREN`, `YOUNG_TEENS`, `OLDER_TEENS` or `CUSTOM` |
-| `alarmsEnabled` | R | Whether alarms are shown on the console |
+| `alarmsEnabled` | R | Whether alarms are shown on the console (`false` if Nintendo does not report it, the bedtime still counts for `timeRemaining`) |
 | `saveTemplate` | W | Button, saves the current play time rules as template |
 | `restoreTemplate` | W | Button, writes the template back to the console |
 | `restoreDaily` | R/W | Switch, writes the template back every night shortly after midnight |
@@ -106,6 +106,15 @@ Every night shortly after midnight the adapter compares the rules at Nintendo wi
 - Pause and restore are refused while extra time is active.
 
 ## Changelog
+
+### 0.1.8 (2026-12-20)
+- (backfisch88) Change: shortened the news list in `io-package.json`
+
+### 0.1.7 (2026-12-20)
+- (backfisch88) Fix: `timeRemaining` counts the bedtime again when Nintendo's `/v3/` console list does not report the alarm setting
+
+### 0.1.6 (2026-12-20)
+- (backfisch88) Fix: Nintendo moved the console list and setting to `/v3/`, the adapter now falls back between `/v2/` and `/v3/` on its own
 
 ### 0.1.5 (2026-11-27)
 - (backfisch88) Fix: Nintendo rejected the old app version (`update_required`), now sends 2.7.0 (740)

@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/alerts.md
 title: Оповещения
-hash: qXOzi1dJVHCm+I5ieHC7JLLhGIFPZ4F/fx8yAWAX2Oc=
+hash: SfrbsH0TyAqHQA4t20r0uox+WLAi1P1Ywn2XwfW2Rd8=
 ---
 # Оповещения
 
@@ -55,6 +55,13 @@ hash: qXOzi1dJVHCm+I5ieHC7JLLhGIFPZ4F/fx8yAWAX2Oc=
 Каждый объект недвижимости является необязательным. `text` может содержать HTML (`<b>`, `<br>` (ссылки); скрипты и атрибуты событий удаляются перед отображением. `borderColor` Эффект проявляется только в том случае, если **рамка** не установлена. `none`.
 
 Состояние должно содержать массив JSON. Недопустимый JSON отображается как ошибка в виджете. Пустое состояние не отображает ничего.
+
+**Пресеты** (см. [Использование пресета](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Стандартный** - возврат к настройкам по умолчанию: заполненные сообщения, расположенные близко друг к другу.
+- **С контуром** - сообщения в тонкой рамке, без тени.
+- **Боковая полоса** - цветная полоса слева от каждого сообщения.
+- **Просторный** - больше места внутри каждого сообщения.
 
 ## Стиль дизайна
 

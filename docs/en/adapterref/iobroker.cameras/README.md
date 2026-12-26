@@ -267,6 +267,9 @@ If the binary cannot be found or does not start, the adapter transparently falls
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
+
 ### 3.6.1 (2026-12-05)
 * (@GermanBluefox) The used ports (the port of the adapter and, if go2rtc runs, its API and RTSP ports) are reported to js-controller 8, which warns when a port is used twice
 

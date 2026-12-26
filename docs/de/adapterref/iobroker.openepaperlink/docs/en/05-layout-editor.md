@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.openepaperlink/README.md":{"title":{"en":"ioBroker.openepaperlink"},"content":"en/adapterref/iobroker.openepaperlink/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/README.md":{"title":{"en":"OpenEPaperLink adapter: user guide"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md":{"title":{"en":"Requirements"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md"},"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md":{"title":{"en":"Installation"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md"},"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md":{"title":{"en":"Instance and access points"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md"},"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md":{"title":{"en":"Tags"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md"},"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md":{"title":{"en":"Layout editor and library"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md"},"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md":{"title":{"en":"Images"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md"},"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md":{"title":{"en":"AI picture"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md"},"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md":{"title":{"en":"States"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md"},"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md":{"title":{"en":"Monitoring"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md"},"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md":{"title":{"en":"Script interface"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md"},"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md":{"title":{"en":"Sentry and privacy"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md"},"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md":{"title":{"en":"Troubleshooting"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.openepaperlink/README.md":{"title":{"en":"ioBroker.openepaperlink"},"content":"en/adapterref/iobroker.openepaperlink/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/README.md":{"title":{"en":"OpenEPaperLink adapter: user guide"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md":{"title":{"en":"Requirements"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md"},"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md":{"title":{"en":"Installation"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md"},"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md":{"title":{"en":"Instance and access points"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md"},"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md":{"title":{"en":"Tags"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md"},"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md":{"title":{"en":"Layout editor and library"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md"},"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md":{"title":{"en":"Images"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md"},"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md":{"title":{"en":"AI picture"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md"},"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md":{"title":{"en":"States"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md"},"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md":{"title":{"en":"Monitoring"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md"},"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md":{"title":{"en":"Script interface"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md"},"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md":{"title":{"en":"Sentry and privacy"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md"},"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md":{"title":{"en":"Troubleshooting"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md"},"en/adapterref/iobroker.openepaperlink/docs/en/13-examples.md":{"title":{"en":"Examples"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/13-examples.md"},"en/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md":{"title":{"en":"Buttons and LED"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md"},"en/adapterref/iobroker.openepaperlink/docs/en/15-pages.md":{"title":{"en":"Pages"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/15-pages.md"},"en/adapterref/iobroker.openepaperlink/docs/en/16-notice-blockly-image.md":{"title":{"en":"Notice, Blockly and tag image"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/16-notice-blockly-image.md"}}}
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md
 title: Layout-Editor und Bibliothek
-hash: Z9yImWbwVI/pdnljBg8nXUESWjra4uUyv6KzoULWX5E=
+hash: tvu8vjFT+2TROkvX2aCVtFNmR7dgzWUzQ32t3ynJyzg=
 ---
 # Layout-Editor und Bibliothek
 
@@ -51,10 +51,27 @@ Nicht gespeicherte Änderungen bleiben als Entwurf erhalten, bis die Seite neu g
 
 Für Wert und Füllstand wählen Sie unter **Quelle** "Datenpunkt" und anschließend die ID mit der Auswahlschaltfläche. Der Trend hat das Datenpunkt-Feld direkt, und ein Diagramm hat eines pro Serie. In einem Text fügt **Datenpunkt einfügen** den Platzhalter `{{state:<id>}}` ein. **Verwenden** legt fest, was angezeigt wird: "Wert", "Aktualisiert" (ts) oder "Geändert" (lc) (Zeitstempel, mit **Datumsformat**). Fehlt ein Datenpunkt oder hat er keinen Wert, zeigt das Element den Ersatztext, und der Adapter schreibt einen Hinweis in `content.warning` des Tags.
 
+### Zeitspanne seit
+
+Wenn ein Wert einen Zeitpunkt angibt (Zeitstempel in Millisekunden, Datumstext, „Aktualisiert“ oder „Geändert“), wandelt das Format **Zeitspanne seit** ihn
+in einen Text in der Systemsprache um. Ab Version 0.9.0:
+
+| Auswahl                                       | Anzeige                                              |
+| --------------------------------------------- | ---------------------------------------------------- |
+| **In Tagen**                                  | heute, gestern, vor 3 Tagen; wechselt um Mitternacht |
+| **In Stunden**                                | vor 5 Stunden, unter einer Stunde die Uhrzeit        |
+| **In Stunden am ersten Tag, danach in Tagen** | beides, nacheinander                                 |
+
+Die Sprachen sind die der [Vorlagentexte](#language-of-the-template-texts), sonst Englisch. Beim Auslöser „Bei Änderung“ zeichnet der
+Adapter die Kachel neu, sobald sich der Text ändert, unter Beachtung von Mindestabstand, Ruhezeit und Tageslimit. Versionen bis
+0.8.0 zeigen stattdessen das Datum.
+
 ### Farbe nach Bedingung und Sichtbarkeit
 
 - **Farbe nach Bedingung** und **Farbe nach eigenem Wert** färben ein Element abhängig vom Wert, zum Beispiel rot oberhalb eines Schwellenwerts.
 - **Sichtbar wenn** zeigt ein Element nur an, wenn die Bedingungen erfüllt sind ("Alle von (und)" oder "Eine von (oder)").
+- **Tage seit** vergleicht die Kalendertage seit einem Zeitpunkt, zum Beispiel „Tage seit >= 7“ für „seit einer Woche nicht erledigt“.
+  Versionen bis 0.8.0 vergleichen dort den Zeitstempel selbst; die Bedingung ist dann meist wahr.
 
 ## Testwerte, Live-Werte und Zieltag
 
@@ -86,7 +103,9 @@ Nach einer Bildübertragung vergleicht der Adapter die Vorschau des AP mit seine
 
 - **TrueType-Schriftarten auf dem AP:** Barlow und Signika sind mitgeliefert. Für die JSON-Übertragung muss die Schriftart auf allen APs vorhanden sein. Laden Sie sie im Reiter **Access-Point-Einstellungen** unter **Schriftarten und Speicher** hoch. Fehlt sie auf einem AP, geht das Layout als Bild, bis sie hochgeladen ist.
 - **Pixelschriften** (Barlow SemiBold pixel, Barlow Regular pixel, aus 16 px Barlow SemiBold pixel strong): Bitmap-Schriften, die aus Barlow für kleine Texte erstellt wurden und in ganzen Pixeln gezeichnet werden, ohne dass Striche verloren gehen. Sie wählen sie pro Text und Wert unter **Pixelschriften** aus. Mit Firmware 3.01 oder neuer werden sie als JSON übertragen: Der Adapter erstellt für jede Größe (10 bis 40 px) eine VLW-Datei und lädt sie nach einer Bestätigungsfrage hoch. Fehlen diese Dateien auf einem AP des Tags, wird das Layout als Bild übertragen. Größere Pixelschriften (bis 80 px) werden immer als Bild übertragen. Unter 10 px zeichnet die TrueType-Schrift den Text.
-- **Symbolschriften:** Symbole benötigen für die JSON-Übertragung ihre Symbolschrift auf dem AP: `oepl-mdi.ttf` (Material Design Icons) oder `weathericons.ttf` (Weather Icons) (Hochladen im Editor oder unter **Schriften und Platz**). Ohne sie zeichnet der Adapter einfache Symbole als Formen, oder das Layout wird als Bild übertragen.
+- **Symbolschriften:** Symbole benötigen für die JSON-Übertragung ihre Symbolschrift auf dem AP: `oepl-mdi.ttf` und `oepl-mdi-2.ttf`
+  (Material Design Icons, die zweite seit 0.7.0) oder `weathericons.ttf` (Weather Icons) (Hochladen im Editor oder unter **Schriften und Platz**). Ohne sie zeichnet der
+  Adapter einfache Symbole als Formen, oder das Layout wird als Bild übertragen.
 - Die Textdarstellung richtet sich nach der Firmware des zeichnenden AP (TinyTTF ab Firmware 2.95), in der Vorschau und bei beiden Übertragungen.
 
 ## Parameter und Vorlagen
@@ -101,7 +120,45 @@ Ein Layout kann **Parameter** haben, zum Beispiel einen Titel oder einen Zustand
 
 ![Dialog "Vorlage aus der Bibliothek"](../../../../../en/adapterref/iobroker.openepaperlink/docs/images/en/library.png)
 
-**Aus Bibliothek** öffnet 15 fertige Layouts, jeweils in 296x128 und 384x168: allgemeine Bausteine (Datum, Wert mit Trend, 2 und 4 Felder, Füllstand, Diagramm, Hinweis), vollständige Beispiele (Wasserstand, Pflanzenpflege, Begrüßung mit Erinnerung, Zitat des Tages, Türen und Fenster, Gerätestatus, Aktuelle Wiedergabe) sowie das KI-Wetterbild mit Temperatur. **In meine Layouts kopieren** erstellt eine Kopie. Anschließend wählen Sie Ihre eigenen Zustände, im Editor oder als Parameter im Tag-Dialog.
+**Aus Bibliothek** öffnet 29 fertige Layouts: allgemeine Bausteine (Datum, Wert mit Trend, 2 und 4 Felder, Füllstand, Diagramm, Hinweis), vollständige Beispiele (Wasserstand, Pflanzenpflege, Begrüßung mit Erinnerung, Zitat des Tages, Türen und Fenster, Gerätestatus, Aktuelle Wiedergabe), [Quittieren](/#/docs/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md#template-acknowledge) für Kacheln mit einem Button, das KI-Wetterbild mit Temperatur sowie Vorlagen für die
+[Beispiele](/#/docs/adapterref/iobroker.openepaperlink/docs/en/13-examples.md) mit Skripten (Speiseplan, Einkaufsliste Bring und Alexa, Pinnwand, Müll und Termine,
+Wetter des Tages, Countdown, Solarstrom, Heizung nach Raum, Lüftungshinweis, Batteriewächter, Grillthermometer,
+Serverstatus). Sie gibt es in allen 44 Größen der OpenEPaperLink-Kacheln.
+
+- **Zuerst die Größe:** Ist im Editor eine Zielkachel ausgewählt, wird ihre Größe oben mit dem Hinweis „Größe der
+  ausgewählten Kachel“ angezeigt, und die Liste zeigt die Vorlagen in dieser Größe. Ohne Kachel wählen Sie die Größe selbst („Wählen Sie die
+  Größe Ihrer Kachel“): zuerst die Größen Ihrer eigenen Kacheln, dann alle OpenEPaperLink-Größen mit der Anzahl der Kacheltypen.
+- **Montage:** Hängt die Kachel um 90° gedreht, wählen Sie „Um 90° gedreht“. Die Liste zeigt dann Vorlagen mit vertauschter
+  Breite und Höhe, und der Inhalt passt auf diese Kachel. Ob sie im oder gegen den Uhrzeigersinn gedreht ist, legen Sie im
+  [Kachel-Dialog](/#/docs/adapterref/iobroker.openepaperlink/docs/en/04-tags.md#mount-a-tag-turned) fest. Quadratische Kacheln haben dieses Feld nicht.
+- Kleine Kacheln zeigen weniger (kürzere Beschriftungen, weniger Teile), große Kacheln nutzen den Platz mit größerem Text.
+- Eine Vorlage, die nicht in eine Größe passt, ist ausgegraut mit „In dieser Größe nicht verfügbar“.
+- **Größen außerhalb der Liste** (eigene oder neue Kacheltypen) werden ab 128x64 angeboten: lange Seite mindestens 128, kurze Seite mindestens
+  64 Pixel, mit dem Hinweis „Größe nicht in der getesteten Liste“. Kleinere Kacheln erhalten keine Vorlage.
+- **In meine Layouts kopieren** erstellt eine Kopie. Danach wählen Sie Ihre eigenen Zustände, im Editor oder als Parameter im Kachel-Dialog. Eine Kopie ist ein eigenständiges Layout: ein Update des Adapters ändert höchstens die Sprache der Vorlagentexte, siehe unten.
+
+![Vorlagen für eine um 90° gedrehte 296x128-Kachel](../../../../../en/adapterref/iobroker.openepaperlink/docs/images/en/library-turned.png)
+
+### Sprache der Vorlagentexte
+
+Titel, Beschriftungen und Beispieltexte der Vorlagen gibt es in der Systemsprache von ioBroker: Englisch, Deutsch, Spanisch, Französisch,
+Italienisch, Niederländisch, Polnisch und Portugiesisch. Bei Russisch, Ukrainisch, Chinesisch und allen anderen Sprachen bleiben sie Englisch, weil den
+Schriften der Vorlagen diese Zeichen fehlen.
+
+- **Vorhandene Kopien** werden beim ersten Start nach dem Update auf 0.9 einmalig geändert, später bei einem Wechsel der
+  Systemsprache. Der Adapter ändert nur Texte, die noch genau so sind, wie er sie gesetzt hat. Von Ihnen bearbeitete Texte, Größe, Position, Schrift und
+  Zustände bleiben erhalten. Das Protokoll nennt jeden geänderten Text.
+- Passt ein übersetzter Text nicht in seine Breite, nimmt der Adapter eine kürzere Formulierung oder behält den alten Text.
+- Der Adapter ändert Ihre eigenen und importierten Layouts nicht. Ausnahme: Eine Kopie einer Vorlage, die vor dem
+  Update importiert wurde, wird beim ersten Start wie Ihre eigene Kopie erkannt.
+- **Englisch beibehalten:** Kontrollkästchen **Die Texte der Bibliotheksvorlagen auf Englisch belassen** in den
+  [Instanzeinstellungen](/#/docs/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md#tab-connection). Es setzt auch übersetzte Texte wieder auf Englisch zurück.
+
+**Farbe Akzent:** „Türen und Fenster“ zeigt offene Kontakte in der Farbe **Akzent**: rot auf Kacheln mit Rot, gelb auf Kacheln
+mit Gelb, sonst schwarz. Akzent lässt sich in jedem Farbfeld des Editors wählen. Adapterversionen bis 0.6.1 kennen Akzent nicht:
+sie senden ein solches Layout als Bild und zeichnen Akzent schwarz.
+
+![Vorlagen in mehreren Größen, Türen und Fenster mit Rot und mit Gelb](../../../../../en/adapterref/iobroker.openepaperlink/docs/images/library-sizes.png)
 
 ![Vorlagen der Bibliothek in 296x128 mit Beispielwerten](../../../../../en/adapterref/iobroker.openepaperlink/docs/images/library.png)
 

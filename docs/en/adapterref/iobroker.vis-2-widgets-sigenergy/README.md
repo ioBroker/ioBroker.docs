@@ -124,7 +124,7 @@ Comprehensive monitoring and control of the inverter with tab navigation. Displa
 
 ![Inverter](img/widget-inverter.png)
 
-**OIDs:** `inverter.activePower`, `inverter.pvPower`, `inverter.essChargeDischargePower`, `inverter.runningState`, `inverter.essBatterySoc/Soh`, `inverter.essAvgCellTemperature/Voltage`, `inverter.phaseA/B/CVoltage`, `inverter.gridFrequency`, `inverter.pcsInternalTemp`, `inverter.alarm1–5`, `inverter.firmwareVersion`, `inverter.modelType`, `inverter.serialNumber`, `inverter.control.startStop`, `inverter.control.remoteEmsDispatchEnable`, `inverter.control.activePowerPercent`
+**OIDs:** `inverter.activePower`, `inverter.pvPower`, `inverter.essChargeDischargePower`, `inverter.runningState`, `inverter.essBatterySoc/Soh`, `inverter.essAvgCellTemperature/Voltage`, `inverter.phaseA/B/CVoltage`, `inverter.gridFrequency`, `inverter.pcsInternalTemp`, `inverter.alarm1–5`, `inverter.firmwareVersion`, `inverter.modelType`, `inverter.serialNumber`, `inverter.control.startStop`, `plant.control.remoteEmsEnable`, `inverter.control.activePowerPercent`
 
 ### PV Power
 Display of up to 3 PV strings with live power values and animated flow arrows leading to the hybrid inverter. Arrow colours change dynamically based on power level (orange <1 kW, yellow <2 kW, green >2 kW).
@@ -217,6 +217,12 @@ Displays a configurable vehicle image (e.g. Fiat 500e) as the central visual ele
 All widgets support a **light and dark mode**, switchable via the widget setting `Dark mode`. The widgets scale with their size: width and height follow the widget independently, while the text keeps its proportions.
 
 ## Changelog
+### 2.2.1 (2026-12-17)
+* (ssbingo) **Inverter: Remote EMS uses an existing state.** `inverter.control.remoteEmsDispatchEnable` was removed from the Modbus protocol (V2.8) and from the adapter; the default is now `plant.control.remoteEmsEnable`, which switches the work mode of the whole plant. In existing widgets the switch is hidden until this state is selected in the widget settings
+* (ssbingo) SigenMicro overview: choosing a device now really removes the old state (e.g. `sigenmicro.11.outputPower`) from the widget. Leftovers of earlier versions are removed when the widget is selected in the editor and the group "Settings" is opened
+* (ssbingo) Inverter: the Stop button of a running inverter always sends Stop; before, it could send Start
+* (ssbingo) Dependencies updated
+
 ### 2.2.0 (2026-11-18)
 * (ssbingo) **Energy house shows the real weather:** with a weather state (WMO code of open-meteo-weather, OpenWeatherMap icon or id, DasWetter symbol, AccuWeather icon or an English text), optionally cloud cover and precipitation, the sky shows sun, clouds, rain, snow, fog or thunderstorm instead of always the sun; the symbol next to the temperature follows the weather
 

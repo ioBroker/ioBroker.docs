@@ -3,15 +3,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.brightsky/README.md
 title: ioBroker.brightsky
-hash: sMizeJLJQLULDskj9Ydj8DRDkKsxL03i/TY4SVDtdU4=
+hash: 9kbypFpjexMp5EIJQ9I6m1Urfz9E8g5//419Zrj/6Y4=
 ---
 ![Логотип](../../../en/adapterref/iobroker.brightsky/admin/brightsky.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.brightsky.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.brightsky.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.brightsky.svg)
 ![Количество установок](https://iobroker.live/badges/brightsky-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/brightsky-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.brightsky.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/brightsky-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.brightsky.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/ticaki/ioBroker.brightsky/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.brightsky
@@ -41,6 +41,12 @@ API Bright Sky — это бесплатный общедоступный API, �
 ## Какие данные можно использовать по сравнению с другими адаптерами?
 
 Текущие данные о погоде обновляются циклически дважды в час системой DWD. Учитываются данные о погоде с ближайшей метеостанции DWD (Немецкая метеорологическая служба). Если данные о погоде недоступны, они автоматически заполняются с использованием второй, третьей и т. д. метеостанции в качестве резервной. Резервные данные для соответствующих метеостанций можно найти в адаптере.
+
+### Станция DWD / WMO вместо координат
+
+Если настроен идентификатор станции DWD или WMO, все данные берутся с этой станции. Многие станции измеряют не все величины - например, Bad Nauheim (03442) не измеряет ни погодные условия, ни облачность, ни ветер. Bright Sky в этом случае не возвращает для них значения, и значок текущей погоды всегда `clear-day`.
+
+При включенной опции **"Заполнять пропущенные значения с других станций"** (по умолчанию: включена, отображается только при настроенной станции) эти значения **текущей погоды** берутся с других станций в пределах заданного максимального расстояния - аналогично запросу по координатам. Значения, которые настроенная станция измеряет сама, всегда берутся с нее. Учитывайте, что другая станция может находиться далеко или на сильно отличающейся высоте (например, горная станция), поэтому значения ветра или облачности могут отличаться от вашего местоположения. Откуда взято каждое значение (название, идентификатор, расстояние), однократно записывается в журнал после запуска адаптера. Прогнозы (`hourly`, `daily`) не затрагиваются.
 
 Помимо высокого качества данных, особый интерес представляют данные о солнечной энергии и солнечном излучении:
 
@@ -80,6 +86,18 @@ API Bright Sky — это бесплатный общедоступный API, �
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.4.0 (2026-12-15)
+- (ticaki) Added: sun and moon data in `daily.XX`: civil, nautical and astronomical twilight, solar noon, day and night length, moonrise, moonset, lunar transit, moon visibility duration, moon phase, moon illumination and the name of the moon phase
+- (ticaki) Changed: all data points have clear names in 11 languages; difficult values (e.g. averages, medians, radar values, probabilities) are explained in the object description
+- (ticaki) Fixed: `current.fallback_source_ids.*` contain station IDs and no longer carry the unit and role of the measured value; substituted values like `temperature` or `wind_speed_10` are no longer created as data points without a name
+- (ticaki) Fixed: `daily.XX.day` and `daily.XX.night` showed the names of the daily values (e.g. "daily total")
+
+### 1.3.0 (2026-12-15)
+- (ticaki) Fixed: if the daily forecast update fails (e.g. Bright Sky outage at midnight), it is retried after 15/30/60 minutes instead of waiting until 5:00 or 18:00 - previously the forecast could show the previous day until the evening
+- (ticaki) Fixed: on days around the daylight saving time switch, hours were assigned to the wrong day in `daily.XX` (e.g. the 00:00 or 23:00 hour belonged to the neighbouring day)
+- (ticaki) Added: optional time zone setting for day boundaries, time labels and the daily update times - useful if ioBroker runs in UTC (e.g. Docker). Default: system time zone, nothing changes
+- (ticaki) Fixed: with a configured DWD/WMO station the current weather (e.g. `current.icon`, `current.condition`, `current.cloud_cover`) no longer shows "clear-day"/empty values when the station does not measure them; missing values are now filled from other stations within the maximum distance. New option "Fill missing values from other stations" (default on, only with a configured station); the stations used are logged once after the adapter start (fixes #154)
+
 ### 1.2.1 (2026-08-10)
 - (ticaki) Fixed: radar `max_precipitation_forecast.*_sum` cumulative values were inflated because precipitation was summed across whole grid columns and scaled with `radarDistance`; the cumulative forecast now accumulates each grid cell over time and reports the maximum single location
 - (ticaki) Changed: radar precipitation forecasts now report `null` instead of `-1` when no radar data is available
@@ -100,10 +118,27 @@ API Bright Sky — это бесплатный общедоступный API, �
 - (cavernerg) Added configurable number of forecast days (`forecastDays`, default 7)
 - (cavernerg) Admin UI restructured into labeled sections (Location, Forecast, Current Weather, Radar)
 
-### 1.0.1 (2026-02-20)
-- (ticaki) sunrise and sunset fixed
+Older changes can be found in CHANGELOG_OLD.md
 
-### 1.0.0 (2026-01-10)
-- (ticaki) fixed: states/timezone/translation
-- (ticaki) Customisable update interval for Daily (expert)
-- (ticaki) BREAKING: remove forHomoran states
+## License
+MIT License
+
+Copyright (c) 2025-2026 ticaki <github@renopoint.de>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

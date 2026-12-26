@@ -112,7 +112,7 @@ h0 h1 h2 | id (uint32 LE) | len (nibbles) | payload | CRC16 LE
 Sources and acknowledgements: see [NOTICE.md](/#/docs/adapterref/iobroker.proxon-hesp/NOTICE.md).
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 0.7.0 (2026-12-14)
 
 - Sensor names T1 (supply air) and T10 (condenser) unchanged: the swap in the 0.7.0 development version was wrong. The central control unit display shows element 0 of register 951 (0x022D) as T1 supply air and element 8 (0x0194) as T10 condenser (checked on two units). Installations that already ran the swap are swapped back once
 - `fans.levelActual` is now read from bits 3–6 of 0x0208 instead of a list of complete status words. It previously stayed empty during defrost and whenever the central control unit requested a lower level (confirmed on three units)

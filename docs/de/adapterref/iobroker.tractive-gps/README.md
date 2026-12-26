@@ -4,20 +4,20 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.tractive-gps/README.md
 title: ioBroker.tractive-gps
-hash: O37JLij3jbKSsfnYq1P5RhILBkLgySzLOlHDgm7Gyxg=
+hash: CF75uarTuYuZAtmwcFoYxczKNsMe6TToZ3+iVPi3Dtg=
 ---
 ![Logo](../../../en/adapterref/iobroker.tractive-gps/admin/tractive-gps.png)
 
 ![GitHub-Lizenz](https://img.shields.io/github/license/iobroker-community-adapters/ioBroker.tractive-gps)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.tractive-gps.svg)
-![GitHub-Repository-Größe](https://img.shields.io/github/repo-size/iobroker-community-adapters/ioBroker.tractive-gps)
+![GitHub repo size](https://img.shields.io/github/repo-size/iobroker-community-adapters/ioBroker.tractive-gps)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/tractive-gps/svg-badge.svg)
 ![GitHub-Commit-Aktivität](https://img.shields.io/github/commit-activity/m/iobroker-community-adapters/ioBroker.tractive-gps)
-![GitHub-Commits seit der letzten Veröffentlichung (nach Datum)](https://img.shields.io/github/commits-since/iobroker-community-adapters/ioBroker.tractive-gps/latest)
-![Letzter Commit auf GitHub](https://img.shields.io/github/last-commit/iobroker-community-adapters/ioBroker.tractive-gps)
-![GitHub-Probleme](https://img.shields.io/github/issues/iobroker-community-adapters/ioBroker.tractive-gps)
+![GitHub-Commits seit dem letzten Release (nach Datum)](https://img.shields.io/github/commits-since/iobroker-community-adapters/ioBroker.tractive-gps/latest)
+![GitHub last commit](https://img.shields.io/github/last-commit/iobroker-community-adapters/ioBroker.tractive-gps)
+![GitHub-Issues](https://img.shields.io/github/issues/iobroker-community-adapters/ioBroker.tractive-gps)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.tractive-gps.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/tractive-gps-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/tractive-gps-stable.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/tractive-gps-installed.svg)
 
 # ioBroker.tractive-gps
@@ -69,12 +69,12 @@ Der Adapter nutzt eine inoffizielle Schnittstelle zum Tractive-Dienst. Ein funkt
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
 | E-Mail                               | E-Mail-Adresse des Tractive-Kontos.                                                                                             |
 | Passwort                             | Passwort des Tractive-Kontos. Es wird im standardmäßigen verschlüsselten Konfigurationsformat von ioBroker gespeichert.         |
-| Aktualisierungsintervall             | Zeitintervall zwischen regelmäßigen Positionsaktualisierungen. Werte zwischen 2 und 60 Minuten sind verfügbar.                  |
+| Abstimmungsintervall                 | Zeitabstand zwischen regelmäßigen Positionsaktualisierungen in Sekunden, von 120 bis 3600 (2 bis 60 Minuten).                   |
 | Koordinaten in eine Adresse auflösen | Fordert eine lesbare Adresse für die aktuellen Koordinaten an. Deaktivieren Sie diese Option, wenn keine Adresse benötigt wird. |
 
 Verwenden Sie **die Testverbindung** , um die eingegebenen Anmeldeinformationen zu überprüfen. Speichern Sie alle Einstellungen mit der üblichen ioBroker- **Speichern-** Schaltfläche am unteren Rand der Konfigurationsseite.
 
-Das Passwort bleibt unverändert, wenn das Passwortfeld nach dem Speichern der Konfiguration leer gelassen wird. Vorhandene Passwörter, die das ältere ioBroker-Verschlüsselungsformat verwenden, werden beim nächsten Speichern der Konfiguration in das aktuelle AES-Format konvertiert.
+Das gespeicherte Passwort wird im Passwortfeld maskiert angezeigt und ändert sich nur, wenn Sie ein neues eingeben.
 
 ### Datenaktualisierungsplan
 
@@ -208,6 +208,12 @@ Informationen für Mitwirkende finden Sie in [der Entwicklerdokumentation](/#/do
 Ursprünglich erstellt von [xXBJXx](https://github.com/xXBJXx) und betreut von der ioBroker Community Adapters Organisation.
 
 ## Changelog
+### 4.1.0 (2026-12-20)
+- (GermanBluefox) Trackers without active subscription (NO_SUBSCRIPTION) no longer cause a warning on every poll (#418)
+- (GermanBluefox) Trackers in power saving mode no longer cause the warning "invalid tracker hardware response" every 15 minutes; the last known battery and hardware values are kept (#453)
+- (GermanBluefox) The settings page uses the standard ioBroker configuration (JsonConfig) instead of an own React page
+- (GermanBluefox) The adapter is installed from npm only; an installation from GitHub is no longer possible, because the repository no longer contains the built files
+
 ### 4.0.1 (2026-11-05)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (mcm1957) The native VIS 2 widget requires VIS 2 >=2.20.x due to React 19/MUI 9 usage
@@ -261,14 +267,6 @@ Ursprünglich erstellt von [xXBJXx](https://github.com/xXBJXx) und betreut von d
 - (xXBJXx) Updated repository metadata and schema configuration, superseding maintenance PRs #214, #215, #216, and #291.
 - (xXBJXx) Updated dependencies and workspace tooling, superseding PRs #91, #140, #147, #203, #211, #220, #256, #281, #298, #301, and #303.
 - (xXBJXx) Updated tests, documentation, and privacy safeguards.
-
-### 2.1.0 (2024-11-12)
-
-- (mcm1957) Adapter requires Node.js 20 now.
-- (mcm1957) Adapter requires js-controller 5.0.19 and Admin 6.17.14 now.
-- (simatec) Adapter changed to meet responsive design rules.
-- (mcm1957) Corrected an error in the jsonConfig reauthorization command.
-- (mcm1957) Dependencies have been updated.
 
 Earlier changes are documented in CHANGELOG_OLD.md.
 

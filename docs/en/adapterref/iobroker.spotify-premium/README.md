@@ -66,6 +66,12 @@ answers; an error answers `{error, reason}`.
 | `play`         | `{uri?, offset?, positionMs?, device?}` or a URI                                     | `{ok: true, device: {id, name}}`                                                |
 | `getDevices`   | -                                                                                   | `{devices: [{id, name, type, isActive, isRestricted, volume, supportsVolume}]}` |
 | `getPlaylists` | `{search?}`                                                                         | `{playlists: [{uri, id, name, ownerId, tracksTotal, image}]}`                   |
+| `getQueue`     | -                                                                                   | `{current, items}`: what plays and what comes next                              |
+| `addToQueue`   | `{uri}`                                                                             | `{ok: true}`                                                                    |
+| `getLibrary`   | `{list, limit?, offset?}`                                                           | `{items, total, next}`                                                          |
+| `getContent`   | `{uri, limit?, offset?}`                                                            | `{item, items, total, next}`                                                    |
+| `isSaved`      | `{uris}`                                                                            | `{saved: {uri: true/false}}`                                                    |
+| `setSaved`     | `{uris, saved}`                                                                     | `{ok: true, saved}`                                                             |
 | `help`         | -                                                                                   | `{help, commands}`: the states and messages described for an AI agent           |
 
 `help` is for AI agents (e.g. ioBroker.pi-agent) and script authors: it describes the states and the messages,
@@ -82,6 +88,14 @@ answers; an error answers `{error, reason}`.
   `DEVICE_NOT_CONTROLLABLE`, `PREMIUM_REQUIRED`, `NOT_AUTHORIZED`, `RATE_LIMITED`, `BAD_REQUEST`, ...
 - `getDevices` asks Spotify now (and updates the states). A device is known only while it is online: a phone or a
   computer while the Spotify app is open, a speaker while it is on.
+- `getLibrary`: `list` is `tracks` (liked songs), `albums`, `artists`, `shows`, `recent` (recently played), `topTracks` or
+  `topArtists`. `next` is the `offset` of the next page, `null` at the end.
+- `getContent`: the tracks of a playlist or an album, the episodes of a show, the albums and some songs of an artist.
+  Spotify shows the tracks only of playlists you own or work on; others answer `restricted: true` and can still be played.
+- `isSaved` and `setSaved`: like a song, save an album or a show, follow an artist, or undo it with `saved: false`.
+- `getLibrary`, `isSaved` and `setSaved` need permissions the adapter asks for since version 3.4.0. If you
+  authorized it before, authorize it again in the settings of the instance; until then they answer the reason
+  `INSUFFICIENT_SCOPE`.
 
 ```js
 sendTo('spotify-premium.0', 'search', { track: 'Bohemian Rhapsody', artist: 'Queen', limit: 3 }, result => {
@@ -92,6 +106,34 @@ sendTo('spotify-premium.0', 'search', { track: 'Bohemian Rhapsody', artist: 'Que
     }
 });
 ```
+
+### Web component
+`<iob-spotify-player>` is a player in the look of the Spotify app for every host of
+[`@iobroker/web-components`](https://github.com/ioBroker/web-components), e.g. vis-2, ioBroker.devices, admin and Aura. The
+adapter lists it in `common.webComponents`, the files are in `admin/webcomponents/`. The settings of the instance show it on the
+tab "Player".
+
+The layout follows the size of the element, or choose one in the settings:
+
+| Layout  | Shows                                                                                                          |
+|---------|----------------------------------------------------------------------------------------------------------------|
+| `bar`   | one row: cover, title, controls, position, device and volume                                                   |
+| `card`  | the cover on the left, title and controls on the right                                                         |
+| `tile`  | the cover above title and controls                                                                             |
+| `phone` | the app of a phone: player over the whole height, home, search and library                                     |
+| `app`   | the desktop app: library, pages, search, current track or queue or devices on the right, the player at the bottom |
+
+- Playlists, albums, artists, podcasts, liked songs, recently played and your top songs and artists; search with filters;
+  queue; like and save; add to queue; move the playback to another device. The small layouts open these in a dialog:
+  click anywhere beside the buttons and sliders.
+- If no device is active, the player asks for one, or plays on the *preferred device* of its settings.
+- The background has the color of the cover, is dark, or is transparent with the text color of the host.
+- Library and likes need new permissions: if you authorized the adapter with version 3.3.1 or older, authorize it again in
+  the settings of the instance. The player works without that.
+- Spotify offers no lyrics to other apps, and changes the volume only while something plays.
+
+The sources are in `src-webcomponents/`: `npm ci` there once, then `npm run build:wc` in the main folder. `npm run demo` in
+`src-webcomponents/` shows all layouts with invented data, without ioBroker and Spotify.
 
 ### VIS usage examples
 The adapter provides only 5 own VIS widgets (widget set `spotify-premium`): **Play/Pause**, **Previous**, **Next**, **Repeat** and **Shuffle**.
@@ -148,6 +190,18 @@ Click for the widget source.
     ### **WORK IN PROGRESS**
 -->
 ## Changelog
+### 3.4.1 (2026-12-21)
+- (GermanBluefox) Fixed: after a network error such as a DNS server that refuses the question for the IPv6 address of Spotify (ENOTIMP), the status and the devices were no longer polled until the restart. If the DNS cache fails, the resolver of the system answers now
+
+### 3.4.0 (2026-12-21)
+- (GermanBluefox) Added the state `player.unreach` (role `indicator.maintenance.unreach`, true = not reachable), the inverse of `player.reachable`, so the type-detector recognizes the reachability. `player.reachable` stays as it is (#655)
+- (GermanBluefox) Added the web component `<iob-spotify-player>` for vis-2, devices, admin and other hosts: a player in the look of the Spotify app with library, search, queue, likes and device selection
+- (GermanBluefox) The settings of the instance have tabs, one of them shows the player. Admin 8.3.10 or newer is required
+- (GermanBluefox) Added the messages `getQueue`, `addToQueue`, `getLibrary`, `getContent`, `isSaved` and `setSaved`. Library and likes need new permissions: authorize the adapter again in its settings to use them
+- (GermanBluefox) Commands and messages overtake the requests of the polling, so they no longer wait for them
+- (GermanBluefox) Fixed: after an expired token or "too many requests" the queue of the requests could wait for itself, and the adapter sent nothing more until its restart
+- (GermanBluefox) Fixed: a volume of 0 was shown as 100
+- (GermanBluefox) Packages have been updated
 
 ### 3.3.1 (2026-11-20)
 - (GermanBluefox) Code formatting fixed: 3.3.0 failed the lint check and was not published, this version has the same changes
@@ -163,17 +217,6 @@ Click for the widget source.
 ### 3.2.0 (2026-11-19)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (GermanBluefox) Added the message "help": a description of the states for AI agents (e.g. pi-agent), and common.supportedMessages.help
-
-### 3.1.0 (2026-10-26)
-* (GermanBluefox) Use /playlists/{id}/items instead of the removed /tracks endpoint (Spotify API change Feb 2026); 403 on single playlists no longer sets the instance to error (#630)
-* (GermanBluefox) Handle expired/revoked refresh tokens (`invalid_grant`, Spotify limits refresh tokens to 6 months since July 2026): the token is discarded, polling stops and the user is asked to authorize again instead of retrying the refresh (#588)
-* (GermanBluefox) State roles corrected according to the ioBroker role definitions (e.g. `text`, `indicator`, `json` instead of `value`), existing objects are updated on start (#628)
-* (GermanBluefox) Podcast episodes are shown in the player states (episode as track, show as album, publisher as artist); `player.playUri` also accepts single track or episode URIs like `spotify:episode:...` (#260)
-* (GermanBluefox) Timers and waits use the adapter methods (`this.setTimeout`, `this.delay`), so they are cleaned up when the adapter stops
-
-### 3.0.1 (2026-06-21)
-- (mcm1957) Linter issues fixed blocking release process
-- (mcm1957) Dependencies have been updated
 
 ## License
 The MIT License (MIT)

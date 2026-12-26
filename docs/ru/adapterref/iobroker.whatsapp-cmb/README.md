@@ -3,12 +3,12 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.whatsapp-cmb/README.md
 title: ioBroker.whatsapp-cmb
-hash: p1uoOf8Ped3iQt9DWuJEsFehO449X+1sww2jj/JWI5I=
+hash: nfKgIpbs1coIwSpqEBlm8uELyDmigmnH0XB0YNNEf2s=
 ---
 ![Логотип](../../../en/adapterref/iobroker.whatsapp-cmb/admin/whatsapp-cmb.png)
 
 ![Количество установок](https://iobroker.live/badges/whatsapp-cmb-stable.svg)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.whatsapp-cmb.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.whatsapp-cmb.svg)
 ![Тестирование и выпуск](https://github.com/ioBroker/ioBroker.whatsapp-cmb/workflows/Test%20and%20Release/badge.svg)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/whatsapp-cmb/svg-badge.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.whatsapp-cmb.svg)
@@ -57,12 +57,23 @@ sendTo('whatsapp-cmb.0', 'send', {
 
 Если вы хотите отправлять эмодзи, пожалуйста, обратитесь к ссылке <https://www.callmebot.com/uncategorized/how-to-use-emoticos-with-the-api/>
 
-<!--
-	Placeholder for the next version (at the beginning of the line):
-	### **WORK IN PROGRESS**
--->
-
 ## Changelog
+<!--
+    Placeholder for the next version (at the beginning of the line):
+    ### **WORK IN PROGRESS**
+-->
+### 1.2.2 (2026-12-13)
+- (@GermanBluefox) The API key is stored encrypted and hidden from other adapters (`encryptedNative`, `protectedNative`); a key stored in plain text by an older version is encrypted at the first start. It is no longer written into the debug log, and the settings show it as a password field
+- (@GermanBluefox) Corrected and completed the translations of the Blockly block (the recipient was called "user name" in several languages; Ukrainian and Chinese were missing)
+- (@GermanBluefox) Updated admin dependency to >= 7.6.20
+
+### 1.2.1 (2026-12-11)
+- (bluefox) Updated admin dependency to >= 7.6.17 (#290)
+- (bluefox) Added an update notice for users coming from 0.x (#290)
+
+### 1.2.0 (2026-11-23)
+- (bluefox) Added the standard commands of the shared catalog: message.send (`send` also takes `recipient` and answers `ok` and `sent` besides `result`), message.getRecipients (`getRecipients`: the phone number of the settings); `send` without API key and unknown commands are answered with an error, a network error as text
+
 ### 1.1.0 (2026-11-19)
 - (bluefox) Added the message `help`: a description of all messages for AI agents (e.g. pi-agent), and `common.supportedMessages.help`
 
@@ -73,16 +84,6 @@ sendTo('whatsapp-cmb.0', 'send', {
 - (bluefox) Replaced the deprecated `request` package with `axios`
 - (bluefox) The Blockly block was migrated to TypeScript and works again with the current Blockly editor
 - (bluefox) Blockly: an empty message no longer breaks the script, the log shows the phone number value
-
-### 0.3.0 (2024-05-25)
-* Important: Node.js 18 and js-controller 5.0.19 is required at least
-* (Sneak-L8) Treats all response codes other than 200 as errors
-
-### 0.2.3 (2022-08-29)
-* (Apollon77) Refer to website for current phone number
-
-### 0.2.2 (2022-03-27)
-* (Apollon77) Fix message encoding
 
 ## License
 MIT License

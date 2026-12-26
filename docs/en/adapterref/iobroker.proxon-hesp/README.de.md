@@ -136,7 +136,7 @@ Quellen und Danksagung: siehe [NOTICE.md](/#/docs/adapterref/iobroker.proxon-hes
 
 ## Changelog
 
-### **WORK IN PROGRESS**
+### 0.7.0 (2026-12-14)
 
 - Fühlernamen T1 (Zuluft) und T10 (Kondensator) bleiben wie bisher: Der Tausch in der Entwicklungsversion 0.7.0 war falsch. Das zentrale Bedienelement zeigt Element 0 von Register 951 (0x022D) als T1 Zuluft und Element 8 (0x0194) als T10 Kondensator an (an zwei Anlagen geprüft). Installationen, bei denen der Tausch schon gelaufen ist, werden einmalig zurückgetauscht
 - `fans.levelActual` wird jetzt aus den Bits 3–6 von 0x0208 gelesen statt über eine Liste vollständiger Statuswörter. Bisher blieb der Wert während der Abtauung und bei einer vom zentralen Bedienelement angeforderten Absenkung leer (an drei Anlagen bestätigt)

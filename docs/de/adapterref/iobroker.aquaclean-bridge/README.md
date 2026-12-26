@@ -456,6 +456,11 @@ mit Ihrem Gerät kann die Herstellergarantie und die Servicebedingungen Ihres In
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (barloew) Update @2colors/esphome-native-api to 1.3.8, which no longer drops the connection on unknown messages.
+- (barloew) Update cross-spawn to 7.1.2 (security fix).
+
 ### 0.1.6 (2026-12-03)
 
 - (barloew) Release workflow back to the ioBroker standard: releases are triggered by a version tag, and the adapter tests run on macOS again.

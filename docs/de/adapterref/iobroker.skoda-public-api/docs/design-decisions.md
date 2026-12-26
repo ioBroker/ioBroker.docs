@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.skoda-public-api/docs/design-decisions.md
 title: Entwurfsentscheidungen - ioBroker.skoda-public-api
-hash: zbOYITM5qc76UqmWFgiFLBqwUMAp1CIb9vohzqL8ibM=
+hash: 4Vku//880AMzJb+8epWDSG3v3ViufQFTWN470afnH7o=
 ---
 # Entwurfsentscheidungen – ioBroker.skoda-public-api
 
@@ -14,21 +14,25 @@ Dieses Dokument hält die geltenden Produkt- und Architekturentscheidungen fest.
 
 Quelle: <https://public.api.connect.skoda-auto.cz/docs> , eingecheckte Spec unter `spec/skoda-openapi.json` (`info.version: v0`).
 
-| Größe                   | Wert                                                                        |
-| ----------------------- | --------------------------------------------------------------------------- |
-| A;                      | Statiker `X-API-Key`, erzeugt in der MyŠkoda-App (ab v8.16)                 |
-| Key-Gültigkeit          | begrenzt, Ablauf nur über Header `X-API-Key-Expires-At` sichtbar            |
-| Tastenbelegung          | an die bei der Erstellung ausgewählten VINs                                 |
-| Basis-URL               | `https://public.api.connect.skoda-auto.cz/api/v1`                           |
-| Lese-Endpunkte          | genau einer: `GET /vehicles/{vin}` (optional `?include=`)                   |
-| Schreib-Endpunkte       | 8 POSTs für Start/Stop plus 3 PUTs für Ladelimit, Lademodus und Ladeprofile |
-| Ratenbegrenzung         | **20 Anfragen/Stunde pro VIN**                                              |
-| Quotenverbrauch         | alle Antworten **außer** 401, 403, 429                                      |
-| Rückmeldung auf Befehle | `202 Accepted`, **kein Operation-Status-Endpunkt**                          |
-| Fahrzeugliste           | **existiert nicht** – VIN muss manuell konfiguriert werden                  |
-| Push/Webhooks           | keine                                                                       |
+| Größe                   | Wert                                                                                   |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| A;                      | Statiker `X-API-Key`, erzeugt in der MyŠkoda-App (ab v8.16)                            |
+| Key-Gültigkeit          | begrenzt, Ablauf nur über Header `X-API-Key-Expires-At` sichtbar                       |
+| Tastenbelegung          | an die bei der Erstellung ausgewählten VINs                                            |
+| Basis-URL               | `https://public.api.connect.skoda-auto.cz/api/v1`                                      |
+| Lese-Endpunkte          | genau einer: `GET /vehicles/{vin}` (optional `?include=`)                              |
+| Schreib-Endpunkte       | 8 POSTs für Start/Stop plus 4 PUTs für Ladelimit, Lademodus, Ladestrom und Ladeprofile |
+| Ratenbegrenzung         | **20 Anfragen/Stunde pro VIN**                                                         |
+| Quotenverbrauch         | alle Antworten **außer** 401, 403, 429                                                 |
+| Rückmeldung auf Befehle | `202 Accepted`, **kein Operation-Status-Endpunkt**                                     |
+| Fahrzeugliste           | **existiert nicht** – VIN muss manuell konfiguriert werden                             |
+| Push/Webhooks           | keine                                                                                  |
 
-Nicht in der API enthalten und daher unmöglich: Ver-/Entriegeln, Hupe/Lichthupe, Setzen eines beliebigen Ladestroms in Ampere und automatische Schlüsselrotation. Ziel-SoC, Lademodus und vollständige Ladeprofile sind als Schreib-States verfügbar. In einem Ladeprofil kann `maxChargingCurrent` auf `REDUCED` Oder `MAXIMUM` gesetzt werden.
+Nicht in der API enthalten und daher unmöglich: Ver-/Entriegeln, Hupe/Lichthupe,
+Setzen eines beliebigen Ladestroms in Ampere und automatische Key-Rotation. Ziel-SoC,
+Lademodus, AC-Ladestrom und vollständige Ladeprofile sind als Schreib-Datenpunkte verfügbar.
+Für den AC-Ladestrom meldet das Fahrzeug die unterstützte Eingabeform. In einem
+Ladeprofil kann `maxChargingCurrent` auf `REDUCED` oder `MAXIMUM` gesetzt werden.
 
 ## Entscheidungen
 
@@ -42,7 +46,12 @@ npm-Paket `iobroker.skoda-public-api`. Bindestrich statt Unterstrich (Konvention
 
 ### E3 — Anwendungsfälle
 
-Überwachung/VIS, Vorklimatisierung, zeit-/preisgesteuertes Laden, sowie **eingeschränktes PV-Überschussladen** per Bang-Bang. **Bekannte Einschränkung:** Ohne Strommodulation (API kann sie nicht) ist Überschussladen nur sinnvoll, wenn der AC-Ladestrom in der MyŠkoda-App aktiviert ist `REDUCED` (z. B. 10 A ≈ 2,3 kW einphasig) steht. Die Wallbox (Bosch) hängt an einem fremden Lademanagement und scheidet als Regelorgan aus.
+Monitoring/VIS, Vorklimatisierung, zeit-/preisgesteuertes Laden, sowie
+**eingeschränktes PV-Überschussladen** per Bang-Bang.
+**Bekannte Einschränkung:** Für die Ein/Aus-Regelung muss der feste AC-Ladestrom
+zum verfügbaren Überschuss passen. Der Ladestrom lässt sich je nach Fahrzeug
+über den Adapter, die MyŠkoda-App oder ein Ladeprofil einstellen. Die Wallbox (Bosch) hängt an
+einem fremden Lademanagement und scheidet als Regelorgan aus.
 
 ### E4 – Regellogik lebt außerhalb des Adapters
 
@@ -120,7 +129,7 @@ Kernregel: ** `5xx` verbraucht Quota** → höchstens **ein** Wiederholungsversu
 mit Jitter, und nur oberhalb der Befehlsreserve. Beide `429` sind gratis → dort
 geduldig sein. Ist `Retry-After` länger als die Rest-TTL, Befehl sofort als
 `EXPIRED` verwerfen.
-**Befehls-States entstehen aus derselben Fähigkeitserkennung wie die Lese-States:**
+**Befehls-Datenpunkte entstehen aus derselben Fähigkeitserkennung wie die Lese-Datenpunkte:**
 Fehlt `auxiliaryHeating` in der Antwort, wird kein `auxiliaryHeating.start` angelegt.
 
 ### E16 – Listen: ID-basiert auf Profilebene, JSON darunter

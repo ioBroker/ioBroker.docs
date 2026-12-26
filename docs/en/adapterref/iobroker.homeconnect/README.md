@@ -503,7 +503,7 @@ Questions, bug reports and ideas: [github.com/iobroker-community-adapters/ioBrok
 - (krobipd) Fixed: the object database no longer grows with every value change (#387), and the start stays within the Home Connect request limits (#327, #58)
 - (krobipd) New: diagnostics report on the Expert tab, with a 'Report a device' issue form for it
 
-### 1.6.1 (2026-05-12)
+### 1.6.1 (2026-05-12) — stable
 
 - (TA2k) Login/Refresh flow improved
 

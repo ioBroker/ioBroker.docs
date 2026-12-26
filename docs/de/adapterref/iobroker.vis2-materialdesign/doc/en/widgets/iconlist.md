@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/iconlist.md
 title: Symbolliste
-hash: mH3FIBA+wFwJwh6vJqy8r9fJnZIkP9IUirtFGMR0pBc=
+hash: BtyyoU1aQWemE2e8Y7+HhCqocBNWyvwtY0wwxa0VhUw=
 ---
 # Symbolliste
 
@@ -59,6 +59,16 @@ Das **Layout der Listenelementgruppe** enthält **das Layout** (`standard`, `car
 Icons akzeptieren Material Design-Iconnamen und Bildquellen.
 
 Mit dem `JSON string` Die Methode speichert im Zustand ein Array von Objekten, deren Schlüssel sich von den Feldern des Editors unterscheiden: `objectId`, `text`, `subText`, `image`, `imageColor`, `imageActive`, `imageActiveColor`, `background`, `buttonBackgroundColor`, `buttonBackgroundActiveColor`, `buttonStateValue`, `buttonToggleValueTrue`, `buttonToggleValueFalse`, `buttonNavView`, `buttonLink`; `listType`, `minWidth`, `usePercentOfRow`, `readOnly`, `showValueLabel`, `valueAppendix`, `statusBarColor`, `statusBarColorActive`, `statusBarText`, `statusBarTextActive`, `lockEnabled`, `visibilityOid`, `visibilityCondition` Und `visibilityConditionValue` Die Einträge werden wie im Editor benannt. Einträge über 100 werden abgeschnitten.
+
+**Voreinstellungen** (siehe [Eine Voreinstellung verwenden](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** - zurück zu den Voreinstellungen: Symbol über dem Text, ohne Rahmen.
+- **Karten** - jeder Eintrag auf einer eigenen Karte.
+- **Umrandet** - jeder Eintrag in einem dünnen Rahmen.
+- **Symbol neben Text** - Symbol links, Text rechts; benötigt breitere Einträge.
+- **Große Symbole** - Symbole mit 36 px.
+
+Solange keine Zeile eine eigene Bezeichnung hat, zeigt die Vorschau drei Beispielzeilen. Eine Liste aus JSON zeigt an, was der Datenpunkt enthält.
 
 ## Nur lesend, gesperrt und PIN-geschützt
 

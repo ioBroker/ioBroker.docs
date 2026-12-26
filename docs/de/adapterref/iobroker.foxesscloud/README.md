@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.foxesscloud/README.md
 title: ioBroker-Adapter für FoxESS Cloud
-hash: V3DRWHFfUk1nFNSfRLMx7bLJQimOvNVMu56f9T++3Ek=
+hash: G3NNItEiSJqZdbc1/wvlknEUcd7q3sJdjcj8E5JnWq4=
 ---
 ![Logo](../../../en/adapterref/iobroker.foxesscloud/admin/foxesscloud-logo.png)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/foxesscloud-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/foxesscloud-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/foxesscloud-stable.svg)
 ![NPM-Version](https://nodei.co/npm/iobroker.foxesscloud.svg?style=shields&data=v,u,d&color=orange)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.foxesscloud.svg)
-![GEMEINSCHAFT](https://img.shields.io/badge/community%20-ioBroker%20|%20forum-blue.svg)
-![WARTUNGSKRAFT](https://img.shields.io/badge/maintainer-skvarel%20@%20inventwo-yellowgreen.svg)
+![COMMUNITY](https://img.shields.io/badge/community%20-ioBroker%20|%20forum-blue.svg)
+![MAINTAINER](https://img.shields.io/badge/maintainer-skvarel%20@%20inventwo-yellowgreen.svg)
 ![KI](https://img.shields.io/badge/ai%20assisted-cursor-blue.svg)
 ![PayPal-Spende](https://img.shields.io/badge/paypal-donate%20|%20spenden-green.svg)
 
@@ -34,37 +34,37 @@ Ruft Daten von der FoxESS Cloud API für Solarwechselrichter (z. B. für Enpal-S
 
 ### Leistungswerte
 
-- ** `pvPower` ** Aktuelle PV-Stromerzeugung (kW)
-- ** `pv1Power`…`pv24Power` ** : Leistungen einzelner PV-Strings (kW) – es werden nur die im Gerät vorhandenen Strings automatisch erstellt
-- ** `generationPower` ** Gesamtleistung (kW)
-- ** `load` ** Aktuelle Last/Leistungsaufnahme (kW)
-- ** `gridConsumption` ** : Aus dem Netz importierte Leistung (kW)
-- ** `feedinPower` ** : Ins Netz eingespeiste Leistung (kW)
+- ** `pvPower` **: Aktuelle PV-Erzeugungsleistung (kW)
+- ** `pv1Power` … `pv24Power` **: Einzelne PV-String-Leistungen (kW) - nur Strings, die am Gerät vorhanden sind, werden automatisch angelegt
+- ** `generationPower` **: Gesamte Erzeugungs-/Ausgangsleistung (kW)
+- ** `load` **: Aktuelle Last-/Verbrauchsleistung (kW)
+- ** `gridConsumption` **: Aus dem Netz bezogene Leistung (kW)
+- ** `feedinPower` **: In das Netz eingespeiste Leistung (kW)
 
 ### Batterie
 
-- ** `soc` ** : Ladezustand der Batterie (%)
-- ** `batCharge` ** Batterieladeleistung (kW)
-- ** `batDischarge` ** Batterieentladeleistung (kW)
-- ** `batTemperature` ** Batterietemperatur (°C) – wird automatisch erstellt, wenn das Gerät einen Wert meldet
+- ** `soc` **: Ladezustand der Batterie (%)
+- ** `batCharge` **: Ladeleistung der Batterie (kW)
+- ** `batDischarge` **: Entladeleistung der Batterie (kW)
+- ** `batTemperature` **: Batterietemperatur (°C) - wird automatisch angelegt, wenn das Gerät einen Wert meldet
 
 ### Temperatur & Status
 
-- ** `invTemperature` ** Interne Temperatur des Wechselrichters (°C) – wird automatisch erstellt, sobald das Gerät einen Wert meldet; Warnungen im Protokoll bei ≥ 65 °C und ≥ 80 °C
-- ** `runningState` ** Aktueller Betriebszustand des Wechselrichters (String)
+- ** `invTemperature` **: Interne Temperatur des Wechselrichters (°C) - wird automatisch angelegt, wenn das Gerät einen Wert meldet; warnt im Log bei ≥ 65 °C und ≥ 80 °C
+- ** `runningState` **: Aktueller Betriebszustand des Wechselrichters (String)
 
 ### Verbindungsstatus
 
-- ** `info.connection` ** Verbindungsstatus
+- ** `info.connection` **: Verbindungsstatus
 
 ### Energieberichterstattung (optional)
 
 Wenn diese Option im Tab _„Berichterstellung“_ aktiviert ist, leitet der Adapter die Periodensummen aus den von der API zurückgegebenen kumulierten Werten über die gesamte Lebensdauer ab:
 
-- ** `report.day.*` ** Heutige Stromerzeugung, Einspeisung und Netzverbrauch (kWh)
-- ** `report.week.*` ** Gesamtverbrauch dieser Woche (kWh)
-- ** `report.month.*` ** Gesamtverbrauch dieses Monats (kWh)
-- ** `report.year.*` ** Gesamtverbrauch dieses Jahres (kWh)
+- ** `report.day.*` **: Heutige Erzeugung, Einspeisung, Netzbezug, PV-Energie, Batterieladung/-entladung und Lastverbrauch (kWh)
+- ** `report.week.*` **: Summen dieser Woche (kWh)
+- ** `report.month.*` **: Summen dieses Monats (kWh)
+- ** `report.year.*` **: Summen dieses Jahres (kWh)
 
 ### PV-Leistungs-JSON-Statistiken (optional)
 
@@ -111,18 +111,17 @@ Der Adapter erzeugt die folgenden Datenpunkte:
 
 ### Energieberichterstattung (sofern im Reiter _„Berichterstattung_ “ aktiviert)
 
-- `foxesscloud.0.report.day.generation` Heutige PV-Erzeugung (kWh)
-- `foxesscloud.0.report.day.feedin` - Heutige Einspeiseleistung (kWh)
-- `foxesscloud.0.report.day.gridConsumption` - Heutiger Netzverbrauch (kWh)
-- `foxesscloud.0.report.week.generation` - PV-Erzeugung dieser Woche (kWh)
-- `foxesscloud.0.report.week.feedin` - Einspeiseleistung dieser Woche (kWh)
-- `foxesscloud.0.report.week.gridConsumption` - Stromnetzverbrauch dieser Woche (kWh)
-- `foxesscloud.0.report.month.generation` - PV-Erzeugung dieses Monats (kWh)
-- `foxesscloud.0.report.month.feedin` - Einspeisevergütung dieses Monats (kWh)
-- `foxesscloud.0.report.month.gridConsumption` - Netzstromverbrauch diesen Monat (kWh)
-- `foxesscloud.0.report.year.generation` - PV-Erzeugung dieses Jahres (kWh)
-- `foxesscloud.0.report.year.feedin` - Die diesjährige Einspeisevergütung (kWh)
-- `foxesscloud.0.report.year.gridConsumption` - Stromverbrauch in diesem Jahr (kWh)
+Für jede Periode `day`, `week`, `month` und `year` (angezeigt für `day`):
+
+- `foxesscloud.0.report.day.generation` - Wechselrichterausgang (AC) heute (kWh)
+- `foxesscloud.0.report.day.feedin` - Heutige Einspeiseenergie (kWh)
+- `foxesscloud.0.report.day.gridConsumption` - Heutiger Netzbezug (kWh)
+- `foxesscloud.0.report.day.pvEnergy` - PV-Energie heute inkl. Batterieladung (kWh, wird angelegt, wenn vom Gerät gemeldet)
+- `foxesscloud.0.report.day.batCharge` - Batterieladeenergie heute (kWh, wird angelegt, wenn vom Gerät gemeldet)
+- `foxesscloud.0.report.day.batDischarge` - Batterieentladeenergie heute (kWh, wird angelegt, wenn vom Gerät gemeldet)
+- `foxesscloud.0.report.day.load` - Lastverbrauch heute (kWh, wird angelegt, wenn vom Gerät gemeldet)
+
+Details finden Sie unter [Energy Reporting](#energy-reporting).
 
 ### PV-Leistungs-JSON-Statistiken (falls auf der Registerkarte _„Statistiken_ “ aktiviert)
 
@@ -170,14 +169,14 @@ Die JSON-Tabellen enthalten Energiedaten mit folgender Struktur:
 
 ```json
 [
-  {"date": "Monday", "value": "1.904", "price": "0.58"},
-  {"date": "Tuesday", "value": "4.653", "price": "1.42"},
-   {"date": "Wednesday", "value": "0.417", "price": "0.13"},
-   {"date": "Thursday", "value": "0", "price": "0"},
-   {"date": "Friday", "value": "0", "price": "0"},
-   {"date": "Saturday", "value": "0", "price": "0"},
-   {"date": "Sunday", "value": "0", "price": "0"},
-  {"date": "Total", "value": "6.843", "price": "2.09"}
+	{ "date": "Monday", "value": "1.904", "price": "0.58" },
+	{ "date": "Tuesday", "value": "4.653", "price": "1.42" },
+	{ "date": "Wednesday", "value": "0.417", "price": "0.13" },
+	{ "date": "Thursday", "value": "0", "price": "0" },
+	{ "date": "Friday", "value": "0", "price": "0" },
+	{ "date": "Saturday", "value": "0", "price": "0" },
+	{ "date": "Sunday", "value": "0", "price": "0" },
+	{ "date": "Total", "value": "6.843", "price": "2.09" }
 ]
 ```
 
@@ -214,32 +213,41 @@ Wenn _die Energieberichterstattung_ im Tab **„Berichterstattung“** aktiviert
 
 ### So funktioniert es
 
-Bei jeder Abfrage liest der Adapter drei Lebensdauerwerte von der API:
+Bei jeder Abfrage liest der Adapter die folgenden lebenslangen Werte aus der API:
 
-- `generation` — Gesamtenergieerzeugung seit der Installation (kWh)
-- `feedin` — Gesamtenergie, die seit der Installation ins Netz eingespeist wurde (kWh)
-- `gridConsumption` — Gesamtenergieverbrauch aus dem Netz seit der Installation (kWh)
+| API-Variable           | Zustand melden    | Beschreibung                                                                                  |
+| ---------------------- | ----------------- | --------------------------------------------------------------------------------------------- |
+| `generation`           | `generation`      | Vom Wechselrichter abgegebene Energie (AC-Ausgang) seit der Installation                      |
+| `feedin`               | `feedin`          | Seit der Installation in das Netz eingespeiste Energie                                        |
+| `gridConsumption`      | `gridConsumption` | Seit der Installation aus dem Netz bezogene Energie                                           |
+| `PVEnergyTotal`        | `pvEnergy`        | Gesamte erzeugte PV-Energie, **einschließlich der PV-Energie, die die Batterie über DC lädt** |
+| `chargeEnergyToTal`    | `batCharge`       | In die Batterie geladene Energie                                                              |
+| `dischargeEnergyToTal` | `batDischarge`    | Aus der Batterie entladene Energie                                                            |
+| `loads`                | `load`            | Von den Verbrauchern (Hausverbrauch) aufgenommene Energie                                     |
+
+Die letzten vier Zustände (`pvEnergy`, `batCharge`, `batDischarge`, `load`) werden nur angelegt, wenn Ihr Gerät den entsprechenden Wert meldet (zum Beispiel fehlen Batteriewerte bei Wechselrichtern ohne Batterie).
+
+> **Hinweis:** Bei Hybrid-Wechselrichtern mit Batterie ist `generation` niedriger als die in der FoxESS-App angezeigte PV-Erzeugung, weil PV-Energie, die die Batterie direkt (DC) lädt, nicht Teil des AC-Ausgangs des Wechselrichters ist. Verwenden Sie `pvEnergy`, wenn Sie denselben Wert wie in der FoxESS-App erhalten möchten.
 
 Zu Beginn jedes Zeitraums (neuer Tag / neue ISO-Woche / neuer Kalendermonat / neues Jahr) werden die aktuellen Lebensdauerwerte als Basiswert gespeichert. Der gemeldete Statuswert ist immer `current lifetime value − baseline` Die
 
-Die Ausgangswerte werden beibehalten in `report._baselines` damit sie Neustarts des Adapters überstehen.
+Die Basiswerte werden in `report._baselines` gespeichert, damit sie Neustarts des Adapters überdauern. Bei einer Variable, die zum ersten Mal gemeldet wird (zum Beispiel nach einem Update des Adapters), beginnt der Basiswert mit dem ersten Messwert, sodass die Werte des aktuellen Tages / der aktuellen Woche / des aktuellen Monats / des aktuellen Jahres unvollständig sind, bis die nächste Periode beginnt.
 
 ### Bericht Staaten
 
-| Zustand                                      | Beschreibung                                 |
-| -------------------------------------------- | -------------------------------------------- |
-| `foxesscloud.0.report.day.generation`        | PV-Erzeugung heute (kWh)                     |
-| `foxesscloud.0.report.day.feedin`            | Heute ins Netz eingespeiste Energie (kWh)    |
-| `foxesscloud.0.report.day.gridConsumption`   | Heute aus dem Netz verbrauchte Energie (kWh) |
-| `foxesscloud.0.report.week.generation`       | PV-Erzeugung in dieser ISO-Woche (kWh)       |
-| `foxesscloud.0.report.week.feedin`           | Einspeiseleistung in dieser ISO-Woche (kWh)  |
-| `foxesscloud.0.report.week.gridConsumption`  | Netzverbrauch in dieser ISO-Woche (kWh)      |
-| `foxesscloud.0.report.month.generation`      | PV-Erzeugung diesen Monat (kWh)              |
-| `foxesscloud.0.report.month.feedin`          | Einspeisemenge diesen Monat (kWh)            |
-| `foxesscloud.0.report.month.gridConsumption` | Netzverbrauch diesen Monat (kWh)             |
-| `foxesscloud.0.report.year.generation`       | PV-Erzeugung in diesem Jahr (kWh)            |
-| `foxesscloud.0.report.year.feedin`           | Einspeisemenge in diesem Jahr (kWh)          |
-| `foxesscloud.0.report.year.gridConsumption`  | Netzverbrauch in diesem Jahr (kWh)           |
+Jeder Zustand existiert für die Perioden `day`, `week` (ISO-Woche), `month` und `year`. Beispiel für `day`:
+
+| Zustand                                    | Beschreibung                                         |
+| ------------------------------------------ | ---------------------------------------------------- |
+| `foxesscloud.0.report.day.generation`      | Wechselrichterausgang heute (kWh)                    |
+| `foxesscloud.0.report.day.feedin`          | Heute ins Netz eingespeiste Energie (kWh)            |
+| `foxesscloud.0.report.day.gridConsumption` | Heute aus dem Netz verbrauchte Energie (kWh)         |
+| `foxesscloud.0.report.day.pvEnergy`        | PV-Energie heute erzeugt, inkl. Batterieladung (kWh) |
+| `foxesscloud.0.report.day.batCharge`       | Batterieladeenergie heute (kWh)                      |
+| `foxesscloud.0.report.day.batDischarge`    | Batterieentladeenergie heute (kWh)                   |
+| `foxesscloud.0.report.day.load`            | Lastverbrauch heute (kWh)                            |
+
+Dieselben Zustände sind unter `report.week.*`, `report.month.*` und `report.year.*` verfügbar.
 
 ## Datenschutz und Datenverarbeitung
 
@@ -247,23 +255,29 @@ Die Ausgangswerte werden beibehalten in `report._baselines` damit sie Neustarts 
 - Ihr API-Token wird verschlüsselt in der ioBroker-Datenbank gespeichert.
 
 ## Changelog
+
 <!--
 	### **WORK IN PROGRESS**
 -->
+### 0.8.1 (2026-12-21)
+
+- (skvarel) Raised the minimum js-controller requirement to 7.0.7
+
+### 0.8.0 (2026-12-21)
+
+- (skvarel) Created missing parent channel objects for `report`, `report.day|week|month|year` and `pvPowerJSON` so the admin health check no longer reports missing folders
+
+### 0.7.0 (2026-12-14)
+
+- (skvarel) Added PV energy (including DC battery charging), battery charge/discharge energy and load consumption to the energy reporting (`report.<period>.pvEnergy|batCharge|batDischarge|load`)
+
 ### 0.6.7 (2026-10-09)
+
 - (skvarel) Fixed repository checker warnings W5605 (outdated i18n keys) and updated @iobroker/testing to 6.3.0
 
 ### 0.6.6 (2026-10-08)
+
 - (skvarel) Updated API key instructions to FoxCloud OpenPlatform (developer-eu.foxesscloud.com) in README and admin UI, including a help box and portal link
-
-### 0.6.5 (2026-08-20)
-- (skvarel) Fixed repository checker warnings W9008 by aligning .gitignore with tracked test, .env.example and .vscode/settings.json files
-
-### 0.6.4 (2026-06-10)
-- (skvarel) Added meta object types for adapter and instance namespace
-
-### 0.6.3 (2026-06-05)
-- (skvarel) Fixed repository checker error E0036
 
 ## License
 

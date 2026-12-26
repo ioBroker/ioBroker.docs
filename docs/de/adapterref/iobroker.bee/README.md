@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.bee/README.md
 title: ioBroker.bee
-hash: 0U4sZZAUrRPnm1XtemNnZV9bw03gNOXzOLkQbQcKRXQ=
+hash: jNmNOoV6525qxTDYneg9rWIe0I1NlSnro29M197vvGg=
 ---
 ![Logo](../../../en/adapterref/iobroker.bee/admin/bee.svg)
 
@@ -103,6 +103,14 @@ Aus der Gerätedetailansicht können Fachkräfte (Berechtigung `operate`) Instan
 - Logdateien: Der Agent listet die Dateien in den Verzeichnissen der Dateitransporte von `iobroker.json` auf (`iobroker-data/iobroker.json`, so ermittelt, wie js-controller sie ermittelt; ohne Dateitransport `log` unterhalb des ioBroker-Verzeichnisses; nur `*.log` und `*.gz`, keine symbolischen Links wie `iobroker.current.log`), und lädt auf Anfrage eine davon auf seinen eigenen Server hoch, mit gzip komprimiert (eine `.gz`-Datei unverändert), mit dem Einmal-Ticket der Anfrage und höchstens 50 MB komprimiert. Die Upload-URL muss zum Server des Enrollments oder zum Broker gehören. Das funktioniert auch während eines Jobs, jeweils ein Upload gleichzeitig.
 - Konfiguration einer Instanz (Befehl `config`, seit 0.12.0): für Verbindungen, bei denen der Admin zu langsam ist. Das Portal liest das Instanzobjekt einmal (ohne `ts`, `from` und `user`) und behält es; die Person bearbeitet es dort, und nur die Änderungen kommen zurück, jede mit dem Wert, den das Portal gesehen hat. Der Agent verweigert alle, wenn einer dieser Werte nicht mehr dem entspricht, was auf dem Gerät steht, oder wenn eine Änderung außerhalb von `common` und `native` liegt oder den Namen, die Version oder den Ursprung der Instanz betrifft. Geheimnisse (`encryptedNative` und `protectedNative`, auch in Tabellen) verlassen das Gerät nie: Das Portal erhält eine Maske, die angibt, wo das Geheimnis liegt, und eine Maske, die zurückkommt, wird wieder zum gespeicherten Geheimnis, auch wenn ihre Zeile einer Tabelle verschoben wurde. Ein neuer Wert von `encryptedNative` wird mit dem Systemgeheimnis verschlüsselt, so wie es der Admin macht. Der Agent liest das Objekt über die Ansicht der Instanzen, da `getForeignObject` `protectedNative` auslässt und ein Schreiben dieser Ansicht die Geheimnisse löschen würde. js-controller startet die Instanz nach dem Schreiben neu. Die Einstellungen von `bee` selbst sind die Zustimmung des Eigentümers: Das Portal kann sie lesen, aber nie ändern. Lesen funktioniert auch während eines Jobs, Schreiben nicht; es wird jeweils nur ein Befehl ausgeführt.
 
+### Anbieter-Repository
+
+Seit 0.13.0. Wenn das Portal dies für die Gruppe des Systems aktiviert, trägt der Agent das Adapter-Repository des Anbieters in die Systemeinstellungen von ioBroker ein:
+
+- Es ist die erste Zeile der Repositories im Admin und aktiv. In `common.activeRepo` ist es die letzte, weil js-controller die aktiven Repositories in dieser Reihenfolge zusammenführt und die letzte gewinnt: Die Versionen des Anbieters haben Vorrang vor denen von stable und beta, Adapter, die nur dort vorhanden sind, bleiben sichtbar. Das erste aktive Repository entscheidet außerdem über automatische Upgrades von Adaptern, sodass diese unverändert bleiben.
+- Wenn jemand die Zeile verschiebt, löscht oder deaktiviert, setzt der Agent sie erneut, höchstens 20-mal pro Stunde und nicht während des Notfall-Stopps.
+- Eine Zeile, die der Eigentümer für dieselbe Adresse angelegt hat, wird verwendet und niemals gelöscht. Die Zeile des Agenten wird entfernt, wenn das Portal sie ausschaltet; war sie das einzige aktive Repository, wird stable aktiv.
+
 ### Langsame Verbindungen: häufig messen, selten senden
 
 Seit 0.12.0. Im Portal legt der Flottenmanager pro Asset fest, wie es verbunden ist (_Verbindungsart_: normal, Mobilfunk, Funk), und damit, wie oft der Agent jede Gruppe von Werten misst und wie oft er sie sendet; das Portal schlägt Werte je Art vor, und sie können geändert werden. Sie kommen mit dem Soll-Zustand. Ohne sie verhält sich der Agent wie bisher: ein Heartbeat im Intervall der Instanz (Reiter _Erweitert_), keine Messwerte.
@@ -186,10 +194,11 @@ npm test          # unit tests of planner, preflight and diff
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.13.0 (2026-12-21)
 
 - Offline update from a USB stick: the agent finds a signed folder of the fleet management (mounting the stick read-only if needed), copies what the system needs and runs the update from a local package source, also of Node.js and js-controller; over radio the stick releases the waiting profile
 - Updates of the operating system from a USB stick: the inventory reports the Debian packages, holds and apt sources (once, then only changes); the job installs the newer packages of the stick right after the backup with `apt-get full-upgrade` from the source of the stick alone, after a simulation (nothing is removed, nothing changes if a package is missing), and restarts the system after the job for a new kernel if the stick allows it
+- Vendor repository: if the portal switches it on for the group, the agent keeps the repository of the vendor as the first row of the repositories in admin, active and with priority over stable and beta, and removes it again when it is switched off
 
 ### 0.12.0 (2026-12-06)
 
@@ -219,10 +228,6 @@ npm test          # unit tests of planner, preflight and diff
 ### 0.7.0 (2026-11-28)
 
 - Fleet backup: once a day `iobroker backup`, encrypted on the device and uploaded straight into the storage of the fleet management, only when the configuration changed (hash of objects, `iobroker.json` and files, without states); a current fleet backup counts as backup outside the device for the Node.js update
-
-### 0.6.0 (2026-11-27)
-
-- Web interfaces in the network: a table of name and `IP:port` in the tab *Remote access*; the fleet management opens each device by its name in the browser, through the tunnel, and only the addresses of this table (private addresses or this system)
 
 ## License
 

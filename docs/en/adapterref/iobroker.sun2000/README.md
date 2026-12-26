@@ -35,10 +35,14 @@ Work in progress
 	### **WORK IN PROGRESS**
 	Add draft entries here while the next release is still being finalized.
 -->
-### **WORK IN PROGRESS**
+### 2.8.2 (2026-12-20)
+- (bolliy) fix: disable test mode in Sun2000 adapter configuration ([#313](https://github.com/bolliy/ioBroker.sun2000/issues/313))
+
+### 2.8.1 (2026-12-15)
 - (bolliy/claude) Added the `help` message: `sendTo('sun2000.0', 'help')` returns a description for AI agents and script authors (`collected` and `collected.sumDaily` states, surplus control, battery control, TOU windows, feed-in limit, how to act) with links to the wiki.
 - (bolliy) added inverter firmware/software version states in `.inverter.x.info`
 - (bolliy/claude) control: new state `.inverter.x.control.wakeUp`- a wake-up function attempts to wake up the inverter and the battery by performing an inverter reset. 
+- (bolliy) improve Modbus ID handling (Race Condition)
 
 ### 2.8.0 (2026-11-26)
 * (bolliy) add states for working status of battery packs ([#307](https://github.com/bolliy/ioBroker.sun2000/issues/307))
@@ -53,13 +57,6 @@ Work in progress
 
 ### 2.7.4 (2026-10-22)
 * (bolliy) enhance error messages for Modbus communication and improve error rate calculations
-
-### 2.7.3 (2026-10-06)
-* (bolliy) An incorrect bracket was used when converting the number to an array
-
-### 2.7.2 (2026-10-04)
-* (bolliy) fix: disabled the adapter install/update pop-up message
-* (bolliy) fix control.externalPower: prevent negative values
 
 ## License
 MIT License

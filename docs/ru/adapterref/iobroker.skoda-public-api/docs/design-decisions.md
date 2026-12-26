@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.skoda-public-api/docs/design-decisions.md
 title: Entwurfsentscheidungen - ioBroker.skoda-public-api
-hash: zbOYITM5qc76UqmWFgiFLBqwUMAp1CIb9vohzqL8ibM=
+hash: 4Vku//880AMzJb+8epWDSG3v3ViufQFTWN470afnH7o=
 ---
 # Entwurfsentscheidungen — ioBroker.skoda-public-api
 
@@ -14,21 +14,21 @@ hash: zbOYITM5qc76UqmWFgiFLBqwUMAp1CIb9vohzqL8ibM=
 
 Quelle: <https://public.api.connect.skoda-auto.cz/docs> , проверьте спецификацию `spec/skoda-openapi.json` (`info.version: v0`).
 
-| Eigenschaft               | Верт                                                                           |
-| ------------------------- | ------------------------------------------------------------------------------ |
-| Аутентификация            | статишер `X-API-Key`, добавление в приложение MyŠkoda (ab v8.16)               |
-| Key-Gültigkeit            | begrenzt, Ablauf nur через заголовок `X-API-Key-Expires-At` sichtbar           |
-| Key-Bindung               | an die bei der Erstellung ausgewählten VIN-коды                                |
-| Базовый URL               | `https://public.api.connect.skoda-auto.cz/api/v1`                              |
-| Lese-Endpunkte            | genau einer: `GET /vehicles/{vin}` (необязательный `?include=`)                |
-| Schreib-Endpunkte         | 8 POST для запуска/остановки плюс 3 PUT для Ladelimit, Lademodus и Ladeprofile |
-| Ограничение скорости      | **20 запросов/Stunde pro VIN**                                                 |
-| Quota-Verbrauch           | все ответы **далее** 401, 403, 429                                             |
-| Rückmeldung auf Befehle   | `202 Accepted`, **ключ Операция-Статус-Конечная точка**                        |
-| Список автомобилей        | **существует нет** — VIN должен быть вручную настроен                          |
-| Push-уведомления/веб-хуки | кеине                                                                          |
+| Eigenschaft               | Верт                                                                                                                         |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Аутентификация            | статишер `X-API-Key`, добавление в приложение MyŠkoda (ab v8.16)                                                             |
+| Key-Gültigkeit            | begrenzt, Ablauf nur через заголовок `X-API-Key-Expires-At` sichtbar                                                         |
+| Key-Bindung               | an die bei der Erstellung ausgewählten VIN-коды                                                                              |
+| Базовый URL               | `https://public.api.connect.skoda-auto.cz/api/v1`                                                                            |
+| Lese-Endpunkte            | genau einer: `GET /vehicles/{vin}` (необязательный `?include=`)                                                              |
+| Schreib-Endpunkte         | 8 POST-запросов для старта/остановки и 4 PUT-запроса для лимита заряда, режима зарядки, силы тока зарядки и профилей зарядки |
+| Ограничение скорости      | **20 запросов/Stunde pro VIN**                                                                                               |
+| Quota-Verbrauch           | все ответы **далее** 401, 403, 429                                                                                           |
+| Rückmeldung auf Befehle   | `202 Accepted`, **ключ Операция-Статус-Конечная точка**                                                                      |
+| Список автомобилей        | **существует нет** — VIN должен быть вручную настроен                                                                        |
+| Push-уведомления/веб-хуки | кеине                                                                                                                        |
 
-Ничего в API не включено и не работает: Ver-/Entriegeln, Hupe/Lichthupe, Setzen eines beliebigen Ladestroms in Ampere und auto-Key-Rotation. Ziel-SoC, Lademodus und vollständige Ladeprofile с использованием Schreib-States verfügbar. In einem Ladeprofil канн `maxChargingCurrent` ауф `REDUCED` Одер `MAXIMUM` gesetzt werden.
+Не входит в API и поэтому невозможно: блокировка/разблокировка, сигнал и дальний свет, установка произвольной силы тока зарядки в амперах и автоматическая ротация ключей. Целевой SoC, режим зарядки, сила тока переменного тока и полные профили зарядки доступны как состояния для записи. Для силы тока переменного тока автомобиль сообщает поддерживаемый формат ввода. В профиле зарядки `maxChargingCurrent` может быть установлен на `REDUCED` или `MAXIMUM`.
 
 ## Entscheidungen
 
@@ -42,7 +42,7 @@ npm-Paket `iobroker.skoda-public-api`. Bindestrich statt Unterstrich (Конве
 
 ### E3 — Anwendungsfälle
 
-Мониторинг/ВИС, условия эксплуатации, время/предварительные нагрузки, sowie **eingeschränktes PV-Überschussladen** per Bang-Bang. **Bekannte Einschränkung:** Ohne Strommodulation (API kann sie nicht) ist Überschussladen nur sinnvoll, wenn der AC-Ladestrom в MyŠkoda-App auf `REDUCED` (з. Б. 10 А ≈ 2,3 кВт einphasig) steht. Настенная коробка (Bosch) имеет свободный доступ к Lademanagement и Scheidet als Regelorgan aus.
+Мониторинг/VIS, предварительный кондиционирование, зарядка по времени и по тарифу, а также **ограниченное использование излишков солнечной энергии (PV)** по принципу bang-bang. **Известное ограничение:** для регулировки включения/выключения фиксированная сила тока переменного тока должна соответствовать доступному излишку. Силу тока зарядки можно задать в зависимости от автомобиля через адаптер, приложение MyŠkoda или профиль зарядки. Wallbox (Bosch) подключен к чужому менеджменту зарядки и не может использоваться как регулирующее устройство.
 
 ### E4 — Regellogik оставил адаптеры
 
@@ -115,13 +115,7 @@ Der Writer übernimmt vorhandene States und Qualitätsflags beim ersten Poll nac
 
 ### E15 — Повторные попытки дифференциала по типу сообщения
 
-См. таблицу в `implementation-plan.md`, раздел "Обработка ошибок".
-Основное правило: ** `5xx` расходует квоту** → не более **одной** повторной попытки
-со случайной задержкой (jitter) и только сверх резерва на команды. Оба `429` бесплатны → там
-можно ждать терпеливо. Если `Retry-After` длится дольше оставшегося TTL, команду сразу
-отбрасывают как `EXPIRED`.
-**Состояния команд возникают из того же распознавания возможностей, что и состояния чтения:**
-если `auxiliaryHeating` отсутствует в ответе, состояние `auxiliaryHeating.start` не создаётся.
+См. таблицу в `implementation-plan.md`, раздел «Обработка ошибок». Основное правило: ** `5xx` расходует квоту** → не более **одной** повторной попытки, с джиттером и только выше резерва команд. Оба `429` бесплатны → там нужно проявлять терпение. Если `Retry-After` дольше оставшегося TTL, команду сразу отбрасывать как `EXPIRED`. **Состояния команд возникают из того же распознавания возможностей, что и состояния чтения:** если `auxiliaryHeating` отсутствует в ответе, состояние `auxiliaryHeating.start` не создается.
 
 ### E16 — Прослушивание: ID-база профиля, JSON-подсказка
 
@@ -140,9 +134,8 @@ Entwürfe behalten ausgangsversion. Änderungen aus späteren Опросы, бл
 ## Bekannte Restrisiken
 
 1. **Bang-Bang bleibt ein Kompromiss.** Die Wirksamkeit des Überschussladens entscheidet sich an der App-Einstellung `REDUCED`, nicht am Adapter.
-2. ** `429 vehicle-not-accepting-requests` исходит от автомобиля**, а не от квоты.
-   Может блокировать переключения, даже если бюджет есть. Извне это не предсказуемо.
-3. **API - `v0` **; ограничение частоты (rate limit), как прямо указано в документации, не является окончательным - в обе стороны.
+2. ** `429 vehicle-not-accepting-requests` поступает от автомобиля**, а не от квоты. Может блокировать переключения, даже если бюджет есть. Извне это не предсказуемо.
+3. **API — `v0` **, ограничение частоты запросов согласно документации прямо названо окончательным не — в обе стороны.
 4. **Нур дер Эньяк — это тестовая полоса.** Все Verbrenner-, Hybrid- и Standheizungsspezifische доступны в Spec plus Mock.
 5. **Die Spec hat Fehler.** `Charging` унд `ChargingProfile` enthalten je ein Feld `tings`, das rekursiv auf den eigenen Typ zeigt — offensichtlich ein abgeschnittenes `settings` Генератор от Шкодас. Der Codegen braucht dafür eine Ausnahme, sonst entsteht eine unendliche Typrekursion.
 6. **Entwicklung läuft auf Node 26, Produktion auf Node 22.** Bewusst so entschieden (kein Versionsmanager auf dem Mac). Консеквенц: Merkwürdigkeiten im `dev-server` Прежде всего, если версия узла будет изменена, возможно, вы обнаружите ошибку. `js-controller` 7.2.2 declariert `>=18`, не будет получен узел 26, который не будет проверен.

@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/README.md
 title: Material Design Widgets - Benutzerhandbuch
-hash: /LunQ++UR0J4GR1TSFQW5UCTCFHsTOt0lDXK2Srke6c=
+hash: lWByalSd43Vz+bLO7GXZq7Osdjv5RLlv0w+ihPbzQQQ=
 ---
 # Material Design Widgets – Benutzerhandbuch
 
@@ -37,9 +37,22 @@ Die Verwendung des Designs ist optional:
 1. Öffnen Sie die Adapterkonfiguration.
 2. Konfigurieren Sie im **Theme-Editor** helle und dunkle Farben, Schriftarten und Schriftgrößen und speichern Sie anschließend.
 3. Wählen Sie ein Widget im VIS 2-Editor aus.
-4. **Design auswählen → Design verwenden** und bestätigen.
+4. Klicken Sie in der Gruppe **Allgemein** neben **Theme verwenden** auf **Anwenden…** und bestätigen Sie.
 
 Dadurch werden die entsprechenden Designreferenzen im ausgewählten Widget platziert. Nachträglich geänderte Widget-Werte bleiben individuelle Überschreibungen. Das globale JavaScript-Skript in der Adapterkonfiguration wird nur benötigt, wenn Skripte direkt auf Designwerte zugreifen müssen.
+
+## Eine Vorlage verwenden
+
+Eine Vorlage legt das Erscheinungsbild eines Widgets in einem Schritt fest: Layout, Schriftgrößen, Symbolgröße und ähnliche Optionen. Farben (diese stammen aus dem Theme) und Inhalte (Name, Einheit und Symbol stammen aus dem Datenpunkt) werden dabei nie verändert.
+
+1. Wählen Sie im VIS-2-Editor ein oder mehrere Widgets derselben Art aus.
+2. Klicken Sie in der Gruppe **Allgemein** neben **Vorlage** auf **Auswählen…**.
+3. Der Dialog zeigt jede Vorlage als Vorschau des ausgewählten Widgets. Leere Felder zeigen Beispielwerte, sodass der Unterschied schon vor dem Setzen eines Datenpunkts sichtbar ist.
+4. Klicken Sie auf eine Vorlage. Würde sie Werte überschreiben, die Sie selbst gesetzt haben, listet der Editor diese auf und fragt vorher nach.
+
+Das Widget bleibt ein gewöhnliches Widget: Jede Option lässt sich anschließend ändern, und mit **Rückgängig** im Editor nehmen Sie die Vorlage wieder zurück. **Standard** setzt die von den Vorlagen verwendeten Optionen auf ihre Standardwerte zurück. Eine Vorlage ändert die Größe des Widgets nicht.
+
+<img src="../media/vis2_presets_dialog.png" width="640" alt="Preset dialog of a Value widget">
 
 ## Migration von vis-materialdesign
 
@@ -165,7 +178,7 @@ Die Bindung wird von VIS 2 ausgewertet, nicht von diesem Adapter. Das Kettensymb
 ## Fehlerbehebung
 
 - **Das Widget-Set fehlt:** Bitte überprüfen Sie, ob `vis2-materialdesign` und VIS 2 sind installiert, laden Sie dann den VIS 2-Editor neu.
-- **Das Theme bleibt unverändert:** Adapterkonfiguration speichern, **Theme ausführen → Theme erneut verwenden** und Laufzeitmodus neu laden.
+- **Theme bleibt unverändert:** Speichern Sie die Adapter-Konfiguration, führen Sie **Allgemein → Theme verwenden → Anwenden…** erneut aus und laden Sie den Runtime-Modus neu.
 - **Die Änderungen werden nach der Neuinstallation derselben Version nicht mehr angezeigt:** Führen Sie einen vollständigen Neuladen des Browsers durch.
 - **Das Widget schreibt nicht:** Prüfen Sie, ob das Objekt beschreibbar ist und ob der Nur-Lese-Modus oder die Widget-Sperre aktiv ist.
 - **Liste, Tabelle, Kalender oder Diagramm ist leer:** Vergleichen Sie den JSON-Code mit dem Beispiel auf der Widget-Seite.

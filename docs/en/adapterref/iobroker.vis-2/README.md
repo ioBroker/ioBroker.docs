@@ -346,6 +346,52 @@ An older vis-2 ignores `services`, so the widgets have to work without them, e.g
 running vis-2 renders services, a widget asks with `window.visRxWidget.FEATURES?.includes('services')` - e.g. to tell
 the user in the editor that the view needs "Render always" only if it does not.
 
+## Installed widget sets and their problems
+The tab "Widgets" in the settings of the instance lists every widget set vis-2 found, with its type, adapter, version and
+widgets, and what is wrong with it. The types:
+
+- `vis-1`: older widgets in HTML, drawn through can.js (the folder `widgets/` of an adapter)
+- `vis-2`: the widgets vis-2 brings itself
+- `react`: React widgets of adapters, loaded by module federation (`common.visWidgets`)
+- `web components`: custom elements of adapters, described by a manifest (`common.webComponents`)
+
+The table shows the icon of the adapter and the previews of the widgets; a click on the number of widgets opens all of
+them with their names. A widget without a picture is one whose set brings none, or gives it only while it runs.
+
+Only what can be seen without a browser is checked. A set that fails while it is loaded is named by the editor when it
+opens. The errors and warnings also go to the system health of admin, see below.
+
+AI agents get the whole list with the message `widgetSets` and `{"format": "json"}`.
+
+## System health
+vis-2 reports to the page "System health" of admin 8.4 (message `getHealth`, `common.supportedMessages.health`) what
+only it knows: its license, the upload of the widgets, and the errors and warnings of the widget sets that the tab
+"Widgets" shows (those lead to that tab). The kinds of findings, by which they can be switched off there:
+
+| Kind                   | Severity | Meaning and what to do                                                                                                       |
+|------------------------|----------|------------------------------------------------------------------------------------------------------------------------------|
+| `licenseInvalid`       | error    | The license of vis-2 is not valid; the message says why. Enter a valid license in the settings of the instance.              |
+| `licenseExpiring`      | warning  | The license of vis-2 ends within 14 days.                                                                                    |
+| `widgetLicenseInvalid` | warning  | A widget set that needs a license has none that is valid. Enter it in the settings of its adapter.                           |
+| `widgetFilesMissing`   | error    | Widget files could not be uploaded into the file storage, or the widgets of an adapter on another host could not be fetched. |
+| `fileMissing`          | error    | A file of the set is missing in the folder of vis-2. Install the adapter again.                                              |
+| `jsxRuntime`           | error    | The React set was built for React 18 and does not run in vis-2 with React 19. Update the adapter.                            |
+| `reactNotShared`       | error    | The React set does not share React with vis-2 and would load a second copy. It has to be built again.                        |
+| `duplicateName`        | error    | Two adapters bring a React set of the same name; only one of them is loaded.                                                 |
+| `nameMismatch`         | error    | A vis-1 file is not named after its adapter, so vis-2 leaves it out.                                                         |
+| `noUrl`                | error    | `common.visWidgets` gives no address of the set.                                                                             |
+| `manifestMissing`      | error    | The manifest of a web component is missing in the file storage (`<adapter>.admin`).                                          |
+| `manifestInvalid`      | error    | The manifest of a web component cannot be used; the message says why.                                                        |
+| `moduleMissing`        | error    | The module that a web component manifest names is missing.                                                                   |
+| `noWidgets`            | warning  | The set brings no widgets.                                                                                                   |
+| `i18nMissing`          | warning  | The translations of a React set are missing; its widgets show the keys instead of words.                                     |
+| `developerMode`        | warning  | The React set is loaded from a development server (`http://...`), not from ioBroker.                                         |
+| `duplicateTag`         | warning  | Two adapters bring the same custom element; only one of them is used.                                                        |
+| `remoteOld`            | warning  | The adapter is installed on another host only, and the newer version of its widgets could not be fetched from there.         |
+| `remoteTooOld`         | warning  | The adapter is installed on another host only, and the js-controller of vis-2 is too old to fetch its widgets (8.0 needed).  |
+
+Where the user can only update the adapter, the message says so; a problem of the adapter is for its developer to fix.
+
 ## Development and Debugging
 
 In order to make adjustments to the vis-2 editor itself, to search for errors and to debug, the following steps must be carried out.
@@ -394,7 +440,32 @@ IOB_URL=http://192.168.178.45:8082 npm run start  # an ioBroker on another machi
     ### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 2.20.20 (2026-12-21)
+* (@GermanBluefox) The dialog to select an ID offers the views "Rooms" (room, then function) and "Functions" (function, then room) with the devices of type-detector, their types, the names and roles of their states and which of them are required; when only devices or channels can be selected, it shows their connection and error icons (gui-components 10.8.0)
+* (@GermanBluefox) The devices and states in the dialog to select an ID show their icons instead of the first letter of their type
+* (@GermanBluefox) The tab "Widgets" of the instance settings shows the icons of the adapters and the previews of the widgets
+* (@GermanBluefox) A failed build of the widget pages no longer blocks every later build and the stop of the adapter; a stop during the build no longer logs "Unhandled promise rejection: DB closed"
+* (@GermanBluefox) Fixed pasting of widgets/groups with Ctrl+V into another view (#775)
+* (GermanBluefox) Player: optional stop, shuffle, repeat (off, one track, all) and album; adjustable sizes of title, artist, album and buttons; icons centred in their buttons (#757)
+* (@GermanBluefox) Fixed visibility of toolbar icons in light/dark editor theme (#771)
+* (@GermanBluefox) The widgets of the sets `relative` and `absolute` look calmer and more alike, in all four themes. The name is 14 px instead of 12 px and the value 22 px in medium instead of 20 px in bold; the icon of a card sits on a small plate tinted in the colour of the state, the card has a hairline instead of the divider around it, 14 px of radius and 12 px of air. The icons of the cards are outlined instead of filled. Toggles, sliders and buttons share one face: a slimmer toggle, a slider of 6 px with a white knob, and the buttons of a blind, the modes of a thermostat, the buttons of an alarm system and the jump links filled faintly instead of outlined, the modes in 13 px instead of 11 px
+* (@GermanBluefox) Colour says the state and nothing else: green no longer means "all is well". A switch that is on is blue, a closed window, a locked door and a disarmed alarm system stay quiet, an unlocked door and a finished washing machine are yellow like an open window, somebody at home is blue. The thermostat keeps its colours
+* (@GermanBluefox) Blind: the card is reduced to the window and its buttons. The value stands on the window, the blind is pulled with the finger to any position, the buttons send it to the ends; the slider under it and the word beside the number are gone. A new blind and a new window take three rows of a section instead of four; the ones already placed keep their size. The new setting "Draw the window" (on by default) can leave the window out; the card then shows the value under the name and one row with the slider between the down and the up button, stop beside the value where the device has one; on a card too narrow for that, half a phone, the two buttons move beside the value and the slider gets the whole width - for small cards and phones. A blind with a position but no buttons of its own gets the slider alone, one with buttons but no position the two buttons alone. The slats are drawn finer
+* (@GermanBluefox) A switch on a card higher than it needs shows its icon large between the name and the value instead of leaving a hole there; on a card of normal height nothing changes
+* (@GermanBluefox) Thermostat: the temperature of the room on the left, what it is set to on a small plate on the right instead of as quiet text
+* (@GermanBluefox) Window: the drawing leaves some air around itself and shows the panes of a closed window with a little light on the glass; the knob comes with the leaf when it opens. In German a closed window says "Zu" instead of "Geschlossen", which fits a card of half a phone
+* (@GermanBluefox) The header of a section: the name in 19 px, the second line in 13 px and not in italics, the values beside it a little quieter
+* (@GermanBluefox) Washing machine, dryer, dishwasher: the word under the ring is gone - the ring already says `off`, `done` or the time left. When it will be done stands under the ring where the ring shows the programme. A machine whose status says `done` or `finished` is no longer drawn as running
+* (@GermanBluefox) The temperatures of a thermostat as buttons are as round as the plate under the icon and stay in one row on a narrow card, as `18°` instead of `18°C`; on a card a third of a phone wide the set temperature beside the room's says `14,5°` instead of `Soll 14,5°C`, which stood on top of it
+* (@GermanBluefox) A value with its history: the number stands under the name and the curve in the lower half of the card, fading towards the floor, instead of running behind the number
+* (@GermanBluefox) Fill level: the number in the font and weight of the other cards, the scale readable at 10 px at least and on a short tank only with its two ends
+* (@GermanBluefox) Weather: fog no longer puts four grey bars behind the temperature, which looked like a card still loading. The days of the forecast have air around their name and temperatures, which stood on the border of the day; the picture takes the room left between them, and on a short card the name and the temperatures are a little smaller
+* (GermanBluefox) The CSS tab shows the saved CSS right away and can no longer overwrite it with an empty text before it is loaded (#766)
+* (@GermanBluefox) Reports to the system health of admin 8.4: a license that is not valid or ends soon, widgets that cannot be loaded and widget sets without a valid license
+* (@GermanBluefox) The instance settings have a tab "Widgets": which widget sets vis-2 found, of which type (vis-1, vis-2, react, web components), from which adapter and version, with their widgets, and what is wrong with them - a file missing on disk or in the file storage, a React set built for React 18, a set in developer mode, two sets of the same name, a web component whose manifest or module is missing or invalid, a set that could not be copied from another host. AI agents get the same list with the message `widgetSets` (`{"format": "json"}`)
+* (@GermanBluefox) The system health of admin also shows the errors and warnings of the widget sets, each with a link to the tab "Widgets"
+
+### 2.20.19 (2026-12-13)
 * (@GermanBluefox) Renaming a view no longer makes the editor load everything again. Its open tab kept the old name, and for a moment the editor showed a view that was no longer there: it dropped all its panels for that and loaded every object and widget set anew - on a large installation long enough to look as if the editor never finished loading. The view keeps its place in the list of views and its tab keeps its place among the open ones; undo and redo of the rename go back to the view under the other name instead of an empty editor, and a redo right after an undo no longer fails
 * (@GermanBluefox) A widget no longer stands still on a state that changes more often than every 50 ms (#762). Each change started the short wait before the widget is drawn anew, so the widget stood still as long as the changes kept coming and jumped on only in a pause - for a fast PLC value every few seconds, on all clients at the same time. Now it is drawn at least every 50 ms with the latest value
 * (@GermanBluefox) The fill level widget can also warn from above (#764): besides "Warn below" it has "Warn above", for a septic tank or a waste water tank that must not run over
@@ -415,13 +486,6 @@ IOB_URL=http://192.168.178.45:8082 npm run start  # an ioBroker on another machi
 * (@GermanBluefox) Export and import of a project report it when the server did not answer in time or the connection was lost. The web adapter 10 gave up on every request after 30 seconds and answered `timeout`, which vis-2 took for a success: the export of a large project stopped without a file and without a message. The web adapter 10.0.2 (`@iobroker/ws-server` 4.6.0) waits as long as the host is still packing, up to 10 minutes. The export is downloaded as a file instead of a `data:` address of the whole ZIP as text (#760)
 * (@GermanBluefox) The export of a project has the option "without images": the editor packs the other files itself, so the file stays small however many pictures the project has, e.g. to attach it to an issue. It can be combined with "anonymize". Imported into the same system, the project keeps the pictures it has
 * (@GermanBluefox) The anonymized export contains `vis-views.json` again when the project shows a picture from another folder (e.g. `/icons-mfd-svg/...`). The anonymizing threw there, so js-controller left the file out
-
-### 2.20.15 (2026-12-01)
-* (@GermanBluefox) The version 2.20.14 was not published, because its tests could not install the new js-controller 8 with the old test tools; its changes come with this version (#752)
-
-### 2.20.14 (2026-12-01)
-* (@GermanBluefox) A view in a jQui dialog, in tabs or in "View in widget" keeps the colors and the theme of a surrounding layout such as jaeger-design. Until now such a view used the standard theme of the project, so Material switches in a popup showed the standard blue instead of the theme color
-* (@GermanBluefox) Standard widget "List": every row can set its decimals. Until now a number was always rounded to one place, so a cell voltage of 3.015 V was shown as 3.0 V (#753)
 
 ## License
  Copyright (c) 2021-2026 Denis Haev, https://github.com/GermanBluefox <dogafox@gmail.com>,

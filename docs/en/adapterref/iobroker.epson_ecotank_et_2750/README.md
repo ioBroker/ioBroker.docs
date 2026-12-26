@@ -9,11 +9,14 @@
 
 ## EPSON EcoTank ET-2750 adapter for ioBroker
 
-This adapter read tank level and other information from [EPSON EcoTank ET-2750](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-2750) and store in ioBroker.
+This adapter reads tank level and other information from many Epson Ecotank printers, as well as others, which have the same WebUI, test on your own risk:
 
-[EPSON EcoTank ET-4750](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-4750) is also supported (tested by [Homoran](https://forum.iobroker.net/user/homoran))  
-[EPSON EcoTank ET-3750](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-3750) is also supported (tested by [christofkac](https://github.com/christofkac))  
+Tested:
 [EPSON EcoTank ET-2721](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-2721) is also supported (tested by [mikepiko](https://github.com/mikepiko))  
+[EPSON EcoTank ET-2750](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-2750) is the model this adapter was developed for  
+[EPSON EcoTank ET-3750](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-3750) is also supported (tested by [christofkac](https://github.com/christofkac))  
+[EPSON EcoTank ET-4750](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-4750) is also supported (tested by [Homoran](https://forum.iobroker.net/user/homoran))  
+[EPSON EcoTank ET-5150](https://www.epson.de/de_DE/produkte/drucker/inkjet/consumer/ecotank-et-5150-din-a4-multifunktions-wlan-tintentankdrucker/p/31050) is also supported (tested by [NorthLight-EWR](https://github.com/NorthLight-EWR))  
 [EPSON WORKFORCE WF-3620DWF](https://www.epson.de/products/printers/inkjet-printers/for-home/workforce-wf-3620dwf) is also supported (tested by [HReimann](https://github.com/HReimann))
 
 ## Credits
@@ -27,7 +30,7 @@ Ideally, please use GitHub issues for this, with the best method achieved by set
 ## Configuration
 
 1. Create a new instance of the adapter
-2. Fill the URL/IP and port of the EPSON EcoTank ET-2750
+2. Fill the URL/IP and port of the EPSON printer
 3. Configur ther Synctime (default 10 minutes)
 4. Save the settings
 
@@ -35,10 +38,14 @@ Ideally, please use GitHub issues for this, with the best method achieved by set
 
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22.19.0 now
+- (NorthLight-EWR) Support for printers that redirect to https with a self-signed certificate (e.g. EPSON EcoTank ET-5150)
+- (NorthLight-EWR) New state inks.waste: fill level of the maintenance box (if shown by the printer)
+- (NorthLight-EWR) New channel counters: additional page counters from the usage page (if shown by the printer, German and English labels)
+- (NorthLight-EWR) Updated (README.md) to reflect multiple models and not just one
 
 <!--
-	Placeholder for the next version (at the beginning of the line):
-	### **WORK IN PROGRESS**
+        Placeholder for the next version (at the beginning of the line):
+        ### **WORK IN PROGRESS**
 -->
 ### 1.1.0 (2026-03-06)
 - (iobroker-bot) Adapter requires node.js >= 20 now.

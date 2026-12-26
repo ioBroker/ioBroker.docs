@@ -143,6 +143,11 @@ Hosts with an unknown hostname are rejected at the TLS level – no fallback cer
 Certificate loading details are available in the debug log.
 
 ## Changelog
+### **WORK IN PROGRESS**
+
+### 1.1.0 (2026-12-18)
+- (@GermanBluefox) The used HTTP and HTTPS ports are reported to js-controller 8, which warns when a port is used twice
+
 ### 1.0.2 (2026-11-10)
 - (lubepi) **FIXED**: Certificates issued by ACME adapter >= 5.0.0 can be loaded again – the certificate chain is now joined with line breaks (fixes #73)
 
@@ -157,13 +162,6 @@ Certificate loading details are available in the debug log.
 - Harden error handling: certificate loading, renewal, cleanup and adapter teardown are now individually guarded so a single failure no longer aborts the entire operation
 - Fix: register server `error`/`close` handlers before calling `listen()` (correct Node.js pattern)
 - Code quality: remove inconsistent `typeof this.terminate` guards, rename misleading `certHashes` to `certPemCache`, fix template literal formatting
-
-### 0.1.9 (2026-04-06)
-
-- Optimize logging behavior: request logs now use debug level, transient backend restart errors are logged as debug with details, and startup logs are less noisy
-...
-- Harden certificate handling: hosts with configured but unavailable certificates now fail closed for HTTPS/WSS instead of falling back silently
-- Improve `info.connection` state handling: state is now true only when both HTTP and HTTPS listeners are active
 
 ## License
 

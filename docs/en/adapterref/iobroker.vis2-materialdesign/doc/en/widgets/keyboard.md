@@ -62,20 +62,35 @@ The editor UI follows the ioBroker system language, so the screenshots are Germa
 **word suggestions**
 
 - **show word suggestions** – a bar above the keys with the learned words, already before anything
-  is typed; while a word is started, only words that begin with it. Tap fills the word in and adds
-  a space; a long press removes the word from the list (for learned typos).
-- **number of suggestions** – 1 to 10.
+  is typed. While a word is started, that word itself comes first, in quotation marks while it is
+  not learned yet (“Oats”), followed by the learned words that begin with it. Tap fills the word in
+  and adds a space; a tap on the typed word also learns it right away. A long press removes a word
+  from the list (for learned typos). In password fields the bar stays empty.
+- **number of suggestions** – 1 to 10, the typed word included. At 1 a learned suggestion takes
+  the place before the typed word.
 - **order of suggestions** – `frequent and recent` (default): a word's count loses half its worth
   for every 30 days it has not been used, so frequent words come first while one used a lot long
   ago moves down. `most frequent` orders by count alone, `most recent` by last use.
 - **state for the words** – a string state that keeps the list as JSON, shared by every device that uses
-  it. Empty keeps the list in this browser only. Words are learned when a field is left or Enter
-  commits, never from password fields or the number pad, at most 200 words of at most 40
+  it. Empty keeps the list in this browser only. Words are learned when a field is left, Enter
+  commits or the typed word in the bar is tapped, never from password fields or the number pad, at most 200 words of at most 40
   characters. Anyone with admin access can read the words in the state.
 
-**look** – background, key colors, font size (8 to 64), key gap (0 to 32) and corner radius (0 to
-64). The special key color paints ⇧, ⌫, ↵, ⌄, `?123`/`ABC` and the arrow keys; space and the
-decimal key look like the letter keys. Unset colors follow the Material 3 theme.
+**look** – background, key colors, Enter key color and text color, font size (8 to 64), key gap (0
+to 32) and corner radius (0 to 64). The special key color paints ⇧, ⌫, ⌄, `?123`/`ABC` and the
+arrow keys; space and the decimal key look like the letter keys. On the letters the Enter key sits
+in the bottom right corner, twice as wide as a letter key and in the accent color. When the keyboard
+has colors of its own but Enter has none, Enter is drawn inverted: in the key text color, its icon
+in the background color; the key that
+closes the keyboard (⌄) sits bottom left next to `?123`. Unset colors follow the Material 3 theme.
+
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: 18 px text, 6 px gap, rounded keys.
+- **Compact** – smaller text, tighter keys; for a small panel.
+- **Large** – larger text and gaps; for a wall tablet.
+- **Square** – square keys close together.
+- **Round** – strongly rounded keys.
 
 ## Design style
 

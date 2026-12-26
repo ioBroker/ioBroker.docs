@@ -3,9 +3,9 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.amazon-kids/README.md
 title: ioBroker.amazon-kids
-hash: dyr4uRsOVZDCZymhsqAFhobLlO8jP9M9J943S1o/wes=
+hash: trQNo9V/zq756eWT8J0EkyVCw2ht2UW7oWLaBljxl+o=
 ---
-![Версия NPM](https://img.shields.io/npm/v/iobroker.amazon-kids.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.amazon-kids.svg)
 ![Лицензия: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 <p align="center"><img src="admin/amazon-kids.png" alt="Logo" width="400"></p>
@@ -60,50 +60,51 @@ hash: dyr4uRsOVZDCZymhsqAFhobLlO8jP9M9J943S1o/wes=
 
 ## Точки данных
 
-| Состояние                                                                     | Описание                                                                                                                      |
-| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `info.connection`                                                             | Последний запрос к панели выполнен успешно                                                                                    |
-| `info.loginUrl`                                                               | Адрес страницы входа, пока ожидается вход                                                                                     |
-| `info.login`                                                                  | Кнопка: начать новый вход в Amazon                                                                                            |
-| `info.discover`                                                               | Кнопка: просканировать страницу панели на наличие веб-эндпоинтов и прочитать некоторые из них (диагностика, ничего не меняет) |
-| `info.endpoints`                                                              | Результат этого сканирования в формате JSON                                                                                   |
-| `children.<name>.limits.enabledToday`                                         | Сегодня действует общий лимит экранного времени                                                                               |
-| `children.<name>.limits.minutesToday`                                         | Общий лимит экранного времени на сегодня в минутах                                                                            |
-| `children.<name>.limits.raw`                                                  | Полная конфигурация лимита времени в формате JSON                                                                             |
-| `children.<name>.today.allowedWindows`                                        | Временные окна, в которые устройства можно использовать сегодня, например `06:00-07:30, 10:00-17:00`                          |
-| `children.<name>.today.allowedNow`                                            | Текущее время попадает в одно из этих окон (обновляется каждую минуту)                                                        |
-| `children.<name>.today.nextChange`                                            | Ближайшее начало или конец временного окна сегодня                                                                            |
-| `children.<name>.today.learnFirst`                                            | Цели обучения должны быть выполнены до развлечений                                                                            |
-| `children.<name>.today.usedMinutes`                                           | Использованное сегодня экранное время                                                                                         |
-| `children.<name>.today.remainingMinutes`                                      | Оставшееся сегодня экранное время: лимит плюс бонус минус использованное время                                                |
-| `children.<name>.today.usage`                                                 | Что использовалось сегодня, в виде списка JSON с названием, категорией и минутами                                             |
-| `children.<name>.today.goals.*`                                               | Ежедневные цели обучения в минутах по категориям                                                                              |
-| `children.<name>.limits.bonusMinutes`                                         | Бонусное время, которое предоставлено сейчас                                                                                  |
-| `children.<name>.schedule.windowsToday`                                       | Запишите новые временные окна для этого дня недели, например `06:00-07:30, 10:00-18:00`                                       |
-| `children.<name>.schedule.limitToday`                                         | Запишите новый общий лимит экранного времени для этого дня недели                                                             |
-| `children.<name>.schedule.learnFirstToday`                                    | Переключатель: цели обучения должны быть выполнены до развлечений в этот день недели                                          |
-| `children.<name>.schedule.limitEnabledToday`                                  | Переключатель: общий лимит экранного времени действует в этот день недели                                                     |
-| `children.<name>.schedule.goalAppToday`, `goalVideoToday`, `goalAudibleToday` | Запишите новую ежедневную цель обучения в минутах для этого дня недели                                                        |
-| `children.<name>.schedule.saveTemplate`                                       | Кнопка: сохранить текущие недельные правила как шаблон                                                                        |
-| `children.<name>.schedule.restoreTemplate`                                    | Кнопка: записать шаблон обратно в Amazon                                                                                      |
-| `children.<name>.schedule.restoreDaily`                                       | Переключатель: восстанавливать шаблон каждую ночь сразу после полуночи                                                        |
-| `children.<name>.schedule.template`                                           | Сохраненный шаблон в формате JSON                                                                                             |
-| `children.<name>.schedule.backup`                                             | Недельные правила до последнего изменения адаптером                                                                           |
-| `children.<name>.control.pause`                                               | Запишите минуты, чтобы приостановить все устройства ребенка; 0 возобновляет работу. После отправки значение возвращается к 0  |
-| `children.<name>.control.paused`                                              | Устройства приостановлены паузой, заданной через ioBroker                                                                     |
-| `children.<name>.control.pausedUntil`                                         | Окончание этой паузы в виде временной метки, 0 если пауза не задана                                                           |
-| `children.<name>.control.resume`                                              | Кнопка: возобновить работу устройств                                                                                          |
-| `children.<name>.control.bonusTime`                                           | Запишите минуты, чтобы добавить бонусное время. После отправки значение возвращается к 0                                      |
-| `children.<name>.control.clearBonus`                                          | Кнопка: удалить предоставленное бонусное время                                                                                |
-| `children.<name>.access.smartHome`                                            | Переключатель: ребенок может управлять устройствами умного дома Alexa                                                         |
-| `children.<name>.access.explicitFilter`                                       | Переключатель: явный языковой фильтр ребенка (Amazon не может вернуть текущее значение, отображается последнее отправленное)  |
-| `children.<name>.access.blockedWebsites`, `allowedWebsites`                   | Заблокированные и разрешенные сайты в виде списка JSON                                                                        |
-| `children.<name>.access.blockWebsite`, `unblockWebsite`                       | Запишите адрес сайта, чтобы заблокировать или разблокировать его. После отправки поле очищается                               |
-| `children.<name>.access.allowWebsite`, `disallowWebsite`                      | Запишите адрес сайта, чтобы добавить его в список разрешенных или удалить из него. После отправки поле очищается              |
-| `devices.<name>.volume`                                                       | Максимальная громкость устройства Kids, от 10 до 100                                                                          |
-| `devices.<name>.videoEnabled`, `musicEnabled`, `musicFilter`                  | Переключатели: Prime Video, музыка и фильтр откровенных текстов на устройстве Kids                                            |
-| `household.pause`                                                             | Запишите минуты, чтобы приостановить устройства всех детей; 0 возобновляет работу. После отправки значение возвращается к 0   |
-| `household.resume`                                                            | Кнопка: возобновить работу устройств всех детей                                                                               |
+| Состояние                                                                     | Описание                                                                                                                                                  |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `info.connection`                                                             | Последний запрос к панели выполнен успешно                                                                                                                |
+| `info.loginUrl`                                                               | Адрес страницы входа, пока ожидается вход                                                                                                                 |
+| `info.login`                                                                  | Кнопка: начать новый вход в Amazon                                                                                                                        |
+| `info.discover`                                                               | Кнопка: просканировать страницу панели на наличие веб-эндпоинтов и прочитать некоторые из них (диагностика, ничего не меняет)                             |
+| `info.endpoints`                                                              | Результат этого сканирования в формате JSON                                                                                                               |
+| `children.<name>.limits.enabledToday`                                         | Сегодня действует общий лимит экранного времени                                                                                                           |
+| `children.<name>.limits.minutesToday`                                         | Общий лимит экранного времени на сегодня в минутах                                                                                                        |
+| `children.<name>.limits.raw`                                                  | Полная конфигурация лимита времени в формате JSON                                                                                                         |
+| `children.<name>.today.allowedWindows`                                        | Временные окна, в которые устройства можно использовать сегодня, например `06:00-07:30, 10:00-17:00`                                                      |
+| `children.<name>.today.allowedNow`                                            | Текущее время попадает в одно из этих окон (обновляется каждую минуту)                                                                                    |
+| `children.<name>.today.nextChange`                                            | Ближайшее начало или конец временного окна сегодня                                                                                                        |
+| `children.<name>.today.learnFirst`                                            | Цели обучения должны быть выполнены до развлечений                                                                                                        |
+| `children.<name>.today.usedMinutes`                                           | Использованное сегодня экранное время                                                                                                                     |
+| `children.<name>.today.remainingMinutes`                                      | Оставшееся сегодня экранное время: лимит плюс бонус минус использованное время                                                                            |
+| `children.<name>.today.usage`                                                 | Что использовалось сегодня, в виде списка JSON с названием, категорией и минутами                                                                         |
+| `children.<name>.today.goals.*`                                               | Ежедневные цели обучения в минутах по категориям                                                                                                          |
+| `children.<name>.limits.bonusMinutes`                                         | Бонусное время, которое предоставлено сейчас                                                                                                              |
+| `children.<name>.schedule.windowsToday`                                       | Запишите новые временные окна для этого дня недели, например `06:00-07:30, 10:00-18:00`                                                                   |
+| `children.<name>.schedule.limitToday`                                         | Общий лимит экранного времени в этот будний день. 0 = заблокировано с окном 02:00-02:01, -1 = без ограничения; показывает те же значения                  |
+| `children.<name>.schedule.limitTomorrow`                                      | Общий лимит экранного времени на следующий день, изначально равен значению из шаблона, устанавливается в полночь. 0 = заблокировано, -1 = без ограничения |
+| `children.<name>.schedule.learnFirstToday`                                    | Переключатель: цели обучения должны быть выполнены до развлечений в этот день недели                                                                      |
+| `children.<name>.schedule.limitEnabledToday`                                  | Переключатель: общий лимит экранного времени действует в этот день недели                                                                                 |
+| `children.<name>.schedule.goalAppToday`, `goalVideoToday`, `goalAudibleToday` | Запишите новую ежедневную цель обучения в минутах для этого дня недели                                                                                    |
+| `children.<name>.schedule.saveTemplate`                                       | Кнопка: сохранить текущие недельные правила как шаблон                                                                                                    |
+| `children.<name>.schedule.restoreTemplate`                                    | Кнопка: записать шаблон обратно в Amazon                                                                                                                  |
+| `children.<name>.schedule.restoreDaily`                                       | Переключатель: восстанавливать шаблон каждую ночь сразу после полуночи                                                                                    |
+| `children.<name>.schedule.template`                                           | Сохраненный шаблон в формате JSON                                                                                                                         |
+| `children.<name>.schedule.backup`                                             | Недельные правила до последнего изменения адаптером                                                                                                       |
+| `children.<name>.control.pause`                                               | Запишите минуты, чтобы приостановить все устройства ребенка; 0 возобновляет работу. После отправки значение возвращается к 0                              |
+| `children.<name>.control.paused`                                              | Устройства приостановлены паузой, заданной через ioBroker                                                                                                 |
+| `children.<name>.control.pausedUntil`                                         | Окончание этой паузы в виде временной метки, 0 если пауза не задана                                                                                       |
+| `children.<name>.control.resume`                                              | Кнопка: возобновить работу устройств                                                                                                                      |
+| `children.<name>.control.bonusTime`                                           | Запишите минуты, чтобы добавить бонусное время. После отправки значение возвращается к 0                                                                  |
+| `children.<name>.control.clearBonus`                                          | Кнопка: удалить предоставленное бонусное время                                                                                                            |
+| `children.<name>.access.smartHome`                                            | Переключатель: ребенок может управлять устройствами умного дома Alexa                                                                                     |
+| `children.<name>.access.explicitFilter`                                       | Переключатель: явный языковой фильтр ребенка (Amazon не может вернуть текущее значение, отображается последнее отправленное)                              |
+| `children.<name>.access.blockedWebsites`, `allowedWebsites`                   | Заблокированные и разрешенные сайты в виде списка JSON                                                                                                    |
+| `children.<name>.access.blockWebsite`, `unblockWebsite`                       | Запишите адрес сайта, чтобы заблокировать или разблокировать его. После отправки поле очищается                                                           |
+| `children.<name>.access.allowWebsite`, `disallowWebsite`                      | Запишите адрес сайта, чтобы добавить его в список разрешенных или удалить из него. После отправки поле очищается                                          |
+| `devices.<name>.volume`                                                       | Максимальная громкость устройства Kids, от 10 до 100                                                                                                      |
+| `devices.<name>.videoEnabled`, `musicEnabled`, `musicFilter`                  | Переключатели: Prime Video, музыка и фильтр откровенных текстов на устройстве Kids                                                                        |
+| `household.pause`                                                             | Запишите минуты, чтобы приостановить устройства всех детей; 0 возобновляет работу. После отправки значение возвращается к 0                               |
+| `household.resume`                                                            | Кнопка: возобновить работу устройств всех детей                                                                                                           |
 
 ## Сохранение недельных правил
 
@@ -114,6 +115,8 @@ hash: dyr4uRsOVZDCZymhsqAFhobLlO8jP9M9J943S1o/wes=
 3. Включите `schedule.restoreDaily`.
 
 Каждую ночь адаптер сравнивает правила в Amazon с шаблоном и записывает шаблон обратно, если они отличаются.
+
+Время остается неизменным, но лимит экранного времени меняется от дня к дню. `schedule.limitTomorrow` показывает лимит на следующий день из шаблона. Я изменяю его, когда лимит отличается. 0 блокирует планшет на этот день с окном 02:00-02:01 и оставляет лимит без изменений, -1 отключает лимит. В полночь адаптер сначала восстанавливает значение из шаблона, а затем устанавливает этот лимит на новый день, если он отличается от шаблона (без шаблона - от значения, показанного ранее). После этого состояние снова показывает значение шаблона на следующий день. Это также работает, когда `schedule.restoreDaily` отключен, но тогда ничего не восстанавливает прежний лимит. Чтобы разблокировать день, заблокированный с окном, восстановите шаблон.
 
 ## Ограничения
 
@@ -127,7 +130,15 @@ hash: dyr4uRsOVZDCZymhsqAFhobLlO8jP9M9J943S1o/wes=
 
 ## Changelog
 
-### **WORK IN PROGRESS**
+### 0.1.4 (2026-12-20)
+
+- (backfisch88) New: `schedule.limitTomorrow` sets the screen time limit of the next day
+- (backfisch88) New: `schedule.limitToday` takes 0 (locked all day) and -1 (no limit)
+- (backfisch88) Fix: rejected commands start over with the login cookies, then renew the session
+- (backfisch88) Fix: a failing command no longer sets `info.connection` to false
+- (backfisch88) Fix: rejected or unchanged schedule values are acknowledged
+- (backfisch88) Fix: a failing error handling no longer stops polling
+- (backfisch88) Changed: smaller icon, `alexa-cookie2` limited to 5.0.x
 
 ### 0.1.3 (2026-11-27)
 

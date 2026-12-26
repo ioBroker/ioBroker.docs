@@ -97,6 +97,16 @@ fine again only because you raised its deadline or changed its sign of life. Sil
 and more are given in hours, from two days on in days. The texts are written in German on a
 German system and in English otherwise.
 
+### Health page in admin
+
+Admin 8.4.0 and later have a page "Health" that asks adapters for their problems. Staleguard
+lists there what is wrong right now: every silent state, every watched object that was deleted and
+every watch with an invalid setting. An entry stays as long as the problem lasts and goes away
+without a further step. Silent states count in the area "Devices", the others in "Configuration";
+the link of an entry opens the Staleguard settings of the state. All entries are warnings, because
+Staleguard raises its own notifications; admin would otherwise send a second one. Admin shows at
+most 20 entries of one adapter; when there are more, Staleguard's 20th entry counts the rest. Older admin versions do not ask, and nothing changes there.
+
 ### Instance restarts
 
 With **Instance restarts per outage** above 0, Staleguard restarts the adapter instance the state
@@ -149,6 +159,9 @@ is disabled, its channel is removed.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.0 (2026-12-18)
+* (typhosj) Silent states, deleted watched objects and invalid watch settings show on the page "Health" of admin 8.4.0 and later
+
 ### 0.2.0 (2026-12-07)
 * (typhosj) A watched state without a value, for example one that expired, now counts as silent after its deadline; "missing" only means the watched object was deleted
 * (typhosj) Watches that showed "missing" while their object exists turn silent one deadline after the update and send a notification once; this is intended

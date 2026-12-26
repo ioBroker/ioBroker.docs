@@ -12,7 +12,11 @@ jarvis - just another remarkable vis
 
 [![open feature requests](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20is%3Aopen%20type%3AFeature&label=open%20feature%20requests&color=purple)](https://github.com/Zefau/ioBroker.jarvis/issues?q=is%3Aissue+is%3Aopen+type%3AFeature)
 [![open bugs](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20is%3Aopen%20type%3ABug&label=open%20bugs&color=red)](https://github.com/Zefau/ioBroker.jarvis/issues?q=is%3Aissue+is%3Aopen+type%3ABug)
-[![v4](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20label%3A%22v4.0%22%20is%3Aopen&label=v4&color=1D76DB)](https://github.com/Zefau/ioBroker.jarvis/issues?q=is%3Aissue+label%3A%22v4.0%22+is%3Aopen)
+[![closing feature requests via v4](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20is%3Aopen%20type%3AFeature%20label%3A%22v4.0%22&label=closing%20feature%20requests%20via%20v4&color=1D76DB)](https://github.com/Zefau/ioBroker.jarvis/issues?q=is%3Aissue+is%3Aopen+type%3AFeature+label%3A%22v4.0%22)
+[![closing bugs via v4](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20is%3Aopen%20type%3ABug%20label%3A%22v4.0%22&label=closing%20bugs%20via%20v4&color=1D76DB)](https://github.com/Zefau/ioBroker.jarvis/issues?q=is%3Aissue+is%3Aopen+type%3ABug+label%3A%22v4.0%22)
+
+[![total feature requests via v4](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20type%3AFeature%20label%3A%22v4.0%22&label=total%20feature%20requests%20via%20v4&color=1D76DB)](https://github.com/Zefau/ioBroker.jarvis/issues?q=is%3Aissue+type%3AFeature+label%3A%22v4.0%22)
+[![total bugs via v4](https://img.shields.io/github/issues-search/Zefau/ioBroker.jarvis?query=is%3Aissue%20type%3ABug%20label%3A%22v4.0%22&label=total%20bugs%20via%20v4&color=1D76DB)](https://github.com/Zefau/ioBroker.jarvis/issues?q=is%3Aissue+type%3ABug+label%3A%22v4.0%22)
 
 ## Guide / Installation / Help
 > [!TIP]
@@ -22,46 +26,21 @@ jarvis - just another remarkable vis
 
 ## Changelog
 
-### v4.0.0-alpha.36 (2026-12-12)
-
-#### Features added (15 changes)
-- added `Modul MediaControl mir Adapter "frontier_silicon"` (`Module: MediaControl`, [#2922](https://github.com/Zefau/ioBroker.jarvis/issues/2922))
-- added `Geräteimport aus Adapter "openknx" ermöglichen` (`AdapterImport`, [#1793](https://github.com/Zefau/ioBroker.jarvis/issues/1793))
-- added `FritzDect Geräte importieren` (`AdapterImport`, [#1668](https://github.com/Zefau/ioBroker.jarvis/issues/1668))
-- added `Unterstützung des Ikea Tradfri Adapters für den automatischen Geräte Import` (`AdapterImport`, [#1577](https://github.com/Zefau/ioBroker.jarvis/issues/1577))
-- added `Adapter fb-checkpresence Import devices` (`AdapterImport`, [#1414](https://github.com/Zefau/ioBroker.jarvis/issues/1414))
-- added `Integration of ioBroker.squeezeboxrpc in MediaControl module` (`Module: MediaControl`, [#1134](https://github.com/Zefau/ioBroker.jarvis/issues/1134))
-- added `Tahoma` (`AdapterImport`, [#740](https://github.com/Zefau/ioBroker.jarvis/issues/740))
-- added `Integration of ioBroker.kodi in MediaControl module` (`Module: MediaControl`, [#653](https://github.com/Zefau/ioBroker.jarvis/issues/653))
-- added `Integration of ioBroker.bosesoundtouch in MediaControl module` (`Module: MediaControl`, [#619](https://github.com/Zefau/ioBroker.jarvis/issues/619))
-- added `Integration of ioBroker.sonos in MediaControl module #617` (`Module: MediaControl`, [#618](https://github.com/Zefau/ioBroker.jarvis/issues/618))
-- added `Integration of ioBroker.musiccast in MediaControl module` (`Module: MediaControl`, [#617](https://github.com/Zefau/ioBroker.jarvis/issues/617))
-- added `Import / adapt devices and layout from ioBroker.meross` (`AdapterImport`, [#582](https://github.com/Zefau/ioBroker.jarvis/issues/582))
-- added `Integration of ioBroker.yamaha in MediaControl module` (`Module: MediaControl`, [#499](https://github.com/Zefau/ioBroker.jarvis/issues/499))
-- added `Support import of devices from ioBroker.fronius.0` (`AdapterImport`, [#481](https://github.com/Zefau/ioBroker.jarvis/issues/481))
-- added `Support import of devices from ioBroker.viessmann` (`AdapterImport`, [#396](https://github.com/Zefau/ioBroker.jarvis/issues/396))
-
-### v4.0.0-alpha.35 (2026-12-12)
+### v4.0.0-beta.4 (2026-12-22)
 No changelog available for this release.
 
-### v4.0.0-alpha.34 (2026-12-12)
+### v4.0.0-beta.2 (2026-12-22)
 No changelog available for this release.
 
-### v4.0.0-alpha.33 (2026-12-11)
+### v4.0.0-beta.1 (2026-12-20)
 
-#### HIGHLIGHTS of this Release (2 changes)
-- added `Auto-Import / synchronize newly created devices from iobroker to jarvis` (`System: Device Management`, [#3002](https://github.com/Zefau/ioBroker.jarvis/issues/3002))
-- added `Rethink and refactor Device Management` (`usability`, `System: Device Management`, [#2998](https://github.com/Zefau/ioBroker.jarvis/issues/2998))
+#### HIGHLIGHTS of this Release (1 changes)
+- added `PWA Installieren geht nicht unter Android` (`App: Android :robot:`, [#2876](https://github.com/Zefau/ioBroker.jarvis/issues/2876))
 
-#### Features added (6 changes)
-- added `Feature: Layout Filterung der Geräte -> zusätzliche Anzeige von Flur / Raum / Tags` (`System: Device Management`, [#2907](https://github.com/Zefau/ioBroker.jarvis/issues/2907))
-- added `Feature: Importer einheitlich auf UUID setzen` (`AdapterImport`, `System: Device Management`, [#2906](https://github.com/Zefau/ioBroker.jarvis/issues/2906))
-- added `Import von neuen Geräten` (`AdapterImport`, [#1873](https://github.com/Zefau/ioBroker.jarvis/issues/1873))
-- added `Neues kopiertes Gerät erkenntlich machen` (`System: Device Management`, [#1468](https://github.com/Zefau/ioBroker.jarvis/issues/1468))
-- added `DeviceConfiguration: Merge different devices into one` (`System: Device Management`, [#502](https://github.com/Zefau/ioBroker.jarvis/issues/502))
-- added `Mark discarded devices in device list` (`AdapterImport`, `System: Device Management`, [#329](https://github.com/Zefau/ioBroker.jarvis/issues/329))
+### v4.0.0-beta.0 (2026-12-18)
+No changelog available for this release.
 
-### v4.0.0-alpha.32 (2026-12-10)
+### v4.0.0-alpha.43 (2026-12-18)
 No changelog available for this release.
 
 ### v3.1.6 (2023-05-22)

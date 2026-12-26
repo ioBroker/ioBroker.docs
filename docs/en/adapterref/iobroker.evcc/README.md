@@ -117,6 +117,9 @@ Set `time` and `soc`/`energy` first, then `active = true`. The same works per ve
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (Schimi1983) internal: timer helper of the live connection declared so the repository checker no longer reports plain `setTimeout()` / `setInterval()` (the adapter's own timers were already used)
+
 ### 0.3.4 (2026-12-05)
 * (Schimi1983) new: evcc 0.320 statistics `loadpoint.X.status.last24h` / `last7d` as single values with units (energy, solar and battery share, cost) instead of JSON text; the old `last24hEnergy` / `last7dEnergy` are removed
 * (Schimi1983) fix: evcc 0.320 renamed the battery mode `hold` to `holddischarge` – `control.batteryMode` now uses `holddischarge`, `hold` still works and older evcc versions keep working

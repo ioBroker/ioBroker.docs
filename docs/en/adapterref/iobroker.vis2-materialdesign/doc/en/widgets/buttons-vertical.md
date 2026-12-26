@@ -53,6 +53,14 @@ The **colors** and **Locking** groups only appear once **show advanced options**
 is ticked in **Common**. Vibration and the click sound have no group of their
 own — they sit at the bottom of **Common**.
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the default style and sizes.
+- **Subtle** – filled without a shadow; in Material 3 the soft secondary color.
+- **Outlined** – outline only, no fill.
+- **Text only** – neither outline nor fill; for buttons on a card.
+- **Large** – larger icon and text; needs about 64 px of height.
+
 ## Design style
 
 The **Classic** (left) and **Material 3** (right) style side by side, see

@@ -3,12 +3,12 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.eventlist/README.md
 title: ioBroker.eventlist
-hash: MjmQUnRpbJ5V7ByrisS+KFrAv5DGaqztkJBkgB+JcyY=
+hash: H1jNg0TVIWHAIRE9gSEKSDw2x3cexFcNXiGFcHg+kto=
 ---
 ![Логотип](../../../en/adapterref/iobroker.eventlist/admin/eventlist.png)
 
 ![Количество установок](https://iobroker.live/badges/eventlist-stable.svg)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.eventlist.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.eventlist.svg)
 ![Тестирование и выпуск](https://github.com/ioBroker/iobroker.eventlist/workflows/Test%20and%20Release/badge.svg)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/eventlist/svg-badge.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.eventlist.svg)
@@ -44,6 +44,12 @@ hash: MjmQUnRpbJ5V7ByrisS+KFrAv5DGaqztkJBkgB+JcyY=
 Пример использования:
 
 - Например, дверной датчик может отправлять сообщения только в том случае, если никого нет дома. В противном случае в список событий будут включены только события, связанные с открытием двери.
+
+## Посланники
+
+События состояния можно отправлять в Telegram, WhatsApp-CMB и Pushover - либо в мессенджеры по умолчанию из настроек экземпляра, либо в собственные экземпляры состояния.
+
+При включенной опции `Send telegram silently` сообщения Telegram приходят без звукового уведомления (`disable_notification` адаптера Telegram). Опция доступна для мессенджеров по умолчанию в настройках экземпляра, а также для каждого состояния, у которого есть собственные экземпляры Telegram.
 
 ## Сообщения
 
@@ -451,6 +457,17 @@ sendTo('eventlist.0', 'delete', '2020-10-20T21:00:12.000Z', result => {
 -->
 
 ## Changelog
+### 3.2.1 (2026-12-21)
+* (@GermanBluefox) Requires admin 8.0.1 or newer: older versions cannot load the settings of a state in the object browser
+
+### 3.2.0 (2026-12-20)
+* (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
+* (@GermanBluefox) Fixed: sendTo() did not reach the adapter because of an empty `supportedMessages` (#692)
+* (@GermanBluefox) Fixed: the adapter crashed when single values of an enum state were disabled (#644)
+* (@GermanBluefox) Added the option `Send telegram silently` to send Telegram messages without notification sound (#230)
+* (@GermanBluefox) Requires js-controller 6.0.11, admin 7.6.20 and Node.js 22.19.0 or newer
+* (@GermanBluefox) Updated packages
+
 ### 3.1.0 (2026-12-04)
 * (@GermanBluefox) Added devices widget
 * (@GermanBluefox) Added messages with levels, coming and going, and acknowledgement
@@ -503,13 +520,6 @@ sendTo('eventlist.0', 'delete', '2020-10-20T21:00:12.000Z', result => {
 * (maeb3) Correction for handover of a message to pushover
 * (bluefox) The packages were updated
 * (bluefox) GUI migrated to vite
-
-### 2.0.1 (2024-02-11)
-* (bluefox) Translated the duration
-
-### 2.0.0 (2023-10-12)
-* (bluefox) Caught errors by subscribe
-* (bluefox) Minimum node.js version is 16
 
 ## License
 MIT License

@@ -4,13 +4,13 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.millheater/README.md
 title: ioBroker.millheater
-hash: hLfX+zj/v/9hipUfuzNjKHpUZ/ZEVnC4N4GDiuoueMk=
+hash: EkX7et9JD1p0jvWWJKYfVjlgh+N1QuXqmHRy8uiz5sY=
 ---
 ![Логотип](../../../en/adapterref/iobroker.millheater/admin/millheater.png)
 
 ![Количество установок](https://iobroker.live/badges/millheater-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/millheater-stable.svg)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.millheater.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.millheater.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.millheater.svg)
 ![Тестирование и выпуск](https://github.com/webbummler/ioBroker.millheater/actions/workflows/test-and-release.yml/badge.svg)
 
@@ -22,7 +22,7 @@ hash: hLfX+zj/v/9hipUfuzNjKHpUZ/ZEVnC4N4GDiuoueMk=
 
 Адаптер предназначен для интеллектуальной автоматизации отопления. Он предоставляет значения и элементы управления, необходимые для работы устройств Mill из ioBroker, например, для использования избыточной мощности фотоэлектрических (PV) систем отопления.
 
-Для этого выберите ** `Control individually` ** в качестве рабочего режима обогревателя. В этом режиме обогреватель следует целевой температуре, заданной в ioBroker, вместо своей недельной программы или таймеров. В зависимости от типа обогревателя ioBroker также может регулировать доступную мощность нагрева.
+Для этого выберите в качестве режима работы обогревателя ** `Control individually` **. В этом режиме обогреватель следует целевой температуре, заданной в ioBroker, а не своей недельной программе или таймерам. В зависимости от типа обогревателя ioBroker может также регулировать доступную мощность нагрева.
 
 Это позволяет, например, использовать доступную избыточную мощность солнечных панелей (PV) для обогрева, автоматически регулируя уровень нагрева в соответствии с имеющимся излишком.
 
@@ -39,6 +39,7 @@ hash: hLfX+zj/v/9hipUfuzNjKHpUZ/ZEVnC4N4GDiuoueMk=
 - Карточки устройств в диспетчере устройств админки для повседневной работы
 - Управление мощностью для масляных и панельных нагревателей с учетом специфики устройства.
 - Локальная связь с устройствами Mill; подключение к облаку не требуется.
+- Ручной поиск устройств Mill в локальной сети
 - Управляйте несколькими фрезерными станками в одном экземпляре адаптера.
 - Настройки определения открытого окна
 - Дополнительный опрос при выключенном обогревателе.
@@ -66,9 +67,11 @@ hash: hLfX+zj/v/9hipUfuzNjKHpUZ/ZEVnC4N4GDiuoueMk=
 
 ## Конфигурация
 
-Настройте устройства Mill в списке устройств адаптера. Введите IP-адрес или имя хоста для каждого устройства, при необходимости с добавлением TCP-порта от 1 до 65535 (например, `192.0.2.10:8080`). Один экземпляр адаптера может управлять до 84 устройствами.
+Настройте устройства Mill в списке устройств адаптера. Введите IP-адрес или имя хоста каждого устройства, при необходимости с TCP-портом от 1 до 65535 (например, `192.0.2.10:8080`). Локальный API Mill по умолчанию использует TCP-порт 80. Если устройство сообщает о другом порте API, адаптер использует этот порт. Один экземпляр адаптера может управлять до 84 устройствами.
 
-Используйте фиксированный IP-адрес, DHCP-резервирование или имя хоста, которое надежно преобразуется в адрес обогревателя. MAC-адрес используется для идентификации физического устройства независимо от его сетевого адреса. Если IP-адрес изменится, обновите его в настройках адаптера; после этого адаптер сможет распознать устройство по MAC-адресу.
+Используйте **Поиск устройств Mill**, чтобы найти устройства в вашей локальной сети. Поиск занимает около восьми секунд и запускается вручную; адаптер не выполняет автоматическое сканирование в фоновом режиме. Найденные устройства проверяются перед добавлением, а устройства, уже привязанные к настроенным хостам, пропускаются. Новые записи помечаются **New** до тех пор, пока вы не сохраните конфигурацию. Если имя встречается более одного раза, адаптер добавляет к каждой затронутой новой записи `#` и полный MAC-адрес. Существующие записи сохраняют свои имена. Состояние только для чтения `info.discoveryRunning` показывает, активен ли этот поиск.
+
+Обнаружение через mDNS обычно работает только в пределах одной и той же локальной сети. Оно может не находить устройства в разных VLAN, маршрутизируемых сетях или сетях Docker bridge, если не настроена пересылка mDNS. Устройство, настроенное по имени хоста, может временно также отображаться под своим IP-адресом, пока адаптер не сможет надежно его идентифицировать.
 
 ### Параметры конфигурации
 
@@ -149,7 +152,7 @@ Wi-Fi розетки имеют записываемое состояние `set
 | `Off`                  | Устройство выключено.                                                                                          |
 | `Weekly program`       | Обогреватель следует своему недельному расписанию.                                                             |
 
-Для управления из ioBroker, особенно для автоматизации использования избыточной мощности солнечных панелей (PV), используйте ** `Control individually` **. Это предотвращает изменение целевой температуры, которой управляет ваша автоматизация, недельной программой или таймерами.
+Для управления из ioBroker, особенно для автоматизации использования избыточной энергии PV, используйте ** `Control individually` **. Это не позволяет недельной программе или таймерам изменять целевую температуру, которой управляет ваша автоматизация.
 
 Целевая температура задается через `control-status.set_temperature`. Принимаются значения от 5 °C до 35 °C. Целевую температуру можно изменить и когда обогреватель выключен. В зависимости от устройства новое значение может не передаваться обратно обогревателем до его включения.
 
@@ -164,7 +167,7 @@ Wi-Fi розетки имеют записываемое состояние `set
 - Ранее известные устройства можно будет распознать повторно по их MAC-адресу.
 - Если MAC-адрес отсутствует или недействителен, сохраняется уже установленный идентификатор устройства.
 
-Адаптер не выполняет автоматическое сканирование сети для поиска устройств по неизвестным адресам. Если два настроенных устройства сообщают одинаковый MAC-адрес, дублирующее устройство отключается, чтобы оно не перезаписало данные устройства, уже связанного с этим MAC-адресом.
+Поиск устройств в сети доступен только при запросе из настроек экземпляра; адаптер не сканирует в фоновом режиме. Если два настроенных устройства сообщают один и тот же MAC-адрес, дублирующее устройство отключается, чтобы не перезаписать данные устройства, уже привязанного к этому MAC-адресу.
 
 ## Точки данных
 
@@ -175,7 +178,8 @@ Wi-Fi розетки имеют записываемое состояние `set
 ```text
 millheater.0
 ├── info
-│   └── connection
+│   ├── connection
+│   └── discoveryRunning
 └── <device MAC address>
     ├── control-status
     │   ├── ambient_temperature
@@ -193,7 +197,8 @@ millheater.0
     │   ├── connection
     │   ├── deviceType
     │   ├── host
-    │   └── name
+    │   ├── name
+    │   └── unreachable
     ├── settings
     │   ├── non_repeatable_timers
     │   │   ├── active
@@ -241,7 +246,7 @@ millheater.0
         └── timezone_offset
 ```
 
-Состояние экземпляра `millheater.0.info.connection` имеет значение `true`, когда подключено хотя бы одно настроенное устройство. У каждого устройства также есть собственное состояние `info.connection`.
+Состояние экземпляра `millheater.0.info.connection` принимает значение `true`, когда подключено хотя бы одно настроенное устройство. Состояние только для чтения `millheater.0.info.discoveryRunning` имеет значение `true`, пока активен ручной поиск mDNS; Admin использует его, чтобы показать сообщение о ходе выполнения и временно скрыть таблицу устройств. У каждого устройства есть два состояния доступности: `info.unreachable` является официальным индикатором офлайн-режима (`indicator.maintenance.unreach`; `true`, когда устройство недоступно), а `info.connection` сохраняется для совместимости с его устаревшей ролью `indicator.reachable` и имеет обратное значение (`true`, когда устройство онлайн). В новых скриптах и автоматизациях используйте `info.unreachable`.
 
 ### Текущие значения - `control-status`
 
@@ -261,12 +266,13 @@ millheater.0
 
 ### Информация об устройстве – `info`
 
-| Состояние    | Описание                                                                                |
-| ------------ | --------------------------------------------------------------------------------------- |
-| `connection` | Подключение к локальному API обогревателя; не зависит от того, включен ли обогреватель  |
-| `deviceType` | Определенный тип: `Convection`, `Oil`, `Panel`, `Storage`, `Unknown` или `Wi-Fi Socket` |
-| `host`       | Настроенный IP-адрес или имя хоста                                                      |
-| `name`       | Имя, заданное для этого устройства в адаптере                                           |
+| Состояние     | Описание                                                                                  |
+| ------------- | ----------------------------------------------------------------------------------------- |
+| `connection`  | Состояние для совместимости с обратным значением; `true`, когда обогреватель онлайн       |
+| `deviceType`  | Определенный тип: `Convection`, `Oil`, `Panel`, `Storage`, `Unknown` или `Wi-Fi Socket`   |
+| `host`        | Настроенный IP-адрес или имя хоста                                                        |
+| `name`        | Имя, заданное для этого устройства в адаптере                                             |
+| `unreachable` | Официальный индикатор офлайн-режима; `true`, когда к обогревателю невозможно подключиться |
 
 ### Одноразовые таймеры – `settings.non_repeatable_timers`
 
@@ -279,7 +285,7 @@ millheater.0
 ]
 ```
 
-Используйте формат локальной даты и времени `DD.MM.YYYY HH:mm` в часовом поясе хоста ioBroker. Допустимые типы: `AlwaysHeating`, `Normal` и `Off`. Поддерживается до 84 одноразовых таймеров; каждая дата и время должны быть уникальными. Запись массива заменяет список таймеров; чтобы очистить его, запишите `[]`. Одноразовые таймеры используются в режиме ** `Independent device` **.
+Используйте локальный формат даты/времени `DD.MM.YYYY HH:mm` в часовом поясе хоста ioBroker. Принимаются типы `AlwaysHeating`, `Normal` и `Off`. Поддерживается до 84 одноразовых таймеров; каждая дата и время должны быть уникальными. Запись массива заменяет список таймеров; чтобы очистить его, запишите `[]`. Одноразовые таймеры используются в режиме ** `Independent device` **.
 
 ### Обнаружение открытого окна - `settings.open_window`
 
@@ -345,7 +351,7 @@ millheater.0
 ]
 ```
 
-Допустимые типы: `AlwaysHeating`, `Away`, `Comfort`, `Normal`, `Off` и `Sleep`. Поддерживается до 84 точек переключения (12 в день). Комбинация дня недели и времени должна быть уникальной. Запись массива заменяет недельную программу; чтобы очистить ее, запишите `[]`. Чтобы активировать расписание на обогревателе, выберите ** `Weekly program` ** в качестве режима работы.
+Принимаются типы `AlwaysHeating`, `Away`, `Comfort`, `Normal`, `Off` и `Sleep`. Поддерживается до 84 точек переключения (12 в день). Комбинация дня недели и времени должна быть уникальной. Запись массива заменяет недельную программу; чтобы очистить её, запишите `[]`. Чтобы активировать расписание на обогревателе, выберите в качестве режима работы ** `Weekly program` **.
 
 ### Общие настройки - `settings`
 
@@ -399,7 +405,7 @@ millheater.0
 
 Каждое настроенное устройство имеет карточку в диспетчере устройств админки (вкладка _Devices_, admin 7.6.20 или новее). Карточки предназначены только для повседневной работы; добавление и удаление устройств, а также все настройки остаются в настройках экземпляра и в дереве объектов.
 
-- **Строка состояния:** доступность (`info.connection`), отчет о неисправностях (`status.operation_key`, показывается как предупреждение, если не пуст), переключатель вкл/выкл, индикатор нагрева и состояние открытого окна.
+- **Строка состояния:** доступность (`info.unreachable`; `true` означает офлайн), отчет о неисправностях (`status.operation_key`, отображается как предупреждение, если не пусто), переключатель вкл/выкл, индикатор нагрева и состояние открытого окна.
 - **Вкл/выкл:** при нажатии запрашивается подтверждение, после чего записывается `control-status.operation_mode`. Выключение устанавливает `Off`; включение восстанавливает последний режим термостата (`Control individually`, `Weekly program` или `Independent device`), по умолчанию `Control individually`. Адаптер хранит этот режим в `native.lastThermostatMode` объекта устройства, поэтому он сохраняется после перезапуска; объект записывается только при изменении режима.
 - **Отопление:** индикатор использует значение, подходящее для каждого типа обогревателя: масляные обогреватели используют `control-status.current_power`, панельные и аккумуляционные обогреватели - `control-status.control_signal`. Wi-Fi розетки и конвекционные обогреватели используют `control_signal`, если он доступен, в противном случае - `current_power`.
 - **Значения и элементы управления:** температура в помещении, режим работы (выбор), целевая температура, мощность отопления. Ползунок целевой температуры записывает `control-status.set_temperature` и отображается только в `Control individually`, поскольку только там показываемая целевая температура является той, которую задает ползунок. В `Off` устройство сообщает 0 °C как заданную температуру; в этом случае карточка скрывает целевую температуру.
@@ -463,6 +469,17 @@ vis 2 пока не поддерживается.
 Доступность отдельных функций зависит от типа обогревателя и версии прошивки.
 
 ## Changelog
+### 0.8.0
+- (@webbummler) Add a manual search in Admin to find Mill devices on the local network. Newly found devices are marked as **New** until the configuration is saved. The adapter does not search automatically.
+- (@webbummler) Skip devices that are already configured. If a newly found device has a name that is already in use, its MAC address is added to distinguish it. Existing device names remain unchanged.
+- (@webbummler) Show a status message in Admin while the device search is running.
+- (@webbummler) Correct the roles of existing data points to follow ioBroker standards and ensure that online/offline indicators are displayed correctly. Existing device values and settings are preserved.
+- (@webbummler) Update project dependencies.
+
+### 0.7.0
+- (@webbummler) Add the official ioBroker `info.unreachable` state for each device and use it in the Device Manager and VIS widgets; retain `info.connection` for backward compatibility.
+- (@webbummler) Synchronize Admin translations, including host validation messages across all supported languages.
+
 ### 0.6.0
 - (@webbummler) Improve state-write error handling and restore device values after failed writes.
 - (@webbummler) Restore device values when writes are rejected because the pending-write queue is full.
@@ -481,18 +498,6 @@ vis 2 пока не поддерживается.
 
 ### 0.4.0
 - (@SmarthomeElektroniker) Add vis 1 widgets (set millheater) and ready-made vis views in vis-templates.
-
-### 0.3.1
-
-- (@SmarthomeElektroniker) Device Manager: derive the heating indicator per device type. Oil heaters show heating (current power > 0) and the set heating level instead of the control signal, which stays at 100 % there.
-- (@SmarthomeElektroniker) Accept both `value` and `heating_level_percentage` when reading the oil heater power level.
-- (@SmarthomeElektroniker) Treat the time-zone offset as optional: if a firmware does not support it or fails to answer (e.g. HTTP 503 from firmware 0x260422), it is logged once and no longer polled until the firmware changes; the device stays online.
-- (@SmarthomeElektroniker) Fix an additional error log entry for every failed API request.
-- (@webbummler) Update project dependencies.
-
-### 0.3.0
-
-- (@SmarthomeElektroniker) Add Device Manager cards for everyday operation: device status, on/off control, heating indicator, operating mode, target temperature and heating power.
 
 Older changelogs can be found in CHANGELOG_OLD.md.
 

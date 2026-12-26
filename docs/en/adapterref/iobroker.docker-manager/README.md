@@ -96,6 +96,9 @@ The adapter could use the Docker API to communicate with the Docker daemon on ot
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
+
 ### 1.0.7 (2026-11-30)
 
 - (@GermanBluefox) The port of the Docker daemon (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)

@@ -309,6 +309,7 @@ that device, and one state per active OID of the OID group assigned to it:
 | `snmp.<instance>.info.connection` | boolean    | indicator.connected   | true while at least one device answers                                |
 | `<device>`                        | device     | -                     | `common.statusStates` points to the two states below                  |
 | `<device>.info.online`            | boolean    | indicator.reachable   | true while the device answers                                         |
+| `<device>.info.unreachable`       | boolean    | indicator.maintenance.unreach | always the inverted value of `info.online`                    |
 | `<device>.info.error`             | boolean    | indicator.error       | true after an error, false again after the next successful read       |
 | `<device>.info.error_text`        | string     | text                  | the message of the last error                                         |
 | `<device>.<OID-name>`             | see format | see below             | the value read; dots in the OID name become folders                   |

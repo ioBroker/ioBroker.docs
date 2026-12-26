@@ -48,6 +48,18 @@ Enable push notifications to be informed about device events. Messages are sent 
 | 3 | **Valve & control events** | Valve opened / closed, water dispense |
 | 4 | **Connection errors** | HTTP polling failures (e.g. HTTP 403), sent on every failure |
 
+#### ioBroker notifications
+
+With **Show in the ioBroker notifications** (on by default) all four categories also appear in the ioBroker notification system (bell in the admin), each with its severity: critical alarms, warnings (including appliances going offline / online and Grohe cloud connection errors) and information (valve and control events). The adapter [notification-manager](https://github.com/foxriver76/ioBroker.notification-manager) can forward them to a messenger. This works without the providers below; the categories above select which events are shown.
+
+| ioBroker category | Severity | Raised for |
+|---|---|---|
+| Alarm | alert | Grohe alarm (category 30) |
+| Warning | notify | Grohe warning (category 20) |
+| Appliance offline/online | notify | An appliance goes offline or comes back online |
+| Grohe cloud connection | notify | First failed poll of a series, and when polling recovers |
+| Valve & control event | info | Valve opened / closed or water dispensed through the adapter (category 3, off by default) |
+
 #### Notification icons
 
 | Icon | Meaning |
@@ -170,8 +182,39 @@ trigger last) and what to be careful with (valve, dispensing, rate limits). The 
 sendTo('grohe-smarthome.0', 'help', {}, response => log(response.help));
 ```
 
-The answer contains the text `help` and the list `commands` with `{ command: 'help', write: false }`. The appliances
-are controlled through their writable `controls.*` states with `ack: false`.
+The answer contains the text `help` and the list `commands` (`help`, `getHealth`, `getStateUsages` and `getDevices`,
+all with `write: false`). The appliances are controlled through their writable `controls.*` states with `ack: false`.
+
+## System health of admin
+
+The adapter answers the message `getHealth` (`common.supportedMessages.health`). Admin asks it during its deep check and
+shows the findings on the page "System health" (Mio); an error is also reported as an ioBroker notification. The answer
+only contains what admin cannot see itself and is built from what the adapter already knows, without a request to
+Grohe. A lost cloud connection (`info.connection`) and offline appliances (`status.online`) are reported by admin.
+
+| Check | Severity | Area | When |
+|---|---|---|---|
+| `credentialsMissing` | error | configuration | Neither email / password nor a saved refresh token: the adapter reads nothing |
+| `loginRejected` | error | operation | Grohe rejects the email address or the password |
+| `rateLimited` | warning | operation | The last poll failed with HTTP 403 / 429; the adapter polls less often (see [backoff](#exponential-backoff)) |
+| `rawStatesStopped` | warning | configuration | The raw states mode stopped polling after 3 polls |
+| `updateAvailable` | note | devices | An appliance reports a firmware update (one finding per appliance) |
+
+A finding disappears as soon as the condition is over, e.g. after the next successful poll.
+
+```javascript
+sendTo('grohe-smarthome.0', 'getHealth', { lang: 'en' }, findings => log(JSON.stringify(findings)));
+```
+
+## Where states are used
+
+The adapter answers the message `getStateUsages` (`common.supportedMessages.stateUsages`). Admin shows the answer in the
+objects tab ("Used in", warning before deleting). The only foreign state of the settings is the `message` state of
+the Synology Chat instance that the notifications are written to (`<instance>.<channel>.message`, access `write`). While
+the notifications are switched off, the usage is marked inactive.
+
+While the instance does not run, js-controller (8.0.1 or newer) answers the same from the settings with the collector
+`lib/stateUsagesCollector.js` (`common.stateUsagesCollector`).
 
 ---
 
@@ -453,6 +496,9 @@ Fallback mode is detected once on startup and maintained for the lifetime of the
 | HTTP 403 | Warning logged; suggests checking Grohe account / app |
 | HTTP 404 on `/pressuremeasurement` | Debug log only (no measurement data yet is normal) |
 | HTTP 404 on `/dashboard` | Switches to fallback discovery |
+| HTTP 408 on a valve command | The appliance did not confirm in time. The adapter reads the valve state back: if it shows the requested state, only a warning is logged and the command counts as done; otherwise an error is logged and, with category 2, a warning notification is sent. The button is reset in both cases |
+| Failed command (HTTP 408, 403/429, 5xx, timeout) | Logged with an explanation and what to do instead of the raw `Request failed with status code …` |
+| No connection behind a proxy | Node.js `fetch` uses `HTTPS_PROXY` only together with `NODE_USE_ENV_PROXY=1` (Node.js 22.21+ / 24+), e.g. in the environment of the ioBroker service; otherwise requests go out directly |
 
 ---
 
@@ -465,11 +511,16 @@ Fallback mode is detected once on startup and maintained for the lifetime of the
 | `lib/dm-actions.js` | Functions of the Device Manager cards: one icon and dialog per function |
 | `lib/web-components.js` | Backend of the web component: appliance list for its settings (`getDevices`) |
 | `lib/help.js` | Answer to the message `help` for agents (MCP, pi-agent `adapter_help`) |
+| `lib/health.js` | Answer to the message `getHealth` for the system health of admin |
+| `lib/stateUsages.js`, `lib/stateUsagesCollector.js` | Answer to the message `getStateUsages` (running instance and collector) |
 | `src-webcomponents/` | Web component source (browser ESM); bundled into `admin/webcomponents/` by `npm run build` |
 | `admin/webcomponents/` | Web component manifest (hand-written), icon and built module |
 | `lib/groheClient.js` | Grohe API client: authenticated requests, token renewal / re-login on 401 |
 | `lib/waterConsumptionTracker.js` | Persistent total water consumption of the Sense Guard |
 | `lib/auth.js` | OAuth / Keycloak login and token refresh |
+| `lib/httpClient.js` | Small HTTP client on the built-in `fetch` of Node.js |
 | `lib/notificationManager.js` | Dispatches push notifications to configured providers |
+| `lib/systemNotification.js` | Raises the notifications of the ioBroker notification system |
+| `lib/commandError.js` | Explains failed commands (e.g. HTTP 408) and decides whether a valve command worked after a timeout |
 | `lib/notificationMessages.js` | Localized message templates and Grohe notification type texts (11 languages) |
 | `lib/apiDump.js` | Full API structure dump for diagnostics (triggered by Raw states option) |

@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.meteoalarm/docs/en/meteoalarm.md
 title: ioBroker.meteoalarm
-hash: gNQcdV2BofOjBCxrUWCDWaxzob32Zut+cJ4QJBbl9Ig=
+hash: 3/DXM9pigTG7HBp5swwSfhDScPjkyO3KQvmabFEiyuk=
 ---
 # ioBroker.meteoalarm
 
@@ -13,6 +13,12 @@ hash: gNQcdV2BofOjBCxrUWCDWaxzob32Zut+cJ4QJBbl9Ig=
 Самый простой способ добавить его в ваш виджет — использовать виджет basic-html и ввести там {meteoalarm.0.htmlToday}. Это даст вам предварительно разработанный HTML-виджет, который вы можете настроить в настройках адаптера.
 
 # Настраивать
+
+## Местоположение тревоги
+
+Введите позицию вашей точки тревоги (широта и долгота) либо возьмите её из системных настроек, либо щёлкните по карте.
+После сохранения адаптер сам находит регион (регионы) meteoalarm для этой позиции и показывает их в настройках.
+Если регион не найден, проверьте, отображается ли ваше местоположение на карте на <https://meteoalarm.org>.
 
 ## Настройки
 

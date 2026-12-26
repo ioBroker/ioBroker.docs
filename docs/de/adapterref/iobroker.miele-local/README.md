@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.miele-local/README.md
 title: ioBroker.miele-local
-hash: tJI6peY1ymEKA65ezYGpw8BUFyEH/ReS19sLiVWIWe0=
+hash: 7fHZboY52xSHqcGQhiIju+6xSEAXmhbCs1rXXwwvbtQ=
 ---
 ![Logo](../../../en/adapterref/iobroker.miele-local/admin/miele-local.png)
 
@@ -30,7 +30,7 @@ Programm mit seinem Verbrauch und startet, stoppt und pausiert die Geräte, sofe
 ## Schnellstart
 
 1. Installieren Sie den Adapter und erstellen Sie eine Instanz.
-2. Wählen Sie auf dem Tab **Login** Ihr Land aus und folgen Sie den drei Schritten unten.
+2. Wählen Sie auf dem Tab **Login** Ihr Land aus und folgen Sie den drei Schritten unten - an einem Computer in einem Desktop-Browser, ohne Telefon.
 3. Fügen Sie die erfasste `miele://…`-Adresse ein und klicken Sie auf **Fetch GroupKey**.
 4. Speichern Sie. Der Adapter findet Ihre Geräte und legt deren Datenpunkte an.
 
@@ -39,8 +39,10 @@ in diesem Fall die IP-Adressen manuell auf dem Tab **Appliances** ein. Siehe [Ne
 
 ### Die Anmeldung Schritt für Schritt
 
-Die endgültige Adresse verwendet das `miele://`-Schema der mobilen App. Desktop-Browser können sie nicht öffnen,
-daher bleibt die Seite bei einem sich drehenden Rad hängen, und Sie müssen die Adresse selbst aus dem Browser auslesen.
+**Der gesamte Login wird an einem Computer in einem Desktop-Browser** (Chrome, Edge, Brave oder Firefox) durchgeführt.
+Sie benötigen weder ein Telefon noch die Miele-App, sondern nur die E-Mail-Adresse und das Passwort Ihres Miele-Kontos.
+
+Die finale Adresse des Logins beginnt mit `miele://` - ein Formular, das für die mobile App gedacht ist, wobei die App selbst nicht benötigt wird. Desktop-Browser können solche Adressen nicht öffnen, daher bleibt die Seite bei einem sich drehenden Rad stehen, und Sie lesen die Adresse selbst aus dem Browser aus.
 
 1. **DevTools vorbereiten.** Klicken Sie auf **Open login page** - ein neuer Tab öffnet sich. Drücken Sie dort **F12**, wechseln Sie
    zum Tab **Network** und behalten Sie das Protokoll bei:
@@ -129,6 +131,9 @@ Befehl im aktuellen Zustand sinnvoll ist und vom Gerät unterstützt wird. Die G
 `localControl`, `protocolVersion`, `operatingHours`, sowie die Abfragezähler `pollTotal`,
 `pollErrors`, `pollRetries`, `pollErrorRate`. `lastError` enthält den Grund, warum die letzte Anfrage fehlgeschlagen ist.
 
+`connected` ist so lange wahr, wie das WLAN-Modul des Geräts antwortet. Bei den bisher bekannten Geräten bleibt das Modul auch im ausgeschalteten Zustand erreichbar, daher bleibt `connected` wahr. Ob das Gerät eingeschaltet oder ausgeschaltet ist, zeigt `state.status` an, soweit das Gerät dies meldet.
+`unreachable` ist immer das Gegenteil von `connected` (Rolle `indicator.maintenance.unreach`, verwendet vom Typerkennungs-Modul von vis und iot).
+
 `localControl` wird aus `xkmType` abgeleitet und zeigt auf einen Blick, ob das Gerät lokal gesteuert werden kann: `no` für die nur lesbare Klasse EK057 (jeder DOP2-Schreibzugriff antwortet mit 404), `yes` für die Klasse EK057S (DOP2 und Befehle werden akzeptiert), `unknown` für andere oder fehlende Modultypen. Wenn der Modultyp nichts aussagt, setzt auch ein abgeschlossener Blattscan, bei dem keine einzige Adresse antwortete und mindestens eine mit 404 abgelehnt wurde, `no`: Ein solches Modul spricht überhaupt kein DOP2.
 
 ### `eco` - Energie und Wasser
@@ -140,10 +145,7 @@ Sie wird einmal gesetzt, sobald das Heizen beginnt, und nie aktualisiert. Sie en
 Elektronik noch die Heizung anderer Phasen; kalte und kurze Programme melden 0. An einer
 WCR860 gemessen trifft sie die tatsächliche Heizung normaler Warmwaschprogramme auf wenige Prozent genau, nicht aber den Gesamtverbrauch. Für einen echten Wert tragen Sie den Zählerstand eines Messsteckers auf dem Reiter **Polling & Werte** ein - der Adapter erfasst dann, was jedes Programm tatsächlich verbraucht hat.
 
-Der Adapter fragt außerdem den Gerätekontext `2/1585` (und `2/391`) ab, unabhängig vom
-Waschmaschinen-Blatt `2/6195`. Die Werte erscheinen unter `detail.ecoFeedback` (nur wenn das Gerät sie tatsächlich speichert): Energie und Wasser des letzten Programms (6.3/6.4), Lebensdauerzähler (6.5/6.6)
-sowie TwinDos-/AutoDos-Behälter (6.7). Die Werte des "letzten Programms" ersetzen `eco.*` **nicht** - während eines Laufs zeigen sie weiterhin das vorherige Programm. Geräte ohne `2/6195` (z. B. ein Geschirrspüler) erhalten ihren Verbrauch pro Programm aus der **Differenz der Lebensdauerzähler** zwischen Start und
-Ende; dann enthält `eco.*` diesen Wert, und `eco.source` gibt `Appliance (lifetime counters 2/1585)` an.
+Der Adapter fragt außerdem den Gerätekontext `2/1585` (und `2/391`) ab, unabhängig vom Waschmaschinen-Blatt `2/6195`. Seine Werte erscheinen unter `detail.ecoFeedback` (nur, wenn das Gerät sie tatsächlich speichert): Energie und Wasser des letzten Programms (6.3/6.4), Lebenszeitzähler (6.5/6.6) und TwinDos/AutoDos-Behälter (6.7). Die Werte des "letzten Programms" ersetzen `eco.*` **nicht** - während eines Laufs zeigen sie weiterhin das vorherige Programm. Geräte ohne `2/6195` (z. B. eine Spülmaschine) erhalten ihren Verbrauch pro Programm aus der **Differenz der Lebenszeitzähler** zwischen Start und Ende; dann trägt `eco.*` diesen Wert, und `eco.source` gibt `Appliance (lifetime counters 2/1585)` an.
 
 ### `history` und `stats` - was gelaufen ist
 
@@ -260,12 +262,7 @@ entweder von einem Cloud-Adapter oder wird nach einem Programm manuell in `colle
 `collection.progress` zeigt, was noch fehlt, und `collection.finding` enthält das Ergebnis: welches Feld passt, mit welchem
 Teiler und wie genau.
 
-**Blatt-Scan.** DOP2 adressiert Daten als `unit/attribute`, und nur wenige dieser Adressen sind irgendwo dokumentiert.
-Der Scan durchläuft den Adressraum so behutsam, dass das Modul nicht überlastet wird. `collection.scanJson` sammelt alle
-Antworten, einschließlich Seriennummer, MAC-Adresse, IP und WLAN-Name. **Zur Weitergabe verwenden Sie `collection.scanJsonAnonym` **:
-dieselben Daten mit maskierten Angaben. Adressen, deren Antwort der Adapter noch nicht dekodieren kann, werden mit dem Fehlertext und
-den Rohbytes als beantwortet gespeichert, damit der Scan immer vollständig abläuft. `collection.trendLeaf` zeichnet während
-eines laufenden Programms ein einzelnes Blatt genau auf. Das gesuchte Feld ist dasjenige, dessen Wert mit dem Verbrauch steigt.
+**Blatt-Scan.** DOP2 adressiert Daten als `unit/attribute`, und nur wenige dieser Adressen sind irgendwo dokumentiert. Der Scan durchläuft den Adressraum so behutsam, dass das Modul nicht überlastet wird; `collection.scanJson` sammelt alles, was geantwortet hat - einschließlich Seriennummer, MAC, IP und WLAN-Name. **Zum Teilen verwenden Sie `collection.scanJsonAnonym` **: dieselben Daten, wobei diese maskiert sind. Adressen, deren Antwort der Adapter noch nicht dekodieren kann, werden als beantwortet mit dem Fehlertext und den Rohbytes gespeichert, sodass der Scan immer vollständig abläuft. `collection.trendLeaf` zeichnet ein einzelnes Blatt während eines laufenden Programms genau auf - das Feld, dessen Wert mit dem Verbrauch wächst, ist das, das Sie suchen.
 
 **CSV-Export.** Die Schaltfläche auf dem Reiter Diagnose schreibt zwei Tabellen in den Dateibereich der Instanz und öffnet die erste:
 
@@ -306,6 +303,18 @@ Die Übersetzungen der Status-, Phasen- und Programmnamen in `lib/werte_ha.js` (
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.7.5 (2026-12-19)
+- (SmarthomeElektroniker) Appliance type names fixed: the table behind the object name was shifted from type 16 on. Type 27 is the induction hob (it was named "microwave", e.g. KMDA7876), 18 the cooker hood, 19-21 the fridges/freezers, 23 the robot vacuum, 25 the warming drawer, 67 the dialog oven; types 3-9, 14, 31-34, 45, 68, 73 and 74 now have a name too. Hobs (14, 27, 74) no longer get power, start/stop or light buttons on the device card, and commands written to `control.*` of a hob are refused (issue #35). Thanks to LeideX
+
+### 0.7.4 (2026-12-18)
+- (SmarthomeElektroniker) New state `info.unreachable` per appliance (role `indicator.maintenance.unreach`), always the inverse of `info.connected`. The type detector used by vis and iot no longer evaluates the role `indicator.reachable`; `info.connected` stays unchanged for existing scripts (issue #34)
+- (SmarthomeElektroniker) Login help (Login tab and README): it now says up front that the login is done on a computer in a desktop browser and that neither a phone nor the Miele app is needed. Thanks to deta
+
+### 0.7.3 (2026-12-06)
+- (SmarthomeElektroniker) Programme phases that are in no known table are now reported once per appliance and value in the log (info), e.g. 11000, which the tumble dryer TE100CWP reports from switching on until the end of the programme. The raw value stays in `state.programPhase`, the text reads „Phase 11000“ - the adapter does not invent a name. If you know what your appliance shows in such a phase, please report it. Thanks to Merlin123
+- (SmarthomeElektroniker) Phase tables updated from Home Assistant: tumble dryer 525 (hygiene drying), washing machine 11052 (paused) and 11053 (cancelled), including German names and the translations for the device cards
+- (SmarthomeElektroniker) Privacy: info, warning and error lines in the log no longer contain the full serial number - only the model and the last four digits („TE100CWP …1746“), like the debug lines since 0.7.0. This also covers serial numbers inside error messages and object IDs and the long fabrication number some appliances append to TechType. The object IDs keep the full serial number. Thanks to Merlin123
+
 ### 0.7.2 (2026-12-04)
 - (GermanBluefox) The TCP ports of the push listener (`pushPort`, only with push enabled) and of the Miele time server (`timeServerPort`/`timeServerBind`, only when it is enabled) are reported to js-controller 8 once they listen (`common.declareUsedResources`). js-controller lists them per host and warns when a port is used twice; older js-controller versions are not affected
 

@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.grohe-smarthome/docs/en/README.md
 title: ioBroker Grohe Smarthome-Adapter
-hash: RETDo7/z1idBHVYWBw0Gbjj0hBAxhiZyQy1hKmjwhCs=
+hash: N3q8HXNj14hupxNWLuc6SrS8DhORkkBY3PAPlf5q/mM=
 ---
 # ioBroker Grohe Smarthome-Adapter
 
@@ -52,6 +52,18 @@ Aktivieren Sie Push-Benachrichtigungen, um über Geräteereignisse informiert zu
 | 2 | **Warnungen**                    | Batterie schwach, Temperatur / Luftfeuchtigkeit außerhalb des Bereichs, WLAN verloren, Gerät online / offline, Blue-Filter / CO₂ niedrig |
 | 3 | **Ventil- und Steuerereignisse** | Ventil geöffnet / geschlossen, Wasserentnahme                                                                                            |
 | 4 | **Verbindungsfehler**            | HTTP-Abfragefehler (z. B. HTTP 403), werden bei jedem Fehler gesendet                                                                    |
+
+#### ioBroker-Benachrichtigungen
+
+Mit **In den ioBroker-Benachrichtigungen anzeigen** (standardmäßig aktiviert) erscheinen alle vier Kategorien auch im Benachrichtigungssystem von ioBroker (Glocke in der Admin-Oberfläche), jeweils mit ihrer Schwere: kritische Alarme, Warnungen (einschließlich Geräte, die offline oder wieder online gehen, sowie Verbindungsfehler zur Grohe-Cloud) und Informationen (Ventil- und Steuerungsereignisse). Der Adapter [notification-manager](https://github.com/foxriver76/ioBroker.notification-manager) kann diese an einen Messenger weiterleiten. Dies funktioniert auch ohne die unten aufgeführten Anbieter; die oben genannten Kategorien legen fest, welche Ereignisse angezeigt werden.
+
+| ioBroker-Kategorie             | Schwere         | Ausgelöst für                                                                                               |
+| ------------------------------ | --------------- | ----------------------------------------------------------------------------------------------------------- |
+| Alarm                          | Alarm           | Grohe-Alarm (Kategorie 30)                                                                                  |
+| Warnung                        | benachrichtigen | Grohe-Warnung (Kategorie 20)                                                                                |
+| Gerät offline/online           | benachrichtigen | Ein Gerät geht offline oder ist wieder online                                                               |
+| Grohe-Cloud-Verbindung         | benachrichtigen | Erste fehlgeschlagene Abfrage einer Serie und wenn die Abfrage wieder funktioniert                          |
+| Ventil- und Steuerungsereignis | Info            | Ventil geöffnet / geschlossen oder Wasserentnahme über den Adapter (Kategorie 3, standardmäßig deaktiviert) |
 
 #### Benachrichtigungssymbole
 
@@ -174,8 +186,39 @@ Der Adapter beantwortet die Nachricht `help` (`common.supportedMessages.help`). 
 sendTo('grohe-smarthome.0', 'help', {}, response => log(response.help));
 ```
 
-Die Antwort enthält den Text `help` und die Liste `commands` mit `{ command: 'help', write: false }`. Die Geräte
-werden über ihre beschreibbaren `controls.*`-Datenpunkte mit `ack: false` gesteuert.
+Die Antwort enthält den Text `help` und die Liste `commands` (`help`, `getHealth`, `getStateUsages` und `getDevices`,
+alle mit `write: false`). Die Geräte werden über ihre beschreibbaren `controls.*`-Datenpunkte mit `ack: false` gesteuert.
+
+## Systemzustand von Admin
+
+Der Adapter beantwortet die Nachricht `getHealth` (`common.supportedMessages.health`). Admin fragt sie während seiner Tiefenprüfung ab und
+zeigt die Ergebnisse auf der Seite "Systemzustand" (Mio) an; ein Fehler wird zusätzlich als ioBroker-Benachrichtigung gemeldet. Die Antwort
+enthält nur, was Admin selbst nicht sehen kann, und wird aus dem bereits Bekannten des Adapters erstellt, ohne Anfrage an
+Grohe. Eine verlorene Cloud-Verbindung (`info.connection`) und offline Geräte (`status.online`) werden von Admin gemeldet.
+
+| Überprüfen           | Schwere | Bereich       | Wann                                                                                                                            |
+| -------------------- | ------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `credentialsMissing` | Fehler  | Konfiguration | Weder E-Mail/Passwort noch ein gespeicherter Refresh-Token: Der Adapter liest nichts                                            |
+| `loginRejected`      | Fehler  | Betrieb       | Grohe lehnt die E-Mail-Adresse oder das Passwort ab                                                                             |
+| `rateLimited`        | Warnung | Betrieb       | Die letzte Abfrage ist mit HTTP 403 / 429 fehlgeschlagen; der Adapter fragt seltener ab (siehe [Backoff](#exponential-backoff)) |
+| `rawStatesStopped`   | Warnung | Konfiguration | Der Modus für Roh-Datenpunkte hat nach 3 Abfragen die Abfrage beendet                                                           |
+| `updateAvailable`    | Hinweis | Geräte        | Ein Gerät meldet ein Firmware-Update (ein Befund pro Gerät)                                                                     |
+
+Ein Befund verschwindet, sobald der Zustand vorbei ist, z. B. nach der nächsten erfolgreichen Abfrage.
+
+```javascript
+sendTo('grohe-smarthome.0', 'getHealth', { lang: 'en' }, findings => log(JSON.stringify(findings)));
+```
+
+## Wo Datenpunkte verwendet werden
+
+Der Adapter beantwortet die Nachricht `getStateUsages` (`common.supportedMessages.stateUsages`). Admin zeigt die Antwort im
+Objekte-Tab ("Verwendet in", Warnung vor dem Löschen). Der einzige fremde Datenpunkt in den Einstellungen ist der `message`-Datenpunkt der
+Synology-Chat-Instanz, in die die Benachrichtigungen geschrieben werden (`<instance>.<channel>.message`, Zugriff `write`). Solange
+die Benachrichtigungen deaktiviert sind, wird die Verwendung als inaktiv markiert.
+
+Solange die Instanz nicht läuft, beantwortet js-controller (8.0.1 oder neuer) dieselbe Anfrage aus den Einstellungen mit dem Collector
+`lib/stateUsagesCollector.js` (`common.stateUsagesCollector`).
 
 ---
 
@@ -243,7 +286,7 @@ Grohe-Benachrichtigungskategorien: `0` Werbung · `10` Information · `20` Warnu
 <applianceId>.consumption.lastMaxFlowRate        l/min
 ```
 
-> ** `totalWaterConsumption`:** Die Dashboard-API von Grohe liefert keine verlässliche Gesamtsumme. Der Adapter berechnet sie aus `/data/aggregated`:
+> ** `totalWaterConsumption`:** Die Grohe-Dashboard-API liefert keinen verlässlichen Gesamtwert. Der Adapter berechnet ihn aus `/data/aggregated`:
 >
 > - Die Historie seit dem Installationsdatum wird **nur einmal** in Kalenderjahresblöcken abgerufen (eine Zeitüberschreitung kostet nur einen Block; der nächste Versuch setzt dort fort). Das Ergebnis wird in `totalWaterConsumptionSync` gespeichert und übersteht Neustarts des Adapters.
 > - Danach werden nur der aktuelle und der vorherige Monat abgerufen, **einmal pro Tag** (so werden verspätete Uploads vom Gerät erfasst).
@@ -365,7 +408,7 @@ Der Bewässerungszeitplan wird bei jeder Abfrage aus den Dashboard-Daten aktuali
 
 > **Aktualität der Messwerte:** Grohe-Blue-Geräte senden Messwerte **nicht** automatisch. Der Adapter sendet alle 3. Abfragezyklus einen `get_current_measurement`-Befehl. Anschließend fragt eine Hintergrundschleife `/details` alle 10 s erneut ab (bis zu 3 Versuche / insgesamt 30 s), bis ein aktueller Zeitstempel erscheint. Nach dem Start des Adapters kann es 1-2 Abfragezyklen dauern, bis aktuelle Werte angezeigt werden.
 
-> ** `remainingFilter` vs. `remainingFilterApp`:** Die Grohe-App zeigt den rohen, verbrauchsbasierten API-Wert (`remainingFilter`) für den Filter nicht an. Zusätzlich begrenzt sie ihn anhand einer festen Lebensdauer von 360 Tagen seit dem letzten Filterwechsel (`dateFilterReplacement`). Dadurch werden Personen etwa nach einem Jahr unabhängig vom tatsächlichen Verbrauch aufgefordert, den Filter zu wechseln. `remainingFilterApp` bildet dieses Verhalten nach (Minimum aus verbrauchs- und zeitbasiertem Wert) und entspricht der Anzeige in der Grohe-App.
+> ** `remainingFilter` vs. `remainingFilterApp`:** Die Grohe-App zeigt für den Filter nicht den reinen, verbrauchsbasierten API-Wert (`remainingFilter`) an. Zusätzlich begrenzt sie ihn anhand einer festen Lebensdauer von 360 Tagen seit dem letzten Filterwechsel (`dateFilterReplacement`), sodass Nutzer unabhängig vom tatsächlichen Verbrauch etwa nach einem Jahr zum Filterwechsel aufgefordert werden. `remainingFilterApp` bildet dieses Verhalten nach (Minimum aus verbrauchs- und zeitbasiertem Wert) und entspricht der Anzeige in der Grohe-App.
 
 ### Bedienelemente
 
@@ -449,31 +492,39 @@ Der Fallback-Modus wird beim Start einmalig erkannt und für die gesamte Lebensd
 
 ## Fehlerbehandlung
 
-| Situation                           | Verhalten                                                                                                                                  |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Fehler beim Polling                 | `info.connection` → `false`; exponentielles Backoff                                                                                        |
-| Anmeldung schlägt beim Start fehl   | Wird mit exponentiellem Backoff erneut versucht                                                                                            |
-| HTTP 401                            | Token wird erneuert und die Anfrage einmal wiederholt; wird der Refresh-Token abgelehnt, erfolgt eine neue Anmeldung mit E-Mail / Passwort |
-| HTTP 403                            | Warnung wird protokolliert; empfiehlt, das Grohe-Konto bzw. die Grohe-App zu prüfen                                                        |
-| HTTP 404 bei `/pressuremeasurement` | Nur Debug-Protokoll (noch keine Messdaten vorhanden ist normal)                                                                            |
-| HTTP 404 bei `/dashboard`           | Wechselt zur Fallback-Erkennung                                                                                                            |
+| Situation                                                            | Verhalten                                                                                                                                                                                                                                                                                                                                                  |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fehler beim Polling                                                  | `info.connection` → `false`; exponentielles Backoff                                                                                                                                                                                                                                                                                                        |
+| Anmeldung schlägt beim Start fehl                                    | Wird mit exponentiellem Backoff erneut versucht                                                                                                                                                                                                                                                                                                            |
+| HTTP 401                                                             | Token wird erneuert und die Anfrage einmal wiederholt; wird der Refresh-Token abgelehnt, erfolgt eine neue Anmeldung mit E-Mail / Passwort                                                                                                                                                                                                                 |
+| HTTP 403                                                             | Warnung wird protokolliert; empfiehlt, das Grohe-Konto bzw. die Grohe-App zu prüfen                                                                                                                                                                                                                                                                        |
+| HTTP 404 bei `/pressuremeasurement`                                  | Nur Debug-Protokoll (noch keine Messdaten vorhanden ist normal)                                                                                                                                                                                                                                                                                            |
+| HTTP 404 bei `/dashboard`                                            | Wechselt zur Fallback-Erkennung                                                                                                                                                                                                                                                                                                                            |
+| HTTP 408 bei einem Ventilbefehl                                      | Das Gerät hat nicht rechtzeitig bestätigt. Der Adapter liest den Ventilzustand zurück: Zeigt dieser den gewünschten Zustand, wird nur eine Warnung protokolliert und der Befehl gilt als ausgeführt; andernfalls wird ein Fehler protokolliert und, bei Kategorie 2, eine Warnbenachrichtigung gesendet. Der Schalter wird in beiden Fällen zurückgesetzt. |
+| Fehlgeschlagener Befehl (HTTP 408, 403/429, 5xx, Zeitüberschreitung) | Wird mit einer Erklärung und einer Handlungsempfehlung statt des rohen `Request failed with status code …` protokolliert                                                                                                                                                                                                                                   |
+| Keine Verbindung hinter einem Proxy                                  | Node.js `fetch` verwendet `HTTPS_PROXY` nur zusammen mit `NODE_USE_ENV_PROXY=1` (Node.js 22.21+ / 24+), z. B. in der Umgebung des ioBroker-Dienstes; andernfalls werden Anfragen direkt gesendet                                                                                                                                                           |
 
 ---
 
 ## Modulübersicht
 
-| Datei                            | Zweck                                                                                                    |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `main.js`                        | Adapter-Kern: Polling, Zustandsverwaltung, Befehlsverarbeitung, Nachrichten des Device Managers          |
-| `lib/device-manager.js`          | Integration in den Device Manager: Karten, Detailansicht, gerätespezifische Vorlagen                     |
-| `lib/dm-actions.js`              | Funktionen der Device-Manager-Karten: je ein Symbol und ein Dialog pro Funktion                          |
-| `lib/web-components.js`          | Backend der Web-Komponente: Geräteliste für deren Einstellungen (`getDevices`)                           |
-| `lib/help.js`                    | Beantwortet die Nachricht `help` für Agenten (MCP, pi-agent `adapter_help`)                              |
-| `src-webcomponents/`             | Quellcode der Web-Komponente (Browser-ESM); wird von `npm run build` in `admin/webcomponents/` gebündelt |
-| `admin/webcomponents/`           | Manifest der Web-Komponente (handgeschrieben), Symbol und erzeugtes Modul                                |
-| `lib/groheClient.js`             | Grohe-API-Client: authentifizierte Anfragen, Token-Erneuerung bzw. erneute Anmeldung bei 401             |
-| `lib/waterConsumptionTracker.js` | Persistenter Gesamtwasserverbrauch des Sense Guard                                                       |
-| `lib/auth.js`                    | OAuth-/Keycloak-Anmeldung und Token-Erneuerung                                                           |
-| `lib/notificationManager.js`     | Versendet Push-Benachrichtigungen an die konfigurierten Anbieter                                         |
-| `lib/notificationMessages.js`    | Lokalisierte Nachrichtenvorlagen und Texte der Grohe-Benachrichtigungstypen (11 Sprachen)                |
-| `lib/apiDump.js`                 | Vollständiger Dump der API-Struktur für die Diagnose (ausgelöst durch die Option Raw states)             |
+| Datei                                               | Zweck                                                                                                                                |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `main.js`                                           | Adapter-Kern: Polling, Zustandsverwaltung, Befehlsverarbeitung, Nachrichten des Device Managers                                      |
+| `lib/device-manager.js`                             | Integration in den Device Manager: Karten, Detailansicht, gerätespezifische Vorlagen                                                 |
+| `lib/dm-actions.js`                                 | Funktionen der Device-Manager-Karten: je ein Symbol und ein Dialog pro Funktion                                                      |
+| `lib/web-components.js`                             | Backend der Web-Komponente: Geräteliste für deren Einstellungen (`getDevices`)                                                       |
+| `lib/help.js`                                       | Beantwortet die Nachricht `help` für Agenten (MCP, pi-agent `adapter_help`)                                                          |
+| `lib/health.js`                                     | Antwort auf die Nachricht `getHealth` für den Systemzustand von Admin                                                                |
+| `lib/stateUsages.js`, `lib/stateUsagesCollector.js` | Antwort auf die Nachricht `getStateUsages` (laufende Instanz und Collector)                                                          |
+| `src-webcomponents/`                                | Web-Komponente-Quelle (Browser-ESM); wird von `npm run build` in `admin/webcomponents/` gebündelt                                    |
+| `admin/webcomponents/`                              | Manifest der Web-Komponente (handgeschrieben), Symbol und erzeugtes Modul                                                            |
+| `lib/groheClient.js`                                | Grohe-API-Client: authentifizierte Anfragen, Token-Erneuerung bzw. erneute Anmeldung bei 401                                         |
+| `lib/waterConsumptionTracker.js`                    | Persistenter Gesamtwasserverbrauch des Sense Guard                                                                                   |
+| `lib/auth.js`                                       | OAuth-/Keycloak-Anmeldung und Token-Erneuerung                                                                                       |
+| `lib/httpClient.js`                                 | Kleiner HTTP-Client auf Basis des integrierten `fetch` von Node.js                                                                   |
+| `lib/notificationManager.js`                        | Versendet Push-Benachrichtigungen an die konfigurierten Anbieter                                                                     |
+| `lib/systemNotification.js`                         | Löst die Benachrichtigungen des ioBroker-Benachrichtigungssystems aus                                                                |
+| `lib/commandError.js`                               | Erklärt fehlgeschlagene Befehle (z. B. HTTP 408) und entscheidet nach einer Zeitüberschreitung, ob ein Ventilbefehl funktioniert hat |
+| `lib/notificationMessages.js`                       | Lokalisierte Nachrichtenvorlagen und Texte der Grohe-Benachrichtigungstypen (11 Sprachen)                                            |
+| `lib/apiDump.js`                                    | Vollständiger Dump der API-Struktur für die Diagnose (ausgelöst durch die Option Raw states)                                         |

@@ -116,7 +116,7 @@ Menus are stored as plain JSON objects, one per key, under the adapter's own `re
 3. Add a **Menu** node, wire up some **Toggle**/**Command** buttons under it, hit **"Save to ioBroker"**.
 4. Message your bot with `/start`.
 
-See `registryExample.json` for a worked example (a weather button with a message template, a sub-menu with datapoint-bound controls, and a status-dependent icon) - import it via the editor's "Import JSON" button to try it out.
+See `registryExample.json` for a worked example (a weather button with a message template, a sub-menu with datapoint-bound controls, and a status-dependent icon) - import it via the editor's "Import" button (then save) to try it out.
 
 A sub-menu - reached via the main menu, with a "back"/"main menu" combo button at the end:
 
@@ -152,6 +152,11 @@ No registration call needed - just set the script's ID and the command string on
 The editor source is in `src-admin`. `npm run build` builds it into `admin/custom`.
 
 ## Changelog
+
+### 0.4.0
+- New: choice button, JSON import in the editor, automatic menu keys, option to keep back/main buttons at the bottom
+- Changed: simpler editor (short hints, advanced section, one number range, permission inheritance)
+- Fixed: placeholders with hyphen or umlaut in datapoint ids
 
 ### 0.3.2
 - Removed: instance field in the editor (the adapter is a singleton)

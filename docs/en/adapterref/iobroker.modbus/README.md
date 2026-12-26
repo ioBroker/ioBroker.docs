@@ -53,6 +53,14 @@ Only registers of the type "holding register" or "coil" can be written. Write a 
 - **Strange values (very large, negative or random):** the data type or byte order does not fit, see
   [Data types](#data-types). Values that are too large by 10, 100 or 1000: set the factor, e.g. `0.1`.
 - **Values are not updated:** "Poll" must be enabled for holding registers that should be read.
+- **Exception 0x0A or 0x0B (gateway path unavailable / target device failed to respond):** the gateway answers, but
+  the device behind it does not: it is off, has another device ID or the RS485 wiring is wrong. `info.connection`
+  (or with multiple device IDs `info.devices.<id>.connected`) is `false` then, although the connection to the
+  gateway works.
+- **What is sent and received:** set the log level of the instance to `silly`. Then every Modbus frame is logged with
+  what it means and the raw bytes, e.g.
+  `[modbus REQ] FC3 read holding registers, address 0, quantity 2 (txn 0x0001 unit 1) :: 00 01 00 00 00 06 01 03 00 00 00 02`.
+  Set the level back afterwards, the log grows fast.
 
 ## SSL/TLS Support
 For secure connections to devices that require SSL/TLS encryption (such as the Kostal KSEM Smart Energy Meter on
@@ -74,6 +82,11 @@ Modbus Device ID (also called unit ID or slave ID). Important if a TCP/Modbus br
 Only for a master. For a gateway or an RS485 bus with several devices: each register line gets its own "Slave ID".
 Under "Per-device timeouts" a device that answers slowly can get its own read timeout. A device ID appears there
 after it is used in the register tables; an empty field uses the global "Read timeout".
+
+Every device gets the state `info.devices.<id>.connected`: `true` if it answered in the last poll cycle. A device
+counts as answering for any answer, also an exception like "Illegal data address", but not for a timeout or the
+exceptions 0x0A/0x0B with which a gateway reports that the device behind it does not answer. `info.connection` is
+`false` only if no device answered.
 
 ### Serve polled data as TCP slave
 Only for a master. The polled values are offered additionally as a Modbus TCP slave on "Proxy bind address" and
@@ -461,6 +474,13 @@ There are some programs in folder `test` to test the TCP communication:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 9.8.0 (2026-12-19)
+* (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
+* (@GermanBluefox, @Schimi1983) A device that does not answer is shown (@iobroker/modbus issue #45): any answer counts, also an exception, but not a timeout or the exceptions 0x0A/0x0B of a gateway whose device is off. With multiple device IDs every device gets the state `info.devices.<id>.connected`. `info.connection` is `false` only if no device answered in the poll cycle, also for a single device behind a gateway that is off. One warning when a device stops answering, one info when it answers again
+* (@GermanBluefox) RTU (serial and RTU over TCP): an exception of the device (e.g. "Illegal data address") is reported at once and not after the read timeout
+* (@LoPromise, @GermanBluefox) With the log level `silly` every Modbus frame is logged with what it means and the raw bytes, for all connection types, master and slave
+* (@GermanBluefox) Updated `@iobroker/modbus` to 7.15.0
+
 ### 9.7.0 (2026-12-06)
 * (@Schimi1983) README: quick start, common problems, the settings that were missing (e.g. multiple device IDs, max address gap, serving the data as TCP slave) and how to read single bits. The SSL section describes the certificate selection of the settings
 * (@Schimi1983) Configuration: the role list of each register tab offers the roles that fit (on/off roles for coils and discrete inputs; number and text roles for registers, followed by the on/off roles for single bits). A new first row gets a fitting role instead of "level". A role that is set but not in the list stays visible and can still be imported in the TSV/CSV/JSON dialog
@@ -484,11 +504,6 @@ There are some programs in folder `test` to test the TCP communication:
 
 ### 9.5.1 (2026-11-28)
 * (@Schimi1983, @GermanBluefox) Updated `@iobroker/modbus` to 7.12.1: a coil or holding register that is not polled keeps the written value after a write. The state was acknowledged with `null`, and a cyclic write of such a register stopped after the first write
-
-### 9.5.0 (2026-11-19)
-* (@LoPromise, @GermanBluefox) Settings for retries of reads and writes after a timeout or a lost connection
-* (@GermanBluefox) Updated `@iobroker/modbus` to 7.12.0: pending requests are rejected at once when the connection closes; read and write retries
-* (@GermanBluefox) Template library: files marked as optional in the template (e.g. registers of a newer firmware) are not preselected
 
 ## License
 The MIT License (MIT)

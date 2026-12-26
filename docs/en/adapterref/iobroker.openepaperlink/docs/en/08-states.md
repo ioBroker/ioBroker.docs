@@ -1,5 +1,5 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.openepaperlink/README.md":{"title":{"en":"ioBroker.openepaperlink"},"content":"en/adapterref/iobroker.openepaperlink/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/README.md":{"title":{"en":"OpenEPaperLink adapter: user guide"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md":{"title":{"en":"Requirements"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md"},"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md":{"title":{"en":"Installation"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md"},"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md":{"title":{"en":"Instance and access points"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md"},"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md":{"title":{"en":"Tags"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md"},"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md":{"title":{"en":"Layout editor and library"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md"},"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md":{"title":{"en":"Images"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md"},"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md":{"title":{"en":"AI picture"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md"},"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md":{"title":{"en":"States"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md"},"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md":{"title":{"en":"Monitoring"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md"},"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md":{"title":{"en":"Script interface"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md"},"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md":{"title":{"en":"Sentry and privacy"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md"},"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md":{"title":{"en":"Troubleshooting"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.openepaperlink/README.md":{"title":{"en":"ioBroker.openepaperlink"},"content":"en/adapterref/iobroker.openepaperlink/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/README.md":{"title":{"en":"OpenEPaperLink adapter: user guide"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md":{"title":{"en":"Requirements"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md"},"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md":{"title":{"en":"Installation"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md"},"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md":{"title":{"en":"Instance and access points"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md"},"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md":{"title":{"en":"Tags"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md"},"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md":{"title":{"en":"Layout editor and library"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md"},"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md":{"title":{"en":"Images"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md"},"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md":{"title":{"en":"AI picture"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md"},"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md":{"title":{"en":"States"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md"},"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md":{"title":{"en":"Monitoring"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md"},"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md":{"title":{"en":"Script interface"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md"},"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md":{"title":{"en":"Sentry and privacy"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md"},"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md":{"title":{"en":"Troubleshooting"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md"},"en/adapterref/iobroker.openepaperlink/docs/en/13-examples.md":{"title":{"en":"Examples"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/13-examples.md"},"en/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md":{"title":{"en":"Buttons and LED"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md"},"en/adapterref/iobroker.openepaperlink/docs/en/15-pages.md":{"title":{"en":"Pages"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/15-pages.md"},"en/adapterref/iobroker.openepaperlink/docs/en/16-notice-blockly-image.md":{"title":{"en":"Notice, Blockly and tag image"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/16-notice-blockly-image.md"}}}
 ---
 # States
 
@@ -22,12 +22,16 @@ points**), and for every tag `tags.<MAC>.*` (the MAC of 16 hex digits, as the AP
 | State | Meaning | Type |
 |---|---|---|
 | `info.connection` | All access points reachable | boolean |
+| `info.libraryLanguage` | Language the template texts of the layouts were last in (empty before the first change) | string |
 | `settings.sendAllowlist` | Send guard: tags that may be written (JSON list of MACs), see [Send guard](/#/docs/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md#send-guard) | string, writable |
 | `ai.requestsToday` | Requests to the image AI service today | number |
 | `ai.costToday` | Estimated costs of the AI pictures today (USD) | number |
 | `ai.lastImage` | Time of the last new AI picture | number |
 | `ai.lastError` | Last error of the image AI service | string |
 | `ai.blockedUntil` | Requests paused until (0: not paused, -1: until restart) | number |
+| `info.monitorOpen` | Open incidents of the monitoring, see [Messages through a messaging adapter](/#/docs/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md#messages-through-a-messaging-adapter) | number |
+| `info.monitorSentToday` | Own messages of the monitoring today | number |
+| `info.monitorLastMessage` | Time and text of the last own message, without recipient | string |
 
 ## Access points
 
@@ -172,6 +176,16 @@ The adapter fills `display.*` only for access points with their own screen. Othe
 | `linkAp` | Linked AP | string |
 | `drawingAp` | Drawing AP (reported) | string |
 | `suggestedDrawingAp` | Suggested drawing AP (radio path changed) | string |
+| `ledActive` | LED rule active (only with LED, from 0.9.0) | boolean |
+| `ledMinutesToday` | Minutes the LED flashed today by the rule | number, min |
+| `batteryForecast` | Battery lasts (months), no value without a number, see [Battery forecast](/#/docs/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md#battery-forecast) (since 0.10.0) | number, months |
+| `batteryForecastMin` | Battery lasts at least (months), lower end of the range | number, months |
+| `batteryForecastMax` | Battery lasts at most (months), upper end of the range | number, months |
+| `batteryForecastText` | Forecast as text in the system language, also step text or "no statement" with the reason | string |
+| `batteryChanged` | Time of the last detected battery change | number |
+| `signalCheck` | Radio check: `ok`, `weak` or `unknown`, see [Radio check](/#/docs/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md#radio-check) | string |
+| `weakSignal` | Weak radio (`signalCheck` is `weak`) | boolean |
+| `rssiMedian` | Median of the signal over 7 days | number, dBm |
 
 ### `tags.<MAC>.settings.*`
 
@@ -180,11 +194,13 @@ The adapter fills `display.*` only for access points with their own screen. Othe
 | `alias` | Name | string, writable |
 | `contentMode` | Content type | number, writable |
 | `modeConfig` | Content parameters | string, writable |
-| `rotate` | Rotation | number, writable |
+| `rotate` | Rotation in quarter turns: 0 or 2 (180°), for square tags also 1 and 3. With a layout for [turned mounting](/#/docs/adapterref/iobroker.openepaperlink/docs/en/04-tags.md#mount-a-tag-turned) the mounting direction | number, writable |
 | `lut` | Refresh mode | number, writable |
 | `invert` | Invert colours | boolean, writable |
 | `drawingAp` | Drawing AP (setting) | string, writable |
 | `drawingApWanted` | Wanted drawing AP (with the next send) | string, writable |
+| `buttons` | Actions of the buttons (JSON, only with a button, from 0.9.0) | string, writable |
+| `led` | LED rule (JSON, only with LED, from 0.9.0) | string, writable |
 
 ### `tags.<MAC>.content.*`
 
@@ -200,11 +216,20 @@ The adapter fills `display.*` only for access points with their own screen. Othe
 | `elements` | Elements | number |
 | `renderEstimate` | Estimated render time | number, s |
 | `sendsToday` | Sends today | number |
+| `sendsTodayAuto` | Automatic sends today (part of `sendsToday`, the rest came by hand: probe, editor, command) | number |
+| `sendsTodayPress` | Images after a button press above the daily limit today (only with a button) | number |
 | `lastSent` | Last sent | number |
 | `lastShown` | Last shown | number |
 | `expectedAt` | Expected display | number |
 | `lastError` | Last error | string |
 | `warning` | Hint about the content | string |
+| `turned` | The image on the tag is for mounting turned by 90° | boolean |
+| `pages` | Pages 2 to 8 as JSON (from 0.10.0), see [Pages](/#/docs/adapterref/iobroker.openepaperlink/docs/en/15-pages.md) | string, writable |
+| `page` | Page shown (0 = not known); writing changes the page | number, writable |
+| `pageCount` | Number of pages | number |
+| `pageName` | Name of the page shown | string |
+| `notice` | Running notice as JSON (from 0.10.0), empty without a notice, see [Notice](/#/docs/adapterref/iobroker.openepaperlink/docs/en/16-notice-blockly-image.md#states) | string |
+| `noticesToday` | Notices today (from 0.10.0) | number |
 
 ### `tags.<MAC>.cmd.*`
 
@@ -216,6 +241,26 @@ The adapter fills `display.*` only for access points with their own screen. Othe
 | `reboot` | Restart the tag | boolean, writable |
 | `scan` | Scan channels | boolean, writable |
 | `deepSleep` | Deep sleep | boolean, writable |
+| `led` | Flash the LED (JSON, only with LED, from 0.9.0), see [LED from scripts](/#/docs/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md#led-from-scripts) | string, writable |
+| `ledStop` | Stop the LED (only with LED, from 0.9.0) | boolean, writable |
+| `pageNext` | Next page (from 0.10.0) | boolean, writable |
+| `pagePrev` | Previous page (from 0.10.0) | boolean, writable |
+| `pageHome` | Page of the plan (from 0.10.0) | boolean, writable |
+| `notice` | Show a notice (text or JSON, empty ends it, from 0.10.0) | string, writable |
+
+### `tags.<MAC>.events.*`
+
+Only for tags with a button (`nfc` with the first event), from 0.9.0, see [Buttons and LED](/#/docs/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md#buttons).
+
+| State | Meaning | Type |
+|---|---|---|
+| `button1`, `button2` | Time of the last press of this button; `button3` to `button10` appear with their first press | number |
+| `lastButton` | Last button | number |
+| `buttonCount` | Button presses (counter over all buttons) | number |
+| `acknowledged` | Last acknowledged | number, writable |
+| `nfc` | Phone held to the tag | number |
+| `imageDue` | Image after a press is still to come | boolean |
+| `lastError` | Last error of an action, empty after a press without errors | string |
 
 ### `tags.<MAC>.preview.*`
 
@@ -250,5 +295,10 @@ The adapter fills `display.*` only for access points with their own screen. Othe
   `missing: <ids>; noValue: <ids>` (states without an object or without a value).
 - `tags.<MAC>.cmd.send` sends even without a change of the content. Such a send counts against the daily limit and is
   dropped above it.
+- `tags.<MAC>.settings.buttons` and `settings.led` are JSON texts. It is easier to set them in the
+  [tag dialog](/#/docs/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md). Examples:
+  `{"1":{"acknowledge":true,"set":{"id":"0_userdata.0.light","mode":"toggle"}},"2":{"set":{"id":"0_userdata.0.scene","mode":"value","value":3}}}`
+  and `{"when":{"source":{"state":"0_userdata.0.alarm"},"op":"==","value":true},"color":"#ff0000","maxMinutesPerDay":240,"quiet":true}`.
+  The adapter rejects invalid entries with a warning and restores the old value.
 - `tags.<MAC>.settings.drawingApWanted`: the AP that should draw from the next send on. Only the AP that the tag is linked
   to is allowed.

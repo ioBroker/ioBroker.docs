@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/keyboard.md
 title: Bildschirmtastatur
-hash: eHE7bEYmFAff6ZOItiTNIPYv8guBe0+pXeOplfWA/G0=
+hash: JT1aL3+0VjzkhO8UkgMr/EK+KeMIQxTx0uzdu3TdZyw=
 ---
 # Bildschirmtastatur
 
@@ -44,12 +44,20 @@ Die Benutzeroberfläche des Editors folgt der Systemsprache von ioBroker, daher 
 
 **Wortvorschläge**
 
-- **Wortvorschläge anzeigen** – eine Leiste über den Tasten mit den gelernten Wörtern, noch bevor man etwas tippt; beim Beginn eines Wortes werden nur Wörter angezeigt, die damit beginnen. Durch Antippen wird das Wort vervollständigt und ein Leerzeichen hinzugefügt; durch langes Drücken wird das Wort aus der Liste entfernt (für gelernte Tippfehler).
-- **Anzahl der Vorschläge** – 1 bis 10.
+- **Wortvorschläge anzeigen** - eine Leiste über den Tasten mit den gelernten Wörtern, schon bevor etwas eingegeben wird. Sobald ein Wort begonnen wurde, steht dieses Wort selbst an erster Stelle, solange es noch nicht gelernt ist in Anführungszeichen („Hafer“), gefolgt von den gelernten Wörtern, die damit beginnen. Antippen setzt das Wort ein und fügt ein Leerzeichen hinzu; ein Antippen des eingegebenen Wortes lernt es zusätzlich sofort. Ein langes Drücken entfernt ein Wort aus der Liste (etwa für gelernte Tippfehler). In Passwortfeldern bleibt die Leiste leer.
+- **Anzahl der Vorschläge** - 1 bis 10, einschließlich des eingegebenen Wortes. Bei 1 ersetzt ein gelernter Vorschlag das eingegebene Wort.
 - **Reihenfolge der Vorschläge** –`frequent and recent` (Standardeinstellung): Die Zählbarkeit eines Wortes halbiert sich für jeweils 30 Tage, in denen es nicht verwendet wurde. Häufig verwendete Wörter stehen daher an erster Stelle, während Wörter, die vor langer Zeit häufig verwendet wurden, nach unten rücken. `most frequent` Bestellungen nur nach Stückzahl, `most recent` bis zur letzten Verwendung.
-- **Der Status für die Wörter** – ein String-Status, der die Liste als JSON speichert und von allen Geräten, die ihn verwenden, gemeinsam genutzt wird. Ist die Liste leer, bleibt sie nur in diesem Browser sichtbar. Wörter werden beim Verlassen eines Eingabefelds oder beim Drücken der Eingabetaste gelernt, niemals über Passwortfelder oder den Ziffernblock. Maximal 200 Wörter mit jeweils maximal 40 Zeichen. Jeder mit Administratorrechten kann die Wörter im Status einsehen.
+- **Zustand für die Wörter** - ein Zeichenketten-Zustand, der die Liste als JSON speichert und von allen Geräten genutzt wird, die ihn verwenden. Bei leerem Wert wird die Liste nur in diesem Browser gespeichert. Wörter werden gelernt, wenn ein Feld verlassen wird, Enter bestätigt oder das eingegebene Wort in der Leiste angetippt wird, niemals aus Passwortfeldern oder dem Nummernblock. Höchstens 200 Wörter mit höchstens 40 Zeichen. Jede Person mit Administratorzugriff kann die Wörter im Zustand lesen.
 
-**Aussehen** – Hintergrund, Tastenfarben, Schriftgröße (8 bis 64), Tastenabstand (0 bis 32) und Eckenradius (0 bis 64). Die speziellen Tastenfarben färben ⇧, ⌫, ↵, ⌄, `?123` /`ABC` Die Pfeiltasten, die Leertaste und die Dezimaltaste sehen aus wie die Buchstabentasten. Die nicht festgelegten Farben entsprechen dem Material-3-Design.
+**Aussehen** - Hintergrund, Tastenfarben, Farbe der Enter-Taste und Textfarbe, Schriftgröße (8 bis 64), Tastenabstand (0 bis 32) und Eckenradius (0 bis 64). Die Farbe für Sondertasten färbt ⇧, ⌫, ⌄, `?123`/`ABC` und die Pfeiltasten; Leertaste und Dezimaltaste sehen wie die Buchstabentasten aus. Bei den Buchstaben sitzt die Enter-Taste in der unteren rechten Ecke, doppelt so breit wie eine Buchstabentaste und in der Akzentfarbe. Hat die Tastatur eigene Farben, Enter aber keine, wird Enter invertiert dargestellt: mit der Textfarbe der Tasten als Hintergrund und dem Symbol in der Hintergrundfarbe. Die Taste, die die Tastatur schließt (⌄), sitzt unten links neben `?123`. Nicht gesetzte Farben folgen dem Material-3-Design.
+
+**Voreinstellungen** (siehe [Eine Voreinstellung verwenden](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** - zurück zu den Voreinstellungen: 18 px Text, 6 px Abstand, abgerundete Tasten.
+- **Kompakt** - kleinerer Text und engere Tasten; für ein kleines Bedienfeld.
+- **Groß** - größerer Text und größere Abstände; für ein Wandtablet.
+- **Quadratisch** - quadratische, dicht beieinanderliegende Tasten.
+- **Rund** - stark abgerundete Tasten.
 
 ## Designstil
 

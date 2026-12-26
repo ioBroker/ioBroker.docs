@@ -4,16 +4,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.skoda-public-api/README.md
 title: ioBroker.skoda-public-api
-hash: 8tz/Q/oHcUgajxxdQCEiyVauKsInYuwOQVr/VOjyqj8=
+hash: Vq3Rm8L4z0Qrh0Zi7JtYvdA8TxauxhIQTpBn3gCk6aQ=
 ---
 ![Logo](../../../en/adapterref/iobroker.skoda-public-api/admin/skoda-public-api.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.skoda-public-api.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.skoda-public-api.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/skoda-public-api-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/skoda-public-api-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/skoda-public-api-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.skoda-public-api.png?downloads=true)
-![Testen und Release](https://github.com/tmarthy/ioBroker.skoda-public-api/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/tmarthy/ioBroker.skoda-public-api/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.skoda-public-api
 
@@ -155,7 +155,7 @@ Der `enabled` Schalter akzeptieren nur boolesche Werte `true` Und `false` Andere
 
 Beim Starten der Standheizung verwendet der Adapter die konfigurierte S-PIN. Die abgefragten `targetTemperature` und `startMode` werden einzeln gesendet, wenn das Fahrzeug deren Unterstützung auf `startAuxiliaryHeating` im JSON-Datenpunkt `operations` ankündigt. Für weggelassene Parameter verwendet das Fahrzeug seine eigenen Einstellungen.
 
-** `ack = true` bedeutet „an die API übergeben“, nicht „das Auto hat es erledigt“.** Die API antwortet auf einen Befehl mit `202 Accepted` und bietet keinen Endpunkt, der das Ergebnis meldet. Der Adapter plant daher eine Überprüfungsabfrage 60 Sekunden später, und nur diese Abfrage zeigt, was tatsächlich passiert ist. Wer Automatisierungen auf dieser Basis aufbaut, muss das wissen.
+** `ack = true` bedeutet "an die API übergeben", nicht "das Auto hat es ausgeführt".** Die API antwortet auf einen Befehl mit `202 Accepted` und bietet keinen Endpunkt, der das Ergebnis meldet; der Adapter plant 60 Sekunden später eine Überprüfungsabfrage, und erst diese Abfrage zeigt, was tatsächlich passiert ist. Wer Automatisierungen auf dieser Grundlage aufbaut, muss das wissen.
 
 Während ein Befehl auf Bestätigung wartet, ist auch die Wiederholung desselben Schalterwerts möglich. `COALESCED` Ein gegenteiliger Wert kann dennoch einen Befehl senden. Ein übereinstimmender Fahrzeugzeitstempel, der neuer ist als der des akzeptierten Befehls, beendet diese Wartephase. Ohne Bestätigung dauert sie maximal die konfigurierte Befehlslebensdauer (standardmäßig 10 Minuten). Danach kann ein neuer Schreibvorgang am Schalter wiederholt werden. Das Ablaufen des Befehls führt nicht automatisch zu einer erneuten Befehlsübertragung.
 
@@ -172,7 +172,7 @@ Nach einem von der API akzeptierten Befehl prüfen `<vin>.info.commandConfirmati
 | `TIMED_OUT`   | Innerhalb der konfigurierten Befehlslebensdauer, gemessen ab API-Akzeptanz, wurde keine Bestätigung beobachtet. Dies beweist jedoch **nicht** , dass das Fahrzeug den Befehl nicht ausgeführt hat. |
 | `INTERRUPTED` | Ein konfigurierter Adapterneustart hat eine unvollständige Beobachtung des vorherigen Prozesses beendet. Es wird kein Befehl automatisch erneut gesendet.                                          |
 
-Gruppen sind `charging`, `airConditioning`, `auxiliaryHeating`, `activeVentilation`, `chargingLimit`, `chargingMode` Und `chargingProfiles.<id>` Jeder Eintrag enthält den zuletzt **akzeptierten** Befehl für diese Steuerung; es handelt sich nicht um eine Befehlshistorie. Ein neu akzeptierter Befehl ersetzt den vorherigen Eintrag in derselben Gruppe. Andere Gruppen und Fahrzeuge bleiben unabhängig. Wiederholte zusammengefasste Schreibvorgänge verlängern die Bestätigungsfrist nicht. In der Warteschlange befindliche, ungültige oder abgelehnte Befehle erstellen oder ersetzen keine Bestätigungsdatensätze; ihr Ergebnis bleibt verfügbar. `info.lastCommand` Die
+Die Gruppen sind `charging`, `airConditioning`, `auxiliaryHeating`, `activeVentilation`, `chargingLimit`, `chargingMode`, `chargingCurrent` und `chargingProfiles.<id>`. Jede enthält den zuletzt **akzeptierten** Befehl für die jeweilige Steuerung; dies ist kein Befehlsverlauf. Ein neu akzeptierter Befehl ersetzt die vorherige Beobachtung in derselben Gruppe. Andere Gruppen und Fahrzeuge bleiben unabhängig. Wiederholte zusammengeführte Schreibvorgänge verlängern die Bestätigungsfrist nicht. In der Warteschlange befindliche, ungültige oder abgelehnte Befehle erzeugen keine Bestätigungsdatensätze bzw. ersetzen keine; ihr Ergebnis bleibt in `info.lastCommand` verfügbar.
 
 Jede Gruppe stellt außerdem Folgendes bereit:
 
@@ -215,6 +215,17 @@ setState('skoda-public-api.0.<VIN>.charging.settings.preferredChargeMode', 'TIME
 ```
 
 Der Adapter akzeptiert `MANUAL`, `TIMER`, `TIMER_CHARGING_WITH_CLIMATISATION`, `PREFERRED_CHARGING_TIMES`, `ONLY_OWN_CURRENT`, `IMMEDIATE_DISCHARGING` und `HOME_STORAGE_CHARGING` **nur dann, wenn das Fahrzeug diesen Modus in `charging.settings.availableChargeModes` auflistet**. Nach dem Start ist eine erfolgreiche Abfrage erforderlich. Unbekannte, nicht verfügbare oder nicht vom Typ String vorliegende Werte schlagen lokal fehl, ohne Kontingent zu verbrauchen. Der bestehende Modus-Datenpunkt wird bei der ersten Abfrage nach dem Upgrade beschreibbar.
+
+### Ladestrom Wechselstrom
+
+Nach einer erfolgreichen Abfrage aktiviert der Adapter das Schreiben für die Einstellung, die das Fahrzeug unter `setChargingCurrent` meldet. Schreiben Sie mit `ack: false` unter Verwendung des zutreffenden Zustands unter `<vin>.charging.settings`.
+
+| Zustand                    | Akzeptierte Werte                        |
+| -------------------------- | ---------------------------------------- |
+| `maxChargeCurrentAc`       | `REDUCED`, `MAXIMUM` (Zeichenketten)     |
+| `maxChargeCurrentAcAmpere` | `5`, `10`, `13`, `32` (Zahlen in Ampere) |
+
+Nicht unterstützte Einstellungen und ungültige Werte werden lokal abgelehnt. Änderungen des Ladestroms teilen sich einen Warteschlangeneintrag unabhängig vom Ladelimit, Modus und Start/Stopp. Prüfen Sie `info.commandConfirmation.chargingCurrent.status`, ob nach Akzeptanz des Befehls durch die API eine neuere Fahrzeugabfrage die Änderung bestätigt.
 
 ### Ladeprofile
 
@@ -265,7 +276,7 @@ Die API ersetzt das **gesamte Profil** . Behalten Sie alle Felder bei, die Sie n
 
 Wenn eine nachfolgende Abfrage das Profil ändert, entfernt oder auslässt, bevor eine Aktualisierung in der Warteschlange gesendet wird, schlägt die Aktualisierung lokal fehl. Lesen Sie das neueste Profil und senden Sie Ihre Änderungen erneut. Änderungen, die nach der letzten Abfrage in der App vorgenommen wurden, können weiterhin mit einem Schreibvorgang konkurrieren: Die API verfügt über keinen Mechanismus für bedingte Aktualisierungen. Vermeiden Sie daher die gleichzeitige Bearbeitung desselben Profils.
 
-Modus, Ladebegrenzung, Start/Stopp und jedes Profil haben unabhängige Warteschlangeneinträge. Neue Schreibvorgänge ersetzen ausstehende Aktualisierungen für dieselbe Einstellung oder dasselbe Profil; identische gemeldete oder ausstehende akzeptierte Werte werden zusammengeführt. Ungültige Eingaben lassen ausstehende gültige Befehle unberührt und melden `FAILED` ohne Bestätigung. `ack: true` bedeutet API-Akzeptanz; die Verifizierungsabfrage prüft anschließend den gemeldeten Modus/das Profil, vorbehaltlich des üblichen Kontingents. Ein Bestätigungs-Timeout führt nicht automatisch zu einer erneuten Aktualisierung. Die öffentliche API gibt außerdem die unterstützten Operationen bekannt in `<vin>.operations` Die
+LadModus, Stromstärke, Limit, Start/Stopp und jedes Profil haben jeweils eigene Warteschlangeneinträge. Neue Schreibvorgänge ersetzen ausstehende Aktualisierungen für dieselbe Einstellung oder dasselbe Profil; identische gemeldete oder ausstehende akzeptierte Werte werden zusammengeführt. Ungültige Eingaben lassen gültige ausstehende Befehle unberührt und melden `FAILED` ohne Bestätigung. `ack: true` bedeutet Annahme durch die API; die Überprüfungsabfrage prüft danach den gemeldeten Modus bzw. das Profil, vorbehaltlich des üblichen Kontingents. Eine Zeitüberschreitung bei der Bestätigung sendet eine Aktualisierung nicht automatisch erneut. Die Public API weist unterstützte Operationen außerdem in `<vin>.operations` aus.
 
 `info.lastCommand.result` ist eines von:
 
@@ -286,7 +297,7 @@ Was Ihnen diese API unabhängig von ihrer Konfiguration nicht bieten kann:
 
 - **Keine sekundengenaue Überwachung.** 20 Anfragen pro Stunde entsprechen einer Anfrage alle drei Minuten, und das ist das gesamte Budget.
 - **Es erfolgt keine sofortige Benachrichtigung, wenn der Ladevorgang beendet ist.** Sie erfahren es bei der nächsten Abstimmung.
-- **Keine Strommodulation in Ampere.** Die API kann einen Zielladezustand, einen Lademodus und ein Profil festlegen. `REDUCED` /`MAXIMUM` Voreinstellung. Die Stromstärke kann nicht stufenlos angepasst werden, daher wird im Beispiel mit Überladung eine Ein-/Aus-Steuerung verwendet.
+- **Diskrete Ladestromeinstellungen.** Das Fahrzeug meldet Voreinstellungen oder feste Ampere-Werte. Das Beispiel zum Überschussladen verwendet eine Ein/Aus-Steuerung innerhalb des Anfragekontingents.
 
 ## PV-Überschussladung
 
@@ -294,7 +305,7 @@ Was Ihnen diese API unabhängig von ihrer Konfiguration nicht bieten kann:
 
 Zwei Dinge entscheiden darüber, ob das für Sie funktioniert:
 
-- **Stellen Sie den Wechselstrom-Ladestrom ein auf `REDUCED` in der MyŠkoda App oder im entsprechenden Ladeprofil.** Profilaktualisierungen werden unterstützt. `settings.maxChargingCurrent` Es gibt keinen dedizierten Befehl für die globale Stromeinstellung oder die Einstellung beliebiger Stromstärken. `MAXIMUM` Das Fahrzeug zieht die Leistung, die die Wallbox liefert, und ein kleiner Überschuss reicht dafür nicht aus.
+- **Einen niedrigen Ladestrom Wechselstrom wählen.** Verwenden Sie die [Ladestrom-Einstellung](#ac-charging-current) des Fahrzeugs, die MyŠkoda-App oder das zutreffende Ladeprofil. Ein kleiner Überschuss kann unterhalb der Leistung liegen, die das Fahrzeug bei `MAXIMUM` aufnimmt.
 - **Messen Sie, wie viel Ihr Fahrzeug tatsächlich verbraucht** (`charging.status.chargePowerInKw`) und legen Sie Ihre Schwellenwerte anhand dieser Zahl fest, nicht anhand der Angabe auf der Wanddose.
 
 ## Ablaufdatum des Schlüssels
@@ -325,6 +336,11 @@ Die Adapterkonfiguration und der Objektbaum werden übersetzt. Backend-Protokoll
 Škoda und MyŠkoda sind Marken von Škoda Auto. Dieses Projekt ist ein unabhängiger Open-Source-Adapter und steht in keiner Verbindung zu Škoda Auto und wird auch nicht von Škoda Auto unterstützt. Es nutzt die öffentlich dokumentierte MyŠkoda Public API mit einem vom Fahrzeughalter selbst erstellten Schlüssel. Das Adapter-Symbol ist ein originelles, markenneutrales Projekt-Artwork und reproduziert nicht das offizielle Škoda-Logo; es wird unter der MIT-Lizenz dieses Projekts verbreitet.
 
 ## Changelog
+
+### 0.1.14 (2026-12-20)
+
+- Update the MyŠkoda OpenAPI snapshot and regenerate the adapter types.
+- Add vehicle-dependent AC charging-current control with input validation and confirmation from a later poll.
 
 ### 0.1.13 (2026-11-28)
 

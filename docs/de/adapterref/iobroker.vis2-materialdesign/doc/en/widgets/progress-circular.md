@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/progress-circular.md
 title: Fortschrittsrundschreiben
-hash: v2QrFngRA6oh9fTxq45q7CMqE/5kqS3EaZIJ8/iPyIk=
+hash: mqSs3Dk8HL9aEHeK+XU6i1fQ8dVHZt7CHivA6ai6snM=
 ---
 # Fortschrittsrundschreiben
 
@@ -45,6 +45,16 @@ Der Screenshot zeigt die erweiterten Gruppen **„Allgemein“** , **„Layout�
 - **Kreis-Hintergrundfarbe** - füllt die Fläche innerhalb des Rings aus; ohne eine
   **Textfarbe** nimmt die Beschriftung dann die Farbe an, die auf dieser Fläche am besten lesbar ist.
 - **Bedingung für den Fortschritt von Farbe 1 \[>] / Fortschritt von Farbe 1** und das gleiche Paar für Farbe 2 – die Bedingung ist ein **Prozentsatz** , nicht der Zustandswert.
+
+**Voreinstellungen** (siehe [Eine Voreinstellung verwenden](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** - zurück zu den Vorgaben: 4 px Ring, Wert in der Mitte.
+- **Dünn** - Ring mit 2 px.
+- **Fett** - Ring mit 10 px.
+- **Von oben** - der Ring füllt sich im Uhrzeigersinn von oben.
+- **Nur Ring** - kein Wert in der Mitte.
+
+Die Vorschau zeigt 40 % des Bereichs an, während der Datenpunkt keinen Wert hat.
 
 ## Designstil
 

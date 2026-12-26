@@ -38,6 +38,16 @@ Copyright and trademark of Google are property of Google.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (Garfonso/Claude) removed a leftover oversized copy of the logo, which made the npm package about 40% bigger for nothing.
+
+### 0.5.2 (2026-12-14)
+* (Garfonso/Claude) fixed: a single answer from Google without shared locations no longer starts a cookie refresh. Only three of them in a row count as "not logged in" now, single ones happen while the cookies are fine (issue #70).
+* (Garfonso/Claude) running without username and password is a supported setup, so it is no longer reported as a warning on every failed cookie refresh.
+* (Garfonso/Claude) updated @iobroker/testing to 6.3.5. Older versions make all CI runs fail.
+* (Garfonso/Claude) updated puppeteer to 26.x, which brings Chrome 159.
+* (Garfonso/Claude) updated the remaining development dependencies (@iobroker/types 8, @iobroker/adapter-dev 2).
+
 ### 0.5.1 (2026-10-17)
 * (Garfonso/Claude) fixed: after one failed login the adapter never tried to log in again and kept polling without being logged in until it was restarted. Login attempts are now retried with a growing delay.
 * (Garfonso/Claude) fixed: a login confirmation that was not answered in time no longer overwrites working cookies.
@@ -61,9 +71,6 @@ Copyright and trademark of Google are property of Google.
 ### 0.3.6 (2026-04-25)
 * (Garfonso) somehow the old improve cookie call does not work anymore (since switch to fetch). Don't see why. -> So we just run the browser once a day.
 * (Garfonso) Login with browser no tries to clear cookies in browser, if normal login does not work.
-
-### 0.3.5 (2026-04-22)
-* (Garfonso) resize logo.
 
 ## License
 MIT License

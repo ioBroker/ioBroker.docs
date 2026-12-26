@@ -38,6 +38,8 @@
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (copilot) Adapter requires node.js >= 22 now
 - (copilot) Adapter requires admin >= 7.7.22 now
+- (copilot) Added state `status.unreachable` with role `indicator.maintenance.unreach` [#415]
+- Fixed: `status.reachable` was set to true with ack=false when the robot could not be reached
 
 ### 2.3.1 (2026-02-17)
 - (copilot) Replaced deprecated deleteState(), deleteChannel(), and deleteDevice() methods with delObject()

@@ -44,7 +44,9 @@ in /opt/iobroker/node_modules/iobroker.sbfspot/lib/scripts you can find a script
 
 ## known issues
 
-* please create issues at [github](https://github.com/rg-engineering/ioBroker.sbfspot/issues) if you find bugs or whish new features
+Attention: the widgets for vis1 will be deprecated in future releases. Please use vis2 widgets instead.
+
+* please create issues at [github](https://github.com/rg-engineering/ioBroker.sbfspot/issues) if you find bugs or wish new features
 
 ## Changelog
 
@@ -52,8 +54,10 @@ in /opt/iobroker/node_modules/iobroker.sbfspot/lib/scripts you can find a script
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 5.0.11 (2026-12-21)
 * (René) update dependencies
+* (René) see issue #641: icon format changed
+* (René) see issue #660: fixed wrong time format in sqlite queries in DB_CalcHistory_Today
 
 ### 5.0.10 (2026-09-12)
 * (René) downgrade of better-sql due to known issues especially in Windows environments
@@ -68,9 +72,6 @@ in /opt/iobroker/node_modules/iobroker.sbfspot/lib/scripts you can find a script
 
 ### 5.0.6 (2026-04-06)
 * (René) changes based on adapter checker
-
-### 5.0.5 (2026-03-17)
-* (René) update dependencies + changes based on adapter checker
 
 ## License
 MIT License

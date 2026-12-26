@@ -3,17 +3,17 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.viessmannapi/README.md
 title: ioBroker.viessmannapi
-hash: m9mSQzHstyWwztmnxul9Y0kPE5nSptUQ3vRyoc49/7g=
+hash: V99iW0GEYGLYcJp53vEL/fjltPUW4JFlBMil/iMtt1A=
 ---
 ![Logo](../../../en/adapterref/iobroker.viessmannapi/admin/viessmannapi.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.viessmannapi.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.viessmannapi.svg)
-![Anzahl der Installationen (aktuellste)](https://iobroker.live/badges/viessmannapi-installed.svg)
-![Anzahl der Installationen (stable)](https://iobroker.live/badges/viessmannapi-stable.svg)
+![Anzahl der Installationen (neueste)](https://iobroker.live/badges/viessmannapi-installed.svg)
+![Anzahl der Installationen (stabil)](https://iobroker.live/badges/viessmannapi-stable.svg)
 ![Abhängigkeitsstatus](https://img.shields.io/david/TA2k/iobroker.viessmannapi.svg)
 ![NPM](https://nodei.co/npm/iobroker.viessmannapi.png?downloads=true)
-![Testen und Release](https://github.com/TA2k/ioBroker.viessmannapi/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/TA2k/ioBroker.viessmannapi/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.viessmannapi
 
@@ -118,6 +118,24 @@ var standard = '{"mon":[{"start":"00:00","end":"24:00","mode":"standard","positi
 setState("viessmannapi.0.xxxxxxx.0.features.ventilation.schedule.commands.setSchedule.setValue", JSON.parse(standard));
 ```
 
+## Datenpunkt-IDs, Installationen und Gateways
+
+Die IDs der Geräte folgen einem von zwei Aufbauten, die auf der Seite "Polling" unter "Datenpunkt-IDs" gewählt werden:
+
+- **IDs mit Gateway-Seriennummer**: `viessmannapi.0.<installation>.<gateway serial>.<device>`. Die IDs hängen nur von der Installations-ID und der Gateway-Seriennummer ab, sodass zwei Gateways, die jeweils ein Gerät `0` besitzen, nicht kollidieren, und weder die Reihenfolge noch die Anzahl der von der API zurückgegebenen Gateways diese IDs verändert.
+- **Bisherige IDs**: `viessmannapi.0.<installation>.<device>`, wie in Version 2.6.2 und früher.
+- **Automatisch** (Standard): Die Entscheidung wird einmalig beim ersten Start nach der Lieferung der Installationen durch die API getroffen (davor wird nichts angelegt) und anschließend in den Instanzeinstellungen gespeichert; der js-controller startet die Instanz nach dem Speichern einmal neu. Eine Instanz, die bereits Geräte unter `<installation>.<device>` oder Datenpunkte links davon unter `<installation>.<device>.features…` / `.general…` besitzt (etwa Zustände, die wegen ihrer Verlaufseinstellungen erhalten geblieben sind), behält die bisherigen IDs, eine neue Instanz verwendet die IDs mit Gateway-Seriennummer. Bestehende Installationen behalten daher nach dem Update ihre IDs, ohne dass etwas zu tun ist, und das spätere Löschen von Objekten ändert die IDs nicht. Das Log nennt bei jedem Start den verwendeten Aufbau (`Data point ids ...`). Können die Einstellungen nicht gespeichert werden, wird eine Warnung protokolliert und der Aufbau beim nächsten Start erneut ermittelt.
+
+Um den Aufbau später zu ändern, wählen Sie ihn explizit aus. Beim Umschalten werden die Datenpunkte unter den neuen IDs angelegt; die alten Objekte bleiben bestehen, werden aber nicht mehr aktualisiert (löschen Sie sie manuell, passen Sie Skripte und Visualisierungen an). Eine Neuinstallation des Adapters beginnt wieder mit "Automatisch" und wählt ohne vorhandene Objekte die IDs mit Gateway-Seriennummer. Um die alten IDs zurückzubekommen, setzen Sie "Bisherige IDs" vor dem ersten Start.
+
+Auf derselben Seite legen drei Listen fest, was der Adapter liest. Sie werden nur gefüllt, während die Instanz läuft und angemeldet ist: Speichern Sie zuerst die Zugangsdaten, lassen Sie den Adapter starten und wählen Sie erst dann aus.
+
+- **Installationen**: leer = alle Installationen. Nicht ausgewählte Installationen werden weder abgefragt noch angelegt; ihre vorhandenen Datenpunkte bleiben unverändert.
+- **Gateways**: leer = bei den IDs mit Gateway-Seriennummer alle Gateways, auch jene, die beim Adapterstart offline sind; bei den bisherigen IDs je Installation ein Gateway, und zwar das online befindliche Gateway an "Gateway-Nummer" (1 = erstes online befindliches Gateway, wie in 2.6.2). Andernfalls werden genau die ausgewählten Gateways gelesen, jeweils unter ihrer Seriennummer, und "Gateway-Nummer" wird nicht verwendet. Ein über die Seriennummer gelesenes Gateway, das beim Adapterstart offline ist, wird trotzdem gelesen (eine Infozeile im Log); seine Werte werden aktualisiert, sobald es antwortet, seine Fehler werden bis zur nächsten Antwort nur einmal protokolliert. Ein ausgewähltes Gateway, das nicht mehr existiert, wird übersprungen (eine Infozeile im Log); kein anderes Gateway rückt an seine Stelle.
+- **Gateways, die ihre bisherigen Datenpunkte behalten** (nur bei bisherigen IDs): Ein ausgewähltes Gateway, das hier aufgeführt ist, behält seine Geräte unter `viessmannapi.0.<installation>.<device>`. Je Installation höchstens eines; sind mehrere aufgeführt, zählt das mit dem niedrigsten Wert `<installation>:<serial>` (eine Warnung nennt es). Solange es fehlt, werden diese IDs nicht aktualisiert, und kein anderes Gateway wird dorthin geschrieben.
+
+Befehle (`setValue`) gehen an das Gateway, zu dem das Gerät gehört. Jedes gelesene Gerät verursacht pro Aktualisierung einen API-Aufruf (der kostenlose Tarif erlaubt 1450 Aufrufe pro Tag), daher kostet das Lesen aller Gateways einer Installation mehr Aufrufe als das Lesen eines einzelnen; die Geräte-Positivliste gilt für die Geräte aller Gateways. Übersteigen die regulären Aufrufe 1450 pro Tag, nennt eine Warnung beim Start die Anzahl der abgefragten Geräte, das Intervall und die Aufrufe pro Tag.
+
 ## Reduzieren Sie die Anzahl der Datenpunkte
 
 Die Viessmann-API liefert sehr viele Datenpunkte. In den Instanzeinstellungen auf der Seite "Datenpunkte" können Sie deren Anzahl reduzieren.
@@ -140,6 +158,36 @@ Anmerkungen:
 ## Changelog
 ### **WORK IN PROGRESS**
 
+- the adapter now requires admin 7.6.20 or newer.
+- feat: new instances read all gateways with ids `<installation>.<gateway serial>.<device>`; existing instances keep `<installation>.<device>` (detected once and stored in the setting "Data point ids"); installations and gateways can be selected in the settings (#80, #53)
+- feat: warning at start when the regular requests exceed 1450 per day
+- fix: update intervals are limited to 1440 minutes; longer ones stopped the adapter at start
+- fix: help texts of the installation and gateway selection are translated
+- fix: empty objects in the API answer (e.g. `commands: {}`) no longer create empty channels; empty channels that already exist stay and can be deleted by hand (#132)
+
+### 2.6.2 (2026-12-13)
+
+- the adapter now requires Node.js 22 or newer, js-controller 6.0.11 or newer and admin 7.6.17 or newer.
+- fix: errors while writing objects/states (e.g. a DB call failing, unexpected array elements) are logged with the state id and no longer crash the adapter
+- fix: arrays of booleans create boolean states instead of empty channels
+- fix: when an array in the API response gets shorter, becomes a single value or null, or has a null entry, the states it no longer has are set to null once instead of keeping old values
+- fix: installations are fetched again on the next poll when the fetch at start failed, and the events are read then; an empty installation list is checked once an hour; info.connection is only true while installations are known (#103, #138)
+- fix: a failed login is retried, at start and after a failed token refresh: temporary failures after 1, 2, 4 ... min up to hourly, logins rejected by Viessmann (wrong password, client not registered) hourly with one error line per streak; no polls while a login is pending; no token request without an authorization code (#45, #27)
+- fix: with several installations, one without a gateway at gatewayIndex no longer stops the others; an invalid gatewayIndex falls back to the first gateway (#80)
+- fix: after HTTP 429 all API requests pause until the limit resets; several commands in a row trigger one refresh (#138)
+- fix: multi-parameter commands keep the value types of the JSON (true, "", "0815"); invalid JSON is no longer sent as {}
+- fix: tokens and authorization code no longer appear in the debug log
+- fix: API requests time out after 30 s; a request the API does not answer is one info line and is retried at the next poll, instead of error lines
+- fix: installation and gateway states such as aggregatedStatus are refreshed about once an hour with the same ids as at start, unless the daily request budget is nearly used up (#51); devices read at start only are named in the log
+- fix: one-time cleanup of disabled features keeps objects with history settings
+- fix: no timers or requests are started after the adapter was stopped
+- fix: commands are only sent to the Viessmann API host
+- fix: setValue is acknowledged when the command was executed, never over a newer value
+- fix: the refresh token is kept when a token refresh answer carries none; the token refresh interval falls back to 3500 s without a usable expires_in
+- fix: a response with a single feature is now stored under the feature name and the filters apply to it; for devices that deliver exactly one feature the ids move (e.g. features.properties.value.value -> features.device.serial.properties.value.value), the old objects stay but are no longer updated (#141, #105)
+
+### 2.6.1 (2026-12-12)
+
 - fix: no warning on every poll when the API changes the shape of a value (#145, #146): `null` is no longer written into a channel created for a former object, a single value replaces such a channel by a state, a `common.type` that is missing or does not fit the value is corrected (`mixed` if it keeps changing)
 - fix: numbers with 16-17 significant digits (e.g. `1566.1000000000001`) are no longer stored as strings
 - fix: commands with a single object parameter (e.g. `setSchedule`) now send the JSON written to `setValue` as an object instead of a string; boolean parameters are no longer sent as 1/0
@@ -156,30 +204,6 @@ Anmerkungen:
 ### 2.4.5 (2026-05-01)
 
 - remove logbook from objects
-
-### 2.4.4 (2025-12-16)
-
-- fix for depreacted endpoint
-
-### 2.4.3 (2025-08-10)
-
-- fix for new role preventing data update
-
-### 2.4.2 (2025-07-11)
-
-- change api host name
-
-### 2.4.1 (2025-03-31)
-
-- Update to new viessmann api
-
-### 2.4.0
-
-- Add allow list to prevent rate limit with ViCare Einzelraumsteuerung
-
-### 2.3.2
-
-- (TA2k) Fix Login flow
 
 ## License
 

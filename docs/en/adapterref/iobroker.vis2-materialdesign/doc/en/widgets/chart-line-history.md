@@ -69,6 +69,15 @@ check recording and the selected range first, then increase Chart timeout.
 - Tooltip mode `index` compares datasets at the same X value; `nearest` shows the closest point.
 - The value labels on the points sit in the same dataset group as the line, background, border and corner radius included, see [Values drawn on the chart](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/charts.md#values-drawn-on-the-chart).
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: points on the line, legend on the right.
+- **Without points** – only the line, calmer with many values.
+- **Legend below** – the legend under the chart, which gets the whole width.
+- **Without legend** – the chart gets the whole widget.
+
+While no history is loaded, the preview shows a sample week of temperatures.
+
 ## Design style
 
 The **Classic** (left) and **Material 3** (right) style side by side, see

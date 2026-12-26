@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/buttons-vertical.md
 title: Vertikale Tasten
-hash: TUN2QQGh576rdaiWL14KEWr4RaMtaiLn/2PgkXKYaBU=
+hash: 6rW9+7YegY5PzCAMkmjTqqSYHyISPo7C2YWRtYiCzFE=
 ---
 # Vertikale Tasten
 
@@ -42,6 +42,14 @@ Die **Textbreite** der horizontalen Schaltflächen existiert hier nicht – in e
 - **Bildhöhe** – Symbolgröße, standardmäßig 26 Pixel.
 
 Die **Farb-** und **Sperrgruppen** werden erst angezeigt, wenn unter **„Allgemein“** **die Option „Erweiterte Optionen anzeigen“** aktiviert ist. Vibration und Klickgeräusch haben keine eigene Gruppe – sie befinden sich ganz unten unter **„Allgemein“** .
+
+**Voreinstellungen** (siehe [Eine Voreinstellung verwenden](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** - zurück zum Standardstil und zu den Standardgrößen.
+- **Dezent** - gefüllt, aber ohne Schatten; in Material 3 die weiche Sekundärfarbe.
+- **Umrandet** - nur Umrandung, keine Füllung.
+- **Nur Text** - weder Umrandung noch Füllung; für Schaltflächen auf einer Karte.
+- **Groß** - größeres Symbol und größerer Text; benötigt etwa 64 px Höhe.
 
 ## Designstil
 

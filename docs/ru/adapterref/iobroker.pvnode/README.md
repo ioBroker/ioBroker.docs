@@ -3,26 +3,29 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.pvnode/README.md
 title: ioBroker.pvnode
-hash: nK2OWFnF1S52EtyW0Q7m1D5jBYPJHcbsul0Ff5TMNHQ=
+hash: hUXaxM4FjHPGtq3koK/S6gZWUbcPKHSFLAxBWUXThpw=
 ---
 ![Логотип](../../../en/adapterref/iobroker.pvnode/admin/pvnode.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.pvnode.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.pvnode.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.pvnode.svg)
 ![Количество установок](https://iobroker.live/badges/pvnode-installed.svg)
 ![Тестирование и выпуск](https://github.com/AlPi-BRV/ioBroker.pvnode/actions/workflows/test-and-release.yml/badge.svg)
 ![Лицензия](https://img.shields.io/github/license/AlPi-BRV/ioBroker.pvnode)
 ![Угостите меня кофе](https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-yellow)
+![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal)
 ![NPM](https://nodei.co/npm/iobroker.pvnode.png?downloads=true)
 
 # IoBroker.pvnode
-<a href="https://buymeacoffee.com/alpi_brv"><img src="admin/coffee.png" alt="Угостите меня кофе" width="200"></a>
+
+<a href="https://buymeacoffee.com/alpi_brv"><img src="admin/coffee-small.png" alt="Buy me a coffee" width="160" height="40"></a> <a href="https://paypal.me/AlPiBRV"><img src="admin/paypal-small.png" alt="Coffee via PayPal" width="160" height="40"></a>
 
 **Прогноз выработки солнечной энергии (PV) от [pvnode.com](https://pvnode.com) (API v2) для ioBroker.**
 
-🇩🇪 [Немецкое руководство](https://github.com/AlPi-BRV/ioBroker.pvnode/blob/main/docs/de/README.md)
+🇩🇪 [Deutsche Anleitung](https://github.com/AlPi-BRV/ioBroker.pvnode/blob/main/docs/de/README.md)
 
-## Возможности
+## Функции
+
 - pvnode **API v2** с сохранёнными сайтами (Site ID) - API v1 будет отключён pvnode 31.12.2026
 - **Все тарифы** (Free, Light, Plus): функции определяются автоматически по ответу API, настройка тарифа не требуется
 - **Экономное по квоте опрашивание**: адаптер запрашивает данные только тогда, когда pvnode вычислил новый прогноз (`next_poll_at`), сохраняет последний прогноз после перезапуска и показывает оставшееся количество запросов за месяц
@@ -32,45 +35,50 @@ hash: nK2OWFnF1S52EtyW0Q7m1D5jBYPJHcbsul0Ff5TMNHQ=
 - Опционально: погода, инсоляция, мощность при ясном небе - и на платных тарифах - **диапазон изменчивости** (мин/макс)
 - JSON-серии для графиков в VIS
 
-## Настройка
+## Настраивать
+
 1. Создайте сайт со своими строками на [pvnode.com](https://pvnode.com/sites/new) и скопируйте ваш API-ключ.
 2. Установите адаптер и введите API-ключ.
 3. Выберите сайт (если сайт только один, можно оставить поле пустым).
 
-## Состояния
-| Состояние | Описание |
-| --- | --- |
-| `now.power` | Прогнозируемая мощность текущего 15-минутного интервала (Вт) |
-| `today.energy` / `tomorrow.energy` | Прогноз на день (кВт·ч) |
-| `today.remaining` | Оставшаяся энергия на сегодня с этого момента (кВт·ч) |
-| `today.expected_so_far` | Ожидаемая выработка энергии на данный момент (кВт·ч) - сравните с вашей реальной выработкой |
-| `today.peak_power` / `today.peak_time` | Пик за день |
-| `days.N.*` | Прогноз на день, N = 0 сегодня … 6 |
-| `strings.N.*` | Для каждой строки: текущая мощность, сегодня / завтра / оставшаяся энергия, ориентация, наклон, kWp |
-| `weather.*` | Погода и солнечная инсоляция текущего интервала (необязательно) |
-| `*_min` / `*_max` | Диапазон вариативности (только для платных тарифов) |
-| `json.today` / `json.forecast` | Серия `[{t, pv, s0, s1, …}]`, t = epoch ms, мощность в Вт |
-| `json.daily` | Ежедневные значения, возвращаемые pvnode |
-| `html.today` / `html.tomorrow` | Готовая SVG-кривая мощности (темная тема) - отображение в VIS с помощью базового виджета "String (unescaped)" |
-| `html.days` | Готовая столбчатая диаграмма SVG суточного потребления энергии |
-| `info.requestsRemaining` | Оставшиеся запросы в этом месяце (`-1` = безлимитный тариф) |
-| `info.nextPoll` | Время следующего запроса к API |
-| `control.refresh` | Запросить новый прогноз сейчас (расходует один запрос) |
-| `control.refresh` | Запросить новый прогноз сейчас (расходует один запрос) |
+## Штаты
+
+| Состояние                              | Описание                                                                                                      |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `now.power`                            | Прогнозируемая мощность текущего 15-минутного интервала (Вт)                                                  |
+| `now.energy_next_hour`                 | Прогноз на день (кВт·ч)                                                                                       |
+| `today.energy` / `tomorrow.energy`     | Оставшаяся энергия на сегодня с этого момента (кВт·ч)                                                         |
+| `today.remaining`                      | Ожидаемая выработка энергии на данный момент (кВт·ч) - сравните с вашей реальной выработкой                   |
+| `today.expected_so_far`                | Пик за день                                                                                                   |
+| `today.peak_power` / `today.peak_time` | Прогноз на день, N = 0 сегодня … 6                                                                            |
+| `days.N.*`                             | Для каждой строки: текущая мощность, сегодня / завтра / оставшаяся энергия, ориентация, наклон, kWp           |
+| `strings.N.*`                          | Погода и солнечная инсоляция текущего интервала (необязательно)                                               |
+| `weather.*`                            | Диапазон вариативности (только для платных тарифов)                                                           |
+| `*_min` / `*_max`                      | Полоса вариативности (только для платных тарифов)                                                             |
+| `json.today` / `json.forecast`         | Серия `[{t, pv, s0, s1, …}]`, t = время в мс от эпохи, мощность в Вт                                          |
+| `json.daily`                           | Готовая SVG-кривая мощности (темная тема) - отображение в VIS с помощью базового виджета "String (unescaped)" |
+| `html.today` / `html.tomorrow`         | Готовая столбчатая диаграмма SVG суточного потребления энергии                                                |
+| `html.days`                            | Готовая SVG-диаграмма столбцов дневной энергии                                                                |
+| `info.requestsRemaining`               | Оставшиеся запросы в этом месяце (`-1` = тариф без ограничений)                                               |
+| `info.nextPoll`                        | Запросить новый прогноз сейчас (расходует один запрос)                                                        |
+| `control.refresh`                      | Запросить новый прогноз сейчас (расходует один запрос)                                                        |
 
 ## Планы и запросы
-| План | Прогноз | Новый прогноз | Запросов / месяц |
-| --- | --- | --- | --- |
-| Бесплатный | сегодня + завтра | 1× в день | 250 |
-| Свет | 7 дней | 24× в день | 3 000 |
-| Plus | 7 дней, диапазон изменчивости | до 144× в день | 3,000 |
 
-Адаптер следует `next_poll_at`, поэтому на тарифе Free ему требуется примерно один запрос в день.
+| План       | Прогноз                       | Новый прогноз  | Запросов / месяц |
+| ---------- | ----------------------------- | -------------- | ---------------- |
+| Бесплатный | сегодня + завтра              | 1× в день      | 250              |
+| Свет       | 7 дней                        | 24× в день     | 3,000            |
+| Plus       | 7 дней, диапазон изменчивости | до 144× в день | 3,000            |
 
-## Почему этот адаптер?
+Адаптер следует `next_poll_at`, поэтому на бесплатном тарифе ему нужно около одного запроса в день. Если в ответе еще нет данных на завтра, он повторит запрос через 45 минут (не более 4 раз в сутки и только при достаточном остатке квоты).
+
+## Зачем нужен этот адаптер?
+
 С существующими решениями нам не удавалось надежно передавать прогнозы pvnode в ioBroker - в нашей установке мы получали только пустые значения. Поэтому мы решили создать простой и неприхотливый адаптер, который делает ровно одну вещь: передает прогноз pvnode в ioBroker, при этом с как можно меньшим количеством настроек и запросов.
 
 ## Отказ от ответственности и благодарности
+
 Этот адаптер является независимым проектом сообщества. Мы **не аффилированы с pvnode** ни в каком виде, и pvnode не предоставляет поддержку для этого адаптера. pvnode - товарный знак его владельца.
 
 Большое спасибо команде pvnode за предоставление их сервиса и публичного API, благодаря которым стал возможен этот адаптер.
@@ -81,6 +89,12 @@ hash: nK2OWFnF1S52EtyW0Q7m1D5jBYPJHcbsul0Ff5TMNHQ=
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.2.6 (2026-12-18)
+
+- If the forecast for tomorrow is missing (seen on the Free plan shortly after midnight, when pvnode has not yet published the new day), the adapter asks again after 45 minutes – at most 4 times per day and only if the monthly quota still covers the rest of the month
+- PayPal donation button in README and settings page
+- Settings page texts moved to `admin/i18n/<lang>.json` (repo checker W5015)
 
 ### 0.2.5 (2026-11-26)
 

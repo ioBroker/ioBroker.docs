@@ -3,9 +3,9 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.jellyfin/README.md
 title: ioBroker.jellyfin
-hash: 8Dx+OJ69f69Xsedwuzt64EkkpppwU/eeIsBtPDMTmRI=
+hash: xG/tfVgUoTTiked3VRANcmYqYbtGnInCBBlMFGWvNwk=
 ---
-![Версия NPM](https://img.shields.io/npm/v/iobroker.jellyfin.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.jellyfin.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.jellyfin.svg)
 ![Количество установок](https://iobroker.live/badges/jellyfin-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/jellyfin-stable.svg)
@@ -78,8 +78,8 @@ hash: 8Dx+OJ69f69Xsedwuzt64EkkpppwU/eeIsBtPDMTmRI=
 | любой из этих вариантов в случайном порядке | `playShuffled` | название плейлиста, альбома, исполнителя или сериала |
 
 - **Порядок:** плейлисты воспроизводятся в том порядке, в котором вы их создали в Jellyfin, альбомы - по номерам треков, альбомы исполнителя - по альбомам. Сериал начинается с первой серии.
-- ** `playTitle` находит всё** - включая альбомы, исполнителей и плейлисты. Если песня имеет то же название, что и её альбом, может быть выбрана песня. Тогда используйте `playAlbum`.
-- ** `playShuffled` - не переключатель:** поле запускает список один раз в случайном порядке. Для обычного порядка запустите снова с помощью `playPlaylist` или `playAlbum`.
+- ** `playTitle` ** находит всё подряд: альбомы, исполнителей и плейлисты тоже. Если песня называется так же, как её альбом, может быть выбрана песня. В таком случае используйте `playAlbum`.
+- ** `playShuffled` - это не переключатель:** поле один раз запускает список в случайном порядке. Чтобы вернуть обычный порядок, снова запустите `playPlaylist` или `playAlbum`.
 - **Выбор плейлиста:** `playPlaylist` предлагает все плейлисты вашего сервера в виде списка, поэтому его можно использовать непосредственно как выпадающий список в VIS. Новый плейлист появляется в списке в течение 10 минут; по его названию можно сразу запустить воспроизведение.
 - Адаптер отправляет песни непосредственно на устройство. Поэтому он работает и на устройствах без собственной функции плейлистов, например на колонках через DLNA. Очень длинные списки обрезаются после 1000 песен.
 
@@ -226,15 +226,15 @@ sendTo('jellyfin.0', 'message', { text: 'Dinner is ready', device: 'SHIELD' }, r
 
 </details>
 
+## Отказ от ответственности
+
+Jellyfin — это проект свободного программного обеспечения. Данный адаптер не связан с проектом Jellyfin и не поддерживается им. Логотип Jellyfin является собственностью авторов Jellyfin ( [jellyfin-ux](https://github.com/jellyfin/jellyfin-ux) ) и распространяется по лицензии [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) .
+
 ## Поддерживать
 
 Адаптер бесплатен и останется бесплатным. Если он вам полезен и вы хотите выразить благодарность, вы можете поддержать разработку:
 
 Сообщения об ошибках и предложения в разделе ["Проблемы"](https://github.com/Schimi1983/ioBroker.jellyfin/issues) также очень помогают.
-
-## Отказ от ответственности
-
-Jellyfin — это проект свободного программного обеспечения. Данный адаптер не связан с проектом Jellyfin и не поддерживается им. Логотип Jellyfin является собственностью авторов Jellyfin ( [jellyfin-ux](https://github.com/jellyfin/jellyfin-ux) ) и распространяется по лицензии [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) .
 
 ## Changelog
 

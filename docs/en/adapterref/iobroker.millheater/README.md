@@ -34,6 +34,7 @@ The adapter currently supports Millheat heater generation 3.
 - Device cards in the admin's device manager for daily operation
 - Device-specific power control for oil and panel heaters
 - Local communication with Mill devices; no cloud connection required
+- Manual search for Mill devices on the local network
 - Manage multiple Mill devices in one adapter instance
 - Open-window detection settings
 - Optional polling while a heater is switched off
@@ -61,9 +62,11 @@ The adapter currently supports Millheat heater generation 3.
 
 ## Configuration
 
-Configure the Mill devices in the adapter's device list. Enter the IP address or hostname for each device, optionally followed by a TCP port from 1 to 65535 (for example, `192.0.2.10:8080`). Up to 84 devices can be managed by one adapter instance.
+Configure your Mill devices in the adapter's device list. Enter the IP address or hostname of each device, optionally followed by a TCP port from 1 to 65535 (for example, `192.0.2.10:8080`). The Mill local API uses TCP port 80 by default. If a device announces a different API port, the adapter uses that port. Up to 84 devices can be managed by one adapter instance.
 
-Use a fixed IP address, a DHCP reservation or a hostname that reliably resolves to the heater. The MAC address is used to identify the physical device independently of its network address. If the IP address changes, update the address in the adapter configuration; the adapter can then recognise the device by its MAC address.
+Use **Search for Mill devices** to find devices on your local network. The search takes about eight seconds and is started manually; the adapter does not perform automatic background scans. Discovered devices are checked before being added, and devices already assigned to configured hosts are skipped. Newly added entries are marked **New** until you save the configuration. If a name occurs more than once, the adapter appends `#` and the full MAC address to each affected newly discovered entry; existing entries keep their names. The read-only `info.discoveryRunning` state indicates when this search is active.
+
+mDNS discovery normally works only within the same local network. It may not reach devices across VLANs, routed networks or Docker bridge networks unless mDNS forwarding is configured. A device configured by hostname may temporarily also appear under its IP address until the adapter can reliably identify it.
 
 ### Configuration parameters
 
@@ -159,7 +162,7 @@ The adapter uses the MAC address to identify each physical Mill device. The IP a
 - Previously known devices can be recognised again by their MAC address.
 - If a MAC address is missing or invalid, an already established device identity is retained.
 
-The adapter does not automatically scan the network for devices at unknown addresses. If two configured devices report the same MAC address, the duplicate device is disabled to prevent it from overwriting the data of the device already assigned to that MAC address.
+Network discovery is available only when requested from the instance settings; the adapter does not scan in the background. If two configured devices report the same MAC address, the duplicate device is disabled to prevent it from overwriting the data of the device already assigned to that MAC address.
 
 ## Data points
 
@@ -170,7 +173,8 @@ The following overview shows the main structure:
 ```text
 millheater.0
 ├── info
-│   └── connection
+│   ├── connection
+│   └── discoveryRunning
 └── <device MAC address>
     ├── control-status
     │   ├── ambient_temperature
@@ -188,7 +192,8 @@ millheater.0
     │   ├── connection
     │   ├── deviceType
     │   ├── host
-    │   └── name
+    │   ├── name
+    │   └── unreachable
     ├── settings
     │   ├── non_repeatable_timers
     │   │   ├── active
@@ -236,7 +241,7 @@ millheater.0
         └── timezone_offset
 ```
 
-The instance-level state `millheater.0.info.connection` is `true` when at least one configured device is connected. Each device also has its own `info.connection` state.
+The instance-level state `millheater.0.info.connection` is `true` when at least one configured device is connected. The read-only state `millheater.0.info.discoveryRunning` is `true` while the manual mDNS search is active; Admin uses it to show the progress message and temporarily hide the device table. Each device has two reachability states: `info.unreachable` is the official offline indicator (`indicator.maintenance.unreach`; `true` when the device cannot be reached), while `info.connection` is retained for compatibility with its deprecated `indicator.reachable` role and the inverse value (`true` when the device is online). Use `info.unreachable` in new scripts and automations.
 
 ### Current values – `control-status`
 
@@ -258,10 +263,11 @@ The instance-level state `millheater.0.info.connection` is `true` when at least 
 
 | State | Description |
 | --- | --- |
-| `connection` | Connection to the heater's local API; independent of whether the heater is switched on |
+| `connection` | Legacy compatibility state with the inverse value; `true` when the heater is online |
 | `deviceType` | Detected type: `Convection`, `Oil`, `Panel`, `Storage`, `Unknown` or `Wi-Fi Socket` |
 | `host` | Configured IP address or hostname |
 | `name` | Name configured for this device in the adapter |
+| `unreachable` | Official offline indicator; `true` when the heater cannot be reached |
 
 ### One-time timers – `settings.non_repeatable_timers`
 
@@ -394,7 +400,7 @@ A heater reboot is required for a change to take effect. Use `system.reboot` to 
 
 Every configured device has a card in the device manager of the admin (tab *Devices*, admin 7.6.20 or newer). The cards are meant for the daily operation only; adding or removing devices and all settings stay in the instance settings and in the object tree.
 
-- **Status line:** reachability (`info.connection`), fault report (`status.operation_key`, shown as a warning when not empty), an on/off toggle, a heating indicator and the open-window state.
+- **Status line:** reachability (`info.unreachable`; `true` means offline), fault report (`status.operation_key`, shown as a warning when not empty), an on/off toggle, a heating indicator and the open-window state.
 - **On/off:** a click asks for confirmation and writes `control-status.operation_mode`. Switching off sets `Off`; switching on restores the last thermostat mode (`Control individually`, `Weekly program` or `Independent device`), default `Control individually`. The adapter keeps this mode in `native.lastThermostatMode` of the device object, so it survives a restart; the object is only written when the mode changes.
 - **Heating:** The indicator uses the value appropriate for each heater type: oil heaters use `control-status.current_power`, panel and storage heaters use `control-status.control_signal`. Wi-Fi sockets and convection heaters use `control_signal` when available and fall back to `current_power` otherwise.
 - **Values and controls:** room temperature, operation mode (select), target temperature, heating power. The target temperature slider writes `control-status.set_temperature` and is shown in `Control individually` only, because only there the target shown is the temperature the slider sets. In `Off` the device reports 0 °C as set temperature; the card hides the target then.
@@ -462,8 +468,16 @@ The adapter communicates directly with Mill devices through their local HTTP API
 The availability of individual functions depends on the heater type and firmware.
 
 ## Changelog
-### **WORK IN PROGRESS**
-- (@webbummler) Synchronize admin translations.
+### 0.8.0
+- (@webbummler) Add a manual search in Admin to find Mill devices on the local network. Newly found devices are marked as **New** until the configuration is saved. The adapter does not search automatically.
+- (@webbummler) Skip devices that are already configured. If a newly found device has a name that is already in use, its MAC address is added to distinguish it. Existing device names remain unchanged.
+- (@webbummler) Show a status message in Admin while the device search is running.
+- (@webbummler) Correct the roles of existing data points to follow ioBroker standards and ensure that online/offline indicators are displayed correctly. Existing device values and settings are preserved.
+- (@webbummler) Update project dependencies.
+
+### 0.7.0
+- (@webbummler) Add the official ioBroker `info.unreachable` state for each device and use it in the Device Manager and VIS widgets; retain `info.connection` for backward compatibility.
+- (@webbummler) Synchronize Admin translations, including host validation messages across all supported languages.
 
 ### 0.6.0
 - (@webbummler) Improve state-write error handling and restore device values after failed writes.
@@ -483,18 +497,6 @@ The availability of individual functions depends on the heater type and firmware
 
 ### 0.4.0
 - (@SmarthomeElektroniker) Add vis 1 widgets (set millheater) and ready-made vis views in vis-templates.
-
-### 0.3.1
-
-- (@SmarthomeElektroniker) Device Manager: derive the heating indicator per device type. Oil heaters show heating (current power > 0) and the set heating level instead of the control signal, which stays at 100 % there.
-- (@SmarthomeElektroniker) Accept both `value` and `heating_level_percentage` when reading the oil heater power level.
-- (@SmarthomeElektroniker) Treat the time-zone offset as optional: if a firmware does not support it or fails to answer (e.g. HTTP 503 from firmware 0x260422), it is logged once and no longer polled until the firmware changes; the device stays online.
-- (@SmarthomeElektroniker) Fix an additional error log entry for every failed API request.
-- (@webbummler) Update project dependencies.
-
-### 0.3.0
-
-- (@SmarthomeElektroniker) Add Device Manager cards for everyday operation: device status, on/off control, heating indicator, operating mode, target temperature and heating power.
 
 Older changelogs can be found in CHANGELOG_OLD.md.
 

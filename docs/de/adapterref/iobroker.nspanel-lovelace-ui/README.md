@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.nspanel-lovelace-ui/README.md
 title: ioBroker.nspanel-lovelace-ui
-hash: X1m4wEjdGQMHpHRA46AxLw77uSHUgwYoCFM9sQ/cM78=
+hash: mDuzFuz9oF+Jeej1E27uoguCpxEjdpCTcB/42MaKzHY=
 ---
 ![Logo](../../../en/adapterref/iobroker.nspanel-lovelace-ui/admin/nspanel-lovelace-ui.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.nspanel-lovelace-ui.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.nspanel-lovelace-ui.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/nspanel-lovelace-ui-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/nspanel-lovelace-ui-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/nspanel-lovelace-ui-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.nspanel-lovelace-ui.png?downloads=true)
-![Test und Freigabe](https://github.com/ticaki/ioBroker.nspanel-lovelace-ui/actions/workflows/test-and-release.yml/badge.svg?branch=main)
+![Testen und Veröffentlichen](https://github.com/ticaki/ioBroker.nspanel-lovelace-ui/actions/workflows/test-and-release.yml/badge.svg?branch=main)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/nspanel-lovelace-ui/287x66-grey.png)
 
 # ioBroker.nspanel-lovelace-ui
@@ -119,24 +119,26 @@ setState('nspanel-lovelace-ui.0.panels.Panel1.cmd.buzzer', '2,3,5'); // 5 beeps
 #### 2. SendTo-Schnittstelle
 
 ```javascript
-// Basic buzzer command
+// Basic buzzer command - panel = MQTT topic of the panel
 sendTo('nspanel-lovelace-ui.0', 'buzzer', {
-    panel: 'panelTopic',
+    panel: 'nspanel/kitchen',
     command: '1,2,3,0xF54',
 });
 
 // Button feedback sound
 sendTo('nspanel-lovelace-ui.0', 'buzzer', {
-    panel: 'kitchen_panel',
+    panel: 'nspanel/kitchen',
     command: '1',
 });
 
 // Urgent notification
 sendTo('nspanel-lovelace-ui.0', 'buzzer', {
-    panel: 'living_room',
+    panel: 'nspanel/livingroom',
     command: '3,5,10,0x800', // High-pitched, multiple beeps
 });
 ```
+
+`panel` muss der **MQTT-Topic** des Panels sein (eine einzelne Zeichenkette) - nicht dessen ID oder Name und kein Array. Der Callback erhält immer `[]`, auch wenn das Panel nicht gefunden wird oder der Befehl leer ist (es erscheint dann nur eine Warnung im Log). Der `sendTo` prüft `cmd.isBuzzerAllowed` nicht - dieser Schalter betrifft nur den Summer für Benachrichtigungen und Popups.
 
 ### Summer-Befehlsformat
 
@@ -163,61 +165,64 @@ Der Buzzer-Befehl folgt dem Format von Tasmota: `tone,duration,count,frequency`
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
-- (tt-tom17) Revision of the language files
+- (ticaki) Panel initialization: detached hardware buttons no longer switch relay 2 on a double press (Tasmota SetOption13 1); existing panels: run the panel update again with adapter > 2.11.0 or enter `SetOption13 1` in the Tasmota console (with adapter <= 2.11.0 only the console helps)
+- (ticaki) Panel initialization/update: the TFT is only flashed if the display has no or an older version
+- (ticaki) js-controller 8: the adapter answers the message help with a description of its messages and states for AI agents and scripts
+- (ticaki) Hardware buttons: optional double press per button (admin), with the states buttons.leftDouble/rightDouble; without it a press acts immediately as before
+- (ticaki) Alexa media page: the speaker list no longer references the non-existent datapoint 0_userdata.0.test (reported by the admin as missing object)
+- (ticaki) Admin pages: the way back was missing when a page with prev and next leads to a page with a next of its own; between admin pages next now always sets the way back of its target (also over a prev entered there), prev only fills an empty next; no page drops out of a chain whose first page has no prev or when several pages share the same next
 
-### 2.4.1 (2026-11-18)
-- (ticaki) TFT 6.1.1: popups opened from the screensaver (Advanced and Tiles, long press of an indicator) show the full name as heading - the light popup with color showed "change model conf to us-l/p", other popups cut the name after 11 characters
-- (ticaki) Web panel: a browser that kept the page open over an adapter update reloads itself once and gets the new frontend
-- (ticaki) Web panel: the long press of a screensaver indicator no longer operates the popup it opens (releasing the finger moved the shutter or picked a color)
-- (ticaki) admin developer: download the configuration of a single page with its page items (stored and runtime) for support
-- (ticaki) web panel: colour temperature slider of the light popup was inverted
-- (ticaki) colour temperature with min/max of the state was set mirrored
-- (ticaki) colour temperature: fallback to the state's min/max or the defaults when the scale is missing, values outside are limited
+### 2.11.0 (2026-12-15)
+- (ticaki) MQTT: random credentials keep the port of the running internal server; panel initialization and update are blocked while admin changes are unsaved
+- (ticaki) Tasmota tools: new button to relearn the MQTT TLS fingerprint (fixes "TLS connection error" e.g. after reinstalling the adapter); panel initialization relearns it too
+- (ticaki) Panels: new state info.unreachable (role indicator.maintenance.unreach) for typedetector/vis/iot; info.isOnline stays
+- (ticaki) Device item: the device page settings are always shown; short tap and long press choose independently whether they open it (e.g. short tap device page, long press detail page)
+- (ticaki) HMI 6.4.1 (comes later): device page "Control" with 1–3 status columns - wider name and narrower value in the info rows
+- (ticaki) HMI 6.4.1 (comes later): new icons for robot vacuums (side/main brush, sensor with alert/remove/check), hallway (coat rack) and tank fill levels (0–100 %)
+- (ticaki) admin: hovering a data point field shows "Go to data point" - opens the object in the admin object browser in a new tab
+- (ticaki) screensaver: bottom items can be pinned to their slot like the indicators
+- (ticaki) screensaver admin: the weather items are normal items of the bottom list - a tick puts one on the first empty place (or behind the last item), then it can be moved and deleted like any item (removing the tick deletes it); ticks of older entries are turned into such items when the entry is opened, scripts keep `weatherAddDefaultItems`
+- (ticaki) objects tab "Used in": weather items of a screensaver are named "Weather › <item>" and the link marks them in the screensaver editor
+- (ticaki) maintenance tab: the update hints for Tasmota and TFT show the offered version; the order is now Tasmota, Berry, TFT, script; corrected TFT update duration hint (4–20 min)
+- (ticaki) docs: installation page with current screenshots, panel update described, black display (lost Tasmota template) in pitfalls
 
-### 2.4.0 (2026-11-17)
-- (ticaki) screensaver: new long press action "Open popup" for indicators (Advanced and Tiles, TFT 6.0.9+) - opens the popup of the light, shutter, fan, selection or timer channel and returns to the screensaver afterwards (script: `ScreensaverEntityLongPressPopup: true`)
-- (ticaki) screensaver notifications: tapping away a dismissible notification with a group ID writes that ID to `panels.<panel>.screensaverNotify.id` and `screensaverNotify.id`; sendTo `screensaverNotify` finds the panel given in `panel` (topic) again and answers with `result: 'ok'`
-- (ticaki) panel setup: an existing panel is recognized by its MAC address - changing topic, name or IP updates it instead of creating a duplicate and moves its pages, screensaver and navigation assignments, its script configuration and its configuration script along (fixed #899)
-- (ticaki) admin: panel names and topics must be unique, orphaned panel assignments of pages and screensavers are marked and can be removed, a duplicated panel entry can be deleted on its own and is skipped with a warning on start
-- (ticaki) admin, screensaver items: new option to fill free slots even while hidden - by default a hidden item no longer fills a free slot
-- (ticaki) admin, panel cards (Maintain, Panelinfo, panel overview): one "?" per card for its documentation, buttons and fields link their help in the tooltip; a long panel title no longer widens the Panelinfo card
-- (ticaki) gate channel: a boolean status (`sensor.gate`) or a channel with only SET is shown, up/down work again; with a boolean status up is disabled when open and down when closed, stop no longer depends on the status
-- (ticaki) fixes: a temperature offset set in Tasmota (`TempOffset`) is taken over instead of overwritten; the internal MQTT server matches topics exactly and no longer mistakes a panel whose name starts with the name of another one; a failed Berry driver download restores the previous driver
-- (ticaki) log: no error without configured panels, no "Update detected" on every MQTT connect, panel name in the screensaver message, clearer script update errors, "setActivePage called but nothing changed" only as debug
+### 2.10.1 (2026-12-12)
+- (ticaki) admin 8.3.28 / js-controller 8: the objects tab shows where the adapter uses a state (icon in the object tree and tab "Used in") - as page › item › field, screensaver › place › field or panel button; a click opens the page or screensaver editor with the item marked, a script page opens the script on the line of the item
 
-### 2.3.1 (2026-11-16)
-- (ticaki) Admin: help links to the documentation at many settings, in the ioBroker system language
-- (tt-tom17) Admin, developer tab: flashing a custom TFT also works with an external MQTT broker - the box asks for the "IP of the ioBroker" itself
-- (ticaki) color scale: with a best value and a best color, the range above the best value is no longer inverted - the colors now run min color → best color → max color; no more invalid color when the best value equals the max value (fixed #896)
-- (ticaki) Admin, color options: in the gradient modes (triGrad, quadriGrad and their anchor variants) the color fields Min/Max/Best are disabled, as these modes do not use them
+### 2.10.0 (2026-12-12)
+- (ticaki) cardAlarm: new status 5 `triggeredDisarmable` (set from outside only, like 4) - looks like armed with the disarm buttons and the numpad, but with the red bell and flashing of triggered; PIN + disarm button works like disarming when armed (with approval to pending, otherwise disarmed), the PIN lockout stays. Status 4 keeps the panel locked as before; invalid status values log a warning and count as disarmed
+- (ticaki) screensaver: new weather item "Forecast today" for the bottom area (icon, low and high of today) - for screensaver5 without a favorite place; only pirate-weather and brightsky (with accuweather and openweathermap `forecastDay1` already is today - the admin labels it "Forecast today" there and counts the following days from "Forecast day 1"), off by default and not part of `weatherAddDefaultItems: true` (script: `weatherAddDefaultItems: { forecastToday: true }`)
+- (ticaki) cardMedia alexa2: optional toolbar item "Move music along" (off by default) - a tap switches on the panel whether the speaker list moves the playing music to the new Echo; starts with the option "Move the music when switching the speaker", the switched value is kept in memory until the adapter restarts (script: `media.activateDefaultItems.moveMusic`)
+- (tt-tom17) cardTrash: an item without a date hides itself instead of writing an error to the log on every run - the source can hold fewer dates than the page has items (a waste calendar running out of dates)
+- (tt-tom17) cardPower: the unit of the two house values is a free text (e.g. kWh, %) - before only W, kW and MW could be chosen
+- (tt-tom17) cardPower: every tile gets the full color settings of a page item (color dialog with all modes, logarithmic scaling, best color) plus a second icon and color for a negative value - before the scale was fixed to red-yellow-green
+- (tt-tom17) cardPower: a tile can show icon and value only (daily energy, state of charge) - no flow, no name, never part of the internal sum; the automatic unit step (W/kW/MW) can be switched off per tile, the unit is then a free text (kWh, %) - before an energy tile ran at full speed and every unit other than W/kW/MW was mangled. With TFT 6.4.0 a value tile hides its flow line, dot and name and shows the value on the line of the icon (bit mask in field 70 of entityUpd, HMI/tools/power_value_tiles.py, EU, us-l, us-p; portrait panels get the value in two lines); the web panel draws it the same way
+- (tt-tom17) screensaver / HMI: the display reports when a screensaver reaches its standby brightness (`event,standby,<page>,1,<brightness>` - TFT 6.4.0, HMI/tools/screensaver_standby_event.py, the web panel sends it as well) - new read-only state `panels.<panel>.info.standby`, true until the display is woken by a touch (also a tap or long press of an indicator or the info icon), shows another page, restarts or goes offline; an older TFT never sets it
+- (ticaki) popupNotify: the icon can blink - new option `iconBlinkColor` (sendTo `setPopupNotification`, state `cmd.pagePopup.iconBlinkColor`), the small and the large icon alternate every second between `iconColor` and this color (TFT 6.4.0, web panel); older TFTs ignore it
+- (ticaki) admin: "Install TFT firmware" button in the Tasmota tools works again (panel model was missing); readable error messages instead of error keys
+- (ticaki) admin: the headline of a page can be a state - pick it with the "..." button next to the field, the panel shows its value like the heading of a script page; script pages with a state as heading can now be taken over into the admin - fixed #982
+- (ticaki) `${icon:name}` becomes the icon of the panel: typed or pasted into a headline field of the admin (page headline, heat circuit name, player name, headlines of screensaver notifications), and in fixed texts of the configuration (admin and script, replaced once at start)
+- (ticaki) admin: font of the page headline - a small select next to every headline: standard, icons (Latin-1 only: no €, Cyrillic, Polish) or all characters (no icons); needs TFT 6.4.0 (HMI/tools/heading_font_suffix.py), an older TFT shows `¬1`/`¬2` at the end of the headline
+- (ticaki) popup notifications (state `cmd.pagePopup.*`, sendTo `setPopupNotification`) and the heading of the screensaver notification (state `cmd.screenSaver.headingNotification`, sendTo `screensaverNotify`): `${icon:name}` becomes the icon; in a popup field whose font has no icons it is removed with a warning in the log; new optional font of the popup headline `headlineFont` (state and sendTo, 1 = icons, 2 = all characters, TFT 6.4.0)
+- (ticaki) screensaver notification: line breaks in the text (`\n` from a script, `/r/n` in the object browser) work like in the popup - the display only breaks at CR LF; a `\r\n` in a popup text no longer adds an empty line
+- (ticaki) a page headline that is too long for the panel ends with "..." instead of "…" - no font of the panel has "…", the last character was missing
+- (ticaki) screensaver tiles: an indicator can show its icon at the top and its value or an own text below it (admin option "Show text below the icon" with the field "Text (empty = value of the state)": a fixed text or a state - a number state with the value settings of the dialog, others in the standard format, on/off states only with a text that is set, never true/false; script `ScreensaverEntityShowText` + `ScreensaverEntityText`) - eu/us-l the top row, us-p all indicators, the whole view switches at once; needs TFT 6.4.0 (older TFTs keep the big icon), web panel supported
 
-### 2.3.0 (2026-11-16)
-- (ticaki) panel: with the TFT 6.1.0 and the berry driver 12 the display confirms every message with its checksum and the adapter sends the next one right away instead of waiting 250 ms - pages and the screensaver build up noticeably faster; the screensaver takes its colors with the page change (no black flash), screensaver advanced follows the color theme
-- (ticaki) berry driver 12 (also the emulator berry): faster checksum, takes it ready-made from the adapter, a message split over two serial reads is no longer lost; the maintain tab shows the berry driver of every panel and offers an update
-- (ticaki) screensaver: changes arriving right after each other are sent together, weatherUpdate at most once per second instead of every 2 s, outdated values no longer pile up in the send queue; the update symbol only shows for a TFT older than the recommended one
-- (ticaki) screensaver notification at standby brightness 0: the first tap wakes the display, the second clears the notification, the third leaves the screensaver
-- (ticaki) adapter start: one startup per panel instead of a startup storm; an adapter restart during a TFT update no longer breaks the update
-- (ticaki) changed state texts and display values (`common.states`, unit, min, max, step, name) are picked up at runtime without an adapter restart
-- (ticaki) icons: media player logos `alexa`, `mpd`, `sonos`, `bose` and `volumio` (TFT 6.1.0)
-- (ticaki) admin: flash a custom TFT on one or all panels (tab developer, expert mode); page name filter in the page config, search in the navigation flow, readable zoom buttons in the dark theme
-- (ticaki) Admin >= 8.1.0 required; dependencies updated (MQTT broker aedes 1.2.0 with security fixes)
-- (tt-tom17) popup notification: the left button writes the plain id to `setStateID` and the id with the panel name to `setGlobalID` like the other buttons - **check scripts that read the local datapoint**; a missing `textSize` falls back to 3
-- (tt-tom17) cardThermo/cardThermo2: mode row also with `common.states` as object, fan mode `FAN_ONLY` shown, no outline A on inactive modes, no doubled wrench; fan and dry mode translated by what they do (de: `Lüften`/`Trocknen`)
-- (tt-tom17) screensaver: a tap on a notification that cannot be dismissed is no longer lost; an acknowledged notification of the ioBroker host no longer comes back
-- (tt-tom17) admin: color scale checkbox for item colors, value condition for more navigation roles, "navigation" and "custom button" exclude each other, clearer start page summary and notices, failed script updates are reported, timezone hint, warning about unsaved panels
+### 2.9.1 (2026-12-10)
+- (ticaki) icon fields of page items and screensaver items (incl. MR icons) can use a datapoint - its value (icon name or text) is shown and a change redraws; a font suffix `¬<id>` at the end of the value overrides the font size
+- (ticaki) the states `buttons.left` and `buttons.right` are no longer set to true at every adapter start - a trigger on them only fires on a real button press; new default value false
+- (ticaki) hardware button dialog no longer offers deleted pages - the states lists of `cmd.goToNavigationPoint` and `cmd.mainNavigationPoint` are replaced at adapter start instead of growing
+- (ticaki) hardware buttons: new mode "show screensaver"
+- (ticaki) climate mode buttons: nothing is written (warning in the log) if the states of the mode datapoint disappear - before the built-in mode list was used and could write a wrong value
+- (ticaki) admin tab Panelinfo: switch to turn off WiFi power saving on Tasmota panels (faster reaction, slightly more power)
+- (ticaki) Berry driver 13 (beta, and emulator driver -13): for 1 s after each message the serial port is read every 5 ms instead of every 100 ms (faster display acknowledgements); the driver has the display watchdog itself (pageStartup after 140 s without CustomSend), so the adapter no longer puts it into Rule3 for these drivers - Rule3 then only holds the detach rules of the hardware buttons or is cleared and turned off
 
-### 2.2.0 (2026-11-12)
-- (ticaki) web panel: smartphone models `web-p` and `web-l`, portrait layout for all cards, popups and screensavers on us-p/web-p, hardware buttons can be switched off, many layout fixes; no crash on the first connection, less log noise without browser
-- (ticaki) admin: export and import the configuration of one panel (merge or overwrite completely, conflict review, secrets only on request)
-- (ticaki) screensaver: long press action and own icon font for indicators (TFT 6.0.9), new indicator action "values to cycle through", trash date templates `text.trash.next` / `text.trash.afterNext`
-- (ticaki) screensaver: an indicator only acts when an action is configured, the option "indicators act as buttons" is removed - **check your indicators**
-- (ticaki) screensaver: only changed values are sent, a press shows its result at once; fixes for TFT 6.0.8/6.1.0 indicators, Bright Sky sunrise, battery icons and the color scale in the admin
-- (ticaki) admin: colors follow the color theme of the instance, developer tab with "Create test states"
-- (ticaki) navigation: a missing target opens the system page "Nav error"; the service page no longer mixes up the navigation of several panels
-- (ticaki) panel: Tasmota safeboot is detected, messages longer than 1017 bytes are reported, long headlines are shortened with …
-- (ticaki) fixes: status datapoint of new alarm/unlock pages, emulator detection, less info logging at startup
-- (tt-tom17) admin: QR, chart, trash and menu page editors reworked (clearer labels, menu preview like the panel, trash "Apply selection" fills the page completely), remaining fixed texts translated
-- (tt-tom17) pageQR: WPA2 is the default wifi encryption
+### 2.9.0 (2026-12-06)
+- (ticaki) new page item kind "list" for grid pages, cardEntities and cardSchedule: one read-only item per matching state, labelled with the name of its device - battery overview (value.battery / lowbat) or states of chosen roles; rooms "-all-" (default), chosen rooms or none (no room restriction, narrow it with the path filter); filter by min/max, max. count and path, sorted and filtered when the page opens
+- (ticaki) page item dialog: the kind is chosen with the tabs Standard | Special and a selection (device with details, Alexa timer, list)
+- (ticaki) device with details: masks for icloud, matter, sonos, alexa2, homepilot20, nuki-extended, tuya and wled - a matter device is the folder of its node, homepilot20 takes the device name from the state `name`, alexa2 has separate masks for Echo and smart home devices
+- (ticaki) cardThermo2: the heating circuit of an item is respected for state, navigation, raw and device items and for empty slots - before they showed up for every circuit and caused extra pages
+- (ticaki) screensaver: indicators, favorite and left items no longer send texts the display does not show - fewer display updates
 
 ## License
 

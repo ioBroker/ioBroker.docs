@@ -4,16 +4,18 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis-2-widgets-sweethome3d/README.md
 title: Виджет SweetHome3D для ioBroker.vis-2
-hash: VYprSMx1hNzPNlRnltewpdJ86x8DrGJ9Lq6f1spBmAU=
+hash: qJwq8c2VGCxyRyWfLKxjr2H1+59dtfmogLl6w2K6GJg=
 ---
 ![Логотип](../../../en/adapterref/iobroker.vis-2-widgets-sweethome3d/admin/vis-2-widgets-sweethome3d.png)
 
-![Количество установок](http://iobroker.live/badges/vis-2-widgets-material-stable.svg)
-![Версия NPM](http://img.shields.io/npm/v/iobroker.vis-2-widgets-material.svg)
+![Количество установок](https://iobroker.live/badges/vis-2-widgets-material-stable.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.vis-2-widgets-material.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.vis-2-widgets-material.svg)
-![НПМ](https://nodei.co/npm/iobroker.vis-2-widgets-material.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.vis-2-widgets-material.png?downloads=true)
 
 # Виджет SweetHome3D для ioBroker.vis-2
+
+**Этот набор виджетов больше не поддерживается и будет удалён из репозиториев ioBroker (latest и stable).**
 
 ## Как использовать
 
@@ -25,6 +27,13 @@ hash: VYprSMx1hNzPNlRnltewpdJ86x8DrGJ9Lq6f1spBmAU=
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Adapter requires node.js >= 22 now
+* (@GermanBluefox) Updated the release script, the CI runs the standard checks and publishes with trusted publishing
+* (GermanBluefox) Marked the widget set as not maintained anymore, it will be removed from the ioBroker repositories (#150)
+* (@GermanBluefox) Migrated the widgets to TypeScript, Vite, React 19 and MUI 9. Build tasks are now in `tasks.ts` instead of gulp
+* (@GermanBluefox) Fixed: devices can be controlled by touch on mobile devices (#115)
+
 ### 0.2.0 (2024-07-12)
 * (bluefox) Corrected translations
 
@@ -44,7 +53,7 @@ hash: VYprSMx1hNzPNlRnltewpdJ86x8DrGJ9Lq6f1spBmAU=
 * (bluefox) initial commit
 
 ## License
-Copyright (c) 2023-2024 Bluefox <dogafox@gmail.com>
+Copyright (c) 2023-2026 Bluefox <dogafox@gmail.com>
 
 This program is free software; you can redistribute it and/or modify it under the
 terms of the GNU General Public License as published by the Free Software Foundation;

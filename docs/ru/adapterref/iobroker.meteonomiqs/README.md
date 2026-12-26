@@ -3,19 +3,19 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.meteonomiqs/README.md
 title: ioBroker.meteonomiqs
-hash: +MspArVqcrGGytPar66V+P6X2ukIe2XTZ9GtFYqUMVc=
+hash: OWBdw1/vF1bcAD6ARfa8eE2NqzGDEjIDvAifsZkjvSg=
 ---
 ![Логотип](../../../en/adapterref/iobroker.meteonomiqs/admin/meteonomiqs.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.meteonomiqs.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.meteonomiqs.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.meteonomiqs.svg)
 ![Количество установок](https://iobroker.live/badges/meteonomiqs-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/meteonomiqs-stable.svg)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/meteonomiqs-stable.svg)
 ![Лицензия](https://img.shields.io/github/license/Schimi1983/ioBroker.meteonomiqs)
 ![Тестирование и выпуск](https://github.com/Schimi1983/ioBroker.meteonomiqs/actions/workflows/test-and-release.yml/badge.svg)
-![НПМ](https://nodei.co/npm/iobroker.meteonomiqs.png?downloads=true)
-![Спонсоры GitHub](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)
+![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)
 ![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white)
+![NPM](https://nodei.co/npm/iobroker.meteonomiqs.png?downloads=true)
 
 # ioBroker.meteonomiqs
 
@@ -52,15 +52,15 @@ hash: +MspArVqcrGGytPar66V+P6X2ukIe2XTZ9GtFYqUMVc=
 
 Наиболее важные данные:
 
-| Что вы хотите                                               | Точка данных                                                 |
-| ----------------------------------------------------------- | ------------------------------------------------------------ |
-| Температура прямо сейчас                                    | `meteonomiqs.0.current.temp`                                 |
-| Текущая погода (текст и иконка)                             | `current.weather_text`, `current.weather_icon`               |
-| Сегодняшние минимумы и максимумы                            | `day_0.temp_min`, `day_0.temp_max`                           |
+| Что вы хотите                                               | Точка данных                                                  |
+| ----------------------------------------------------------- | ------------------------------------------------------------- |
+| Температура прямо сейчас                                    | `meteonomiqs.0.current.temp`                                  |
+| Текущая погода (текст и иконка)                             | `current.weather_text`, `current.weather_icon`                |
+| Сегодняшние минимумы и максимумы                            | `day_0.temp_min`, `day_0.temp_max`                            |
 | Завтра будет дождь?                                         | `day_1.prec_probability` (в %), `day_1.prec_sum` (в мм)       |
 | сила ветра                                                  | `current.wind_bft` (Бофорт 0–12), `current.wind_gusts` (км/ч) |
 | Есть ли предупреждение о неблагоприятных погодных условиях? | `day_0.warn_active` (верно/неверно), `day_0.warn_text`        |
-| Восход и закат солнца сегодня                               | `current.sunrise`, `current.sunset`                          |
+| Восход и закат солнца сегодня                               | `current.sunrise`, `current.sunset`                           |
 
 `day_0` сегодня, `day_1` завтра, `day_2` послезавтра и так далее.
 
@@ -82,7 +82,7 @@ hash: +MspArVqcrGGytPar66V+P6X2ukIe2XTZ9GtFYqUMVc=
 
 ### Вкладка «Общие»
 
-| Параметр                                     | Что это делает                                                                                                              |
+| Параметр                                     | Что он умеет                                                                                                                |
 | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | ключ API                                     | Ваш ключ от Meteonomiqs. **Обязательно.**                                                                                   |
 | Используйте местоположение системы ioBroker. | По умолчанию включено. Отключите эту функцию, если хотите увидеть погоду для другого места, затем введите широту и долготу. |
@@ -103,12 +103,12 @@ hash: +MspArVqcrGGytPar66V+P6X2ukIe2XTZ9GtFYqUMVc=
 
 Выберите, какие значения будут созданы. Включение дополнительных параметров **не потребует дополнительных вызовов** , только увеличит количество точек данных. Все параметры включены по умолчанию.
 
-| Параметр                                                          | Что это делает                                                                        |
+| Параметр                                                          | Что он умеет                                                                          |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | Дневные разделы                                                   | Утро, день, вечер и ночь в течение дня                                                |
 | Почасовые значения                                                | Одно значение в час, по умолчанию в течение 2 дней. На Raspberry Pi достаточно 1 дня. |
-| Текущий час                                                       | Папка `current` с указанием текущих значений за час. Требуются почасовые значения.     |
-| Прогноз в формате JSON                                            | `forecast_json` и `hourly_json` для виджетов                                           |
+| Текущий час                                                       | Папка `current` с указанием текущих значений за час. Требуются почасовые значения.    |
+| Прогноз в формате JSON                                            | `forecast_json` и `hourly_json` для виджетов                                          |
 | Предупреждения о погоде, Солнце и луна, Давление/точка росы, Снег | Дополнительные точки данных, отключите то, что вам не нужно.                          |
 
 ### Экспертные настройки
@@ -121,29 +121,25 @@ hash: +MspArVqcrGGytPar66V+P6X2ukIe2XTZ9GtFYqUMVc=
 
 **Значения не изменяются после перезапуска.** Так и задумано. После каждого запуска адаптер сразу же выполняет одну выборку данных. Если следующая запланированная выборка данных должна состояться менее чем через 5 часов, она пропускается, чтобы сэкономить вызовы. Об этом сообщается в журнале, например: `Fetch "11:40" skipped …`.
 
-** `info.status` Отображается сообщение "нет ключа API".** Введите ключ на вкладке _"Общие"_ и сохраните.
+** `info.status` показывает «no API key».**
+Введите ключ на вкладке _General_ и сохраните.
 
-** `info.status` Отображается сообщение «Неверный ключ».** Ключ был отклонен. Проверьте его в своем аккаунте Meteonomiqs, введите его снова и сохраните.
+** `info.status` показывает «invalid key».**
+Ключ отклонён. Проверьте его в вашем аккаунте Meteonomiqs, введите заново и сохраните.
 
-** `info.status` Отображается сообщение «Местоположение отсутствует».** Укажите свое местоположение в разделе _«Настройки» → «Система» → «Местоположение»_ или отключите _опцию «Использовать местоположение системы ioBroker»_ и введите координаты.
+** `info.status` показывает «no location».**
+Задайте ваше местоположение в разделе _Settings → System → Location_ или отключите _Use the ioBroker system location_ и введите координаты.
 
 **В журнале указано «Режим экономии» или «Аварийный режим».** Количество звонков в этом месяце ограничено, поэтому менее важные заказы приостановлены. С 1-го числа следующего месяца все вернется в норму.
 
-** `info.requests_month` Это отличается от данных в моем аккаунте Meteonomiqs.** Адаптер считает звонки самостоятельно. В вашем аккаунте Meteonomiqs всегда все правильно.
+** `info.requests_month` отличается от данных в вашем аккаунте Meteonomiqs.**
+Адаптер сам подсчитывает свои запросы. Ваш аккаунт Meteonomiqs всегда показывает верные данные.
 
 **Папка `current` Остается пустым.** Требуются почасовые значения. Включите _почасовые значения_ на вкладке _«Данные»_ .
 
 **Административная панель работает медленно.** Почасовые значения создают много точек данных. Сократите их до одного дня или отключите на вкладке _«Данные»_ .
 
 Другие вопросы: [форум ioBroker](https://forum.iobroker.net/topic/85314) или [раздел "Проблемы" на GitHub](https://github.com/Schimi1983/ioBroker.meteonomiqs/issues) .
-
----
-
-## Поддерживать
-
-Адаптер бесплатен и останется бесплатным. Если он вам полезен и вы хотите выразить благодарность, вы можете поддержать разработку:
-
-Сообщения об ошибках и предложения в разделе ["Проблемы"](https://github.com/Schimi1983/ioBroker.meteonomiqs/issues) также очень помогают.
 
 ---
 
@@ -201,6 +197,12 @@ npm test
 ---
 
 Данные о погоде © [wetter.com GmbH / Meteonomiqs](https://www.meteonomiqs.com) . Этот адаптер не связан с wetter.com.
+
+## Поддерживать
+
+Адаптер бесплатен и останется бесплатным. Если он вам полезен и вы хотите выразить благодарность, вы можете поддержать разработку:
+
+Сообщения об ошибках и предложения в разделе ["Проблемы"](https://github.com/Schimi1983/ioBroker.meteonomiqs/issues) также очень помогают.
 
 ## Changelog
 

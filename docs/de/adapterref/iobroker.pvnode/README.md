@@ -3,21 +3,22 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.pvnode/README.md
 title: ioBroker.pvnode
-hash: nK2OWFnF1S52EtyW0Q7m1D5jBYPJHcbsul0Ff5TMNHQ=
+hash: hUXaxM4FjHPGtq3koK/S6gZWUbcPKHSFLAxBWUXThpw=
 ---
 ![Logo](../../../en/adapterref/iobroker.pvnode/admin/pvnode.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.pvnode.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.pvnode.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/pvnode-installed.svg)
-![Testen und Release](https://github.com/AlPi-BRV/ioBroker.pvnode/actions/workflows/test-and-release.yml/badge.svg)
+![Testen und Veröffentlichen](https://github.com/AlPi-BRV/ioBroker.pvnode/actions/workflows/test-and-release.yml/badge.svg)
 ![Lizenz](https://img.shields.io/github/license/AlPi-BRV/ioBroker.pvnode)
 ![Spendieren Sie mir einen Kaffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-yellow)
+![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal)
 ![NPM](https://nodei.co/npm/iobroker.pvnode.png?downloads=true)
 
 # ioBroker.pvnode
 
-<a href="https://buymeacoffee.com/alpi_brv"><img src="admin/coffee.png" alt="Buy me a coffee" width="200"></a>
+<a href="https://buymeacoffee.com/alpi_brv"><img src="admin/coffee-small.png" alt="Buy me a coffee" width="160" height="40"></a> <a href="https://paypal.me/AlPiBRV"><img src="admin/paypal-small.png" alt="Coffee via PayPal" width="160" height="40"></a>
 
 **PV-Ertragsprognose von [pvnode.com](https://pvnode.com) (API v2) für ioBroker.**
 
@@ -70,7 +71,7 @@ hash: nK2OWFnF1S52EtyW0Q7m1D5jBYPJHcbsul0Ff5TMNHQ=
 | Licht | 7 Tage                  | 24× pro Tag         | 3,000            |
 | Plus  | 7 Tage, Schwankungsband | bis zu 144× pro Tag | 3,000            |
 
-Der Adapter richtet sich nach `next_poll_at`, daher benötigt er im Free-Tarif etwa eine Anfrage pro Tag.
+Der Adapter folgt `next_poll_at`, daher benötigt er im kostenlosen Tarif etwa eine Anfrage pro Tag. Wenn die Antwort morgen noch nicht enthält, fragt er nach 45 Minuten erneut nach (höchstens viermal am Tag und nur, wenn noch genügend Kontingent vorhanden ist).
 
 ## Warum dieser Adapter?
 
@@ -88,6 +89,12 @@ Vielen Dank an das pvnode-Team für den Dienst und die öffentliche API, die die
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.2.6 (2026-12-18)
+
+- If the forecast for tomorrow is missing (seen on the Free plan shortly after midnight, when pvnode has not yet published the new day), the adapter asks again after 45 minutes – at most 4 times per day and only if the monthly quota still covers the rest of the month
+- PayPal donation button in README and settings page
+- Settings page texts moved to `admin/i18n/<lang>.json` (repo checker W5015)
 
 ### 0.2.5 (2026-11-26)
 

@@ -4,15 +4,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.squeezeboxrpc/README.md
 title: ioBroker Logitech/Lyrion Squeezebox Adapter over JSON/RPC-Protocol
-hash: pVJHHLENnAPFwxeqxTa9J1oIq/mdo2hN+7bDe/k500k=
+hash: x/TibpXfPRkYGHIJ9++74MFO1FuMYIpE2KmCPhDhNWc=
 ---
 ![Логотип](../../../en/adapterref/iobroker.squeezeboxrpc/admin/squeezeboxrpc.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.squeezeboxrpc.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.squeezeboxrpc.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.squeezeboxrpc.svg)
 ![Количество установок](https://iobroker.live/badges/squeezeboxrpc-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/squeezeboxrpc-stable.svg)
-![Конфигурация nycrc на GitHub](https://img.shields.io/nycrc/oweitman/ioBroker.squeezeboxrpc?preferredThreshold=functions)
+![конфигурация nycrc на GitHub](https://img.shields.io/nycrc/oweitman/ioBroker.squeezeboxrpc?preferredThreshold=functions)
 ![NPM](https://nodei.co/npm/iobroker.squeezeboxrpc.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/oweitman/ioBroker.squeezeboxrpc/workflows/Test%20and%20Release/badge.svg)
 
@@ -187,37 +187,38 @@ hash: pVJHHLENnAPFwxeqxTa9J1oIq/mdo2hN+7bDe/k500k=
 
 Для каждого игрока в режиме отображается возможность изменения значения. Выполненное действие описывается в атрибуте.
 
-| Состояние              | режим | Описание                                                                                                                                                                                                          |
-| ---------------------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Alarms`               | Р/-   | Все зарегистрированные сигналы тревоги для этого игрока в формате JSON.                                                                                                                                           |
-| `Album`                | Р/-   | Название текущего альбома                                                                                                                                                                                         |
-| `Announce`             | -/В   | Воспроизведите аудиофайл по абсолютному пути или HTTP(S) URL, затем восстановите воспроизведение и громкость. Для локальных файлов требуется указанный веб-адрес ioBroker (например, `http://192.168.1.10:8082`). |
-| `Artist`               | Р/-   | Имя художника                                                                                                                                                                                                     |
-| `ArtworkUrl`           | Р/-   | URL-адрес произведения искусства                                                                                                                                                                                  |
-| `Bitrate`              | Р/-   | Битрейт трека                                                                                                                                                                                                     |
-| `Connected`            | Р/-   | connectionstate игрока (0/1)                                                                                                                                                                                      |
-| `Duration`             | Р/-   | Продолжительность трека                                                                                                                                                                                           |
-| `Genre`                | Р/-   | жанр трека                                                                                                                                                                                                        |
-| `IP`                   | Р/-   | IP-адрес игрока                                                                                                                                                                                                   |
-| `Mode`                 | Р/-   | воспроизведение / пауза / остановка                                                                                                                                                                               |
-| `Playername`           | Р/-   | Имя игрока                                                                                                                                                                                                        |
-| `PlayerID`             | Р/-   | Идентификатор игрока                                                                                                                                                                                              |
-| `Playlist`             | Р/-   | Сам плейлист в формате JSON.                                                                                                                                                                                      |
-| `PlaylistCurrentIndex` | Р/В   | Для указания абсолютного положения используйте trackindex, а для относительного — знак + или - в начале. Пример: 10, -3, +2                                                                                       |
-| `PlaylistRepeat`       | Р/В   | Повторить песню(1)/плейлист(2)/не повторять(0)                                                                                                                                                                    |
-| `PlaylistShuffle`      | Р/В   | перемешивать плейлист(1)/перемешивать альбом(2)/не перемешивать(0)                                                                                                                                                |
-| `Power`                | Р/В   | Получить/установить состояние питания игрока: выключено (0)/включено (1)                                                                                                                                          |
-| `RadioName`            | Р/-   | Название радиостанции                                                                                                                                                                                             |
-| `Rate`                 | Р/-   | Рейтинг песни                                                                                                                                                                                                     |
-| `Remote`               | Р/-   | Если удаленный поток (1)                                                                                                                                                                                          |
-| `SyncMaster`           | Р/-   | ID/MAC Syncmaster                                                                                                                                                                                                 |
-| `SyncSlaves`           | Р/-   | Идентификатор/MAC-адрес игроков в группе синхронизации                                                                                                                                                            |
-| `Time`                 | Р/-   | прошедшее время песни                                                                                                                                                                                             |
-| `Title`                | Р/-   | название песни                                                                                                                                                                                                    |
-| `Type`                 | Р/-   | тип носителя информации (например, MP3-радио)                                                                                                                                                                     |
-| `Url`                  | Р/-   | URL трека / потока                                                                                                                                                                                                |
-| `Volume`               | Р/В   | Установить/получить громкость проигрывателя (0-100)                                                                                                                                                               |
-| `state`                | Р/В   | получить/установить состояние воспроизведения: pause(0), play(1), stop(2)                                                                                                                                         |
+| Состояние               | режим | Описание                                                                                                                                                                                                          |
+| ----------------------- | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Alarms`                | Р/-   | Все зарегистрированные сигналы тревоги для этого игрока в формате JSON.                                                                                                                                           |
+| `Album`                 | Р/-   | Название текущего альбома                                                                                                                                                                                         |
+| `Announce`              | -/В   | Воспроизведите аудиофайл по абсолютному пути или HTTP(S) URL, затем восстановите воспроизведение и громкость. Для локальных файлов требуется указанный веб-адрес ioBroker (например, `http://192.168.1.10:8082`). |
+| `Artist`                | Р/-   | Имя художника                                                                                                                                                                                                     |
+| `ArtworkUrl`            | Р/-   | URL-адрес произведения искусства                                                                                                                                                                                  |
+| `Bitrate`               | Р/-   | Битрейт трека                                                                                                                                                                                                     |
+| `Connected`             | Р/-   | connectionstate игрока (0/1)                                                                                                                                                                                      |
+| `Duration`              | Р/-   | Продолжительность трека                                                                                                                                                                                           |
+| `Genre`                 | Р/-   | жанр трека                                                                                                                                                                                                        |
+| `IP`                    | Р/-   | IP-адрес игрока                                                                                                                                                                                                   |
+| `Mode`                  | Р/-   | воспроизведение / пауза / остановка                                                                                                                                                                               |
+| `Playername`            | Р/-   | Имя игрока                                                                                                                                                                                                        |
+| `PlayerID`              | Р/-   | Идентификатор игрока                                                                                                                                                                                              |
+| `Playlist`              | Р/-   | Сам плейлист в формате JSON.                                                                                                                                                                                      |
+| `PlaylistCurrentIndex`  | Р/В   | Для указания абсолютного положения используйте trackindex, а для относительного — знак + или - в начале. Пример: 10, -3, +2                                                                                       |
+| `PlaylistRepeat`        | Р/В   | Повторить песню(1)/плейлист(2)/не повторять(0)                                                                                                                                                                    |
+| `PlaylistShuffle`       | Р/В   | перемешивать плейлист(1)/перемешивать альбом(2)/не перемешивать(0)                                                                                                                                                |
+| `PlaylistShuffleButton` | Р/В   | Перемешивать плейлист (true)/не перемешивать(false)                                                                                                                                                               |
+| `Power`                 | Р/В   | Получить/установить состояние питания игрока: выключено (0)/включено (1)                                                                                                                                          |
+| `RadioName`             | Р/-   | Название радиостанции                                                                                                                                                                                             |
+| `Rate`                  | Р/-   | Рейтинг песни                                                                                                                                                                                                     |
+| `Remote`                | Р/-   | Если удаленный поток (1)                                                                                                                                                                                          |
+| `SyncMaster`            | Р/-   | ID/MAC Syncmaster                                                                                                                                                                                                 |
+| `SyncSlaves`            | Р/-   | Идентификатор/MAC-адрес игроков в группе синхронизации                                                                                                                                                            |
+| `Time`                  | Р/-   | прошедшее время песни                                                                                                                                                                                             |
+| `Title`                 | Р/-   | название песни                                                                                                                                                                                                    |
+| `Type`                  | Р/-   | тип носителя информации (например, MP3-радио)                                                                                                                                                                     |
+| `Url`                   | Р/-   | URL трека / потока                                                                                                                                                                                                |
+| `Volume`                | Р/В   | Установить/получить громкость проигрывателя (0-100)                                                                                                                                                               |
+| `state`                 | Р/В   | получить/установить состояние воспроизведения: pause(0), play(1), stop(2)                                                                                                                                         |
 
 Плейлист фактически предоставляет следующие атрибуты, если они доступны. `LMS` Некоторые атрибуты зависят от типа песен (поток/файл/...). Все атрибуты доступны только для чтения.
 
@@ -639,7 +640,7 @@ hash: pVJHHLENnAPFwxeqxTa9J1oIq/mdo2hN+7bDe/k500k=
 
 ## Команды SendTo
 
-### помощь
+### help
 
 Возвращает описание всех команд и состояний, которыми управляется плеер, для ИИ-агентов (например, ioBroker.pi-agent) и скриптов: `{ help, commands }`. `commands` перечисляет каждую команду с `write: true`, если она может что-то изменить (только `cmdGeneral`).
 
@@ -772,6 +773,22 @@ main();
    ### **WORK IN PROGRESS**
 
 -->
+### 5.1.0 (2026-12-13)
+
+- add PlaylistShuffleButton with shuffle playlist (true) and dont shuffle (false)
+  for type detector
+- The role for the “PlaylistShuffle” data point has been changed and will be
+  taken into account during the automatic migration.
+
+### 5.0.1 (2026-12-12)
+
+- add declareUsedResources=false
+- update packages
+- improve datapoints for type detector
+- add migration of existing datapoints
+- improve cover-art handling
+- fix test
+
 ### 4.1.2 (2026-11-22)
 
 - fix test
@@ -785,15 +802,6 @@ main();
 
 - The restoration of the status following an announcement has been optimized.
 - A delay for announcements has been added for slower LMS instances.
-
-### 4.0.0 (2026-11-03)
-
-- (@oweitman) Migrated to React 19 and `vis-2@2.20.x`
-  (vis-2 >= 2.20.0 is required now)
-
-### 3.0.1 (2026-09-08)
-
-- fix little regressions
 
 Older entries are in CHANGELOG_OLD.md.
 

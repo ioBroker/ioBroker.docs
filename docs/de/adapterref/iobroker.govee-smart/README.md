@@ -48,6 +48,25 @@ dauert aber einige Sekunden je Befehl und ist von Govee mengenmäßig begrenzt.
    auf dieselben vier Zeichen, bekommt das zweite seine ganze Kennung. In der Govee-App angelegte
    Gruppen erscheinen unter `groups.`.
 
+## Deine Geräte
+
+Die Einstellungsseite zeigt jedes Gerät als Karte: Modell, Adresse, ob es erreichbar ist, und die
+Wege, über die es läuft — LAN, Govee-Account, API.
+
+- **Lampen finden** legt fest, wohin die Suche nach Lampen geht: Netzwerksuche und eingetragene
+  Adressen, nur die Netzwerksuche oder nur die eingetragenen Adressen. Mit Govee-Konto fragt die
+  Netzwerksuche zusätzlich die Adresse, die das Konto für jede Lampe kennt.
+- **Lampe per IP-Adresse hinzufügen**, wenn die Netzwerksuche sie nicht erreicht — etwa wenn ioBroker
+  im Docker läuft oder die Lampe in einem anderen Netz steht. Der Adapter fragt die Adresse einmal,
+  die Lampe antwortet mit ihrem Modell. Auf der Karte einer Lampe lässt sich die Adresse ändern oder
+  entfernen.
+- **Löschen** auf einer Karte entfernt das Gerät samt Datenpunkten. Es bleibt draußen, auch wenn Govee
+  oder die Netzwerksuche es wieder meldet, bis du es unter **Ausgeschlossene Geräte…** anhakst oder
+  seine Adresse wieder einträgst.
+- Geht ein Gerät oder ein Datenpunkt, bleibt ein Datenpunkt, den du aufzeichnest (History, InfluxDB,
+  SQL) — außer **Datenpunkte mit Aufzeichnung löschen** ist an. Mit **Auch die aufgezeichneten Daten
+  löschen** gehen auch seine aufgezeichneten Daten.
+
 ## Umstieg von 2.x
 
 Version 3.0.0 gibt jedem Gerät einmal eine neue Objekt-ID: aus `devices.h61be_525f` wird
@@ -104,14 +123,16 @@ wächst aus Nutzer-Meldungen, und niemand muss Hardware verschicken.
 ### **WORK IN PROGRESS**
 
 - Fixed: the diagnostics report contains the object tree again
+- New: the diagnostics report carries the device's own answer to its live status request, not only how fast it came
 - Fixed: older lights such as the H6110 switch again when controlled over the Govee account
 - Fixed: the colour temperature no longer keeps its old value while the light shows a colour, and the colour no longer shows Govee's placeholder in colour-temperature mode
-- New: a colour temperature set in the Govee app as a white colour also shows as colour temperature
+- New: a colour temperature set in the Govee app as a white colour also shows as colour temperature — every step of the app's table from 1000 to 10000 K, within the light's own range
 - Fixed: local snapshots and the segment wizard restore a colour as a colour and a colour temperature as a colour temperature
 - Fixed: a device renamed in the Govee app also shows its new name after a restart
 - Fixed: a device's IP address is no longer emptied when the adapter starts before it finds the device on the network again
 - Fixed: after a rate-limit answer from Govee, no further call goes to that server until the wait Govee asks for has passed
 - Improved: the adapter settings page loads about 8 MB less and opens faster
+- Fixed: scenes that showed the wrong animation over LAN, such as Halloween and Sweet on the H612F, run like in the Govee app
 - Fixed: a light whose scene list Govee refused with too many requests at the start gets its scenes in the same run
 - Fixed: the refresh button of a light is confirmed only when Govee sent its scene list
 - Changed: catalog corrections now apply without the experimental switch
@@ -121,9 +142,26 @@ wächst aus Nutzer-Meldungen, und niemand muss Hardware verschicken.
 - Fixed: the brightness of a light and of its segments uses the range Govee reports for that light, for example 1 to 100
 - Changed: scene, snapshot, music and mode lists are now text datapoints
 - Changed: each device shows its test status in info.tier; the separate diag folder is gone
+- Changed: every brightness in percent carries ioBroker's role for it, level.dimmer instead of level.brightness
+- Fixed: the night light brightness of the H7131 heater shows its unit, percent
 - Changed: a verification code stays in the settings after use; the adapter no longer clears the field and restarts itself
 - Changed: Govee's Cloud limits are kept as sliding windows per endpoint and device, and every limit counts on across a restart
-- Changed: needs js-controller 7.2.5 and Admin 8.3.5
+- Changed: needs js-controller 8.0.2 and Admin 8.3.27
+- New: every device shows as a card in the admin's device manager, with its connection ways LAN, Govee account and API
+- New: add a light by its IP address, and change a light's address on its card
+- New: setting "Find lights": network search and entered addresses, only the network search, or only entered addresses
+- New: with a Govee account, the network search also asks the address the account knows for each light
+- New: delete a device on its card; it stays out until it is admitted again from the excluded devices
+- New: two settings decide whether a deleted datapoint with a recording goes, and whether its recorded data goes with it
+- Fixed: a start that fails ends with an error line, and ioBroker starts the instance again
+- Fixed: with a Govee account, a cloud temperature that comes in °F is recognised by the account's own reading and shown in °C
+- New: the datapoints in the object tree carry a description
+- Fixed: the H1741 battery shows the bars of the Govee app as 0, 25, 50, 75 or 100 % instead of the raw byte as a percentage
+- Fixed: lights such as the H6199 and the H605C no longer get a segment they do not have; a tree that has one gets back to the right number
+- Fixed: a segment no longer disappears when a light reports its number of segments while its datapoints are still being created
+- Fixed: a light's own report writes only the segments that changed, and one that arrives during the start is kept until the datapoints exist
+- Fixed: the log no longer asks for a diagnostics report for a group of the Govee app
+- Fixed: a group of the Govee app also shows a member as unreachable that went offline without anyone reporting it
 
 ### 3.2.1 (2026-10-15)
 

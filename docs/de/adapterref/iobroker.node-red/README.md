@@ -19,6 +19,9 @@ BADGE-Installed: https://iobroker.live/badges/node-red-installed.svg
 # ioBroker.node-red
 
 ## Changelog
+### 7.1.3 (2026-12-18)
+* (@GermanBluefox) With the projects feature, admin shows the state usages of the flows of the active project
+
 ### 7.1.2 (2026-12-11)
 * (@GermanBluefox) Contains the changes of 7.1.1, which was not published
 
@@ -40,9 +43,6 @@ BADGE-Installed: https://iobroker.live/badges/node-red-installed.svg
 -   (@GermanBluefox) The adapter backend was rewritten in TypeScript. The sources are now located in `src` and are compiled into `build`
 -   (@GermanBluefox) Disabled the node-red notification about a new node-red version, as node-red is updated together with the adapter
 -   (@GermanBluefox) Updated node-red to 5
-
-### 6.0.8 (2025-03-24)
--   (@GermanBluefox) Do not try to connect to unsecure admin from secure page and vice versa
 
 ## License
 

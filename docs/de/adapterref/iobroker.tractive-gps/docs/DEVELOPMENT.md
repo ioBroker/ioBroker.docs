@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.tractive-gps/docs/DEVELOPMENT.md
 title: Entwicklerdokumentation für ioBroker.tractive-gps
-hash: fftmMgTIxNgKh7vxCASNXolLGx3KbCTpiSsoCvMGlX4=
+hash: N4dUEg3YhHKKe0iuV5Y7ct1dfvs5fGwhbFbfjC4J0WA=
 ---
 # Entwicklerdokumentation für ioBroker.tractive-gps
 
@@ -35,13 +35,15 @@ src/
 │   └── services/dataAggregation.ts API normalization and synchronization
 └── types/types.ts                  Shared backend types
 
-src-admin/                          React-based Admin 8 configuration
 src-widgets/                        VIS 2 PetTrackerCard widget
-admin/                              Built Admin files and translations
-widgets/                            Built VIS 2 files and classic VIS 1 widget sources
-build/                              Compiled adapter backend
-test/                               Package and integration tests
+admin/                              JsonConfig settings page, translations, and icons
+widgets/                            Classic VIS 1 widget registration (tractive-gps.html)
+build/                              Compiled adapter backend (build output, not in Git)
+widgets/tractive-gps/               Built VIS 2 and VIS 1 widget files (build output, not in Git)
+test/                               Package, build, and integration tests
 ```
+
+Build-Ausgaben werden nicht committed. `io-package.json` legt `common.nogit` fest, daher wird der Adapter nur über npm installiert. Das npm-Paket enthält die Build-Ausgaben bis `files` in `package.json`. Führen Sie `npm run build` aus, bevor Sie den Adapter lokal starten.
 
 ## Adapterlebenszyklus
 
@@ -73,7 +75,7 @@ Die Tractive-Schnittstelle ist inoffiziell und kann sich ohne Vorankündigung ä
 
 ## Anmeldeinformationen
 
-Die Admin-Anwendung verwendet `AdminConnection` aus `@iobroker/socket-client` Die normale ioBroker-Speichern-Schaltfläche ruft die serverseitige Funktion auf. `encrypt()` Methode, damit Passwörter im AES-Konfigurationsformat von ioBroker geschrieben werden.
+Die Einstellungsseite ist eine JsonConfig. Der Admin entschlüsselt das Passwort für das Formular und verschlüsselt es beim Speichern erneut, da es in `encryptedNative` aufgeführt ist.
 
 `io-package.json` gibt das Passwort in beiden an `encryptedNative` Und `protectedNative` Der Adapter empfängt den entschlüsselten Wert vom js-Controller zur Laufzeit.
 
@@ -97,9 +99,8 @@ Befehlszustände werden nur für vom Tracker gemeldete Fähigkeiten erstellt. Be
 
 ## Admin-Oberfläche
 
-Die Anwendung Admin 8 befindet sich in `src-admin/` und verwendet React, TypeScript, Material UI, `@iobroker/gui-components`, Und `AdminConnection` Die
-
-Die Konfiguration wird ausschließlich über den Standard-Speicherworkflow von ioBroker gespeichert. Übersetzungen müssen für jedes Gebietsschema aktualisiert werden. `admin/i18n/`, das auch von der Admin-Version verwendet wird.
+Die Einstellungsseite ist `admin/jsonConfig.json`. Ihre Texte sind Schlüssel von `admin/i18n/<lang>.json`; aktualisieren Sie alle Sprachdateien, wenn sich ein Text ändert.
+Die Schaltfläche **Test connection** sendet die nicht gespeicherte E-Mail-Adresse und das Passwort mit dem Befehl `testConnection`. Der Adapter antwortet mit `result` oder `error`, beides Schlüssel von `admin/i18n/`, die die Schaltfläche anzeigt.
 
 ## VIS-Widgets
 
@@ -132,17 +133,17 @@ npm run build
 Einzelbefehle:
 
 ```bash
-npm run test:ts
+npm run test:unit
 npm run test:package
+npm run test:build        # checks the build output, run it after npm run build
 npm run test:integration
 npm run build:ts
-npm run build:admin
 npm run build:widgets
 ```
 
 ## Freigabeprozess
 
-Das Root-Adapterpaket sowie die privaten Admin- und VIS-Arbeitsbereiche verwenden eine feste Lerna-Versionsnummerierung. Die Versionen müssen beibehalten werden. `package.json`, `src-admin/package.json`, `src-widgets/package.json`, `io-package.json`, Und `lerna.json` synchronisiert.
+Das Root-Paket des Adapters und der private VIS-Workspace verwenden eine feste Lerna-Versionierung. Halten Sie die Versionen in `package.json`, `src-widgets/package.json`, `io-package.json` und `lerna.json` synchron.
 
 Die Freigaben müssen aus einem sauberen und aktuellen System erstellt werden. `main` Branche. Führen Sie zunächst einen Testlauf mit der entsprechenden semantischen Versionserhöhung durch:
 

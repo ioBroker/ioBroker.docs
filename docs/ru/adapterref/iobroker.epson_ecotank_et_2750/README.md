@@ -3,26 +3,29 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.epson_ecotank_et_2750/README.md
 title: ioBroker.epson_ecotank_et_2750
-hash: jPtaNA6EKvWyOxy9jK/GU68ShGaL+wPxaDC8dtKxgl8=
+hash: rnrPJmAjTCToes23uawHlDpac7vdOnRjQYmOFptrH6U=
 ---
 ![Логотип](../../../en/adapterref/iobroker.epson_ecotank_et_2750/admin/epson_ecotank_et_2750.png)
 
 ![Количество установок](https://iobroker.live/badges/epson_ecotank_et_2750-stable.svg?dummy=unused)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.epson_ecotank_et_2750.svg?dummy=unused)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.epson_ecotank_et_2750.svg?dummy=unused)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.epson_ecotank_et_2750.svg?dummy=unused)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/epson_ecotank_et_2750/svg-badge.svg)
-![НПМ](https://nodei.co/npm/iobroker.epson_ecotank_et_2750.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.epson_ecotank_et_2750.png?downloads=true)
 
 # ioBroker.epson\_ecotank\_et\_2750
 
 ## Адаптер EPSON EcoTank ET-2750 для ioBroker
 
-Этот адаптер считывает уровень жидкости в резервуаре и другую информацию с датчика [EPSON EcoTank ET-2750](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-2750) и сохраняет её в ioBroker.
+Этот адаптер считывает уровень чернил и другую информацию со многих принтеров Epson EcoTank, а также других принтеров с таким же веб-интерфейсом (WebUI). Используйте на свой страх и риск.
 
-Также поддерживается [EPSON EcoTank ET-4750](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-4750) (протестировано [Homoran](https://forum.iobroker.net/user/homoran) ).\
-&#x20;Также поддерживается [EPSON EcoTank ET-3750](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-3750) (протестировано [christofkac](https://github.com/christofkac) ).\
-&#x20;Также поддерживается [EPSON EcoTank ET-2721](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-2721) (протестировано [mikepiko](https://github.com/mikepiko) ).\
-&#x20;Также поддерживается принтер [EPSON WORKFORCE WF-3620DWF](https://www.epson.de/products/printers/inkjet-printers/for-home/workforce-wf-3620dwf) (протестировано компанией [HReimann](https://github.com/HReimann) ).
+Протестировано:
+[EPSON EcoTank ET-2721](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-2721) также поддерживается (протестировал [mikepiko](https://github.com/mikepiko))\
+[EPSON EcoTank ET-2750](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-2750) - модель, для которой был разработан этот адаптер\
+[EPSON EcoTank ET-3750](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-3750) также поддерживается (протестировал [christofkac](https://github.com/christofkac))\
+[EPSON EcoTank ET-4750](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-4750) также поддерживается (протестировал [Homoran](https://forum.iobroker.net/user/homoran))\
+[EPSON EcoTank ET-5150](https://www.epson.de/de_DE/produkte/drucker/inkjet/consumer/ecotank-et-5150-din-a4-multifunktions-wlan-tintentankdrucker/p/31050) также поддерживается (протестировал [NorthLight-EWR](https://github.com/NorthLight-EWR))\
+[EPSON WORKFORCE WF-3620DWF](https://www.epson.de/products/printers/inkjet-printers/for-home/workforce-wf-3620dwf) также поддерживается (протестировал [HReimann](https://github.com/HReimann))
 
 ## Кредиты
 
@@ -35,15 +38,22 @@ hash: jPtaNA6EKvWyOxy9jK/GU68ShGaL+wPxaDC8dtKxgl8=
 ## Конфигурация
 
 1. Создайте новый экземпляр адаптера.
-2. Укажите URL-адрес/IP-адрес и порт устройства EPSON EcoTank ET-2750.
+2. Укажите URL/IP-адрес и порт принтера EPSON
 3. Настройте время синхронизации (по умолчанию 10 минут).
 4. Сохраните настройки
 
 ## Changelog
 
+### **WORK IN PROGRESS**
+- (copilot) Adapter requires node.js >= 22.19.0 now
+- (NorthLight-EWR) Support for printers that redirect to https with a self-signed certificate (e.g. EPSON EcoTank ET-5150)
+- (NorthLight-EWR) New state inks.waste: fill level of the maintenance box (if shown by the printer)
+- (NorthLight-EWR) New channel counters: additional page counters from the usage page (if shown by the printer, German and English labels)
+- (NorthLight-EWR) Updated (README.md) to reflect multiple models and not just one
+
 <!--
-	Placeholder for the next version (at the beginning of the line):
-	### **WORK IN PROGRESS**
+        Placeholder for the next version (at the beginning of the line):
+        ### **WORK IN PROGRESS**
 -->
 ### 1.1.0 (2026-03-06)
 - (iobroker-bot) Adapter requires node.js >= 20 now.
@@ -69,8 +79,6 @@ hash: jPtaNA6EKvWyOxy9jK/GU68ShGaL+wPxaDC8dtKxgl8=
 -   (o0Shojo0o) fix name for Workforce 3620
 -   (o0Shojo0o) fix firmware for Workforce 3620
 
-[Older changelogs can be found there](https://github.com/iobroker-community-adapters/ioBroker.epson_ecotank_et_2750/blob/master/CHANGELOG_OLD.md)
-
 ## License
 
 The MIT License (MIT)
@@ -95,6 +103,5 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
 
 \*Dank an pix und rr0v1 für die Vorlage

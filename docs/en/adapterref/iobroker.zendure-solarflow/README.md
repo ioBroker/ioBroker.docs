@@ -86,14 +86,18 @@ Both tools force the default MQTT port (1883, or 8883 with SSL) and require auth
 
 To control charging/feed-in via script or Blockly, use the **`setDeviceAutomationInOutLimit`** control parameter - it controls the device without writing to flash memory. Negative values trigger charging from grid.
 
+Optional for zenSDK devices: the adapter setting **Turn off smartMode in standby** (default off) turns `smartMode` off once the limit has been 0 for 10 minutes. ⚠️ This writes the mode to the device's flash memory, but may reduce the standby consumption. `smartMode` is turned on again before the next limit is set.
+
 ## Adapter Automation (Zero Feed-In Control)
 
 The adapter includes a built-in zero feed-in controller. It reads your grid meter and continuously adjusts `setDeviceAutomationInOutLimit` of all participating devices, so that the grid power stays close to a configurable setpoint - no external script needed. It works with a single device as well as with a fleet of multiple devices.
 
 ### Setup
 
-1. Open the adapter settings, section **Automation**, and check **Enable adapter automation**.
-2. Select the **Trigger state**: a state of your grid/smart meter with the current grid power in W (**positive = import from grid, negative = export to grid**). Every value change of this state runs one control cycle, so it should update frequently (every 1-5 seconds is ideal).
+1. Open the adapter settings, tab **Automation & Calculations**, and check **Enable adapter automation**.
+2. Select the **Trigger state(s)** of your grid/smart meter, in W or kW (taken from the state's unit). Every value change runs one control cycle, so they should update frequently (every 1-5 seconds is ideal):
+   - **One state** (default): the current grid power (**positive = import from grid, negative = export to grid**).
+   - **Two states**: one with the power currently drawn from the grid and one with the power currently fed into the grid (both 0 or positive). The automation uses import minus export; changes of both within 200 ms are combined into one control cycle.
 3. Save - the adapter restarts and creates the `adapterAutomation` states.
 4. Enable automation for each device that should be controlled: `<productKey>.<deviceKey>.adapterAutomation.automationEnabled = true`.
 5. Switch on the global switch `adapterAutomation.automationEnabled = true`.
@@ -112,8 +116,11 @@ Global (`zendure-solarflow.X.adapterAutomation.*`):
 | `acOnlyPenalty`                   | `50`    | Score lead in % that AC-only devices (and devices with `acChargingAllowed`) need over the other devices to become lead device, once the other devices average above 35% SOC. `0` disables the penalty. |
 | `surplusChargeTrigger`            | `100`   | Grid export in W beyond the setpoint at which idle AC-only devices start charging from surplus. Minimum `30`.                                                                                          |
 | `minIdleBeforeCharge`             | `60`    | Time in seconds a device must be idle (neither charging nor feeding in) before it may start charging. Minimum `5`.                                                                                     |
+| `gridMeterTimeout`                | `5`     | Time in minutes without any value of the grid meter after which all devices are set to 0 W (see "Grid meter outage" below). `0` disables this.                                                         |
 | `ignoreSuggestedInverseMaxPower`  | `false` | If `true`, the device's `inverseMaxPower` is used as maximum output instead of the suggested value (see below).                                                                                        |
 | `suggestedInverseMaxPowerPerPack` | `false` | If `true`, the fixed power tiers of the suggested maximum output (60-500 W) apply per battery pack and are multiplied by the device's `packNum`.                                                       |
+| `evccControlEnabled`              | `true`  | Only if an evcc battery mode state is selected: `false` pauses the control by evcc, e.g. to use your own charging schedule.                                                                            |
+| `evccStatus`                      |         | Read-only. Applied mode of evcc (see [Control by evcc](#control-by-evcc)), or `chargeBlocked` (grid charging blocked), `paused` or `unavailable`.                                                      |
 | `deviceOrder`                     |         | Read-only. Current device order, the first device is the lead device.                                                                                                                                  |
 
 Per device (`<productKey>.<deviceKey>.adapterAutomation.*`):
@@ -125,7 +132,7 @@ Per device (`<productKey>.<deviceKey>.adapterAutomation.*`):
 | `acChargingAllowed`            | Only for devices that can charge by AC but are not AC-only (e.g. SF 800 / 2400 Pro, Hyper 2000): charge this device from grid surplus like an AC-only device (default `false`).                                                                                                                                                                                                                                                                                 |
 | `disableAcCharging`            | Only for AC-only devices (e.g. SF 2400 AC, SF 1600 AC+, SF 3000/4000 Mix AC+): the automation never charges this device from the grid - neither from surplus nor by `forceAcCharging`. A device that is charging stops at 0 W right away (default `false`).                                                                                                                                                                                                     |
 | `feedInSolarOnly`              | Not for AC-only devices: feed in at most the current solar input, so the battery is not discharged. **Note:** this only applies while the solar input is above 50 W - at or below 50 W (e.g. at night) the device may feed in from its battery as usual (default `false`). The adapter never switches it by itself - set it from your own script, e.g. during a low-price window of a dynamic electricity tariff, to save the battery for more expensive hours. |
-| `disableDischarge`             | Never discharge the battery for feed-in: like `feedInSolarOnly` while the solar input is above 50 W, but at or below 50 W (e.g. at night) the device doesn't feed in at all. AC-only devices (no solar input) don't feed in at all. Charging (surplus or `forceAcCharging`) is still possible. Takes precedence over `feedInSolarOnly` (default `false`). The adapter never switches it by itself.                                                           |
+| `disableDischarge`             | Never discharge the battery for feed-in: like `feedInSolarOnly` while the solar input is above 50 W, but at or below 50 W (e.g. at night) the device doesn't feed in at all. AC-only devices (no solar input) don't feed in at all. Charging (surplus or `forceAcCharging`) is still possible. Takes precedence over `feedInSolarOnly` (default `false`). The adapter never switches it by itself.                                                              |
 | `suggestedInverseMaxPower`     | Read-only. Maximum output power the automation uses for this device, calculated from SOC and the lowest cell voltage to protect the battery.                                                                                                                                                                                                                                                                                                                    |
 | `suggestedInverseMaxPowerInfo` | Read-only. Reason for the current suggested value.                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `status`                       | Read-only. Status code of what the automation currently wants this device to do, see table below.                                                                                                                                                                                                                                                                                                                                                               |
@@ -139,6 +146,7 @@ Status codes of `<device>.adapterAutomation.status`. The labels (`common.states`
 | `0`         | Automation disabled globally                                                           |
 | `1`         | Automation disabled for this device                                                    |
 | `2`         | Waiting for a change of the automation trigger state                                   |
+| `3`         | Stopped, the grid meter sends no values (see `gridMeterTimeout`)                       |
 | `10`/`11`   | Feeding in                                                                             |
 | `20`/`21`   | Standby                                                                                |
 | `30`/`31`   | Charging from surplus                                                                  |
@@ -162,6 +170,29 @@ Status codes of `<device>.adapterAutomation.status`. The labels (`common.states`
 - **Charge split:** The surplus is split so that the total charge power of each device (AC plus its own solar input) is weighted by its missing SOC and its battery capacity - a device whose own solar input already charges it gets less AC, the rest goes to the others. The capacity is derived from the attached battery packs (only used if known for all charging devices). For the Hyper 2000, the AC charge power is also limited by the total battery charge power (AC + solar) of its battery configuration: 950 W with one AB1000, 1200 W with one AB2000, 1600 W with two or more batteries.
 - **Charging safety:** A device only switches to charging after it has been idle at 0 W for at least `minIdleBeforeCharge` seconds (default 60), so it does not flip directly between discharging and charging. While a surplus is confirmed, a device waiting in feed-in standby is released after `minIdleBeforeCharge` instead of 3 minutes, so it can start charging.
 - **Charge control:** The charge power is calculated directly from the grid value without the devices' own (reported) charge power, so it reaches the surplus in one or two steps. After each change it is held until the devices have reached and reported their new charge power (10-30 s); a clear grid import (more than 300 W) reduces it immediately.
+- **Grid meter outage:** If no trigger state sends a value for `gridMeterTimeout` minutes (default 5, an unchanged value counts too), all automated devices are set to 0 W and a warning is logged. Grid charging by `forceAcCharging` or evcc continues, as it doesn't need the grid meter. The control resumes with the next value. A meter that keeps sending the same wrong value isn't detected. If your meter adapter only writes changed values and they rarely change, increase the time.
+
+### Control by evcc
+
+If [evcc](https://evcc.io) manages your home battery (e.g. with its optimizer, "battery grid charging" or "prevent discharge during fast charging"), the automation can implement evcc's battery mode - no script needed. evcc decides _when_ to charge or to save the battery, the adapter controls the devices.
+
+1. In the adapter settings, tab **Automation & Calculations**, select the **evcc battery mode** state. Any of these works:
+   - [evcc adapter](https://github.com/newan/ioBroker.evcc): `evcc.X.status.batteryMode` (not `control.batteryMode`, which is a request to evcc)
+   - MQTT (evcc publishes to an ioBroker MQTT adapter): `mqtt.X.evcc.site.batteryMode`
+   - your own state with evcc's mode as text or number
+2. Optional: select a state that blocks grid charging by evcc while it is on, e.g. a contact for the power limitation by the grid operator (§14a EnWG in Germany).
+
+| evcc mode (number)                    | Effect on all devices with `automationEnabled`                                                                 |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `normal` (1)                          | Regular zero feed-in control                                                                                   |
+| `holddischarge` (2), formerly `hold`  | Like `disableDischarge`: the battery is not discharged, charging from surplus is still possible                |
+| `charge` (3)                          | Like `forceAcCharging` plus `disableDischarge`: devices that can charge by AC charge at their `chargeMaxLimit` |
+| `holdcharge` (4)                      | No AC charging from surplus. Solar input connected directly to a device can't be blocked and still charges it  |
+| `discharge` (5), `unknown` (0), other | Not supported, treated like `normal` (with a warning in the log)                                               |
+
+evcc's demand is applied on top of the switches of each device, the switches themselves are not changed. They have priority: `disableAcCharging` excludes an AC-only device from grid charging by evcc.
+
+If there is no sign of life from evcc for 15 minutes (MQTT: `mqtt.X.evcc.updated`, evcc adapter: its connection), the automation returns to `normal` until evcc is back. This can't be detected for your own states.
 
 ## Notes
 
@@ -179,6 +210,18 @@ For more details and for information on how to disable error reporting, see the 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+
+- Adapter automation: New optional control by evcc - select the battery mode state of evcc (evcc adapter, MQTT or own state) in the adapter settings, and the automation charges from the grid or saves the battery on demand of evcc
+- Adapter automation: If the grid meter sends no values for 5 minutes (new state `gridMeterTimeout`), all devices are set to 0 W until it's back, instead of keeping their last limit. Grid charging continues
+- Adapter automation: `disableDischarge`, `forceAcCharging`, `disableAcCharging`, `feedInSolarOnly` and evcc's battery mode are now also applied while the grid power is within the target range (before, the devices kept their limit until it left that range)
+- zenSDK devices: New setting to turn `smartMode` off after 10 minutes in standby (limit 0 W), off by default. This writes to the device's flash memory, but may reduce the standby consumption
+- Adapter settings are now divided into two tabs: connection, and automation & calculations
+- zenSDK devices: `acMode` is no longer reset to 0 in standby (limit 0 W). 0 is not officially supported by zenSDK
+- Adapter automation: The unit of the trigger state is now taken into account - values in kW are converted to W (W is assumed if the state has no unit)
+- Adapter automation: New setting to use two trigger states, one for grid import and one for grid export, instead of one grid power state (default stays one state)
+
 ### 6.5.0 (2026-12-03)
 
 - Adapter automation: New per-device state `disableDischarge` to block feeding in from the battery entirely - like `feedInSolarOnly`, but also at or below 50 W solar input (e.g. at night); charging is still possible

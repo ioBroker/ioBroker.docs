@@ -4,11 +4,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.miele-local/README_de.md
 title: ioBroker.miele-local
-hash: nQfUJ7btdO/WLbaa07axq8hZiPBOvqM16CNzUfeNFIM=
+hash: 9uvHmcTntyq8+VMV7u7i6d4Ghzxh3pj7X9+LjBuiFgc=
 ---
 ![Логотип](../../../en/adapterref/iobroker.miele-local/admin/miele-local.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.miele-local.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.miele-local.svg)
 ![Лицензия: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 # ioBroker.miele-local
@@ -24,7 +24,7 @@ _Diese Dokumentation in einer anderen Sprache lesen: [Документация �
 ## Schnellstart
 
 1. Адаптер устанавливается и мгновенно устанавливается.
-2. Im Reiter **Anmeldung** das Land wählen und den drei Schritten unten folgen.
+2. Перейдите на вкладку **Anmeldung**, выберите страну и выполните три шага ниже. Всё делается на компьютере в браузере, телефон не нужен.
 3. Die abgefangene `miele://…` - Введите адрес и **нажмите кнопку GroupKey** .
 4. Шпайхерн. Адаптер находится в упаковке и легок в использовании.
 
@@ -32,7 +32,9 @@ Läuft ioBroker в Docker-Container с Bridge-Netz, findet die suche nichts – 
 
 ### Die Anmeldung, Schritt für Schritt
 
-Die letzte Adresse benutzt das `miele://` -Схема Handy-App. Браузер, когда вы не знаете, что делать, должен быть на странице, где вы находитесь, и человек, который больше всего знает адрес, указанный в браузере.
+**Вход полностью выполняется на компьютере в браузере** (Chrome, Edge, Brave или Firefox). Телефон и приложение Miele для этого не нужны, потребуются только адрес электронной почты и пароль от учётной записи Miele.
+
+Последний адрес в процессе входа начинается с `miele://` - такой формат предназначен для мобильного приложения, но само приложение для этого не требуется. Браузеры на компьютере не могут открыть такие адреса, поэтому страница зависает с вращающимся кружком, и вам нужно самостоятельно прочитать адрес из браузера.
 
 1. **Используйте Entwicklertools.** Auf **Login-Seite öffnen** klicken – ein neuer Reiter geht auf. Дорт **F12** , auf **Netzwerk** wechseln und das Protokoll behalten:
    - **Chrome / Edge / Brave:** Haken bei **Log beibehalten** (Сохранить журнал).
@@ -102,6 +104,8 @@ Ist «Datenpunkt-Namen auf Deutsch» aus, bleiben Namen und Beschreibungen mit A
 `connected`, `techType`, `fabNumber`, `matNumber`, `deviceType`, `xkmType`, `xkmVersion`,
 `localControl`, `protocolVersion`, `operatingHours`, а также счетчики запросов `pollTotal`,
 `pollErrors`, `pollRetries`, `pollErrorRate`. В `lastError` указано, на чем завершился последний запрос.
+
+`connected` равно true, пока модуль Wi-Fi устройства отвечает. У известных на данный момент устройств модуль остаётся доступным, даже когда устройство выключено; в этом случае `connected` тоже остаётся true. Включено ли устройство или выключено, показывает `state.status`, если устройство передаёт эту информацию. `unreachable` всегда является противоположностью `connected` (роль `indicator.maintenance.unreach`, которую учитывает Type-Detector из vis и iot).
 
 `localControl` определяется по `xkmType` и сразу показывает, можно ли управлять устройством локально:
 `no` для класса EK057 только для чтения (каждая команда записи DOP2 отвечает 404), `yes` для класса
@@ -244,6 +248,18 @@ Die Übersetzungen von Status, Phasen und Programmnamen в `lib/werte_ha.js` (д
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.7.5 (2026-12-19)
+- (SmarthomeElektroniker) Gerätearten-Namen berichtigt: Die Tabelle hinter dem Objektnamen war ab Typ 16 verrutscht. Typ 27 ist das Induktionskochfeld (hieß „Mikrowelle“, z. B. KMDA7876), 18 der Dunstabzug, 19–21 die Kühl-/Gefriergeräte, 23 der Saugroboter, 25 die Wärmeschublade, 67 der Dialoggarer; die Typen 3–9, 14, 31–34, 45, 68, 73 und 74 haben jetzt ebenfalls einen Namen. Kochfelder (14, 27, 74) bekommen auf der Gerätekarte keine Ein/Aus-, Start/Stopp- oder Lichtknöpfe mehr, und Befehle an `control.*` eines Kochfelds werden abgelehnt (Issue #35). Danke an LeideX
+
+### 0.7.4 (2026-12-18)
+- (SmarthomeElektroniker) Neuer Datenpunkt `info.unreachable` je Gerät (Rolle `indicator.maintenance.unreach`), immer die Umkehrung von `info.connected`. Der Type-Detector, den vis und iot nutzen, wertet die Rolle `indicator.reachable` nicht mehr aus; `info.connected` bleibt für bestehende Skripte unverändert (Issue #34)
+- (SmarthomeElektroniker) Anmeldehilfe (Reiter Anmeldung und README): steht jetzt gleich am Anfang, dass die Anmeldung am Rechner im Browser läuft und weder Handy noch Miele-App nötig sind. Danke an deta
+
+### 0.7.3 (2026-12-06)
+- (SmarthomeElektroniker) Programmphasen, die in keiner bekannten Tabelle stehen, meldet der Adapter jetzt einmal je Gerät und Wert im Log (info), z. B. 11000, die der Trockner TE100CWP vom Einschalten bis zum Programmende meldet. Der Rohwert bleibt in `state.programPhase`, der Text lautet „Phase 11000“ – einen Namen erfindet der Adapter nicht. Wer weiß, was sein Gerät in so einer Phase anzeigt, meldet es gern. Danke an Merlin123
+- (SmarthomeElektroniker) Phasentabellen nach Home Assistant ergänzt: Trockner 525 (Hygienetrocknen), Waschmaschine 11052 (pausiert) und 11053 (abgebrochen), samt deutschen Namen und den Übersetzungen für die Gerätekarten
+- (SmarthomeElektroniker) Datenschutz: info-, Warn- und Fehlerzeilen im Log enthalten die volle Seriennummer nicht mehr – nur noch Modell und die letzten vier Stellen („TE100CWP …1746“), wie die Debug-Zeilen seit 0.7.0. Das gilt auch für Seriennummern in Fehlermeldungen und Objekt-IDs und für die lange Fabrikationsnummer, die manche Geräte an TechType hängen. Die Datenpunkt-IDs behalten die volle Seriennummer. Danke an Merlin123
+
 ### 0.7.2 (2026-12-04)
 - (GermanBluefox) Die TCP-Ports des Push-Empfängers (`pushPort`, nur bei eingeschaltetem Push) und des Miele-Zeitdienstes (`timeServerPort`/`timeServerBind`, nur wenn er eingeschaltet ist) werden an den js-controller 8 gemeldet, sobald sie lauschen (`common.declareUsedResources`). Der js-controller führt sie je Host auf und warnt, wenn ein Port doppelt belegt ist; ältere js-controller-Versionen sind nicht betroffen
 

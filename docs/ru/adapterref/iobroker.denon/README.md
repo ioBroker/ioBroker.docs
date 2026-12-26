@@ -10,11 +10,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.denon/README.md
 title: ioBroker.denon
-hash: Yw9OrgefZpRf4ZhYWIp+RREBozc85uuGLijIp4c9YX8=
+hash: Waa6mBSUbIfDBX/3bghETKMZdysIZ3NCxvC9Ewt7l6A=
 ---
 ![Логотип](../../../en/adapterref/iobroker.denon/admin/denon.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.denon.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.denon.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.denon.svg)
 ![Количество установок](https://iobroker.live/badges/denon-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/denon-stable.svg)
@@ -87,7 +87,7 @@ DENON и Marantz являются товарными знаками компан
 
 ## Часто задаваемые вопросы
 
-** `info.connection` не становится зелёным**
+** `info.connection` не загорается зелёным**
 
 - Правильный ли IP-адрес? Он отображается в меню ресивера в разделе «Сеть» → «Информация» или в списке устройств вашего маршрутизатора.
 - Приёмник поддерживает только **одно** управляющее соединение. Если им управляет другое приложение (Home Assistant, второй ioBroker, скрипт), адаптер не получает никакого соединения.
@@ -125,7 +125,7 @@ DENON и Marantz являются товарными знаками компан
 
 Если у вас отсутствуют какие-либо функции или вы обнаружили ошибку, пожалуйста, создайте [заявку](https://github.com/iobroker-community-adapters/ioBroker.denon/issues) . Добавьте, пожалуйста, отладочный лог и модель вашего приемника.
 
-Версия 2.0 протестирована с ресивером Denon AVR-X2200W. Тестировщики сообщили о её работоспособности с Marantz CINEMA 60 и Marantz SR6011.
+Версия 2.0 протестирована с Denon AVR-X2200W. Тестировщики сообщили, что она работает с Denon AVR-X3800H, AVR-X4300H и AVR-S650H, Marantz CINEMA 60 и Marantz SR6011.
 
 ## Кредиты
 
@@ -136,6 +136,9 @@ DENON и Marantz являются товарными знаками компан
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 2.0.6 (2026-12-16)
+* (Schimi1983) Bluetooth can be selected as input (`main.input` = `BT`) on models that do not report it in their input list, e.g. AVR-X4300H
+
 ### 2.0.5 (2026-12-03)
 * (Schimi1983) configuration page: plain IP field, found receivers are shown below it; fixes the page freezing and not being saveable together with other changes
 
@@ -149,11 +152,6 @@ DENON и Marantz являются товарными знаками компан
 ### 2.0.2 (2026-11-19)
 * (Schimi1983) new settings from the Marantz Cinema protocols: M-DAX, IMAX Enhanced, DAC filter, illumination; Bass Sync
 * (Schimi1983) README shortened: list of all states and upgrade table moved to the docs folder
-
-### 2.0.1 (2026-11-19)
-* (Schimi1983) value lists are updated with extendObject instead of setObject, old workflow file removed (#451)
-* (Schimi1983) Marantz Cinema: option lines (`OPINF…`) are no longer logged as unhandled
-* (Schimi1983) audio signal code 12 is shown as "No signal" (Marantz Cinema sends it in standby)
 
 Older changes can be found in CHANGELOG_OLD.md
 

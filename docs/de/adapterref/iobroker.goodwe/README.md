@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.goodwe/README.md
 title: ioBroker.goodwe
-hash: N9nwAGwMRNzsZHSWNTnOQidWQb30n40lvGkLw3PiXHY=
+hash: RRfl/WXhHgoroqLcgwPorCda7KOyO7TqMU8y/CTUTZ8=
 ---
 ![Logo](../../../en/adapterref/iobroker.goodwe/admin/goodwe.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.goodwe.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.goodwe.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/goodwe-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/goodwe-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/goodwe-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.goodwe.png?downloads=true)
-![Testen und Release](https://github.com/typhosj/ioBroker.goodwe/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/typhosj/ioBroker.goodwe/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.goodwe
 
@@ -161,6 +161,16 @@ GoodWe dokumentiert seine beschreibbaren Register nicht. Die Steuerung ist stand
 
 ## Fehlerbehebung
 
+### Health-Seite im Admin
+
+Admin 8.4.0 und neuer haben eine Seite "Health", auf der die Adapter nach ihren Problemen abgefragt werden. Der Adapter listet dort auf, was gerade nicht in Ordnung ist, basierend auf seiner letzten Abfrage und ohne eine zusätzliche Anfrage an den Wechselrichter:
+
+- eine fehlende oder unbrauchbare IP-Adresse des Wechselrichters in den Instanzeinstellungen, mit dem Grund (Bereich "Configuration");
+- ein aktiver Wechselrichterfehler von `RunningData.ErrorMessage`, mit den Namen aus `RunningData.ErrorMessageActive` (Bereich "Devices"). Solange `RunningData.WorkMode` im Inselbetrieb ist, wird das fehlende Netz ("Utility Loss") als Betriebsmodus betrachtet und nicht gemeldet;
+- ein aktiver Batteriealarm von `BMSInfo.ErrorCode`, mit den Namen aus `BMSInfo.ErrorCodeActive` (Bereich "Devices").
+
+Alle diese Meldungen sind Fehler, daher löst Admin auch seine Benachrichtigung über neue Fehler aus. Ein Eintrag verschwindet von selbst, sobald das Problem behoben ist. Solange der Wechselrichter nicht antwortet, meldet der Adapter keine Fehler, da seine Werte veraltet sein könnten; den Verbindungsverlust meldet Admin selbst. Ältere Admin-Versionen fragen nicht ab, dort ändert sich nichts.
+
 ### Wechselrichter nicht gefunden oder nicht erreichbar
 
 Der Adapter kommuniziert direkt mit dem Wechselrichter, ohne die GoodWe-Cloud: über UDP-Port 8899 oder über Modbus TCP auf Port 502, wenn `transport` Ist `tcp` Falls die Suche nichts ergibt oder die IP-Prüfung fehlschlägt, gehen Sie die folgenden Punkte durch:
@@ -192,8 +202,10 @@ Wiederkehrend `retry` Meldungen auf Debug-Ebene bedeuten, dass einzelne UDP-Antw
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.5.0 (2026-12-19)
 - Modbus TCP is no longer marked as experimental: users have confirmed it on the WiFi/LAN dongle 2.0 (#59).
+- A missing or unusable inverter address, active inverter faults and battery alarms show on the page "Health" of admin 8.4.0 and later.
+- An unusable inverter address is logged as an error with the reason, no longer as a missing address.
 
 ### 1.4.0 (2026-11-26)
 - The battery discharge current can be written when inverter control is on, so a script can restore a lower limit after a reboot of the inverter (#60).
@@ -225,11 +237,6 @@ Wiederkehrend `retry` Meldungen auf Debug-Ebene bedeuten, dass einzelne UDP-Antw
 - The network discovery scans at most four subnets, starting with the one of the configured inverter address. Container bridges and VPN adapters no longer turn a scan into thousands of probes.
 - A register the inverter rejects is reported as a Modbus exception right away instead of running into the full timeout of every retry.
 - Reworked the poll cycle to cut the UDP traffic to the inverter. `pollCycle` now means the interval of the live data (`RunningData`, `ExtComData`, `BMSInfo`) and accepts values from 2 seconds, where it started at 10 before. The optional register groups other than the settings no longer run all at once every cycle but share one slot that is served round robin roughly every 30 seconds, and the static `DeviceInfo` is read once per connection instead of every cycle. With the default settings this is 32 register requests per minute instead of 54, and every request that is not sent is one whose answer cannot get lost. The small `BMSInfo` read now goes first in every cycle, because the first request after the idle gap loses the most answers.
-
-### 1.1.3 (2026-08-28)
-- Fixed the adapter crashing with `Cannot read properties of undefined (reading 'debug')`: the logger is now read when it is used instead of being captured before the adapter assigned it.
-- Fixed the adapter staying offline after a single lost UDP answer. The socket is rebound after a timeout, so a late answer can no longer be mistaken for the answer of the next register group.
-- The first failed reconnect is logged as a warning again, so an adapter that turned yellow no longer stays silent.
 
 ## License
 MIT License

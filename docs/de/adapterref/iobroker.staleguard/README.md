@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.staleguard/README.md
 title: ioBroker.staleguard
-hash: wCXFP19uq9J14M4OYGKS3+J1BBr95k3PXkyIsKjc1II=
+hash: K+a2ucJ+D/pDExkhczz9qOt3cnnhYN512LJLDFLZ7N0=
 ---
 ![Logo](../../../en/adapterref/iobroker.staleguard/admin/staleguard.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.staleguard.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.staleguard.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/staleguard-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/staleguard-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/staleguard-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.staleguard.png?downloads=true)
-![Testen und Release](https://github.com/typhosj/ioBroker.staleguard/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/typhosj/ioBroker.staleguard/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.staleguard
 
@@ -77,6 +77,10 @@ Staleguard löst ioBroker-Benachrichtigungen im Bereich aus `staleguard` Sie ers
 
 Ein Zustand wird nur einmal gemeldet, wenn er inaktiv wird und einmal, wenn er wieder aktiv wird, nicht bei jeder Überprüfung. Alle Zustände, die sich in derselben Überprüfung ändern, teilen sich eine Benachrichtigung pro Kategorie. Ein ausgefallenes Gateway mit 40 Sensoren sendet also nur eine Nachricht, nicht 40. Lange Listen werden nach 20 Einträgen abgebrochen, wobei die restlichen Einträge gezählt werden. Ein Zustand, der seinen ersten Wert erhält, wird nicht als wieder aktiv gemeldet, ebenso wenig wie ein inaktiver Zustand, der nur deshalb wieder in Ordnung ist, weil Sie seine Frist verlängert oder sein Lebenszeichen geändert haben. Inaktivitätsphasen von zwei Stunden und mehr werden in Stunden, ab zwei Tagen in Tagen angegeben. Die Texte sind auf deutschen Systemen auf Deutsch und ansonsten auf Englisch verfasst.
 
+### Health-Seite im Admin
+
+Admin 8.4.0 und neuer besitzt eine Seite "Health", die die Adapter nach ihren Problemen fragt. Staleguard listet dort auf, was aktuell nicht in Ordnung ist: jeden stillen Datenpunkt, jedes überwachte Objekt, das gelöscht wurde, und jede Überwachung mit einer ungültigen Einstellung. Ein Eintrag bleibt so lange bestehen, wie das Problem andauert, und verschwindet danach ohne weiteres Zutun. Stille Datenpunkte werden im Bereich "Devices" gezählt, die übrigen im Bereich "Configuration". Der Link eines Eintrags öffnet die Staleguard-Einstellungen des Datenpunkts. Alle Einträge sind Warnungen, da Staleguard seine eigenen Benachrichtigungen ausgibt; andernfalls würde Admin eine zweite Benachrichtigung senden. Admin zeigt höchstens 20 Einträge eines Adapters an; gibt es mehr, zählt der 20. Eintrag von Staleguard die übrigen. Ältere Admin-Versionen fragen nicht nach, dort ändert sich nichts.
+
 ### Instanzneustarts
 
 Bei mehr als 0 **Instanzneustarts pro Ausfall** startet Staleguard die Adapterinstanz neu, zu der der Status gehört (`<adapter>.<n>`):
@@ -119,6 +123,9 @@ Ein Neustart betrifft immer die gesamte Instanz. Für einen von einem Skript ges
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.0 (2026-12-18)
+* (typhosj) Silent states, deleted watched objects and invalid watch settings show on the page "Health" of admin 8.4.0 and later
+
 ### 0.2.0 (2026-12-07)
 * (typhosj) A watched state without a value, for example one that expired, now counts as silent after its deadline; "missing" only means the watched object was deleted
 * (typhosj) Watches that showed "missing" while their object exists turn silent one deadline after the update and send a notification once; this is intended

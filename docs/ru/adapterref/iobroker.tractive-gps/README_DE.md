@@ -4,20 +4,20 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.tractive-gps/README_DE.md
 title: ioBroker.tractive-gps
-hash: vdg9JssR8ObtSa+BhI65RR55ljSbegMdhVqOMjB/jTM=
+hash: /tbtdXSAL3UMhRFkkUf9/VoT4Na11SVuyWViy1+1fTM=
 ---
 ![Логотип](../../../en/adapterref/iobroker.tractive-gps/admin/tractive-gps.png)
 
 ![Лицензия GitHub](https://img.shields.io/github/license/iobroker-community-adapters/ioBroker.tractive-gps)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.tractive-gps.svg)
-![размер репозитория GitHub](https://img.shields.io/github/repo-size/iobroker-community-adapters/ioBroker.tractive-gps)
+![Размер репозитория GitHub](https://img.shields.io/github/repo-size/iobroker-community-adapters/ioBroker.tractive-gps)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/tractive-gps/svg-badge.svg)
-![активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/iobroker-community-adapters/ioBroker.tractive-gps)
-![Количество коммитов на GitHub с момента последнего релиза (по дате)](https://img.shields.io/github/commits-since/iobroker-community-adapters/ioBroker.tractive-gps/latest)
-![Последний коммит на GitHub](https://img.shields.io/github/last-commit/iobroker-community-adapters/ioBroker.tractive-gps)
-![Проблемы на GitHub](https://img.shields.io/github/issues/iobroker-community-adapters/ioBroker.tractive-gps)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.tractive-gps.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/tractive-gps-stable.svg)
+![Активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/iobroker-community-adapters/ioBroker.tractive-gps)
+![Коммиты GitHub с момента последнего релиза (по дате)](https://img.shields.io/github/commits-since/iobroker-community-adapters/ioBroker.tractive-gps/latest)
+![GitHub last commit](https://img.shields.io/github/last-commit/iobroker-community-adapters/ioBroker.tractive-gps)
+![GitHub issues](https://img.shields.io/github/issues/iobroker-community-adapters/ioBroker.tractive-gps)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.tractive-gps.svg)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/tractive-gps-stable.svg)
 ![Количество установок](https://iobroker.live/badges/tractive-gps-installed.svg)
 
 # ioBroker.tractive-gps
@@ -32,7 +32,7 @@ Alle in diesem Projekt genannten Produkt- und Firmennamen, Logos und Marken geh�
 
 **Этот адаптер предназначен для Sentry-Bibliotheken, а также автоматического и программного обеспечения, а также для облегчения работы.** Weitere Einzelheiten und eine Anleitung zum Deaktivieren der Fehlerberichterstattung enthält die [Dokumentation des Sentry-Plugins](https://github.com/ioBroker/plugin-sentry#plugin-sentry) . Приложение Sentry-Fehlerberichterstattung работает с js-контроллером 3.0.
 
-## Описание
+## Бесшрайбунг
 
 Адаптер позволяет использовать ioBroker с Tractive-Konto и получать актуальную информацию о домах и GPS-трекерах, а также ioBroker-Datenpunkte. Используйте позиционирование, аккумуляторы, настройки, информацию и дополнительные функции отслеживания в автоматическом и визуальном режиме.
 
@@ -65,16 +65,16 @@ Alle in diesem Projekt genannten Produkt- und Firmennamen, Logos und Marken geh�
 
 Die Adaptinstanz öffnen und folgende Einstellungen vornehmen:
 
-| Einstellung                        | Описание                                                                                                       |
+| Einstellung                        | Бесшрайбунг                                                                                                    |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | Электронная почта                  | Адрес электронной почты Tractive-Kontos.                                                                       |
 | Пароль                             | Пароль Tractive-Kontos. Это значит, что ioBroker-Standardverfahren verschlüsselt Gespeichert.                  |
-| Aktualisierungsintervall           | Zeit zwischen den regularen Positionsabfragen. Zur Auswahl stehen 2 до 60 минут.                               |
+| Aktualisierungsintervall           | Интервал между регулярными запросами позиции в секундах, от 120 до 3600 (от 2 до 60 минут).                    |
 | Координаты в eine Adresse auflösen | Ruft eine lesbare Adresse zu den aktuellen Koordinaten ab. Деактивируйте, когда будет указан правильный адрес. |
 
 Mit **Verbindung testen** können die eingegebenen Zugangsdaten geprüft werden. Все настройки были отменены с помощью обычной кнопки ioBroker-Button **Speichern** в конце конечной настройки конфигурации.
 
-Когда вы впервые услышите пароль, когда пароль будет прочитан, вы увидите. Пароль в формате ioBroker-Verschlüsselungsformat автоматически используется для автоматического ввода пароля в актуальном формате AES.
+Сохранённый пароль отображается в поле пароля в скрытом виде и меняется только тогда, когда вы вводите новый.
 
 ### Актуализация данных
 

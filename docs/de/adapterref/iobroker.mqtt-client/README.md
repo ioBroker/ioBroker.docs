@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.mqtt-client/README.md
 title: ioBroker.mqtt-client
-hash: 1/OJMaXbC8XaRQzppz9jvQgBNY596PsKEdOrIqvXaOo=
+hash: Jjiy0e5tb1xozp4oIORogYiFiSR4M8oANA1Z75iZtOw=
 ---
 ![Logo](../../../en/adapterref/iobroker.mqtt-client/admin/mqtt-client.svg)
 
@@ -12,14 +12,14 @@ hash: 1/OJMaXbC8XaRQzppz9jvQgBNY596PsKEdOrIqvXaOo=
 ![node-lts](https://img.shields.io/node/v-lts/iobroker.mqtt-client?style=flat-square)
 ![Libraries.io-Abhängigkeitsstatus für die neueste Version](https://img.shields.io/librariesio/release/npm/iobroker.mqtt-client?label=npm%20dependencies&style=flat-square)
 ![GitHub](https://img.shields.io/github/license/iobroker-community-adapters/iobroker.mqtt-client?style=flat-square)
-![GitHub-Repository-Größe](https://img.shields.io/github/repo-size/iobroker-community-adapters/iobroker.mqtt-client?logo=github&style=flat-square)
+![GitHub repo size](https://img.shields.io/github/repo-size/iobroker-community-adapters/iobroker.mqtt-client?logo=github&style=flat-square)
 ![GitHub-Commit-Aktivität](https://img.shields.io/github/commit-activity/m/iobroker-community-adapters/iobroker.mqtt-client?logo=github&style=flat-square)
-![Letzter Commit auf GitHub](https://img.shields.io/github/last-commit/iobroker-community-adapters/iobroker.mqtt-client?logo=github&style=flat-square)
-![GitHub-Probleme](https://img.shields.io/github/issues/iobroker-community-adapters/iobroker.mqtt-client?logo=github&style=flat-square)
+![GitHub last commit](https://img.shields.io/github/last-commit/iobroker-community-adapters/iobroker.mqtt-client?logo=github&style=flat-square)
+![GitHub-Issues](https://img.shields.io/github/issues/iobroker-community-adapters/iobroker.mqtt-client?logo=github&style=flat-square)
 ![GitHub-Workflow-Status](https://img.shields.io/github/actions/workflow/status/iobroker-community-adapters/iobroker.mqtt-client/test-and-release.yml?branch=master&logo=github&style=flat-square)
 ![Beta](https://img.shields.io/npm/v/iobroker.mqtt-client.svg?color=red&label=beta)
-![Stabil](http://iobroker.live/badges/mqtt-client-stable.svg)
-![Installiert](http://iobroker.live/badges/mqtt-client-installed.svg)
+![Stabil](https://iobroker.live/badges/mqtt-client-stable.svg)
+![Installiert](https://iobroker.live/badges/mqtt-client-installed.svg)
 
 # ioBroker.mqtt-client
 
@@ -36,6 +36,10 @@ ioBroker-Zustände an MQTT-Broker veröffentlichen und abonnieren
 ## Adaptereinstellungen
 
 ![Adapter](../../../en/adapterref/iobroker.mqtt-client/img/settings.png)
+
+### Anmeldedaten
+
+Benutzername und Passwort des Brokers können auch aus dem zentralen Credential-Speicher des Admins (`Settings` -> `Credentials`) stammen: Wählen Sie im Feld "Credential" eine Anmeldedaten-Einheit mit Login und Passwort aus. Benutzername und Passwort der Instanz werden dann nicht verwendet. Dasselbe Credential kann von mehreren Adaptern genutzt werden, z. B. vom Broker des `mqtt`-Adapters und von diesem Client. Wird das ausgewählte Credential später geändert, gelöscht oder neu angelegt, wird die Instanz neu gestartet.
 
 ### zum Thema „Verbindung“ und zur Nachricht
 
@@ -119,6 +123,16 @@ Also `shelly.0.SHSW-1#B96701#1.Relay0.Switch` wird `shelly/0/SHSW-1_B96701_1/Rel
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@Brainbug01) Added: user name and password can be selected from the central credential storage of the admin (`Settings` -> `Credentials`) (#611)
+* (@Brainbug01) Adapter requires admin >= 7.9.0 now (the first version with the credential storage)
+
+### 4.1.2 (2026-11-30)
+* (@GermanBluefox) Version 4.1.1 was not published, because its integration tests failed with js-controller 8. This version contains its changes (`@iobroker/testing` 6.3.4)
+
+### 4.1.1 (2026-11-30)
+* (@GermanBluefox) The broker port (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
+
 ### 4.1.0 (2026-09-15)
 * (@GermanBluefox) Adapter requires node.js >= 22.19 now
 * (@Tarvion) Automatically derived topics no longer contain the mqtt wildcards `+` and `#` (as used by shelly IDs), slashes or whitespace taken from the state-ID. These characters are replaced by `_` now
@@ -143,16 +157,6 @@ Also `shelly.0.SHSW-1#B96701#1.Relay0.Switch` wird `shelly/0/SHSW-1_B96701_1/Rel
 
 ### 3.0.0 (2025-01-24)
 * (@klein0r) Breaking change: Underscores are not replaced by spaces in the corresponding topic anymore
-
-### 2.1.0 (2024-11-12)
-* (mcm1957) Adapter requires node.js 20 now.
-* (mcm1957) Adapter requires js-controller 5.0.19 and admin 6.17.14 now.
-* (simatec) Adapter changed to meet Responsive Design rules.
-* (mcm1957) Dependencies have been updated.
-
-### 2.0.1 (2024-09-23)
-* (@klein0r) Added missing information in configuration dialog
-* (@klein0r) Fixed type of port configuration to avoid conflicts
 
 ## License
 The MIT License (MIT)

@@ -18,6 +18,9 @@ BADGE-PayPal: https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logo
 
 **Tests:** ![Test and Release](https://github.com/Schimi1983/ioBroker.ortsnetz-auslastung/workflows/Test%20and%20Release/badge.svg)
 
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Schimi1983)
+[![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
+
 **🇩🇪 German manual: [doc/de/README.md](https://github.com/Schimi1983/ioBroker.ortsnetz-auslastung/blob/main/doc/de/README.md)**
 
 [ortsnetz-auslastung.de](https://www.ortsnetz-auslastung.de/) collects voltage readings that people share voluntarily from their house connections (Germany, Austria, Switzerland) and shows on a map how loaded the local grids are. This adapter takes the voltage your meter already measures in ioBroker and sends it there every 5 minutes. In return you get:
@@ -69,6 +72,7 @@ It knows the Tibber Pulse, reading heads of the smartmeter adapter and Shelly 3E
 
 **What is sent? (privacy)**
 The location, the measured values and - once after each start - meter model, PV size and battery capacity if you entered them. No meter numbers, device IDs, energy counters or IP addresses. The public map shows locations rounded to about 100 m. If you empty one of these fields later, the adapter deletes the value on the server, too.
+Battery capacity, state of charge and grid power are only shown publicly at your point on the map if you switch on **Show battery and grid data publicly** (tab **Advanced**, off by default). Switching it off hides the previous history, too.
 
 **My voltage comes from a script or an alias.**
 The adapter only uses confirmed values (`ack: true`), as adapters write them. In a script write the value with `setState(id, value, true)`.
@@ -95,7 +99,7 @@ Everything on the tab **Advanced** is optional:
 
 Common units are converted automatically (kW → W, mA → A, % → power factor, Wh → kWh). The value `-1`, which e.g. the Tibber Pulse reports for a phase it does not get, counts as "not measured".
 
-- **Sending:** minimum/maximum/average of voltage and frequency between two transmissions (shows short drops and peaks), maximum age of values (default 10 minutes; state of charge and PV forecast may be 24 hours old) and a test mode that only writes to the log.
+- **Sending:** minimum/maximum/average of voltage and frequency between two transmissions (shows short drops and peaks), whether battery and grid data are shown publicly at your point on the map (off by default), maximum age of values (default 10 minutes; state of charge and PV forecast may be 24 hours old) and a test mode that only writes to the log.
 
 Further data points: `status`/`redispatch` details (`redispatch.affectedUnits`, `redispatch.activeMeasures`, `redispatch.dataUpdated`), `info.lastUpload` (time of the last accepted measurement), `info.lastPayload` (data sent last), `info.sentSiteData` (site data stored on the server).
 
@@ -114,6 +118,10 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.ort
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.4.0 (2026-12-14)
+
+- (Schimi1983) New option (Advanced, off by default): show battery and grid data publicly at your measuring point on the map (`publish_energy_data`, sent with every measurement)
+
 ### 0.3.8 (2026-12-10)
 
 - (Schimi1983) Measurements keep the 5-minute rhythm when a timer fires a little late (no 10-minute gaps)

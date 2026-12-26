@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/chart-line-history.md
 title: Linienverlaufsdiagramm
-hash: c3ZBbs8R9Qz4/ZddUZvIZBI8in+q44zuxoDnipSq7lQ=
+hash: UE7Ph8+h/KS9PwBDCo5DOYaxtPFE5KY5H9g+6MhHrBg=
 ---
 # Linienverlaufsdiagramm
 
@@ -64,6 +64,15 @@ Nicht-numerisch und `null` Werte werden nicht angezeigt. Das Diagramm bleibt lee
 - Die Beschriftungen der X-Achse haben, wie bisher die Beschriftungen der Y-Achse, eine eigene Farbe, Schriftart und Schriftgröße. Wenn dieses Feld leer bleibt, werden die Standardeinstellungen des Diagramms verwendet.
 - Tooltip-Modus `index` Vergleicht Datensätze mit demselben X-Wert; `nearest` zeigt den nächstgelegenen Punkt an.
 - Die Wertbeschriftungen der Punkte befinden sich in derselben Datensatzgruppe wie die Linien, der Hintergrund, der Rahmen und der Eckradius; siehe [„Im Diagramm dargestellte Werte“](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/charts.md#values-drawn-on-the-chart) .
+
+**Voreinstellungen** (siehe [Eine Voreinstellung verwenden](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** - zurück zu den Voreinstellungen: Punkte auf der Linie, Legende rechts.
+- **Ohne Punkte** - nur die Linie, bei vielen Werten ruhiger.
+- **Legende unten** - die Legende unter dem Diagramm, die die gesamte Breite erhält.
+- **Ohne Legende** - das Diagramm erhält das gesamte Widget.
+
+Solange kein Verlauf geladen ist, zeigt die Vorschau eine Beispielwoche mit Temperaturen.
 
 ## Designstil
 

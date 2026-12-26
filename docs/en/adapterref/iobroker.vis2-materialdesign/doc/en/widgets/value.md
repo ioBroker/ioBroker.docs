@@ -69,6 +69,12 @@ effect** groups only appear with **show advanced options** — regardless of the
 target type. A widget that already carries such values shows them without the
 switch.
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: name on the left, value right behind it.
+- **Compact** – small icon, small text, value at the end; for long lists.
+- **Prominent** – large value and icon, flashes on a change; needs about 40 px of height.
+
 ## Design style
 
 The **Classic** (left) and **Material 3** (right) style side by side, see

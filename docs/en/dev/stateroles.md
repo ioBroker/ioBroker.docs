@@ -1,7 +1,7 @@
 ---
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/dev/stateroles.md
 title: State roles
-lastChanged: "20.12.2026"
+lastChanged: "26.12.2026"
 ---
 
 # State roles
@@ -68,6 +68,7 @@ If no detailed matching role can be found or the use case is not specific then y
 * `sensor.light`          - feedback from the lamp, that it is ON
 * `sensor.lock`           - actual position of lock: unlocked - `true` or locked - `false`
 * `sensor.motion`         - motion sensor
+* `sensor.presence`       - presence detected - `true` or nobody there - `false`. Unlike `sensor.motion` it stays `true` while someone is there, even without moving (e.g. mmWave radar sensor, Matter occupancy sensor or a person at home)
 * `sensor.rain`           - rain detected
 * `sensor.noise`          - noise detected
 * `sensor.switch`         - switch status: on - `true` or off - `false`

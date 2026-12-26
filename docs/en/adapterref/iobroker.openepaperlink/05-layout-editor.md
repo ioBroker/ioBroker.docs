@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"}}}
+chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"},"de/adapterref/iobroker.openepaperlink/13-examples.md":{"title":{"de":"Beispiele"},"content":"de/adapterref/iobroker.openepaperlink/13-examples.md"},"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md":{"title":{"de":"Tasten und LED"},"content":"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md"},"de/adapterref/iobroker.openepaperlink/15-pages.md":{"title":{"de":"Seiten"},"content":"de/adapterref/iobroker.openepaperlink/15-pages.md"},"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md":{"title":{"de":"Hinweis, Blockly und Etikettbild"},"content":"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md"}}}
 translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/adapterref/iobroker.openepaperlink/05-layout-editor.md
 title: Layout Editor and Library
-hash: VFy1kZ0O6zWXLjUTafRUrVez+JvuWXoXiiZxzgQZBiw=
+hash: oZK34fCkWi+rHeVqjiyXUZ1CC7pNe55HB4OJxPoQNVM=
 ---
 # Layout Editor and Library
 
@@ -51,10 +51,24 @@ Unsaved changes are kept as a draft until the page is reloaded. If someone has s
 
 For value and level indicator, select "State" as the **Source** and then the ID via the selection button. Trend has the state field directly, a curve one per row. In a text, **Insert state** sets the placeholder `{{state:<id>}}`. **Value** determines what is shown: the value, "Updated (ts)" or "Changed (lc)" (timestamp, with a **Date format**). If a state is missing or has no value, the element shows the replacement text and the adapter writes a note to `content.warning` of the label.
 
+### Time since
+
+If a value shows a point in time (timestamp in milliseconds, date text, "Updated" or "Changed"), the format **Time
+since** turns it into text in the system language. From version 0.9.0:
+
+| Selection                            | Advertisement                                     |
+| ------------------------------------ | ------------------------------------------------- |
+| **In days**                          | today, yesterday, 3 days ago; changes at midnight |
+| **In hours**                         | 5 hours ago, under one hour the time of day       |
+| **First day in hours, then in days** | both one after the other                          |
+
+The languages are those of the [template texts](#sprache-der-vorlagentexte), otherwise English. With the trigger "On change" the adapter redraws the label as soon as the text changes, taking into account the minimum interval, quiet time and daily limit. Versions up to 0.8.0 show the date instead.
+
 ### Color by condition and visibility
 
 - **Color by condition** and **Color by own value** color an element depending on its value, for example red above a threshold.
 - **Visible if** shows an element only when conditions are met ("All (and)" or "One of them (or)").
+- **Days since** compares the calendar days since a point in time, for example "Days since >= 7" for "not completed for a week". Versions up to 0.8.0 compare the timestamp itself there; the condition is then mostly true.
 
 ## Test values, live values and target label
 
@@ -86,7 +100,8 @@ After an image transfer, the adapter compares the preview of the AP with its own
 
 - **TrueType fonts on the AP:** Barlow and Signika are included. For the JSON route, the font must be present on all APs; upload it in the **AP settings** tab under **Fonts and space**. If the font is missing on an AP, the layout is rendered as an image until it is uploaded.
 - **Pixel fonts** (Barlow SemiBold Pixel, Barlow Regular Pixel, from 16 px Barlow SemiBold Pixel bold): bitmap fonts derived from Barlow for small texts, drawn in whole pixels so that no strokes drop out. The font is selected per text and value under **Pixel fonts**. From firmware 3.01 they are sent as JSON: the adapter generates a VLW file for each size (10 to 40 px) and uploads it after confirmation. If these files are missing on an AP of the label, the layout is rendered as an image. Pixel fonts larger than that (up to 80 px) are always rendered as an image; below 10 px the TrueType font draws the text.
-- **Symbol fonts:** For the JSON route, symbols need their symbol font on the AP: `oepl-mdi.ttf` (Material Design Icons) or `weathericons.ttf` (Weather Icons) (upload in the editor or under **Fonts and space**). Without them, the adapter draws simple symbols as shapes or the layout is rendered as an image.
+- **Symbol fonts:** For the JSON route, symbols need their symbol font on the AP: `oepl-mdi.ttf` and `oepl-mdi-2.ttf`
+  (Material Design Icons, the second since 0.7.0) or `weathericons.ttf` (Weather Icons) (upload in the editor or under **Fonts and space**). Without them the adapter draws simple symbols as shapes or the layout is sent as an image.
 - Text setting follows the firmware of the AP doing the drawing (TinyTTF from firmware 2.95), both in the preview and on both routes.
 
 ## Parameters and templates
@@ -101,9 +116,31 @@ A layout can have **parameters**, for example a title or a data point. This way 
 
 !["Template from library" dialog](../../../de/docs/images/de/library.png)
 
-**From library** opens 15 ready-made layouts, each in 296x128 and 384x168: general building blocks (date, value with trend, 2 and 4 fields, fill level, curve, hint), complete examples (water level, plant care, greeting with reminder, saying of the day, doors and windows, device status, "Gerade läuft") and the AI weather image with temperature. **Copy into my layouts** creates a copy; afterwards you choose your own data points, either in the editor or as parameters in the label dialog.
+**From library** opens 29 ready-made layouts: general building blocks (date, value with trend, 2 and 4 fields, fill level, curve, note), complete examples (water level, plant care, greeting with reminder, quote of the day, doors and windows, device status, Currently running), [Acknowledge](/#/docs/adapterref/iobroker.openepaperlink/14-buttons-and-led.md#vorlage-quittieren) for labels with a button, the AI weather picture with temperature, and templates for the [examples](/#/docs/adapterref/iobroker.openepaperlink/13-examples.md) with scripts (meal plan, shopping list Bring and Alexa, notice board, waste and appointments, weather of the day, countdown, solar power, heating by room, ventilation hint, battery watchdog, barbecue thermometer, server status). They are available in all 44 sizes of OpenEPaperLink labels.
 
-![Library templates in 296x128 with sample values](../../../de/docs/images/library.png)
+- **Size first:** If a target label is selected in the editor, its size is shown at the top with the note "Size of the selected label", and the list shows the templates in that size. Without a label you choose the size yourself ("Choose label size"): first the sizes of your own labels, then all OpenEPaperLink sizes with the number of types.
+- **Mounting:** If the label is mounted rotated by 90°, choose "rotated by 90°". The list then shows templates with width and height swapped, and the copy fits this label. You set clockwise or counter-clockwise in the [label dialog](/#/docs/adapterref/iobroker.openepaperlink/04-tags.md#etikett-gedreht-montieren). For square labels the field is missing.
+- Small labels show less (shorter captions, fewer parts), large ones use the space with larger text.
+- If a template does not fit a size, it appears greyed out with "Not available in this size".
+- **Sizes outside the list** (own or new label types) the dialog offers from 128x64: long side at least 128, short side at least 64 pixels, with the note "Size not in the tested list". Smaller labels get no template.
+- **Copy to my layouts** creates a copy; afterwards you choose your own data points, in the editor or as parameters in the label dialog. A copy is an independent layout: an update of the adapter changes at most the language of the template texts, see below.
+
+![Templates for a 296x128 label mounted rotated by 90°](../../../de/docs/images/de/library-turned.png)
+
+### Language of the template texts
+
+Headings, captions and sample texts of the templates come in the system language of ioBroker: German, English, Spanish, French, Italian, Dutch, Polish and Portuguese. For Russian, Ukrainian, Chinese and every other language they stay in English: the fonts of the templates lack these characters.
+
+- **Existing copies** the adapter converts once to 0.9 at the first start after the update, and afterwards whenever the system language changes. It only changes texts that still read exactly as it inserted them. Texts you have changed yourself, size, position, font and data points remain. The log names every changed text.
+- If a translated text does not fit its width, the adapter takes a shorter version or leaves the old text in place.
+- The adapter does not change your own or imported layouts. Exception: a copy of a template imported before the update is recognised by the adapter at the first start as one of your own.
+- **Keep English:** Checkbox **Leave template texts in English** in the [instance settings](/#/docs/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md#reiter-verbindung). It also resets texts that were changed.
+
+**Accent colour:** "Doors and windows" shows open contacts in the colour **Accent**: red on labels with red, yellow on labels with yellow, otherwise black. Accent is available in every colour field of the editor. Adapters up to 0.6.1 do not know Accent: they send such a layout as an image and draw Accent in black.
+
+![Templates in several sizes, doors and windows with red and with yellow](../../../de/docs/images/de/library-sizes.png)
+
+![Library templates in 296x128 with sample values](../../../de/docs/images/de/library-templates.png)
 
 The images show the renderer of the adapter with the test values of the templates. Templates with symbols need the symbol font on the AP for the JSON route.
 

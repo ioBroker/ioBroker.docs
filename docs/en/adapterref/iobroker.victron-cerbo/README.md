@@ -16,7 +16,7 @@ The Victron Cerbo GX is an advanced monitoring and control hub for Victron Energ
 ## Configuration
 - **IP**: IP address of the MQTT broker
 - **Port**: MQTT broker port (default: 1883)
-- **User/Password**: MQTT authentication credentials
+- **User/Password**: MQTT authentication credentials. With the security profile `Weak` of Venus OS, only the password is checked and any user name is accepted. MQTT does not allow a password without a user name, so if the user is empty and a password is set, the adapter uses `iobroker` as the user name
 - **Client timeout**: Timeout in seconds for MQTT client connections
 
 ## Web interface of the Cerbo
@@ -32,6 +32,9 @@ GUI v2 connects to the MQTT web socket at the root of the host (`/websocket-mqtt
     ### **WORK IN PROGRESS**
 -->
 ## Changelog
+### 1.0.3 (2026-12-18)
+- (@GermanBluefox) Fixed: endless reconnect when a password was set without a user (#82)
+
 ### 1.0.2 (2026-11-05)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (@GermanBluefox) ioBroker.web can stop the web extension and start it again with new settings instead of restarting itself (`supportsHotReload`, with a version of web that supports it). When it is stopped, the web extension now also closes the connections of GUI v2 to the Cerbo
@@ -48,9 +51,6 @@ GUI v2 connects to the MQTT web socket at the root of the host (`/websocket-mqtt
 
 ### 0.2.1 (2026-04-12)
 * (@GermanBluefox) Implemented the tests
-
-### 0.1.0 (2026-04-11)
-* (@GermanBluefox) Corrected some states
 
 ## License
 

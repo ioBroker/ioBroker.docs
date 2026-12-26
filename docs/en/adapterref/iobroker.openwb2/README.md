@@ -166,6 +166,21 @@ see `.github/workflows/test-and-release.yml`. To get the adapter listed in the i
 [ioBroker.repositories](https://github.com/ioBroker/ioBroker.repositories#requirements-for-adapter-to-get-added-to-the-latest-repository).
 
 ## Changelog
+### 1.0.3 (2026-12-13)
+
+- (SeaSpotter) Fixed `instantChargingCurrent` staying `null` forever on firmware 2.4.0 - the MQTT
+  field mapping pointed at a nested `set/charge_template/...` path that never updates; it now reads
+  from the flat top-level mirror like every other chargepoint field. Reported and verified live by
+  a user, thank you!
+- (SeaSpotter) Fixed the same class of bug for every `control.*` state's live-confirmed value
+  (e.g. `control.instantChargingCurrent` never updating after being changed from openWB's own UI) -
+  9 of 11 fields had the identical dead-topic problem, just without a user-visible symptom as sharp
+  as the one above. Also fixed `control.chargemode` showing openWB's internal value
+  (e.g. `pv_charging`) instead of the expected `pv`/`instant`/etc.
+- (SeaSpotter) **Removed** `chargeTemplateName` - it never had a live MQTT source (the daemon
+  never mirrors it), so it was always `null`/stale and gave no benefit over the existing
+  `connectedVehicleName`/`configName` states. The object is auto-removed on upgrade.
+
 ### 1.0.2 (2026-12-12)
 
 - (SeaSpotter) Build tooling only, no behavior change: build/check now use the native TypeScript

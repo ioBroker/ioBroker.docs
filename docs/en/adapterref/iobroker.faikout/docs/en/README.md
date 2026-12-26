@@ -1,5 +1,5 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.faikout/README.md":{"title":{"en":"ioBroker.faikout"},"content":"en/adapterref/iobroker.faikout/README.md"},"en/adapterref/iobroker.faikout/docs/en/README.md":{"title":{"en":"Faikout – climate control"},"content":"en/adapterref/iobroker.faikout/docs/en/README.md"},"en/adapterref/iobroker.faikout/vis-templates/README.md":{"title":{"en":"vis templates for ioBroker.faikout"},"content":"en/adapterref/iobroker.faikout/vis-templates/README.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.faikout/README.md":{"title":{"en":"ioBroker.faikout"},"content":"en/adapterref/iobroker.faikout/README.md"},"en/adapterref/iobroker.faikout/docs/en/datapoints.md":{"title":{"en":"Data points"},"content":"en/adapterref/iobroker.faikout/docs/en/datapoints.md"},"en/adapterref/iobroker.faikout/docs/en/README.md":{"title":{"en":"Faikout – climate control"},"content":"en/adapterref/iobroker.faikout/docs/en/README.md"},"en/adapterref/iobroker.faikout/vis-templates/README.md":{"title":{"en":"vis templates for ioBroker.faikout"},"content":"en/adapterref/iobroker.faikout/vis-templates/README.md"}}}
 ---
 # Faikout – climate control
 
@@ -198,6 +198,20 @@ template” discards them again. If the unit’s weekly schedule uses levels tha
 template, the page first asks for a replacement per level (it suggests the template level with the
 nearest temperature); the schedule is rewritten with it on “Save”.
 
+**Powerful when the level starts:** if a unit reports `control.powerful`, the level card shows this
+checkbox (off by default; existing schedules do not change). When it is set, the adapter switches Powerful
+on **once** as soon as the weekly schedule enters the level and the unit runs in the mode of the level. It
+does not hold it: the unit ends Powerful by itself after about 20 minutes. During that time the adapter
+sends 100 % as power limit – a limit and Powerful would contradict each other –, afterwards the demand
+control takes over again. Powerful, Econo and the quiet outdoor unit mode exclude each other on the unit
+(the one chosen last applies); the adapter does not touch Econo. Manual override, frost protection, a
+running humidity intervention and “Faikout module controls by itself” take precedence.
+
+**Several units:** from two units on the tab starts with an overview (name, weekly schedule active or
+off, current level); a click jumps to the unit. Every unit is a block of its own with its name in the
+header. “Room sensor and protection” can be expanded per unit and is collapsed at first when there are
+several units.
+
 ### Sensor sources and frost protection
 
 Selectable for outside temperature, room temperature and humidity:
@@ -234,8 +248,52 @@ apply with “Save”; a weekly schedule at a unit takes effect at once.
   dew point. If it becomes too small or the humidity too high, the adapter switches to dry mode,
   lowers the target by 1 K when cooling, or only reports – depending on the setting, with a minimum
   run time and a pause.
+  **Fan run-on** (fine tuning in the tab *Climate control*, 0 = off by default): after dehumidifying, the
+  unit keeps running in fan mode for the set time (at most 60 min) to dry the heat exchanger, then returns
+  to what applied before (level of the schedule or the previous mode). The run-on survives a restart, runs
+  within the pause and is skipped when the schedule switches the unit off or wants to heat, during a manual
+  override, frost protection, a running solar surplus, “Faikout module controls by itself” and – on a multi
+  split – while another indoor unit on the same outdoor unit is heating.
 - **Public holidays:** on public holidays the Sunday schedule can apply (German nationwide
   holidays and own dates).
+
+### Cold and heat guard
+
+The tab **Guards** watches one room temperature per air conditioner – independently of the climate control,
+so also during the dry run or without any control. Everything is off by default; only the switch of the tab
+and the checkbox in a row enable a guard.
+
+- **Row:** air conditioner, data point of the room temperature (empty = the room temperature the unit
+  reports), cold guard “too cold below … °C for longer than … minutes”, heat guard “too warm above … °C for
+  longer than … minutes”. Several rows per unit are possible, for example “below 18 °C at once” and “below
+  19.5 °C for longer than 20 minutes, only during the level Comfort”.
+- **Message:** one per cold or heat phase – as a warning in the log, as an ioBroker notification (admin; with
+  the adapter notification-manager also as push or e-mail) and in `<unit>.guard.cold`/`heat` (`true` while
+  the phase lasts), `state`, `message`, `lastTrigger`, `temperature`. The guard is armed again when the room
+  is 0.5 °C beyond the limit.
+- **Action (only with “Report and switch the air conditioner on”):** the adapter switches exactly this unit
+  on and, if needed, sets it to heating (cold) or cooling (heat). Target temperature and power limit stay as
+  they are; **the guard never touches the dry run or any other setting.** For the climate control this is a
+  manual override (schedule and levels wait as after manual operation). If the unit is off again an hour
+  later and the room is still beyond the limit, it is switched on again.
+- **Airing:** a window contact (optional) pauses both guards of the row while the window is open. Without
+  a contact the cold guard recognises airing by a fast temperature drop (1 °C within 10 minutes). Afterwards
+  it waits the set time (default 30 minutes) before it counts again.
+- **Sensor:** many sensors only report changes; a value therefore counts for up to 24 hours. If it is
+  missing for longer, `state` shows `noSensor` and nothing is triggered.
+
+The frost protection of the climate control (section “Sensor sources and frost protection”) is not affected.
+
+### Defrost log
+
+The adapter records every defrost cycle: start, duration, outside temperature at the start, heating time
+since the previous cycle, electricity of the cycle (from the reported power) and count and duration per day –
+below `<unit>.defrost.*`, the last 50 cycles in `listJson`. For indoor units assigned to an outdoor unit in
+the tab *Multi split* it is counted once per outdoor unit (`outdoorUnits.<unit>.defrost.*`). The source is
+the report of the module first (`action` = `defrosting` or `antifreeze`), otherwise the estimate from the
+measured values (the unit heats, the compressor runs, the coil is colder than the room air); `source` says
+where the last cycle came from. There is deliberately no warning about frequent defrosting: between 0 and
+5 °C and with humid air it is normal.
 
 ## 4. Device cards
 
@@ -353,6 +411,8 @@ operation happens through the other widgets or the device card. The only attribu
 device object, e.g. `faikout.0.Livingroom`.
 
 ## 8. Data points
+
+The complete list of all data points with meaning, unit and access is in [datapoints.md](/#/docs/adapterref/iobroker.faikout/docs/en/datapoints.md).
 
 Everything the interface shows is also available as data points below `<unit>.regulation.*`, among
 them the channels `demand` (power limit), `schedule` (weekly schedule), `humidity`, `manual`
@@ -533,9 +593,14 @@ The adapter estimates it from values the unit reports anyway – without extra h
 
 - **Intake air** is `status.achome`, **liquid** is the refrigerant sensor of the indoor unit (`status.liquid`),
   **electricity** comes from the reported power `status.consumption` (the energy counter `status.energy` only counts in 100 Wh steps and serves as a fallback).
-- The **airflow** follows the fan level or the reported fan speed (`status.fanfreq`) via the curve of the
-  model (data sheet, heating and cooling separately). Once a fixed level has run for a few minutes the adapter
-  remembers its speed – from then on it also calculates on “auto” from the speed.
+- The **airflow** follows the reported fan speed (`status.fanfreq`), not just the selected fan level: even on a
+  fixed level the unit adjusts the fan itself (depending on compressor load e.g. 650, 750 or 950 rpm on the same
+  level). The curve of the model (data sheet, heating and cooling separately) gives the airflow per level; for
+  every fixed level the adapter learns its typical speed (median over many operating hours, at most one sample
+  per minute) and applies the fan affinity law
+  `airflow = airflow of the level × speed ÷ typical speed of the level`. On “auto” the curve over the learned
+  speeds of all levels applies. Only while no speed has been learned yet (the first minutes on a level) or the
+  unit reports none does the level alone count.
 - **ε** says how closely the air follows the heat exchanger. Without a measurement ε comes from the data sheet
   (bypass factor of the capacity table; a generic value without a model). `liquid` sits on the liquid line, not
   in the middle of the coil – ε is therefore an empirical factor and can exceed 1. It only becomes accurate

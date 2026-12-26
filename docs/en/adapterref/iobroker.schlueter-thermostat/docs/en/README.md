@@ -4,7 +4,7 @@ chapters: {"pages":{"en/adapterref/iobroker.schlueter-thermostat/README.md":{"ti
 # ioBroker.schlueter-thermostat
 
 Floor heating with **Schlüter DITRA-HEAT / OJ Microline WD5** (OWD5 / MWD5) in ioBroker – via the vendor cloud and
-optionally **locally in your own network** (in testing).
+optionally **locally in your own network**.
 
 ---
 
@@ -15,7 +15,7 @@ optionally **locally in your own network** (in testing).
 - 📅 Weekly schedule, ⚡ energy consumption
 - 🖥️ Device Manager with live view and compact controls
 - 🔔 Notifications (Telegram, Pushover, WhatsApp, e-mail, Signal, Matrix, Synology Chat)
-- 🏠 **Local control (in testing):** the adapter takes over the role of the vendor gateway – faster, and if wanted
+- 🏠 **Local control:** the adapter takes over the role of the vendor gateway – faster, and if wanted
   without any cloud
 
 ---
@@ -27,7 +27,7 @@ optionally **locally in your own network** (in testing).
 ioBroker ── adapter ─────┤  OWD5 API (read) · OCD5 API (write)              ├── thermostat
             │            └──────────────────────────────────────────────────┘
             │
-            └─ Local gateway (port 9513) ◄──── thermostat (redirected by a DNS record)
+            └─ Local gateway (port 9513 / 9533) ◄──── thermostat (redirected by a DNS record)
                   │
                   └─ Relay: forwards to the vendor cloud (the app keeps working)
 ```
@@ -44,10 +44,21 @@ there – immediately instead of by polling.
 
 | Setting | Note |
 | --- | --- |
-| Username / Password | Login of the Schlüter / OJ app |
-| API Key | The default value usually works |
-| Customer ID | Default: **3** |
+| Username / Password | Login of your app |
+| OWD5 Base URL / Customer ID | Depending on your app, see table below (default: customer ID **3**, Schlüter) |
+| API Key | The default value works for all WD5 apps |
 | Poll interval | Default: 60 s (at least 10 s) |
+
+| App / region | OWD5 Base URL | Customer ID | Device gateway (local control) |
+| --- | --- | --- | --- |
+| Schlüter HEAT CONTROL, Europe (WD5) | `https://owd5-sl003-app.ojelectronics.com` | 3 | `owd5-sl003-thermostat.ojelectronics.com`, port 9513 |
+| OJ Microline app (WD5, OWD5) | default URL | 1 | `owd5-oj001-thermostat.ojelectronics.com`, port 9513 |
+| SWATT app (WD5) | default URL | 99 | `owd5-r1099-thermostat.ojelectronics.com`, port 9513 |
+| Microtemp (WD5) | `https://owd5-mh015-app.ojelectronics.com` | 111 | – |
+| OJ Microline mythermostat.info / Schlüter North America (WG4) | – | – | `na-thermos.ojelectronics.com`, port 9533 |
+
+Default URL = the preset `https://owd5-mh015-app.ojelectronics.com`. All WD5 apps share one API key (the default
+value).
 
 3. Save – the thermostats appear under `groups.<group>.thermostats.<thermostat>` and in the Device Manager.
 
@@ -187,7 +198,36 @@ sendTo('schlueter-thermostat.0', 'help', {}, response => log(response.help));
 | Answer | Content |
 | --- | --- |
 | `help` | text: finding a thermostat, read-only states, apply folders, current local mode, what to check before an apply |
-| `commands` | `[{ command: 'help', write: false }]` |
+| `commands` | `help`, `getHealth`, `getStateUsages`, `getThermostats`, `checkLocalDns`, all with `write: false` |
+
+---
+
+## 🩺 System health of admin
+
+The adapter answers the message `getHealth` (`common.supportedMessages.health`). Admin shows the findings on the page
+"System health" and reports an error as an ioBroker notification. Only what admin cannot see itself, without a request
+to the cloud or a thermostat; a finding is gone as soon as the condition is over. A lost cloud connection and offline
+thermostats are reported by admin.
+
+| Check | Severity | When |
+| --- | --- | --- |
+| `credentialsMissing` | error | username, password, app key or customer ID is missing |
+| `loginRejected` | error | the OJ cloud rejects the login |
+| `localStartFailed` | error | local control is on, but the local gateway did not start (e.g. port in use) |
+| `localNoUpstream` | error | mode "Relay" without hostname or IP of the vendor gateway |
+| `localNoThermostat` | warning | no thermostat connected to the local gateway for 10 minutes |
+| `localStaleDns` | warning | local control is off, but a thermostat (IP) still tries to connect here (within the last 2 hours) |
+
+```javascript
+sendTo('schlueter-thermostat.0', 'getHealth', { lang: 'en' }, findings => log(JSON.stringify(findings)));
+```
+
+## 🔗 Where states are used
+
+The adapter answers the message `getStateUsages` (`common.supportedMessages.stateUsages`) for the objects tab of admin
+("Used in"). The only foreign state of the settings is the `message` state of the Synology Chat instance of the
+notifications (`<instance>.<channel>.message`, without a channel `<instance>.#.message`). While the instance is
+stopped, js-controller ≥ 8.0.1 gives the same answer with `lib/stateUsagesCollector.js` (`common.stateUsagesCollector`).
 
 ---
 
@@ -216,11 +256,19 @@ Without a selected instance a running one is used automatically.
 | ⚠️ / ✅ Cloud connection lost / restored | The adapter cannot reach the cloud any more / again |
 | ⚠️ / ✅ Local connection lost / restored | **Relay and local only:** thermostat without local connection for 2 min, or none connected 10 min after the start |
 
+**ioBroker notifications** (option *Show in the ioBroker notifications*, on by default): the same messages also appear in the ioBroker notification system (bell in the admin) – also without a channel; the adapter notification-manager can forward them. The event switches above apply to both.
+
+| ioBroker category | Severity | Messages |
+| --- | --- | --- |
+| Thermostat offline/online | notify | Thermostat offline / online, local connection lost / restored |
+| Cloud connection | notify | Cloud connection lost / restored |
+| Local control warning | alert | No thermostat connected to the local gateway, thermostat redirected while local control is off |
+
 ---
 
 ## 🏠 Local control
 
-> **In testing** – for users who know DNS and hostnames.
+> For users who know DNS and hostnames.
 > Confirmed on an **OWD5** (firmware 1013W220) in all modes; heating status also checked on firmware 1013W213. The WG4 series (North America) is supported but not
 > tested on real hardware. Feedback welcome.
 
@@ -238,15 +286,17 @@ host – nothing on the thermostat is changed. Delete the DNS record = everythin
 ### Setup
 
 1. Give the ioBroker host a **fixed IP**.
-2. Redirect `owd5-sl003-thermostat.ojelectronics.com` to the ioBroker host in your DNS (Pi-hole, AdGuard, router)
-   (check the hostname in the DNS log of the thermostat if needed):
+2. Find the device gateway of your app in the table under [Quick start](#-quick-start). Not sure? The DNS log of the
+   thermostat (Pi-hole, AdGuard, router) shows the hostname it queries.
+3. Redirect this hostname to the ioBroker host in your DNS (Pi-hole, AdGuard, router):
    - **Recommended – CNAME** to the name of the ioBroker host (e.g. `iobroker.lan`). The host keeps its name; a
      plain record (A record) makes Pi-hole show the ioBroker host under the thermostat name.
      Pi-hole: *Local DNS → CNAME Records*; Pi-hole must know the target itself (own DNS record or DHCP).
-   - Alternatively: record `owd5-sl003-thermostat.ojelectronics.com` → **IP of the ioBroker host**.
-3. Tab **Local**: mode **Relay**, "Send commands locally" on, save.
-4. **Power-cycle** the thermostat.
-5. Check the toolbar: <img src="../images/home.svg" width="20"> **1** = connected.
+   - Alternatively: record with the hostname → **IP of the ioBroker host**.
+4. Tab **Local**: mode **Relay**, enter hostname and port of the device gateway (listen port = the same port),
+   "Send commands locally" on, save.
+5. **Power-cycle** the thermostat.
+6. Check the toolbar: <img src="../images/home.svg" width="20"> **1** = connected.
    <img src="../images/home-warning.svg" width="20"> "No thermostat" = the DNS record does not work.
 
 The **"Check DNS"** button shows where the name points from ioBroker's point of view. If ioBroker runs in Docker with
@@ -258,11 +308,11 @@ its own DNS, it may say "cloud" although the redirect works for the thermostat.
   cloud (refused in local-only mode).
 - **A local command fails** → it is sent via the cloud automatically. Exception: the weekly schedule is local only.
 - **Energy in local-only mode** does not come from the cloud; it is estimated from heating time × load.
-- **Port 9513** must be free and reachable by the thermostat (Docker: publish the port, VLAN: firewall).
+- **Port 9513** (WG4: **9533**) must be free and reachable by the thermostat (Docker: publish the port, VLAN: firewall).
 - **Several thermostats:** one DNS record for all (not yet tested with several real devices).
 - **Back to the cloud:** mode "Off", delete the DNS record, power-cycle the thermostat. If the record stays active,
   the adapter warns.
-- **Security:** any device on the network can reach port 9513 – only use it on a trusted network.
+- **Security:** any device on the network can reach the gateway port – only use it on a trusted network.
 
 ---
 
@@ -270,7 +320,8 @@ its own DNS, it may say "cloud" although the redirect works for the thermostat.
 
 | Problem | Solution |
 | --- | --- |
-| Toolbar <img src="../images/home-warning.svg" width="20"> "No thermostat" | DNS record active? Thermostat power-cycled? Port 9513 reachable? |
+| Toolbar <img src="../images/home-warning.svg" width="20"> "No thermostat" | DNS record active? Thermostat power-cycled? Hostname and port of the right device gateway? Port 9513 / 9533 reachable? |
 | Thermostat offline in mode "Off" | DNS record still active – delete it and power-cycle the thermostat |
 | Card shows <img src="../images/cloud.svg" width="20"> Cloud although relay is set | The thermostat is not connected to the adapter (see above) |
+| No cloud connection behind a proxy | Node.js uses `HTTPS_PROXY` only together with `NODE_USE_ENV_PROXY=1` (Node.js 22.21+ / 24+), e.g. in the environment of the ioBroker service |
 | Need details | Log level **debug**: all cloud requests and – with local control – every message (`Thermostat (…)` / `Vendor gateway (…)`) |

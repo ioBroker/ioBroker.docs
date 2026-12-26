@@ -180,17 +180,18 @@ Error reporting via Sentry is active by default; what it sends and how to switch
 
 - New: the switch "Also delete the files when removing" on the settings page and on the card of each program that can delete files, off by default
 - Changed: a download has no remove datapoint while its program cannot remove it as the switch says
-- Fixed: the debug log no longer shows a password or API key typed into a program's dialog
-- Fixed: pausing all no longer stops halfway when a download ended meanwhile (rqbit, rTorrent, Tribler)
+- Changed: requires js-controller 8.0.2 and admin 8.3.27
+- Fixed: a password or API key typed into a program's dialog no longer appears in the log
+- Fixed: with rqbit, rTorrent and Tribler, pausing all no longer stops halfway when a download ended meanwhile
 - Fixed: when the connection breaks off during pause all or resume all, the downloads already paused are resumed later
-- Fixed: a link added during a pause is held on the next poll when its first hold did not reach the program
+- Fixed: a link added during a pause no longer keeps loading when the program was briefly unreachable
 - Fixed: an rqbit 9 torrent paused during its check no longer ends the pause and shows as paused
 - Fixed: with rqbit 8, adding a link whose files are already there during a pause no longer fails; it is paused after its check
 - Fixed: Flood shows the infinite ratio of Deluge and qBittorrent instead of none
 - Fixed: the log line of pause all names a program that refused apart from one that was not reachable
 - Fixed: a script testing a connection gets the error as its answer when the test itself fails
 
-### 0.5.0 (2026-11-19)
+### 0.5.0 (2026-11-19) — stable
 
 - New: rqbit can be added as a program
 - New: rTorrent can be added as a program, through the web server in front of it

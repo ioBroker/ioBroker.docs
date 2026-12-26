@@ -3,15 +3,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis-2-widgets-sigenergy/README.md
 title: ioBroker.vis-2-widgets-sigenergy
-hash: 0RYBdCZs1IJFZC5gH3MJXD4kRGF9vLQQKV5mUrYE5PY=
+hash: cVqWU2nsmUcJVuMIxBoBHUfeMF0J4yyZXVuWoRnT6zw=
 ---
 ![Логотип](../../../en/adapterref/iobroker.vis-2-widgets-sigenergy/admin/vis-2-widgets-sigenergy.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.vis-2-widgets-sigenergy.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.vis-2-widgets-sigenergy.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.vis-2-widgets-sigenergy.svg)
 ![Количество установок](https://iobroker.live/badges/vis-2-widgets-sigenergy-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/vis-2-widgets-sigenergy-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.vis-2-widgets-sigenergy.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/vis-2-widgets-sigenergy-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.vis-2-widgets-sigenergy.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/ssbingo/ioBroker.vis-2-widgets-sigenergy/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.vis-2-widgets-sigenergy
@@ -60,7 +60,9 @@ hash: 0RYBdCZs1IJFZC5gH3MJXD4kRGF9vLQQKV5mUrYE5PY=
 
 **OID:** `pvPower`, `housePower`, `essPower`, `essSoc`, `gridActivePower`, `acCharger.chargingPower`, `acCharger.systemState`, `dcCharger.outputPower`, `dcCharger.runningState`, `sigenmicro.totalPower`; опционально: температура наружного воздуха (`oid_temp`) и текст состояния (`oid_status`)
 
-![Энергосберегающий дом днем](img/widget-energiehaus.png)![Энергетический дом ночью](img/widget-energiehaus-nacht.png)![Энергоэффективный дом под дождем](../../../en/adapterref/iobroker.vis-2-widgets-sigenergy/img/widget-energiehaus-regen.png)
+![Энергосберегающий дом днем](../../../en/adapterref/iobroker.vis-2-widgets-sigenergy/img/widget-energiehaus.png)
+![Энергетический дом ночью](../../../en/adapterref/iobroker.vis-2-widgets-sigenergy/img/widget-energiehaus-nacht.png)
+![Энергоэффективный дом под дождем](../../../en/adapterref/iobroker.vis-2-widgets-sigenergy/img/widget-energiehaus-regen.png)
 
 | Параметр                                                                          | По умолчанию   | Описание                                                                                                                                                                                                                                                                |
 | --------------------------------------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -134,7 +136,7 @@ daswetter пишет `Current` Используйте только канал с
 
 ![Инвертор](../../../en/adapterref/iobroker.vis-2-widgets-sigenergy/img/widget-inverter.png)
 
-**OID:** `inverter.activePower`, `inverter.pvPower`, `inverter.essChargeDischargePower`, `inverter.runningState`, `inverter.essBatterySoc/Soh`, `inverter.essAvgCellTemperature/Voltage`, `inverter.phaseA/B/CVoltage`, `inverter.gridFrequency`, `inverter.pcsInternalTemp`, `inverter.alarm1–5`, `inverter.firmwareVersion`, `inverter.modelType`, `inverter.serialNumber`, `inverter.control.startStop`, `inverter.control.remoteEmsDispatchEnable`, `inverter.control.activePowerPercent`
+**OID:** `inverter.activePower`, `inverter.pvPower`, `inverter.essChargeDischargePower`, `inverter.runningState`, `inverter.essBatterySoc/Soh`, `inverter.essAvgCellTemperature/Voltage`, `inverter.phaseA/B/CVoltage`, `inverter.gridFrequency`, `inverter.pcsInternalTemp`, `inverter.alarm1–5`, `inverter.firmwareVersion`, `inverter.modelType`, `inverter.serialNumber`, `inverter.control.startStop`, `plant.control.remoteEmsEnable`, `inverter.control.activePowerPercent`
 
 ### PV Power
 
@@ -158,17 +160,17 @@ daswetter пишет `Current` Используйте только канал с
 
 Обзор и подробное описание микроинверторов SigenMicro. `ioBroker.sigenergy` 3.5.0 Адаптер считывает их из облака Sigenergy (вкладка "SigenMicro (Cloud)" в настройках адаптера) и создает одно устройство для каждого микроинвертора в разделе `sigenergy.0.sigenmicro.<serial>`. **Требует `ioBroker.sigenergy` Версия ≥ 3.5.0 с включенным облачным сервисом.** Опрос облачного сервиса выполняется каждые 300 секунд (OpenAPI) или 60 секунд (интерфейс приложения), поэтому виджет не может обновляться быстрее.
 
-| Вкладка                        | Содержание                                                                                                                                                                                                                                                                                                                                                                |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Вкладка                        | Содержание                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Обзор**                      | Все устройства отображаются в виде анимированной шины переменного тока с указанием состояния каждого устройства; плитки для отображения питания от сети переменного тока (общее количество заряда адаптера). `sigenmicro.totalPower` (в противном случае — сумма показателей устройств), доходность сегодня, доходность за весь срок службы и количество устройств в сети. |
-| **одна вкладка на устройство** | Изображение, название, номинальная мощность, серийный номер, прошивка, время последнего обновления в облаке, индикатор состояния, все текущие значения с указанием устройства и OID, а также входы PV1…PV4, которые сообщает адаптер.                                                                                                                                     |
+| **одна вкладка на устройство** | Изображение, название, номинальная мощность, серийный номер, прошивка, время последнего обновления в облаке, индикатор состояния, все текущие значения с указанием устройства и OID, а также входы PV1…PV4, которые сообщает адаптер.                                                                                                                                      |
 
 #### Статус
 
 | Статус       | Состояние                          | Отображать                     |
 | ------------ | ---------------------------------- | ------------------------------ |
-| Производство | `online` = true, `activePower` > 0  | зеленый, анимированный автобус |
-| Онлайн       | `online` = true, `activePower` = 0  | синий                          |
+| Производство | `online` = true, `activePower` > 0 | зеленый, анимированный автобус |
+| Онлайн       | `online` = true, `activePower` = 0 | синий                          |
 | Офлайн       | `online` = ложно — нормально ночью | серый                          |
 | Нет данных   | Значение пока не получено          | серый                          |
 
@@ -247,6 +249,12 @@ daswetter пишет `Current` Используйте только канал с
 - 🇵🇹 [Português](https://github.com/ssbingo/ioBroker.vis-2-widgets-sigenergy/blob/main/doc/pt/README.md)
 
 ## Changelog
+### 2.2.1 (2026-12-17)
+* (ssbingo) **Inverter: Remote EMS uses an existing state.** `inverter.control.remoteEmsDispatchEnable` was removed from the Modbus protocol (V2.8) and from the adapter; the default is now `plant.control.remoteEmsEnable`, which switches the work mode of the whole plant. In existing widgets the switch is hidden until this state is selected in the widget settings
+* (ssbingo) SigenMicro overview: choosing a device now really removes the old state (e.g. `sigenmicro.11.outputPower`) from the widget. Leftovers of earlier versions are removed when the widget is selected in the editor and the group "Settings" is opened
+* (ssbingo) Inverter: the Stop button of a running inverter always sends Stop; before, it could send Start
+* (ssbingo) Dependencies updated
+
 ### 2.2.0 (2026-11-18)
 * (ssbingo) **Energy house shows the real weather:** with a weather state (WMO code of open-meteo-weather, OpenWeatherMap icon or id, DasWetter symbol, AccuWeather icon or an English text), optionally cloud cover and precipitation, the sky shows sun, clouds, rain, snow, fog or thunderstorm instead of always the sun; the symbol next to the temperature follows the weather
 

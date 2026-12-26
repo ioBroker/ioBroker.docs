@@ -4,23 +4,23 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.go-e-charger/README.md
 title: ioBroker.go-eCharger
-hash: 1D8PXGuYm01inpaej5VpqOocSvni2GhK1eyD/9zkI7s=
+hash: qE8kxrsy0Qz/11LYylP6hm6uY+1C+rAUXEjaW1tFWT4=
 ---
 ![Logo](../../../en/adapterref/iobroker.go-e-charger/admin/go-eCharger.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.go-e-charger?style=flat-square)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.go-e-charger?label=npm%20downloads&style=flat-square)
 ![node-lts](https://img.shields.io/node/v-lts/iobroker.go-e-charger?style=flat-square)
-![Libraries.io-Abhängigkeitsstatus für die neueste Veröffentlichung](https://img.shields.io/librariesio/release/npm/iobroker.go-e-charger?label=npm%20dependencies&style=flat-square)
+![Libraries.io-Abhängigkeitsstatus für die neueste Version](https://img.shields.io/librariesio/release/npm/iobroker.go-e-charger?label=npm%20dependencies&style=flat-square)
 ![GitHub](https://img.shields.io/github/license/hombach/iobroker.go-e-charger?style=flat-square)
-![GitHub-Repo-Größe](https://img.shields.io/github/repo-size/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
+![GitHub repo size](https://img.shields.io/github/repo-size/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
 ![GitHub-Commit-Aktivität](https://img.shields.io/github/commit-activity/m/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
-![GitHub letzter Commit](https://img.shields.io/github/last-commit/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
+![GitHub last commit](https://img.shields.io/github/last-commit/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
 ![GitHub-Issues](https://img.shields.io/github/issues/hombach/iobroker.go-e-charger?logo=github&style=flat-square)
 ![GitHub-Workflow-Status](https://img.shields.io/github/actions/workflow/status/hombach/iobroker.go-e-charger/test-and-release.yml?branch=master&logo=github&style=flat-square)
 ![CodeQL](https://github.com/hombach/ioBroker.go-e-charger/actions/workflows/codeql-analysis.yml/badge.svg)
 ![Appveyor-CI](https://ci.appveyor.com/api/projects/status/github/hombach/ioBroker.go-e-charger?branch=master&svg=true)
-![SNYK Bekannte Schwachstellen](https://snyk.io/test/github/hombach/ioBroker.go-e-charger/badge.svg)
+![SNYK bekannte Schwachstellen](https://snyk.io/test/github/hombach/ioBroker.go-e-charger/badge.svg)
 ![Beta](https://img.shields.io/npm/v/iobroker.go-e-charger.svg?color=red&label=beta)
 ![Stabil](https://iobroker.live/badges/go-e-charger-stable.svg)
 ![Installiert](https://iobroker.live/badges/go-e-charger-installed.svg)
@@ -55,6 +55,8 @@ Weitere Informationen zur go-e Charger Hardware finden Sie auf der Website des H
 - Umschaltung zwischen einphasigem und dreiphasigem Laden (Hardwaregeneration 3 und neuer)
 
 - Energiestatistik pro RFID-Karte (Kartenname, ID und geladene Energie)
+
+- Diagnosedatenpunkte pro Wallbox: Temperaturen, Fehlercode und -text, der eigene Ladegrund der Wallbox (`modelStatus`), Strom, Leistung und Leistungsfaktor pro Phase, Kabelkodierung und -verriegelung, WLAN und Seriennummer - siehe [Diagnosedatenpunkte](#diagnostic-datapoints)
 
 - Nur-Lese-Modus pro Wallbox – Überwachung des Ladegeräts ohne Senden **von** Steuerbefehlen (keine Ladungsabgabe, kein Ladestrom, keine Phasenumschaltung), z. B. wenn der Ladevorgang extern gesteuert oder der Zugriff über RFID-Tags verwaltet wird.
 
@@ -216,7 +218,7 @@ Nach dem Start des Adapters verwenden Sie die unten aufgeführten beschreibbaren
 
 Für Überschussladung einstellen `ChargeManager` Zu `true` ChargeNOW lädt zu dem konfigurierten Preis. `ChargeCurrent` ohne Berücksichtigung des verfügbaren Überschusses. Die beiden Modi schließen sich gegenseitig aus: Das Einschalten des einen schaltet den anderen aus.
 
-ChargeNOW schaltet sich automatisch ab, sobald das Fahrzeug vom Stromnetz getrennt wird. **Ist die Funktion „Ladevorgang beenden“** für die Wallbox aktiviert, schaltet sich ChargeNOW automatisch ab, sobald das Fahrzeug 5 Minuten lang keinen Strom mehr verbraucht. Das Einschalten von ChargeNOW vor dem Anschließen des Fahrzeugs ist unbedenklich: Das Ladegerät wartet auf das Fahrzeug, ohne den Ladevorgang zu unterbrechen.
+ChargeNOW endet von selbst und schaltet sich aus, wenn das Fahrzeug abgesteckt wird, oder - wenn für die Wallbox **Freigabe zurückziehen, wenn das Fahrzeug nicht mehr lädt** aktiviert ist - wenn das Fahrzeug 5 Minuten lang keine Leistung mehr aufnimmt, nachdem es in der Sitzung geladen hat. Ein Fahrzeug, das noch nicht mit dem Laden begonnen hat, z. B. weil es seinen Akku vorwärmt, behält ChargeNOW, bis es lädt oder abgesteckt wird. ChargeNOW vor dem Einstecken einzuschalten ist unproblematisch: Es wartet auf das Fahrzeug, ohne die Wallbox aufzuwecken.
 
 #### Einphasen- und Dreiphasenladung
 
@@ -287,6 +289,28 @@ Solange das Budget aktiv ist, **passt sich der Adapter dem tatsächlich gemessen
 
 > Es handelt sich um ein konservatives, phasenunabhängiges Modell: Jeder Ampere zählt zu einem Gesamtbudget, unabhängig davon, auf welcher Phase er anliegt. Die Nennleistung der Sicherung wird nie überschritten, aber bei Lasten, die auf mehrere Phasen verteilt sind, kann ein Teil der Kapazität ungenutzt bleiben.
 
+## Diagnosedatenpunkte
+
+Neben den Hauptzuständen veröffentlicht der Adapter für jede Wallbox unterhalb von `Wallbox_X` schreibgeschützte Diagnosedatenpunkte. Sie stammen aus den Statusabfragen, die der Adapter ohnehin durchführt (die Schlüssel wurden zu den bestehenden Anfragen hinzugefügt), sodass die Wallbox nicht häufiger abgefragt wird. Ein Datenpunkt wird nur angelegt, wenn die Wallbox den Wert liefert: Wallboxen der Generation 1/2 haben keine API v2 (kein `modelStatus`, keinen Kabelverriegelungsstatus oder WLAN-Signal), eine go-e CORE / PRO hat keine API v1 (keine Reglertemperatur) und liefert mit Firmware 60.4 nur den Fehlercode, `modelStatus` und die `nrg`-Werte dieser (keine Temperaturen, kein WLAN, keine Seriennummer und kein Kabelverriegelungsstatus), und die Firmwareversionen unterscheiden sich. Ein fehlender Wert ist kein Fehler und wird nicht protokolliert. Werte werden nur geschrieben, wenn sie sich ändern, und solange eine Wallbox nicht erreichbar ist, werden die Live-Werte auf `null` zurückgesetzt.
+
+| Zustand                                       | Einheit | go-e-Schlüssel         | Anmerkungen                                                                                                                                 |
+| --------------------------------------------- | ------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `info.temperature1`, `info.temperature2`, …   | °C      | `tma` (Array)          | ein Datenpunkt pro Temperatursensor, so viele, wie die Wallbox meldet                                                                       |
+| `info.temperatureController`                  | °C      | `tmp` (API v1)         | Temperatur des Reglers                                                                                                                      |
+| `info.errorCode`, `info.errorCodeString`      |         | `err`                  | 0 = kein Fehler; Text für die Codes von go-e (API-v2-Codes, API-v1-Codes bei Wallboxen, die nur auf API v1 antworten)                       |
+| `info.modelStatus`, `info.modelStatusString`  |         | `modelStatus` (API v2) | der eigene Grund der Wallbox, warum sie lädt oder nicht, z. B. "Charging: PV surplus"; die Zahlen-Datenpunkte listen alle Texte auf         |
+| `Power.CurrentL1` … `Power.CurrentL3`         | A       | `nrg`                  | gemessener Strom pro Phase (`Power.MeasuredMaxPhaseCurrent` ist weiterhin der Maximalwert der drei)                                         |
+| `Power.PowerL1` … `Power.PowerL3`             | W       | `nrg`                  | gemessene Leistung pro Phase                                                                                                                |
+| `Power.PowerFactorL1` … `Power.PowerFactorL3` | %       | `nrg`                  | nur bei Wallboxen mit API v1: go-e dokumentiert die Einheit des Leistungsfaktors der API v2 nicht                                           |
+| `Power.VoltageN`                              | V       | `nrg`                  | Spannung des Neutralleiters (die Spannungen von L1-L3 sind `Power.VoltageL1` … `L3`)                                                        |
+| `info.cableCurrentLimit`                      | A       | `cbl`                  | im eingesteckten Kabel kodierte Stromgrenze, 0 = kein Kabel (bereits in `info.hardwareMaxChargeCurrent` enthalten)                          |
+| `info.cableLockState`                         |         | `cus` (API v2)         | Kabelverriegelung: unbekannt, entriegelt, Entriegelung fehlgeschlagen, verriegelt, Verriegelung fehlgeschlagen, Ver-/Entriegelung Strom aus |
+| `info.wifiState`                              |         | `wst`                  | WLAN-Verbindungsstatus, z. B. 3 = verbunden                                                                                                 |
+| `info.wifiSignal`                             | dBm     | `rssi` (API v2)        | WLAN-Signalstärke                                                                                                                           |
+| `info.serialNumber`                           |         | `sse`                  | Seriennummer                                                                                                                                |
+
+Die Werte pro Phase stammen aus demselben `nrg`-Array wie `Power.Charge`. Die Fehlercodes von API v1 und API v2 sind verschieden, daher wird der Code immer mit der API interpretiert, auf der die Wallbox antwortet; sobald eine Wallbox auf API v2 antwortet, wird ihr API-v2-Fehlercode verwendet.
+
 ## Migration vom go-e Adapter
 
 Kommen Sie vom Adapter [ioBroker.go-e](https://github.com/MK-2001/ioBroker.go-e) ? Der Migrationsleitfaden ordnet Datenpunkte und Einstellungen zu, beantwortet häufig gestellte Fragen (go-e-App-Modus, HTTP-API v1/v2, Vorzeichen der Eingabewerte, paralleler Betrieb beider Adapter im Nur-Lese-Modus) und listet auf, was noch nicht unterstützt wird:
@@ -304,12 +328,23 @@ Kommen Sie vom Adapter [ioBroker.go-e](https://github.com/MK-2001/ioBroker.go-e)
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 1.13.1 (2026-12-21)
 
-### **WORK IN PROGRESS**
+- (HombachC) less HTTP traffic and CPU load: gen 3+ chargers with HTTP API v2 enabled are now polled in a single `/api/status` request per cycle instead of polling both API v1 (`/status`) and API v2 (`/api/status`), while preserving automatic API v1 fallback for gen 1/2 or when API v2 is disabled
+- (HombachC) fixed writable settings (e.g. Settings.Charge3Phase) staying unacknowledged after a restart when never changed; startup now confirms or seeds them with ack=true
+- (HombachC) less memory and database load: per-instance HTTP client with interceptor cleanup on unload (fixes compact-mode leak), and periodic ChargeManager/statistics polling now reads subscribed foreign states and own wallbox metrics from memory instead of querying js-controller every cycle
+- (HombachC) less CPU and database load: states are created only once (object cache) and read-only states are only written when their value changes; faster empty check for state reads
+- (HombachC) updated dependencies
+- (HombachC) updated iobroker/adapter-core to 3.5.0
 
+### 1.13.0 (2026-12-14)
+
+- (HombachC) new read-only datapoints per charger from the existing status reads: temperatures (`info.temperature1…`), error code and text, `modelStatus` and text, current, power and power factor per phase, neutral voltage, cable current limit and cable lock state, WiFi state and signal strength and serial number; only for values the charger delivers (#922)
 - (typhosj) ChargeManager: optional supply limit for the PV generation and house consumption surplus source (off by default). It lowers the charging current while the house draws from the grid although the calculated surplus looks sufficient, e.g. at the AC limit of a hybrid inverter or the discharge limit of the home battery, and reads the grid power object of the grid meter input (#930)
 - (HombachC) updated @iobroker/testing to 6.3.4
 - (HombachC) updated dependencies
+- (typhosj) an adapter restart no longer resets the ChargeNOW charging current (`Settings.ChargeCurrent`) to the minimum - a running ChargeNOW charge went on at 6 A after the restart until the current was set again
+- (typhosj) ChargeNOW no longer switches itself off when a vehicle has not started charging within 5 minutes of being plugged in, e.g. while it warms up its battery. With "withdraw release when the vehicle stops charging", only a vehicle that has already charged in the session ends ChargeNOW by drawing no power
 
 ### 1.12.2 (2026-11-26)
 
@@ -332,22 +367,6 @@ Kommen Sie vom Adapter [ioBroker.go-e](https://github.com/MK-2001/ioBroker.go-e)
 - (HombachC) fixed ChargeNOW and ChargeManager never starting with the total current budget (`maxAmpTotal`) active when the charger reported car state 4 (charge finished / paused): the budget took only car states 2 and 3 as a connected vehicle, withdrew the release and logged "waiting for vehicle", and without a release the charger stays at car state 4; car state 4 now counts as a connected vehicle, as everywhere else in the adapter
 - (HombachC) the maximum total charging current across all wallboxes accepts 0 (budget disabled) again in the admin page, as its label and help say; values 1-5 A are refused; it is placed next to the maximum charging current per wallbox
 - (HombachC) clarified the labels and help texts of the maximum charging current per wallbox (`maxChargeCurrent`): it is the upper limit and default for each individual wallbox, not the installation fuse; a tighter per-box limit is set in the wallbox list, and the summed current is limited by the maximum total charging current
-
-### 1.11.0 (2026-11-22)
-
-- (HombachC) added grid meter input for ChargeManager: one signed grid power value (import positive, export negative) instead of PV generation and house consumption, with Negate, Ack-only and maximum age options (#919)
-- (HombachC) added Negate options for the solar power and home power consumption objects (#919)
-- (HombachC) reorganized the ChargeManager configuration page into the logical blocks surplus input, home battery and surplus control: options are placed next to the object they belong to, settings that do not apply to the selected surplus source or home battery mode are hidden, and all value fields show their unit (#919)
-- (HombachC) added support for chargers without HTTP API v1 (e.g. go-e Charger CORE / PRO, firmware 60.x): they are detected automatically and read and controlled over HTTP API v2 only; HTTP error answers (e.g. 404 for a disabled API, 401/403 for probable password protection) are now logged with a hint instead of asking to verify the IP address; a charger waiting for RFID/app authorization is logged once, and the new charger option "Start transaction without RFID on API-v2-only chargers (trx=0)" (off by default) can authorize it; rejections of API v2 writes are logged with the charger's reason; car states "Initializing" and "Unknown" are no longer shown as "Error"; these chargers are no longer asked for `ast`, `cbl` and `cards` (the go-e CORE 60.4 has none of them, and unknown keys are ignored); the cause of an HTTP 400 on a go-e CORE 60.4 is unknown, and as a safety net a charger that refuses the filtered status with HTTP 400 is read without filter; every HTTP request to a charger is logged at debug level with URL, HTTP status, duration and response length (#939)
-- (HombachC) a charger set to its own automatic phase switching (`psm` 0) is still switched to the fixed phase mode of the adapter on purpose - this is now logged once; `Power.EnabledPhases` shows the phases in use instead of 0 while the charger is set to automatic phase switching
-- (HombachC) moved the Sentry notice near the top of README.md to satisfy the repository checker (#938)
-- (HombachC) updated iobroker/testing
-- (HombachC) updated dependencies
-
-### 1.10.2 (2026-11-01)
-
-- (HombachC) added a migration guide from the go-e adapter (ioBroker.go-e) in English and German
-- (HombachC) fixed the RFID card energy (statistics.RFID<n>.chargedEnergy) on gen 3+ chargers freezing at the value read at adapter start: it is now read from the API V2 card keys in Wh precision, with an API V1 fallback refreshed every cycle (#889)
 
 ## License
 

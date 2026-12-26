@@ -88,6 +88,14 @@ still wins.
 - *primary color* overrides *background*; while active *active background* wins.
 - *secondary color* overrides *image color* (and the label color as long as none is set).
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the default style and sizes.
+- **Subtle** – filled without a shadow; in Material 3 the soft secondary color.
+- **Outlined** – outline only, no fill.
+- **Text only** – neither outline nor fill; for buttons on a card.
+- **Large** – larger icon and text; needs about 40 px of height.
+
 ## Read only, locking and PIN
 
 **Read only** can be bound to a state: the checkbox next to it and vis-2's binding symbol switch the field to a binding. `{0_userdata.0.automatik}` blocks the widget while the state is on; `{a:0_userdata.0.automatik;!a}` inverts that and blocks it while the state is off. A bound string `true` or `1` counts as on. Applies to the Toggle variant (switch and slider kinds). Read only always wins over the lock: a read-only widget reacts to nothing and opens no PIN pad. A read-only widget shows no lock icon. Autofill ticks the box only for a non-writable object and never overwrites a binding.

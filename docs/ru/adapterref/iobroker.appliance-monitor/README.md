@@ -3,7 +3,7 @@ translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.appliance-monitor/README.md
 title: ioBroker.appliance-monitor (Монитор бытовых приборов)
-hash: lftNZ4ap9cn8JIK2CyqVTrEcfKPTT/9ImlmD4e6dY/E=
+hash: uC8qHjVJNwV9JP1ut3/ZjUQoa/RELhBJKeJvFthixsU=
 ---
 # ioBroker.appliance-monitor (Монитор бытовых приборов)
 
@@ -193,7 +193,10 @@ Homematic IP: HmIP-PSM передает значение мощности тол
 
 ### Сообщения и получатели
 
-У каждого сервиса есть таблица **Получатели**. Для каждой строки отправляется отдельное сообщение. **Только для устройств** строка ограничивает отправку отдельными устройствами («Все» = каждое устройство); если устройство переименовано, при запуске в журнале появится предупреждение. Имя строки появляется только в журнале и в переключателях `outputs.*`.
+Каждой службе нужен соответствующий адаптер ioBroker с запущенным экземпляром: `whatsapp-cmb` для WhatsApp,
+`signal-cmb` для Signal, `telegram`, `email`, `pushover`, `discord`, `matrix-org`, `pushsafer`, `ntfy-client`.
+Список экземпляров в админке остается на «нет», пока этот адаптер не установлен. Для каждой службы есть таблица **Получатели**. Для каждой строки отправляется отдельное сообщение. **Только для устройств** ограничивает строку отдельными устройствами («Все» = каждое устройство); если устройство переименовано, при запуске в журнале появляется предупреждение.
+Имя строки появляется только в журнале и в переключателях `outputs.*`.
 
 | Сервис                       | Получатели                                                                                                 | несколько человек                                                                                                |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -702,6 +705,16 @@ on({ id: 'appliance-monitor.0.summary.anyFinished', change: 'ne' }, obj => {
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.11
+
+- Fields "Off below" and "End below" no longer wait forever for readings when the appliance drops to 0 W right after
+  the end (nothing to measure, any value fits); they now show ✅ with that reason
+- Learning-run hint reads "measured after the end: 0.7 W" so the measurement is not mistaken for a value to enter
+- README: every message service needs its ioBroker adapter installed (`email`, `whatsapp-cmb` …)
+- Decimal values can be typed into the power fields (W), the electricity price and the maximum pause: the admin's number
+  field deleted the decimal point while typing (0.7 became 7), these fields are now plain text fields; comma or point
+  both work
+
 ### 0.3.10
 
 - Compact mode allowed (the adapter can run inside the js-controller process)

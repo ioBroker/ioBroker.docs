@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.mcp/README.md
 title: ioBroker.mcp
-hash: mDFqTi7kYszxme/JiwwRlqBNSkNcSr5JTdPuVziCkBA=
+hash: ywS5Rf4YvBrhLIQ6Zkml+zfesmkT5TIeW0P6J5r3O9A=
 ---
 <img src="admin/mcp.png" alt="ioBroker.mcp" width="200"/>
 
@@ -84,6 +84,11 @@ hash: mDFqTi7kYszxme/JiwwRlqBNSkNcSr5JTdPuVziCkBA=
 - **Перед совершением опасных действий запросите подтверждение** . `confirmDangerous` Клиенты MCP, поддерживающие [запрос подтверждения,](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation) запрашивают у пользователя информацию перед удалением объекта или экземпляра, остановкой экземпляра, обновлением или установкой адаптера, сохранением или запуском скрипта, а также отправкой сообщения. Клиенты без запроса подтверждения полагаются на... `destructiveHint` инструментов и их собственного подтверждения. По умолчанию: **включено** .
 - **Разрешить ссылки для скачивания/выгрузки** (`transferLinks` Инструменты могут выдавать кратковременные ссылки для данных, слишком больших для сообщения MCP (см. [раздел «Большие результаты и файлы»](#large-results-and-files) ). По умолчанию: **включено** .
 
+**Вкладка «Инструменты»**
+
+- **Только инструменты для чтения** (`readOnly`): предлагать только инструменты, которые читают данные, независимо от настроек вкладки «Права доступа». Быстрый способ разрешить клиенту только просмотр без каких-либо изменений. По умолчанию: **выключено**.
+- **Переключатель для каждого инструмента** (`tools`): снимите флажок, чтобы не предлагать инструмент. Инструменты сгруппированы (состояния и объекты, комнаты, файлы, скрипты, экземпляры и адаптеры, система), и для каждого указано, что он может делать: _только чтение_, _изменяет данные_ или _может перезаписывать или удалять_. Инструмент, который отключён опцией на вкладке «Права доступа» или параметром «Только инструменты для чтения», неактивен (серый). По умолчанию: все флажки установлены.
+
 **Разработчики**
 
 - **Разрешить установку пакетов (только для разработчиков)** (`allowPackageInstall`): Предоставить инструмент `install_package`, который устанавливает пакет адаптера на хост ioBroker из npm, GitHub, по URL или из файла `.tgz`, так же как ioBroker.admin устанавливает пакет с пользовательского адреса (`iobroker url ...`). По умолчанию: **выключено**. Эта опция актуальна только для разработчиков адаптеров, например, чтобы позволить ИИ-агенту создать адаптер, упаковать его с помощью `npm pack` и установить `.tgz` на тестовой системе. Установленный пакет работает с полными правами на хосте, поэтому никогда не включайте эту опцию на производственной системе или для клиентов, которым вы не полностью доверяете.
@@ -99,6 +104,10 @@ hash: mDFqTi7kYszxme/JiwwRlqBNSkNcSr5JTdPuVziCkBA=
 
 Каждый вызов инструмента для изменения параметров **регистрируется** на информационном уровне с указанием пользователя, инструмента и его аргументов. `MCP system.user.admin: set_state(id="hue.0.light.state", value=true)`), и каждый неудачный вызов сопровождается предупреждением с теми же подробностями. Длинные значения сокращаются; содержимое файла, код скрипта и `send_to` Полезная нагрузка заменяется на величину её размера.
 
+### Заметки об установке
+
+Свободный текст для ИИ-ассистентов о вашей установке (до 2000 символов), например: соглашения об именовании, какой адаптер является источником истины для каких данных, комнаты или устройства с особым значением, а также то, что нельзя трогать. MCP-клиенты предлагают его как промпт `installation_notes` и как ресурс `iobnotes://installation`; решать, добавлять ли его в чат, вы указываете в самом клиенте. Каждый пользователь, который может подключиться к MCP-серверу, может прочитать этот текст, поэтому не указывайте здесь пароли или другие секреты. Если поле пустое, ничего не предлагается.
+
 ### Настройка SSL/TLS
 
 - **Включить HTTPS** : Включите HTTPS/SSL для безопасных соединений.
@@ -108,7 +117,7 @@ hash: mDFqTi7kYszxme/JiwwRlqBNSkNcSr5JTdPuVziCkBA=
 
 ## Соединение ChatGPT и Клода
 
-В каталогах коннекторов Claude и ChatGPT пока нет официального приложения ioBroker. До тех пор добавляйте ioBroker как **пользовательский коннектор** . Доступ к вашей установке можно получить двумя способами:
+В Claude ioBroker есть в [каталоге коннекторов](https://claude.ai/directory/iobroker), и подключается он через ioBroker Remote (A). У ChatGPT официального приложения ioBroker пока нет: там, в Claude Code и при прямом подключении (B) добавьте ioBroker как **пользовательский коннектор**. Есть два способа подключиться к вашей установке:
 
 |                | A: через ioBroker Remote (рекомендуется)                                                   | B: напрямую на ваш сервер                                        |
 | -------------- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
@@ -121,7 +130,7 @@ hash: mDFqTi7kYszxme/JiwwRlqBNSkNcSr5JTdPuVziCkBA=
 
 1. Настройте этот адаптер (автономный или как веб-расширение). Оставьте **параметры «Включить аутентификацию»** и **«Включить OAuth»** **выключенными** : вход в систему происходит на iobroker.pro, а ioBroker.iot подключается к этому экземпляру локально без учетных данных. В качестве веб-расширения выбранный адаптер будет работать корректно. `web` Экземпляр также не должен использовать аутентификацию. Порт не обязательно должен быть доступен из интернета.
 2. В настройках **ioBroker.iot** (войдя в систему с помощью своей учетной записи ioBroker.pro) включите параметр **«Разрешить удаленный доступ»** и выберите этот экземпляр в качестве **экземпляра MCP** . Сохраните изменения.
-3. Добавьте коннектор в Claude или ChatGPT (см. ниже) с URL-адресом. `https://mcp.iobroker.in/mcp`.
+3. Добавьте ioBroker в Claude из каталога или как пользовательский коннектор с URL `https://mcp.iobroker.in/mcp` (см. ниже).
 4. Откроется страница входа «Подключиться к ioBroker»: введите адрес электронной почты и пароль вашей учетной записи ioBroker.pro и нажмите **«Войти и разрешить»** . Разрешайте подключение только в том случае, если вы только что настроили его самостоятельно.
 
 Доступ предоставляется при наличии подтвержденного адреса электронной почты и действующей лицензии ioBroker.pro. Новые учетные записи могут использовать сервис в течение 7 дней после регистрации без лицензии.
@@ -141,7 +150,15 @@ hash: mDFqTi7kYszxme/JiwwRlqBNSkNcSr5JTdPuVziCkBA=
 
 ### Клод (claude.ai, Claude Desktop)
 
-На всех тарифных планах доступны пользовательские коннекторы, бесплатный план ограничен одним пользовательским коннектором.
+**Из каталога** (через ioBroker Remote):
+
+1. Откройте [страницу ioBroker в каталоге](https://claude.ai/directory/iobroker) или найдите **ioBroker** в разделе **Customize → Connectors** (Настроить → Коннекторы) и нажмите **Connect** (Подключить).
+2. Войдите с учётной записью ioBroker.pro (см. A, шаг 4).
+3. В чате нажмите **+** (в левом нижнем углу) → **Коннекторы** и включите **ioBroker** .
+
+Team и Enterprise: владельцу, возможно, сначала понадобится разрешить коннектор в разделе **Organization settings → Connectors** (Настройки организации → Коннекторы).
+
+**Как пользовательский коннектор** (прямое подключение B): пользовательские коннекторы доступны на всех тарифах; на тарифе Free допускается только один пользовательский коннектор.
 
 1. Откройте **«Настройка» → «Коннекторы»** , нажмите **+** и выберите **«Добавить пользовательский коннектор»** .
 2. Введите имя (например) `ioBroker`) и URL-адрес сервера. **Расширенные настройки** (идентификатор и секрет клиента OAuth) остаются пустыми, Клод регистрируется.
@@ -289,22 +306,23 @@ ChatGPT помечает подключения в режиме разработ
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 1.9.5 (2026-12-02)
-* (@GermanBluefox) `search_adapter_repository`, `list_adapter_updates` and `upgrade_adapter` without a version work with js-controller 8, which keeps the content of the adapter repositories as files; before they found no adapter there (`@iobroker/mcp-server` 1.10.4)
+### 1.11.0 (2026-12-16)
+* (@GermanBluefox) New tab "Installation notes": notes about the installation that MCP clients get as the prompt `installation_notes` and the resource `iobnotes://installation`
+* (@GermanBluefox) New Tools tab: a switch per tool, grouped, with what each tool may do, and "Only reading tools"
+* (@GermanBluefox) New tools of `@iobroker/mcp-server` 1.12.0: `diagnose` finds common problems of the installation, `check_script` checks a script before it is saved (`set_script` checks first), `find_usages` finds where an ID is used and `replace_id` replaces it everywhere; `list_adapter_updates` returns the release notes, the writing tools return what they replaced and refuse stale changes, and `delete_object` tells where the object was still used
+* (@GermanBluefox) New tools of `@iobroker/mcp-server` 1.13.0: `explain_state` explains why a state changed or did not change, `storage_usage` shows what fills the databases, `list_backups` and `start_backup` list and start the backups of backitup, `repair_history` deletes or shifts stored values of a state in history, sql or influxdb; `diagnose` checks the security of the installation (scope `security`), `get_logs` reads the rotated log files of the previous days (js-controller 8.0.0 or newer) and `install_package` gives a large `.tgz` to the own host by its path; all new tools have a switch in the Tools tab
 
-### 1.9.4 (2026-12-02)
-* (@GermanBluefox) Updated `@iobroker/testing` to 6.3.4: the tests failed with the js-controller 8 beta, so 1.9.3 was not published
+### 1.10.3 (2026-12-13)
+* (@GermanBluefox) Tool descriptions only describe the tools: no instructions to the model and no curl commands, as the Claude connector directory requires (`@iobroker/mcp-server` 1.11.2)
 
-### 1.9.3 (2026-12-02)
-* (@GermanBluefox) Objects written over MCP carry `from` = `system.adapter.<instance>.mcp` and the user of the session, also for the CLI commands of `add_instance`, `delete_instance`, `upgrade_adapter` and `install_package` with a js-controller that supports it, so the audit log shows that a change came from MCP (`@iobroker/mcp-server` 1.10.3)
+### 1.10.2 (2026-12-12)
+* (@GermanBluefox) For the Claude connector directory: every tool also has its title in `annotations.title`, state values declare their types, and the file tools link the documentation of the file storage (`@iobroker/mcp-server` 1.11.1)
 
-### 1.9.2 (2026-11-28)
-* (@GermanBluefox) `set_object` no longer deletes the protected settings of an instance (`protectedNative`, e.g. the login and password of cloud and iot), stores a new password (`encryptedNative`) encrypted and writes the current user and time (`@iobroker/mcp-server` 1.10.1)
-* (@GermanBluefox) Fixed: the memory grew with every new MCP session (about 0.5 MB each), because the sessions of clients that never end them were kept forever; a session is now closed after an hour without requests (`@iobroker/mcp-server` 1.10.2, #83)
-* (@GermanBluefox) The settings define their width for every screen size
+### 1.10.1 (2026-12-10)
+* (@GermanBluefox) Fixed: the port was listed twice in the used resources of the host (`@iobroker/webserver` reports it already)
 
-### 1.9.1 (2026-11-24)
-* (@GermanBluefox) Release of 1.9.0, which was not published because the tests failed with the newest js-controller nightly (no changes in the adapter)
+### 1.10.0 (2026-12-05)
+* (@GermanBluefox) States `info.sessions`, `info.lastRequest` and `info.clients` show open sessions and the last access (`@iobroker/mcp-server` 1.11.0)
 
 ## License
 

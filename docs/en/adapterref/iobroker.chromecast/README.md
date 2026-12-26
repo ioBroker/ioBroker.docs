@@ -89,9 +89,16 @@ there are only `chromecast:getDevices`, which lists the devices for the settings
 -->
 ## Changelog
 ### **WORK IN PROGRESS**
+- (GermanBluefox) Log the URL sent to the device and the result of the load request (#612)
+
+### 4.3.1 (2026-12-13)
+- (GermanBluefox) Fixed: the volume of an announcement was reset immediately when nothing was playing (#330)
 - (meistermopper) README: document how to disable unwanted Cast devices (e.g. HEOS) [#377]
 - (GermanBluefox) `npm run build` builds the complete adapter now: TypeScript, the devices widget and the web component (#573)
 - (GermanBluefox) Used adapter timers in the cast classes and added dependabot entries for src-devices/src-webcomponents [#569]
+- (Brainbug01) Failed reconnects (e.g. while a speaker restarts) are logged as debug; one warning when a device is not reachable for 60 seconds [#583]
+- (Brainbug01) Fixed: the adapter gave up after 100 attempts, so a device added by hand (e.g. a TV that was off for hours) stayed offline; a device that drops connections at once is no longer reconnected without a pause
+- (GermanBluefox) Added the state `status.unreachable` (role `indicator.maintenance.unreach`, the inverse of `status.connected`) for the type detector [#592]
 
 ### 4.3.0 (2026-11-20)
 - (copilot) Adapter requires node.js >= 22.19.0 now
@@ -134,12 +141,6 @@ there are only `chromecast:getDevices`, which lists the devices for the settings
 - (copilot) Adapter requires js-controller >= 6.0.11 now
 - (copilot) Adapter requires admin >= 7.6.17 now
 - (mcm1957) Dependencies have been updated
-
-### 4.0.0 (2024-10-09)
-* (neopholus) Release 3.4.0 added support for devices located in adifferent subnet. This introduced a problem due to changing some state-ids reported at issue #274. This problem has been fixed. This might be considered a breaking change for some people. 
-* (mcm1957) Testing for node.js 22.x has been added.
-* (mcm1957) Several issues reported by adapter checker have been fixed.
-* (mcm1957) Dependencies have been updated
 
 ## License
 The MIT License (MIT)

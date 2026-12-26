@@ -4,12 +4,12 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.bluetti/README.md
 title: ioBroker.bluetti
-hash: uI+BFfJ2SYXmUQCf5W64Wxb9A4Be2xErsV3D+sMqZBs=
+hash: vKSSH7AP1ok9cWrz/nXjw3Vd43QvRdCdvLWYcH2WGOs=
 ---
-![Версия NPM](https://img.shields.io/npm/v/iobroker.bluetti.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.bluetti.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.bluetti.svg)
 ![Количество установок](https://iobroker.live/badges/bluetti-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/bluetti-stable.svg)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/bluetti-stable.svg)
 ![Тестирование и выпуск](https://github.com/Percy2Live/ioBroker.bluetti/workflows/Test%20and%20Release/badge.svg)
 
 <div align="center">
@@ -80,13 +80,14 @@ hash: uI+BFfJ2SYXmUQCf5W64Wxb9A4Be2xErsV3D+sMqZBs=
 
 ### `device`
 
-| Состояние         | Тип       | Описание                                                                                           |
-| ----------------- | --------- | -------------------------------------------------------------------------------------------------- |
-| `device.serial`   | `string`  | серийный номер устройства                                                                          |
-| `device.model`    | `string`  | модель устройства                                                                                  |
-| `device.name`     | `string`  | Название устройства                                                                                |
-| `device.online`   | `boolean` | Проверяет, подключено ли устройство к облаку BLUETTI.                                              |
-| `device.workMode` | `string`  | Текущий режим работы, сообщаемый устройством (необработанное перечисление, например) `workmode_3`) |
+| Состояние            | Тип       | Описание                                                                                                                   |
+| -------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `device.serial`      | `string`  | серийный номер устройства                                                                                                  |
+| `device.model`       | `string`  | модель устройства                                                                                                          |
+| `device.name`        | `string`  | Название устройства                                                                                                        |
+| `device.online`      | `boolean` | Проверяет, подключено ли устройство к облаку BLUETTI.                                                                      |
+| `device.unreachable` | `boolean` | Истина, когда устройство офлайн в облаке BLUETTI (обратное значению `device.online`, роль `indicator.maintenance.unreach`) |
+| `device.workMode`    | `string`  | Текущий режим работы, сообщаемый устройством (необработанное перечисление, например) `workmode_3`)                         |
 
 ### `battery`
 
@@ -160,8 +161,20 @@ hash: uI+BFfJ2SYXmUQCf5W64Wxb9A4Be2xErsV3D+sMqZBs=
 ## Changelog
 
 <!-- markdownlint-disable-next-line MD024 -->
-
 ### **WORK IN PROGRESS**
+- Added `device.unreachable` (role `indicator.maintenance.unreach`), always the inverse of `device.online`, so typedetector-based visualisations and iot detect an unreachable station. `device.online` is unchanged (#202).
+- Fixed a single glitched poll writing 0 across all telemetry (soc, gridInput, acOutput, dischargeRemaining): BLUETTI occasionally answers an otherwise successful poll with the device marked offline and/or an empty stateList, which the adapter wrote through as zeros, so the history showed a phantom empty battery and any soc/gridInput alarm would fire. Such a non-authoritative snapshot now holds the last-known values and flags `health.socStale`/`health.telemetryFresh` instead of overwriting them, and the held poll is logged as a warning (#185).
+
+<!-- markdownlint-disable-next-line MD024 -->
+### 1.0.2 (2026-09-29)
+- Fixed re-authentication having no effect until a manual instance restart: after completing the admin OAuth login the running poll loop kept using the previous (often expired) token, leaving `info.connection` false with no telemetry. The poll loop is now rebuilt with the new token immediately after re-auth (#175).
+- Fixed a single transient token refresh failure (network error, timeout, 5xx) blocking telemetry for up to 75 minutes: the refresh retry backoff is now classified per error. Rejected credentials (invalid_grant / other 4xx) still back off for an hour, but a transient failure only skips roughly the next poll (#178).
+- The underlying reason of a failed token refresh is now logged once as a warning, so it is visible even though `status.lastError` is later overwritten by the throttle message (#178).
+- Fixed the token being refreshed on every poll: BLUETTI delivers the numeric OAuth fields (notably `expires_in`) as strings, which the token normalizer dropped, so no expiry could be derived and `isNearExpiry()` stayed true. Numeric strings are now coerced, restoring the #46 behaviour of refreshing only near real expiry (#178).
+
+<!-- markdownlint-disable-next-line MD024 -->
+### 1.0.1 (2026-09-25)
+- Fixed polling stopping permanently after a single stuck poll: a hung request or state write could block the poll loop before it rescheduled, leaving the instance alive but silently not fetching. A per-cycle watchdog now abandons a stuck poll and reschedules with backoff (#171).
 - (ioBroker-Bot) Adapter requires admin >= 7.8.23 now.
 
 ### 1.0.0
@@ -188,12 +201,10 @@ hash: uI+BFfJ2SYXmUQCf5W64Wxb9A4Be2xErsV3D+sMqZBs=
 - Initial release: BLUETTI cloud OAuth login, device discovery/selection, and read-only telemetry polling for the Elite 30 V2.
 - Added verified Elite 30 V2 telemetry from a real `deviceStates` payload: battery discharge/charge time remaining, AC/DC output and ECO status, and working mode.
 
-Older entries are kept in [CHANGELOG_OLD.md](https://github.com/Percy2Live/ioBroker.bluetti/blob/main/CHANGELOG_OLD.md).
-
-[Older changelogs can be found there](https://github.com/Percy2Live/ioBroker.bluetti/blob/main/CHANGELOG_OLD.md)
+Older entries are kept in CHANGELOG_OLD.md.
 
 ## License
 
-MIT License
+MIT License — see the [LICENSE](https://github.com/Percy2Live/ioBroker.bluetti/blob/main/LICENSE) file for the full license text.
 
-Copyright (c) 2026 Percy2Live
+Copyright (c) 2026 Percy2Live <iobroker@own-automation.com>

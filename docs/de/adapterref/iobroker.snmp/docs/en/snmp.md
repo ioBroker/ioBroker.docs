@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.snmp/docs/en/snmp.md
 title: SNMP-Adapterinformationen
-hash: cLFiJbhXxj2TWJvVHjklYlA9BzgXN7cUf2IdAF8cXJQ=
+hash: vUu9l3Ou7xXZXaAxF6eH0I1DfJE/WIa8Oi9QWWhbu1I=
 ---
 # SNMP-Adapterinformationen
 
@@ -46,14 +46,14 @@ Falls einige OIDs nicht immer verfügbar sind, sollten Sie das optionale Flag se
 
 Das Format bestimmt, wie der gelesene Wert gespeichert wird und damit auch den Typ des ioBroker-Zustands:
 
-| Format          | Bundeslandart   | Wert                                                                                                  |
-| --------------- | --------------- | ----------------------------------------------------------------------------------------------------- |
-| Zeichenkette    | Zeichenkette    | der Wert als Text                                                                                     |
-| Nummer          | Nummer          | der numerische Wert; nicht-numerische Daten setzen die Qualität auf 0x01.                             |
-| Boolescher Wert | boolescher Wert | false für 0 bzw. einen leeren Wert, true andernfalls                                                  |
-| JSON            | Zeichenkette    | `{"type":"<type>","data":<value>}` sodass Skripte den Wert zusammen mit seinem Typ erhalten.          |
+| Format          | Bundeslandart   | Wert                                                                                                   |
+| --------------- | --------------- | ------------------------------------------------------------------------------------------------------ |
+| Zeichenkette    | Zeichenkette    | der Wert als Text                                                                                      |
+| Nummer          | Nummer          | der numerische Wert; nicht-numerische Daten setzen die Qualität auf 0x01.                              |
+| Boolescher Wert | boolescher Wert | false für 0 bzw. einen leeren Wert, true andernfalls                                                   |
+| JSON            | Zeichenkette    | `{"type":"<type>","data":<value>}` sodass Skripte den Wert zusammen mit seinem Typ erhalten.           |
 | Hex-Dump        | Zeichenkette    | die Bytes des Wertes als `76 01 04 00 27 10` Die Art und Weise, wie ein MIB-Browser Binärdaten anzeigt |
-| Automatisch     | gemischt        | Der Typ entspricht dem SNMP-Typ des Wertes.                                                           |
+| Automatisch     | gemischt        | Der Typ entspricht dem SNMP-Typ des Wertes.                                                            |
 
 **Ein Hex-Dump** ist für die Binärdaten gedacht, die manche Geräte als Antwort liefern – beispielsweise Wartungszähler eines Druckers. Ein solcher OctetString liest sich wie folgt: `vy'swz'tx{'u` Bei allen anderen Formaten ist dies nicht möglich, während der Hex-Dump die Verwendbarkeit erhält: Die Paare werden durch Leerzeichen getrennt, sodass `val.split(' ')` Ein Skript gibt die Bytes aus. Es funktioniert für OctetString, Opaque und Counter64 und gibt eine Ganzzahl als ihre eigene hexadezimale Darstellung wieder (10000 wird zu 10000). `27 10` Die Anfrage wird für eine OID oder eine IP-Adresse abgelehnt, da diese keine eigenen Bytes enthalten. Eine beschreibbare OID liefert einen Hex-Dump zurück, mit oder ohne Leerzeichen und mit oder ohne vorangestelltes Zeichen. `0x` Die
 
@@ -126,7 +126,7 @@ Dieser Tab enthält SNMP V3-Autorisierungsinformationen.
 | ------------------------- | ------- | ---------------------------------- | ---------------------------------------------------- |
 | Name (ID)                 | Text    | ID der Autorisierungsdaten         | Die Auth-Id muss auf den Tab-Geräten übereinstimmen. |
 | Sicherheitsstufe          | Auswahl | gewünschte Sicherheitsmethode      | Siehe Artikelbeschreibung                            |
-| Benutzername              | Text    | Benutzername zur Authentifizierung |                                                      |
+| Passwort                  | Text    | Benutzername zur Authentifizierung |                                                      |
 | Verfahren                 | Auswahl | Passwort-Hashing-Methode           | md5, sha, sha224, sha256, sha384 oder sha512         |
 | Autorisierungsschlüssel   | Text    | Passwort zur Authentifizierung     |                                                      |
 | Verschlüsselung           | Auswahl | Verschlüsselungsmethode            | des, aes, aes256b oder aes256r                       |
@@ -177,11 +177,11 @@ Eine Trap-Nachricht funktioniert in die andere Richtung: Das Gerät sendet sie s
 | Fallen empfangen                               | boolescher Wert | Öffne einen UDP-Socket und lausche auf Traps und Informs.                | Ohne ihn fragt der Adapter nur ab                                                                    |
 | Hafen                                          | Nummer          | UDP-Port, auf dem gelauscht werden soll                                  | Geräte senden an Port 162; unter Linux kann ein Port unter 1024 nur vom Root-Benutzer belegt werden. |
 | Bindungsadresse                                | Text            | Adresse dieses Hosts, auf dem zugehört werden soll                       | Empty hört auf jeder Schnittstelle zu.                                                               |
-| IPv6 verwenden                                 | boolescher Wert | Lauschen Sie auf IPv6 statt auf IPv4                                     | Ein IPv4-Absender wird weiterhin erkannt, die Zuordnung `::ffff:` wird entfernt                       |
+| IPv6 verwenden                                 | boolescher Wert | Lauschen Sie auf IPv6 statt auf IPv4                                     | Ein IPv4-Absender wird weiterhin erkannt, die Zuordnung `::ffff:` wird entfernt                      |
 | Gemeinschaft                                   | Text            | Eine Community-Falle von SNMP v1 oder v2c muss mit sich führen           | Eine Falle mit einer anderen Community wird abgelehnt und protokolliert.                             |
 | Autorisierungs-ID (SNMP v3)                    | Text            | ID eines Autorisierungssets, dessen Benutzer Traps senden darf           | Leer, wenn keine SNMP v3-Traps erwartet werden.                                                      |
 | Akzeptiere jede Falle, ohne sie zu überprüfen. | boolescher Wert | Weder die Community noch der SNMP v3-Benutzer wird überprüft.            | Zur Einrichtung – jeder, der den Hafen erreicht, kann dann in die Staaten schreiben.                 |
-| Akzeptieren Sie auch Fallen unbekannter Geräte | boolescher Wert | Verarbeite einen Trap, dessen Absender nicht als Gerät konfiguriert ist. | Eine solche Falle erreicht nur `info.trap.*`                                                          |
+| Akzeptieren Sie auch Fallen unbekannter Geräte | boolescher Wert | Verarbeite einen Trap, dessen Absender nicht als Gerät konfiguriert ist. | Eine solche Falle erreicht nur `info.trap.*`                                                         |
 
 Eine Trap-Nachricht nennt kein Gerät, sie trifft einfach ein – die Absenderadresse bestimmt, zu welchem Gerät sie gehört. Traps von nicht konfigurierten Geräteadressen werden verworfen, es sei denn, die letzte Option ist aktiviert. Eine SNMPv1-Trap meldet zusätzlich die Adresse des zugehörigen Agenten. Diese wird verwendet, wenn der Absender selbst kein konfiguriertes Gerät ist – dies ermöglicht die Funktion eines Relays.
 
@@ -201,8 +201,8 @@ Hier legen Sie einige allgemeine Optionen fest.
 | Kompatibilitätsmodus                                        | boolescher Wert | Wenn diese Option aktiviert ist, basieren die Datenpunktnamen auf der IP-Adresse. | Hinweis: Veraltet – nicht mehr verwenden. Diese Option funktioniert nicht mit IPv6-Adressen. Wird möglicherweise in zukünftigen Versionen entfernt. |
 | Die Sitzung darf bei einem Fehler nicht geschlossen werden. | boolescher Wert | Schließen und öffnen Sie die Lesesitzung eines Geräts nicht im Fehlerfall neu.    | Versuchen Sie Folgendes, wenn ein Gerät nach einer einzelnen fehlgeschlagenen Anfrage nicht mehr antwortet.                                         |
 | MIB-Namen verwenden                                         | boolescher Wert | Das OID-Feld akzeptiert symbolische MIB-Namen, und die Objekt-IDs folgen der MIB. | Siehe unten. HINWEIS: Durch Aktivieren dieser Option werden die Objekt-IDs vorhandener OIDs geändert.                                               |
-| Rohzustände hinzufügen                                      | boolescher Wert | einen zusätzlichen Zustand erstellen `<OID-name>-raw` pro OID                      | Die Variable \`varbind\` wird als JSON-Datei verwendet, um alle Formate abzudecken, die von den oben genannten Formaten nicht unterstützt werden.   |
-| Füge Typenzustände hinzu                                    | boolescher Wert | einen zusätzlichen Zustand erstellen `<OID-name>-type` pro OID                     | der SNMP-Typ, mit dem das Gerät geantwortet hat, z.B. `OctetString`                                                                                  |
+| Rohzustände hinzufügen                                      | boolescher Wert | einen zusätzlichen Zustand erstellen `<OID-name>-raw` pro OID                     | Die Variable \`varbind\` wird als JSON-Datei verwendet, um alle Formate abzudecken, die von den oben genannten Formaten nicht unterstützt werden.   |
+| Füge Typenzustände hinzu                                    | boolescher Wert | einen zusätzlichen Zustand erstellen `<OID-name>-type` pro OID                    | der SNMP-Typ, mit dem das Gerät geantwortet hat, z.B. `OctetString`                                                                                 |
 | Alle SNMP-Anfragen und -Antworten protokollieren            | boolescher Wert | Jede Anfrage und jede Antwort wird als JSON in das Protokoll geschrieben.         | Bei einem Supportfall wächst das Protokoll mit jeder Abfrage; schalten Sie es anschließend ab.                                                      |
 
 Die Option „Paketgröße“ kann verwendet werden, um die Anzahl der in einer Anfrage abgefragten OIDs zu reduzieren. Je nach Zielgerät kann die Anzahl der mit einer Anfrage abgefragten OIDs begrenzt sein. In diesem Fall antwortet das Gerät möglicherweise mit dem Fehler „TOOBIG“. Versuchen Sie in diesem Fall, den Wert für die Option „Paketgröße“ zu verringern.
@@ -226,16 +226,17 @@ Achtung: Durch Aktivieren dieser Option ändern sich die Status-IDs aller OIDs, 
 
 Für jedes aktive Gerät erstellt der Adapter ein Geräteobjekt, einen Ordner. `info` mit dem Status dieses Geräts und einem Status pro aktiver OID der ihm zugewiesenen OID-Gruppe:
 
-| Ausweis                           | Typ             | Rolle                | Bedeutung                                                                           |
-| --------------------------------- | --------------- | -------------------- | ----------------------------------------------------------------------------------- |
-| `snmp.<instance>.info.connection` | boolescher Wert | Indikator verbunden  | wahr, solange mindestens ein Gerät antwortet                                        |
-| `<device>`                        | Gerät           | -                    | `common.statusStates` verweist auf die beiden unten stehenden Zustände              |
-| `<device>.info.online`            | boolescher Wert | Indikator.Erreichbar | wahr, solange das Gerät antwortet                                                   |
-| `<device>.info.error`             | boolescher Wert | Indikatorfehler      | Nach einem Fehler wahr, nach dem nächsten erfolgreichen Lesevorgang wieder falsch.  |
-| `<device>.info.error_text`        | Zeichenkette    | Text                 | die Meldung des letzten Fehlers                                                     |
-| `<device>.<OID-name>`             | siehe Format    | siehe unten          | Der Wert wird gelesen; Punkte im OID-Namen werden zu Ordnern                        |
-| `<device>.<OID-name>-type`        | Zeichenkette    | Text                 | SNMP-Typ des Wertes, nur mit der Option _"Typ hinzufügen" Zustände_                 |
-| `<device>.<OID-name>-raw`         | Zeichenkette    | json                 | Die Varbind-Funktion, wie sie ankam, nur mit der Option, _Rohzustände hinzuzufügen_ |
+| Ausweis                           | Typ             | Rolle                         | Bedeutung                                                                           |
+| --------------------------------- | --------------- | ----------------------------- | ----------------------------------------------------------------------------------- |
+| `snmp.<instance>.info.connection` | boolescher Wert | Indikator verbunden           | wahr, solange mindestens ein Gerät antwortet                                        |
+| `<device>`                        | Gerät           | -                             | `common.statusStates` verweist auf die beiden unten stehenden Zustände              |
+| `<device>.info.online`            | boolescher Wert | Indikator.Erreichbar          | wahr, solange das Gerät antwortet                                                   |
+| `<device>.info.unreachable`       | boolescher Wert | indicator.maintenance.unreach | immer der invertierte Wert von `info.online`                                        |
+| `<device>.info.error`             | boolescher Wert | Indikatorfehler               | Nach einem Fehler wahr, nach dem nächsten erfolgreichen Lesevorgang wieder falsch.  |
+| `<device>.info.error_text`        | Zeichenkette    | Text                          | die Meldung des letzten Fehlers                                                     |
+| `<device>.<OID-name>`             | siehe Format    | siehe unten                   | Der Wert wird gelesen; Punkte im OID-Namen werden zu Ordnern                        |
+| `<device>.<OID-name>-type`        | Zeichenkette    | Text                          | SNMP-Typ des Wertes, nur mit der Option _"Typ hinzufügen" Zustände_                 |
+| `<device>.<OID-name>-raw`         | Zeichenkette    | json                          | Die Varbind-Funktion, wie sie ankam, nur mit der Option, _Rohzustände hinzuzufügen_ |
 
 `<device>` ist der Name des Geräts; im Kompatibilitätsmodus ist es die IP-Adresse mit `_` anstatt `.` Diese IDs werden von Skripten und Diagrammen verwendet und ändern sich daher nicht – mit einer Ausnahme: die oben genannte Option _„MIB-Namensdokumente verwenden“_ .
 
@@ -250,16 +251,16 @@ Die Rolle des Wertzustands richtet sich nach seinem Typ, sodass eine Visualisier
 
 Mit aktiviertem Trap-Empfänger erhält jedes Gerät vier weitere Zustände, und der gleiche Satz existiert auch einmal unten. `info` die letzte Falle eines jeden Absenders halten:
 
-| Ausweis                                     | Typ          | Rolle | Bedeutung                                                                             |
-| ------------------------------------------- | ------------ | ----- | ------------------------------------------------------------------------------------- |
-| `<device>.trap.oid`                         | Zeichenkette | Text  | numerischer Wert der letzten Falle                                                    |
-| `<device>.trap.name`                        | Zeichenkette | Text  | das Symbol, das eine MIB ihr zuweist, die numerische OID, falls keine MIB sie abdeckt |
-| `<device>.trap.json`                        | Zeichenkette | json  | die gesamte Falle mit all ihren Varbinds, siehe unten                                 |
-| `<device>.trap.count`                       | Nummer       | Wert  | Traps, die seit dem Start der Instanz von diesem Gerät empfangen wurden               |
-| `info.trap.address`                         | Zeichenkette | Text  | Adresse, von der die letzte Falle kam                                                 |
-| `info.trap.oid` /`.name` /`.json` /`.count` |              |       | Gleiches gilt für die letzte Falle eines beliebigen Absenders.                        |
+| Ausweis                                        | Typ          | Rolle | Bedeutung                                                                             |
+| ---------------------------------------------- | ------------ | ----- | ------------------------------------------------------------------------------------- |
+| `<device>.trap.oid`                            | Zeichenkette | Text  | numerischer Wert der letzten Falle                                                    |
+| `<device>.trap.name`                           | Zeichenkette | Text  | das Symbol, das eine MIB ihr zuweist, die numerische OID, falls keine MIB sie abdeckt |
+| `<device>.trap.json`                           | Zeichenkette | json  | die gesamte Falle mit all ihren Varbinds, siehe unten                                 |
+| `<device>.trap.count`                          | Nummer       | Wert  | Traps, die seit dem Start der Instanz von diesem Gerät empfangen wurden               |
+| `info.trap.address`                            | Zeichenkette | Text  | Adresse, von der die letzte Falle kam                                                 |
+| `info.trap.oid` / `.name` / `.json` / `.count` |              |       | Gleiches gilt für die letzte Falle eines beliebigen Absenders.                        |
 
-**Abonnieren `count` ** Auf eine Falle reagieren: Das ändert sich mit jeder einzelnen Falle, während `oid` Und `name` Der Zustand bleibt gleich, wenn sich ein Gerät wiederholt. Die anderen drei Zustände sind bereits geschrieben, wenn `count` Änderungen.
+**Abonnieren Sie `count` **, um auf eine Falle zu reagieren: Er ändert sich bei jeder einzelnen Falle, während `oid` und `name` gleich bleiben, wenn sich ein Gerät wiederholt. Die anderen drei Zustände sind bereits geschrieben, wenn sich `count` ändert.
 
 Die JSON-Datei enthält alle vom Trap gemeldeten Daten:
 

@@ -50,6 +50,16 @@ the ioBroker system language, so the screenshots are German.
 - **condition for color 1 progress [>] / color 1 progress** and the same pair for
   color 2 – the condition is a **percentage**, not the state value.
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: 4 px ring, value in the middle.
+- **Thin** – ring at 2 px.
+- **Bold** – ring at 10 px.
+- **From the top** – the ring fills clockwise from the top.
+- **Ring only** – no value in the middle.
+
+The preview shows 40 % of the range while the datapoint has no value.
+
 ## Design style
 
 The **Classic** (left) and **Material 3** (right) style side by side, see

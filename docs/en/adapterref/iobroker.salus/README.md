@@ -23,7 +23,7 @@ Communicates **100% locally** with the Salus Gateway via encrypted local HTTP AP
   - **Operating Mode / Hold Type** (`level.mode.thermostat`: Auto/Schedule, Permanent Hold, Standby/Off)
   - Keypad **Lock** status and control (`switch.lock`)
   - **Battery level** (for wireless battery thermostats)
-  - **Online/Reachable status** (`indicator.reachable`)
+  - **Online/Reachable status** (`indicator.reachable` & `indicator.maintenance.unreach`)
 - **Underfloor Heating Wiring Centers (it600WC / KL08RF / KL04RF):**
   - Online status and RF connection metrics (RSSI / LQI)
   - Fault & error code reporting (`ErrorCodeWC_d`)
@@ -70,6 +70,7 @@ In the ioBroker Admin panel for the `salus` instance:
 | `holdType` | number | `level.mode.thermostat` | R/W | - | 0 = Schedule, 2 = Permanent Hold, 7 = Off |
 | `locked` | boolean | `switch.lock` | R/W | - | Keypad lock active / toggle |
 | `online` | boolean | `indicator.reachable` | R | - | Zigbee online status of the thermostat |
+| `unreachable` | boolean | `indicator.maintenance.unreach` | R | - | Inverted online status (`true` when unreachable) |
 | `battery` | number | `value.battery` | R | % | Battery level (battery-operated models) |
 | `model` | string | `info.model` | R | - | Model identifier (e.g. `SQ610`) |
 | `firmware` | string | `info.firmware` | R | - | Installed firmware version |
@@ -79,6 +80,7 @@ In the ioBroker Admin panel for the `salus` instance:
 | State | Type | Role | R/W | Description |
 |---|---|---|---|---|
 | `online` | boolean | `indicator.reachable` | R | Reachable status |
+| `unreachable` | boolean | `indicator.maintenance.unreach` | R | Inverted online status (`true` when unreachable) |
 | `errorCode` | string | `info.status` | R | Hardware error code (`0000` = normal) |
 | `hasError` | boolean | `indicator.alarm` | R | `true` if any hardware error is detected |
 | `rssi` | number | `value.rssi` | R | Last message signal strength (dBm) |
@@ -95,6 +97,10 @@ Because this adapter follows official ioBroker roles:
 ---
 
 ## Changelog
+
+### 0.1.10 (2026-12-16)
+* (2K-Darkness) Add `unreachable` states (`indicator.maintenance.unreach`) for thermostats, wiring centers, and gateway
+* (2K-Darkness) Update `@iobroker/testing` dependency, migrate `.npmignore` to `package.json` `files`, and add ESLint configuration
 
 ### 0.1.9 (2026-11-14)
 * (2K-Darkness) Prune old news entries and remove unpublished 0.1.7 for repository builder compliance

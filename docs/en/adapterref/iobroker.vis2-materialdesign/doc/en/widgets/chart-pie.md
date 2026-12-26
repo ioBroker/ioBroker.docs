@@ -60,6 +60,15 @@ not need `valueText`.
 - Tooltip minimum and maximum decimals format only automatically generated values. A custom `tooltipText` replaces that output.
 - Legend and chart share the available space. For many segments, use a top or bottom legend with a wider widget.
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: full pie with values on the slices.
+- **Doughnut** – a ring with a hole in the middle.
+- **Thin ring** – a narrow ring around a large hole.
+- **Legend** – names in a legend beside the pie, no values on the slices.
+
+While no data row has a value, the preview shows four sample rooms.
+
 ## Design style
 
 The **Classic** (left) and **Material 3** (right) style side by side, see

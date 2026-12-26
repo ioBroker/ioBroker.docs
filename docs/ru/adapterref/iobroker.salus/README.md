@@ -3,102 +3,113 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.salus/README.md
 title: ioBroker.salus
-hash: FR7UYd0eGV1uX8OkbWuWNevKgboqGf7rwR7SsjJsC3Y=
+hash: hugbLumQfAPORHooI+MBzzEXNxcLM+qegyA1w6gFTho=
 ---
 ![Логотип](../../../en/adapterref/iobroker.salus/admin/salus.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.salus.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.salus.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.salus.svg)
 ![Тестирование и выпуск](https://github.com/2K-Darkness/ioBroker.salus/workflows/Test%20and%20Release/badge.svg)
 ![Лицензия](https://img.shields.io/badge/license-MIT-blue.svg)
 
-# IoBroker.salus
-**Адаптер ioBroker для [Salus Controls](https://salus-controls.com/) Smart Home & iT600 для теплых полов (FBH) с универсальным шлюзом (UGE600 / UG600 / UG800).**
+# ioBroker.salus
 
-Взаимодействует **на 100% локально** с Salus Gateway через зашифрованный локальный HTTP API (AES-256-CBC), не завися от облачных сервисов.
+**Адаптер ioBroker для систем Smart Home и напольного отопления (FBH) [Salus Controls](https://salus-controls.com/) iT600 с универсальным шлюзом (UGE600 / UG600 / UG800).**
+
+Осуществляет **100% локальное** взаимодействие с шлюзом Salus через зашифрованный локальный HTTP API (AES-256-CBC) без использования облачных сервисов.
 
 ---
 
-## Возможности
-- **Локальная связь:** Подключение к облаку не требуется. Прямое взаимодействие со шлюзом Salus Gateway в локальной сети.
+## Функции
+
+- **Локальная связь:** подключение к облаку не требуется. Прямое взаимодействие с шлюзом Salus в локальной сети.
 - **Поддержка термостатов (SQ610, SQ610RF, TS600, HTRP-RF и др.):**
-- Актуальная **текущая температура** (`value.temperature`)
-- Установите **Target Temperature** (`level.temperature`) с точностью 0,5 °C
-- Показание **относительной влажности** (`value.humidity`)
-- **Индикатор активного нагрева** (`indicator.working`)
-- **Режим работы / Тип удержания** (`level.mode.thermostat`: Auto/Schedule, Постоянное удержание, Ожидание/Выключено)
-- Состояние и управление **блокировкой клавиатуры** (`switch.lock`)
-- **Уровень заряда батареи** (для беспроводных термостатов с батарейным питанием)
-- **Статус Online/Reachable** (`indicator.reachable`)
-- **Распределительные коллекторы для теплого пола (it600WC / KL08RF / KL04RF):**
-- Статус онлайн и метрики RF-соединения (RSSI / LQI)
-- Отчеты о неисправностях и кодах ошибок (`ErrorCodeWC_d`)
-- **Метрики шлюза:**
-- MAC-адрес LAN шлюза, модель, версия прошивки и состояние подключения.
-- **Современный интерфейс:** встроенная адаптивная панель настроек `jsonConfig.json` для ioBroker Admin.
+  - Текущая **температура** в реальном времени (`value.temperature`)
+  - Установка **целевой температуры** (`level.temperature`) с точностью 0,5 °C
+  - Показания относительной **влажности** (`value.humidity`)
+  - Индикатор **активности отопления** (`indicator.working`)
+  - **Режим работы / тип удержания** (`level.mode.thermostat`: Auto/Schedule, Permanent Hold, Standby/Off)
+  - Состояние и управление **блокировкой** клавиатуры (`switch.lock`)
+  - **Уровень заряда батареи** (для беспроводных термостатов с батареей)
+  - **Статус «В сети» / доступности** (`indicator.reachable` и `indicator.maintenance.unreach`)
+- **Распределительные центры напольного отопления (it600WC / KL08RF / KL04RF):**
+  - Статус «В сети» и показатели радиосвязи (RSSI / LQI)
+  - Отображение кодов неисправностей и ошибок (`ErrorCodeWC_d`)
+- **Показатели шлюза:**
+  - MAC-адрес LAN шлюза, модель, версия прошивки и состояние подключения.
+- **Современный интерфейс:** встроенная адаптивная панель настроек `jsonConfig.json` в ioBroker Admin.
 
 ---
 
-## Предварительные требования и настройка шлюза
-1. **Локальный режим Wi-Fi:**
+## Требования и настройка шлюза
 
-Убедитесь, что режим Local Wi-Fi Mode активен на шлюзе:
-
-- Откройте приложение Salus Smart Home.
-- Нажмите на свой Gateway -> Settings (значок шестерёнки).
-- Убедитесь, что **"Disable Local WiFi Mode"** установлено в ** `No` **.
+1. **Режим локальной Wi-Fi сети:**
+   Убедитесь, что режим локальной Wi-Fi сети включен на шлюзе:
+   - Откройте приложение Salus Smart Home.
+   - Нажмите на ваш шлюз -> Настройки (значок шестеренки).
+   - Убедитесь, что параметр **«Disable Local WiFi Mode»** установлен в значение ** `No` **.
 2. **Фиксированный IP-адрес:**
-
-Назначьте фиксированный IP-адрес или DHCP-резервирование для вашего Salus Gateway в роутере.
+   Назначьте шлюзу Salus фиксированный IP-адрес или резервирование DHCP в вашем роутере.
 
 ---
 
 ## Конфигурация
-В панели администрирования ioBroker для экземпляра `salus`:
 
-| Поле | Описание | По умолчанию |
-|---|---|---|
-| **IP-адрес шлюза** | Локальный IP-адрес вашего UGE600 (например, `192.168.0.28`) | Обязательно |
-| **Интервал опроса** | Время в секундах между опросами состояния (минимум: 10, рекомендуется: 30) | `30` |
-| **Интервал опроса** | Время в секундах между опросами состояния (минимум: 10, рекомендуемое: 30) | `30` |
+В панели ioBroker Admin для экземпляра `salus`:
+
+| Поле                | Описание                                                                                                                                                                             | По умолчанию       |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
+| **IP-адрес шлюза**  | Локальный IP-адрес вашего UGE600 (например, `192.168.0.28`)                                                                                                                          | Необходимый        |
+| **EUID шлюза**      | EUID вашего шлюза. В режиме локальной Wi-Fi сети обычно это `0000000000000000`. Если это не работает, введите 16-символьный шестнадцатеричный код, указанный на наклейке под шлюзом. | `0000000000000000` |
+| **Интервал опроса** | Интервал опроса состояния в секундах (минимум: 10, рекомендуется: 30)                                                                                                                | `30`               |
 
 ---
 
 ## Объекты состояний
+
 ### Термостаты (`salus.0.thermostats.<uniId>.*`)
-| Состояние | Тип | Роль | R/W | Единица измерения | Описание |
-|---|---|---|---|---|---|
-| `currentTemperature` | number | `value.temperature` | R | °C | Текущая температура в помещении |
-| `humidity` | число | `value.humidity` | R | % | Относительная влажность в помещении |
-| `heating` | boolean | `indicator.working` | R | - | `true` когда контур отопления активен |
-| `holdType` | число | `level.mode.thermostat` | R/W | - | 0 = Расписание, 2 = Постоянное удержание, 7 = Выкл |
-| `locked` | boolean | `switch.lock` | R/W | - | Блокировка клавиатуры активна / переключение |
-| `online` | boolean | `indicator.reachable` | R | - | Статус подключения термостата по Zigbee |
-| `battery` | число | `value.battery` | R | % | Уровень заряда батареи (для моделей с батарейным питанием) |
-| `model` | string | `info.model` | R | - | Идентификатор модели (например, `SQ610`) |
-| `firmware` | string | `info.firmware` | R | - | Установленная версия прошивки |
-| `firmware` | string | `info.firmware` | R | - | Установленная версия прошивки |
+
+| Состояние            | Тип        | Роль                            | Р/В | Единица | Описание                                                 |
+| -------------------- | ---------- | ------------------------------- | --- | ------- | -------------------------------------------------------- |
+| `currentTemperature` | число      | `value.temperature`             | Р   | °С      | Текущая температура в помещении                          |
+| `targetTemperature`  | число      | `level.temperature`             | Р/В | °С      | Целевая температура отопления (5,0 – 35,0 °C)            |
+| `humidity`           | число      | `value.humidity`                | Р   | %       | Относительная влажность в помещении                      |
+| `heating`            | логический | `indicator.working`             | Р   | -       | `true`, когда контур отопления активен                   |
+| `holdType`           | число      | `level.mode.thermostat`         | Р/В | -       | 0 = расписание, 2 = постоянное удержание, 7 = выключено  |
+| `locked`             | логический | `switch.lock`                   | Р/В | -       | Блокировка клавиатуры: активна / переключение            |
+| `online`             | логический | `indicator.reachable`           | Р   | -       | Статус Zigbee «В сети» для термостата                    |
+| `unreachable`        | логический | `indicator.maintenance.unreach` | Р   | -       | Инвертированный статус «В сети» (`true`, если нет связи) |
+| `battery`            | число      | `value.battery`                 | Р   | %       | Уровень заряда батареи (для моделей с батареей)          |
+| `model`              | нить       | `info.model`                    | Р   | -       | Идентификатор модели (например, `SQ610`)                 |
+| `firmware`           | нить       | `info.firmware`                 | Р   | -       | Установленная версия прошивки                            |
 
 ### Распределительные центры (`salus.0.wiringCenters.<uniId>.*`)
-| Состояние | Тип | Роль | R/W | Описание |
-|---|---|---|---|---|
-| `online` | boolean | `indicator.reachable` | R | Статус доступности |
-| `hasError` | boolean | `indicator.alarm` | R | `true` если обнаружена любая аппаратная ошибка |
-| `rssi` | number | `value.rssi` | R | Уровень сигнала последнего полученного сообщения (dBm) |
-| `rssi` | number | `value.rssi` | R | Уровень сигнала последнего сообщения (дБм) |
+
+| Состояние     | Тип        | Роль                            | Р/В | Описание                                                 |
+| ------------- | ---------- | ------------------------------- | --- | -------------------------------------------------------- |
+| `online`      | логический | `indicator.reachable`           | Р   | Статус доступности                                       |
+| `unreachable` | логический | `indicator.maintenance.unreach` | Р   | Инвертированный статус «В сети» (`true`, если нет связи) |
+| `errorCode`   | нить       | `info.status`                   | Р   | Код аппаратной ошибки (`0000` = норма)                   |
+| `hasError`    | логический | `indicator.alarm`               | Р   | `true`, если обнаружена любая аппаратная ошибка          |
+| `rssi`        | число      | `value.rssi`                    | Р   | Уровень сигнала последнего сообщения (дБм)               |
 
 ---
 
 ## Интеграция с умным домом (HomeKit, Lovelace, Alexa)
-Потому что этот адаптер следует официальным ролям ioBroker:
 
-- **Apple HomeKit (Yahka):** Сопоставьте `currentTemperature` с `CurrentTemperature`, `targetTemperature` с `TargetTemperature`, а `heating` с `CurrentHeatingCoolingState`.
-- **ioBroker.lovelace:** Автоматически определяет термостаты как сущности Climate.
-- **ioBroker.iot (Alexa / Google Assistant):** Присвойте `targetTemperature` и `currentTemperature` напрямую.
+Поскольку этот адаптер следует официальным ролям ioBroker:
+
+- **Apple HomeKit (Yahka):** сопоставьте `currentTemperature` с `CurrentTemperature`, `targetTemperature` с `TargetTemperature` и `heating` с `CurrentHeatingCoolingState`.
+- **ioBroker.lovelace:** автоматически определяет термостаты как объекты климат-контроля.
+- **ioBroker.iot (Alexa / Google Assistant):** назначьте `targetTemperature` и `currentTemperature` напрямую.
 
 ---
 
 ## Changelog
+
+### 0.1.10 (2026-12-16)
+* (2K-Darkness) Add `unreachable` states (`indicator.maintenance.unreach`) for thermostats, wiring centers, and gateway
+* (2K-Darkness) Update `@iobroker/testing` dependency, migrate `.npmignore` to `package.json` `files`, and add ESLint configuration
 
 ### 0.1.9 (2026-11-14)
 * (2K-Darkness) Prune old news entries and remove unpublished 0.1.7 for repository builder compliance

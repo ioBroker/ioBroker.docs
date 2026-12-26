@@ -306,6 +306,7 @@ start/stop the instance manually from the Admin UI instead.
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (@M1kad0) Fixed `players.<id>.elapsedTime` jumping between values and staying above `duration` after a track change: a player that plays a queue of Music Assistant now takes its position from that queue (counted from the start of the current item) instead of the position the player reports itself
 * (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
 
 ### 0.3.0 (2026-11-17)

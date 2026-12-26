@@ -4,17 +4,17 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.harvia-fenix/README_de.md
 title: ioBroker.harvia-fenix
-hash: S0DXBR+qEX7lxoX1mQ2XyDONRKjHMZusBcAKWbjKEyE=
+hash: +/JVsX6e7rEQj8YRUPOyJMBn4QkiqLgjaWlRje48VsU=
 ---
 ![Downloads](https://img.shields.io/npm/dm/iobroker.harvia-fenix.svg)
-![node](https://img.shields.io/node/v/iobroker.harvia-fenix.svg)
+![Node](https://img.shields.io/node/v/iobroker.harvia-fenix.svg)
 ![Lizenz](https://img.shields.io/npm/l/iobroker.harvia-fenix.svg)
 ![GitHub-Issues](https://img.shields.io/github/issues/meistermopper/ioBroker.harvia-fenix.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/harvia-fenix-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/harvia-fenix-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/harvia-fenix-stable.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/harvia-fenix/svg-badge.svg)
 ![NPM](https://nodei.co/npm/iobroker.harvia-fenix.png?downloads=true)
-![Testen und Release](https://github.com/meistermopper/ioBroker.harvia-fenix/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/meistermopper/ioBroker.harvia-fenix/workflows/Test%20and%20Release/badge.svg)
 
 <p align="center">
   <img src="admin/fenix.png" alt="Logo" width="200" />
@@ -40,6 +40,9 @@ Für weitere Informationen über Harvia und deren Saunasteuerungen besuchen Sie 
 ---
 
 ## Installation
+
+> \[!IMPORTANT]
+> Dieser Adapter kann nicht direkt über GitHub installiert werden. Bitte installieren Sie ihn über die offiziellen ioBroker-Repositories (Stable / Latest) oder npm.
 
 Der Adapter ist im offiziellen ioBroker-Repository verfügbar. Du kannst ihn direkt über die ioBroker Admin-Weboberfläche installieren.
 
@@ -265,6 +268,10 @@ _Hinweis: Diese Zustände werden automatisch aktiviert `false` zurückgesetzt, w
 
 ### **IN BEARBEITUNG**
 
+- (meistermopper) nogit-Flag in io-package.json und Installationshinweis in README ergänzt
+- (meistermopper) protobufjs Override auf ^7.6.6 aktualisiert (Dependabot #99)
+- (meistermopper) @iobroker/dev-server auf 0.9.2 aktualisiert, patch-ps-tree entfernt
+- (meistermopper) macos-latest CI-Runner temporär deaktiviert (linux/win32)
 - (meistermopper) Workflow-Concurrency an Repochecker angepasst (W3009, #110)
 
 ### 1.3.0 (2026-12-10)

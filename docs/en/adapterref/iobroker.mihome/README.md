@@ -165,6 +165,14 @@ The following list does not claim to be complete:
 -->
 
 ## Changelog
+### 2.0.5 (2026-12-15)
+* (@GermanBluefox) Fixed issues reported by the repository checker: admin >= 7.6.20 is required now
+* (@GermanBluefox) Added state 'unreachable' with role 'indicator.maintenance.unreach' for gateways (#314)
+* (@GermanBluefox) Fixed the crash (`EADDRINUSE`) when the instance settings are opened: the gateway search of the key table runs only once, even with several rows, and the port is no longer taken as text (`9898` + 1 became `98981`)
+
+### 2.0.4 (2026-12-13)
+* (@GermanBluefox) Corrected roles of battery states to `value.battery` (#316)
+
 ### 2.0.3 (2026-12-05)
 * (@GermanBluefox) The used UDP port is reported to js-controller 8, which warns when a port is used twice
 
@@ -174,17 +182,6 @@ The following list does not claim to be complete:
 
 ### 2.0.1 (2026-10-08)
 * (@GermanBluefox) Updated packages
-
-### 2.0.0 (2026-09-10)
-* (@GermanBluefox) The adapter was refactored to TypeScript and the configuration was migrated to JsonConfig
-* (@GermanBluefox) __Breaking:__ Node.js >= 22, js-controller >= 6.0.11 and admin >= 7 are required now
-* (@GermanBluefox) The reports of the curtain are no longer written into a `state` object that does not exist
-* (@GermanBluefox) Fixed the `open`, `close` and `stop` states of the curtain: the reported status was never evaluated
-
-### 1.4.0 (2022-03-10)
-* (drtsb) Added two new aqara devices and some missing icons
-* (VLGorskij) fixed the error messages for some states
-* (Apollon77) Catch some errors reported by Sentry and users
 
 ## License
 The MIT License (MIT)

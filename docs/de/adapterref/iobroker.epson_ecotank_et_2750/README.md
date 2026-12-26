@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.epson_ecotank_et_2750/README.md
 title: ioBroker.epson_ecotank_et_2750
-hash: jPtaNA6EKvWyOxy9jK/GU68ShGaL+wPxaDC8dtKxgl8=
+hash: rnrPJmAjTCToes23uawHlDpac7vdOnRjQYmOFptrH6U=
 ---
 ![Logo](../../../en/adapterref/iobroker.epson_ecotank_et_2750/admin/epson_ecotank_et_2750.png)
 
@@ -17,12 +17,15 @@ hash: jPtaNA6EKvWyOxy9jK/GU68ShGaL+wPxaDC8dtKxgl8=
 
 ## EPSON EcoTank ET-2750-Adapter für ioBroker
 
-Dieser Adapter liest den Tankfüllstand und weitere Informationen vom [EPSON EcoTank ET-2750](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-2750) aus und speichert sie in ioBroker.
+Dieser Adapter liest den Tankfüllstand und weitere Informationen von vielen Epson-EcoTank-Druckern sowie anderen Modellen aus, die dieselbe WebUI besitzen. Die Nutzung erfolgt auf eigene Gefahr.
 
-[Der EPSON EcoTank ET-4750](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-4750) wird ebenfalls unterstützt (getestet von [Homoran](https://forum.iobroker.net/user/homoran) ).\
-&#x20;[Der EPSON EcoTank ET-3750](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-3750) wird ebenfalls unterstützt (getestet von [christofkac](https://github.com/christofkac) ).\
-&#x20;[Der EPSON EcoTank ET-2721](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-2721) wird ebenfalls unterstützt (getestet von [mikepiko](https://github.com/mikepiko) ).\
-&#x20;[EPSON WORKFORCE WF-3620DWF](https://www.epson.de/products/printers/inkjet-printers/for-home/workforce-wf-3620dwf) wird ebenfalls unterstützt (getestet von [HReimann](https://github.com/HReimann) ).
+Getestet:
+[EPSON EcoTank ET-2721](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-2721) wird ebenfalls unterstützt (getestet von [mikepiko](https://github.com/mikepiko))\
+[EPSON EcoTank ET-2750](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-2750) ist das Modell, für das dieser Adapter entwickelt wurde\
+[EPSON EcoTank ET-3750](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-3750) wird ebenfalls unterstützt (getestet von [christofkac](https://github.com/christofkac))\
+[EPSON EcoTank ET-4750](https://www.epson.de/products/printers/inkjet-printers/for-home/ecotank-et-4750) wird ebenfalls unterstützt (getestet von [Homoran](https://forum.iobroker.net/user/homoran))\
+[EPSON EcoTank ET-5150](https://www.epson.de/de_DE/produkte/drucker/inkjet/consumer/ecotank-et-5150-din-a4-multifunktions-wlan-tintentankdrucker/p/31050) wird ebenfalls unterstützt (getestet von [NorthLight-EWR](https://github.com/NorthLight-EWR))\
+[EPSON WORKFORCE WF-3620DWF](https://www.epson.de/products/printers/inkjet-printers/for-home/workforce-wf-3620dwf) wird ebenfalls unterstützt (getestet von [HReimann](https://github.com/HReimann))
 
 ## Credits
 
@@ -35,15 +38,22 @@ Idealerweise verwenden Sie hierfür GitHub-Issues. Die beste Methode hierfür is
 ## Konfiguration
 
 1. Erstellen Sie eine neue Instanz des Adapters.
-2. Geben Sie die URL/IP-Adresse und den Port des EPSON EcoTank ET-2750 ein.
+2. Geben Sie die URL/IP-Adresse und den Port des EPSON-Druckers ein.
 3. Konfigurieren Sie die Synchronisierungszeit (Standard: 10 Minuten).
 4. Einstellungen speichern
 
 ## Changelog
 
+### **WORK IN PROGRESS**
+- (copilot) Adapter requires node.js >= 22.19.0 now
+- (NorthLight-EWR) Support for printers that redirect to https with a self-signed certificate (e.g. EPSON EcoTank ET-5150)
+- (NorthLight-EWR) New state inks.waste: fill level of the maintenance box (if shown by the printer)
+- (NorthLight-EWR) New channel counters: additional page counters from the usage page (if shown by the printer, German and English labels)
+- (NorthLight-EWR) Updated (README.md) to reflect multiple models and not just one
+
 <!--
-	Placeholder for the next version (at the beginning of the line):
-	### **WORK IN PROGRESS**
+        Placeholder for the next version (at the beginning of the line):
+        ### **WORK IN PROGRESS**
 -->
 ### 1.1.0 (2026-03-06)
 - (iobroker-bot) Adapter requires node.js >= 20 now.
@@ -69,8 +79,6 @@ Idealerweise verwenden Sie hierfür GitHub-Issues. Die beste Methode hierfür is
 -   (o0Shojo0o) fix name for Workforce 3620
 -   (o0Shojo0o) fix firmware for Workforce 3620
 
-[Older changelogs can be found there](https://github.com/iobroker-community-adapters/ioBroker.epson_ecotank_et_2750/blob/master/CHANGELOG_OLD.md)
-
 ## License
 
 The MIT License (MIT)
@@ -95,6 +103,5 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
 
 \*Dank an pix und rr0v1 für die Vorlage

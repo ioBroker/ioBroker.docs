@@ -9,6 +9,9 @@
 
 **Tests:** ![Test and Release](https://github.com/Schimi1983/ioBroker.jellyfin/workflows/Test%20and%20Release/badge.svg)
 
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Schimi1983)
+[![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
+
 **🇩🇪 Deutsche Anleitung: [docs/de/README.md](https://github.com/Schimi1983/ioBroker.jellyfin/blob/main/docs/de/README.md)**
 
 See in ioBroker what is playing on your [Jellyfin](https://jellyfin.org) apps and control them: pause the film when the doorbell rings, dim the lights when a film starts, start your music playlist from a wall panel or show the cover in your visualization.
@@ -218,6 +221,10 @@ Visible in the instance settings with the expert mode switched on: update interv
 
 </details>
 
+## Disclaimer
+
+Jellyfin is a free software project. This adapter is not affiliated with or endorsed by the Jellyfin project. The Jellyfin logo is © the Jellyfin contributors ([jellyfin-ux](https://github.com/jellyfin/jellyfin-ux)), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## Support
 
 The adapter is free and stays free. If it is useful to you and you want to say thanks, you can support the development:
@@ -226,10 +233,6 @@ The adapter is free and stays free. If it is useful to you and you want to say t
 [![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
 
 Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.jellyfin/issues) help just as much.
-
-## Disclaimer
-
-Jellyfin is a free software project. This adapter is not affiliated with or endorsed by the Jellyfin project. The Jellyfin logo is © the Jellyfin contributors ([jellyfin-ux](https://github.com/jellyfin/jellyfin-ux)), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Changelog
 

@@ -88,6 +88,10 @@ Es ist ratsam das log anzuschauen, sofern nicht aussagekräftig oder zu wenig In
 
 - new IKEA lamp commands issue #625
 
+### 2.6.4 (npm)
+
+- (reloxx13) enhancement for logging from API
+
 ### 2.6.3 (npm)
 
 - (reloxx13) Existing FRITZ!Box passwords are moved to encrypted storage at the first enabled startup. The instance restarts once. If you set a new password in Admin before the first startup, that password takes precedence. When downgrading to a version without encrypted password support, re-enter the password in the older version's configuration.

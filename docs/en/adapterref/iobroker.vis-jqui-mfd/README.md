@@ -45,6 +45,9 @@ are licensed under [CC BY-SA 3.0 DE](http://creativecommons.org/licenses/by-sa/3
     ### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Updated release-script packages and removed deprecated licenses attribute (#95)
+
 ### 1.2.0 (2026-12-02)
 * (@GermanBluefox) All widgets were ported to vis-2 as React widgets, without jQuery and jQuery UI dialogs
 * (@GermanBluefox) Added documentation for every vis-2 widget with screenshots (English and German)

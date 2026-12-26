@@ -3,11 +3,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.telegrammenu2/README.md
 title: ioBroker.telegrammenu2
-hash: zmqJrYzY0CesXCmqfeNiofUjU3yx4DU1bcOjAEq6bjE=
+hash: +TkZvJ9mCVV6o6wYL67nVAFQ0muEU9lmQeSuZMfskDc=
 ---
 ![Логотип](../../../en/adapterref/iobroker.telegrammenu2/admin/telegrammenu2.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.telegrammenu2.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.telegrammenu2.svg)
 ![Лицензия: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 # ioBroker.telegrammenu2
@@ -51,7 +51,7 @@ hash: zmqJrYzY0CesXCmqfeNiofUjU3yx4DU1bcOjAEq6bjE=
 
 ## Глобальные настройки
 
-Некоторые настройки действуют на уровне всего адаптера и хранятся в виде обычных полей в меню ** `main` ** (том, в котором находится `menuKey: "main"`). Задавайте их в разделе "Global settings" этого узла в редакторе:
+Некоторые настройки применяются ко всему адаптеру и хранятся в виде простых полей в узле меню ** `main` ** (тот, в котором есть `menuKey: "main"`). Чтобы задать их, используйте раздел «Global settings» в этом узле редактора.
 
 | Поле                             | По умолчанию                      | Эффект                                                                                                                              |
 | -------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
@@ -132,7 +132,7 @@ Telegram ⇄ ioBroker.telegram ⇄ telegrammenu2 (this adapter) ⇄ your scripts
 3. Добавьте узел **Menu** , подключите к нему несколько кнопок **Toggle** / **Command** и нажмите **"Сохранить в ioBroker"** .
 4. Отправьте сообщение своему боту с помощью `/start`.
 
-Видеть `registryExample.json` Чтобы посмотреть пример (кнопка погоды с шаблоном сообщения, подменю с элементами управления, привязанными к точкам данных, и значок, зависящий от статуса), импортируйте его с помощью кнопки «Импорт JSON» в редакторе и попробуйте.
+Пример того, как это выглядит на практике, см. в `registryExample.json`: кнопка прогноза погоды с шаблоном сообщения, подменю с элементами управления, привязанными к точкам данных, и значок, зависящий от статуса. Чтобы попробовать его, импортируйте пример через кнопку «Import» в редакторе, а затем сохраните.
 
 Подменю — доступно через главное меню, в конце которого находится комбинированная кнопка «Назад»/«Главное меню»:
 
@@ -168,6 +168,11 @@ onMessage('TG:WEATHER:SHOW', (data, callback) => {
 Исходный код редактора находится в `src-admin`. `npm run build` встраивает это в `admin/custom`.
 
 ## Changelog
+
+### 0.4.0
+- New: choice button, JSON import in the editor, automatic menu keys, option to keep back/main buttons at the bottom
+- Changed: simpler editor (short hints, advanced section, one number range, permission inheritance)
+- Fixed: placeholders with hyphen or umlaut in datapoint ids
 
 ### 0.3.2
 - Removed: instance field in the editor (the adapter is a singleton)

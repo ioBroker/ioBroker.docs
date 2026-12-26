@@ -68,6 +68,16 @@ color scheme and global widget settings.
 - Per-dataset tooltip text replaces the automatically generated label.
 - Horizontal presentation functionally swaps X and Y axes: X contains values, Y contains categories.
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: vertical bars with values and grid lines.
+- **Horizontal** – bars from left to right, room for long labels.
+- **Slim bars** – bars at 40 % of their slot.
+- **Without grid** – no grid lines behind the bars.
+- **Without values** – only the bars, no numbers on them.
+
+While no data row has a value, the preview shows a sample week.
+
 ## Design style
 
 The **Classic** (left) and **Material 3** (right) style side by side, see

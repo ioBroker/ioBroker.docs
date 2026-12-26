@@ -650,6 +650,17 @@ example.
 -->
 ### **WORK IN PROGRESS**
 
+### 1.0.2 (2026-12-21)
+
+- Fixed the adapter hanging permanently if the server dropped an HTTP
+  connection in the middle of a response. Depending on the moment, this
+  could keep the adapter from ever connecting after a start, stop the
+  session cookie renewal, or freeze the Dashboard until a restart.
+- Updated dependencies, including `@iobroker/testing` to 6.3.6 and
+  security fixes in transitive packages.
+- The Dependabot auto-merge workflow now uses the `pull_request` trigger
+  instead of `pull_request_target`.
+
 ### 1.0.1 (2026-09-19)
 
 - `registrationTimeoutSec` and `reconnectDelaySec` are now clamped in
@@ -712,28 +723,6 @@ example.
   [dashboard states](#dashboard-states) for the full behavior,
   including the manual refresh button and the object-deletion behavior
   when disabling the feature or reducing the number of incidents to show.
-
-### 0.7.38 (2026-08-27)
-
-- Fixed a race condition where a routes update (`io.routes`) or TTS
-  announcement (`io.playtts`) arriving while an incident was being
-  finalized could still repopulate `einsatz.json.current`,
-  `einsatz.json.routen` and `einsatz.routenGesamt` for the already
-  finished incident. The 0.7.37 guard checked a flag that was only
-  cleared at the very end of the finalization, leaving a window open
-  across several `await` points.
-- Fixed lost entries in `debug.monitorAudit`: the log was written with an
-  unsynchronized read-modify-write, so two entries created within
-  milliseconds of each other (e.g. `connect_called` followed by
-  `emit_WAIP`) could overwrite one another. Writes are now serialized.
-- Fixed configuration values falling back to the minimum instead of the
-  default when a numeric admin field is left empty - an empty zoom field
-  produced zoom 1 (the whole world map) instead of the configured
-  default, and an empty width field produced 100px instead of 600px.
-- Added a unit test suite (`npm run test:unit`, 75 tests) covering the
-  geo normalization, the keyword decoder/table, the monitor matching and
-  the state-definition consistency. `npm test` now runs it alongside the
-  package tests.
 
 Older entries have been moved to CHANGELOG_OLD.md.
 

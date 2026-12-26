@@ -64,6 +64,9 @@ The API knowledge is based on the open-source work on **ha-waipu** (Home Assista
 - No liability for damage or outages
 
 ## Changelog
+### 0.1.39
+- "Connection is closed" during shutdown is now logged as debug only (no error on unload)
+
 ### 0.1.38
 - Object dump i18n completed (all recommended languages)
 - CI: skip re-publish on existing npm version; id-token:write for npm trusted publishing (provenance)

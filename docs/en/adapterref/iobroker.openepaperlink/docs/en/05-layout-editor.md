@@ -1,5 +1,5 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.openepaperlink/README.md":{"title":{"en":"ioBroker.openepaperlink"},"content":"en/adapterref/iobroker.openepaperlink/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/README.md":{"title":{"en":"OpenEPaperLink adapter: user guide"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md":{"title":{"en":"Requirements"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md"},"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md":{"title":{"en":"Installation"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md"},"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md":{"title":{"en":"Instance and access points"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md"},"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md":{"title":{"en":"Tags"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md"},"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md":{"title":{"en":"Layout editor and library"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md"},"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md":{"title":{"en":"Images"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md"},"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md":{"title":{"en":"AI picture"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md"},"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md":{"title":{"en":"States"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md"},"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md":{"title":{"en":"Monitoring"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md"},"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md":{"title":{"en":"Script interface"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md"},"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md":{"title":{"en":"Sentry and privacy"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md"},"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md":{"title":{"en":"Troubleshooting"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.openepaperlink/README.md":{"title":{"en":"ioBroker.openepaperlink"},"content":"en/adapterref/iobroker.openepaperlink/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/README.md":{"title":{"en":"OpenEPaperLink adapter: user guide"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/README.md"},"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md":{"title":{"en":"Requirements"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/01-requirements.md"},"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md":{"title":{"en":"Installation"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/02-installation.md"},"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md":{"title":{"en":"Instance and access points"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md"},"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md":{"title":{"en":"Tags"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/04-tags.md"},"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md":{"title":{"en":"Layout editor and library"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md"},"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md":{"title":{"en":"Images"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/06-images.md"},"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md":{"title":{"en":"AI picture"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md"},"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md":{"title":{"en":"States"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/08-states.md"},"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md":{"title":{"en":"Monitoring"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/09-monitoring.md"},"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md":{"title":{"en":"Script interface"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md"},"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md":{"title":{"en":"Sentry and privacy"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/11-sentry-and-privacy.md"},"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md":{"title":{"en":"Troubleshooting"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md"},"en/adapterref/iobroker.openepaperlink/docs/en/13-examples.md":{"title":{"en":"Examples"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/13-examples.md"},"en/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md":{"title":{"en":"Buttons and LED"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md"},"en/adapterref/iobroker.openepaperlink/docs/en/15-pages.md":{"title":{"en":"Pages"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/15-pages.md"},"en/adapterref/iobroker.openepaperlink/docs/en/16-notice-blockly-image.md":{"title":{"en":"Notice, Blockly and tag image"},"content":"en/adapterref/iobroker.openepaperlink/docs/en/16-notice-blockly-image.md"}}}
 ---
 # Layout editor and library
 
@@ -62,11 +62,28 @@ state field directly, and a Chart has one per series. In a Text, **Insert data p
 state is missing or has no value, the element shows the fallback text and the adapter writes a hint into `content.warning`
 of the tag.
 
+### Time since
+
+If a value shows a point in time (time stamp in milliseconds, date text, "Updated" or "Changed"), the format **Time since** turns it
+into a text in the system language. From version 0.9.0:
+
+| Choice | Display |
+|---|---|
+| **In days** | today, yesterday, 3 days ago; changes at midnight |
+| **In hours** | 5 hours ago, below one hour the time of day |
+| **In hours on the first day, then in days** | both, one after the other |
+
+The languages are those of the [template texts](#language-of-the-template-texts), otherwise English. With the trigger "On change" the
+adapter draws the tag again as soon as the text changes, respecting minimum interval, quiet time and daily limit. Versions up to
+0.8.0 show the date instead.
+
 ### Colour by condition and visibility
 
 - **Colour by condition** and **Colour by own value** colour an element depending on the value, for example red above a
   threshold.
 - **Visible if** shows an element only when the conditions are met ("All of (and)" or "Any of (or)").
+- **Days since** compares the calendar days since a point in time, for example "Days since >= 7" for "not done for a week".
+  Versions up to 0.8.0 compare the time stamp itself there; the condition is then mostly true.
 
 ## Test values, live values and target tag
 
@@ -114,8 +131,8 @@ After an image transfer, the adapter compares the preview of the AP with its own
   **Pixel fonts**. With firmware 3.01 or later they go as JSON: the adapter creates a VLW file for every size (10 to
   40 px) and uploads it after a confirmation question. If these files are missing on an AP of the tag, the layout goes as
   an image. Larger pixel fonts (up to 80 px) always go as an image. Below 10 px, the TrueType font draws the text.
-- **Symbol fonts:** symbols need their symbol font on the AP for the JSON transfer: `oepl-mdi.ttf` (Material Design
-  Icons) or `weathericons.ttf` (Weather Icons) (upload in the editor or under **Fonts and space**). Without it, the adapter draws simple symbols as shapes, or the
+- **Symbol fonts:** symbols need their symbol font on the AP for the JSON transfer: `oepl-mdi.ttf` and `oepl-mdi-2.ttf`
+  (Material Design Icons, the second one since 0.7.0) or `weathericons.ttf` (Weather Icons) (upload in the editor or under **Fonts and space**). Without it, the adapter draws simple symbols as shapes, or the
   layout goes as an image.
 - The text layout follows the firmware of the drawing AP (TinyTTF from firmware 2.95), in the preview and on both
   transfers.
@@ -134,10 +151,49 @@ own values.
 
 ![Dialog "Template from the library"](../../docs/images/en/library.png)
 
-**From library** opens 15 ready-made layouts, each in 296x128 and 384x168: general building blocks (date, value with
-trend, 2 and 4 fields, fill level, chart, notice), complete examples (Water level, Plant care, Greeting with reminder,
-Quote of the day, Doors and windows, Device status, Now playing) and the AI weather picture with temperature. **Copy to my
-layouts** creates a copy. Then you choose your own states, in the editor or as parameters in the tag dialog.
+**From library** opens 29 ready-made layouts: general building blocks (date, value with trend, 2 and 4 fields, fill
+level, chart, notice), complete examples (Water level, Plant care, Greeting with reminder, Quote of the day, Doors and
+windows, Device status, Now playing), [Acknowledge](/#/docs/adapterref/iobroker.openepaperlink/docs/en/14-buttons-and-led.md#template-acknowledge) for tags with a button, the AI weather picture with temperature and templates for the
+[examples](/#/docs/adapterref/iobroker.openepaperlink/docs/en/13-examples.md) with scripts (Meal plan, Shopping list Bring and Alexa, Pinboard, Waste and appointments,
+Weather of the day, Countdown, Solar power, Heating by room, Ventilation hint, Battery watch, Grill thermometer,
+Server status). They come in all 44 sizes of the OpenEPaperLink tags.
+
+- **Size first:** When a target tag is selected in the editor, its size is shown at the top with the hint "Size of the
+  selected tag", and the list shows the templates in this size. Without a tag you choose the size yourself ("Choose the
+  size of your tag"): first the sizes of your own tags, then all OpenEPaperLink sizes with the number of tag types.
+- **Mounting:** If the tag hangs turned by 90°, choose "Turned by 90°". The list then shows templates with width and height
+  swapped, and the copy fits this tag. Whether it is turned clockwise or counterclockwise, you set in the
+  [tag dialog](/#/docs/adapterref/iobroker.openepaperlink/docs/en/04-tags.md#mount-a-tag-turned). Square tags do not have this field.
+- Small tags show less (shorter labels, fewer parts), large tags use the space with larger text.
+- A template that does not fit a size is greyed out with "Not available in this size".
+- **Sizes outside the list** (own or new tag types) are offered from 128x64: long side at least 128, short side at least
+  64 pixels, with the hint "Size not in the tested list". Smaller tags get no template.
+- **Copy to my layouts** creates a copy. Then you choose your own states, in the editor or as parameters in the tag
+  dialog. A copy is a layout of its own: an update of the adapter changes at most the language of the template texts, see
+  below.
+
+![Templates for a 296x128 tag mounted turned by 90°](../../docs/images/en/library-turned.png)
+
+### Language of the template texts
+
+Titles, labels and example texts of the templates come in the system language of ioBroker: English, German, Spanish, French,
+Italian, Dutch, Polish and Portuguese. With Russian, Ukrainian, Chinese and any other language they stay English: the fonts
+of the templates lack these characters.
+
+- **Existing copies** are changed once at the first start after the update to 0.9, and later when the system language
+  changes. The adapter changes only texts that are still exactly as it set them. Texts you edited, size, position, font and
+  states stay. The log names every changed text.
+- If a translated text does not fit its width, the adapter takes a shorter wording or leaves the old text.
+- The adapter does not change your own and imported layouts. Exception: a copy of a template that was imported before the
+  update is recognized at the first start like your own copy.
+- **Keep English:** checkbox **Keep the texts of the library templates in English** in the
+  [instance settings](/#/docs/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md#tab-connection). It also changes translated texts back.
+
+**Colour Accent:** "Doors and windows" shows open contacts in the colour **Accent**: red on tags with red, yellow on tags
+with yellow, black otherwise. Accent can be chosen in every colour field of the editor. Adapter versions up to 0.6.1 do not know Accent:
+they send such a layout as an image and draw Accent black.
+
+![Templates in several sizes, Doors and windows with red and with yellow](../../docs/images/library-sizes.png)
 
 ![Templates of the library in 296x128 with example values](../../docs/images/library.png)
 

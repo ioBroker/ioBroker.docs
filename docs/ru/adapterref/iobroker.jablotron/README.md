@@ -3,15 +3,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.jablotron/README.md
 title: ioBroker.jablotron
-hash: CMEXxYFY39TNcpk5hAf2rg27S6rLlofTltTIvwOPegs=
+hash: EyRykWj1P+s+1w1zvtfLAs4s23xZ8NKhF8Mg4vKBV1g=
 ---
 ![Логотип](../../../en/adapterref/iobroker.jablotron/admin/jablotron.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.jablotron.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.jablotron.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.jablotron.svg)
 ![Количество установок](https://iobroker.live/badges/jablotron-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/jablotron-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.jablotron.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/jablotron-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.jablotron.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/DEV2DEV-DE/ioBroker.jablotron/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.jablotron
@@ -41,12 +41,6 @@ hash: CMEXxYFY39TNcpk5hAf2rg27S6rLlofTltTIvwOPegs=
 
 <https://www.jablotron.com/de/katalog-produktu/alarme/jablotron-100/>
 
-## Важное уведомление
-
-### Версия 0.0.5
-
-Изменен способ хранения конфиденциальных данных в конфигурации экземпляра. Вам необходимо повторно ввести пароль в настройках экземпляра, если вы уже использовали более старую версию < 0.0.5.
-
 ## Ссылки
 
 - <https://github.com/ioBroker/AdapterRequests/issues/755>
@@ -56,52 +50,20 @@ hash: CMEXxYFY39TNcpk5hAf2rg27S6rLlofTltTIvwOPegs=
 - <https://github.com/kukulich/home-assistant-jablotron100>
 
 ## Changelog
-### 0.1.8 (2026-01-20)
-* New release including dependabot fixes
+### 0.1.13 (2026-12-22)
+* Fixed required node version
 
-### 0.1.7 (2026-01-06)
-* Fixed check & bot errors
+### 0.1.12 (2026-12-22)
+* Downgrade dependency for node
+
+### 0.1.11 (2026-12-22)
+* Cleaning up
+
+### 0.1.10 (2026-12-22)
+* Updated test-matrix
+
+### 0.1.9 (2026-12-22)
 * Dependencies updated
-* Removed deprecated async functions
-
-### 0.1.6 (2025-03-10)
-* Dependencies updated
-
-### 0.1.5 (2024-12-04)
-* Update to ESlint 9
-
-### 0.1.4 (2024-11-06)
-* Updated dependencies
-
-### 0.1.3 (2024-01-31)
-* Catch EAI_AGAIN
-* Automatic refresh of session-id
-* Changed headers to prevent caching
-* Catch other HTTP errors
-
-### 0.1.0 (2023-12-10)
-* Fixed issue with restarts due to timeouts
-
-### 0.0.7 (2023-12-08)
-* Fixed wrong structure in readme
-
-### 0.0.5 (2023-12-06)
-* Fixed typo
-* Encrypt sensitive data in instance config
-* Add min and max for poll interval
-* Removed unused code
-* Do not create static states in code
-
-### 0.0.4 (2023-12-03)
-* Fixed wrong state type for data type 'object'
-
-### 0.0.3 (2023-12-03)
-* Implemented improvements mentioned in review
-
-### 0.0.2 (2023-11-30)
-* Provide an appropriate role for any state
-* Readme extended
-* Output 'thermoDevices' in debug log
 
 ## License
 MIT License

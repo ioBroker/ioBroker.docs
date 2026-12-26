@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.movieswipe/README.md
 title: ioBroker.movieswipe
-hash: sboR74zHzxMyOn8Ax4qut5jfuXBMGW+4dKeDds9OoZU=
+hash: sHpYom+OV6EY+8MjcMYgKp+AabPt8s9NI6sUCf3Gd8M=
 ---
 ![Logo](../../../en/adapterref/iobroker.movieswipe/admin/movieswipe.png)
 
@@ -12,7 +12,7 @@ hash: sboR74zHzxMyOn8Ax4qut5jfuXBMGW+4dKeDds9OoZU=
 ![Downloads](https://img.shields.io/npm/dm/iobroker.movieswipe.svg)
 ![Lizenz](https://img.shields.io/github/license/sadam6752-tech/ioBroker.movieswipe.svg)
 ![NPM](https://nodei.co/npm/iobroker.movieswipe.png?downloads=true)
-![Testen und Release](https://github.com/sadam6752-tech/ioBroker.movieswipe/actions/workflows/test-and-release.yml/badge.svg)
+![Testen und Veröffentlichen](https://github.com/sadam6752-tech/ioBroker.movieswipe/actions/workflows/test-and-release.yml/badge.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/movieswipe-installed.svg)
 
 # ioBroker.movieswipe
@@ -128,6 +128,7 @@ Nach einer Synchronisation wird `sync.reloadApp` auf `true` gesetzt. In der App 
 - `sync.foundMovies` - Anzahl der Filme in der aktuellen Synchronisation
 - `sync.newMovies` - Anzahl der neu zur Datenbank hinzugefügten Filme
 - `sync.totalMovies` - Filme insgesamt in der Datenbank
+- `sync.totalMoviesPoiskkino` / `sync.totalMoviesTmdb` - Filme in der Datenbank jeder Quelle (0 für eine Datenbank, die nicht geführt wird)
 
 ## KI-Agenten
 
@@ -278,20 +279,22 @@ Jedes Backup ist ein eigenes Verzeichnis namens `movieswipe-auto-<date and time>
 
 ### sync.\*
 
-| Zustand                  | Typ             | R/W | Beschreibung                                                                                     |
-| ------------------------ | --------------- | --- | ------------------------------------------------------------------------------------------------ |
-| `sync.start`             | boolescher Wert | W   | Auslöser zum Starten der Synchronisation (nur Schaltfläche)                                      |
-| `sync.stop`              | boolescher Wert | W   | Auslöser zum Stoppen der Synchronisation (nur Schaltfläche)                                      |
-| `sync.status`            | Zeichenkette    | R   | Aktueller Status (idle/running/error/completed)                                                  |
-| `sync.progress`          | Nummer          | R   | Fortschritt in Prozent (0-100)                                                                   |
-| `sync.currentStep`       | Zeichenkette    | R   | Aktueller Synchronisationsschritt                                                                |
-| `sync.totalMovies`       | Nummer          | R   | Filme insgesamt in der Datenbank                                                                 |
-| `sync.newMovies`         | Nummer          | R   | Neue Filme bei der letzten Synchronisation hinzugefügt                                           |
-| `sync.requestsUsed`      | Nummer          | R   | Verbrauchte API-Anfragen                                                                         |
-| `sync.requestsRemaining` | Nummer          | R   | Heute verbleibende API-Anfragen                                                                  |
-| `sync.lastSync`          | Zeichenkette    | R   | Zeitstempel der letzten Synchronisation (ISO 8601)                                               |
-| `sync.error`             | Zeichenkette    | R   | Fehlermeldung (falls vorhanden)                                                                  |
-| `sync.reloadApp`         | boolescher Wert | R   | `true` nach einer Synchronisation: Die App lädt die neue Datenbank mit **Katalog aktualisieren** |
+| Zustand                     | Typ             | R/W | Beschreibung                                                                                     |
+| --------------------------- | --------------- | --- | ------------------------------------------------------------------------------------------------ |
+| `sync.start`                | boolescher Wert | W   | Auslöser zum Starten der Synchronisation (nur Schaltfläche)                                      |
+| `sync.stop`                 | boolescher Wert | W   | Auslöser zum Stoppen der Synchronisation (nur Schaltfläche)                                      |
+| `sync.status`               | Zeichenkette    | R   | Aktueller Status (idle/running/error/completed)                                                  |
+| `sync.progress`             | Nummer          | R   | Fortschritt in Prozent (0-100)                                                                   |
+| `sync.currentStep`          | Zeichenkette    | R   | Aktueller Synchronisationsschritt                                                                |
+| `sync.totalMovies`          | Nummer          | R   | Filme insgesamt in der Datenbank                                                                 |
+| `sync.totalMoviesPoiskkino` | Nummer          | R   | Filme in der PoiskKino-Datenbank                                                                 |
+| `sync.totalMoviesTmdb`      | Nummer          | R   | Filme in der TMDB-Datenbank (Hauptsprache)                                                       |
+| `sync.newMovies`            | Nummer          | R   | Neue Filme bei der letzten Synchronisation hinzugefügt                                           |
+| `sync.requestsUsed`         | Nummer          | R   | Verbrauchte API-Anfragen                                                                         |
+| `sync.requestsRemaining`    | Nummer          | R   | Heute verbleibende API-Anfragen                                                                  |
+| `sync.lastSync`             | Zeichenkette    | R   | Zeitstempel der letzten Synchronisation (ISO 8601)                                               |
+| `sync.error`                | Zeichenkette    | R   | Fehlermeldung (falls vorhanden)                                                                  |
+| `sync.reloadApp`            | boolescher Wert | R   | `true` nach einer Synchronisation: Die App lädt die neue Datenbank mit **Katalog aktualisieren** |
 
 ### server.\*
 
@@ -383,6 +386,9 @@ Jedes Backup ist ein eigenes Verzeichnis namens `movieswipe-auto-<date and time>
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.14.1
+- (sadam6752-tech) New states `sync.totalMoviesPoiskkino` and `sync.totalMoviesTmdb` count the movies of each database; `sync.totalMovies` still counts the chosen source. The README says the adapter is in the Latest repository
+
 ### 1.14.0
 - (sadam6752-tech) PoiskKino API keys are now issued at https://dashboard.poiskkino.dev: the settings and the README point there
 - (sadam6752-tech) Dependencies: protobufjs 7.6.6 in the lock file (a dependency of the development tools only)
@@ -402,9 +408,6 @@ Jedes Backup ist ein eigenes Verzeichnis namens `movieswipe-auto-<date and time>
 ### 1.13.3
 - (sadam6752-tech) Review fixes for the repository PR: the PoiskKino API keys (table in the tab PoiskKino) are stored encrypted with the system secret, as the admin does it for an encrypted table column; keys saved before are encrypted once at the next start, and the adapter restarts once. Needs admin 8.3.6 and js-controller 7.0.7 or newer (repository checker W5062)
 - (sadam6752-tech) The state `server.running` has the role `indicator.connected` instead of the deprecated `indicator.reachable`; existing objects are changed at start. The README lists `sync.totalMovies` and `sync.newMovies` once
-
-### 1.13.2
-- (sadam6752-tech) Settings, tab Backup (SFTP): the field of the server fingerprint has the same width on medium and large screens (repository checker E5509)
 
 Older changes are in CHANGELOG_OLD.md.
 

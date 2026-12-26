@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.amazon-kids/README.md
 title: ioBroker.amazon-kids
-hash: dyr4uRsOVZDCZymhsqAFhobLlO8jP9M9J943S1o/wes=
+hash: trQNo9V/zq756eWT8J0EkyVCw2ht2UW7oWLaBljxl+o=
 ---
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.amazon-kids.svg)
 ![Lizenz: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
@@ -80,7 +80,8 @@ Eingefügte Cookies werden nicht erneuert. Beendet Amazon die Sitzung, schreibt 
 | `children.<name>.today.goals.*`                                               | Tägliche Lernziele in Minuten pro Kategorie                                                                                                        |
 | `children.<name>.limits.bonusMinutes`                                         | Derzeit gewährte Bonuszeit                                                                                                                         |
 | `children.<name>.schedule.windowsToday`                                       | Neue Zeitfenster für diesen Wochentag schreiben, z. B. `06:00-07:30, 10:00-18:00`                                                                  |
-| `children.<name>.schedule.limitToday`                                         | Neues Gesamtlimit der Bildschirmzeit für diesen Wochentag schreiben                                                                                |
+| `children.<name>.schedule.limitToday`                                         | Gesamtbildschirmzeitlimit an diesem Wochentag. 0 = gesperrt mit dem Fenster 02:00-02:01, -1 = kein Limit; zeigt dieselben Werte an                 |
+| `children.<name>.schedule.limitTomorrow`                                      | Gesamtbildschirmzeitlimit für den nächsten Tag, beginnt mit dem Vorlagenwert, wird um Mitternacht gesetzt. 0 = gesperrt, -1 = kein Limit           |
 | `children.<name>.schedule.learnFirstToday`                                    | Schalter: Lernziele müssen an diesem Wochentag vor der Unterhaltung erreicht werden                                                                |
 | `children.<name>.schedule.limitEnabledToday`                                  | Schalter: Gesamtlimit der Bildschirmzeit an diesem Wochentag aktiv                                                                                 |
 | `children.<name>.schedule.goalAppToday`, `goalVideoToday`, `goalAudibleToday` | Neues tägliches Lernziel in Minuten für diesen Wochentag schreiben                                                                                 |
@@ -115,6 +116,8 @@ Ich ändere die Zeiten für einzelne Tage oft und möchte am nächsten Tag wiede
 
 Jede Nacht vergleicht der Adapter die Regeln bei Amazon mit der Vorlage und schreibt die Vorlage zurück, falls sie sich unterscheiden.
 
+Die Zeiten bleiben bei mir gleich, das Bildschirmzeitlimit ändert sich jedoch von Tag zu Tag. `schedule.limitTomorrow` zeigt das Limit des nächsten Tages aus der Vorlage an. Ich ändere es, wenn das Limit anders ist. 0 sperrt das Tablet für diesen Tag mit dem Fenster 02:00-02:01 und lässt das Limit unverändert, -1 schaltet das Limit aus. Um Mitternacht stellt der Adapter zuerst die Vorlage wieder her und setzt dann für den neuen Tag dieses Limit, sofern es vom Vorlagenwert abweicht (ohne Vorlage vom zuvor angezeigten Wert). Danach zeigt der Zustand wieder den Vorlagenwert des folgenden Tages an. Es funktioniert auch, wenn `schedule.restoreDaily` ausgeschaltet ist, dann stellt jedoch nichts das alte Limit zurück. Um einen Tag, der mit dem Fenster gesperrt ist, wieder freizugeben, stellen Sie die Vorlage wieder her.
+
 ## Einschränkungen
 
 - Die Anmeldung registriert ein App-Gerät namens "ioBroker Amazon Kids" im Amazon-Konto.
@@ -127,7 +130,15 @@ Jede Nacht vergleicht der Adapter die Regeln bei Amazon mit der Vorlage und schr
 
 ## Changelog
 
-### **WORK IN PROGRESS**
+### 0.1.4 (2026-12-20)
+
+- (backfisch88) New: `schedule.limitTomorrow` sets the screen time limit of the next day
+- (backfisch88) New: `schedule.limitToday` takes 0 (locked all day) and -1 (no limit)
+- (backfisch88) Fix: rejected commands start over with the login cookies, then renew the session
+- (backfisch88) Fix: a failing command no longer sets `info.connection` to false
+- (backfisch88) Fix: rejected or unchanged schedule values are acknowledged
+- (backfisch88) Fix: a failing error handling no longer stops polling
+- (backfisch88) Changed: smaller icon, `alexa-cookie2` limited to 5.0.x
 
 ### 0.1.3 (2026-11-27)
 

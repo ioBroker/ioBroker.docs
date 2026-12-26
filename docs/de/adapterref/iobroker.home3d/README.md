@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.home3d/README.md
 title: ioBroker.home3d
-hash: trS+xi/XQTsC6Oj//aEIHvjAYbATLPNQZWjVGzovdmo=
+hash: R+MTH8R7QT0syxapLOwJ9/4kFT++rH3N4sYHU+uXlSI=
 ---
 ![Logo](../../../en/adapterref/iobroker.home3d/admin/home3d.svg)
 
@@ -77,27 +77,41 @@ Eine geeignete Aktion oder eine andere Bildquelle muss separat eingerichtet werd
 [TypeScript-Helfer für Windows](/#/docs/adapterref/iobroker.home3d/tools/winctrl-capture/README.md) mit sichtbarer Bildschirmfreigabe und einem Tray-Menü mit. Ohne laufenden
 Helfer oder eine andere Screenshot-Quelle werden keine neuen Aufnahmen erstellt.
 
+## Bambu Lab X1C mit AMS
+
+Der X1C zeigt ein AMS mit vier Spulen oberhalb des Druckers. In dessen Geräte-Feldern blendet **AMS auf dem Drucker anzeigen** die Einheit aus oder ein, und **Filamentfarben auswählen** wählt eine Farbe für jede Spule aus oder setzt sie auf den Datenpunkt zurück. Manuelle Farben wirken sich nur auf die Visualisierung aus. Wählen Sie jeden AMS-Farbdatenpunkt einzeln aus, wenn Sie eine andere AMS-Einheit verwenden; die automatische Zuordnung verwendet `ams.ams.0.tray.0..3.tray_color` des ausgewählten Druckers. Die Auswahl des Bambulab `gcode_state` verbindet außerdem diese vier Farben und `ipcam.rtsp_url`. Bei einem bestehenden Drucker wählen Sie diese Datenpunkte in seinen Feldern aus oder wählen den Status-Datenpunkt erneut aus.
+
+Die Kamera-Schaltfläche öffnet den ausgewählten **Livestream-Datenpunkt**. RTSP/RTSPS benötigt einen externen Player wie VLC und einen auf diesem Gerät registrierten Protokollhandler. Für die Wiedergabe innerhalb der Seite geben Sie eine browserkompatible URL des Kamera-Servers an und wählen Browser-Player (zum Beispiel eine go2rtc-Player-Seite), Browser-Video oder MJPEG. Es gelten weiterhin die Unterstützung des Video-Codecs, die Regeln zu gemischten HTTPS-Inhalten und die Einbettungsberechtigungen des Kamera-Servers. Der Stream startet beim Klick und stoppt, wenn der Dialog geschlossen wird. Diese Funktion installiert keinen Kamera-Server.
+
 ## Changelog
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.19.0 (2026-12-19)
 
-### 0.10.0 (2026-12-03)
+- (bluefox) The first start creates the project also when the server reports the missing data.json in a form the page did not understand (socket.io sends it as an empty object): the page stopped with an error and saved nothing.
 
-- WinCtrl monitor: restart, three named action buttons, picture on the screen and a configurable screenshot request.
-- A running WinCtrl command blocks further commands and the automatic screenshot request.
-- Separate Windows helper with screen sharing, a local request connection and JPEG upload to ioBroker.
-- Bambu Lab X1C as 3D furniture with a live card and the datapoints of the Bambu Lab adapter.
-- Fun extras: Kuzya the little house spirit with walking, climbing and broom animations.
-- (bluefox) `home3d.0.show` reacts again after its description changed (the socket of web has no `extendObject`); names and descriptions of `show` and `places` in all 11 languages.
-- (bluefox) The detail dialog of a camera takes the whole width of the screen.
-- (bluefox) The texts of the page are there in all 11 languages of ioBroker (before: German, English and Russian).
-- (bluefox) An exported floor plan without a name is called `floor-plan` instead of `grundriss`.
+### 0.18.0 (2026-12-17)
 
-### 0.9.0 (2026-11-27)
+- (bluefox) A window whose contact reports closed is drawn closed, even if its tilt sensor or tilt angle sensor still reports tilted.
+- (bluefox) A click on a car no longer switches its "at home" datapoint (the car drove away when that datapoint was writable): it opens the car's menu, or without car datapoints its details.
 
-- (bluefox) Initial release
+### 0.17.0 (2026-12-17)
+
+- (bluefox) A connected device whose datapoint has since disappeared (e.g. renamed by its adapter) no longer blocks choosing datapoints for other devices ("Datapoint missing"); it shows as unavailable until it is connected again.
+- (bluefox) Media players in "Connect devices" take the volume from the channel of their play state (an Echo's player volume, not its speak volume) and prefer the next/previous track buttons over the seek buttons.
+
+### 0.16.0 (2026-12-16)
+
+- (bluefox) Car at the wallbox: the cable also follows the car's own datapoints "Cable plugged in" and "Charging" (set in the car's settings) while the wallbox reports nothing that is understood. The wallbox status now also understands a writable "cable plugged in" flag, a 0/1 or true/false named after the cable, and texts such as "eingesteckt" or "nicht eingesteckt".
+
+### 0.15.0 (2026-12-16)
+
+- Bambu Lab X1C: AMS with four live or manually coloured reels and selectable RTSP/browser livestream.
+- Printer card: configured printer name, print file, localized finishTime and a confirmed cancel-print action.
+- AMS slots show a colour dot and the live filament type instead of a hex colour code.
+- (bluefox) Choosing datapoints ("Geräte verbinden" and the datapoint of a field): the object tree shows the names and icons of devices, channels and folders as the object browser of ioBroker does (e.g. "Plug Wohnzimmer" instead of 000d6f0014bb5e33), the icons of the datapoints and adapters too, and whether each is a device, channel or folder, sorted by what it shows; the search also finds a datapoint by the name of its device or channel.
 
 Older changes are in CHANGELOG_OLD.md.
 

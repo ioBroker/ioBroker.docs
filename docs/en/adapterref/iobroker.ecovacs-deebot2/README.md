@@ -7,7 +7,7 @@ An ioBroker adapter for controlling multiple Ecovacs DEEBOT robots through one c
 
 ## Release status
 
-Version 0.10.107 has been tested by the project owner, including custom-area interaction and cleaning history. This does not establish compatibility with every model. Additional testers are welcome. The project is being prepared for public distribution; inclusion in the ioBroker Latest repository is not yet confirmed.
+The adapter has been included in the ioBroker Latest repository since December 9, 2026. The project owner uses DEEBOT 900 and T30 OMNI for hardware testing. Compatibility with every Ecovacs model is not guaranteed. Additional testers are welcome.
 
 ## Features
 
@@ -21,18 +21,40 @@ Version 0.10.107 has been tested by the project owner, including custom-area int
 - Combined live report and persistent cleaning history.
 - Model-dependent battery, consumables, cleaning statistics, device and station information, water warnings and other settings.
 - Ecovacs e-mail verification and session renewal after rejected authentication tokens.
+- Integration with the ioBroker Device Manager, including live device information and basic robot controls.
 
 Only data supplied by a model can be displayed. Station activity, cleaning phases and history may require additional validation on other models. Water warnings are status/error reports, not a measured tank percentage.
 
 ## Requirements and setup
 
-The current package requires Node.js 22 or later, js-controller 5.0.19 or later and Admin 6 or later. The prepared CI workflow targets Node.js 22 and 24.
+The current development version requires Node.js 22 or later, js-controller 6.0.11 or later and Admin 7.8.1 or later. The CI workflow targets Node.js 22, 24 and 26.
 
 Configure the Ecovacs account, two-letter country code and continent in the instance settings. If `auth.status` reports `verificationRequired`, enter the Ecovacs e-mail code in the adapter settings and save. Keep the configured or automatically derived client ID unchanged after verification.
 
 The adapter communicates through the Ecovacs cloud using an included, modified copy of the `ecovacs-deebot` 0.9.6-beta.12 protocol library. An internet connection and a working Ecovacs account are required.
 
 The release package contains compiled JavaScript. Direct GitHub installation is disabled with `common.nogit`; npm publication is required before ordinary installation through the ioBroker repositories.
+
+## ioBroker Device Manager
+
+The adapter integrates with the official ioBroker Device Manager using the Device Manager API v3.
+
+The integration provides:
+
+- An overview of the robots managed by each adapter instance.
+- Device name, manufacturer, model and device image when available.
+- Live connection status and battery level using existing ioBroker states.
+- Start, pause, resume, stop and return-to-station actions.
+- Action descriptions in all eleven supported ioBroker languages.
+- Unique device identification, including robots with identical names.
+
+The integration reuses the existing device management and command interfaces without introducing additional Ecovacs cloud requests for the device overview.
+
+Existing object trees, interactive maps, room controls and cleaning history remain available.
+
+The Device Manager integration has passed automated tests and hardware validation with DEEBOT 900 Series and T30 OMNI using ioBroker Admin 8.3.15. All five control actions, live battery and connection status, and device availability after adapter restart were successfully tested.
+
+Admin 7.8.1 is the declared minimum based on Device Manager API v3 compatibility. Earlier Admin v3 implementations have not been independently hardware-tested.
 
 ## Objects and maps
 
@@ -64,6 +86,45 @@ For reports, include the adapter version, robot model, cleaning mode, whether th
 Developer setup and testing instructions are available in [DEVELOPMENT.md](/#/docs/adapterref/iobroker.ecovacs-deebot2/DEVELOPMENT.md).
 
 ## Changelog
+
+### 0.10.127 (2026-12-13)
+
+- Remove legacy NODE_ENV-dependent vendor debug logging.
+- Remove uncontrolled MQTT JSON payload logging.
+- Preserve legacy logging interfaces without colored output.
+- Remove chalk as a direct runtime dependency.
+- Preserve configurable extended map diagnostics and environment fallback compatibility.
+- Update three vendor source checksums.
+- Add four automated logging and MQTT regression tests.
+- Validate runtime dependencies without development packages.
+- Validate robot controls, maps, rooms, positions and Device Manager on DEEBOT 900 Series and T30 OMNI.
+- Verify extended map diagnostics on both robots.
+- Pass all 142 automated tests.
+
+### 0.10.126 (2026-12-13)
+
+- Remove the previously disabled native canvas raster renderer.
+- Preserve legacy map interfaces, room geometry and LZMA decompression.
+- Retain the adapter's SVG map renderer.
+- Update seven vendor source checksums.
+- Add automated vendor checksum and canvas compatibility tests.
+- Reduce npm package size.
+- Validate maps, rooms, robot positions and Device Manager on DEEBOT 900 Series and T30 OMNI.
+- Pass all 138 automated tests.
+
+### 0.10.125 (2026-12-13)
+
+- Add integration with the official ioBroker Device Manager API v3.
+- Display robot images, model information, battery and connection status.
+- Add start, pause, resume, stop and return-to-station actions.
+- Provide action descriptions in all eleven supported languages.
+- Support unique device identification for robots with identical names.
+- Require ioBroker Admin 7.8.1 or later.
+- Prevent new adapter-managed timers during shutdown.
+- Add Device Manager and shutdown regression tests.
+- Validate all five control actions on DEEBOT 900 Series and T30 OMNI.
+- Pass all 136 automated tests.
+
 ### 0.10.124 (2026-12-13)
 
 - Add configurable extended map diagnostics in the adapter settings.

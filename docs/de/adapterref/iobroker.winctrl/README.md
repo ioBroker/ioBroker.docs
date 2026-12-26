@@ -4,31 +4,39 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.winctrl/README.md
 title: ioBroker.winctrl
-hash: d3jTXB0JXt2N5KYS1YvPLjKd3CgTpx5V+00S3zc/d7w=
+hash: 4Zj1+0y38qHpGxDZE0bxoxfz5nr7IIAq0I/Wh3o8Axs=
 ---
 # ioBroker.winctrl
 
-Steuern Sie einen Windows-PC von ioBroker aus über die separate Windows-Companion-Anwendung WinCtrl.
+Steuern Sie Windows-PCs von ioBroker aus über die separate Windows-Begleitanwendung WinCtrl.
 
 Dieser Adapter sendet konfigurierte Aktionsauslöser an den HTTP-Befehlsserver der Companion.
 Die Windows-Companion führt die Aktion aus und gibt ihr Ergebnis an ioBroker zurück.
 Aktionen können Blockly-Pläne auf Windows-Seite enthalten, zum Beispiel um eine Anwendung zu starten, ein Fenster zu steuern, Tastatureingaben zu senden oder einen Mediaplayer zu bedienen.
 
+Eine Adapterinstanz kann mehrere Windows-PCs steuern. Jeder PC hat eine eigene Adresse,
+einen eigenen Port, ein eigenes Token und eigene Datenpunkte.
+
 ## Projektstatus
 
-Version 0.0.3 ist eine öffentliche Testveröffentlichung.
+Die aktuelle Version ist 0.2.1. Die passende Windows-Begleitanwendung finden Sie auf der
+[Seite mit den Versionen der Begleitanwendung](https://github.com/ZockerFloh7/winctrl-companion/releases).
 
 ## Anforderungen
 
 - Node.js 22.19.0 oder neuer, wie in der package.json dieses Adapters angegeben.
 - Eine ioBroker-Installation, die mit den Abhängigkeiten des Adapters kompatibel ist.
-- Laden Sie die Windows-Companion-Anwendung herunter: [WinCtrl Companion v0.0.3](https://github.com/ZockerFloh7/winctrl-companion/releases/download/v0.0.3/WinCtrl-0.0.3-windows-x64.exe).
-- Netzwerkzugriff vom ioBroker-Host auf den Port des Windows-Befehlsservers.
-- Ein konfiguriertes Token für den Befehlsserver.
+- Installieren Sie die Windows-Begleitanwendung von der [Seite mit den Versionen der Begleitanwendung](https://github.com/ZockerFloh7/winctrl-companion/releases) (WinCtrl Companion 0.1.2 oder neuer für die PC-Suche).
+- Netzwerkzugriff vom ioBroker-Host auf den Befehlsserver-Port jedes PCs.
+- Ein konfiguriertes Befehlsserver-Token auf jedem PC.
 
-Der Adapter kann auf einer anderen Maschine als der Windows-PC laufen, einschließlich eines ioBroker-Containers. Konfigurieren Sie die erreichbare IP-Adresse oder den Hostnamen des Windows-PCs. Verwenden Sie 127.0.0.1 nur, wenn der Befehlsserver tatsächlich über die Loopback-Schnittstelle des Adapter-Hosts erreichbar ist.
+Der Adapter kann auf einer anderen Maschine als die Windows-PCs laufen, auch in einem ioBroker-Container.
+Konfigurieren Sie die erreichbare IP-Adresse oder den Hostnamen jedes PCs. Verwenden Sie 127.0.0.1 nur dann,
+wenn der Befehlsserver tatsächlich über die Loopback-Schnittstelle des Adapter-Hosts erreichbar ist.
 
-## Windows-Companion vorbereiten
+## Eine Windows-Begleitanwendung vorbereiten
+
+Führen Sie dies auf jedem PC durch:
 
 1. Installieren und starten Sie die kompatible Windows-Anwendung WinCtrl.
 2. Konfigurieren Sie die Adresse des Befehlsservers, den Port und ein neues Authentifizierungstoken.
@@ -45,49 +53,140 @@ Für ein lokal erstelltes Entwicklungspaket:
 
 1. Führen Sie npm pack im Quellverzeichnis des Adapters aus.
 2. Installieren Sie die entstandene .tgz-Datei über den Installer für benutzerdefinierte Quellen in ioBroker Admin.
-3. Öffnen Sie die Einstellungen der Adapter-Instanz und konfigurieren Sie die Verbindung.
+3. Eine Instanz erstellen.
 
 Installieren Sie das Update-ZIP der Windows-Anwendung nicht als ioBroker-Adapterpaket.
 
-## Instanzeinstellungen
+## Einen PC hinzufügen
 
-| Einstellung | Bedeutung                                                               |
-| ----------- | ----------------------------------------------------------------------- |
-| clientIp    | IP-Adresse oder Hostname des Windows-PCs, ohne http\://, Port oder Pfad |
-| Hafen       | TCP-Port des Befehlsservers; Standard 8085                              |
-| Token       | Das exakte Token, das in der Windows-Companion konfiguriert ist         |
+Die PCs werden im Reiter **Device Manager** ("Devices") in ioBroker hinzugefügt, nicht in den Instanzeinstellungen.
+Öffnen Sie den Geräte-Reiter, klappen Sie die winctrl-Instanz auf und drücken Sie **Add PC**.
 
-Der Adapter verwendet HTTP GET und sendet das Token als Authorization: Bearer-Header. Geben Sie das Token nicht in Befehlswerten oder Auslösernamen an.
+| Feld                     | Bedeutung                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------- |
+| Name                     | Name, der in ioBroker angezeigt wird und als Präfix für die Datenpunkte dient |
+| IP-Adresse oder Hostname | Adresse des Windows-PCs ohne http\://, Port oder Pfad                         |
+| Hafen                    | TCP-Port des Befehlsservers; Standard 8085                                    |
+| Token                    | Das exakte Token, das in der Windows-Companion konfiguriert ist               |
+
+### PCs im Netzwerk suchen
+
+Drücken Sie im Geräte-Reiter **Search PCs** statt **Add PC**. Der Adapter fragt zuerst nach einem Netzwerk.
+Geben Sie Ihr LAN-Netzwerk ein, zum Beispiel `192.168.2` oder `192.168.2.0/24`.
+Der Adapter sendet dann eine UDP-Anfrage an Port 8085 direkt an jede Adresse in diesem Netzwerk
+und listet jede WinCtrl-Begleitanwendung auf, die antwortet. Wählen Sie einen PC aus der Liste und geben Sie
+sein Token ein. Name, Adresse und Port stammen aus der Antwort. Das zuletzt verwendete Netzwerk wird gespeichert.
+
+Lassen Sie das Netzwerkfeld leer, um stattdessen eine Broadcast-Suche zu verwenden. Broadcast funktioniert nur,
+wenn sich der ioBroker-Host im selben Netzwerksegment befindet. Bei Bridge-Netzwerken in Docker
+geben Sie Ihr LAN-Netzwerk ein. Der direkte (Unicast-)Scan funktioniert über das Docker-NAT,
+und Host-Netzwerk oder die Weiterleitung von UDP-Ports sind nicht nötig.
+
+Die Suche benötigt:
+
+- WinCtrl Companion 0.1.2 oder neuer (UDP-Erkennung, Befehlsserver gebunden an 0.0.0.0),
+- eingehenden UDP-Port 8085 in der Windows-Firewall des PCs erlaubt (die Installationsregel gilt für private und Domänennetzwerke;
+  stellen Sie das Netzwerk auf Privat oder erlauben Sie UDP 8085 für öffentliche Netzwerke),
+- für den Scan: das LAN-Netzwerk, das im Suchdialog eingegeben wird (ein /24 oder ein kleinerer Bereich;
+  bis zu 1024 Adressen pro Suche).
+
+Die Antwort enthält nur den Computernamen, den Port des Befehlsservers und die Version der Begleitanwendung.
+Das Token wird bei der Suche nie übertragen; Sie müssen es immer selbst eingeben. Ist der Befehlsserver
+an 127.0.0.1 gebunden, ist die Erkennung deaktiviert und der PC muss manuell hinzugefügt werden.
+
+Jede Zeile in der Geräteliste zeigt den Verbindungsstatus. Die Aktionen einer Zeile sind
+**Fetch the last screenshot**, **Edit settings** und **Remove**. Das Entfernen eines PCs löscht seine
+Datenpunkte und den gespeicherten Screenshot.
+
+Die Geräteliste wird im Zustand `winctrl.0.devices` gespeichert. Der Name wird zum Präfix der Datenpunkte:
+Ein PC namens `Office` erhält die Datenpunkte `winctrl.0.office.*`. Nach dem Hinzufügen
+ist keine Umbenennung möglich. Fügen Sie stattdessen einen neuen PC hinzu und entfernen Sie den alten.
+
+### Aktualisierung von 0.0.x
+
+Ältere Versionen speicherten einen PC in den Instanzeinstellungen. Beim ersten Start verschiebt der Adapter
+diesen PC in die Geräteliste. Die alten Datenpunkte `winctrl.0.command` und so weiter werden
+nicht mehr verwendet. Skripte müssen die neuen Pfade verwenden, zum Beispiel
+`winctrl.0.<pc>.command`.
 
 ## Datenpunkte
 
-Ersetzen Sie winctrl.0 bei Bedarf durch Ihre tatsächliche Instanz-ID.
+Jeder PC hat einen eigenen Satz. Ersetzen Sie winctrl.0 durch Ihre Instanz-ID und `office` durch
+den Gerätenamen in Kleinbuchstaben, wobei Leerzeichen durch Unterstriche ersetzt werden.
 
-| Datenpunkt      | Typ             | Beschreibbar | Bedeutung                                                                         |
-| --------------- | --------------- | ------------ | --------------------------------------------------------------------------------- |
-| Befehl          | Zeichenkette    | Ja           | Auszuführender Aktionsauslöser, z. B. netflix oder /media/pause                   |
-| Status          | Nummer          | NEIN         | 0 = fehlgeschlagen, 1 = Anfrage läuft, 2 = erfolgreich                            |
-| response        | Zeichenkette    | NEIN         | Rückgabewert der Aktion bei Erfolg, andernfalls eine Diagnosemeldung              |
-| httpStatus      | Nummer          | NEIN         | HTTP-Antwortcode; 0, wenn kein Antwortcode erfasst wurde                          |
-| lastError       | Zeichenkette    | NEIN         | Letzter Ausführungsfehler; wird zurückgesetzt, wenn eine neue Ausführung beginnt  |
-| lastCommand     | Zeichenkette    | NEIN         | Zuletzt normalisierter Auslöser, der zum Senden vorbereitet wurde                 |
-| Info-Verbindung | boolescher Wert | NEIN         | Letztes beobachtetes Ergebnis der Erreichbarkeits- bzw. Authentifizierungsprüfung |
+| Datenpunkt              | Typ                            | Beschreibbar | Bedeutung                                                                           |
+| ----------------------- | ------------------------------ | ------------ | ----------------------------------------------------------------------------------- |
+| Info-Verbindung         | boolescher Wert                | NEIN         | true, solange mindestens ein konfigurierter PC auf die Verbindungsprüfung antwortet |
+| office.command          | Zeichenkette                   | Ja           | Auszuführender Aktionsauslöser, z. B. netflix oder /media/pause                     |
+| office.status           | Nummer                         | NEIN         | 0 = fehlgeschlagen, 1 = Anfrage läuft, 2 = erfolgreich                              |
+| office.response         | Zeichenkette                   | NEIN         | Rückgabewert der Aktion bei Erfolg, andernfalls eine Diagnosemeldung                |
+| office.httpStatus       | Nummer                         | NEIN         | HTTP-Antwortcode; 0, wenn kein Antwortcode erfasst wurde                            |
+| office.lastError        | Zeichenkette                   | NEIN         | Letzter Ausführungsfehler; wird zurückgesetzt, wenn eine neue Ausführung beginnt    |
+| office.lastCommand      | Zeichenkette                   | NEIN         | Zuletzt normalisierter Auslöser, der zum Senden vorbereitet wurde                   |
+| office.info.connection  | boolescher Wert                | NEIN         | Letztes beobachtetes Ergebnis der Erreichbarkeits- bzw. Authentifizierungsprüfung   |
+| office.screenshot.fetch | boolescher Wert (Schaltfläche) | Ja           | Den letzten Screenshot jetzt von diesem PC abrufen                                  |
+| office.screenshot.file  | Zeichenkette                   | NEIN         | Gespeicherter Screenshot im ioBroker-Dateispeicher, z. B. winctrl.0/office.png      |
+| office.screenshot.time  | Nummer                         | NEIN         | Aufnahmezeitpunkt des gespeicherten Screenshots (ms seit Epoche)                    |
+| office.screenshot.error | Zeichenkette                   | NEIN         | Letzter Fehler beim Abrufen des Screenshots; nach einem erfolgreichen Abruf leer    |
 
 httpStatus = 0 kann auch auftreten, bevor eine Anfrage gesendet wird, etwa wenn die Validierung des Auslösers fehlschlägt. Es ist kein ausschließlicher Hinweis auf ein Netzwerk-Timeout.
 
 ## Aktion ausführen
 
-Schreiben Sie einen Auslöser mit ack=false auf winctrl.0.command.
+Schreiben Sie einen Auslöser in den Befehlsdatenpunkt des PCs mit ack=false.
 
 Beispiel mit dem JavaScript-Adapter von ioBroker:
 
 ```javascript
-setState('winctrl.0.command', 'netflix', false);
+setState('winctrl.0.office.command', 'netflix', false);
 ```
 
 Der Adapter normalisiert den Auslöser zu /netflix. Während er auf die HTTP-Antwort wartet, setzt er status auf 1. Bei Erfolg setzt er status auf 2, bei Fehler auf 0. Lesen Sie response für den Rückgabetext der Aktion. Ein explizit zurückgegebener leerer String bleibt leer und wird nicht durch OK ersetzt.
 
 Verwenden Sie den Rückgabewert-Block der Windows-Companion, um aus ihrem Blockly-Plan ein Ergebnis zu liefern. Das Schreiben eines Befehls ist nur eine Ausführungsanforderung. Der bestätigte Befehlswert belegt nicht, dass die Aktion erfolgreich war. Prüfen Sie status, response und lastError.
+
+## Screenshots
+
+Erfordert WinCtrl Companion 0.0.4 oder neuer mit dem Block "Screenshot speichern" und dem
+Endpunkt /screenshot/last. Ältere Begleitanwendungen antworten mit "does not support screenshots";
+in diesem Fall aktualisieren Sie die Begleitanwendung auf dem PC.
+
+1. Erstellen Sie eine Windows-Aktion, zum Beispiel mit dem Auslöser screenshot, die den Block
+   "Screenshot speichern" verwendet.
+2. Führen Sie sie wie üblich aus:
+
+```javascript
+setState('winctrl.0.office.command', 'screenshot', false);
+```
+
+Wenn die Aktion einen neuen Screenshot gespeichert hat, meldet die Begleitanwendung dies in ihrer Antwort.
+Der Adapter lädt das Bild dann von /screenshot/last und speichert es im ioBroker-Dateispeicher als
+winctrl.0/office.png (.jpg oder .bmp, je nach dem auf dem PC gewählten Format). Das geschieht, bevor der Status 2 wird,
+sodass die Datei bereits aktualisiert ist, wenn ein Skript auf status = 2 reagiert. screenshot.file und screenshot.time
+werden danach aktualisiert.
+
+Drücken Sie screenshot.fetch oder verwenden Sie die Aktion im Geräte-Manager, um den letzten Screenshot manuell abzurufen,
+zum Beispiel nach einem Neustart des Adapters. Fehler beim Abrufen werden in
+screenshot.error gemeldet und ändern das Ergebnis der Aktion selbst nicht.
+
+Lesen des Bildes in einem JavaScript-Adapter-Skript:
+
+```javascript
+on({ id: 'winctrl.0.office.screenshot.time', change: 'any' }, () => {
+    const file = getState('winctrl.0.office.screenshot.file').val; // e.g. winctrl.0/office.png
+    const [id, ...rest] = file.split('/');
+    readFile(id, rest.join('/'), (error, data) => {
+        if (error) {
+            return log(`Screenshot: ${error}`, 'warn');
+        }
+        log(`Screenshot: ${data.length} bytes`);
+    });
+});
+```
+
+Das Bild wird immer überschrieben; es wird nur der letzte Screenshot jedes PCs aufbewahrt. Abrufe laufen nach
+30 Sekunden ab, und Bilder mit mehr als 50 MB werden abgelehnt. /screenshot/last ist reserviert und kann nicht
+als Befehl gesendet werden.
 
 ## Ausführungsverhalten und Grenzen
 
@@ -95,7 +194,8 @@ Verwenden Sie den Rückgabewert-Block der Windows-Companion, um aus ihrem Blockl
 - Diese Grenze gilt auch für ansonsten intakte, lang laufende Windows-Aktionen.
 - Ein Timeout oder das Herunterfahren des Adapters garantiert nicht, dass eine Windows-Aktion gestoppt wurde.
 - Fehlgeschlagene Anfragen werden nicht automatisch wiederholt, um doppelte Ausführungen zu vermeiden.
-- Pro Adapter-Instanz wird jeweils nur eine Ausführungsanfrage bearbeitet. Weitere Befehle, die eingehen, während die Instanz beschäftigt ist, werden mit einer Warnung im Log abgelehnt und nicht in eine Warteschlange gestellt.
+- Pro PC wird jeweils eine Ausführungsanfrage bearbeitet. Befehle für denselben PC, die während der Bearbeitung
+  eintreffen, werden mit einer Warnung im Log abgelehnt und nicht in die Warteschlange gestellt. Andere PCs sind nicht betroffen.
 - Leiten Sie aus einem abgelehnten zusätzlichen Befehl kein Ergebnis aus den Datenpunkten der aktiven Anfrage ab. Diese Datenpunkte beschreiben weiterhin die aktive Anfrage.
 - Eine Busy-Antwort von Windows (HTTP 409) lässt die neue Anfrage fehlschlagen, da sie nicht gestartet wurde.
 - status = 1 bedeutet, dass dieser Adapter auf eine Antwort wartet. Es ist keine unabhängige Bestätigung des aktuellen Zustands des Windows-Workers.
@@ -104,33 +204,39 @@ Verwenden Sie den Rückgabewert-Block der Windows-Companion, um aus ihrem Blockl
 
 ## Verbindungsüberwachung
 
-Eine Verbindungsprüfung läuft beim Start und danach alle 30 Sekunden. Ihr eigenes Timeout beträgt 4 Sekunden. Neue Prüfungen werden übersprungen, solange eine Ausführungsanfrage oder ein anderer Ping aktiv ist.
+Beim Start wird eine Verbindungsprüfung ausgeführt, danach alle 30 Sekunden für jeden PC. Ihr eigenes Timeout
+beträgt 4 Sekunden. Neue Prüfungen werden übersprungen, solange eine Ausführungsanfrage oder eine weitere
+Prüfung desselben PCs aktiv ist.
 
 Die Companion sollte einen authentifizierten /ping-Endpunkt bereitstellen. Der Adapter erkennt dessen Pong-Antwort. Für ältere Companions ohne nativen Ping-Endpunkt unterstützt er zusätzlich eine bestimmte veraltete JSON-404-Antwort von WinCtrl. Beliebige HTTP-404-Antworten werden nicht akzeptiert.
 
-info.connection ist die letzte Beobachtung, keine dauerhafte Verbindung und keine Garantie, dass die nächste Aktion erfolgreich sein wird. Ein Ausführungsfehler kann dazu führen, dass der Wert weiterhin true ist, wenn eine authentifizierte WinCtrl-Antwort empfangen wurde.
+Der Instanz-Datenpunkt `info.connection` ist wahr, solange mindestens ein konfigurierter PC die Verbindungsprüfung beantwortet. Er ist falsch, wenn kein PC antwortet oder kein PC konfiguriert ist.
+
+Der PC-Datenpunkt `info.connection` ist die letzte Beobachtung, keine dauerhafte Verbindung und keine Garantie dafür, dass die nächste Aktion erfolgreich sein wird. Ein Ausführungsfehler kann ihn trotzdem auf wahr belassen, wenn eine authentifizierte WinCtrl-Antwort empfangen wurde.
 
 ## Sicherheit
 
-- HTTP ist unverschlüsselt: Token und Befehlsverkehr sind auf dem Übertragungsweg nicht geschützt.
-- Verwenden Sie ein vertrauenswürdiges LAN oder VPN. Stellen Sie den Befehlsserver nicht über eine Portweiterleitung ins Internet bereit.
+- HTTP ist unverschlüsselt: Token- und Befehlsverkehr sind während der Übertragung nicht geschützt.
+- Verwenden Sie ein vertrauenswürdiges LAN oder VPN. Stellen Sie keinen Befehlsserver über eine Portweiterleitung im Internet bereit.
 - Verwenden Sie die IP-Whitelist der Companion und passende Windows-Firewallregeln.
-- Das Token-Feld ist maskiert und in protectedNative aufgeführt. Das bedeutet nicht, dass das gespeicherte Token durch diesen Adapter verschlüsselt wurde.
-- Schützen Sie ioBroker-Backups und Konfigurationsdateien, die Zugangsdaten enthalten.
+- Die Geräteliste, einschließlich jedes Tokens, wird im Datenpunkt `winctrl.0.devices` in der Objektdatenbank von ioBroker gespeichert. ioBroker-Administratoren und Adapter mit Zugriff auf Objekte können sie lesen. Sie ist nicht verschlüsselt. Schützen Sie ioBroker-Backups daher entsprechend, oder verwenden Sie für den Geräte-Manager einen eigenen ioBroker-Benutzer.
 - Ersetzen Sie jedes Token, das versehentlich in einem Log, Screenshot, Repository oder einer Support-Anfrage weitergegeben wurde.
 - Aktionen können Anwendungen starten, Eingaben senden und Fenster schließen. Prüfen Sie Pläne, bevor Sie sie aktivieren. Das Schließen von Fenstern kann sich auf nicht gespeicherte Arbeit auswirken.
 
 ## Fehlerbehebung
 
-| Symptom                                 | Überprüfen                                                                                                                                                                     |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Token in den Instanzeinstellungen fehlt | Geben Sie das Companion-Token in den Adapter-Einstellungen ein und speichern Sie es.                                                                                           |
-| HTTP 401 oder 403                       | Prüfen Sie sowohl das Token als auch die IP-Whitelist des Windows-Companions. Der aktuelle Adapter verwendet für diese Antwortcodes eine allgemeine Authentifizierungsmeldung. |
-| Unbekannte oder deaktivierte Aktion     | Prüfen Sie die Schreibweise des Triggers und ob die Windows-Aktion aktiviert ist.                                                                                              |
-| HTTP 409                                | Eine andere Windows-Aktion läuft bereits; die neue Aktion wurde nicht gestartet.                                                                                               |
-| Zeitüberschreitung der Anfrage          | Prüfen Sie die Verbindung und die Dauer der Aktion. Die Windows-Aktion läuft möglicherweise noch; versuchen Sie nicht blind, sie erneut auszuführen.                           |
-| Ungültige JSON-Antwort                  | Prüfen Sie Host, Port und das kompatible Companion-Protokoll; stellen Sie sicher, dass die Anfrage WinCtrl erreicht.                                                           |
-| Fenster nicht gefunden                  | Prüfen Sie den Titel und die Windows-Sitzung oder warten Sie, bis das Fenster verfügbar ist, bevor Sie es bedienen.                                                            |
+| Symptom                                                  | Überprüfen                                                                                                                                                                           |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Kein PC in der Geräteliste                               | Fügen Sie einen im Reiter "Devices" (Geräte) des Geräte-Managers hinzu.                                                                                                              |
+| Die Suche findet keinen PC                               | Prüfen Sie, ob der Befehlsserver 0.0.0.0 verwendet, ob sich der PC im selben Netzwerk befindet, ob die Windows-Firewall UDP-Port 8085 zulässt und ob Docker mit Host-Netzwerk läuft. |
+| HTTP 401 oder 403                                        | Prüfen Sie sowohl das Token als auch die IP-Whitelist des Windows-Companions. Der aktuelle Adapter verwendet für diese Antwortcodes eine allgemeine Authentifizierungsmeldung.       |
+| Unbekannte oder deaktivierte Aktion                      | Prüfen Sie die Schreibweise des Triggers und ob die Windows-Aktion aktiviert ist.                                                                                                    |
+| HTTP 409                                                 | Eine andere Windows-Aktion läuft bereits; die neue Aktion wurde nicht gestartet.                                                                                                     |
+| Zeitüberschreitung der Anfrage                           | Prüfen Sie die Verbindung und die Dauer der Aktion. Die Windows-Aktion läuft möglicherweise noch; versuchen Sie nicht blind, sie erneut auszuführen.                                 |
+| Ungültige JSON-Antwort                                   | Prüfen Sie Host, Port und das kompatible Companion-Protokoll; stellen Sie sicher, dass die Anfrage WinCtrl erreicht.                                                                 |
+| Fenster nicht gefunden                                   | Prüfen Sie den Titel und die Windows-Sitzung oder warten Sie, bis das Fenster verfügbar ist, bevor Sie es bedienen.                                                                  |
+| screenshot.error: companion does not support screenshots | Aktualisieren Sie die WinCtrl-Companion-Anwendung auf dem PC.                                                                                                                        |
+| screenshot.error: no screenshot available                | Auf dem PC wurde noch keine Aktion mit dem Screenshot-Block ausgeführt.                                                                                                              |
 
 ## Entwicklung
 
@@ -139,6 +245,22 @@ Informationen für Mitwirkende finden Sie in [DEVELOPMENT.md](/#/docs/adapterref
 Fehlerberichte reichen Sie im Issue-Tracker des Repositorys ein. Fügen Sie niemals Tokens in Berichte ein.
 
 ## Changelog
+### 0.2.0
+
+- (ZockerFloh7) Search PCs in the local network: the device manager sends a UDP probe on port 8085, lists every WinCtrl companion that answers and adds the selected PC. The token is still entered by hand. Requires WinCtrl Companion 0.1.2 or newer, a command server on 0.0.0.0 and inbound UDP port 8085 in Windows Firewall.
+
+### 0.1.0
+
+- (ZockerFloh7) Multiple Windows PCs per instance: add, edit and remove PCs in the device manager. Each PC gets its own data points and its own screenshot file. The PC from the old instance settings is taken over automatically.
+
+### 0.0.7
+
+- (ZockerFloh7) Compact mode is supported (`common.compact: true`). The adapter can run inside the js-controller process and needs less memory.
+
+### 0.0.6
+
+- (GermanBluefox) Screenshots: fetched automatically after an action that took one, or manually with screenshot.fetch, and stored in the ioBroker file storage. This requires WinCtrl Companion 0.0.4 or newer; older companions answer with "does not support screenshots".
+- (@GermanBluefox) The port of the Windows client (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
 
 ### 0.0.5
 

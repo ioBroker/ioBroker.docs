@@ -3,23 +3,23 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.sbfspot/README.md
 title: ioBroker.sbfspot
-hash: XP9YI3UO/h0/wl0proKxEj/ykCCqFbJnLdHAzFQw6Sc=
+hash: UKcC/lD6WbfBU5ytNc3zGaiyqgQGDePNODEKppm76+0=
 ---
 ![Logo](../../../en/adapterref/iobroker.sbfspot/admin/sbfspot.png)
 
-![Anzahl der Installationen](http://iobroker.live/badges/sbfspot-stable.svg)
+![Anzahl der Installationen](https://iobroker.live/badges/sbfspot-stable.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.sbfspot.svg)
-![NPM-Version](http://img.shields.io/npm/v/iobroker.sbfspot.svg)
+![NPM-Version](https://img.shields.io/npm/v/iobroker.sbfspot.svg)
 ![Bekannte Schwachstellen](https://snyk.io/test/github/rg-engineering/ioBroker.sbfspot/badge.svg)
 ![GitHub Actions](https://github.com/rg-engineering/ioBroker.sbfspot/workflows/Test%20and%20Release/badge.svg)
 ![NPM](https://nodei.co/npm/iobroker.sbfspot.png?downloads=true)
 ![node-lts](https://img.shields.io/node/v-lts/iobroker.sbfspot?style=flat-square)
 ![Libraries.io-Abhängigkeitsstatus für die neueste Version](https://img.shields.io/librariesio/release/npm/iobroker.sbfspot?label=npm%20dependencies&style=flat-square)
 ![GitHub](https://img.shields.io/github/license/rg-engineering/ioBroker.sbfspot?style=flat-square)
-![GitHub-Repository-Größe](https://img.shields.io/github/repo-size/rg-engineering/ioBroker.sbfspot?logo=github&style=flat-square)
+![GitHub repo size](https://img.shields.io/github/repo-size/rg-engineering/ioBroker.sbfspot?logo=github&style=flat-square)
 ![GitHub-Commit-Aktivität](https://img.shields.io/github/commit-activity/m/rg-engineering/ioBroker.sbfspot?logo=github&style=flat-square)
-![Letzter Commit auf GitHub](https://img.shields.io/github/last-commit/rg-engineering/ioBroker.sbfspot?logo=github&style=flat-square)
-![GitHub-Probleme](https://img.shields.io/github/issues/rg-engineering/ioBroker.sbfspot?logo=github&style=flat-square)
+![GitHub last commit](https://img.shields.io/github/last-commit/rg-engineering/ioBroker.sbfspot?logo=github&style=flat-square)
+![GitHub-Issues](https://img.shields.io/github/issues/rg-engineering/ioBroker.sbfspot?logo=github&style=flat-square)
 
 # ioBroker.sbfspot
 
@@ -46,7 +46,9 @@ In /opt/iobroker/node\_modules/iobroker.sbfspot/lib/scripts finden Sie Skripte z
 
 ## bekannte Probleme
 
-- Bitte erstellt Issues auf [GitHub](https://github.com/rg-engineering/ioBroker.sbfspot/issues) , wenn ihr Fehler findet oder neue Funktionen wünscht.
+Achtung: Die Widgets für vis1 werden in zukünftigen Versionen nicht mehr unterstützt. Bitte verwenden Sie stattdessen die Widgets von vis2.
+
+- Bitte erstellen Sie Issues unter [GitHub](https://github.com/rg-engineering/ioBroker.sbfspot/issues), wenn Sie Fehler finden oder neue Funktionen wünschen.
 
 ## Changelog
 
@@ -54,6 +56,11 @@ In /opt/iobroker/node\_modules/iobroker.sbfspot/lib/scripts finden Sie Skripte z
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 5.0.11 (2026-12-21)
+* (René) update dependencies
+* (René) see issue #641: icon format changed
+* (René) see issue #660: fixed wrong time format in sqlite queries in DB_CalcHistory_Today
+
 ### 5.0.10 (2026-09-12)
 * (René) downgrade of better-sql due to known issues especially in Windows environments
 
@@ -67,9 +74,6 @@ In /opt/iobroker/node\_modules/iobroker.sbfspot/lib/scripts finden Sie Skripte z
 
 ### 5.0.6 (2026-04-06)
 * (René) changes based on adapter checker
-
-### 5.0.5 (2026-03-17)
-* (René) update dependencies + changes based on adapter checker
 
 ## License
 MIT License

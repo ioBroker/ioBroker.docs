@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.zeekr/README.md
 title: ioBroker Zeekr Adapter
-hash: BV4jiIhTXxQnfh5UapIeS8ljy9jL1kvdTKBHD/dZn/k=
+hash: PUKd0g3SXFSR/S4pJ21UzMXsqbqwbTjiUwXX34lAG70=
 ---
 # ioBroker Zeekr Adapter
 
@@ -268,7 +268,7 @@ Korrekturen im Nachhinein (der Normalfall unterwegs – ioBroker ist an der Lade
 
 `energy.monthByTariff` Aufschlüsselung des aktuellen Monats nach Tarif/Anbieter (`{"EnBW": {"kWh": …, "cost": …}}`) — die Roaming-Übersicht ohne Tabellenkalkulation.
 
-Robustheitsregeln: Eine Ladesitzung gilt erst als abgeschlossen, nachdem zwei aufeinanderfolgende Leerlauf-Polls erfolgt sind (Toleranz gegen einzelne veraltete Polls, die einen Ladevorgang in Fragmente aufteilen würden) und nur solange das Fahrzeug angesteckt ist - SoC-Sprünge ohne Kabel werden nie zu Ladesitzungen. Leistungsmesswerte, die während der Fahrt aufgezeichnet wurden, werden von der Energieintegration ausgeschlossen (Ladeleistung kann während der Fahrt nicht fließen - solche Werte sind veraltete API-Werte). Fragmente, die weniger als 15 Minuten auseinanderliegen, werden wieder zu einer Ladesitzung zusammengeführt (Summen bleiben exakt). Monatssummen werden automatisch zurückgesetzt, sobald der Kalendermonat wechselt. Einmalige Selbstheilung beim Update: Tarifanteile für Altdaten werden aus den Ladesitzungen neu aufgebaut, wenn die Summen übereinstimmen, und leere Session-Zustände werden mit der letzten Ladesitzung aufgefüllt.
+Robustheitsregeln: Eine Sitzung, die über das `isCharging`-Flag gestartet wurde, wird nach zwei Leerlaufabfragen abgeschlossen, sobald das Fahrzeug vom Ladekabel getrennt wird oder losfährt (öffentliche Ladestationen trennen den Stecker oft direkt nach dem Ladevorgang). Ein Ladevorgang, der zwischen zwei Abfragen verpasst wurde, wird anhand eines SoC-Sprungs im Stillstand rekonstruiert (>=1 % bei angestecktem Fahrzeug, >=5 % bei abgestecktem Fahrzeug oder >=10 % bei sofortigem Losfahren). Laden bei angestecktem Fahrzeug ohne Flag wird nach einem Anstieg von >=1 % innerhalb von 15 Minuten erkannt. Eine geringe SoC-Abweichung beim Parken ohne Ladekabel wird ignoriert. Leistungswerte, die während der Fahrt aufgezeichnet werden, sind von der Energieintegration ausgeschlossen, da über das Ladekabel während der Fahrt keine Energie fließen kann - solche Werte sind veraltete API-Werte. Fragmente, die weniger als 15 Minuten auseinanderliegen, werden wieder zu einem einzigen Sitzungsdatensatz zusammengeführt, die Summen bleiben dabei exakt. Monatssummen werden automatisch zurückgesetzt, sobald der Kalendermonat wechselt. Beim Update erfolgt einmalig eine Selbstheilung: Die Tarifanteile älterer Tage werden aus den Sitzungen neu berechnet, sofern die Summen übereinstimmen, und leere Sitzungszustände werden mit dem letzten Sitzungswert gefüllt.
 
 `isHome` spiegelt die konfigurierte Heimzone wider. `smartChargeEnabled` und einer Abfahrtszeit, der Adapter startet/pausiert den Ladevorgang über `RCS` Der Wagen lädt also im günstigsten passenden Zeitfenster vor der Abfahrt (`smartCharge.state` Shows `charge` /`wait` /`idle`).
 
@@ -318,7 +318,7 @@ Beschreibbare Steuerelementzustände reagieren auf direkte Schreibvorgänge: Set
 
 ### Experimentelle Befehle (Borconi/Openzeekr-Forschung)
 
-Zusätzliche Schaltflächen mit der Aufschrift `(experimental)` Die folgenden Funktionen stammen aus einer Studie von Smali in [borconi/openzeekr](https://github.com/borconi/openzeekr) und sind **noch nicht verifiziert** : Kofferraum/Vorderkofferraum, Ladeklappe, Entfroster, Schiebedach, Wächtermodus, Fernstart/-stopp des Motors, Weckfunktion, Batterievorwärmung, Sitz-/Lenkradheizung, Kühlschrank, Kabinenlüftung. Es werden lediglich neue Funktionen hinzugefügt; bewährte Standardeinstellungen bleiben unverändert.
+Zusätzliche mit `(experimental)` gekennzeichnete Schaltflächen stammen aus der Smali-Analyse von [borconi/openzeekr](https://github.com/borconi/openzeekr) und sind **nicht verifiziert**: Kofferraum/Frunk, Ladeklappe, Heckscheibenheizung, Schiebedach, Wächtermodus, Motorstart/-stopp aus der Ferne, Aufwecken, Batterie-Vorkonditionierung, Sitz- und Lenkradheizung, Sitzbelüftung, Kühlschrank, Innenraumlüftung. Sie fügen lediglich neue Aktionen hinzu; bewährte Standardeinstellungen bleiben unverändert.
 
 Seit dem letzten Update bestätigt (openzeekr hat nun die gleichen Werte, Konflikte wurden behoben):
 
@@ -326,6 +326,7 @@ Seit dem letzten Update bestätigt (openzeekr hat nun die gleichen Werte, Konfli
 - Kofferraum entriegeln: `start` /`RDU` /`target=trunk` (Upstream #162, live getestet auf 7X — unser `stop` korrigiert)
 - Klima/Komfort: einheitlich `ZAF` Service (`AC`, `DF`, `SH.11`, `SW`) — unsere Werte waren korrekt
 - Blinken/Hupen: Kleinbuchstaben `rhl` Schlüssel – unsere Werte waren korrekt
+- Die Sitzbelüftung (Kühlung) ist ein eigener Dienst, getrennt von der Sitzheizung: `RCE_2` + `rce.ventilation.<pos>` = Stufe (openzeekr 0.3.2, entspricht dem Pfad der Hersteller-App; `ZAF SV.*` wird nie angesteuert) - hinzugefügt als `seatVentOn`/`seatVentOff`, Heizung unverändert
 - Kühlschrank (ZAE/carFridge): Die Nutzlast-Struktur entspricht dem offiziellen App-Mitschnitt (upstream ev-api#50, HA #181/#182). Start und Änderung senden `zae.model` (`1` = kühlen, `0` = heizen) sowie einfaches `temp`, Stopp sendet nur `zae.model`. Der Status stammt aus `/status/carFridge` (`status.fridgeActive/fridgeMode/fridgeTemp/fridgeCurrentTemp`, Rohwert in `status.carFridgeRaw`). Fahrzeuge nur mit VTM sind nicht betroffen. Die Steuerung erfolgt über `control.fridgeOn/fridgeHeat/fridgeOff` zusammen mit `control.fridgeMode` (`cool`/`heat`) und `control.fridgeTemp` (-6…20 kühlen, 35…50 heizen). Erforderlich ist zeekr-ev-api mit `get_car_fridge_status`; bei älteren Versionen greift ein sanfter Rückfall. Geprüft auf Zeekr X (MY26, Upstream). **Der 7GT hat keinen werkseitigen Kühlschrank**. Dort bleibt `carFridgeRaw` leer, und die Schaltflächen haben keine Wirkung.
 
 Bekannte Einschränkungen:

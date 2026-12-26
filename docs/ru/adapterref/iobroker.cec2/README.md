@@ -4,15 +4,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.cec2/README.md
 title: ioBroker.cec2
-hash: Qjtkr5uQDxoX3cb5sKmx1OyP1J1k5mL5Dg355xydd2Y=
+hash: VeY4GW6idRqpFbMCE+09munP+fUooFonwsKJKYgLxNI=
 ---
 ![Логотип](../../../en/adapterref/iobroker.cec2/admin/cec2.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.cec2.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.cec2.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.cec2.svg)
 ![Количество установок](https://iobroker.live/badges/cec2-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/cec2-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.cec2.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/cec2-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.cec2.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/iobroker-community-adapters/ioBroker.cec2/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.cec2
@@ -68,6 +68,7 @@ hash: Qjtkr5uQDxoX3cb5sKmx1OyP1J1k5mL5Dg355xydd2Y=
 Для каждого устройства создаются следующие состояния:
 
 - info.active = устройство было обнаружено недавно, и логический адрес должен быть правильным.
+- info.unreach = обратное значение info.active (роль `indicator.maintenance.unreach` для определения типа)
 - info.cecVersion = должно быть 1.4, определяет характеристики
 - info.lastSeen = последнее сообщение от устройства в шине CEC
 - info.logicalAddress = логический адрес в виде числа
@@ -136,30 +137,22 @@ sudo usermod -a -G video iobroker
 	PLACEHOLDER for next version:
 	### __WORK IN PROGRESS__
 -->
-
-### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22.19.0 now
-- (copilot) Adapter requires node.js >= 22 now
-- (copilot) Adapter requires admin >= 7.7.22 now
-- (mcm1957) Adapter requires node.js >= 20 now
-- (copilot) Adapter requires js-controller >= 6.0.11 now
-- (copilot) Adapter requires admin >= 7.6.17 now
-- (mcm1957) Dependencies have been updated
-- (Garfonso) Node.js 26 has been added to the test matrix
-- (Garfonso) Size attributes and i18n flag have been added to jsonConfig
-- (Garfonso) Dependencies have been updated
-- (Garfonso) Adapter timers (setTimeout/setInterval) are used now, so timers are cleaned up on unload
-- (Garfonso) Type checking errors have been fixed
-- (Garfonso) Translations have been converted to the short i18n format
+### 0.2.0 (2026-12-19)
+- (mcm1957/copilot) BREAKING: Adapter requires node.js >= 22.19.0, js-controller >= 6.0.11 and admin >= 7.7.22 now
 - (Garfonso) Fixed: button presses restarted the adapter, buttons are now held and repeated according to CEC spec
+- (Garfonso) Fixed: sending to the active source failed and restarted the adapter, messages are no longer sent with logical addresses of other devices (not supported by kernel CEC driver)
 - (Garfonso) Fixed: volume was parsed wrong, deck status was never parsed, power on/off did not work for logical addresses above 9
 - (Garfonso) Fixed: commands for inactive devices were broadcast to all devices
 - (Garfonso) Fixed: activeSource of other devices was not reset, OSD messages longer than 13 characters
-- (Garfonso) Messages are no longer sent with logical addresses of other devices (not supported by kernel CEC driver), arc is read only now
-- (Garfonso) CEC version emulation was removed
-- (Garfonso) cec-client is restarted if it stops, malformed messages no longer restart the adapter
-- (Garfonso) New options for CEC device and HDMI port, default device type is playback, default poll interval is 60s
+- (Garfonso) cec-client is restarted if it stops, malformed messages and cec-client errors no longer restart the adapter
+- (Garfonso) Setting activeSource to false does nothing anymore, arc is read only now, CEC version emulation was removed
+- (Garfonso) New options for CEC device and HDMI port, default device type for new instances is playback, default poll interval is 60s
+- (Garfonso) State info.unreach with role indicator.maintenance.unreach has been added to all devices
+- (Garfonso) Adapter timers are used now, so timers are cleaned up on unload
 - (Garfonso) CEC communication is now behind an interface to allow other backends (libCEC binding) later
+- (Garfonso) Translations have been converted to the short i18n format, jsonConfig has been updated
+- (Garfonso) Node.js 26 has been added to the test matrix
+- (mcm1957/Garfonso) Dependencies have been updated
 
 ### 0.1.3 (2024-07-04)
 * remove unnecessary files from npm package
@@ -176,11 +169,6 @@ sudo usermod -a -G video iobroker
 ### 0.1.0 (2021-02-18)
 * add more translations.
 * add more options (poll TV power).
-
-### 0.0.8 (2021-02-14)
-* Switched from unmaintained dependency to own code to control cec-monitor binary.
-* Swtiched from event-stream to readline.
-* Probably fixed missed incomming events.
 
 ## License
 MIT License

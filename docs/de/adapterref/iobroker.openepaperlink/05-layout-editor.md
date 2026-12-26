@@ -1,5 +1,5 @@
 ---
-chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"}}}
+chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"},"de/adapterref/iobroker.openepaperlink/13-examples.md":{"title":{"de":"Beispiele"},"content":"de/adapterref/iobroker.openepaperlink/13-examples.md"},"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md":{"title":{"de":"Tasten und LED"},"content":"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md"},"de/adapterref/iobroker.openepaperlink/15-pages.md":{"title":{"de":"Seiten"},"content":"de/adapterref/iobroker.openepaperlink/15-pages.md"},"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md":{"title":{"de":"Hinweis, Blockly und Etikettbild"},"content":"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md"}}}
 ---
 # Layout-Editor und Bibliothek
 
@@ -64,11 +64,28 @@ Datenpunktfeld direkt, eine Kurve eines je Reihe. In einen Text setzt **Datenpun
 Datenpunkt oder hat er keinen Wert, zeigt das Element den Ersatztext und der Adapter schreibt einen Hinweis in
 `content.warning` des Etiketts.
 
+### Zeit seit
+
+Zeigt ein Wert einen Zeitpunkt (Zeitstempel in Millisekunden, Datumstext, "Aktualisiert" oder "Geändert"), macht das Format **Zeit
+seit** daraus einen Text in der Systemsprache. Ab Version 0.9.0:
+
+| Auswahl | Anzeige |
+|---|---|
+| **In Tagen** | heute, gestern, vor 3 Tagen; wechselt um Mitternacht |
+| **In Stunden** | vor 5 Stunden, unter einer Stunde die Uhrzeit |
+| **Am ersten Tag in Stunden, dann in Tagen** | beides nacheinander |
+
+Die Sprachen sind die der [Vorlagentexte](#sprache-der-vorlagentexte), sonst Englisch. Beim Auslöser "Bei Änderung" zeichnet der
+Adapter das Etikett neu, sobald sich der Text ändert, mit Rücksicht auf Mindestabstand, Ruhezeit und Tagesgrenze. Versionen bis
+0.8.0 zeigen stattdessen das Datum.
+
 ### Farbe nach Bedingung und Sichtbarkeit
 
 - **Farbe nach Bedingung** und **Farbe nach eigenem Wert** färben ein Element je nach Wert, zum Beispiel rot über einem
   Schwellwert.
 - **Sichtbar wenn** blendet ein Element nur bei erfüllten Bedingungen ein ("Alle (und)" oder "Eine davon (oder)").
+- **Tage seit** vergleicht die Kalendertage seit einem Zeitpunkt, zum Beispiel "Tage seit >= 7" für "seit einer Woche nicht
+  erledigt". Versionen bis 0.8.0 vergleichen dort den Zeitstempel selbst; die Bedingung ist dann meist wahr.
 
 ## Testwerte, Live-Werte und Ziel-Etikett
 
@@ -117,8 +134,8 @@ Nach einer Bildübertragung vergleicht der Adapter die Vorschau des AP mit seine
   unter **Pixelschriften**. Ab Firmware 3.01 gehen sie als JSON: Der Adapter erzeugt je Größe (10 bis 40 px) eine
   VLW-Datei und lädt sie nach Rückfrage hoch. Fehlen diese Dateien auf einem AP des Etiketts, geht das Layout als Bild.
   Größere Pixelschriften (bis 80 px) gehen immer als Bild; unter 10 px zeichnet die TrueType-Schrift.
-- **Symbolschriften:** Symbole brauchen für den JSON-Weg ihre Symbolschrift auf dem AP: `oepl-mdi.ttf` (Material Design
-  Icons) oder `weathericons.ttf` (Weather Icons) (Hochladen im Editor oder unter **Schriften und Platz**). Ohne sie zeichnet der Adapter einfache Symbole als Formen
+- **Symbolschriften:** Symbole brauchen für den JSON-Weg ihre Symbolschrift auf dem AP: `oepl-mdi.ttf` und `oepl-mdi-2.ttf`
+  (Material Design Icons, die zweite seit 0.7.0) oder `weathericons.ttf` (Weather Icons) (Hochladen im Editor oder unter **Schriften und Platz**). Ohne sie zeichnet der Adapter einfache Symbole als Formen
   oder das Layout geht als Bild.
 - Der Textsatz folgt der Firmware des zeichnenden AP (TinyTTF ab Firmware 2.95), in der Vorschau und auf beiden Wegen.
 
@@ -136,12 +153,52 @@ dasselbe Layout mit eigenen Werten.
 
 ![Dialog "Vorlage aus der Bibliothek"](../../docs/images/de/library.png)
 
-**Aus Bibliothek** öffnet 15 fertige Layouts, jedes in 296x128 und 384x168: allgemeine Bausteine (Datum, Wert mit Trend,
-2 und 4 Felder, Füllstand, Kurve, Hinweis), vollständige Beispiele (Pegel, Pflanzenpflege, Gruß mit Erinnerung, Spruch
-des Tages, Türen und Fenster, Gerätestatus, Gerade läuft) und das KI-Wetterbild mit Temperatur. **In meine Layouts
-kopieren** legt eine Kopie an; danach wählst du die eigenen Datenpunkte, im Editor oder als Parameter im Etikett-Dialog.
+**Aus Bibliothek** öffnet 29 fertige Layouts: allgemeine Bausteine (Datum, Wert mit Trend, 2 und 4 Felder, Füllstand,
+Kurve, Hinweis), vollständige Beispiele (Pegel, Pflanzenpflege, Gruß mit Erinnerung, Spruch des Tages, Türen und Fenster,
+Gerätestatus, Gerade läuft), [Quittieren](/#/docs/adapterref/iobroker.openepaperlink/14-buttons-and-led.md#vorlage-quittieren) für Etiketten mit Taste, das KI-Wetterbild mit Temperatur und Vorlagen für die [Beispiele](/#/docs/adapterref/iobroker.openepaperlink/13-examples.md) mit
+Skripten (Essensplan, Einkaufsliste Bring und Alexa, Pinnwand, Müll und Termine, Wetter des Tages, Countdown,
+Solarstrom, Heizung nach Räumen, Lüftungshinweis, Batterie-Wächter, Grillthermometer, Serverstatus). Es gibt sie in
+allen 44 Größen der OpenEPaperLink-Etiketten.
 
-![Vorlagen der Bibliothek in 296x128 mit Beispielwerten](../../docs/images/library.png)
+- **Größe zuerst:** Ist im Editor ein Ziel-Etikett gewählt, steht oben dessen Größe mit dem Hinweis "Größe des gewählten
+  Etiketts", und die Liste zeigt die Vorlagen in dieser Größe. Ohne Etikett wählst du die Größe selbst ("Größe des
+  Etiketts wählen"): zuerst die Größen der eigenen Etiketten, dann alle OpenEPaperLink-Größen mit der Zahl der Typen.
+- **Montage:** Hängt das Etikett um 90° gedreht, "um 90° gedreht" wählen. Die Liste zeigt dann Vorlagen mit getauschter
+  Breite und Höhe, und die Kopie passt zu diesem Etikett. Links- oder rechtsherum stellst du im
+  [Etikett-Dialog](/#/docs/adapterref/iobroker.openepaperlink/04-tags.md#etikett-gedreht-montieren) ein. Bei quadratischen Etiketten fehlt das Feld.
+- Kleine Etiketten zeigen weniger (kürzere Beschriftungen, weniger Teile), große nutzen den Platz mit größerer Schrift.
+- Passt eine Vorlage nicht in eine Größe, steht sie grau mit "In dieser Größe nicht verfügbar".
+- **Größen außerhalb der Liste** (eigene oder neue Etikett-Typen) bietet der Dialog ab 128x64 an: lange Seite mindestens
+  128, kurze Seite mindestens 64 Pixel, mit dem Hinweis "Größe nicht in der getesteten Liste". Kleinere Etiketten bekommen
+  keine Vorlage.
+- **In meine Layouts kopieren** legt eine Kopie an; danach wählst du die eigenen Datenpunkte, im Editor oder als
+  Parameter im Etikett-Dialog. Eine Kopie ist ein eigenes Layout: Ein Update des Adapters ändert daran höchstens die
+  Sprache der Vorlagentexte, siehe unten.
+
+![Vorlagen für ein um 90° gedreht montiertes Etikett 296x128](../../docs/images/de/library-turned.png)
+
+### Sprache der Vorlagentexte
+
+Überschriften, Beschriftungen und Beispieltexte der Vorlagen kommen in der Systemsprache von ioBroker: Deutsch, Englisch,
+Spanisch, Französisch, Italienisch, Niederländisch, Polnisch und Portugiesisch. Bei Russisch, Ukrainisch, Chinesisch und
+jeder anderen Sprache bleiben sie englisch: Den Schriften der Vorlagen fehlen diese Zeichen.
+
+- **Vorhandene Kopien** stellt der Adapter beim ersten Start nach dem Update auf 0.9 einmal um und danach, wenn sich die
+  Systemsprache ändert. Er ändert nur Texte, die noch genau so lauten, wie er sie eingesetzt hat. Selbst geänderte Texte,
+  Größe, Lage, Schrift und Datenpunkte bleiben. Das Log nennt jeden geänderten Text.
+- Passt ein übersetzter Text nicht in seine Breite, nimmt der Adapter eine kürzere Fassung oder lässt den alten Text stehen.
+- Eigene und importierte Layouts ändert der Adapter nicht. Ausnahme: Eine vor dem Update importierte Kopie einer Vorlage
+  erkennt er beim ersten Start wie eine eigene.
+- **Englisch behalten:** Haken **Vorlagentexte auf Englisch lassen** in den
+  [Instanzeinstellungen](/#/docs/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md#reiter-verbindung). Er stellt auch umgestellte Texte zurück.
+
+**Farbe Akzent:** "Türen und Fenster" zeigt offene Kontakte in der Farbe **Akzent**: rot auf Etiketten mit Rot, gelb auf
+Etiketten mit Gelb, sonst schwarz. Akzent steht in jedem Farbfeld des Editors zur Wahl. Adapter bis 0.6.1 kennen Akzent nicht: Sie
+senden ein solches Layout als Bild und zeichnen Akzent schwarz.
+
+![Vorlagen in mehreren Größen, Türen und Fenster mit Rot und mit Gelb](../../docs/images/de/library-sizes.png)
+
+![Vorlagen der Bibliothek in 296x128 mit Beispielwerten](../../docs/images/de/library-templates.png)
 
 Die Bilder zeigt der Renderer des Adapters mit den Testwerten der Vorlagen. Vorlagen mit Symbolen brauchen für den
 JSON-Weg die Symbolschrift auf dem AP.

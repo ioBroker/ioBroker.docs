@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/slider-round.md
 title: Schieber rund
-hash: kvR+WN72eSAgJNYga+/+2dR1GB0zSiqymQZY+9COtcU=
+hash: ccCC1ncfr5qRBVf38f35a4rVr9kdZLzpGcLTZJKWBls=
 ---
 # Schieber rund
 
@@ -40,11 +40,20 @@ Der Screenshot zeigt die erweiterten Gruppen **„Allgemein“** und **„Beschr
 
 Die **Farbgruppe** ( **Hintergrund** , **Farbe vor Regler** , **Farbe des Reglers** , **Farbe nach Regler** , **Textfarbe des Wertes** ) wird nur angezeigt, wenn unter **Allgemein** **die Option Erweiterte Optionen anzeigen** aktiviert ist.
 
+**Voreinstellungen** (siehe [Eine Voreinstellung verwenden](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** - zurück zu den Voreinstellungen: Dreiviertelkreis, unten offen.
+- **Halbkreis** - Bogen oben, wie bei einer Tachonadel; die untere Hälfte bleibt leer.
+- **Vollkreis** - geschlossener Ring, beginnend oben.
+- **Fett** - breiterer Ring und größerer Griff.
+
+Die Vorschau zeigt 40 % des Bereichs, während der Datenpunkt keinen Wert hat.
+
 ## Nur lesend, gesperrt und PIN-geschützt
 
 **Der Schreibschutz** kann an einen Zustand gebunden werden: Durch das daneben stehende Kontrollkästchen und das Bindungssymbol von vis-2 wird das Feld in eine Bindung umgewandelt. `{0_userdata.0.automatik}` blockiert das Widget, solange der Zustand aktiviert ist; `{a:0_userdata.0.automatik;!a}` Kehrt das um und blockiert es, solange der Zustand deaktiviert ist. Eine gebundene Zeichenkette `true` oder `1` Zählt als aktiviert. Nur die Bindung ist neu; der runde Schieberegler zeigt im schreibgeschützten Zustand kein Schlosssymbol an. Der Schreibschutz hat immer Vorrang vor dem Schloss: Ein schreibgeschütztes Widget reagiert auf nichts und öffnet kein PIN-Pad. Die Autofill-Funktion aktiviert das Kontrollkästchen nur für nicht beschreibbare Objekte und überschreibt niemals eine Bindung.
 
-**Sperren** (Gruppe unter **erweiterte Optionen anzeigen**): **Sperren aktivieren**, **automatisch sperren nach \[s]** (1 s bis 24 h, Standard 10), **PIN**, **Symbol** und **Symbolfarbe**. Ein Tippen entsperrt, ohne den Regler zu bewegen. Eine laufende Ziehbewegung wird nie unter Ihren Fingern gesperrt. Das Widget wird erst nach deren Ende gesperrt.
+**Sperre** (Gruppe unter **erweiterte Optionen anzeigen**): **Sperre aktivieren**, **automatische Sperre nach \[s]** (1 s bis 24 h, Standard 10), **PIN**, **Symbol** und **Symbolfarbe**. Ein Antippen entsperrt, ohne den Knopf zu bewegen. Ein laufender Ziehvorgang wird niemals unter Ihren Fingern gesperrt; das Widget sperrt erst, wenn er beendet ist.
 
 **PIN** (alle Widgets mit Schloss): 1 bis 12 Ziffern, leer bedeutet keine PIN. Mit einer PIN öffnet ein Tippen auf das gesperrte Widget ein Eingabefeld mit den Tasten 1 bis 9, Abbrechen, 0 und Entf. Sobald die PIN vollständig eingegeben ist, wird sie überprüft; bei falscher PIN schüttelt das Eingabefeld und wird gelöscht. Eine Hardware-Tastatur funktioniert ebenfalls (Ziffern, Rücktaste, Escape). Die richtige PIN entsperrt alle Widgets mit derselben PIN in diesem Browser, bis die Sperrzeit abläuft; ein Neuladen sperrt alles wieder. Die PIN kann einem Status zugeordnet werden, um eine zentrale PIN zu verwenden. Ist die PIN nicht 1 bis 12 Ziffern lang oder ist eine zugeordnete PIN leer, bleibt das Widget gesperrt und das Eingabefeld zeigt „PIN nicht eingerichtet“ an. Der Editor markiert eine ungültige PIN bereits rot; korrigieren oder löschen Sie sie dort. Bei einem numerischen Status gehen führende Nullen verloren (0123 wird zu 123); verwenden Sie für solche PINs einen String-Status. Im Editor öffnet sich das Eingabefeld nicht.
 

@@ -214,7 +214,9 @@ Anwesenheits-Datenpunkt lässt nur sprechen, wenn er true oder eine Zahl über 0
 
 ### Nachrichten und Empfänger
 
-Jeder Dienst hat eine Tabelle **Empfänger**. Pro Zeile geht eine eigene Nachricht hinaus. **Nur für Geräte** schränkt
+Jeder Dienst braucht den passenden ioBroker-Adapter mit einer laufenden Instanz: `whatsapp-cmb` für WhatsApp,
+`signal-cmb` für Signal, `telegram`, `email`, `pushover`, `discord`, `matrix-org`, `pushsafer`, `ntfy-client`.
+Die Instanz-Liste im Admin bleibt auf „kein“, bis dieser Adapter installiert ist. Jeder Dienst hat eine Tabelle **Empfänger**. Pro Zeile geht eine eigene Nachricht hinaus. **Nur für Geräte** schränkt
 eine Zeile auf einzelne Geräte ein („Alle“ = jedes Gerät); wird ein Gerät umbenannt, steht beim Start eine Warnung im Log.
 Der Name einer Zeile erscheint nur im Log und in den Schaltern `outputs.*`.
 
@@ -826,6 +828,16 @@ Bauen, Tests und Veröffentlichen beschreibt [DEVELOPMENT.md](https://github.com
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.11
+
+- Fields "Off below" and "End below" no longer wait forever for readings when the appliance drops to 0 W right after
+  the end (nothing to measure, any value fits); they now show ✅ with that reason
+- Learning-run hint reads "measured after the end: 0.7 W" so the measurement is not mistaken for a value to enter
+- README: every message service needs its ioBroker adapter installed (`email`, `whatsapp-cmb` …)
+- Decimal values can be typed into the power fields (W), the electricity price and the maximum pause: the admin's number
+  field deleted the decimal point while typing (0.7 became 7), these fields are now plain text fields; comma or point
+  both work
+
 ### 0.3.10
 
 - Compact mode allowed (the adapter can run inside the js-controller process)

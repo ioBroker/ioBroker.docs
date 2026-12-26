@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.electrolux-aeg/README.md
 title: ioBroker.electrolux-aeg
-hash: vW1AenR+WVae58DkWEbJLpLQkdP1mH/2jCT86H/Cp0Y=
+hash: xHeGu1s8aEJ/9B40c9skuD2TvjYazBxgOqpVCB3JkJs=
 ---
 ![Logo](../../../en/adapterref/iobroker.electrolux-aeg/admin/electrolux-aeg.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.electrolux-aeg.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.electrolux-aeg.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/electrolux-aeg-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/electrolux-aeg-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/electrolux-aeg-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.electrolux-aeg.png?downloads=true)
-![Testen und Release](https://github.com/TA2k/ioBroker.electrolux-aeg/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/TA2k/ioBroker.electrolux-aeg/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.electrolux-aeg
 
@@ -37,11 +37,13 @@ Schlägt die Anmeldung beim Start fehl, gibt das Protokoll Hinweise zur Fehlersu
 
 electrolux-aeg.0.XXXX.remote
 
+Ein Doppelbackofen hat die Schaltflächen je Garraum, zum Beispiel `remote.upperOven_START` und `remote.bottomOven_STOPRESET`.
+
 ## Einstellungen
 
 electrolux-aeg.0.XXXX.control
 
-Jede vom Gerät gemeldete beschreibbare Funktion wird in diesem Kanal zu einem Zustand: Dropdown-Menüs für Funktionen mit einer festen Werteliste, Schalter zum Ein-/Ausschalten von Funktionen, Zahlen mit ihrem zulässigen Bereich und Schaltflächen für schreibgeschützte Auslöser. In einem Container verschachtelte Funktionen werden benannt. `container_capability`, Zum Beispiel `userSelections_analogTemperature` Beim Schreiben eines Zustands wird die Änderung an das Gerät gesendet und der Wert wird beim nächsten Update vom Gerät zurückgespiegelt.
+Jede beschreibbare Fähigkeit, die das Gerät meldet, wird zu einem Datenpunkt in diesem Kanal: Auswahllisten für Fähigkeiten mit einer festen Liste von Werten, Schalter für EIN/AUS-Fähigkeiten, Zahlen mit ihrem zulässigen Bereich und Schaltflächen für reine Auslöser zum Schreiben. Fähigkeiten, die in einem Container verschachtelt sind, werden `container_capability` genannt, zum Beispiel `userSelections_analogTemperature`. Die Grenzwerte einer Ofentemperatur richten sich nach dem gewählten Programm. Beim Schreiben eines Datenpunkts wird die Änderung an das Gerät gesendet, und der Wert wird beim nächsten Update vom Gerät zurückgespiegelt.
 
 Die meisten Geräte akzeptieren nur Befehle, einschließlich `remote.START` Nachdem die Fernstartfunktion am Gerät selbst aktiviert wurde, kann der Adapter diese nicht einschalten; er protokolliert eine Warnung, wenn das Gerät meldet, dass die Fernstartfunktion ausgeschaltet ist.
 
@@ -59,13 +61,28 @@ electrolux-aeg.0.XXXX.events
 
 Der Adapter berechnet einige Hilfszustände aus den Rohdaten, sodass Skripte dies nicht tun müssen. Sie befinden sich neben den Rohwerten unter `electrolux-aeg.0.XXXX.status`:
 
-| Zustand         | Bedeutung                                                                                                                                                                                                                                                                                                                                                                 |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `running`       | Ein Programm läuft gerade. `PAUSED`, `DELAYED_START`, `PREHEATING`, `RINSE_HOLD` und `WRINKLE_GUARD` gelten als laufend.                                                                                                                                                                                                                                                  |
-| `finishTime`    | Geschätztes Ende des laufenden Programms in Millisekunden seit der Epoche. Leer, wenn kein Programm läuft oder das Gerät keine verbleibende Zeit meldet. Ein Backofen meldet diese nur, wenn am Gerät eine Garzeit eingestellt ist. Ein Küchentimer wird nicht in die Cloud übertragen. Wird nur neu geschrieben, wenn sich die Schätzung um mehr als eine Minute ändert. |
-| `cycleFinished` | `true` für die einzelne Aktualisierung, in der ein Programm beendet wurde. Wird beim Wechsel auf `true` ausgelöst. Es ist nicht erkennbar, ob das Programm abgeschlossen oder von Hand abgebrochen wurde, da das Gerät beides gleich meldet. Verwenden Sie es daher nicht als Hinweis darauf, dass das Essen fertig ist.                                                  |
+| Zustand         | Bedeutung                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `running`       | Ein Programm läuft gerade. `PAUSED`, `DELAYED_START`, `PREHEATING`, `RINSE_HOLD` und `WRINKLE_GUARD` gelten als laufend.                                                                                                                                                                                                                                                                                                    |
+| `finishTime`    | Geschätztes Ende des laufenden Programms in Millisekunden seit der Epoche. Leer, wenn kein Programm läuft oder das Gerät keine verbleibende Zeit meldet - ein Backofen tut dies nur, wenn eine Garzeit am Gerät eingestellt ist; ein Küchentimer gelangt nicht in die Cloud. Bei einem verzögerten Start ist die Wartezeit enthalten. Wird nur neu geschrieben, wenn sich die Schätzung um mehr als eine Minute verschiebt. |
+| `cycleFinished` | `true` für die einzelne Aktualisierung, in der ein Programm beendet wurde. Wird beim Wechsel auf `true` ausgelöst. Es ist nicht erkennbar, ob das Programm abgeschlossen oder von Hand abgebrochen wurde, da das Gerät beides gleich meldet. Verwenden Sie es daher nicht als Hinweis darauf, dass das Essen fertig ist.                                                                                                    |
+
+Ein Doppelbackofen hat sie je Garraum, zum Beispiel `status.upperOven_running`.
+
+## Systemzustand
+
+Ab Admin 8.4.0 listet die Seite **Health** im Admin außerdem auf, was nur dieser Adapter kennt: Einstellungen, mit denen er nicht starten kann, eine Anmeldung, die die Cloud abgelehnt hat, oder eine Sitzung, die er nicht mehr akzeptiert (jeweils mit Hinweis, was zu tun ist), sowie jedes Gerät, das die Cloud als getrennt meldet. Ein Befund verschwindet, sobald das Problem behoben ist.
 
 ## Changelog
+### **WORK IN PROGRESS**
+- Fixed `status.finishTime` for a delayed start: it now includes the wait instead of only the duration of the program.
+- Double ovens now have start and stop buttons as well as `running`, `finishTime` and `cycleFinished` for each cavity. The ice maker of a fridge can be switched on and off.
+- Target temperatures in Fahrenheit now have the unit °F instead of °C.
+- The minimum, maximum and step of an oven temperature now follow the selected program.
+
+### 1.1.0 (2026-12-21)
+- The page **Health** of admin 8.4.0 and later now shows settings the adapter cannot start with, a failed login or a session the cloud no longer accepts, and appliances that are not connected to the cloud.
+
 ### 1.0.1 (2026-12-07)
 - A failed login now says what to check instead of "Login failed #1" or "Login failed #2": a wrong email or password or the wrong app, another account problem, or no answer from the account service, each with the restart that follows.
 - Added a **Test login** button to the settings page. It checks email, password and the app with the values on the page before saving. The page also shows whether the instance is connected.
@@ -98,12 +115,6 @@ Der Adapter berechnet einige Hilfszustände aus den Rohdaten, sodass Skripte die
 ### 0.0.13 (2026-07-04)
 
 - Trim old `common.news` entries for repository review.
-
-### 0.0.12 (2026-07-04)
-
-- Exclude `CHANGELOG_OLD.md` and test files from npm publishing.
-- Tighten object ID sanitization to replace commas.
-- Remove stale commented-out logout code and document raw/sanitized appliance ID mapping.
 
 Older changes are documented in CHANGELOG_OLD.md.
 

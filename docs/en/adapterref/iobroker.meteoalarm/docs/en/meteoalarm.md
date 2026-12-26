@@ -8,6 +8,11 @@ The easiest way to add it to your vis is by using the widget basic - html, and t
 
 # Setup
 
+## Alarm location
+Enter the position of your alarm location (latitude and longitude), take it from the system settings or click on the map.
+After saving, the adapter finds the meteoalarm region(s) of the position by itself and shows them in the settings.
+If no region is found, please check if your location is shown on the map at https://meteoalarm.org.
+
 ## Settings
 "No Background Color in HTML Widget": 
 Ability to use the HTML Widget without background color (e.g. if you want to use the color object to fill your whole widget, not just the html widget).

@@ -189,17 +189,41 @@ Tests are located in the `test/` directory and use ts-node for direct TypeScript
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 1.4.2 (2026-12-22)
+* (@Apollon77) Controller: Added the speed level (percent) and airflow direction of the fan of room air conditioners. SPEED now offers only the fan steps the air conditioner supports
+* (@GermanBluefox) The selected tab in the instance settings is visible again with the modern light theme of admin
+* (@GermanBluefox) Device manager: a camera shows its picture on its card (JPEG snapshots), with buttons to pan, tilt and zoom, its presets and its motion. A speaker shows its volume and mute as a player. This needs a GUI with `@iobroker/dm-gui-components` 10.2 or newer; older ones show these as ordinary controls
+* (@Apollon77) Device manager: the camera card loads a new picture every 2 minutes. For a sleeping or battery powered camera it loads one only on a click
+* (@Apollon77) Controller: setting the level of a light to 0 turns it off and the level stays 0. Switching it on then sets the maximum level; switching off with the power state keeps the level
+* (@Apollon77) Controller: a level above 0 written right after switching a device off turns it on again, also for pumps and speakers
+* (@Apollon77) Controller: an HCI id outside 0 to 255 is no longer passed to BLE; a warning names it and the default Bluetooth adapter is used
+* (@Apollon77) Controller: Fixed the start with BLE enabled on a host without a Bluetooth adapter. BLE commissioning is then not available
+* (@Apollon77) Added custom cluster definitions for the Zimi (0x1522fc00, 0x1522fc01) and Heiman clusters, and updated the Aqara Lighting, Yeelight and Apple thermostat definitions
+* (@Apollon77) Controller: Fixed writing raw cluster attribute states and invoking raw command states with structs, lists and octet strings (as hex text). The value a raw state shows for these can be written back unchanged; invalid input is logged and not sent
+* (@Apollon77) Controller: Fixed raw 64-bit attribute values from 2^32 on that showed NaN. A value beyond ±(2^53 - 1) switches the state to type mixed and shows the exact value as text
+* (@Apollon77) Controller: Fixed raw attribute states that a report during setup could create without name and role, and a raw number state no longer gets the text 'NaN' for a value that is no number
+* (@Apollon77) Controller: a camera live view can be larger than 1280x720 when a resolution is picked instead of "Auto". The resolution list also shows the sizes the camera states for its streams
+* (@Apollon77) Controller: when a camera refuses a video size, the sizes the camera states are tried before halving further, so a 1440p request on a camera with 1080p and 360p streams gets 1080p instead of 360p
+* (@Apollon77) Controller: a picked camera resolution no longer reuses a smaller running stream of the camera
+* (@Apollon77) Controller: when every camera encoder is in use by streams that cannot be freed, a live view start asks the camera once, then uses an existing stream or fails, instead of sending up to 32 requests that can narrow another controller's stream
+* (@Apollon77) Controller: the connection candidates of a camera live view are sent in fewer messages and in order, and large batches are split to fit one Matter message
+* (@Apollon77) Controller: the log tells when the browser's decoding limits lower the camera video size or frame rate
+
+### 1.4.1 (2026-12-13)
+* (@Apollon77) **IMPORTANT:** Node.js 22.19.0 or newer is required
+* (@Apollon77) Updated to matter.js 0.18.2 to introduce Matter 1.6.1 compatibility and fix several issues
+* (@Apollon77/@GermanBluefox) Added support for many new device types for Bridges and also in Controller like Air Conditioner, Fan, Camera and many more
 * (@GermanBluefox) Admin shows which states the bridges and devices use (message `getStateUsages`)
 * (@Apollon77) Added custom cluster definitions (controller)
 * (@Apollon77) Fixed raw states of decimal Matter attributes, for example the CO2 concentration, being stored as text (controller)
 * (@GermanBluefox) Added live view, talkback (needs HTTPS or localhost) and snapshots of Matter cameras in the admin (controller)
 * (@GermanBluefox) Added states for Matter cameras (controller): settings, pan/tilt/zoom, motion per zone, the audio doorbell button and snapshots stored as files
 * (@GermanBluefox) **Behavior change:** The camera, doorbell button and light of a video doorbell, the camera and light of a floodlight camera, and the call button of an intercom are now devices of their own
-* (@Apollon77) **IMPORTANT:** Node.js 22.19.0 or newer is required
 * (@Apollon77) **IMPORTANT:** Pairing now checks the device attestation against the DCL (with a bundled copy for use without network) and refuses a device that fails. Devices with a test certificate need the setting "Allow test devices and custom/unofficial OTA updates" (renamed). The controller contacts the production and test DCL at start and once a day. Already paired devices are not affected
 * (@Apollon77) **IMPORTANT:** The files matter.js downloads move to `matter.<instance>.cache` and hand-imported OTA images to `matter.<instance>.custom-ota` on the first start. A folder that cannot be moved is logged and has to be moved by hand
 * (@Apollon77) **IMPORTANT:** Fixed the type detection retry without the configured type, which never worked. A device whose states describe another type is now logged as a type mismatch, so check the log after updating
+* (@Apollon77) Controller: the valve position of Eve Thermo is available as `VALVE` state (%) of the thermostat
+* (@hammerhead2k2) Controller: the air pressure of Eve Weather is available as `PRESSURE` state (hPa). It is polled, by default once a day; set a poll interval in the device settings for more frequent values
 * (@GermanBluefox) Fixed bridges losing all devices above 5 when iobroker.pro is not reachable at start, for example after a power outage. The last verified subscription is checked offline, and without one the license is checked again in the background
 * (@tarikweiss/@Apollon77) Fixed a long press of a Matter button also setting `PRESS`, and `PRESS_LONG` being set several times per long press (controller). **Behavior change:** on a button with long-press detection, `PRESS` is set when the button is released, or when its multi-press is complete
 * (@Apollon77) Fixed a bridge that is not paired yet restarting on port 5540, the port of the default bridge, when its devices change
@@ -221,7 +245,11 @@ Tests are located in the `test/` directory and use ts-node for direct TypeScript
 * (@Apollon77) Ensure power (or mute) and level of lights, speakers and pumps work together in both directions: level 0 turns the device off, switching on restores the last level, and a speaker volume of 0 mutes
 * (@Apollon77) Fixed bridged lights staying on when a level command with on/off dims them to the minimum level
 * (@Apollon77) Translated missing texts of the admin UI and the Device Manager (detail, connection status and software update dialogs) into all languages; Battery Saver Mode intervals use the time units of each language
-* (@Apollon77) Updated matter.js to 0.18.2-alpha.0-20261204-cadd436a9
+* (@Apollon77) **Behavior change:** Speakers exposed to Matter follow the Matter specification for mute: a volume command "with On/Off" unmutes the speaker, and a volume command without it is ignored while the speaker is muted
+* (@Apollon77) Fixed a colour light keeping its colour when a Matter command or scene switches it to the white that matches that colour
+* (@Apollon77) **Behavior change:** Pumps exposed to Matter follow the Matter specification for level commands: a level command "with On/Off" starts or stops the pump, and a level command without it is ignored while the pump is stopped
+* (@Apollon77) Fixed a failed ioBroker write for a Matter light, on/off, speaker or pump command being reported as an unhandled error or failing the command; it is now logged as a warning
+* (@Apollon77) Fixed a Matter command that sets hue and saturation hanging on a light without a saturation state when the light was in another colour mode
 * (@Apollon77) Fixed scenes on colour lights not restoring the xy colour and colour temperature; they now change over the scene's transition time
 * (@Apollon77) Updated the Thread and WiFi network graphs from matterjs-server: the graphs no longer keep rotating, dense Thread meshes spread apart, Thread roles use the Thread 1.4 names, and an external Thread device confirmed by Border Router diagnostics stays visible
 * (@Apollon77) Fixed pairing a device failing with "Thread operational dataset must not be empty" after the Thread dataset was cleared in the settings

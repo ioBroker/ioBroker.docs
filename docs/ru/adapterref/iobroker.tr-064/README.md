@@ -3,10 +3,10 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.tr-064/README.md
 title: ioBroker.tr-064
-hash: ejCQ+9Mab5MQptknWCwcF0efzD8MCU5fHndvHQYSt4g=
+hash: NfLxRjqlnjDmrgV5JgwZvrR08RlG/43EFcuudsGFFlw=
 ---
 ![Количество установок](https://iobroker.live/badges/tr-064-stable.svg)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.tr-064.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.tr-064.svg)
 ![Тестирование и выпуск](https://github.com/iobroker-community-adapters/iobroker.tr-064/workflows/Test%20and%20Release/badge.svg)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/tr-064/svg-badge.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.tr-064.svg)
@@ -96,6 +96,7 @@ hash: ejCQ+9Mab5MQptknWCwcF0efzD8MCU5fHndvHQYSt4g=
 | `persons.<name>.history`                                             | Последние изменения в формате JSON, начиная с самых новых: `[{"ts": 1791799596991, "present": false}]`                               |
 | `present`, `allPresent`                                              | Все находятся дома                                                                                                                   |
 | `presentCount`, `absentCount`, `presentNames`, `absentNames`, `json` | Кто дома, а кто нет?                                                                                                                 |
+| `presentNamesAll`                                                    | присутствующие лица и имена активных гостевых устройств (опция «Detect guests»)                                                      |
 | `groups.<group>.*`                                                   | то же самое, что и выше, для лиц одной группы.                                                                                       |
 | `guests.present`, `count`, `names`, `json`                           | активные устройства гостевой сети (опция "Обнаружить гостей")                                                                        |
 | `unknown.present`, `count`, `names`, `json`                          | активные устройства, которые не находятся ни в разделе «Устройства», ни в разделе «Лица» (опция «Обнаружить неизвестные устройства») |
@@ -213,6 +214,32 @@ command = {
 
 `sendTo('tr-064.0', 'help', {})` ответы `{ help, commands }`: описание всех сообщений (`presence`, `discovery`, `mesh`, `guestWlan`, `setHostName`...) и состояний для переключения, написанных для агентов ИИ (например, ioBroker.pi-agent) и авторов скриптов; `commands` перечисляет все сообщения с `write: true` Если это что-то изменит.
 
+### Состояние системы admin
+
+Адаптер отвечает на сообщение `getHealth` (`common.supportedMessages.health`). Admin запрашивает его при проверке работоспособности системы и показывает результаты на странице «System health»; ошибка также передаётся как уведомление ioBroker. Ответ содержит только то, чего admin сам видеть не может, и формируется на основе уже известных адаптеру данных, без запроса к FRITZ!Box. FRITZ!Box, который не отвечает (`info.connection`), отмечается в admin; пока он не отвечает, выводятся только результаты проверки входа.  Результат пропадает, как только условие перестаёт выполняться. Устройства и лица называются по именам из конфигурации, но никогда не по MAC- или IP-адресу.
+
+| Проверять               | Степень тяжести | Область      | Когда                                                                                                                                                                           |
+| ----------------------- | --------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `credentialsInvalid`    | ошибка          | конфигурация | сохранённый пароль не удаётся расшифровать либо учётные данные `Settings` -> `Credentials` не удаётся прочитать или в них нет пароля: адаптер не подключается                   |
+| `loginRejected`         | ошибка          | Операция     | FRITZ!Box отклоняет имя пользователя и пароль (в том числе пользователь без каких-либо прав или вход заблокирован после неверных попыток)                                       |
+| `settingsRightMissing`  | ошибка          | конфигурация | у пользователя FRITZ!Box нет права «FRITZ!Box Settings», но настроены устройства, лица, гости, неизвестные устройства или журнал событий                                        |
+| `callMonitorPortClosed` | ошибка          | конфигурация | включён мониторинг звонков, но FRITZ!Box отклоняет порт 1012, и подключения не было с момента запуска: наберите `#96*5*`                                                        |
+| `hostListMissing`       | Предупреждение  | конфигурация | FRITZ!Box не передаёт список хостов, но настроены лица с IP-адресами или именами хостов, гости или неизвестные устройства                                                       |
+| `personHostNameUnknown` | Предупреждение  | конфигурация | в FRITZ!Box нет устройства с одним из имён хостов лица (одна проверка на каждое лицо)                                                                                           |
+| `deviceUnknown`         | Предупреждение  | конфигурация | ни один из MAC-адресов устройства на вкладке «Devices» не встречается в списке хостов FRITZ!Box (одна проверка на каждое устройство; только для списка хостов за последний час) |
+| `callListUnreadable`    | Предупреждение  | Операция     | список вызовов не удалось прочитать 3 раза подряд                                                                                                                               |
+| `meshUnreadable`        | Предупреждение  | Операция     | список mesh не удалось прочитать 3 раза подряд (не относится к FRITZ!Box без списка mesh)                                                                                       |
+| `deviceLogUnreadable`   | Предупреждение  | Операция     | журнал событий включён, но не удалось прочитать его 3 раза подряд                                                                                                               |
+| `upnpStatusOff`         | Примечание      | конфигурация | FRITZ!Box не предоставляет статус UPnP, внешние IP-адреса и трафик WAN отсутствуют: включите «Transmit status information over UPnP» в FRITZ!Box                                |
+| `firmwareUpdate`        | Примечание      | устройства   | доступна новая версия FRITZ!OS (проверка каждый час)                                                                                                                            |
+| `servicesUnavailable`   | Примечание      | устройства   | FRITZ!Box не передал описание сервиса (например, версии FRITZ!OS Labor), его функции недоступны                                                                                 |
+
+Если более 5 лиц или устройств имеют одинаковую проверку, она выводится одной записью с их количеством.
+
+```javascript
+sendTo('tr-064.0', 'getHealth', { lang: 'en' }, findings => log(JSON.stringify(findings)));
+```
+
 ### Включите монитор звонков
 
 Перед использованием функции мониторинга звонков необходимо включить её в устройстве AVM Fritz!Box. Для включения мониторинга звонков наберите `#96*5*` На подключенном телефоне. Затем Fritz!Box открывает TCP/IP-порт 1012. Чтобы закрыть порт, наберите `#96*4*`.
@@ -240,6 +267,10 @@ command = {
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 5.7.0 (2026-12-19)
+* (@GermanBluefox) Added: state presence.presentNamesAll with the present persons and the active guest devices (#828)
+* (@GermanBluefox) Added: the message "getHealth": the system health of admin shows when the FRITZ!Box refuses the login, the user lacks the right "FRITZ!Box Settings", the call monitor is not enabled (`#96*5*`), devices or host names of persons are unknown to the FRITZ!Box, a list cannot be read or a new FRITZ!OS is available (common.supportedMessages.health)
+
 ### 5.6.0 (2026-12-12)
 * (@Brainbug01) Added: user and password can be selected from the central credential storage of the admin (`Settings` -> `Credentials`) (#819)
 * (@EvilEls) Fixed: with the call lists switched off, a call of the call monitor crashed the adapter when the stored call lists of an older version had no ports (#821)
@@ -257,9 +288,6 @@ command = {
 
 ### 5.4.0 (2026-11-08)
 * (GermanBluefox) Added web components for Aura and other hosts (`common.webComponents`): FRITZ!Box, mesh topology, presence, person and Wi-Fi QR code
-
-### 5.3.2 (2026-11-04)
-* (GermanBluefox) Widget "FRITZ!Box Presence" in the mode "Devices" shows the devices again instead of "0 of 0": the object of a device below `devices` is a state, not a channel (#777)
 
 ## License
 The MIT License (MIT)

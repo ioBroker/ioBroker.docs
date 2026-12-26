@@ -187,10 +187,12 @@ Which comfort commands actually appear depends on the detected vehicle model —
 
 ## Changelog
 
-### **WORK IN PROGRESS**
+### 0.9.2 (2026-12-21)
+- (backfisch88) New: B03X / A10 supported (C10 status endpoint, confirmed, #109)
+- (backfisch88) New: steering wheel heating state (`status.steering_wheel_heat`) for A10 / B03X
 - (backfisch88) New: charging power in kW (`status.charging_power_kw`), shown in the dashboard charging chip
+- (backfisch88) New: charging chip shows the expected finish time
 - (backfisch88) Fix: trip end grace period counts from the last movement, trip end time = last movement
-- (backfisch88) New: charging chip in the dashboard shows the expected finish time
 
 ### 0.9.1 (2026-11-21)
 - (backfisch88) Fix: certificate and key fields in the adapter settings were not editable
@@ -216,9 +218,6 @@ Which comfort commands actually appear depends on the detected vehicle model —
 - (backfisch88) New: optional charging progress notification and public-charger time-limit warning
 - (backfisch88) New: fan speed up to the car's maximum (B10/B05: 9)
 - (backfisch88) Fix: README - T03 charge limit has no effect, charging schedule works
-
-### 0.7.5 (2026-10-25)
-- Fix: boolean status datapoints (climate, locked, doors, ignition, Bluetooth, hotspot, window-open) were written from the raw cloud signal without converting to a real boolean
 
 Older changes can be found in CHANGELOG_OLD.md.
 

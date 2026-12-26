@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.laundrylens/README.md
 title: ioBroker.laundrylens
-hash: yTR9/c5d4lU4JeJuSCswRDRRLZHXaMkSG4s7J+hz4ZA=
+hash: AuKnxvj1vMmmJoxYxZZr8Dy0bkKf1PCS2XDFPnKL+6E=
 ---
 ![Logo](../../../en/adapterref/iobroker.laundrylens/admin/icon.png)
 
@@ -60,23 +60,25 @@ Installieren Sie **LaundryLens** über die ioBroker Admin-Adapterliste (Register
 
 Jede Instanz hat die folgenden Einstellungen:
 
-| Einstellung                                           | Beschreibung                                                                                                                                                                                                                                                    |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Gerätename                                            | Anzeigename für dieses Gerät                                                                                                                                                                                                                                    |
-| Gerätetyp                                             | `washing_machine`, `dishwasher`, `dryer`, `washer_dryer` oder `washer_dishwasher` (betrifft die Phasenerkennungslogik, siehe [Ein Stecker für zwei Maschinen](#one-plug-for-a-washing-machine-and-a-dishwasher) )                                                |
-| Leistungssensor (W)                                   | ioBroker-Datenpunkt mit Wattwerten                                                                                                                                                                                                                              |
-| Leistungsschwelle (W)                                 | Mindestleistung, ab der das Gerät als in Betrieb gilt                                                                                                                                                                                                           |
-| Leistungsschwelle (W)                                 | Optional. Ein Zyklus endet erst, wenn die Leistungsaufnahme während der Ausschaltverzögerung auf oder unter diesem Wert bleibt, z. B. 0 W bei einem Geschirrspüler, der in ruhigen Phasen einige Watt verbraucht. Leer = entspricht dem Leistungsschwellenwert. |
-| Ausschaltverzögerung (min)                            | Nach dem Stromausfall muss gewartet werden, bevor der Zyklus beendet wird.                                                                                                                                                                                      |
-| Startenergietor (Wh)                                  | Minimaler Energieverbrauch vor Beginn des Matchings (filtert kurze Spitzen)                                                                                                                                                                                     |
-| Dauertoleranz                                         | Zulässige Abweichung von der gelernten durchschnittlichen Dauer (0,05–0,5)                                                                                                                                                                                      |
-| Übereinstimmungsintervall (min)                       | Wie häufig passende Läufe während eines Zyklus                                                                                                                                                                                                                  |
-| Spielbestätigungen                                    | Anzahl der aufeinanderfolgenden Runden, die ein Match absolvieren muss, bevor es angenommen wird                                                                                                                                                                |
-| Schwellenwert für die automatische Bestätigung (%)    | Sicherheit, mit der eine Übereinstimmung automatisch bestätigt wird                                                                                                                                                                                             |
-| Schwellenwert für die Sofortbestätigung (%)           | Vertrauen, bei dem ein Kampf sofort angenommen wird (2 Runden hintereinander)                                                                                                                                                                                   |
-| Programmerkennungsschwelle (%)                        | Mindestvoraussetzung an Selbstvertrauen, damit ein Kandidat überhaupt in Betracht gezogen wird                                                                                                                                                                  |
-| Benachrichtigung bei wahrscheinlicher Übereinstimmung | Sende eine Benachrichtigung, noch bevor ein Spiel offiziell bestätigt ist.                                                                                                                                                                                      |
-| Anti-Falten-Wirkung ignorieren                        | Die Antiknitterphasen am Ende der Trocknerzyklen ignorieren.                                                                                                                                                                                                    |
+| Einstellung                                           | Beschreibung                                                                                                                                                                                                                                                                                 |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Gerätename                                            | Anzeigename für dieses Gerät                                                                                                                                                                                                                                                                 |
+| Gerätetyp                                             | `washing_machine`, `dishwasher`, `dryer`, `washer_dryer` oder `washer_dishwasher` (betrifft die Phasenerkennungslogik, siehe [Ein Stecker für zwei Maschinen](#one-plug-for-a-washing-machine-and-a-dishwasher) )                                                                            |
+| Leistungssensor (W)                                   | ioBroker-Datenpunkt mit Wattwerten                                                                                                                                                                                                                                                           |
+| Abschaltdatenpunkt                                    | Optional. Wird auf `false` gesetzt, wenn ein Zyklus endet, zum Beispiel um den Stecker eines Staubsauger-Ladegeräts abzuschalten. Zyklen, die kürzer als 2 Minuten sind, schalten nichts ab. Schalten Sie den Stecker selbst wieder ein, der nächste Zyklus startet, sobald Strom fließt.    |
+| Phasen                                                | Nur für den Gerätetyp Sonstiges. Benennen Sie die Phasen nach Leistung: Die angezeigte Phase ist diejenige mit dem höchsten Wert in „Von (W)“, der bei oder unterhalb der aktuellen Leistung liegt, zum Beispiel 0 W = Erhaltungsladung, 10 W = Laden. Ohne Einträge wird „Läuft“ angezeigt. |
+| Leistungsschwelle (W)                                 | Mindestleistung, ab der das Gerät als in Betrieb gilt                                                                                                                                                                                                                                        |
+| Leistungsschwelle (W)                                 | Optional. Ein Zyklus endet erst, wenn die Leistungsaufnahme während der Ausschaltverzögerung auf oder unter diesem Wert bleibt, z. B. 0 W bei einem Geschirrspüler, der in ruhigen Phasen einige Watt verbraucht. Leer = entspricht dem Leistungsschwellenwert.                              |
+| Ausschaltverzögerung (min)                            | Nach dem Stromausfall muss gewartet werden, bevor der Zyklus beendet wird.                                                                                                                                                                                                                   |
+| Startenergietor (Wh)                                  | Minimaler Energieverbrauch vor Beginn des Matchings (filtert kurze Spitzen)                                                                                                                                                                                                                  |
+| Dauertoleranz                                         | Zulässige Abweichung von der gelernten durchschnittlichen Dauer (0,05–0,5)                                                                                                                                                                                                                   |
+| Übereinstimmungsintervall (min)                       | Wie häufig passende Läufe während eines Zyklus                                                                                                                                                                                                                                               |
+| Spielbestätigungen                                    | Anzahl der aufeinanderfolgenden Runden, die ein Match absolvieren muss, bevor es angenommen wird                                                                                                                                                                                             |
+| Schwellenwert für die automatische Bestätigung (%)    | Sicherheit, mit der eine Übereinstimmung automatisch bestätigt wird                                                                                                                                                                                                                          |
+| Schwellenwert für die Sofortbestätigung (%)           | Vertrauen, bei dem ein Kampf sofort angenommen wird (2 Runden hintereinander)                                                                                                                                                                                                                |
+| Programmerkennungsschwelle (%)                        | Mindestvoraussetzung an Selbstvertrauen, damit ein Kandidat überhaupt in Betracht gezogen wird                                                                                                                                                                                               |
+| Benachrichtigung bei wahrscheinlicher Übereinstimmung | Sende eine Benachrichtigung, noch bevor ein Spiel offiziell bestätigt ist.                                                                                                                                                                                                                   |
+| Anti-Falten-Wirkung ignorieren                        | Die Antiknitterphasen am Ende der Trocknerzyklen ignorieren.                                                                                                                                                                                                                                 |
 
 Die Erkennungsschwelle ist ein Kompromiss: Ein niedrigerer Wert bedeutet schnellere Benachrichtigungen, aber ein höheres Risiko falscher Übereinstimmungen.
 
@@ -95,24 +97,24 @@ Das erkannte Programm entscheidet dann, welche Maschine läuft: die Phasen, die 
 
 ## Datenpunkte pro Gerät
 
-| Datenpunkt          | Typ                 | Beschreibung                                                                                                                                                                       |
-| ------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `state`             | Zeichenkette        | aus / startend / laufend / pausiert / beendet (sprachneutrale interne Taste, für Automatisierungen gedacht)                                                                        |
+| Datenpunkt          | Typ                 | Beschreibung                                                                                                                                                                        |
+| ------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `state`             | Zeichenkette        | aus / startend / laufend / pausiert / beendet (sprachneutrale interne Taste, für Automatisierungen gedacht)                                                                         |
 | `stateText`         | Zeichenkette        | Dasselbe wie `state` sondern als anzeigefertiger, lokalisierter Text (z. B. „Running ⚙️“ / „Läuft ⚙️“) – siehe[`displayLanguage`](#configuration)                                   |
-| `running`           | boolescher Wert     | Einfache Ein-/Ausschaltanzeige                                                                                                                                                     |
+| `running`           | boolescher Wert     | Einfache Ein-/Ausschaltanzeige                                                                                                                                                      |
 | `appliance`         | Zeichenkette        | Maschine als sprachneutralen Schlüssel ausführen: Gerätetyp oder an einem gemeinsam genutzten Stecker `washing_machine` /`dishwasher` sobald das Programm bekannt ist (vorher leer) |
-| `program`           | Zeichenkette        | Programmname erkannt                                                                                                                                                               |
-| `programText`       | Zeichenkette        | Dasselbe wie `program` aber mit dem `detecting...` Platzhalter lokalisiert (ein bestätigtes Programm ist Ihr eigener gespeicherter Name, unverändert weitergegeben)                  |
-| `confidence`        | Nummer              | Spielvertrauen in %                                                                                                                                                                |
-| `timeRemaining`     | Nummer              | Geschätzte Restzeit in Sekunden                                                                                                                                                    |
-| `totalDuration`     | Nummer              | Geschätzte Gesamtzyklusdauer in Sekunden                                                                                                                                           |
-| `cycleProgress`     | Nummer              | Zyklusfortschritt 0–100 %                                                                                                                                                          |
-| `phase`             | Zeichenkette        | Aktuelle Zyklusphase (sprachneutraler interner Schlüssel, z. B. `washing`, `dryer_drying`)                                                                                         |
-| `phaseText`         | Zeichenkette        | Dasselbe wie `phase`, sondern als anzeigefertiger, lokalisierter Text mit einem Emoji (z. B. "🫧 Washing" / "🫧 Wäscht")                                                           |
-| `lastCycleProgram`  | Zeichenkette        | Programm des letzten abgeschlossenen Zyklus                                                                                                                                        |
-| `lastCycleDuration` | Nummer              | Dauer des letzten Zyklus in Minuten                                                                                                                                                |
-| `lastCycleEnergy`   | Nummer              | Energieverbrauch im letzten Zyklus in Wh                                                                                                                                           |
-| `availablePrograms` | Zeichenkette (JSON) | Array aller gespeicherten Programmnamen, z. B. für externe Dropdown-Menüs                                                                                                          |
+| `program`           | Zeichenkette        | Programmname erkannt                                                                                                                                                                |
+| `programText`       | Zeichenkette        | Dasselbe wie `program` aber mit dem `detecting...` Platzhalter lokalisiert (ein bestätigtes Programm ist Ihr eigener gespeicherter Name, unverändert weitergegeben)                 |
+| `confidence`        | Nummer              | Spielvertrauen in %                                                                                                                                                                 |
+| `timeRemaining`     | Nummer              | Geschätzte Restzeit in Sekunden                                                                                                                                                     |
+| `totalDuration`     | Nummer              | Geschätzte Gesamtzyklusdauer in Sekunden                                                                                                                                            |
+| `cycleProgress`     | Nummer              | Zyklusfortschritt 0–100 %                                                                                                                                                           |
+| `phase`             | Zeichenkette        | Aktuelle Zyklusphase (sprachneutraler interner Schlüssel, z. B. `washing`, `dryer_drying`)                                                                                          |
+| `phaseText`         | Zeichenkette        | Dasselbe wie `phase`, sondern als anzeigefertiger, lokalisierter Text mit einem Emoji (z. B. "🫧 Washing" / "🫧 Wäscht")                                                            |
+| `lastCycleProgram`  | Zeichenkette        | Programm des letzten abgeschlossenen Zyklus                                                                                                                                         |
+| `lastCycleDuration` | Nummer              | Dauer des letzten Zyklus in Minuten                                                                                                                                                 |
+| `lastCycleEnergy`   | Nummer              | Energieverbrauch im letzten Zyklus in Wh                                                                                                                                            |
+| `availablePrograms` | Zeichenkette (JSON) | Array aller gespeicherten Programmnamen, z. B. für externe Dropdown-Menüs                                                                                                           |
 
 `phase` /`state` /`program` Sie sind für Automatisierungen/Skripte gedacht und verwenden feste, sprachneutrale Werte, die sich unabhängig von Ihrer ioBroker-Sprache nie ändern – verwenden Sie die entsprechenden Werte. `*Text` Verwenden Sie stattdessen einen Datenpunkt, wenn Sie den Status direkt in einem VIS-Dashboard anzeigen möchten, ohne eine eigene Übersetzungstabelle zu erstellen. Die Sprache für `phaseText` /`stateText` /`programText` Standardmäßig wird die Systemsprache von ioBroker verwendet, die jedoch für jedes Gerät einzeln überschrieben werden kann (Einstellung „Anzeigesprache“).
 
@@ -179,6 +181,26 @@ Probleme und Pull-Anfragen sind willkommen: [Probleme](https://github.com/backfi
 
 ### **WORK IN PROGRESS**
 
+### 0.8.0 (2026-12-20)
+- New: own phases for the device type Other (power from, name); without them the phase is Running instead of Washing
+- New: optional switch-off data point per device, set to false when a cycle ends (for example to switch off the plug of a charger)
+
+### 0.7.5 (2026-12-18)
+- Fix: backups did not include the learned programs, the cycle history with its traces and the notification settings, and a migration of the databases lost them by [Brainbug01](https://github.com/Brainbug01) ([#133](https://github.com/backfisch88/ioBroker.laundrylens/pull/133))
+- New: the export includes the notification settings of the device, and the import restores them by [Brainbug01](https://github.com/Brainbug01) ([#133](https://github.com/backfisch88/ioBroker.laundrylens/pull/133))
+
+### 0.7.4 (2026-12-18)
+- Maintenance: updated dev dependencies
+
+### 0.7.3 (2026-11-29)
+- Fix: dryer anti-crease phase caused false starts when the cycle did not end with a clean power drop (#90)
+- Changed: a new cycle lifts the anti-crease lock after 6 min of activity without a pause
+
+### 0.7.2 (2026-11-28)
+- New: delete button in the review list
+- Changed: suggested settings only appear when cycles were split or very short, and no longer come back for old cycles
+- Fix: applying a suggested setting for an additional device (`devices` list) wrote to the wrong place
+
 ### 0.7.1 (2026-11-20)
 - New: optional end power threshold per device, for appliances with quiet phases of a few watts ([#76](https://github.com/backfisch88/ioBroker.laundrylens/issues/76))
 - Fix: recipient "All (broadcast)" showed an empty field ([#77](https://github.com/backfisch88/ioBroker.laundrylens/issues/77))
@@ -187,29 +209,6 @@ Probleme und Pull-Anfragen sind willkommen: [Probleme](https://github.com/backfi
 - New: one plug for a washing machine and a dishwasher (device type `washer_dishwasher`, data point `appliance`) by [GermanBluefox](https://github.com/GermanBluefox) ([#66](https://github.com/backfisch88/ioBroker.laundrylens/pull/66))
 - New: widget for ioBroker.vis-2, tile for ioBroker.devices and the web component `<iob-laundrylens-device>` by [GermanBluefox](https://github.com/GermanBluefox) ([#66](https://github.com/backfisch88/ioBroker.laundrylens/pull/66))
 - Fix: checker findings (`common.adminUI.tab`, Dependabot for the widget folders)
-
-### 0.6.0 (2026-11-13)
-- BREAKING: requires ioBroker.admin 8 or newer
-- Changed: admin tab rebuilt with React 19 by [GermanBluefox](https://github.com/GermanBluefox) ([#65](https://github.com/backfisch88/ioBroker.laundrylens/pull/65)); follows the Admin theme, duotone icons, phone layout
-- Fix: dishwasher heating detected from 800 W (by GermanBluefox, [#66](https://github.com/backfisch88/ioBroker.laundrylens/pull/66))
-- Fix: renamed device kept the old name in its channel object (by GermanBluefox, [#66](https://github.com/backfisch88/ioBroker.laundrylens/pull/66))
-- Fix: `lastCycle` and `lastCycleProgram` after a correction (by GermanBluefox, [#66](https://github.com/backfisch88/ioBroker.laundrylens/pull/66))
-- Fix: some admin tab messages were always German
-
-### 0.5.0 (2026-11-12)
-- New: light/dark theme in the admin tab
-- Changed: SVG icons instead of emoji, new adapter icon
-- Fix: programs table on small screens
-
-### 0.4.44 (2026-11-08)
-- Fix: kWh when splitting, trimming and merging cycles
-- Fix: admin error messages translated
-
-### 0.4.43 (2026-11-08)
-- Changed: merge with the previous cycle via one button
-
-### 0.4.42 (2026-11-08)
-- New: merge 2-3 cycles into one (Cycles tab)
 
 Older changelog entries can be found in CHANGELOG_OLD.md.
 

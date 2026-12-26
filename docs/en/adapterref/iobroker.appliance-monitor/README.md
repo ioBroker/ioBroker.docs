@@ -228,7 +228,9 @@ repeats the announcement as soon as the quiet hours are over.
 
 ### Messages and recipients
 
-Every service has a **Recipients** table. Each row gets its own message. **Only for appliances** limits a row to some
+Every service needs the matching ioBroker adapter with a working instance: `whatsapp-cmb` for WhatsApp, `signal-cmb`
+for Signal, `telegram`, `email`, `pushover`, `discord`, `matrix-org`, `pushsafer`, `ntfy-client`. The instance
+list in the admin stays at "none" until that adapter is installed. Every service has a **Recipients** table. Each row gets its own message. **Only for appliances** limits a row to some
 appliances ("All" = every appliance); if you rename an appliance, the log shows a warning at start. The name of a row
 appears only in the log and in the `outputs.*` switches.
 
@@ -831,6 +833,16 @@ Building, tests and the release process are described in [DEVELOPMENT.md](/#/doc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.11
+
+- Fields "Off below" and "End below" no longer wait forever for readings when the appliance drops to 0 W right after
+  the end (nothing to measure, any value fits); they now show ✅ with that reason
+- Learning-run hint reads "measured after the end: 0.7 W" so the measurement is not mistaken for a value to enter
+- README: every message service needs its ioBroker adapter installed (`email`, `whatsapp-cmb` …)
+- Decimal values can be typed into the power fields (W), the electricity price and the maximum pause: the admin's number
+  field deleted the decimal point while typing (0.7 became 7), these fields are now plain text fields; comma or point
+  both work
+
 ### 0.3.10
 
 - Compact mode allowed (the adapter can run inside the js-controller process)

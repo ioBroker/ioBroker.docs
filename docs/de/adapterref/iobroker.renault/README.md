@@ -3,15 +3,15 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.renault/README.md
 title: ioBroker.renault
-hash: bp6/FR1ujfjRxdVjGOoZIxiG9+OLYQ+uVZQ92D6PIfU=
+hash: drkIXR+2o/Sgb/tB2O5JExA1swZAqMMHbhzw2UNAbZw=
 ---
 ![Logo](../../../en/adapterref/iobroker.renault/admin/renault.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.renault.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.renault.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/renault-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/renault-stable.svg)
-![Test und Freigabe](https://github.com/TA2k/ioBroker.renault/workflows/Test%20and%20Release/badge.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/renault-stable.svg)
+![Testen und Veröffentlichen](https://github.com/TA2k/ioBroker.renault/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.renault
 
@@ -61,7 +61,7 @@ Welche Modelle jeweils unterstützt werden, erfährt man aus der Endpunkttabelle
 | SCENIC E-TECH                           | XCB1SE | Ja       | Ja      | Ja    | Ja                    | NEIN                 | Ja          | Ja             | NEIN        | ?             |
 | TWINGO III                              | X071VE | Ja       | Ja      | ?     | ?                     | ?                    | ?           | ?              | NEIN        | ?             |
 | ZOE Phase 1                             | X101VE | Ja       | Ja      | Ja    | Ja                    | ?                    | NEIN        | ?              | NEIN        | ?             |
-| ZOE Phase 2                             | X102VE | Ja       | Ja      | Ja    | Ja                    | Ja                   | NEIN        | NEIN           | Ja          | ?             |
+| ZOE Phase 2                             | X102VE | Ja       | Ja      | Ja    | Ja                    | NEIN                 | NEIN        | NEIN           | Ja          | ?             |
 
 ### Dacia
 
@@ -100,7 +100,7 @@ Jedes Fahrzeug wird anhand seiner Fahrzeugidentifikationsnummer (VIN) als Gerät
 | `askForLocationRefresh` | boolescher Wert | `button`            | Bitten Sie das Auto, seine Position hochzuladen, und lesen Sie die Position 30 Sekunden später ab.    |
 | `refreshAll`            | boolescher Wert | `button`            | Alle Fahrzeugdaten jetzt abfragen                                                                     |
 | `refreshBattery`        | boolescher Wert | `button`            | Lesen Sie jetzt den Akkustand aus der Cloud.                                                          |
-| `refreshClimate`        | boolescher Wert | `button`            | Lesen Sie den Status der Klimaanlage (`hvac-status`) aus der Cloud jetzt                             |
+| `refreshClimate`        | boolescher Wert | `button`            | Lesen Sie den Status der Klimaanlage (`hvac-status`) aus der Cloud jetzt                              |
 | `lastCommandError`      | Zeichenkette    | `text`              | Fehler des letzten Befehls, leeres Fenster nach erfolgreichem Befehl                                  |
 
 Ein Knopf wird durch Schreiben gedrückt `true` Der Adapter setzt es zurück auf `false` mit `ack: true` sobald der Befehl bearbeitet wurde; `lastCommandError` Zeigt an, ob die Renault-Cloud die Anfrage akzeptiert hat. Das Fahrzeug führt sie anschließend aus, und die Datenstände zeigen das Ergebnis nach der nächsten Abfrage an, zum Beispiel. `hvac-status.hvacStatus` Und `battery-status.chargingStatus` Die
@@ -113,7 +113,8 @@ Ein Skript, das den Wandbox-Pressen folgt `refreshBattery` selbst, wenn das Auto
 
 Welche Anfrage ein Befehl sendet und welche Fahrzeugdaten der Adapter abfragt, hängt vom Modell ab. Der Adapter verwendet die Endpunkttabelle von [renault-api](https://github.com/hacf-fr/renault-api) (Modellcode in ). `general.vehicleDetails.model.code`):
 
-- Für Modelle, die vom Modell nicht unterstützt werden, wird keine entsprechende Schaltfläche erstellt. Modelle, die den Ladevorgang nicht ferngesteuert stoppen können, wie beispielsweise der Megane E-Tech, Renault 4, Renault 5 und Alpine A290, verfügen über keine solche Schaltfläche. `chargingStop` Die
+- Eine Schaltfläche, die das Modell nicht unterstützt, wird nicht erstellt. Modelle, die das Laden nicht aus der Ferne stoppen können, zum Beispiel der Megane E-Tech, Renault 4, Renault 5 und Alpine A290, besitzen keinen `chargingStop`.
+  Auch der Zoe Phase 2 gehört dazu: Die Cloud akzeptiert die Anfrage, die renault-api für ihn auflistet, aber das Fahrzeug lädt weiter. Um einen Ladevorgang bei einem bestimmten Stand zu beenden, schalten Sie die Stromversorgung der Wallbox oder des Ladekabels ab, zum Beispiel mit einer Steckdose mit Schaltfunktion, die für den Dauerstrom ausgelegt ist.
 - Renault 4, Renault 5, Alpine A290, Scenic E-Tech und Master E-Tech werden nach einem Ladeplan geladen. Bei diesen Modellen `chargingStart` **Deaktiviert alle Ladeprogramme** , wie es die My Renault App tut; aktivieren Sie sie anschließend wieder in der App.
 - Daten, die das Modell nicht bereitstellt, werden nicht abgefragt, wodurch Anfragen eingespart werden.
 - Ein Modell, das renault-api noch nicht auflistet, erhält die Standardanfragen: Jeder Befehl und jeder Endpunkt wird ausprobiert, und nicht unterstützte Endpunkte werden einmal täglich erneut abgefragt.
@@ -140,7 +141,7 @@ Die Daten jedes Endpunkts werden in einen unten stehenden Kanal geschrieben. `re
 
 **Das Protokoll zeigt an, dass das Renault-Anfragekontingent (429) aufgebraucht ist.** Das Konto erlaubt ca. 60 Anfragen pro Stunde, die mit der App geteilt werden. Der Adapter pausiert selbstständig für 15, 30 und dann 60 Minuten. Erhöhen Sie das Aktualisierungsintervall und verwenden Sie `refreshAll` selten; der Adapter warnt einmal, wenn seine Einstellungen mehr Anfragen benötigen, als das Kontingent zulässt.
 
-** `chargingStart` Ich habe meinen Ladeplan deaktiviert.** Bei Renault 4, Renault 5, Alpine A290, Scenic E-Tech und Master E-Tech wird der Ladevorgang so gestartet; die App funktioniert genauso. Aktivieren Sie die Programme anschließend wieder in der App.
+** `chargingStart` hat meinen Ladeplan deaktiviert.** Bei Renault 4, Renault 5, Alpine A290, Scenic E-Tech und Master E-Tech wird das Laden auf diese Weise gestartet, die App macht dasselbe. Aktivieren Sie die Programme in der App wieder.
 
 **Ein Remote-Status fehlt.** Das Modell unterstützt den Befehl laut obiger Tabelle nicht; der Adapter erstellt ihn nicht und entfernt ihn, falls er von einer älteren Version erstellt wurde.
 
@@ -151,9 +152,14 @@ Die Daten jedes Endpunkts werden in einen unten stehenden Kanal geschrieben. `re
   ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 1.2.0 (2026-12-18)
 
-- The buttons refreshBattery, refreshClimate and refreshLocation no longer fail now and then with "Timeout (-1) is smaller than 0".
+- The Zoe phase 2 no longer gets the `chargingStop` button. The car ignored the request and kept charging. The button is removed on the next start; see the README for another way to end a charge.
+- On the "Health" page of admin 8.4.0 and later, the adapter tells why it is not working: email or password missing, login rejected, login code by email needed, or request quota used up.
+
+### 1.1.1 (2026-12-07)
+
+- The buttons that read the battery, climate control or location status no longer fail now and then with a timeout error.
 
 ### 1.1.0 (2026-10-22)
 
@@ -202,14 +208,6 @@ Die Daten jedes Endpunkts werden in einen unten stehenden Kanal geschrieben. `re
 - (typhosj) no longer write password, session cookie, id token or account data into the log
 - (typhosj) add missing admin translations, remove unused dependencies
 - (typhosj) require Node.js 22 or newer, test with Node.js 26, update dependencies
-
-### 0.0.24
-
-- (TA2k) add Alpine support: brand selection (Alpine accounts use the same Renault Gigya/Kamereon tenant, only product/account type MYALPINE differs)
-
-### 0.0.23
-
-- (TA2k) align API headers with My Renault Android app, drop EOL Node 18/20, migrate admin UI to jsonConfig
 
 ## License
 

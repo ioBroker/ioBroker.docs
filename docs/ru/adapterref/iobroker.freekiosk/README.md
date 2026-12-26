@@ -4,11 +4,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.freekiosk/README.md
 title: ioBroker.freekiosk
-hash: 4eUsQ+n/uETQMHBtlQiHVZRlhPEvz6cVbIYGbrOJWno=
+hash: qEF+bn0y+px318iWiWRtP2hkWlTF/iX7S8y8oLNTWEQ=
 ---
 ![Логотип](../../../en/adapterref/iobroker.freekiosk/admin/freekiosk.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.freekiosk.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.freekiosk.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.freekiosk.svg)
 ![Количество установок](https://iobroker.live/badges/freekiosk-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/freekiosk-stable.svg)
@@ -25,8 +25,8 @@ hash: 4eUsQ+n/uETQMHBtlQiHVZRlhPEvz6cVbIYGbrOJWno=
 
 ## Требования
 
-- FreeKiosk 2.0.0 или новее (проверено с 2.0.0 и 2.1.0-beta.1)
-- Node.js 22.12 или новее
+- FreeKiosk 2.0.0 или новее, рекомендуется 2.1.1 или новее: более ранние версии теряют статус MQTT после переподключения и игнорируют некоторые команды MQTT, а переключение автояркости и открытие настроек требуют версии 2.1.0 (см. Известные ограничения).
+- Node.js 22.19 или новее (требуется библиотекой MQTT-брокера aedes 2)
 - ioBroker admin 7.8.21 или новее (список планшетов — это Device Manager адаптера admin)
 
 ## Настройка через REST
@@ -51,9 +51,12 @@ hash: 4eUsQ+n/uETQMHBtlQiHVZRlhPEvz6cVbIYGbrOJWno=
 Планшетами управляют в Device Manager ioBroker, который находится на вкладке «Tablets» в настройках экземпляра, а также в пункте Device Manager в боковом меню admin. Каждый планшет представлен карточкой с его именем, транспортом, хостом или ID темы и статусом. Используйте «Add tablet», чтобы создать планшет (не более 50), а кнопки на карточке — чтобы изменить, включить или отключить и удалить его. Вкладки REST и MQTT сохраняются кнопкой Save, и после сохранения адаптер перезапускается.
 
 - Изменения на карточках применяются сразу и не требуют перезапуска: добавленный или включенный планшет запускается, отключенный или удаленный останавливается.
+- Элементы управления карточки (экран, скринсейвер, яркость, громкость, перезагрузка) работают только тогда, когда планшет доступен. Admin 8.3.30 и новее отключает их, пока планшет офлайн; включение, редактирование и удаление остаются доступными.
 - Список планшетов требует работающего экземпляра. Пока экземпляр остановлен, вкладка показывает «instance is not active». Адаптер работает без планшетов и без брокера, так что это важно только после сбоя.
 - Удаление удаляет объекты планшета и сохраненные изображения. Если одно из его состояний имеет пользовательские настройки, например историю, адаптер ничего не удаляет и сообщает, какие состояния этому мешают (первые 10 и количество остальных); удалите пользовательские настройки, затем снова удалите планшет. Та же защита действует для состояний, относящихся только к MQTT, которые адаптер удаляет, когда планшет переключают на REST.
 - Планшет, у которого сохраненные настройки отсутствуют или некорректны (например, объект, оставшийся после неудачного удаления, или созданный скриптом), отображается с ошибкой на карточке. Редактирование и удаление при этом работают; такой планшет не запускается.
+- REST-планшет, который отвечает 401 (ключ API отсутствует или неверен), прекращает опрос и показывает это на своей карточке. Исправление ключа на вкладке REST перезапускает экземпляр; если же вы исправляете его в FreeKiosk, отключите и снова включите планшет.
+- Страница "Health" в admin 8.4.0 и новее перечисляет каждый включённый планшет, который не работает, с той же причиной, что и на его карточке: неверные настройки, неудачный запуск, MQTT-брокер, который не запущен, или отклонённый ключ API. Она также предупреждает о каждом онлайн-планшете со свободным местом в хранилище менее 10 %, по последнему статусу. Планшет, который только офлайн, там не отображается: admin сообщает об офлайн-устройствах самостоятельно.
 
 Поля планшета:
 
@@ -125,6 +128,17 @@ hash: 4eUsQ+n/uETQMHBtlQiHVZRlhPEvz6cVbIYGbrOJWno=
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.0.1 (2026-12-21)
+* (typhosj) Requires Node.js 22.19 or newer: the MQTT broker library needs it since 1.0.0
+
+### 1.0.0 (2026-12-21)
+* (typhosj) First stable version, without breaking changes against 0.3.0
+* (typhosj) On the "Health" page of admin 8.4.0 and later, the adapter lists every enabled tablet that does not work and why: invalid settings, a failed start, an MQTT broker that does not run, or a rejected REST API key. It also warns about online tablets with less than 10 % free storage
+* (typhosj) While a tablet is offline, the Device Manager disables the controls of its card (admin 8.3.30 and later)
+* (typhosj) Requirements: FreeKiosk 2.1.1 or newer is recommended
+* (typhosj) Dependencies updated: @iobroker/dm-utils 3.3.0
+* (typhosj) REST: a tablet that answers 401 shows "API key rejected" or "API key required" on its Device Manager card
+
 ### 0.3.0 (2026-12-11)
 * (typhosj) (breaking) `info.online` is replaced by `info.unreachable` (role `indicator.maintenance.unreach`), so vis and iot recognize offline tablets (issue #10). The value is inverted: `true` means the tablet is offline. Adjust scripts and vis views that read `info.online`. A tablet deletes its `info.online` when it starts; a state with custom settings such as history is kept until the custom settings are removed.
 * (typhosj) `screen.autoBrightness` is now a switch, also on the Device Manager card (FreeKiosk 2.1.0 or newer)
@@ -157,9 +171,6 @@ hash: 4eUsQ+n/uETQMHBtlQiHVZRlhPEvz6cVbIYGbrOJWno=
 * (typhosj) REST: a host with an IPv6 zone (such as `%wlan0`) is rejected, because no URL can be built from it
 * (typhosj) The objects and images of a tablet whose row was deleted from the device table are deleted at the next start
 * (typhosj) REST: a tablet that answers 401 while no API key is set is logged as "requires an API key"; error messages keep the HTTP status even when the tablet's error answer is too large
-
-### 0.0.1 (2026-11-03)
-* (typhosj) Initial release: REST and MQTT tablets, status, commands, screenshots, camera photos, motion detection
 
 Older changes: CHANGELOG_OLD.md
 

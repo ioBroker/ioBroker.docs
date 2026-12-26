@@ -21,6 +21,8 @@ BADGE-Downloads: https://img.shields.io/npm/dm/iobroker.pushover.svg
 
 ![Group or User Token](./img/pushover-userkey.png)
 
+Instead of entering them in the instance, the group or user key and the token can also come from the central credential storage of the admin (`Settings` -> `Credentials`): create a credential with a key (not login and password) for each of them and select it in "Credential for the group or user key" and "Credential for the token". Each one is optional - a key without credential is taken from the field of the instance. A user key which is used by several pushover instances has to be stored only once. When a selected credential is changed, deleted or created later, the instance restarts.
+
 ## Usage
 
 Send notification by using the JavaScript adapter:
@@ -70,6 +72,29 @@ sendTo('pushover', {
 });
 ```
 
+## End-to-end encryption (E2EE)
+
+Pushover can encrypt the messages end-to-end ([pushover.net/api#e2ee](https://pushover.net/api#e2ee)): the text is
+encrypted in ioBroker, and only the Pushover apps (iOS and Android) with the same key can read it - not the servers of
+Pushover. Enter the key of your Pushover apps (64 hex characters) in "Key for end-to-end encryption (E2EE)" of the
+instance. From then on the text, the title and the link (`message`, `title`, `url`, `url_title`) of every message
+to the user or group of the instance are encrypted; the "Test" button uses the key of the form. If the key in the
+settings is invalid, no message is sent (not even unencrypted).
+
+Not encrypted are: the picture (`file`), the other fields (`sound`, `priority`, `device`, ...) and Glances. A message
+to another user (`user` in the message) is not encrypted with the key of the instance, because the apps of this user
+have another key - give its key with `e2eeKey`:
+
+```javascript
+// with its own key, e.g. for another user
+sendTo('pushover', { message: 'Secret', user: 'OTHER_USER_KEY', token: 'TOKEN', e2eeKey: '64 hex characters' });
+
+// this message unencrypted, although a key is in the settings
+sendTo('pushover', { message: 'Not secret', encrypted: 0 });
+```
+
+`encrypted: 1` means that the script encrypted the fields itself: the message is passed on unchanged.
+
 ## System notifications
 
 The adapter can receive the system notifications of ioBroker (e.g. "adapter was restarted too often"
@@ -100,6 +125,17 @@ sendTo('pushover', 'glances', {
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Reports to the system health of admin 8.4: an E2EE key in the settings that is not valid and a message that could not be sent
+
+### 6.4.0 (2026-12-15)
+* (@GermanBluefox) Added the end-to-end encryption of Pushover (E2EE): with a key in the settings (or `e2eeKey` in the message) text, title and link are encrypted, so that only the Pushover apps can read them (#610)
+* (@Brainbug01) Added: the group or user key and the token can be selected from the central credential storage of the admin (`Settings` -> `Credentials`) (#665)
+* (@Brainbug01) Adapter requires admin >= 7.9.0 now (the first version with the credential storage)
+* (@GermanBluefox) Updated packages
+* (@GermanBluefox) Added the missing translations of the Blockly blocks and of the settings (incl. Ukrainian)
+* (@GermanBluefox) Fixed: a picture from the ioBroker files without content is answered with a clear error
+
 ### 6.3.0 (2026-11-23)
 * (@GermanBluefox) Added the full-name standard command of the shared catalog `message.send` (`{text, recipient?, title?, file?, priority?}`, one picture as `{data, contentType}`, data URL, `iobfile://` or URL; answers `{ok, sent}` or `{error, reason}`); `send` keeps its answer
 * (@GermanBluefox) The message `send` also takes `text` and `recipient` (= `device`), the names of the shared catalog of message commands, and answers a double message with `{error, reason: "DUPLICATE"}`
@@ -121,11 +157,7 @@ sendTo('pushover', 'glances', {
 * (@GermanBluefox) Blockly migrated to TypeScript
 * (@GermanBluefox) Dropped support for Node.js lower than 22
 
-### 5.0.0 (2026-03-12)
-* (@GermanBluefox) Updated packages
-* (@GermanBluefox) Dropped support for node 18
-* (@GermanBluefox) Migrated to TypeScript
-* (@GermanBluefox) Added the lowest priority to messages
+Older changes: CHANGELOG_OLD.md
 
 ## License
 

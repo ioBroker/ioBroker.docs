@@ -1,18 +1,19 @@
 ---
+chapters: {"pages":{"en/adapterref/iobroker.mytime/README.md":{"title":{"en":"ioBroker.mytime"},"content":"en/adapterref/iobroker.mytime/README.md"},"en/adapterref/iobroker.mytime/documentation\\flipclock-light.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.mytime/documentation\\flipclock-light.md"}}}
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.mytime/README.md
 title: ioBroker.mytime
-hash: 67yDSjHojqhf+/Wu8Xa3JltuQbiLxDUy8uFlL2KrUdw=
+hash: oV2oiknFY3xutoum5Vxm9lHKzIXh5Heb96ni7ZiEWIg=
 ---
 ![Logo](../../../en/adapterref/iobroker.mytime/admin/mytime.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.mytime.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.mytime.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/mytime-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/mytime-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/mytime-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.mytime.png?downloads=true)
-![Test und Freigabe](https://github.com/oweitman/ioBroker.mytime/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/oweitman/ioBroker.mytime/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.mytime
 
@@ -329,7 +330,7 @@ Ein Countdown-Widget im Stil einer Flughafen-Anzeigetafel. Unterstützt werden n
 | Attribut              | Beschreibung                                      |
 | --------------------- | ------------------------------------------------- |
 | `Object ID`           | Der Timer-Datenpunkt eines Countdown-Datenpunkts. |
-| `showsec`             | Zeigt den Sekundenteil.                           |
+| `showsec`             | Zeigt den zweiten Teil.                           |
 | `showmin`             | Zeigt den Minutenteil.                            |
 | `showhrs`             | Zeigt den Stundenteil an.                         |
 | `showday`             | Zeigt die Tageszeit an.                           |
@@ -355,6 +356,10 @@ Die Anzeigegröße kann über CSS gesteuert werden. `font-size` Einstellung.
     color: green;
 }
 ```
+
+Für eine helle Anzeige befolgen Sie bitte folgende Anweisungen:
+
+[flipclock-light](/#/docs/adapterref/iobroker.mytime/documentation\flipclock-light.md)
 
 #### Widget-Countdown NixieClock
 
@@ -422,12 +427,12 @@ Ein konfigurierbares Widget zur Anzeige des aktuellen Datums und der Uhrzeit als
 
 ##### Widget-Eigenschaften der einfachen Uhr
 
-| Attribut             | Beschreibung                                                                                    |
-| -------------------- | ----------------------------------------------------------------------------------------------- |
+| Attribut             | Beschreibung                                                                                      |
+| -------------------- | ------------------------------------------------------------------------------------------------- |
 | `clock_time_source`  | Wählt aus `client` für die Browserzeit oder `server` für die synchronisierte ioBroker-Serverzeit. |
-| `clock_format`       | Definiert das Datums- und Zeitformat. Der Standardwert ist `DD.MM.YYYY HH:mm:ss` Die             |
-| `clock_html_prepend` | Text oder HTML, der vor dem formatierten Datum und der Uhrzeit eingefügt wird.                  |
-| `clock_html_append`  | Text oder HTML wird nach dem formatierten Datum und der Uhrzeit angehängt.                      |
+| `clock_format`       | Definiert das Datums- und Zeitformat. Der Standardwert ist `DD.MM.YYYY HH:mm:ss` Die              |
+| `clock_html_prepend` | Text oder HTML, der vor dem formatierten Datum und der Uhrzeit eingefügt wird.                    |
+| `clock_html_append`  | Text oder HTML wird nach dem formatierten Datum und der Uhrzeit angehängt.                        |
 
 Folgende Platzhalter können verwendet werden in `clock_format`:
 
@@ -435,11 +440,11 @@ Folgende Platzhalter können verwendet werden in `clock_format`:
 | ----------- | -------------------------------- |
 | `YYYY`      | Vierstelliges Jahr               |
 | `YY`        | Zweistelliges Jahr               |
-| `MM` /`M`   | Monat mit / ohne führende Null   |
-| `DD` /`D`   | Tag mit / ohne führende Null     |
-| `HH` /`H`   | Stunden mit / ohne führende Null |
-| `mm` /`m`   | Minuten mit / ohne führende Null |
-| `ss` /`s`   | Sekunden mit/ohne führende Null  |
+| `MM` / `M`  | Monat mit / ohne führende Null   |
+| `DD` / `D`  | Tag mit / ohne führende Null     |
+| `HH` / `H`  | Stunden mit / ohne führende Null |
+| `mm` / `m`  | Minuten mit / ohne führende Null |
+| `ss` / `s`  | Sekunden mit/ohne führende Null  |
 
 Die Anzeigegröße kann über CSS gesteuert werden. `font-size` Einstellung.
 
@@ -451,21 +456,25 @@ Ein konfigurierbares Datums- und Uhrzeit-Widget im Stil einer Flughafen-Anzeiget
 
 ##### Widget-Eigenschaften der FlipClock-Uhr
 
-| Attribut                 | Beschreibung                                                                                    |
-| ------------------------ | ----------------------------------------------------------------------------------------------- |
+| Attribut                 | Beschreibung                                                                                      |
+| ------------------------ | ------------------------------------------------------------------------------------------------- |
 | `clock_time_source`      | Wählt aus `client` für die Browserzeit oder `server` für die synchronisierte ioBroker-Serverzeit. |
-| `clock_date_order`       | Wählt aus `DMY`, `MDY`, oder `YMD` als die Reihenfolge der Datumskomponenten.                    |
-| `clock_showyear`         | Zeigt die zweistellige Jahreskomponente an.                                                     |
-| `clock_showmonth`        | Zeigt die Monatskomponente an.                                                                  |
-| `clock_showday`          | Zeigt die Tageskomponente an.                                                                   |
-| `clock_showhours`        | Zeigt die Stundenkomponente an.                                                                 |
-| `clock_showminutes`      | Zeigt die Minutenkomponente an.                                                                 |
-| `clock_showseconds`      | Zeigt die Sekundenkomponente an.                                                                |
-| `clock_color`            | Legt die Farbe der Ziffern fest.                                                                |
-| `clock_background_color` | Legt die Hintergrundfarbe der Wendekarten fest.                                                 |
-| `clock_dot_color`        | Legt die Farbe der Trennlinien zwischen den Komponenten fest.                                   |
+| `clock_date_order`       | Wählt aus `DMY`, `MDY`, oder `YMD` als die Reihenfolge der Datumskomponenten.                     |
+| `clock_showyear`         | Zeigt die zweistellige Jahreskomponente an.                                                       |
+| `clock_showmonth`        | Zeigt die Monatskomponente an.                                                                    |
+| `clock_showday`          | Zeigt die Tageskomponente an.                                                                     |
+| `clock_showhours`        | Zeigt die Stundenkomponente an.                                                                   |
+| `clock_showminutes`      | Zeigt die Minutenkomponente an.                                                                   |
+| `clock_showseconds`      | Zeigt die Sekundenkomponente an.                                                                  |
+| `clock_color`            | Legt die Farbe der Ziffern fest.                                                                  |
+| `clock_background_color` | Legt die Hintergrundfarbe der Wendekarten fest.                                                   |
+| `clock_dot_color`        | Legt die Farbe der Trennlinien zwischen den Komponenten fest.                                     |
 
 Die Zeitkomponenten werden stets nach den ausgewählten Datumskomponenten in der Reihenfolge Stunden, Minuten, Sekunden angezeigt. Die Anzeigegröße kann über CSS gesteuert werden. `font-size` Einstellung.
+
+Für eine helle Anzeige befolgen Sie bitte folgende Anweisungen:
+
+[flipclock-light](/#/docs/adapterref/iobroker.mytime/documentation\flipclock-light.md)
 
 #### Widget-Uhr NixieClock
 
@@ -475,20 +484,20 @@ Ein konfigurierbares Datums- und Zeit-Widget im Nixie-Röhren-/LED-Stil. Jede Da
 
 ##### Widget-Eigenschaften der Uhr NixieClock
 
-| Attribut                 | Beschreibung                                                                                    |
-| ------------------------ | ----------------------------------------------------------------------------------------------- |
+| Attribut                 | Beschreibung                                                                                      |
+| ------------------------ | ------------------------------------------------------------------------------------------------- |
 | `clock_time_source`      | Wählt aus `client` für die Browserzeit oder `server` für die synchronisierte ioBroker-Serverzeit. |
-| `clock_date_order`       | Wählt aus `DMY`, `MDY`, oder `YMD` als die Reihenfolge der Datumskomponenten.                    |
-| `clock_showyear`         | Zeigt die zweistellige Jahreskomponente an.                                                     |
-| `clock_showmonth`        | Zeigt die Monatskomponente an.                                                                  |
-| `clock_showday`          | Zeigt die Tageskomponente an.                                                                   |
-| `clock_showhours`        | Zeigt die Stundenkomponente an.                                                                 |
-| `clock_showminutes`      | Zeigt die Minutenkomponente an.                                                                 |
-| `clock_showseconds`      | Zeigt die Sekundenkomponente an.                                                                |
-| `clock_color_active`     | Legt die Farbe der aktiven Nixie-Ziffern fest.                                                  |
-| `clock_color_inactive`   | Legt die Farbe der inaktiven Nixie-Ziffern fest.                                                |
-| `clock_opacity_inactive` | Legt die Deckkraft der inaktiven Ziffern fest.                                                  |
-| `clock_glowcolor`        | Legt die Farbe des Leuchtens um die aktiven Ziffern fest.                                       |
+| `clock_date_order`       | Wählt aus `DMY`, `MDY`, oder `YMD` als die Reihenfolge der Datumskomponenten.                     |
+| `clock_showyear`         | Zeigt die zweistellige Jahreskomponente an.                                                       |
+| `clock_showmonth`        | Zeigt die Monatskomponente an.                                                                    |
+| `clock_showday`          | Zeigt die Tageskomponente an.                                                                     |
+| `clock_showhours`        | Zeigt die Stundenkomponente an.                                                                   |
+| `clock_showminutes`      | Zeigt die Minutenkomponente an.                                                                   |
+| `clock_showseconds`      | Zeigt die Sekundenkomponente an.                                                                  |
+| `clock_color_active`     | Legt die Farbe der aktiven Nixie-Ziffern fest.                                                    |
+| `clock_color_inactive`   | Legt die Farbe der inaktiven Nixie-Ziffern fest.                                                  |
+| `clock_opacity_inactive` | Legt die Deckkraft der inaktiven Ziffern fest.                                                    |
+| `clock_glowcolor`        | Legt die Farbe des Leuchtens um die aktiven Ziffern fest.                                         |
 
 Die Zeitkomponenten werden stets nach den ausgewählten Datumskomponenten in der Reihenfolge Stunden, Minuten, Sekunden angezeigt. Die Anzeigegröße kann über CSS gesteuert werden. `font-size` Einstellung.
 
@@ -549,6 +558,10 @@ Ein Widget zur Anzeige einer Wortuhr mit vielen Optionen
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 3.0.6 (2026-12-16)
+
+- fix position and size of th divider in widget the clock flipclock
+
 ### 3.0.5 (2026-09-01)
 
 - prepare for stable release
@@ -570,13 +583,6 @@ Ein Widget zur Anzeige einer Wortuhr mit vielen Optionen
 ### 2.5.1 (2026-07-24)
 
 - seperate flipclock css classes from timeandweather adapter
-
-### 2.5.0 (2026-07-21)
-
-- Flip clock size is now adjustable via font-size.
-- Defined better initial sizes and defaults for various widgets.
-
-[Older changelogs can be found there](https://github.com/oweitman/ioBroker.mytime/blob/main/CHANGELOG_OLD.md)
 
 ## License
 

@@ -132,6 +132,7 @@ A german description of how the adapter works can be found [here](/#/docs/adapte
 * (Sneak-L8) fix host name issue [[#642](https://github.com/iobroker-community-adapters/ioBroker.kecontact/issues/642)]
 * (Sneak-L8) use build-in ioBroker messageBox to communicate between adapter instances instead of state internal.message (state can be deleted after update)
 * (GermanBluefox) respect automatic.1p3pCharging also when photovoltaics automatic is inactive (#643)
+* (GermanBluefox) (Bug) automatic.maxGridPower now also activates grid power limitation if maxPower in settings is 0 (#657)
 
 ### 3.9.0 (2026-11-03)
 * (copilot) Adapter requires node.js >= 22.19.0 now

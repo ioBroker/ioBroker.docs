@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis-2-widgets-sigenergy/README.md
 title: ioBroker.vis-2-widgets-sigenergy
-hash: 0RYBdCZs1IJFZC5gH3MJXD4kRGF9vLQQKV5mUrYE5PY=
+hash: cVqWU2nsmUcJVuMIxBoBHUfeMF0J4yyZXVuWoRnT6zw=
 ---
 ![Logo](../../../en/adapterref/iobroker.vis-2-widgets-sigenergy/admin/vis-2-widgets-sigenergy.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.vis-2-widgets-sigenergy.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.vis-2-widgets-sigenergy.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/vis-2-widgets-sigenergy-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/vis-2-widgets-sigenergy-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/vis-2-widgets-sigenergy-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.vis-2-widgets-sigenergy.png?downloads=true)
-![Test und Freigabe](https://github.com/ssbingo/ioBroker.vis-2-widgets-sigenergy/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/ssbingo/ioBroker.vis-2-widgets-sigenergy/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.vis-2-widgets-sigenergy
 
@@ -60,7 +60,9 @@ Die Darstellung visualisiert den Energiefluss als isometrisches Hausmodell mit G
 
 **OIDs:** `pvPower`, `housePower`, `essPower`, `essSoc`, `gridActivePower`, `acCharger.chargingPower`, `acCharger.systemState`, `dcCharger.outputPower`, `dcCharger.runningState`, `sigenmicro.totalPower`; optional: Außentemperatur (`oid_temp`) und eine Statusmeldung (`oid_status`)
 
-![Energiehaus bei Tag](img/widget-energiehaus.png)![Energiehaus bei Nacht](img/widget-energiehaus-nacht.png)![Energiehaus im Regen](../../../en/adapterref/iobroker.vis-2-widgets-sigenergy/img/widget-energiehaus-regen.png)
+![Energiehaus bei Tag](../../../en/adapterref/iobroker.vis-2-widgets-sigenergy/img/widget-energiehaus.png)
+![Energiehaus bei Nacht](../../../en/adapterref/iobroker.vis-2-widgets-sigenergy/img/widget-energiehaus-nacht.png)
+![Energiehaus im Regen](../../../en/adapterref/iobroker.vis-2-widgets-sigenergy/img/widget-energiehaus-regen.png)
 
 | Einstellung                                                                       | Standard    | Beschreibung                                                                                                                                                                       |
 | --------------------------------------------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -134,7 +136,7 @@ Umfassende Überwachung und Steuerung des Wechselrichters mit Registerkartennavi
 
 ![Wechselrichter](../../../en/adapterref/iobroker.vis-2-widgets-sigenergy/img/widget-inverter.png)
 
-**OIDs:** `inverter.activePower`, `inverter.pvPower`, `inverter.essChargeDischargePower`, `inverter.runningState`, `inverter.essBatterySoc/Soh`, `inverter.essAvgCellTemperature/Voltage`, `inverter.phaseA/B/CVoltage`, `inverter.gridFrequency`, `inverter.pcsInternalTemp`, `inverter.alarm1–5`, `inverter.firmwareVersion`, `inverter.modelType`, `inverter.serialNumber`, `inverter.control.startStop`, `inverter.control.remoteEmsDispatchEnable`, `inverter.control.activePowerPercent`
+**OIDs:** `inverter.activePower`, `inverter.pvPower`, `inverter.essChargeDischargePower`, `inverter.runningState`, `inverter.essBatterySoc/Soh`, `inverter.essAvgCellTemperature/Voltage`, `inverter.phaseA/B/CVoltage`, `inverter.gridFrequency`, `inverter.pcsInternalTemp`, `inverter.alarm1–5`, `inverter.firmwareVersion`, `inverter.modelType`, `inverter.serialNumber`, `inverter.control.startStop`, `plant.control.remoteEmsEnable`, `inverter.control.activePowerPercent`
 
 ### PV-Strom
 
@@ -158,17 +160,17 @@ Anzeige von bis zu 3 PV-Strings mit aktuellen Leistungswerten und animierten Flu
 
 Übersicht und Detailansicht der SigenMicro-Mikrowechselrichter. `ioBroker.sigenergy` 3.5.0 Der Adapter liest die Daten aus der Sigenergy-Cloud (Registerkarte „SigenMicro (Cloud)“ in den Adaptereinstellungen) und erstellt ein Gerät pro Mikro-Wechselrichter unter `sigenergy.0.sigenmicro.<serial>`. **Erfordert `ioBroker.sigenergy` ≥ 3.5.0 mit aktivierter Cloud.** Die Cloud wird alle 300 Sekunden (OpenAPI) bzw. 60 Sekunden (App-Oberfläche) abgefragt, daher kann das Widget nicht schneller aktualisiert werden.
 
-| Tab                   | Inhalt                                                                                                                                                                                                                             |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tab                   | Inhalt                                                                                                                                                                                                                              |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Überblick**         | Alle Geräte als animierter Wechselstrombus mit Status pro Gerät; Kacheln für Wechselstrom (Adapter gesamt) `sigenmicro.totalPower` (ansonsten die Summe der Geräte), heutiger Ertrag, Lebenszeitertrag und online verfügbare Geräte |
-| **ein Tab pro Gerät** | Bild, Name, Nennleistung, Seriennummer, Firmware, Zeitpunkt des letzten Cloud-Updates, Statusanzeige, alle Live-Werte mit Einheit und OID sowie die PV-Eingänge pv1 … pv4, die der Adapter meldet                                  |
+| **ein Tab pro Gerät** | Bild, Name, Nennleistung, Seriennummer, Firmware, Zeitpunkt des letzten Cloud-Updates, Statusanzeige, alle Live-Werte mit Einheit und OID sowie die PV-Eingänge pv1 … pv4, die der Adapter meldet                                   |
 
 #### Status
 
 | Status      | Zustand                              | Anzeige                |
 | ----------- | ------------------------------------ | ---------------------- |
-| Produktion  | `online` = wahr, `activePower` > 0    | grüner, animierter Bus |
-| Online      | `online` = wahr, `activePower` = 0    | Blau                   |
+| Produktion  | `online` = wahr, `activePower` > 0   | grüner, animierter Bus |
+| Online      | `online` = wahr, `activePower` = 0   | Blau                   |
 | Offline     | `online` = falsch — normal bei Nacht | grau                   |
 | Keine Daten | Es wurde noch kein Wert empfangen.   | grau                   |
 
@@ -247,6 +249,12 @@ Alle Widgets unterstützen einen **hellen und einen dunklen Modus** , die über 
 - 🇵🇹 [Português](https://github.com/ssbingo/ioBroker.vis-2-widgets-sigenergy/blob/main/doc/pt/README.md)
 
 ## Changelog
+### 2.2.1 (2026-12-17)
+* (ssbingo) **Inverter: Remote EMS uses an existing state.** `inverter.control.remoteEmsDispatchEnable` was removed from the Modbus protocol (V2.8) and from the adapter; the default is now `plant.control.remoteEmsEnable`, which switches the work mode of the whole plant. In existing widgets the switch is hidden until this state is selected in the widget settings
+* (ssbingo) SigenMicro overview: choosing a device now really removes the old state (e.g. `sigenmicro.11.outputPower`) from the widget. Leftovers of earlier versions are removed when the widget is selected in the editor and the group "Settings" is opened
+* (ssbingo) Inverter: the Stop button of a running inverter always sends Stop; before, it could send Start
+* (ssbingo) Dependencies updated
+
 ### 2.2.0 (2026-11-18)
 * (ssbingo) **Energy house shows the real weather:** with a weather state (WMO code of open-meteo-weather, OpenWeatherMap icon or id, DasWetter symbol, AccuWeather icon or an English text), optionally cloud cover and precipitation, the sky shows sun, clouds, rain, snow, fog or thunderstorm instead of always the sun; the symbol next to the temperature follows the weather
 

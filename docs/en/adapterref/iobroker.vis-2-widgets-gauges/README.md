@@ -38,6 +38,9 @@ Every widget with all its settings and screenshots: [English](/#/docs/adapterref
     ### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+* (GermanBluefox) Added the option factor to multiply the value (e.g. -1 to invert the sign) (#410)
+
 ### 3.0.3 (2026-12-06)
 * (bluefox) Fixed the build of the widgets (esbuild was missing) - version 3.0.2 was not published because of it, this version contains its changes
 
@@ -62,6 +65,7 @@ Every widget with all its settings and screenshots: [English](/#/docs/adapterref
 
 ### 2.0.3 (2026-06-04)
 * (bluefox) Updated packages
+
 
 ## License
 The MIT License (MIT)

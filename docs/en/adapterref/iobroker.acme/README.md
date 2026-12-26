@@ -130,8 +130,10 @@ See [AMCS.js](https://www.npmjs.com/package/acme) for more details.
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 5.2.0 (2026-12-21)
 - (@GermanBluefox) Added DNS-01 support for Hostinger (#438)
+- (@GermanBluefox) Dependencies have been updated
+- (@GermanBluefox) The log shows the actual reason if a DNS-01 provider rejects the zone lookup, e.g. because of a wrong Cloudflare token
 
 ### 5.1.0 (2026-12-05)
 - (@GermanBluefox) The port of the own HTTP-01 challenge server is reported to the used resources registry of js-controller 8 as a port the instance possibly occupies (`common.declareUsedResources: true`)
@@ -156,10 +158,6 @@ See [AMCS.js](https://www.npmjs.com/package/acme) for more details.
 ### 3.1.0 (2026-05-04)
 - (copilot) Adapter requires node.js >= 22 now
 - (mcm1957) Dependencies have been updated
-
-### 3.0.2 (2026-03-10)
-- (@GermanBluefox) Correcting configuration dialog
-- (@GermanBluefox) Added tests for the GUI component
 
 ## License
 

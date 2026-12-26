@@ -61,6 +61,15 @@ The **card action** group makes the card clickable:
 - **action on click** – `link` opens the **URL** in a new tab, `state` writes the
   **value to write** into the **Object ID for action**.
 
+**Presets** (see [Use a preset](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** – back to the defaults: raised card, standard text sizes.
+- **Outlined** – flat card in a thin frame.
+- **Large title** – the title as a heading.
+- **Compact** – smaller title and text, for small cards.
+
+The preview fills an empty title, subtitle and text with sample texts.
+
 ## Design style
 
 The **Classic** (left) and **Material 3** (right) style side by side, see

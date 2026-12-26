@@ -3,11 +3,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.nintendo-switch-parental/README.md
 title: ioBroker.nintendo-switch-parental
-hash: lI8fpxMHEzV7CnQhAgCJZ7HEK6JWS7sOxeFK5DseHh4=
+hash: EJBNbfwnGvd0KDz3xuB8INCmWnYsAX1nv+3ozzYERWA=
 ---
 ![Логотип](../../../en/adapterref/iobroker.nintendo-switch-parental/admin/nintendo-switch-parental.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.nintendo-switch-parental.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.nintendo-switch-parental.svg)
 ![Лицензия: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 # ioBroker.nintendo-switch-parental
@@ -61,8 +61,8 @@ hash: lI8fpxMHEzV7CnQhAgCJZ7HEK6JWS7sOxeFK5DseHh4=
 
 | Состояние                   | Доступ | Описание                                                                                                                                                                          |
 | --------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`, `model`, `firmware` | Р      | Название консоли, модель (Switch / Switch 2) и версия прошивки                                                                                                                    |
-| `lastSync`                  | Р      | Последнее время, когда консоль синхронизировала свои настройки с Nintendo                                                                                                         |
+| `name`, `model`, `firmware` | Р      | Метка консоли, модель (Switch / Switch 2) и версия прошивки (пусто, если Nintendo не передает её)                                                                                 |
+| `lastSync`                  | Р      | Время последней синхронизации настроек консоли с Nintendo (`0`, если Nintendo не передает эту информацию)                                                                         |
 | `lastUpdate`                | Р      | Последнее время, когда адаптер получил свежие данные от Nintendo                                                                                                                  |
 | `playTimeToday`             | Р      | Минуты игры сегодня (все игроки)                                                                                                                                                  |
 | `timeRemaining`             | Р      | Минуты, оставшиеся сегодня; учитываются лимит, дополнительное время и время отхода ко сну                                                                                         |
@@ -76,7 +76,7 @@ hash: lI8fpxMHEzV7CnQhAgCJZ7HEK6JWS7sOxeFK5DseHh4=
 | `suspendSoftware`           | Р/В    | `true`: ПО приостанавливается, когда время истекло, `false`: только сигнал тревоги                                                                                                |
 | `timerMode`                 | Р/В    | `DAILY` или `EACH_DAY_OF_THE_WEEK`                                                                                                                                                |
 | `restrictionLevel`          | Р/В    | `NONE`, `CHILDREN`, `YOUNG_TEENS`, `OLDER_TEENS` или `CUSTOM`                                                                                                                     |
-| `alarmsEnabled`             | Р      | Показывать ли тревоги на консоли                                                                                                                                                  |
+| `alarmsEnabled`             | Р      | Отображаются ли будильники на консоли (`false`, если Nintendo не передает эту информацию; время отхода ко сну всё равно учитывается для `timeRemaining`)                          |
 | `saveTemplate`              | В      | Кнопка, сохраняет текущие правила времени игры как шаблон                                                                                                                         |
 | `restoreTemplate`           | В      | Кнопка, записывает шаблон обратно на консоль                                                                                                                                      |
 | `restoreDaily`              | Р/В    | Переключатель, записывает шаблон обратно на консоль каждую ночь сразу после полуночи                                                                                              |
@@ -117,6 +117,15 @@ hash: lI8fpxMHEzV7CnQhAgCJZ7HEK6JWS7sOxeFK5DseHh4=
 API облака и процесс входа следуют за [pynintendoparental](https://github.com/pantherale0/pynintendoparental) (лицензия MIT, Justin Hammond) и [pynintendoauth](https://pypi.org/project/pynintendoauth/).
 
 ## Changelog
+
+### 0.1.8 (2026-12-20)
+- (backfisch88) Change: shortened the news list in `io-package.json`
+
+### 0.1.7 (2026-12-20)
+- (backfisch88) Fix: `timeRemaining` counts the bedtime again when Nintendo's `/v3/` console list does not report the alarm setting
+
+### 0.1.6 (2026-12-20)
+- (backfisch88) Fix: Nintendo moved the console list and setting to `/v3/`, the adapter now falls back between `/v2/` and `/v3/` on its own
 
 ### 0.1.5 (2026-11-27)
 - (backfisch88) Fix: Nintendo rejected the old app version (`update_required`), now sends 2.7.0 (740)

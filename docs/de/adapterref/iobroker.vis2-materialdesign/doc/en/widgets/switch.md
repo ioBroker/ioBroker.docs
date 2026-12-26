@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis2-materialdesign/doc/en/widgets/switch.md
 title: Schalten
-hash: fb6dHLinqij8qNXqD2ZGB4tijiDKYTJPeUJOpleN9j0=
+hash: cDXBr5GV7X6veNhMQkbSmubYseQQruNQHodr5zq6NNc=
 ---
 # Schalten
 
@@ -37,6 +37,14 @@ Der Screenshot zeigt die relevanten Gruppen ( **Allgemein** und **Bezeichnung** 
 Die Gruppe **„Farben“** steuert die Farben für Daumen, Track, aktiven Zustand und Hover. Im Material-3-Stil enthält sie außerdem **den Material-3-Schalter mit Häkchen-Symbol** , der ein Häkchen im aktivierten Daumen anzeigt. **Die Sperrfunktion** fügt eine Entsperrungsanzeige und eine automatische Wiedersperrverzögerung hinzu; als **Symbol** kann ein eigenes Symbol oder ein Bild ausgewählt werden.
 
 <img src="../../media/vis2_switch_editor_lock.png" width="340" alt="Locking group icon field">
+
+**Voreinstellungen** (siehe [Eine Voreinstellung verwenden](/#/docs/adapterref/iobroker.vis2-materialdesign/doc/en/README.md#use-a-preset))
+
+- **Standard** - zurück zu den Vorgaben: Text rechts neben dem Bedienelement.
+- **Einstellungszeile** - Text links, Bedienelement am rechten Rand; für eine Liste von Einstellungen.
+- **Nur Bedienelement** - kein Text; das Widget kann schmal sein.
+- **Großer Text** - Text mit 20 px.
+- **Mit Symbol** - Häkchen im Griff; nur Material 3.
 
 ## Nur lesend, gesperrt und PIN-geschützt
 

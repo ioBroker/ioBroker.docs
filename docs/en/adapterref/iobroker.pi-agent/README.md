@@ -147,6 +147,12 @@ values.
 The conversations are kept per sending instance (`pi-agent.0.telegram.chats` lists them as
 `sendTo:<instance>/<conversation>`). Changed instructions apply from the next request of the conversation on.
 
+A question that needs no history, like a summary that a caller asks again and again, is sent with `once: true`: its
+conversation starts anew, as with "New conversation" in the admin chat, so the earlier questions and answers do not
+go along. With them in the history, a model repeated its earlier answers and then wrote garbled text. Without a
+`conversation`, such a question uses the conversation `once` of the caller. The old conversation is deleted from the
+store at the next start of the instance.
+
 A request can carry pictures; ioBroker.assistant passes on the photos that users send to the Telegram bot this way:
 
 ```js
@@ -554,6 +560,16 @@ findings, the worst first, each with what to do. It only reads and only warns: i
 clean, and it warns, it does not protect: a malicious adapter runs with the same rights as pi-agent and could hide
 from it.
 
+**Switched off completely** with "Security check on" (tab **Security**, on by default): the agent then has no
+security tools (`security_check`, `security_review`, `security_accept`), and there is no daily check and no watch of
+ports, connections and CPU. Nothing is sent to OSV.dev.
+
+**Page "Health" of admin** (admin with system health, `getHealth`): the findings of the last full check, the daily
+one or one asked in the chat, are also shown there in the area "Security" and count in its score: critical as an
+error, high and medium as a warning, low as info; notes are not. Admin checks servers without login or HTTPS and
+Node.js itself, so pi-agent leaves these out there. Accepted findings are left out, nothing is sent when the check is
+off, and admin gets the answer at once, without a new check.
+
 - **Packages:** all installed packages and versions from `package-lock.json` in the ioBroker root of the host, with the
   adapters that pull each one in (no network).
 - **Known malicious and vulnerable versions** (scope `full`): the list is compared with
@@ -749,29 +765,29 @@ the last copy.
     ### **WORK IN PROGRESS**
 -->
 
+### 0.15.6 (2026-12-22)
+
+- (GermanBluefox) `sendTo` "ask" takes `once: true`: the conversation starts anew, without the earlier questions in the history
+
+### 0.15.5 (2026-12-21)
+
+- (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.8.0 to 1.10.0. 0.15.4 and older cannot continue the conversations after that; at the first start the conversations are saved first (`pi-agent-preupgrade-….sqlite.gz`), to go back install 0.15.4 and restore this copy
+- (sadam6752-tech) Code mode: the instructions no longer repeat the descriptions of all tools, which makes each request of a new conversation shorter; a script looks them up when it needs them
+
+### 0.15.4 (2026-12-16)
+
+- (sadam6752-tech) Security check: the findings of the last full check are shown on the page "Health" of admin (message `getHealth`, area "Security"), without the settings admin checks itself and without notes and accepted findings
+- (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.7.0 to 1.8.0. The store of the conversations gets schema 3, which 0.15.3 and older cannot use; at the first start the conversations are saved first (`pi-agent-preupgrade-….sqlite.gz`), to go back install 0.15.3 and restore this copy
+
+### 0.15.3 (2026-12-14)
+
+- (sadam6752-tech) Security check: the new setting "Security check on" (tab **Security**, on by default) switches it off completely: no security tools for the agent, no daily check, no watch of ports, connections and CPU
+- (sadam6752-tech) The deletion of old conversations and of old pictures in the store also works with schema 3 of the store (Pi Durable 1.8)
+
 ### 0.15.2 (2026-12-09)
 
 - (sadam6752-tech) Security check, stage 4: the tool `security_review` lets a model explain one package, file or script on request, in a separate call without tools, with the code as marked data; a file changed without a new version is compared with the same version on npm
 - (sadam6752-tech) Security check: findings can be accepted (tool `security_accept`, confirmed in the chat), the messages can be in the language of each chat (setting "Messages in the language of the chat"), the answer names the time of the last check
-
-### 0.15.1 (2026-12-09)
-
-- (sadam6752-tech) Security check, stage 2: a hash of every code file of every installed package is kept, and a file changed without a new version of its package is reported (high); what is new since the last check is marked `new` (adapters and versions, packages with an install script, javascript scripts with risky calls). With the new setting "Check every day and report new findings" (tab **Security**, on by default, 06:30) pi-agent checks by itself every day and 10 minutes after an adapter was installed or updated, and reports new findings to the notifications of ioBroker (bell in admin) and to the messenger chats
-- (sadam6752-tech) Security check, stage 3 (Linux): new open ports and processes, new networks of outgoing connections, connections to ports of mining pools, and a long high CPU load, from `/proc` every 5 minutes after a time of learning (new setting "Watch ports, connections and CPU", on by default); on Windows and macOS the long high CPU load of the instances from `system.adapter.<instance>.cpu`
-
-### 0.15.0 (2026-12-09)
-
-- (sadam6752-tech) Security check (tool `security_check`, stage 1): known malicious (`MAL-`, critical) and vulnerable (high, critical) versions of all installed packages from OSV.dev (only names and versions are sent; can be switched off in the new tab **Security**), adapters from outside npm or the ioBroker repository (notes), and risky settings (admin or web without login, no HTTPS on all interfaces, root, outdated Node.js or js-controller). Only the host of pi-agent; it only reads and warns
-- (sadam6752-tech) A vulnerable package is one finding per version with all its advisories and the version that fixes them; adapters without an enabled instance are marked "(off)"; the time of the check is given in the time zone of the house. The agent does not promise that an update fixes a finding: only an adapter version that ships the fixed package helps
-
-### 0.14.1 (2026-12-08)
-
-- (sadam6752-tech) With a context limit (Tokens per request) a conversation is summarised after the answer, in the background, instead of before the request: a voice request that crossed the limit no longer waits 8-10 s for the summary. Before the answer only when the context would not fit the window of the model; a request during a running summary is answered with the old history. The debug log tells how long a summary took
-- (sadam6752-tech) `remind_me` has an optional `notify` (`here`, `voice`, `messenger`, `admin`, the same words as `create_job`): a reminder asked on a voice satellite can be sent to the messenger chat ("send me in Telegram in one minute") instead of becoming a timer on the satellite, and one asked in a messenger chat can be spoken by the voice assistant. The target is kept with the reminder (survives restarts) and shown by `list_scheduled`; without a configured messenger the model gets a clear error
-
-### 0.14.0 (2026-12-08)
-
-- (sadam6752-tech) Commands of the shared command catalog of ioBroker (`standard: 'media.play'` in the help answer of an adapter) are shown to the model with their mark, `play [media.play]`, with the rule that the same mark means the same command on every adapter; `list_instances` names the marks of each instance and filters by mark or family (`standard`)
 
 Older changes are listed in CHANGELOG_OLD.md.
 

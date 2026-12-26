@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.meteoalarm/docs/en/meteoalarm.md
 title: ioBroker.meteoalarm
-hash: gNQcdV2BofOjBCxrUWCDWaxzob32Zut+cJ4QJBbl9Ig=
+hash: 3/DXM9pigTG7HBp5swwSfhDScPjkyO3KQvmabFEiyuk=
 ---
 # ioBroker.meteoalarm
 
@@ -13,6 +13,12 @@ hash: gNQcdV2BofOjBCxrUWCDWaxzob32Zut+cJ4QJBbl9Ig=
 Am einfachsten fügen Sie es Ihrer Ansicht hinzu, indem Sie das Widget „basic - html“ verwenden und dort {meteoalarm.0.htmlToday} eingeben. Dadurch erhalten Sie ein vordefiniertes HTML-Widget, das Sie in der Adapterkonfiguration anpassen können.
 
 # Aufstellen
+
+## Alarmposition
+
+Geben Sie die Position Ihres Alarmstandorts (Breiten- und Längengrad) ein, entnehmen Sie diese den Systemeinstellungen oder klicken Sie auf die Karte.
+Nach dem Speichern ermittelt der Adapter selbstständig die Meteoalarm-Region(en) der Position und zeigt sie in den Einstellungen an.
+Wird keine Region gefunden, prüfen Sie bitte, ob Ihr Standort auf der Karte unter <https://meteoalarm.org> angezeigt wird.
 
 ## Einstellungen
 

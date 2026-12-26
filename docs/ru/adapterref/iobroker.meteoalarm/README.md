@@ -4,15 +4,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.meteoalarm/README.md
 title: ioBroker.meteoalarm
-hash: OWPVWVdSnocYoX+fVWCpACYXLqnH8SMzNTahcF+Cxqs=
+hash: oh7vTLNhjQamOfztRoHd9V2vFdd/VFph59bAZxd4ZzQ=
 ---
 ![Логотип](../../../en/adapterref/iobroker.meteoalarm/admin/meteoalarm.png)
 
-![Версия NPM](http://img.shields.io/npm/v/iobroker.meteoalarm.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.meteoalarm.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.meteoalarm.svg)
-![Количество установок](http://iobroker.live/badges/meteoalarm-stable.svg)
+![Количество установок](https://iobroker.live/badges/meteoalarm-stable.svg)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/meteoalarm/svg-badge.svg)
-![НПМ](https://nodei.co/npm/iobroker.meteoalarm.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.meteoalarm.png?downloads=true)
 
 # ioBroker.meteoalarm
 
@@ -28,7 +28,7 @@ hash: OWPVWVdSnocYoX+fVWCpACYXLqnH8SMzNTahcF+Cxqs=
 
 ## Как им пользоваться
 
-Выберите свою страну, а затем регион, для которого вы хотите получать предупреждения. Если вы не знаете название своего региона, пожалуйста, перейдите на [сайт https://meteoalarm.org](https://meteoalarm.org) и попробуйте найти его на карте.
+Введите позицию, для которой нужно получать предупреждения, или щёлкните по карте в настройках. Адаптер сам определяет регион (регионы) meteoalarm для этой позиции. Если регион не найден, перейдите на <https://meteoalarm.org> и проверьте, отображается ли ваше местоположение на карте.
 
 [Описание на английском языке](/#/docs/adapterref/iobroker.meteoalarm/docs/en/meteoalarm.md)
 
@@ -47,10 +47,19 @@ hash: OWPVWVdSnocYoX+fVWCpACYXLqnH8SMzNTahcF+Cxqs=
 	### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22 now
+### 5.0.0 (2026-12-17)
+- (bluefox) The adapter was rewritten in TypeScript and the settings use JsonConfig now
+- (bluefox) Changed: the position can be picked on a map, and the adapter determines the meteoalarm region(s) of the position by itself after saving - the button "Load geocode" is gone
+- (bluefox) The states htmlToday, JSON, link, location, color, lastUpdate and notification have the roles html, json, text.url and text instead of value
+- (bluefox) Removed the dependencies csv-parse, @turf/turf and @sentry/*; the Sentry plugin of js-controller is used
+
+### 4.0.2 (2026-12-17)
+- (bluefox) Fixed: a run that got no answer from meteoalarm.org kept running, and all following runs were refused with "already running" (#131). Requests time out after 30 seconds now, and a run is stopped after 4 minutes
+- (bluefox) Fixed: if the feed was not available, the run did not stop and could delete the existing alarms
+- (bluefox) Fixed: the geocode was not found for regions made of several areas, e.g. on the coast of Croatia (#201)
+- (bluefox) Replaced the dependency bent by axios
+- (copilot) Adapter requires node.js >= 22.19.0 now
 - (copilot) Adapter requires admin >= 7.7.22 now
-- (copilot) Adapter requires admin >= 7.6.17 now
 
 ### 4.0.1 (2025-06-24)
 * (mcm1957) Invalid dependency has been removed.
@@ -65,14 +74,6 @@ hash: OWPVWVdSnocYoX+fVWCpACYXLqnH8SMzNTahcF+Cxqs=
 ### 3.0.3 (2024-08-11)
 * (jack-blackson) Updated repositories
 * (jack-blackson) Small adjustments in package settings
-
-### 3.0.2 (2024-02-24)
-* (jack-blackson) Bugfix for notification text - missing space
-* (jack-blackson) Bugfix for notification text - fix to just show "warning level in words" in the notification if it is ticked in the setup
-
-### 3.0.1 (2024-02-29)
-* (jack-blackson) Bugfix for location names
-* (jack-blackson) Removed necessity to choose country, this is now automatically detected
 
 ## License
 The MIT License (MIT)

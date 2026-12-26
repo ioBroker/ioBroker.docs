@@ -1,20 +1,53 @@
 ![Logo](admin/g-homa.png)
 # ioBroker.g-homa
-![Number of Installations](http://iobroker.live/badges/g-homa-installed.svg) ![Number of Installations](http://iobroker.live/badges/g-homa-stable.svg) =================
 
-**Tests:** Linux/Mac: [![Build Status](https://travis-ci.org/AlCalzone/ioBroker.g-homa.svg?branch=master)](https://travis-ci.org/AlCalzone/ioBroker.g-homa) 
-Windows: [![AppVeyor](https://ci.appveyor.com/api/projects/status/github/AlCalzone/ioBroker.g-homa?branch=master&svg=true)](https://ci.appveyor.com/project/AlCalzone/ioBroker-g-homa/)
+[![NPM version](https://img.shields.io/npm/v/iobroker.g-homa.svg)](https://www.npmjs.com/package/iobroker.g-homa)
+[![Downloads](https://img.shields.io/npm/dm/iobroker.g-homa.svg)](https://www.npmjs.com/package/iobroker.g-homa)
+![Number of Installations](https://iobroker.live/badges/g-homa-installed.svg)
+![Current version in stable repository](https://iobroker.live/badges/g-homa-stable.svg)
 
-================
+**Tests:** ![Test and Release](https://github.com/iobroker-community-adapters/ioBroker.g-homa/workflows/Test%20and%20Release/badge.svg)
 
 ioBroker adapter for G-Homa Wifi plugs. Provides a local command server so the plugs don't phone home anymore.
-The inclusion of plugs has to be performed with the app for now, but will soon be supported over ioBroker on WiFi-enabled devices.
+On start the adapter searches the network for G-Homa plugs and points them to this server.
+
+## Configuration
+- **Server port**: TCP port of the local command server the plugs connect to (default 50000).
+- **WiFi key**: needed to include new plugs (button "add device"). It is stored encrypted.
+- **Network Interface**: the interface whose network is searched for plugs, if the host has several.
+- **Server IP for the plugs**: only needed if the plugs cannot reach the IP of the network interface, e.g. if ioBroker runs in Docker: enter the IP of the Docker host.
+- **Configure only these plugs**: IP or MAC addresses, separated by commas. Only these plugs are pointed to the adapter on start; empty means all plugs found in the network.
+
+Every plug gets the states `state` (switch), `info.alive`/`info.unreach`, `info.lastSeen`, `info.ip`, `info.port` and `lastSwitchSource`, plugs with energy measurement also `voltage`, `current`, `power` and `powerFactor`.
+
+## Credits
+This adapter would not have been possible without the great work of @AlCalzone (https://github.com/alcalzone), who created the previous releases of this adapter.
 
 ## Changelog
 <!-- 
 	Placeholder for next versions (this needs to be indented):
 	### __WORK IN PROGRESS__
 -->
+### **WORK IN PROGRESS**
+- (bluefox) `setup.js` ends by itself when it is done instead of terminating the process forcibly
+
+### 1.0.0 (2026-12-15)
+- (bluefox) The adapter was refactored to TypeScript and JsonConfig
+- (bluefox) The adapter can only be installed from npm now, not directly from GitHub
+- (bluefox) Plugs found by the inclusion are configured immediately, not only after the next adapter restart
+- (bluefox) A second inclusion is refused while one is still running
+- (bluefox) The selected network interface is saved by the configuration dialog
+- (bluefox) The adapter no longer redirects the console output and no longer exits the whole process on errors (compact mode)
+- (bluefox) The command server is not started any more if the adapter was stopped during its start
+- (bluefox) The WiFi key is stored encrypted now. A key stored in plain text is encrypted when the adapter starts for the first time after the update, so start it once before you open its configuration
+- (bluefox) New state `info.unreach` per plug with the role `indicator.maintenance.unreach`, the inverse of `info.alive` (#88)
+- (bluefox) New option "Server IP for the plugs" for installations where the plugs cannot reach the IP of the network interface, e.g. Docker (#24)
+- (bluefox) New option "Configure only these plugs": IP or MAC addresses of the plugs the adapter points to itself on start; empty means all plugs as before (#26)
+- (bluefox) `setup.js`: `--ignore`/`--restore` work, numeric WiFi keys keep leading zeros, `--interface` is optional again
+- (copilot) Adapter requires js-controller >= 7.2.5 now
+- (copilot) Adapter requires admin >= 8.3.5 now
+- (copilot) Adapter requires Node.js >= 22.19.0 now
+- (mcm1957) Adapter has been migrated to iobroker-community-adapters organisation
 
 ### 0.5.3 (2020-05-31)
 * (AlCalzone) Added more translations
@@ -28,46 +61,12 @@ The inclusion of plugs has to be performed with the app for now, but will soon b
 ### 0.5.0 (2019-08-09)
 * (AlCalzone) Improve detection of G-Homa devices
 
-### 0.4.0 (2018-07-31)
-* (AlCalzone) Avoid overwriting the name of existing objects
-
-### 0.3.2 (2018-06-28)
-* (AlCalzone) Check the existence of energy measurements instead of the plug type to determine if objects should be created.
-
-### 0.3.1 (2018-06-19)
-* (AlCalzone) Reduce rewriting of state objects. This limits log spam when a history adapter is active on this adapter's states.
-
-### 0.3.0 (2018-01-28)
-* (AlCalzone) Support for multiple network interfaces
-
-### 0.2.0 (2018-01-11)
-* (AlCalzone) Experimental support for plugs with energy measurement
-
-### 0.1.2
-* (AlCalzone) Fixed bug with inclusion in admin UI
-
-### 0.1.1
-* (AlCalzone) Fixed errors on NodeJS 4.x
-
-### 0.1.0
-* (AlCalzone) Added device management functions
-* (AlCalzone) Fix alive/dead detection
-
-### 0.0.4
-* (AlCalzone) Fix reconnection of plugs after power loss
-
-### 0.0.3
-* (Apollon77) Updated adapter testing
-
-### 0.0.2
-* (AlCalzone) Improved support for older NodeJS versions
-
-### 0.0.1
-* (AlCalzone) initial release
+Older changes: CHANGELOG_OLD.md
 
 ## License
 The MIT License (MIT)
 
+Copyright (c) 2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
 Copyright (c) 2017-2020 AlCalzone <d.griesel@gmx.net>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

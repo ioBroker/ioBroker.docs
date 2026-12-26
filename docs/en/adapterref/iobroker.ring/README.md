@@ -92,6 +92,9 @@ Install this adapter using ioBroker repositories.
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- Fixed missed doorbell presses when Ring reuses the event ID of an earlier motion notification.
+
 ### 7.3.0 (2026-12-05)
 - (GermanBluefox) Added support for device type `cocoa_doorbell_v6` (Battery Doorbell Pro 2nd Gen). Its objects are created under `cocoa_<id>` now instead of `unknown_<id>`; the old `unknown_<id>` objects can be deleted (#1074)
 - (bluefox) Dependencies have been updated (sharp 0.35.6; in the admin tab MUI 9.6, gui-components 10.4.10)

@@ -1,3 +1,6 @@
+---
+chapters: {"pages":{"en/adapterref/iobroker.mhi-wfrac/README.md":{"title":{"en":"ioBroker.mhi-wfrac"},"content":"en/adapterref/iobroker.mhi-wfrac/README.md"},"en/adapterref/iobroker.mhi-wfrac/tools/wfrac-simulator/README.md":{"title":{"en":"Local WF-RAC simulator"},"content":"en/adapterref/iobroker.mhi-wfrac/tools/wfrac-simulator/README.md"}}}
+---
 ![Logo](admin/mhi-wfrac.png)
 # ioBroker.mhi-wfrac
 
@@ -29,7 +32,13 @@ Thank you very much for your work - It really helped me a lot.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.4.1 (2026-12-17)
+- (hacki11) Fix adapter checker findings
+
+### 2.4.0 (2026-12-13)
+- (hacki11) Use one shared connection queue per device with a one-second gap between requests
+- (hacki11) Increase the request timeout to 20 seconds to allow slow or busy devices to respond
+- (hacki11) Add a WF-RAC simulator with multiple device and firmware profiles, offline scenarios, and error injection
 - (hacki11) Maintenance (Adapter requirements & dependency updates)
 - (hacki11) Add an inverted `unreachable` state with role `indicator.maintenance.unreach`, keeping `online` for compatibility
 - (Helmut21, hacki11) Add account API V2 support for November 2026 firmware: WF-RAC 010/142, WF-RAC-HTTPS 033/222, and WCBN4612L 054/999 (wireless/MCU versions) based on the ([reference](https://github.com/blues-sechseck/Mitsubishi-WF-RAC-Integration/blob/main/docs/wf-rac-module-reference.md#account-management-v2-firmware-from-november-2026)).
@@ -53,17 +62,42 @@ Thank you very much for your work - It really helped me a lot.
 ### 2.1.7 (2025-05-17)
 * (hacki11) Set `online` to false on adapter shutdown
 
-### 2.1.6 (2025-05-05)
-* (hacki11) Fix: `swingUpDown` was not writeable
+## Development
 
-### 2.1.5 (2025-04-28)
-* (hacki11) Fix: Errorhandler used undefined aircon channel
-* (hacki11) Increased retry count to workaround hourly aircon resets
+### Local WF-RAC simulator
+
+The devcontainer automatically starts three simulator containers alongside ioBroker.
+Their dashboards appear in VS Code's **Ports** tab with the labels below.
+
+| Device address in ioBroker | Initial firmware (wireless/MCU) | Dashboard / Ports label |
+| --- | --- | --- |
+| `wfrac-legacy` | WF-RAC 010/131, API V1 | [localhost:8181](http://localhost:8181) / `wfrac-legacy` |
+| `wfrac-v2` | WF-RAC-HTTPS 033/222, API V2 | [localhost:8182](http://localhost:8182) / `wfrac-v2` |
+| `wfrac-zt` | WCBN4612L 054/999, API V2 | [localhost:8183](http://localhost:8183) / `wfrac-zt` |
+
+The development setup adds these addresses to the adapter configuration. ioBroker
+communicates with each simulated device on port **51443**, using HTTP or HTTPS
+according to its firmware profile. The separate dashboard/control server remains
+available even when the simulated device is offline.
+
+`npm run simulator` runs the **same simulator as one standalone Node.js process**,
+with HTTPS on `127.0.0.1:51443` and its dashboard on `http://127.0.0.1:8080` by default.
+It is an alternative to Docker; you do not need to run it when using the three
+devcontainer simulators.
+
+```sh
+npm run test:js                     # Fast unit tests
+npm run test:simulator              # Simulator tests
+npm run test:integration:simulator  # Adapter tests against the simulator, plus simulator tests
+```
+The simulator is excluded from the published adapter package.
+See the [simulator guide](/#/docs/adapterref/iobroker.mhi-wfrac/tools/wfrac-simulator/README.md) for standalone configuration,
+manual Docker commands, control API examples, and implementation limits.
 
 ## License
 MIT License
 
-Copyright (c) 2025-2027 hacki11  
+Copyright (c) 2025-2026 hacki11  
 Copyright (c) 2023 W0w3  
 Copyright (c) 2023 wolkeSoftware
 

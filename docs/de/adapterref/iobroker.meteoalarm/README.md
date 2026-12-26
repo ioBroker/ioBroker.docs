@@ -4,13 +4,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.meteoalarm/README.md
 title: ioBroker.meteoalarm
-hash: OWPVWVdSnocYoX+fVWCpACYXLqnH8SMzNTahcF+Cxqs=
+hash: oh7vTLNhjQamOfztRoHd9V2vFdd/VFph59bAZxd4ZzQ=
 ---
 ![Logo](../../../en/adapterref/iobroker.meteoalarm/admin/meteoalarm.png)
 
-![NPM-Version](http://img.shields.io/npm/v/iobroker.meteoalarm.svg)
+![NPM-Version](https://img.shields.io/npm/v/iobroker.meteoalarm.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.meteoalarm.svg)
-![Anzahl der Installationen](http://iobroker.live/badges/meteoalarm-stable.svg)
+![Anzahl der Installationen](https://iobroker.live/badges/meteoalarm-stable.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/meteoalarm/svg-badge.svg)
 ![NPM](https://nodei.co/npm/iobroker.meteoalarm.png?downloads=true)
 
@@ -28,7 +28,7 @@ Der Entwickler kann nicht garantieren, dass die Warnungen rechtzeitig behandelt 
 
 ## Wie man es benutzt
 
-Wählen Sie Ihr Land und anschließend die Region, für die Sie Warnungen erhalten möchten. Falls Sie den Namen Ihrer Region nicht kennen, besuchen Sie bitte <https://meteoalarm.org> und suchen Sie dort nach ihr auf der Karte.
+Geben Sie die Position ein, für die Sie Warnungen erhalten möchten, oder klicken Sie in den Einstellungen auf die Karte. Der Adapter ermittelt selbstständig die Meteoalarm-Region(en) der Position. Wird keine Region gefunden, rufen Sie bitte <https://meteoalarm.org> auf und prüfen Sie, ob Ihr Standort auf der Karte angezeigt wird.
 
 [Englische Beschreibung](/#/docs/adapterref/iobroker.meteoalarm/docs/en/meteoalarm.md)
 
@@ -47,10 +47,19 @@ Glockensymbol, entworfen von Freepik von [www.flaticon.com](http://www.flaticon.
 	### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22 now
+### 5.0.0 (2026-12-17)
+- (bluefox) The adapter was rewritten in TypeScript and the settings use JsonConfig now
+- (bluefox) Changed: the position can be picked on a map, and the adapter determines the meteoalarm region(s) of the position by itself after saving - the button "Load geocode" is gone
+- (bluefox) The states htmlToday, JSON, link, location, color, lastUpdate and notification have the roles html, json, text.url and text instead of value
+- (bluefox) Removed the dependencies csv-parse, @turf/turf and @sentry/*; the Sentry plugin of js-controller is used
+
+### 4.0.2 (2026-12-17)
+- (bluefox) Fixed: a run that got no answer from meteoalarm.org kept running, and all following runs were refused with "already running" (#131). Requests time out after 30 seconds now, and a run is stopped after 4 minutes
+- (bluefox) Fixed: if the feed was not available, the run did not stop and could delete the existing alarms
+- (bluefox) Fixed: the geocode was not found for regions made of several areas, e.g. on the coast of Croatia (#201)
+- (bluefox) Replaced the dependency bent by axios
+- (copilot) Adapter requires node.js >= 22.19.0 now
 - (copilot) Adapter requires admin >= 7.7.22 now
-- (copilot) Adapter requires admin >= 7.6.17 now
 
 ### 4.0.1 (2025-06-24)
 * (mcm1957) Invalid dependency has been removed.
@@ -65,14 +74,6 @@ Glockensymbol, entworfen von Freepik von [www.flaticon.com](http://www.flaticon.
 ### 3.0.3 (2024-08-11)
 * (jack-blackson) Updated repositories
 * (jack-blackson) Small adjustments in package settings
-
-### 3.0.2 (2024-02-24)
-* (jack-blackson) Bugfix for notification text - missing space
-* (jack-blackson) Bugfix for notification text - fix to just show "warning level in words" in the notification if it is ticked in the setup
-
-### 3.0.1 (2024-02-29)
-* (jack-blackson) Bugfix for location names
-* (jack-blackson) Removed necessity to choose country, this is now automatically detected
 
 ## License
 The MIT License (MIT)

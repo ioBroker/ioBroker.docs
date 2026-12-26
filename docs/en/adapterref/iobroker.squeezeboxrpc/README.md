@@ -211,37 +211,38 @@ for each player
 The mode shows if you can change the value. the taken action is
 described at the attribute
 
-| State                  | mode | Description                                                                                                                                                                              |
-| ---------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Alarms`               | R/-  | All registered Alarms for this player as JSON                                                                                                                                            |
-| `Album`                | R/-  | Name of the current album                                                                                                                                                                |
-| `Announce`             | -/W  | Play an audio file from an absolute path or HTTP(S) URL, then restore playback and volume. Local files require the configured ioBroker web URL (for example `http://192.168.1.10:8082`). |
-| `Artist`               | R/-  | Name of Artist                                                                                                                                                                           |
-| `ArtworkUrl`           | R/-  | url to the Artwork                                                                                                                                                                       |
-| `Bitrate`              | R/-  | Bitrate of the track                                                                                                                                                                     |
-| `Connected`            | R/-  | connectionstate of player (0/1)                                                                                                                                                          |
-| `Duration`             | R/-  | Duration of the track                                                                                                                                                                    |
-| `Genre`                | R/-  | genre of the track                                                                                                                                                                       |
-| `IP`                   | R/-  | IP of the player                                                                                                                                                                         |
-| `Mode`                 | R/-  | play / pause / stop                                                                                                                                                                      |
-| `Playername`           | R/-  | Name of the Player                                                                                                                                                                       |
-| `PlayerID`             | R/-  | Player ID                                                                                                                                                                                |
-| `Playlist`             | R/-  | The actual Playlist as JSON                                                                                                                                                              |
-| `PlaylistCurrentIndex` | R/W  | go to a absolut position by specifying thetrackindex or go relative with a + or - at the beginning. Example 10,-3,+2                                                                     |
-| `PlaylistRepeat`       | R/W  | Repeat song(1)/playlist(2)/dont repeat(0)                                                                                                                                                |
-| `PlaylistShuffle`      | R/W  | shuffle playlist(1)/shuffle album(2)/dont shuffle(0)                                                                                                                                     |
-| `Power`                | R/W  | get/set Powerstate of player off(0)/on(1)                                                                                                                                                |
-| `RadioName`            | R/-  | Name of Radiostation                                                                                                                                                                     |
-| `Rate`                 | R/-  | Rating of the song                                                                                                                                                                       |
-| `Remote`               | R/-  | If remote stream (1)                                                                                                                                                                     |
-| `SyncMaster`           | R/-  | ID/MAC of Syncmaster                                                                                                                                                                     |
-| `SyncSlaves`           | R/-  | ID/Mac of Players in Syncgroup                                                                                                                                                           |
-| `Time`                 | R/-  | elapsed song time                                                                                                                                                                        |
-| `Title`                | R/-  | song title                                                                                                                                                                               |
-| `Type`                 | R/-  | type of media (eg MP3 Radio)                                                                                                                                                             |
-| `Url`                  | R/-  | Url of track / stream                                                                                                                                                                    |
-| `Volume`               | R/W  | get/set Volume of the player (0-100)                                                                                                                                                     |
-| `state`                | R/W  | get/set play state: pause(0),play(1),stop(2)                                                                                                                                             |
+| State                   | mode | Description                                                                                                                                                                              |
+| ----------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Alarms`                | R/-  | All registered Alarms for this player as JSON                                                                                                                                            |
+| `Album`                 | R/-  | Name of the current album                                                                                                                                                                |
+| `Announce`              | -/W  | Play an audio file from an absolute path or HTTP(S) URL, then restore playback and volume. Local files require the configured ioBroker web URL (for example `http://192.168.1.10:8082`). |
+| `Artist`                | R/-  | Name of Artist                                                                                                                                                                           |
+| `ArtworkUrl`            | R/-  | url to the Artwork                                                                                                                                                                       |
+| `Bitrate`               | R/-  | Bitrate of the track                                                                                                                                                                     |
+| `Connected`             | R/-  | connectionstate of player (0/1)                                                                                                                                                          |
+| `Duration`              | R/-  | Duration of the track                                                                                                                                                                    |
+| `Genre`                 | R/-  | genre of the track                                                                                                                                                                       |
+| `IP`                    | R/-  | IP of the player                                                                                                                                                                         |
+| `Mode`                  | R/-  | play / pause / stop                                                                                                                                                                      |
+| `Playername`            | R/-  | Name of the Player                                                                                                                                                                       |
+| `PlayerID`              | R/-  | Player ID                                                                                                                                                                                |
+| `Playlist`              | R/-  | The actual Playlist as JSON                                                                                                                                                              |
+| `PlaylistCurrentIndex`  | R/W  | go to a absolut position by specifying thetrackindex or go relative with a + or - at the beginning. Example 10,-3,+2                                                                     |
+| `PlaylistRepeat`        | R/W  | Repeat song(1)/playlist(2)/dont repeat(0)                                                                                                                                                |
+| `PlaylistShuffle`       | R/W  | shuffle playlist(1)/shuffle album(2)/dont shuffle(0)                                                                                                                                     |
+| `PlaylistShuffleButton` | R/W  | shuffle playlist (true)/dont shuffle(false)                                                                                                                                              |
+| `Power`                 | R/W  | get/set Powerstate of player off(0)/on(1)                                                                                                                                                |
+| `RadioName`             | R/-  | Name of Radiostation                                                                                                                                                                     |
+| `Rate`                  | R/-  | Rating of the song                                                                                                                                                                       |
+| `Remote`                | R/-  | If remote stream (1)                                                                                                                                                                     |
+| `SyncMaster`            | R/-  | ID/MAC of Syncmaster                                                                                                                                                                     |
+| `SyncSlaves`            | R/-  | ID/Mac of Players in Syncgroup                                                                                                                                                           |
+| `Time`                  | R/-  | elapsed song time                                                                                                                                                                        |
+| `Title`                 | R/-  | song title                                                                                                                                                                               |
+| `Type`                  | R/-  | type of media (eg MP3 Radio)                                                                                                                                                             |
+| `Url`                   | R/-  | Url of track / stream                                                                                                                                                                    |
+| `Volume`                | R/W  | get/set Volume of the player (0-100)                                                                                                                                                     |
+| `state`                 | R/W  | get/set play state: pause(0),play(1),stop(2)                                                                                                                                             |
 
 The playlist provide actual the following attributes if available in `LMS`.
 Somme attributes depends of the type of songs (stream/file/...)
@@ -851,6 +852,13 @@ are contained in the following CLI documentation:
    ### **WORK IN PROGRESS**
 
 -->
+### 5.1.0 (2026-12-13)
+
+- add PlaylistShuffleButton with shuffle playlist (true) and dont shuffle (false)
+  for type detector
+- The role for the “PlaylistShuffle” data point has been changed and will be
+  taken into account during the automatic migration.
+
 ### 5.0.1 (2026-12-12)
 
 - add declareUsedResources=false
@@ -873,11 +881,6 @@ are contained in the following CLI documentation:
 
 - The restoration of the status following an announcement has been optimized.
 - A delay for announcements has been added for slower LMS instances.
-
-### 4.0.0 (2026-11-03)
-
-- (@oweitman) Migrated to React 19 and `vis-2@2.20.x`
-  (vis-2 >= 2.20.0 is required now)
 
 Older entries are in CHANGELOG_OLD.md.
 

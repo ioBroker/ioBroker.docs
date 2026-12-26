@@ -95,4 +95,4 @@ MIT License
 Copyright (c) 2026 Hubert Zechner <hubertiob@posteo.at>
 
 This project is released under the **MIT License**.  
-See the included **LICENSE** file for full details.
+See the included [LICENSE](./LICENSE) file for full details.

@@ -237,23 +237,27 @@ train it twice.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 1.19.2 (2026-12-12)
-* (GermanBluefox) Fixed: Azure speech credentials from the central credential store were not used (field subscriptionKey) (#64)
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Message `ask` takes `once: true`: a question without the earlier turns of its conversation
 
-### 1.19.1 (2026-12-11)
-* (GermanBluefox) Fixed double "Uhr" in German spoken time answers: the time is now said as "20 Uhr 28" (#62)
+### 1.21.4 (2026-12-20)
+* (@sadam6752-tech) Speech recognition per language: a new column in the table "Voice per answer language" picks the speech-to-text provider for that language (e.g. Canary of ioBroker.voice for Russian, Whisper for German); empty keeps the provider above, the fallback applies to every row
 
-### 1.19.0 (2026-12-10)
-* (@GermanBluefox) ESPHome satellites can be switched off for a while: new checkbox "Active" in the ESPHome device table. A satellite switched off is not connected, its states and settings stay, the Satellites tab shows it greyed out
-* (@GermanBluefox) New state `satellites.<id>.unreach` (role `indicator.maintenance.unreach`, the inverse of `alive`), so vis and iot see whether a satellite is online (#60)
+### 1.21.3 (2026-12-19)
+* (@sadam6752-tech) Spoken replies for ESPHome satellites are compressed FLAC (FIXED and LPC predictors, Rice residual) instead of uncompressed: a 48 kHz reply needs about 35 kB/s instead of 96 kB/s, so it no longer stalls or breaks off on a weak Wi-Fi link
+* (@GermanBluefox) Fixed: clock time "M nach/vor H" followed by a full stop was parsed wrong (#70)
 
-### 1.18.0 (2026-12-05)
-* (@GermanBluefox) ESPHome satellites: lights (LED ring, screen backlight, e.g. TECHO5) and buttons of a device appear under `satellites.<id>.controls` and in its settings dialog: on/off, brightness, colour, effect; a button is pressed by writing `true`. The colour modes of a light could not be read before (google-protobuf 4 lacks `readPackedEnum`, which the generated ESPHome code calls)
+### 1.21.2 (2026-12-17)
+* (@GermanBluefox) A text of more than 40 words is no command: the summary of Mio (admin) set an alarm for 2 o'clock from "Seite 21_Alarm" of its findings
+* (@GermanBluefox) Message `ask` takes `purpose: 'chat'`: a free question without anything of the house, like a wake word for free questions
 
-### 1.17.0 (2026-12-04)
-* (@GermanBluefox) ESPHome satellites with an encrypted API (Noise, `api: encryption: key:`, e.g. TECHO5 on an Echo Dot 2) can connect: new column "Encryption key" in the ESPHome device table (#54)
-* (@GermanBluefox) Piper: the voices come from the tag `v1.0.0` of rhasspy/piper-voices. On `main` German `thorsten` and four other default voices are now in the format of Piper 1.5, and the bundled Piper crashed on them ("Phonemes must be one codepoint"); such a stored voice is replaced at the next start (#55)
-* (@GermanBluefox) ESPHome satellites can be found in the network: a search button below the ESPHome device table lists the devices (mDNS), says which ones are voice satellites and adds them to the table. A satellite that stays offline is looked for by its MAC, and its row follows it to a new address ("Follow address changes", on by default)
+### 1.21.1 (2026-12-17)
+* (@GermanBluefox) Alarms/timers: spelled-out numbers like "fünfzehn Uhr" or "zwanzig Minuten" are recognized, "einen" is no longer read as 1 o'clock (#68)
+* (@GermanBluefox) Clock times like "zwanzig nach sieben", "zehn vor acht" or "twenty past seven" are understood (were 20:00 and 10:00)
+
+### 1.21.0 (2026-12-17)
+* (@GermanBluefox) Message `transcribe`: only the text of a recording, without an answer (for Mio of admin)
+* (@GermanBluefox) Commands to the controls of a satellite are confirmed with ack
 
 ## License
 
