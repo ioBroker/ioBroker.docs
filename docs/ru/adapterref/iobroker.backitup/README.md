@@ -12,13 +12,13 @@ translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.backitup/README.md
 title: Документация и инструкции для ioBroker.backitup
-hash: ax30p7OLfek8CCs/KG6ikOqYZv5WTZYMtvOD2ZcPrU4=
+hash: Lbo03MVvMovbc0Dt3H4zCBfdgkDEqvqReDXIc3cBqvU=
 ---
 ![логотип](../../../de/adapterref/iobroker.backitup/img/backitup.png)
 
 ![Количество установок](https://iobroker.live/badges/backitup-stable.svg)
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.backitup.svg)
-![Загрузки](https://img.shields.io/npm/dm/iobroker.backitup.svg)
+![Downloads](https://img.shields.io/npm/dm/iobroker.backitup.svg)
 ![Известные уязвимости](https://snyk.io/test/github/simatec/ioBroker.backitup/badge.svg)
 ![Тестирование и выпуск](https://github.com/simatec/ioBroker.backitup/workflows/Test%20and%20Release/badge.svg)
 ![Лицензия](https://img.shields.io/github/license/simatec/ioBroker.backitup?style=flat)
@@ -39,7 +39,7 @@ hash: ax30p7OLfek8CCs/KG6ikOqYZv5WTZYMtvOD2ZcPrU4=
 
 ## Отказ от ответственности
 
-** `ioBroker.backitup` - плагин резервного копирования только для программного обеспечения умного дома ioBroker.**
+** `ioBroker.backitup` — это плагин резервного копирования только для программного обеспечения умного дома ioBroker.**
 
 **Данная программа не связана с [Nero BackItUp](https://www.nero.com/deu/products/nero-backitup/?vlang=de) (инструментом резервного копирования данных для систем Windows) и не поддерживается ею.**
 
@@ -159,7 +159,7 @@ hash: ax30p7OLfek8CCs/KG6ikOqYZv5WTZYMtvOD2ZcPrU4=
 
 #### openccu-lite
 
-Для [openccu-lite](https://github.com/openccu-lite/openccu-lite) в разделе "System" выбирается `openccu-lite` (в таблице нескольких систем каждая система в своей строке). Вместо имени пользователя и пароля BackItUp требуется API-токен с областью `backup`, который создаётся в веб-интерфейсе openccu-lite в разделе System > Fernzugriff > API-Tokens. Соединение всегда осуществляется через HTTPS; при использовании самоподписанного сертификата опцию "Nur signierte Zertifikate zulassen" необходимо отключить.
+Для [openccu-lite](https://openccu-lite.de/) в разделе "System" выбирается `openccu-lite` (в таблице нескольких систем каждая система в своей строке). Вместо имени пользователя и пароля BackItUp требуется API-токен с областью `backup`, который создаётся в веб-интерфейсе openccu-lite в разделе System > Fernzugriff > API-Tokens. Соединение всегда осуществляется через HTTPS; при использовании самоподписанного сертификата опцию "Nur signierte Zertifikate zulassen" необходимо отключить.
 
 openccu-lite сначала создаёт резервную копию в системе (при больших установках это может занять несколько минут, BackItUp ждёт до 30 минут), а затем BackItUp загружает её. Файл тот же, который скачивает веб-интерфейс openccu-lite: совместимый с CCU `.sbk`, либо `.sbk.age`, если в нём включено шифрование резервных копий. Расписание, места хранения, срок хранения и уведомления такие же, как для резервной копии CCU.
 
@@ -517,6 +517,14 @@ WebDAV предлагает `ioBroker.backitup` Возможность дост�
 
    - info.iobrokerNextTime -> показывает время следующего выполнения резервного копирования ioBroker.
 
+   - history.iobrokerLastTimestamp -> время последней резервной копии ioBroker в виде числа (миллисекунды с 1970 года), также после неудачной резервной копии; 0 = резервная копия еще не создавалась
+
+   - history.ccuLastTimestamp -> время последней резервной копии CCU в виде числа (миллисекунды с 1970 года), также после неудачной резервной копии; 0 = резервная копия еще не создавалась
+
+   - info.ccuNextTimestamp -> время следующего запуска резервного копирования CCU в виде числа (миллисекунды с 1970 года); 0 = расписание отсутствует
+
+   - info.iobrokerNextTimestamp -> время следующего запуска резервного копирования ioBroker в виде числа (миллисекунды с 1970 года); 0 = расписание отсутствует
+
    - info.latestBackup -> отображает последнюю резервную копию, определенную при запуске, в формате JSON.
 
 2. Просмотреть журнал истории резервного копирования в Vis
@@ -681,6 +689,21 @@ Um Fehler zu loggen, muss `ioBroker.backitup` in unter dem ioBroker Reiter "Inst
 ---
 
 ## Changelog
+### 5.0.5 (2026-12-25)
+* (simatec) Dependencies updated
+* (simatec) Fix Google Drive and OneDrive only reading the first page of large folders: old backups were not deleted and backups were missing in the restore list. The first run after the update may delete many old backups at once
+* (simatec) Fix the cleanup of old backups deleting files of other backups: "zigbee.1" also matched "zigbee.10", and own files like "iobroker-archive" were matched as well
+* (simatec) Warnings of js-controller about invalid optional JSON files are logged as warning instead of error during the ioBroker backup (#1607)
+* (simatec) Fix large uploads to OneDrive failing with error 409: the chunk size is now a multiple of 320 KiB as required by Microsoft
+* (simatec) Minimum Node.js version raised to 22.22.2, as required by @iobroker/js-controller-common 8
+* (simatec) Fix "Detect config" for MySQL and PostgreSQL saving an unusable password: it was encrypted twice. Please detect the configuration again or enter the password manually
+* (simatec) Added numeric timestamps for the last and the next backup: history.iobrokerLastTimestamp, history.ccuLastTimestamp, info.iobrokerNextTimestamp and info.ccuNextTimestamp
+
+### 5.0.4 (2026-12-16)
+* (simatec) Fix Dropbox token refresh giving up after outage or restart
+* (simatec) Dependencies updated
+* (bluefox) Reports to the system health of admin 8.4 (message "getHealth", common.supportedMessages.health): too little disk space for a backup, a cloud storage that does not accept the authorization any more, backups only on this system, parts of the last backup that failed
+
 ### 5.0.3 (2026-11-29)
 * (bluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
 * (hobbyquaker) backup openccu-lite through its backup API
@@ -703,28 +726,6 @@ Um Fehler zu loggen, muss `ioBroker.backitup` in unter dem ioBroker Reiter "Inst
 * (simatec) Tab: the restore console shows the result of restores without ioBroker restart
 * (simatec) Tab: the JSON file is checked before the BackItUp settings are loaded
 * (simatec) Tab: missing translations added
-
-### 5.0.0 (2026-11-08)
-* (simatec) many small Fixes
-* (simatec) Added InfluxDB Warning before Restore 
-* (simatec) Added Download from all Backups Types from Backup Tab
-* (simatec) Fix MySQL Backup
-* (simatec) Fix Webdav
-* (simatec) Fix Grafana Backup
-* (simatec) Tab History redesigned
-* (bluefox) Tab redesigned, new logo and adapter icon
-* (bluefox) Existing backups can be downloaded from the tab
-* (bluefox) Upload accepts plain ioBroker backups (`iobroker backup`), also renamed ones
-* (bluefox) A click on the status of the last backup opens the log of that run
-* (bluefox) Failed backup runs save their log too
-* (bluefox) Clear error message if the InfluxDB program (`influx`/`influxd`) is not installed
-* (bluefox) The Homematic tile is only shown if the CCU backup is enabled
-* (bluefox) Updated `@iobroker/gui-components` to 10.4.0
-
-### 4.0.4 (2026-09-13)
-* (bluefox) Fix path
-* (simatec) dependencies updated
-* (simatec) Adaptercheck for Node.js 26 added
 
 ## License
 

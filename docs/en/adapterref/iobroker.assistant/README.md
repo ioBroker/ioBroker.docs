@@ -237,8 +237,13 @@ train it twice.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.23.0 (2026-12-25)
+* (@GermanBluefox) Speech output by the adapter ioBroker.voice: Supertonic 3 with ten voices that speak 31 languages each, without the cloud, or its Piper voices
+* (@GermanBluefox) Speech output over OpenRouter that hangs is given up after 10 seconds without data, so the text-to-speech fallback speaks (60 seconds without a fallback)
+
+### 1.22.0 (2026-12-23)
 * (@GermanBluefox) Message `ask` takes `once: true`: a question without the earlier turns of its conversation
+* (@GermanBluefox) Routines have an editor: choose a state and enter its value, run a command in words ("blinds to 30 %") or say something; JSON is still there as a second view
 
 ### 1.21.4 (2026-12-20)
 * (@sadam6752-tech) Speech recognition per language: a new column in the table "Voice per answer language" picks the speech-to-text provider for that language (e.g. Canary of ioBroker.voice for Russian, Whisper for German); empty keeps the provider above, the fallback applies to every row
@@ -250,14 +255,6 @@ train it twice.
 ### 1.21.2 (2026-12-17)
 * (@GermanBluefox) A text of more than 40 words is no command: the summary of Mio (admin) set an alarm for 2 o'clock from "Seite 21_Alarm" of its findings
 * (@GermanBluefox) Message `ask` takes `purpose: 'chat'`: a free question without anything of the house, like a wake word for free questions
-
-### 1.21.1 (2026-12-17)
-* (@GermanBluefox) Alarms/timers: spelled-out numbers like "fünfzehn Uhr" or "zwanzig Minuten" are recognized, "einen" is no longer read as 1 o'clock (#68)
-* (@GermanBluefox) Clock times like "zwanzig nach sieben", "zehn vor acht" or "twenty past seven" are understood (were 20:00 and 10:00)
-
-### 1.21.0 (2026-12-17)
-* (@GermanBluefox) Message `transcribe`: only the text of a recording, without an answer (for Mio of admin)
-* (@GermanBluefox) Commands to the controls of a satellite are confirmed with ack
 
 ## License
 

@@ -189,6 +189,9 @@ community project and is not affiliated with, endorsed by, or supported by iiyam
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
+### __WORK IN PROGRESS__
+* (@GermanBluefox) In serial mode, the used serial port is reported to js-controller 8, which warns when a port is used twice
+
 ### 0.1.7 (2026-09-28)
 * (Alan Paris) Adapter requires admin >= 7.8.23 now
 * (Alan Paris) Added Node.js 26 to the test matrix

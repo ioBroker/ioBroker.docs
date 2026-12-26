@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.ble-gateway/README.md
 title: ioBroker.ble-gateway
-hash: 33895M6Z4PR9/gH5wZHKGwXiADMfvmaOzYMpizuHkL0=
+hash: tav5VHyOcB/kdLHd2IKIri9X3GoCRPmMUGsAPiCZu5M=
 ---
 <img src="admin/ble-gateway.png" width="100" />
 
@@ -35,7 +35,11 @@ hash: 33895M6Z4PR9/gH5wZHKGwXiADMfvmaOzYMpizuHkL0=
 
 ## Конфигурация
 
-На вкладке **Основные настройки** выберите **Bluetooth-адаптер** по MAC-адресу (BD\_ADDR — стабилен после перезагрузки, в отличие от нумерации `hciX`), либо **Нет**, чтобы использовать только удалённые радиомодули (см. ниже) — тогда шлюзу не нужен Bluetooth на самом хосте. Вкладка **Диагностика** предлагает одноразовое сканирование для проверки контроллера и кнопку статуса, показывающую активные подписки и радиомодули.
+На вкладке **Основные настройки** выберите **Bluetooth-адаптер** по MAC-адресу
+(BD\_ADDR - стабилен после перезагрузок, в отличие от нумерации `hciX`), либо **Нет**, чтобы
+использовать только удалённые радиомодули и приёмники других адаптеров (см. ниже) - тогда
+шлюзу не нужен Bluetooth на хосте. Вкладка **Диагностика** предлагает разовое сканирование для
+проверки контроллера и кнопку состояния, которая показывает активные подписки и радиомодули.
 
 ## Удалённые радиомодули
 
@@ -87,6 +91,41 @@ hash: 33895M6Z4PR9/gH5wZHKGwXiADMfvmaOzYMpizuHkL0=
 
 `conn` — это номер подключения приложения, `req` — номер запроса шлюза; `gattAllowed` в ответе на регистрацию показывает, может ли радио в данный момент подключать устройства. Приложение, которое получает `STALE` в качестве результата `connect`, разрывает созданное им соединение.
 
+## Приёмники других адаптеров
+
+Адаптер, который получает рекламные пакеты через собственное оборудование - Bluetooth-прокси ESPHome,
+устройства Shelly, - может передавать их шлюзу с помощью `gateway:advertisements`:
+
+```js
+sendTo('ble-gateway.0', 'gateway:advertisements', {
+    gatewayId: 'proxy-og',              // the receiver within your instance: 1–64 letters, digits, "_", "-", "."
+    items: [{                           // at most 500
+        address: 'a4:c1:38:12:34:56',
+        addressType: 'public',          // or 'random' or 'unknown' (default)
+        rssi: -67,
+        data: '<base64>',               // raw AD structures, optionally followed by those of the scan response
+        connectable: true               // optional
+    }]
+}, res => console.log(res));
+// { ok: true, accepted: 1, rejected: 0 }     rejected = invalid items, skipped
+// { error: '…', code: 'INVALID_PAYLOAD' }    nothing was taken
+```
+
+- Регистрация не требуется: приёмник существует с первого же сообщения. Его
+  имя - `<instance>:<gatewayId>`, например `esphome.0:proxy-og`; подписчики находят
+  его в `radio`.
+- Отправляйте `items: []`, когда давно ничего не получено (подойдёт каждые 30 с):
+  приёмник без сообщения в течение 60 с считается offline. Когда его экземпляр останавливается, он сразу
+  переходит в offline.
+- `gateways.<id>.connected` показывает каждый приёмник. В идентификаторе объекта `.` и `:`
+  превращаются в `_` (`esphome_0_proxy-og`); `gatewayId` с `_` или необычными точками
+  получает добавленный хеш, чтобы `a.b` и `a_b` не использовали один объект. Имя
+  канала - полный идентификатор. `getStatus` перечисляет приёмники в `gateways` с
+  количеством `advertisements` и `duplicates`.
+- Пакет, который слышат несколько приёмников, доставляется однократно, см.
+  [ниже](#receiving-packets--blepacket-gateway--your-adapter).
+- Эти приёмники пока не подключают устройства (GATT).
+
 ## Протокол сообщений (для авторов адаптеров)
 
 Отправляйте эти сообщения из своего адаптера с помощью `this.sendTo('ble-gateway.0', command, payload, cb)`.
@@ -102,7 +141,7 @@ sendTo('ble-gateway.0', 'subscribe', {
         namePrefixes: ['Govee'],        // localName startsWith (case-insensitive)
         manufacturerId: 0x004c          // company id (first 2 bytes of mfg data, LE)
     },
-    minIntervalMs: 0                    // optional throttle per address; 0 = all
+    minIntervalMs: 0                    // optional throttle per address and company id; 0 = all
 }, res => console.log(res));           // { ok: true, controller: {…} }
 ```
 
@@ -136,7 +175,12 @@ sendTo('ble-gateway.0', 'getStatus', null, res => console.log(res));
     addressType: 'public',
     rssi: -67,
     ts: 1717000000000,
-    radio: 'local',                            // or the id of the remote radio that heard it (0.3.0)
+    radio: 'local',                            // or the id of the remote radio that heard it (0.3.0),
+                                               // or 'esphome.0:proxy-og' for a receiver of another adapter
+    receivers: [                               // all that heard the device in the last 30 s, strongest first
+        { radio: 'esphome.0:proxy-og', rssi: -58, ts: 1717000000000 },
+        { radio: 'local', rssi: -67, ts: 1717000000000 }
+    ],
     connectable: true,
     localName: 'Govee_1234',
     txPowerLevel: -59,
@@ -145,6 +189,20 @@ sendTo('ble-gateway.0', 'getStatus', null, res => console.log(res));
     serviceData: [{ uuid: 'fff0', data: '...' }] // data = HEX
 }
 ```
+
+**Несколько приёмников, один пакет**: первая копия доставляется сразу; тот же
+пакет от другого приёмника в течение 1 с отбрасывается. Это относится ко всем приёмникам
+одинаково - собственному контроллеру, удалённым радиомодулям и приёмникам других адаптеров. Сигналы
+при этом не теряются: `receivers` следующего пакета содержит их. Приёмник, который
+слышит пакет повторно, доставляет его снова, потому что устройство его повторило. Имя, UUID, service data и
+manufacturer data должны совпадать. noble не передаёт байты, полученные собственным контроллером, и
+добавляет то, что говорили предыдущие пакеты устройства (например, имя). Там, где это что-то меняет, пакет считается
+другим и отправляется тоже.
+
+**Несколько блоков manufacturer data**: некоторые устройства отправляют более одного блока, например Govee
+H5075 - свои измерения и iBeacon. Каждый блок доставляется в `manufacturerData` как отдельный
+пакет, а всё остальное, что сообщает рекламный пакет (имя, UUID, service data), входит в каждый из них. От собственного
+контроллера noble передаёт только один блок, последний: блок из scan response заменяет блок из advertisement.
 
 ## GATT-прокси
 
@@ -227,15 +285,16 @@ try {
 
 ## Штаты
 
-| Состояние               | Тип        | Описание                                                   |
-| ----------------------- | ---------- | ---------------------------------------------------------- |
-| `info.connection`       | логический | Открытие контроллера и сканирование                        |
-| `info.subscribers`      | число      | Количество подписанных адаптеров                           |
-| `info.subscriptions`    | нить       | JSON-список активных подписок                              |
-| `info.connections`      | число      | Открытые GATT-соединения                                   |
-| `info.radios`           | число      | Подключенные удаленные радио                               |
-| `radios.<id>.connected` | логический | Удаленное радио зарегистрировано                           |
-| `radios.<id>.allowGatt` | логический | Радио может подключать устройства (задается пользователем) |
+| Состояние                 | Тип        | Описание                                                   |
+| ------------------------- | ---------- | ---------------------------------------------------------- |
+| `info.connection`         | логический | Открытие контроллера и сканирование                        |
+| `info.subscribers`        | число      | Количество подписанных адаптеров                           |
+| `info.subscriptions`      | нить       | JSON-список активных подписок                              |
+| `info.connections`        | число      | Открытые GATT-соединения                                   |
+| `info.radios`             | число      | Подключенные удаленные радио                               |
+| `radios.<id>.connected`   | логический | Удаленное радио зарегистрировано                           |
+| `radios.<id>.allowGatt`   | логический | Радио может подключать устройства (задается пользователем) |
+| `gateways.<id>.connected` | логический | Приёмник другого адаптера доставляет рекламные пакеты      |
 
 ## Требования
 
@@ -248,6 +307,12 @@ try {
    Placeholder for the next version (at the beginning of the line):
    ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (GermanBluefox) `@stoprocent/bluetooth-hci-socket`, which is loaded directly to read the controller list, is declared as an optional dependency (#57)
+* (@SimonFischer04) Other adapters (e.g. for ESPHome Bluetooth proxies) can deliver the advertisements they receive with `gateway:advertisements`. Subscribers get them with `blePacket.radio` = `<instance>:<gatewayId>`. New states `gateways.<id>.connected`
+* (@SimonFischer04) A packet that several receivers hear (own controller, remote radios, receivers of other adapters) is delivered only once. `blePacket.receivers` has the signal of all of them
+* (@SimonFischer04) An advertisement with several manufacturer data blocks (e.g. Govee H5075: measurement and iBeacon) is delivered as one `blePacket` per block; before, all but the last block were lost. `minIntervalMs` applies per address and company id, so one block does not hold back the other
+
 ### 0.4.1 (2026-12-22)
 * (@Apollon77) Fixed a scan subscription that stayed active when the `unsubscribe` arrived while the `subscribe` waited for the Bluetooth controller
 * (@Apollon77) Fixed a failed `subscribe` that put back a subscription whose own `subscribe` had not finished

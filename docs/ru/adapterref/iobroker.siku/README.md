@@ -4,15 +4,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.siku/README.md
 title: ioBroker.siku
-hash: modRqP64LvNpThG5fkomIWenDdjLuuAMrQINHABsJlM=
+hash: 2ImooYduC/j86Qa++aSAw4vcCD/uboMrHDJVHCLaSeY=
 ---
 ![Логотип](../../../en/adapterref/iobroker.siku/admin/siku.svg)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.siku.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.siku.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.siku.svg)
 ![Количество установок](https://iobroker.live/badges/siku-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/siku-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.siku.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/siku-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.siku.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/ChrMaass/ioBroker.siku/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.siku
@@ -64,6 +64,16 @@ hash: modRqP64LvNpThG5fkomIWenDdjLuuAMrQINHABsJlM=
   - уровень тревоги
   - индикация замены фильтра
   - последнее открытие / последний опрос / последняя проверка времени
+
+### Недельное расписание
+
+Адаптер обновляет неделю только тогда, когда устройство возвращает все 28 периодов ровно один раз, с допустимыми скоростями (0–3), часами (0–23) и минутами (0–59). В противном случае последнее полное расписание и `diagnostics.lastScheduleRead` остаются без изменений, а следующий опрос повторяет попытку обновления.
+
+Перед каждым изменением адаптер сначала читает период сам по себе, затем вместе со вторым периодом, выбранным для редактируемого поля. Если результаты расходятся, он запрашивает три периода и требует, чтобы совпадали последние два ответа. Итоговый запрос включает весь целевой день и по одному периоду из каждого другого рабочего дня. Эти шесть дополнительных селекторов меняются при каждом подтверждении на данном устройстве, поэтому запоздалый ответ на предыдущее изменение не может пройти проверку только потому, что имеет тот же размер. Все десять селекторов должны совпасть, в любом порядке. Используется только целевой период, и все шесть его байтов должны совпасть в трёх ответах разного размера. Заменяется только изменяемый байт. Никакие значения по умолчанию в ioBroker, незавершённые изменения или кэшированные значения не подставляют остальные байты.
+
+Последняя проверенная неделя или точное эхо записи может отклонить изменение, но никогда не может его разрешить. Если показания противоречат друг другу или этому эталону, адаптер **отменяет изменение** и пытается перезагрузить неделю. Согласованное внешнее изменение может стать новым эталоном для следующей команды. Проверьте обновлённое расписание и при необходимости отправьте новое изменение.
+
+Каждая запись отправляется один раз. Отсутствующее или некорректное эхо делает результат неопределённым, даже если устройство применило изменение. Адаптер никогда не повторяет команду. Последовательность селекторов повторяется после 4096 подтверждений на устройство и начинается со случайной позиции после перезапуска. Это не идентификатор транзакции. Обновления полей не атомарны, поэтому избегайте одновременных изменений из других приложений.
 
 ## Справочные данные по устройствам
 
@@ -133,6 +143,15 @@ hash: modRqP64LvNpThG5fkomIWenDdjLuuAMrQINHABsJlM=
 
 <!-- Release script placeholder for the next version. Keep this heading at the start of a line. -->
 ### **WORK IN PROGRESS**
+
+### 0.2.5 (2026-12-26)
+
+- Synchronize the clock at dispatch time and verify uncertain replies without repeating writes.
+- Update dependencies and restore clean dependency audits.
+- Ignore control, reset and weekly schedule commands for disabled devices.
+- Prevent older poll and schedule read-back results from overwriting newly confirmed changes.
+- Reject incomplete or invalid weekly schedules and read the current period before changing a single field.
+- Cancel conflicting schedule edits instead of overwriting confirmed changes with delayed replies.
 
 ### 0.2.4 (2026-09-29)
 

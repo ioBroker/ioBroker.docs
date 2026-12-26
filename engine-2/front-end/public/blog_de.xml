@@ -3,8 +3,18 @@
         <title><![CDATA[ ioBroker Blog ]]></title>
         <description><![CDATA[Neuigkeiten, Ankündigungen und Ideen zu ioBroker]]></description>
         <link>https://www.iobroker.com/blog</link>
-        <lastBuildDate>Fri, 11 Dec 2026 06:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Sat, 26 Dec 2026 06:00:00 GMT</lastBuildDate>
         <ttl>1440</ttl>
+        <item>
+            <title><![CDATA[Gesundheit: Kater Mio hält euer ioBroker-System sauber]]></title>
+            <description><![CDATA[
+                <p>Ein ioBroker-System wächst mit den Jahren. Adapter kommen und gehen, Instanzen werden gelöscht, Räume angelegt und vergessen, Sensoren verlieren ihre Batterie und irgendwann weiß niemand mehr, ob der Datenpunkt `0_userdata.0.Test2` noch gebraucht wird. Fehler zeigt das selten an, aber das System wird unübersichtlich, langsamer und schwerer zu warten.</p>
+            ]]></description>
+            <link>https://www.iobroker.com/blog/2026_12_26</link>
+            <guid isPermaLink="true">https://www.iobroker.com/blog/2026_12_26</guid>
+            <dc:creator><![CDATA[ ioBroker ]]></dc:creator>
+            <pubDate>Sat, 26 Dec 2026 06:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[Ein Monat Admin: Wo eure Datenpunkte verwendet werden und was sonst neu ist]]></title>
             <description><![CDATA[

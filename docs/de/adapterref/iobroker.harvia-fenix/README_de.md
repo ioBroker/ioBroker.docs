@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.harvia-fenix/README_de.md
 title: ioBroker.harvia-fenix
-hash: +/JVsX6e7rEQj8YRUPOyJMBn4QkiqLgjaWlRje48VsU=
+hash: IWQpnYE7BhyaGqDxFY8FHaltDMUvsQFV5TzpaZaG4vQ=
 ---
 ![Downloads](https://img.shields.io/npm/dm/iobroker.harvia-fenix.svg)
 ![Node](https://img.shields.io/node/v/iobroker.harvia-fenix.svg)
@@ -268,6 +268,7 @@ _Hinweis: Diese Zustände werden automatisch aktiviert `false` zurückgesetzt, w
 
 ### **IN BEARBEITUNG**
 
+- (meistermopper) domutils Override ^4.1.0 ergänzt (Dependabot #102, #105)
 - (meistermopper) nogit-Flag in io-package.json und Installationshinweis in README ergänzt
 - (meistermopper) protobufjs Override auf ^7.6.6 aktualisiert (Dependabot #99)
 - (meistermopper) @iobroker/dev-server auf 0.9.2 aktualisiert, patch-ps-tree entfernt

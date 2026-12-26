@@ -1,10 +1,10 @@
 ---
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/dev/sharedcommands.md
 title: Gemeinsame Befehle
-lastChanged: 05.12.2026
+lastChanged: 19.12.2026
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
-hash: eX6d4L4v2G6F+13VijXlM5gW881skWLq57WV1KBkQcU=
+hash: QMTw9o2gKUMKknJqzmXELWZEVH36CFPNVfjj8KGODJA=
 ---
 # Gemeinsame Befehle für ioBroker-Adapter
 
@@ -71,7 +71,7 @@ für diese Seite. Der Katalog funktioniert nur, wenn er zeigt, was die Adapter t
 8. **Sprache**: Texte, die der Adapter erzeugt (Beschreibungen, gesprochene Texte), in `language?` (ISO 639-1), Standard ist die Systemsprache.
 9. **Antwort, wenn der Vorgang erledigt oder abgelehnt ist, nicht wenn er gesendet wird**: `play` antwortet, wenn das Gerät abspielt, `show`, wenn der Bildschirm es anzeigt. Dauert das länger als etwa 15 s, antworten Sie mit `{ok: true, pending: true}` und schließen den Vorgang im Hintergrund ab.
 10. **Datenpunkte genügen**, wenn ein Adapter pro Wert einen Datenpunkt mit einer Rolle des Typ-Erkenners hat (`media.play`, `level.volume`, `switch.lock` …): Der Assistent und der MCP-Server finden und schreiben diese selbstständig. Ein Befehl dient dem, was ein Datenpunkt nicht kann: Suche, Listen, Parameter, mehrere Werte auf einmal, eine Rückmeldung, ob es funktioniert hat.
-11. ** `write: true` ** für jeden Befehl mit Wirkung. Befehle, die andere Personen erreichen (senden, anrufen), Türen öffnen oder löschen, benötigen die ausdrückliche Anfrage des Benutzers: Dies ist im Abschnitt "Wie mit dem Benutzer sprechen" des Hilfetextes anzugeben.
+11. ** `write: true` ** für jeden Befehl mit Wirkung. Befehle, die andere Personen erreichen (senden, anrufen), Türen öffnen oder löschen, benötigen die ausdrückliche Anfrage des Benutzers: Weisen Sie im Abschnitt "Umgang mit dem Benutzer" des Hilfetextes darauf hin.
 
 ---
 
@@ -107,7 +107,7 @@ und [wie ioBroker.assistant den Katalog verwendet](#how-iobrokerassistant-uses-t
 
 ## message - Messenger
 
-### `message.send {text, recipient?, title?, file?, files?, priority?}` - schreiben
+### `message.send {text, recipient?, title?, file?, files?, priority?}` – schreiben
 
 Sendet eine Nachricht. `recipient`: eine ID oder ein Name aus `getRecipients` (ein Benutzer, Chat oder eine Gruppe), Standard ist der aus den Einstellungen.
 `file`/`files`: Bilder oder Dateien (Regel 7), z. B. ein Diagramm von echarts oder ein Kamera-Schnappschuss.
@@ -143,12 +143,12 @@ ein Messenger mit `message.send` sollte das ebenfalls beantworten. Keine Messeng
 
 Kandidaten: synochat (Senden an einen Kanal, mit Antwort), alexa2 (Kontakte).
 
-### `message.ask {text, answers?, recipient?, timeoutSec?}` - schreiben
+### `message.ask {text, answers?, recipient?, timeoutSec?}` – schreiben
 
 Sendet eine Frage und wartet auf die Antwort. `answers`: Texte für Schaltflächen (sofern der Messenger solche hat); ohne sie ist die Antwort freier Text. Antwortet mit `{answer: "<text>", index?: <button, 0-based>, from?}` oder `{timeout: true}`.
 Das `sendTo` des Aufrufs muss länger warten als `timeoutSec` (Standard 60).
 
-Bestehende:
+Vorhanden:
 
 - telegram `ask {text, user?, chatId?, reply_markup?}` ≈ (antwortet auf die Telegram-Nachricht oder Callback-Abfrage,
   `"__timeout__"`)
@@ -162,18 +162,18 @@ Kandidaten: matrix-org, discord (Textantworten), ntfy-client (Aktionsschaltfläc
 (eingehende SMS), synochat. (signal-cmb und whatsapp-cmb senden über CallMeBot und können nicht empfangen; pushsafer ermöglicht den
 Benutzern, zu antworten, aber der Adapter liest keine Antworten.)
 
-### `message.getRecipients {}` - lesen
+### `message.getRecipients {}` – lesen
 
 Antwortet mit `{recipients: [{id, name, kind: 'user' | 'group' | 'chat', default?: true}]}`. Damit findet "schreibe Anna, dass ich später komme" den Chat von Anna, ohne zu raten.
 
-Bestehende:
+Vorhanden:
 
 - discord `getNotificationTargets` ≈ (`[{label, value}]` für den Admin; ein Kanal ist `serverId/channelId`)
 - sevenio `get_contacts` ≈ (die rohen seven.io-Kontakte; `send {to}` übernimmt deren Namen)
 
 Kandidaten: telegram, max, matrix-org, pushover (Geräte), email (Adressen der Einstellungen), signal-cmb und whatsapp-cmb (Nummern der Einstellungen), ntfy-client (Topics der Einstellungen), pushsafer (Geräte und Gruppen des Schlüssels), pushbullet (Geräte des Kontos), telegrammenu2 (Benutzer), synochat (Kanäle), alexa2 (Kontakte).
 
-### `message.edit {id, text, recipient?}` / `message.delete {id, recipient?}` - schreiben
+### `message.edit {id, text, recipient?}` / `message.delete {id, recipient?}` – schreiben
 
 Ändert oder entfernt eine zuvor gesendete Nachricht; `id` aus der Antwort von `send`. Für eine Nachricht, die sich später ändert ("die Haustür ist offen" → wird entfernt, wenn sie wieder geschlossen ist).
 
@@ -183,7 +183,7 @@ Vorhanden: discord `editMessage {messageId, content, …}` ≈ und `deleteMessag
 
 ## speech - Lautsprecher und Sprachassistenten
 
-### `speech.speak {text, device?, room?, volume?, language?, priority?}` - schreiben
+### `speech.speak {text, device?, room?, volume?, language?, priority?}` – schreiben
 
 Spricht den Text. `priority: true` = vor den wartenden Texten und auch im Nicht-stören-Modus (Alarme). Ohne `device`/`room`: überall, wo der Adapter spricht. Antwortet mit `{ok: true, devices: [names]}`, sobald der Text übergeben wurde, oder mit `{error}`.
 
@@ -198,7 +198,7 @@ Vorhanden:
 
 Kandidaten: alexa2 (als Befehl mit Antwort, mit der Lautstärke und dem Aufteilen von `Commands.speak`), sonos (heute Text nur über sayit), chromecast, music-assistant (der Server hat Ankündigungen, der Adapter noch nicht), squeezeboxrpc, wallpanel.
 
-### `speech.playSound {url | file, device?, room?, volume?}` - schreiben
+### `speech.playSound {url | file, device?, room?, volume?}` – schreiben
 
 Spielt eine kurze Sound- oder Sprachdatei über das ab, was gerade läuft, und lässt das anschließend weiterlaufen (Türklingel, Gong). Antwortet mit `{ok: true}`, sobald abgespielt.
 
@@ -216,13 +216,13 @@ sonos, heos und mpd übernehmen das sayit-Protokoll (`"[volume;]<url>"` als Text
 
 Kandidaten: alexa2, music-assistant, squeezeboxrpc (der Announce-Code ist vorhanden), sonos (pro Lautsprecher), assistant-satellite (URL oder Datei), lametric (heute nur `soundUrl` innerhalb einer Benachrichtigung), wallpanel.
 
-### `speech.ask {text, device?, room?, timeoutSec?}` - schreiben
+### `speech.ask {text, device?, room?, timeoutSec?}` – schreiben
 
 Spricht eine Frage und lauscht auf die gesprochene Antwort: `{answer}` oder `{timeout: true}`.
 
 Vorhanden: assistant `askUser {question, room | target | source, timeoutMs}` ≈, hannah `ask {text, room?}` ≈. Kandidaten: jeder Sprach-Adapter, der nach dem Sprechen zuhören kann.
 
-### `speech.synthesize {text, language?, voice?}` - lesen
+### `speech.synthesize {text, language?, voice?}` – lesen
 
 Wandelt Text in Audio um, ohne ihn abzuspielen: `{data, contentType}` (Regel 7). Dann kann ein Lautsprecher, der eine URL oder Datei abspielt (`speech.playSound`), mit jeder Engine sprechen, und ein Messenger kann das Audio senden.
 
@@ -236,9 +236,9 @@ Pause, Nächster, Lautstärke und Stummschaltung brauchen keinen Befehl: Datenpu
 
 Kodi, HEOS und MusicCast haben ein `send`, aber keines davon ist ein echter Befehl: Kodi zeigt eine Benachrichtigung (`screen.show`), HEOS spielt einen Ton ab (`speech.playSound`), und bei MusicCast ist es ein Stub ohne Wirkung.
 
-### `media.getPlayers {}` - lesen
+### `media.getPlayers {}` – lesen
 
-Beantwortet `{players: [{id, name, room?, active?, kinds?: ['audio', 'video']}]}`.
+Antwortet `{players: [{id, name, room?, active?, kinds?: ['audio', 'video']}]}`.
 
 Vorhanden:
 
@@ -251,7 +251,7 @@ Vorhanden:
 
 Kandidaten: chromecast, youtube-remote, kodi, emby, jellyfin, alexa2, heos, musiccast, bose-soundtouch, synology.
 
-### `media.search {query?, type?, title?, artist?, album?, limit?, offset?}` - lesen
+### `media.search {query?, type?, title?, artist?, album?, limit?, offset?}` – lesen
 
 Durchsucht den Katalog des Dienstes. `type`: `track` (Standard), `album`, `artist`, `playlist`, `radio`, `podcast`,
 `episode`, `audiobook`, `video`, `channel`, `movie`, `series` - mehrere, durch Kommas getrennt, soweit der Dienst sie unterstützt. Beantwortet `{items: [{type, uri, name, artists?, album?, durationSec?, image?}]}`, mit dem besten Treffer zuerst; `uri` geht an `play`.
@@ -268,7 +268,7 @@ Vorhanden:
 Kandidaten: youtube-remote (die Suche würde vom Assistenten dorthin verlagert), music-assistant (die Suche seines `playMedia`-Zustands als Befehl), jellyfin (die Suche hinter `playTitle`), plex, emby, kodi, squeezeboxrpc, heos,
 synology (AudioStation), mpd (sein `search`-Zustand speichert kein Ergebnis), sonos (Favoriten, Playlists), ein Adapter für Internetradio (radio-browser.info), Podcasts (Podcast Index, iTunes).
 
-### `media.getMedia {list, search?, limit?, offset?}` - lesen
+### `media.getMedia {list, search?, limit?, offset?}` – lesen
 
 Die eigene Sammlung des Benutzers. `list`: `favorites`, `playlists`, `albums`, `artists`, `tracks`, `radios`, `podcasts`,
 `audiobooks`, `recent`, `continue` (begonnene Filme und Serien). Beantwortet als `search`.
@@ -277,7 +277,7 @@ Vorhanden: music-assistant `getMedia` ✅ (`subtitle` statt `artists`/`album`; k
 spotify-premium `getPlaylists {search?}` ≈ (nur Playlists). 🔸 ein Ordner, der in einen Datenpunkt geschrieben wird, die Auflistung wird zurückgeschrieben: mpd `lsinfo`, kodi `Directory`, heos `sources.<sid>.browse`, synology `AudioStation.players.<id>.Browser`; Listen als Datenpunkte: squeezeboxrpc `Favorites.*`, musiccast `netusb.preset_info`, synology `favoriteRadio`, mpd `listplaylists`.
 Kandidaten: sonos (Favoriten), squeezeboxrpc, plex, emby, jellyfin (`continue`), kodi, heos, musiccast, mpd, synology, spotify-premium (Alias).
 
-### `media.play {uri?, device?, offset?, positionSec?, shuffle?}` - schreiben
+### `media.play {uri?, device?, offset?, positionSec?, shuffle?}` – schreiben
 
 Spielt `uri` (aus `search`/`getMedia` oder eine ID bzw. URL, die der Dienst kennt) auf `device` ab; ohne `uri` wird fortgesetzt.
 Antwortet, wenn das Gerät abspielt: `{ok: true, device: {id, name}}`, oder `{error, reason}` mit z. B. `NO_ACTIVE_DEVICE`, `DEVICE_NOT_FOUND` (mit `devices`), `DEVICE_NOT_CONTROLLABLE`, `PREMIUM_REQUIRED`.
@@ -303,7 +303,7 @@ Vorhanden: alle 🔸 (`player.*`, `metadata.*` …; androidtv `media.*` über AD
 
 Ein Fernseher, der ein Bild oder eine Webseite anzeigen kann, implementiert außerdem `screen.show` (siehe [screen](#screen--dashboards-displays-tvs-as-screens)). sony-bravia, panasonic-viera und lgtv besitzen zusätzlich den Kanal `tv` des Type-Detectors (`tv.power`, `tv.key`, `tv.app`, `tv.input`, volume): Nach Regel 10 genügt das, um sie umzuschalten und Tasten zu drücken.
 
-### `tv.getApps {}` / `tv.launchApp {app, device?}` — lesen / schreiben
+### `tv.getApps {}` / `tv.launchApp {app, device?}` – lesen / schreiben
 
 `getApps` antwortet mit `{apps: [{id, name}]}`.
 
@@ -316,19 +316,19 @@ Vorhanden:
 
 Kandidaten: lgtv, androidtv, firetv (`pm list packages`), philips-tv, panasonic-viera (`getApps`), harmony (Aktivitäten), playstation (die Spiele des PSN-Kontos).
 
-### `tv.getChannels {device?}` / `tv.setChannel {channel, device?}` — lesen / schreiben
+### `tv.getChannels {device?}` / `tv.setChannel {channel, device?}` – lesen / schreiben
 
 `getChannels` antwortet `{channels: [{id, name, number?}]}`; `channel` = ein Name, eine Zahl oder eine ID. Zusammen mit tvprogram: "Was läuft heute Abend? - Schalte dorthin um." Die Namen sollten mit den Kanälen von tvprogram übereinstimmen, oder der Adapter vergleicht sie unscharf ("ZDF HD" = "ZDF").
 
 Vorhanden: keiner als Befehl. tvprogram `getServerData {dataname: 'channels'}` listet die Kanäle des Programmführers und `getServerBroadcastNow`/`getServerBroadcastFind` zeigen, was läuft - die andere Hälfte des Szenarios. 🔸 philips-tv `settings.launchTvChannel` (ein Name; die Liste in `common.states`), lgtv `states.channel` (eine Zahl), kodi `SwitchPVR` (der Anfang des Namens; die Liste in `pvr.playlist_tv`), enigma2 `command.ZAP` (eine Service-Referenz). Kandidaten: enigma2 (lädt die Kanalliste bereits für die Picons), lgtv (`getChannelList`), philips-tv (die Liste ist im Speicher), samsung\_tizen (per Zahl über die Zifferntasten), androidtv, firetv, harmony, kodi (PVR), sony-bravia.
 
-### `tv.getInputs {device?}` / `tv.setInput {input, device?}` — lesen / schreiben
+### `tv.getInputs {device?}` / `tv.setInput {input, device?}` – lesen / schreiben
 
 `getInputs` antwortet `{inputs: [{id, name}]}`; `input` = ein Name oder eine ID. IDs bevorzugt als Schlüssel des Type-Detectors `TV_INPUTS` (`TV`, `HDMI1` …). "Schalte den Fernseher auf die PlayStation um."
 
 Vorhanden: sony-bravia `remoteInfo` ≈ (die Eingänge neben den Apps), `input {id}` ≈; samsung-mdc `input {device?, value}` ≈ (ein MDC-Quellcode); 🔸 `tv.input` von sony-bravia, panasonic-viera und lgtv, philips-tv `settings.hdmiInput`, lgtv `states.input` (die Liste in `common.states`). Kandidaten: pjlink (Projektoren), lgtv, philips-tv, panasonic-viera, sony-bravia (Aliase).
 
-### `tv.remote {key, device?}` / `tv.power {on, device?}` — schreiben
+### `tv.remote {key, device?}` / `tv.power {on, device?}` – schreiben
 
 `key`: `up`, `down`, `left`, `right`, `ok`, `back`, `home`, `menu`, `play`, `pause`, `volumeUp`, `volumeDown`, `mute`,
 `channelUp`, `channelDown`, `0`–`9`; der Adapter ordnet sie seinen eigenen Codes zu (und kann auch eigene Codes annehmen).
@@ -354,7 +354,7 @@ sony-bravia und panasonic-viera (die Standard-Tastennamen: sie ordnen sie bereit
 
 ## screen — Dashboards, Displays, TVs als Bildschirme
 
-### `screen.getScreens {}` — lesen
+### `screen.getScreens {}` – lesen
 
 Antwortet mit `{screens: [{id, name, room?, kinds: ['image', 'url', 'camera', 'chart', 'text', 'view', 'place', 'qr'], views?: [names]}]}` — den Arten von `show`, die dieser Bildschirm ausführen kann, und den Werten für `show {kind: 'view'}`.
 
@@ -369,7 +369,7 @@ Vorhanden:
 
 Kandidaten: jeder Adapter, der `show` implementiert.
 
-### `screen.show {screen?, room?, kind, …, seconds?, title?}` — schreiben
+### `screen.show {screen?, room?, kind, …, seconds?, title?}` – schreiben
 
 Zeigt etwas **eine Zeitlang, ohne es zu speichern**, über dem, was der Bildschirm anzeigt, und kehrt dann zurück. `kind` und seine Felder:
 
@@ -417,7 +417,7 @@ zuverlässig), firetv (eine URL über `am start … VIEW`), samsung\_tizen, lgtv
 URL über seine Web-App-Laufzeit), fullybrowser (eine URL laden), nspanel-lovelace-ui und iqontrol (Aliase), lovelace
 (Toast, Popup mit einer Karte, Pfad), jarvis, webui, wallpanel, awtrix-light, awtrix-ng und lametric (nur `text`).
 
-### `screen.ask {text, answers, screen?, timeoutSec?}` - schreiben
+### `screen.ask {text, answers, screen?, timeoutSec?}` – schreiben
 
 Zeigt eine Frage mit Schaltflächen an und wartet auf den Tipp: `{answer, index?}` oder `{timeout: true}`, wie `message.ask` und
 `speech.ask`. "Licht im Erdgeschoss ausschalten? - Ja / Nein".
@@ -433,7 +433,7 @@ Vorhanden:
 Kandidaten: iqontrol, nspanel-lovelace-ui, lovelace, enigma2, vis-2 (`dialog`), aura, awtrix-ng (`hold` und eine Schaltfläche
 des Geräts).
 
-### `screen.hide {screen?, id?}` - schreiben
+### `screen.hide {screen?, id?}` – schreiben
 
 Beendet `show` vorzeitig.
 
@@ -443,7 +443,7 @@ Vorhanden: aura `notifyDismiss {id}` ≈, nspanel-lovelace-ui `screensaverNotify
 Kandidaten: lametric (über das `id`, das seine Antwort enthält), awtrix-ng (als Befehl), nspanel-lovelace-ui (ein Popup über seine
 `id`), iqontrol.
 
-### `screen.screenshot {url, width?, height?, fullPage?, waitMs?, waitForSelector?, type?, fileName?}` - lesen
+### `screen.screenshot {url, width?, height?, fullPage?, waitMs?, waitForSelector?, type?, fileName?}` – lesen
 
 Ein Bild einer Webseite (eine vis-Ansicht, ein Dashboard): `{data, contentType, file?}` (Regel 7). Eine Bildquelle wie
 echarts: "Die Küchenansicht an Telegram senden" = `screenshot` → `message.send {file}`.
@@ -459,7 +459,7 @@ Vorhanden:
 
 ## Kamera
 
-### `camera.getCameras {}` - lesen
+### `camera.getCameras {}` – lesen
 
 Antwortet `{cameras: [{id, name, room?, online?}]}`.
 
@@ -469,7 +469,7 @@ cam-recorder `listCameras` ≈ (`[{value, label}]`, nur Namen).
 Kandidaten: onvif, synology, reolink, ring, unifi-protect, eusec, bosch-smart-home-camera, motioneye, tapo, netatmo,
 doorbird, lupusec.
 
-### `camera.snapshot {camera, width?, height?, fileName?}` — lesen
+### `camera.snapshot {camera, width?, height?, fileName?}` – lesen
 
 Der aktuelle Stand: `{data, contentType}` (Regel 7). In den Hilfetext aufnehmen, ob es eine Batterie-Kamera aufweckt.
 Im Code beantwortet nur frigate diese Form (Kameras laut Hilfetext); die anderen liefern einen Buffer, einen Pfad auf dem Host
@@ -496,7 +496,7 @@ Kandidaten: ring, tapo, netatmo, doorbird, eusec, agent-dvr, motioneye, lupusec.
 Vorgesehen für: "Ist die Garagentür geschlossen?" (ein Agent gibt das Bild an ein Vision-Modell weiter), "Schicken Sie mir das Bild der
 Haustür", `screen.show {kind: 'image'}`.
 
-### `camera.getStreamUrl {camera, format?: 'mjpeg' | 'hls' | 'rtsp' | 'webrtc'}` — lesen
+### `camera.getStreamUrl {camera, format?: 'mjpeg' | 'hls' | 'rtsp' | 'webrtc'}` – lesen
 
 Antwortet `{url, format}`, für `screen.show` auf einem Fernseher oder Tablet. Die URL sollte im LAN ohne das
 Kamera-Passwort funktionieren (stattdessen ein Token des Adapters).
@@ -508,7 +508,7 @@ Kameras), motioneye `streamUrl`, lupusec `webcams.<n>.stream`, wallpanel `mjpegS
 Kandidaten: cameras, frigate (mit `camera` und `format`), reolink, synology, unifi-protect, eusec, doorbird,
 bosch-smart-home-camera.
 
-### `camera.getEvents {camera?, label?, start?, end?, limit?}` / `camera.getEventImage {id}` — lesen
+### `camera.getEvents {camera?, label?, start?, end?, limit?}` / `camera.getEventImage {id}` – lesen
 
 `getEvents` antwortet `{events: [{id, camera, label, start, end?, score?, name?}]}` — `label` z. B. `person`, `car`,
 `ring`; `name` ein erkanntes Gesicht. `getEventImage` antwortet `{data, contentType}`. Für "Wer war heute an der Tür?".
@@ -521,14 +521,14 @@ Kandidaten: frigate (`/api/events`), reolink (seine Such-API), ring (dings), uni
 Station), doorbird (`history.cgi`), agent-dvr (liest `/q/getEvents` bereits), motioneye (seine Medienliste),
 bosch-smart-home-camera, eusec.
 
-### `camera.identify {image | camera}` — lesen
+### `camera.identify {image | camera}` – lesen
 
 Wer ist auf dem Bild: `{faces: [{name, score, box?}]}` (`name` leer = unbekanntes Gesicht).
 
 Vorhanden: keiner als Befehl; frigate 🔸 `sub_labels.*` (nennt von Frigate erkannte Personen in laufenden Ereignissen).
 Kandidaten: face, frigate (neuere Frigate-Versionen erkennen Gesichter).
 
-### `camera.getPresets {camera}` / `camera.gotoPreset {camera, preset}` — lesen / schreiben
+### `camera.getPresets {camera}` / `camera.gotoPreset {camera, preset}` – lesen / schreiben
 
 `getPresets` antwortet `{presets: [{id, name}]}`; `preset` = ein Name oder eine ID. "Drehen Sie die Gartenkamera zum Tor."
 
@@ -536,13 +536,13 @@ Vorhanden: alle 🔸 - onvif `remote.gotoPreset` mit `infos.presets.*`, reolink 
 (`preset_<name>`), bosch-smart-home-camera `pan_preset`, eusec `preset_position`.
 Kandidaten: dieselben Adapter.
 
-### `camera.pauseNotifications {camera?, seconds}` — schreiben
+### `camera.pauseNotifications {camera?, seconds}` – schreiben
 
 Keine Kamera-Meldungen seit einer Weile; `seconds: 0` nimmt es wieder auf. Antwort `{ok: true, until}`. „Zwei Stunden keine Kamera-Meldungen, der Gärtner ist da.“
 
 Vorhanden: eusec `snooze {station_sn, device_sn, snooze_time, …}` ≈ (Sekunden); 🔸 frigate `remote.pauseNotificationsForTime` (Minuten), bosch-smart-home-camera `notifications_enabled`.
 
-### `camera.record {camera, seconds?, preSeconds?}` / `camera.getClip {camera?, id?}` — schreiben / lesen
+### `camera.record {camera, seconds?, preSeconds?}` / `camera.getClip {camera?, id?}` – schreiben / lesen
 
 `record` zeichnet jetzt einen Clip auf (`preSeconds` aus einem Puffer vor dem Zeitpunkt) und antwortet, wenn er fertig ist; `getClip` liefert den Clip eines Ereignisses (`id` aus `getEvents`, ohne diesen den neuesten). Beide antworten mit `{file, url?, contentType, seconds}` — einer Datei (Regel 7), niemals dem Video selbst.
 
@@ -554,7 +554,7 @@ Vorhanden: cam-recorder `record {camera, duration?, pre?, format?}` ≈ (antwort
 
 `getHistory {id, options}` ist bereits ein ioBroker-Standard (`history`, `influxdb`, `sql`, `recorder`; außerdem `victoriametrics` und `homee` für seine eigenen Datenpunkte). growatt besitzt ein `getHistory` mit einem anderen Vertrag (`{type, sn, startDate, endDate}`: das Protokoll des Wechselrichters aus der Growatt-Cloud), daher darf ein Client, der jede Instanz mit `getHistory` abfragt, nicht darauf zählen. Hinzu kommen diese:
 
-### `history.aggregate {id, start, end, fn, value?}` — lesen
+### `history.aggregate {id, start, end, fn, value?}` – lesen
 
 Eine Zahl für einen Zeitraum statt einer Liste: `{value, ts?, unit?, count}`. `fn`: `min`, `max` (`ts` = wann), `avg`, `sum`, `count` (Anzahl der Werte; mit `value`: wie oft der Datenpunkt diesen Wert annahm — „Wie oft wurde die Haustür heute geöffnet?“), `delta` (wie stark ein Zähler gestiegen ist, Rücksetzungen eingeschlossen — „Wie viel Strom lieferte es letzte Woche?“), `first`, `last`, `integral` (z. B. W → Wh), `duration` (mit `value`: wie lange der Datenpunkt diesen Wert hatte, in Sekunden — „Wie lange war die Heizung heute an?“).
 
@@ -567,13 +567,13 @@ Vorhanden:
 
 Kandidaten: `history`, `influxdb`, `sql`, `recorder`, `victoriametrics` (VictoriaMetrics berechnet diese selbst), `homee`.
 
-### `history.lastChange {id, value?, before?}` — lesen
+### `history.lastChange {id, value?, before?}` – lesen
 
 Wann der Datenpunkt zuletzt auf `value` gewechselt hat: `{ts, val}`. „Wann war das Fenster zuletzt offen?“
 
 Vorhanden: `recorder` `getEvents {ids, newest: true, limit: 1}` ≈; `history`, `influxdb`, `sql` `getRawEntries {id, sort: 'desc', limit: 1}` ≈ (ohne den Filter nach Wert). Kandidaten: `history`, `influxdb`, `sql`, `recorder`, `victoriametrics`, `homee`.
 
-### `history.getEvents {start?, end?, room?, ids?, limit?}` — lesen
+### `history.getEvents {start?, end?, room?, ids?, limit?}` – lesen
 
 Was in einem Zeitraum geschehen ist: `{events: [{ts, id, name, room, val, text?}]}`. „Was ist passiert, während ich weg war?“
 
@@ -597,13 +597,13 @@ Vorhanden:
 
 Kandidaten: ical (`getEvents {start, end, calendar?}`, nur lesend), webcal (`getEvents`).
 
-### `calendar.isHoliday {date?, region?}` - lesen
+### `calendar.isHoliday {date?, region?}` – lesen
 
 Antwort `{holiday: boolean, name?, kind?: 'public' | 'school'}`. Für "Wecke mich um 7 an Werktagen" könnten die Wecker von ioBroker.assistant gesetzliche Feiertage überspringen. kanban berechnet gesetzliche Feiertage selbst, weil feiertage nur heute, morgen und den nächsten liefert: ein Grund für `isHoliday {date}`.
 
 Vorhanden: keiner. Kandidaten: feiertage, Adapter für Schulferien, ical (Feiertagskalender).
 
-### `calendar.getPickups {start?, end?, type?}` - lesen
+### `calendar.getPickups {start?, end?, type?}` – lesen
 
 Antwort `{pickups: [{name, date, color?, done?}]}` (`done`: die Tonne ist schon draußen). "Welche Tonne wird morgen rausgestellt?" plus eine Ankündigung am Vorabend.
 
@@ -613,29 +613,30 @@ Vorhanden: keiner als Befehl; 🔸 trashschedule `type.json` (`[{name, daysLeft,
 
 ## Energie
 
-### `energy.getForecast {start?, end?, resolution?: 'hour' | 'day'}` - lesen
+### `energy.getForecast {start?, end?, resolution?: 'hour' | 'day'}` – lesen
 
 PV-Prognose: `{unit: 'W', points: [{ts, value}]}` (`resolution: 'day'` → `unit: 'Wh'`). Vorhanden: keiner (Zustände). Kandidaten: pvforecast, solarwetter.
 
-### `energy.getPrices {start?, end?}` / `energy.cheapest {hours, start?, end?}` - lesen
+### `energy.getPrices {start?, end?}` / `energy.cheapest {hours, start?, end?}` – lesen
 
 `getPrices` beantwortet `{currency, unit: 'kWh', points: [{ts, price}]}`; `cheapest` den günstigsten Block von `hours` Stunden: `{start, end, avgPrice}`. corrently könnte dieselbe Form mit seinem Grünstrom-Index beantworten. "Wann soll ich die Waschmaschine starten?" = `getForecast` + `getPrices` → `calendar.addEvent`.
 
 Vorhanden: keiner als Befehl; tibberlink 🔸 `Homes.<id>.PricesToday.json`, `PricesTomorrow.json`; seine Rechner-Kanäle (`Calculations.<n>.*`) tun, was `cheapest` und ein Trigger tun, für Kanäle, die in den Einstellungen angelegt werden. Kandidaten: tibberlink (hat heute und morgen, stündlich oder alle 15 Min.), awattar, corrently, entsoe. Kraftstoffpreise sind nicht dasselbe (pro Liter und Tankstelle): siehe tankerkoenig in den [Ideen](#ideas-for-single-adapters).
 
-### `energy.getEnergy {source?, period, previous?}` - lesen
+### `energy.getEnergy {source?, period, previous?}` – lesen
 
 Wie viel Energie in einem Zeitraum: `period` = `day`, `week`, `month`, `quarter`, `year` (der aktuelle; `previous: true` = der davor); `source` = ein Zähler des Adapters. Antwort `{quantity, unit, money?, currency?}`. "Wie viel Strom habe ich diesen Monat verbraucht, und was hat er gekostet?" Eine Reihe statt einer Zahl: `energy.getStatistics {period: 'hour' | 'day' | 'week' | 'month' | 'year', start?, end?}` → `{unit: 'kWh', points: [{from, to, yield?, consumption?, gridImport?, gridExport?, batteryCharge?, batteryDischarge?}]}`.
 
 Vorhanden: sourceanalytix `getSources` ≈ (alle Quellen mit allen Zeiträumen auf einmal, mit Kosten); 🔸 statistics `save.sumDelta.<id>.<period>`, janitza-gridvis `<device>.historic*`, sun2000 `statistics.json*` (sein `statistics`-Befehl liefert eine ECharts-Option für flexcharts), tibberlink `Consumption.*`, `Production.*`. Kandidaten: sourceanalytix, statistics, janitza-gridvis, sun2000, tibberlink, growatt, lg-ess-home.
 
-### `energy.chargePlan {device?, targetPercent, until, solar?}` - schreiben
+### `energy.chargePlan {device?, targetPercent, until, solar?}` – schreiben
 
-Lädt das Auto bis `until` auf `targetPercent`, bevorzugt mit `solar: true` aus dem PV-Überschuss. Antwort `{ok, start?, plannedKwh?}`.
+Lädt das Auto mit `targetPercent` bis `until`, vorzugsweise mit `solar: true` aus PV-Überschuss.
+Antwort `{ok, start?, plannedKwh?}`.
 
 Vorhanden: keiner; tesla-motors 🔸 `remote.set_scheduled_charging`, `set_scheduled_departure` (ein Zeitplan, nicht "X % bis dann"). Kandidaten: evcc, easee, tesla-motors, vw-connect. Laden jetzt: siehe [Fahrzeug](#vehicle--cars-and-wallboxes).
 
-### `energy.batteryMode {mode, reservePercent?, power?, until?}` - schreiben
+### `energy.batteryMode {mode, reservePercent?, power?, until?}` – schreiben
 
 Der Hausakku. `mode`: `self` (Eigenverbrauch), `backup` (voll halten), `charge` (aus dem Netz), `discharge`;
 `reservePercent`: was für einen Stromausfall übrig bleibt; `power` in W für `charge`/`discharge`. Antworten Sie `{ok: true, mode}`.
@@ -659,7 +660,7 @@ Ein schlafendes Auto braucht eine Weile zum Aufwachen (tesla-motors weckt es vor
 eine VIN oder ein Name aus `getVehicles`, Standard ist das einzige Auto. Eine Wallbox gilt für `charge` und
 `setChargeCurrent` als Fahrzeug.
 
-### `vehicle.getVehicles {}` / `vehicle.getStatus {vehicle?}` - lesen
+### `vehicle.getVehicles {}` / `vehicle.getStatus {vehicle?}` – lesen
 
 `getVehicles` antwortet mit `{vehicles: [{id, name, model?, fuel?}]}` (`id` = die VIN). `getStatus` antwortet
 `{batteryPercent?, rangeKm?, fuelPercent?, charging?, plugged?, locked?, climate?, insideTemp?, odometerKm?, lat?, lon?, ts}`. "Ist das Auto geladen? Ist es verriegelt?"
@@ -668,7 +669,7 @@ Vorhanden: volvo `getVehicleInfo` ≈ (ein Text für alle Autos). 🔸 der Statu
 `vehicle_state.locked`, `climate_state.*`, `drive_state.*`; volvo `energy.*`, `status.*`, `location.*`; porsche
 `status.*`; renault `battery-status.*`, `hvac-status.*`, `lock-status.*`, `location.*`.
 
-### `vehicle.lock {vehicle?, locked}` - schreiben
+### `vehicle.lock {vehicle?, locked}` – schreiben
 
 Verriegeln ist jederzeit möglich; entriegeln nur auf Wunsch der Person und nach Bestätigung, wie bei den Türen (siehe
 [access](#access--locks-and-codes)).
@@ -676,7 +677,7 @@ Verriegeln ist jederzeit möglich; entriegeln nur auf Wunsch der Person und nach
 Vorhanden: alle 🔸 - tesla-motors `remote.door_lock`, `door_unlock`; volvo `remote.lock`, `unlock`; porsche
 `remote.LOCK`, `UNLOCK`. renault kann es nicht (sein Verriegelungszustand ist nur lesbar).
 
-### `vehicle.climate {vehicle?, on, temp?}` - schreiben
+### `vehicle.climate {vehicle?, on, temp?}` – schreiben
 
 "Wärme das Auto um 7:30 vor."
 
@@ -697,14 +698,14 @@ Vorhanden: alle 🔸
 - current: tesla-motors `remote.set_charging_amps-charging_amps`; easee `config.dynamicChargerCurrent`,
   `maxChargerCurrent`; volvo `wallbox.<EVSE>.remote.chargingAmpLimit`
 
-### `vehicle.signal {vehicle?, kind?: 'horn' | 'lights' | 'both'}` - schreiben
+### `vehicle.signal {vehicle?, kind?: 'horn' | 'lights' | 'both'}` – schreiben
 
 "Wo steht mein Auto im Parkhaus?"
 
 Vorhanden: alle 🔸 - tesla-motors `remote.honk_horn`, `flash_lights`; volvo `remote.honk`, `flash`, `honk-flash`;
 porsche `remote.HONK_FLASH` mit `HONK_FLASH-mode`; renault `remote.hornStart`, `lightsStart`.
 
-### `vehicle.refresh {vehicle?, wake?}` - schreiben
+### `vehicle.refresh {vehicle?, wake?}` – schreiben
 
 Liest die Werte jetzt direkt vom Auto aus; `wake: true` weckt ein schlafendes Auto auf (das kostet dessen 12-V-Batterie).
 
@@ -717,7 +718,7 @@ Kandidaten für die Familie: tesla-motors, volvo, porsche, renault, easee (`char
 
 ## Wetter
 
-### `weather.getForecast {days?, location?}` — lesen
+### `weather.getForecast {days?, location?}` – lesen
 
 Antwort `{current: {temp, code, text, wind, humidity?}, days: [{date, min, max, code, text, precipitation, precipitationProbability?, wind?}]}`, `code` = WMO-Wettercode, `text` in `language`.
 
@@ -726,7 +727,7 @@ mit diesem Befehl könnten die Mapper entfallen.
 Kandidaten: open-meteo-weather, brightsky, openweathermap, accuweather, daswetter, weatherunderground,
 pirate-weather, yr.
 
-### `weather.getWarnings {location?}` — lesen
+### `weather.getWarnings {location?}` – lesen
 
 Antwort `{warnings: [{level, event, headline, start, end}]}`.
 Vorhanden: keine (Datenpunkte). Kandidaten: dwd, nina.
@@ -735,11 +736,13 @@ Vorhanden: keine (Datenpunkte). Kandidaten: dwd, nina.
 
 ## Anwesenheit — Personen
 
-### `presence.getPersons {}` — lesen
+### `presence.getPersons {}` – lesen
 
 Antwort `{persons: [{id, name, kind?, present, room?, lastArrival, lastDeparture}]}`. `kind`: `person` (Standard),
 `guest` oder `pet` (die Anwesenheitstabelle von ioBroker.assistant hat dieselben drei); `room`, sofern der Adapter sie kennt
 (Innenraum-Standort).
+
+Ein Zustand, der angibt, ob eine Person anwesend (`true`) oder nicht anwesend (`false`) ist, hat die Rolle `sensor.presence`.
 
 Vorhanden:
 
@@ -751,7 +754,7 @@ Vorhanden:
 Kandidaten: unifi-network, ping, net-tools, residents, geofency, life360, life360ng, traccar, fb-checkpresence,
 google-sharedlocations2, espresense (`room`), tractive-gps (`kind: 'pet'`).
 
-### `presence.getLocation {person}` — lesen
+### `presence.getLocation {person}` – lesen
 
 Antwort `{lat, lon, accuracy?, ts, place?}`. "Wo ist Anna?", "Wie weit ist Denis von zu Hause entfernt?"
 
@@ -764,7 +767,7 @@ Kandidaten: life360ng, traccar, geofency, google-sharedlocations2, icloud, tract
 
 ## Netzwerk
 
-### `network.getClients {online?}` — lesen
+### `network.getClients {online?}` – lesen
 
 Antwort `{clients: [{mac, name, ip?, online, wired?, accessPoint?}]}`.
 Vorhanden: tr-064 `discovery {onlyActive?}` ≈ (ein JSON-Text), unifi-network `clientList` ≈ (`[{value, label}]` für
@@ -779,7 +782,7 @@ zeige den QR-Code".
 Vorhanden: tr-064 `guestWlan {wlan?}` ≈ (nur lesen; Schalten ist ein Datenpunkt); fb-checkpresence 🔸 `guest.wlan` (und
 `guest.wlanQR`, der QR-Code als SVG). Kandidaten: unifi-network, mikrotik, fb-checkpresence.
 
-### `network.wake {mac}` / `network.ping {host}` — schreiben / lesen
+### `network.wake {mac}` / `network.ping {host}` – schreiben / lesen
 
 Vorhanden: net-tools `wake` ✅ und `ping` ✅; ping `ping` ✅ und `wakeOnLan` ≈; samsung\_tizen `wake` ≈ (der Fernseher).
 
@@ -816,7 +819,7 @@ Kandidaten: dreame, roborock (`clean {rooms}` nach Name, `getStatus`), valetudo,
 
 Das Verriegeln selbst ist ein Datenpunkt mit der Rolle `switch.lock` (Regel 10); das Entriegeln nur auf Wunsch des Benutzers und nach Bestätigung. Türöffner sind ebenfalls Datenpunkte (doorbird `Relays.<n>`, wiegand-tcpip `remoteOpen`, tedee `remote.pull`), mit derselben Regel.
 
-### `access.createCode {lock?, name, code?, start?, end?, weekdays?, dayStart?, dayEnd?}` - schreiben
+### `access.createCode {lock?, name, code?, start?, end?, weekdays?, dayStart?, dayEnd?}` – schreiben
 
 Ein Code für ein Tastenfeld, z. B. "Lass den Handwerker morgen von 8 bis 12 Uhr herein". Ohne `code` erzeugt der Adapter einen, sofern er dazu in der Lage ist (tedee nicht: dafür ist dessen `pin` erforderlich). Antworten Sie `{id, code}`. Ebenso `access.getCodes {lock?}`, `access.updateCode {id, …the fields of createCode}`, `access.deleteCode {id}` und `access.getAccessLog {lock?, start?, end?}` → `{entries: [{ts, who, action}]}`. Ein Befehl, der einen Code anzeigt, zählt als `write` (tedee `getPin {includeCode}`).
 
@@ -832,7 +835,7 @@ Kandidaten: nuki-extended (seine Web API kann Tastencodes anlegen und löschen u
 
 ## alarm - Alarmanlagen
 
-### `alarm.getStatus {area?}` / `alarm.arm {mode, area?}` / `alarm.disarm {area?, code?}` - lesen / schreiben / schreiben
+### `alarm.getStatus {area?}` / `alarm.arm {mode, area?}` / `alarm.disarm {area?, code?}` – lesen / schreiben / schreiben
 
 `getStatus` antwortet `{areas: [{id, name, mode: 'disarmed' | 'armed' | 'home' | 'night', alarm: boolean, open?: [zone names]}]}`. `arm` antwortet, welche Zonen noch offen sind (`open`), damit der Benutzer das Fenster zuerst schließen kann. Unscharfschalten nur auf ausdrücklichen Wunsch des Benutzers, wie das Entriegeln.
 

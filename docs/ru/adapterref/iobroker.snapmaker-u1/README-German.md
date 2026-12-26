@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.snapmaker-u1/README-German.md
 title: ioBroker.snapmaker-u1
-hash: a9ktWJ4DyeHr93ouWS5P2Nf8tYbkLGODd6j/100ZLP8=
+hash: 6s640bfsWOdqeeHp8RMJE63aBO9sa3PysNFY3ZpDPyk=
 ---
 ![Логотип](../../../en/adapterref/iobroker.snapmaker-u1/admin/snapmaker-u1.png)
 
@@ -118,6 +118,10 @@ Snapmaker и U1 также являются маркировкой ювелир�
 При отсутствии соединения с принтером доступные только для чтения текущие значения измерений устанавливаются в `null` с качеством ioBroker `0x42` (устройство не подключено). После повторного подключения появляются новые значения. Исторические данные и управляемые состояния, включая два комбинированных состояния скорости вентиляторов, сохраняются. Скрипты при текущих значениях должны учитывать `null`.
 
 ## Änderungsprotokoll
+
+### 0.0.21 (2026-12-25)
+
+- Сохранять семь самых новых записей журнала изменений в метаданных адаптера.
 
 ### 0.0.20 (2026-12-21)
 

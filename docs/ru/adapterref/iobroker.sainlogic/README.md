@@ -4,14 +4,14 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.sainlogic/README.md
 title: ioBroker.sainlogic
-hash: 39SXHJ61I2hPmyI6/y9aD3scxfvKgUrgpaI64IFBRUY=
+hash: HV/DQ6QPCuZeoj0X1SQjmYPpNBeBNuhS1eWgWb3aAU0=
 ---
 ![Логотип](../../../en/adapterref/iobroker.sainlogic/admin/sainlogic.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.sainlogic.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.sainlogic.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.sainlogic.svg)
 ![Количество установок (последнее)](https://iobroker.live/badges/sainlogic-installed.svg)
-![Количество установок (stable)](https://iobroker.live/badges/sainlogic-stable.svg)
+![Количество установок (стабильная версия)](https://iobroker.live/badges/sainlogic-stable.svg)
 ![Известные уязвимости](https://snyk.io/test/github/phifogg/ioBroker.sainlogic/badge.svg)
 ![Тестирование и выпуск](https://github.com/phifogg/ioBroker.sainlogic/actions/workflows/test-and-release.yml/badge.svg)
 
@@ -94,12 +94,23 @@ Listener запустится и будет ожидать входящие по
 В настройках экземпляра выберите вкладку 'Scheduler' и задайте следующие параметры:
 
 - Active: true
-- IP: укажите IP-адрес вашей метеостанции. Убедитесь, что IP-адрес фиксированный и не меняется
+- IP: выберите IP-адрес вашей метеостанции. Убедитесь, что IP-адрес фиксированный и не меняется (или воспользуйтесь кнопкой 'Search weather station', см. ниже)
 - Port: укажите порт для подключения (по умолчанию 45000)
 - Interval: укажите интервал в секундах (рекомендуется не менее 10 секунд, чтобы не перегружать систему и сеть)
 - Get ... : выберите, какие данные запрашивать (прошивка, текущие значения, максимальные/минимальные значения, суточные максимальные/минимальные значения)
 
 Сохраните настройки.
+
+#### Поиск метеостанции
+
+Кнопка 'Search weather station' (экземпляр должен быть запущен) ищет станции двумя способами одновременно, оба только для чтения:
+
+- **Broadcast**: UDP-широковещательный запрос на порт 46000 (`CMD_BROADCAST`). Станции, которые его поддерживают, отвечают своими IP-адресом, портом, MAC-адресом и именем (проверено с EasyWeather V1.7.6). Широковещательные запросы доходят только до сети хоста ioBroker, и не каждая прошивка на них отвечает.
+- **Scan**: TCP-подключение к каждому адресу подсети на настроенном порту с запросом версии прошивки. Этот способ работает и через маршрутизаторы. Найденные таким образом станции затем опрашиваются напрямую (UDP, порт 46000) для получения MAC-адреса и имени.
+
+Кнопка открывает диалоговое окно с краткой инструкцией; поиск запускается кнопкой 'Scan'. Оставьте поле 'Subnet to scan' пустым, чтобы сканировать сети хоста ioBroker. Если станция находится в другой сети, укажите её, например `192.168.1.0/24`; допускается несколько записей, разделённых запятыми, а также отдельные адреса, всего не более 1024 адресов. Межсетевой экран между сетями должен разрешать TCP на порт станции (45000), а также UDP на порт 46000 в обоих направлениях для получения MAC-адреса и имени.
+
+Найденные станции отображаются в диалоговом окне с IP-адресом, портом, прошивкой, MAC-адресом и именем. Выберите одну и нажмите 'Use' (или дважды щёлкните по ней), чтобы заполнить IP-адрес и порт. Сохраните настройки, чтобы их оставить.
 
 Scheduler запустится и подключится к метеостанции после первого интервала. В журнале должно появиться сообщение вида 'Scheduler pulling for new data'. Если установить режим журнала debug, вы также увидите полученные строки данных.
 
@@ -168,6 +179,9 @@ Lisa за ее [код для перевода градусов направле
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 2.2.0 (2026-12-24)
+- Tab 'Scheduler Settings': new button 'Search weather station' finds stations by UDP broadcast and by scanning a subnet, also in another network than ioBroker; select one in a dialog to fill in IP address and port (#26)
+
 ### 2.1.0 (2026-12-09)
 - Tab 'Fields': new overview of all received fields with a switch, status, target state and live value, grouped by channel, with search and filter; the status follows the settings of the tab before saving. It replaces the field table and the button 'Load received fields'; fields that are not received any more but have a switch setting are listed, too. Saved switches are kept
 - Unknown keys are stored as custom fields directly in the overview: switch them on, kind and unit in a dialog; the tab 'Custom fields' and its button 'Load unknown fields' are removed, saved custom fields are kept. The link to report a new field is in the tab 'Fields' now
@@ -194,10 +208,6 @@ Lisa за ее [код для перевода градусов направле
 ### 1.6.1 (2026-12-04)
 - Removed empty min/max limits stored by 1.3.0 (e.g. `soilad`), which caused "greater than max null" warnings on every update (#395)
 - Raised the solar radiation plausibility limit to 250000 lx so real readings above 200000 lx are accepted; the saturated value 300000 lx is still rejected (#395)
-
-### 1.6.0 (2026-11-30)
-- Updated binary-parser to 3.0.0; Node.js 22.12 or newer is required now
-- Listener: values the station reports as -9999 for sensors that are not connected are discarded instead of producing warnings on every update (#171)
 
 ## License
 

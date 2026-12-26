@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.dirigera/README.md
 title: ioBroker.dirigera
-hash: ye3WHPRb0mz5RbbJ08loy2aIBQRGVhsvjHFRr5Ojwfo=
+hash: bESuNyfmS5OB9n8tyspbpu9HFco/noZb/MC3WQk74Q4=
 ---
 ![Logo](../../../en/adapterref/iobroker.dirigera/admin/dirigera.png)
 
@@ -47,7 +47,9 @@ Node.js 22.12 oder neuer (die Hub-Bibliothek ist nur ESM und wird mit `require()
 
 Schalter, Helligkeitsstufen, Farben, der Lüftermodus, die Kindersicherung und die Statusleuchte sind beschreibbar, sofern das Gerät meldet, dass es diese Werte annimmt; andernfalls sind sie nur lesbar. Ein von Ihnen geschriebener Wert wird bestätigt (`ack: true`), sobald der Hub ihn zurückmeldet. Ein Wert, der dem aktuellen entspricht, wird sofort bestätigt, ohne eine Anfrage an den Hub zu senden.
 
-Vom Hub entfernte Geräte werden nicht gelöscht: `unreachable` wird auf true gesetzt. Löschen Sie deren Objekte von Hand, wenn sie endgültig nicht mehr vorhanden sind.
+Der STYRBAR hat einen `lastPress` für alle vier Tasten: Der Hub meldet, dass eine Taste gedrückt wurde, aber nicht, welche. Der BILRESA mit zwei Tasten erscheint als ein Gerät pro Taste, jeweils mit eigenem `lastPress`.
+
+Vom Hub entfernte Geräte werden standardmäßig nicht gelöscht: `unreachable` wird auf true gesetzt. Löschen Sie deren Objekte von Hand, wenn sie endgültig entfernt wurden, oder aktivieren Sie in den Instanzeinstellungen die Option **Objekte entfernter Geräte löschen**. Der Adapter löscht dann die Objekte eines Geräts, einschließlich Einstellungen wie Verlauf und Raum, sobald der Hub dessen Entfernung meldet und es nicht mehr auflistet. Geräte, die entfernt wurden, während der Adapter nicht verbunden war, sowie Szenen müssen weiterhin von Hand gelöscht werden.
 
 ## Probleme beim Melden
 
@@ -61,6 +63,15 @@ Besonders gesucht werden: ob sich Jalousien in die richtige Richtung bewegen, ob
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.2.0 (2026-12-25)
+
+- (typhosj) New option, off by default: delete the objects of a device when it is removed from the hub (#13)
+- (typhosj) The settings page says where to find the diagnostics file, and the message after creating it is shorter (#12)
+
+### 0.1.3 (2026-12-20)
+
+- (typhosj) Every button event from the hub is written to the debug log with its full content, to find out how remotes with several buttons can be told apart (#5)
 
 ### 0.1.2 (2026-12-09)
 

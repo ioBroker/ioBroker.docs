@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.snapmaker-u1/README-German.md
 title: ioBroker.snapmaker-u1
-hash: a9ktWJ4DyeHr93ouWS5P2Nf8tYbkLGODd6j/100ZLP8=
+hash: 6s640bfsWOdqeeHp8RMJE63aBO9sa3PysNFY3ZpDPyk=
 ---
 ![Logo](../../../en/adapterref/iobroker.snapmaker-u1/admin/snapmaker-u1.png)
 
@@ -118,6 +118,10 @@ Snapmaker und U1 sind Marken ihrer jeweiligen Inhaber. Dies ist ein unabhängige
 Bei fehlender Druckerverbindung werden schreibgeschützte Live-Messwerte auf `null` mit ioBroker-Qualität `0x42` (Gerät nicht verbunden) gesetzt. Nach Wiederverbindung erscheinen neue Messwerte. Historische Daten und schreibbare Steuerungen einschließlich der beiden kombinierten Lüftergeschwindigkeits-Datenpunkte bleiben erhalten. Skripte müssen bei Live-Werten `null` berücksichtigen.
 
 ## Änderungsprotokoll
+
+### 0.0.21 (2026-12-25)
+
+- Die sieben neuesten Änderungseinträge in den Adapter-Metadaten beibehalten.
 
 ### 0.0.20 (2026-12-21)
 

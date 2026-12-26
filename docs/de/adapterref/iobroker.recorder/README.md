@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.recorder/README.md
 title: ioBroker.recorder
-hash: KSJxAptgO23XChw8IjPZ3D2WNQ1iFBtDXWxEcMJArvc=
+hash: YMYH9SDH77BYE9KF3w8HIH6Suj7lStVWsrh2eOSyPbk=
 ---
 ![Logo](../../../en/adapterref/iobroker.recorder/admin/recorder.svg)
 
@@ -318,9 +318,43 @@ log(a.events);
 | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | „Wie sah es um 20:00 Uhr aus?“, ein Zustand des Hauses für eine Visualisierung        | `getSnapshot`                                                             |
 | „Was ist passiert, und wer hat es getan?“, ein Protokoll, Fragen an eine KI           | `getEvents`                                                               |
+| „Wann lief die Waschmaschine, und was hat es gekostet?“                               | `getRuns` ([Läufe](#runs-when-did-what-run-and-what-did-it-cost))         |
 | eine Zeitleiste, eine Übersicht über die Aktivitäten                                  | `getTimeline`                                                             |
 | der Verlauf eines Werts für ein Diagramm, aggregierte Werte                           | `getHistory`                                                              |
 | die Vergangenheit **in Zustände umwandeln** (eine Visualisierung ohne eigenes Skript) | `replay.time` / `replay.speed` / `replay.active` mit den Spiegelzuständen |
+
+## Läufe: Wann lief was, und was hat es gekostet?
+
+Ein Lauf ist die Zeit vom Einschalten bis zum Ausschalten: ein Waschgang der Waschmaschine, ein Licht, das an war, ein Fenster, das offen stand. Die Seite **Läufe** des Admin-Tabs **Recorder** listet Gerät, Start, Ende, Dauer, Energie und Kosten auf, mit Summen:
+
+- Zeitraum: heute, gestern, 7 oder 30 Tage, dieser oder letzter Monat, dieses Jahr oder beliebige Tage
+- Filter nach einer oder mehreren **Funktionen**, **Räumen** und Geräten
+- gruppiert nach Funktion, Raum, Gerät oder Tag, oder als einfache Liste
+- die Anteile der Funktionen, Räume oder Geräte an Energie, Kosten oder Dauer als Donut; ein Klick öffnet die Gruppe
+
+**Welche Geräte?** Alle erfassten Geräte mit einem Raum oder einer Funktion. Ein Gerät mit Leistungsmessung läuft, solange es mehr als _Läuft ab_ (10 W) benötigt. Eine Pause, die kürzer ist als _Vorbei nach_ (15 Minuten), gehört zum Lauf, sodass eine Waschmaschine, die einweicht, ein einziger Lauf bleibt; das Ende ist der Beginn der letzten Pause. Lichter, Fenster, Türen und Geräte ohne Messung laufen, solange sie an oder offen sind. Solaranlagen, Batterien und das Stromnetz bleiben außen vor. Ein Gerät, das tagelang läuft, wird um Mitternacht aufgeteilt.
+
+**Geräte ohne eigenen Zähler** stammen von [powerprint](https://github.com/ioBroker/ioBroker.powerprint), sofern installiert: Dort werden sie aus der Leistung des gesamten Hauses erkannt. Jedes dort bestätigte Gerät wird mit seinen vergangenen Läufen übernommen, auch ohne Raum oder Funktion; weisen Sie diese dem Geräteobjekt `powerprint.0.devices.<name>` zu, um es zu gruppieren. Ihre Energie ist eine Schätzung und mit „≈“ markiert. Benennen Sie jedes Gerät mit eigenem Zähler in powerprint als gemessenen Verbraucher, sonst kann es doppelt erscheinen. Dies lässt sich in den Einstellungen abschalten.
+
+**Energie** stammt vom Energiezähler des Geräts, sofern dieser zur Leistung passt, andernfalls aus der Leistung. **Kosten** benötigen einen Preis pro kWh in den Einstellungen: entweder einen festen Preis oder einen Datenpunkt für wechselnde Preise (`ct/kWh` wird erkannt).
+
+Die Einstellungen befinden sich im Tab **Läufe** der Instanz, mit Ausnahmen für einzelne Geräte (andere Leistung, andere Pause, ignorieren). Beim ersten Start werden die Läufe des aufgezeichneten Zeitraums aus der Aufzeichnung berechnet. Sie sind mit „≈“ markiert: Wird die Leistung als 5-Minuten-Werte aufgezeichnet, sind die Zeiten nur auf etwa 5 Minuten genau. Danach zählt jeder Wert genau. Die Läufe werden dauerhaft gespeichert, auch wenn die Aufzeichnung dieses Zeitraums gelöscht wird.
+
+**Meldungen** für Skripte, vis und KI-Agenten:
+
+```js
+const { runs, total, groups } = await sendToAsync('recorder.0', 'getRuns', {
+    start: '2026-12-01T00:00',            // default: the last 24 hours
+    end: '2026-12-31T23:59',
+    room: ['Bathroom', 'Kitchen'],        // also func, category and device
+    groupBy: 'device',                    // room, func, device, category or day
+});
+// runs:   [{ device, name, room, func, category, start, end, duration, energy, cost, maxPower }], newest first
+// total:  { count, running, duration, energy, cost }
+// groups: [{ key, name, count, running, duration, energy, cost }]
+```
+
+Dauern sind in ms, Energien in kWh angegeben. `end: null` ist ein Gerät, das noch läuft, `energy: null` eines ohne Messung, `cost: null` ein Lauf ohne bekannten Preis. Ein Lauf gehört zu dem Zeitraum, in dem er begonnen hat. `limit` (1000) beschränkt nur `runs`; die Summen zählen alle. Ein Gerät in zwei Räumen zählt in beiden Gruppen, aber einmal in `total`. `estimated: true` kennzeichnet einen Lauf aus powerprint. `getRunDevices` listet die Geräte auf, `rebuildRuns` berechnet den aufgezeichneten Zeitraum neu.
 
 ## Anwesenheitssimulation
 
@@ -377,7 +411,7 @@ Beim ersten Start werden die Statistiken der vorhandenen Aufzeichnung (bis zu 8 
 | Diagramme und Skripte            | `getHistory` mit denselben Optionen und Aggregation (`@iobroker/aggregate`); echarts ab 6.3.0 listet alle aufgezeichneten Datenpunkte, der Admin-Objektbrowser nur Datenpunkte mit einem Eintrag in `common.custom` | Admin-Objektbrowser, echarts, Skripte                                                            |
 | Schreiben                        | nur lesend: kein `storeState`, kein Ändern oder Löschen von Werten; `q` wird nicht gespeichert                                                                                                                      | `storeState`, Ändern und Löschen von Werten (je nach Adapter)                                    |
 | Datenbank                        | SQLite-Dateien im Datenverzeichnis der Instanz, eine pro Woche; kein Server                                                                                                                                         | `history`: JSON-Dateien; `sql`: ein Datenbankserver oder SQLite; `influxdb`: ein InfluxDB-Server |
-| Zusätzlich                       | Zeitmaschine, Anwesenheitssimulation, Anomalieerkennung                                                                                                                                                             | -                                                                                                |
+| Zusätzlich                       | Zeitmaschine, Läufe mit Kosten, Anwesenheitssimulation, Anomalieerkennung                                                                                                                                           | -                                                                                                |
 
 Der Recorder läuft neben ihnen. Langzeitarchive in Rohauflösung bleiben Aufgabe von `influxdb` und `sql`.
 
@@ -386,6 +420,7 @@ Der Recorder läuft neben ihnen. Langzeitarchive in Rohauflösung bleiben Aufgab
 SQLite im Datenverzeichnis der Instanz (`iobroker-data/recorder.0/`):
 
 - `meta.sqlite`: Stammdaten der aufgezeichneten Datenpunkte, Quellen, Statistiken
+- `runs.sqlite`: die Läufe der Geräte, dauerhaft gespeichert
 - `ev-YYYY-Www.sqlite`: Ereignisse und Keyframes einer ISO-Woche (UTC)
 
 Änderungen werden im Speicher gesammelt und alle 30 Sekunden in einer Transaktion geschrieben (WAL-Modus), was SD-Karten schont. Die Aufbewahrung löscht ganze Wochendateien täglich um 03:30.
@@ -397,6 +432,13 @@ Benötigt Node.js 22.19 oder neuer (`node:sqlite`, kein natives Modul).
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Presence sensors are detected as devices (device type `presence`) and belong to the category "Motion and presence"
+
+### 0.4.0 (2026-12-25)
+* (GermanBluefox) Added the runs: when which device was on, for how long, and what energy and money it needed, as a list in the admin tab, filtered by several rooms, functions and devices and grouped by function, room, device or day, with a donut of the shares; also for the devices that powerprint recognizes; messages `getRuns`, `getRunDevices` and `rebuildRuns`
+* (GermanBluefox) Updated packages
+
 ### 0.3.6 (2026-12-21)
 * (GermanBluefox) An include pattern with the full ID also records duplicates (a temperature in °F next to the one in °C, the target of an alias); before, they were left out if the automatic selection found them too. With a wildcard (`shelly.0.*`) duplicates are always left out
 
@@ -409,9 +451,6 @@ Benötigt Node.js 22.19 oder neuer (`node:sqlite`, kein natives Modul).
 ### 0.3.3 (2026-12-12)
 * (GermanBluefox) The admin tab "Time machine" is called "Recorder", so that it is clear which adapter it belongs to
 * (GermanBluefox) Mirror states with settings of other adapters (`common.custom`, e.g. history) are not deleted anymore; a warning lists them
-
-### 0.3.2 (2026-11-26)
-* (GermanBluefox) Fixed the translations of the news of 0.3.1 (some were cut off); added `.vscode/settings.json` with the JSON schemas of io-package.json and the admin pages
 
 ## License
 The MIT License (MIT)

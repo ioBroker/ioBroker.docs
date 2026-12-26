@@ -17,7 +17,7 @@ This adapter replaces the previous MQTT-based integration and eliminates the mes
 - **Device discovery** via ioBroker enums (rooms × functions) with configurable filters
 - **Extra state prefixes** — subscribe to any additional state tree (e.g. car tracker, weather adapter)
 - **Snapshot on connect** — current state values are pushed to Hannah immediately after connecting, replacing MQTT retained messages
-- **Resident presence** — forwards presence state changes from the Residents adapter
+- **Resident presence** (optional) — couples presence with the Residents adapter, if it is installed
 - **Text commands** — write to `hannah.<instance>.textCommand` to send text queries to Hannah
 - **SetState** — Hannah can set ioBroker states directly via the same gRPC channel
 - **Notifications** — forward messages to Hannah via `sendTo` or the native ioBroker Notification Manager; LLM reformulation for system messages, direct TTS for `sendDirect`
@@ -62,6 +62,8 @@ See the [Smart Home Integration guide](https://hannah-docs.leonie.network/manual
 | Field | Description |
 |-------|-------------|
 | Residents Adapter Instance | Instance number of the Residents adapter for presence tracking |
+
+The Residents adapter is optional. Without it there is no presence coupling and Hannah users cannot be linked to residents; Hannah Core then handles presence on its own, which needs a Core version that supports this. If you install the Residents adapter later, restart this adapter.
 
 ### Custom settings of a state
 
@@ -132,6 +134,10 @@ The adapter expects `HannahService.AgentConnect` to be available on the configur
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.11.0 (2026-12-23)
+- Added: every satellite and every room has a state `unreachable` with the role `indicator.maintenance.unreach`, the inverse of `online` or `anyOnline`, so that visualisations and `iot` detect the status. `online` and `anyOnline` stay as they are.
+- Changed: the Residents adapter is no longer required. If the configured instance exists, presence coupling works as before. Without it the adapter runs without presence coupling and linking of Hannah users to residents, Hannah Core then handles presence on its own (needs a Core version that supports this).
+
 ### 1.10.1 (2026-11-29)
 - Fixed: the NVS dialog and the flash dialog of the Satellite Manager showed the encrypted values for the WiFi password, the MQTT password and the OTA, asset and NVS tokens instead of the plain text. Writing them as they were put the encrypted string on the satellite: it did not join the WiFi and the asset server answered 401. The Satellite Manager now decrypts the Satellite Defaults like the settings page does. Values that were entered before the fields were encrypted still work.
 

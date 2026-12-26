@@ -39,7 +39,14 @@ sendTo('google-spreadsheet.<instance>', <command>, <message>[, callback]);
 | `upload`         | Upload a local file to Google Drive       | `source`, `target`, `parentFolder`           | `'Message received'`       |
 | `help`           | Describe all commands for AI agents       | none (`{}`)                                  | `{ help, commands }`       |
 
-On failure, every command calls the callback with `{ error: string }`.
+On failure, every command calls the callback with `{ error: string, code?: number }`. `code` is the HTTP status of the Google API, if available.
+
+### Retries
+
+Transient Google errors (HTTP 429, 500, 502, 503, 504) are retried with exponential backoff and jitter; `Retry-After` is respected.
+
+- **With callback** (the caller waits for the result): at most one retry after about 0.5 s; if Google asks for a longer pause, the error is returned immediately.
+- **Without callback** (fire and forget): up to 5 attempts with waits of about 1 s, 2 s, 4 s, 8 s (up to 90 s in total).
 
 ### Result Details
 

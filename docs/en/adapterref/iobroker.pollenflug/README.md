@@ -1,8 +1,7 @@
 ![Logo](admin/pollenflug.png)
 # Pollen risk index
 
-[![Travis CI Build Status](https://travis-ci.org/schmupu/ioBroker.pollenflug.svg?branch=master)](https://travis-ci.org/schmupu/ioBroker.pollenflug)
-[![AppVeyor Build Status](https://ci.appveyor.com/api/projects/status/github/schmupu/ioBroker.pollenflug?branch=master&svg=true)](https://ci.appveyor.com/project/schmupu/ioBroker-pollenflug/)
+[![Test and Release](https://github.com/iobroker-community-adapters/ioBroker.pollenflug/actions/workflows/test-and-release.yml/badge.svg)](https://github.com/iobroker-community-adapters/ioBroker.pollenflug/actions/workflows/test-and-release.yml)
 ![Number of Installations](http://iobroker.live/badges/pollenflug-installed.svg) ![Number of Installations](http://iobroker.live/badges/pollenflug-stable.svg) [![NPM version](http://img.shields.io/npm/v/iobroker.pollenflug.svg)](https://www.npmjs.com/package/iobroker.pollenflug)
 [![Downloads](https://img.shields.io/npm/dm/iobroker.pollenflug.svg)](https://www.npmjs.com/package/iobroker.pollenflug)
 
@@ -109,18 +108,21 @@ on({id: "pollenflug.0.info.today"/*Today*/, change: "ne"}, (obj) => {
 This adapter would not have been possible without the great work of schmupu (https://github.com/schmupu), who created V1.x.x of this adapter.
 
 ## Changelog
-<!--
-	Placeholder for the next version (at the beginning of the line):
-    ### **WORK IN PROGRESS**
--->
 
 ### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22.19.0 now
-- (copilot) Adapter requires node.js >= 22 now
-- (iobroker-bot) Adapter requires node.js >= 20 now.
-- (copilot) Adapter requires admin >= 7.7.22 now
-- (copilot) Adapter requires js-controller >= 6.0.11 now
-- (copilot) Adapter requires admin >= 7.6.17 now
+- (crunchip77) Added tsconfig for Node.js 22 type checking
+- (crunchip77) Removed unused dependencies node-schedule, xml2js and xmlbuilder
+
+### 2.1.1 (2026-12-24)
+- (crunchip77) Removed obsolete sentry_enable setting from admin configuration
+- (crunchip77) Removed unused lib/tools.js leftover from the old translation helper
+- (crunchip77) Replaced Travis and AppVeyor badges with the GitHub Actions badge
+- (crunchip77) Removed unused pollInterval setting; updates follow the DWD next_update time
+
+### 2.1.0 (2026-12-23)
+- (crunchip77) Admin UI migrated to jsonConfig
+- (crunchip77) Replaced deprecated request with native fetch
+- (copilot) Adapter requires Node.js >= 22.19.0, js-controller >= 6.0.11 and admin >= 7.7.22 now
 
 ### 2.0.0 (2024-07-24)
 * (mcm1957) This adapter hase been moved to iobroker-community-adapters organization
@@ -132,35 +134,6 @@ This adapter would not have been possible without the great work of schmupu (htt
 
 ### 1.0.5 (29.04.2019)
 * (Stübi) Add Sentry to adapter
-
-### 1.0.4 (19.10.2019)
-* (Stübi) Bugfixing
-
-### 1.0.3 (12.04.2019)
-* (Stübi) Bugfixing, changing logo size
-
-### 1.0.2 (12.03.2019)
-* (Stübi) Bugfixing, of changing sepaation of entries in riskindex_x from ',' to ', '
-* (Stübi) unnecessary states will be deleted
-
-### 1.0.1 (11.03.2019)
-* (Stübi) Delete all states for day after tommorrow 
-* (Stübi) Changed type of object riskindex_x from number to string
-* (Stübi) Changed sepaation of entries in riskindex_x from ',' to ', '
-* (Stübi) Deleted in summary (json) alle -1 entries
-
-### 1.0.0 (10.03.2019)
-* (Stübi) Changed the pollen index for better use in VIS. Now you you values -1, 0, 1, 2, 3, 4, 5 ,6
-* (Stübi) Add summary for today, tomorrow and the day after tomorrow in json format for every region
-
-### 0.1.9 (25.02.2019)
-* (Stübi) Link to DWD Image of pollen flight added
-
-### 0.1.8 (24.02.2019)
-* (Stübi) Bugfixing deleting object
-
-### 0.1.6 (20.02.2019)
-* (Stübi) First Version of pollen index adapter
 
 ## License
 The MIT License (MIT)

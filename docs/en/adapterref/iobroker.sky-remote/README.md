@@ -9,6 +9,8 @@
 
 **Tests:** ![Test and Release](https://github.com/AlanSRU/ioBroker.sky-remote/workflows/Test%20and%20Release/badge.svg)
 
+**This adapter uses Sentry libraries to automatically report exceptions and code errors to the developers.** For more details and instructions on disabling error reporting, please refer to the [Sentry-Plugin Documentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)! Use of Sentry reporting starts with js-controller 3.0.
+
 ## Sky Remote Adapter for ioBroker
 
 Control Sky Q boxes via network commands
@@ -127,6 +129,13 @@ setState('sky-remote.0.sendSequence', 'tvguide,right,select');
 setState('sky-remote.0.sendSequence', 'power,1,0,1');
 ```
 
+## Messages for scripts and AI agents
+
+The adapter answers the message `help` (`sendTo('sky-remote.0', 'help', {})`) with an English description of the
+adapter and its states for AI agents (e.g. pi-agent) and script authors. The answer also lists all commands, each
+with `write` showing whether it changes something. `help` is the only command: the Sky box is controlled through
+the states above.
+
 ## Troubleshooting
 
 - Ensure your Sky Q box is powered on and connected to your network
@@ -140,6 +149,11 @@ setState('sky-remote.0.sendSequence', 'power,1,0,1');
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
+### 1.0.8 (2026-12-24)
+- (Alan Paris) Added error reporting via Sentry (can be switched off, see README)
+- (Alan Paris) Updated @iobroker/adapter-core to 3.5.0, which is tested with js-controller 8
+- (Alan Paris) Added the message "help": a description of the adapter and its states for AI agents (e.g. pi-agent), and common.supportedMessages.help
+
 ### 1.0.7 (2026-11-09)
 - (ioBroker-Bot) Adapter requires admin >= 7.8.23 now.
 - (Alan Paris) Corrected admin and changelog translations that used the wrong sense of "box", translated the brand name Sky as "sky", or inverted the meaning of write-only
@@ -162,9 +176,6 @@ setState('sky-remote.0.sendSequence', 'power,1,0,1');
 
 ### 1.0.4 (2026-07-04)
 - (Alan Paris) Removed the abandoned `sky-remote` third-party dependency; the Sky Q / Sky+HD control protocol is now built in and modernized (node:net, Buffer.from, promise-based, no deprecated APIs)
-
-### 1.0.3 (2026-07-04)
-- (Alan Paris) Verified automated release publishing via GitHub Actions trusted publishing (no functional changes)
 
 ## License
 

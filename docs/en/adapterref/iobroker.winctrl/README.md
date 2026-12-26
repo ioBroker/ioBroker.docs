@@ -15,7 +15,7 @@ port, token and data points.
 
 ## Project status
 
-The current release is 0.2.1. The matching Windows companion is listed on the
+The current release is 0.2.5. The matching Windows companion is listed on the
 [companion releases page](https://github.com/ZockerFloh7/winctrl-companion/releases).
 
 ## Requirements
@@ -73,9 +73,14 @@ settings. Open the devices tab, expand the winctrl instance and press **Add PC**
 
 Press **Search PCs** in the devices tab instead of **Add PC**. The adapter first asks
 for a network. Enter your LAN network, for example `192.168.2` or `192.168.2.0/24`.
-The adapter then sends a UDP probe on port 8085 directly to each address in that network
-and lists every WinCtrl companion that answers. Pick a PC from the list and enter its
-token. Name, address and port come from the answer. The last network is remembered.
+The adapter then sends a UDP probe directly to each address in that network and lists
+every WinCtrl companion that answers. The search dialog also has a **Search port
+(UDP)** field. It defaults to 8085 and is remembered with the network. Use a different
+port only when the search answers on another UDP port, for example through a Docker
+port mapping. The companion always listens on UDP port 8085 inside Windows.
+Pick a PC from the list, enter its token and optionally a name. Leave the name field
+empty to use the PC name from the answer. Address and port come from the answer. The
+last network and search port are remembered.
 
 Leave the network field empty to use a broadcast search instead. Broadcast only works
 when the ioBroker host is in the same network segment. With bridge networking in Docker,
@@ -85,8 +90,9 @@ host networking or UDP port mapping is needed.
 The search needs:
 
 - WinCtrl Companion 0.1.2 or newer (UDP discovery, command server bound to 0.0.0.0),
-- inbound UDP port 8085 allowed in Windows Firewall on the PC (the installer rule covers
-  private and domain networks; set the network to Private or allow UDP 8085 for Public),
+- inbound UDP port 8085 allowed in Windows Firewall on the PC (the installer rule in
+  WinCtrl Companion 0.1.3 or newer covers all network profiles; older installers cover
+  private and domain networks only),
 - for the scan: the LAN network entered in the search dialog (one /24 or a smaller range;
   up to 1024 addresses per search).
 
@@ -117,7 +123,7 @@ device name, in lower case letters with underscores instead of spaces.
 | Data point | Type | Writable | Meaning |
 | --- | --- | --- | --- |
 | info.connection | boolean | no | true while at least one configured PC answers the connection check |
-| office.command | string | yes | Action trigger to execute, e.g. netflix or /media/pause |
+| office.command | string | yes | Action trigger to execute, e.g. netflix, /media/pause or /text_einfuegen?text=Hallo%20Welt |
 | office.status | number | no | 0 = failed, 1 = request running, 2 = success |
 | office.response | string | no | Action return value on success, otherwise a diagnostic message |
 | office.httpStatus | number | no | HTTP response code; 0 if no response code was recorded |
@@ -150,6 +156,30 @@ remains empty and is not replaced with OK.
 Use the Windows companion's return-value block to provide a result from its Blockly plan.
 Writing a command is an execution request; the acknowledged command value is not proof
 that the action succeeded. Inspect status, response and lastError.
+
+### Pass parameters
+
+Append parameters as a query string to the trigger:
+
+```javascript
+setState('winctrl.0.office.command', '/text_einfuegen?text=Hallo%20Welt', false);
+```
+
+In the Windows action, read each value with the companion's "Parameter" block and the
+same name, for example `text`. The companion parses the query string; see its README
+for details. The normalized trigger with the parameters is stored in `lastCommand`.
+
+The path part follows the same rules as before: letters, digits, `/`, `-` and `_`.
+`/ping` and `/screenshot/last` remain reserved, also with parameters.
+
+The adapter sends the query string to the companion. Spaces and non-ASCII letters
+work as written in the middle of a value. Encode values with `encodeURIComponent`
+when they contain `&`, `#`, `%` or spaces at the start or end:
+
+```javascript
+const text = 'Hallo & Grüße';
+setState('winctrl.0.office.command', `/text_einfuegen?text=${encodeURIComponent(text)}`, false);
+```
 
 ## Screenshots
 
@@ -246,7 +276,7 @@ still leave it true when an authenticated WinCtrl response was received.
 | Symptom | Check |
 | --- | --- |
 | No PC in the device list | Add one in the device manager tab ("Devices"). |
-| Search finds no PC | Check that the command server uses 0.0.0.0, the PC is in the same network, Windows Firewall allows UDP port 8085, and Docker uses host networking. |
+| Search finds no PC | Check that the command server uses 0.0.0.0, the PC is in the same network, Windows Firewall allows UDP port 8085, and you entered the right network and search port. With bridge networking in Docker, enter your LAN network; broadcast does not work across Docker NAT. |
 | HTTP 401 or 403 | Check both the token and the Windows companion's IP whitelist. The current adapter uses a generic authentication message for these response codes. |
 | Unknown or disabled action | Check the trigger spelling and whether the Windows action is enabled. |
 | HTTP 409 | Another Windows action is running; the new action was not started. |
@@ -263,6 +293,28 @@ See [DEVELOPMENT.md](/#/docs/adapterref/iobroker.winctrl/DEVELOPMENT.md) for con
 See the repository's issue tracker for bug reports. Never include tokens in reports.
 
 ## Changelog
+### 0.2.5
+
+- (ZockerFloh7) Command data point supports trigger parameters, e.g. `/text_einfuegen?text=Hallo%20Welt`.
+- (ZockerFloh7) PC search accepts a custom name and a custom UDP search port.
+- (ZockerFloh7) Added unit tests for the PC search flow and device data point creation.
+
+### 0.2.4
+
+- (ZockerFloh7) PC search now uses the adapter's own timers. Documentation for PC search with Docker and Windows Firewall is corrected.
+
+### 0.2.3
+
+- (ZockerFloh7) PC search can be started again without changing the remembered network.
+
+### 0.2.2
+
+- (ZockerFloh7) Instance connection state: `info.connection` is now true while at least one configured PC answers.
+
+### 0.2.1
+
+- (ZockerFloh7) PC search without broadcast: enter a network (for example 192.168.2) in the search dialog. The adapter then queries each address directly over UDP. This also works when ioBroker runs in Docker with bridge networking. The last network is remembered.
+
 ### 0.2.0
 
 - (ZockerFloh7) Search PCs in the local network: the device manager sends a UDP probe on port 8085, lists every WinCtrl companion that answers and adds the selected PC. The token is still entered by hand. Requires WinCtrl Companion 0.1.2 or newer, a command server on 0.0.0.0 and inbound UDP port 8085 in Windows Firewall.

@@ -86,7 +86,7 @@ Both tools force the default MQTT port (1883, or 8883 with SSL) and require auth
 
 To control charging/feed-in via script or Blockly, use the **`setDeviceAutomationInOutLimit`** control parameter - it controls the device without writing to flash memory. Negative values trigger charging from grid.
 
-Optional for zenSDK devices: the adapter setting **Turn off smartMode in standby** (default off) turns `smartMode` off once the limit has been 0 for 10 minutes. ⚠️ This writes the mode to the device's flash memory, but may reduce the standby consumption. `smartMode` is turned on again before the next limit is set.
+Optional for zenSDK devices: the adapter setting **Turn off smartMode in standby** (default off) turns `smartMode` off once the limit has been 0 for 10 minutes. This may reduce the standby consumption. While `smartMode` is off, the device saves written settings (e.g. input or output limit, also from your own scripts) in its flash memory instead of RAM. `smartMode` is turned on again before the next limit is set.
 
 ## Adapter Automation (Zero Feed-In Control)
 
@@ -119,8 +119,8 @@ Global (`zendure-solarflow.X.adapterAutomation.*`):
 | `gridMeterTimeout`                | `5`     | Time in minutes without any value of the grid meter after which all devices are set to 0 W (see "Grid meter outage" below). `0` disables this.                                                         |
 | `ignoreSuggestedInverseMaxPower`  | `false` | If `true`, the device's `inverseMaxPower` is used as maximum output instead of the suggested value (see below).                                                                                        |
 | `suggestedInverseMaxPowerPerPack` | `false` | If `true`, the fixed power tiers of the suggested maximum output (60-500 W) apply per battery pack and are multiplied by the device's `packNum`.                                                       |
-| `evccControlEnabled`              | `true`  | Only if an evcc battery mode state is selected: `false` pauses the control by evcc, e.g. to use your own charging schedule.                                                                            |
-| `evccStatus`                      |         | Read-only. Applied mode of evcc (see [Control by evcc](#control-by-evcc)), or `chargeBlocked` (grid charging blocked), `paused` or `unavailable`.                                                      |
+| `evccControlEnabled`              | `true`  | Only with **Control by evcc**: `false` pauses the control by evcc, e.g. to use your own charging schedule.                                                                                             |
+| `evccStatus`                      |         | Read-only. Applied mode of evcc (see [Control by evcc](#control-by-evcc)), or `chargeBlocked` (grid charging blocked) or `paused`.                                                                     |
 | `deviceOrder`                     |         | Read-only. Current device order, the first device is the lead device.                                                                                                                                  |
 
 Per device (`<productKey>.<deviceKey>.adapterAutomation.*`):
@@ -141,24 +141,54 @@ Per device (`<productKey>.<deviceKey>.adapterAutomation.*`):
 
 Status codes of `<device>.adapterAutomation.status`. The labels (`common.states`) are in the ioBroker system language (German or English). The lead device variant of a task is its code + 1 (`code % 10 === 1`).
 
-| Code        | Status                                                                                 |
-| ----------- | -------------------------------------------------------------------------------------- |
-| `0`         | Automation disabled globally                                                           |
-| `1`         | Automation disabled for this device                                                    |
-| `2`         | Waiting for a change of the automation trigger state                                   |
-| `3`         | Stopped, the grid meter sends no values (see `gridMeterTimeout`)                       |
-| `10`/`11`   | Feeding in                                                                             |
-| `20`/`21`   | Standby                                                                                |
-| `30`/`31`   | Charging from surplus                                                                  |
-| `40`/`41`   | Holding the charge keep-alive                                                          |
-| `50`/`51`   | Force charging                                                                         |
-| `60`/`61`   | Waiting before charging may start (see `minIdleBeforeCharge`)                          |
-| `70`/`71`   | Waiting for surplus charging                                                           |
-| `80`/`81`   | Fully charged, idle                                                                    |
-| `90`/`91`   | Idle                                                                                   |
-| `100`/`101` | Idle, battery at minimum SOC (`minSoc`)                                                |
-| `110`/`111` | Idle, no output power available (`suggestedInverseMaxPower` or `inverseMaxPower` is 0) |
-| `120`/`121` | Idle, SOC calibration running (`socStatus` is 1)                                       |
+| Code        | Status                                                                                       |
+| ----------- | -------------------------------------------------------------------------------------------- |
+| `0`         | Automation disabled globally                                                                 |
+| `1`         | Automation disabled for this device                                                          |
+| `2`         | Waiting for a change of the automation trigger state                                         |
+| `3`         | Stopped, the grid meter sends no values (see `gridMeterTimeout`)                             |
+| `10`/`11`   | Feeding in                                                                                   |
+| `20`/`21`   | Standby                                                                                      |
+| `30`/`31`   | Charging from surplus                                                                        |
+| `40`/`41`   | Holding the charge keep-alive                                                                |
+| `50`/`51`   | Force charging                                                                               |
+| `60`/`61`   | Waiting before charging may start (see `minIdleBeforeCharge`)                                |
+| `70`/`71`   | Waiting for surplus charging                                                                 |
+| `80`/`81`   | Fully charged, idle                                                                          |
+| `90`/`91`   | Idle                                                                                         |
+| `100`/`101` | Idle, battery at minimum SOC (`minSoc`)                                                      |
+| `110`/`111` | Idle, no output power available (`suggestedInverseMaxPower` or `inverseMaxPower` is 0)       |
+| `120`/`121` | Idle, SOC calibration running (`socStatus` is 1)                                             |
+| `130`/`131` | Idle, battery discharge disabled (`disableDischarge`)                                        |
+| `140`/`141` | Charging from the grid, demanded by evcc (mode `charge`)                                     |
+| `150`/`151` | Waiting before charging from the grid demanded by evcc may start (see `minIdleBeforeCharge`) |
+| `160`/`161` | Feeding in solar power only, discharge locked by evcc (modes `holddischarge` and `charge`)   |
+| `170`/`171` | Idle, discharge locked by evcc (modes `holddischarge` and `charge`)                          |
+| `180`/`181` | Idle, charging from surplus locked by evcc (mode `holdcharge`)                               |
+
+### Sum of all devices
+
+`zendure-solarflow.X.adapterAutomation.info.*` contains the values of all devices summed up. It's updated at most every 2 seconds when a device value changes, and every minute. It's calculated even if the automation is turned off. Smart meters and devices that are offline (`wifiState` = 0) are left out.
+
+| State             | Description                                                                                                                                                         |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `electricLevel`   | SOC in %, weighted by the capacity of each device. A device whose battery type is unknown counts with `calculations.energyWhMax`, otherwise like an average device. |
+| `minSoc`          | Min. SOC (`minSoc`) in %, weighted by capacity like `electricLevel`.                                                                                                |
+| `maxSoc`          | Max. SOC (`socSet`) in %, weighted by capacity like `electricLevel`.                                                                                                |
+| `capacityWh`      | Capacity of all batteries in Wh (only devices with known capacity).                                                                                                 |
+| `energyWh`        | Energy in all batteries in Wh (SOC × capacity).                                                                                                                     |
+| `packPower`       | Charge/discharge power of all batteries in W, positive = charging (same as the device state).                                                                       |
+| `outputPackPower` | Charge power of all batteries in W.                                                                                                                                 |
+| `packInputPower`  | Discharge power of all batteries in W.                                                                                                                              |
+| `outputHomePower` | Output power to the home in W.                                                                                                                                      |
+| `gridInputPower`  | Grid input power (charging from the grid) in W.                                                                                                                     |
+| `solarInputPower` | Solar input power in W.                                                                                                                                             |
+| `chargeMaxLimit`  | Highest acceptable charge power (`chargeMaxLimit`) of all devices in W. A device that doesn't report it counts with its maximum input, like in the automation.      |
+| `inverseMaxPower` | Maximum output power (`inverseMaxPower`) of all devices in W.                                                                                                       |
+| `remainOutTime`   | Time until all batteries reach their `minSoc` at the current discharge power, empty if not discharging or more than 48 h.                                           |
+| `remainInputTime` | Time until all batteries reach their `socSet` at the current charge power, empty if not charging or more than 48 h.                                                 |
+| `devicesOnline`   | Number of devices in the sum.                                                                                                                                       |
+| `devicesTotal`    | Number of devices (without smart meters).                                                                                                                           |
 
 ### How it works
 
@@ -174,13 +204,21 @@ Status codes of `<device>.adapterAutomation.status`. The labels (`common.states`
 
 ### Control by evcc
 
-If [evcc](https://evcc.io) manages your home battery (e.g. with its optimizer, "battery grid charging" or "prevent discharge during fast charging"), the automation can implement evcc's battery mode - no script needed. evcc decides _when_ to charge or to save the battery, the adapter controls the devices.
+If [evcc](https://evcc.io) manages your home battery (e.g. with its optimizer, "battery grid charging" or "prevent discharge during fast charging"), the automation can implement evcc's battery mode - no script, no evcc adapter and no MQTT needed. evcc decides _when_ to charge or to save the battery, the adapter controls the devices.
 
-1. In the adapter settings, tab **Automation & Calculations**, select the **evcc battery mode** state. Any of these works:
-   - [evcc adapter](https://github.com/newan/ioBroker.evcc): `evcc.X.status.batteryMode` (not `control.batteryMode`, which is a request to evcc)
-   - MQTT (evcc publishes to an ioBroker MQTT adapter): `mqtt.X.evcc.site.batteryMode`
-   - your own state with evcc's mode as text or number
-2. Optional: select a state that blocks grid charging by evcc while it is on, e.g. a contact for the power limitation by the grid operator (§14a EnWG in Germany).
+evcc can only charge the battery from the grid or lock discharging if it can control the battery. With the [REST API adapter](https://github.com/ioBroker/ioBroker.rest-api) (`rest-api`, default port 8093; as extension of a web instance its port and the path `/rest-api`, e.g. `http://iobroker:8082/rest-api`) all devices appear in evcc as one controllable battery:
+
+- evcc reads the SOC (`electricLevel`), the charge/discharge power (`packPower`), the capacity (`capacityWh`, read once when evcc starts), the SOC limits (`minSoc`, `maxSoc`) and the power limits (`chargeMaxLimit`, `inverseMaxPower`) of all devices from `adapterAutomation.info`. The optimizer plans within these values.
+- evcc writes its battery mode (1 = normal, 2 = holddischarge, 3 = charge, 4 = holdcharge) to `adapterAutomation.evccBatteryMode`.
+
+Setup:
+
+1. Install and start the REST API adapter (`rest-api`). The older `simple-api` adapter does not work, as its URLs and answers differ from the ready-made YAML.
+2. In the adapter settings, tab **Automation & Calculations**, turn on **Control by evcc**.
+3. Open **Set up evcc**: it shows whether the REST API adapter is installed and running, and a ready-made `evcc.yaml` with the address of your ioBroker, the capacity of your batteries and `scale: -1` for the power (evcc: positive = discharging, adapter: positive = charging). Choose where you configure evcc: on the **evcc settings page** (add a battery, "User-defined device") only the attributes of the meter are pasted - pasting `meters:` and `site:` there fails with "invalid keys: meters, site". For the **evcc.yaml** the meter and the `site` block are shown. Check it with `evcc meter verifybatterymodes`.
+4. Optional: select a state that blocks grid charging by evcc while it is on, e.g. a contact for the power limitation by the grid operator (§14a EnWG in Germany).
+
+evcc can also write the mode via MQTT instead of the REST API (`batterymode` with `source: mqtt`), if your MQTT adapter writes it to `adapterAutomation.evccBatteryMode`.
 
 | evcc mode (number)                    | Effect on all devices with `automationEnabled`                                                                 |
 | ------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
@@ -190,9 +228,9 @@ If [evcc](https://evcc.io) manages your home battery (e.g. with its optimizer, "
 | `holdcharge` (4)                      | No AC charging from surplus. Solar input connected directly to a device can't be blocked and still charges it  |
 | `discharge` (5), `unknown` (0), other | Not supported, treated like `normal` (with a warning in the log)                                               |
 
-evcc's demand is applied on top of the switches of each device, the switches themselves are not changed. They have priority: `disableAcCharging` excludes an AC-only device from grid charging by evcc.
+evcc's demand is applied on top of the switches of each device, the switches themselves are not changed. `adapterAutomation.status` of each device shows when it acts on demand of evcc (codes `140`-`181`); if its own switch has the same effect, the regular code is shown. They have priority: `disableAcCharging` excludes an AC-only device from grid charging by evcc.
 
-If there is no sign of life from evcc for 15 minutes (MQTT: `mqtt.X.evcc.updated`, evcc adapter: its connection), the automation returns to `normal` until evcc is back. This can't be detected for your own states.
+⚠️ evcc only writes the mode when it changes, so the adapter can't detect if evcc stops running. The last mode stays active until evcc writes a new one. To stop it by hand, set `evccControlEnabled` to `false`.
 
 ## Notes
 
@@ -200,7 +238,7 @@ This adapter authenticates on the official MQTT servers using the Cloud Authoriz
 
 ### Sentry (error reporting and device statistics)
 
-This adapter uses Sentry libraries to automatically report exceptions and code errors to the developer. In addition, the adapter sends anonymous device statistics 5 minutes after start and then once every 24 hours: one event per used device class, containing only the device class, product key, product name and connection mode. No device keys, serial numbers, IP addresses or credentials are transmitted. These statistics help to see which devices are in use and where support is missing.
+This adapter uses Sentry libraries to automatically report exceptions and code errors to the developer. In addition, the adapter sends anonymous usage statistics at most once a week (the time of the last report is kept in `info.lastStatisticsReport`, so restarts don't send them again): one event per used device class, containing only the device class, product key, product name and connection mode, and one event about the use of the automation, containing its status, the number of devices, the number of devices with automation enabled, the connection mode and whether the control by evcc is used (`evccControl`: disabled, paused or active). No device keys, serial numbers, IP addresses or credentials are transmitted. These statistics help to see which devices are in use and where support is missing.
 
 For more details and for information on how to disable error reporting, see the [Sentry-Plugin Documentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry). Sentry reporting is used starting with js-controller 3.0.
 
@@ -211,12 +249,14 @@ For more details and for information on how to disable error reporting, see the 
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 7.0.0 (2026-12-24)
 
-- Adapter automation: New optional control by evcc - select the battery mode state of evcc (evcc adapter, MQTT or own state) in the adapter settings, and the automation charges from the grid or saves the battery on demand of evcc
+- Adapter automation: New optional control by evcc - all devices appear in evcc as one controllable battery via the REST API adapter (ready-made evcc.yaml in the adapter settings), and the automation charges from the grid or saves the battery on demand of evcc. The evcc optimizer is integrated this way: its decisions when to charge the battery from the grid or to save it are carried out by the adapter
+- New folder `adapterAutomation.info` with the values of all devices summed up (SOC, min. and max. SOC weighted by capacity, capacity, energy, charge/discharge, home output, grid input and solar power, max. charge and output power, remaining times)
 - Adapter automation: If the grid meter sends no values for 5 minutes (new state `gridMeterTimeout`), all devices are set to 0 W until it's back, instead of keeping their last limit. Grid charging continues
 - Adapter automation: `disableDischarge`, `forceAcCharging`, `disableAcCharging`, `feedInSolarOnly` and evcc's battery mode are now also applied while the grid power is within the target range (before, the devices kept their limit until it left that range)
-- zenSDK devices: New setting to turn `smartMode` off after 10 minutes in standby (limit 0 W), off by default. This writes to the device's flash memory, but may reduce the standby consumption
+- zenSDK: Commands and queries of the current values are no longer sent at the same time - a command aborts a running query, and the next query is sent 1.5 s after the last command (delayed by at most 5 s). Retries of a failed command wait 500 ms
+- zenSDK devices: New setting to turn `smartMode` off after 10 minutes in standby (limit 0 W), off by default. This may reduce the standby consumption; while it's off, written settings are saved in the device's flash memory instead of RAM
 - Adapter settings are now divided into two tabs: connection, and automation & calculations
 - zenSDK devices: `acMode` is no longer reset to 0 in standby (limit 0 W). 0 is not officially supported by zenSDK
 - Adapter automation: The unit of the trigger state is now taken into account - values in kW are converted to W (W is assumed if the state has no unit)
@@ -239,11 +279,6 @@ For more details and for information on how to disable error reporting, see the 
 - suggestedInverseMaxPower: The reason now states when the value is held at the minSoc hysteresis and at which SOC it is released
 - Adapter automation: Fixed AC surplus charging with several devices staying "held" and never ramping up (#325) - while the charge budget is held, the devices keep their limits instead of re-splitting it every cycle, the hold is released after 30 s at the latest, and charge limit changes below 10 W / 5% are no longer sent
 - Adapter automation: New global setting `suggestedInverseMaxPowerPerPack` (default `false`) - if enabled, the fixed power tiers of suggestedInverseMaxPower (60-500 W) are multiplied by the device's `packNum`
-
-### 6.3.2 (2026-11-09)
-
-- Adapter automation: Fixed energy being moved from one battery into another - battery feed-in of a device was counted as surplus, so AC-only devices charged from it
-- Adapter automation: A charge keep-alive alone no longer keeps surplus charging running without a confirmed surplus, so it is released after 3 minutes as intended
 
 For older changes see CHANGELOG_OLD.md.
 

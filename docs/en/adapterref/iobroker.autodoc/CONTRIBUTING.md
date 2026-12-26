@@ -49,6 +49,14 @@ npm run check
 
 Optional: `npm run dev-server` for a local Admin/dev loop (see `@iobroker/dev-server`).
 
+After changes under **`src-admin/`** (React instance UI → **`admin/custom/`** bundle), rebuild and commit the generated assets:
+
+```bash
+npm run build:admin
+```
+
+(`npm --prefix src-admin ci` + build + `scripts/copy-admin-custom.js` — see `package.json` → **`build:admin`**.)
+
 ### Adapter Checker (`@iobroker/repochecker`)
 
 After `npm install`, from the repository root (**working tree = this adapter**, `dev` branch or your PR branch):
@@ -66,7 +74,7 @@ Typical checker messages (current tickets: [`TODO.md` — Prozess](/#/docs/adapt
 - **W4001 (adapter not in `ioBroker.repositories`):** only if **`autodoc` is missing** from **`sources-dist.json`**. As of **2026-11-28** the **latest** entry **is present** — do not open another latest-PR from outdated TODO notes. If W4001 returns, the listing was **dropped** (checker may treat the adapter as **new** again). **Stable** (`sources-dist-stable.json`) stays **on hold** until there are enough testers — comment on the current bot issue (e.g. **#74**); **do not close** those issues (the bot reopens them). Process: [`TODO.md` — Prozess](/#/docs/adapterref/iobroker.autodoc/TODO.md#prozess), [`PLAN.md` — Issues/PRs/Bots](/#/docs/adapterref/iobroker.autodoc/PLAN.md#wie-wir-arbeiten).
 - **E4052 (GitHub noreply email):** `users.noreply.github.com` is **not** accepted in `package.json` **`author.email`**, `io-package.json` **`common.authors`**, README copyright, or **LICENSE**. Use a **real mailbox** the Maintainer monitors (can be a dedicated public address). Changing it is a **Maintainer decision** — do not invent an address.
 - **E6034 / W6034 (README `## License`):** the section must contain the **full MIT text** (≥ 100 words) **or** a markdown link whose URL contains **`LICENSE`** (e.g. `[LICENSE](https://github.com/crunchip77/ioBroker.autodoc/blob/main/LICENSE)`). Keep **`## License` as the last `##` heading** (W6021).
-- **E2008 / S2008 (npm provenance):** the **latest** npm tarball must have **provenance attestations**. That only happens when **`npm publish` runs in GitHub Actions** with **Trusted Publishing** (OIDC, `id-token: write`) — **not** after a workstation `npm publish`. **0.9.46** was published locally, so the skip-gate in **`deploy`** never ran **`testing-action-deploy`**. **Fix = next semver via CI** (see **Trusted publishing** below). While the adapter is **missing from latest**, the hosted checker may **promote** this suggestion to an **error**.
+- **E2008 / S2008 (npm provenance):** the **latest** npm tarball should have **provenance attestations** when published through **`deploy`** (GitHub Actions + Trusted Publishing, OIDC — see **`deploy` on semver tags** below). **Do not** `npm publish` from a workstation before the tag job if you care about attestations. **History:** **0.9.46** was published locally (no provenance). **0.10.0** onward is published via CI (`testing-action-deploy`). Older tarballs without attestations stay flagged until they age out of “latest”.
 - **W5029 (`manual-review` missing in `.releaseconfig.json`):** the hosted **repochecker** expects all three plugins **`iobroker`**, **`license`**, and **`manual-review`** (ioBroker release-script convention). **`manual-review`** pauses before `git commit` and asks for confirmation — run **`npm run release`** only in an **interactive** terminal (not headless CI); **`--yes`** does not skip this prompt. For a fully automated pipeline, split “prepare” vs “commit/tag/push” manually if needed.
 - **W5005 / E5005 (`setTimeout` in lib files):** **Fixed** across all affected files:
   - **`lib/aiEnhancer.js`**: `invokeProvider` in `AiEnhancer` passes `ms => this.adapter.delay(ms)` — uses the ioBroker adapter base class `delay()` method (lifecycle-managed, compact mode safe). `postJsonTransientRetries` requires `delayFn` and uses it directly, no global `setTimeout` fallback.
@@ -84,14 +92,14 @@ Typical checker messages (current tickets: [`TODO.md` — Prozess](/#/docs/adapt
 
 **Purpose:** PDF export (`lib/htmlToPdf.js`) and server-side Mermaid SVG (`lib/mermaidServerSvg.js` via **`mmdc`**) use headless Chromium. Both packages are **`optionalDependencies`** so default installs stay lightweight (relevant for constrained hosts, e.g. Raspberry Pi) — aligned with ioBroker practice for heavy browser stacks.
 
-**Current aligned pair (2026-05, verify in `package.json`):**
+**Current aligned pair (verify in `package.json` / `package-lock.json`):**
 
 | Package | Version | Role |
 | ------- | ------- | ---- |
 | **`puppeteer`** | **`^24.43.1`** | PDF + shared Chromium for **`mmdc`** |
-| **`@mermaid-js/mermaid-cli`** | **`11.16.0`** (pinned) | embed **`pre.mermaid`** as SVG during generation |
+| **`@mermaid-js/mermaid-cli`** | **`11.17.1`** (pinned) | embed **`pre.mermaid`** as SVG during generation |
 
-**Puppeteer 25:** **`@mermaid-js/mermaid-cli@11.16.0`** peers **`^23 \|\| ^24 \|\| ^25`**. We stay on **Puppeteer 24** until a deliberate upgrade (lockfile, **`npm ci`**, Mermaid tests). **Do not merge** Dependabot **`puppeteer`** major bumps without that checklist. **`.github/dependabot.yml`** ignores **`puppeteer`** and **`@mermaid-js/mermaid-cli`** **`version-update:semver-major`** for that reason (**mermaid-cli 12+** requires **`puppeteer@^25`**).
+**Puppeteer 25:** **`@mermaid-js/mermaid-cli@11.17.1`** peers **`^23 \|\| ^24 \|\| ^25`**. We stay on **Puppeteer 24** until a deliberate upgrade (lockfile, **`npm ci`**, Mermaid tests). **Do not merge** Dependabot **`puppeteer`** major bumps without that checklist. **`.github/dependabot.yml`** ignores **`puppeteer`** and **`@mermaid-js/mermaid-cli`** **`version-update:semver-major`** for that reason (**mermaid-cli 12+** requires **`puppeteer@^25`**).
 
 **ioBroker Checker / `ioBroker.repositories` review — do not “fix” the wrong way:**
 
@@ -188,6 +196,7 @@ The published **adapter semver** (`package.json` / `io-package.json`) is indepen
 
 ### Admin UI translations (i18n)
 
-- Source of truth for **keys** is `admin/i18n/en.json`. **DE** and **FR** are maintained alongside English for important releases.
-- Other locale files (`es`, `it`, `nl`, `pl`, `pt`, `ru`, `uk`, `zh-cn`, …) may use **English text as a fill-in** for missing keys so the Admin never shows raw key names. **Native speakers:** PRs to replace those strings with real translations are welcome; no need to re-translate the whole file at once.
-- After adding keys to `en.json`, update **DE/FR** when you can, and either run the project’s i18n workflow or copy the new English string into other locales until translated.
+- **jsonConfig shell** (`admin/jsonConfig.json`): source of truth for **keys** is `admin/i18n/en.json`. **DE** and **FR** are maintained alongside English for important releases.
+- **React instance UI** (`src-admin/` → shipped as **`admin/custom/`**): English keys in `src-admin/src/i18n/en.json`; keep `admin/custom/i18n/*.json` in sync via **`npm run build:admin`** (copy script fills missing keys). Edit `src-admin` sources, not only the generated bundle, when you change UI text.
+- Other locale files (`es`, `it`, `nl`, `pl`, `pt`, `ru`, `uk`, `zh-cn`, …) may use **English text as a fill-in** for missing keys so the Admin never shows raw key names (**W5606** on the hosted checker is expected here — see [`TODO.md` — Prozess](/#/docs/adapterref/iobroker.autodoc/TODO.md#prozess)). **Native speakers:** PRs to replace those strings with real translations are welcome; no need to re-translate the whole file at once.
+- After adding keys to `en.json`, update **DE/FR** when you can, and either run **`npm run translate`** or copy the new English string into other locales until translated.

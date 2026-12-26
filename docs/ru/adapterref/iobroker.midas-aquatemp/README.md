@@ -3,15 +3,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.midas-aquatemp/README.md
 title: ioBroker.midas-aquatemp
-hash: l0KvdngRZyxduD2GE2Ajs0foYX3cpYoyxaPGSDj6L6o=
+hash: mWe1l/mU6UqbWBDG3UrBOUVI86bFRAvZabTTAq2Jtds=
 ---
 ![Логотип](../../../en/adapterref/iobroker.midas-aquatemp/admin/midas-aquatemp.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.midas-aquatemp.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.midas-aquatemp.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.midas-aquatemp.svg)
 ![Количество установок](https://iobroker.live/badges/midas-aquatemp-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/midas-aquatemp-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.midas-aquatemp.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/midas-aquatemp-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.midas-aquatemp.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/Miro1310/ioBroker.midas-aquatemp/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.midas-aquatemp
@@ -26,17 +26,24 @@ hash: l0KvdngRZyxduD2GE2Ajs0foYX3cpYoyxaPGSDj6L6o=
 
 ### Конфигурация
 
-| Поле                           | Описание                                                                                                                                                                                                                                                                                                                                                       |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Имя пользователя**           | Адрес электронной почты вашей облачной учетной записи Linked-Go. Настоятельно рекомендуется создать отдельную вторую учетную запись для адаптера, поскольку одновременный вход из других приложений может вызвать конфликты.                                                                                                                                   |
-| **Пароль**                     | Пароль для облачного аккаунта Linked-Go.                                                                                                                                                                                                                                                                                                                       |
-| **Интервал обновления**        | Частота опроса устройства адаптером на наличие новых данных, в секундах. Минимальное значение — 60 секунд.                                                                                                                                                                                                                                                     |
-| **Уровень API**                | Версия облачного API, используемая для связи с устройством. Начните с **API 3** (по умолчанию). Если ваше устройство не найдено или данные отсутствуют, попробуйте использовать API 2 или API 1.                                                                                                                                                               |
-| **MAC-адрес устройства**       | MAC-адрес устройства, отображаемый в приложении Linked-Go. Требуется только при включенной **опции «Использовать MAC-адрес устройства»** .                                                                                                                                                                                                                     |
+| Поле                           | Описание                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Имя пользователя**           | Адрес электронной почты вашей облачной учетной записи Linked-Go. Настоятельно рекомендуется создать отдельную вторую учетную запись для адаптера, поскольку одновременный вход из других приложений может вызвать конфликты.                                                                                                                                    |
+| **Пароль**                     | Пароль для облачного аккаунта Linked-Go.                                                                                                                                                                                                                                                                                                                        |
+| **Интервал обновления**        | Частота опроса устройства адаптером на наличие новых данных, в секундах. Минимальное значение — 60 секунд.                                                                                                                                                                                                                                                      |
+| **Уровень API**                | Версия облачного API, используемая для связи с устройством. Начните с **API 3** (по умолчанию). Если ваше устройство не найдено или данные отсутствуют, попробуйте использовать API 2 или API 1.                                                                                                                                                                |
+| **MAC-адрес устройства**       | MAC-адрес устройства, отображаемый в приложении Linked-Go. Требуется только при включенной **опции «Использовать MAC-адрес устройства»** .                                                                                                                                                                                                                      |
 | **Используйте Mac устройства** | Если эта функция включена, адаптер пропускает автоматическое обнаружение устройства и подключается напрямую, используя указанный выше MAC-адрес. Используйте этот вариант, если устройство не может быть найдено через обычный список устройств. Примечание: `flowSwitch` В этом режиме функция сохранения состояния может быть недоступна на всех устройствах. |
-| **Разрешить небезопасный TLS** | Отключает проверку TLS-сертификатов. Предназначено **только для устранения неполадок — не рекомендуется для обычного использования.**                                                                                                                                                                                                                          |
+| **Разрешить небезопасный TLS** | Отключает проверку TLS-сертификатов. Предназначено **только для устранения неполадок — не рекомендуется для обычного использования.**                                                                                                                                                                                                                           |
 
 Проверка TLS-сертификатов включена по умолчанию. Ее можно отключить только с помощью параметра « **Разрешить небезопасный TLS-** адаптер», указанного выше; если он активен, адаптер будет выводить предупреждение при запуске.
+
+### Статус онлайн
+
+| Состояние     | Роль                            | Описание                                                                                                                    |
+| ------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `online`      | `indicator.reachable`           | `true` если устройство доступно через облачный API. Роль устарела; состояние сохранено для совместимости.                   |
+| `unreachable` | `indicator.maintenance.unreach` | Всегда является инверсией `online`. Используется type-detector (например, vis, iot) для определения статуса online/offline. |
 
 ### Поддерживаемые устройства
 
@@ -58,9 +65,20 @@ hash: l0KvdngRZyxduD2GE2Ajs0foYX3cpYoyxaPGSDj6L6o=
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 1.3.6 (2026-12-26)
 
-### **WORK IN PROGRESS**
-- (ioBroker-Bot) Adapter requires admin >= 7.8.23 now.
+- FEAT: #185 Add state `unreachable` (role `indicator.maintenance.unreach`), the inverse of `online`, so that type-detector recognizes the online/offline status
+
+### 1.3.5 (2026-09-27)
+
+- FIX: Detected issues by repository checker
+- FIX: #163 Add faktor input for power consumption calculation (default: 1.0)
+
+### 1.3.4 (2026-09-13)
+
+- CHORE: (ioBroker-Bot) Adapter requires admin >= 7.8.23 now.
+- FIX: #161 No sensor data when useDeviceMac is enabled (device discovery via deviceList was required internally even
+  though it is skipped in this mode)
 
 ### 1.3.3 (2026-07-25)
 
@@ -70,30 +88,6 @@ hash: l0KvdngRZyxduD2GE2Ajs0foYX3cpYoyxaPGSDj6L6o=
 ### 1.3.2 (2026-07-05)
 
 - FIX: Code style and linting issues
-
-### 1.3.1 (2026-06-15)
-
-- FIX: Object Structure Check
-
-### 1.3.0 (2026-06-15)
-
-- FIX: Compatibility with the updated Linked-Go cloud API (API level 3 with new endpoint paths and camelCase parameters)
-- FIX: Device discovery now tries both deviceList payload formats (default and legacy) to ensure devices are found
-  regardless of API behaviour
-- FIX: Numerous control and polling issues (mode, silent mode, set temperature, fault detection)
-- FIX: Product-specific protocol codes for Poolsana vs. other devices
-- FIX: TLS certificate validation enabled by default; optional insecure mode via adapter config or environment variable
-- FIX: Invalid or missing sensor values are no longer written as NaN
-- FEAT: Add online state — boolean datapoint that indicates whether the device is currently reachable via the cloud API
-- CHORE: Update dependencies
-
-### 1.2.5 (2025-08-02)
-
-- Add size attributes to jsonConfig
-- Minimal admin version: 7.4.10
-- Breaking change: minimal supported node.js version is 20.x
-
-[Older changelogs can be found there](https://github.com/Miro1310/ioBroker.midas-aquatemp/blob/main/CHANGELOG_OLD.md)
 
 ## License
 

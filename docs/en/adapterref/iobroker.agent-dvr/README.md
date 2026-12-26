@@ -180,6 +180,22 @@ Here you assign a stream source to each camera individually. The dropdown shows 
 | MP4 / FLV with audio *(AgentDVR)* | FLV stream proxied through ioBroker using flv.js — includes audio, correct aspect ratio |
 | *stream name* *(go2rtc)* | WebRTC/MSE stream from go2rtc — smooth, low latency, audio support |
 
+**Which one?**
+
+| | MJPEG | MP4 / FLV | go2rtc |
+|---|---|---|---|
+| Path to the browser | directly from AgentDVR (via ioBroker with media proxy) | always via ioBroker | always via ioBroker (WebSocket) |
+| Start / latency | instant, very low | a few seconds start-up and buffer | fast, low |
+| Audio | no | yes | yes |
+| Bandwidth | high (single frames) | low (H.264) | low (H.264) |
+| Load on ioBroker | none (without media proxy) | every stream passes through the web server | WebSocket relay |
+| Browser | all | needs Media Source (flv.js); older iPhones/iPads in Safari may fail | all current ones |
+| Extra software | no | no | go2rtc server |
+
+Recommendation: MJPEG for a quick overview on the home network, MP4 when you need audio or bandwidth is tight, go2rtc for the best quality if you already run a go2rtc server.
+
+> **Note: at most 6 streams per server.** Over plain HTTP, browsers open at most 6 simultaneous connections to the same server (address + port). Every MJPEG and every MP4 tile keeps one of them open permanently. From the 7th tile to the same server on, the tile stays empty — no error message and no log entry. MJPEG without media proxy counts against the AgentDVR server, MP4 (and MJPEG with media proxy) against the ioBroker server. Workarounds for more than 6 cameras: split cameras between both types (e.g. 6× MJPEG direct + the rest MP4), switch single cameras to go2rtc (WebSocket, not counted) or hide cameras in the filter.
+
 The go2rtc stream names are fetched automatically from the go2rtc server when the admin UI is open. If the browser cannot reach go2rtc directly (e.g. mixed-content on HTTPS), the adapter fetches them on the server side as a fallback.
 
 **go2rtc URL** *(only visible when at least one camera uses a go2rtc stream)*
@@ -656,6 +672,7 @@ e.g. `http://192.168.1.10:8082/agent-dvr.0/photos/cam_8_Reolink/grab1.jpg` (also
 -->
 ### **WORK IN PROGRESS**
 * (ipod86) fix: live snapshot images in the HTML widget stop refreshing once they are no longer on the page (no orphaned timers after the view is redrawn)
+* (ipod86) docs: comparison of the live stream types and a note on the browser limit of 6 streams per server
 
 ### 0.11.0 (2026-12-02)
 * (ipod86) feat: web components – camera and widget are chosen from a list (selectSendTo; AURA 0.113.2+, vis-2 2.20.10+), widgets set up before keep working

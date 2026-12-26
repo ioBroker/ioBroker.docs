@@ -163,6 +163,10 @@ The buzzer command follows Tasmota's format: `tone,duration,count,frequency`
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (ticaki) Panel start: the first initialization of the display is no longer lost when the display answers before Tasmota has confirmed the startup page (the panel stayed on the startup page for about 13 s)
+- (ticaki) Device details: the switch of lamps is found again with zigbee2mqtt 4.x (changed role `switch.light`)
+
+### 2.12.0 (2026-12-23)
 - (ticaki) Panel initialization: detached hardware buttons no longer switch relay 2 on a double press (Tasmota SetOption13 1); existing panels: run the panel update again with adapter > 2.11.0 or enter `SetOption13 1` in the Tasmota console (with adapter <= 2.11.0 only the console helps)
 - (ticaki) Panel initialization/update: the TFT is only flashed if the display has no or an older version
 - (ticaki) js-controller 8: the adapter answers the message help with a description of its messages and states for AI agents and scripts
@@ -214,13 +218,6 @@ The buzzer command follows Tasmota's format: `tone,duration,count,frequency`
 - (ticaki) climate mode buttons: nothing is written (warning in the log) if the states of the mode datapoint disappear - before the built-in mode list was used and could write a wrong value
 - (ticaki) admin tab Panelinfo: switch to turn off WiFi power saving on Tasmota panels (faster reaction, slightly more power)
 - (ticaki) Berry driver 13 (beta, and emulator driver -13): for 1 s after each message the serial port is read every 5 ms instead of every 100 ms (faster display acknowledgements); the driver has the display watchdog itself (pageStartup after 140 s without CustomSend), so the adapter no longer puts it into Rule3 for these drivers - Rule3 then only holds the detach rules of the hardware buttons or is cleared and turned off
-
-### 2.9.0 (2026-12-06)
-- (ticaki) new page item kind "list" for grid pages, cardEntities and cardSchedule: one read-only item per matching state, labelled with the name of its device - battery overview (value.battery / lowbat) or states of chosen roles; rooms "-all-" (default), chosen rooms or none (no room restriction, narrow it with the path filter); filter by min/max, max. count and path, sorted and filtered when the page opens
-- (ticaki) page item dialog: the kind is chosen with the tabs Standard | Special and a selection (device with details, Alexa timer, list)
-- (ticaki) device with details: masks for icloud, matter, sonos, alexa2, homepilot20, nuki-extended, tuya and wled - a matter device is the folder of its node, homepilot20 takes the device name from the state `name`, alexa2 has separate masks for Echo and smart home devices
-- (ticaki) cardThermo2: the heating circuit of an item is respected for state, navigation, raw and device items and for empty slots - before they showed up for every circuit and caused extra pages
-- (ticaki) screensaver: indicators, favorite and left items no longer send texts the display does not show - fewer display updates
 
 ## License
 

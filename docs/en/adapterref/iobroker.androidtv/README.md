@@ -72,7 +72,7 @@ Each device appears as `androidtv.0.<name>`:
 | What is playing? | `media.title`, `media.state`, `media.position` (not with *standard*) |
 | Connected? | `info.connected`, readable status in `info.status` |
 
-Use them in scripts, Blockly, scenes or visualizations like any other data point.
+Use them in scripts, Blockly, scenes or visualizations like any other data point. The adapter confirms your commands: `power` and `muted` then show the real state of the device, so they jump back if the device did not react. Why a command failed is in the log.
 
 ### Devices tab
 
@@ -103,6 +103,7 @@ The devices are controlled through the data points above. `sendTo('androidtv.0',
 - **"Shut down" in the device menu** switches it off completely – then only its own remote can switch it on.
 - **SHIELD turns itself on again after switching off**: the TV wakes it via HDMI-CEC while it shows the SHIELD's input. Switch the TV to another input first, or switch off the TV. With ADB the adapter detects this and shows `power` correctly.
 - **TV keeps showing "Use keyboard on mobile device"**: untick *Current app & text input* in the device settings (gear icon on the card).
+- **`currentApp` is empty although an app is running**: since version 7.1 Google's system app *Android TV Remote Service* no longer tells the running app on many devices. Choose the device type *with title and play/pause (ADB required)* – then the app is read via ADB.
 - **Volume shows nothing**: volume is controlled by the TV / AV receiver (HDMI-CEC); the volume buttons still work.
 - **No title for Netflix or Prime Video** (Prime Video shows only "PrimeVideo"): these apps do not pass the title on to Android; play/pause and position work. YouTube shows title and channel.
 - Individual remote buttons, especially color and HDMI input keys, depend on the device and manufacturer and may have no effect.
@@ -130,7 +131,7 @@ The devices are controlled through the data points above. `sendTo('androidtv.0',
 | `info.model`, `info.manufacturer`, `info.mac`, `info.remoteServiceVersion` | read | reported by the device (`info.mac` may be the Wi-Fi MAC) |
 | `info.adbConnected`, `info.adbAuthorizationPending` | read | ADB connected / confirmation on the TV pending |
 | `power`, `muted` | read/write | screen on/off, mute |
-| `currentApp`, `currentAppName` | read | app ID and readable name of the foreground app (name empty while off) |
+| `currentApp`, `currentAppName` | read | app ID and readable name of the foreground app (name empty while off, both empty if the device does not tell it) |
 | `volume`, `volumeMax` | read | `null` if controlled via HDMI-CEC |
 | `launchApp`, `sendKey`, `sendText` | write | web link or app ID; key name (`HOME`, `DPAD_UP`, …, see [Android KeyEvent](https://developer.android.com/reference/android/view/KeyEvent)) or code; text |
 | `sendNumber` | write | 1–20 ASCII digits, sent sequentially with a 150 ms gap; preserves leading zeros and does not send ENTER |
@@ -166,6 +167,24 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.and
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.5.1 (2026-12-26)
+
+- (Schimi1983) `sendText`: the text is now addressed to the focused input field; some devices, e.g. the NVIDIA SHIELD, dropped it without an error
+- (Schimi1983) `currentApp` no longer shows the remote service (`com.google.android.tv.remote.service`) instead of the running app; it stays empty if the device does not tell the app
+- (Schimi1983) Device type "with title and play/pause (ADB required)": a changed app is shown right away again, and the title and `play` no longer come back after switching off
+- (Schimi1983) If "Current app & text input" is switched off, `currentApp` no longer keeps the last app
+- (Schimi1983) Keys, app links or text input that the TV did not offer once work again after reconnecting, without restarting the instance
+
+### 0.5.0 (2026-12-24)
+
+- (Schimi1983) The adapter can no longer be installed directly from GitHub, only from the ioBroker repository or npm; updates in the admin work as before
+- (Schimi1983) Commands that could not be carried out (device off, disabled, no reaction) are confirmed: `power` and `muted` then show the real state of the device
+- (Schimi1983) Switching on or muting twice in quick succession no longer switches the device off or unmutes it again; "off" shortly after "on" now works while the TV is still starting
+- (Schimi1983) `muted = false` no longer mutes a device that has not reported its mute state yet
+- (Schimi1983) Device type "with title and play/pause": `power` is also correct while only the ADB connection works
+- (Schimi1983) "Connected" is no longer shown after "Reconnect" if the device cannot be reached
+- (Schimi1983) App favorites with the same name or a name without Latin letters also get a button
+
 ### 0.4.1 (2026-12-22)
 
 - (Schimi) Playback info (title, play/pause) works with newer Android versions again (#22)
@@ -190,18 +209,6 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.and
 - (Schimi) `power` stays correct when the TV wakes the device again via HDMI-CEC right after switching it off (short check via ADB)
 - (Schimi) Clearer device type names in the settings ("standard", "with title and play/pause (ADB required)", "Amazon Fire TV") with a short explanation
 - (Schimi) Documentation rewritten: shorter, requirements, tips for Wake-on-LAN, HDMI-CEC and Prime Video; German guide linked in the adapter information
-
-### 0.2.3 (2026-11-12)
-
-- (Schimi) Device and app IDs are now unique regardless of upper/lower case
-- (Schimi) Reconnect interval, playback update interval and ADB port are checked in the adapter, not only in the settings page
-- (Schimi) README: links to the supported products
-- (Schimi) Pairing and connection status texts in all 11 languages (was English/German only)
-- (Schimi) The object for the internal files is now created from io-package.json
-
-### 0.2.2 (2026-10-31)
-
-- (Schimi) Object names translated into all 11 languages
 
 Older changes: CHANGELOG_OLD.md
 

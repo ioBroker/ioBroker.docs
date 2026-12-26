@@ -144,7 +144,9 @@ The important defaults are deliberately conservative:
 - The stuck detector is disabled by default and uses 120 minutes when enabled.
 - Time-of-day context is enabled in 60-minute buckets (configurable per source); weekday context is optional.
 
-Configured changes take effect after the adapter restarts. Duplicate source IDs are ignored after the first enabled row. Missing configured objects remain subscribed so they can be used once they appear, but the adapter logs a warning at startup.
+Configured changes take effect after the adapter restarts. Duplicate source IDs are ignored after the first enabled row. Missing configured objects remain subscribed so they can be used once they appear, but the adapter logs a warning at startup. Existing generated object IDs are preserved wherever ownership is known. In the rare case of an ID collision, the other source receives a deterministic suffix so its results and learning data remain separate. If an older colliding model cannot be attributed reliably to a source, its stored snapshot is retained under an `unassigned_*` key rather than used for the wrong source. The affected source learns again from valid data.
+
+Only acknowledged numerical values with good ioBroker state quality (`q=0`, or no quality field for legacy data) are used for live learning and forecasts. A deleted, invalid, or explicitly bad-quality source value makes its current evaluation unavailable and clears the active anomaly without discarding the historical model. Unacknowledged live commands do not overwrite the last confirmed measurement. Context states follow the same acknowledgement and quality checks; a missing or invalid context falls back to the ordinary baseline. Historical records with explicit invalid acknowledgement or quality are also excluded.
 
 When a source row is removed from the configuration and the adapter restarts, its generated subtree under `anomaly-detection.0.sources` and its persisted model are removed. The cleanup uses the generated device's stored original source ID and deletes only the exact generated subtree; temporarily unavailable sources that remain configured are retained.
 
@@ -300,6 +302,12 @@ The default training period is 30 days (minimum 7) with at most 1,000 imported s
 
 An imported, compatible model is reused after restart. Changing the history provider, training period or sample limit triggers a new import. The runtime validates the selected provider and its enabled history configuration again before every import. Invalid legacy values such as `0` are rejected immediately and are never sent a `getHistory` request. To explicitly discard and retrain the anomaly model, set `sources.<sanitized-source-id>.retrain` to `true`; the adapter resets it to `false` with `ack=true`. A complete predictive model is intentionally retained by this command and is rebuilt only when its history model or training basis needs bootstrap. If history import fails or returns too little usable data, the source remains usable and continues with live learning. The states `analysis.bootstrapStatus`, `analysis.status`, and `analysis.sampleCount` show the import outcome.
 
+If **Start monitoring after history import** is disabled, a successfully imported source stays in learning mode without producing anomaly alerts. Valid live observations continue to train the model. Enable the option and restart the adapter to resume monitoring. An unsuccessful import continues with live learning.
+
+## Admin system health
+
+On compatible ioBroker Admin versions, the adapter reports `configuredSourceMissing` for an enabled configured source whose state has been missing continuously for at least 60 seconds. Check that the selected object still exists and that its owning adapter provides a state value. The warning clears when the state returns; disabled sources, pending commands, invalid-quality values and brief interruptions do not generate this finding. The adapter does not report statistical anomalies as system-health faults.
+
 ## Resulting objects
 
 For each source, the adapter creates a safe deterministic object ID under:
@@ -361,9 +369,11 @@ If you find this adapter useful, you can support its development with a donation
 </a>
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 0.6.0 (2026-12-23)
 
-- (Voodoo2man) Updated Admin dependencies.
+- (Voodoo2man) Updated and hardened adapter and Admin dependencies, corrected source and context evaluation, and improved model integrity and monitoring.
+- (Voodoo2man) Added system-health reporting for persistently unavailable configured sources.
+- (Voodoo2man) Stabilized integration checks for asynchronously published evaluation states.
 
 ### 0.5.1 (2026-10-26)
 
@@ -389,10 +399,6 @@ If you find this adapter useful, you can support its development with a donation
 ### 0.4.4 (2026-10-07)
 
 - Complete all common news translations and document the legacy changelog.
-
-### 0.4.3 (2026-10-07)
-
-- Respect the ioBroker system language when selecting the admin-tab language.
 
 ## License
 

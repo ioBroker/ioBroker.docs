@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.hannah/README.md
 title: ioBroker.hannah
-hash: HqDS0Y/zCb1zlBV1IlhxoNDIo6KwMrRPI96etnk6goA=
+hash: 902Si/tApfvJoj28T/vAnwRiiDebwb6cnUEwq109aSE=
 ---
 ![Logo](../../../en/adapterref/iobroker.hannah/admin/hannah.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.hannah.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.hannah.svg)
-![Test und Freigabe](https://github.com/NurPech/ioBroker.hannah/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/NurPech/ioBroker.hannah/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.hannah
 
@@ -25,7 +25,7 @@ Dieser Adapter ersetzt die bisherige MQTT-basierte Integration und beseitigt die
 - **Geräteerkennung** über ioBroker-Enumerationen (Räume × Funktionen) mit konfigurierbaren Filtern
 - **Zusätzliche Staatenpräfixe** – Abonnieren Sie beliebige zusätzliche Staatenbäume (z. B. Fahrzeugortung, Wetteradapter)
 - **Momentaufnahme beim Verbindungsaufbau** – die aktuellen Statuswerte werden unmittelbar nach der Verbindungsherstellung an Hannah übertragen und ersetzen die von MQTT gespeicherten Nachrichten.
-- **Bewohnerpräsenz** – Weiterleitung von Anwesenheitsstatusänderungen vom Bewohneradapter
+- **Präsenz von Bewohnern** (optional) - verknüpft die Präsenz mit dem Residents-Adapter, sofern dieser installiert ist
 - **Textbefehle** — schreiben an `hannah.<instance>.textCommand` um Textanfragen an Hannah zu senden
 - **SetState** – Hannah kann ioBroker-Zustände direkt über denselben gRPC-Kanal festlegen.
 - **Benachrichtigungen** – Nachrichten an Hannah weiterleiten über `sendTo` oder der native ioBroker Notification Manager; LLM-Neuformulierung für Systemmeldungen, direkte TTS für `sendDirect`
@@ -70,6 +70,8 @@ Weitere Informationen zur Raum-/Funktionszuordnung und zur Strukturierung von Ge
 | Feld                     | Beschreibung                                                    |
 | ------------------------ | --------------------------------------------------------------- |
 | Residents-Adapterinstanz | Instanznummer des Residents-Adapters zur Anwesenheitsverfolgung |
+
+Der Residents-Adapter ist optional. Ohne ihn gibt es keine Verknüpfung der Präsenz, und Hannah-Benutzer können nicht mit Bewohnern verknüpft werden. Hannah Core übernimmt die Präsenzerkennung dann eigenständig, was eine Core-Version voraussetzt, die dies unterstützt. Wenn Sie den Residents-Adapter später installieren, starten Sie diesen Adapter neu.
 
 ### Benutzerdefinierte Einstellungen eines Zustands
 
@@ -140,6 +142,13 @@ Der Adapter erwartet `HannahService.AgentConnect` Die Verfügbarkeit auf dem kon
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.11.0 (2026-12-23)
+- Added: every satellite and every room has a state `unreachable` with the role `indicator.maintenance.unreach`, the inverse of `online` or `anyOnline`, so that visualisations and `iot` detect the status. `online` and `anyOnline` stay as they are.
+- Changed: the Residents adapter is no longer required. If the configured instance exists, presence coupling works as before. Without it the adapter runs without presence coupling and linking of Hannah users to residents, Hannah Core then handles presence on its own (needs a Core version that supports this).
+
+### 1.10.1 (2026-11-29)
+- Fixed: the NVS dialog and the flash dialog of the Satellite Manager showed the encrypted values for the WiFi password, the MQTT password and the OTA, asset and NVS tokens instead of the plain text. Writing them as they were put the encrypted string on the satellite: it did not join the WiFi and the asset server answered 401. The Satellite Manager now decrypts the Satellite Defaults like the settings page does. Values that were entered before the fields were encrypted still work.
+
 ### 1.10.0 (2026-11-21)
 - Added: the WiFi password fields of the flash dialog, the NVS dialog and the Satellite Defaults tab have a show/hide button, and they warn when the password starts or ends with a space or another whitespace character, a typical leftover of copy and paste from a router page. The value is not changed and writing is not blocked, a WiFi password may contain spaces. Before, a stray space was invisible and the satellite just never joined the WiFi.
 - Added: a "Reflash" button on every satellite in the Satellite Manager, next to "Configure" and "NVS". It writes the firmware from the Firmware Source URL onto the satellite over the USB cable (WebSerial) and leaves the settings alone: WiFi, MQTT, OTA and asset settings, the name and the room stay as they are, there is no new pairing seed and the satellite stays registered as it was. Use it when OTA cannot help, for example a satellite that crashes before an update arrives. Before, only "Flash new satellite" could put firmware on a satellite, and it needed all settings again.

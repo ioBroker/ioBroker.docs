@@ -338,9 +338,61 @@ log(a.events);
 |----------------------------------------------------------------------------|-----------------------------------------------------------------------------|
 | "What did it look like at 20:00?", a state of the house for a vis          | `getSnapshot`                                                               |
 | "What happened, and who did it?", a log, questions to an AI                | `getEvents`                                                                 |
+| "When did the washing machine run, and what did it cost?"                  | `getRuns` ([Runs](#runs-when-did-what-run-and-what-did-it-cost))            |
 | a timeline, an overview of the activity                                    | `getTimeline`                                                               |
 | the course of one value for a chart, aggregated values                     | `getHistory`                                                                |
 | play the past **into states** (a vis without a script of its own)          | `replay.time` / `replay.speed` / `replay.active` with the mirror states     |
+
+## Runs: when did what run, and what did it cost?
+
+A run is the time from switching on to switching off: a cycle of the washing machine, a light that was
+on, a window that was open. The page **Runs** of the admin tab **Recorder** lists device, start, end, duration,
+energy and costs, with sums:
+
+- period: today, yesterday, 7 or 30 days, this or last month, this year or any days
+- filter by one or several **functions**, **rooms** and devices
+- grouped by function, room, device or day, or as a plain list
+- the shares of the functions, rooms or devices in energy, costs or duration as a donut; a click opens the group
+
+**Which devices?** All recorded devices with a room or a function. A device with a power measurement runs while it
+needs more than *Running from* (10 W). A pause shorter than *Over after* (15 minutes) belongs to the run, so a
+washing machine that soaks stays one run; the end is the beginning of the last pause. Lights, windows, doors and
+devices without a measurement run while they are on or open. Solar systems, batteries and the grid are left out.
+A device that runs for days is split at midnight.
+
+**Devices without a meter of their own** come from [powerprint](https://github.com/ioBroker/ioBroker.powerprint), if it is
+installed: it recognizes them in the power of the whole house. Every device confirmed there is taken over with its past
+runs, also without a room or a function; assign these to the device object `powerprint.0.devices.<name>` to group it.
+Its energy is an estimate, marked with "≈". Name every device with its own meter as a metered consumer in
+powerprint, otherwise it can appear twice. This can be switched off in the settings.
+
+**Energy** comes from the energy counter of the device if it fits to the power, otherwise from the power. **Costs**
+need a price per kWh in the settings: a fixed one, or a state for changing prices (`ct/kWh` is recognized).
+
+The settings are in the tab **Runs** of the instance, with exceptions for single devices (another power, another
+pause, ignore). At the first start the runs of the recorded period are computed from the recording. They are marked
+with "≈": if the power is recorded as 5 minute values, times are only exact to about 5 minutes. Afterwards every
+value counts. The runs are kept for good, also when the recording of that time is deleted.
+
+**Messages** for scripts, vis and AI agents:
+
+```js
+const { runs, total, groups } = await sendToAsync('recorder.0', 'getRuns', {
+    start: '2026-12-01T00:00',            // default: the last 24 hours
+    end: '2026-12-31T23:59',
+    room: ['Bathroom', 'Kitchen'],        // also func, category and device
+    groupBy: 'device',                    // room, func, device, category or day
+});
+// runs:   [{ device, name, room, func, category, start, end, duration, energy, cost, maxPower }], newest first
+// total:  { count, running, duration, energy, cost }
+// groups: [{ key, name, count, running, duration, energy, cost }]
+```
+
+Durations are in ms, energies in kWh. `end: null` is a device that still runs, `energy: null` one without a
+measurement, `cost: null` a run without a known price. A run belongs to the period in which it started. `limit` (1000)
+restricts only `runs`; the sums count all of them. A device in two rooms counts in both groups, but once in `total`.
+`estimated: true` marks a run from powerprint.
+`getRunDevices` lists the devices, `rebuildRuns` computes the recorded period anew.
 
 ## Presence simulation
 
@@ -426,7 +478,7 @@ answer the user (names and rooms instead of IDs, filters instead of the whole ho
 | Charts and scripts   | `getHistory` with the same options and aggregation (`@iobroker/aggregate`); echarts after 6.3.0 lists all recorded states, the admin object browser only states with an entry in `common.custom` | admin object browser, echarts, scripts                                                    |
 | Writing              | read only: no `storeState`, no changing or deleting of values; `q` is not stored                                                                                                                 | `storeState`, changing and deleting values (depending on the adapter)                     |
 | Database             | SQLite files in the data directory of the instance, one per week; no server                                                                                                                      | `history`: JSON files; `sql`: a database server or SQLite; `influxdb`: an InfluxDB server |
-| On top               | time machine, presence simulation, anomaly detection                                                                                                                                             | -                                                                                         |
+| On top               | time machine, runs with costs, presence simulation, anomaly detection                                                                                                                            | -                                                                                         |
 
 The recorder runs alongside them. Long-term archives in raw resolution remain the job of
 `influxdb` and `sql`.
@@ -436,6 +488,7 @@ The recorder runs alongside them. Long-term archives in raw resolution remain th
 SQLite in the data directory of the instance (`iobroker-data/recorder.0/`):
 
 - `meta.sqlite`: master data of the recorded states, sources, statistics
+- `runs.sqlite`: the runs of the devices, kept for good
 - `ev-YYYY-Www.sqlite`: events and keyframes of one ISO week (UTC)
 
 Changes are collected in memory and written in one transaction every 30 seconds (WAL mode), which
@@ -448,6 +501,13 @@ Requires Node.js 22.19 or newer (`node:sqlite`, no native module).
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Presence sensors are detected as devices (device type `presence`) and belong to the category "Motion and presence"
+
+### 0.4.0 (2026-12-25)
+* (GermanBluefox) Added the runs: when which device was on, for how long, and what energy and money it needed, as a list in the admin tab, filtered by several rooms, functions and devices and grouped by function, room, device or day, with a donut of the shares; also for the devices that powerprint recognizes; messages `getRuns`, `getRunDevices` and `rebuildRuns`
+* (GermanBluefox) Updated packages
+
 ### 0.3.6 (2026-12-21)
 * (GermanBluefox) An include pattern with the full ID also records duplicates (a temperature in °F next to the one in °C, the target of an alias); before, they were left out if the automatic selection found them too. With a wildcard (`shelly.0.*`) duplicates are always left out
 
@@ -460,9 +520,6 @@ Requires Node.js 22.19 or newer (`node:sqlite`, no native module).
 ### 0.3.3 (2026-12-12)
 * (GermanBluefox) The admin tab "Time machine" is called "Recorder", so that it is clear which adapter it belongs to
 * (GermanBluefox) Mirror states with settings of other adapters (`common.custom`, e.g. history) are not deleted anymore; a warning lists them
-
-### 0.3.2 (2026-11-26)
-* (GermanBluefox) Fixed the translations of the news of 0.3.1 (some were cut off); added `.vscode/settings.json` with the JSON schemas of io-package.json and the admin pages
 
 ## License
 The MIT License (MIT)

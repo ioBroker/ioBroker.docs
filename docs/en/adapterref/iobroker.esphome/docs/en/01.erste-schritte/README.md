@@ -20,6 +20,7 @@ Installing ESPHome and connecting the first device.
 ## [How do I add my first ESPHome device?](/#/docs/adapterref/iobroker.esphome/docs/en/01.erste-schritte/03.erstes-geraet.md)
 
 - [How do I add an ESPHome device in the adapter?](/#/docs/adapterref/iobroker.esphome/docs/en/01.erste-schritte/03.erstes-geraet.md#add-esphome-device-adapter)
+- [What does a complete ESPHome device configuration look like?](/#/docs/adapterref/iobroker.esphome/docs/en/01.erste-schritte/03.erstes-geraet.md#example-device-yaml)
 - [Where do I enter the API password and does it still work with ESPHome 2026.1?](/#/docs/adapterref/iobroker.esphome/docs/en/01.erste-schritte/03.erstes-geraet.md#api-password-still-work-esphome)
 - [Why is my encryption key not accepted?](/#/docs/adapterref/iobroker.esphome/docs/en/01.erste-schritte/03.erstes-geraet.md#encryption-key-not-accepted)
 - [Why are no datapoints shown in the object tree although the device runs?](/#/docs/adapterref/iobroker.esphome/docs/en/01.erste-schritte/03.erstes-geraet.md#no-datapoints-shown-object-tree)

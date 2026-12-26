@@ -420,6 +420,17 @@ setState('iot.0.app.message', JSON.stringify({
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Presence sensors (device type `presence`, role `sensor.presence`) are offered to Alexa and Alisa as motion sensors
+
+### 7.2.3 (2026-12-23)
+- (@GermanBluefox) Fixed: the channel `smart` was missing, which the health check of admin reported
+- (@GermanBluefox) Updated packages
+
+### 7.2.2 (2026-12-23)
+- (@GermanBluefox) The state `text2command.0.text` is no longer reported to admin as used when text2command is not installed
+- (@GermanBluefox) text2command set to disabled is no longer reported as usage of `text2command._.text` (#1323)
+
 ### 7.2.1 (2026-12-18)
 - (@GermanBluefox) The adapter does not crash anymore if the DNS name of the cloud cannot be resolved during an internet outage (#1325)
 
@@ -429,14 +440,6 @@ setState('iot.0.app.message', JSON.stringify({
 
 ### 7.1.13 (2026-12-13)
 - (@GermanBluefox) Alisa: fixed discovery failing when one object produced several devices with the same id (#1321)
-
-### 7.1.12 (2026-12-11)
-- (@GermanBluefox) The selected tab in the settings is visible again with the modern light theme of admin
-- (@GermanBluefox) Updated packages
-- (@GermanBluefox) admin shows which states Alexa, Google Home and Alice use (message `getStateUsages`)
-
-### 7.1.11 (2026-12-02)
-- (@GermanBluefox) A license that has ended is not reported as "about to expire" anymore, but as expired
 
 ## License
 

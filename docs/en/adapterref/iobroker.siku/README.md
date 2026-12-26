@@ -62,6 +62,32 @@ The current repository state targets a feature-complete **public beta** for loca
   - filter replacement indication
   - last discovery / last poll / last time check
 
+### Weekly schedule
+
+The adapter refreshes the week only when the device returns all 28 periods exactly once with valid
+speeds (0–3), hours (0–23) and minutes (0–59). Otherwise the last complete schedule and
+`diagnostics.lastScheduleRead` stay unchanged, and the next poll retries the refresh.
+
+Before each edit the adapter reads the period alone, then with a second period chosen for
+the field being edited. If they disagree, it requests three periods and requires the last
+two readings to match. The final request includes the entire target day and one period from
+each other weekday. Those six extra selectors change with each confirmation on that device,
+so a delayed reply to an earlier edit cannot pass just because it has the same size. All ten
+selectors must match, in any order. Only the target period is used, and all six of its bytes
+must agree across three differently sized responses. Only the edited byte is replaced.
+No ioBroker defaults, pending edits or cached values supply the other bytes.
+
+The last verified week or exact write echo can veto an edit, never authorize one. If the
+readings conflict with each other or that reference, the adapter **cancels the edit** and
+tries to reload the week. A consistent external change can become the new reference for the
+next command. Check the refreshed schedule and submit a new edit if needed.
+
+Each write is sent once. A missing or invalid echo leaves the outcome uncertain, even if the
+device applied the change. The adapter never replays the command. The selector sequence
+repeats after 4,096 confirmations per device and starts at a random position after restart.
+It is not a transaction ID. Field updates are not atomic, so avoid simultaneous edits from
+other apps.
+
 ## Device references
 
 The adapter is built for the SIKU RV V2 family such as **SIKU RV 50 W Pro WiFi V2**, compatible units from the **Oxxify smart** series and related devices in the same protocol family.
@@ -136,6 +162,15 @@ guard for configuration handling, not a security boundary against malicious code
 
 <!-- Release script placeholder for the next version. Keep this heading at the start of a line. -->
 ### **WORK IN PROGRESS**
+
+### 0.2.5 (2026-12-26)
+
+- Synchronize the clock at dispatch time and verify uncertain replies without repeating writes.
+- Update dependencies and restore clean dependency audits.
+- Ignore control, reset and weekly schedule commands for disabled devices.
+- Prevent older poll and schedule read-back results from overwriting newly confirmed changes.
+- Reject incomplete or invalid weekly schedules and read the current period before changing a single field.
+- Cancel conflicting schedule edits instead of overwriting confirmed changes with delayed replies.
 
 ### 0.2.4 (2026-09-29)
 

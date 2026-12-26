@@ -189,6 +189,9 @@ Tests are located in the `test/` directory and use ts-node for direct TypeScript
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Improved the performance of the controller tab with many devices
+
 ### 1.4.2 (2026-12-22)
 * (@Apollon77) Controller: Added the speed level (percent) and airflow direction of the fan of room air conditioners. SPEED now offers only the fan steps the air conditioner supports
 * (@GermanBluefox) The selected tab in the instance settings is visible again with the modern light theme of admin

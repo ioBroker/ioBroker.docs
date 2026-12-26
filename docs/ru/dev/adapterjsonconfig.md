@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/dev/adapterjsonconfig.md
 title: Настройка ioBroker в формате JSON: руководство для начинающих
-hash: D0rrGL0TwDjBvq+RR+OJYbVwlT1VJB0k3hQYIk4mgfs=
+hash: 7rsqoZ51KOGXgj9D2h7ROAbAfANOyRZFUscRDPiM0BM=
 ---
 # Конфигурация ioBroker в формате JSON: руководство для начинающих
 
@@ -598,6 +598,8 @@ ID объекта: отображать его с именем, цветом и 
 | `customFilter` | \[необязательно] Не может использоваться вместе с настройками `types`. Это объект, а не строка JSON.                                                                                                                                                                                                                  |
 | `filterFunc`   | \[необязательно] Не может использоваться вместе с настройками `types`. Это функция, которая будет вызываться для каждого объекта и должна возвращать true или false. Пример: `obj.common.type === 'number'`                                                                                                           |
 | `fillOnSelect` | \[необязательно] Заполнять другие поля конфигурации при выборе ID объекта. Формат: `pathInObject1=>attr1,pathInObject2=>attr2(X)`. Добавьте `(X)`, чтобы перезаписать непустые поля. Пример: `common.name=>name,common.color=>color(X)` заполняет поле `name` именем объекта и перезаписывает `color` цветом объекта. |
+| `showValue`    | \[необязательно] Показывать под полем текущее значение выбранного состояния вместе с его единицей измерения. Значение подсвечивается зелёным, если оно растёт, и красным, если падает, как и в браузере объектов. Работает и в столбцах `table`.                                                                      |
+| `digits`       | \[необязательно] Количество знаков после запятой для значения. Используется только с `showValue`.                                                                                                                                                                                                                     |
 
 #### Примеры для `customFilter`
 
@@ -1977,8 +1979,9 @@ onMessage = (obj: ioBroker.Message): void => {
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 10.1.28 (2026-12-23)
 - (@GermanBluefox) Schema: `instance` no longer requires `adapter`, so `adapters` alone is valid
+- (@GermanBluefox) `objectId`: the new option `showValue` shows the live value of the selected state with its unit under the field, green if it rises and red if it falls; `digits` sets the number of decimal places
 
 ### 10.1.27 (2026-11-28)
 - (@GermanBluefox) `accordion`: the new option `titleCheckbox` shows a checkbox item (e.g. "enabled") in the header of every section, so it can be switched without opening the section

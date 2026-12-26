@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.go-e-charger/README.md
 title: ioBroker.go-eCharger
-hash: qE8kxrsy0Qz/11LYylP6hm6uY+1C+rAUXEjaW1tFWT4=
+hash: F+Qh2RGJfF7gUN4jFqlLOJv4qSCnljZb4Q0rz9Qhn4k=
 ---
 ![Logo](../../../en/adapterref/iobroker.go-e-charger/admin/go-eCharger.png)
 
@@ -97,7 +97,7 @@ Die Konfigurationsseite des ChargeManagers ist in drei Blöcke gegliedert, die d
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Überschusseingang**   | **Überschussquelle**; für _PV-Erzeugung und Hausverbrauch_: Objekte für die Solarleistung und den Hausverbrauch, jeweils mit ihrer Option Negieren, _Ladestationsverbrauch ist enthalten_ und die optionale **Einspeisegrenze**; für _Netzzähler_ oder bei aktivierter Einspeisegrenze: Objekt für die Netzleistung mit Negieren, Nur Ack-Werte und maximalem Alter \[s]; bei aktiver Einspeisegrenze außerdem Importschwelle \[W], Importdauer \[min] und Entspannungsrate \[W/min] |
 | **Heimspeicher**        | **Heimspeicher-Modus**; sofern nicht _Deaktiviert_: SoC-Objekt, SoC-Hysterese \[%] und maximales SoC-Alter \[s]; im Modus _Batterie-Priorität_ zusätzlich bis zu maximaler Batterie-Bonus \[W]                                                                                                                                                                                                                                                                                       |
-| **Überschusssteuerung** | Netzreserveleistung \[W] und minimaler ChargeManager-Strom \[A]                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| **Überschusssteuerung** | Netzreserveleistung \[W], minimaler ChargeManager-Strom \[A] und die optionale **gelernte Ladeleistung**                                                                                                                                                                                                                                                                                                                                                                             |
 
 Wählen Sie im ersten Block die **Überschussquelle** aus und konfigurieren Sie anschließend die Objekt-IDs der folgenden Zustände:
 
@@ -175,9 +175,9 @@ available power =
 target current = floor(available power / 230 V / active phases)
 ```
 
-Bei _PV-Erzeugung und Hausverbrauch_ kann die optionale Versorgungsgrenze die berechnete verfügbare Leistung begrenzen (siehe [Versorgungsgrenze](#supply-limit)).
+Bei _PV-Erzeugung und Hausverbrauch_ kann die optionale Versorgungsgrenze die berechnete verfügbare Leistung begrenzen (siehe [Versorgungsgrenze](#supply-limit)). Ist die gelernte Ladeleistung aktiviert, ist der Sollstrom der höchste Strom, dessen gelernte Leistung in die verfügbare Leistung passt (siehe [Gelernte Ladeleistung](#learned-charging-power)).
 
-Sechs Einstellungen auf der Konfigurationsseite von ChargeManager beeinflussen diese Berechnung:
+Sieben Einstellungen auf der ChargeManager-Konfigurationsseite beeinflussen diese Berechnung:
 
 - **Heimbatteriemodus** (Standardeinstellung: _Batteriepriorität_ ) – wie die Heimbatterie berücksichtigt wird:
   - _Deaktiviert_ – es wird keine Heimbatterie verwendet. Es muss kein SoC-Status konfiguriert werden, und dem Fahrzeug wird keine Batterieleistung zugewiesen.
@@ -188,12 +188,23 @@ Sechs Einstellungen auf der Konfigurationsseite von ChargeManager beeinflussen d
 - **Netzreserveleistung** \[W] (Standard 100) – Leistung, die im Stromnetz freigehalten wird, anstatt dem Fahrzeug zugewiesen zu werden. Erhöhen Sie diesen Wert, um mehr Sicherheitsreserve zu gewährleisten; stellen Sie ihn auf ein. `0` den gesamten Überschuss dem Auto übergeben.
 - **Maximaler Batteriebonus** \[W] (Standardwert 2000) – wie viel zusätzliche Leistung über den reinen Solarstromüberschuss hinaus entnommen werden kann, solange sich der Hausspeicher über seinem Mindestladezustand befindet. Der Bonus beträgt `0` Wenn der Akku genau den minimalen Ladezustand (SoC) erreicht hat und dieser linear bis zum Maximum ansteigt, je näher der Akku 100 % kommt, ermöglicht ein vollerer Akku ein schnelleres Laden des Autos. Stellen Sie es so ein: `0` Das Fahrzeug wird ausschließlich mit dem gemessenen Solarstromüberschuss geladen, ohne dass die Heimbatterie jemals in das Auto entladen wird.
 - **Minimaler Ladestrom des ChargeManagers** \[A] (Standardwert 6) – der Überschussladestrom, unterhalb dessen das Ladegerät nach kurzer Verzögerung abgeschaltet wird. Dies gilt nur für das Laden von PV-Überschussstrom.
+- **Die Ladeleistung des Fahrzeugs pro Ladestrom lernen** (Standard: aus) - siehe [Gelernte Ladeleistung](#learned-charging-power) unten.
 
 Der **maximale Ladestrom pro Wallbox** \[A] (Standard 16, bis 32) wird auf der **Standardeinstellungsseite** konfiguriert, nicht hier: Er ist die Obergrenze und der Standardwert für jede einzelne Wallbox und kein Einstellwert von ChargeManager. Er begrenzt den Strom, den der Adapter einer **einzelnen** Wallbox jemals zuweisen kann, und zwar in **sowohl** ChargeManager (PV-Überschuss) **als auch** ChargeNOW. Eine engere Grenze lässt sich in der Wallbox-Liste pro Box festlegen. Die Summe der Ströme aller Wallboxen wird davon getrennt durch den **maximalen Gesamtladestrom** begrenzt.
 
 > **⚠️ Setzen Sie den maximalen Ladestrom pro Wallbox nicht höher, als Ihre go-e-Charger-Hardware und der Stromkreis, der diese Wallbox versorgt, zulassen.** Die go-e-Charger-Modelle sind für unterschiedliche Maximalströme ausgelegt (z. B. 16 A oder 32 A). Die tatsächliche Grenze hängt außerdem von Ihrem Kabel, Stecker und Ihrer Verkabelung ab. Ein Wert oberhalb der Nennwerte von Hardware oder Stromkreis kann Schutzeinrichtungen auslösen oder Geräte beschädigen. Behalten Sie im Zweifel den Standardwert von 16 A bei.
 
 In den batterieschonenden Modi ist das Laden von Elektrofahrzeugen unten deaktiviert. `Settings.Setpoint_HomeBatSoC` Die Heimbatterie hat somit Priorität. Der Ladevorgang beginnt, sobald der interne Zielwert 10 A erreicht (oder der Mindeststrom, falls dieser höher eingestellt ist); anschließend wird der Ladestrom bis zum Erreichen des Mindeststroms kontinuierlich angepasst. Der berechnete Strom ist auf den konfigurierten Maximalwert begrenzt, und der interne Zielwert ändert sich um maximal 1 A pro Abfragezyklus, um plötzliche Änderungen zu vermeiden.
+
+#### Gelernte Ladeleistung
+
+Der Sollstrom geht davon aus, dass jedes Ampere 230 V pro Phase zieht. Manche Fahrzeuge nehmen den eingestellten Strom voll auf, aber bei niedrigem Strom mit einem geringen Leistungsfaktor, sodass sie deutlich weniger Leistung benötigen als angenommen: Ein Renault Zoe zieht auf drei Phasen bei 8 A 4,1 kW statt 5,5 kW, und der Regler hielt 8 A bei 6 kW Überschuss, während der Rest ins Netz ging. Mit **Die Ladeleistung des Fahrzeugs pro Ladestrom lernen** (Standard: aus) lernt ChargeManager, welche Leistung das angeschlossene Fahrzeug tatsächlich aufnimmt:
+
+- Während das Fahrzeug lädt, wird die gemessene Ladeleistung des an der Wallbox eingestellten Stroms je Phasenanzahl gelernt, sobald die Wallbox zweimal hintereinander denselben Strom meldet. Ein Messwert, bei dem das Fahrzeug weniger als 85 % des eingestellten Stroms aufnimmt, wird nicht gelernt: Dann lässt das Fahrzeug am Ende des Ladevorgangs nach, und das spiegelt nicht die Leistung dieses Stroms wider.
+- Der Sollstrom ist der höchste Strom, dessen gelernte Leistung in die verfügbare Leistung passt. Ein Strom, der noch nicht gelernt wurde, wird aus einem gelernten Wert abgeschätzt, der höchstens 2 A darüber liegt. Ohne einen solchen Wert wird mit mindestens 230 V pro Phase gerechnet, weil der Leistungsfaktor mit steigendem Strom zunehmen kann.
+- Die nächsthöhere Stufe wird gesetzt, sobald ihre gelernte Leistung passt. Eine Stufe, die noch nicht gelernt wurde, wartet weiterhin, bis der Sollstrom 2 A höher liegt, wie ohne Lernen. Der Weg nach unten bleibt unverändert.
+- Die gelernten Werte gehören zum Fahrzeug: Sie werden vergessen, wenn das Fahrzeug abgesteckt wird, wenn ChargeManager die Wallbox übernimmt und wenn der Adapter neu startet. Das Debug-Log zeigt sie in der ChargeManager-Zeile jeder Wallbox an.
+- Das automatische Umschalten zwischen einer und drei Phasen rechnet weiterhin mit 230 V pro Phase.
 
 #### Mehrere Wandkästen an einem PV-Überschuss
 
@@ -328,6 +339,11 @@ Kommen Sie vom Adapter [ioBroker.go-e](https://github.com/MK-2001/ioBroker.go-e)
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (HombachC) run adapter tests on Ubuntu and Windows only (removed macOS from the GitHub Actions test matrix)
+- (typhosj) ChargeManager: optional learned charging power (off by default). It learns the power the connected vehicle draws at each charging current and picks the current by that power instead of 230 V per phase, for vehicles with a low power factor at low current - a Renault Zoe held at 8 A drew 4.1 kW instead of 5.5 kW while the rest of the surplus went to the grid (#931)
+
 ### 1.13.1 (2026-12-21)
 
 - (HombachC) less HTTP traffic and CPU load: gen 3+ chargers with HTTP API v2 enabled are now polled in a single `/api/status` request per cycle instead of polling both API v1 (`/status`) and API v2 (`/api/status`), while preserving automatic API v1 fallback for gen 1/2 or when API v2 is disabled

@@ -32,7 +32,7 @@ Storage and use are handled by an interface contained with the [core ioBroker co
 
 Two methods of challenge verification are implemented, and at least one should be enabled on the configuration page.
 
-Note that wildcard certificate orders can only be validated using the DNS-01 challenge.
+Note that wildcard certificate orders can only be validated using the DNS-01 challenge. The settings show a warning if a collection contains a wildcard domain and DNS-01 is not active, and the adapter does not place such an order.
 
 #### HTTP-01
 
@@ -120,6 +120,18 @@ Various DNS-01 challenge plugins are implemented for popular domain hosting plat
 
 For Hostinger, create an API token in hPanel under API and enter it in the DNS-01 token field.
 
+##### DNS alias
+
+If the DNS provider of your domain is not supported, the challenge can be answered by another domain that is hosted at a supported provider, e.g. deSEC or DuckDNS:
+
+1. At the provider of your domain, create a CNAME record once for every domain of the certificate: `_acme-challenge.example.com` → `_acme-challenge.alias.example.net`. A wildcard uses the same record as its base domain.
+2. Select the provider of the alias domain as DNS-01 challenge module and enter its credentials.
+3. Enter `alias.example.net` as **DNS-01 alias domain**.
+
+The adapter then creates all DNS-01 records below the alias domain, for all collections of the instance. If the CNAME is missing or points to another name, a warning is logged.
+
+DuckDNS stores only one TXT value per domain. An alias at DuckDNS is therefore only suitable for collections with a single domain and not for a domain together with its wildcard.
+
 #### References
 
 See [AMCS.js](https://www.npmjs.com/package/acme) for more details.
@@ -130,6 +142,19 @@ See [AMCS.js](https://www.npmjs.com/package/acme) for more details.
 -->
 
 ## Changelog
+### 5.3.1 (2026-12-24)
+- (@GermanBluefox) Fixed: after switching between staging and production no certificate could be ordered, because the account of the other server was still used; a new account is now registered automatically (#438)
+
+### 5.3.0 (2026-12-24)
+- (@GermanBluefox) Added a DNS alias for DNS-01 challenges: domains at an unsupported DNS provider can be validated by a CNAME to a domain at a supported one (#400)
+- (@GermanBluefox) The settings warn if a wildcard domain is configured without DNS-01, and such an order is no longer placed (#16)
+- (@GermanBluefox) A collection without a common name is reported clearly instead of failing with an unrelated error (#59)
+- (@GermanBluefox) Added missing translations in the settings
+- (@GermanBluefox) The Status tab now also lists configured collections that have no certificate yet, shows the time and errors of the last run and warns when a certificate expires within 7 days
+- (@GermanBluefox) Fixed: expired collections were deleted even when they were still configured; now only collections that are no longer configured are removed
+- (@GermanBluefox) An error in one collection no longer stops the other collections from being renewed
+- (@GermanBluefox) Fixed the zone detection for subdomains with Hostinger DNS-01 (#438)
+
 ### 5.2.0 (2026-12-21)
 - (@GermanBluefox) Added DNS-01 support for Hostinger (#438)
 - (@GermanBluefox) Dependencies have been updated
@@ -150,14 +175,6 @@ See [AMCS.js](https://www.npmjs.com/package/acme) for more details.
 - (chris299) Added support for eDNS.de DNS-01 challenge
 - (chris299) Fixed certificate issuance failing against current Let's Encrypt with 409 / "Unhandled status '403'"
 - (chris299) Fixed certificate renewal failing with "Cannot read properties of undefined (reading '0')"
-
-### 4.0.3 (2026-08-03)
-- (@GermanBluefox) Migrated to admin 8
-- (@GermanBluefox) Adapter requires admin >= 8.0.0 now
-
-### 3.1.0 (2026-05-04)
-- (copilot) Adapter requires node.js >= 22 now
-- (mcm1957) Dependencies have been updated
 
 ## License
 

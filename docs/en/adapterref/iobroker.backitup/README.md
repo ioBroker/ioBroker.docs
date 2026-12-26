@@ -154,7 +154,7 @@ If you don't want to secure just one CCU, you can activate the "Securing multipl
 > A backup of the CCU can only be carried out with the user `Admin` of the CCU!
 
 #### openccu-lite
-For [openccu-lite](https://github.com/openccu-lite/openccu-lite) choose `openccu-lite` under "System" (in the table of several systems, per row). Instead of a user and password BackItUp then needs an API token with the scope `backup`, created in openccu-lite's web UI under System > Remote access > API tokens. The connection always uses HTTPS; for a self-signed certificate switch off "Allow only signed certificates".
+For [openccu-lite](https://openccu-lite.de/) choose `openccu-lite` under "System" (in the table of several systems, per row). Instead of a user and password BackItUp then needs an API token with the scope `backup`, created in openccu-lite's web UI under System > Remote access > API tokens. The connection always uses HTTPS; for a self-signed certificate switch off "Allow only signed certificates".
 
 openccu-lite first builds the backup on the system (on a large installation this can take a few minutes; BackItUp waits up to 30 minutes), then BackItUp downloads it. The file is the one openccu-lite's web UI downloads: a CCU compatible `.sbk`, or `.sbk.age` when backup encryption is switched on there. Schedule, storages, retention and notifications are the same as for the CCU backup.
 
@@ -484,6 +484,10 @@ In order to be able to use `ioBroker.backitup` in Docker to its full extent, som
 * history.ccuLastTime -> shows the last CCU backup
 * info.ccuNextTime -> shows the next execution time of the CCU backup
 * info.iobrokerNextTime -> shows the next execution time of the ioBroker backup
+* history.iobrokerLastTimestamp -> time of the last ioBroker backup as a number (milliseconds since 1970), also after a failed backup; 0 = no backup yet
+* history.ccuLastTimestamp -> time of the last CCU backup as a number (milliseconds since 1970), also after a failed backup; 0 = no backup yet
+* info.ccuNextTimestamp -> next execution time of the CCU backup as a number (milliseconds since 1970); 0 = no schedule
+* info.iobrokerNextTimestamp -> next execution time of the ioBroker backup as a number (milliseconds since 1970); 0 = no schedule
 * info.latestBackup -> shows as json the last backup determined at the start
 
 2. show backup history log in Vis
@@ -647,6 +651,16 @@ Here is a list of the problems that have occurred so far and their solutions, if
 ---
 
 ## Changelog
+### 5.0.5 (2026-12-25)
+* (simatec) Dependencies updated
+* (simatec) Fix Google Drive and OneDrive only reading the first page of large folders: old backups were not deleted and backups were missing in the restore list. The first run after the update may delete many old backups at once
+* (simatec) Fix the cleanup of old backups deleting files of other backups: "zigbee.1" also matched "zigbee.10", and own files like "iobroker-archive" were matched as well
+* (simatec) Warnings of js-controller about invalid optional JSON files are logged as warning instead of error during the ioBroker backup (#1607)
+* (simatec) Fix large uploads to OneDrive failing with error 409: the chunk size is now a multiple of 320 KiB as required by Microsoft
+* (simatec) Minimum Node.js version raised to 22.22.2, as required by @iobroker/js-controller-common 8
+* (simatec) Fix "Detect config" for MySQL and PostgreSQL saving an unusable password: it was encrypted twice. Please detect the configuration again or enter the password manually
+* (simatec) Added numeric timestamps for the last and the next backup: history.iobrokerLastTimestamp, history.ccuLastTimestamp, info.iobrokerNextTimestamp and info.ccuNextTimestamp
+
 ### 5.0.4 (2026-12-16)
 * (simatec) Fix Dropbox token refresh giving up after outage or restart
 * (simatec) Dependencies updated
@@ -674,23 +688,6 @@ Here is a list of the problems that have occurred so far and their solutions, if
 * (simatec) Tab: the restore console shows the result of restores without ioBroker restart
 * (simatec) Tab: the JSON file is checked before the BackItUp settings are loaded
 * (simatec) Tab: missing translations added
-
-### 5.0.0 (2026-11-08)
-* (simatec) many small Fixes
-* (simatec) Added InfluxDB Warning before Restore 
-* (simatec) Added Download from all Backups Types from Backup Tab
-* (simatec) Fix MySQL Backup
-* (simatec) Fix Webdav
-* (simatec) Fix Grafana Backup
-* (simatec) Tab History redesigned
-* (bluefox) Tab redesigned, new logo and adapter icon
-* (bluefox) Existing backups can be downloaded from the tab
-* (bluefox) Upload accepts plain ioBroker backups (`iobroker backup`), also renamed ones
-* (bluefox) A click on the status of the last backup opens the log of that run
-* (bluefox) Failed backup runs save their log too
-* (bluefox) Clear error message if the InfluxDB program (`influx`/`influxd`) is not installed
-* (bluefox) The Homematic tile is only shown if the CCU backup is enabled
-* (bluefox) Updated `@iobroker/gui-components` to 10.4.0
 
 ## License
 

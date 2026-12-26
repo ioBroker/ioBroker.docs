@@ -3,9 +3,11 @@ translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis-snapmaker-u1/README.md
 title: Snapmaker-U1-Widgets für VIS 1
-hash: ZfDMQzZbKCZ3jcZ/WQ5+T/TAwWMsCO6oR29gZbVnzo8=
+hash: fo9/pocgY1pQghDpYVVTKCE+PcKJpTxgohPGAxBK39c=
 ---
 # Виджеты Snapmaker-U1 для VIS 1
+
+Версия 0.0.24: Метаданные адаптера содержат семь последних записей журнала изменений.
 
 Версия 0.0.23: Предпросмотр редактора элемента управления печатью соответствует отображению во время работы; кнопки выровнены по центру.
 
@@ -84,6 +86,10 @@ VIS 1.5.6 или новее, js-controller 7.2.5 и адаптер Snapmaker U1 
 ## Changelog
 
 ### **WORK IN PROGRESS**
+
+### 0.0.24 (2026-12-25)
+
+- Keep only the seven most recent release notes in adapter metadata.
 
 ### 0.0.23 (2026-12-22)
 

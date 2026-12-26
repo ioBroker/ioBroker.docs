@@ -11,9 +11,9 @@ chapters: {"pages":{"de/adapterref/iobroker.denon/README.md":{"title":{"de":"ioB
 
 # ioBroker.denon – Denon/Marantz AV-Receiver
 
-Mit diesem Adapter steuerst du deinen Denon- oder Marantz-AV-Receiver aus ioBroker: ein- und ausschalten, Lautstärke,
-Eingang, Surround-Modus, Zone 2/3, Tuner und viele Klang- und Bildeinstellungen. Änderungen am Receiver (z. B. über die
-Fernbedienung) erscheinen sofort in ioBroker.
+Mit diesem Adapter steuerst du deinen AV-Receiver von [Denon](https://www.denon.com) oder [Marantz](https://www.marantz.com) aus
+ioBroker: ein- und ausschalten, Lautstärke, Eingang, Surround-Modus, Zone 2/3, Tuner und viele Klang- und
+Bildeinstellungen. Änderungen am Receiver (z. B. über die Fernbedienung) erscheinen sofort in ioBroker.
 
 ## Haftungsausschluss
 
@@ -56,6 +56,7 @@ Normalerweise muss nur die IP-Adresse eingetragen werden.
 | Einstellung | Bedeutung |
 |---|---|
 | IP-Adresse des Receivers | z. B. `192.168.1.50` (IPv6 und Hostname gehen auch). Solange die Instanz läuft, werden gefundene Receiver unter dem Feld angezeigt. Die Suche findet nur Geräte im selben Netz wie ioBroker, sonst die Adresse von Hand eintragen. |
+| Beim Wählen eines Eingangs einschalten | Standardmäßig aus. Wählst du einen Eingang, während der Receiver oder die Zone aus ist, wird zuerst eingeschaltet. Ohne diese Option ignorieren Receiver die Auswahl meistens. Achtung: Auch Skripte und Szenen, die nur den Eingang setzen, schalten den Receiver dann ein. |
 | Aktualisierungsintervall (ms) | Wie oft Werte gelesen werden, die der Receiver nicht selbst meldet (z. B. Sleep-Timer). Standard 7000 = alle 7 Sekunden |
 | Pause zwischen Befehlen (ms) | Nur erhöhen, wenn der Receiver Befehle verpasst. Standard 100, mindestens 50 |
 | Port | Immer 23. Nur für einen Seriell-Netzwerk-Wandler ändern |
@@ -81,6 +82,9 @@ Tipp: Im Router dem Receiver eine feste IP-Adresse geben, damit sich die Adresse
 
 **Der Receiver lässt sich nicht einschalten**
 * „Netzwerk-Strg.“ steht wahrscheinlich auf „Aus im Standby“. Auf „Immer ein“ stellen.
+
+**Bei ausgeschaltetem Receiver passiert beim Wählen eines Eingangs nichts**
+* Die meisten Receiver ignorieren das im Standby. In den Einstellungen „Beim Wählen eines Eingangs einschalten“ aktivieren, dann schaltet der Adapter den Receiver zuerst ein.
 
 **Ein Datenpunkt fehlt**
 * Der Adapter legt nur Datenpunkte an, auf die der Receiver antwortet. Fehlt einer, kann dein Modell diese Funktion nicht (z. B. Bass/Höhen in Zone 2 beim AVR-X2200W).
@@ -117,22 +121,27 @@ Version 2.0 ist mit einem Denon AVR-X2200W getestet. Tester haben sie erfolgreic
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 2.1.1 (2026-12-26)
+
+- (Schimi1983) values the receiver reports while it is switching on are shown immediately instead of up to 7 seconds later. With "Switch on when an input is selected" the input changes faster as well
+
+### 2.1.0 (2026-12-26)
+
+- (Schimi1983) new option "Switch on when an input is selected": if the receiver or the zone is off, it is switched on first (off by default)
+
+### 2.0.7 (2026-12-24)
+
+- (Schimi1983) commands that could not be carried out (invalid value, receiver not reachable, setting not available at the moment) are confirmed with the actual value instead of staying unconfirmed
+- (Schimi1983) `netAudio.loadPreset` and `netAudio.savePreset` are confirmed
+- (Schimi1983) multi zone amplifiers (POA-3012CI): selecting `NORMAL` from the list no longer switches the zone to bridged mode, inputs can be selected from the list, wrong values no longer stop the adapter
+- (Schimi1983) device search on the configuration page closes its network connections again
+- (Schimi1983) names of newly created states are available in all languages of ioBroker, existing names stay as they are
+
 ### 2.0.6 (2026-12-16)
 * (Schimi1983) Bluetooth can be selected as input (`main.input` = `BT`) on models that do not report it in their input list, e.g. AVR-X4300H
 
 ### 2.0.5 (2026-12-03)
 * (Schimi1983) configuration page: plain IP field, found receivers are shown below it; fixes the page freezing and not being saveable together with other changes
-
-### 2.0.4 (2026-11-24)
-* (Schimi1983) new states for the Bluetooth transmitter (headphones): `main.audio.bluetoothTransmitter`, `bluetoothOutput`, `bluetoothLevel`
-
-### 2.0.3 (2026-11-20)
-* (Schimi1983) README: hint to the HEOS adapter for playback and now playing on HEOS models
-* (Schimi1983) Marantz Cinema: new state `main.audio.autoLipSync`, `tuner.preset` shows `0` when no preset is selected (`TPANOFF`)
-
-### 2.0.2 (2026-11-19)
-* (Schimi1983) new settings from the Marantz Cinema protocols: M-DAX, IMAX Enhanced, DAC filter, illumination; Bass Sync
-* (Schimi1983) README shortened: list of all states and upgrade table moved to the docs folder
 
 Older changes can be found in CHANGELOG_OLD.md
 

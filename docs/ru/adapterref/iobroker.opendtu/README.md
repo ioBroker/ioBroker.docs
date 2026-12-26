@@ -3,11 +3,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.opendtu/README.md
 title: ioBroker.opendtu
-hash: XMFWeYopk+ZsMleTW8k4Q90jc21T+o3Hf4rRknjIIjI=
+hash: j2ZIXFEVW170GrIkxr3t5h7FMlKGud0meGhwaZWnqig=
 ---
 ![Логотип](../../../en/adapterref/iobroker.opendtu/admin/opendtu.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.opendtu.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.opendtu.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.opendtu.svg)
 ![Количество установок](https://iobroker.live/badges/opendtu-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/opendtu-stable.svg)
@@ -64,19 +64,21 @@ hash: XMFWeYopk+ZsMleTW8k4Q90jc21T+o3Hf4rRknjIIjI=
 
 Для каждого инвертора создается отдельная папка, названная в честь его серийного номера (рядом с ним отображается имя, которое вы ему присвоили в OpenDTU).
 
-| Объект                                | Значение                                                                  |
-| ------------------------------------- | ------------------------------------------------------------------------- |
-| `opendtu.0.total.power`               | Суммарная мощность всех инверторов (Вт)                                   |
-| `opendtu.0.total.yieldday`            | Производительность всех инверторов сегодня (Вт·ч)                         |
-| `opendtu.0.total.yieldtotal`          | Производительность всех инверторов с момента ввода в эксплуатацию (кВт·ч) |
-| `opendtu.0.<serial>.ac.phase_1.power` | Текущая мощность этого инвертора (Вт)                                     |
-| `opendtu.0.<serial>.yieldday`         | Производительность этого инвертора сегодня (Вт·ч)                         |
-| `opendtu.0.<serial>.yieldtotal`       | Производительность этого инвертора с момента ввода в эксплуатацию (кВт·ч) |
-| `opendtu.0.<serial>.dc.input_1.power` | Мощность солнечной панели на входе 1 (Вт)                                 |
-| `opendtu.0.<serial>.temperature`      | температура инвертора (°C)                                                |
-| `opendtu.0.<serial>.available`        | инвертор доступен –`false` ночью это нормально                            |
-| `opendtu.0.<serial>.producing`        | инвертор вырабатывает электроэнергию                                      |
-| `opendtu.0.dtu.available`             | Доступен сам OpenDTU.                                                     |
+| Объект                                | Значение                                                                           |
+| ------------------------------------- | ---------------------------------------------------------------------------------- |
+| `opendtu.0.total.power`               | Суммарная мощность всех инверторов (Вт)                                            |
+| `opendtu.0.total.yieldday`            | Производительность всех инверторов сегодня (Вт·ч)                                  |
+| `opendtu.0.total.yieldtotal`          | Производительность всех инверторов с момента ввода в эксплуатацию (кВт·ч)          |
+| `opendtu.0.<serial>.ac.phase_1.power` | Текущая мощность этого инвертора (Вт)                                              |
+| `opendtu.0.<serial>.yieldday`         | Производительность этого инвертора сегодня (Вт·ч)                                  |
+| `opendtu.0.<serial>.yieldtotal`       | Производительность этого инвертора с момента ввода в эксплуатацию (кВт·ч)          |
+| `opendtu.0.<serial>.dc.input_1.power` | Мощность солнечной панели на входе 1 (Вт)                                          |
+| `opendtu.0.<serial>.temperature`      | температура инвертора (°C)                                                         |
+| `opendtu.0.<serial>.available`        | инвертор доступен –`false` ночью это нормально                                     |
+| `opendtu.0.<serial>.unreach`          | инвертор недоступен (противоположность `available`) - `true` ночью - это нормально |
+| `opendtu.0.<serial>.producing`        | инвертор вырабатывает электроэнергию                                               |
+| `opendtu.0.dtu.available`             | Доступен сам OpenDTU.                                                              |
+| `opendtu.0.dtu.unreach`               | Сам OpenDTU недоступен                                                             |
 
 **Совет по статистике энергопотребления:** используйте `yieldtotal` Он только увеличивает значение и не подвержен влиянию перезапусков — идеально подходит для адаптеров, таких как _SourceAnalytix_ , или для ваших собственных диаграмм.
 
@@ -95,6 +97,7 @@ hash: XMFWeYopk+ZsMleTW8k4Q90jc21T+o3Hf4rRknjIIjI=
 - ⚠️ **Устойчивые** ограничения сохраняются в памяти инвертора, что допускает лишь ограниченное количество записей. Изменяйте их **редко** , например, один раз при настройке системы.
 - Действующее в настоящее время ограничение указано в `current_limit_relative` и `current_limit_absolute` После установки абсолютного предела обновление этого значения может занять до 4 минут.
 - `limit_set_status` показывает, принял ли инвертор последнее ограничение: `Pending` = отправлено, `Ok` = применено, `Failure` = еще не получено (OpenDTU пытается повторно самостоятельно).
+- Если установить ограничение не удалось (например, из-за некорректного числа, неверного пароля или недоступности OpenDTU), объект снова показывает текущее применённое ограничение. Причина указана в журнале ioBroker. Ограничения, записанные во время остановки адаптера, впоследствии не отправляются.
 
 Пример в JavaScript-скрипте – ограничение мощности инвертора до 300 Вт:
 
@@ -183,9 +186,16 @@ opendtu.0
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 4.2.0 (2026-12-26)
 - (Schimi1983) README: how to let the Discovery adapter find the OpenDTU (mDNS) [#422]
 - (Schimi1983) Translations of the settings page moved to the short file format, obsolete workflow file removed (repository checker #413)
+- (Schimi1983) A limit that could not be set (e.g. invalid number, wrong password, OpenDTU not reachable) no longer stays unconfirmed: the object shows the limit currently applied again. The same applies to limits written while the adapter was stopped
+- (GermanBluefox) Please note: `ack: true` on a limit no longer means that OpenDTU accepted it. Scripts that rely on this should compare the value or check `limit_set_status`
+- (Schimi1983) New states `unreach` for each inverter and for the OpenDTU (the opposite of `available`), so that ioBroker recognizes them as not reachable [#430]
+- (Schimi1983) Fixed: "Keep my own names of the objects" did not work for the folders of the inverters, inputs and phases
+- (Schimi1983) Fixed: after an adapter start `total.yieldtotal` and `total.yieldday` were too low until all inverters answered, if a serial number contains letters
+- (Schimi1983) Fixed: an address with port like `192.168.1.10:8080` did not work and caused an error in the log every minute
+- (Schimi1983) Role of `maxtemperature` corrected to `value.temperature.max`, so it is no longer mistaken for the current temperature
 
 ### 4.1.1 (2026-11-04)
 - (GermanBluefox) Fixed: a limit of 0 % that was not set by the adapter (e.g. in the OpenDTU web UI or via MQTT) was not shown
@@ -225,10 +235,6 @@ opendtu.0
 - (mattreim) Variable polling interval has been removed and polling intervals hev been increased.
 - (mattreim) Description has been translated into supported languages.
 - (mattreim) Admin-UI has been adapted for some display sizes.
-- (mcm1957) Dependencies have been updated.
-
-### 3.0.1 (2024-10-26)
-- (simatec) Admin-UI has been adapted for small displays.
 - (mcm1957) Dependencies have been updated.
 
 ## License

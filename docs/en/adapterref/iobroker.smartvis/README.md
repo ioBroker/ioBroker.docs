@@ -74,6 +74,11 @@ See [DEVELOPMENT.md](/#/docs/adapterref/iobroker.smartvis/DEVELOPMENT.md).
     ### **WORK IN PROGRESS**
 -->
 
+### 0.20.3 (2026-12-24)
+
+- (Exc3pt10n) eufy-next ≥ 0.10.0: readable (and German) labels for the new choices of the camera settings (night vision, notification type, livestream and recording quality); the power mode of battery cameras is offered where eufy-next lists its choices. Older versions work as before
+- (Exc3pt10n) Security: dependency `axios` updated (npm audit)
+
 ### 0.20.2 (2026-12-09)
 
 - (Exc3pt10n) Battery cameras of eufy-next show their signal strength also from `camera.wifiRssi` (the Wi-Fi signal cameras report; `link.rssi` is only reported by sensors, keypads and locks); negative values as dBm with strong/medium/weak, others as reported

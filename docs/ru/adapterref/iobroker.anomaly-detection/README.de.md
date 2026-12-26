@@ -4,9 +4,9 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.anomaly-detection/README.de.md
 title: ioBroker.anomaly-detection
-hash: 87V+cRRmwqVzO39M0FngsdX3cvMLuId1gFGC60WF01o=
+hash: u0l+whtSLgbsdY4pQ1U35ylpUlhz0jamYsDzgNTAXxU=
 ---
-![Версия NPM](https://img.shields.io/npm/v/iobroker.anomaly-detection.svg?color=blue)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.anomaly-detection.svg?color=blue)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.anomaly-detection.svg)
 
 <img src="admin/anomaly-detection.png" alt="Logo" width="400">
@@ -130,7 +130,9 @@ Die wichtigsten Standardwerte sind bewusst zurückhaltend:
 - Стандартный детектор деактивации и активации в течение 120 минут.
 - Der Tageszeitkontext Arbeitet Standardmäßig mit 60-Minuten-Bereichen; der Wochentagskontext не является обязательным.
 
-Не забудьте использовать новые адаптеры. Двойные идентификаторы Quell-ID будут игнорироваться. Чтобы сконфигурировать объект, необходимо автоматически настроить его; beim Запустите протокол предупреждения.
+Изменения вступают в силу после перезапуска адаптера. Повторяющиеся исходные идентификаторы игнорируются после первой активированной строки. Отсутствующие настроенные объекты остаются подписанными, чтобы их можно было позже использовать автоматически; при запуске записывается предупреждение. Существующие сгенерированные идентификаторы точек данных сохраняются при однозначном соответствии. При редком коллизии идентификаторов для дополнительного источника добавляется детерминированный суффикс; результаты и модели обучения остаются раздельными. Если старую конфликтующую модель невозможно надежно сопоставить с источником, сохраненный снимок сохраняется под ключом `unassigned_*`, а не используется для неправильного источника. Затронутый источник заново обучается на действительных данных.
+
+Для обучения и прогнозов используются только подтвержденные числовые измерения с хорошим качеством состояния ioBroker (`q=0` или без поля качества для старых данных). Удаленные, недействительные или помеченные как ошибочные исходные значения делают текущую оценку недоступной и завершают активную аномалию, не отбрасывая модель обучения. Неподтвержденные команды переключения в реальном времени не перезаписывают последнее подтвержденное измерение. Отсутствующие или недействительные значения контекста приводят к обычному откату к базовому уровню. Исторические записи с явно недействительным подтверждением или качеством также исключаются.
 
 Wird eine Quelle aus der Konfiguration entfernt und der Adaptor neu gestartet, löscht er den zugehörigengenerierten Teilbaum unter `anomaly-detection.0.sources` Sowie das Gespeicherte Modell. Вы можете использовать ursprüngliche Quell-ID в метаданных генерируемых Гератс. Если вам не нужно ничего менять, вы можете сконфигурировать все, что вам нужно.
 
@@ -224,6 +226,12 @@ Für eine Quelle **Vorhandene History importieren** auswählen und danach eine *
 Standardmäßig werden 30 Tage und höchstens 1.000 импортных образцов. Ungültige Werte und Zeitstempel werden verworfen, doppelte Zeitstempel zusammengeführt und übergroße Ergebnismengen gleichmäßig über den Gesamten Zeitraum verteilt. Offensichtliche historische Extremwerte werden vor dem Lernen прочный ausgeschlossen. Große Zeitlücken erzeugen niemals eine Festhängend-Anomalie.
 
 Ein importiertes Modell wird nach einem Neustart wiederverwendet. Eine Änderung von History-Quelle, Zeitraum или Sample-Limit startet einen neuen Import. Bei fehlgeschlagenem oder zu kleinem Import bleibt die Quelle nutzbar und lernt live weiter. Убер `sources.<sanitized-source-id>.retrain = true` найти аномальную модель, которая будет работать и тренироваться; Ein vollständiges Predictive-Modell bleibt dabei erhalten und wird nur bei erforderlichem History-Bootstrap neu aufgebaut. Адаптер установлен на место установки с помощью адаптера `ack=true` ауф `false` обратный отсчет.
+
+Если параметр **Запускать мониторинг после импорта истории** отключен, успешно импортированный источник остается в режиме обучения без сигналов тревоги об аномалиях. Действительные значения в реальном времени продолжают обучаться. Чтобы возобновить мониторинг, включите параметр и перезапустите адаптер. Неудачный импорт, как и раньше, переходит к обучению в реальном времени.
+
+## Состояние системы в Admin
+
+Совместимые версии ioBroker Admin показывают `configuredSourceMissing`, если состояние активированного, настроенного источника отсутствует не менее 60 секунд. Проверьте, существует ли еще выбранный объект и предоставляет ли адаптер-источник значение. Как только состояние восстанавливается, предупреждение исчезает. Отключенные источники, неподтвержденные команды, недействительные значения качества и кратковременные перерывы не приводят к этому выводу. Статистические аномалии не являются ошибками состояния системы.
 
 ## Erzeugte Objekte
 

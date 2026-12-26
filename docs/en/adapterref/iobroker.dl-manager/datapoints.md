@@ -88,6 +88,10 @@ program has no pause for the whole program: there the adapter stops the download
 those and starts exactly those again on resume — a download you paused yourself stays paused. The memory survives an
 adapter restart.
 
+Both ways look the same: while a program is paused, its unfinished downloads show `paused`. A download added meanwhile,
+through the adapter or in the program itself, waits until the program goes on, and so does one you resume or start on its
+own. pyLoad finishes the files it is loading before it stands.
+
 ## `<program>-<piece>.downloads.<download>` — one download
 
 A download is what you added: a JDownloader or pyLoad package, a torrent, an NZB job, an aria2 download, a task of
@@ -103,12 +107,12 @@ only the name still tell two downloads apart.
 | `downloaded`  | number (GB)   | r      | Downloaded.                                                                                                                                        |
 | `speed`       | number (MB/s) | r      | Speed.                                                                                                                                             |
 | `uploadSpeed` | number (MB/s) | r      | Upload speed.                                                                                                                                      |
-| `ratio`       | number        | r      | Uploaded amount divided by downloaded amount; `-1` = infinite (∞).                                                                                 |
-| `eta`         | number (s)    | r      | Seconds until the download is complete; empty while a torrent seeds or when the program cannot tell.                                               |
+| `ratio`       | number        | r      | Uploaded amount divided by downloaded amount; `-1` = infinite (∞), empty while nothing is loaded.                                                  |
+| `eta`         | number (s)    | r      | Seconds until the download is complete; empty while it is not loading or when the program cannot tell.                                             |
 | `added`       | number        | r      | When the download was added.                                                                                                                       |
-| `finished`    | number        | r      | When the download finished.                                                                                                                        |
+| `finished`    | number        | r      | When the download finished; empty until then and for a failed one.                                                                                 |
 | `category`    | string        | r      | The category or label you gave the download in the program.                                                                                        |
-| `error`       | string        | r      | Error message of the program; empty while all is well.                                                                                             |
+| `error`       | string        | r      | Why the download failed, in the program's words, `Unknown` when it names no reason; empty for every other status.                                  |
 | `paused`      | boolean       | rw     | True pauses this download, false resumes it.                                                                                                       |
 | `remove`      | boolean       | w      | Removes the download from the program's list; with the switch "Also delete the files when removing" the program deletes what it loaded for it too. |
 
@@ -151,16 +155,16 @@ SABnzbd and NZBGet report speed and time left only for the whole program, not pe
 
 The value of `status` is the same list for every program; the object tree shows the label in your language.
 
-| Value            | Meaning                                                                                                                |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `queued`         | Waits in the program's queue.                                                                                          |
-| `downloading`    | Loads.                                                                                                                 |
-| `waiting`        | Should load but does not get ahead — a hoster wait time or captcha, a torrent without peers, an NZB still propagating. |
-| `paused`         | Paused, by you or by the program.                                                                                      |
-| `checking`       | The program checks or prepares the data — torrent recheck, metadata, disk allocation, hash check.                      |
-| `postprocessing` | Loaded; the program repairs, unpacks or moves it.                                                                      |
-| `seeding`        | Complete and shared with others (torrents).                                                                            |
-| `completed`      | Done.                                                                                                                  |
-| `failed`         | The program gave up — the reason is in `error` where the program tells one.                                            |
+| Value            | Meaning                                                                                                                        |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `queued`         | Waits in the program's queue.                                                                                                  |
+| `downloading`    | Loads.                                                                                                                         |
+| `waiting`        | Should load but does not get ahead — a hoster wait time or captcha, a torrent that receives no data, an NZB still propagating. |
+| `paused`         | Paused, by you or by the program, or its program is paused.                                                                    |
+| `checking`       | The program checks or prepares the data — torrent recheck, metadata, disk allocation, hash check.                              |
+| `postprocessing` | Loaded; the program repairs, unpacks or moves it.                                                                              |
+| `seeding`        | Complete and shared with others (torrents).                                                                                    |
+| `completed`      | Done.                                                                                                                          |
+| `failed`         | The program gave up — the reason is in `error`.                                                                                |
 
 `summary.downloading`, the program's `downloading` and the `active` counters count `downloading` and `postprocessing`.

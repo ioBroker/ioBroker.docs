@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.webuntis2/README.md
 title: ioBroker.webuntis2
-hash: HZKS+0HILf+Eo/AzWvAIU5gVk52Qi82zsJoxyJkqhEE=
+hash: JvD/LWmvne0mU1QPVsyJLN4D0R1mcFdzkkt/VR+Azd4=
 ---
 ![WebUnits2](../../../en/adapterref/iobroker.webuntis2/docs/webuntis2-readme-banner.png)
 
@@ -41,14 +41,14 @@ WebUntis2 verbindet ioBroker mit WebUntis. Es ruft Stundenpläne für ein Schül
 4. Erstellen oder wählen Sie in den Kontoeinstellungen unter **Einstellungen → Credentials** ein benutzerdefiniertes Anmelde-/Passwort-Credential aus.
 5. Verwenden Sie **„Verbindung testen“** und speichern Sie die Einstellungen.
 
-Vorhandene WebUntis-Benutzernamen und -Passwörter werden nicht automatisch kopiert. Sie bleiben als abwärtskompatibler Fallback erhalten, bis das ausgewählte zentrale Anmelde-Credential sich mit den gespeicherten Schul- und Credential-Einstellungen erfolgreich bei WebUntis authentifiziert und unverändert erneut ausgelesen wird. Ein erfolgreicher Test mit einer nicht gespeicherten Schul- oder Credential-Auswahl löscht sie nicht. Nach dem Speichern überprüft der Adapter die gespeicherten Einstellungen beim Start und leert anschließend die Legacy-Felder über die API der Instanzkonfiguration. Schlägt diese Aktualisierung fehl, bleiben sie als Fallback erhalten.
-Der Adapter speichert die ausgewählte Schule und die ID des zentralen Credentials. Eine Server-Adresse muss nicht manuell eingegeben werden, wenn sie durch die Schulsuche bereitgestellt wird.
+Bestehende WebUntis-Benutzernamen und -Passwörter werden nicht automatisch kopiert. Sie bleiben als abwärtskompatibler Fallback erhalten, bis die ausgewählte zentrale Anmeldedaten-Konfiguration erfolgreich mit WebUntis authentifiziert wird, und zwar unter Verwendung der gespeicherten Schul- und Anmeldedaten-Einstellungen, und unverändert erneut eingelesen wurde. Ein erfolgreicher Test mit einer nicht gespeicherten Schul- oder Anmeldedaten-Auswahl löscht sie nicht. Nach dem Speichern prüft der Adapter beim Start die gespeicherten Einstellungen und entfernt die Legacy-Felder über die Instanz-Konfigurations-API. Schlägt diese Aktualisierung fehl, bleiben sie als Fallback erhalten.
+Der Adapter speichert die ausgewählte Schule und die ID der zentralen Anmeldedaten. Eine Serveradresse muss nicht manuell eingegeben werden, wenn sie durch die Schulsuche bereitgestellt wird. Anmeldedaten werden nur an HTTPS-Endpunkte gesendet. Ältere HTTP-Einträge im Schulverzeichnis und gespeicherte Auswahlen bleiben auswählbar; ihre Adresse wird vor der Authentifizierung lokal auf HTTPS hochgestuft. Die Bezeichnung der ausgewählten Schule bleibt im Admin verfügbar, falls die Verzeichnissuche vorübergehend nicht erreichbar ist.
 
 ## Administrator-Konfigurationsschnittstelle
 
-Der Adapter verwendet die native JSON-Konfiguration von ioBroker. Das `selectSendTo` Steuerelement durchsucht WebUntis-Schulen anhand des eingegebenen Namens oder der Stadt und speichert die Verbindungsdetails der ausgewählten Schule. Das `credential` Steuerelement wählt ein benutzerdefiniertes Anmelde-/Passwort-Credential aus dem zentralen Credential-Speicher aus und unterstützt das Hinzufügen eines neuen Credentials direkt im Formular. **Verbindung testen** prüft die ausgewählte Schule und das Credential. Der Adapter löst Credentials über `@iobroker/adapter-core` auf und sendet Passwörter niemals über das Admin-Formular. Die Konfiguration bietet außerdem `timetableRefreshIntervalMinutes` für die vollständige Aktualisierung von Stundenplan und Daten sowie `currentNextRefreshIntervalMinutes` für die Zustände der aktuellen/nächsten Stunde. Beide akzeptieren ganze Minuten; die vollständige Aktualisierung ist auf 5-8.640 Minuten (6 Tage) begrenzt, und Aktualisierungen der aktuellen/nächsten Stunde haben ein Minimum von 1 Minute. Die Standardwerte sind 5 bzw. 1 Minute. Fehlende Legacy-Einstellungen sowie ungültige oder außerhalb des Bereichs liegende Werte fallen sicher auf die Standardwerte zurück.
-Wenn kein erfolgreicher Stundenplan-Snapshot vorhanden ist, werden vollständige Aktualisierungen unabhängig vom konfigurierten Intervall nach fünf Minuten wiederholt. Schlägt eine Stundenplanaktualisierung fehl, nachdem Gruppen teilweise geschrieben wurden, versucht der Adapter umgehend, `today` und Aktuell/Nächste aus dem gespeicherten erfolgreichen Snapshot wiederherzustellen, ohne eine weitere WebUntis-Anfrage zu stellen. Automatische Aktualisierungen von Aktuell/Nächste folgen ihrem eigenen konfigurierten Intervall, auch wenn vollständige Aktualisierungen häufiger erfolgen. Beim Start und bei `info.refresh` aktualisieren sie sich sofort und starten ihren Timer neu.
-Die Berechnungen für Aktuell/Nächste wählen das tatsächliche Datum aus dem zwischengespeicherten Wochenstundenplan. An jeder lokalen Datumsgrenze aktualisiert der Adapter außerdem das Datum `today`, die Stunden und die Zusammenfassung aus diesem Cache und berechnet Aktuell/Nächste sofort neu, selbst wenn das konfigurierte Intervall länger als ein Tag ist. Dafür ist keine zusätzliche WebUntis-Anfrage nötig. Das Maximum von sechs Tagen stellt sicher, dass dieses Datum zwischen vollständigen Aktualisierungen innerhalb der geladenen rollierenden Woche bleibt.
+Der Adapter verwendet die native JSON-Konfiguration von ioBroker. Das `selectSendTo`-Steuerelement sucht WebUntis-Schulen anhand des eingegebenen Namens oder Ortes und speichert die Verbindungsdetails der ausgewählten Schule. Das `credential`-Steuerelement wählt eine benutzerdefinierte Anmeldedaten-Kombination aus Benutzername und Passwort aus dem zentralen Anmeldedaten-Speicher aus und unterstützt das direkte Hinzufügen einer neuen Kombination. **Verbindung testen** prüft die ausgewählte Schule und die Anmeldedaten; der Adapter löst die Anmeldedaten über `@iobroker/adapter-core` auf und sendet Passwörter nie über das Admin-Formular. Das Testen einer nicht gespeicherten Schule oder Anmeldedaten-Auswahl liefert das eigene Ergebnis zurück, ohne die Verbindungsanzeige der laufenden Instanz zu verändern. Die Konfiguration bietet außerdem `timetableRefreshIntervalMinutes` für die vollständige Aktualisierung von Stundenplan und Daten sowie `currentNextRefreshIntervalMinutes` für die Zustände der aktuellen und nächsten Unterrichtsstunde. Beide Werte werden in ganzen Minuten angegeben; die vollständige Aktualisierung ist auf 5 bis 8.640 Minuten (6 Tage) begrenzt, Aktualisierungen der aktuellen und nächsten Stunde haben ein Minimum von 1 Minute. Die Standardwerte betragen 5 bzw. 1 Minute. Fehlende Legacy-Einstellungen sowie ungültige oder außerhalb des Bereichs liegende Werte fallen sicher auf die Standardwerte zurück.
+Gibt es keinen erfolgreichen Stundenplan-Snapshot, werden vollständige Aktualisierungen unabhängig vom konfigurierten Intervall nach fünf Minuten wiederholt. Schlägt eine Stundenplan-Aktualisierung fehl, nachdem bereits einige Gruppen teilweise geschrieben wurden, versucht der Adapter umgehend, `today` sowie Aktuell/Nächste aus dem gespeicherten erfolgreichen Snapshot wiederherzustellen, ohne eine weitere WebUntis-Anfrage zu stellen. Automatische Aktualisierungen der aktuellen und nächsten Stunde folgen ihrem eigenen konfigurierten Intervall, auch wenn vollständige Aktualisierungen häufiger erfolgen. Start und `info.refresh` aktualisieren sie sofort und starten ihren Timer neu.
+Die Berechnungen für die aktuelle und nächste Stunde ermitteln das tatsächliche Datum aus dem zwischengespeicherten Wochenstundenplan. An jeder lokalen Datumsgrenze aktualisiert der Adapter außerdem das Datum `today`, die Stunden und die Zusammenfassung aus diesem Cache und berechnet Aktuell/Nächste sofort neu, selbst wenn das konfigurierte Intervall länger als einen Tag ist. Dafür ist keine zusätzliche WebUntis-Anfrage nötig. Das Maximum von sechs Tagen stellt sicher, dass dieses Datum zwischen vollständigen Aktualisierungen innerhalb der geladenen rollierenden Woche bleibt.
 
 ## Daten in ioBroker
 
@@ -112,7 +112,12 @@ Diese Bereiche sind schreibgeschützt. Der Zugriff hängt von den WebUntis-Berec
 
 ## Datenschutz und Sicherheit
 
-WebUntis-Anmeldedaten werden im zentralen Credential-Speicher von ioBroker gespeichert, wobei geheime Felder mit dem Installationsgeheimnis verschlüsselt werden. Der Adapter referenziert das ausgewählte Credential über seine ID. Vorhandene Legacy-Benutzername-/Passwort-Werte werden nicht kopiert. Sie bleiben als Fallback erhalten, bis sich das zentrale Credential mit den gespeicherten Schul- und Credential-Einstellungen erfolgreich bei WebUntis authentifiziert und unverändert erneut ausgelesen wird. Ein Test mit einer nicht gespeicherten Schul- oder Credential-Auswahl löscht sie nicht. Danach leert der Adapter die Legacy-Werte über die API der Instanzkonfiguration. Schlägt diese Aktualisierung fehl, bleiben sie als Fallback bestehen. Credentials, Cookies und Sitzungsinformationen werden weder in Logs angezeigt noch als Datenpunkte veröffentlicht. Geben Sie in Issues oder Support-Anfragen keine Anmeldedaten und keine persönlichen Schülerdaten weiter.
+WebUntis-Anmeldedaten werden im zentralen Anmeldedaten-Speicher von ioBroker gespeichert, wobei geheime Felder mit dem Installationsgeheimnis verschlüsselt werden. Der Adapter verweist über die ID auf die ausgewählten Anmeldedaten. Bestehende Legacy-Werte für Benutzername und Passwort werden nicht kopiert; sie bleiben als Fallback erhalten, bis die zentralen Anmeldedaten erfolgreich mit WebUntis authentifiziert werden, und zwar unter Verwendung der gespeicherten Schul- und Anmeldedaten-Einstellungen, und unverändert erneut eingelesen wurden. Das Testen einer nicht gespeicherten Schul- oder Anmeldedaten-Auswahl löscht sie nicht. Anschließend entfernt der Adapter die Legacy-Werte über die Instanz-Konfigurations-API; schlägt diese Aktualisierung fehl, bleiben sie als Fallback erhalten. Anmeldedaten, Cookies und Sitzungsinformationen werden weder in Protokollen angezeigt noch als Datenpunkte veröffentlicht. Authentifizierte Anfragen folgen Weiterleitungen niemals automatisch. HTTP-Diagnose-URLs und unveränderte Fehlermeldungen des Anbieters werden zurückgehalten, um die Offenlegung sensibler Daten zu vermeiden. Nach einer ausdrücklichen Antwort wegen ungültiger Anmeldedaten oder einer gesperrten Anmeldung werden automatische Anmeldeversuche für dieselbe Konfiguration für fünf Minuten angehalten. Ein bewusst ausgelöster Verbindungstest bleibt weiterhin möglich, und eine Änderung der Anmeldedaten hebt die Verzögerung auf.
+Geben Sie keine Anmeldedaten oder persönlichen Schülerinformationen in Issues oder Support-Anfragen weiter.
+
+## Systemstatus im Admin
+
+Mit einem kompatiblen ioBroker-Admin meldet der Adapter den Fehler `loginRejected`, wenn dieselben konfigurierten WebUntis-Anmeldedaten mindestens zweimal ausdrücklich abgelehnt werden, wobei zwischen den tatsächlichen Antworten mindestens eine Minute liegen muss. Eine einzelne Ablehnung, ein vorübergehender Netzwerkausfall, fehlende optionale Daten und eine erfolgreiche Anmeldung führen nicht zu diesem Befund. Die Systemzustandsabfrage startet keine Netzwerkanfrage. Eine erfolgreiche Anmeldung oder eine Änderung der Anmeldedaten hebt den Befund auf. Überprüfen Sie die ausgewählte Schule und die Anmeldung in WebUntis sowie die ausgewählten ioBroker-Anmeldedaten. Wenden Sie sich an Ihre Schule, falls WebUntis meldet, dass das Konto gesperrt ist.
 
 ## Unterstützung
 
@@ -123,6 +128,13 @@ Falls die Verbindung nicht funktioniert, überprüfen Sie zunächst die ausgewä
 </a>
 
 ## Changelog
+### 0.5.0 (2026-12-22)
+
+- (Voodoo2man) Added responsive layouts to all WebUntis admin configuration fields.
+- (Voodoo2man) Prevented duplicated or stale inbox commands from affecting unrelated messages and kept unsaved connection tests separate from the active connection state.
+- (Voodoo2man) Hardened authentication transport and diagnostic logging, limited repeated rejected logins, and added Admin System Health reporting.
+- (Voodoo2man) Updated build and development tooling and resolved known dependency security advisories.
+
 ### 0.4.2 (2026-12-01)
 
 - (Voodoo2man) Retried transient absence refresh failures before warning and retained previous data after repeated failures.
@@ -142,11 +154,6 @@ Falls die Verbindung nicht funktioniert, überprüfen Sie zunächst die ausgewä
 - (Voodoo2man) Added messages of the day
 - (Voodoo2man) Added homework data
 - (Voodoo2man) Added absence records
-
-### 0.2.2 (2026-11-02)
-
-- (Voodoo2man) Added support for Node.js 22.19 and newer while retaining Node.js 24 and 26 CI coverage.
-- (Voodoo2man) Resolved the reported `qs` and `minimatch` development-dependency alerts.
 
 For earlier releases, see CHANGELOG_OLD.md.
 

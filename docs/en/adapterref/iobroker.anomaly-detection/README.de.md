@@ -125,7 +125,9 @@ Die wichtigsten Standardwerte sind bewusst zurückhaltend:
 - Der Festhängend-Detektor ist standardmäßig deaktiviert und verwendet bei Aktivierung 120 Minuten.
 - Der Tageszeitkontext arbeitet standardmäßig mit 60-Minuten-Bereichen; der Wochentagskontext ist optional.
 
-Änderungen werden nach dem Neustart des Adapters wirksam. Doppelte Quell-IDs werden nach der ersten aktivierten Zeile ignoriert. Fehlende konfigurierte Objekte bleiben abonniert, damit sie später automatisch verwendet werden können; beim Start wird eine Warnung protokolliert.
+Änderungen werden nach dem Neustart des Adapters wirksam. Doppelte Quell-IDs werden nach der ersten aktivierten Zeile ignoriert. Fehlende konfigurierte Objekte bleiben abonniert, damit sie später automatisch verwendet werden können; beim Start wird eine Warnung protokolliert. Bestehende generierte Datenpunkt-IDs bleiben bei eindeutiger Zuordnung erhalten. Bei einer seltenen ID-Kollision erhält die weitere Quelle einen deterministischen Suffix; Ergebnisse und Lernmodelle bleiben getrennt. Lässt sich ein älteres kollidierendes Modell keiner Quelle zuverlässig zuordnen, bleibt die gespeicherte Momentaufnahme unter einem `unassigned_*`-Schlüssel erhalten, statt für die falsche Quelle verwendet zu werden. Die betroffene Quelle lernt erneut aus gültigen Daten.
+
+Nur bestätigte numerische Messwerte mit guter ioBroker-Zustandsqualität (`q=0` oder ohne Qualitätsfeld bei älteren Daten) werden gelernt und für Prognosen verwendet. Gelöschte, ungültige oder als fehlerhaft gekennzeichnete Quellwerte machen die aktuelle Bewertung unverfügbar und beenden die aktive Anomalie, ohne das Lernmodell zu verwerfen. Unbestätigte Live-Schaltbefehle überschreiben den letzten bestätigten Messwert nicht. Fehlende oder ungültige Kontextwerte führen zum normalen Baseline-Fallback. Historische Datensätze mit ausdrücklich ungültiger Bestätigung oder Qualität werden ebenfalls ausgeschlossen.
 
 Wird eine Quelle aus der Konfiguration entfernt und der Adapter neu gestartet, löscht er den zugehörigen generierten Teilbaum unter `anomaly-detection.0.sources` sowie das gespeicherte Modell. Dabei wird die ursprüngliche Quell-ID aus den Metadaten des generierten Geräts verwendet. Eine nur vorübergehend nicht verfügbare, weiterhin konfigurierte Quelle bleibt erhalten.
 
@@ -219,6 +221,12 @@ Für eine Quelle **Vorhandene History importieren** auswählen und danach eine *
 Standardmäßig werden 30 Tage und höchstens 1.000 Samples importiert. Ungültige Werte und Zeitstempel werden verworfen, doppelte Zeitstempel zusammengeführt und übergroße Ergebnismengen gleichmäßig über den gesamten Zeitraum verteilt. Offensichtliche historische Extremwerte werden vor dem Lernen robust ausgeschlossen. Große Zeitlücken erzeugen niemals eine Festhängend-Anomalie.
 
 Ein importiertes Modell wird nach einem Neustart wiederverwendet. Eine Änderung von History-Quelle, Zeitraum oder Sample-Limit startet einen neuen Import. Bei fehlgeschlagenem oder zu kleinem Import bleibt die Quelle nutzbar und lernt live weiter. Über `sources.<sanitized-source-id>.retrain = true` wird ausdrücklich das Anomaliemodell verworfen und neu trainiert; ein vollständiges Predictive-Modell bleibt dabei erhalten und wird nur bei erforderlichem History-Bootstrap neu aufgebaut. Der Adapter setzt den Wert anschließend mit `ack=true` auf `false` zurück.
+
+Ist **Überwachung nach dem Historienimport starten** deaktiviert, bleibt eine erfolgreich importierte Quelle im Lernmodus ohne Anomaliealarm. Gültige Live-Werte werden weiterhin gelernt. Zur Wiederaufnahme der Überwachung die Option aktivieren und den Adapter neu starten. Ein fehlgeschlagener Import geht wie bisher ins Live-Lernen über.
+
+## Admin-Systemgesundheit
+
+Kompatible ioBroker-Admin-Versionen zeigen `configuredSourceMissing`, wenn der Zustand einer aktivierten, konfigurierten Quelle mindestens 60 Sekunden fehlt. Prüfe, ob das ausgewählte Objekt noch existiert und der Quelladapter einen Wert liefert. Sobald der Zustand zurückkehrt, verschwindet die Warnung. Deaktivierte Quellen, unbestätigte Befehle, ungültige Qualitätswerte und kurze Unterbrechungen führen nicht zu diesem Befund. Statistische Anomalien sind keine Systemgesundheitsfehler.
 
 ## Erzeugte Objekte
 

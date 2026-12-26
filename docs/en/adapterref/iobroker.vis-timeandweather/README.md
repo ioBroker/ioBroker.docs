@@ -66,6 +66,7 @@ Every widget with its settings and screenshots: [English](/#/docs/adapterref/iob
 ## Changelog
 ### **WORK IN PROGRESS**
 * (GermanBluefox) Fixed issues found by adapter checker (#35)
+* (GermanBluefox) vis-1: fixed the empty WeatherCustom widget (#142)
 
 ### 1.3.1 (2026-12-01)
 * (bluefox) Fixed the build of the vis-2 widgets, which made the release of 1.3.0 fail: esbuild is installed explicitly now

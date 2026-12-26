@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.zwavews/README.md
 title: ioBroker.zwavews
-hash: EWqAOk+tfnRRDnSiOLu67j2JTwehpiSVxhA+AC07Tiw=
+hash: +YGJxUt4xO+pXdh6xa52d80AJlxtrlLOTNohVZEIHow=
 ---
-![Версия NPM](https://img.shields.io/npm/v/iobroker.zwavews.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.zwavews.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.zwavews.svg)
 ![Количество установок](https://iobroker.live/badges/zwavews-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/zwavews-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.zwavews.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/zwavews-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.zwavews.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/arteck/ioBroker.zwavews/workflows/Test%20and%20Release/badge.svg)
 ![CodeQL](https://github.com/arteck/ioBroker.zwavews/actions/workflows/codeql.yml/badge.svg?branch=main)
 
@@ -22,6 +22,12 @@ hash: EWqAOk+tfnRRDnSiOLu67j2JTwehpiSVxhA+AC07Tiw=
 ## Адаптер zwave-WS для ioBroker
 
 Он `zwavews` адаптер подключает[`zwave-js-ui`](https://zwave-js.github.io/zwave-js-ui/#/) В ioBroker создаются соответствующие точки данных для устройств, значений и статусов. Это позволяет удобно использовать устройства Z-Wave в визуализациях, логике и автоматизации.
+
+Адаптер запускает [ioBroker.type-detector](https://github.com/ioBroker/ioBroker.type-detector) для поддерживаемых состояний значений отдельно для каждой конечной точки (endpoint) Z-Wave. Определенные типы сохраняются в объекте устройства в `native.typeDetector`, а результаты для конкретных конечных точек - в `native.typeDetectorEndpoints`. `native.commandClasses` перечисляет классы команд, представленные значениями узла, но сами эти значения не сохраняет. Определение обновляется после инициализации узла и после событий value-add, value-remove или metadata. Его статус записывается в `native.typeDetectorStatus`: `ok`, `no-values`, `stale` (неполная или противоречивая информация), `read-error` или `error`. Устаревшие или неудачные результаты нельзя считать актуальными.
+
+Определение не меняет существующие роли состояний; известная роль может временно использоваться для определения, если состояние имеет общую роль `state`. Для новых состояний роли выводятся из доступных метаданных. Ранее созданная роль `button.stop.blind` для значения `restorePrevious` некорректна, она записывается в журнал как предупреждение, но автоматически не изменяется. Классификация носит эвристический характер: в частности, направление и масштабирование уровня у жалюзи требуют проверки для конкретного устройства.
+
+Новые состояния значений доступны для записи, только если это разрешено метаданными устройства; явно доступное только для чтения значение, поддерживаемое определением типа, также исправляет право записи у существующего соответствующего состояния, не меняя его роль. Метаданные, пришедшие после неполного события значения, заполняют начальные свойства состояния, только если они не редактировались вручную. Конфликтующие сохраненные метаданные сохраняются, а определение помечается как устаревшее.
 
 ### Функции
 
@@ -43,26 +49,63 @@ hash: EWqAOk+tfnRRDnSiOLu67j2JTwehpiSVxhA+AC07Tiw=
 
 <img width="1887" height="479" alt="grafik" src="https://github.com/user-attachments/assets/6ed8cf36-2d91-435f-91d7-86e430bb0c6c" />
 
+## Включение новых устройств
+
+1. Выберите безопасность в `info.inclusion_security` (необязательно). Выбор применяется к одному включению, после чего возвращается к `default`. Неизвестное значение или изменение во время открытого включения не принимается: предыдущий выбор записывается обратно.
+
+| Значение   | Стратегия                                                                                                                           |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `default`  | S2, если устройство его поддерживает, S0 только для устройств, которым он необходим (например, дверные замки), иначе без шифрования |
+| `s2`       | S2, если устройство его поддерживает, иначе без шифрования (устройство без S2 не включается с S0)                                   |
+| `s0`       | S0, если устройство его поддерживает, также для устройства с S2, иначе без шифрования                                               |
+| `insecure` | без шифрования                                                                                                                      |
+
+2. Установите `info.inclusion` в значение `true` и переведите устройство в режим включения.
+3. Если устройство запрашивает PIN-код, введите первые 5 цифр его DSK в `info.inclusion_pin`.
+
+`info.inclusion_message` описывает происходящее простым текстом. `info.inclusion_state` содержит то же самое в формате JSON с фиксированными значениями для скриптов и пользовательских интерфейсов:
+
+| Поле        | Ценности                                                                                                                                                                                                                            |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `v`         | версия этого формата: 1                                                                                                                                                                                                             |
+| `step`      | `idle`, `open` (устройства могут присоединиться), `securing` (устройство найдено, ключи обмениваются), `pin` (Z-Wave JS ожидает PIN-код). Следующее включение может начаться в `idle`, в том числе пока устройство еще опрашивается |
+| `security`  | выбор текущего или последнего включения                                                                                                                                                                                             |
+| `endsAt`    | окончание открытого включения (мс), 0 = без обратного отсчета (`open` со значением 0: открыто вне этого адаптера или оставлено открытым из-за потери соединения и закрывается)                                                      |
+| `dsk`       | при `pin`: DSK без первых 5 цифр                                                                                                                                                                                                    |
+| `end`       | чем завершился последний запуск или включение: `none` (еще выполняется или устройство найдено), `stopped`, `timeout`, `aborted`, `failed`, `refused`, `disconnected`                                                                |
+| `endReason` | при `refused`: `busy`, `sending_off` (`info.sendMessageAllowed`), `not_connected`, `error`                                                                                                                                          |
+| `devices`   | последние 10 устройств, сначала самые новые                                                                                                                                                                                         |
+
+| Поле устройства                 | Ценности                                                                                                                                                                                                                                                       |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `node`, `id`                    | номер узла и идентификатор объекта, например 12 и `nodeID_012`                                                                                                                                                                                                 |
+| `step`                          | `found`, `secured` (присоединено), `reading` (опрос), `ready` (опрос завершен, объекты созданы), `failed`. Если последняя попытка опроса завершилась неудачей, пока адаптер не подключен, устройство остается в `reading`, пока Z-Wave JS снова не опросит его |
+| `chosen`                        | выбор, с которым оно было включено (`default`, если неизвестен, например, включено другим контроллером)                                                                                                                                                        |
+| `security`                      | `s2_access`, `s2_auth`, `s2_unauth`, `s0`, `none`, пусто = еще неизвестно                                                                                                                                                                                      |
+| `securityError`                 | пусто, или причина, по которой обмен ключами не удался: `cancelled`, `no_keys`, `no_callbacks`, `timeout`, `wrong_parameters`, `device_cancelled`, `wrong_pin`, `wrong_level`, `s0_downgrade`, `unknown`                                                       |
+| `error`                         | при `failed`: `not_secured` (Z-Wave JS не опрашивает устройство после неудачного обмена ключами S2: исключите его и включите снова), `not_reachable`, `attempts` (все попытки опроса завершились неудачей), `disconnected`                                     |
+| `foundAt`, `joinedAt`, `doneAt` | время в мс, 0 = еще не было                                                                                                                                                                                                                                    |
+
 ## Changelog
+### 2.0.1 (2026-12-26)
+* (DutchmanNL) add a security choice for the next inclusion (`info.inclusion_security`: default, S2, S0, unencrypted) and the state of the inclusion and its devices as JSON with fixed values (`info.inclusion_state`)
+
+### 2.0.0 (2026-12-25)
+* (arteck) add typeDetector functions
+
+### 1.2.1 (2026-12-23)
+* (DutchmanNL) add inclusion of new devices: switch `info.inclusion` (open for 240 seconds, then closes itself; a refused stop is repeated; one the adapter opened is closed at once if it is still open after a lost connection or an adapter restart, end time in `info.inclusion_deadline`), countdown `info.inclusion_timeout`, messages `info.inclusion_message` (opened, closed, security classes, PIN, device joined, interview), S2 PIN via `info.inclusion_pin` (cleared at adapter start); security classes and PIN are answered only for an inclusion the adapter opened
+* (DutchmanNL) fix "node added", "grant security classes" and "validate dsk and enter pin" events (read the fields Z-Wave JS sends); create `info.inclusion_status` and `info.exclusion_status`
+* (DutchmanNL) fix: a reconnect to Z-Wave JS no longer fakes key presses or scene events: stateless values (metadata `stateful: false`: Central Scene keys, Scene Activation, the Basic and Multilevel Switch event) are created but no longer written with their fallback (0 = KeyPressed, scene 1); only a value notification writes them
+
+### 1.2.0 (2026-11-15)
+* (arteck) fix https://github.com/arteck/ioBroker.zwavews/issues/123
+* (arteck) fix eventData
+
 ### 1.1.0 (2026-08-20)
 * (arteck) fix reconnect ws
 * (arteck) add re-interview button
 * (arteck) fix admin
-
-### 1.0.4 (2026-07-23)
-* (arteck) reconnect optimization
-* (arteck) notification handling
-* (arteck) fix energy values
-
-### 1.0.3 (2026-07-15)
-* (arteck) fix thermostat set point
-
-### 1.0.2 (2026-07-15)
-* (arteck) fix notification messages (check you scripts)
-
-### 1.0.1 (2026-07-15)
-* (arteck) fix bulb set color
-* (arteck) add delete null states button into adapter settings
 
 ## License
 

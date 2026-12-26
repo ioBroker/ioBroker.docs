@@ -1,3 +1,11 @@
+---
+BADGE-NPM version: https://img.shields.io/npm/v/iobroker.emby.svg
+BADGE-Stable version: https://iobroker.live/badges/emby-stable.svg
+BADGE-Number of installations: https://iobroker.live/badges/emby-installed.svg
+BADGE-Downloads: https://img.shields.io/npm/dm/iobroker.emby.svg
+BADGE-Test and Release: https://github.com/iobroker-community-adapters/ioBroker.emby/actions/workflows/test-and-release.yml/badge.svg
+BADGE-License: https://img.shields.io/github/license/iobroker-community-adapters/ioBroker.emby
+---
 ![Logo](admin/emby.png)
 # ioBroker.emby
 
@@ -245,6 +253,14 @@ This adapter would not have been possible without the great work of @thewhobox <
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 3.4.0 (2026-12-24)
+
+- (Schimi1983) Corrected the roles of `info.userName`, `media.seriesName` and `media.episode` - only scripts or visualizations that search data points by role are affected and have to be adapted
+- (Schimi1983) Volume, position, repeat and shuffle return to the actual value if a command could not be carried out (device switched off, invalid value, server error) instead of keeping the written value
+- (Schimi1983) Repeat and shuffle are confirmed right after they were sent, also for apps that do not report them back
+- (Schimi1983) The server address may be entered with http:// or https:// in front or with spaces around it; an invalid address is logged as warning only once instead of every 5 seconds
+- (Schimi1983) Deleted devices no longer leave a single playlist object behind
+
 ### 3.3.0 (2026-12-09)
 - (Schimi1983) New state info.unreachable per device (opposite of info.online, role indicator.maintenance.unreach), so visualisations and voice assistants detect offline devices
 
@@ -262,12 +278,6 @@ This adapter would not have been possible without the great work of @thewhobox <
 
 ### 3.1.1 (2026-11-04)
 - (Schimi1983) Roles of existing states corrected to the official ioBroker state roles (e.g. button.play, media.genre, media.cover, text); object IDs and values are unchanged
-
-### 3.1.0 (2026-11-03)
-- (GermanBluefox) Repository maintenance: added email to copyright line in README and LICENSE (#330)
-- (Schimi1983) New commands stop, next, previous, seek (in %) and generalCommand; new states media.elapsed and media.duration
-- (Schimi1983) New server states (name, version, update available, restart pending) and button to scan all libraries
-- (Schimi1983) Messages can be sent from scripts with sendTo('emby.0', 'message', {...})
 
 ## License
 

@@ -34,7 +34,7 @@ It wraps any collection of states in ioBroker (physical **or** virtual) into wel
 
 The result is consumed by dashboards (Material UI, VIS‑2), voice assistants (Alexa/Google), matter adapter, the **iot/cloud** adapter and scripts, giving you a clean, future‑proof object tree.
 
-**Note:** The adapter does **not** poll hardware. It runs as a tab‑only “web” instance → zero CPU/RAM footprint.
+**Note:** The adapter does **not** poll hardware.
 
 ### Purpose
 
@@ -120,6 +120,43 @@ Delete Device: Click the trash can icon to remove a virtual device. This does no
 
 Organize Devices: Use categories to group devices (e.g., "Lighting", "Heating") for easier management in visualizations.
 
+### Sensors with fallback sources
+If a sensor fails, everything that reads it shows an old value or nothing, even if a second sensor hangs in the same room. The button "Sensors with fallback sources" in the toolbar creates a read-only value with several comparable sensors as sources: the first one in the list that works gives the value.
+
+The value is the state `devices.0.fallback.<name>.value`. Use this ID in aliases, scripts, visualizations and for the history. It has the timestamp of the source, not the time when it was copied.
+
+**This is only for measured values, not for actuators, alarms or safety functions.**
+
+A source is used if
+
+- its object exists, and its unit is the same as the unit of the other sources (a source without unit is accepted),
+- its last report is a confirmed number of good quality and not older than the maximum age. What counts is the timestamp: an equal value that is reported again is fresh, and `0` is a value. Choose the maximum age longer than the interval in which the sensor reports. Without a maximum age only the other rules count,
+- the value is in the valid range, if there is one,
+- its instance runs and is connected (`info.connection`), if the instance runs all the time,
+- the state for the reachability of the device does not say the contrary, if there is one, e.g. `UNREACH`.
+
+If the active source fails, the next one that works takes over at once. A better source takes over again only after it has worked for the recovery time (2 minutes by default) without interruption and has reported once more after that. So a single packet does not switch back.
+
+If no source works, the value is `null` with the quality `0x01`: neither `0` nor the old value.
+
+The instance of this adapter does the work: while it is stopped, the value stays as it is, with its old timestamp.
+
+Next to `value` there are these states:
+
+| State        | Meaning                                                                                                                         |
+|--------------|---------------------------------------------------------------------------------------------------------------------------------|
+| `sourceId`   | ID of the active source, empty if there is none                                                                                 |
+| `sourceTs`   | time of its last report                                                                                                         |
+| `status`     | `ok` - the first source is used, `fallback` - another one, `unavailable` - none, `error` - the settings are invalid             |
+| `reason`     | why the better sources are not used, e.g. `hm-rpc.0.ABC.1.TEMPERATURE: tooOld`                                                  |
+| `lastSwitch` | the last change as JSON: `ts`, `from`, `to` and `reason`                                                                        |
+
+The reasons are `missing`, `unit`, `notRunning`, `notConnected`, `noValue`, `type` (not a number), `ack` (not confirmed), `quality`, `range`, `tooOld` and `recovering` (works again, but not yet long enough).
+
+A source must not depend on the value itself, also not over aliases or other sensors with fallback sources. Who creates such a sensor needs the right to read all sources. If not everybody may read a source, the same restriction applies to the value and to the names of the sources.
+
+The system health of admin reports a sensor that has had no value for an hour or has used a fallback source for a day, and one that has changed its source 10 times in 24 hours.
+
 ### Web components of other adapters
 Adapters can bring web components (`common.webComponents`, see [`@iobroker/web-components`](https://github.com/ioBroker/web-components)). In the edit mode, "Add widget" lists them with the widgets of their adapter, and a component becomes a tile like any other widget.
 
@@ -136,6 +173,17 @@ This adapter is built with the help of `type-detector`. All possible devices cou
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Added `tile.html`: shows a single widget for the mobile apps
+* (@GermanBluefox) Fixed: the channel `info` was missing, which the health check of admin reported
+* (@GermanBluefox) Added sensors with fallback sources: a read-only value that takes the next sensor when the preferred one fails (#782)
+* (@GermanBluefox) Added the device type `presence` (presence sensors, e.g. mmWave radar, and the presence of persons) with its own widget, and the symbol for present persons in the state of a room
+* (@GermanBluefox) Camera widget: privacy, night vision, image, speaker and microphone, status light, recording, pan/tilt/zoom with saved positions and a button to take a picture, for the states of Matter cameras
+* (@GermanBluefox) Media player widget: buttons for power, rewind and fast forward, and the genre. TV widget: rewind and fast forward also with own states
+* (@GermanBluefox) Updated type-detector to 6.4.0
+* (@GermanBluefox) Fixed: renaming a detected device of another adapter deleted its original datapoints. Now only the name is changed, and the dialog does not offer to delete its datapoints anymore
+* (@GermanBluefox) Fixed: saving the properties of a device that is a single state overwrote the role of this state, so the device was not detected anymore
+
 ### 4.4.9 (2026-12-21)
 * (@GermanBluefox) Widgets: on a phone the widgets stand two to a row, so a 2×1 widget (weather, clock, map) fills the whole width; before, phones of 430 to 600 px got three columns and a 2×1 widget only two thirds of the width
 * (@GermanBluefox) Sensor widgets: big value beside the symbol in the 1×1 size of the ioBroker themes

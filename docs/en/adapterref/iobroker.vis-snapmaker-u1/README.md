@@ -2,7 +2,7 @@
 
 [Deutsch](https://github.com/Negalein/ioBroker.vis-snapmaker-u1/blob/main/doc/de/README.md)
 
-Beta 0.0.23 for VIS 1. Printer overview, cameras and Spoolman are included.
+Beta 0.0.24 for VIS 1. Printer overview, cameras and Spoolman are included.
 
 [Snapmaker U1 product information](https://www.snapmaker.com/en/snapmaker-u1)
 
@@ -81,6 +81,10 @@ For releases, add English changes under `WORK IN PROGRESS` and run `npm run rele
 ## Changelog
 
 ### **WORK IN PROGRESS**
+
+### 0.0.24 (2026-12-25)
+
+- Keep only the seven most recent release notes in adapter metadata.
 
 ### 0.0.23 (2026-12-22)
 

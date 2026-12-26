@@ -4,9 +4,9 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.zigbee2mqtt/README.md
 title: ioBroker.zigbee2mqtt
-hash: YHiEU73twgBZc+hWvXpfCXfgyMF21JY7AI9ndnpuHh8=
+hash: dGA/zA9bMI1dk87kmS43Zv8chMcI6nolA2aAws7WVbY=
 ---
-![Версия NPM](https://img.shields.io/npm/v/iobroker.zigbee2mqtt.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.zigbee2mqtt.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.zigbee2mqtt.svg)
 ![Количество установок](https://iobroker.live/badges/zigbee2mqtt-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/zigbee2mqtt-stable.svg)
@@ -22,7 +22,8 @@ hash: YHiEU73twgBZc+hWvXpfCXfgyMF21JY7AI9ndnpuHh8=
 
 ## адаптер zigbee2mqtt для ioBroker
 
-Этот адаптер позволяет управлять точками данных устройств экземпляра Zigbee2MQTT в ioBroker.
+Этот адаптер позволяет управлять точками данных устройств экземпляра Zigbee2MQTT в ioBroker.\
+Во время работы адаптер сохраняет распознанные классы в `native.typeDetector`, а нормализованную сводку типов expose и features из Zigbee2MQTT - в `native.exposeTypes`. Это позволяет таким потребителям, как [ioBroker.type-detector](https://github.com/ioBroker/ioBroker.type-detector), классифицировать поддерживаемые устройства, сохраняя общую информацию expose для нераспознанных устройств, и при этом не добавляет никаких состояний.
 
 ## Поиск неисправностей
 
@@ -43,24 +44,23 @@ hash: YHiEU73twgBZc+hWvXpfCXfgyMF21JY7AI9ndnpuHh8=
 Отсутствующие поля не обновляются. Zigbee2MQTT может включать кэшированные значения, поэтому `ts` не гарантирует новое физическое измерение. Интервалы отправки данных датчиками и настройки истории не затрагиваются.
 
 ## Changelog
-### 3.2.12 (2026-11-29)
-* (arteck) the `available` state now reflects the availability reported by Zigbee2MQTT only; cached device data replayed on WebSocket connect no longer flips an explicitly offline device back to true (#713)
-* (arteck) subscribe to state changes with one wildcard pattern instead of one subscription per writable state, which reduces the Redis pattern count and the load on the states DB (#706)
-* (DutchmanNL) add pairing from ioBroker: the switch `info.permit_join` opens Zigbee2MQTT's permit join for 254 seconds (false closes it), `info.permit_join_timeout` counts the seconds left and `info.pairing_message` reports open/closed, joined devices and interview results. While Zigbee2MQTT is offline or unreachable the switch stays closed and a request is refused at once
+### 4.0.1 (2026-12-25)
+* (arteck) fix languages
 
-### 3.2.11 (2026-11-07)
-* (DutchmanNL) fix devices staying unknown and commands being dropped after a WebSocket reconnect (e.g. heartbeat timeout): the bridge/devices and bridge/groups hash is now reset together with the caches
+### 4.0.0 (2026-12-24)
+* (arteck)  add full type detector functions
 
-### 3.2.10 (2026-10-24)
+### 3.2.15 (2026-12-23)
+* (@GermanBluefox) Reports to the system health of admin 8.4: incompatible Zigbee2MQTT settings, pending restart, endless pairing, routers missing from the coordinator, unsupported devices and unfinished interviews
 * (arteck) Dependencies have been updated
-* (arteck) fix high CPU load: skip reprocessing of unchanged bridge/devices and bridge/groups payloads (e.g. caused by a device in a rejoin/announce loop)
-* (arteck) fix restart loop
 
-### 3.2.9 (2026-09-19)
-* (arteck) url fix
+### 3.2.14 (2026-12-05)
+* (@GermanBluefox) The port of the internal MQTT server is reported to js-controller 8, which warns when a port is used twice
 
-### 3.2.8 (2026-09-19)
-* (arteck) fix also for dummy mqtt if ws selected
+### 3.2.13 (2026-12-05)
+* (arteck)  fix [#717](https://github.com/arteck/ioBroker.zigbee2mqtt/issues/717)
+
+Older changelog entries are available in CHANGELOG_OLD.md.
 
 ## License
 

@@ -3,11 +3,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.acme/README.md
 title: ioBroker.acme
-hash: YaEeGcN3uEuk2GMmJ+SvkFNiiubrTpx2Nhkk9ia1BSM=
+hash: hGP0cGpkB0F9zCdkutOJLMaB4C4gg8FWPq1m9LZ3wiU=
 ---
 ![Логотип](../../../en/adapterref/iobroker.acme/admin/acme.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.acme.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.acme.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.acme.svg)
 ![Количество установок](https://iobroker.live/badges/acme-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/acme-stable.svg)
@@ -36,7 +36,7 @@ hash: YaEeGcN3uEuk2GMmJ+SvkFNiiubrTpx2Nhkk9ia1BSM=
 
 Реализованы два метода проверки подлинности, и как минимум один из них должен быть включен на странице настроек.
 
-Обратите внимание, что заказы на сертификаты с подстановочными знаками могут быть проверены только с использованием запроса DNS-01.
+Обратите внимание, что заказы сертификатов с подстановочным знаком (wildcard) могут быть подтверждены только с помощью проверки DNS-01. В настройках отображается предупреждение, если коллекция содержит домен с подстановочным знаком, а DNS-01 не активен, и адаптер в этом случае не размещает заказ.
 
 #### HTTP-01
 
@@ -125,6 +125,18 @@ hash: YaEeGcN3uEuk2GMmJ+SvkFNiiubrTpx2Nhkk9ia1BSM=
 
 Для Hostinger создайте API-токен в hPanel в разделе API и введите его в поле токена DNS-01.
 
+##### DNS-псевдоним
+
+Если DNS-провайдер вашего домена не поддерживается, проверка (challenge) может быть выполнена через другой домен, размещённый у поддерживаемого провайдера, например deSEC или DuckDNS:
+
+1. У провайдера вашего домена создайте CNAME-запись один раз для каждого домена сертификата: `_acme-challenge.example.com` → `_acme-challenge.alias.example.net`. Для подстановочного домена (wildcard) используется та же запись, что и для его базового домена.
+2. Выберите провайдера домена-псевдонима в качестве модуля проверки DNS-01 и введите его учётные данные.
+3. Введите `alias.example.net` в поле **DNS-01 alias domain**.
+
+Затем адаптер создаёт все DNS-01 записи под доменом-псевдонимом для всех коллекций экземпляра. Если CNAME-запись отсутствует или указывает на другое имя, в журнал записывается предупреждение.
+
+DuckDNS хранит только одно TXT-значение на домен. Поэтому псевдоним в DuckDNS подходит только для коллекций с одним доменом, но не для домена вместе с его подстановочным доменом (wildcard).
+
 #### Ссылки
 
 Более подробную информацию см. в [файле AMCS.js.](https://www.npmjs.com/package/acme)
@@ -135,8 +147,23 @@ hash: YaEeGcN3uEuk2GMmJ+SvkFNiiubrTpx2Nhkk9ia1BSM=
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 5.3.1 (2026-12-24)
+- (@GermanBluefox) Fixed: after switching between staging and production no certificate could be ordered, because the account of the other server was still used; a new account is now registered automatically (#438)
+
+### 5.3.0 (2026-12-24)
+- (@GermanBluefox) Added a DNS alias for DNS-01 challenges: domains at an unsupported DNS provider can be validated by a CNAME to a domain at a supported one (#400)
+- (@GermanBluefox) The settings warn if a wildcard domain is configured without DNS-01, and such an order is no longer placed (#16)
+- (@GermanBluefox) A collection without a common name is reported clearly instead of failing with an unrelated error (#59)
+- (@GermanBluefox) Added missing translations in the settings
+- (@GermanBluefox) The Status tab now also lists configured collections that have no certificate yet, shows the time and errors of the last run and warns when a certificate expires within 7 days
+- (@GermanBluefox) Fixed: expired collections were deleted even when they were still configured; now only collections that are no longer configured are removed
+- (@GermanBluefox) An error in one collection no longer stops the other collections from being renewed
+- (@GermanBluefox) Fixed the zone detection for subdomains with Hostinger DNS-01 (#438)
+
+### 5.2.0 (2026-12-21)
 - (@GermanBluefox) Added DNS-01 support for Hostinger (#438)
+- (@GermanBluefox) Dependencies have been updated
+- (@GermanBluefox) The log shows the actual reason if a DNS-01 provider rejects the zone lookup, e.g. because of a wrong Cloudflare token
 
 ### 5.1.0 (2026-12-05)
 - (@GermanBluefox) The port of the own HTTP-01 challenge server is reported to the used resources registry of js-controller 8 as a port the instance possibly occupies (`common.declareUsedResources: true`)
@@ -153,18 +180,6 @@ hash: YaEeGcN3uEuk2GMmJ+SvkFNiiubrTpx2Nhkk9ia1BSM=
 - (chris299) Added support for eDNS.de DNS-01 challenge
 - (chris299) Fixed certificate issuance failing against current Let's Encrypt with 409 / "Unhandled status '403'"
 - (chris299) Fixed certificate renewal failing with "Cannot read properties of undefined (reading '0')"
-
-### 4.0.3 (2026-08-03)
-- (@GermanBluefox) Migrated to admin 8
-- (@GermanBluefox) Adapter requires admin >= 8.0.0 now
-
-### 3.1.0 (2026-05-04)
-- (copilot) Adapter requires node.js >= 22 now
-- (mcm1957) Dependencies have been updated
-
-### 3.0.2 (2026-03-10)
-- (@GermanBluefox) Correcting configuration dialog
-- (@GermanBluefox) Added tests for the GUI component
 
 ## License
 

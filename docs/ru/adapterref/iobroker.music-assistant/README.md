@@ -3,11 +3,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.music-assistant/README.md
 title: ioBroker.music-assistant
-hash: l1bcGKr181owrEuGgXRZS8tmfk4dOzxuqPnEP0YJeSo=
+hash: L/mZVNmaV55NdxM9pdBwQo2XhSe015MNj/2zS6E0pjg=
 ---
 ![Логотип](../../../en/adapterref/iobroker.music-assistant/admin/music-assistant.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.music-assistant.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.music-assistant.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.music-assistant.svg)
 ![Количество установок](https://iobroker.live/badges/music-assistant-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/music-assistant-stable.svg)
@@ -79,19 +79,19 @@ hash: l1bcGKr181owrEuGgXRZS8tmfk4dOzxuqPnEP0YJeSo=
 
 Для каждого проигрывателя Music Assistant адаптер создает канал. `music-assistant.0.players.<player_id>` (роль `media.music`) с:
 
-| Состояние                                                    | Описание                                                                                               |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| `state`                                                      | `0` = пауза, `1` = играть, `2` = остановка (роль) `media.state`)                                       |
-| `playing`                                                    | `true` во время игры; письмо `true` пьесы, `false` паузы (для виджетов, ожидающих логическое значение) |
-| `playbackState`                                              | Исходное состояние Music Assistant: `idle`, `paused`, `playing`                                        |
-| `available`, `powered`, `name`, `activeSource`, `queueId`    | Статус игрока (`powered` (можно записывать)                                                            |
-| `source`                                                     | Записываемый источник (`media.input`), см. ниже                                                        |
-| `volume` (0-100 %), `muted`                                  | Регулятор громкости с возможностью записи                                                              |
-| `shuffle`, `repeat` (`0` = выключено, `1` = все, `2` = один) | Доступные для записи настройки очереди игрока                                                          |
-| `mediaTitle`, `mediaArtist`, `mediaAlbum`, `mediaImage`      | Метаданные текущего воспроизведения                                                                    |
-| `elapsedTime`, `duration`, `seek`                            | Положение и длина в секундах; написать `seek` перепрыгнуть на позицию                                  |
-| `play`, `pause`, `playPause`, `stop`, `next`, `previous`     | Кнопки для записи (`button.play`, `button.pause`, ...)                                                 |
-| `playMedia`                                                  | Введите URI или поисковый запрос для воспроизведения (см. ниже).                                       |
+| Состояние                                                                | Описание                                                                                               |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `state`                                                                  | `0` = пауза, `1` = играть, `2` = остановка (роль) `media.state`)                                       |
+| `playing`                                                                | `true` во время игры; письмо `true` пьесы, `false` паузы (для виджетов, ожидающих логическое значение) |
+| `playbackState`                                                          | Исходное состояние Music Assistant: `idle`, `paused`, `playing`                                        |
+| `available`, `unreachable`, `powered`, `name`, `activeSource`, `queueId` | Статус игрока (`powered` (можно записывать)                                                            |
+| `source`                                                                 | Записываемый источник (`media.input`), см. ниже                                                        |
+| `volume` (0-100 %), `muted`                                              | Регулятор громкости с возможностью записи                                                              |
+| `shuffle`, `repeat` (`0` = выключено, `1` = все, `2` = один)             | Доступные для записи настройки очереди игрока                                                          |
+| `mediaTitle`, `mediaArtist`, `mediaAlbum`, `mediaImage`                  | Метаданные текущего воспроизведения                                                                    |
+| `elapsedTime`, `duration`, `seek`                                        | Положение и длина в секундах; написать `seek` перепрыгнуть на позицию                                  |
+| `play`, `pause`, `playPause`, `stop`, `next`, `previous`                 | Кнопки для записи (`button.play`, `button.pause`, ...)                                                 |
+| `playMedia`                                                              | Введите URI или поисковый запрос для воспроизведения (см. ниже).                                       |
 
 Канал плеера расположен следующим образом: `@iobroker/type-detector` Ожидается наличие медиаплеера, чтобы ioBroker.assistant, ioBroker.devices, Material UI и другие адаптеры распознавали его как медиаплеер. Назначьте канал комнате (`enum.rooms`) поэтому: устройства без помещения или функциональности не предлагаются этими адаптерами.
 
@@ -126,11 +126,11 @@ sendTo('music-assistant.0', 'getMedia', { list: 'radios', search: 'swr', limit: 
 
 Для каждой очереди игроков, `music-assistant.0.queues.<queue_id>` получает:
 
-| Состояние                                                             | Описание                                                                  |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `state`, `displayName`, `available`, `currentItemName`, `elapsedTime` | статус очереди                                                            |
-| `shuffleEnabled`, `repeatMode`                                        | Настройки очереди записи (`repeatMode`: 0 = выключено, 1 = все, 2 = один) |
-| `control.play` / `pause` / `playPause` / `stop` / `next` / `previous` | Кнопки управления с возможностью записи                                   |
+| Состояние                                                                            | Описание                                                                  |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| `state`, `displayName`, `available`, `unreachable`, `currentItemName`, `elapsedTime` | статус очереди                                                            |
+| `shuffleEnabled`, `repeatMode`                                                       | Настройки очереди записи (`repeatMode`: 0 = выключено, 1 = все, 2 = один) |
+| `control.play` / `pause` / `playPause` / `stop` / `next` / `previous`                | Кнопки управления с возможностью записи                                   |
 
 ## Сообщения для скриптов и агентов искусственного интеллекта.
 
@@ -171,7 +171,7 @@ sendTo('music-assistant.0', 'getMedia', { list: 'radios', search: 'swr', limit: 
 
 ## Веб-компонент: `<iob-ma-player>`
 
-Адаптер предоставляет плеер в виде [веб-компонента](https://github.com/ioBroker/web-components) : элемент, который поддерживается каждым пользовательским интерфейсом ioBroker. `@iobroker/web-components` Аналогично отображаются vis-2, панель управления устройствами, Aura, административная панель. На экране отображается обложка, название, исполнитель и альбом, позиция (в том числе для потока без конца), воспроизведение/пауза, предыдущий/следующий трек, перемешивание, повтор, отключение звука и громкость, а также кнопка питания для выключенного плеера. Если плеер имеет собственные источники (Spotify Connect, AirPlay и т. д.), активный источник отображается после названия плеера в виде списка для переключения. Кнопка «Библиотека» в конце этой строки открывает библиотеку Music Assistant в диалоговом окне — избранное, исполнители, альбомы, треки, плейлисты, радио, подкасты и аудиокниги с поиском; щелчок воспроизводит запись на плеере.
+Адаптер выводит плеер в виде [веб-компонента](https://github.com/ioBroker/web-components): один элемент, который одинаково отображается во всех интерфейсах ioBroker с поддержкой `@iobroker/web-components` - vis-2, vis 1 (1.6.1 или новее, набор виджетов "webcomponents"), дашборд устройств, Aura, admin. Он показывает обложку, название, исполнителя и альбом, позицию (в том числе у потока без конца), кнопки воспроизведения и паузы, предыдущего и следующего трека, перемешивания, повтора, отключения звука и громкость, а также кнопку питания для выключенного плеера. Если у плеера есть собственные источники (Spotify Connect, AirPlay, ...), активный источник отображается после имени плеера в виде списка для переключения источника. Кнопка библиотеки в конце этой строки открывает библиотеку Music Assistant в диалоговом окне: избранное, исполнители, альбомы, треки, плейлисты, радио, подкасты и аудиокниги с поиском. Щелчок по элементу запускает его на плеере.
 
 | Параметр                        | Описание                                                                                       |
 | ------------------------------- | ---------------------------------------------------------------------------------------------- |
@@ -221,7 +221,13 @@ dev-server run  # run against a local test ioBroker instance (see README note be
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.3.2 (2026-12-24)
+* (@M1kad0) Fixed `elapsedTime` drifting away from the position in Music Assistant, e.g. after pause and play: the position updates of the queues were ignored
+* (@M1kad0) Fixed `elapsedTime` of a player jumping to 0 on pause: the own queue in the sources of a player was taken for a native source
+
+### 0.3.1 (2026-12-24)
+* (@M1kad0) Added `unreachable` (role `indicator.maintenance.unreach`) to players and queues, so that visualizations detect the online/offline status. `available` stays unchanged
+* (@M1kad0) Fixed `players.<id>.elapsedTime` jumping between values and staying above `duration` after a track change: a player that plays a queue of Music Assistant now takes its position from that queue (counted from the start of the current item) instead of the position the player reports itself
 * (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
 
 ### 0.3.0 (2026-11-17)

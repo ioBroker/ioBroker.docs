@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.google-spreadsheet/docs/sendTo-API.md
 title: sendTo-API für ioBroker.google-spreadsheet
-hash: GJ9kI197xPD/H67zfEjeIZgA13LgFSK4z8uVj9UX3BQ=
+hash: +pw7uiUYRfuOot1aoQoL9W2rdVTkImQPVnrNvp4uJOo=
 ---
 # sendTo-API für ioBroker.google-spreadsheet
 
@@ -44,7 +44,14 @@ sendTo('google-spreadsheet.<instance>', <command>, <message>[, callback]);
 | `upload`         | Eine lokale Datei in Google Drive hochladen              | `source`, `target`, `parentFolder`    | `'Message received'`                                                     |
 | `help`           | Alle Befehle für KI-Agenten beschreiben                  | keine (`{}`)                          | `{ help, commands }`                                                     |
 
-Bei einem Fehler ruft jeder Befehl die Rückruffunktion mit `{ error: string }` auf.
+Bei einem Fehler ruft jeder Befehl den Callback mit `{ error: string, code?: number }` auf. `code` ist der HTTP-Statuscode der Google-API, sofern verfügbar.
+
+### Wiederholungen
+
+Vorübergehende Google-Fehler (HTTP 429, 500, 502, 503, 504) werden mit exponentiellem Backoff und Jitter wiederholt; `Retry-After` wird berücksichtigt.
+
+- **Mit Callback** (der Aufrufer wartet auf das Ergebnis): höchstens ein Wiederholungsversuch nach etwa 0,5 s; verlangt Google eine längere Pause, wird der Fehler sofort zurückgegeben.
+- **Ohne Callback** (Fire-and-forget): bis zu 5 Versuche mit Wartezeiten von etwa 1 s, 2 s, 4 s und 8 s (insgesamt bis zu 90 s).
 
 ### Ergebnisdetails
 

@@ -6,13 +6,13 @@ translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.voice/README.md
 title: ioBroker.voice
-hash: 1PeG+IXiBlqikt25SYr9fq9Y6YG5GqiGxMSruIIWN4g=
+hash: xMoJUsb8iSmI1DGa3Qrfr/eb+SPinsCx7uJHloRAzXM=
 ---
 ![логотип](../../../de/admin/voice.svg)
 
 # ioBroker.voice
 
-Локальное офлайн-голосовое управление для ioBroker: распознавание речи с [NVIDIA Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) или [NVIDIA Canary 1B v2](https://huggingface.co/nvidia/canary-1b-v2), синтез речи с [Piper](https://github.com/rhasspy/piper) и микрофон с ключевым словом (wakeword) для VIS-2. Всё работает на процессоре хоста ioBroker. Не нужны ни облако, ни видеокарта, ни Docker.
+Локальное офлайн-голосовое управление для ioBroker: распознавание речи с помощью [NVIDIA Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) или [NVIDIA Canary 1B v2](https://huggingface.co/nvidia/canary-1b-v2), синтез речи с помощью [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) или [Piper](https://github.com/rhasspy/piper), а также микрофон с распознаванием ключевого слова (wakeword) для VIS-2. Всё работает на CPU хоста ioBroker. Не требуются ни облако, ни видеокарта, ни Docker.
 
 До версии 0.1.x этот адаптер назывался **ai-parakeet**, см. [Переход с ai-parakeet](#umstieg-von-ai-parakeet).
 
@@ -21,7 +21,7 @@ hash: 1PeG+IXiBlqikt25SYr9fq9Y6YG5GqiGxMSruIIWN4g=
 - **sendTo** для скриптов, например, чтобы расшифровывать голосовые сообщения
 - **Живой тест** микрофона в настройках экземпляра и **тестовая страница** с распознаванием в реальном времени в браузере
 - **Словарь исправлений** для слов, которые модель не знает
-- **Синтез речи** с Piper и **микрофон с ключевым словом** для VIS-2, который может передавать текст в smart-text2command или ioBroker.assistant (подробности в [английском описании](https://github.com/ioBroker/ioBroker.voice/blob/main/README.md))
+- **Синтез речи** с помощью Supertonic 3 (десять голосов, каждый говорит на 31 языке) или Piper, а также **микрофон с распознаванием ключевого слова** для VIS-2, который может отправлять текст в smart-text2command или ioBroker.assistant (подробности в [английском описании](https://github.com/ioBroker/ioBroker.voice/blob/main/README.md))
 
 ## Переход с ai-parakeet
 
@@ -44,10 +44,10 @@ hash: 1PeG+IXiBlqikt25SYr9fq9Y6YG5GqiGxMSruIIWN4g=
 
 Модель квантована в INT8 (около 670 МБ) и требует около **1,1 ГБ оперативной памяти**. Измеренное время для команды длительностью от 3 до 6 секунд:
 
-| Хост                                        | Потоки CPU | Время вычислений | Коэффициент реального времени |
-| ------------------------------------------- | ---------- | ---------------- | ----------------------------- |
-| Raspberry Pi 5 (8 ГБ), с работающим Frigate | 3          | 0,5 - 1,1 с      | около 0,2                     |
-| Intel Core i9-14900HX                       | 4          | 0,1 - 0,3 с      | около 0,03 - 0,05             |
+| Хост                                        | Потоки ЦП | Время вычислений | Коэффициент реального времени |
+| ------------------------------------------- | --------- | ---------------- | ----------------------------- |
+| Raspberry Pi 5 (8 ГБ), с работающим Frigate | 3         | 0,5 - 1,1 с      | около 0,2                     |
+| Intel Core i9-14900HX                       | 4         | 0,1 - 0,3 с      | около 0,03 - 0,05             |
 
 Коэффициент реального времени - это время вычислений, делённое на длительность аудио: 0,2 означает, что 10 секунд речи распознаются за 2 секунды. Raspberry Pi 4, вероятно, тоже подойдёт, но не измерялась и заметно медленнее. 32-битные системы не поддерживаются.
 
@@ -214,6 +214,11 @@ sendTo('voice.0', 'live', { action: 'poll', id });                // → { event
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.0 (2026-12-25)
+
+- (@GermanBluefox) Speech synthesis with Supertonic 3: ten voices that speak 31 languages each and sound more natural than Piper (`synthesize` with `voice: 'supertonic:F1'` and `language`)
+- (@GermanBluefox) The tab "Speech synthesis" of the settings can speak a text in the browser, with the voice and the quality steps of the form
+
 ### 0.2.0 (2026-11-18)
 
 - (@sadam6752-tech) A second speech recognition model, NVIDIA Canary 1B v2 (setting "Speech recognition model"): it is told the language of the speech (`language` of `sendTo`, of the OpenAI API, of `start` of the live test and of `hello` of the WebSocket; ioBroker.assistant sends the language of the wake word), so accented speech stays in its language instead of turning into English or Cyrillic words; about twice the time of Parakeet
@@ -231,17 +236,6 @@ sendTo('voice.0', 'live', { action: 'poll', id });                // → { event
 
 - (@GermanBluefox) The wake word widget can send recognized text to ioBroker.assistant (`ask`) as an alternative to smart-text2command
 - (@GermanBluefox) Removed the npm workspace, so the release script works again
-
-### 0.1.5 (2026-11-16)
-
-- A "wakeword" widget has been added as a web component capable of communicating with "smart-text2command." It is designed to be extensible for communication with the assistant adapter or other adapters.
-- An ioBroker "wakeword" function with improved detection performance has been integrated.
-- A chat display has been added.
-- Speech synthesis for audio output via the browser has been implemented.
-- An option to select the voice used for speech synthesis has been added.
-- "Piper TTS" has been integrated on the server side; audio data can be requested using the "sendTo" command.
-- Speech synthesis options (browser/server) have been added for clients that do not support native speech synthesis.
-- (GermanBluefox) Removed the prepublishOnly script and added CHANGELOG_OLD.md and the dependabot automerge workflow (#5)
 
 ## License
 

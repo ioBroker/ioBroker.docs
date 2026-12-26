@@ -8,6 +8,8 @@
 
 **Tests:** ![Test and Release](https://github.com/AlanSRU/ioBroker.blackmagic-atem/workflows/Test%20and%20Release/badge.svg)
 
+**This adapter uses Sentry libraries to automatically report exceptions and code errors to the developers.** For more details and instructions on disabling error reporting, please refer to the [Sentry-Plugin Documentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)! Use of Sentry reporting starts with js-controller 3.0.
+
 Control Blackmagic ATEM video mixers from ioBroker — supports all 21+ ATEM models from Mini to Constellation 4K+.
 
 ## Description
@@ -103,8 +105,8 @@ setState('blackmagic-atem.0.macros.run', 5);
 | 0             | Black                   |
 | 1000          | Color Bars              |
 | 2001–2002     | Color Generators 1, 2   |
-| 3010, 3011    | Media Player 1, 2       |
-| 3020, 3021    | Media Player 1, 2 Key   |
+| 3010, 3020    | Media Player 1, 2       |
+| 3011, 3021    | Media Player 1, 2 Key   |
 | 7001–7002     | Clean Feed 1, 2         |
 | 10010, 10011  | Program, Preview        |
 
@@ -117,11 +119,30 @@ This adapter uses the reverse-engineered ATEM UDP protocol (port 9910), as docum
 
 The ATEM protocol has no authentication — keep ATEM devices on a trusted, private network.
 
+## Messages for scripts and AI agents
+
+The adapter answers the message `help` (`sendTo('blackmagic-atem.0', 'help', {})`) with an English description of
+the adapter and its states for AI agents (e.g. pi-agent) and script authors. The answer also lists all commands, each
+with `write` showing whether it changes something. `help` is the only command: the switcher is controlled through
+the states above.
+
 ## Changelog
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### __WORK IN PROGRESS__
 -->
+### 0.3.0 (2026-12-24)
+
+- (Alan Paris) Added error reporting via Sentry (can be switched off, see README)
+- (Alan Paris) Updated @iobroker/adapter-core to 3.5.0, which is tested with js-controller 8
+- (Alan Paris) Added the message "help": a description of the adapter and its states for AI agents (e.g. pi-agent), and common.supportedMessages.help
+- (Alan Paris) Fixed the value labels of streaming.status and recording.status: they did not match the switcher's values, e.g. an active stream showed as "Stopping"
+- (Alan Paris) Breaking: colorGenerator hue is now in degrees (0-360) and saturation and luminance in percent (0-100), instead of the switcher's tenths. Scripts that write the old 0-3600 / 0-1000 values must be changed
+- (Alan Paris) States of features the model does not support are no longer deleted if they have custom settings such as history; a warning is logged instead
+- (Alan Paris) Failed state updates, e.g. while the adapter stops, no longer cause unhandled promise rejections
+- (Alan Paris) macros.run is now readable
+- (Alan Paris) Breaking for Fairlight audio models: audio.master.gain and audio.monitor.gain are now in dB (-100 to 10 and -60 to 10) instead of the switcher's raw hundredths of a dB
+
 ### 0.2.10 (2026-09-27)
 - (Alan Paris) Fixed live updates on 2 M/E and 4 M/E switchers: changes to M/E 2-4 (program, preview, keyers, transitions) were not reflected until the next reconnect
 - (Alan Paris) Fixed live updates when one packet changes several areas at once, and classic-audio input gain/balance/mix option now update live
@@ -150,11 +171,6 @@ The ATEM protocol has no authentication — keep ATEM devices on a trusted, priv
 - (Alan Paris) Clamp the reconnect interval in code so out-of-range config values cannot break the timer
 - (Alan Paris) Removed the unused `pollInterval` config option (the adapter is fully push-based)
 - (Alan Paris) Removed the unused `audio.master.programOutGain` state
-
-### 0.2.6 (2026-07-04)
-- (Alan Paris) Updated atem-connection to 3.9.0 and dev dependencies (@iobroker/types, rimraf)
-- (Alan Paris) Extended tsconfig from @tsconfig/node22 for standardized type checking
-- (Alan Paris) Switched Dependabot to cron schedules to distribute update load
 
 ## License
 

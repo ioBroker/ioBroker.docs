@@ -89,12 +89,23 @@ If your weather station supports pulling for data you can configure the schedule
 In the instance configuration choose the tab 'Scheduler' and set the following:
 
 - Active: true
-- IP: choose the IP of your weather station, you should make sure that the IP is fixed and does not change
+- IP: choose the IP of your weather station, you should make sure that the IP is fixed and does not change (or use the button 'Search weather station', see below)
 - Port: Enter the port to connect to (default is 45000)
 - Interval: Enter an interval in seconds (I would recommend at minimum 10 seconds to not overload the system or network)
 - Get ... : choose which data to request (firmware, current values, max/min values, daily max/min values)
 
 Save.
+
+#### Search the weather station
+
+The button 'Search weather station' (the instance must be running) looks for stations in two ways at once, both read-only:
+
+- **Broadcast**: a UDP broadcast to port 46000 (`CMD_BROADCAST`). Stations that support it answer with IP, port, MAC address and name (tested with EasyWeather V1.7.6). Broadcasts only reach the network of the ioBroker host, and not every firmware answers them.
+- **Scan**: a TCP connection to every address of the subnet on the configured port, asking for the firmware. This also works across routers. Stations found this way are then asked directly (UDP port 46000) for MAC address and name.
+
+The button opens a dialog with short instructions; the search starts with the button 'Scan'. Leave 'Subnet to scan' empty to scan the networks of the ioBroker host. If the station is in another network, enter it, e.g. `192.168.1.0/24`; several entries separated by commas and single addresses are possible, at most 1024 addresses. A firewall between the networks must allow TCP to the station port (45000), and UDP port 46000 in both directions for MAC address and name.
+
+The stations found are shown in a dialog with IP address, port, firmware, MAC address and name. Select one and click 'Use' (or double-click it) to fill in IP address and port. Save to keep them.
 
 The scheduler will start and connect to the weather station after the first interval time. You should see message in the log like 'Scheduler pulling for new data'. If you set the log mode to debug you will also see the data strings received.
 
@@ -157,6 +168,9 @@ Station does not answer to scheduler commands, so only listener mode is supporte
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 2.2.0 (2026-12-24)
+- Tab 'Scheduler Settings': new button 'Search weather station' finds stations by UDP broadcast and by scanning a subnet, also in another network than ioBroker; select one in a dialog to fill in IP address and port (#26)
+
 ### 2.1.0 (2026-12-09)
 - Tab 'Fields': new overview of all received fields with a switch, status, target state and live value, grouped by channel, with search and filter; the status follows the settings of the tab before saving. It replaces the field table and the button 'Load received fields'; fields that are not received any more but have a switch setting are listed, too. Saved switches are kept
 - Unknown keys are stored as custom fields directly in the overview: switch them on, kind and unit in a dialog; the tab 'Custom fields' and its button 'Load unknown fields' are removed, saved custom fields are kept. The link to report a new field is in the tab 'Fields' now
@@ -183,10 +197,6 @@ Station does not answer to scheduler commands, so only listener mode is supporte
 ### 1.6.1 (2026-12-04)
 - Removed empty min/max limits stored by 1.3.0 (e.g. `soilad`), which caused "greater than max null" warnings on every update (#395)
 - Raised the solar radiation plausibility limit to 250000 lx so real readings above 200000 lx are accepted; the saturated value 300000 lx is still rejected (#395)
-
-### 1.6.0 (2026-11-30)
-- Updated binary-parser to 3.0.0; Node.js 22.12 or newer is required now
-- Listener: values the station reports as -9999 for sensors that are not connected are discarded instead of producing warnings on every update (#171)
 
 ## Credits
 

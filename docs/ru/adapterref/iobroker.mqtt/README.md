@@ -5,7 +5,6 @@ BADGE-Test and Release: https://github.com/ioBroker/ioBroker.mqtt/workflows/Test
 BADGE-Translation status: https://weblate.iobroker.net/widgets/adapters/-/mqtt/svg-badge.svg
 BADGE-Downloads: https://img.shields.io/npm/dm/iobroker.mqtt.svg
 ---
-![](MQTT)
 ## MQTT Broker и клиент
 
 [MQTT](http://mqtt.org/) (Message Queue Telemetry Transport) это легковесный протокол, 
@@ -748,6 +747,12 @@ void loop() {
 получать от нее данные через облачный сервис!
 
 ## Changelog
+### **WORK IN PROGRESS**
+- (@Schimi1983) The page of the adapter on iobroker.net shows the current documentation
+- (@Schimi1983) Completed the translations of the settings in Spanish, French, Italian, Dutch, Polish and Portuguese
+- (@Schimi1983) The port in the settings can no longer be higher than 65535
+- (@Schimi1983) `sendTo` with an unknown command, or with `test` without a message, is answered with an error instead of not at all
+
 ### 9.6.0 (2026-12-18)
 - (@GermanBluefox) Reports to the system health of admin 8.4: a broker that refuses the login or a certificate (client mode) and clients with a wrong login (server mode)
 - (@GermanBluefox) Server mode: a message sent with `sendMessage2Client` (e.g. the Blockly block "MQTT message") now reaches only the clients subscribed to its topic, not every connected client. Before, e.g. Tasmota devices answered "unknown command" to topics of other devices, and several LED stripes reacted to a message for one of them

@@ -241,6 +241,7 @@ on({ id: 'harvia-fenix.0.info.heatingAnomaly', change: 'ne', val: true }, functi
 
 ## Changelog
 ### **WORK IN PROGRESS**
+* (meistermopper) Add domutils override ^4.1.0 (Dependabot #102, #105)
 * (meistermopper) Set nogit flag in io-package.json and note non-GitHub install in README
 * (meistermopper) Update protobufjs override to ^7.6.6 (Dependabot #99)
 * (meistermopper) Update @iobroker/dev-server to 0.9.2 and remove patch-ps-tree workaround

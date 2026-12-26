@@ -128,6 +128,14 @@ The sensor only hands out its values over a connection. Select the plugin **Parr
 #### Deleting old devices
 In the tab **Devices**, **Delete old devices** removes all devices that were not received for a number of days (default 30), after asking for confirmation. Devices that are assigned to a room, function or other enum, and devices whose states have settings of another adapter (e.g. history), are kept. A device that is renamed only is not kept.
 
+#### Clock of the LYWSD02
+The clock can be set by hand (see [Controlling devices](#controlling-devices)) or automatically once a day: switch on **Set the clock automatically** in the settings of the device (gear icon in the tab **Devices**). The adapter sets the time of its host when the clock is received, does so again when daylight saving time begins or ends, tries again after 15 minutes if that fails and records the time in `lastTimeSync`. The clock only supports time zones with a whole number of hours: in others the adapter logs one warning and does not connect. The setting appears for devices that were recognized as LYWSD02 by their data; the plugin **Xiaomi** and the Bluetooth source ble-gateway are needed.
+
+#### Clock of thermometers with pvvx firmware
+**Set the clock automatically** is also available for thermometers with the [pvvx firmware](https://github.com/pvvx/ATC_MiThermometer), for models that can show the time. The adapter checks the firmware over the connection, sets the local time of its host and records it in `lastTimeSync`. The thermometer knows no time zones: when daylight saving time begins or ends, the clock is set again as soon as the thermometer is received. The Bluetooth source ble-gateway is needed, and a thermometer with a PIN code cannot be reached.
+
+The setting appears for devices of the plugin `atc`, and for devices of the plugin **BTHome** that advertise the default name of the firmware (e.g. `ATC_123456` with the end of the MAC address). It does not appear for a renamed thermometer that sends BTHome, or in the MiBeacon mode: switch it to **PVVX (Custom)** and select the plugin `atc` until the device was received once.
+
 #### Controlling devices
 Some plugins can control devices. They connect to the device through the [ble-gateway](https://github.com/ioBroker/ioBroker.ble-gateway) adapter, so the Bluetooth source has to be **Shared with other adapters (ble-gateway)**. ble-gateway connects with the Bluetooth adapter of its host or with a remote radio that supports connections. The commands answer `{ result }` or `{ error }`.
 
@@ -195,6 +203,8 @@ This adapter would not have been possible without the great work of @AlCalzone (
 	### __WORK IN PROGRESS__
 -->
 ### __WORK IN PROGRESS__
+- (SimonFischer04) The clock of thermometers with pvvx firmware can be set automatically once a day, switched on per device. This clock and the one of the LYWSD02 are also set when daylight saving time begins or ends
+- (SimonFischer04) The clock of the LYWSD02 can be set automatically once a day, switched on per device
 - (SimonFischer04) Removed the setting **Further plugins**: all plugins are in the list, `mi-flora` became `xiaomi`
 - (SimonFischer04) `info.driverState` shows `driverError` when the Bluetooth driver cannot be loaded, and the log names Node.js version and platform
 - (SimonFischer04) Added the plugin `cycling-power`: instantaneous power of cycling power sensors through ble-gateway (#376)

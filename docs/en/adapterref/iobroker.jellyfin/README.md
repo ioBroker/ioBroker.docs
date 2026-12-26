@@ -1,3 +1,12 @@
+---
+BADGE-NPM version: https://img.shields.io/npm/v/iobroker.jellyfin.svg
+BADGE-Downloads: https://img.shields.io/npm/dm/iobroker.jellyfin.svg
+BADGE-Number of Installations: https://iobroker.live/badges/jellyfin-installed.svg
+BADGE-Current version in stable repository: https://iobroker.live/badges/jellyfin-stable.svg
+BADGE-Test and Release: https://github.com/Schimi1983/ioBroker.jellyfin/workflows/Test%20and%20Release/badge.svg
+BADGE-GitHub Sponsors: https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white
+BADGE-PayPal: https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white
+---
 <img src="admin/jellyfin.png" alt="Logo" width="100">
 
 # ioBroker.jellyfin
@@ -29,6 +38,7 @@ See in ioBroker what is playing on your [Jellyfin](https://jellyfin.org) apps an
 
 - A Jellyfin server **version 12 or newer**
 - The Jellyfin app on the devices you want to see or control – for speakers the Jellyfin DLNA plugin
+- Node.js 22, js-controller 6.0.11 and Admin 7.6.20 or newer
 
 ## Setup
 
@@ -119,6 +129,7 @@ The adapter shows what the Jellyfin server reports and sends the commands to the
 | Android phone app, web player | ✔ – a started film waits until you tap play once | ✔ | ✘ | ✘ | ✔ |
 | Android phone app, integrated player (default) | ✘ | ✔ | – | – | – |
 | Speakers and AV receivers via DLNA (e.g. Sonos, Denon) | ✔ | partly, see below | ✔ | not tested yet | partly |
+| Jellify (music app of another developer) | ✘ – keeps no connection for commands | ✔ (not tested yet) | – | – | – |
 
 On the Android phone switch to the web player in the app settings.
 
@@ -136,7 +147,7 @@ If you always want to see the exact state of the device, use the manufacturer's 
 - **One device, two connections:** the apps for phone, tablet and TV connect to the server twice (app and player). The adapter merges both into one device: you see what the player shows, and commands go to the app.
 - **Commands are only sent if the app accepts them right now.** Otherwise there is a short note in the log. Apps on phones and tablets only accept commands while they are in the foreground. After an app was opened, it can take up to a minute until `info.remoteControl` turns `true`.
 - **Messages:** TV apps hide a message with a display time after 2–3 seconds. In the browser a message without display time stays until you close it.
-- **Old devices are never deleted automatically**, so your scripts and VIS links survive when a device is off for a while. Delete devices you no longer use in the **Objects** tab. The option "Only show devices that can be controlled" also does not delete existing devices.
+- **Old devices are never deleted automatically**, so your scripts and VIS links survive when a device is off for a while. Delete devices you no longer use in the **Objects** tab; a device that is still connected is created again after a few seconds. The option "Only show devices that can be controlled" also does not delete existing devices.
 
 ## Questions and problems
 
@@ -240,6 +251,16 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.jel
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.5.0 (2026-12-24)
+
+- (Schimi1983) The adapter can no longer be installed directly from GitHub, only from the ioBroker repository or npm; updates in the admin work as before
+- (Schimi1983) Commands that cannot be carried out (app closed, nothing found, invalid text) are now acknowledged as well instead of staying open; the reason is in the log
+- (Schimi1983) An invalid or empty value for `media.volume` or `media.seek` no longer sets the volume to 0 or jumps to the start
+- (Schimi1983) If the server cannot be reached when the adapter starts, all devices are shown as not connected instead of keeping the old playback state
+- (Schimi1983) A connection that was lost without notice (server crashed, network gone) is detected after about two minutes and set up again
+- (Schimi1983) Devices deleted in the Objects tab are created completely when their app is connected again
+- (Schimi1983) `sendTo` with an unknown command is answered with an error
+
 ### 0.4.0 (2026-12-12)
 
 - (Schimi1983) New state `info.unreachable` per device (opposite of `info.reachable`), so vis, iot and device lists detect offline devices (closes #14)
@@ -263,10 +284,6 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.jel
 - (Schimi1983) Start playlists: `command.playPlaylist` (with a selection list of all playlists), `command.playShuffled` (playlist, album, artist or series in random order) and `server.playlists`; `command.playTitle` also finds playlists (#8)
 - (Schimi1983) README rewritten: setup, everyday use, music and playlists, remote control in VIS, which devices work how
 - (Schimi1983) With log level "debug" the adapter logs what Jellyfin reports for each device (play/pause, position, volume, mute) whenever it changes - helps to find out whether a wrong state comes from Jellyfin or from the adapter
-
-### 0.1.7 (2026-11-20)
-
-- (Schimi1983) The elapsed time (`media.elapsed`, `media.seek`) now counts on every second while playing, instead of jumping with each report of the server
 
 ## License
 

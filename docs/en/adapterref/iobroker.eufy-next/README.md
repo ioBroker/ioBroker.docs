@@ -16,7 +16,7 @@ Manufacturer: [eufy (Anker Innovations)](https://www.eufy.com/). German descript
 
 ## Availability
 
-The adapter is published on npm as `iobroker.eufy-next`. It is not (yet) part of the official ioBroker repository.
+The adapter is part of the ioBroker *Beta (latest)* repository and is published on npm as `iobroker.eufy-next`.
 
 ## How it works
 
@@ -152,7 +152,6 @@ The session is stored in the instance data directory, so later restarts log in w
 | ---------------------- | --------------------------------------------------------------------------- |
 | Send 2FA code via      | E-mail (default) or SMS                                                     |
 | Cloud poll interval    | How often cloud-only values are polled (realtime values arrive immediately) |
-| Value cache TTL        | How old a cached value may be before the SDK refreshes it in the background |
 | Reset event states     | `events.*.triggered` is reset to `false` after this many seconds            |
 | Save camera thumbnail  | Store the latest event thumbnail as a file                                  |
 | Snapshot as data URL   | Additionally put the snapshot into `snapshot.dataUrl` for vis image/HTML widgets |
@@ -169,6 +168,23 @@ Developer information: [DEVELOPMENT.md](/#/docs/adapterref/iobroker.eufy-next/DE
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.10.0 (2026-12-24)
+
+- (Exc3pt10n) Uses `@mega-yfue/eufy-sdk` 0.7. The settings of a device, their choices and the way they are written now
+  follow the description eufy publishes for each product
+- (Exc3pt10n) **Breaking:** some choices have new numbers, as the eufy app uses them for the product. For example
+  `camera.nightVision` of an eufyCam S (T8142) is now 100 = off, 102 = infrared, 103 = spotlights (was 0, 1, 2), and
+  `camera.notificationStyle` of an indoor camera (T8410) is 0, 1, 2 (was 1, 2, 3). The current choices are in
+  `common.states` of each object — check scripts and visualisations that write them
+- (Exc3pt10n) **Breaking:** settings the product's description does not list are gone, e.g. sound detection, privacy and
+  anti-theft detection on the T8142. Obsolete objects are removed on start (objects with custom settings are kept, with
+  a warning)
+- (Exc3pt10n) If the eufy cloud returns no product description, existing objects are kept and the device is set up again
+  later
+- (Exc3pt10n) `info.modelName` shows the product code (e.g. `T8142`): the SDK no longer knows a product name
+- (Exc3pt10n) Removed the setting *Value cache TTL*: the SDK no longer has this cache
+- (Exc3pt10n) Security: dependency `axios` 1.23.0 (npm audit)
 
 ### 0.9.0 (2026-12-09)
 

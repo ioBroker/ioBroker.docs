@@ -142,16 +142,17 @@ zurück, sobald das Entfernen wieder geht, etwa wenn er fertig ist oder der Scha
 
 Stellt der Adapter einen Datenpunkt nicht mehr bereit — ein Download ist aus der Liste des Programms verschwunden oder
 fällt aus den Baum-Einstellungen, eine Programm-Karte wurde gelöscht —, löscht er ihn. Zwei Einstellungen am Ende der
-Einstellungsseite entscheiden, was mit einem Datenpunkt geschieht, den du aufzeichnest (history, sql, influxdb):
+Einstellungsseite entscheiden, was mit einem Datenpunkt geschieht, den du aufzeichnest (history, sql, influxdb) oder den
+ein anderer Adapter wie telegram nutzt:
 
-- **Datenpunkte mit Aufzeichnung löschen** (Vorgabe an): an, geht ein solcher Datenpunkt wie jeder andere. Aus, bleibt er
-  samt Kanal und Gerät darüber stehen, und eine Zeile im Log nennt, wie viele Datenpunkte behalten wurden und welche
-  Instanzen sie aufzeichnen — bitte manuell prüfen.
-- **Auch die aufgezeichneten Daten löschen** (Vorgabe aus, nur sichtbar, solange die erste Einstellung an ist): jede
-  aufzeichnende Instanz löscht zuerst die aufgezeichneten Daten des Datenpunkts. Ein Datenpunkt, dessen Daten eine Instanz
-  nicht löscht, bleibt stehen.
+- **Datenpunkte löschen** (Vorgabe an): an, wird ein solcher Datenpunkt gelöscht wie jeder andere. Aus, bleibt er samt
+  Kanal und Gerät darüber stehen, und das Log nennt ihn.
+- **Auch die History-Werte löschen** (Vorgabe aus, nur sichtbar, solange die erste Einstellung an ist): zuerst werden die
+  in history, sql oder influxdb gespeicherten Werte des Datenpunkts gelöscht. Löscht eine Instanz sie nicht, zum Beispiel
+  weil sie steht, bleibt der Datenpunkt, und das Log nennt ihn mit dem Grund.
 
 Ein Gerät, das auf eine neue ID umzieht, ist keine Löschung: seine Datenpunkte ziehen mit Werten und Aufzeichnung mit.
+Lässt sich der Umzug nicht abschließen, bleibt das Gerät, wie es ist, und der nächste Start macht weiter.
 
 ## Aktualisierung von 0.2
 
@@ -188,6 +189,12 @@ Die Fehlermeldung über Sentry ist ab Werk aktiv; was sie sendet und wie man sie
 - New: the switch "Also delete the files when removing" on the settings page and on the card of each program that can delete files, off by default
 - Changed: a download has no remove datapoint while its program cannot remove it as the switch says
 - Changed: requires js-controller 8.0.2 and admin 8.3.27
+- Changed: torrents show the same status in every program: waiting without speed, checking without metadata; a paused program shows its unfinished downloads as paused
+- Changed: while a program is paused, a download added, resumed or started in it waits until the pause ends, in every program
+- Changed: the error of a download is filled only when it failed, with Unknown when the program names no reason; tracker messages of a running torrent no longer show
+- Changed: time left shows only while a download loads, the finish time only once it is finished, and the ratio stays empty while nothing is loaded, in every program
+- Changed: the deletion options also cover a datapoint another adapter such as telegram uses, and the log names each datapoint they keep
+- Fixed: a program whose move to its new object ID is interrupted or refused keeps its datapoints and recordings; the next start completes the move
 - Fixed: a password or API key typed into a program's dialog no longer appears in the log
 - Fixed: with rqbit, rTorrent and Tribler, pausing all no longer stops halfway when a download ended meanwhile
 - Fixed: when the connection breaks off during pause all or resume all, the downloads already paused are resumed later
@@ -197,6 +204,10 @@ Die Fehlermeldung über Sentry ist ab Werk aktiv; was sie sendet und wie man sie
 - Fixed: Flood shows the infinite ratio of Deluge and qBittorrent instead of none
 - Fixed: the log line of pause all names a program that refused apart from one that was not reachable
 - Fixed: a script testing a connection gets the error as its answer when the test itself fails
+- Fixed: pausing a download that already stands or resuming one that already runs is no longer an error with some programs
+- Fixed: a download forced in NZBGet during its pause shows as downloading instead of paused
+- Fixed: NZBGet sizes no longer count repair files it holds back, and rTorrent labels set in ruTorrent show with their spaces and special characters
+- Fixed: after a start or once a program is switched on, the last finished download in the summary is the newest of all programs, not the one of the program that answered last
 
 ### 0.5.0 (2026-11-19) — stable
 

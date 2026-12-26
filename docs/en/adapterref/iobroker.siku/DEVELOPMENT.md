@@ -5,7 +5,8 @@ chapters: {"pages":{"en/adapterref/iobroker.siku/README.md":{"title":{"en":"ioBr
 
 ## Supported toolchain
 
-Use the Node.js versions covered by CI (22, 24 and 26), `npm ci`, then:
+Use a current patch of Node.js 22, 24 or 26 as in CI (`@iobroker/testing` requires
+at least 22.19.0). Run `npm ci`, then:
 
 ```sh
 npm run build
@@ -46,26 +47,30 @@ migrated; stop any old development-server processes and do not keep using that
 outdated environment. The repo audit does not inspect old profiles, global tools,
 the separately installed integration controller or Docker images.
 
-`@iobroker/adapter-dev` is retained for build/watch and translation commands. Its
-dependencies can be updated within their supported ranges; replacing that entire
-tool was not necessary.
+`@iobroker/adapter-dev` 2 changed its default JavaScript output target. The explicit
+`node12` setting in `.buildconfig.json` preserves the previously generated `build/`
+files byte for byte. It does not change the supported runtime (Node.js 22 or newer).
+Change this target separately when intentionally regenerating the tracked files.
 
 ## Scoped compatibility-tested overrides
 
-- `@iobroker/testing -> @alcalzone/esbuild-register`: replace the old fork with the
-  API-compatible `esbuild-register@3.6.0` via an npm alias. Unlike the old fork's
-  hard dependency on vulnerable esbuild 0.11, the original wrapper supports
-  `esbuild >=0.12 <1`; the lockfile resolves patched esbuild 0.25.12. Package tests
-  load real TypeScript through the exact ioBroker module name in a child process.
-  Builds, controller tests and `npm ls --all` verify the complete toolchain.
+`@iobroker/testing` 6.3.6 supports the current controller and no longer depends
+on `@alcalzone/esbuild-register`. The old npm alias is gone. Package tests reject
+its reintroduction and compile a TypeScript fixture with the actual `esbuild`
+resolved by `@iobroker/adapter-dev`, then run the result in a child process.
+
+Mocha 12 and NYC 18 still request `glob` 13, and Mocha and NYC's `test-exclude` 8
+request `minimatch` 10. Only these test and coverage tools use overrides for
+`glob` 15 and `minimatch` 11. Check `npm ls --all`, `npm test` and `npm run coverage`
+after updates: test discovery and coverage exclusions must keep working. Remove
+each override once the corresponding consumer supports the newer versions.
 
 NYC's `istanbul-lib-processinfo` is updated to the upstream fix (3.0.1), which uses
 `node:crypto` instead of the old `uuid` dependency. No uuid override is needed.
 Package tests check actual process-ID creation; the coverage command checks the
 complete NYC path.
 
-Keep the override scoped to the affected consumer. Recheck and remove it when
-upstream dependencies provide supported fixes. `npm audit fix --force`, global
+Keep overrides scoped to the affected consumers. `npm audit fix --force`, global
 overrides and `--legacy-peer-deps` are not part of the update workflow.
 
 ## ESLint and TypeScript upgrades

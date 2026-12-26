@@ -47,6 +47,7 @@ are licensed under [CC BY-SA 3.0 DE](http://creativecommons.org/licenses/by-sa/3
 ## Changelog
 ### **WORK IN PROGRESS**
 * (@GermanBluefox) Updated release-script packages and removed deprecated licenses attribute (#95)
+* (@GermanBluefox) Widgets without stored width and height have the default size of 76 x 76 px again (#98)
 
 ### 1.2.0 (2026-12-02)
 * (@GermanBluefox) All widgets were ported to vis-2 as React widgets, without jQuery and jQuery UI dialogs

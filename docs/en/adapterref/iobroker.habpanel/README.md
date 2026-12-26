@@ -48,6 +48,12 @@ It notably features an embedded dashboard designer allowing to build interfaces 
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
+### 1.0.1 (2026-12-25)
+- (iseeberg79) Items and states are loaded lazily instead of all objects and states on every start
+- (@GermanBluefox) The web adapter does not stop anymore if the widget gallery of the openHAB community cannot be loaded
+- (@GermanBluefox) Dates and numbers are shown in the language of ioBroker
+- (@GermanBluefox) An open dashboard shows the current values again after a restart of the web adapter or a lost connection
+
 ### 1.0.0 (2026-09-25)
 - (nowrap) Chart series are no longer truncated to 500 values (#149)
 - (nowrap) getHistory no longer invokes its callback twice on a late answer
@@ -65,9 +71,6 @@ It notably features an embedded dashboard designer allowing to build interfaces 
 
 ### 0.4.1 (2020-02-10)
 * (Apollon77) compatibility to web 3.0
-
-### 0.3.5 (2019-04-15)
-* (yaming116) bugfix i18n
 
 ## License
 Copyright (c) 2024-2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>

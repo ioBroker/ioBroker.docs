@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.roborock/README.md
 title: ioBroker.roborock
-hash: 1tFQvotULXcbMcFG0kekHDtJ0zUKnBrpf7NXQ+X0mh8=
+hash: DmdC+hwd/nlf0wtltSkNlyElx6RGKh2grCRLAqPvRJE=
 ---
 ![Logo](../../../en/adapterref/iobroker.roborock/admin/roborock.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.roborock.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.roborock.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/roborock-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/roborock-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/roborock-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.roborock.png?downloads=true)
-![Testen und Release](https://github.com/copystring/ioBroker.roborock/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/copystring/ioBroker.roborock/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/roborock/svg-badge.svg)
 
 # ioBroker.roborock
@@ -72,6 +72,40 @@ Rohe Datenpunkt-Zustände, benannte Aliase und dekodierte App-Programm-Felder en
 
 Diese Steuerelemente wurden aus dem ursprünglichen AppPlugin und der APK rekonstruiert; das Schreibverhalten muss noch an einer echten Zeo One bestätigt werden.
 
+## Kartensicherungen
+
+Unterstützte V1-Saugroboter stellen `manual`, `history` oder `cloud` unter `Devices.<duid>.mapBackups` bereit. Die Auswahl hängt von den Fähigkeiten des Geräts ab, nicht von der Anzahl der gespeicherten Etagen. **Eine Wiederherstellung überschreibt die aktive Karte und kann zugehörige Einstellungen entfernen.** Stellen Sie nur wieder her, wenn der Roboter im Leerlauf ist oder lädt.
+
+### Cloud-Sicherung (nur Eigentümer)
+
+Aktivieren Sie die Cloud-Sicherung und akzeptieren Sie die Datenschutzbestimmungen in der Roborock-App. Der Adapter unterstützt nur Geräte, die über die Firmware eine Einwilligung melden. Er ändert diese Einstellungen niemals. `mapBackups.cloud.maps.<mapId>` zeigt den Namen der letzten Sicherung und `backupTime` (Unix-Millisekunden; 0 bedeutet nicht verfügbar) an. Der Adapter lädt verschlüsselte Kartenmetadaten herunter, keine Kartenbilder.
+
+Prüfen Sie die aktive Etage und drücken Sie dann die Schaltfläche im Objektbaum von ioBroker oder schreiben Sie `true` aus einem Skript. Eine separate Bestätigungsabfrage oder ein VIS-Dialog ist nicht erforderlich:
+
+- `mapBackups.cloud.app_backup_file_to_server` sichert die aktive Karte und kann eine vorherige Sicherung ersetzen.
+- `mapBackups.cloud.app_recover_server_backup_file` überschreibt die aktive Karte mit ihrer neuesten Cloud-Sicherung. Der RPC kann keinen Zeitstempel auswählen. Hat sich die Sicherung geändert, aktualisiert der Adapter lediglich die Liste und stellt nichts wieder her. Prüfen Sie den neuen Zeitstempel, bevor Sie dieselbe Schaltfläche erneut drücken.
+
+`back_up_migration` und `recover_migration` unter `mapBackups.cloud` melden 0 für Leerlauf, 1 für in Verarbeitung, 2 für erfolgreich oder 3 für fehlgeschlagen. Ein Zurücksetzen der Schaltfläche bedeutet nicht, dass der Vorgang erfolgreich war. Lässt sich der Abschluss nicht bestätigen, prüfen Sie das Ergebnis in der App, bevor Sie den Adapter neu starten. Eine Wiederherstellung des gesamten Geräts, das Löschen und die Migration werden nicht bereitgestellt.
+
+### Manuelle Sicherung (Geräte mit mehreren Etagen)
+
+Schreiben Sie `true` auf eine Schaltfläche unter `mapBackups.manual`:
+
+- `manual_bak_map` speichert die aktive Karte auf dem Roboter. Dabei kann eine vorherige Sicherung ersetzt werden.
+- `recover_multi_map` **überschreibt die aktive Karte** mit ihrer manuellen Sicherung. Hat sich der Zeitstempel geändert, aktualisiert der Adapter nur die Anzeige und stellt nichts wieder her. Prüfen Sie die Etage und den aktualisierten Zeitstempel. Wenn Sie die Karte dann noch wiederherstellen möchten, drücken Sie dieselbe Schaltfläche erneut.
+
+`mapBackups.manual.maps.<mapFlag>.add_time` zeigt den Zeitstempel der ersten Sicherung in Millisekunden seit dem Unix-Epoch an (0, wenn nicht verfügbar). Jeder nummerierte Ordner trägt den Namen der Etage. Zum Wechseln der Etage verwenden Sie das vorhandene `commands.load_multi_map` und warten Sie, bis der Wechsel abgeschlossen ist. Der Roboter akzeptiert eine Karten-ID, keine Sicherungs-ID. Beide Aktionen werden blockiert, wenn die gemeldete Kapazität abweicht oder die aktive Karte mehrere Sicherungseinträge hat.
+
+### Kartenverlauf (Geräte mit einer Etage)
+
+Aktivieren Sie das Speichern von Karten in der Roborock-App. Unter `mapBackups.history`:
+
+1. Die Liste wird automatisch geladen. Drücken Sie `get_recover_maps` nur, um die Liste zu aktualisieren. Der Adapter zeigt bis zu zwei Einträge an und bevorzugt dabei manuelle Änderungen. `maps.<id>.name` und `time` beschreiben jeden Eintrag (Unix-Millisekunden; 0 bedeutet nicht mehr verfügbar).
+2. Wählen Sie eine Version aus dem Dropdown-Menü `selectedId`. Skripte sollten auf `ack: true` warten. Diese lokale Auswahl sendet keinen Gerätebefehl. `-1` bedeutet keine Auswahl.
+3. Prüfen Sie die Version und drücken Sie `recover_map`. Der Adapter gleicht sowohl ID als auch Zeitstempel mit der aktuellen Liste ab. Eine Aktualisierung, ein Neustart oder ein Wiederherstellungsversuch löscht die Auswahl. Automatisieren Sie die Bestätigung bei einer Änderung von `selectedId` niemals.
+
+Ein Zurücksetzen der Schaltfläche ist kein Beleg für Erfolg. Prüfen Sie nach einem Timeout die Karte in der App, bevor Sie es erneut versuchen.
+
 ## Zonenreinigung
 
 Diese Funktion funktioniert nur, wenn die Kartenerstellung in den Adapter-Optionen aktiviert ist. Öffnen Sie die Karte über den Tab „Roborock" in ioBroker Admin; für diesen Tab ist keine Web-Adapter-Instanz erforderlich. Die Karte ist über ioBroker Admin verfügbar.
@@ -106,6 +140,12 @@ Der Rückruf kehrt zurück `{ result: "ok" }` erst nach der Statusverarbeitung, 
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+* (copystring) Added manual and cloud map backups and selectable single-floor map history for supported V1 vacuums (#1508).
+* (ttoebbe) Added the `resolve_error` button to clear a latched dock error, like "Resolved" in the Roborock app (devices reporting `dock_error_status`).
+* (ticaki) Vacuum robots using 1.0 or L01 apply pushed states immediately and reject delayed status updates. Devices advertising IOTBaseMsg can also report status changes between polls.
+
 ### 0.8.0 (2026-10-11)
 
 * (copystring) Added Roborock Q7 Pro support for maps, status and consumables.

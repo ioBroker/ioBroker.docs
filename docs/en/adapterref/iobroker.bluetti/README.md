@@ -22,7 +22,7 @@ chapters: {"pages":{"en/adapterref/iobroker.bluetti/README.md":{"title":{"en":"i
 
 Bring your BLUETTI power station's live data into ioBroker: state of charge, PV/grid input and AC/DC output power, plus connection and health indicators for UPS-style automations. Authentication uses the same BLUETTI cloud login as the official Home Assistant integration — no app passwords, no scraping.
 
-> **Status:** working and verified end-to-end against a live BLUETTI account (Elite 30 V2) on js-controller 7.0.7. Not yet published to the ioBroker repositories. The core telemetry is stable; richer per-model telemetry is still being validated against real payloads.
+> **Status:** working and verified end-to-end against a live BLUETTI account (Elite 30 V2) on js-controller 7.0.7. Available in the ioBroker **beta** repository (formerly called **latest**). The core telemetry is stable; richer per-model telemetry is still being validated against real payloads.
 
 ## ✨ Features
 
@@ -42,13 +42,13 @@ Other BLUETTI models that expose the same cloud API are likely to work but are n
 
 ## 📦 Requirements
 
-- ioBroker with **js-controller ≥ 6.0.11** and **admin ≥ 7.6.20**
+- ioBroker with **js-controller ≥ 6.0.11** and **admin ≥ 7.8.23**
 - A BLUETTI account with your device bound in the BLUETTI app
 - The device connected to the BLUETTI cloud (online in the app)
 
 ## 🚀 Installation & setup
 
-> The adapter is not yet in the ioBroker repository. Once accepted, you can install it directly from the ioBroker Admin UI (**Adapter** → search for "bluetti").
+> The adapter is available in the ioBroker **beta** repository (formerly called **latest**). If the **Adapters** tab in Admin does not list "bluetti", open the system settings, activate **beta** on the **Repositories** tab and reload the adapter list. This setting applies to all adapters.
 
 1. Install the adapter and create a `bluetti.0` instance.
 2. Open the instance configuration in ioBroker Admin.
@@ -105,13 +105,13 @@ All states are **read-only**.
 |---|---|---|
 | `health.outageSuspected` | `boolean` | Conservative outage-suspicion trigger |
 | `health.consecutiveFailures` | `number` | Consecutive polling failures |
-| `health.authFailed` | `boolean` | Whether the last failure was an authentication problem |
+| `health.authFailed` | `boolean` | BLUETTI permanently rejects the login and you need to log in again; not set for a short rejection |
 
 ### `status`
 | State | Type | Description |
 |---|---|---|
 | `status.lastUpdate` | `string` | Timestamp of the last successful poll |
-| `status.lastError` | `string` | Last sanitized error message |
+| `status.lastError` | `string` | Last sanitized error message; while `health.authFailed` is set, it asks you to log in again in the adapter settings |
 
 ## ⚙️ Configuration
 
@@ -144,14 +144,19 @@ Architecture and research notes:
 - [BLUETTI Home Assistant API notes](/#/docs/adapterref/iobroker.bluetti/docs/research/bluetti-ha-api-notes.md) — source-backed upstream OAuth, token, device and telemetry findings.
 - [Auth, token and device-selection flow](/#/docs/adapterref/iobroker.bluetti/docs/auth-flow.md) — the OAuth/token/device architecture, with the current implementation status noted at the top.
 
-> Until the adapter is published and tagged, `npm run test:repo` reports expected pre-release findings (package not on npm, release not tagged, adapter not yet in the ioBroker repository).
-
 ## Changelog
 
 <!-- markdownlint-disable-next-line MD024 -->
-### **WORK IN PROGRESS**
+### 1.1.2 (2026-12-24)
+- Fixed false authentication failures: BLUETTI sometimes rejects a valid login for a short time. After refreshing the token, the adapter now waits 5 and then 15 seconds and asks again with the same token.
+- `health.authFailed` is now only set when the login is really invalid: BLUETTI rejects the token refresh, or at least three polls in a row are rejected over 30 minutes or more. `status.lastError` then asks you to log in again in the adapter settings. An unreachable cloud is still reported as an outage.
+- Rejected requests are now logged at info level, without any login data.
+
+<!-- markdownlint-disable-next-line MD024 -->
+### 1.1.1 (2026-12-23)
 - Added `device.unreachable` (role `indicator.maintenance.unreach`), always the inverse of `device.online`, so typedetector-based visualisations and iot detect an unreachable station. `device.online` is unchanged (#202).
 - Fixed a single glitched poll writing 0 across all telemetry (soc, gridInput, acOutput, dischargeRemaining): BLUETTI occasionally answers an otherwise successful poll with the device marked offline and/or an empty stateList, which the adapter wrote through as zeros, so the history showed a phantom empty battery and any soc/gridInput alarm would fire. Such a non-authoritative snapshot now holds the last-known values and flags `health.socStale`/`health.telemetryFresh` instead of overwriting them, and the held poll is logged as a warning (#185).
+- Version 1.1.0 was tagged but never published to npm; its changes are part of 1.1.1.
 
 <!-- markdownlint-disable-next-line MD024 -->
 ### 1.0.2 (2026-09-29)

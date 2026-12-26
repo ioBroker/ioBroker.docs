@@ -1,3 +1,12 @@
+---
+BADGE-NPM version: https://img.shields.io/npm/v/iobroker.evcc-battery-control.svg
+BADGE-Downloads: https://img.shields.io/npm/dm/iobroker.evcc-battery-control.svg
+BADGE-Number of Installations: https://iobroker.live/badges/evcc-battery-control-installed.svg
+BADGE-Current version in stable repository: https://iobroker.live/badges/evcc-battery-control-stable.svg
+BADGE-Test and Release: https://github.com/Schimi1983/ioBroker.evcc-battery-control/workflows/Test%20and%20Release/badge.svg
+BADGE-GitHub Sponsors: https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white
+BADGE-PayPal: https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white
+---
 <img src="admin/evcc-battery-control.png" alt="Logo" width="100">
 
 # ioBroker.evcc-battery-control
@@ -52,7 +61,7 @@ One entry per battery – create it with **+**:
    | Zendure via adapter **zendure-solarflow** | the device from the list; switch off that adapter's own automation for the device |
    | Victron GX via adapter **victron-gx** | the device from the list; ESS mode 3 (external control), "Modbus control" on in victron-gx; single-phase systems |
    | Fronius GEN24 via the **modbus** adapter | the device from the list; storage control enabled, Fronius GEN24 template of the modbus adapter, `StorCtl_Mod` = 3; evcc must not control this battery. The SunSpec scale factors (`…_SF` registers) are applied automatically if they are polled, so no factor needs to be entered in the modbus adapter |
-   | Marstek Venus via the **modbus** adapter (untested) | the device from the list. Only one program should access the Marstek via Modbus at a time (e.g. not evcc or a script as well). In the modbus adapter: registers 42000, 42010, 42020, 42021 (writable) and the state of charge – 34002 for generation 3 (Venus E 3.0), 32104 for Venus E / E Gen 2.0 / Venus C and for Venus A / Venus D; optionally the power (30006 for Venus E 3.0, A and D, otherwise 32202). They are found by their address. While the control runs, the adapter takes over the battery (RS485 control, force mode); when you switch the control off, the battery goes back to its own mode. evcc must not control this battery |
+   | Marstek Venus via the **modbus** adapter (untested) | the device from the list. Only one program should access the Marstek via Modbus at a time (e.g. not evcc or a script as well). In the modbus adapter (one instance per battery): click "Load from template library" on the "Holding Registers" tab, choose "Marstek" and your model, and set "Max address gap to combine" to 0 in the general settings. If you would rather enter them by hand: registers 42000, 42010, 42020, 42021 (writable) and the state of charge – 34002 for generation 3 (Venus E 3.0), 32104 for Venus E / E Gen 2.0 / Venus C and for Venus A / Venus D; optionally the power (30006 for Venus E 3.0, A and D, otherwise 32202). They are found by their address. While the control runs, the adapter takes over the battery (RS485 control, force mode); when you switch the control off, the battery goes back to its own mode. evcc must not control this battery |
    | Other – choose data points yourself | the data points, see [Own data points](#own-data-points) |
    | Regulates itself - only observe | a battery that its own inverter already controls, e.g. Fronius GEN24 with BYD controlled by evcc; see [Battery that regulates itself](#battery-that-regulates-itself) |
 
@@ -254,6 +263,8 @@ Instead of Zendure's official local MQTT (switched on in the app), a Zendure dev
 
 > ⚠️ Switching a device to an own broker is not supported by Zendure: the warranty may be lost, and the app and firmware updates no longer work via the cloud. Only do it if you know how to switch back.
 
+> ⚠️ **Firmware 2.1.0** (analysed by maxclaudi on a SolarFlow 2400 AC Pro): pointing the device to a plain Mosquitto is no longer enough there. According to him his ESP bridge (version of 2026-12-21 or newer) supports this firmware. Read [his thread](https://forum.iobroker.net/topic/82263) before you update a device or switch it over.
+
 1. Run an MQTT broker, e.g. Mosquitto.
 2. Switch the device over to that broker (zURLtool or ESP bridge, see the thread).
 3. Add an instance of the MQTT adapter as **client** to that broker and let it subscribe `/<productKey>/<deviceId>/#`.
@@ -281,7 +292,23 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.evc
 -->
 ### **WORK IN PROGRESS**
 
+- (Schimi1983) Self test: the buttons to start and stop it are no longer shown in red in the object list as long as they were never pressed.
+
+### 0.14.0 (2026-12-24)
+
+- (Schimi1983) The adapter can no longer be installed directly from GitHub, only from the ioBroker repository or npm; updates in the admin work as before.
+- (Schimi1983) Direction test: the log now says if the test did not start because the control is running.
+- (Schimi1983) A stop by the external watchdog or a change of another `control` state is no longer missed while the adapter starts; values written while it was stopped are confirmed.
+- (Schimi1983) When the adapter stops, the 0 W commands get enough time on slow systems too.
+- (Schimi1983) Own data points: if a setpoint does not exist, the log names it, and the battery is controlled as soon as it is there - without a restart.
+- (Schimi1983) Direction test: writes the values the same way as the control (e.g. MQTT topics that are not in the object tree).
+- (Schimi1983) Zendure on an own MQTT broker: every changed device setting gets an answer; if the device does not take or confirm it, the last reported value is shown again (empty if the device never reported one).
+- (Schimi1983) Zendure on an own MQTT broker: the names of the device settings are translated (for newly added batteries).
+
+### 0.13.2 (2026-12-22)
+
 - (Schimi1983) Settings page: cycle, dead band, KP and KI are hidden while "Tune automatically" is on.
+- (Schimi1983) Marstek Venus: the instructions now use the ready-made template of the modbus adapter instead of entering the registers by hand.
 
 ### 0.13.1 (2026-12-22)
 
@@ -300,16 +327,6 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.evc
 - (Schimi1983) Own data points: a battery that stops reporting stays marked offline until it reports again; without a power data point a slowly changing state of charge no longer counts as a failure.
 - (Schimi1983) Direction test: correct test power for Fronius, works before the settings are complete, test power is stopped on a restart.
 - (Schimi1983) Device templates: each template is defined in one place; a test checks settings page, translations and README for every template.
-
-### 0.12.2 (2026-12-21)
-
-- (Schimi1983) evcc optimizer automatic: when the plan ends grid charging/discharging a few seconds before evcc changes its battery mode, the planned power is kept instead of jumping to full power for a moment (avoids a short grid peak).
-- (Schimi1983) evcc plan with feed-in: when all batteries are full, they keep their small top-up allowance while evcc allows charging (none while charging is blocked); the surplus estimate uses the measured battery power.
-
-### 0.12.1 (2026-12-18)
-
-- (Schimi1983) Marstek Venus: the device list now also finds the Marstek if the modbus adapter does not put the address into the object IDs (registers are found by the address of their objects); a wrong entry in "Device" gets a clear log message.
-- (Schimi1983) Marstek Venus: removed the hint that Modbus only works by LAN cable (not confirmed for all models).
 
 Older changes: CHANGELOG_OLD.md
 

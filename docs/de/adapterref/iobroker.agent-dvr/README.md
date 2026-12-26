@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.agent-dvr/README.md
 title: ioBroker.agent-dvr
-hash: bLhgrc5r9cR6wGfGaYO3yWBahYtW3OrLI6KgOGbBgD8=
+hash: YX3GOuAxNU9wDJCIeWNaEjfH8uk2jsMK0v7pysyQLQ4=
 ---
 ![Logo](../../../en/adapterref/iobroker.agent-dvr/admin/agent-dvr.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.agent-dvr.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.agent-dvr.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/agent-dvr-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/agent-dvr-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/agent-dvr-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.agent-dvr.png?downloads=true)
-![Testen und Release](https://github.com/ipod86/ioBroker.agent-dvr/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/ipod86/ioBroker.agent-dvr/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.agent-dvr
 
@@ -51,7 +51,7 @@ Die Aufnahmegalerie, die Live-Kachel und die Live-Übersicht sind auch als Web-K
 
 - **Die letzten Aufnahmen im ioBroker-Dateispeicher bereitstellen** (standardmäßig deaktiviert): Jede neue Aufnahme einer Kamera wird von AgentDVR heruntergeladen und gespeichert als `rec1` …`rec3` pro Kamera — mit Dateipfad, `iobfile://` URI und http URL in `<cam>.recordings.*`, genau wie die Alarmfotos
 - Optional auch als **MP4** (verlustfreier Remux mit ffmpeg, keine Neukodierung) – überall abspielbar, auch direkt in Telegram.
-- ** `sendRecording` ** sendet die letzte, eine gespeicherte oder eine beliebige Aufnahme direkt als Video an Telegram (oder eine andere Instanz). ** `getRecording` ** stellt sie als Datei für Ihre eigenen Skripte zur Verfügung.
+- ** `sendRecording` ** sendet die letzte, eine gespeicherte oder beliebige Aufnahme direkt als Video an Telegram (oder eine andere Instanz); ** `getRecording` ** stellt sie als Datei für Ihre eigenen Skripte bereit
 - Details: [Aufnahmen im Dateispeicher](#recordings-in-the-file-storage)
 
 ## Merkmale
@@ -189,6 +189,22 @@ Hier weisen Sie jeder Kamera einzeln eine Streamquelle zu. Die Dropdown-Liste ze
 | MJPEG _(AgentDVR)_             | Klassischer MJPEG-Stream von AgentDVR – niedrigste Latenz, kein Ton                                           |
 | MP4 / FLV mit Ton _(AgentDVR)_ | FLV-Stream, der über ioBroker mit flv.js weitergeleitet wird – inklusive Audio und korrektem Seitenverhältnis |
 | _Streamname_ _(go2rtc)_        | WebRTC/MSE-Stream von go2rtc – flüssig, geringe Latenz, Audiounterstützung                                    |
+
+**Welcher?**
+
+|                      | MJPEG                                               | MP4 / FLV                                                                          | go2rtc                          |
+| -------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------- |
+| Weg zum Browser      | direkt von AgentDVR (über ioBroker mit Media-Proxy) | immer über ioBroker                                                                | immer über ioBroker (WebSocket) |
+| Start / Latenz       | sofort, sehr niedrig                                | einige Sekunden Startzeit und Pufferung                                            | schnell, niedrig                |
+| Audio                | NEIN                                                | Ja                                                                                 | Ja                              |
+| Bandbreite           | hoch (Einzelbilder)                                 | niedrig (H.264)                                                                    | niedrig (H.264)                 |
+| Last auf ioBroker    | keine (ohne Media-Proxy)                            | jeder Stream läuft durch den Webserver                                             | WebSocket-Relay                 |
+| Browser              | alle                                                | benötigt Media Source (flv.js); ältere iPhones/iPads in Safari können fehlschlagen | alle aktuellen                  |
+| Zusätzliche Software | NEIN                                                | NEIN                                                                               | go2rtc-Server                   |
+
+Empfehlung: MJPEG für einen schnellen Überblick im Heimnetz, MP4, wenn Sie Audio benötigen oder die Bandbreite knapp ist, go2rtc für die beste Qualität, wenn Sie bereits einen go2rtc-Server betreiben.
+
+> **Hinweis: maximal 6 Streams pro Server.** Über einfaches HTTP öffnen Browser höchstens 6 gleichzeitige Verbindungen zum selben Server (Adresse + Port). Jede MJPEG- und jede MP4-Kachel hält eine dieser Verbindungen dauerhaft offen. Ab der 7. Kachel zum selben Server bleibt die Kachel leer, ohne Fehlermeldung und ohne Logeintrag. MJPEG ohne Media-Proxy zählt gegen den AgentDVR-Server, MP4 (und MJPEG mit Media-Proxy) gegen den ioBroker-Server. Ausweichmöglichkeiten bei mehr als 6 Kameras: Kameras auf beide Typen aufteilen (z. B. 6× MJPEG direkt + der Rest MP4), einzelne Kameras auf go2rtc umstellen (WebSocket, wird nicht mitgezählt) oder Kameras über den Filter ausblenden.
 
 Die go2rtc-Streamnamen werden automatisch vom go2rtc-Server abgerufen, sobald die Admin-Oberfläche geöffnet ist. Kann der Browser go2rtc nicht direkt erreichen (z. B. bei gemischten Inhalten über HTTPS), ruft der Adapter sie serverseitig als Fallback ab.
 
@@ -665,6 +681,10 @@ z.B `http://192.168.1.10:8082/agent-dvr.0/photos/cam_8_Reolink/grab1.jpg` (Auch 
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (ipod86) fix: live snapshot images in the HTML widget stop refreshing once they are no longer on the page (no orphaned timers after the view is redrawn)
+* (ipod86) docs: comparison of the live stream types and a note on the browser limit of 6 streams per server
+
 ### 0.11.0 (2026-12-02)
 * (ipod86) feat: web components – camera and widget are chosen from a list (selectSendTo; AURA 0.113.2+, vis-2 2.20.10+), widgets set up before keep working
 

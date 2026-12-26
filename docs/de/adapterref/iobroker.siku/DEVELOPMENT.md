@@ -4,13 +4,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.siku/DEVELOPMENT.md
 title: Entwicklungs- und Abhängigkeitssicherheit
-hash: rUxQI5g87d8en6aet81SkdX1X5AlBMHl6sDhJ4O3OD4=
+hash: qbwHcP9cmnbR35cd6YLg4MWeJ8hp8BRmPKd3Fai9N8k=
 ---
 # Entwicklungs- und Abhängigkeitssicherheit
 
 ## Unterstützte Toolchain
 
-Verwenden Sie die von CI abgedeckten Node.js-Versionen (22, 24 und 26). `npm ci`, Dann:
+Verwenden Sie einen aktuellen Patch von Node.js 22, 24 oder 26, wie in der CI (`@iobroker/testing` benötigt mindestens 22.19.0). Führen Sie `npm ci` aus und dann:
 
 ```sh
 npm run build
@@ -32,15 +32,17 @@ Für interaktive Admin- und Hardwaretests verwenden Sie eine separate ioBroker-T
 
 Die Abhängigkeit und `npm run dev-server` Einstiegspunkte werden bewusst entfernt, anstatt sie in eine globale Installation zu verschieben, um ein sauberes Audit zu gewährleisten. Dies bedeutet, dass die interaktive Hot-Reload-Funktion des alten Entwicklungsservers in diesem Repository nicht mehr verfügbar ist. Verwenden Sie Integrationstests für automatisierte Prüfungen und eine separate Testinstallation für interaktive Prüfungen. `.dev-server` Daten werden weder gelöscht noch migriert; beenden Sie alle alten Entwicklungsserverprozesse und verwenden Sie diese veraltete Umgebung nicht weiter. Die Repository-Prüfung untersucht keine alten Profile, globalen Tools, den separat installierten Integrationscontroller oder Docker-Images.
 
-`@iobroker/adapter-dev` wird für die Befehle „build/watch“ und „translation“ beibehalten. Seine Abhängigkeiten können innerhalb ihrer unterstützten Bereiche aktualisiert werden; ein Austausch des gesamten Tools war nicht erforderlich.
+`@iobroker/adapter-dev` 2 hat sein standardmäßiges JavaScript-Ausgabeziel geändert. Die explizite Einstellung `node12` in `.buildconfig.json` bewahrt die zuvor generierten `build/`-Dateien Byte für Byte. Sie ändert nicht die unterstützte Laufzeitumgebung (Node.js 22 oder neuer). Ändern Sie dieses Ziel separat, wenn Sie die versionierten Dateien bewusst neu generieren.
 
 ## Bereichsbezogene, auf Kompatibilität getestete Überschreibungen
 
-- `@iobroker/testing -> @alcalzone/esbuild-register` Ersetzen Sie den alten Fork durch den API-kompatiblen. `esbuild-register@3.6.0` über einen npm-Alias. Im Gegensatz zur alten Fork, die stark von der anfälligen esbuild-Version 0.11 abhängig war, unterstützt der ursprüngliche Wrapper dies. `esbuild >=0.12 <1` Die Sperrdatei löst das gepatchte ESBuild 0.25.12 auf. Pakettests laden echtes TypeScript über den exakten ioBroker-Modulnamen in einem untergeordneten Prozess. Builds, Controller-Tests und `npm ls --all` Überprüfen Sie die gesamte Toolchain.
+`@iobroker/testing` 6.3.6 unterstützt den aktuellen Controller und hängt nicht mehr von `@alcalzone/esbuild-register` ab. Der alte npm-Alias wurde entfernt. Paket-Tests verhindern seine Wiedereinführung und kompilieren eine TypeScript-Fixture mit dem tatsächlich von `@iobroker/adapter-dev` aufgelösten `esbuild`, und führen das Ergebnis anschließend in einem Child-Prozess aus.
+
+Mocha 12 und NYC 18 fordern weiterhin `glob` 13 an, und Mocha sowie NYC's `test-exclude` 8 fordern `minimatch` 10 an. Nur diese Test- und Coverage-Werkzeuge verwenden Overrides für `glob` 15 und `minimatch` 11. Prüfen Sie nach Updates `npm ls --all`, `npm test` und `npm run coverage`: Testerkennung und Coverage-Ausschlüsse müssen weiterhin funktionieren. Entfernen Sie jeden Override, sobald der jeweilige Verbraucher die neueren Versionen unterstützt.
 
 New Yorks `istanbul-lib-processinfo` wurde auf die Upstream-Korrektur (3.0.1) aktualisiert, die Folgendes verwendet: `node:crypto` anstelle des alten `uuid` Abhängigkeit. Eine UUID-Überschreibung ist nicht erforderlich. Die Pakettests prüfen die tatsächliche Erstellung der Prozess-ID; der Befehl „coverage“ prüft den vollständigen NYC-Pfad.
 
-Die Überschreibung sollte auf den betroffenen Verbraucher beschränkt bleiben. Überprüfen Sie sie erneut und entfernen Sie sie gegebenenfalls, sobald von den vorgelagerten Abhängigkeiten unterstützte Korrekturen bereitgestellt werden. `npm audit fix --force`, globale Überschreibungen und `--legacy-peer-deps` sind nicht Teil des Aktualisierungsworkflows.
+Halten Sie Overrides auf die betroffenen Verbraucher beschränkt. `npm audit fix --force`, globale Overrides und `--legacy-peer-deps` sind nicht Teil des Update-Workflows.
 
 ## ESLint- und TypeScript-Upgrades
 

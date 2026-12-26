@@ -114,6 +114,10 @@ Bei fehlender Druckerverbindung werden schreibgeschützte Live-Messwerte auf `nu
 
 ## Änderungsprotokoll
 
+### 0.0.21 (2026-12-25)
+
+- Die sieben neuesten Änderungseinträge in den Adapter-Metadaten beibehalten.
+
 ### 0.0.20 (2026-12-21)
 
 - Live-Messwerte bei Verbindungsverlust als nicht verfügbar markieren und nach Wiederverbindung aktualisieren.

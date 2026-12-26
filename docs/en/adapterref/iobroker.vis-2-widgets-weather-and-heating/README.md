@@ -24,77 +24,115 @@
                                                                           
 [![paypal](https://www.paypalobjects.com/en_US/DK/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/donate/?hosted_button_id=34ESBMJ932QZC) 
 
-## weather
+## Weather widgets
 
-This vis-2-widget shows weather forecast data from DasWetter.com or weatherunderground.
-You need DasWetter-Adapter or weatherunderground-Adapter running on your system.
+### Weather
 
-### weather
-![widget_weather.png](./doc/widget_weather.png)
+![Weather widget](./src-widgets/public/img/vis-widget-weather.png)
 
-* OID's are automatically set based on general settings
-* x axis labels can be configured according [momentjs docu](http://momentjs.com/docs/#/displaying/format/) 
+Displays a weather forecast as a chart for DasWetter.com, weatherunderground, or Brightsky. Select the matching adapter instance in the widget settings. Hourly precipitation is shown in mm/h, and daily precipitation in mm.
 
-### weather day
-![widget_weather_day.png](./doc/widget_weather_day.png)
+### Weather Day
 
-* OID's are automatically set based on general settings
-* icon sets are changeable
+![Weather day widget](./src-widgets/public/img/vis-widget-weatherday.png)
 
-### Meteored weather widget
-see [METEORED](https://www.daswetter.com/users/widget) for more information.
+Shows the available daily weather forecast fields for the selected weather adapter. The icons and displayed values can be configured in the widget settings.
 
-You must create your widget on METEORED and get the ID for the widget. This ID must be set in the widget settings here.
-Do not forget to whitelist your domain in METEORED settings. In my case I had to whitelist `https://192.168.xxx.xxx:8082` to get the widget running.
+### Meteored Weather
 
-![vis-widget-METEORED.png](./doc/vis-widget-Meteored.png)
+![Meteored weather widget](./src-widgets/public/img/vis-widget-WeatherMeteored.png)
 
-## general chart
+Embeds a weather widget created on [METEORED](https://www.daswetter.com/users/widget). Enter the widget ID in the settings and whitelist the VIS domain in the METEORED settings.
 
-![widget_general_chart.png](./doc/widget_general_chart.png)
+## Chart widgets
 
-### input data for general chart
+### General EChart
 
-* "OID data serie" should point to data point like `sbfspot.0.xxxxxxxx.history.years`
-* data point should contain key / value pairs like
+![General EChart widget](./src-widgets/public/img/vis-widget-echart.png)
 
- [{"year":"2008","value":7000},{"year":"2009","value":2309000},{"year":"2010","value":4445000},{"year":"2011","value":7019000},{"year":"2012","value":9371000},{"year":"2013","value":11393000},{"year":"2014","value":13666000},{"year":"2015","value":16034000},{"year":"2016","value":17826790}]
+Displays custom chart data from ioBroker data points. The configured OID can provide key/value pairs, for example:
 
-* it's possible to auto calculate and show differences of values. Just tick "difference calculation" in settings.
+```json
+[{"year":"2008","value":7000},{"year":"2009","value":2309000},{"year":"2010","value":4445000}]
+```
 
-* it supports adapter `sbfspot` and `ebus`: just select instance, and basic adjustments are done automatically
+The widget can also calculate and display value differences. It includes automatic data adjustments for the `sbfspot` and `ebus` adapters.
 
-## heating (widgets for HeatingControl adapter)
+### Source Analytics Two-Weeks Bar Chart
 
-Based on [Pittini's](https://github.com/Pittini/iobroker-heatingcontrol-vis) project for old VIS there are similar widgets available for VIS-2 now.
+![Source analytics two-weeks bar chart](./src-widgets/public/img/vis-widget-SourceAnalytics2WeeksBarGraph.png)
+
+Compares the daily values of the current week with those of the previous week. It supports configurable headings, colors, units, legends, decimal places, and Y-axis settings.
+
+## Heating widgets
+
+These widgets are based on [Pittini's HeatingControl VIS project](https://github.com/Pittini/iobroker-heatingcontrol-vis) and provide similar controls for VIS-2.
 
 ### Room Overview
-![vis-widget-HeatingRoomsOverview.png](./doc/vis-widget-HeatingRoomsOverview.png)
+
+![Heating room overview](./src-widgets/public/img/vis-widget-HeatingRoomsOverview.png)
+
+Displays an overview of the configured heating rooms and their current values.
 
 ### Heating Time Schedule
-![vis-widget-heatingtimeschedule.png](./doc/vis-widget-heatingtimeschedule.png)
 
-### General Parameter
-![vis-widget-HeatingGeneralParams.png](./doc/vis-widget-HeatingGeneralParams.png)
+![Heating time schedule](./src-widgets/public/img/vis-widget-heatingtimeschedule.png)
+
+Provides a visual weekly schedule for configuring heating periods and active times.
+
+### General Parameters
+
+![Heating general parameters](./src-widgets/public/img/vis-widget-HeatingGeneralParams.png)
+
+Displays and controls the general HeatingControl parameters, such as presence, vacation, guests, holiday mode, and fireplace mode.
 
 ### Room
-![vis-widget-HeatingRoom.png](./doc/vis-widget-HeatingRoom.png)
 
-### Room Profile Paeameter
-![vis-widget-HeatingRoomProfileParams.png](./doc/vis-widget-HeatingRoomProfileParams.png)
+![Heating room](./src-widgets/public/img/vis-widget-HeatingRoom.png)
 
-### Window Status Overview 
-![vis-widget-HeatingWindowStatusOverview.png](./doc/vis-widget-HeatingWindowStatusOverview.png)
+Shows a room's target temperature and heating status. The widget can also display valve position and battery status.
 
-<!--
-    ### **WORK IN PROGRESS**
--->
+### Room Profile Parameters
+
+![Heating room profile parameters](./src-widgets/public/img/vis-widget-HeatingRoomProfileParams.png)
+
+Displays and edits the profile parameters for an individual heating room.
+
+### Window Status Overview
+
+![Heating window status overview](./src-widgets/public/img/vis-widget-HeatingWindowStatusOverview.png)
+
+Provides an overview of open and closed windows that belong to the configured heating system.
+
+### Room Selector
+
+![Room selector](./src-widgets/public/img/vis-widget-RoomSelector.png)
+
+Provides a compact room selection control for HeatingControl. The available rooms and the selected room are read from and written to configured data points.
+
+## Notification widget
+
+### Inform My Landlord
+
+![Inform my landlord widget](./src-widgets/public/img/vis-widget-InformMyLandlord.png)
+
+Sends a prioritized message through Email, Telegram, WhatsApp CallMeBot, Signal CallMeBot, or Pushbullet. Configure the matching adapter instance and recipient in the adapter settings. Pushbullet confirms submission to the adapter, not delivery to the recipient.
 
 ## Changelog
-### **WORK IN PROGRESS**
+<!--
+  Placeholder for the next version (at the beginning of the line):
+  ### **WORK IN PROGRESS**
+-->
+### 1.7.0 (2026-12-25)
+* (copilot) #298: Y-axis lines and gridlines are configurable, zero-precipitation values remain visible, and the legend can be hidden.
+* (copilot) #299: Added Brightsky support to the weather chart and day widget with automatic forecast OID mapping.
+
+### 1.6.1 (2026-12-23)
 * (@GermanBluefox) Migrated to React 19 and vis-2@2.20.x (vis-2 >= 2.20.0 is required now)
 * (@GermanBluefox) Adapted MUI Grid of WeatherDay and HeatingTimeSchedule widgets to MUI v9 (`size`, `sx`)
 * (René) new widget Room Selector added
+* (René) dependencies updated
+* (René) bug fix testing
 
 ### 1.5.0 (2026-09-13)
 * (René) new widget "inform landloard" added, to send messages to landlord
@@ -107,17 +145,6 @@ Based on [Pittini's](https://github.com/Pittini/iobroker-heatingcontrol-vis) pro
 * (René) see #264: decimal places for temperature values can now be configured in weather day widget 
 * (René) decimal places for Y axis can now be configured in SourceAnalytics bar graph widget 
 * (René) #263: bug fix to switch color for datepicker in dark mode
-
-### 1.4.0 (2026-05-26)
-* (René) see #174: unused empty space in weather widget removed
-* (René) dependencies updated
-
-### 1.3.0 (2026-01-03)
-* (René) dependencies updated
-* (René) update echarts@6.0.
-* (H5N1v2) 41 icons for DasWetter@4.x (galeria7)
-* (René) optimisations based on mui@7.x in WeatherDay-widget
-* (René) weather widget shows now min and max temperature (if values available)
 
 ## License
 The MIT License (MIT)

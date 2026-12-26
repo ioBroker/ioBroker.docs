@@ -90,7 +90,7 @@ The ChargeManager configuration page is organized in three blocks that follow th
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Surplus input**   | **Surplus source**; for _PV generation and house consumption_: solar power and home power consumption objects, each with its Negate option, _Charger consumption is included_ and the optional **supply limit**; for _Grid meter_, or with the supply limit enabled: grid power object with Negate, Ack-only and maximum age [s]; with the supply limit also import threshold [W], import duration [min] and relax rate [W/min] |
 | **Home battery**    | **Home battery mode**; unless _Disabled_: SoC object, SoC hysteresis [%] and maximum SoC age [s]; in _Battery priority_ also the maximum battery bonus [W]                                                                                                                                                                                                                                                                      |
-| **Surplus control** | Grid reserve power [W] and minimum ChargeManager current [A]                                                                                                                                                                                                                                                                                                                                                                    |
+| **Surplus control** | Grid reserve power [W], minimum ChargeManager current [A] and the optional **learned charging power**                                                                                                                                                                                                                                                                                                                           |
 
 Select the **Surplus source** in the first block and configure the object IDs of the following states:
 
@@ -168,9 +168,9 @@ available power =
 target current = floor(available power / 230 V / active phases)
 ```
 
-With _PV generation and house consumption_, the optional supply limit can cap the calculated available power (see [Supply limit](#supply-limit)).
+With _PV generation and house consumption_, the optional supply limit can cap the calculated available power (see [Supply limit](#supply-limit)). With the learned charging power enabled, the target current is the highest current whose learned power fits into the available power (see [Learned charging power](#learned-charging-power)).
 
-Six settings on the ChargeManager configuration page tune this calculation:
+Seven settings on the ChargeManager configuration page tune this calculation:
 
 - **Home battery mode** (default _Battery priority_) – how the home battery is taken into account:
     - _Disabled_ – no home battery is used. No SoC state has to be configured, and no battery power is ever assigned to the car.
@@ -181,12 +181,23 @@ Six settings on the ChargeManager configuration page tune this calculation:
 - **Grid reserve power** [W] (default 100) – power kept free on the grid connection instead of being assigned to the car. Increase it to keep more safety headroom; set it to `0` to hand the full surplus to the car.
 - **Maximum battery bonus** [W] (default 2000) – how much extra power, on top of the pure solar surplus, may be drawn while the home battery is above its minimum state of charge. The bonus is `0` when the battery is exactly at the minimum SoC and grows linearly to this maximum as the battery approaches 100 %, so a fuller battery lets the car charge faster. Set it to `0` to charge purely from the measured solar surplus without ever discharging the home battery into the car.
 - **Minimum ChargeManager current** [A] (default 6) – the surplus charging current below which the charger is switched off after a short delay. This applies to PV surplus charging only.
+- **Learn the charging power of the vehicle per charging current** (default off) – see [Learned charging power](#learned-charging-power) below.
 
 The **maximum charging current per wallbox** [A] (default 16, up to 32) is configured on the **standard settings page**, not here: it is the upper limit and default for each individual wallbox rather than a ChargeManager tuning value. It caps the current the adapter will ever assign to **a single** wallbox, in **both** ChargeManager (PV surplus) **and** ChargeNOW. A tighter limit can be set per box in the wallbox list; the summed current of all wallboxes is limited separately by the **maximum total charging current**.
 
 > **⚠️ Do not set the maximum charging current per wallbox higher than your go-e Charger hardware and the circuit feeding that wallbox support.** go-e Charger models are rated for different maximum currents (e.g. 16 A or 32 A), and the actual limit also depends on your cable, plug and wiring. Setting a value above the hardware or circuit rating can trip protection devices or damage equipment. When in doubt, keep the default of 16 A.
 
 In the battery-aware modes, EV charging is disabled below `Settings.Setpoint_HomeBatSoC` so that the home battery has priority. Charging starts once the internal target reaches 10 A (or the minimum current if it is set higher); a running charge then follows the target down to the minimum current. The calculated current is limited to the configured maximum, and the internal current target changes by at most 1 A per poll cycle to reduce sudden changes.
+
+#### Learned charging power
+
+The target current assumes that every ampere draws 230 V per phase. Some vehicles draw the set current in full but at a low power factor at low current, so they take far less power than that: a Renault Zoe on three phases draws 4.1 kW at 8 A instead of 5.5 kW, and the controller held 8 A with 6 kW of surplus while the rest went to the grid. With **Learn the charging power of the vehicle per charging current** (default off) ChargeManager learns what the connected vehicle really draws:
+
+- While the vehicle charges, the measured charging power of the current set at the charger is learned per phase count, once the charger reported the same current in two reads in a row. A reading in which the vehicle draws less than 85 % of the set current is not learned: that is the vehicle tapering off at the end of the charge, not the power of the current.
+- The target current is the highest current whose learned power fits into the available power. A current not learned yet is estimated from a learned one at most 2 A above it. Without one it counts with at least 230 V per phase, because the power factor can rise with the current.
+- The next current up is set as soon as its learned power fits; one that was not learned yet still waits until the target is 2 A higher, as without learning. The way down is unchanged.
+- The learned values belong to the vehicle: they are forgotten when it is unplugged, when ChargeManager takes over the wallbox and when the adapter restarts. The debug log shows them in the ChargeManager line of each wallbox.
+- The automatic one-/three-phase switching still uses 230 V per phase.
 
 #### Several wallboxes on one PV surplus
 
@@ -322,6 +333,11 @@ If you enjoyed this project – or are just feeling generous – consider buying
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (HombachC) run adapter tests on Ubuntu and Windows only (removed macOS from the GitHub Actions test matrix)
+- (typhosj) ChargeManager: optional learned charging power (off by default). It learns the power the connected vehicle draws at each charging current and picks the current by that power instead of 230 V per phase, for vehicles with a low power factor at low current - a Renault Zoe held at 8 A drew 4.1 kW instead of 5.5 kW while the rest of the surplus went to the grid (#931)
+
 ### 1.13.1 (2026-12-21)
 
 - (HombachC) less HTTP traffic and CPU load: gen 3+ chargers with HTTP API v2 enabled are now polled in a single `/api/status` request per cycle instead of polling both API v1 (`/status`) and API v2 (`/api/status`), while preserving automatic API v1 fallback for gen 1/2 or when API v2 is disabled

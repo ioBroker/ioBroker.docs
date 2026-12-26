@@ -37,6 +37,22 @@ Get the SurveillanceStation info is a getInfo method with no additional paramete
 
 ```{"method": "getInfo", "params": {}}```
 
+### Device Manager camera previews
+Surveillance Station cameras appear as read-only cards in ioBroker Device Manager. Admin 8.3.30 or newer (Device Manager GUI components 10.2.0+) displays periodically refreshed snapshots and an enlarged camera view. Older Admin versions do not support the camera-specific card and viewer; the adapter otherwise retains its existing Admin version requirement. Images are requested through the authenticated Surveillance Station client and returned in memory, without exposing NAS links or session IDs. If an H.265 camera cannot supply a native JPEG, the adapter uses an on-demand FFmpeg reader to supply scaled JPEGs in memory (FFmpeg must be installed on the ioBroker host). The enlarged view reuses the same stream while it requests frames, for both H.264 and H.265. H.264 cards still use native snapshots; frequent enlarged-view requests activate the optional RTSP reader, falling back to native snapshots when unavailable. The adapter limits simultaneous decoding: at most two preview readers run simultaneously, each outputs up to four JPEGs per second at up to 1280 pixels wide. The stream is stopped after 1.5 seconds without requests. H.265 cards refresh every four seconds; native H.264 keeps its existing interval. The existing `getSnapshot` command continues to save snapshots as before. This is snapshot preview, not live audio/video streaming. For H.265 conversion only, the adapter first tries a NAS-provided live fragmented-MP4 WebSocket compatibility transport to avoid RTSP reassembly artifacts. It uses the same authenticated NAS origin, normalizes zero/repeated MP4 timing fields, and automatically falls back to the existing RTSP path when the DSM or stream does not support this optional format. Failed probes are retried only after five minutes. H.264 and saved snapshots are unchanged. H.265 previews discard packets marked corrupt, request strict decoding and skip frame duplication across missing timestamps. The last decoded JPEG is reused only while fresh.
+
+### Installing FFmpeg
+
+FFmpeg is needed on the **ioBroker host that runs this adapter**, not on the Synology NAS or the browser device. It is necessary for H.265 conversion when the native snapshot API cannot supply a JPEG, and speeds up the optional H.264 enlarged preview. Native H.264 snapshots still work without it.
+
+- **Linux (including Raspberry Pi):** The adapter declares the Linux OS dependency `ffmpeg` so [ioBroker's controller](https://github.com/ioBroker/ioBroker.js-controller#operating-system-package-management) can install it during a normal adapter install/update when the supported package manager and permissions allow it. On hardened or manually managed Debian/Ubuntu systems, if the dependency was not installed, an administrator can use `sudo apt update && sudo apt install ffmpeg`. On other Linux distributions, use their supported package manager and the appropriate FFmpeg package from the [FFmpeg download page](https://ffmpeg.org/download.html). Do not grant the adapter extra privileges.
+- **Official ioBroker Docker image:** In your container manager's environment settings, add `PACKAGES=ffmpeg` (append `ffmpeg` to an existing space-separated `PACKAGES` value). In Compose, add `PACKAGES: "ffmpeg"` under the ioBroker service's `environment` section. Recreate the container using your existing persistent volume and configuration. See the [official Docker image environment variables](https://docs.buanet.de/iobroker-docker-image/docs/). Installing FFmpeg only on the Docker host is not sufficient.
+- **macOS:** Use a macOS build linked from the [FFmpeg download page](https://ffmpeg.org/download.html), suitable for your CPU architecture, or your preferred package manager. Ensure its executable directory is on the ioBroker service's PATH, not just the interactive terminal's PATH.
+- **Windows:** Download a Windows build linked from the [FFmpeg download page](https://ffmpeg.org/download.html), extract it to a permanent folder, and add its `bin` directory to the PATH used by the ioBroker service (Windows System Properties → Environment Variables). Restart the ioBroker service to apply the updated PATH.
+
+For manual installations, verify that `ffmpeg -version` works under the account/environment used by ioBroker, then restart ioBroker if its PATH changed. The adapter does not download binaries or run privileged install commands itself.
+
+**System Health:** `ffmpegMissing` is a warning when a requested H.265 snapshot requires FFmpeg and the executable cannot be found. Install FFmpeg as described above; a refreshed health check automatically clears the warning once the executable is found. A missing executable does not generate a Health finding if only native snapshots are used or if a H.264 preview falls back successfully to its native JPEG.
+
 ### Control
 **commands.reboot** - reboot NAS
 
@@ -87,7 +103,13 @@ sendTo('synology.0', 'getSnapshot', {camId: 2}, (res) => {
 
 `sendTo('synology.0', 'help', {}, (res) => ...)` answers `{ help, commands }`: a description of all messages and states for AI agents (e.g. ioBroker.pi-agent) and script authors, and the list of all commands, each with `write: true` if it has an effect beyond returning information.
 
+`sendTo('synology.0', 'getHealth', {lang: 'en'}, (res) => ...)` returns current installation health findings, or an empty array when none apply.
+
 ## Changelog
+### 4.3.0 (2026-12-23)
+- (Voodoo2man) Added read-only Surveillance Station camera previews to Device Manager.
+- (Voodoo2man) Declared the Linux FFmpeg dependency, documented installation on other platforms and added a Health finding for missing FFmpeg.
+
 ### 4.2.1 (2026-11-28)
 - (Voodoo2man) Removed invalid defaults from object-valued command states.
 - (Voodoo2man) Automatically requested a fresh TOTP code after the first authentication rejection and reported a subsequent rejection.
@@ -109,9 +131,6 @@ sendTo('synology.0', 'getSnapshot', {camId: 2}, (res) => {
 - (Voodoo2man) Corrected adapter state defaults and polling interval handling.
 - (Voodoo2man) Migrated Synology API access to the published syno library, retained automatic 2FA and adapter APIs, and required Node.js 24; DSM 5 support was removed.
 - (Voodoo2man) Raised the minimum Admin and js-controller versions.
-
-### 3.3.2 (2026-10-23)
-- (Voodoo2man) Migrated the adapter to TypeScript, preserved legacy 2FA settings, and configured runtime builds during npm deployment.
 
 [Older changelogs can be found there](https://github.com/iobroker-community-adapters/ioBroker.synology/blob/master/CHANGELOG_OLD.md)
 

@@ -25,8 +25,9 @@ chapters: {"pages":{"en/adapterref/iobroker.denon/README.md":{"title":{"en":"ioB
 
 ## Denon/Marantz AVR adapter for ioBroker
 
-Control your Denon or Marantz AV receiver from ioBroker: power, volume, input, surround mode, zone 2/3, tuner and many
-sound and video settings. Changes made on the receiver (e.g. with the remote) show up in ioBroker immediately.
+Control your [Denon](https://www.denon.com) or [Marantz](https://www.marantz.com) AV receiver from ioBroker:
+power, volume, input, surround mode, zone 2/3, tuner and many sound and video settings. Changes made on the receiver
+(e.g. with the remote) show up in ioBroker immediately.
 
 [🇩🇪 Deutsche Dokumentation](https://github.com/iobroker-community-adapters/ioBroker.denon/blob/master/docs/de/README.md)
 
@@ -40,7 +41,7 @@ or any associated subsidiaries, logos or trademarks.
 
 1. On the receiver, set "Network" → "Network Control" to **"Always On"** (details [below](#network-setup-of-the-av-receiver)).
 2. In ioBroker open the tab "Adapters", search for **denon** and click "+".
-3. Enter the IP address of the receiver in the instance settings (or pick it from the list of found devices) and save.
+3. Enter the IP address of the receiver in the instance settings (receivers found in the network are shown below the field) and save.
 4. After a few seconds `info.connection` turns green and the states of your receiver appear under `denon.0`.
 
 That's all. Which states are created depends on the model: the adapter only creates what your receiver supports.
@@ -71,6 +72,7 @@ Usually only the IP address has to be entered.
 | Setting | Meaning |
 |---|---|
 | IP address of the receiver | e.g. `192.168.1.50` (IPv6 and hostnames work too). While the instance is running, receivers found in the network are shown below the field. The search only finds devices in the same network as ioBroker, otherwise enter the address manually. |
+| Switch on when an input is selected | Off by default. If you select an input while the receiver or the zone is off, it is switched on first. Without this option receivers usually ignore the selection. Keep in mind that scripts and scenes which only set the input then switch on the receiver too. |
 | Update interval (ms) | How often values the receiver does not report by itself are read (e.g. sleep timer). Default 7000 = every 7 seconds |
 | Pause between commands (ms) | Only increase it if the receiver misses commands. Default 100, minimum 50 |
 | Port | Always 23. Only change it for a serial-to-network converter |
@@ -96,6 +98,9 @@ Tip: give the receiver a fixed IP address in your router, so the address does no
 
 **The receiver cannot be switched on**
 * "Network Control" is probably set to "Off In Standby". Set it to "Always On".
+
+**Selecting an input does nothing while the receiver is off**
+* Most receivers ignore this in standby. Enable "Switch on when an input is selected" in the settings, then the adapter switches on the receiver first.
 
 **A state is missing**
 * The adapter only creates states the receiver answers to. If one is missing, your model does not have this function (e.g. bass/treble in zone 2 on the AVR-X2200W).
@@ -136,22 +141,27 @@ This adapter would not have been possible without the great work of @foxriver76 
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 2.1.1 (2026-12-26)
+
+- (Schimi1983) values the receiver reports while it is switching on are shown immediately instead of up to 7 seconds later. With "Switch on when an input is selected" the input changes faster as well
+
+### 2.1.0 (2026-12-26)
+
+- (Schimi1983) new option "Switch on when an input is selected": if the receiver or the zone is off, it is switched on first (off by default)
+
+### 2.0.7 (2026-12-24)
+
+- (Schimi1983) commands that could not be carried out (invalid value, receiver not reachable, setting not available at the moment) are confirmed with the actual value instead of staying unconfirmed
+- (Schimi1983) `netAudio.loadPreset` and `netAudio.savePreset` are confirmed
+- (Schimi1983) multi zone amplifiers (POA-3012CI): selecting `NORMAL` from the list no longer switches the zone to bridged mode, inputs can be selected from the list, wrong values no longer stop the adapter
+- (Schimi1983) device search on the configuration page closes its network connections again
+- (Schimi1983) names of newly created states are available in all languages of ioBroker, existing names stay as they are
+
 ### 2.0.6 (2026-12-16)
 * (Schimi1983) Bluetooth can be selected as input (`main.input` = `BT`) on models that do not report it in their input list, e.g. AVR-X4300H
 
 ### 2.0.5 (2026-12-03)
 * (Schimi1983) configuration page: plain IP field, found receivers are shown below it; fixes the page freezing and not being saveable together with other changes
-
-### 2.0.4 (2026-11-24)
-* (Schimi1983) new states for the Bluetooth transmitter (headphones): `main.audio.bluetoothTransmitter`, `bluetoothOutput`, `bluetoothLevel`
-
-### 2.0.3 (2026-11-20)
-* (Schimi1983) README: hint to the HEOS adapter for playback and now playing on HEOS models
-* (Schimi1983) Marantz Cinema: new state `main.audio.autoLipSync`, `tuner.preset` shows `0` when no preset is selected (`TPANOFF`)
-
-### 2.0.2 (2026-11-19)
-* (Schimi1983) new settings from the Marantz Cinema protocols: M-DAX, IMAX Enhanced, DAC filter, illumination; Bass Sync
-* (Schimi1983) README shortened: list of all states and upgrade table moved to the docs folder
 
 Older changes can be found in CHANGELOG_OLD.md
 

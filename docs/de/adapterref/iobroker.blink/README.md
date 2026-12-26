@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.blink/README.md
 title: ioBroker.blink
-hash: USm2UXsU7ohLrI7pWBECVJ32KJX5uae5U9AlgC+4jr0=
+hash: jkALJsw7B+hqWuBE3Gwz7XxQZD1mj7yhXJ92Rs0D6Y8=
 ---
 ![Logo](../../../en/adapterref/iobroker.blink/admin/blink.png)
 
@@ -115,6 +115,17 @@ Der ioBroker-JavaScript-Adapter wird für die native Blink-WebExtension nicht me
 - Unterstützt Smart-Detection-Metadaten, sofern verfügbar.
 - Verwaltet zehn Video-Verlaufsplätze pro Kamera.
 - Unterstützt optionale Videoarchivierung und Kalendernavigation.
+
+### Neu in Version 0.2.4
+
+- Die Versionshinweise zu Releases auf die sieben neuesten Versionen beschränken.
+- Die Umgebungsisolierung der Worker für IMMI und Dunlin LiveView verbessert.
+- Die Verwaltung und Bereinigung von Timern verbessert.
+- Die Importe für Node.js modernisiert.
+- Patch-Updates für die WebSocket-Abhängigkeit erlauben.
+- Die Fehlerbehandlung beim Start von IMMI verbessert.
+- Sieben automatisierte Regressionstests hinzugefügt.
+- Die Befunde des ioBroker-Repository-Checkers behoben.
 
 ### Neu in Version 0.2.3
 
@@ -803,6 +814,12 @@ Older entries are available in CHANGELOG_OLD.md.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.2.4 (2026-12-25)
+
+- Keep the seven latest news entries in io-package.json and preserve older notes here.
+- Use explicit Node.js imports and allow patch updates for ws within 8.23.x.
+- Limit the environment inherited by LiveView workers and improve timer cleanup.
+
 ### 0.2.3 (2026-12-21)
 
 - Unified encrypted session and pending 2FA storage in ioBroker database states on Linux, Windows and macOS.

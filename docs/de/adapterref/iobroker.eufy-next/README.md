@@ -9,7 +9,7 @@ der englischen [README](https://github.com/Exc3pt10n/ioBroker.eufy-next/blob/mai
 
 ## Verfügbarkeit
 
-Der Adapter wird über npm als `iobroker.eufy-next` verteilt und ist (noch) nicht im offiziellen ioBroker-Repository.
+Der Adapter steht im ioBroker-Repository „Beta (latest)“ und wird über npm als `iobroker.eufy-next` verteilt.
 Wer bisher aus GitHub installiert hat, installiert einmal neu aus npm; Einstellungen und Objekte bleiben erhalten.
 
 ## Einrichtung
@@ -53,6 +53,23 @@ anbietet (z. B. `camera.nightVision`, `battery.level`, `arming.mode`, `light.bri
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.10.0 (2026-12-24)
+
+- (Exc3pt10n) Uses `@mega-yfue/eufy-sdk` 0.7. The settings of a device, their choices and the way they are written now
+  follow the description eufy publishes for each product
+- (Exc3pt10n) **Breaking:** some choices have new numbers, as the eufy app uses them for the product. For example
+  `camera.nightVision` of an eufyCam S (T8142) is now 100 = off, 102 = infrared, 103 = spotlights (was 0, 1, 2), and
+  `camera.notificationStyle` of an indoor camera (T8410) is 0, 1, 2 (was 1, 2, 3). The current choices are in
+  `common.states` of each object — check scripts and visualisations that write them
+- (Exc3pt10n) **Breaking:** settings the product's description does not list are gone, e.g. sound detection, privacy and
+  anti-theft detection on the T8142. Obsolete objects are removed on start (objects with custom settings are kept, with
+  a warning)
+- (Exc3pt10n) If the eufy cloud returns no product description, existing objects are kept and the device is set up again
+  later
+- (Exc3pt10n) `info.modelName` shows the product code (e.g. `T8142`): the SDK no longer knows a product name
+- (Exc3pt10n) Removed the setting *Value cache TTL*: the SDK no longer has this cache
+- (Exc3pt10n) Security: dependency `axios` 1.23.0 (npm audit)
 
 ### 0.9.0 (2026-12-09)
 

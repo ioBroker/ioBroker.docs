@@ -3,21 +3,21 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.vis-2-widgets-weather-and-heating/README.md
 title: ioBroker.vis-2-widgets-weather-and-heating
-hash: YlmmlXELUjJBRONfKIcHBxwAsStkpqouVoEU/v3Ow+w=
+hash: wNIUApsdGRJtByCyTDHHFXYU6uon/e4zbg4rC7HlT/I=
 ---
-![Количество установок](http://iobroker.live/badges/vis-2-widgets-weather-and-heating-stable.svg)
+![Количество установок](https://iobroker.live/badges/vis-2-widgets-weather-and-heating-stable.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.vis-2-widgets-weather-and-heating.svg)
-![Версия NPM](http://img.shields.io/npm/v/iobroker.vis-2-widgets-weather-and-heating.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.vis-2-widgets-weather-and-heating.svg)
 ![Известные уязвимости](https://snyk.io/test/github/rg-engineering/ioBroker.vis-2-widgets-weather-and-heating/badge.svg)
 ![GitHub Actions](https://github.com/rg-engineering/ioBroker.vis-2-widgets-weather-and-heating/workflows/Test%20and%20Release/badge.svg)
-![НПМ](https://nodei.co/npm/iobroker.vis-2-widgets-weather-and-heating.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.vis-2-widgets-weather-and-heating.png?downloads=true)
 ![node-lts](https://img.shields.io/node/v-lts/iobroker.vis-2-widgets-weather-and-heating?style=flat-square)
-![Статус зависимостей Libraries.io для последней версии](https://img.shields.io/librariesio/release/npm/iobroker.vis-2-widgets-weather-and-heating?label=npm%20dependencies&style=flat-square)
+![Статус зависимостей Libraries.io для последнего релиза](https://img.shields.io/librariesio/release/npm/iobroker.vis-2-widgets-weather-and-heating?label=npm%20dependencies&style=flat-square)
 ![GitHub](https://img.shields.io/github/license/rg-engineering/ioBroker.vis-2-widgets-weather-and-heating?style=flat-square)
-![размер репозитория GitHub](https://img.shields.io/github/repo-size/rg-engineering/ioBroker.vis-2-widgets-weather-and-heating?logo=github&style=flat-square)
-![активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/rg-engineering/ioBroker.vis-2-widgets-weather-and-heating?logo=github&style=flat-square)
-![Последний коммит на GitHub](https://img.shields.io/github/last-commit/rg-engineering/ioBroker.vis-2-widgets-weather-and-heating?logo=github&style=flat-square)
-![Проблемы на GitHub](https://img.shields.io/github/issues/rg-engineering/ioBroker.vis-2-widgets-weather-and-heating?logo=github&style=flat-square)
+![Размер репозитория GitHub](https://img.shields.io/github/repo-size/rg-engineering/ioBroker.vis-2-widgets-weather-and-heating?logo=github&style=flat-square)
+![Активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/rg-engineering/ioBroker.vis-2-widgets-weather-and-heating?logo=github&style=flat-square)
+![GitHub last commit](https://img.shields.io/github/last-commit/rg-engineering/ioBroker.vis-2-widgets-weather-and-heating?logo=github&style=flat-square)
+![GitHub issues](https://img.shields.io/github/issues/rg-engineering/ioBroker.vis-2-widgets-weather-and-heating?logo=github&style=flat-square)
 
 <img src="admin/vis-2-widgets-weather-and-heating.png" alt="logo" width="200"/>
 
@@ -27,80 +27,116 @@ hash: YlmmlXELUjJBRONfKIcHBxwAsStkpqouVoEU/v3Ow+w=
 
 [![PayPal](https://www.paypalobjects.com/en_US/DK/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/donate/?hosted_button_id=34ESBMJ932QZC)
 
-## погода
+## Виджеты погоды
 
-Этот виджет vis-2 отображает данные прогноза погоды с сайтов DasWetter.com или weatherunderground. Для его работы вам потребуется установленный на вашем компьютере адаптер DasWetter-Adapter или weatherunderground-Adapter.
+### Погода
 
-### погода
+![Виджет погоды](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/src-widgets/public/img/vis-widget-weather.png)
 
-![widget\_weather.png](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/doc/widget_weather.png)
+Отображает прогноз погоды в виде графика для DasWetter.com, weatherunderground или Brightsky. Выберите соответствующий экземпляр адаптера в настройках виджета. Почасовые осадки отображаются в мм/ч, а суточные - в мм.
 
-- Идентификаторы OID устанавливаются автоматически на основе общих настроек.
-- Метки оси X можно настроить в соответствии с [документацией Moment.js.](http://momentjs.com/docs/#/displaying/format/)
+### День погоды
 
-### погода в день
+![Виджет дня погоды](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/src-widgets/public/img/vis-widget-weatherday.png)
 
-![widget\_weather\_day.png](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/doc/widget_weather_day.png)
+Показывает доступные поля суточного прогноза погоды для выбранного адаптера погоды. Значки и отображаемые значения можно настроить в настройках виджета.
 
-- Идентификаторы OID устанавливаются автоматически на основе общих настроек.
-- Наборы иконок можно изменять.
+### Погода Meteored
 
-### Виджет погоды Meteored
+![Виджет погоды Meteored](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/src-widgets/public/img/vis-widget-WeatherMeteored.png)
 
-Дополнительную информацию см. в [разделе METEORED](https://www.daswetter.com/users/widget) .
+Встраивает виджет погоды, созданный на [METEORED](https://www.daswetter.com/users/widget). Введите ID виджета в настройках и добавьте домен VIS в белый список в настройках METEORED.
 
-Вам необходимо создать виджет на METEORED и получить для него ID. Этот ID необходимо указать в настройках виджета. Не забудьте добавить свой домен в белый список в настройках METEORED. В моем случае мне пришлось это сделать. `https://192.168.xxx.xxx:8082` чтобы запустить виджет.
+## Виджеты графиков
 
-![vis-widget-METEORED.png](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/doc/vis-widget-Meteored.png)
+### Общий EChart
 
-## общая диаграмма
+![Виджет общего EChart](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/src-widgets/public/img/vis-widget-echart.png)
 
-![widget\_general\_chart.png](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/doc/widget_general_chart.png)
+Отображает пользовательские данные графика из точек данных ioBroker. OID может предоставлять пары ключ/значение, например:
 
-### входные данные для общего графика
+```json
+[{"year":"2008","value":7000},{"year":"2009","value":2309000},{"year":"2010","value":4445000}]
+```
 
-- "Серия данных OID" должна указывать на точку данных, например, такую: `sbfspot.0.xxxxxxxx.history.years`
-- Точка данных должна содержать пары ключ/значение, например:
+Виджет также может вычислять и отображать разницу значений. Он включает автоматические корректировки данных для адаптеров `sbfspot` и `ebus`.
 
-\[{"year":"2008","value":7000},{"year":"2009","value":2309000},{"year":"2010","value":4445000},{"year":"2011","value":7019000},{"year":"2012","value":9371000},{"year":"2013","value":11393000},{"year":"2014","value":13666000},{"year":"2015","value":16034000},{"year":"2016","value":17826790}]
+### Двухнедельная столбчатая диаграмма аналитики источников
 
-- Можно автоматически рассчитать и отобразить разницу значений. Просто поставьте галочку напротив «расчет разницы» в настройках.
+![Двухнедельная столбчатая диаграмма аналитики источников](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/src-widgets/public/img/vis-widget-SourceAnalytics2WeeksBarGraph.png)
 
-- он поддерживает адаптер `sbfspot` и `ebus` Просто выберите экземпляр, и основные настройки будут выполнены автоматически.
+Сравнивает ежедневные значения текущей недели со значениями предыдущей недели. Поддерживает настраиваемые заголовки, цвета, единицы измерения, легенды, количество десятичных знаков и настройки оси Y.
 
-## отопление (виджеты для адаптера HeatingControl)
+## Виджеты отопления
 
-На основе проекта [Питтини](https://github.com/Pittini/iobroker-heatingcontrol-vis) для старой версии VIS теперь доступны аналогичные виджеты и для VIS-2.
+Эти виджеты основаны на [проекте HeatingControl VIS от Pittini](https://github.com/Pittini/iobroker-heatingcontrol-vis) и предоставляют аналогичные элементы управления для VIS-2.
 
 ### Обзор номера
 
-![vis-widget-HeatingRoomsOverview.png](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/doc/vis-widget-HeatingRoomsOverview.png)
+![Обзор комнат с отоплением](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/src-widgets/public/img/vis-widget-HeatingRoomsOverview.png)
+
+Отображает обзор настроенных комнат с отоплением и их текущие значения.
 
 ### График времени отопления
 
-![vis-widget-heatingtimeschedule.png](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/doc/vis-widget-heatingtimeschedule.png)
+![Расписание отопления по времени](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/src-widgets/public/img/vis-widget-heatingtimeschedule.png)
 
-### Общий параметр
+Предоставляет наглядное недельное расписание для настройки периодов отопления и активного времени.
 
-![vis-widget-HeatingGeneralParams.png](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/doc/vis-widget-HeatingGeneralParams.png)
+### Общие параметры
+
+![Общие параметры отопления](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/src-widgets/public/img/vis-widget-HeatingGeneralParams.png)
+
+Отображает и управляет общими параметрами HeatingControl, такими как присутствие, отпуск, гости, режим праздников и режим камина.
 
 ### Комната
 
-![vis-widget-HeatingRoom.png](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/doc/vis-widget-HeatingRoom.png)
+![Комната с отоплением](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/src-widgets/public/img/vis-widget-HeatingRoom.png)
 
-### Профиль помещения Paeameter
+Показывает целевую температуру комнаты и состояние отопления. Виджет также может отображать положение клапана и состояние батареи.
 
-![vis-widget-HeatingRoomProfileParams.png](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/doc/vis-widget-HeatingRoomProfileParams.png)
+### Параметры профиля комнаты
+
+![Параметры профиля комнаты с отоплением](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/src-widgets/public/img/vis-widget-HeatingRoomProfileParams.png)
+
+Отображает и редактирует параметры профиля для отдельной комнаты с отоплением.
 
 ### Обзор состояния окна
 
-![vis-widget-HeatingWindowStatusOverview.png](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/doc/vis-widget-HeatingWindowStatusOverview.png)
+![Обзор состояния окон с отоплением](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/src-widgets/public/img/vis-widget-HeatingWindowStatusOverview.png)
 
-<!--
-    ### **WORK IN PROGRESS**
--->
+Предоставляет обзор открытых и закрытых окон, относящихся к настроенной системе отопления.
+
+### Выбор комнаты
+
+![Выбор комнаты](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/src-widgets/public/img/vis-widget-RoomSelector.png)
+
+Предоставляет компактный элемент выбора комнаты для HeatingControl. Доступные комнаты и выбранная комната читаются из настроенных точек данных и записываются в них.
+
+## Виджет уведомлений
+
+### Сообщить арендодателю
+
+![Виджет «Сообщить арендодателю»](../../../en/adapterref/iobroker.vis-2-widgets-weather-and-heating/src-widgets/public/img/vis-widget-InformMyLandlord.png)
+
+Отправляет приоритетное сообщение через Email, Telegram, WhatsApp CallMeBot, Signal CallMeBot или Pushbullet. Настройте соответствующий экземпляр адаптера и получателя в настройках адаптера. Pushbullet подтверждает отправку адаптеру, а не доставку получателю.
 
 ## Changelog
+<!--
+  Placeholder for the next version (at the beginning of the line):
+  ### **WORK IN PROGRESS**
+-->
+### 1.7.0 (2026-12-25)
+* (copilot) #298: Y-axis lines and gridlines are configurable, zero-precipitation values remain visible, and the legend can be hidden.
+* (copilot) #299: Added Brightsky support to the weather chart and day widget with automatic forecast OID mapping.
+
+### 1.6.1 (2026-12-23)
+* (@GermanBluefox) Migrated to React 19 and vis-2@2.20.x (vis-2 >= 2.20.0 is required now)
+* (@GermanBluefox) Adapted MUI Grid of WeatherDay and HeatingTimeSchedule widgets to MUI v9 (`size`, `sx`)
+* (René) new widget Room Selector added
+* (René) dependencies updated
+* (René) bug fix testing
+
 ### 1.5.0 (2026-09-13)
 * (René) new widget "inform landloard" added, to send messages to landlord
 * (René) dependencies updated
@@ -112,17 +148,6 @@ hash: YlmmlXELUjJBRONfKIcHBxwAsStkpqouVoEU/v3Ow+w=
 * (René) see #264: decimal places for temperature values can now be configured in weather day widget 
 * (René) decimal places for Y axis can now be configured in SourceAnalytics bar graph widget 
 * (René) #263: bug fix to switch color for datepicker in dark mode
-
-### 1.4.0 (2026-05-26)
-* (René) see #174: unused empty space in weather widget removed
-* (René) dependencies updated
-
-### 1.3.0 (2026-01-03)
-* (René) dependencies updated
-* (René) update echarts@6.0.
-* (H5N1v2) 41 icons for DasWetter@4.x (galeria7)
-* (René) optimisations based on mui@7.x in WeatherDay-widget
-* (René) weather widget shows now min and max temperature (if values available)
 
 ## License
 The MIT License (MIT)

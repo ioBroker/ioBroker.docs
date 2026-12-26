@@ -10,19 +10,21 @@ BADGE-GitHub last commit: https://img.shields.io/github/last-commit/klein0r/iobr
 BADGE-GitHub issues: https://img.shields.io/github/issues/klein0r/iobroker.gira-iot?logo=github&style=flat-square
 BADGE-GitHub Workflow Status: https://img.shields.io/github/actions/workflow/status/klein0r/iobroker.gira-iot/test-and-release.yml?branch=master&logo=github&style=flat-square
 BADGE-Beta: https://img.shields.io/npm/v/iobroker.gira-iot.svg?color=red&label=beta
-BADGE-Stable: http://iobroker.live/badges/gira-iot-stable.svg
-BADGE-Installed: http://iobroker.live/badges/gira-iot-installed.svg
+BADGE-Stable: https://iobroker.live/badges/gira-iot-stable.svg
+BADGE-Installed: https://iobroker.live/badges/gira-iot-installed.svg
 translatedFrom: de
-translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translatedFrom», в противном случае этот документ будет снова автоматически переведен
+translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.gira-iot/README.md
 title: ioBroker.gira-iot
-hash: 1UNCQgOaNs357wtc7SITLiJR6usxSkM2+yWt2uP5NOM=
+hash: rc7svHFJ1l7d1yN1ZaNxGX4b5csd76wata9gXiJRrms=
 ---
 ![логотип](../../../de/admin/gira-iot.png)
 
 # IoBroker.gira-iot
+
 ## Совместимые устройства
-- Джира X1
+
+- Gira X1 (прошивка >=2.4, типы каналов сверены с 4.2.354)
 - Домашний сервер Gira (рекомендуется прошивка >=4.12)
 - Один сервер Gira
 
@@ -33,39 +35,36 @@ hash: 1UNCQgOaNs357wtc7SITLiJR6usxSkM2+yWt2uP5NOM=
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.8.0 (2026-12-23)
 
-* (klein0r) Added types for remote access (not documented by Gira)
+* (@klein0r) Added missing channel types (e.g. Switch2, Trigger2, Blind2, DimmerRGBW2, Hue.Light, KNX.WeatherInformation, Onvif.Camera)
+* (@klein0r) Added channel types of Gira One and corrected data types of remote access
+* (@klein0r) Fixed channel type for temperature values
+* (@klein0r) Use API v2 for all requests
 
-### 0.3.0 (2023-09-13)
+### 0.7.1 (2026-12-23)
 
-* (klein0r) Url preview in instance configuration
-* (klein0r) Improved error handling
+* (@klein0r) Updated dependencies
 
-### 0.2.1 (2023-01-11)
+### 0.7.0 (2026-05-05)
 
-* (klein0r) Added Ukrainian language
+* (copilot) Adapter requires node.js >= 22 now
+* (@klein0r) admin 7.6.20 and js-controller 6.0.11 (or later) are required
+* (@klein0r) Updated dependencies
 
-### 0.2.0 (2022-12-12)
+### 0.6.1 (2025-05-02)
 
-* (klein0r) Dropped Admin 5 support
-* (klein0r) Added Ukrainian language
+NodeJS >= 20.x and js-controller >= 6 is required
 
-### 0.1.3 (2022-10-10)
+### 0.5.0 (2024-03-28)
 
-* (klein0r) Update objects if configuration changed
-* (klein0r) Fixed client registration for Gira Home Server
-
-### 0.1.2 (2022-10-01)
-
-* (klein0r) Improved callback registration handling
-* (klein0r) Improved error handling
+NodeJS >= 18.x and js-controller >= 5 is required
 
 ## License
 
 MIT License
 
-Copyright (c) 2023 Matthias Kleine <info@haus-automatisierung.com>
+Copyright (c) 2026 Matthias Kleine <info@haus-automatisierung.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

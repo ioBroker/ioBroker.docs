@@ -230,6 +230,10 @@ Nothing else is sent.
     ### **WORK IN PROGRESS**
 -->
 
+### 0.0.11 (2026-12-24)
+
+- (sadam6752-tech) Dependencies updated (adapter-core 3.5.0, dm-utils 3.3.0); no changes in the functions
+
 ### 0.0.10 (2026-12-10)
 
 - (sadam6752-tech) Play along: more players join a running station (card action in the tab Devices, a panel with a
@@ -254,12 +258,6 @@ Nothing else is sent.
 
 - Shared media commands of the catalog of ioBroker.assistant: `media.getPlayers`, `media.search`, `media.play`,
   `media.nowPlaying`, marked with `standard` in the help; the old commands stay as they are
-
-### 0.0.6 (2026-11-27)
-
-- More robust: failures of background tasks are logged instead of becoming unhandled rejections, the daily
-  station check keeps running after an error, the playback and volume states of a player count only when the
-  player confirms them (ack), objects with custom settings are never deleted, also not by a migration
 
 Older entries are in CHANGELOG_OLD.md.
 

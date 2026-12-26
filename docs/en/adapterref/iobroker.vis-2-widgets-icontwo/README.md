@@ -32,6 +32,12 @@
 <!--
 	### **WORK IN PROGRESS**
 -->
+### 2.5.0 (2026-12-26)
+- (skvarel) Added: New icons (brands/spotify-solid)
+
+### 2.4.0 (2026-12-25)
+- (skvarel) Added: New icons (weather-therm-humidity, weather-therm-temperatur)
+
 ### 2.3.0 (2026-12-13)
 - (skvarel) Added: New icons (computer-solid)
 
@@ -40,12 +46,6 @@
 
 ### 2.1.0 (2026-12-10)
 - (skvarel) Added: New seasonal icons (xmas, newyear, summer)
-
-### 2.0.0 (2026-12-09)
-- (skvarel) Added: New iconset (seasonal)
-
-### 1.42.2 (2026-07-05)
-- (skvarel) Fixed: Repository checker warning W3048 (test-command override removed, added test:package)
 
 ## License
 

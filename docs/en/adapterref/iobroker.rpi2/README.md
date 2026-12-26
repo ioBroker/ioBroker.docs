@@ -54,7 +54,8 @@ sudo apt install -y pkg-config
 `libgpiod-dev` (version 2.2 or newer) is always required, the installation checks for it (with `pkg-config` if installed).
 
 ### Disk temperature
-You can read NVMe and SATA/USB drive temperatures (`temperature.disk_temp`, enable *Temperature* in the instance settings).
+You can read NVMe and SATA/USB drive temperatures (`temperature.disk_temp`). Enable *Temperature* and additionally *Disk temperature* in the instance settings.
+*Disk temperature* is off by default; `smartctl` is not called unless it is enabled.
 The adapter reports the first drive that has a temperature, checking `/dev/nvme0` to `/dev/nvme9` first, then `/dev/sda` to `/dev/sdz`.
 To do this, you need to install the `smartmontools` package and allow the `iobroker` user to run `smartctl` as root:
 
@@ -76,6 +77,11 @@ The rule allows only reading the values of these drives, not changing any drive 
 `!syslog` and `!pam_session` keep the regular readings out of the system log.
 Some USB-SATA adapters do not pass the SMART data through. To check, run `sudo -u iobroker sudo -n smartctl -A /dev/sda`
 and look for `Temperature_Celsius` or `Temperature:` in the output.
+
+### Under-voltage and throttling
+If *Raspberry* is enabled in the instance settings, the adapter reads `vcgencmd get_throttled` and logs a warning (once per adapter start) on under-voltage or a throttled CPU.
+The states `under_voltage`, `frequency_capped`, `throttled` and `soft_temp_limit` below `rpi2.0.raspberry` show the current status, `..._occurred` whether it happened since the last boot.
+If `vcgencmd` fails, add the user to the `video` group: `sudo usermod -aG video iobroker`, then restart ioBroker.
 
 ## GPIOs
 You can read and control GPIOs too.
@@ -156,8 +162,12 @@ Without the kernel driver, the adapter falls back to node-dht-sensor. This works
 	PLACEHOLDER for the next version:
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 5.1.0 (2026-12-26)
 
+- (GermanBluefox) **BREAKING**: The disk temperature has its own option *Disk temperature*, which is off by default. If you use `temperature.disk_temp`, enable the option after the update, otherwise the state is deleted (#479).
+- (ThomasPohl) **NEW**: Under-voltage and a throttled CPU are detected (states below `raspberry` and a warning in the log).
+- (Garfonso/Claude) **FIXED**: An input state is set from the level the GPIO has when a change is reported, not from the direction of the change. If a change is lost, the state is corrected with the next one instead of staying wrong.
+- (ThomasPohl) Added help texts to the monitoring options in the instance settings.
 - (Garfonso) Dependencies have been updated.
 
 ### 5.0.0 (2026-11-11)
@@ -195,10 +205,6 @@ Without the kernel driver, the adapter falls back to node-dht-sensor. This works
 ### 3.0.1 (2025-11-28)
 * (@klein0r) Updated logo, workflows and documentation
 * (@klein0r) admin 7.6.17 and js-controller 6.0.11 (or later) are required
-
-### 3.0.0 (2025-11-28)
-* (@klein0r) NodeJS 20.x (or newer) is required
-* (@klein0r) Updated opengpio to v2 (works on Debian trixie)
 
 ## License
 MIT License

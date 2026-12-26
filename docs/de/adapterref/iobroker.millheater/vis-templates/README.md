@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.millheater/vis-templates/README.md
 title: vis-Vorlagen für ioBroker.millheater
-hash: R6iOreCtLVHl3gEsH8S86tkdcFRK+vmqnYySIvRvwt8=
+hash: Xm8BsLTzP1C8VY/Vx1WoeyPy22xcC6nZNlbg5ee4w0w=
 ---
 # vis-Ansichten für ioBroker.millheater
 
@@ -21,7 +21,7 @@ Desktops sowie eine 390 px breite Ansicht für Smartphones. Die Texte stammen au
 
 ## Import
 
-1. Ersetzen Sie vor dem Import die Platzhalter in **allen** Dateien (beliebiger Texteditor, „Alle ersetzen“): `millheater.0.DEVICE_1` …`millheater.0.DEVICE_4` → Ihre Geräte, z. B. `millheater.0.94e686001234` (Das Geräteobjekt ist der Ordner direkt darunter) `millheater.0` (Der Name entspricht der MAC-Adresse). Weniger Geräte: Löschen Sie die Widgets der fehlenden Geräte; mehr Geräte: Kopieren Sie eine Karte und legen Sie deren Geräteattribut fest.
+1. Ersetzen Sie vor dem Import die Platzhalter in **allen** Dateien (beliebiger Texteditor, „Alle ersetzen“): `millheater.0.DEVICE_1` …`millheater.0.DEVICE_4` → Ihre Geräte, z. B. `millheater.0.<mac>` (Das Geräteobjekt ist der Ordner direkt darunter) `millheater.0` (Der Name entspricht der MAC-Adresse). Weniger Geräte: Löschen Sie die Widgets der fehlenden Geräte; mehr Geräte: Kopieren Sie eine Karte und legen Sie deren Geräteattribut fest.
 2. Öffnen Sie den Vis-Editor (`http://<iobroker>:8082/vis/edit.html` Für jede Ansicht: Registerkarte **Ansichten** → **Ansicht importieren** , Inhalt einfügen von `view_<Name>.json` und geben Sie den Namen **genau** so ein, wie er im Dateinamen steht (`Mill_Overview`, `Mill_Device1` …, `Mill_Phone` Die Karten und der Backlink führen zu diesen Namen.
 3. Speichern. Öffnen. `…/vis/index.html#Mill_Overview` (Tablette) oder `…#Mill_Phone` (Telefon).
 
@@ -38,7 +38,7 @@ Das Diagramm zeigt die Raumtemperatur, den Sollwert, auf den das Gerät regelt (
   | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
   | `<device>.control-status.ambient_temperature` | Raumtemperatur                                                                                              |
   | `<device>.control-status.set_temperature`     | Sollwert (Werte unter 5 °C, bei denen das Gerät im ausgeschalteten Zustand 0 °C meldet, werden ausgelassen) |
-  | `<device>.control-status.current_power`       | aktuelle Leistung                                                                                           |
+  | `<device>.consumption.power`                  | effektive Leistung aus der ausgewählten Quelle                                                              |
 
   Ohne eine Aufzeichnung zeigt das Diagramm an, welcher Datenpunkt fehlt.
 
@@ -58,12 +58,12 @@ _millheater_). Hell und dunkel (Attribut _Farbschema_, automatisch = Browsereins
 PC sowie 390 px breit fürs Handy. Die Texte erscheinen in der vis-Sprache.
 
 **Import:** In **allen** Dateien `millheater.0.DEVICE_1` … `DEVICE_4` durch die eigenen Geräte ersetzen (z. B.
-`millheater.0.94e686001234`, der Ordner direkt unter `millheater.0`). Im vis-Editor je Ansicht **Ansichten → Ansicht
+`millheater.0.<mac>`, der Ordner direkt unter `millheater.0`). Im vis-Editor je Ansicht **Ansichten → Ansicht
 importieren**, Inhalt einfügen und den Namen **genau** wie im Dateinamen vergeben (`Mill_Overview`, `Mill_Device1` …,
 `Mill_Phone`). Speichern und `…/vis/index.html#Mill_Overview` bzw. `#Mill_Phone` öffnen.
 
 **Verlauf:** Aufzeichnung mit einem History-Adapter für `control-status.ambient_temperature`,
-`control-status.set_temperature` und `control-status.current_power` selbst einschalten; das Widget liest aus der
+`control-status.set_temperature` und `consumption.power` selbst einschalten; das Widget liest aus der
 Instanz im Attribut _History-Instanz_ (leer = Standard-History des Systems).
 
 **Schreiben:** − / + schreibt `control-status.set_temperature` (Normal-Temperatur, nur in `Control individually`

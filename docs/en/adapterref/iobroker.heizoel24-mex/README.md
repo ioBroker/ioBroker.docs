@@ -28,26 +28,26 @@ This is impractical, since that is in the middle of the heating season.<br>
 This adapter can calculate annual usage based on a specific month.<br>
 
 ## Changelog
+### 1.10.5 (2026-12-25)
+
+- new translation IT, PT, FR in common.news
+
+### 1.10.4 (2026-12-25)
+
+- Bugfix Sensor ID
+
+### 1.10.3 (2026-12-25)
+
+- JSONs are being received again.
+- JsonForEcharts are being generated again.
+
+### 1.10.2 (2026-12-24)
+
+- Provisional. Currently, there are no calculatedRemaining.json and oilUsage.json files. Because heizoel24 has changed the login process.
+
 ### 1.10.1 (2026-06-12)
 
 - allowScripts esbuild and protobufjs
-
-### 1.10.0 (2026-05-29)
-
-- More translations added
-
-### 1.9.3 (2026-05-29)
-
-- Translation issues resolved
-
-### 1.9.2 (2026-05-26)
-
-- Fix: Prevent crash on network errors by safely handling axios exceptions…
-- Issues E0036 & E5050 resolved
-
-### 1.9.1 (2026-05-22)
-
-- Fix: Prevent crash on network errors by safely handling axios exceptions & Remove unused main1.js backup file
 
 ## License
 MIT License

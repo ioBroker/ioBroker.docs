@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.esphome/docs/en/03.referenz/README.md
 title: Ссылка
-hash: 1GycwLmtWH2Dnf5bN9S6+kwpA/gkc9S/8NpsDrFPiRA=
+hash: 3adB/RPIgBM21NPWDfv61lzUcW5z/KfL8G90jOfC1MU=
 ---
 # Ссылка
 
@@ -40,6 +40,7 @@ hash: 1GycwLmtWH2Dnf5bN9S6+kwpA/gkc9S/8NpsDrFPiRA=
 - [Как изменить значение ESPHome Select (выпадающий список)?](/#/docs/adapterref/iobroker.esphome/docs/en/03.referenz/05.zahlen-auswahl-tasten-sensoren.md#change-esphome-select-dropdown)
 - [Как запустить кнопку, перезагрузку или скрипт устройства?](/#/docs/adapterref/iobroker.esphome/docs/en/03.referenz/05.zahlen-auswahl-tasten-sensoren.md#trigger-button-restart-script-device)
 - [Почему бинарный датчик не показывает значение, а только папку?](/#/docs/adapterref/iobroker.esphome/docs/en/03.referenz/05.zahlen-auswahl-tasten-sensoren.md#binary-sensor-show-no-value)
+- [Как использовать камеру ESP32-CAM в ioBroker?](/#/docs/adapterref/iobroker.esphome/docs/en/03.referenz/05.zahlen-auswahl-tasten-sensoren.md#use-camera-esp32-cam)
 
 ## [Что означают сообщения в журнале адаптера?](/#/docs/adapterref/iobroker.esphome/docs/en/03.referenz/06.log-meldungen.md)
 

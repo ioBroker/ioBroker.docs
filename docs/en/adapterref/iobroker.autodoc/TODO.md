@@ -5,7 +5,7 @@ chapters: {"pages":{"en/adapterref/iobroker.autodoc/README.md":{"title":{"en":"i
 
 Arbeitsliste: **offen oben**, Erledigtes nur als Kurzüberblick. **Warum** und Architektur: [PLAN.md](/#/docs/adapterref/iobroker.autodoc/PLAN.md). **Nutzer-Changelog:** [README.md](/#/adapters/autodoc). **Release/Checker-Details:** [CONTRIBUTING.md](/#/docs/adapterref/iobroker.autodoc/CONTRIBUTING.md).
 
-Stand **2026-11-30**, npm weiter **`0.9.48`**. Geprüfter Produktstand **`e52cae1`** (Instanz-UI 1–9, Setup-Score, Scan-Sätze, optional KI-Notizen) — **bereit für `main`** (Fast-forward nach grüner CI). Merge und **`npm run release`** bleiben getrennte Schritte.
+Stand **2026-12-23**, npm **`0.10.0`** (`main` **`518d4f5`**, Provenance via CI). Nächste Checker-Punkte (**E1144**, **W0069**) beim nächsten **npm-Release** mitziehen, kein Extra-Release nur dafür.
 
 | Datei | Rolle |
 | ----- | ----- |
@@ -34,19 +34,20 @@ Stand **2026-11-30**, npm weiter **`0.9.48`**. Geprüfter Produktstand **`e52cae
 
 | Thema | Status | Wo |
 | ----- | ------ | --- |
-| **npm** `iobroker.autodoc` **0.9.48** + Provenance | ✅ | CONTRIBUTING Release-Checkliste |
+| **npm** `iobroker.autodoc` **0.10.0** + Provenance | ✅ | CONTRIBUTING Release-Checkliste |
 | **latest**-Liste (`sources-dist.json`) | ✅ Eintrag **`autodoc`** vorhanden | kein W4001-Nachbau |
 | **stable**-Liste | ⬜ zurückgestellt (zu wenige Tester) | [#74](https://github.com/crunchip77/ioBroker.autodoc/issues/74) — **nicht** manuell schließen |
-| **Checker-Bot** | 🟡 Recheck **2026-11-30**; offen nur W5042 + S4047 | [#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65) — **nicht** schließen |
+| **Checker-Bot** | 🟡 Recheck **2026-12-04**; bewusst **W5042** + **S4047**; **E1144**/**W0069** mit nächstem Release | [#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65) — **nicht** schließen |
 | **`pull_request_target`** | ✅ Workflow `pull_request` | [#66](https://github.com/crunchip77/ioBroker.autodoc/issues/66) |
 | **Bot-PR Auto-Merge Dependabot** | ✅ gemerged | [PR #75](https://github.com/crunchip77/ioBroker.autodoc/pull/75) |
 | **Dependabot** mermaid-cli 11.17.1 | ✅ gemerged | [PR #83](https://github.com/crunchip77/ioBroker.autodoc/pull/83) |
-| **`main`-Merge** | ⬜ bereit (`e52cae1`, Fast-forward nach grüner CI) | nicht npm |
+| **Dependabot** 2026-12-23 (`main`/`dev`) | ✅ #85–#93 + Types-Alias **8.x** | [§ 2](#prozess) |
+| **`main`-Merge** | ✅ **`518d4f5`** (nach 0.10.0, ohne npm) | weiter auf **`dev`** |
 | **Plattform** 1–8 | ✅ geprüfter Stand | [§ 3.1](#plattform-2026-11), [PLAN](/#/docs/adapterref/iobroker.autodoc/PLAN.md#plattform-ki-mcp-2026-11) |
 | **React-Instanz** | 🟡 Tabs live; Cutover wartet auf Admin-`react` | [§ 3.2](#admin-react) |
 | **Instanz-UI nach Jobs** | ✅ 1–9 | [§ 3.5](#instanz-ui-jobs), [PLAN](/#/docs/adapterref/iobroker.autodoc/PLAN.md#doku-modell-ui-2026-11-30) |
 | **js-controller 8 / Min. 7.2.5** | 🟡 Min. gesetzt; `help` da; Rest 8.x | [§ 3.3](#js-controller-8) |
-| **CI `@iobroker/testing`** | ✅ **6.3.4** auf `dev` und `main` | [§ 3.4](#iobroker-testing-ci) |
+| **CI `@iobroker/testing`** | ✅ **6.3.6** auf `dev` und `main` | [§ 3.4](#iobroker-testing-ci) |
 | **Backup / KI-Skript B** | ⬜ bewusst später | [§ 4](#zurueckgestellt) |
 | **Kapitel-DnD** | ✅ in `ChapterLayout` | [PLAN Custom Templates](/#/docs/adapterref/iobroker.autodoc/PLAN.md#custom-templates-detail) |
 
@@ -68,10 +69,11 @@ Stand **2026-11-30**, npm weiter **`0.9.48`**. Geprüfter Produktstand **`e52cae
 
 Offen:
 
-- [ ] **[#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65)** Recheck **2026-11-30** (`main` `ac00036`). Vermeidbare Punkte erledigt. **Nicht** schließen. Bleibt:
+- [ ] **[#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65)** Recheck **2026-12-04** (`npm` **0.10.0**). Bot: **W2002** / **W2004** / **W8005** erledigt. **Nicht** schließen. Bleibt:
   - **W5042** `puppeteer`: **bewusst** `optionalDependencies` ([CONTRIBUTING](/#/docs/adapterref/iobroker.autodoc/CONTRIBUTING.md#optional-puppeteer-mermaid-cli)).
   - **S4047** = **stable** — wie [#74](#prozess).
-  - Nach **Produkt-Merge `dev`→`main`:** erneut `recheck` (Widget-i18n: englischer Lückenfüller → **W5606** möglich).
+  - **E1144** / **W0069** — mit nächstem **npm-Release** ([`package.json`](https://github.com/crunchip77/ioBroker.autodoc/blob/main/package.json), [`io-package.json`](https://github.com/crunchip77/ioBroker.autodoc/blob/main/io-package.json)).
+  - **W5606** / jsonConfig-**W5507**/**W5612** — bewusst / Kosmetik; kein Pflicht-Fix.
 - [x] **[#66](https://github.com/crunchip77/ioBroker.autodoc/issues/66)** `pull_request_target` — erledigt mit PR **#75**.
 
 Nach Fixes: im Issue **`@iobroker-bot recheck`** oder **`recreate`**. Issues **nicht** „leer schließen“, um die Liste sauber zu machen.
@@ -80,6 +82,8 @@ Nach Fixes: im Issue **`@iobroker-bot recheck`** oder **`recreate`**. Issues **n
 
 - [x] [PR #75](https://github.com/crunchip77/ioBroker.autodoc/pull/75) — Auto-Merge / `pull_request` (Nachfolger von **#67**).
 - [x] [PR #83](https://github.com/crunchip77/ioBroker.autodoc/pull/83) — `mermaid-cli` **11.16.0 → 11.17.1**.
+- [x] Dependabot **2026-12-23** auf `main`, danach `dev`/`main` **`518d4f5`**: [#86](https://github.com/crunchip77/ioBroker.autodoc/pull/86) `devtools-protocol`, [#87](https://github.com/crunchip77/ioBroker.autodoc/pull/87) `markdown-it`, [#88](https://github.com/crunchip77/ioBroker.autodoc/pull/88) `cytoscape`, [#89](https://github.com/crunchip77/ioBroker.autodoc/pull/89) `@types/node`, [#91](https://github.com/crunchip77/ioBroker.autodoc/pull/91) `@tsconfig/node22`, [#92](https://github.com/crunchip77/ioBroker.autodoc/pull/92) `@iobroker/testing` **6.3.6**, [#93](https://github.com/crunchip77/ioBroker.autodoc/pull/93) `dev-server` **0.9.2**, [#90](https://github.com/crunchip77/ioBroker.autodoc/pull/90) `adapter-dev` **2.0.0**, [#85](https://github.com/crunchip77/ioBroker.autodoc/pull/85) `@iobroker/types` **8.0.0**. Alias `@types/iobroker` und `src-admin` auf **8.x**.
+- [ ] **[#84](https://github.com/crunchip77/ioBroker.autodoc/issues/84)** testing-Update — Paket ist **6.3.6**; Issue bleibt, bis der Bot schließt.
 - Majors **mermaid-cli 12** / **puppeteer 25:** schließen bzw. ignorieren, bis [CONTRIBUTING — Peer-Lock](/#/docs/adapterref/iobroker.autodoc/CONTRIBUTING.md#optional-puppeteer-mermaid-cli) bewusst aufgehoben wird (bereits geschehen: PRs **#73**, **#80**).
 
 Feature-PRs: kurz, nur der Diff — [.cursor/rules/concise-pr-and-comments.mdc](https://github.com/crunchip77/ioBroker.autodoc/blob/main/.cursor/rules/concise-pr-and-comments.mdc). Arbeit auf **`dev`**.
@@ -89,7 +93,7 @@ Feature-PRs: kurz, nur der Diff — [.cursor/rules/concise-pr-and-comments.mdc](
 Vollständige Reihenfolge: [CONTRIBUTING — Maintainer checklist](/#/docs/adapterref/iobroker.autodoc/CONTRIBUTING.md#maintainer-checklist-release-order). Kurz: Tests → `main` → Tag/`deploy` (Provenance) → GitHub Release → `dev` sync. **`npm publish` allein ist unvollständig.**
 
 - [x] Trusted Publishing / **E2008** ab **0.9.48**
-- [x] Vermeidbare Checker-Errors auf `main` (Recheck 2026-11-30); **W5042** bleibt dokumentiert
+- [x] npm/GitHub-Parität **0.10.0** (Recheck 2026-12-04); **W5042** bleibt dokumentiert
 
 ---
 
@@ -153,9 +157,9 @@ jsonConfig bleibt bis Cutover die laufende UI. [PLAN](/#/docs/adapterref/iobroke
 
 ### 3.3 js-controller 8 und Minimum
 
-Quelle: CHANGELOG master. Adapter-Minimum **`>= 7.2.5`** (stable; 6.x raus). Controller **8** bleibt Beta.
+Quelle: CHANGELOG master. Adapter-Minimum **`>= 7.2.5`** (stable; 6.x raus). Controller **8.0.0** ist released; Adapter-Min. bleibt **7.2.5**.
 
-- [x] **Minimum ≥ 7.2.5** — `sendTo`-User und system.ai-Credentials. Nicht wegen 8-Beta.
+- [x] **Minimum ≥ 7.2.5** — `sendTo`-User und system.ai-Credentials. Nicht wegen Controller 8.
 - [x] **`common.supportedMessages.help`** — Flag + `sendTo help` (`lib/sendToHelp.js`). Assistenten lesen das ab **js-controller 8**; 7.2.5 ignoriert das Flag, der Befehl geht trotzdem.
 - [ ] **`exportPath`:** jsonConfig `diskSelector`, wenn Admin 8 + Controller 8 das Feld anbieten.
 - [ ] Host-Fixes ohne Adapter-Code: `writeFile`/`readDir`-Meta, Datei-ACL für Nicht-Admins (`/files/`).
@@ -165,9 +169,9 @@ Quelle: CHANGELOG master. Adapter-Minimum **`>= 7.2.5`** (stable; 6.x raus). Con
 
 ### 3.4 CI: `@iobroker/testing` (merken)
 
-Telegram-Hinweis 2026-11-29 (Community): bei **neuen Releases** CI bricht, wenn die Testhilfen zu alt sind. Klarstellung: Ziel ist **`@iobroker/testing@6.3.4`** und (wo genutzt) **`@iobroker/legacy-testing@4.0.7`** — nicht auf 6.3.3 „stehen bleiben“. Ältere Adapter-Linien (5.x) sollen mitziehen, nicht auf 5.x-testing bleiben.
+Telegram-Hinweis 2026-11-29 (Community): bei **neuen Releases** CI bricht, wenn die Testhilfen zu alt sind. Klarstellung: Ziel ist **`@iobroker/testing@6.3.4` oder neuer** und (wo genutzt) **`@iobroker/legacy-testing@4.0.7`** — nicht auf 6.3.3 „stehen bleiben“. Ältere Adapter-Linien (5.x) sollen mitziehen, nicht auf 5.x-testing bleiben.
 
-AutoDoc auf `dev`: **`@iobroker/testing@^6.3.4`**. Kein `legacy-testing`. 6.3.4 ruft `setup first` nach, weil js-controller 8 (`dev` in den Integrationstests) kein `iobroker.json` mehr per Install-Skript anlegt.
+AutoDoc auf `dev`/`main`: **`@iobroker/testing@^6.3.6`**. Kein `legacy-testing`. Ab 6.3.4 wird `setup first` nachgezogen, weil js-controller 8 in den Integrationstests kein `iobroker.json` mehr per Install-Skript anlegt.
 
 ---
 
@@ -230,7 +234,8 @@ Einzelne Checkbox-Historie liegt im **Git** und im **README-Changelog**. Hier nu
 | PDF 0.9.33, States nur Platzhalter ab 0.9.39, exportHashes | ✅ |
 | Dokumentations-Score Setup-only (Scan/Hinweise ohne Mittelwert), Admin-MD Diagnose | ✅ |
 | Phase B Doku-UX, Delta-UX, Automatisierung im Überblick | ✅ **0.9.48** |
-| npm + GitHub Releases + Provenance | ✅ **0.9.48** |
+| npm + GitHub Releases + Provenance | ✅ **0.10.0** |
+| Dependabot 2026-12-23 + Types **8.x** | ✅ `main`/`dev` **`518d4f5`** |
 | Checker-Runde **#60** (E4052, E6034, CI Node 26) | ✅ geschlossen |
 | Plattform 2026-11 (Context-Pack, `sendTo`, React-Tabs, `system.ai`, Geräte, Objekt-Notiz) | ✅ |
-| Instanz-UI nach Jobs, Setup-Score, Scan-Sätze, `suggestHouseNotes` | ✅ geprüfter Stand **`e52cae1`** |
+| Instanz-UI nach Jobs, Setup-Score, Scan-Sätze, `suggestHouseNotes` | ✅ in **0.10.0** |

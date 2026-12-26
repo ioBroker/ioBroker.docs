@@ -71,6 +71,15 @@ Fragen? Schaue zuerst in die [FAQ](/#/docs/adapterref/iobroker.shelly/faq.md)!
   ### **WORK IN PROGRESS**
 
 -->
+### **WORK IN PROGRESS**
+
+- (mcm1957) Added: support for Shelly Nolu Bars, Floor, Hexo, Mosaic, Neonix, Ropix and Trigon Gen4 (refers to #1798)
+- (mcm1957) Added: support for virtual components Enum, Group and Text
+
+### 12.3.0-alpha.1 (2026-12-23)
+
+- (mcm1957) Fixed: Shelly IR Controller Gen4 uses the device id shellyirctrlg4
+
 ### 12.3.0-alpha.0 (2026-12-21)
 
 - (mcm1957) Added device pictures for Shelly IR Controller Gen4, Shelly Nolu (Floor, Trigon, Hexo, Mosaic, Bars) Gen4, and Inkbird IAM-T1
@@ -114,10 +123,6 @@ Fragen? Schaue zuerst in die [FAQ](/#/docs/adapterref/iobroker.shelly/faq.md)!
 ### 12.1.2 (2026-11-13)
 
 - (mcm1957) Power units corrected for Top AC Portable EV Charger (topacportableevcharger) (#1702)
-
-### 12.1.1 (2026-11-08)
-
-- (mcm1957) Shelly Pro 1PM: fixed outdated switch status after Switch.Set via MQTT (refers to #1694)
 
 ## License
 

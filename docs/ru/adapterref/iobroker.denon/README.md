@@ -10,7 +10,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.denon/README.md
 title: ioBroker.denon
-hash: Waa6mBSUbIfDBX/3bghETKMZdysIZ3NCxvC9Ewt7l6A=
+hash: mrr9DC/09N4GeZlFVFyoUItEg7SJfWVMaoC+4YCZreI=
 ---
 ![Логотип](../../../en/adapterref/iobroker.denon/admin/denon.png)
 
@@ -27,7 +27,7 @@ hash: Waa6mBSUbIfDBX/3bghETKMZdysIZ3NCxvC9Ewt7l6A=
 
 ## Адаптер Denon/Marantz AVR для ioBroker
 
-Управляйте своим AV-ресивером Denon или Marantz через ioBroker: питание, громкость, вход, режим объемного звучания, зоны 2/3, тюнер и множество настроек звука и видео. Изменения, внесенные на ресивере (например, с помощью пульта дистанционного управления), мгновенно отображаются в ioBroker.
+Управляйте AV-ресивером [Denon](https://www.denon.com) или [Marantz](https://www.marantz.com) из ioBroker: питание, громкость, вход, режим объемного звука, зона 2/3, тюнер и многие настройки звука и видео. Изменения, сделанные на самом ресивере (например, с помощью пульта ДУ), сразу отображаются в ioBroker.
 
 [🇩🇪 Немецкая документация](https://github.com/iobroker-community-adapters/ioBroker.denon/blob/master/docs/de/README.md)
 
@@ -39,7 +39,7 @@ DENON и Marantz являются товарными знаками компан
 
 1. На ресивере установите параметр "Сеть" → "Управление сетью" в положение **"Всегда включено"** (подробности [ниже](#network-setup-of-the-av-receiver) ).
 2. В ioBroker откройте вкладку "Адаптеры", найдите **Denon** и нажмите "+".
-3. Введите IP-адрес приемника в настройках экземпляра (или выберите его из списка найденных устройств) и сохраните.
+3. Введите IP-адрес ресивера в настройках экземпляра (ресиверы, найденные в сети, отображаются под полем) и сохраните настройки.
 4. Через несколько секунд `info.connection` Загорается зеленый индикатор, и в разделе «Состояние вашего приемника» отображаются данные о его состоянии. `denon.0`.
 
 Вот и всё. Какие именно состояния создаются, зависит от модели: адаптер создает только то, что поддерживает ваш приемник.
@@ -67,13 +67,14 @@ DENON и Marantz являются товарными знаками компан
 
 Обычно достаточно ввести только IP-адрес.
 
-| Параметр                                       | Значение                                                                                                                                                                                                                                             |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| IP-адрес получателя                            | например, `192.168.1.50` (работают также IPv6 и имена хостов). Пока экземпляр запущен, под полем отображаются получатели, найденные в сети. Поиск находит только устройства в той же сети, что и ioBroker. В противном случае введите адрес вручную. |
-| Интервал обновления (мс)                       | Частота считывания значений, которые приемник не сообщает самостоятельно (например, таймер сна). Значение по умолчанию 7000 = каждые 7 секунд.                                                                                                       |
-| Пауза между командами (мс)                     | Увеличивайте значение только в том случае, если получатель пропускает команды. Значение по умолчанию — 100, минимум — 50.                                                                                                                            |
-| Порт                                           | Всегда 23. Меняйте это значение только для преобразователя последовательного порта в сетевой.                                                                                                                                                        |
-| Автоматическое определение марки, модели и зон | Рекомендуется. При запуске считывает марку, модель и количество зон с ресивера. Управление всегда осуществляется через порт 23.                                                                                                                      |
+| Параметр                                       | Значение                                                                                                                                                                                                                                                 |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| IP-адрес получателя                            | например, `192.168.1.50` (работают также IPv6 и имена хостов). Пока экземпляр запущен, под полем отображаются получатели, найденные в сети. Поиск находит только устройства в той же сети, что и ioBroker. В противном случае введите адрес вручную.     |
+| Включать при выборе входа                      | По умолчанию выключено. Если вы выбираете вход, когда ресивер или зона выключены, сначала они включаются. Без этой опции ресиверы обычно игнорируют выбор. Имейте в виду, что скрипты и сцены, которые только устанавливают вход, также включат ресивер. |
+| Интервал обновления (мс)                       | Частота считывания значений, которые приемник не сообщает самостоятельно (например, таймер сна). Значение по умолчанию 7000 = каждые 7 секунд.                                                                                                           |
+| Пауза между командами (мс)                     | Увеличивайте значение только в том случае, если получатель пропускает команды. Значение по умолчанию — 100, минимум — 50.                                                                                                                                |
+| Порт                                           | Всегда 23. Меняйте это значение только для преобразователя последовательного порта в сетевой.                                                                                                                                                            |
+| Автоматическое определение марки, модели и зон | Рекомендуется. При запуске считывает марку, модель и количество зон с ресивера. Управление всегда осуществляется через порт 23.                                                                                                                          |
 
 ## Настройка сети AV-ресивера
 
@@ -96,6 +97,10 @@ DENON и Marantz являются товарными знаками компан
 **Приёмник не включается**
 
 - Вероятно, для параметра "Управление сетью" установлено значение "Выкл. в режиме ожидания". Установите значение "Всегда включено".
+
+**Выбор входа не работает, когда ресивер выключен**
+
+- Большинство ресиверов игнорируют это в режиме ожидания. Включите опцию "Включать при выборе входа" в настройках, после чего адаптер сначала включит ресивер.
 
 **Отсутствует государство**
 
@@ -136,22 +141,27 @@ DENON и Marantz являются товарными знаками компан
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 2.1.1 (2026-12-26)
+
+- (Schimi1983) values the receiver reports while it is switching on are shown immediately instead of up to 7 seconds later. With "Switch on when an input is selected" the input changes faster as well
+
+### 2.1.0 (2026-12-26)
+
+- (Schimi1983) new option "Switch on when an input is selected": if the receiver or the zone is off, it is switched on first (off by default)
+
+### 2.0.7 (2026-12-24)
+
+- (Schimi1983) commands that could not be carried out (invalid value, receiver not reachable, setting not available at the moment) are confirmed with the actual value instead of staying unconfirmed
+- (Schimi1983) `netAudio.loadPreset` and `netAudio.savePreset` are confirmed
+- (Schimi1983) multi zone amplifiers (POA-3012CI): selecting `NORMAL` from the list no longer switches the zone to bridged mode, inputs can be selected from the list, wrong values no longer stop the adapter
+- (Schimi1983) device search on the configuration page closes its network connections again
+- (Schimi1983) names of newly created states are available in all languages of ioBroker, existing names stay as they are
+
 ### 2.0.6 (2026-12-16)
 * (Schimi1983) Bluetooth can be selected as input (`main.input` = `BT`) on models that do not report it in their input list, e.g. AVR-X4300H
 
 ### 2.0.5 (2026-12-03)
 * (Schimi1983) configuration page: plain IP field, found receivers are shown below it; fixes the page freezing and not being saveable together with other changes
-
-### 2.0.4 (2026-11-24)
-* (Schimi1983) new states for the Bluetooth transmitter (headphones): `main.audio.bluetoothTransmitter`, `bluetoothOutput`, `bluetoothLevel`
-
-### 2.0.3 (2026-11-20)
-* (Schimi1983) README: hint to the HEOS adapter for playback and now playing on HEOS models
-* (Schimi1983) Marantz Cinema: new state `main.audio.autoLipSync`, `tuner.preset` shows `0` when no preset is selected (`TPANOFF`)
-
-### 2.0.2 (2026-11-19)
-* (Schimi1983) new settings from the Marantz Cinema protocols: M-DAX, IMAX Enhanced, DAC filter, illumination; Bass Sync
-* (Schimi1983) README shortened: list of all states and upgrade table moved to the docs folder
 
 Older changes can be found in CHANGELOG_OLD.md
 

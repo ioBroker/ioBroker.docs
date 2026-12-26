@@ -4,16 +4,16 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.mihome-vacuum/README_de.md
 title: ioBroker mihome-vacuum Adapter
-hash: kFwAWeBYbR8F4/aTvKfmbCmgrKHg5R9ZU2shUtubG2I=
+hash: q029qi6DhKrCM/nwkMLtBvgBnSlVEllV7mDpAy9FAbk=
 ---
 ![Логотип](../../../en/adapterref/iobroker.mihome-vacuum/admin/mihome-vacuum.png)
 
-![Paypal-Spende](https://img.shields.io/badge/paypal-donate%20%7C%20spenden-blue.svg)
-![Anzahl der Installationen](https://iobroker.live/badges/mihome-vacuum-installed.svg)
-![Установка стабилизации](https://iobroker.live/badges/mihome-vacuum-stable.svg)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.mihome-vacuum.svg)
+![Пожертвование через PayPal](https://img.shields.io/badge/paypal-donate%20%7C%20spenden-blue.svg)
+![Количество установок](https://iobroker.live/badges/mihome-vacuum-installed.svg)
+![Количество стабильных установок](https://iobroker.live/badges/mihome-vacuum-stable.svg)
+![NPM-Version](https://img.shields.io/npm/v/iobroker.mihome-vacuum.svg)
 ![Тестирование и выпуск](https://github.com/iobroker-community-adapters/ioBroker.mihome-vacuum/workflows/Test%20and%20Release/badge.svg)
-![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/mihome-vacuum/svg-badge.svg)
+![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/mihome-vacuum/svg-badge.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.mihome-vacuum.svg)
 
 # ioBroker mihome-vacuum Adapter
@@ -58,6 +58,7 @@ Die folgenden Modelle sind ausdrücklich als unterstützt documentiert. Weitere 
 | `dreame.vacuum.p2114a` |        ✅       |         ✅         |       —       |   —   |
 | `dreame.vacuum.p2148o` |        ✅       |         ✅         |       —       |   —   |
 | `dreame.vacuum.p2156o` |        ✅       |         ✅         |       —       |   —   |
+| `xiaomi.vacuum.d109gl` |        ✅       |         —         |       —       |   —   |
 
 `✅` bedeutet, dass die Funktion für das documentierte Modell unterstützt wird. `—` bedeutet, этот адаптер не будет использоваться для данной модели.
 
@@ -166,7 +167,7 @@ Die Kartenunterstützung hängt vom Modell und der Gewählten Quelle ab.
 - **Boden-, Wand- und Pfadfarbe:** passt die erzeugte Karte an.
 - **Символ робота:** символ актуального положения робота.
 
-| Пункт данных         | Описание                                              |
+| Пункт данных         | Бесшрайбунг                                           |
 | -------------------- | ----------------------------------------------------- |
 | `cleanmap.map64`     | Карта Base64-/Data-URL, используемая для VIS-виджетов |
 | `cleanmap.mapURL`    | Pfad zur erzeugten PNG-Datei                          |
@@ -193,17 +194,17 @@ Die Kartenunterstützung hängt vom Modell und der Gewählten Quelle ab.
 
 ### Grundlegende Steuerung
 
-| Пункт данных         | Функция                                                |
-| -------------------- | ------------------------------------------------------ |
-| `control.start`      | Vollständige Reinigung starten                         |
-| `control.pause`      | Aktuellen Auftrag pausieren                            |
-| `control.home`       | Zur Ladestation zurückkehren                           |
-| `control.find`       | Ortungston des Roboters абспилен                       |
-| `control.spotclean`  | Punktreinigung starten                                 |
-| `control.fan_power`  | Saugleistung lesen или einstellen                      |
-| `control.zoneClean`  | Eine oder mehrere Zonen and von Koordinaten reinigen   |
-| `control.goTo`       | Zu Kartenkoordinaten fahren                            |
-| `control.clearQueue` | Wartende Reinigungsaufträge löschen                    |
+| Пункт данных         | Функция                                                 |
+| -------------------- | ------------------------------------------------------- |
+| `control.start`      | Vollständige Reinigung starten                          |
+| `control.pause`      | Aktuellen Auftrag pausieren                             |
+| `control.home`       | Zur Ladestation zurückkehren                            |
+| `control.find`       | Ortungston des Roboters абспилен                        |
+| `control.spotclean`  | Punktreinigung starten                                  |
+| `control.fan_power`  | Saugleistung lesen или einstellen                       |
+| `control.zoneClean`  | Eine oder mehrere Zonen and von Koordinaten reinigen    |
+| `control.goTo`       | Zu Kartenkoordinaten fahren                             |
+| `control.clearQueue` | Wartende Reinigungsaufträge löschen                     |
 | `control.clean_home` | `true` startet die Reinigung, `false` fährt zur Station |
 
 Weitere Befehle für Wischen, Moppwäsche, Trocknung, Staubabsaugung, Teppichmodus und Dockfunktionen werden nur angelegt, wenn das gewählte Modell sie unterstützt.

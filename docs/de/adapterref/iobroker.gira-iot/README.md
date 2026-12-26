@@ -19,7 +19,7 @@ BADGE-Installed: https://iobroker.live/badges/gira-iot-installed.svg
 
 ## Kompatible Geräte
 
-- Gira X1
+- Gira X1 (Firmware >=2.4, Kanaltypen abgeglichen mit 4.2.354)
 - Gira Homeserver (Firmware >=4.12 empfohlen)
 - Gira One Server
 
@@ -30,7 +30,14 @@ BADGE-Installed: https://iobroker.live/badges/gira-iot-installed.svg
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.8.0 (2026-12-23)
+
+* (@klein0r) Added missing channel types (e.g. Switch2, Trigger2, Blind2, DimmerRGBW2, Hue.Light, KNX.WeatherInformation, Onvif.Camera)
+* (@klein0r) Added channel types of Gira One and corrected data types of remote access
+* (@klein0r) Fixed channel type for temperature values
+* (@klein0r) Use API v2 for all requests
+
+### 0.7.1 (2026-12-23)
 
 * (@klein0r) Updated dependencies
 
@@ -47,16 +54,6 @@ NodeJS >= 20.x and js-controller >= 6 is required
 ### 0.5.0 (2024-03-28)
 
 NodeJS >= 18.x and js-controller >= 5 is required
-
-### 0.4.0 (2023-10-02)
-
-* (klein0r) Added types for remote access (not documented by Gira)
-* (klein0r) Added option for custom callback url (e.g. in Docker environments)
-
-### 0.3.0 (2023-09-13)
-
-* (klein0r) Url preview in instance configuration
-* (klein0r) Improved error handling
 
 ## License
 

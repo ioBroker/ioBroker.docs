@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.zendure-solarflow/README.md
 title: ioBroker.zendure-solarflow
-hash: NCHOy2yfnFll3p7L5oqFYNEykHz0+ObUMJxOAycq/GM=
+hash: sZDUkC/AL8nHDLzKIHdZHnzZ+rqAiKwEcUg+BaEn8u0=
 ---
 ![Logo](../../../en/adapterref/iobroker.zendure-solarflow/admin/zendure-solarflow.png)
 
@@ -89,7 +89,7 @@ Beide Tools erzwingen den Standard-MQTT-Port (1883 oder 8883 mit SSL) und erford
 
 Um das Laden bzw. die Einspeisung per Skript oder Blockly zu steuern, verwenden Sie den Steuerparameter ** `setDeviceAutomationInOutLimit` ** - er steuert das Gerät, ohne in den Flash-Speicher zu schreiben. Negative Werte lösen das Laden aus dem Netz aus.
 
-Optional für zenSDK-Geräte: Die Adapter-Einstellung **Smartmode im Standby ausschalten** (Standard: aus) schaltet `smartMode` aus, sobald das Limit 10 Minuten lang 0 war. ⚠️ Dabei wird der Modus in den Flash-Speicher des Geräts geschrieben, was den Standby-Verbrauch aber reduzieren kann. `smartMode` wird vor dem nächsten Setzen eines Limits wieder eingeschaltet.
+Optional für zenSDK-Geräte: Die Adaptereinstellung **smartMode im Standby ausschalten** (Standard: aus) schaltet `smartMode` aus, sobald das Limit 10 Minuten lang 0 war. Das kann den Standby-Verbrauch senken. Solange `smartMode` ausgeschaltet ist, speichert das Gerät geschriebene Einstellungen (z. B. Eingangs- oder Ausgangslimit, auch aus Ihren eigenen Skripten) im Flash-Speicher statt im RAM. `smartMode` wird vor dem nächsten Setzen eines Limits wieder eingeschaltet.
 
 ## Adapterautomatisierung (Null-Einspeisungssteuerung)
 
@@ -122,8 +122,8 @@ Global (`zendure-solarflow.X.adapterAutomation.*`):
 | `gridMeterTimeout`                | `5`      | Zeitspanne in Minuten ohne irgendeinen Wert des Netzzählers, nach der alle Geräte auf 0 W gesetzt werden (siehe "Netzzähler-Ausfall" unten). `0` deaktiviert diese Funktion.                                                                                      |
 | `ignoreSuggestedInverseMaxPower`  | `false`  | Wenn `true`, das Gerät `inverseMaxPower` wird als Maximalwert anstelle des empfohlenen Werts verwendet (siehe unten).                                                                                                                                             |
 | `suggestedInverseMaxPowerPerPack` | `false`  | Wenn `true` Die festgelegten Leistungsstufen der empfohlenen maximalen Ausgangsleistung (60-500 W) gelten pro Akku und werden mit der Leistung des Geräts multipliziert. `packNum` Die                                                                            |
-| `evccControlEnabled`              | `true`   | Nur wenn ein evcc-Batteriemodus-Datenpunkt ausgewählt ist: `false` pausiert die Steuerung durch evcc, z. B. um Ihren eigenen Ladeplan zu verwenden.                                                                                                               |
-| `evccStatus`                      |          | Nur lesbar. Angewendeter Modus von evcc (siehe [Steuerung durch evcc](#control-by-evcc)) oder `chargeBlocked` (Netzladung blockiert), `paused` oder `unavailable`.                                                                                                |
+| `evccControlEnabled`              | `true`   | Nur bei **Steuerung durch evcc**: `false` pausiert die Steuerung durch evcc, z. B. um Ihren eigenen Ladeplan zu verwenden.                                                                                                                                        |
+| `evccStatus`                      |          | Nur lesbar. Angewendeter Modus von evcc (siehe [Steuerung durch evcc](#control-by-evcc)), oder `chargeBlocked` (Netzladung blockiert) oder `paused`.                                                                                                              |
 | `deviceOrder`                     |          | Schreibgeschützt. Aktuelle Gerätereihenfolge, das erste Gerät ist das führende Gerät.                                                                                                                                                                             |
 
 Pro Gerät (`<productKey>.<deviceKey>.adapterAutomation.*`):
@@ -144,24 +144,54 @@ Pro Gerät (`<productKey>.<deviceKey>.adapterAutomation.*`):
 
 Statuscodes von `<device>.adapterAutomation.status` Die Etiketten (`common.states`) sind in der ioBroker-Systemsprache (Deutsch oder Englisch) angegeben. Die Variante des führenden Geräts einer Aufgabe ist ihr Code + 1 (`code % 10 === 1`).
 
-| Code        | Status                                                                                               |
-| ----------- | ---------------------------------------------------------------------------------------------------- |
-| `0`         | Automatisierung global deaktiviert                                                                   |
-| `1`         | Automatisierung für dieses Gerät deaktiviert                                                         |
-| `2`         | Warten auf eine Änderung des Automatisierungsauslöserstatus                                          |
-| `3`         | Gestoppt, der Netzzähler sendet keine Werte (siehe `gridMeterTimeout`)                               |
-| `10`/`11`   | Fütterung                                                                                            |
-| `20`/`21`   | Stehen zu                                                                                            |
-| `30`/`31`   | Aufladen aus Überschuss                                                                              |
-| `40`/`41`   | Aufrechterhaltung der Ladung                                                                         |
-| `50`/`51`   | Zwangsladung                                                                                         |
-| `60`/`61`   | Warten Sie, bevor der Ladevorgang beginnen kann (siehe `minIdleBeforeCharge`)                        |
-| `70`/`71`   | Warten auf Überschussladung                                                                          |
-| `80`/`81`   | Vollständig geladen, im Leerlauf                                                                     |
-| `90`/`91`   | Leerlauf                                                                                             |
-| `100`/`101` | Leerlauf, Batterie mit minimalem Ladezustand (`minSoc`)                                              |
-| `110`/`111` | Leerlauf, keine Ausgangsleistung verfügbar (`suggestedInverseMaxPower` oder `inverseMaxPower` ist 0) |
-| `120`/`121` | Leerlauf, SOC-Kalibrierung läuft (`socStatus` ist 1)                                                 |
+| Code        | Status                                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------------------------ |
+| `0`         | Automatisierung global deaktiviert                                                                     |
+| `1`         | Automatisierung für dieses Gerät deaktiviert                                                           |
+| `2`         | Warten auf eine Änderung des Automatisierungsauslöserstatus                                            |
+| `3`         | Gestoppt, der Netzzähler sendet keine Werte (siehe `gridMeterTimeout`)                                 |
+| `10`/`11`   | Fütterung                                                                                              |
+| `20`/`21`   | Stehen zu                                                                                              |
+| `30`/`31`   | Aufladen aus Überschuss                                                                                |
+| `40`/`41`   | Aufrechterhaltung der Ladung                                                                           |
+| `50`/`51`   | Zwangsladung                                                                                           |
+| `60`/`61`   | Warten Sie, bevor der Ladevorgang beginnen kann (siehe `minIdleBeforeCharge`)                          |
+| `70`/`71`   | Warten auf Überschussladung                                                                            |
+| `80`/`81`   | Vollständig geladen, im Leerlauf                                                                       |
+| `90`/`91`   | Leerlauf                                                                                               |
+| `100`/`101` | Leerlauf, Batterie mit minimalem Ladezustand (`minSoc`)                                                |
+| `110`/`111` | Leerlauf, keine Ausgangsleistung verfügbar (`suggestedInverseMaxPower` oder `inverseMaxPower` ist 0)   |
+| `120`/`121` | Leerlauf, SOC-Kalibrierung läuft (`socStatus` ist 1)                                                   |
+| `130`/`131` | Leerlauf, Batterieentladung deaktiviert (`disableDischarge`)                                           |
+| `140`/`141` | Laden aus dem Netz, von evcc angefordert (Modus `charge`)                                              |
+| `150`/`151` | Wartet, bevor das von evcc angeforderte Laden aus dem Netz beginnen darf (siehe `minIdleBeforeCharge`) |
+| `160`/`161` | Nur Einspeisung von Solarstrom, Entladung durch evcc gesperrt (Modi `holddischarge` und `charge`)      |
+| `170`/`171` | Leerlauf, Entladung durch evcc gesperrt (Modi `holddischarge` und `charge`)                            |
+| `180`/`181` | Leerlauf, Laden aus Überschuss durch evcc gesperrt (Modus `holdcharge`)                                |
+
+### Summe aller Geräte
+
+`zendure-solarflow.X.adapterAutomation.info.*` enthält die aufsummierten Werte aller Geräte. Er wird höchstens alle 2 Sekunden aktualisiert, wenn sich ein Gerätewert ändert, und jede Minute. Er wird auch berechnet, wenn die Automatisierung ausgeschaltet ist. Smart Meter und Geräte, die offline sind (`wifiState` = 0), bleiben unberücksichtigt.
+
+| Zustand           | Beschreibung                                                                                                                                                                           |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `electricLevel`   | SOC in %, gewichtet nach der Kapazität jedes Geräts. Ein Gerät, dessen Batterietyp unbekannt ist, zählt mit `calculations.energyWhMax`, ansonsten wie ein durchschnittliches Gerät.    |
+| `minSoc`          | Min. SOC (`minSoc`) in %, gewichtet nach Kapazität wie `electricLevel`.                                                                                                                |
+| `maxSoc`          | Max. SOC (`socSet`) in %, gewichtet nach Kapazität wie `electricLevel`.                                                                                                                |
+| `capacityWh`      | Kapazität aller Batterien in Wh (nur Geräte mit bekannter Kapazität).                                                                                                                  |
+| `energyWh`        | Energie in allen Batterien in Wh (SOC × Kapazität).                                                                                                                                    |
+| `packPower`       | Lade-/Entladeleistung aller Batterien in W, positiv = Laden (wie der Gerätezustand).                                                                                                   |
+| `outputPackPower` | Ladeleistung aller Batterien in W.                                                                                                                                                     |
+| `packInputPower`  | Entladeleistung aller Batterien in W.                                                                                                                                                  |
+| `outputHomePower` | Ausgangsleistung an das Haus in W.                                                                                                                                                     |
+| `gridInputPower`  | Eingangsleistung aus dem Netz (Laden aus dem Netz) in W.                                                                                                                               |
+| `solarInputPower` | Solareingangsleistung in W.                                                                                                                                                            |
+| `chargeMaxLimit`  | Höchste zulässige Ladeleistung (`chargeMaxLimit`) aller Geräte in W. Ein Gerät, das diesen Wert nicht meldet, zählt mit seiner maximalen Eingangsleistung, wie in der Automatisierung. |
+| `inverseMaxPower` | Maximale Ausgangsleistung (`inverseMaxPower`) aller Geräte in W.                                                                                                                       |
+| `remainOutTime`   | Zeit, bis alle Batterien bei der aktuellen Entladeleistung ihren `minSoc` erreichen; leer, wenn nicht entladen wird oder mehr als 48 h.                                                |
+| `remainInputTime` | Zeit, bis alle Batterien bei der aktuellen Ladeleistung ihren `socSet` erreichen; leer, wenn nicht geladen wird oder mehr als 48 h.                                                    |
+| `devicesOnline`   | Anzahl der Geräte in der Summe.                                                                                                                                                        |
+| `devicesTotal`    | Anzahl der Geräte (ohne Smart Meter).                                                                                                                                                  |
 
 ### So funktioniert es
 
@@ -177,13 +207,21 @@ Statuscodes von `<device>.adapterAutomation.status` Die Etiketten (`common.state
 
 ### Steuerung durch evcc
 
-Wenn [evcc](https://evcc.io) Ihre Hausbatterie verwaltet (z. B. mit dem Optimierer, "Netzladung der Batterie" oder "Entladung während Schnellladung verhindern"), kann die Automatisierung den evcc-Batteriemodus umsetzen - ganz ohne Skript. evcc entscheidet, _wann_ geladen oder die Batterie geschont wird, der Adapter steuert die Geräte.
+Wenn [evcc](https://evcc.io) Ihre Hausbatterie verwaltet (z. B. mit seinem Optimierer, "Batterie-Netzladung" oder "Entladung bei Schnellladung verhindern"), kann die Automatisierung den Batteriemodus von evcc umsetzen - ohne Skript, ohne evcc-Adapter und ohne MQTT. evcc entscheidet, _wann_ geladen oder die Batterie geschont wird, der Adapter steuert die Geräte.
 
-1. Wählen Sie in den Adapter-Einstellungen im Reiter **Automatisierung & Berechnungen** den Datenpunkt **evcc-Batteriemodus** aus. Folgende Varianten funktionieren:
-   - [evcc-Adapter](https://github.com/newan/ioBroker.evcc): `evcc.X.status.batteryMode` (nicht `control.batteryMode`, das eine Anfrage an evcc ist)
-   - MQTT (evcc veröffentlicht an einen ioBroker-MQTT-Adapter): `mqtt.X.evcc.site.batteryMode`
-   - Ihr eigener Datenpunkt mit dem Modus von evcc als Text oder Zahl
-2. Optional: Wählen Sie einen Datenpunkt aus, der die Netzladung durch evcc blockiert, solange er aktiv ist, z. B. einen Kontakt für die Leistungsbegrenzung durch den Netzbetreiber (§ 14a EnWG in Deutschland).
+evcc kann die Batterie nur aus dem Netz laden oder die Entladung sperren, wenn es die Batterie steuern kann. Mit dem [REST-API-Adapter](https://github.com/ioBroker/ioBroker.rest-api) (`rest-api`, Standardport 8093; als Erweiterung einer Web-Instanz ihr Port und der Pfad `/rest-api`, z. B. `http://iobroker:8082/rest-api`) erscheinen alle Geräte in evcc als eine steuerbare Batterie:
+
+- evcc liest den SOC (`electricLevel`), die Lade-/Entladeleistung (`packPower`), die Kapazität (`capacityWh`, einmal beim Start von evcc gelesen), die SOC-Grenzen (`minSoc`, `maxSoc`) und die Leistungsgrenzen (`chargeMaxLimit`, `inverseMaxPower`) aller Geräte aus `adapterAutomation.info`. Der Optimierer plant innerhalb dieser Werte.
+- evcc schreibt seinen Batteriemodus (1 = normal, 2 = holddischarge, 3 = charge, 4 = holdcharge) nach `adapterAutomation.evccBatteryMode`.
+
+Einrichtung:
+
+1. Installieren und starten Sie den REST-API-Adapter (`rest-api`). Der ältere `simple-api`-Adapter funktioniert nicht, da seine URLs und Antworten von dem fertigen YAML abweichen.
+2. Schalten Sie in den Adaptereinstellungen, Reiter **Automatisierung & Berechnungen**, **Steuerung durch evcc** ein.
+3. Öffnen Sie **evcc einrichten**: Dort wird angezeigt, ob der REST-API-Adapter installiert und gestartet ist, sowie ein fertiges `evcc.yaml` mit der Adresse Ihres ioBroker, der Kapazität Ihrer Batterien und `scale: -1` für die Leistung (evcc: positiv = Entladen, Adapter: positiv = Laden). Wählen Sie, wo Sie evcc konfigurieren: Auf der **evcc-Einstellungsseite** (Batterie hinzufügen, "Benutzerdefiniertes Gerät") wird nur der Attributblock des Zählers eingefügt - das Einfügen von `meters:` und `site:` dort schlägt mit "invalid keys: meters, site" fehl. Für die **evcc.yaml** werden der Zähler und der Block `site` angezeigt. Prüfen Sie es mit `evcc meter verifybatterymodes`.
+4. Optional: Wählen Sie einen Datenpunkt aus, der die Netzladung durch evcc blockiert, solange er aktiv ist, z. B. einen Kontakt für die Leistungsbegrenzung durch den Netzbetreiber (§ 14a EnWG in Deutschland).
+
+evcc kann den Modus auch per MQTT statt über die REST API schreiben (`batterymode` mit `source: mqtt`), wenn Ihr MQTT-Adapter ihn nach `adapterAutomation.evccBatteryMode` schreibt.
 
 | evcc-Modus (Zahl)                      | Wirkung auf alle Geräte mit `automationEnabled`                                                                                   |
 | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -193,9 +231,9 @@ Wenn [evcc](https://evcc.io) Ihre Hausbatterie verwaltet (z. B. mit dem Optimier
 | `holdcharge` (4)                       | Keine AC-Ladung aus Überschuss. Solarenergie, die direkt an einem Gerät anliegt, kann nicht blockiert werden und lädt es trotzdem |
 | `discharge` (5), `unknown` (0), andere | Nicht unterstützt, wird wie `normal` behandelt (mit einer Warnung im Protokoll)                                                   |
 
-Der Bedarf von evcc wird zusätzlich zu den Schaltern jedes Geräts angewendet; die Schalter selbst werden nicht verändert. Sie haben Vorrang: `disableAcCharging` schließt ein reines AC-Gerät von der Netzladung durch evcc aus.
+Die Nachfrage von evcc wird auf die Schalter der einzelnen Geräte angewendet, die Schalter selbst werden nicht verändert. `adapterAutomation.status` jedes Geräts zeigt an, wenn es auf Nachfrage von evcc reagiert (Codes `140`-`181`); hat der eigene Schalter dieselbe Wirkung, wird der reguläre Code angezeigt. Diese haben Vorrang: `disableAcCharging` schließt ein reines Wechselstrom-Gerät vom Laden aus dem Netz durch evcc aus.
 
-Meldet sich evcc 15 Minuten lang nicht (MQTT: `mqtt.X.evcc.updated`, evcc-Adapter: dessen Verbindung), kehrt die Automatisierung zu `normal` zurück, bis evcc wieder erreichbar ist. Bei eigenen Datenpunkten lässt sich dies nicht erkennen.
+⚠️ evcc schreibt den Modus nur, wenn er sich ändert, daher kann der Adapter nicht erkennen, ob evcc nicht mehr läuft. Der zuletzt gesetzte Modus bleibt aktiv, bis evcc einen neuen schreibt. Um ihn von Hand zu stoppen, setzen Sie `evccControlEnabled` auf `false`.
 
 ## Anmerkungen
 
@@ -203,7 +241,7 @@ Dieser Adapter authentifiziert sich auf den offiziellen MQTT-Servern mithilfe de
 
 ### Sentry (Fehlerberichterstattung und Gerätestatistik)
 
-Dieser Adapter nutzt Sentry-Bibliotheken, um Ausnahmen und Codefehler automatisch an den Entwickler zu melden. Zusätzlich sendet er 5 Minuten nach dem Start und anschließend alle 24 Stunden anonyme Gerätestatistiken: ein Ereignis pro verwendeter Geräteklasse, das lediglich Geräteklasse, Produktschlüssel, Produktname und Verbindungsmodus enthält. Es werden keine Geräteschlüssel, Seriennummern, IP-Adressen oder Anmeldeinformationen übertragen. Diese Statistiken helfen dabei, die verwendeten Geräte zu erkennen und fehlende Unterstützung aufzudecken.
+Dieser Adapter verwendet Sentry-Bibliotheken, um Ausnahmen und Codefehler automatisch an den Entwickler zu melden. Zusätzlich sendet der Adapter höchstens einmal pro Woche anonyme Nutzungsstatistiken (der Zeitpunkt der letzten Meldung wird in `info.lastStatisticsReport` gespeichert, damit Neustarts sie nicht erneut senden): ein Ereignis pro verwendeter Geräteklasse, das nur Geräteklasse, Produktschlüssel, Produktname und Verbindungsmodus enthält, sowie ein Ereignis zur Nutzung der Automatisierung, das deren Status, die Anzahl der Geräte, die Anzahl der Geräte mit aktivierter Automatisierung, den Verbindungsmodus und die Angabe enthält, ob die Steuerung durch evcc verwendet wird (`evccControl`: deaktiviert, pausiert oder aktiv). Es werden keine Geräteschlüssel, Seriennummern, IP-Adressen oder Zugangsdaten übertragen. Diese Statistiken helfen zu erkennen, welche Geräte im Einsatz sind und wo Unterstützung fehlt.
 
 Weitere Details und Informationen zur Deaktivierung der Fehlerberichterstattung finden Sie in der [Dokumentation des Sentry-Plugins](https://github.com/ioBroker/plugin-sentry#plugin-sentry) . Die Sentry-Fehlerberichterstattung wird ab js-controller 3.0 verwendet.
 
@@ -214,12 +252,14 @@ Weitere Details und Informationen zur Deaktivierung der Fehlerberichterstattung 
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 7.0.0 (2026-12-24)
 
-- Adapter automation: New optional control by evcc - select the battery mode state of evcc (evcc adapter, MQTT or own state) in the adapter settings, and the automation charges from the grid or saves the battery on demand of evcc
+- Adapter automation: New optional control by evcc - all devices appear in evcc as one controllable battery via the REST API adapter (ready-made evcc.yaml in the adapter settings), and the automation charges from the grid or saves the battery on demand of evcc. The evcc optimizer is integrated this way: its decisions when to charge the battery from the grid or to save it are carried out by the adapter
+- New folder `adapterAutomation.info` with the values of all devices summed up (SOC, min. and max. SOC weighted by capacity, capacity, energy, charge/discharge, home output, grid input and solar power, max. charge and output power, remaining times)
 - Adapter automation: If the grid meter sends no values for 5 minutes (new state `gridMeterTimeout`), all devices are set to 0 W until it's back, instead of keeping their last limit. Grid charging continues
 - Adapter automation: `disableDischarge`, `forceAcCharging`, `disableAcCharging`, `feedInSolarOnly` and evcc's battery mode are now also applied while the grid power is within the target range (before, the devices kept their limit until it left that range)
-- zenSDK devices: New setting to turn `smartMode` off after 10 minutes in standby (limit 0 W), off by default. This writes to the device's flash memory, but may reduce the standby consumption
+- zenSDK: Commands and queries of the current values are no longer sent at the same time - a command aborts a running query, and the next query is sent 1.5 s after the last command (delayed by at most 5 s). Retries of a failed command wait 500 ms
+- zenSDK devices: New setting to turn `smartMode` off after 10 minutes in standby (limit 0 W), off by default. This may reduce the standby consumption; while it's off, written settings are saved in the device's flash memory instead of RAM
 - Adapter settings are now divided into two tabs: connection, and automation & calculations
 - zenSDK devices: `acMode` is no longer reset to 0 in standby (limit 0 W). 0 is not officially supported by zenSDK
 - Adapter automation: The unit of the trigger state is now taken into account - values in kW are converted to W (W is assumed if the state has no unit)
@@ -242,11 +282,6 @@ Weitere Details und Informationen zur Deaktivierung der Fehlerberichterstattung 
 - suggestedInverseMaxPower: The reason now states when the value is held at the minSoc hysteresis and at which SOC it is released
 - Adapter automation: Fixed AC surplus charging with several devices staying "held" and never ramping up (#325) - while the charge budget is held, the devices keep their limits instead of re-splitting it every cycle, the hold is released after 30 s at the latest, and charge limit changes below 10 W / 5% are no longer sent
 - Adapter automation: New global setting `suggestedInverseMaxPowerPerPack` (default `false`) - if enabled, the fixed power tiers of suggestedInverseMaxPower (60-500 W) are multiplied by the device's `packNum`
-
-### 6.3.2 (2026-11-09)
-
-- Adapter automation: Fixed energy being moved from one battery into another - battery feed-in of a device was counted as surplus, so AC-only devices charged from it
-- Adapter automation: A charge keep-alive alone no longer keeps surplus charging running without a confirmed surplus, so it is released after 3 minutes as intended
 
 For older changes see CHANGELOG_OLD.md.
 

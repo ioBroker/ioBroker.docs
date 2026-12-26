@@ -67,7 +67,7 @@ to make them visible in the Vis. So you have a better overview if you have sever
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 3.0.4 (2026-12-26)
 
 - CHORE: Repository checker
 
@@ -92,10 +92,6 @@ to make them visible in the Vis. So you have a better overview if you have sever
 - FIX: #270 Errors has no existing object 
 - FEAT: Complete refactored with new logic, it should work with all languages which are supported by Alexa2 adapter
 - Chore: Alexa2 adapter version >= 3.28.1
-
-### 2.2.2 (2025-12-12)
-
-- FIX: Errors reported by sentry
 
 ## License
 

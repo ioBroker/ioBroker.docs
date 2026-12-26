@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.ems-esp/README.md
 title: ioBroker.ems-esp
-hash: WMF0+Fj8P+IlT4gkZKltKZZlFJ6zRpVxDSNzKB421Lk=
+hash: dN1nTTQMgzzdR9Hw5gilFT0Mi7yc02LYreC/+Tl1A3U=
 ---
 ![Логотип](../../../en/adapterref/iobroker.ems-esp/admin/ems-esp.png)
 
@@ -43,30 +43,31 @@ hash: WMF0+Fj8P+IlT4gkZKltKZZlFJ6zRpVxDSNzKB421Lk=
 >
 > **Я не могу гарантировать, что адаптер будет по-прежнему работать.** **Не ждите от меня быстрой реакции!!!**
 
-### 7.1.1 (2026-12-22)
+## Changelog
+<!--
+	Placeholder for the next version (at the beginning of the line):
+	### **WORK IN PROGRESS**
+-->
 
-- KM200 last12m recordings add invalid room/function enum members with duplicate adapter namespace #381
-- Удаление дублирующихся записей enum при запуске экземпляра
+### 7.1.1 (2026-12-22)
+* KM200 last12m recordings add invalid room/function enum members with duplicate adapter namespace #381
+* Instance start deletes double enum entries now
 
 ### 7.1.0 (2026-12-15)
-
-- Обновление для ems-esp 3.10.x
+* Update for ems-esp 3.10.x
 
 ### 7.0.10 (2026-12-13)
-
-- Обновление для ems-esp 3.10.x - чтение с API-ключом обязательно!
-- Я не могу проверить обратную совместимость для версий <3.10.x
-- Не устанавливайте эту версию, если ваша версия ems-esp все еще 3.9.x
-- Порт сервера syslog передается в js-controller 8, который выдает предупреждение, если порт используется дважды
+* Update for ems-esp 3.10.x - read with api key is mandatory !
+* I can't test backward compatibility for versions <3.10.x 
+* Do not install this version, when your ems-esp version is still 3.9.x
+* The port of the syslog server is reported to js-controller 8, which warns when a port is used twice
 
 ### 7.0.9 (2026-11-13)
-
-- Обновление для ems-esp 3.10.x
-- Обновления dependabot
+* Update for ems-esp 3.10.x
+* dependabot updates
 
 ### 7.0.8 (2026-07-05)
-
-- Исправление проблем, обнаруженных средством проверки репозитория
+* fixing issues detected by repository checker
 
 ## License
 MIT License

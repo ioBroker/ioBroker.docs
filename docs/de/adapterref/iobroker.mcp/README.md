@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.mcp/README.md
 title: ioBroker.mcp
-hash: ywS5Rf4YvBrhLIQ6Zkml+zfesmkT5TIeW0P6J5r3O9A=
+hash: raWdRXZeOkQre1c0Ve8ccVGHtg1XsFqgC4evQhiFwJQ=
 ---
 <img src="admin/mcp.png" alt="ioBroker.mcp" width="200"/>
 
@@ -87,7 +87,7 @@ Alle Optionen, die das System verändern, sind standardmäßig **deaktiviert** ;
 **Reiter Werkzeuge**
 
 - **Nur lesende Werkzeuge** (`readOnly`): Bietet nur die Werkzeuge an, die lesen, unabhängig von den Optionen des Reiters Berechtigungen. Ein schneller Weg, einem Client nur das Ansehen zu erlauben, ohne etwas zu ändern. Standard: **aus**.
-- **Ein Schalter pro Werkzeug** (`tools`): Entfernen Sie das Häkchen bei einem Werkzeug, damit es nicht angeboten wird. Die Werkzeuge sind gruppiert (Zustände und Objekte, Räume, Dateien, Skripte, Instanzen und Adapter, System), und bei jedem steht, was es darf: _nur lesen_, _ändert Dinge_ oder _kann überschreiben oder löschen_. Ein Werkzeug, das eine Option des Reiters Berechtigungen oder "Nur lesende Werkzeuge" ohnehin abschaltet, ist ausgegraut. Standard: alle angehakt.
+- **Ein Schalter pro Werkzeug** (`tools`): Entfernen Sie den Haken bei einem Werkzeug, damit es nicht angeboten wird. Die Werkzeuge sind gruppiert (Zustände und Objekte, Räume, Dateien, Skripte, Instanzen und Adapter, System), und jedes gibt an, was es darf: _nur lesen_, _ändert Dinge_ oder _kann überschreiben, löschen oder anhalten_. Ein Werkzeug, das durch eine Option des Reiters "Berechtigungen" oder durch "Nur lesende Werkzeuge" ohnehin deaktiviert wird, ist ausgegraut. Standard: alle Werkzeuge sind angehakt.
 
 **Entwickler**
 
@@ -111,9 +111,10 @@ Freitext für KI-Assistenten über Ihre Installation (bis zu 2000 Zeichen), z. B
 ### SSL/TLS-Konfiguration
 
 - **HTTPS aktivieren** : Aktivieren Sie HTTPS/SSL für sichere Verbindungen
-- **Öffentliches Zertifikat** : Pfad zur öffentlichen Zertifikatsdatei
-- **Privater Schlüssel** : Pfad zur Datei mit dem privaten Schlüssel
-- **Verkettetes Zertifikat** : Pfad zur verketteten Zertifikatsdatei (optional)
+- **Zertifikate**: Wählen Sie das öffentliche Zertifikat, den privaten Schlüssel und optional das Zwischenzertifikat aus den Zertifikaten, die unter Admin -> Einstellungen -> Zertifikate gespeichert sind.
+- **Let's-Encrypt-Sammlung**: Wählen Sie, ob alle Sammlungen, nur die ausgewählte oder keine verwendet werden sollen. Standard: alle Sammlungen.
+
+Ist HTTPS aktiviert, ohne dass ein verwendbares Zertifikat vorhanden ist (weder ein öffentliches Zertifikat mit seinem privaten Schlüssel noch eine Let's-Encrypt-Sammlung), protokolliert die Instanz einen Fehler und wird angehalten.
 
 ## Verbindung von ChatGPT und Claude
 
@@ -306,6 +307,14 @@ Abonnements werden pro Sitzung verfolgt und referenzgezählt, sodass der Adapter
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.11.3 (2026-12-25)
+* (@GermanBluefox) Fixed: with HTTPS enabled but no usable certificate the instance stayed green without a web server; now it logs an error and stops. The certificates and the Let's Encrypt collection are selected with one common control (#98)
+* (@GermanBluefox) Fixed: the tools `enable_script`, `set_log_level` and `restart_instance` are now declared as destructive (`@iobroker/mcp-server` 1.13.1), so AI clients can ask before they stop or restart something. Reported by Nadav Alkaslassy
+* (@GermanBluefox) The Tools tab marks such tools with "can overwrite, delete or stop"
+
+### 1.11.2 (2026-12-23)
+* (@GermanBluefox) Fixed: the folders `oauth` and `oauth.clients` above the registered OAuth clients were missing, which the health check of admin reported
+
 ### 1.11.0 (2026-12-16)
 * (@GermanBluefox) New tab "Installation notes": notes about the installation that MCP clients get as the prompt `installation_notes` and the resource `iobnotes://installation`
 * (@GermanBluefox) New Tools tab: a switch per tool, grouped, with what each tool may do, and "Only reading tools"
@@ -317,12 +326,6 @@ Abonnements werden pro Sitzung verfolgt und referenzgezählt, sodass der Adapter
 
 ### 1.10.2 (2026-12-12)
 * (@GermanBluefox) For the Claude connector directory: every tool also has its title in `annotations.title`, state values declare their types, and the file tools link the documentation of the file storage (`@iobroker/mcp-server` 1.11.1)
-
-### 1.10.1 (2026-12-10)
-* (@GermanBluefox) Fixed: the port was listed twice in the used resources of the host (`@iobroker/webserver` reports it already)
-
-### 1.10.0 (2026-12-05)
-* (@GermanBluefox) States `info.sessions`, `info.lastRequest` and `info.clients` show open sessions and the last access (`@iobroker/mcp-server` 1.11.0)
 
 ## License
 

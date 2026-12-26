@@ -3,14 +3,14 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.zwavews/README.md
 title: ioBroker.zwavews
-hash: EWqAOk+tfnRRDnSiOLu67j2JTwehpiSVxhA+AC07Tiw=
+hash: +YGJxUt4xO+pXdh6xa52d80AJlxtrlLOTNohVZEIHow=
 ---
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.zwavews.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.zwavews.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/zwavews-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/zwavews-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/zwavews-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.zwavews.png?downloads=true)
-![Test und Freigabe](https://github.com/arteck/ioBroker.zwavews/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/arteck/ioBroker.zwavews/workflows/Test%20and%20Release/badge.svg)
 ![CodeQL](https://github.com/arteck/ioBroker.zwavews/actions/workflows/codeql.yml/badge.svg?branch=main)
 
 <img src="admin/zwavews.png" width="200" />
@@ -22,6 +22,12 @@ hash: EWqAOk+tfnRRDnSiOLu67j2JTwehpiSVxhA+AC07Tiw=
 ## zwave-WS-Adapter für ioBroker
 
 Der `zwavews` Ein Adapter verbindet ein[`zwave-js-ui`](https://zwave-js.github.io/zwave-js-ui/#/) Es wird an ioBroker angebunden und entsprechende Datenpunkte für Geräte, Werte und Status erstellt. Dadurch lassen sich Z-Wave-Geräte komfortabel in Visualisierungen, Logik und Automatisierungen verwenden.
+
+Der Adapter führt [ioBroker.type-detector](https://github.com/ioBroker/ioBroker.type-detector) für unterstützte Wertdatenpunkte getrennt für jeden Z-Wave-Endpoint aus. Die erkannten Typen werden auf dem Geräteobjekt in `native.typeDetector` gespeichert, endpointspezifische Ergebnisse in `native.typeDetectorEndpoints`. `native.commandClasses` listet die Command Classes auf, die durch Knotenwerte repräsentiert werden, ohne diese Werte zu speichern. Die Erkennung wird nach der Knoteninitialisierung sowie nach value-add-, value-remove- oder Metadaten-Ereignissen aktualisiert. Ihr Status wird in `native.typeDetectorStatus` festgehalten: `ok`, `no-values`, `stale` (unvollständige oder widersprüchliche Informationen), `read-error` oder `error`. Veraltete oder fehlgeschlagene Ergebnisse dürfen nicht als aktuell angenommen werden.
+
+Bestehende Datenpunktrollen werden durch die Erkennung nicht verändert. Für die Erkennung kann eine bekannte Rolle vorübergehend abgeleitet werden, wenn ein Datenpunkt die generische Rolle `state` hat. Neue Datenpunkte erhalten Rollen, die aus den verfügbaren Metadaten abgeleitet werden. Eine zuvor erstellte Rolle `button.stop.blind` auf einem `restorePrevious`-Wert ist falsch und wird als Warnung protokolliert, aber nicht automatisch geändert. Die Klassifizierung ist heuristisch: Insbesondere die Richtung und Pegelskalierung von Rollläden müssen gerätespezifisch überprüft werden.
+
+Neue Wertdatenpunkte sind nur dann schreibbar, wenn die Gerätemetadaten dies erlauben. Ein ausdrücklich als nur lesbar gekennzeichneter Wert, der durch die Typerkennung unterstützt wird, korrigiert auch die Schreibberechtigung eines bestehenden passenden Datenpunkts, ohne dessen Rolle zu ändern. Metadaten, die nach einem unvollständigen Wertereignis eintreffen, füllen die initialen Datenpunkteigenschaften nur dann aus, wenn sie nicht bearbeitet wurden. Widersprüchliche gespeicherte Metadaten bleiben erhalten und markieren die Erkennung als veraltet.
 
 ### Merkmale
 
@@ -43,26 +49,63 @@ Aktivieren Sie die WS-Servereinstellungen in `zwave-js-ui` Wir verwenden dafür 
 
 <img width="1887" height="479" alt="grafik" src="https://github.com/user-attachments/assets/6ed8cf36-2d91-435f-91d7-86e430bb0c6c" />
 
+## Einbindung neuer Geräte
+
+1. Wählen Sie die Sicherheitsstufe in `info.inclusion_security` (optional). Die Auswahl gilt für eine einzelne Einbindung und wird danach wieder auf `default` zurückgesetzt. Ein unbekannter Wert oder eine Änderung während einer geöffneten Einbindung wird nicht akzeptiert: Die vorherige Auswahl wird zurückgeschrieben.
+
+| Wert       | Strategie                                                                                                                 |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `default`  | S2, falls das Gerät es unterstützt, S0 nur für Geräte, die es benötigen (z. B. Türschlösser), andernfalls unverschlüsselt |
+| `s2`       | S2, falls das Gerät es unterstützt, andernfalls unverschlüsselt (ein Gerät ohne S2 wird nicht mit S0 eingebunden)         |
+| `s0`       | S0, falls das Gerät es unterstützt, auch für ein Gerät mit S2, andernfalls unverschlüsselt                                |
+| `insecure` | unverschlüsselt                                                                                                           |
+
+2. Setzen Sie `info.inclusion` auf `true` und versetzen Sie das Gerät in den Einbindungsmodus.
+3. Wenn das Gerät nach seiner PIN fragt, schreiben Sie die ersten 5 Ziffern seines DSK in `info.inclusion_pin`.
+
+`info.inclusion_message` beschreibt in Klartext, was passiert. `info.inclusion_state` enthält dasselbe als JSON mit festen Werten für Skripte und Benutzeroberflächen:
+
+| Feld        | Werte                                                                                                                                                                                                                                              |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `v`         | Version dieses Formats: 1                                                                                                                                                                                                                          |
+| `step`      | `idle`, `open` (Geräte können beitreten), `securing` (ein Gerät wurde gefunden, Schlüssel werden ausgetauscht), `pin` (Z-Wave JS wartet auf die PIN). Die nächste Einbindung kann bei `idle` beginnen, auch während ein Gerät noch interviewt wird |
+| `security`  | Auswahl der aktuellen oder letzten Einbindung                                                                                                                                                                                                      |
+| `endsAt`    | Ende der geöffneten Einbindung (ms), 0 = kein Countdown (`open` mit 0: außerhalb dieses Adapters geöffnet oder durch einen Verbindungsabbruch offen geblieben und gerade geschlossen)                                                              |
+| `dsk`       | bei `pin`: der DSK ohne seine ersten 5 Ziffern                                                                                                                                                                                                     |
+| `end`       | wie der letzte Start bzw. die letzte Einbindung endete: `none` (läuft noch, oder ein Gerät wurde gefunden), `stopped`, `timeout`, `aborted`, `failed`, `refused`, `disconnected`                                                                   |
+| `endReason` | bei `refused`: `busy`, `sending_off` (`info.sendMessageAllowed`), `not_connected`, `error`                                                                                                                                                         |
+| `devices`   | die letzten 10 Geräte, neueste zuerst                                                                                                                                                                                                              |
+
+| Feld eines Geräts               | Werte                                                                                                                                                                                                                                                                         |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `node`, `id`                    | Knotennummer und Objekt-ID, z. B. 12 und `nodeID_012`                                                                                                                                                                                                                         |
+| `step`                          | `found`, `secured` (beigetreten), `reading` (Interview), `ready` (Interview abgeschlossen, Objekte erstellt), `failed`. Schlägt der letzte Interviewversuch fehl, während der Adapter nicht verbunden ist, bleibt das Gerät auf `reading`, bis Z-Wave JS es erneut interviewt |
+| `chosen`                        | die Auswahl, mit der es eingebunden wurde (`default`, falls unbekannt, z. B. wenn es von einem anderen Controller eingebunden wurde)                                                                                                                                          |
+| `security`                      | `s2_access`, `s2_auth`, `s2_unauth`, `s0`, `none`, leer = noch nicht bekannt                                                                                                                                                                                                  |
+| `securityError`                 | leer, oder der Grund, warum der Schlüsselaustausch fehlschlug: `cancelled`, `no_keys`, `no_callbacks`, `timeout`, `wrong_parameters`, `device_cancelled`, `wrong_pin`, `wrong_level`, `s0_downgrade`, `unknown`                                                               |
+| `error`                         | bei `failed`: `not_secured` (Z-Wave JS interviewt ein Gerät nach einem fehlgeschlagenen S2-Schlüsselaustausch nicht: Entfernen Sie es und binden Sie es erneut ein), `not_reachable`, `attempts` (alle Interviewversuche fehlgeschlagen), `disconnected`                      |
+| `foundAt`, `joinedAt`, `doneAt` | Zeit in ms, 0 = noch nicht                                                                                                                                                                                                                                                    |
+
 ## Changelog
+### 2.0.1 (2026-12-26)
+* (DutchmanNL) add a security choice for the next inclusion (`info.inclusion_security`: default, S2, S0, unencrypted) and the state of the inclusion and its devices as JSON with fixed values (`info.inclusion_state`)
+
+### 2.0.0 (2026-12-25)
+* (arteck) add typeDetector functions
+
+### 1.2.1 (2026-12-23)
+* (DutchmanNL) add inclusion of new devices: switch `info.inclusion` (open for 240 seconds, then closes itself; a refused stop is repeated; one the adapter opened is closed at once if it is still open after a lost connection or an adapter restart, end time in `info.inclusion_deadline`), countdown `info.inclusion_timeout`, messages `info.inclusion_message` (opened, closed, security classes, PIN, device joined, interview), S2 PIN via `info.inclusion_pin` (cleared at adapter start); security classes and PIN are answered only for an inclusion the adapter opened
+* (DutchmanNL) fix "node added", "grant security classes" and "validate dsk and enter pin" events (read the fields Z-Wave JS sends); create `info.inclusion_status` and `info.exclusion_status`
+* (DutchmanNL) fix: a reconnect to Z-Wave JS no longer fakes key presses or scene events: stateless values (metadata `stateful: false`: Central Scene keys, Scene Activation, the Basic and Multilevel Switch event) are created but no longer written with their fallback (0 = KeyPressed, scene 1); only a value notification writes them
+
+### 1.2.0 (2026-11-15)
+* (arteck) fix https://github.com/arteck/ioBroker.zwavews/issues/123
+* (arteck) fix eventData
+
 ### 1.1.0 (2026-08-20)
 * (arteck) fix reconnect ws
 * (arteck) add re-interview button
 * (arteck) fix admin
-
-### 1.0.4 (2026-07-23)
-* (arteck) reconnect optimization
-* (arteck) notification handling
-* (arteck) fix energy values
-
-### 1.0.3 (2026-07-15)
-* (arteck) fix thermostat set point
-
-### 1.0.2 (2026-07-15)
-* (arteck) fix notification messages (check you scripts)
-
-### 1.0.1 (2026-07-15)
-* (arteck) fix bulb set color
-* (arteck) add delete null states button into adapter settings
 
 ## License
 

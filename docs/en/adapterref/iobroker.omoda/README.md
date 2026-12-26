@@ -107,6 +107,11 @@ integration has since moved to **[chery-connect-ha/omoda9-ha](https://github.com
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.7.0 (2026-12-26)
+* (Alan Paris) New state `<VIN>.info.unreachable` (role `indicator.maintenance.unreach`, true when the car is not reachable), the inverse of `info.online`. The `indicator.reachable` role of `info.online` is deprecated in ioBroker; `info.online` stays so existing scripts keep working
+* (Alan Paris) A state write that fails (for example while the instance is stopping) is now logged as a warning instead of becoming an unhandled rejection, which could stop the instance
+* (Alan Paris) Updated dependencies (mqtt, axios, adapter-core, and jimp 2 for the login captcha)
+
 ### 0.6.0 (2026-11-30)
 * (Alan Paris) Two commands sent close together (for example unlock, then climate on) no longer fail with "car busy" (A00082): the next command now waits for the car to confirm the previous one, up to 15 s, instead of a fixed 5 s
 * (Alan Paris) Doors, windows, lock, climate, engine and plug states now also update from the regular status read, not only from the car's live messages, so a parked car that sends none still shows them
@@ -139,23 +144,6 @@ integration has since moved to **[chery-connect-ha/omoda9-ha](https://github.com
 * (Alan Paris) Requires admin >= 7.8.23 now
 * (Alan Paris) Tested with Node.js 26; updated @iobroker/testing to 6.x
 * (Alan Paris) New adapter icon (OMODA | JAECOO lockup) replacing the template placeholder
-
-### 0.2.0 (2026-08-10)
-* (Alan Paris) **BREAKING:** `commands.lock` now follows the ioBroker `switch.lock` spec — **true UNLOCKS** the car, false locks it. Any script writing `true` to lock must be inverted. This is the polarity Alexa/Google (via ioBroker.iot), VIS lock widgets and type-detector already assume, so the old behaviour unlocked the car when the user asked to lock it
-* (Alan Paris) Fixed telemetry fields the car reports as `null` being stored as real values: `doors.locked` no longer reads "locked" when nothing was reported, and GPS no longer jumps to latitude/longitude 0
-* (Alan Paris) `info.connection` now returns to false when the session expires (e.g. the official app logs in on the same account) instead of staying true while every poll silently failed
-* (Alan Paris) Corrected the "Dept ID" help text in all 11 languages — the default is 44 (UK), not 39
-* (Alan Paris) The OTP code is now encrypted at rest, not only marked protected
-* (Alan Paris) `location.heading` uses a plain `value` role (`value.direction` is an up/down/opening enum, not a compass bearing)
-* (Alan Paris) Car MQTT reconnects back off from 10 s to 2 min and stop repeating the same warning, instead of retrying every 10 s forever when the broker keeps rejecting us
-* (Alan Paris) The captcha solver yields to the event loop, so it can no longer stall other adapters sharing a compact host process
-* (Alan Paris) Removed unused constants, token-store helpers and the placeholder test file
-* (Alan Paris) Default "Dept ID" is now 44 (UK) instead of 39 (IT) — existing instances keep the value they already have (upstream 37f8f2b)
-* (Alan Paris) Fixed a stale "charge remaining time": the field vanishes from the payload when charging ends, so the state now clears instead of showing the last value for hours (upstream a0f61ed)
-* (Alan Paris) Command confirmations no longer cry "check failed" when the car reports only the climate module — the backend includes it on nearly every successful OFF command (upstream 2cc7d56)
-* (Alan Paris) Backend rejections caused by vehicle permissions or a malformed request (A00374/A00554/A00567/A00604/A00643/A00757) no longer count towards the wrong-PIN anti-lockout (upstream 8aa4176)
-* (Alan Paris) Correct state roles for info.model and info.brand; account email marked as protected
-* (Alan Paris) The charging/driving fast-follow poll now self-schedules, so a slow probe can no longer overlap the next one
 
 ## License
 MIT License

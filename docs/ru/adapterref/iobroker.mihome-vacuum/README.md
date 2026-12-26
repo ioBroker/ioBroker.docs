@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.mihome-vacuum/README.md
 title: ioBroker mihome-vacuum adapter
-hash: pDvIZL569W3zBnas7QWPaic+YErvLAldj/opXctEepw=
+hash: j3hodAn3kx8rf4dWseo8d+3JoHMTNiIG8lW1Yprpsyo=
 ---
 ![Логотип](../../../en/adapterref/iobroker.mihome-vacuum/admin/mihome-vacuum.png)
 
@@ -59,12 +59,15 @@ hash: pDvIZL569W3zBnas7QWPaic+YErvLAldj/opXctEepw=
 | `dreame.vacuum.p2114a` |          ✅         |        ✅       |       —       |   —   |
 | `dreame.vacuum.p2148o` |          ✅         |        ✅       |       —       |   —   |
 | `dreame.vacuum.p2156o` |          ✅         |        ✅       |       —       |   —   |
+| `xiaomi.vacuum.d109gl` |          ✅         |        —       |       —       |   —   |
 
 `✅` Это означает, что данная функция поддерживается для описанной модели. `—` Это означает, что адаптер в настоящее время не предоставляет эту функцию для данной модели.
 
 ### Запрос на поддержку новой модели.
 
 Адаптер выбирает библиотеку устройств из первой части идентификатора модели, той части, которая находится перед первой точкой: `roborock` и `rockrobo` используйте библиотеку Roborock. `viomi` Библиотека Виоми, `dreame` и `xiaomi` Библиотека Dreame/MIOT. Модель из одного из этих семейств, не указанная выше, обычно работает с той же библиотекой: базовое управление, состояние, батарея, расходные материалы и история уборки доступны, когда робот использует стандартные свойства, а свойства, которые робот не отображает, остаются пустыми. Если такая модель работает для вас, создайте заявку с идентификатором модели и версией прошивки, чтобы ее можно было добавить в таблицу.
+
+`xiaomi.vacuum.d109gl` (X20 Max), `xiaomi.vacuum.d102gl` и `xiaomi.vacuum.b106eu` не следуют раскладке Dreame, а используют собственную спецификацию Xiaomi MIOT. Для них применяется собственное сопоставление свойств и действий (статус, ошибка, площадь и время уборки, батарея, громкость, режим "не беспокоить", а также расходники: салфетка для мытья, главная щетка, боковая щетка и фильтр; на b106eu дополнительно всасывание и уровень воды). Действия карты на эти модели не отправляются. У b106eu нет действия поиска, поэтому для него `control.find` отсутствует, а `control.pause` останавливает уборку. При запуске адаптер удаляет состояния, которые более ранние версии создавали для этих моделей по сопоставлению Dreame, например `info.dock_state` или `history.*`. Остальные модели `xiaomi.vacuum.*` по-прежнему используют сопоставление Dreame ([#1011](https://github.com/iobroker-community-adapters/ioBroker.mihome-vacuum/issues/1011), [#1281](https://github.com/iobroker-community-adapters/ioBroker.mihome-vacuum/issues/1281)).
 
 Если в журнале отображается `Model <id> not supported! You can try to setup manually a library in settings.` Идентификатор модели начинается с префикса, который адаптер не знает (например, `ijai` или `xtl` Адаптер не создает никаких состояний, хотя экземпляр запущен. Вы можете принудительно использовать одну из библиотек с помощью параметра **Manager** в настройках экземпляра; устройства, использующие протокол MIOT, иногда работают с библиотекой Dreame. Для новой библиотеки от нового производителя требуется спецификация MIOT модели. `https://home.miot-spec.com/spec/<model id>`) и кто-то, кто владеет устройством и может его протестировать.
 
@@ -360,6 +363,17 @@ sudo apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev l
     ### **WORK IN PROGRESS**
     * ()
 -->
+### **WORK IN PROGRESS**
+
+* (GermanBluefox) The status values GoWash, Mopping and Sweeping and Mopping of xiaomi.vacuum.d109gl and xiaomi.vacuum.d102gl are mapped to `info.state` and `info.is_cleaning` (#1011)
+
+### 6.5.0 (2026-12-25)
+
+* (@GermanBluefox) xiaomi.vacuum.d109gl and xiaomi.vacuum.d102gl use their own MIoT mapping instead of the Dreame mapping; the consumable resets no longer send foreign actions such as clear-map (#1011)
+* (@GermanBluefox) xiaomi.vacuum.b106eu uses its own MIoT mapping: correct status, charging, volume, cleaning time and area, suction and water level and consumables; status notices such as 2105 are no longer reported as error, and the find button no longer sends reset-consumable (#1281)
+* (@GermanBluefox) The cleaning area of d109gl and d102gl is converted to m²; states of the Dreame mapping that these models do not support are deleted on start, and the state, error and volume states no longer warn about values out of range (#1011, #1281)
+* (@GermanBluefox) The vis widgets hide the find button when the robot has no find state
+
 ### 6.4.0 (2026-12-17)
 
 * (@GermanBluefox) Added the state `info.is_cleaning`: `true` while the robot cleans, `false` while it is idle, paused, returning, charging or busy at the dock (#1347)
@@ -382,17 +396,6 @@ sudo apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev l
 * (bluefox) Clarified the manager selection in the instance settings (#1250)
 * (bluefox) Admin and widget dependencies moved into `src-admin` and `src-widgets`; replaced `chai` with `node:assert` and `qs` with `URLSearchParams`
 * (bluefox) Node.js 22.19 or newer is required
-
-### 6.1.0 (2026-09-08)
-
-* (xXBJXx) VIS 1 widget: added the cleaning settings, dock station, map selection, do-not-disturb and next-timer sections of the VIS 2 widget, a configurable history length, manager-specific auto-fill of the state attributes, translated state and error texts in all languages, SVG icons instead of Unicode symbols, and a layout that follows the widget width
-* (xXBJXx) Removed 115 unused duplicate translation keys of the widget texts
-* (xXBJXx) Completed the Spanish, French, Italian, Dutch, Polish, Portuguese, Russian, Ukrainian and Chinese translations of the Admin configuration and both widgets; they previously showed English texts
-* (xXBJXx) VIS 2 widget: added water level, mop mode and carpet mode controls, dock station status and actions, map selection and reload, and a schedule section with do-not-disturb, next timer and timer switches; every control appears only when the robot provides the matching state, and the instance selection also finds the Viomi and Dreame state names
-* (xXBJXx) Reworked the VIS 2 widget: it follows the VIS 2 theme with an optional accent color, lays itself out by its own width, fills all state attributes from the selected instance, detects rooms automatically, takes suction levels and status texts from the adapter states, confirms resets in a dialog, and has a configurable history length
-* (xXBJXx) VIS 1 widget: respect the configured widget size instead of forcing 1280x800 and label the map image correctly
-* (xXBJXx) Upgraded the Admin configuration and the VIS 2 widget to React 19, MUI 9, and `@iobroker/gui-components` 10 so the widget keeps working with upcoming VIS 2 releases while staying compatible with the current VIS 2
-* (xXBJXx) Updated `qs` to 6.16 and the VIS 2 type definitions and Module Federation tooling to their current versions
 
 ## License
 

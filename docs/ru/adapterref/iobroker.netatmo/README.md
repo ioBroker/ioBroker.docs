@@ -3,11 +3,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.netatmo/README.md
 title: ioBroker.netatmo
-hash: A7lYQr68mTNkcIx3mKQMlTEcKrdku8gT+tTts5SLS78=
+hash: q5bxD0H3kMrxq1CosG4IIqflEdSsRtEtq9Y0tliZrzg=
 ---
 ![Логотип](../../../en/adapterref/iobroker.netatmo/admin/netatmo.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.netatmo.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.netatmo.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.netatmo.svg)
 ![Количество установок](https://iobroker.live/badges/netatmo-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/netatmo-stable.svg)
@@ -20,7 +20,7 @@ hash: A7lYQr68mTNkcIx3mKQMlTEcKrdku8gT+tTts5SLS78=
 
 ## Для чего нужен этот адаптер?
 
-Адаптер подключает ваши устройства Netatmo к ioBroker. Вы видите их значения (например, температуру, дождь, звонок в дверь) как состояния и можете использовать их в скриптах и визуализациях. Некоторыми устройствами также можно управлять (например, включать и выключать камеру, управлять рольставнями).
+Адаптер подключает ваши устройства [Netatmo](https://www.netatmo.com) к ioBroker. Вы видите их значения (например, температуру, дождь, звонок у двери) в виде состояний и можете использовать их в скриптах и визуализациях. Некоторыми устройствами также можно управлять (например, включать и выключать камеру, управлять роллетами).
 
 | Продукт                                                      | Что вы получите                                                  | Нужны собственные данные доступа?               |
 | ------------------------------------------------------------ | ---------------------------------------------------------------- | ----------------------------------------------- |
@@ -66,7 +66,7 @@ hash: A7lYQr68mTNkcIx3mKQMlTEcKrdku8gT+tTts5SLS78=
 - **Камеры:** у каждого известного человека есть `atHome` (`true`, когда он дома) и `lastSeen`; когда камера видит известного человека, `atHome` меняется сразу (с iot adapter). Последнее событие каждой камеры находится в `lastEventData.<camera>`: `type` 1 = человек, 2 = животное, 3 = транспортное средство, 4 = сильное движение, 5 = слабое движение у датчика двери/окна, 6 = дверь/окно открыты, 7 = сирена.
 - **Изображения:** ссылки в `snapshotUrl` и `vignetteUrl` (дверной звонок и камеры) действительны только несколько часов, это время задаёт Netatmo. Поэтому адаптер сразу сохраняет изображение каждого события звонка и камеры, см. [Сохранённые изображения](#stored-pictures).
 - **Датчик дыма и CO:** последние тревоги также передаются при каждом обновлении, поэтому они появляются и без iot adapter, только на несколько минут позже.
-- **Рольставни:** установите `targetPosition` (0–100 %, `-1` = стоп, `-2` = режим жалюзи для ставней с поворотными ламелями) или используйте кнопки `open`, `close` и `stop`. Netatmo не сообщает об изменениях положения, сделанных пультом или приложением Netatmo, сразу; они появятся при следующем обновлении.
+- **Роллеты:** задайте `targetPosition` (0-100 %, `-1` = остановка, `-2` = режим жалюзи для роллет с поворотными ламелями) или используйте кнопки `open`, `close` и `stop` (только `true` перемещает роллету, `false` ничего не делает). Netatmo не сообщает об изменениях положения, сделанных с помощью пульта или приложения Netatmo, сразу; они появляются при следующем обновлении.
 
 ### Как часто обновляются данные?
 
@@ -244,6 +244,20 @@ sendTo('netatmo.0', 'setHome', { homeId: '1234567890abcdefg' });
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 5.1.0 (2026-12-24)
+
+* (@Schimi1983) The shutter buttons `open`, `close` and `stop` react only to `true`; before, writing `false` also moved the shutter. Scripts that move a shutter by writing `false` have to write `true` instead
+* (@Schimi1983) Corrected the roles of the shutter buttons `open`, `close` and `stop`, of `rain.rain`, `pressureTrend` and `info.firmware` - only scripts or visualizations that search data points by role are affected and have to be adapted
+* (@Schimi1983) Cameras and shutters: a command that could not be carried out (e.g. device offline, request limit reached) no longer stays open or looks as if it was carried out; the state shows the last known value of the device again
+* (@Schimi1983) Cameras and doorbell: an event without picture or message no longer shows the picture link and message of the previous event in `lastEventData`
+* (@Schimi1983) Cameras: no invalid video link for events of a camera that is offline or without access to the live stream; unknown persons who were removed and are seen again are created completely
+* (@Schimi1983) `sendTo`: unknown commands and `setAway`/`setHome` without active cameras are answered with an error instead of no answer
+* (@Schimi1983) The client secret and the login code are no longer written to the debug log
+
+### 5.0.1 (2026-12-19)
+* (@Schimi1983) Webhook: if Netatmo is briefly unavailable at the start ("Service temporarily unavailable"), the registration is repeated twice after 5 minutes instead of logging an error
+* (@Schimi1983) Event pictures: a picture that Netatmo does not provide yet (HTTP 404) is requested once more after 30 seconds; a missing picture is logged as info instead of a warning
+
 ### 5.0.0 (2026-12-12)
 * (@Schimi1983) **Breaking change:** all object names are now uniform (camelCase, e.g. `LastUpdate` → `lastUpdate`, `incoming_call` → `incomingCall`). The adapter moves the objects automatically, including the last value and the history settings. Scripts, vis and aliases must be adjusted, see [Update to version 5](#update-to-version-5-new-object-names)
 * (@Schimi1983) **Breaking change:** all times are timestamps (number) instead of text

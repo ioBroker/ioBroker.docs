@@ -71,6 +71,8 @@ Falls einer dieser Satzteile/Begriffe in einer Logzeile enthalten ist, dann wird
 
 Regex bitte zwischen `/` und `/` setzen, damit erkennt der Adapter, ob es sich um eine Regexp handelt.
 
+Mit "Uhrzeit von" und "Uhrzeit bis" (Format `hh:mm`) gilt ein Eintrag nur in dieser Zeit, z.B. wenn ein Gerät jede Nacht zwischen 02:00 und 02:15 Fehler meldet. Außerhalb dieser Zeit wird die Meldung normal übernommen. Beide Minuten gehören noch dazu. Liegt "bis" vor "von", geht der Zeitraum über Mitternacht (z.B. 22:00 bis 06:00). Ist nur ein Feld ausgefüllt, gilt der Eintrag ab bzw. bis zu dieser Uhrzeit. Sind beide leer, gilt er immer.
+
 In der Spalte "Kommentar" kannst du beliebig den jeweiligen Eintrag kommentieren/erklären, etwa damit du später nachvollziehen kannst, warum du diesen Blacklist-Eintrag gesetzt hast.
 
 ## Registerkarte "Experten-Einstellungen"
@@ -85,6 +87,19 @@ Hier ist ein VIS-Beispielprojekt, welches in VIS importiert werden kann: [vis-pr
 ![main.jpg](img/visintro.gif)
 
 # Weitere Funktionen
+
+## Logs als Textdatei exportieren
+
+Mit diesen Datenpunkten (Rolle "button") lassen sich die gesammelten Logs als Textdatei speichern, z.B. über einen Button in VIS:
+
+| **Datenpunkt** | **Datei** |
+|---|---|
+| `logparser.0.filters.<Name>.exportTxt` | `logparser.0/filters/<Name>.txt` |
+| `logparser.0.visualization.table0.exportTxt` | `logparser.0/visualization/table0.txt` (der gerade ausgewählte Filter) |
+
+Die Datei liegt in der Dateiablage von ioBroker. Im Admin findest du sie unter "Dateien", über den Web-Adapter ist sie z.B. unter `http://<IP>:8082/logparser.0/filters/<Name>.txt` erreichbar. Jeder Export überschreibt die vorherige Datei. Die Zeichen `/ : | # % &` im Namen werden durch `_` ersetzt.
+
+Die Datei enthält alle Logs, die der Filter gerade gespeichert hat, höchstens also die eingestellte maximale Anzahl. Anders als in den Tabellen steht der älteste Eintrag oben, und das Datum ist immer vollständig: `2026-12-23 14:05:12.345 - warn: hm-rpc.0 Meldung`.
 
 ## Manipulation der JSON-Spalteninhalte durch Log
 
@@ -142,14 +157,21 @@ Damit werden dann nur die Logs vom Alexa-Script in diesem Filter angezeigt.
 Wie zu sehen wird damit also "Quelle" (wäre hier normalerweise `javascript.0`) durch das Alexa-Gerät (hier: `Sonos Küche`) ersetzt. Außerdem wird die Message durch den gesprochenen Befehl (hier: `Licht An`) ersetzt. Genauso können auch noch das Datum (`date`) und das Log-Level (`level`) ersetzt werden.
 
 ## Changelog
-
-### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22.19.0 now
-
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 3.0.0 (2026-12-23)
+- (copilot) Adapter requires node.js >= 22.19.0 now
+- (GermanBluefox) Missing translations in the configuration dialog have been added
+- (GermanBluefox) The adapter can only be installed from npm now, no longer directly from GitHub
+- (GermanBluefox) Fixed a crash caused by log messages with invalid JSON between `##{` and `}##`
+- (GermanBluefox) Fixed a crash when merging messages if the merge text of the settings contains no `#`
+- (crunchip77/GermanBluefox) Option "Remove only script.js" no longer truncates messages which contain a dot [#352](https://github.com/iobroker-community-adapters/ioBroker.logparser/issues/352)
+- (GermanBluefox) Entries of the global blacklist can be limited to a time of day [#196](https://github.com/iobroker-community-adapters/ioBroker.logparser/issues/196)
+- (GermanBluefox) The logs of a filter can be exported to a text file with the new states `exportTxt` [#18](https://github.com/iobroker-community-adapters/ioBroker.logparser/issues/18)
+- (GermanBluefox) Emptying logs after some days stops now together with the instance
+
 ### 2.5.0 (2026-05-09)
 - (iobroker-community-adapters) **ENHANCED**: Migrated linting to shared `@iobroker/eslint-config` base configuration
 - (copilot) Adapter requires node.js >= 22 now
@@ -173,11 +195,6 @@ Wie zu sehen wird damit also "Quelle" (wäre hier normalerweise `javascript.0`) 
 ### 2.2.2 (2024-01-20)
 
 -   (ciddi89) Fixed: missing space in one entry of global blacklist [#145](https://github.com/iobroker-community-adapters/ioBroker.logparser/issues/145)
-
-### 2.2.1 (2023-12-22)
-
--   (ciddi89) Fixed: Visualization tables was not working correctly [#97](https://github.com/iobroker-community-adapters/ioBroker.logparser/issues/97)
--   (ciddi89) Updated: Dependencies
 
 ## License
 

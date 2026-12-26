@@ -14,6 +14,11 @@ The adapter is TypeScript, compiled to CommonJS (`build/`), and loads the SDK wi
   code** — new devices/capabilities must appear through the manifest alone.
 - One property can back reads in several capabilities; `propertyChanged` must update all of them. (SDK 0.6 resolves
   the former `battery` case itself: a device with `lock` has `lock.battery` and no `battery.level`.)
+- Since SDK 0.7 most settings, their choices and their wire come from the product description the SDK fetches from the
+  eufy cloud (`things`, kept in `session.json`). Without it a manifest is incomplete, so `removeStaleObjects` must not
+  run (`hasDescription()`); such a device is set up again after the next poll (at most 3 times). Tests build
+  descriptions from the SDK's catalog (`test/fixtures/things.mjs`). `eufy.getDevices()` wakes battery cameras: call it
+  only at login.
 - SDK 0.5.x describes a write as `stateful` (with `reflects`) only when the device reports the value; otherwise as
   `momentary` without `reflects` (blind write, e.g. `camera.setImageFlipped` on a T8142). The adapter creates a
   command state for it — this is intended, do not "fix" it.
@@ -95,8 +100,8 @@ The `release-guard` checks these rules: if a pull request changes shipped files 
 
 ## Distribution via npm
 
-The adapter is distributed via npm (parameter `npm-package: true` of the central workflow); it is not (yet) in the
-ioBroker repository — the owner decides that.
+The adapter is distributed via npm (parameter `npm-package: true` of the central workflow) and is in the
+ioBroker *latest* repository; stable is not requested yet — the owner decides that.
 
 - There is **no** `prepare` script: users get the built package, the build only runs in CI.
 - `common.nogit` is set in `io-package.json` (the build is not in the repository).

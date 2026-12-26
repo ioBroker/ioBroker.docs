@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.netatmo/README.md
 title: ioBroker.netatmo
-hash: A7lYQr68mTNkcIx3mKQMlTEcKrdku8gT+tTts5SLS78=
+hash: q5bxD0H3kMrxq1CosG4IIqflEdSsRtEtq9Y0tliZrzg=
 ---
 ![Logo](../../../en/adapterref/iobroker.netatmo/admin/netatmo.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.netatmo.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.netatmo.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/netatmo-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/netatmo-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/netatmo-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.netatmo.png?downloads=true)
-![Testen und Release](https://github.com/PArns/ioBroker.netatmo/actions/workflows/test-and-release.yml/badge.svg?branch=master)
+![Testen und Veröffentlichen](https://github.com/PArns/ioBroker.netatmo/actions/workflows/test-and-release.yml/badge.svg?branch=master)
 
 # ioBroker.netatmo
 
@@ -20,7 +20,7 @@ hash: A7lYQr68mTNkcIx3mKQMlTEcKrdku8gT+tTts5SLS78=
 
 ## Wozu dient dieser Adapter?
 
-Der Adapter bringt Ihre Netatmo-Geräte in ioBroker. Sie sehen deren Werte (z. B. Temperatur, Regen, Türklingel) als Datenpunkte und können sie in Skripten und Visualisierungen verwenden. Einige Geräte lassen sich auch steuern (z. B. Kamera ein/aus, Rollläden).
+Der Adapter bindet Ihre [Netatmo](https://www.netatmo.com)-Geräte in ioBroker ein. Sie sehen deren Werte (z. B. Temperatur, Regen, Türklingel-Signal) als Datenpunkte und können sie in Skripten und Visualisierungen verwenden. Einige Geräte lassen sich auch steuern (z. B. Kamera ein/aus, Rollläden).
 
 | Produkt                                                     | Was Sie erhalten                                                  | Eigene Zugangsdaten nötig?     |
 | ----------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------ |
@@ -66,7 +66,7 @@ Alle Daten finden Sie im Reiter Objekte unter `netatmo.0`, sortiert nach Zuhause
 - **Kameras:** Jede bekannte Person hat `atHome` (`true`, wenn zu Hause) und `lastSeen`; wenn eine Kamera eine bekannte Person sieht, ändert sich `atHome` sofort (mit dem iot adapter). Das letzte Ereignis jeder Kamera steht in `lastEventData.<camera>`: `type` 1 = Mensch, 2 = Tier, 3 = Fahrzeug, 4 = große Bewegung und 5 = kleine Bewegung eines Tür-/Fenstersensors, 6 = Tür/Fenster geöffnet, 7 = Sirene.
 - **Bilder:** Die Links in `snapshotUrl` und `vignetteUrl` (Türklingel und Kameras) sind nur wenige Stunden gültig. Diese Zeit legt Netatmo fest. Deshalb speichert der Adapter das Bild jedes Klingel- und Kameraereignisses sofort, siehe [Gespeicherte Bilder](#stored-pictures).
 - **Rauch- und CO-Alarm:** Die neuesten Alarme werden bei jeder Aktualisierung ebenfalls übernommen, sodass sie auch ohne den iot adapter erscheinen, nur einige Minuten später.
-- **Rollläden:** Setzen Sie `targetPosition` (0-100 %, `-1` = Stopp, `-2` = Jalousie-Modus für Rollläden mit verstellbaren Lamellen) oder verwenden Sie die Schaltflächen `open`, `close` und `stop`. Netatmo meldet Positionsänderungen, die mit der Fernbedienung oder der Netatmo-App vorgenommen wurden, nicht sofort; sie erscheinen mit der nächsten Aktualisierung.
+- **Rollläden:** Setzen Sie `targetPosition` (0-100 %, `-1` = Stopp, `-2` = Jalousie-Modus für Rollläden mit verstellbaren Lamellen) oder verwenden Sie die Schaltflächen `open`, `close` und `stop` (nur `true` bewegt den Rollladen, `false` bewirkt nichts). Netatmo meldet Positionsänderungen, die mit der Fernbedienung oder der Netatmo-App vorgenommen wurden, nicht sofort; sie werden mit dem nächsten Update sichtbar.
 
 ### Wie oft werden Daten aktualisiert?
 
@@ -244,6 +244,20 @@ Der `homeId` ist der Name des obersten Ordners Ihres Hauses im Reiter Objekte, d
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 5.1.0 (2026-12-24)
+
+* (@Schimi1983) The shutter buttons `open`, `close` and `stop` react only to `true`; before, writing `false` also moved the shutter. Scripts that move a shutter by writing `false` have to write `true` instead
+* (@Schimi1983) Corrected the roles of the shutter buttons `open`, `close` and `stop`, of `rain.rain`, `pressureTrend` and `info.firmware` - only scripts or visualizations that search data points by role are affected and have to be adapted
+* (@Schimi1983) Cameras and shutters: a command that could not be carried out (e.g. device offline, request limit reached) no longer stays open or looks as if it was carried out; the state shows the last known value of the device again
+* (@Schimi1983) Cameras and doorbell: an event without picture or message no longer shows the picture link and message of the previous event in `lastEventData`
+* (@Schimi1983) Cameras: no invalid video link for events of a camera that is offline or without access to the live stream; unknown persons who were removed and are seen again are created completely
+* (@Schimi1983) `sendTo`: unknown commands and `setAway`/`setHome` without active cameras are answered with an error instead of no answer
+* (@Schimi1983) The client secret and the login code are no longer written to the debug log
+
+### 5.0.1 (2026-12-19)
+* (@Schimi1983) Webhook: if Netatmo is briefly unavailable at the start ("Service temporarily unavailable"), the registration is repeated twice after 5 minutes instead of logging an error
+* (@Schimi1983) Event pictures: a picture that Netatmo does not provide yet (HTTP 404) is requested once more after 30 seconds; a missing picture is logged as info instead of a warning
+
 ### 5.0.0 (2026-12-12)
 * (@Schimi1983) **Breaking change:** all object names are now uniform (camelCase, e.g. `LastUpdate` → `lastUpdate`, `incoming_call` → `incomingCall`). The adapter moves the objects automatically, including the last value and the history settings. Scripts, vis and aliases must be adjusted, see [Update to version 5](#update-to-version-5-new-object-names)
 * (@Schimi1983) **Breaking change:** all times are timestamps (number) instead of text

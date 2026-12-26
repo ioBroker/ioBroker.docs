@@ -3,17 +3,19 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.sky-remote/README.md
 title: ioBroker.sky-remote
-hash: 86HuellWWLd3v6IaOnkGINPT29t6CW5lnMv1yI28XUs=
+hash: qNBAO+JhMu5Ia3srslx2RTctO+ETxw9JaqNgNQ6GHVw=
 ---
 # ioBroker.sky-remote
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.sky-remote.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.sky-remote.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.sky-remote.svg)
 ![Количество установок](https://iobroker.live/badges/sky-remote-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/sky-remote-stable.svg)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/sky-remote-stable.svg)
 ![Тестирование и выпуск](https://github.com/AlanSRU/ioBroker.sky-remote/workflows/Test%20and%20Release/badge.svg)
 
 ![Логотип](../../../en/adapterref/iobroker.sky-remote/admin/sky-remote.png)
+
+**Этот адаптер использует библиотеки Sentry для автоматического сообщения разработчикам об исключениях и ошибках в коде.** Для получения более подробной информации и инструкций по отключению сообщений об ошибках, пожалуйста, обратитесь к [документации Sentry-Plugin](https://github.com/ioBroker/plugin-sentry#plugin-sentry) ! Использование системы отчетности Sentry начинается с версии js-controller 3.0.
 
 ## Адаптер Sky Remote для ioBroker
 
@@ -86,7 +88,7 @@ hash: 86HuellWWLd3v6IaOnkGINPT29t6CW5lnMv1yI28XUs=
 | канал             | Поднимите канал        |
 | каналдаун         | Канал вниз             |
 | интерактивный     | Интерактивная кнопка   |
-| помощь            | Кнопка «Справка»       |
+| help              | Кнопка «Справка»       |
 | услуги            | Кнопка «Сервисы»       |
 | tvguide / home    | Кнопка «Телегид/Домой» |
 | я                 | Кнопка информации      |
@@ -131,6 +133,10 @@ setState('sky-remote.0.sendSequence', 'tvguide,right,select');
 setState('sky-remote.0.sendSequence', 'power,1,0,1');
 ```
 
+## Сообщения для скриптов и агентов искусственного интеллекта.
+
+Адаптер отвечает на сообщение `help` (`sendTo('sky-remote.0', 'help', {})`) описанием адаптера и его состояний на английском языке для ИИ-агентов (например, pi-agent) и авторов скриптов. В ответе также перечислены все команды, каждая с `write`, показывающим, изменяет ли она что-либо. `help` - единственная команда: коробкой Sky управляют через описанные выше состояния.
+
 ## Поиск неисправностей
 
 - Убедитесь, что ваш ресивер Sky Q включен и подключен к сети.
@@ -144,6 +150,11 @@ setState('sky-remote.0.sendSequence', 'power,1,0,1');
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
+### 1.0.8 (2026-12-24)
+- (Alan Paris) Added error reporting via Sentry (can be switched off, see README)
+- (Alan Paris) Updated @iobroker/adapter-core to 3.5.0, which is tested with js-controller 8
+- (Alan Paris) Added the message "help": a description of the adapter and its states for AI agents (e.g. pi-agent), and common.supportedMessages.help
+
 ### 1.0.7 (2026-11-09)
 - (ioBroker-Bot) Adapter requires admin >= 7.8.23 now.
 - (Alan Paris) Corrected admin and changelog translations that used the wrong sense of "box", translated the brand name Sky as "sky", or inverted the meaning of write-only
@@ -166,9 +177,6 @@ setState('sky-remote.0.sendSequence', 'power,1,0,1');
 
 ### 1.0.4 (2026-07-04)
 - (Alan Paris) Removed the abandoned `sky-remote` third-party dependency; the Sky Q / Sky+HD control protocol is now built in and modernized (node:net, Buffer.from, promise-based, no deprecated APIs)
-
-### 1.0.3 (2026-07-04)
-- (Alan Paris) Verified automated release publishing via GitHub Actions trusted publishing (no functional changes)
 
 ## License
 

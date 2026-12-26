@@ -3,19 +3,19 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.rpi2/README.md
 title: ioBroker.rpi2
-hash: 9K2LVyeyp4uz0ZVNLAlW2Tf5Yv2coJlhcp3DQdp4uqc=
+hash: 52j3pVfR87WN7H6cT+uZ0Y45+X/duYCzqPX6ToWpOEE=
 ---
 # ioBroker.rpi2
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.rpi2?style=flat-square)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.rpi2?style=flat-square)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.rpi2?label=npm%20downloads&style=flat-square)
 ![node-lts](https://img.shields.io/node/v-lts/iobroker.rpi2?style=flat-square)
-![Статус зависимостей Libraries.io для последней версии](https://img.shields.io/librariesio/release/npm/iobroker.rpi2?label=npm%20dependencies&style=flat-square)
+![Статус зависимостей Libraries.io для последнего релиза](https://img.shields.io/librariesio/release/npm/iobroker.rpi2?label=npm%20dependencies&style=flat-square)
 ![GitHub](https://img.shields.io/github/license/iobroker-community-adapters/iobroker.rpi2?style=flat-square)
-![размер репозитория GitHub](https://img.shields.io/github/repo-size/iobroker-community-adapters/iobroker.rpi2?logo=github&style=flat-square)
-![активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/iobroker-community-adapters/iobroker.rpi2?logo=github&style=flat-square)
-![Последний коммит на GitHub](https://img.shields.io/github/last-commit/iobroker-community-adapters/iobroker.rpi2?logo=github&style=flat-square)
-![Проблемы на GitHub](https://img.shields.io/github/issues/iobroker-community-adapters/iobroker.rpi2?logo=github&style=flat-square)
+![Размер репозитория GitHub](https://img.shields.io/github/repo-size/iobroker-community-adapters/iobroker.rpi2?logo=github&style=flat-square)
+![Активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/iobroker-community-adapters/iobroker.rpi2?logo=github&style=flat-square)
+![GitHub last commit](https://img.shields.io/github/last-commit/iobroker-community-adapters/iobroker.rpi2?logo=github&style=flat-square)
+![GitHub issues](https://img.shields.io/github/issues/iobroker-community-adapters/iobroker.rpi2?logo=github&style=flat-square)
 ![Статус рабочего процесса GitHub](https://img.shields.io/github/actions/workflow/status/iobroker-community-adapters/iobroker.rpi2/test-and-release.yml?branch=master&logo=github&style=flat-square)
 ![Бета](https://img.shields.io/npm/v/iobroker.rpi2.svg?color=red&label=beta)
 ![Стабильный](https://iobroker.live/badges/rpi2-stable.svg)
@@ -54,7 +54,10 @@ sudo apt install -y pkg-config
 
 ### Температура диска
 
-Вы можете считывать показания температуры NVMe и SATA/USB-накопителей (`temperature.disk_temp` (включите _параметр «Температура»_ в настройках экземпляра). Адаптер сообщает о первом диске, у которого есть температура, проверяя его. `/dev/nvme0` к `/dev/nvme9` сначала, затем `/dev/sda` к `/dev/sdz` Для этого необходимо установить `smartmontools` упаковать и разрешить `iobroker` пользователь для запуска `smartctl` от имени root:
+Вы можете считывать температуру дисков NVMe, а также SATA и USB (`temperature.disk_temp`). Включите _Temperature_, а также _Disk temperature_ в настройках экземпляра.
+_Disk temperature_ по умолчанию выключена; `smartctl` не вызывается, пока эта опция не включена.
+Адаптер сообщает о первом диске, для которого доступна температура; сначала проверяются диски с `/dev/nvme0` по `/dev/nvme9`, затем с `/dev/sda` по `/dev/sdz`.
+Для этого необходимо установить пакет `smartmontools` и разрешить пользователю `iobroker` запускать `smartctl` от имени root:
 
 ```bash
 sudo apt install smartmontools
@@ -71,6 +74,12 @@ iobroker ALL=(root) NOPASSWD: SMARTCTL
 ```
 
 Данное правило разрешает только считывание значений этих дисков, но не изменение каких-либо настроек дисков. `!syslog` и `!pam_session` Не записывайте обычные показания в системный журнал. Некоторые USB-SATA адаптеры не передают данные SMART. Для проверки выполните команду: `sudo -u iobroker sudo -n smartctl -A /dev/sda` и искать `Temperature_Celsius` или `Temperature:` в выходных данных.
+
+### Пониженное напряжение и троттлинг
+
+Если в настройках экземпляра включена опция _Raspberry_, адаптер считывает `vcgencmd get_throttled` и записывает предупреждение в журнал (один раз при каждом запуске адаптера) при пониженном напряжении или троттлинге процессора.
+Состояния `under_voltage`, `frequency_capped`, `throttled` и `soft_temp_limit`, описанные ниже `rpi2.0.raspberry`, показывают текущий статус, `..._occurred` отражает, произошло ли это с момента последней загрузки.
+Если `vcgencmd` завершается с ошибкой, добавьте пользователя в группу `video`: `sudo usermod -aG video iobroker`, затем перезапустите ioBroker.
 
 ## GPIO
 
@@ -152,6 +161,14 @@ dtoverlay=dht11,gpiopin=17
 	PLACEHOLDER for the next version:
 	### **WORK IN PROGRESS**
 -->
+### 5.1.0 (2026-12-26)
+
+- (GermanBluefox) **BREAKING**: The disk temperature has its own option *Disk temperature*, which is off by default. If you use `temperature.disk_temp`, enable the option after the update, otherwise the state is deleted (#479).
+- (ThomasPohl) **NEW**: Under-voltage and a throttled CPU are detected (states below `raspberry` and a warning in the log).
+- (Garfonso/Claude) **FIXED**: An input state is set from the level the GPIO has when a change is reported, not from the direction of the change. If a change is lost, the state is corrected with the next one instead of staying wrong.
+- (ThomasPohl) Added help texts to the monitoring options in the instance settings.
+- (Garfonso) Dependencies have been updated.
+
 ### 5.0.0 (2026-11-11)
 - (Garfonso/Claude) **BREAKING**: *Pull Up* and *Pull Down* switch on the internal pull resistors of inputs (#31). Before, *Pull Up* only inverted the value; it still does. If you used *Pull Up* just to invert an input that is switched to 3.3 V, the input now stays high: untick *Pull Up* and tick *Invert* instead. Also check inputs with *Pull Up* and an external pull-down resistor.
 - (Garfonso/Claude) **BREAKING**: Inputs are debounced by the kernel. A change is reported once the input has been stable for the debounce time, instead of right away followed by a pause. Changes therefore arrive later by that time, and pulses shorter than the debounce time (e.g. from S0 or reed contact meters) are ignored - lower the debounce time below the shortest pulse. In return a short glitch no longer leaves the state wrong.
@@ -187,10 +204,6 @@ dtoverlay=dht11,gpiopin=17
 ### 3.0.1 (2025-11-28)
 * (@klein0r) Updated logo, workflows and documentation
 * (@klein0r) admin 7.6.17 and js-controller 6.0.11 (or later) are required
-
-### 3.0.0 (2025-11-28)
-* (@klein0r) NodeJS 20.x (or newer) is required
-* (@klein0r) Updated opengpio to v2 (works on Debian trixie)
 
 ## License
 MIT License

@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.winctrl/README.md
 title: ioBroker.winctrl
-hash: 4Zj1+0y38qHpGxDZE0bxoxfz5nr7IIAq0I/Wh3o8Axs=
+hash: 4JHeSMVBjjFl65iKywyPREPxFEYMhTJH5AM4HwOaFGM=
 ---
 # ioBroker.winctrl
 
@@ -19,8 +19,7 @@ einen eigenen Port, ein eigenes Token und eigene Datenpunkte.
 
 ## Projektstatus
 
-Die aktuelle Version ist 0.2.1. Die passende Windows-Begleitanwendung finden Sie auf der
-[Seite mit den Versionen der Begleitanwendung](https://github.com/ZockerFloh7/winctrl-companion/releases).
+Die aktuelle Version ist 0.2.5. Das passende Windows-Companion finden Sie auf der [Seite mit den Companion-Releases](https://github.com/ZockerFloh7/winctrl-companion/releases).
 
 ## Anforderungen
 
@@ -71,11 +70,8 @@ Die PCs werden im Reiter **Device Manager** ("Devices") in ioBroker hinzugefügt
 
 ### PCs im Netzwerk suchen
 
-Drücken Sie im Geräte-Reiter **Search PCs** statt **Add PC**. Der Adapter fragt zuerst nach einem Netzwerk.
-Geben Sie Ihr LAN-Netzwerk ein, zum Beispiel `192.168.2` oder `192.168.2.0/24`.
-Der Adapter sendet dann eine UDP-Anfrage an Port 8085 direkt an jede Adresse in diesem Netzwerk
-und listet jede WinCtrl-Begleitanwendung auf, die antwortet. Wählen Sie einen PC aus der Liste und geben Sie
-sein Token ein. Name, Adresse und Port stammen aus der Antwort. Das zuletzt verwendete Netzwerk wird gespeichert.
+Klicken Sie im Geräte-Tab auf **Search PCs** statt auf **Add PC**. Der Adapter fragt zuerst nach einem Netzwerk. Geben Sie Ihr LAN-Netzwerk ein, zum Beispiel `192.168.2` oder `192.168.2.0/24`. Anschließend sendet der Adapter eine UDP-Anfrage direkt an jede Adresse in diesem Netzwerk und listet jedes WinCtrl-Companion auf, das antwortet. Der Suchdialog enthält außerdem ein Feld **Search port (UDP)**. Es ist standardmäßig auf 8085 gesetzt und wird zusammen mit dem Netzwerk gespeichert. Verwenden Sie einen anderen Port nur dann, wenn die Suche auf einem anderen UDP-Port antwortet, zum Beispiel über eine Docker-Portzuordnung. Das Companion lauscht innerhalb von Windows immer auf UDP-Port 8085.
+Wählen Sie anschließend einen PC aus der Liste, geben Sie dessen Token und optional einen Namen ein. Lassen Sie das Namensfeld leer, um den PC-Namen aus der Antwort zu verwenden. Adresse und Port stammen ebenfalls aus der Antwort. Das zuletzt verwendete Netzwerk und der Such-Port werden gespeichert.
 
 Lassen Sie das Netzwerkfeld leer, um stattdessen eine Broadcast-Suche zu verwenden. Broadcast funktioniert nur,
 wenn sich der ioBroker-Host im selben Netzwerksegment befindet. Bei Bridge-Netzwerken in Docker
@@ -85,8 +81,7 @@ und Host-Netzwerk oder die Weiterleitung von UDP-Ports sind nicht nötig.
 Die Suche benötigt:
 
 - WinCtrl Companion 0.1.2 oder neuer (UDP-Erkennung, Befehlsserver gebunden an 0.0.0.0),
-- eingehenden UDP-Port 8085 in der Windows-Firewall des PCs erlaubt (die Installationsregel gilt für private und Domänennetzwerke;
-  stellen Sie das Netzwerk auf Privat oder erlauben Sie UDP 8085 für öffentliche Netzwerke),
+- eingehender UDP-Port 8085 ist in der Windows-Firewall auf dem PC erlaubt (die Installationsregel in WinCtrl Companion 0.1.3 oder neuer gilt für alle Netzwerkprofile; ältere Installationsprogramme gelten nur für private und Domänennetzwerke),
 - für den Scan: das LAN-Netzwerk, das im Suchdialog eingegeben wird (ein /24 oder ein kleinerer Bereich;
   bis zu 1024 Adressen pro Suche).
 
@@ -114,20 +109,20 @@ nicht mehr verwendet. Skripte müssen die neuen Pfade verwenden, zum Beispiel
 Jeder PC hat einen eigenen Satz. Ersetzen Sie winctrl.0 durch Ihre Instanz-ID und `office` durch
 den Gerätenamen in Kleinbuchstaben, wobei Leerzeichen durch Unterstriche ersetzt werden.
 
-| Datenpunkt              | Typ                            | Beschreibbar | Bedeutung                                                                           |
-| ----------------------- | ------------------------------ | ------------ | ----------------------------------------------------------------------------------- |
-| Info-Verbindung         | boolescher Wert                | NEIN         | true, solange mindestens ein konfigurierter PC auf die Verbindungsprüfung antwortet |
-| office.command          | Zeichenkette                   | Ja           | Auszuführender Aktionsauslöser, z. B. netflix oder /media/pause                     |
-| office.status           | Nummer                         | NEIN         | 0 = fehlgeschlagen, 1 = Anfrage läuft, 2 = erfolgreich                              |
-| office.response         | Zeichenkette                   | NEIN         | Rückgabewert der Aktion bei Erfolg, andernfalls eine Diagnosemeldung                |
-| office.httpStatus       | Nummer                         | NEIN         | HTTP-Antwortcode; 0, wenn kein Antwortcode erfasst wurde                            |
-| office.lastError        | Zeichenkette                   | NEIN         | Letzter Ausführungsfehler; wird zurückgesetzt, wenn eine neue Ausführung beginnt    |
-| office.lastCommand      | Zeichenkette                   | NEIN         | Zuletzt normalisierter Auslöser, der zum Senden vorbereitet wurde                   |
-| office.info.connection  | boolescher Wert                | NEIN         | Letztes beobachtetes Ergebnis der Erreichbarkeits- bzw. Authentifizierungsprüfung   |
-| office.screenshot.fetch | boolescher Wert (Schaltfläche) | Ja           | Den letzten Screenshot jetzt von diesem PC abrufen                                  |
-| office.screenshot.file  | Zeichenkette                   | NEIN         | Gespeicherter Screenshot im ioBroker-Dateispeicher, z. B. winctrl.0/office.png      |
-| office.screenshot.time  | Nummer                         | NEIN         | Aufnahmezeitpunkt des gespeicherten Screenshots (ms seit Epoche)                    |
-| office.screenshot.error | Zeichenkette                   | NEIN         | Letzter Fehler beim Abrufen des Screenshots; nach einem erfolgreichen Abruf leer    |
+| Datenpunkt              | Typ                            | Beschreibbar | Bedeutung                                                                                |
+| ----------------------- | ------------------------------ | ------------ | ---------------------------------------------------------------------------------------- |
+| Info-Verbindung         | boolescher Wert                | NEIN         | true, solange mindestens ein konfigurierter PC auf die Verbindungsprüfung antwortet      |
+| office.command          | Zeichenkette                   | Ja           | Auszulösende Aktion, z. B. netflix, /media/pause oder /text\_einfuegen?text=Hallo%20Welt |
+| office.status           | Nummer                         | NEIN         | 0 = fehlgeschlagen, 1 = Anfrage läuft, 2 = erfolgreich                                   |
+| office.response         | Zeichenkette                   | NEIN         | Rückgabewert der Aktion bei Erfolg, andernfalls eine Diagnosemeldung                     |
+| office.httpStatus       | Nummer                         | NEIN         | HTTP-Antwortcode; 0, wenn kein Antwortcode erfasst wurde                                 |
+| office.lastError        | Zeichenkette                   | NEIN         | Letzter Ausführungsfehler; wird zurückgesetzt, wenn eine neue Ausführung beginnt         |
+| office.lastCommand      | Zeichenkette                   | NEIN         | Zuletzt normalisierter Auslöser, der zum Senden vorbereitet wurde                        |
+| office.info.connection  | boolescher Wert                | NEIN         | Letztes beobachtetes Ergebnis der Erreichbarkeits- bzw. Authentifizierungsprüfung        |
+| office.screenshot.fetch | boolescher Wert (Schaltfläche) | Ja           | Den letzten Screenshot jetzt von diesem PC abrufen                                       |
+| office.screenshot.file  | Zeichenkette                   | NEIN         | Gespeicherter Screenshot im ioBroker-Dateispeicher, z. B. winctrl.0/office.png           |
+| office.screenshot.time  | Nummer                         | NEIN         | Aufnahmezeitpunkt des gespeicherten Screenshots (ms seit Epoche)                         |
+| office.screenshot.error | Zeichenkette                   | NEIN         | Letzter Fehler beim Abrufen des Screenshots; nach einem erfolgreichen Abruf leer         |
 
 httpStatus = 0 kann auch auftreten, bevor eine Anfrage gesendet wird, etwa wenn die Validierung des Auslösers fehlschlägt. Es ist kein ausschließlicher Hinweis auf ein Netzwerk-Timeout.
 
@@ -144,6 +139,25 @@ setState('winctrl.0.office.command', 'netflix', false);
 Der Adapter normalisiert den Auslöser zu /netflix. Während er auf die HTTP-Antwort wartet, setzt er status auf 1. Bei Erfolg setzt er status auf 2, bei Fehler auf 0. Lesen Sie response für den Rückgabetext der Aktion. Ein explizit zurückgegebener leerer String bleibt leer und wird nicht durch OK ersetzt.
 
 Verwenden Sie den Rückgabewert-Block der Windows-Companion, um aus ihrem Blockly-Plan ein Ergebnis zu liefern. Das Schreiben eines Befehls ist nur eine Ausführungsanforderung. Der bestätigte Befehlswert belegt nicht, dass die Aktion erfolgreich war. Prüfen Sie status, response und lastError.
+
+### Parameter übergeben
+
+Hängen Sie Parameter als Query-String an die Aktion an:
+
+```javascript
+setState('winctrl.0.office.command', '/text_einfuegen?text=Hallo%20Welt', false);
+```
+
+Lesen Sie im Windows-Befehl jeden Wert mit dem Block "Parameter" des Companions und demselben Namen aus, zum Beispiel `text`. Das Companion analysiert den Query-String; Details finden Sie in seiner README. Die normalisierte Aktion mit den Parametern wird in `lastCommand` gespeichert.
+
+Für den Pfadteil gelten dieselben Regeln wie bisher: Buchstaben, Ziffern, `/`, `-` und `_`. `/ping` und `/screenshot/last` bleiben reserviert, auch mit Parametern.
+
+Der Adapter sendet den Query-String an das Companion. Leerzeichen und Nicht-ASCII-Buchstaben funktionieren wie geschrieben, wenn sie in der Mitte eines Wertes stehen. Kodieren Sie Werte mit `encodeURIComponent`, wenn sie `&`, `#`, `%` oder Leerzeichen am Anfang oder Ende enthalten:
+
+```javascript
+const text = 'Hallo & Grüße';
+setState('winctrl.0.office.command', `/text_einfuegen?text=${encodeURIComponent(text)}`, false);
+```
 
 ## Screenshots
 
@@ -225,18 +239,18 @@ Der PC-Datenpunkt `info.connection` ist die letzte Beobachtung, keine dauerhafte
 
 ## Fehlerbehebung
 
-| Symptom                                                  | Überprüfen                                                                                                                                                                           |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Kein PC in der Geräteliste                               | Fügen Sie einen im Reiter "Devices" (Geräte) des Geräte-Managers hinzu.                                                                                                              |
-| Die Suche findet keinen PC                               | Prüfen Sie, ob der Befehlsserver 0.0.0.0 verwendet, ob sich der PC im selben Netzwerk befindet, ob die Windows-Firewall UDP-Port 8085 zulässt und ob Docker mit Host-Netzwerk läuft. |
-| HTTP 401 oder 403                                        | Prüfen Sie sowohl das Token als auch die IP-Whitelist des Windows-Companions. Der aktuelle Adapter verwendet für diese Antwortcodes eine allgemeine Authentifizierungsmeldung.       |
-| Unbekannte oder deaktivierte Aktion                      | Prüfen Sie die Schreibweise des Triggers und ob die Windows-Aktion aktiviert ist.                                                                                                    |
-| HTTP 409                                                 | Eine andere Windows-Aktion läuft bereits; die neue Aktion wurde nicht gestartet.                                                                                                     |
-| Zeitüberschreitung der Anfrage                           | Prüfen Sie die Verbindung und die Dauer der Aktion. Die Windows-Aktion läuft möglicherweise noch; versuchen Sie nicht blind, sie erneut auszuführen.                                 |
-| Ungültige JSON-Antwort                                   | Prüfen Sie Host, Port und das kompatible Companion-Protokoll; stellen Sie sicher, dass die Anfrage WinCtrl erreicht.                                                                 |
-| Fenster nicht gefunden                                   | Prüfen Sie den Titel und die Windows-Sitzung oder warten Sie, bis das Fenster verfügbar ist, bevor Sie es bedienen.                                                                  |
-| screenshot.error: companion does not support screenshots | Aktualisieren Sie die WinCtrl-Companion-Anwendung auf dem PC.                                                                                                                        |
-| screenshot.error: no screenshot available                | Auf dem PC wurde noch keine Aktion mit dem Screenshot-Block ausgeführt.                                                                                                              |
+| Symptom                                                  | Überprüfen                                                                                                                                                                                                                                                                                                                               |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kein PC in der Geräteliste                               | Fügen Sie einen im Reiter "Devices" (Geräte) des Geräte-Managers hinzu.                                                                                                                                                                                                                                                                  |
+| Die Suche findet keinen PC                               | Prüfen Sie, ob der Befehlsserver 0.0.0.0 verwendet, der PC sich im selben Netzwerk befindet, die Windows-Firewall UDP-Port 8085 erlaubt und Sie das richtige Netzwerk und den richtigen Such-Port eingegeben haben. Bei Bridge-Netzwerken in Docker geben Sie Ihr LAN-Netzwerk ein; Broadcast funktioniert über Docker-NAT hinweg nicht. |
+| HTTP 401 oder 403                                        | Prüfen Sie sowohl das Token als auch die IP-Whitelist des Windows-Companions. Der aktuelle Adapter verwendet für diese Antwortcodes eine allgemeine Authentifizierungsmeldung.                                                                                                                                                           |
+| Unbekannte oder deaktivierte Aktion                      | Prüfen Sie die Schreibweise des Triggers und ob die Windows-Aktion aktiviert ist.                                                                                                                                                                                                                                                        |
+| HTTP 409                                                 | Eine andere Windows-Aktion läuft bereits; die neue Aktion wurde nicht gestartet.                                                                                                                                                                                                                                                         |
+| Zeitüberschreitung der Anfrage                           | Prüfen Sie die Verbindung und die Dauer der Aktion. Die Windows-Aktion läuft möglicherweise noch; versuchen Sie nicht blind, sie erneut auszuführen.                                                                                                                                                                                     |
+| Ungültige JSON-Antwort                                   | Prüfen Sie Host, Port und das kompatible Companion-Protokoll; stellen Sie sicher, dass die Anfrage WinCtrl erreicht.                                                                                                                                                                                                                     |
+| Fenster nicht gefunden                                   | Prüfen Sie den Titel und die Windows-Sitzung oder warten Sie, bis das Fenster verfügbar ist, bevor Sie es bedienen.                                                                                                                                                                                                                      |
+| screenshot.error: companion does not support screenshots | Aktualisieren Sie die WinCtrl-Companion-Anwendung auf dem PC.                                                                                                                                                                                                                                                                            |
+| screenshot.error: no screenshot available                | Auf dem PC wurde noch keine Aktion mit dem Screenshot-Block ausgeführt.                                                                                                                                                                                                                                                                  |
 
 ## Entwicklung
 
@@ -245,6 +259,28 @@ Informationen für Mitwirkende finden Sie in [DEVELOPMENT.md](/#/docs/adapterref
 Fehlerberichte reichen Sie im Issue-Tracker des Repositorys ein. Fügen Sie niemals Tokens in Berichte ein.
 
 ## Changelog
+### 0.2.5
+
+- (ZockerFloh7) Command data point supports trigger parameters, e.g. `/text_einfuegen?text=Hallo%20Welt`.
+- (ZockerFloh7) PC search accepts a custom name and a custom UDP search port.
+- (ZockerFloh7) Added unit tests for the PC search flow and device data point creation.
+
+### 0.2.4
+
+- (ZockerFloh7) PC search now uses the adapter's own timers. Documentation for PC search with Docker and Windows Firewall is corrected.
+
+### 0.2.3
+
+- (ZockerFloh7) PC search can be started again without changing the remembered network.
+
+### 0.2.2
+
+- (ZockerFloh7) Instance connection state: `info.connection` is now true while at least one configured PC answers.
+
+### 0.2.1
+
+- (ZockerFloh7) PC search without broadcast: enter a network (for example 192.168.2) in the search dialog. The adapter then queries each address directly over UDP. This also works when ioBroker runs in Docker with bridge networking. The last network is remembered.
+
 ### 0.2.0
 
 - (ZockerFloh7) Search PCs in the local network: the device manager sends a UDP probe on port 8085, lists every WinCtrl companion that answers and adds the selected PC. The token is still entered by hand. Requires WinCtrl Companion 0.1.2 or newer, a command server on 0.0.0.0 and inbound UDP port 8085 in Windows Firewall.

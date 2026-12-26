@@ -4,15 +4,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.tesla-motors/README.md
 title: ioBroker.tesla-motors
-hash: KhM2/6dwYLL5z36LkuPdRPMRnrw27gzAAIxTnnxDYC8=
+hash: unIZlP4jrRq6nYOMnauH1bqS7ZaIsT5gPDs8k16gyxw=
 ---
 ![Логотип](../../../en/adapterref/iobroker.tesla-motors/admin/tesla-motors.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.tesla-motors.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.tesla-motors.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.tesla-motors.svg)
-![Количество установок (последние)](https://iobroker.live/badges/tesla-motors-installed.svg)
-![Количество установок (стабильных)](https://iobroker.live/badges/tesla-motors-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.tesla-motors.png?downloads=true)
+![Количество установок (последнее)](https://iobroker.live/badges/tesla-motors-installed.svg)
+![Количество установок (стабильная версия)](https://iobroker.live/badges/tesla-motors-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.tesla-motors.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/iobroker-community-adapters/ioBroker.tesla-motors/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.tesla-motors
@@ -58,6 +58,10 @@ hash: KhM2/6dwYLL5z36LkuPdRPMRnrw27gzAAIxTnnxDYC8=
 
 **Внимание:** Никогда никому не передавайте этот URL-адрес! Он предоставляет доступ к вашей учетной записи Tesla.
 
+Tesla принимает каждый код авторизации только один раз. Предоставьте **offline\_access** на странице согласия, чтобы адаптер мог продлевать сессию. Если Tesla возвращает только токен доступа, адаптер может использовать его для текущего запуска, но не сможет продлить его. Если обмен кода завершился ошибкой или Tesla отклонила токен обновления, выполните шаги сброса, описанные ниже, прежде чем использовать новую ссылку авторизации. Временные ошибки обновления (включая HTTP 429) повторяются без повторного использования URL кода.
+
+Если продукт по-прежнему возвращает HTTP 401 после продления, адаптер отдаёт приоритет другим продуктам и приостанавливает плановые запросы к затронутому продукту на 15 минут. При остановке ioBroker даёт до 35 секунд на выполняющийся запрос OAuth и запись его состояния. Если адаптер не может сохранить продлённую сессию даже после повторной попытки записи, он приостанавливает доступ к Fleet. Перед перезапуском адаптера проверьте хранилище состояний ioBroker.
+
 #### Повторная авторизация после изменения области действия Tesla.
 
 Если вы позже добавите или измените области действия в приложении Tesla Developer, существующий токен обновления не получит эти разрешения автоматически. Сначала сбросьте сохраненную сессию Fleet, а затем снова запустите процесс OAuth:
@@ -81,6 +85,8 @@ hash: KhM2/6dwYLL5z36LkuPdRPMRnrw27gzAAIxTnnxDYC8=
 
 Удаленные команды доступны в разделе `tesla-motors.0.<VIN>.remote`.
 
+`force_update` обновляет данные только выбранного автомобиля. Тот же запрос включает данные о местоположении, если это разрешено и не исключено. После успешной команды адаптер обновляет данные только затронутого автомобиля или энергетического объекта. Выделенные опросы местоположения пропускают энергетические объекты и настенные зарядные устройства.
+
 Поддерживаемые команды включают:
 
 - **Блокировка/Разблокировка** : `door_lock`, `door_unlock`
@@ -92,7 +98,11 @@ hash: KhM2/6dwYLL5z36LkuPdRPMRnrw27gzAAIxTnnxDYC8=
 - **СМИ** : `media_toggle_playback`, `media_next_track`, `media_prev_track`
 - **Другой** : `flash_lights`, `honk_horn`, `trigger_homelink`, `schedule_software_update`
 
+Используйте `set_temps-driver_temp` или `set_temps-passenger_temp`, чтобы изменить температуру одной зоны в °C. Оба протокола команд отправляют две уставки, поэтому адаптер берёт последнее подтверждённое значение другой зоны из `climate_state`. Если это значение отсутствует или недействительно, адаптер пропускает команду. Дождитесь актуальных данных о климате, прежде чем менять другую зону, особенно после недавней корректировки.
+
 Управление сиденьями и рулевым колесом в зависимости от климат-контроля, включая `remote_auto_seat_climate_request` Для этого требуется активная предварительная подготовка или Climate Keeper. Начните с создания благоприятного климата. `auto_conditioning_start` (или включите Climate Keeper) перед отправкой этих команд. Если климат-контроль отключен, Tesla отклоняет команду. `cabin comfort remote settings not enabled`.
+
+Запишите логическое значение `true`, чтобы нажать кнопку. Отпускание (`false`) не отправляет另一个 команду. Параметры вкл/выкл, такие как `set_sentry_mode`, принимают оба логических значения. Для `set_charging_amps-charging_amps` и `set_charge_limit` используйте положительные целые числа (не более 100%). Чтобы остановить зарядку, используйте `charge_stop`, а не 0 А.
 
 ### Описание поля
 
@@ -110,12 +120,19 @@ hash: KhM2/6dwYLL5z36LkuPdRPMRnrw27gzAAIxTnnxDYC8=
 - **Два домена** : DOMAIN\_INFOTAINMENT (климат, зарядка, мультимедиа) и DOMAIN\_VEHICLE\_SECURITY (блокировка, разблокировка, багажник).
 - **Управление сессиями** : рукопожатие ECDH для каждого домена, на основе эпох и счетчика, хранится в состоянии ioBroker.
 - **Обновление токена** : автоматическое обновление перед истечением срока действия.
+- **Интервал при движении**: если включён, при обычном обновлении, сообщающем `D`, `R` или `N`, для этого автомобиля запускается более частый опрос `drive_state`. Парковка, сброс передачи или недоступность автомобиля останавливают его до обнаружения новой поездки.
 
 ### Примечания по административному интерфейсу и миграции
 
 Настройки адаптера используют ioBroker. `jsonConfig` Административный интерфейс. Существующие экземпляры адаптера сохраняют свою конфигурацию, но страница настроек была реорганизована, чтобы упростить настройку Fleet API, моста Fleet Telemetry и выбор полей.
 
 При обновлении с более старой версии 2.x, пожалуйста, откройте настройки адаптера и проверьте учетные данные Fleet API, домен виртуального ключа и дополнительные параметры Fleet Telemetry, прежде чем начинать настройку Fleet Telemetry.
+
+#### История зарядки
+
+Адаптер хранит агрегаты, такие как `<VIN>.charge_history.total_charged`, и при миграции удаляет только поддерево `charging_history_graph` приложения Tesla. Если более ранняя версия уже удалила агрегаты, адаптер может пересоздать их только тогда, когда Fleet API снова вернёт данные. Пустой ответ оставляет существующие значения без изменений.
+
+Проверьте `info.telemetryLastChargeHistorySync` в любом режиме опроса, чтобы увидеть последний результат (`success`, `empty`, `failed` или `skipped`). Адаптер запрашивает историю не более одного раза в час для каждого автомобиля за один запуск адаптера и учитывает `charge_history` в списке исключений.
 
 ### Дополнительный режим телеметрии флота (мост MQTT)
 
@@ -180,22 +197,22 @@ hash: KhM2/6dwYLL5z36LkuPdRPMRnrw27gzAAIxTnnxDYC8=
 
 В настоящее время сопоставленные поля включают наиболее часто используемые состояния зарядки, батареи, положения и блокировки:
 
-- `Soc` ->`charge_state.battery_level`
-- `ChargeState` ->`charge_state.telemetry_charge_state`
+- `Soc` -> `charge_state.battery_level`
+- `ChargeState` -> `charge_state.telemetry_charge_state`
 - `DetailedChargeState` ->`charge_state.charging_state` и `charge_state.detailed_charge_state`
-- `ChargeLimitSoc` ->`charge_state.charge_limit_soc`
+- `ChargeLimitSoc` -> `charge_state.charge_limit_soc`
 - `ChargeAmps` ->`charge_state.charge_amps` и `charge_state.charger_actual_current`
-- `ChargeCurrentRequest`->`charge_state.charge_current_request`
-- `ChargeCurrentRequestMax` ->`charge_state.charge_current_request_max`
-- `ChargingCableType` ->`charge_state.conn_charge_cable`
-- `ChargePortDoorOpen` ->`charge_state.charge_port_door_open`
-- `EstBatteryRange` ->`charge_state.est_battery_range`
-- `VehicleSpeed` ->`drive_state.speed`
-- `Gear` ->`drive_state.shift_state`
+- `ChargeCurrentRequest` -> `charge_state.charge_current_request`
+- `ChargeCurrentRequestMax` -> `charge_state.charge_current_request_max`
+- `ChargingCableType` -> `charge_state.conn_charge_cable`
+- `ChargePortDoorOpen` -> `charge_state.charge_port_door_open`
+- `EstBatteryRange` -> `charge_state.est_battery_range`
+- `VehicleSpeed` -> `drive_state.speed`
+- `Gear` -> `drive_state.shift_state`
 - `Location` ->`drive_state.latitude` и `drive_state.longitude`
-- `Locked` ->`vehicle_state.locked`
-- `Odometer` ->`vehicle_state.odometer`
-- `VehicleName` ->`vehicle_state.vehicle_name`
+- `Locked` -> `vehicle_state.locked`
+- `Odometer` -> `vehicle_state.odometer`
+- `VehicleName` -> `vehicle_state.vehicle_name`
 
 Внутри системы выбранные значения хранятся в формате JSON для обеспечения обратной совместимости со старыми версиями административной панели. Значения JSON, заданные вручную, могут представлять собой обычные секунды или полные параметры полей Tesla:
 
@@ -237,6 +254,14 @@ hash: KhM2/6dwYLL5z36LkuPdRPMRnrw27gzAAIxTnnxDYC8=
 ## Changelog
 ### **WORK IN PROGRESS**
 
+### 3.3.0 (2026-12-26)
+- (copilot) Adapter requires node.js >= 22.19.0 now
+- (ChrMaass) Avoid empty or overlapping Fleet token refreshes and keep the session on temporary errors. Never retry a used Code URL or log OAuth credentials.
+- (ChrMaass) Stop pending Fleet polls, wake-ups and command follow-ups when the session expires or the adapter shuts down.
+- (ChrMaass) Keep healthy products polling when another product repeatedly rejects access. Scope energy commands and follow-ups to the discovered site.
+- (ChrMaass) Preserve charging schedules, separate climate setpoints and charge history aggregates. Validate remote inputs and report rejected commands accurately.
+- (ChrMaass) Process MQTT changes in arrival order and handle missing energy readings and numeric product exclusions.
+
 ### 3.2.2 (2026-07-27)
 
 - (TA2k) fix QR Code generation
@@ -260,8 +285,6 @@ hash: KhM2/6dwYLL5z36LkuPdRPMRnrw27gzAAIxTnnxDYC8=
 ### 3.0.1 (2026-05-31)
 
 - (ChrMaass) Fix the Sentry README notice to match the repository checker standard wording.
-
-[Older changelogs can be found there](https://github.com/iobroker-community-adapters/ioBroker.tesla-motors/blob/master/CHANGELOG_OLD.md)
 
 ## License
 

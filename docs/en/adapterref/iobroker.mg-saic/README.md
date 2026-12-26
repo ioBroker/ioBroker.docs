@@ -39,6 +39,26 @@ The adapter does not import previously saved native login or password values. On
 - Supports climate, heating, and charging features where available for the vehicle.
 - Omits unrecognized free-form charging text while retaining numeric measurements and validated charging-point identifiers.
 
+### Device Manager
+
+Open **Device Manager** in ioBroker Admin and select the MG-SAIC instance. Each known vehicle has a compact card with battery, range and charging power. Use the Device Manager toolbar to select additional information; visibility preferences are stored locally in the browser per adapter instance. The gamepad button opens grouped climate, charging, vehicle and diagnostics information and supported controls. Supported locking, unlocking, window, boot and charging-port actions appear as compact icon buttons on the vehicle card with translated tooltips. Each action requires explicit confirmation before it is sent. Climate, heating and charging controls are available directly inside the gamepad dialog; controls use the adapter's existing state and command handlers, not separate SAIC requests. The last-command fields report API acceptance, not independent evidence that the vehicle physically completed the action. The Device Manager does not poll the vehicle itself. Reported seat-heating levels are read-only in Device Manager; use the new model-aware switches for remote operation. Legacy writable seat-level states are retained for existing scripts. Unsupported controls are not offered, and unavailable or stale readings must not be interpreted as a fresh observation.
+
+### Climate, heating and vehicle access
+
+New climate controls are model- and region-specific. `status.climate.climateMode` decodes the observed `remoteClimateStatus` instead of treating every nonzero byte as a known state. The new writable controls under `commands.climate` and `commands.heating` are enabled on supported EU EH32 (MG4) and MIS3E (MGS6) profiles when valid capability/status evidence is available. The mode selector offers only verified choices for that profile: EH32 cooling/heating and MIS3E automatic HVAC/ventilation, plus off. An assumed but unconfirmed fan-only status byte on EH32/EC32 stays unknown. The existing setpoint ranges are preserved; requests without a verified temperature index are rejected. The air-conditioning, front-defrost and rear-defrost switches and front-seat heating switches use vehicle feedback; a rejected or insufficiently evidenced request does not create fictitious feedback. Rear-seat and steering-wheel heating controls require positive hardware evidence on the supported MIS3E profile. A seat switch does not intentionally change the other seat's selected setting. Existing command buttons and settings retain their IDs. `status.charging.session.batteryHeatingActive` and `batteryHeatingStopReason` expose the heating response when available. They are not inferred from a start/stop command.
+
+Window ventilation, opening/closing and powered tailgate closing are limited to the evidenced European MIS3E profile. Before using these commands under `commands.access`, explicitly enable `windowControlEnabled` or `powerTailgateEnabled` for that vehicle; the default is false. Use these commands only where the physical vehicle is equipped for remote operation, and verify that the surroundings are clear. `status.access.ventilationRequested` describes the accepted ventilation command, not a sensor proving the windows are in a particular position. It is cleared on later accepted open/close commands or qualifying observed window closure, and is unknown after a restart. No compatibility is assumed for other models, including the MG4, for these new access commands.
+
+The `status.tires.tyrePressureLowThreshold` per-vehicle setting is expressed in bar (default 2.34). `tyrePressureLow` is a derived warning from the reported tyre pressures; `tyrePressureLowWheels` is a JSON list of the corresponding field IDs. Incomplete readings cannot establish that all tyres are healthy; unavailable or known filler samples do not produce a false all-clear.
+
+These model-specific mappings were researched against [MG-SAIC for Home Assistant, commit a7a76a8](https://github.com/townsmcp/mg-saic-ha/tree/a7a76a815566eee05da18c40ce3c9731e83bc5d5) and its pinned `mg-saic-client` 0.10.1 request contract. The new remote commands are tested with mocked requests, not on physical vehicles. Other region/model mappings are not assumed.
+
+### Trip and energy statistics
+
+The `vehicles.<vehicleId>.status.trips` channel exposes the last observed completed trip: `lastTripDistance` (km), `lastTripEfficiency` (km/kWh), `lastTripFuelEconomy` (L/100 km), `lastTripStart` and `lastTripEnd` (observed timestamps, Unix ms). It uses the original live status paired with existing charging observations only, without additional vehicle wake-ups. Cached status, including cached odometer replacements for missing live mileage, does not count toward a trip. Cache-only periods can therefore cause the estimates to be unavailable. Trip boundaries and energy/fuel consumption are estimates; a trip may be missed if the vehicle is not observed while driving. Fuel economy is only calculated for the evidenced EU ZP22 (36 L) and IS31P (65 L) tank profiles, not inferred for other vehicles.
+
+`efficiencySinceLastCharge` uses the reported since-charge counters; `drivingEfficiencySinceLastCharge` and `parkedEnergySinceLastCharge` require a coherent observed zero-counter baseline and consecutive usable observations. Counter resets, missed trips, charging gaps and restarts invalidate the unfinished split, rather than inventing zero or attributing unknown energy to driving or parking. `sinceChargeUpdatedAt` and `sinceChargeStale` indicate data freshness. Historical completed trip figures are retained; missing, stale or unverifiable calculations remain `null`. The internal versioned `tracker` state is managed by the adapter. Reference: [HA trip statistics](https://github.com/townsmcp/mg-saic-ha/blob/a7a76a815566eee05da18c40ce3c9731e83bc5d5/custom_components/mg_saic/trip_stats.py).
+
 ### Battery capacity, state of charge, and available energy
 
 The adapter resolves gross and usable/net battery capacity independently for each vehicle. In the Admin instance configuration, use **Battery capacity** to review detected vehicles and edit both values together. When the adapter finds possible local profile matches that lack enough evidence for automatic detection, Admin lets you select a match to fill the editable gross/net capacity fields. A capacity not provided by the candidate is set to `0` (automatic); review the values and save them with **Save both values** to update the vehicle's overrides. The selected profile ID is not stored, so the resulting values are shown as manual overrides. The candidate list is bundled with the adapter; it does not search EV Database online. The same persistent states are available under `vehicles.<vehicleId>.status.charging.statistics`; the per-vehicle states are the single source of truth. Saving settings does not log in, wake a vehicle, or send an extra API request. If the adapter is stopped, a submitted pair remains pending until it starts again. Direct state edits are also supported; for a coordinated change, use the Admin pair save or write `batteryCapacityOverridesCommit` with a JSON pair such as `{"gross":51,"net":48}`.
@@ -53,10 +73,10 @@ The adapter resolves gross and usable/net battery capacity independently for eac
 - `batteryCapacityOverridesCommit` is the atomic JSON-pair state used by the Admin UI. `batteryCapacityOverrideError` reports validation or consistency errors.
 - The former `batteryCapacityOverride` is accepted only as a one-time migration input. On startup, its positive value is copied to `batteryCapacityNetOverride` only when there is no valid canonical net override and migration has not already been marked; canonical values, including `0`, take precedence. The old alias, `totalBatteryCapacity`, `batteryCapacitySource`, and the old `session.totalBatteryCapacity` mirror are deleted. Scripts should use the canonical states such as `batteryCapacityNet` and `batteryCapacityNetOverride`.
 - `totalBatteryCapacityRaw` shows the raw SAIC capacity scaled by `0.1` (for example, raw `725` is shown as `72.5 kWh`) for diagnostics only. The API field's gross/net meaning is not verified, so it is not used as an effective capacity by itself.
-- `vehicles.<vehicleId>.status.energy.stateOfCharge` is the canonical validated SoC used for energy calculations; `stateOfChargeSource` and `stateOfChargeUpdatedAt` describe its origin and update time. The existing charging `bmsPackSOCDsp` remains the BMS signal, while `bmsPackSOCDspRaw` preserves its raw value for diagnostics. Invalid or missing BMS SoC is `null`, not a stale value or an assumed `0`; a genuine `0%` is valid. `extendedData1` is not used as a fallback because it has different semantics in at least one regional backend.
-- `batteryAvailableEnergy` is `batteryCapacityNet × stateOfCharge / 100`, rounded to two decimals. It is `null` if either input is unknown or invalid, and exactly `0` at a valid `0%`. It is an estimate based on nominal usable capacity and SoC, not a measured energy value or a battery-health/SoH correction. Battery aging is not automatically applied.
+- `vehicles.<vehicleId>.status.energy.stateOfCharge` shows the last validated SoC (0–100%). A valid BMS reading (`bmsPackSOCDsp`, scaled by 0.1) takes priority within each poll. For European (`EU`) MG4 vehicles identified by the EH32 series, the adapter can fall back to `basicVehicleStatus.extendedData1` (whole percent, timestamped, at most 15 minutes old) from the existing live or cached status request. It rejects older observations, invalid values and unverified regional/model mappings. No additional requests or wake-ups are required. `stateOfChargeSource` identifies the last valid source, `stateOfChargeUpdatedAt` its receipt time for BMS data or vehicle timestamp for the fallback, and `stateOfChargeStale` is true when the last value is no longer confirmed; a retained reading is marked stale at startup, including when login fails, until a valid reading is received. Age is checked during normal polling. The displayed value is retained on missing/invalid data, or is `null` if there is no known reading. The existing charging `bmsPackSOCDsp` remains the BMS signal and `bmsPackSOCDspRaw` remains its raw diagnostic value.
+- `batteryAvailableEnergy` is `batteryCapacityNet × stateOfCharge / 100`, rounded to two decimals. It is `null` if either input is unknown, invalid or SoC is stale, and exactly `0` at a valid `0%`. It is an estimate based on nominal usable capacity and SoC, not a measured energy value or a battery-health/SoH correction. Battery aging is not automatically applied.
 
-The SAIC API client exposes optional `bmsPackSOCDsp` as a raw numeric field, while community implementations scale it by `0.1`; there is no formal public SAIC field specification confirming a sentinel. This adapter accepts only scaled values from `0` through `100` and does not clamp invalid values: raw `1023` becomes `102.3%` and is rejected. No freshness-equivalent fallback is currently verified. Research references are pinned to [saic-python-client-ng 0.10.0, commit `cc83075`](https://github.com/SAIC-iSmart-API/saic-python-client-ng/tree/cc83075f8ff1c86a7c22e210b5c854144c18521c), the gateway's [`vehicle_info.py`, commit `444b370`](https://github.com/SAIC-iSmart-API/saic-python-mqtt-gateway/blob/444b370a6b0eba4ed578535ac789d1d06a6b0c88/src/vehicle_info.py), and the Home Assistant integration's [vehicle constants](https://github.com/townsmcp/mg-saic-ha/blob/ac4ac56c25a45cfb106f9df2d9d306f225a4cbbf/custom_components/mg_saic/const.py) and [model logic](https://github.com/townsmcp/mg-saic-ha/blob/ac4ac56c25a45cfb106f9df2d9d306f225a4cbbf/custom_components/mg_saic/logic.py), commit `ac4ac56`.
+The SAIC API client exposes optional `bmsPackSOCDsp` as a raw numeric field, while community implementations scale it by `0.1`; there is no formal public SAIC field specification confirming a sentinel. This adapter accepts only scaled values from `0` through `100` and does not clamp invalid values: raw `1023` becomes `102.3%` and is rejected. The [Home Assistant integration](https://github.com/townsmcp/mg-saic-ha/blob/main/custom_components/mg_saic/sensor.py) also uses ordinary-status SoC and retains the last valid observation; this adapter limits the fallback to the evidenced EU MG4 family and marks stale data explicitly. Live vehicle validation of this fallback is still pending. Research references are pinned to [saic-python-client-ng 0.10.0, commit `cc83075`](https://github.com/SAIC-iSmart-API/saic-python-client-ng/tree/cc83075f8ff1c86a7c22e210b5c854144c18521c), the gateway's [`vehicle_info.py`, commit `444b370`](https://github.com/SAIC-iSmart-API/saic-python-mqtt-gateway/blob/444b370a6b0eba4ed578535ac789d1d06a6b0c88/src/vehicle_info.py), and the Home Assistant integration's [vehicle constants](https://github.com/townsmcp/mg-saic-ha/blob/ac4ac56c25a45cfb106f9df2d9d306f225a4cbbf/custom_components/mg_saic/const.py) and [model logic](https://github.com/townsmcp/mg-saic-ha/blob/ac4ac56c25a45cfb106f9df2d9d306f225a4cbbf/custom_components/mg_saic/logic.py), commit `ac4ac56`.
 
 #### Automatically recognized profiles
 
@@ -146,6 +166,12 @@ Each `vehicles.<vehicleId>.polling` channel reports `vehicleState`, `stateSource
 
 For diagnostics, check the effective mode and each vehicle's `vehicleState`, `lastLiveReason`, `lastSkipReason`, request counters, and `dataAge`. No independently verified charging-status mapping is available, so charging is not inferred as a separate activity state. Share only anonymized logs; never post credentials, VINs, location data, or account details. Activity mappings and charging behavior can vary by model and region; the adapter does not claim that its status classification proves the physical vehicle state.
 
+## Admin System Health
+
+With a compatible ioBroker Admin, the adapter reports `loginRejected` when the iSmart login is explicitly rejected with the same SAIC response code at least twice, with at least one minute between the first and confirming replies. Check whether the iSmart app can sign in, then verify the region, login method, and selected credential in the adapter settings. This does not by itself mean the password is wrong. A successful login clears the finding. A single failure, a network outage or an HTTP error does not create this finding.
+
+Admin reads the result of the adapter’s existing login attempts. The `getHealth` request does not trigger a cloud login, and the report contains no account details or raw provider response. On older Admin versions, the adapter works as before.
+
 ## Installation
 
 The adapter is published on npm and available from ioBroker's Stable adapter repository.
@@ -157,6 +183,19 @@ The adapter is published on npm and available from ioBroker's Stable adapter rep
 </a>
 
 ## Changelog
+### 0.8.0 (2026-12-24)
+
+- (Voodoo2man) Added model-aware climate and heating controls, optional window/tailgate commands, and tyre pressure warnings.
+- (Voodoo2man) Added observed trip and since-charge energy statistics without extra vehicle requests.
+- (Voodoo2man) Added vehicle information and controls to ioBroker Device Manager.
+
+### 0.7.0 (2026-12-23)
+
+- (Voodoo2man) Reported repeated iSmart login rejection in ioBroker Admin System Health.
+
+- (Voodoo2man) Added a validated EU MG4 state-of-charge fallback and retained the last known reading with a stale indicator.
+- (Voodoo2man) Corrected connection and pending-setting error handling and prevented overlapping capacity-editor refreshes and misleading save confirmations.
+
 ### 0.6.0 (2026-12-05)
 
 - (Voodoo2man) Updated development dependencies, rebuilt Admin assets, and restored the Admin TypeScript build.
@@ -171,14 +210,6 @@ The adapter is published on npm and available from ioBroker's Stable adapter rep
 ### 0.4.0 (2026-12-01)
 
 - (Voodoo2man) Added five fixed power-saving profiles and a runtime selector that applies them, clarified polling timestamp displays, and documented polling behavior and diagnostics.
-
-### 0.3.0 (2026-11-28)
-
-- (Voodoo2man) Reported SAIC API acceptance and success results for commands through text and boolean feedback states.
-
-### 0.2.0 (2026-11-28)
-
-- (Voodoo2man) Moved iSmart credentials to ioBroker's credential store; existing users must create a new Login/Password credential and re-enter their login details.
 
 Older changelog entries are available in CHANGELOG_OLD.md.
 

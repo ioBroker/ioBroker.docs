@@ -47,7 +47,7 @@ Present when: the module reports this value at least once. Which ones a unit has
 
 ## Measured values (`status`)
 
-Present when: the module reports this value at least once. `comp` and `fanfreq` are in Hz by default and in rpm with the module settings `ha.comprpm` / `ha.fanrpm`; the unit of the object follows.
+Present when: the module reports this value at least once. `comp` and `fanfreq` are in Hz by default and in rpm with the module settings `ha.comprpm` / `ha.fanrpm`; the unit of the object follows. Newer firmware reports `compfreq` instead of `comp`; the adapter then keeps `comp` up to date from it (in Hz on new devices).
 
 | Data point | Meaning | Type | Unit | Access |
 | --- | --- | --- | --- | --- |
@@ -60,6 +60,7 @@ Present when: the module reports this value at least once. `comp` and `fanfreq` 
 | `<device>.status.hum` | Indoor humidity | number | % | R |
 | `<device>.status.actarget` | Unit setpoint | number | °C | R |
 | `<device>.status.comp` | Compressor speed | number | Hz | R |
+| `<device>.status.compfreq` | Compressor speed (as reported) | number | Hz | R |
 | `<device>.status.fanfreq` | Fan speed | number | Hz | R |
 | `<device>.status.fanrpm` | Fan speed | number | rpm | R |
 | `<device>.status.anglev` | Louvre angle | number | ° | R |

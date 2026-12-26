@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.eufy-next/CLAUDE.md
 title: ioBroker.eufy-next - Entwicklungsnotizen
-hash: aQ3dVfSVSeQYqamGLfKcf3S5JAnAKYVi18E9f/FMSz4=
+hash: G5fE+9PDWK13wkqQsb939Gm0qSHKvfjxNBNEUHMC30s=
 ---
 # ioBroker.eufy-next – Entwicklungsnotizen
 
@@ -19,6 +19,7 @@ Der Adapter ist in TypeScript geschrieben, wird nach CommonJS (`build/`) kompili
   modellspezifischer Code** – neue Geräte und Fähigkeiten müssen allein über das Manifest erscheinen.
 - Eine Eigenschaft kann das Lesen mehrerer Fähigkeiten speisen; `propertyChanged` muss sie alle aktualisieren. (SDK 0.6 löst
   den früheren `battery`-Fall selbst: Ein Gerät mit `lock` hat `lock.battery` und kein `battery.level`.)
+- Seit SDK 0.7 stammen die meisten Einstellungen, ihre Auswahlmöglichkeiten und ihr Wire-Format aus der Produktbeschreibung, die das SDK aus der eufy-Cloud abruft (`things`, gespeichert in `session.json`). Ohne sie ist ein Manifest unvollständig, daher darf `removeStaleObjects` nicht ausgeführt werden (`hasDescription()`); ein solches Gerät wird nach dem nächsten Abruf erneut eingerichtet (höchstens 3 Mal). Tests erstellen Beschreibungen aus dem Katalog des SDK (`test/fixtures/things.mjs`). `eufy.getDevices()` weckt Akku-Kameras auf: Rufen Sie es nur beim Anmelden auf.
 - SDK 0.5.x beschreibt einen Schreibvorgang nur dann als `stateful` (mit `reflects`), wenn das Gerät den Wert meldet; andernfalls als
   `momentary` ohne `reflects` (Blindschreibvorgang, z. B. `camera.setImageFlipped` an einer T8142). Der Adapter legt dafür einen
   Befehlsdatenpunkt an – das ist beabsichtigt, bitte nicht "korrigieren".
@@ -98,8 +99,7 @@ Der `release-guard` prüft diese Regeln: Wenn ein Pull Request ausgelieferte Dat
 
 ## Verteilung über npm
 
-Der Adapter wird über npm verteilt (Parameter `npm-package: true` des zentralen Workflows); er ist (noch) nicht im
-ioBroker-Repository – das entscheidet der Eigentümer.
+Der Adapter wird über npm verteilt (Parameter `npm-package: true` des zentralen Workflows) und befindet sich im ioBroker-Repository _latest_. Das stable-Repository wird noch nicht angefragt, darüber entscheidet der Owner.
 
 - Es gibt **kein** `prepare`-Skript: Anwender erhalten das gebaute Paket, der Build läuft nur in der CI.
 - `common.nogit` ist in `io-package.json` gesetzt (der Build liegt nicht im Repository).

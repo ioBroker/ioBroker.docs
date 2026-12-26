@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.recorder/README.md
 title: ioBroker.recorder
-hash: KSJxAptgO23XChw8IjPZ3D2WNQ1iFBtDXWxEcMJArvc=
+hash: YMYH9SDH77BYE9KF3w8HIH6Suj7lStVWsrh2eOSyPbk=
 ---
 ![Логотип](../../../en/adapterref/iobroker.recorder/admin/recorder.svg)
 
@@ -318,9 +318,43 @@ log(a.events);
 | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | «Как всё выглядело в 20:00?» - состояние дома для визуализации                | `getSnapshot`                                                              |
 | «Что произошло и кто это сделал?» - журнал, вопросы к ИИ                      | `getEvents`                                                                |
+| «Когда работала стиральная машина и сколько это стоило?»                      | `getRuns` ([Запуски](#runs-when-did-what-run-and-what-did-it-cost))        |
 | временная шкала, обзор активности                                             | `getTimeline`                                                              |
 | ход одного значения для графика, агрегированные значения                      | `getHistory`                                                               |
 | воспроизвести прошлое **в состояния** (визуализация без собственного скрипта) | `replay.time` / `replay.speed` / `replay.active` с зеркальными состояниями |
+
+## Запуски: когда что работало и сколько это стоило?
+
+Запуск - это промежуток времени от включения до выключения: цикл стиральной машины, горящая лампа, открытое окно. На странице **Запуски** вкладки администратора **Recorder** перечислены устройство, начало, конец, длительность, энергия и затраты, а также суммы:
+
+- период: сегодня, вчера, 7 или 30 дней, этот или прошлый месяц, этот год или произвольное количество дней
+- фильтр по одной или нескольким **функциям**, **комнатам** и устройствам
+- группировка по функции, комнате, устройству или дню, либо простой список
+- доли функций, комнат или устройств в энергии, затратах или длительности в виде кольцевой диаграммы; щелчок открывает группу
+
+**Какие устройства?** Все записанные устройства с комнатой или функцией. Устройство с измерением мощности работает, пока потребляет больше, чем _Работает от_ (10 Вт). Пауза короче _Завершено через_ (15 минут) относится к запуску, поэтому стиральная машина, которая вымачивает белье, остается одним запуском; конец запуска - это начало последней паузы. Лампы, окна, двери и устройства без измерения считаются работающими, пока они включены или открыты. Солнечные установки, аккумуляторы и сеть исключаются. Устройство, которое работает несколько суток, делится по полуночи.
+
+**Устройства без собственного счетчика** берутся из [powerprint](https://github.com/ioBroker/ioBroker.powerprint), если он установлен: тот распознает их по мощности всего дома. Каждое подтвержденное там устройство переносится вместе с прошлыми запусками, в том числе без комнаты или функции; назначьте их объекту устройства `powerprint.0.devices.<name>`, чтобы сгруппировать его. Его энергия является оценкой и помечается знаком «≈». Назовите каждое устройство с собственным счетчиком как измеряемого потребителя в powerprint, иначе оно может появиться дважды. Это можно отключить в настройках.
+
+**Энергия** берется из счетчика энергии устройства, если он соответствует мощности, иначе из мощности. **Затраты** требуют цены за кВт\*ч в настройках: фиксированной или состояния для меняющихся цен (`ct/kWh` распознается).
+
+Настройки находятся на вкладке **Запуски** экземпляра, с исключениями для отдельных устройств (другая мощность, другая пауза, игнорировать). При первом запуске запуски за записанный период вычисляются по записи. Они помечаются знаком «≈»: если мощность записана значениями за 5 минут, время точно лишь до примерно 5 минут. Впоследствии учитывается каждое значение. Запуски сохраняются навсегда, даже если запись за это время удалена.
+
+**Сообщения** для скриптов, vis и ИИ-агентов:
+
+```js
+const { runs, total, groups } = await sendToAsync('recorder.0', 'getRuns', {
+    start: '2026-12-01T00:00',            // default: the last 24 hours
+    end: '2026-12-31T23:59',
+    room: ['Bathroom', 'Kitchen'],        // also func, category and device
+    groupBy: 'device',                    // room, func, device, category or day
+});
+// runs:   [{ device, name, room, func, category, start, end, duration, energy, cost, maxPower }], newest first
+// total:  { count, running, duration, energy, cost }
+// groups: [{ key, name, count, running, duration, energy, cost }]
+```
+
+Длительности указаны в мс, энергия в кВт\*ч. `end: null` - это устройство, которое еще работает, `energy: null` - устройство без измерения, `cost: null` - запуск без известной цены. Запуск относится к периоду, в котором он начался. `limit` (1000) ограничивает только `runs`; суммы учитывают все запуски. Устройство в двух комнатах учитывается в обеих группах, но один раз в `total`. `estimated: true` отмечает запуск из powerprint. `getRunDevices` выводит список устройств, `rebuildRuns` пересчитывает записанный период заново.
 
 ## Имитация присутствия
 
@@ -377,7 +411,7 @@ log(a.events);
 | Графики и скрипты         | `getHistory` с теми же опциями и агрегацией (`@iobroker/aggregate`); echarts начиная с 6.3.0 перечисляет все записанные состояния, браузер объектов admin только состояния с записью в `common.custom` | браузер объектов admin, echarts, скрипты                                                |
 | Письмо                    | только чтение: нет `storeState`, нельзя изменять или удалять значения; `q` не сохраняется                                                                                                              | `storeState`, изменение и удаление значений (зависит от адаптера)                       |
 | База данных               | файлы SQLite в каталоге данных экземпляра, по одному на неделю; сервер не нужен                                                                                                                        | `history`: файлы JSON; `sql`: сервер баз данных или SQLite; `influxdb`: сервер InfluxDB |
-| Сверх того                | машина времени, симуляция присутствия, обнаружение аномалий                                                                                                                                            | -                                                                                       |
+| Сверх того                | машина времени, запуски с затратами, имитация присутствия, обнаружение аномалий                                                                                                                        | -                                                                                       |
 
 Recorder работает наряду с ними. Долгосрочные архивы в исходном разрешении по-прежнему остаются задачей `influxdb` и `sql`.
 
@@ -386,6 +420,7 @@ Recorder работает наряду с ними. Долгосрочные а�
 SQLite в каталоге данных экземпляра (`iobroker-data/recorder.0/`):
 
 - `meta.sqlite`: мастер-данные записанных состояний, источники, статистика
+- `runs.sqlite`: запуски устройств, сохраняются навсегда
 - `ev-YYYY-Www.sqlite`: события и ключевые кадры одной недели ISO (UTC)
 
 Изменения собираются в памяти и записываются одной транзакцией каждые 30 секунд (режим WAL), что щадит SD-карты. Очистка по сроку хранения удаляет целые недельные файлы ежедневно в 03:30.
@@ -397,6 +432,13 @@ SQLite в каталоге данных экземпляра (`iobroker-data/rec
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Presence sensors are detected as devices (device type `presence`) and belong to the category "Motion and presence"
+
+### 0.4.0 (2026-12-25)
+* (GermanBluefox) Added the runs: when which device was on, for how long, and what energy and money it needed, as a list in the admin tab, filtered by several rooms, functions and devices and grouped by function, room, device or day, with a donut of the shares; also for the devices that powerprint recognizes; messages `getRuns`, `getRunDevices` and `rebuildRuns`
+* (GermanBluefox) Updated packages
+
 ### 0.3.6 (2026-12-21)
 * (GermanBluefox) An include pattern with the full ID also records duplicates (a temperature in °F next to the one in °C, the target of an alias); before, they were left out if the automatic selection found them too. With a wildcard (`shelly.0.*`) duplicates are always left out
 
@@ -409,9 +451,6 @@ SQLite в каталоге данных экземпляра (`iobroker-data/rec
 ### 0.3.3 (2026-12-12)
 * (GermanBluefox) The admin tab "Time machine" is called "Recorder", so that it is clear which adapter it belongs to
 * (GermanBluefox) Mirror states with settings of other adapters (`common.custom`, e.g. history) are not deleted anymore; a warning lists them
-
-### 0.3.2 (2026-11-26)
-* (GermanBluefox) Fixed the translations of the news of 0.3.1 (some were cut off); added `.vscode/settings.json` with the JSON schemas of io-package.json and the admin pages
 
 ## License
 The MIT License (MIT)

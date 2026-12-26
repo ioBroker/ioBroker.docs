@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vw-connect/README.md
 title: ioBroker.vw-connect
-hash: u8v/ypykz4r/p8GRRRbZ1pxqp0Nf41FikEz7JZvzBrk=
+hash: FQHIjta2pWXlf67gPheF00sBFaBj5mi2WqZX9GwkW9c=
 ---
 ![Logo](../../../en/adapterref/iobroker.vw-connect/admin/vw-connect.png)
 
@@ -32,7 +32,13 @@ VW hat den klassischen App-Login für **VW ID, CUPRA und SEAT** abgeschaltet. F�
 
 Für die anderen Marken (Audi, MyŠKODA, Seat Elli, ŠKODA Powerpass, Audi DataPlug, ŠKODA Alt, VW Connect Go) funktioniert der klassische Login weiterhin.
 
-## VW ID: EU Data Act Portal ist seit dem 01.06.2026 die einzige Datenquelle
+## Tibber Data API
+
+Tibber funktioniert allein oder zusammen mit der Datenquelle des Herstellers. Wenn Sie nur Tibber verwenden, lassen Sie beide Felder der Connect App leer. Ein Dummy-Passwort ist nicht erforderlich. Verknüpfen Sie das Fahrzeug in der Tibber-App, geben Sie Client-ID und Client-Secret ein und öffnen Sie dann den Autorisierungslink in den Adaptereinstellungen. Fügen Sie die **Weiterleitungs-URL**, die `?code=...` enthält, ein (nicht den Autorisierungslink) und speichern Sie. Behandeln Sie die URL und die Tokens als Zugangsdaten. Der Adapter speichert ein rotierendes Refresh-Token und löscht den einmaligen Code. Bei einem normalen Neustart ist kein neuer Code erforderlich.
+
+Überprüfen Sie `<vin>.statustibber` (oder die Geräte-ID, falls keine VIN verfügbar ist). Der reine Tibber-Modus liest nur Daten; er aktiviert keine Befehle des Herstellers. `info.connection` wird gemeinsam genutzt: Er kann true sein, weil eine andere Quelle online ist. Tibber trägt erst nach einem erfolgreichen Geräteauslesen bei. Wenn kein Gerät antwortet, prüfen Sie die Kontoverknüpfung und die Berechtigungen. Vorübergehende Fehler beim Polling werden im konfigurierten Intervall erneut versucht; wird ein Refresh-Grant abgelehnt, ist eine erneute Autorisierung erforderlich.
+
+## VW ID: Tibber oder EU-Data-Act-Portal
 
 VW hat den klassischen VW-ID-OAuth-Client (`a24fba63-...`) am **01.06.2026** abgeschaltet. Der IdP unter `identity.vwgroup.io/oidc/v1/authorize` liefert für diesen Client HTTP 403 mit einer Auth0-Fehlerseite „tenant misconfiguration“. Der BFF-Spiegel unter `emea.bff.cariad.digital/auth/v1/idk/oidc/authorize` verhält sich ebenso. Die Clients der anderen Marken (Audi `cc29b87a-...`, Skoda `3ea88bf9-...`, Seat/Cupra `f85e5b69-...`, VW Passenger Cars EU-Data-Act `9b58543e-...`) sind nicht betroffen.
 
@@ -154,6 +160,8 @@ Die Klimatisierungstemperatur können Sie einstellen unter
 ```
 
 ### **IN BEARBEITUNG**
+
+- Ermöglicht den Start des reinen Tibber-Betriebs ohne Connect-App-Zugangsdaten und meldet den Verbindungsstatus über alle aktiven Datenquellen (#484).
 
 ### 0.10.4 (2026-12-19)
 

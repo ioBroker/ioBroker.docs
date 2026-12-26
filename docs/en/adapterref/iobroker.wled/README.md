@@ -141,6 +141,10 @@ When the adapter crashes or another Code error happens, this error message that 
     Placeholder for the next version (at the beginning of the line):
     ### __WORK IN PROGRESS__
 -->
+### 0.12.1 (2026-12-23)
+* (DutchmanNL) **FIXED**: Error reports reach the developer again: the Sentry address points to the ioBroker server instead of a server that no longer accepts reports
+* (DutchmanNL) **FIXED**: The label "Search devices automatically via Bonjour/mDNS" in the instance settings is translated into all languages ([#1000](https://github.com/DrozmotiX/ioBroker.wled/issues/1000))
+
 ### 0.12.0 (2026-12-07)
 * (DutchmanNL) **FIXED**: `_info.time` is a read-only text again, the command `time` stays a writable number ([#956](https://github.com/DrozmotiX/ioBroker.wled/issues/956))
 * (DutchmanNL) **FIXED**: Effect parameters `c1`, `c2` (0–255) and `c3` (0–31) are numbers ([#957](https://github.com/DrozmotiX/ioBroker.wled/issues/957))
@@ -214,18 +218,6 @@ When the adapter crashes or another Code error happens, this error message that 
 
 ### 0.9.2 (2026-02-16)
 * (DutchmanNL) solve auto deployment issues
-
-### 0.9.0 (2026-02-15)
-* (DutchmanNL) **NEW**: Added segment management via sendTo commands - dynamically add and delete WLED segments
-* (DutchmanNL) **NEW**: Added Hue Sync control - synchronize WLED colors with Philips Hue lights (hp state: 0-99, 0=off)
-* (DutchmanNL) **NEW**: Added Reboot control - restart WLED device remotely (rb state: boolean button)
-* (DutchmanNL) **NEW**: Added Realtime UDP control - toggle reception of realtime UDP data (rd state: boolean switch)
-* (DutchmanNL) **NEW**: Added support for sending raw HTTP API commands via `rawCommand` state (fixes #677)
-* (DutchmanNL) **FIXED**: Corrected online/offline state detection - `_online` state now properly contains boolean values resolves #654
-* (DutchmanNL) **FIXED**: Ensure backend processes and stop when device is deleted in ioBroker object tree (fixes #615)
-* (DutchmanNL) **ENHANCED**: Reduced code complexity by extracting validation helpers to separate module (lib/validation.js) #777
-* (DutchmanNL) **TESTING**: Added comprehensive unit tests for validation helpers (49 test cases covering edge cases and error handling)
-* (DutchmanNL) **CI/CD**: Fixed automated deployment failure by removing unused build step for JavaScript-only adapter
 
 ## For Developers
 

@@ -410,6 +410,11 @@ npm run update-images
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Only a fixed list of technical states (e.g. `DUTY_CYCLE`, `CONFIG_PENDING`, `RSSI_DEVICE`, `ON_TIME`) is shown in expert mode only. Version 4.3.3 also hid main values like `VALVE_STATE` of HM-CC-VD, `STATE` of HM-Sec-RHS or the alarm of HmIP-SWSD: they are made visible again at start (#1602)
+- (@GermanBluefox) `common.expert: false` set by the user is respected: the state stays visible
+- (@GermanBluefox) Updated packages
+
 ### 4.3.3 (2026-12-03)
 - (@GermanBluefox) Every state the type-detector does not use for a device (e.g. `DUTY_CYCLE`, `CONFIG_PENDING`, `ON_TIME`, `info.connection`) gets `common.expert`, so admin shows it only in expert mode. The states of existing installations are updated at start
 

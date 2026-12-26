@@ -18,7 +18,7 @@ tablets and desktops plus a 390 px wide view for phones. Texts come from the wid
 ## Import
 
 1. Replace the placeholders in **all** files before importing (any text editor, "replace all"):
-   `millheater.0.DEVICE_1` … `millheater.0.DEVICE_4` → your devices, e.g. `millheater.0.94e686001234`
+   `millheater.0.DEVICE_1` … `millheater.0.DEVICE_4` → your devices, e.g. `millheater.0.<mac>`
    (the device object is the folder directly under `millheater.0`, its name is the MAC address). Fewer devices:
    delete the widgets of the missing ones; more: copy a card and set its device attribute.
 2. Open the vis editor (`http://<iobroker>:8082/vis/edit.html`). For each view: tab **Views** → **Import view**,
@@ -44,7 +44,7 @@ has recorded:
   |---|---|
   | `<device>.control-status.ambient_temperature` | room temperature |
   | `<device>.control-status.set_temperature` | target (values below 5 °C – the device reports 0 °C while off – are left out) |
-  | `<device>.control-status.current_power` | current power |
+  | `<device>.consumption.power` | effective power from the selected source |
 
   Without a recording the chart says which data point is missing.
 
@@ -67,12 +67,12 @@ Fertige Ansichten für **vis 1**, nur mit Datenpunkten aus `millheater.0` und de
 PC sowie 390 px breit fürs Handy. Die Texte erscheinen in der vis-Sprache.
 
 **Import:** In **allen** Dateien `millheater.0.DEVICE_1` … `DEVICE_4` durch die eigenen Geräte ersetzen (z. B.
-`millheater.0.94e686001234`, der Ordner direkt unter `millheater.0`). Im vis-Editor je Ansicht **Ansichten → Ansicht
+`millheater.0.<mac>`, der Ordner direkt unter `millheater.0`). Im vis-Editor je Ansicht **Ansichten → Ansicht
 importieren**, Inhalt einfügen und den Namen **genau** wie im Dateinamen vergeben (`Mill_Overview`, `Mill_Device1` …,
 `Mill_Phone`). Speichern und `…/vis/index.html#Mill_Overview` bzw. `#Mill_Phone` öffnen.
 
 **Verlauf:** Aufzeichnung mit einem History-Adapter für `control-status.ambient_temperature`,
-`control-status.set_temperature` und `control-status.current_power` selbst einschalten; das Widget liest aus der
+`control-status.set_temperature` und `consumption.power` selbst einschalten; das Widget liest aus der
 Instanz im Attribut *History-Instanz* (leer = Standard-History des Systems).
 
 **Schreiben:** − / + schreibt `control-status.set_temperature` (Normal-Temperatur, nur in `Control individually`

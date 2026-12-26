@@ -72,6 +72,10 @@ A live picture of your plant on a web page, drawn from the values the adapter re
     ### **WORK IN PROGRESS**
 -->
 
+### **WORK IN PROGRESS**
+
+- (SeaSpotter) dependencies: @iobroker/adapter-core 3.5.0, @iobroker/adapter-dev 2, @iobroker/dev-server 0.9, @iobroker/testing 6.3.6, @iobroker/types 8.0.2, TypeScript 7.1.2, rimraf 6.1.6
+
 ### 0.2.5 (2026-12-12)
 
 - (SeaSpotter) statistics: a compressor run that begins while the operating mode is defrost is no longer counted as a start or a short run (the Navigator 10 stops the compressor for the defrost reversal and runs it about five minutes in defrost); its operating hours still count

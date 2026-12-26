@@ -81,6 +81,14 @@ Assign the datapoint `parcel.0.dhl.briefe....image` to a "String img src" elemen
 <https://forum.iobroker.net/topic/51795/test-adapter-parcel-paketverfolgung-dhl-v0-0-1>
 
 ## Changelog
+### 0.3.4 (2026-12-23)
+- DHL: Login guide updated, the dhllogin URL is now copied from the Network tab
+- 17TRACK: Fix fetching all registered shipments and handle repeated pages
+- 17TRACK: Report registration results and validate tracking input
+- 17TRACK: Add remaining quota state and optional Telegram alert
+- 17TRACK: Fix delivered status mapping and active shipment counts
+- Dependencies updated
+
 ### 0.3.3 (2026-07-18)
 - Fix GLS states
 

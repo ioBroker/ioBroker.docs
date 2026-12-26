@@ -107,6 +107,10 @@ Fehlermeldungen und Ideen in den [Issues](https://github.com/Schimi1983/ioBroker
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.4.1 (2026-12-24)
+
+- (Schimi1983) A data point typed with a dot at the end no longer makes the instance restart again and again
+
 ### 0.4.0 (2026-12-14)
 
 - (Schimi1983) New option (Advanced, off by default): show battery and grid data publicly at your measuring point on the map (`publish_energy_data`, sent with every measurement)
@@ -133,30 +137,6 @@ Fehlermeldungen und Ideen in den [Issues](https://github.com/Schimi1983/ioBroker
 - (Schimi1983) Errors that escape the regular error handling of the upload timers are logged instead of being left unhandled
 - (Schimi1983) The German manual is registered in io-package.json (`common.docs`) so it also appears on iobroker.net
 - (Schimi1983) Configuration page: the tab bar keeps room for the buttons on small screens (responsive design)
-
-### 0.3.5 (2026-12-09)
-
-- (Schimi1983) Descriptions of the traffic light, storage recommendation, redispatch and site data states are translated into all admin languages
-
-### 0.3.4 (2026-12-09)
-
-- (Schimi1983) Request time limit uses AbortSignal instead of a plain timer (adapter checker E5005)
-
-### 0.3.3 (2026-12-09)
-
-- (Schimi1983) The instance turns green about one second after the start (quick check whether ortsnetz-auslastung.de answers); the first measurement follows after one minute again, with min/max/avg
-
-### 0.3.2 (2026-12-09)
-
-- (Schimi1983) Donation button in the settings shows the PayPal icon again
-- (Schimi1983) Object names are now available in all admin languages
-- (Schimi1983) First measurement is sent 10 seconds after the start (was 60), so the instance turns green sooner
-- (Schimi1983) Lower memory use: the request is sent without the fetch library, answers are limited in size
-- (Schimi1983) CI: macOS only tested with the minimum Node.js version, so a hanging runner no longer blocks the release
-
-### 0.3.1 (2026-12-09)
-
-- (Schimi1983) Settings: all texts of the new setup page translated into every admin language; note that a single phase is enough.
 
 Older changes: CHANGELOG_OLD.md
 

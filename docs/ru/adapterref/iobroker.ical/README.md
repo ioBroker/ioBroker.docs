@@ -1,118 +1,126 @@
 ---
-BADGE-Number of Installations: http://iobroker.live/badges/ical-stable.svg
-BADGE-NPM version: http://img.shields.io/npm/v/iobroker.ical.svg
+BADGE-Number of Installations: https://iobroker.live/badges/ical-stable.svg
+BADGE-NPM version: https://img.shields.io/npm/v/iobroker.ical.svg
+BADGE-Test and Release: https://github.com/iobroker-community-adapters/ioBroker.ical/workflows/Test%20and%20Release/badge.svg
+BADGE-Translation status: https://weblate.iobroker.net/widgets/adapters/-/ical/svg-badge.svg
 BADGE-Downloads: https://img.shields.io/npm/dm/iobroker.ical.svg
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.ical/README.md
 title: ioBroker.ical
-hash: XMJ+FeNh7dJ1gBzgxlvrjtPSYfofVGsJS2n/10J4n+E=
+hash: qOybpuAVcJYnBF/gXOK4Wvyj1DHlfl9SH9VNUVYPDds=
 ---
 ![Логотип](../../../en/adapterref/iobroker.ical/ical.png)
 
-# IoBroker.ical ioBroker.ical — это адаптер для платформы автоматизации ioBroker, ориентированный на файлы iCalendar, широко используемые для хранения и обмена данными календаря. Он позволяет пользователям читать и анализировать файлы iCalendar локально или с указанного URL.
-С помощью ioBroker.ical вы можете выполнять различные действия на основе событий календаря, например, запускать устройства умного дома, отправлять уведомления или выполнять определенные сценарии или процедуры. Например, вы можете создать правила автоматизации, которые включают свет, когда должно начаться определенное событие, или отправлять напоминания о предстоящей встрече.
+# ioBroker.ical
 
-Отчеты Sentry, начиная с js-controller 3.0, означают, что этот адаптер может использовать библиотеки Sentry для автоматического сообщения разработчикам об исключениях и ошибках кода. Для получения более подробной информации и того, как отключить отчеты об ошибках, см. [Документация по плагину Sentry](https://github.com/ioBroker/plugin-sentry#plugin-sentry).
+ioBroker.ical — это адаптер для платформы автоматизации ioBroker, предназначенный для работы с файлами iCalendar, которые широко используются для хранения и обмена данными календарей. Он позволяет читать и разбирать файлы iCalendar как локально, так и по указанному URL.
+
+С помощью ioBroker.ical вы можете выполнять различные действия на основе событий календаря, например, управлять устройствами умного дома, отправлять уведомления или запускать определенные скрипты и рутины. Например, можно создать правила автоматизации, которые включают свет, когда вот-вот начнется определенное событие, или отправляют напоминание о предстоящей встрече.
+
+Отправка отчетов в Sentry, начиная с js-controller 3.0, означает, что этот адаптер может использовать библиотеки Sentry для автоматической отправки исключений и ошибок кода разработчикам. Подробности и способы отключения отправки ошибок см. в [документации по плагину Sentry](https://github.com/ioBroker/plugin-sentry#plugin-sentry).
 
 ## Использование
-ioBroker.ical считывает файлы календаря в формате `.ics` и записывает события в предопределенный временной интервал в переменную ioBroker. В качестве альтернативы возможно использование локального файла .ics с использованием абсолютного пути к файлу вместо URL. Они могут отображаться в VIS с помощью `basic html - String (unescaped)`.
 
-Создаются две переменные:
+ioBroker.ical читает файлы календарей в формате `.ics` и записывает события с заданным интервалом времени в переменную ioBroker. Также можно использовать локальный файл .ics, указав абсолютный путь к файлу вместо URL. Их можно отображать в VIS с помощью `basic html - String (unescaped)`.
 
-1. `iCalReadTrigger`
-1. `iCalEvents`
+Наиболее важные состояния:
 
-Переменная `iCalReadTrigger` запускает процесс чтения.
-Переменная iCalReadTrigger запускает процесс чтения. Последовательно Calendars будет считывать данные из настроек, где пользователи могут внести несколько URL-адресов, а результат суммируется.
-В качестве альтернативы пользователи также могут дать команде чтения URL-адрес, например, временно прочитать другой календарь.
+- `data.table`, `data.html` и `data.text`: события на ближайшие дни в виде списка, в формате HTML и в виде текста
+- `data.count`, `data.countTomorrow` и `data.countYesterday`: количество событий
+- `events.*`: одно состояние для каждого настроенного события, см. ниже
+- `info.connection`: `true`, если все календари удалось прочитать
+- `control.refresh`: нажмите эту кнопку, чтобы немедленно прочитать календари
 
-Чтобы прочитать URL-адреса по умолчанию, строку `read` необходимо записать в переменную `iCalReadTrigger`
+### Когда читаются календари?
 
-Строка `read https: // ...` должна быть записана в переменную iCalReadTrigger для чтения из URL-адресов по умолчанию.
+Адаптер работает постоянно. Он загружает календари после своего запуска, а затем с настроенным **интервалом опроса** (от 5 до 1440 минут, по умолчанию 30). Фиксированного времени нет, и добавляется небольшая случайная задержка. Поэтому не все установки обращаются к серверам календарей одновременно. Если календарь не удалось прочитать, адаптер использует последние известные события и повторяет попытку не позднее чем через 30 минут.
 
-Результат возвращает адаптер iCal в переменной `iCalEvents`.
+События не зависят от этого интервала: `events.*` и `data.*` меняются точно в момент начала или окончания события, а также в полночь. Короткий интервал нужен только в том случае, если изменения в календаре важно заметить быстро.
 
-При записи `check` в ` iCalReadTrigger` проверка событий инициирует чтение данных без повторного чтения данных.
-
-В качестве альтернативы адаптер может автоматически опрашивать календари в определяемом интервале (только с `default URL`).
-Для этого установите интервал опроса (в минутах) в настройках с помощью переменной runEveryMinutes.
+**Обновление с версии 1.23 или более ранней:** прежнее расписание экземпляра преобразуется в интервал опроса с тем же количеством загрузок в сутки (не реже одного раза в 24 часа и не чаще одного раза в 5 минут). Пожалуйста, проверьте значение в настройках. Если вы вернетесь к более старой версии, необходимо установить режим экземпляра обратно в `schedule` в объекте `system.adapter.ical.0`.
 
 ## Параметры файла конфигурации
+
 - `preview`: 7 # означает, что встречи будут отображаться на 7 дней вперед
-- `runEveryMinutes`: 30 # означает, что адаптер автоматически пересматривает календарь каждые 30 минут. Если 0, он не будет считывать автоматически.
-- `colorize`: true # Сегодняшние встречи и встречи, которые в данный момент выполняются, будут окрашены в красный цвет, а завтрашние встречи — в оранжевый. Эта опция переопределяет опцию everyCalOneColor
+- `colorize`: true # Сегодняшние встречи и идущие в данный момент встречи будут окрашены в красный цвет, а завтрашние — в оранжевый. Эта опция переопределяет опцию everyCalOneColor
 - `debug`: false # если true, расширенный вывод записывается в журнал ioBroker
-- `defColor`: ` white` # устанавливает цвет по умолчанию для записей календаря
-- `fulltime`: ` ` # определяет, какая строка заменит 00:00 для назначений на весь день. При наличии пробелов (между кавычками) время будет опущено для назначений на весь день.
-- `replaceDates`: true # Если true, то сегодняшняя дата заменяется строкой todayString (например, today). Завтрашние встречи через строку tomorrowString
-- `everyCalOneColor`: false # Если true, то каждый календарь в нескольких календарях будет окрашен в указанный цвет. Это не будет работать с установленной опцией раскрашивания!
-- `Календарь1`:
-    - "calURL": "http://11111.ics", URL календаря
-    - "calColor": "белый" цвет календаря, если установлена опция "everyCalOneColor".
+- `defColor`: ` white` # задает цвет записей календаря по умолчанию
+- `fulltime`: ` ` # определяет строку, которая будет заменять 00:00 для событий на весь день. Если указать пробел (между кавычками), время для событий на весь день не будет выводиться.
+- `replaceDates`: true # Если true, сегодняшняя дата заменяется строкой todayString (например, today). Завтрашние встречи — строкой tomorrowString
+- `everyCalOneColor`: false # Если true, для нескольких календарей каждый календарь окрашивается в заданный цвет. Это не будет работать с установленной опцией colorize!
+- `Calendar1`:
+  &#x20;   \- "calURL": "http: //11111.ics", URL календаря
+  &#x20;   \- "calColor": "white" цвет календаря, если установлена опция "everyCalOneColor".
+  &#x20;   &#x20;
+  &#x20; Пользователи могут указать любое количество календарей. Стандартный файл конфигурации содержит два календаря.
+- `Events`:
+  &#x20; \- `name`:" vacation ":
+  &#x20; \- `enabled`: true # определяет, будет ли событие редактироваться
+  &#x20; \- `Set ID`: можно указать дополнительное состояние, которое обновляется, когда событие активно
+  &#x20; \- `On / Off`: можно записать альтернативное значение в состояние, сохраненное под 'Set ID'
+  &#x20; \- `display`: false # определяет, отображается ли событие также в iCalEvents или только обрабатывается
+  &#x20; \- `Set Ack`: false # Ack "off" управляет состоянием, например, для переключения чего-либо. #true Ack "on" обновляет значение.
+  &#x20;&#x20;
+  &#x20; Задав событие (в этом примере "vacation"), календари будут искать строку "vacation".
+  &#x20; Если в календаре есть встреча с ключевым словом "vacation", то состояние с именем holiday автоматически принимает значение True. Когда встреча заканчивается, состояние сбрасывается в false.
+  &#x20; Для каждого дня периода предпросмотра будет создано состояние. Внимание!
+  &#x20; Поиск выполняется по подстроке, т. е. запись в календаре "vacation" будет распознана, как и запись "holiday parents". Это необходимо учитывать при настройке событий.
+- Описание состояний в ical.0.events.0:
+  - Событие по пути ical.0.events.0.later принимает значение true, если оно еще происходит сегодня, но еще не началось
+  - Событие по пути ical.0.events.0.now принимает значение true, если оно в данный момент активно
+  - Событие в пути ical.0.events.0.today принимает значение true, если событие активно сегодня
+  - Примечание: события из предыдущих дней не отображаются
 
-  Пользователи могут ввести любое количество календарей. Стандартный файл конфигурации содержит два календаря.
+Изменяя CSS в VIS, можно задать стили для сегодняшних (стандартный красный) и завтрашних (стандартный оранжевый) дат:
 
-- `События`:
-  - `имя`:" отпуск ":
-  - `enabled`: true # определяет, будет ли событие отредактировано
-  - `Установить идентификатор`: можно ввести дополнительное состояние, которое обновляется, когда событие активно
-  - `Вкл. / Выкл.`: можно записать альтернативное значение для состояния, сохраненного в `Установить идентификатор'
-  - `display`: false # определяет, будет ли событие также отображаться в iCalEvents или только оцениваться
-  - `Set Ack`: false # Ack "off" управляет состоянием, например, для переключения чего-либо. #true Ack "on" обновляет значение.
-
-При установке события (в этом примере "отпуск") календари ищут строку "отпуск".
-Если встреча с ключевым словом "отпуск" есть в календаре, то состояние с именем праздник автоматически устанавливается на True. Если встреча закончилась, состояние сбрасывается на false.
-Статус будет создан для каждого дня периода предварительного просмотра. Опасность! Он будет искать подстроку, т. е. запись в календаре "отпуск" распознается, а также запись "отпуск родители". Это необходимо учитывать при установке событий.
-
-- Объяснение состояний в ical.0.events.0:
-- Событие в пути ical.0.events.0.later устанавливается в значение true, если оно все еще происходит сегодня, но еще не началось.
-- Событие в пути ical.0.events.0.now устанавливается в значение true, если оно в данный момент активно.
-- Событие в пути ical.0.events.0.today устанавливается в значение true, если событие активно сегодня.
-- Примечание: события прошлых дней не отображаются.
-
-Настраивая CSS в VIS, можно задать стили сегодняшней (стандартный красный) и завтрашней даты (стандартный оранжевый):
-
-- `iCalWarn` - Новая строка записи календаря на сегодня
-- `iCalPreWarn` - начало строки календарной записи завтра
-- `iCalNormal` - конец строки с сегодняшнего дня
-- `iCalNormal2` - завтрашний конец очереди
+- `iCalWarn` - Новая строка календарной записи на сегодня
+- `iCalPreWarn` - Начало строки календарной записи на завтра
+- `iCalNormal` - Конец строки для сегодняшней записи
+- `iCalNormal2` - Конец строки для завтрашней записи
 
 ### Календари
-#### Календарь Apple iCloud
-Календари Apple iCloud можно просматривать, если они ранее были общедоступными. Лучше всего создать собственный календарь для Homematic, так как календарь будет доступен всем.
-Для этого щелкните правой кнопкой мыши по календарю в приложении «Календарь» и выберите «Настройки общего доступа». Теперь отметьте «Общий календарь» и скопируйте отображаемый URL-адрес. ВАЖНО: URL-адрес начинается с webcal: // p0X-cale .....
-` http` должен заменить `webcal`. Затем введите этот URL-адрес либо в настройках в defaultURL, либо укажите его в `read URL`, например, `readURL http: // p-03-calendarws.icloud.com / xxxxxxxxx`
 
-#### Google Календарь
-Чтобы включить Google Calendar, перейдите в настройки календаря Google Calendar (щелкните мышью по «стрелке вниз» рядом с календарем). Найдите URL-адрес календаря, нажав на символ `ICAL` рядом с полем «Частный адрес». Затем введите этот URL-адрес либо в настройках в defaultURL, либо укажите его в `read URL`, например, `readURL https: // www.google.com / calendar / ical / xxxxxxxx / basic.ics`.
+#### Календарь Apple iCloud
+
+Календари Apple iCloud доступны для просмотра, если ранее были открыты для общего доступа. Лучше всего создать собственный календарь для Homematic, так как календарь будет доступен всем.
+Для этого щелкните правой кнопкой мыши по календарю в приложении «Календарь» и выберите «Настройки общего доступа». Теперь установите флажок «Публичный календарь» и скопируйте отображаемый URL. ВАЖНО: URL начинается с webcal: // p0X-cale .....
+` http` необходимо заменить на `webcal`. Затем введите этот URL либо в настройках defaultURL, либо укажите его в `read URL`, например `readURL http: // p-03-calendarws.icloud.com / xxxxxxxxx`
+
+#### Календарь Google
+
+Чтобы подключить календарь Google, откройте настройки календаря Google (щелкните мышью по «стрелке вниз» рядом с календарем). Найдите URL календаря, нажав на символ `ICAL` рядом с полем «Личный адрес». Затем введите этот URL либо в настройках defaultURL, либо укажите его в `read URL`, например `readURL https: // www.google.com / calendar / ical / xxxxxxxx / basic.ics`.
 
 #### Календарь OwnCloud
-Чтобы включить календарь Hardcooked OwnCloud, вам необходимо одобрить этот календарь в представлении календаря в OwnCloud как календарь Hardcourt и поделиться ссылкой. Добавьте URL (https://&lt;DOMAIN&gt;/remote.php/dav/calendars/USER/xxxxxxx_shared_by_xxxxxx?export) в адаптере ioBroker.ical с именем пользователя и паролем.
+
+Чтобы подключить календарь OwnCloud с жестко заданным URL, необходимо утвердить этот календарь в режиме просмотра календарей OwnCloud как календарь с жестко заданным URL и поделиться ссылкой. Добавьте URL (https\://\<DOMAIN>/remote.php/dav/calendars/USER/xxxxxxx\_shared\_by\_xxxxxx?export) в адаптере ioBroker.ical вместе с именем пользователя и паролем.
 
 #### Календарь NextCloud
-Чтобы включить календарь NextCloud, скопируйте ссылку на загрузку нужного пользовательского календаря в календаре NextCloud.
-Для этого войдите в NextCloud как пользователь и перейдите в «Календарь». В левом столбце щелкните нужный календарь рядом с кружком с тремя точками.
-В появившемся меню наведите указатель мыши на «Загрузить» и щелкните правой кнопкой мыши, чтобы скопировать ссылку.
-Пример: https://&lt;DOMAN&gt;/remote.php/dav/calendars/MYCALENDAR/personal/?export (ссылка должна содержать «?export»).
 
-Введите этот URL-адрес в адаптер ioBroker.ical с именем пользователя и паролем, обязательным для всех индивидуальных желаемых календарей всех пользователей.
+Чтобы подключить календарь NextCloud, скопируйте ссылку для загрузки нужного пользовательского календаря в режиме просмотра календарей NextCloud.
+Для этого войдите в NextCloud под своим пользователем и перейдите в «Календарь». В левом столбце нажмите на нужный календарь, рядом с кружком с тремя точками.
+В появившемся меню наведите курсор мыши на пункт «Скачать» и щелкните правой кнопкой мыши, чтобы скопировать ссылку.
+Пример: https\://\<DOMAN>/remote.php/dav/calendars/MYCALENDAR/personal/?export (ссылка должна содержать "?export").
 
-#### Байкал легкий CalDAV+CardDAV сервер
-Сервер Baikal предлагает плагин "ics-export", который позволяет экспортировать календарь как один файл ICal. Этот плагин экспорта выбирается с помощью URL и обеспечивает бесшовную интеграцию с этим адаптером ioBroker. Пожалуйста, добавьте фильтр экспорта к URL вашего календаря (`https://SERVER/baikal/cal.php/calendars/path/to/calendar?export&accept=ical`). Если у вас возникли проблемы с аутентификацией, пожалуйста, измените `WebDAV authentication type` с `DIGEST` на `BASIC` в настройках администратора WebUI сервера Baikal.
+Введите этот URL в адаптер ioBroker.ical вместе с именем пользователя и паролем, которые обязательны для каждого отдельного нужного календаря всех пользователей.
+
+#### Baikal - легковесный сервер CalDAV+CardDAV
+
+Сервер Baikal предлагает плагин "ics-export", который позволяет экспортировать календарь в виде одного файла iCal. Этот плагин экспорта выбирается через URL и обеспечивает беспроблемную интеграцию с этим адаптером ioBroker. Добавьте фильтр экспорта к URL вашего календаря (`https://SERVER/baikal/cal.php/calendars/path/to/calendar?export&accept=ical`). Если возникают проблемы с аутентификацией, измените `WebDAV authentication type` с `DIGEST` на `BASIC` в настройках администратора веб-интерфейса сервера Baikal.
 
 ### CSS
-Сгенерированный HTML-код включает два вида классов CSS, что обеспечивает свободу дизайна.
 
-#### Классы CSS, основанные на времени
-* _iCalNormal_/_iCalNormal2_: Событие началось до сегодняшнего дня (и все еще продолжается) или позже, например, через 3 дня, цвет по умолчанию без CSS и без цвета календаря — настроенный цвет адаптера
-* _iCalWarn_/_iCalWarn2_: Событие начинается сегодня, цвет по умолчанию без CSS и без календаря - `red`
-* _iCalPreWarn_/_iCalPreWarn2_: Событие начнется завтра, цвет по умолчанию без CSS и цвет календаря - `оранжевый`
-* _iCalPrePreWarn_/_iCalPrePreWarn2_: Событие начнется послезавтра, цвет по умолчанию без CSS и без календаря - `желтый`
+Сгенерированный HTML содержит два вида CSS-классов, что позволяет свободно настраивать оформление.
 
-Использует первый класс CSS (например, iCalNormal) для части HTML, содержащей дату и время, а второй класс CSS (например, iCalNormal2) используется для имени события.
+#### CSS-классы, основанные на времени
 
-Пример CSS для этих CSS-классов для немного иного форматирования вывода (например, дата/время слева+жирный и имя события справа ...):
+- _iCalNormal_/_iCalNormal2_: Событие началось до сегодняшнего дня (и еще продолжается) или будет позже, чем через 3 дня; цвет по умолчанию без CSS и без цвета календаря - это настроенный цвет адаптера
+- _iCalWarn_/_iCalWarn2_: Событие начинается сегодня; цвет по умолчанию без CSS и без цвета календаря - `red`
+- _iCalPreWarn_/_iCalPreWarn2_: Событие начинается завтра; цвет по умолчанию без CSS и с цветом календаря - `orange`
+- _iCalPrePreWarn_/_iCalPrePreWarn2_: Событие начинается послезавтра; цвет по умолчанию без CSS и без цвета календаря - `yellow`
+  Первый CSS-класс (например, iCalNormal) используется для части HTML с датой и временем, а второй CSS-класс (например, iCalNormal2) - для названия события.
+
+Пример CSS для этих классов, чтобы немного изменить вывод (например, дата/время слева и жирным, название события справа и т. д.):
 
 ```
 .icalWarn{
@@ -165,13 +173,14 @@ ioBroker.ical считывает файлы календаря в формате
 }
 ```
 
-#### Классы CSS на основе календаря
-Каждый промежуток также имеет класс CSS, назначенный на основе имени календаря. Событие находится в "имя календаря", определенном в конфигурации адаптера для этого (подчеркивания заменяют пробелы).
+#### CSS-классы, основанные на календаре
 
-* _iCal-<calendername>_: Часть HTML, содержащая дату и время, использует этот класс.
-* _iCal->calendername2>_: Имя события использует этот класс.
+Каждому span также назначается CSS-класс на основе имени календаря. Событие относится к "имени календаря", заданному для этого в настройках адаптера (подчеркивания заменяют пробелы).
 
-Чтобы задать эти классы CSS, вам также необходимо использовать класс CSS, основанный на времени, например, _.icalNormal2.iCal-<calendername>2_:
+- _iCal-<calendername>_: Эту часть HTML с датой и временем использует этот класс.
+- _iCal->calendername2>_: Название события использует этот класс.
+
+Чтобы задать эти CSS-классы, нужно также использовать CSS-класс на основе времени, например _.icalNormal2.iCal-<calendername>2_:
 
 ```
 .icalNormal2.iCal-Google2{
@@ -182,14 +191,16 @@ ioBroker.ical считывает файлы календаря в формате
 }
 ```
 
-#### Пример сгенерированного html
+#### Пример сгенерированного HTML
+
 ```
 <span style="font-weight: bold; color:white"><span class="icalNormal iCal-calendar-today">&#8594; 3.1.2018 2:00</span></span><span style="font-weight: normal; color:white"><span class='icalNormal2 iCal-calendar-today2'> TestEvent</span></span><br/>
 <span style="font-weight: bold; color: red"><span class="icalWarn iCal-calendar-today">1.1.2018  ganzer Tag</span></span><span style="font-weight:normal;color:red"><span class='icalWarn2 iCal-calendar-today2'> Today Event</span></span><br/>
 ```
 
 ## Фильтр
-В параметрах экземпляра можно поддерживать фильтр для каждого календаря, который должен быть списком, разделенным точкой с запятой. Включение параметра `Filter as regular expression` будет интерпретировать фильтр как регулярное выражение. Обновление календаря исключит все события, соответствующие описанию, местоположению или сводке.
+
+В параметрах экземпляра можно задать фильтр для каждого календаря в виде списка, разделенного точками с запятой. Если включить опцию `Filter as regular expression`, фильтр будет интерпретироваться как регулярное выражение. При обновлении календаря будут исключены все события, которые совпадают по описанию, месту проведения или краткому содержанию.
 
 Шаблон поиска:
 
@@ -199,40 +210,58 @@ DESCRIPTION:MyDescription
 LOCATION:MyLocation
 ```
 
-Черный список: если вы хотите исключить все события определенного местоположения, используйте `LOCATION:MyLocation` или просто `MyLocation` или 2 местоположения `LOCATION:MyLocation;LOCATION:SomewhereElse`.
-Белый список: если вы хотите включить события только определенного местоположения, используйте регулярное выражение, например `/^(SUMMARY:.*)\s*(DESCRIPTION:.*)\s*(LOCATION:(?!MyLocation).*)$/` или для 2 местоположений `/^(SUMMARY:.*)\s*(DESCRIPTION:.*)\s*(LOCATION:(?!((MyHomeLocation)|(MyWorkLocation))).*)$/`
+Черный список: Если нужно исключить все события в определенном месте, используйте `LOCATION:MyLocation` или простое `MyLocation` либо 2 места `LOCATION:MyLocation;LOCATION:SomewhereElse`.
+Белый список: Если нужно включить только события в определенном месте, используйте регулярное выражение, например `/^(SUMMARY:.*)\s*(DESCRIPTION:.*)\s*(LOCATION:(?!MyLocation).*)$/`, или для 2 мест `/^(SUMMARY:.*)\s*(DESCRIPTION:.*)\s*(LOCATION:(?!((MyHomeLocation)|(MyWorkLocation))).*)$/`
 
 ## Changelog
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### 1.16.1 (2024-11-01)
-* (jens-maus) fix issue with handling rrule timezones incorrect with latest node-ical (#708).
-* (jens-maus) update node-ical to latest 0.20.1
-* (jens-maus) save cached files to os tmpdir instead.
+### 1.24.0 (2026-12-26)
+* (Schimi1983) The first date of a recurring series is always shown, even if the recurrence rule does not return it
+* (Schimi1983) The adapter runs permanently now (mode `daemon` instead of `schedule`): event states and `data.*` change exactly when an event starts or ends and at midnight
+* (Schimi1983) The calendars are downloaded in a configurable interval instead of at fixed times. The schedule of existing instances is converted automatically during the first start
+* (Schimi1983) Added `control.refresh` to read the calendars immediately and `info.connection`
+* (Schimi1983) States are only written if their value has changed
 
-### 1.16.0 (2024-10-29)
-* (cvoelkel76) add checkbox to allow to exactly match a calender event.
-* (jens-maus) update node-ical to latest 0.20.0
-* (klein0r) Breaking change: Removed trigger state (subscribe is deprecated in js-controller 6.x)
-* (simatec) Responsive design added
+### 1.23.0 (2026-12-26)
+* (GermanBluefox) The adapter was converted to TypeScript. It must be built before it runs, so it can only be installed from npm and no longer directly from GitHub
+* (GermanBluefox) Events that last several days show the number of days (e.g. "+2") on the last days of a month too
+* (GermanBluefox) Locations from Outlook are shown in data.text as text and no longer as "[object Object]"
+* (GermanBluefox) A changed date of a recurring event is no longer mixed up with another changed date of the same series
+* (GermanBluefox) User events with "ical" in the name (e.g. "Medical check") are no longer created again with every start
 
-### 1.15.0 (2024-04-30)
-* (mcm1957) Adapter requires node.js >= 18 and js-controller >= 5 now
-* (mcm1957) Dependencies have been updated
+### 1.22.1 (2026-12-26)
+* (Schimi1983) The start of a recurring series is available again in data.table (`_object.rrule.origOptions.dtstart`), it was missing since the update of node-ical (#869)
+* (Schimi1983) Fixed translations of the remaining time of running events: correct Russian plural forms, Italian/French/Spanish no longer use "left" as a direction, Portuguese texts added
+* (Schimi1983) Fixed Russian texts for "in 3-6 days" (were one day off) and "four weeks left"
+* (Schimi1983) Polish can be selected as language for the HTML output
 
-### 1.14.3 (2024-02-28)
-* (jens-maus) update node-ical to latest 0.18.0
+### 1.22.0 (2026-12-19)
+* (Schimi1983) Calendar links starting with webcal:// (e.g. Apple iCloud) are supported now (#604)
+* (Schimi1983) Events later on the last preview day are recognized now, "later" also works with 0 preview days (#754)
+* (Schimi1983) An HTML page (e.g. a login page) is no longer read as an empty calendar, the cached calendar is used instead and the event states keep their values
+* (Schimi1983) Unreadable calendars and failed writes to configured target states are logged now
+* (Schimi1983) Event titles in data.html are escaped now, so calendar texts cannot inject HTML or scripts into visualizations
+* (Schimi1983) Calendar passwords are no longer readable by other adapters (protectedNative)
+* (GermanBluefox) Fixed 'get state error: Connection is closed' warning on scheduled runs (#630)
+* (copilot) Adapter requires node.js >= 22.19.0 now
+* (GermanBluefox) Updated node-ical from 0.27.3 to 0.27.7 and @iobroker/adapter-core to 3.5.0
 
-### 1.14.2 (2024-01-29)
-* (jens-maus) update node-ical to latest 0.17.2
+### 1.21.2 (2026-10-03)
+* (jens-maus) Change common.role to value for count data points
+* (jens-maus) Remove obsolete json-schema dependency
+* (jens-maus) Convert translations to short i18n format
+* (jens-maus) Bump iobroker/testing to 6.3.0
+* (jens-maus) Update node-ical from 0.27.2 to 0.27.3
 
 ## License
 
 The MIT License (MIT)
 
-Copyright (c) 2014-2024, bluefox <dogafox@gmail.com>
+Copyright (c) 2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
+Copyright (c) 2014-2025, bluefox <dogafox@gmail.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

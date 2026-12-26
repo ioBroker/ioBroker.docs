@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.miele-local/README.md
 title: ioBroker.miele-local
-hash: 7fHZboY52xSHqcGQhiIju+6xSEAXmhbCs1rXXwwvbtQ=
+hash: DFct4ZHSbV9aPGzn1jW2ePflHoxNS44oUeMKUYi+WSk=
 ---
 ![Logo](../../../en/adapterref/iobroker.miele-local/admin/miele-local.png)
 
@@ -54,8 +54,7 @@ Die finale Adresse des Logins beginnt mit `miele://` - ein Formular, das für di
    `redirect?redirect_uri=miele…` oder `miele://oauth2-code/…` beginnt. Klicken Sie mit der rechten Maustaste → **Copy URL**, fügen Sie
    sie in das Feld **miele:// redirect URL** ein und klicken Sie auf **Fetch GroupKey**.
 
-GroupID und GroupKey werden anschließend in der Instanzkonfiguration gespeichert, der Schlüssel verschlüsselt. Dieses Verfahren
-müssen Sie nie wiederholen.
+GroupID und GroupKey werden anschließend in der Instanzkonfiguration gespeichert, wobei der Schlüssel verschlüsselt ist. Normalerweise müssen Sie diesen Vorgang nicht erneut durchführen.
 
 **US-Konten.** Melden Sie sich mit dem Land `us` an. Einen US-REST-Host gibt es nicht, daher liest der Adapter den
 GroupKey aus der Region **EU**. Danach läuft alles wie gewohnt lokal.
@@ -64,9 +63,13 @@ GroupKey aus der Region **EU**. Danach läuft alles wie gewohnt lokal.
 zwischen zwei Domains und verliert seine Sitzung, wenn ein Werbeblocker oder ein strikter Schutz vor Drittanbieter-Cookies eingreift.
 Öffnen Sie die Anmeldeseite in einem privaten Fenster ohne Erweiterungen.
 
-**Umzug auf ein anderes System.** GroupID und GroupKey ändern sich nie. Ein Backup der ioBroker-
-Konfiguration (z. B. mit BackItUp) übernimmt sie; auf einem neuen System dauert die Anmeldung erneut zwei
-Minuten. Die Admin-Seite zeigt den Schlüssel nur als Platzhalter an.
+**Umzug auf ein anderes System.** GroupID und GroupKey bleiben normalerweise gleich. Sie können sich ändern, wenn die Geräte in der Miele-App erneut eingerichtet werden; in diesem Fall wiederholen Sie die Anmeldung. Eine Sicherung der ioBroker-Konfiguration (z. B. mit BackItUp) übernimmt beide Werte. Auf einem neuen System dauert die Wiederholung der Anmeldung etwa zwei Minuten. Die Admin-Seite zeigt den Schlüssel nur als Platzhalter an.
+
+**Geräte werden gefunden, aber abgelehnt?** Das Protokoll nennt für jede Adresse den HTTP-Statuscode. **404** bedeutet in der Regel, dass das Gerät den Haushalt laut Einstellungen nicht kennt - es gehört zu einem anderen Miele-Konto oder einem anderen Haushalt. **403** bedeutet, dass der Haushalt zwar stimmt, der Schlüssel jedoch nicht. In beiden Fällen prüfen Sie in der Miele-App, zu welchem Konto das Gerät gehört, und melden sich dann mit genau diesem Konto erneut an. Eine Anfrage ohne Signatur, etwa mit `curl`, wird von den Modulen immer mit 404 beantwortet; das sagt nichts über den Fehler aus.
+
+**Die Anmeldung meldet, dass kein Haushalt passt?** Der Adapter fragt bei beiden Miele-Servern alle Haushalte Ihres Kontos ab und vergleicht sie mit dem, was die Geräte in Ihrem Netzwerk ankündigen. Passt keiner, gibt Miele für dieses Konto den Schlüssel Ihrer Geräte nicht heraus. Melden Sie sich mit Ihrem anderen Miele-Konto an, falls Sie eines haben. Andernfalls richten Sie die Geräte in der Miele-App erneut ein und wiederholen die Anmeldung.
+
+**403, obwohl Sie sich erneut angemeldet haben?** Die interne Uhr des WLAN-Moduls könnte falsch eingestellt sein (dies wurde in einem anderen Projekt berichtet und von uns nicht überprüft). Trennen Sie das Gerät eine Minute lang von der Stromversorgung und warten Sie danach einige Minuten.
 
 ## Was Sie erhalten
 
@@ -160,16 +163,16 @@ Jedes abgeschlossene Programm wird mit Dauer, Programm, Energie und Wasser erfas
 
 ## Einstellungen
 
-| Tab                 | Inhalt                                                                                                      |
-| ------------------- | ----------------------------------------------------------------------------------------------------------- |
-| **Login**           | Land, der geführte Login, die erfasste Adresse                                                              |
-| **Geräte**          | mDNS-Erkennung, der Fallback-IP-Scan, manuelle IP-Adressen                                                  |
-| **Abfrage & Werte** | Abfrageintervalle, deutsche Zustandsnamen, sekundengenaue Zeiten, EcoFeedback, Energiezähler, Geräteinterna |
-| **Push & Ports**    | der optionale Echtzeitkanal und sein eingehender Port, der optionale Zeitserver                             |
-| **Steuerung**       | der Schalter, der die schreibbaren Datenpunkte erzeugt                                                      |
-| **Geschichte**      | Aufzeichnung abgeschlossener Programme, Ringpuffer, Aufbewahrung, History-Adapter                           |
-| **Diagnose**        | alles zur Fehlersuche und Feldzuordnung - standardmäßig deaktiviert                                         |
-| **Erweitert**       | GroupID und GroupKey manuell                                                                                |
+| Tab                 | Inhalt                                                                                                               |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **Login**           | Land, der geführte Login, die erfasste Adresse                                                                       |
+| **Geräte**          | mDNS-Erkennung, der Fallback-IP-Scan, manuelle IP-Adressen                                                           |
+| **Abfrage & Werte** | Abfrageintervalle, deutsche Zustandsnamen, sekundengenaue Zeiten, EcoFeedback, Energiezähler, Geräteinterna          |
+| **Push & Ports**    | der optionale Echtzeitkanal und sein eingehender Port, der optionale Zeitserver                                      |
+| **Steuerung**       | der Schalter, der die schreibbaren Datenpunkte erzeugt                                                               |
+| **Geschichte**      | Aufzeichnung abgeschlossener Programme, Ringpuffer, Aufbewahrungsdauer, History-Adapter (history, influxdb oder sql) |
+| **Diagnose**        | alles zur Fehlersuche und Feldzuordnung - standardmäßig deaktiviert                                                  |
+| **Erweitert**       | GroupID und GroupKey manuell                                                                                         |
 
 Jedes Feld hat seine Erklärung direkt darunter in der Admin-Oberfläche; diese Seite wiederholt sie nicht.
 
@@ -303,6 +306,15 @@ Die Übersetzungen der Status-, Phasen- und Programmnamen in `lib/werte_ha.js` (
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.7.6 (2026-12-24)
+- (SmarthomeElektroniker) When an appliance refuses the request, the log now names the cause and what to do instead of just "No Miele devices found": **HTTP 404** usually means that the appliance does not know the GroupID from the settings, **HTTP 403** that the GroupKey does not match (issue #36). Thanks to woupi
+- (SmarthomeElektroniker) Login: the adapter asks both Miele servers for all households of the account and takes the one your appliances announce in the network. Until now it was always the first one. If none matches, the result says so and what to do; a stored key that fits is not overwritten then (issue #36). Thanks to woupi
+- (SmarthomeElektroniker) History: energy, water and duration per programme can also be written to **influxdb** or **sql**. If the chosen instance does not exist, the default history of the system is used; if it is not running or rejects the value, the log says so. An existing setting stays as it is. Thanks to deta
+- (SmarthomeElektroniker) Washing machine: programme 123 is now "Dark jeans" (was "Denim"), as in the Miele cloud. Thanks to deta and KPIotr89
+- (SmarthomeElektroniker) History: if the next programme started shortly after the end of the previous one, the first one was missing from the history. Thanks to Merlin123 for the log
+- (SmarthomeElektroniker) History: energy and water of the previous programme are no longer attributed to the next one. If the flow field reports 0 although the counter of the appliance has moved on, the counter is used
+- (SmarthomeElektroniker) More robust: an error in one poll no longer stops the polling loop, eco queries never run twice at the same time, and empty eco states with settings of your own (e.g. recording) are no longer deleted
+
 ### 0.7.5 (2026-12-19)
 - (SmarthomeElektroniker) Appliance type names fixed: the table behind the object name was shifted from type 16 on. Type 27 is the induction hob (it was named "microwave", e.g. KMDA7876), 18 the cooker hood, 19-21 the fridges/freezers, 23 the robot vacuum, 25 the warming drawer, 67 the dialog oven; types 3-9, 14, 31-34, 45, 68, 73 and 74 now have a name too. Hobs (14, 27, 74) no longer get power, start/stop or light buttons on the device card, and commands written to `control.*` of a hob are refused (issue #35). Thanks to LeideX
 
@@ -317,75 +329,6 @@ Die Übersetzungen der Status-, Phasen- und Programmnamen in `lib/werte_ha.js` (
 
 ### 0.7.2 (2026-12-04)
 - (GermanBluefox) The TCP ports of the push listener (`pushPort`, only with push enabled) and of the Miele time server (`timeServerPort`/`timeServerBind`, only when it is enabled) are reported to js-controller 8 once they listen (`common.declareUsedResources`). js-controller lists them per host and warns when a port is used twice; older js-controller versions are not affected
-
-### 0.7.1 (2026-12-04)
-- (SmarthomeElektroniker) Remaining time that stands still is now estimated: some appliances (e.g. the tumble dryer TE100CWP) report the remaining time in `/State` only at the start of the programme and never count it down. If the first values of a running programme (elapsed time 0) stay unchanged for at least 3 minutes and two further polls, the adapter counts down by the clock (never below 0, paused during a pause, the appliance's own values win as soon as they change). Elapsed time, end time and progress follow; the new state `state.remainingEstimated` and a "≈" line on the device card show that the values are estimated. Thanks to Merlin123 for the field report and the debug log
-- (SmarthomeElektroniker) `info.localControl` is `no` instead of `unknown` when the leaf scan has completed and not a single address answered, even if `xkmType` is empty (such a module does not speak DOP2). Thanks to Merlin123
-
-### 0.7.0 (2026-12-03)
-- (SmarthomeElektroniker) Control: on **HTTP 404** the comment `c` of a rejected command now states clearly that the module offers no local DOP2 control (read-only, EK057 class) instead of the misleading „is MobileStart enabled?“ question. Other HTTP errors keep the MobileStart hint. Thanks to gr2m for the detailed field report (Issue #25)
-- (SmarthomeElektroniker) New state `info.localControl`, derived from `xkmType`: `no` for the read-only EK057 class, `yes` for the EK057S class (DOP2 and commands accepted), `unknown` otherwise — so you can see at a glance whether your appliance is locally controllable
-- (SmarthomeElektroniker) **Privacy fix** in the anonymised leaf scan (`scanJsonAnonym`): the BSSID of the access point in leaf `14/1568` (field 14) is now masked reliably — even a purely numeric BSSID that the MAC detection does not recognise. The radio diagnostics (frequency, channel, RSSI) stay visible (Issue #25)
-- (SmarthomeElektroniker) Leaf scan no longer hangs: if a scan started while an EK057S appliance was off, the wake check answered 500 repeatedly and the scan stopped counting forever. A status change now re-enables the wake check. Status 12 (service / empty water tank, e.g. DGC 7880 X) is scanned instead of blocking the scan (Issue #25)
-- (SmarthomeElektroniker) `DishWasherProgramId` 217 is „Normal“ (G7766, Issue #25)
-- (SmarthomeElektroniker) **Privacy fix** in the debug log: some appliances (e.g. the tumble dryer TE100CWP) append the full serial number to `TechType`; the short appliance label in log lines (model + last four digits) printed it anyway. The model name is now cut off before the number. Thanks to Merlin123 for the field report
-- (SmarthomeElektroniker) More diagnostics at log level debug: the raw `/State` answer (without `ExtendedState`) whenever it changes, the HTTP status of DOP2 leaf `2/256` (live remaining/elapsed time) whenever it changes, and the reason whenever the leaf scan starts waiting (during a programme it only asks after 10 minutes without a status change, then at most once a minute). This helps to find out why remaining time and progress stand still on some appliances (forum report by Merlin123)
-- (SmarthomeElektroniker) README: note for US accounts (log in with country `us`, GroupKey read from region EU, no US REST host) and a table of known appliances by XKM type (EK057 read-only vs. EK057S full DOP2 control)
-
-### 0.6.1 (2026-11-24)
-- (SmarthomeElektroniker) `state.mobileStart` read the wrong element of `RemoteEnable`. The appliance reports `[remote control, SmartGrid, MobileStart]` in the same order as the Miele cloud (`fullRemoteControl`, `smartGrid`, `mobileStart`); until now the second element (SmartGrid) was shown as MobileStart, so MobileStart stayed `false` and washing machines with SmartGrid enabled showed it as `true`. New states `state.fullRemoteControl` (all appliances) and `state.smartGrid` (washing machines, dryers, washer-dryers). Thanks to Reinfelderjung for the precise report with raw values
-- (SmarthomeElektroniker) German: washing machine programme 50 (`dark_garments`) is now „Dunkles“ (was „Dunkles/Jeans“, which is programme 10048 `dark_jeans`), as shown on a WCR860. **Visible change:** the German `state.programText` changes accordingly
-- (SmarthomeElektroniker) Polish: „Expres 20“ (washing machine) and „Expres“ (tumble dryer) with one s, the spelling of the newer appliances (control panels WWF 664 and TWF 760 WP). Thanks to @KPIotr89 for the feedback
-- (SmarthomeElektroniker) Polling: right after switching on (status 2 "On") an appliance is polled at the active interval for 5 minutes. Directly after switching on, `/State` still reports programme 0; status 3 "Programmed" with the selected programme only follows later (WCR860: at the next poll). At the idle interval (2 min) that next poll could come after the appliance had already been switched off again, so the selected programme never showed up
-
-### 0.6.0 (2026-11-19)
-- (SmarthomeElektroniker) DOP2 parser reads type 33 (list of structures, AStruct). Until now a leaf containing it (e.g. `2/1585`, `2/17`, `2/131`) failed completely with "Unknown DOP2 field type 33".
-- (SmarthomeElektroniker) The device context `2/1585` (and `2/391` as fallback) is queried independently of the washing-machine leaf `2/6195`. Values of the appliance's own EcoFeedback (fields 6.3–6.6, 6.29, 6.31) honour the unit type (121/46 = Wh, 45 = kWh, 44 = l) and are only created if the appliance keeps them; TwinDos/AutoDos containers (6.7) appear as JSON. Appliances without `2/6195` (dishwasher) get energy and water per programme from the difference of the lifetime counters 6.5/6.6. The "last programme" values no longer replace `eco.*` while a programme runs.
-- (SmarthomeElektroniker) Leaf scan: answers that cannot be decoded count as answered (status 200, error text and raw bytes kept separately), so the scan always completes. New `collection.scanJsonAnonym` without serial number, module number, MAC, IP and Wi-Fi name, for sharing.
-- (SmarthomeElektroniker) Leaf scan is now slow and gentle: each appliance has its own independent pace, at most one request every 25 s per appliance and never two at once to the same appliance - a hanging appliance no longer holds up the others; the scan gives way while the regular polling of that appliance is running (during a programme at most one per minute per appliance, where a 500 never counts), back-off of 5 → 30 min after connection errors. Rejections (404/500) only become final after two answers at least 6 h apart while the module is proven awake; 500s from old scans are asked again. `14/1565` is masked in `scanJsonAnonym`.
-- (SmarthomeElektroniker) `/State.ExtendedState` is logged (debug) and kept as raw hex in `collection.extendedState`, for diagnostics only.
-- (SmarthomeElektroniker) Names according to the measurements of 13.11.2026 (object IDs unchanged): `eco.energy`/`eco.energyWh` "Heating energy (setpoint at 230 V)", `detail.process.heatingEnergy`/`heatingTime` "(setpoint)", field 16 `energyConsumed` "Drive energy" in Wh (final value kept after the programme), field 4 "Elapsed time".
-- (SmarthomeElektroniker) Debug log: one line per appliance for 2/6195, 2/1585, 2/391 and ExtendedState, without the full serial number.
-- (SmarthomeElektroniker) Debug log: no more "final phase" / "final reading attempt" lines for appliances that have rejected the eco leaf and both context leaves - nothing was queried there anyway.
-- (KPIotr89) New option **Language of the text states** (Polling & values): `statusText`, `programText`, `programPhaseText`, `programTypeText`, `dryingStepText` and the value lists of the raw states in any of the eleven admin languages. Default unchanged (German or English, following "State names in German"); missing translations fall back to English. Polish programme names for washing machines and tumble dryers, word for word from Miele's Polish operating instructions, also on the device manager cards. Thanks to @KPIotr89 for the contribution (PR #23)
-
-### 0.5.2 (2026-11-12)
-- (SmarthomeElektroniker) Fix: a card could show "not connected" and still offer the On button (or the light). After a stop or restart of the adapter the `control.can*` states kept their last value, and appliances not found at start kept them as well. Now the adapter clears them on stop and for every appliance not found at start; an appliance that is not reachable or reports status 255 ("not connected") gets no button at all
-- (SmarthomeElektroniker) The light button now also follows two read-only states, `control.canLightOn` and `control.canLightOff` (exactly one is true while the appliance is reachable). The card looks as before
-- (SmarthomeElektroniker) German texts: `fan_plus` is now „Heißluft plus“ (was „Umluft“, also in the combined modes with moisture plus and microwave), `eco_fan_heat` „Eco-Heißluft“, programme `automatic` „Automatik“ (was „Automatic“), drying steps 4–7 corrected (they had wrong names) to „Handbügelfeucht 1/2“, „Maschinenbügelfeucht“, „Glätten“. **Visible change:** the German `state.programText` and `state.dryingStepText` change accordingly - scripts that compare against the old German text must be adjusted
-- (SmarthomeElektroniker) French: the Off button reads „Éteindre“ (was „Arrêt“) and On „Allumer“, so Off and Stop („Arrêter“) are clearly distinguishable
-
-### 0.5.1 (2026-11-12)
-- (SmarthomeElektroniker) Device manager cards show status, programme, phase, programme type and drying step in the system language of ioBroker, in all eleven admin languages. Until now the card showed the `…Text` states, which the adapter writes only in German or English. The card now uses the raw values (`state.status`, `programId`, `programPhase`, `programType`, `dryingStep`) with a value table in the system language; the `…Text` states are unchanged, scripts that compare against them keep working
-- (SmarthomeElektroniker) Translations: the community translations of the Home Assistant Miele integration, own translations where a language is missing there (Ukrainian, Polish, large parts of Russian and Dutch, status 144/145) and a few corrections. Programme names only from Home Assistant, otherwise English - nothing guessed
-- (SmarthomeElektroniker) Descriptions of `control.can*` and `state.progress` in all eleven languages
-
-### 0.5.0 (2026-11-12)
-- (SmarthomeElektroniker) Device manager support (`@iobroker/dm-utils`, issue #22, suggested by mcm1957): one card per appliance for the running operation. The header shows name and model, the serial number appears once below it. Status, programme, phase, start time, remaining time and estimated end (large), plus a progress bar; empty values are hidden instead of showing as blank lines. Fault, door open, notices on the appliance display and a locked remote start (MobileStart) are shown as coloured lines while they are active. Expanding the card shows further values (temperatures, elapsed time, spin speed, light, MobileStart, EcoFeedback, operating hours). Deliberately no configuration actions on the cards
-- (SmarthomeElektroniker) With device control enabled the card shows only the commands that make sense right now and that the appliance supports: off → On; ready/programmed → Start, Off; running → Pause, Stop; paused → Start, Stop; end/fault → Off. Start only with MobileStart, Pause only on washing machines and dryers, no switching of fridges and hobs. The buttons follow the state live; every command except the light asks for confirmation and writes the existing `control.*` states
-- (SmarthomeElektroniker) The light is a single toggle button: symbol, label and tooltip show the current state, a click switches to the opposite, without confirmation. The percentage sits right next to the progress bar
-- (SmarthomeElektroniker) Fix: manual inputs, the scan switch and the fine recording of the data collection (`collection.*`) had no effect since the channel was renamed from `sammlung` in 0.3.38
-- (SmarthomeElektroniker) New states `control.canPowerOn`, `canPowerOff`, `canStart`, `canPause`, `canStop` (read only, also usable in VIS) and `state.progress` (programme progress in %)
-
-### 0.4.3 (2026-11-10)
-- (SmarthomeElektroniker) `control.powerOn`/`powerOff` now switch like the Miele app: DOP2 leaf `2/1586` (appliance state 4 = on, 1 = off), on HTTP 500 wake-up with `{"DeviceAction":2}` and retry (at most two rounds), the previous UserRequest `2/1583` only as fallback; coffee machines with protocol version 2 via Dop1 object 1101. The effect is checked by reading the status again, failures are explained by HTTP status (403/404/500), RemoteEnable is only logged, every step is in the debug log
-
-### 0.4.2
-- (SmarthomeElektroniker) Maintenance: trimmed the version news in `io-package.json` (repository checker W1032/W2004), no functional change
-
-### 0.4.1
-- (SmarthomeElektroniker) New option **Keep the appliance clock on local time** (Push & ports, off by default): checks `Settings/TimeSync` at start and every hour and sets the appliance clock to the local time of ioBroker if it differs by more than 2 minutes. Only the `DateTime` field is written. States `info.timeSync.lastSet` and `info.timeSync.lastDeviation` per appliance
-
-### 0.4.0
-- (SmarthomeElektroniker) New optional **Miele time server** (Push & ports, off by default): answers the appliances' HTTP time request `GET http://ntp.mcs2.miele.com/V2/NTP/` with `{"time":<Unix seconds>}`, so appliances without internet keep the right time. The appliances must be redirected to it (destination NAT on the router or a DNS rewrite) - see "Time server for the appliances". Answered requests are counted under `info.timeServer.*`, per sender under `info.timeServer.clients.*`
-- (SmarthomeElektroniker) Leaf table: `DateTimeInfo` is attribute 122 in unit 14 (`14/122`), not `2/122`
-
-### 0.3.47
-- (SmarthomeElektroniker) A command under `control.*` that cannot be executed (control disabled, appliance not connected, HTTP error, connection error) is now acknowledged (`val=false`, `ack=true`) with the reason in the state comment `c` and a matching quality `q`. Until now it stayed unacknowledged - one `control.powerOn` stood there for 52 days
-- (SmarthomeElektroniker) Unacknowledged commands left over from before a restart are closed on start and are **not** sent to the appliance
-- (SmarthomeElektroniker) `remainingMinutes`/`remainingHHMM` are 0 while the appliance is off, finished or not connected (status 1/7/255), and no end time is calculated. A G5840 reported a remaining time of 0:01 while switched off
-- (SmarthomeElektroniker) A lost connection to an appliance and its return are logged once at info level (until now only at debug)
-- (SmarthomeElektroniker) The IP fallback search ("Search the subnet for the new IP if a device drops out") also runs in the background when mDNS discovery is off - exactly the Docker bridge setup it is meant for. It only probes appliances that currently fail, and searches every /24 network that has a missing appliance, not only the network of the first configured IP
 
 ## License
 

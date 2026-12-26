@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.faikout/docs/en/datapoints.md
 title: Точки данных
-hash: 1IzuNWaMrgPJRYMj+XrxO/oQ471HfVW28DT/zfz118s=
+hash: Jk48tNcgMiA/LkKeIoutfAPRt4V6jGF2dE80lWU4Fpc=
 ---
 # Точки данных
 
@@ -52,7 +52,7 @@ Present when: модуль передаёт это значение хотя б�
 
 ## Измеренные значения (`status`)
 
-Present when: модуль передаёт это значение хотя бы один раз. `comp` и `fanfreq` по умолчанию в Гц, а в rpm при настройках модуля `ha.comprpm` / `ha.fanrpm`; единица объекта следует за ними.
+Присутствует, если модуль сообщает это значение хотя бы один раз. `comp` и `fanfreq` по умолчанию указаны в Гц, а при настройках модуля `ha.comprpm` / `ha.fanrpm` - в об/мин; единица измерения объекта соответствует этому. Новые версии прошивки сообщают `compfreq` вместо `comp`; в этом случае адаптер поддерживает `comp` в актуальном состоянии на основе этого значения (в Гц на новых устройствах).
 
 | Точка данных                  | Значение                                                         | Тип        | Единица | Доступ |
 | ----------------------------- | ---------------------------------------------------------------- | ---------- | ------- | ------ |
@@ -65,6 +65,7 @@ Present when: модуль передаёт это значение хотя б�
 | `<device>.status.hum`         | Влажность воздуха в помещении                                    | число      | %       | Р      |
 | `<device>.status.actarget`    | Установка блока                                                  | число      | °С      | Р      |
 | `<device>.status.comp`        | Скорость компрессора                                             | число      | Гц      | Р      |
+| `<device>.status.compfreq`    | Скорость компрессора (как сообщено)                              | число      | Гц      | Р      |
 | `<device>.status.fanfreq`     | скорость вентилятора                                             | число      | Гц      | Р      |
 | `<device>.status.fanrpm`      | скорость вентилятора                                             | число      | об/мин  | Р      |
 | `<device>.status.anglev`      | Угол жалюзи                                                      | число      | °       | Р      |
@@ -328,15 +329,15 @@ Present when: защита включена (вкладка «Guards») и дл�
 | `outdoorUnits.<unit>.demand`                         | Ограничение нагрузки группы (одинаковое значение для всех внутренних блоков) | число      | %       | Р      |
 | `outdoorUnits.<unit>.demandReason`                   | Ограничение нагрузки группы: как формируется значение                        | нить       |         | Р      |
 | `outdoorUnits.<unit>.leader`                         | Внутренний блок, который определяет значение группы                          | нить       |         | Р      |
-| `outdoorUnits.<unit>.defrost.active`                 | Сейчас идёт размораживание                                                   | логический |         | Р      |
-| `outdoorUnits.<unit>.defrost.lastStart`              | Последнее размораживание: начало                                             | число      |         | Р      |
-| `outdoorUnits.<unit>.defrost.lastDuration`           | Последнее размораживание: продолжительность                                  | число      | мин     | Р      |
-| `outdoorUnits.<unit>.defrost.lastOutsideTemperature` | Последнее размораживание: наружная температура                               | число      | °С      | Р      |
-| `outdoorUnits.<unit>.defrost.lastInterval`           | Последнее размораживание: время нагрева с предыдущего                        | число      | мин     | Р      |
-| `outdoorUnits.<unit>.defrost.lastEnergy`             | Последнее размораживание: электроэнергия                                     | число      | кВтч    | Р      |
-| `outdoorUnits.<unit>.defrost.countToday`             | Циклов размораживания сегодня                                                | число      |         | Р      |
-| `outdoorUnits.<unit>.defrost.countYesterday`         | Циклов размораживания вчера                                                  | число      |         | Р      |
-| `outdoorUnits.<unit>.defrost.durationToday`          | Время размораживания сегодня                                                 | число      | мин     | Р      |
-| `outdoorUnits.<unit>.defrost.durationYesterday`      | Время размораживания вчера                                                   | число      | мин     | Р      |
-| `outdoorUnits.<unit>.defrost.source`                 | Определение размораживания (прошивка или оценка)                             | нить       |         | Р      |
-| `outdoorUnits.<unit>.defrost.listJson`               | Циклы последних размораживаний (JSON)                                        | нить       |         | Р      |
+| `outdoorUnits.<unit>.defrost.active`                 | Идёт разморозка                                                              | логический |         | Р      |
+| `outdoorUnits.<unit>.defrost.lastStart`              | Последняя разморозка: начало                                                 | число      |         | Р      |
+| `outdoorUnits.<unit>.defrost.lastDuration`           | Последняя разморозка: длительность                                           | число      | мин     | Р      |
+| `outdoorUnits.<unit>.defrost.lastOutsideTemperature` | Последняя разморозка: наружная температура                                   | число      | °С      | Р      |
+| `outdoorUnits.<unit>.defrost.lastInterval`           | Последняя разморозка: время обогрева с предыдущей                            | число      | мин     | Р      |
+| `outdoorUnits.<unit>.defrost.lastEnergy`             | Последняя разморозка: электроэнергия                                         | число      | кВтч    | Р      |
+| `outdoorUnits.<unit>.defrost.countToday`             | Циклы разморозки сегодня                                                     | число      |         | Р      |
+| `outdoorUnits.<unit>.defrost.countYesterday`         | Циклы разморозки вчера                                                       | число      |         | Р      |
+| `outdoorUnits.<unit>.defrost.durationToday`          | Время разморозки сегодня                                                     | число      | мин     | Р      |
+| `outdoorUnits.<unit>.defrost.durationYesterday`      | Время разморозки вчера                                                       | число      | мин     | Р      |
+| `outdoorUnits.<unit>.defrost.source`                 | Определение разморозки (прошивка или оценка)                                 | нить       |         | Р      |
+| `outdoorUnits.<unit>.defrost.listJson`               | Последние циклы разморозки (JSON)                                            | нить       |         | Р      |

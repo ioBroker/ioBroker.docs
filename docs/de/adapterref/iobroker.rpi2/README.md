@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.rpi2/README.md
 title: ioBroker.rpi2
-hash: 9K2LVyeyp4uz0ZVNLAlW2Tf5Yv2coJlhcp3DQdp4uqc=
+hash: 52j3pVfR87WN7H6cT+uZ0Y45+X/duYCzqPX6ToWpOEE=
 ---
 # ioBroker.rpi2
 
@@ -12,10 +12,10 @@ hash: 9K2LVyeyp4uz0ZVNLAlW2Tf5Yv2coJlhcp3DQdp4uqc=
 ![node-lts](https://img.shields.io/node/v-lts/iobroker.rpi2?style=flat-square)
 ![Libraries.io-Abhängigkeitsstatus für die neueste Version](https://img.shields.io/librariesio/release/npm/iobroker.rpi2?label=npm%20dependencies&style=flat-square)
 ![GitHub](https://img.shields.io/github/license/iobroker-community-adapters/iobroker.rpi2?style=flat-square)
-![GitHub-Repository-Größe](https://img.shields.io/github/repo-size/iobroker-community-adapters/iobroker.rpi2?logo=github&style=flat-square)
+![GitHub repo size](https://img.shields.io/github/repo-size/iobroker-community-adapters/iobroker.rpi2?logo=github&style=flat-square)
 ![GitHub-Commit-Aktivität](https://img.shields.io/github/commit-activity/m/iobroker-community-adapters/iobroker.rpi2?logo=github&style=flat-square)
-![Letzter Commit auf GitHub](https://img.shields.io/github/last-commit/iobroker-community-adapters/iobroker.rpi2?logo=github&style=flat-square)
-![GitHub-Probleme](https://img.shields.io/github/issues/iobroker-community-adapters/iobroker.rpi2?logo=github&style=flat-square)
+![GitHub last commit](https://img.shields.io/github/last-commit/iobroker-community-adapters/iobroker.rpi2?logo=github&style=flat-square)
+![GitHub-Issues](https://img.shields.io/github/issues/iobroker-community-adapters/iobroker.rpi2?logo=github&style=flat-square)
 ![GitHub-Workflow-Status](https://img.shields.io/github/actions/workflow/status/iobroker-community-adapters/iobroker.rpi2/test-and-release.yml?branch=master&logo=github&style=flat-square)
 ![Beta](https://img.shields.io/npm/v/iobroker.rpi2.svg?color=red&label=beta)
 ![Stabil](https://iobroker.live/badges/rpi2-stable.svg)
@@ -54,7 +54,10 @@ sudo apt install -y pkg-config
 
 ### Scheibentemperatur
 
-Sie können die Temperaturen von NVMe- und SATA/USB-Laufwerken ablesen (`temperature.disk_temp` (Aktivieren Sie _die Temperaturanzeige_ in den Instanzeinstellungen). Der Adapter meldet das erste Laufwerk mit einer Temperaturangabe und prüft, ob eine Temperaturangabe vorliegt. `/dev/nvme0` Zu `/dev/nvme9` zuerst, dann `/dev/sda` Zu `/dev/sdz` Dazu müssen Sie Folgendes installieren: `smartmontools` Paket und erlauben Sie die `iobroker` Benutzer ausführen `smartctl` als Root:
+Sie können die Temperaturen von NVMe- und SATA/USB-Laufwerken auslesen (`temperature.disk_temp`). Aktivieren Sie _Temperatur_ sowie zusätzlich _Festplattentemperatur_ in den Instanzeinstellungen.
+_Festplattentemperatur_ ist standardmäßig deaktiviert; `smartctl` wird nur aufgerufen, wenn diese Option aktiviert ist.
+Der Adapter meldet das erste Laufwerk, das eine Temperatur liefert. Dabei wird zuerst `/dev/nvme0` bis `/dev/nvme9` geprüft, danach `/dev/sda` bis `/dev/sdz`.
+Dazu müssen Sie das Paket `smartmontools` installieren und dem Benutzer `iobroker` erlauben, `smartctl` als root auszuführen.
 
 ```bash
 sudo apt install smartmontools
@@ -71,6 +74,12 @@ iobroker ALL=(root) NOPASSWD: SMARTCTL
 ```
 
 Die Regel erlaubt lediglich das Auslesen der Werte dieser Laufwerke, nicht aber das Ändern von Laufwerkseinstellungen. `!syslog` Und `!pam_session` Halten Sie die regulären Messwerte aus dem Systemprotokoll heraus. Einige USB-SATA-Adapter leiten die SMART-Daten nicht weiter. Um dies zu überprüfen, führen Sie folgenden Befehl aus: `sudo -u iobroker sudo -n smartctl -A /dev/sda` und suchen Sie nach `Temperature_Celsius` oder `Temperature:` in der Ausgabe.
+
+### Unterspannung und Throttling
+
+Wenn _Raspberry_ in den Instanzeinstellungen aktiviert ist, liest der Adapter `vcgencmd get_throttled` aus und protokolliert bei Unterspannung oder einer gedrosselten CPU eine Warnung (einmal pro Start des Adapters).
+Die Zustände `under_voltage`, `frequency_capped`, `throttled` und `soft_temp_limit` unterhalb von `rpi2.0.raspberry` zeigen den aktuellen Status an, `..._occurred` ob dies seit dem letzten Systemstart aufgetreten ist.
+Falls `vcgencmd` fehlschlägt, fügen Sie den Benutzer der Gruppe `video` hinzu: `sudo usermod -aG video iobroker`, und starten Sie anschließend ioBroker neu.
 
 ## GPIOs
 
@@ -152,6 +161,14 @@ Ohne den Kernel-Treiber greift der Adapter auf node-dht-sensor zurück. Dies fun
 	PLACEHOLDER for the next version:
 	### **WORK IN PROGRESS**
 -->
+### 5.1.0 (2026-12-26)
+
+- (GermanBluefox) **BREAKING**: The disk temperature has its own option *Disk temperature*, which is off by default. If you use `temperature.disk_temp`, enable the option after the update, otherwise the state is deleted (#479).
+- (ThomasPohl) **NEW**: Under-voltage and a throttled CPU are detected (states below `raspberry` and a warning in the log).
+- (Garfonso/Claude) **FIXED**: An input state is set from the level the GPIO has when a change is reported, not from the direction of the change. If a change is lost, the state is corrected with the next one instead of staying wrong.
+- (ThomasPohl) Added help texts to the monitoring options in the instance settings.
+- (Garfonso) Dependencies have been updated.
+
 ### 5.0.0 (2026-11-11)
 - (Garfonso/Claude) **BREAKING**: *Pull Up* and *Pull Down* switch on the internal pull resistors of inputs (#31). Before, *Pull Up* only inverted the value; it still does. If you used *Pull Up* just to invert an input that is switched to 3.3 V, the input now stays high: untick *Pull Up* and tick *Invert* instead. Also check inputs with *Pull Up* and an external pull-down resistor.
 - (Garfonso/Claude) **BREAKING**: Inputs are debounced by the kernel. A change is reported once the input has been stable for the debounce time, instead of right away followed by a pause. Changes therefore arrive later by that time, and pulses shorter than the debounce time (e.g. from S0 or reed contact meters) are ignored - lower the debounce time below the shortest pulse. In return a short glitch no longer leaves the state wrong.
@@ -187,10 +204,6 @@ Ohne den Kernel-Treiber greift der Adapter auf node-dht-sensor zurück. Dies fun
 ### 3.0.1 (2025-11-28)
 * (@klein0r) Updated logo, workflows and documentation
 * (@klein0r) admin 7.6.17 and js-controller 6.0.11 (or later) are required
-
-### 3.0.0 (2025-11-28)
-* (@klein0r) NodeJS 20.x (or newer) is required
-* (@klein0r) Updated opengpio to v2 (works on Debian trixie)
 
 ## License
 MIT License

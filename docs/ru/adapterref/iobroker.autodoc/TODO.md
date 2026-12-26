@@ -4,13 +4,13 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.autodoc/TODO.md
 title: AutoDoc - TODO
-hash: iKKp6TSp4VsMJ7/L+4U29AS2SogpRETm6mnWidXT8AU=
+hash: JDHwwW2uLFrTDkdNiTHD3S6rddcRPcW1GHUjyu/jf8U=
 ---
 # AutoDoc - TODO
 
 Рабочий список: **открытое сверху**, выполненное только в виде краткого обзора. **Причины** и архитектура: [PLAN.md](/#/docs/adapterref/iobroker.autodoc/PLAN.md). **Changelog для пользователей:** [README.md](/#/adapters/autodoc). **Детали релиза и checker:** [CONTRIBUTING.md](/#/docs/adapterref/iobroker.autodoc/CONTRIBUTING.md).
 
-Состояние на **2026-11-30**, npm по-прежнему ** `0.9.48` **. Проверенное состояние продукта ** `e52cae1` ** (UI экземпляров 1–9, оценка настройки, фразы сканирования, опциональные заметки ИИ) - **готово для `main` ** (fast-forward после зелёного CI). Слияние и ** `npm run release` ** остаются отдельными шагами.
+Стенд **2026-12-23**, npm ** `0.10.0` ** (`main` ** `518d4f5` **, Provenance через CI). Следующие контрольные точки проверки (**E1144**, **W0069**) включить в следующий **релиз npm**, отдельный релиз только ради них не выпускать.
 
 | Датей                                                                      | Ролле                                            |
 | -------------------------------------------------------------------------- | ------------------------------------------------ |
@@ -37,23 +37,24 @@ hash: iKKp6TSp4VsMJ7/L+4U29AS2SogpRETm6mnWidXT8AU=
 
 ## 1. Открыто - обзор
 
-| Тема                                               | Статус                                                             | Где                                                                                                       |
-| -------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| **npm** `iobroker.autodoc` **0.9.48** + Provenance | ✅                                                                  | Чек-лист релиза CONTRIBUTING                                                                              |
-| Список **latest** (`sources-dist.json`)            | ✅ Запись ** `autodoc` ** есть                                        | без воспроизведения W4001                                                                                 |
-| Список **stable**                                  | ⬜ отложено (слишком мало тестировщиков)                            | [#74](https://github.com/crunchip77/ioBroker.autodoc/issues/74) - **не** закрывать вручную                |
-| **Бот checker**                                    | 🟡 Повторная проверка **2026-11-30**; открыты только W5042 + S4047 | [#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65) - **не** закрывать                        |
-| ** `pull_request_target` **                          | ✅ Workflow `pull_request`                                          | [#66](https://github.com/crunchip77/ioBroker.autodoc/issues/66)                                           |
-| **Bot-PR: авто-слияние Dependabot**                | ✅ слит                                                             | [PR #75](https://github.com/crunchip77/ioBroker.autodoc/pull/75)                                          |
-| **Dependabot** mermaid-cli 11.17.1                 | ✅ слит                                                             | [PR #83](https://github.com/crunchip77/ioBroker.autodoc/pull/83)                                          |
-| **Слияние `main` **                                 | ⬜ готово (`e52cae1`, fast-forward после зелёного CI)               | не npm                                                                                                    |
-| **Платформа** 1–8                                  | ✅ проверенное состояние                                            | [§ 3.1](#plattform-2026-11), [PLAN](/#/docs/adapterref/iobroker.autodoc/PLAN.md#plattform-ki-mcp-2026-11) |
-| **Экземпляр React**                                | 🟡 Вкладки работают; переключение ждёт административного `react`   | [§ 3.2](#admin-react)                                                                                     |
-| **UI экземпляров после задач**                     | ✅ 1–9                                                              | [§ 3.5](#instanz-ui-jobs), [PLAN](/#/docs/adapterref/iobroker.autodoc/PLAN.md#doku-modell-ui-2026-11-30)  |
-| **js-controller 8 / мин. 7.2.5**                   | 🟡 Мин. задан; `help` есть; остальное 8.x                          | [§ 3.3](#js-controller-8)                                                                                 |
-| **CI `@iobroker/testing` **                         | ✅ **6.3.4** на `dev` и `main`                                      | [§ 3.4](#iobroker-testing-ci)                                                                             |
-| **Backup / скрипт ИИ B**                           | ⬜ намеренно позже                                                  | [§ 4](#zurueckgestellt)                                                                                   |
-| **DnD глав**                                       | ✅ в `ChapterLayout`                                                | [PLAN Custom Templates](/#/docs/adapterref/iobroker.autodoc/PLAN.md#custom-templates-detail)              |
+| Тема                                               | Статус                                                                                                         | Где                                                                                                       |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| **npm** `iobroker.autodoc` **0.10.0** + Provenance | ✅                                                                                                              | Чек-лист релиза CONTRIBUTING                                                                              |
+| Список **latest** (`sources-dist.json`)            | ✅ Запись ** `autodoc` ** есть                                                                                    | без воспроизведения W4001                                                                                 |
+| Список **stable**                                  | ⬜ отложено (слишком мало тестировщиков)                                                                        | [#74](https://github.com/crunchip77/ioBroker.autodoc/issues/74) - **не** закрывать вручную                |
+| **Бот checker**                                    | 🟡 Повторная проверка **2026-12-04**; намеренно **W5042** + **S4047**; **E1144**/**W0069** с следующим релизом | [#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65) - **не** закрывать                        |
+| ** `pull_request_target` **                          | ✅ Workflow `pull_request`                                                                                      | [#66](https://github.com/crunchip77/ioBroker.autodoc/issues/66)                                           |
+| **Bot-PR: авто-слияние Dependabot**                | ✅ слит                                                                                                         | [PR #75](https://github.com/crunchip77/ioBroker.autodoc/pull/75)                                          |
+| **Dependabot** mermaid-cli 11.17.1                 | ✅ слит                                                                                                         | [PR #83](https://github.com/crunchip77/ioBroker.autodoc/pull/83)                                          |
+| **Dependabot** 2026-12-23 (`main`/`dev`)           | ✅ #85–#93 + псевдоним Types **8.x**                                                                            | [§ 2](#prozess)                                                                                           |
+| ** `main`-слияние**                                 | ✅ ** `518d4f5` ** (после 0.10.0, без npm)                                                                        | далее на ** `dev` **                                                                                        |
+| **Платформа** 1–8                                  | ✅ проверенное состояние                                                                                        | [§ 3.1](#plattform-2026-11), [PLAN](/#/docs/adapterref/iobroker.autodoc/PLAN.md#plattform-ki-mcp-2026-11) |
+| **Экземпляр React**                                | 🟡 Вкладки работают; переключение ждёт административного `react`                                               | [§ 3.2](#admin-react)                                                                                     |
+| **UI экземпляров после задач**                     | ✅ 1–9                                                                                                          | [§ 3.5](#instanz-ui-jobs), [PLAN](/#/docs/adapterref/iobroker.autodoc/PLAN.md#doku-modell-ui-2026-11-30)  |
+| **js-controller 8 / мин. 7.2.5**                   | 🟡 Мин. задан; `help` есть; остальное 8.x                                                                      | [§ 3.3](#js-controller-8)                                                                                 |
+| **CI `@iobroker/testing` **                         | ✅ **6.3.6** на `dev` и `main`                                                                                  | [§ 3.4](#iobroker-testing-ci)                                                                             |
+| **Backup / скрипт ИИ B**                           | ⬜ намеренно позже                                                                                              | [§ 4](#zurueckgestellt)                                                                                   |
+| **DnD глав**                                       | ✅ в `ChapterLayout`                                                                                            | [PLAN Custom Templates](/#/docs/adapterref/iobroker.autodoc/PLAN.md#custom-templates-detail)              |
 
 ---
 
@@ -73,10 +74,11 @@ hash: iKKp6TSp4VsMJ7/L+4U29AS2SogpRETm6mnWidXT8AU=
 
 Открыто:
 
-- [ ] **[#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65)** повторная проверка **2026-11-30** (`main` `ac00036`). Устранимые пункты выполнены. **Не** закрывать. Остаётся:
+- [ ] **[#65](https://github.com/crunchip77/ioBroker.autodoc/issues/65)** Повторная проверка **2026-12-04** (`npm` **0.10.0**). Бот: **W2002** / **W2004** / **W8005** выполнено. **Не** закрывать. Осталось:
   - **W5042** `puppeteer`: **намеренно** `optionalDependencies` ([CONTRIBUTING](/#/docs/adapterref/iobroker.autodoc/CONTRIBUTING.md#optional-puppeteer-mermaid-cli)).
   - **S4047** = **stable** - как [#74](#prozess).
-  - После **слияния продукта `dev`→`main`:** снова `recheck` (Widget-i18n: английский заполнитель → возможно **W5606**).
+  - **E1144** / **W0069** — с следующим **релизом npm** ([`package.json`](https://github.com/crunchip77/ioBroker.autodoc/blob/main/package.json), [`io-package.json`](https://github.com/crunchip77/ioBroker.autodoc/blob/main/io-package.json)).
+  - **W5606** / jsonConfig-**W5507**/**W5612** — намеренно / косметика; обязательного исправления нет.
 - [x] **[#66](https://github.com/crunchip77/ioBroker.autodoc/issues/66)** `pull_request_target` - выполнено с PR **#75**.
 
 После исправлений: в issue ** `@iobroker-bot recheck` ** или ** `recreate` **. Issues **не** закрывать «пустыми», чтобы привести список в порядок.
@@ -85,16 +87,18 @@ hash: iKKp6TSp4VsMJ7/L+4U29AS2SogpRETm6mnWidXT8AU=
 
 - [x] [PR #75](https://github.com/crunchip77/ioBroker.autodoc/pull/75) - авто-слияние / `pull_request` (преемник **#67**).
 - [x] [PR #83](https://github.com/crunchip77/ioBroker.autodoc/pull/83) - `mermaid-cli` **11.16.0 → 11.17.1**.
+- [x] Dependabot **2026-12-23** на `main`, затем `dev`/`main` ** `518d4f5` **: [#86](https://github.com/crunchip77/ioBroker.autodoc/pull/86) `devtools-protocol`, [#87](https://github.com/crunchip77/ioBroker.autodoc/pull/87) `markdown-it`, [#88](https://github.com/crunchip77/ioBroker.autodoc/pull/88) `cytoscape`, [#89](https://github.com/crunchip77/ioBroker.autodoc/pull/89) `@types/node`, [#91](https://github.com/crunchip77/ioBroker.autodoc/pull/91) `@tsconfig/node22`, [#92](https://github.com/crunchip77/ioBroker.autodoc/pull/92) `@iobroker/testing` **6.3.6**, [#93](https://github.com/crunchip77/ioBroker.autodoc/pull/93) `dev-server` **0.9.2**, [#90](https://github.com/crunchip77/ioBroker.autodoc/pull/90) `adapter-dev` **2.0.0**, [#85](https://github.com/crunchip77/ioBroker.autodoc/pull/85) `@iobroker/types` **8.0.0**. Псевдонимы `@types/iobroker` и `src-admin` на **8.x**.
+- [ ] **[#84](https://github.com/crunchip77/ioBroker.autodoc/issues/84)** обновление testing — пакет **6.3.6**; issue остаётся открытым, пока бот его не закроет.
 - Мажорные обновления **mermaid-cli 12** / **puppeteer 25:** закрывать или игнорировать, пока [CONTRIBUTING — Peer-Lock](/#/docs/adapterref/iobroker.autodoc/CONTRIBUTING.md#optional-puppeteer-mermaid-cli) не будет намеренно снят (уже сделано: PR **#73**, **#80**).
 
-PR с функциями: коротко, только diff - [.cursor/rules/concise-pr-and-comments.mdc](https://github.com/crunchip77/ioBroker.autodoc/blob/main/.cursor/rules/concise-pr-and-comments.mdc). Работа ведётся в ** `dev` **.
+Feature-PR: коротко, только diff — [.cursor/rules/concise-pr-and-comments.mdc](https://github.com/crunchip77/ioBroker.autodoc/blob/main/.cursor/rules/concise-pr-and-comments.mdc). Работа ведётся в ** `dev` **.
 
 ### Релиз (каждый npm)
 
 Полный порядок: [CONTRIBUTING — чек-лист мейнтейнера](/#/docs/adapterref/iobroker.autodoc/CONTRIBUTING.md#maintainer-checklist-release-order). Коротко: тесты → `main` → тег/`deploy` (Provenance) → GitHub Release → синхронизация `dev`. **Одного `npm publish` недостаточно.**
 
 - [x] Trusted Publishing / **E2008** начиная с **0.9.48**
-- [x] Устранимые ошибки checker на `main` (повторная проверка 2026-11-30); **W5042** остаётся задокументированным
+- [x] Паритет npm/GitHub **0.10.0** (повторная проверка 2026-12-04); **W5042** остаётся задокументированным
 
 ---
 
@@ -112,10 +116,10 @@ PR с функциями: коротко, только diff - [.cursor/rules/con
 - [x] **2 - `sendTo`-API** - `getContextPack`, `getExportMeta`, `getRoomBrief` (наряду с `generateNow` / `cancelScriptSourceAi` / `getStatus` / `getForumCard`).
 - [x] **3 - `sendTo`-Отправитель** - `generateNow` только при групповом праве **object.write** (`obj.user`). Минимальная версия js-controller **≥ 7.2.5**.
 - [x] **4 - React-экземпляр (первый этап)** - `InstanceConfig`-вкладки; оболочка jsonConfig. Остальное см. [§ 3.2](#admin-react).
-- [x] **5 - ИИ через `system.ai` / `@iobroker/ai-core` ** - только Выкл | системный ИИ. AutoDoc остаётся пакетной документацией. (`@iobroker/ai-gui` / Cutover отдельно)
+- [x] **5 — ИИ через `system.ai` / `@iobroker/ai-core` ** — только Aus | System-ИИ. AutoDoc остаётся пакетной документацией. (`@iobroker/ai-gui` / переключение отдельно)
 - [x] **6 - ИИ для скриптов** - сначала комментарий/`common.desc`; `common.source` только для пробелов. Blockly/Rules - только название. Вариант B по-прежнему хранится в резервной копии.
 - [x] **7 - Устройства** - Device Manager (`common.role` на канале) / `@iobroker/type-detector` **Best Effort**; перечисления (enums) сохраняют членство.
-- [x] **8 - `common.custom.autodoc` ** - вкладка объекта в Admin (jsonCustom `autodoc.N`); `roomNotes`/`adapterNotes` остаются запасным вариантом. Краткие аварийные строки - списком с **+**. Userdata/Aliase: заметка в столбце описания.
+- [x] **8 — `common.custom.autodoc` ** — вкладка объекта админки (jsonCustom `autodoc.N`); `roomNotes`/`adapterNotes` остаются запасным вариантом. Короткие аварийные строки оформить списком с **+**. Userdata/псевдонимы: примечание в столбце описания.
 
 <a id="admin-react"></a>
 
@@ -158,11 +162,11 @@ jsonConfig остаётся текущим UI до Cutover. [PLAN](/#/docs/adapt
 
 ### 3.3 js-controller 8 и минимальная версия
 
-Источник: CHANGELOG master. Минимальная версия адаптера ** `>= 7.2.5` ** (stable; 6.x удалена). Controller **8** остаётся бета-версией.
+Источник: CHANGELOG master. Минимальная версия адаптера ** `>= 7.2.5` ** (stable; 6.x снята). Контроллер **8.0.0** выпущен; минимальная версия адаптера остаётся **7.2.5**.
 
-- [x] **Минимум ≥ 7.2.5** - `sendTo`-пользователь и учётные данные system.ai. Не из-за бета-версии 8.
-- [x] ** `common.supportedMessages.help` ** - флаг + `sendTo help` (`lib/sendToHelp.js`). Ассистенты читают это начиная с **js-controller 8**; 7.2.5 игнорирует флаг, но команда всё равно выполняется.
-- [ ] ** `exportPath`:** jsonConfig `diskSelector`, если Admin 8 + Controller 8 предлагают это поле.
+- [x] **Минимум ≥ 7.2.5** — пользователи `sendTo` и учётные данные system.ai. Не из-за контроллера 8.
+- [x] ** `common.supportedMessages.help` ** — флаг + `sendTo help` (`lib/sendToHelp.js`). Ассистенты читают его начиная с **js-controller 8**; 7.2.5 игнорирует флаг, но команда всё равно выполняется.
+- [ ] ** `exportPath`:** jsonConfig `diskSelector`, если админка 8 и контроллер 8 предлагают это поле.
 - [ ] Исправления на стороне хоста без кода адаптера: `writeFile`/`readDir`-Meta, ACL файлов для не-администраторов (`/files/`).
 - [ ] Не забыть про шифрование бэкапов, когда появится KI-B/Backitup.
 
@@ -170,9 +174,9 @@ jsonConfig остаётся текущим UI до Cutover. [PLAN](/#/docs/adapt
 
 ### 3.4 CI: `@iobroker/testing` (запомнить)
 
-Подсказка из Telegram 2026-11-29 (сообщество): при **новых релизах** CI ломается, если тестовые помощники устарели. Уточнение: цель - ** `@iobroker/testing@6.3.4` ** и (где используется) ** `@iobroker/legacy-testing@4.0.7` ** - а не «застрять» на 6.3.3. Более старые линейки адаптеров (5.x) должны подтянуться, а не оставаться на 5.x-testing.
+Подсказка из Telegram 2026-11-29 (сообщество): при **новых релизах** CI падает, если тестовые вспомогательные средства устарели. Уточнение: цель — ** `@iobroker/testing@6.3.4` или новее** и (где используется) ** `@iobroker/legacy-testing@4.0.7` ** — а не «оставаться» на 6.3.3. Более старые линейки адаптеров (5.x) тоже должны обновиться, а не оставаться на testing 5.x.
 
-AutoDoc на `dev`: ** `@iobroker/testing@^6.3.4` **. Никакого `legacy-testing`. 6.3.4 запрашивает `setup first`, потому что js-controller 8 (`dev` в интеграционных тестах) больше не создаёт `iobroker.json` через скрипт установки.
+AutoDoc на `dev`/`main`: ** `@iobroker/testing@^6.3.6` **. Без `legacy-testing`. Начиная с 6.3.4 `setup first` подтягивается, потому что js-controller 8 в интеграционных тестах больше не создаёт `iobroker.json` через install-скрипт.
 
 ---
 
@@ -226,16 +230,17 @@ AutoDoc на `dev`: ** `@iobroker/testing@^6.3.4` **. Никакого `legacy-t
 
 Подробная история отмеченных пунктов хранится в **Git** и в **README-Changelog**. Здесь только ключевые этапы:
 
-| Берейх                                                                                                                       | Стоять                                |
-| ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| Фазы 1-4, профили, i18n EN/DE/FR, мультихост, QR, карточка форума                                                            | ✅                                     |
-| KI, вариант A; экземпляр только «Выкл» \| System-KI (`system.ai`)                                                            | ✅                                     |
-| Custom Templates: Hide/Order JSON, пресеты, пользовательские разделы, порядок User/Onboarding                                | ✅                                     |
-| 5.x.1 гибридный аварийный режим, 5.x.2 Quick Start, Mermaid SVG/mmdc (вручную, **opt-in**; автоматический граф хоста удалён) | ✅                                     |
-| PDF 0.9.33, States только заглушки с 0.9.39, exportHashes                                                                    | ✅                                     |
-| Оценка документации только для Setup (скан/подсказки без среднего значения), Admin-MD Diagnose                               | ✅                                     |
-| Фаза B: UX документации, UX дельт, обзор автоматизации                                                                       | ✅ **0.9.48**                          |
-| npm + GitHub Releases + Provenance                                                                                           | ✅ **0.9.48**                          |
-| Раунд проверки **#60** (E4052, E6034, CI Node 26)                                                                            | ✅ закрыто                             |
-| Платформа 2026-11 (Context-Pack, `sendTo`, React-Tabs, `system.ai`, устройства, заметка к объекту)                           | ✅                                     |
-| UI экземпляра после заданий, оценка Setup, наборы сканирования, `suggestHouseNotes`                                          | ✅ проверенное состояние ** `e52cae1` ** |
+| Берейх                                                                                                                       | Стоять                       |
+| ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| Фазы 1-4, профили, i18n EN/DE/FR, мультихост, QR, карточка форума                                                            | ✅                            |
+| KI, вариант A; экземпляр только «Выкл» \| System-KI (`system.ai`)                                                            | ✅                            |
+| Custom Templates: Hide/Order JSON, пресеты, пользовательские разделы, порядок User/Onboarding                                | ✅                            |
+| 5.x.1 гибридный аварийный режим, 5.x.2 Quick Start, Mermaid SVG/mmdc (вручную, **opt-in**; автоматический граф хоста удалён) | ✅                            |
+| PDF 0.9.33, States только заглушки с 0.9.39, exportHashes                                                                    | ✅                            |
+| Оценка документации только для Setup (скан/подсказки без среднего значения), Admin-MD Diagnose                               | ✅                            |
+| Фаза B: UX документации, UX дельт, обзор автоматизации                                                                       | ✅ **0.9.48**                 |
+| npm + GitHub Releases + Provenance                                                                                           | ✅ **0.10.0**                 |
+| Dependabot 2026-12-23 + Types **8.x**                                                                                        | ✅ `main`/`dev` ** `518d4f5` ** |
+| Раунд проверки **#60** (E4052, E6034, CI Node 26)                                                                            | ✅ закрыто                    |
+| Платформа 2026-11 (Context-Pack, `sendTo`, React-Tabs, `system.ai`, устройства, заметка к объекту)                           | ✅                            |
+| UI экземпляра после заданий, оценка Setup, наборы сканирования, `suggestHouseNotes`                                          | ✅ в **0.10.0**               |

@@ -19,6 +19,7 @@ chapters: {"pages":{"en/adapterref/iobroker.zigbee2mqtt/README.md":{"title":{"en
 ## zigbee2mqtt adapter for ioBroker
 
 This adapter allows to control the data points of the devices of a Zigbee2MQTT instance in ioBroker.  
+At runtime, the adapter stores recognized classes in `native.typeDetector` and a normalized summary of Zigbee2MQTT's expose types and features in `native.exposeTypes`. This lets consumers such as [ioBroker.type-detector](https://github.com/ioBroker/ioBroker.type-detector) classify supported devices while preserving generic expose information for unmatched devices, without adding states.
 
 ## Troubleshooting
 if you see in Log a message with Caught by controller[1]: /opt/iobroker/node_modules/iobroker.zigbee2mqtt/node_modules/sharp/lib/sharp.js
@@ -39,8 +40,15 @@ Enable **Always update received states, even when unchanged** in the instance co
 Missing fields are not refreshed. Zigbee2MQTT can include cached values, so `ts` does not guarantee a new physical measurement. Sensor reporting intervals and history settings are unaffected.
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 4.0.1 (2026-12-25)
+* (arteck) fix languages
+
+### 4.0.0 (2026-12-24)
+* (arteck)  add full type detector functions
+
+### 3.2.15 (2026-12-23)
 * (@GermanBluefox) Reports to the system health of admin 8.4: incompatible Zigbee2MQTT settings, pending restart, endless pairing, routers missing from the coordinator, unsupported devices and unfinished interviews
+* (arteck) Dependencies have been updated
 
 ### 3.2.14 (2026-12-05)
 * (@GermanBluefox) The port of the internal MQTT server is reported to js-controller 8, which warns when a port is used twice
@@ -48,18 +56,7 @@ Missing fields are not refreshed. Zigbee2MQTT can include cached values, so `ts`
 ### 3.2.13 (2026-12-05)
 * (arteck)  fix [#717](https://github.com/arteck/ioBroker.zigbee2mqtt/issues/717)
 
-### 3.2.12 (2026-11-29)
-* (arteck) the `available` state now reflects the availability reported by Zigbee2MQTT only; cached device data replayed on WebSocket connect no longer flips an explicitly offline device back to true (#713)
-* (arteck) subscribe to state changes with one wildcard pattern instead of one subscription per writable state, which reduces the Redis pattern count and the load on the states DB (#706)
-* (DutchmanNL) add pairing from ioBroker: the switch `info.permit_join` opens Zigbee2MQTT's permit join for 254 seconds (false closes it), `info.permit_join_timeout` counts the seconds left and `info.pairing_message` reports open/closed, joined devices and interview results. While Zigbee2MQTT is offline or unreachable the switch stays closed and a request is refused at once
-
-### 3.2.11 (2026-11-07)
-* (DutchmanNL) fix devices staying unknown and commands being dropped after a WebSocket reconnect (e.g. heartbeat timeout): the bridge/devices and bridge/groups hash is now reset together with the caches
-
-### 3.2.10 (2026-10-24)
-* (arteck) Dependencies have been updated
-* (arteck) fix high CPU load: skip reprocessing of unchanged bridge/devices and bridge/groups payloads (e.g. caused by a device in a rejoin/announce loop)
-* (arteck) fix restart loop
+Older changelog entries are available in CHANGELOG_OLD.md.
 
 ## License
 

@@ -78,6 +78,10 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (HombachC) run adapter tests on Ubuntu and Windows only (removed macOS from the GitHub Actions test matrix)
+
 ### 7.5.3 (2026-12-21)
 
 - (HombachC) guard expensive `log.debug` formatting (`JSON.stringify`, array joins, SML hex formatting) behind `isDebugLogEnabled()` so it is skipped at normal log levels

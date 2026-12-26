@@ -164,8 +164,8 @@ A click outside the dialog closes it.
 
 A round button for a switch or a lamp. A click toggles between *Off value* and *On value*. The picture shows, from
 left to right: off, on, on with both descriptions and the time of the last change, and a rectangular widget with a
-caption. The widget takes its shape from the widget style. The default `border-radius: 64px` makes it round; remove
-it or make it smaller for a rectangle.
+caption. The widget takes its shape from the widget style. The default `border-radius: 64px` makes it round; set
+it to `0px` or make it smaller for a rectangle.
 
 **How it works**
 

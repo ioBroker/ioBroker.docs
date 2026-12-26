@@ -323,6 +323,14 @@ Webhooks: the adapter starts a small web server (port 29170 or the next free por
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.0.7 (2026-12-24)
+
+- (Schimi1983) Updated axios to fix known security issues
+- (Schimi1983) Fix: after a failed command `remote.open` shows the last known position again, before the door could look locked although it was not
+- (Schimi1983) Every command is confirmed (`ack`), also a failed one
+- (Schimi1983) Fix: if the bridge rejects the first requests after the start, the locks and the webhook are set up with the next update, no restart needed
+- (Schimi1983) A lock added in the Tedee app while the adapter runs gets its commands without a restart
+
 ### 1.0.6 (2026-12-13)
 
 - (Schimi1983) Source code converted to TypeScript (no change for users)

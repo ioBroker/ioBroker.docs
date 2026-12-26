@@ -16,7 +16,10 @@ and use it in scripts. It supports SQLite, MySQL/MariaDB, PostgreSQL and Microso
    - **SQLite**: nothing to install, the history is a single file on the ioBroker computer. Good for a
      few dozen datapoints.
    - **MySQL in Docker**: if Docker runs on the ioBroker computer, turn on *Use self-hosted MySQL in
-     Docker*. The adapter creates the container and fills in the connection itself.
+     Docker*. The adapter creates the container and fills in the connection itself. MySQL takes over the
+     *Root password* only when it creates the database: a password entered or changed later does not change
+     the one of an existing database. If the field was empty before, set it in the database itself
+     (`ALTER USER 'root'@'%' IDENTIFIED BY '...'`, the same for `'root'@'localhost'`).
    - **Your own database server** (MySQL/MariaDB, PostgreSQL, MS SQL, also one at your web host): create a
      user for ioBroker (see [Database installation tips](#database-installation-tips)) and enter host,
      user and password.
@@ -54,7 +57,7 @@ Every setting has a short explanation below its field. The sections below descri
 - **Debounce Time** - Protection against unstable values to make sure that only stable values are logged when the value did not change in the defined amount of Milliseconds. ATTENTION: If values change more often than this setting effectively, no value will be logged (because any value is unstable)
 - **Blocktime** - Defines for how long after storing the last value no further value is stored. When the given time in Milliseconds is over, then the next value that fulfills all other checks is logged.
 - **Record changes only** - This function makes sure that only changed values are logged if they fulfill other checks (see below). Same values will not be logged.
-- **still record the same values (seconds)** - When using "Record changes only" you can set a time interval in seconds here after which also unchanged values will be re-logged into the DB. You can detect the values re-logged by the adapter with the "from" field.
+- **still record the same values (seconds)** - When using "Record changes only" you can set a time interval in seconds here after which also unchanged values will be re-logged into the DB. The maximum is 2147483 seconds (about 24.8 days). You can detect the values re-logged by the adapter with the "from" field.
 - **Minimum difference from the last value** - When using "Record changes only" you can define the required minimum difference between the new value and the last value. If this is not reached, the value is not recorded.
 - **ignore 0 or null values (==0)** - You can define if 0 or null values should be ignored.
 - **ignore values below zero (<0)** - You can define if values below zero should be ignored.
@@ -389,14 +392,14 @@ sendTo('sql.0', 'query', 'SELECT * FROM datapoints', function (result) {
 
 Or get entries for the last hour for ID=system.adapter.admin.0.memRss
 ```js
-sendTo('sql.0', 'query', 'SELECT id FROM datapoints WHERE name="system.adapter.admin.0.memRss"', function (result) {
+sendTo('sql.0', 'query', "SELECT id FROM datapoints WHERE name='system.adapter.admin.0.memRss'", function (result) {
     if (result.error) {
         console.error(result.error);
     } else {
         // show result
         console.log('Rows: ' + JSON.stringify(result.result));
         var now = new Date();
-        now.setHours(-1);
+        now.setHours(now.getHours() - 1);
         sendTo('sql.0', 'query', 'SELECT * FROM ts_number WHERE ts >= ' + now.getTime() + ' AND id=' + result.result[0].id, function (result) {
             console.log('Rows: ' + JSON.stringify(result.result));
         });
@@ -612,7 +615,7 @@ Values will be deleted including defined limits. `ts >= start AND ts <= end`
 
 All three commands accept one single data point as object too, e.g. `sendTo('sql.0', 'deleteAll', {id: 'mbus.0.counter.xxx'}, result => ...)`.
 In this case, the answer is sent after the deletion was executed and it is either `{success: true}` or `{error: "..."}`.
-With an array, the answer is sent immediately and does not tell anything about the single deletions.
+With an array, the answer is sent after the last deletion: `{success: true}`, or `{error: "...", errors: [...]}` if entries failed.
 
 ## change state
 If you want to change entry's value, quality or acknowledge flag in the database, you can use the build in system function **update**:
@@ -699,7 +702,7 @@ The data browser is a JSON-Config `custom` component. Its sources are in `src-ad
 `admin/custom` is committed:
 
 ```bash
-npm run npm:admin      # install the dependencies of the component (only once)
+npm run npm            # install the dependencies of the adapter and of the component (only once)
 npm run build:admin    # clean, build and copy into admin/custom
 cd src-admin && npm start   # development server on http://localhost:4173
 ```
@@ -710,6 +713,21 @@ cd src-admin && npm start   # development server on http://localhost:4173
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Reports to the system health of admin 8.4: values kept in memory because the database does not take them, requests refused by the full queue, and datapoints whose values the database refuses
+* (@ticaki) Three or more values of one datapoint within the same millisecond each get their own timestamp; before, every second one collided with an earlier value and was dropped by the database. A late value keeps its timestamp, unless that is already taken as well
+* (@Schimi1983) Every message is answered: also an unknown command, a list in `storeState` with an empty entry and a failed connection test. `getHistory` with the ID `*`, `enableHistory` and `disableHistory` report the reason of an error. `getDpOverview` writes its results to the log only with log level debug
+* (@Schimi1983) *Log changes only*: a relog interval of more than 24.8 days no longer floods the database, it is limited to 24.8 days now. A change of the object (e.g. its name) no longer writes the unchanged value again
+* (@Schimi1983, @GermanBluefox) Text datapoints: the first value of a new datapoint, after a start or after changed settings, and values from `storeState` are stored as they are. Before, `1.10` was stored as `1.1` and an empty text as `NaN`
+* (@Schimi1983) Disabling a datapoint while its data type is still being read no longer stops the instance. SQLite: values that arrive after a `deleteAll` are no longer deleted with the old ones
+* (@Schimi1983) Compact mode: an instance that is stopped while it connects to the database no longer opens the connection again
+* (@Schimi1983) Stopping the instance no longer logs "No database connection" many times: old values are not deleted during the stop any more, but after the next start
+* (@Schimi1983) Docker: the phpMyAdmin page can be reached on the configured port
+* (@Schimi1983) Docker: the root password of the MySQL container must not be empty. Before, an empty field created a database whose administrator had no password
+* (@Schimi1983) Data browser: rows of a datapoint selected before no longer replace the ones of the selected datapoint
+* (@Schimi1983) "Write NULL values on start/stop boundaries" is hidden with SQLite and without parallel requests, where it never had an effect
+* (@GermanBluefox) Updated packages: `mysql2` 3.27, `mssql` 12.8.9, `@iobroker/plugin-docker` 1.5 (a container that lost its network is connected to it again) and the libraries of the data browser
+
 ### 4.9.0 (2026-12-10)
 * (@GermanBluefox) The database login can be taken from the system credentials (admin 7.9 or newer: Settings → Credentials) instead of user and password in the instance settings
 * (@DutchmanNL) PostgreSQL: new opt-in setting "Aggregate in PostgreSQL". A `getHistory` of one numeric datapoint with `min`, `max`, `minmax`, `average` or `total` gets per interval only the values that decide it, or their sum and number, from the database instead of every stored value. The answer stays the same (#516)

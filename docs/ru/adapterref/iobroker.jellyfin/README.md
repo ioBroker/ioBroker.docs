@@ -1,9 +1,16 @@
 ---
+BADGE-NPM version: https://img.shields.io/npm/v/iobroker.jellyfin.svg
+BADGE-Downloads: https://img.shields.io/npm/dm/iobroker.jellyfin.svg
+BADGE-Number of Installations: https://iobroker.live/badges/jellyfin-installed.svg
+BADGE-Current version in stable repository: https://iobroker.live/badges/jellyfin-stable.svg
+BADGE-Test and Release: https://github.com/Schimi1983/ioBroker.jellyfin/workflows/Test%20and%20Release/badge.svg
+BADGE-GitHub Sponsors: https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white
+BADGE-PayPal: https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.jellyfin/README.md
 title: ioBroker.jellyfin
-hash: xG/tfVgUoTTiked3VRANcmYqYbtGnInCBBlMFGWvNwk=
+hash: 9hTFeD7K1TtaQ9mTpo6y3vQBjQsFLDhuVPiYyKo99I0=
 ---
 ![NPM-версия](https://img.shields.io/npm/v/iobroker.jellyfin.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.jellyfin.svg)
@@ -34,6 +41,7 @@ hash: xG/tfVgUoTTiked3VRANcmYqYbtGnInCBBlMFGWvNwk=
 
 - Сервер Jellyfin **версии 12 или новее**
 - Приложение Jellyfin на устройствах, которыми вы хотите управлять или которые хотите видеть, для колонок - плагин Jellyfin DLNA
+- Node.js 22, js-controller 6.0.11 и Admin 7.6.20 или новее
 
 ## Настраивать
 
@@ -116,14 +124,15 @@ hash: xG/tfVgUoTTiked3VRANcmYqYbtGnInCBBlMFGWvNwk=
 
 Адаптер показывает то, что сообщает сервер Jellyfin, и передает команды приложению. Возможности устройства зависят от приложения:
 
-| Устройство                                                       | Принимает команды                                                       | Статус             | Значение объема            | Громкость вверх / вниз | Немой                                  |
-| ---------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------ | -------------------------- | ---------------------- | -------------------------------------- |
-| Браузер                                                          | ✔                                                                       | ✔                  | ✔                          | ✔                      | ✔                                      |
-| Приложение для ТВ (Fire TV, NVIDIA SHIELD, Android TV)           | ✔                                                                       | ✔                  | ✘ всего лишь маленький шаг | ✔                      | ✔ (не если звук идет через AV-ресивер) |
-| Приложение для iPad                                              | ✔ - начатый фильм воспроизводится сразу                                 | ✔                  | ✘                          | ✘                      | ✔                                      |
-| Приложение для Android-телефона, веб-плеер                       | ✔ - начатый фильм ждет, пока вы один раз нажмете кнопку воспроизведения | ✔                  | ✘                          | ✘                      | ✔                                      |
-| Приложение для Android-телефона, встроенный плеер (по умолчанию) | ✘                                                                       | ✔                  | –                          | –                      | –                                      |
-| Колонки и AV-ресиверы через DLNA (например, Sonos, Denon)        | ✔                                                                       | частично, см. ниже | ✔                          | еще не проверено       | частично                               |
+| Устройство                                                       | Принимает команды                                                       | Статус               | Значение объема            | Громкость вверх / вниз | Немой                                  |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------- | -------------------- | -------------------------- | ---------------------- | -------------------------------------- |
+| Браузер                                                          | ✔                                                                       | ✔                    | ✔                          | ✔                      | ✔                                      |
+| Приложение для ТВ (Fire TV, NVIDIA SHIELD, Android TV)           | ✔                                                                       | ✔                    | ✘ всего лишь маленький шаг | ✔                      | ✔ (не если звук идет через AV-ресивер) |
+| Приложение для iPad                                              | ✔ - начатый фильм воспроизводится сразу                                 | ✔                    | ✘                          | ✘                      | ✔                                      |
+| Приложение для Android-телефона, веб-плеер                       | ✔ - начатый фильм ждет, пока вы один раз нажмете кнопку воспроизведения | ✔                    | ✘                          | ✘                      | ✔                                      |
+| Приложение для Android-телефона, встроенный плеер (по умолчанию) | ✘                                                                       | ✔                    | –                          | –                      | –                                      |
+| Колонки и AV-ресиверы через DLNA (например, Sonos, Denon)        | ✔                                                                       | частично, см. ниже   | ✔                          | еще не проверено       | частично                               |
+| Jellify (музыкальное приложение другого разработчика)            | ✘ - не поддерживает соединение для команд                               | ✔ (еще не проверено) | –                          | –                      | –                                      |
 
 На Android-телефоне переключитесь на веб-плеер в настройках приложения.
 
@@ -141,7 +150,7 @@ hash: xG/tfVgUoTTiked3VRANcmYqYbtGnInCBBlMFGWvNwk=
 - **Одно устройство, два подключения:** приложения для телефона, планшета и телевизора подключаются к серверу дважды (приложение и плеер). Адаптер объединяет оба подключения в одно устройство: вы видите то, что показывает плеер, а команды отправляются в приложение.
 - **Команды отправляются только в том случае, если приложение принимает их в данный момент.** В противном случае в журнале появляется короткая запись. Приложения на телефонах и планшетах принимают команды только тогда, когда находятся на переднем плане. После открытия приложения может пройти до минуты, прежде чем `info.remoteControl` изменится на `true`.
 - **Сообщения:** приложения телевизоров скрывают сообщение с указанным временем показа через 2-3 секунды. В браузере сообщение без времени показа остается, пока вы его не закроете.
-- **Старые устройства никогда не удаляются автоматически**, поэтому ваши скрипты и ссылки VIS сохраняются, даже если устройство какое-то время выключено. Удаляйте устройства, которые вам больше не нужны, на вкладке **Objects**. Опция "Only show devices that can be controlled" также не удаляет существующие устройства.
+- **Старые устройства никогда не удаляются автоматически**, поэтому ваши скрипты и ссылки VIS сохраняются, даже если устройство какое-то время выключено. Удаляйте устройства, которые вам больше не нужны, на вкладке **Объекты**; устройство, которое все еще подключено, будет создано заново через несколько секунд. Опция "Показывать только устройства, которыми можно управлять" также не удаляет существующие устройства.
 
 ## Вопросы и проблемы
 
@@ -242,6 +251,16 @@ Jellyfin — это проект свободного программного �
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.5.0 (2026-12-24)
+
+- (Schimi1983) The adapter can no longer be installed directly from GitHub, only from the ioBroker repository or npm; updates in the admin work as before
+- (Schimi1983) Commands that cannot be carried out (app closed, nothing found, invalid text) are now acknowledged as well instead of staying open; the reason is in the log
+- (Schimi1983) An invalid or empty value for `media.volume` or `media.seek` no longer sets the volume to 0 or jumps to the start
+- (Schimi1983) If the server cannot be reached when the adapter starts, all devices are shown as not connected instead of keeping the old playback state
+- (Schimi1983) A connection that was lost without notice (server crashed, network gone) is detected after about two minutes and set up again
+- (Schimi1983) Devices deleted in the Objects tab are created completely when their app is connected again
+- (Schimi1983) `sendTo` with an unknown command is answered with an error
+
 ### 0.4.0 (2026-12-12)
 
 - (Schimi1983) New state `info.unreachable` per device (opposite of `info.reachable`), so vis, iot and device lists detect offline devices (closes #14)
@@ -265,10 +284,6 @@ Jellyfin — это проект свободного программного �
 - (Schimi1983) Start playlists: `command.playPlaylist` (with a selection list of all playlists), `command.playShuffled` (playlist, album, artist or series in random order) and `server.playlists`; `command.playTitle` also finds playlists (#8)
 - (Schimi1983) README rewritten: setup, everyday use, music and playlists, remote control in VIS, which devices work how
 - (Schimi1983) With log level "debug" the adapter logs what Jellyfin reports for each device (play/pause, position, volume, mute) whenever it changes - helps to find out whether a wrong state comes from Jellyfin or from the adapter
-
-### 0.1.7 (2026-11-20)
-
-- (Schimi1983) The elapsed time (`media.elapsed`, `media.seek`) now counts on every second while playing, instead of jumping with each report of the server
 
 ## License
 

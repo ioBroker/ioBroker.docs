@@ -4,18 +4,22 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.discovergy/README.md
 title: ioBroker.discovergy
-hash: yP74fH4Qr88uS4TGN9asZjOYn45CoL97i015X37ielI=
+hash: Z0Es0a9e4BQmMVEbdF6MgVDSDjRPqyQkcCJoBa96TJY=
 ---
 ![Logo](../../../en/adapterref/iobroker.discovergy/admin/Discovergy_logo.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.discovergy.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.discovergy.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/discovergy-stable.svg)
-![Testen und Release](https://github.com/DrozmotiX/ioBroker.discovergy/actions/workflows/test-and-release.yml/badge.svg)
+![Testen und Veröffentlichen](https://github.com/DrozmotiX/ioBroker.discovergy/actions/workflows/test-and-release.yml/badge.svg)
 
 # ioBroker.discovergy
 
 Liest die Live-Werte Ihrer inexogy-Smart-Meter (ehemals Discovergy) in ioBroker ein: Zählerstände für Verbrauch und Einspeisung, Leistung, Spannung, Strom und weitere Werte, abgefragt über die [inexogy-API](https://api.inexogy.com/docs/).
+
+## Sentry
+
+**Dieser Adapter verwendet Sentry-Bibliotheken, um Ausnahmen und Codefehler automatisch an die Entwickler zu melden.** Weitere Details und Informationen zum Deaktivieren der Fehlerberichterstattung finden Sie in [der Sentry-Plugin-Dokumentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry) !
 
 ## Anforderungen
 
@@ -45,10 +49,6 @@ Die vollständige Benutzerdokumentation behandelt Einrichtung, Datenpunkte, Logm
 
 inexogy fügt von Zeit zu Zeit neue Felder hinzu. Wenn das Log eine Warnung zu einem unbekannten Feld anzeigt, funktioniert der Adapter trotzdem weiter. Bitte eröffnen Sie ein [Issue](https://github.com/DrozmotiX/ioBroker.discovergy/issues) mit dem Feldnamen und dem Wert aus dem Log, damit das Feld einen passenden Namen, eine Einheit und einen Faktor erhalten kann.
 
-## Sentry
-
-**Dieser Adapter verwendet Sentry-Bibliotheken, um Ausnahmen und Codefehler automatisch an die Entwickler zu melden.** Weitere Details und Informationen zum Deaktivieren der Fehlerberichterstattung finden Sie in [der Sentry-Plugin-Dokumentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry) !
-
 ## Unterstützt mich
 
 Wenn Ihnen meine Arbeit gefällt, können Sie gerne eine persönliche Spende leisten
@@ -66,7 +66,10 @@ Wenn Ihnen meine Arbeit gefällt, können Sie gerne eine persönliche Spende lei
     Placeholder for the next version (at the beginning of the line):
     ### __WORK IN PROGRESS__
 -->
-### __WORK IN PROGRESS__
+### 0.9.0 (2026-12-25)
+* (DutchmanNL) **BREAKING**: The adapter now requires Admin 8.0.0 or newer ([#443](https://github.com/DrozmotiX/ioBroker.discovergy/pull/443))
+* (DutchmanNL) **NEW**: Settings page rebuilt with the tabs "Overview" (all meters with their current values) and "Account and polling" with a connection test ([#443](https://github.com/DrozmotiX/ioBroker.discovergy/pull/443))
+* (DutchmanNL) **NEW**: User documentation in German and English ([#445](https://github.com/DrozmotiX/ioBroker.discovergy/pull/445))
 * (DutchmanNL) **FIXED**: README updated: inexogy API link, requirements, setup with the inexogy e-mail address, Travis badge removed ([#427](https://github.com/DrozmotiX/ioBroker.discovergy/issues/427))
 * (DutchmanNL) **FIXED**: Missing e-mail address or password now stops the instance with a clear message; spaces around the e-mail address are removed, the password is used exactly as entered ([#430](https://github.com/DrozmotiX/ioBroker.discovergy/issues/430))
 * (DutchmanNL) **FIXED**: An empty, 0 or invalid polling interval no longer causes continuous polling, 30 seconds are used instead ([#424](https://github.com/DrozmotiX/ioBroker.discovergy/issues/424))
@@ -88,7 +91,7 @@ Wenn Ihnen meine Arbeit gefällt, können Sie gerne eine persönliche Spende lei
 * (DutchmanNL) **NEW**: Meters without measurement for more than 30 days are no longer polled (no more error lines for removed meters), new state `info.outdated` marks them and meter folders that are no longer in your account; nothing is deleted automatically ([#440](https://github.com/DrozmotiX/ioBroker.discovergy/issues/440))
 * (DutchmanNL) **ENHANCED**: Login via OAuth 2 access token as defined in the inexogy API instead of sending e-mail and password with every request (Basic Auth); if the inexogy login server is not reachable, Basic Auth is used as fallback. The settings stay the same ([#437](https://github.com/DrozmotiX/ioBroker.discovergy/issues/437))
 * (DutchmanNL) **FIXED**: Admin: the login fields are labelled "E-mail address / Password of your inexogy account", wrong translations of the password label in 7 languages fixed, unused translations removed; news of 0.5.12 link #84 instead of #215 ([#431](https://github.com/DrozmotiX/ioBroker.discovergy/issues/431))
-* (DutchmanNL) Maintenance: admin translations use the short i18n format (`admin/i18n/{lang}.json`), updated @iobroker/testing to 6.3.2, added contact email to the README copyright line ([#397](https://github.com/DrozmotiX/ioBroker.discovergy/issues/397))
+* (DutchmanNL) Maintenance: admin translations use the short i18n format (`admin/i18n/{lang}.json`), updated @iobroker/testing to 6.3.4, added contact email to the README copyright line, removed `process.exit()` (compact mode), moved the Sentry notice up in the README, completed the Chinese admin texts, Dependabot also checks `src-admin` ([#397](https://github.com/DrozmotiX/ioBroker.discovergy/issues/397))
 
 ### 0.8.0 (2026-11-14)
 * (DutchmanNL) **BREAKING**: The adapter now requires Node.js 22 and Admin 7.8.23 or newer
@@ -108,9 +111,6 @@ Wenn Ihnen meine Arbeit gefällt, können Sie gerne eine persönliche Spende lei
 
 ### 0.5.13 (2023-10-31)
 * (sbeh) Support more characters in login credentials fixes #117, #227
-
-### 0.5.12 (2023-10-29)
-* (DutchmanNL) Ignore meters not providing any data (like removed devices) fixes #84
 
 ## License
 MIT License

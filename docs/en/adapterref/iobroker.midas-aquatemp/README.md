@@ -36,6 +36,13 @@ starts with js-controller 3.0.
 TLS certificate validation is enabled by default. It can only be disabled via the **Allow insecure TLS** adapter setting
 above; when active, the adapter logs a warning on startup.
 
+### Online status
+
+| State         | Role                            | Description                                                                                                       |
+|---------------|---------------------------------|-------------------------------------------------------------------------------------------------------------------|
+| `online`      | `indicator.reachable`           | `true` if the device is reachable via the cloud API. The role is deprecated; the state is kept for compatibility. |
+| `unreachable` | `indicator.maintenance.unreach` | Always the inverse of `online`. Used by type-detector (e.g. vis, iot) to detect the online/offline status.        |
+
 ### Supported devices
 
 The following devices are confirmed to work with this adapter. Other [Midas](https://www.midas-gmbh.de/) / Poolsana
@@ -58,6 +65,10 @@ If you have problems, contact us.
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 1.3.6 (2026-12-26)
+
+- FEAT: #185 Add state `unreachable` (role `indicator.maintenance.unreach`), the inverse of `online`, so that type-detector recognizes the online/offline status
+
 ### 1.3.5 (2026-09-27)
 
 - FIX: Detected issues by repository checker
@@ -77,10 +88,6 @@ If you have problems, contact us.
 ### 1.3.2 (2026-07-05)
 
 - FIX: Code style and linting issues
-
-### 1.3.1 (2026-06-15)
-
-- FIX: Object Structure Check
 
 ## License
 

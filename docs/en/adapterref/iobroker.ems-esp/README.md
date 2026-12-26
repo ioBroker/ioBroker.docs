@@ -42,6 +42,13 @@ German ioBroker forum: https://forum.iobroker.net/topic/45862/neuer-adapter-ems-
 >  
 > **I can not guarantee that the adpapter will still be working** 
 > **Do not expect me to react fast !!!**
+
+## Changelog
+<!--
+	Placeholder for the next version (at the beginning of the line):
+	### **WORK IN PROGRESS**
+-->
+
 ### 7.1.1 (2026-12-22)
 * KM200 last12m recordings add invalid room/function enum members with duplicate adapter namespace #381
 * Instance start deletes double enum entries now

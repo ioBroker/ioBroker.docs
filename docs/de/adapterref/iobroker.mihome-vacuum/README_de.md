@@ -4,15 +4,15 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.mihome-vacuum/README_de.md
 title: ioBroker mihome-vacuum Adapter
-hash: kFwAWeBYbR8F4/aTvKfmbCmgrKHg5R9ZU2shUtubG2I=
+hash: q029qi6DhKrCM/nwkMLtBvgBnSlVEllV7mDpAy9FAbk=
 ---
 ![Logo](../../../en/adapterref/iobroker.mihome-vacuum/admin/mihome-vacuum.png)
 
-![Paypal-Ausgaben](https://img.shields.io/badge/paypal-donate%20%7C%20spenden-blue.svg)
+![Paypal-Spende](https://img.shields.io/badge/paypal-donate%20%7C%20spenden-blue.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/mihome-vacuum-installed.svg)
 ![Anzahl der stabilen Installationen](https://iobroker.live/badges/mihome-vacuum-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.mihome-vacuum.svg)
-![Test und Freigabe](https://github.com/iobroker-community-adapters/ioBroker.mihome-vacuum/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/iobroker-community-adapters/ioBroker.mihome-vacuum/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/mihome-vacuum/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.mihome-vacuum.svg)
 
@@ -58,6 +58,7 @@ Die Modelle werden ausdrücklich als unterstützt dokumentiert. Weitere Modelle 
 | `dreame.vacuum.p2114a` |        ✅       |         ✅         |       —       |   —   |
 | `dreame.vacuum.p2148o` |        ✅       |         ✅         |       —       |   —   |
 | `dreame.vacuum.p2156o` |        ✅       |         ✅         |       —       |   —   |
+| `xiaomi.vacuum.d109gl` |        ✅       |         —         |       —       |   —   |
 
 `✅` bedeutet, dass die Funktion für das dokumentierte Modell unterstützt wird. `—` bedeutet, dass der Adapter diese Funktion für das Modell derzeit nicht bereitstellt.
 
@@ -204,7 +205,7 @@ Adapter-Timer werden im ioBroker gespeichert und können daher auch in VIS angez
 | `control.zoneClean`  | Eine oder mehrere Zonen anhand von Koordinaten reinigen |
 | `control.goTo`       | Zu Kartenkoordinaten fahren                             |
 | `control.clearQueue` | Wartende Reinigungsaufträge löschen                     |
-| `control.clean_home` | `true` startet die Reinigung, `false` fährt zur Station  |
+| `control.clean_home` | `true` startet die Reinigung, `false` fährt zur Station |
 
 Weitere Befehle für Wischen, Wischen, Trocknen, Staubabsaugung, Teppichmodus und Dockfunktionen werden nur angelegt, wenn das gewählte Modell sie unterstützt.
 

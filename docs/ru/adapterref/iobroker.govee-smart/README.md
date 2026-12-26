@@ -14,7 +14,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.govee-smart/README.md
 title: Гови Смарт
-hash: nALycvvIFFqlzJCpsUOTc1fMrcaxL3Z+T0xWJFuDg4o=
+hash: GCrQNEuSAn7Pim/mGDth21i8sAyR/98gMXtxAx43C9Y=
 ---
 # Гови Смарт
 
@@ -42,7 +42,7 @@ hash: nALycvvIFFqlzJCpsUOTc1fMrcaxL3Z+T0xWJFuDg4o=
 - **Поиск ламп** определяет, где ведётся поиск ламп: поиск в сети и введённые вами адреса, только поиск в сети или только введённые вами адреса. При наличии учётной записи Govee поиск в сети также запрашивает у этой учётной записи адрес для каждой лампы.
 - **Добавление лампы по IP-адресу** нужно, когда поиск в сети её не находит, например когда ioBroker работает в Docker или лампа находится в другой сети. Адаптер один раз запрашивает этот адрес, и лампа отвечает своей моделью. На карточке лампы можно изменить или удалить адрес.
 - **Удалить** на карточке удаляет устройство вместе с его точками данных. Устройство не появляется снова, даже если Govee или поиск в сети снова его находят, пока вы не отметите его в разделе **Исключённые устройства...** или не добавите его адрес заново.
-- Когда устройство или точка данных удаляется, записанная вами точка данных (History, InfluxDB, SQL) сохраняется, если только не включена настройка **Удалять точки данных с записью**. При включённой настройке **Удалять также записанные данные** удаляются и её записанные данные.
+- Когда устройство или точка данных удаляется, записанная вами точка данных (History, InfluxDB, SQL) остаётся, если не включена опция **Delete datapoints**. При включённой опции **Delete the history data too** удаляются и записанные для неё данные.
 
 ## Обновление с версии 2.x
 
@@ -90,13 +90,16 @@ hash: nALycvvIFFqlzJCpsUOTc1fMrcaxL3Z+T0xWJFuDg4o=
 - New: the diagnostics report carries the device's own answer to its live status request, not only how fast it came
 - Fixed: older lights such as the H6110 switch again when controlled over the Govee account
 - Fixed: the colour temperature no longer keeps its old value while the light shows a colour, and the colour no longer shows Govee's placeholder in colour-temperature mode
-- New: a colour temperature set in the Govee app as a white colour also shows as colour temperature — every step of the app's table from 1000 to 10000 K, within the light's own range
+- New: a white tone set in the Govee app also shows as colour temperature, at every step of the app's table from 1000 to 10000 K within the light's own range
 - Fixed: local snapshots and the segment wizard restore a colour as a colour and a colour temperature as a colour temperature
 - Fixed: a device renamed in the Govee app also shows its new name after a restart
 - Fixed: a device's IP address is no longer emptied when the adapter starts before it finds the device on the network again
 - Fixed: after a rate-limit answer from Govee, no further call goes to that server until the wait Govee asks for has passed
 - Improved: the adapter settings page loads about 8 MB less and opens faster
 - Fixed: scenes that showed the wrong animation over LAN, such as Halloween and Sweet on the H612F, run like in the Govee app
+- Fixed: a music mode chosen over LAN starts the chosen effect, now also with its sensitivity and colour
+- New: with a Govee account a light's music mode, sensitivity and automatic colour follow the light's own report, also after a change in the Govee app
+- Fixed: a mode chosen right after a colour or another mode stays selected instead of jumping back to ---
 - Fixed: a light whose scene list Govee refused with too many requests at the start gets its scenes in the same run
 - Fixed: the refresh button of a light is confirmed only when Govee sent its scene list
 - Changed: catalog corrections now apply without the experimental switch
@@ -106,10 +109,11 @@ hash: nALycvvIFFqlzJCpsUOTc1fMrcaxL3Z+T0xWJFuDg4o=
 - Fixed: the brightness of a light and of its segments uses the range Govee reports for that light, for example 1 to 100
 - Changed: scene, snapshot, music and mode lists are now text datapoints
 - Changed: each device shows its test status in info.tier; the separate diag folder is gone
+- Changed: if you record with the sql adapter, restart it once after the update
 - Changed: every brightness in percent carries ioBroker's role for it, level.dimmer instead of level.brightness
 - Fixed: the night light brightness of the H7131 heater shows its unit, percent
-- Changed: a verification code stays in the settings after use; the adapter no longer clears the field and restarts itself
-- Changed: Govee's Cloud limits are kept as sliding windows per endpoint and device, and every limit counts on across a restart
+- Changed: a verification code stays in the settings after use; the adapter no longer clears it and restarts itself
+- Changed: Govee's limits are kept as sliding windows per endpoint and device, and every limit counts on across a restart
 - Changed: needs js-controller 8.0.2 and Admin 8.3.27
 - New: every device shows as a card in the admin's device manager, with its connection ways LAN, Govee account and API
 - New: add a light by its IP address, and change a light's address on its card
@@ -118,7 +122,12 @@ hash: nALycvvIFFqlzJCpsUOTc1fMrcaxL3Z+T0xWJFuDg4o=
 - New: delete a device on its card; it stays out until it is admitted again from the excluded devices
 - New: two settings decide whether a deleted datapoint with a recording goes, and whether its recorded data goes with it
 - Fixed: a start that fails ends with an error line, and ioBroker starts the instance again
-- Fixed: with a Govee account, a cloud temperature that comes in °F is recognised by the account's own reading and shown in °C
+- Changed: temperatures stand in the unit set for the device in the Govee app, °C or °F, and the datapoint names it; °C while the setting is not known
+- Changed: the measured temperature comes only with a Govee account, because the API does not name its unit; without an account the datapoint goes
+- Changed: a sensor reading is written only when its value changes, with the time it was measured
+- New: heaters, kettles, the H5106 and the H5140 report their measured temperature themselves; this needs a Govee account
+- New: the temperature calibration set in the Govee app counts in the measured temperature
+- Fixed: a new sensor datapoint no longer stays at 0 when a second report arrives while the first one creates it
 - New: the datapoints in the object tree carry a description
 - Fixed: the H1741 battery shows the bars of the Govee app as 0, 25, 50, 75 or 100 % instead of the raw byte as a percentage
 - Fixed: lights such as the H6199 and the H605C no longer get a segment they do not have; a tree that has one gets back to the right number
@@ -126,8 +135,16 @@ hash: nALycvvIFFqlzJCpsUOTc1fMrcaxL3Z+T0xWJFuDg4o=
 - Fixed: a light's own report writes only the segments that changed, and one that arrives during the start is kept until the datapoints exist
 - Fixed: the log no longer asks for a diagnostics report for a group of the Govee app
 - Fixed: a group of the Govee app also shows a member as unreachable that went offline without anyone reporting it
+- New: the H7073 projector gets its laser and its aurora as folders of their own, each with its switches and sliders; this needs a Govee account
+- New: the main light and the ring of the H60A6 ceiling light are set one by one as segments; this needs a Govee account
+- Changed: the part switches of the H607C and H1252 lamps, such as pillar and base, go over LAN instead of the API
+- Changed: the segments of light panels such as the H6061 and of the H60B0 and H60B3 floor lamps are set over LAN the way the Govee app does it
+- Changed: older lights such as the H6104, H6159 and the first H6199 get brightness and colour over the Govee account in the form their hardware expects
+- Fixed: the H6022 and H6052 lamps no longer show segments, they are one light surface; an update removes the ones they had
+- Fixed: scenes of the H6022 table lamp such as Aurora and Summer, which only glowed red or blinked over LAN, now play
+- Fixed: scenes and snapshots of the H60A6 ceiling light start over the API, because the light ignores them over LAN
 
-### 3.2.1 (2026-10-15)
+### 3.2.1 (2026-10-15) — stable
 
 - Fixed: the H1771 table lamp no longer offers a DreamView switch that Govee refuses for this model
 

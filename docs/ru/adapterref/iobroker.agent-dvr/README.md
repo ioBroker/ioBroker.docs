@@ -3,11 +3,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.agent-dvr/README.md
 title: ioBroker.agent-dvr
-hash: bLhgrc5r9cR6wGfGaYO3yWBahYtW3OrLI6KgOGbBgD8=
+hash: YX3GOuAxNU9wDJCIeWNaEjfH8uk2jsMK0v7pysyQLQ4=
 ---
 ![Логотип](../../../en/adapterref/iobroker.agent-dvr/admin/agent-dvr.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.agent-dvr.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.agent-dvr.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.agent-dvr.svg)
 ![Количество установок](https://iobroker.live/badges/agent-dvr-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/agent-dvr-stable.svg)
@@ -51,7 +51,7 @@ hash: bLhgrc5r9cR6wGfGaYO3yWBahYtW3OrLI6KgOGbBgD8=
 
 - **Отображать последние записи в файловом хранилище ioBroker** (по умолчанию отключено): каждая новая запись с камеры загружается из AgentDVR и сохраняется как `rec1` …`rec3` для каждой камеры — с указанием пути к файлу, `iobfile://` URI и http URL в `<cam>.recordings.*` точно так же, как и на тревожных фотографиях.
 - При желании можно использовать формат **MP4** (ремукс без потерь качества с помощью ffmpeg, без перекодирования) — воспроизводится везде, а также в Telegram.
-- ** `sendRecording` ** отправляет последнюю, сохранённую или любую запись напрямую в Telegram (или в другой экземпляр) в виде видео; ** `getRecording` ** делает её доступной в виде файла для ваших собственных скриптов
+- ** `sendRecording` ** отправляет последнюю, сохранённую или любую запись напрямую в Telegram (или в другой экземпляр) как видео; ** `getRecording` ** делает её доступной в виде файла для ваших собственных скриптов
 - Подробности: [Записи в файловом хранилище.](#recordings-in-the-file-storage)
 
 ## Функции
@@ -189,6 +189,22 @@ hash: bLhgrc5r9cR6wGfGaYO3yWBahYtW3OrLI6KgOGbBgD8=
 | MJPEG _(AgentDVR)_               | Классический MJPEG-поток, предоставляемый AgentDVR — минимальная задержка, без звука.                          |
 | MP4 / FLV со звуком _(AgentDVR)_ | Поток FLV, передаваемый через ioBroker с использованием flv.js — включает звук, правильное соотношение сторон. |
 | _Название потока_ _(go2rtc)_     | Потоковая передача WebRTC/MSE от go2rtc — плавная, с низкой задержкой, поддержка звука.                        |
+
+**Какой?**
+
+|                        | MJPEG                                               | MP4 / FLV                                                                      | go2rtc                            |
+| ---------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------ | --------------------------------- |
+| Путь до браузера       | напрямую из AgentDVR (через ioBroker с медиапрокси) | всегда через ioBroker                                                          | всегда через ioBroker (WebSocket) |
+| Запуск / задержка      | мгновенно, очень низкая                             | несколько секунд на запуск и буферизацию                                       | быстро, низкая                    |
+| Аудио                  | нет                                                 | да                                                                             | да                                |
+| Пропускная способность | высокая (отдельные кадры)                           | низкая (H.264)                                                                 | низкая (H.264)                    |
+| Нагрузка на ioBroker   | нет (без медиапрокси)                               | каждый поток проходит через веб-сервер                                         | ретрансляция через WebSocket      |
+| Браузер                | все                                                 | требуется Media Source (flv.js); старые iPhone/iPad в Safari могут не работать | все современные                   |
+| Дополнительное ПО      | нет                                                 | нет                                                                            | сервер go2rtc                     |
+
+Рекомендация: MJPEG для быстрого обзора в домашней сети, MP4, если нужен звук или ограничена пропускная способность, go2rtc для наилучшего качества, если у вас уже работает сервер go2rtc.
+
+> **Примечание: не более 6 потоков на сервер.** По обычному HTTP браузеры открывают не более 6 одновременных соединений с одним и тем же сервером (адрес + порт). Каждая плитка MJPEG и каждая плитка MP4 постоянно занимает одно из них. Начиная с 7-й плитки на тот же сервер, плитка остаётся пустой - без сообщения об ошибке и без записи в журнале. MJPEG без медиапрокси расходует соединения сервера AgentDVR, MP4 (и MJPEG с медиапрокси) — сервера ioBroker. Обходные пути для более чем 6 камер: распределите камеры между обоими типами (например, 6× MJPEG напрямую + остальные MP4), переключите отдельные камеры на go2rtc (WebSocket, не учитывается) или скройте камеры с помощью фильтра.
 
 Названия потоков go2rtc автоматически загружаются с сервера go2rtc при открытии административного интерфейса. Если браузер не может напрямую связаться с go2rtc (например, при передаче смешанного контента по HTTPS), адаптер загружает их на стороне сервера в качестве резервного варианта.
 
@@ -665,6 +681,10 @@ http://<iobroker>:<webport>/agent-dvr.0/photos/<cam>/grab1.jpg
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (ipod86) fix: live snapshot images in the HTML widget stop refreshing once they are no longer on the page (no orphaned timers after the view is redrawn)
+* (ipod86) docs: comparison of the live stream types and a note on the browser limit of 6 streams per server
+
 ### 0.11.0 (2026-12-02)
 * (ipod86) feat: web components – camera and widget are chosen from a list (selectSendTo; AURA 0.113.2+, vis-2 2.20.10+), widgets set up before keep working
 

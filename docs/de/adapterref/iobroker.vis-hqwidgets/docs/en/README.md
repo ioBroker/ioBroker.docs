@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis-hqwidgets/docs/en/README.md
 title: hqWidgets für vis-2
-hash: /M+98MJ2PghX4NN7Ca0pkC7C7OKA3wNZfhA5K0ZoBcc=
+hash: 1vQ5M4KyIi83yEcZd4yaNn/bQgJwrwsbhvRdUP1P8uU=
 ---
 # hqWidgets für vis-2
 
@@ -48,35 +48,35 @@ In den folgenden Tabellen ist **„Einstellung“** die Bezeichnung im vis-2-Edi
 
 Manche Einstellungen benötigen einen Wert, der in einen Zustand geschrieben wird, beispielsweise _der Ein-_ und _Aus-Wert_ des Ein/Aus-Widgets oder _der Schließwert_ des Schlosses. Der Editor speichert diese als Text, und das Widget wandelt den Text folgendermaßen um:
 
-| Eingegebener Text      | An den Staat geschrieben       |
-| ---------------------- | ------------------------------ |
-| `true` /`false`        | boolescher Wert `true` /`false` |
-| `0`, `1`, `42.5`, ... | Nummer                         |
-| irgendetwas anderes    | den Text, wie er ist           |
-| (leer)                 | die Standardeinstellung        |
+| Eingegebener Text     | An den Staat geschrieben        |
+| --------------------- | ------------------------------- |
+| `true` / `false`      | boolescher Wert `true` /`false` |
+| `0`, `1`, `42.5`, ... | Nummer                          |
+| irgendetwas anderes   | den Text, wie er ist            |
+| (leer)                | die Standardeinstellung         |
 
 ### Beschreibungen
 
 Die runden Symbole – Fenster, Tür und Schloss – können links neben dem Symbol eine Beschriftungsbox anzeigen. Die rechten Beschriftungsboxen der runden Symbole zeigen den Wert, einen benutzerdefinierten Text, die Ventilstellung und den Zeitpunkt der letzten Änderung an. Das dritte Symbol im [Ein/Aus-](#onoff---tplhqbutton) Bild zeigt beide Beschriftungsboxen an.
 
-| Einstellung                                        | Attribut                                        | Standard                  | Beschreibung                                                                                           |
-| -------------------------------------------------- | ----------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Keine Beschreibung (links)                         | `descriptionLeftDisabled`                       | aus                       | Versteckt die linke Pille.                                                                             |
-| Beschreibung (links)                               | `descriptionLeft`                               |                           | Text der linken Pille. `\n` Beginnt eine neue Zeile. Der Text wird nie automatisch umgebrochen.         |
-| Schriftgröße links                                 | `infoLeftFontSize`                              | 12                        | Schriftgröße der linken Pille in Pixeln.                                                               |
-| Beschreibung (rechts)                              | `infoRight`                                     |                           | Text der rechten Pille (nur Ein/Aus).                                                                  |
-| Richtige Schriftgröße                              | `infoFontRightSize`                             | 12                        | Schriftgröße der rechten Pille in Pixeln.                                                              |
-| Textfarbe                                          | `infoColor`                                     |                           | Textfarbe beider Pillen. Die leere Variante folgt dem Thema.                                           |
-| Hintergrund                                        | `infoBackground`                                |                           | Hintergrund beider Pillen. Das leere Bild passt zum Thema.                                             |
-| Linker Abstand (links) / Rechter Abstand (links)   | `infoLeftPaddingLeft` /`infoLeftPaddingRight`   | 15 / 50                   | Innenabstand der linken Pille in Pixeln. Der rechte Abstand befindet sich unter dem Widget.            |
-| Linker Abstand (rechts) / Rechter Abstand (rechts) | `infoRightPaddingLeft` /`infoRightPaddingRight` | 0 / 15 (Fenster: 15 / 15) | Innenabstand der rechten Pille in Pixeln. Der linke Innenabstand beträgt die Hälfte der Widget-Breite. |
+| Einstellung                                        | Attribut                                         | Standard                  | Beschreibung                                                                                           |
+| -------------------------------------------------- | ------------------------------------------------ | ------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Keine Beschreibung (links)                         | `descriptionLeftDisabled`                        | aus                       | Versteckt die linke Pille.                                                                             |
+| Beschreibung (links)                               | `descriptionLeft`                                |                           | Text der linken Pille. `\n` Beginnt eine neue Zeile. Der Text wird nie automatisch umgebrochen.        |
+| Schriftgröße links                                 | `infoLeftFontSize`                               | 12                        | Schriftgröße der linken Pille in Pixeln.                                                               |
+| Beschreibung (rechts)                              | `infoRight`                                      |                           | Text der rechten Pille (nur Ein/Aus).                                                                  |
+| Richtige Schriftgröße                              | `infoFontRightSize`                              | 12                        | Schriftgröße der rechten Pille in Pixeln.                                                              |
+| Textfarbe                                          | `infoColor`                                      |                           | Textfarbe beider Pillen. Die leere Variante folgt dem Thema.                                           |
+| Hintergrund                                        | `infoBackground`                                 |                           | Hintergrund beider Pillen. Das leere Bild passt zum Thema.                                             |
+| Linker Abstand (links) / Rechter Abstand (links)   | `infoLeftPaddingLeft` / `infoLeftPaddingRight`   | 15 / 50                   | Innenabstand der linken Pille in Pixeln. Der rechte Abstand befindet sich unter dem Widget.            |
+| Linker Abstand (rechts) / Rechter Abstand (rechts) | `infoRightPaddingLeft` / `infoRightPaddingRight` | 0 / 15 (Fenster: 15 / 15) | Innenabstand der rechten Pille in Pixeln. Der linke Innenabstand beträgt die Hälfte der Widget-Breite. |
 
 Die runden Widgets können auch anzeigen, wann sich der Zustand zuletzt geändert hat:
 
-| Einstellung                          | Attribut          | Standard | Beschreibung                                                                                                                                                                                              |
-| ------------------------------------ | ----------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Letzte Aktion ausblenden nach (Std.) | `hoursLastAction` |          | Leer: Es wird keine Zeit angezeigt. Eine Zahl schaltet die Linie ein. Bei _der Zeiteinstellung als Intervall_ verschwindet die Linie, sobald die Änderung länger als diese Anzahl an Stunden zurückliegt. |
-| Zeit als Intervall                   | `timeAsInterval`  | An       | Relative Zeit: _gerade eben_ , _vor 5 Minuten_ , _vor 2 Stunden und 10 Minuten_ , _gestern_ . Aktualisierung jede Minute.                                                                                 |
+| Einstellung                          | Attribut          | Standard | Beschreibung                                                                                                                                                                                                 |
+| ------------------------------------ | ----------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Letzte Aktion ausblenden nach (Std.) | `hoursLastAction` |          | Leer: Es wird keine Zeit angezeigt. Eine Zahl schaltet die Linie ein. Bei _der Zeiteinstellung als Intervall_ verschwindet die Linie, sobald die Änderung länger als diese Anzahl an Stunden zurückliegt.    |
+| Zeit als Intervall                   | `timeAsInterval`  | An       | Relative Zeit: _gerade eben_ , _vor 5 Minuten_ , _vor 2 Stunden und 10 Minuten_ , _gestern_ . Aktualisierung jede Minute.                                                                                    |
 | Datumsformat                         | `format_date`     |          | Wird verwendet, wenn _die Option „Zeit als Intervall“_ deaktiviert ist: `YYYY.MM.DD hh:mm:ss`, `DD.MM.YYYY hh:mm:ss`, `YYYY/MM/DD hh:mm:ss`, `hh:mm:ss` oder `hh:mm` Leer bedeutet `DD.MM.YYYY hh:mm:ss` Die |
 
 ### Indikatoren
@@ -98,14 +98,14 @@ Die runden Widgets und das Schloss verwenden eine der unten aufgeführten Oberfl
 
 ![Skins](../../../../../en/adapterref/iobroker.vis-hqwidgets/docs/img/button-skins.png)
 
-| Einstellung            | Attribut         | Beschreibung                                                                                                                                                                                                                                                                                           |
-| ---------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Normal                 | `styleNormal`    | Skin für den ausgeschalteten Zustand (siehe Abbildung).                                                                                                                                                                                                                                                |
-| Aktiv                  | `styleActive`    | Haut für den On-Zustand.                                                                                                                                                                                                                                                                               |
+| Einstellung            | Attribut         | Beschreibung                                                                                                                                                                                                                                                                                            |
+| ---------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Normal                 | `styleNormal`    | Skin für den ausgeschalteten Zustand (siehe Abbildung).                                                                                                                                                                                                                                                 |
+| Aktiv                  | `styleActive`    | Haut für den On-Zustand.                                                                                                                                                                                                                                                                                |
 | jQuery-Stile verwenden | `usejQueryStyle` | Verwendet die Klassen `ui-state-default` /`ui-state-active` Anstelle der Skins wird ein jQuery UI-Theme verwendet. Dies hat nur dann Auswirkungen, wenn das Projekt ein solches Theme lädt.                                                                                                             |
 | Änderungseffekt        | `changeEffect`   | Animation, die bei einer externen Wertänderung, beispielsweise beim Einschalten des Lichts an der Wand, abgespielt wird. Bei runden Widgets wird sie durch Klicks im Widget selbst nicht ausgelöst. Optionen: `waves`, `wobble`, `tada`, `swing`, `shake`, `rubberBand`, `pulse`, `flash`, `bounce` Die |
 | Wellenfarbe            | `waveColor`      | Farbe der Ringe des `waves` Effekt. Standard: Grau.                                                                                                                                                                                                                                                     |
-| Prüfen                 | `testActive`     | Nur für den Editor: Zeigt das Widget im umgekehrten Zustand an, sodass Sie das _aktive_ Skin überprüfen können, ohne das Gerät zu wechseln.                                                                                                                                                            |
+| Test                   | `testActive`     | Nur für den Editor: Zeigt das Widget im umgekehrten Zustand an, sodass Sie das _aktive_ Skin überprüfen können, ohne das Gerät zu wechseln.                                                                                                                                                             |
 
 ### Dunkles Thema
 
@@ -119,30 +119,30 @@ Ein/Aus, Dimmer, Innentemperatur und Außentemperatur sind auf demselben runden 
 
 **Gruppe „Mitte“** – Inhalt in der Mitte der Schaltfläche
 
-| Einstellung                     | Attribut                  | Standard            | Beschreibung                                                                                                                                                     |
-| ------------------------------- | ------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Untertitel                      | `caption`                 |                     | Text in der Mitte. Ist das Widget höher als breit, steht der Text unter dem Symbol, andernfalls daneben.                                                         |
-| Untertitel aktiv                | `captionOn`               |                     | Text, solange das Widget eingeschaltet ist (nur Ein/Aus). Bei leerem Widget bleibt _die Beschriftung_ erhalten.                                                  |
-| Symbol                          | `iconName`                | hängt vom Widget ab | Bild in der Mitte.                                                                                                                                               |
-| Aktives Symbol                  | `iconOn`                  |                     | Bild, solange das Widget aktiv ist. Bei leerem Widget bleibt _das Symbol_ erhalten. Die Temperatur-Widgets sind nie aktiv, daher hat dies dort keine Auswirkung. |
-| Symbolbreite                    | `btIconWidth`             | 56 / 45             | Bildgröße in Pixeln.                                                                                                                                             |
-| Automatische Positionierung     | `offsetAuto`              | An                  | Zentrumssymbol und Bildunterschrift.                                                                                                                             |
-| Linker Versatz / Oberer Versatz | `leftOffset` /`topOffset` | 15 / 55             | Position in Prozent der Widget-Größe, falls _die automatische Positionierung_ deaktiviert ist.                                                                   |
-| Kreisbreite                     | `circleWidth`             | 50                  | Ringgröße in Prozent **der** Widget-Breite: 50 bedeutet, dass der Ring 1,5-mal so breit wie das Widget ist. Nur Dimmer und Innentemperatur.                      |
-| Wert anzeigen                   | `showValue`               | An                  | Zeigt den Wert im Ring an, während Sie mit dem Mauszeiger auf das Widget zeigen.                                                                                 |
-| Kreis immer anzeigen            | `alwaysShow`              | aus                 | Der Ring wird permanent angezeigt, nicht nur, wenn Sie mit dem Finger auf das Widget zeigen.                                                                     |
-| Mittlere Textfarbe              | `midTextColor`            |                     | Farbe für Temperatur und Luftfeuchtigkeit in der Mitte (Temperatur-Widgets).                                                                                     |
+| Einstellung                     | Attribut                   | Standard            | Beschreibung                                                                                                                                                     |
+| ------------------------------- | -------------------------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Untertitel                      | `caption`                  |                     | Text in der Mitte. Ist das Widget höher als breit, steht der Text unter dem Symbol, andernfalls daneben.                                                         |
+| Untertitel aktiv                | `captionOn`                |                     | Text, solange das Widget eingeschaltet ist (nur Ein/Aus). Bei leerem Widget bleibt _die Beschriftung_ erhalten.                                                  |
+| Symbol                          | `iconName`                 | hängt vom Widget ab | Bild in der Mitte.                                                                                                                                               |
+| Aktives Symbol                  | `iconOn`                   |                     | Bild, solange das Widget aktiv ist. Bei leerem Widget bleibt _das Symbol_ erhalten. Die Temperatur-Widgets sind nie aktiv, daher hat dies dort keine Auswirkung. |
+| Symbolbreite                    | `btIconWidth`              | 56 / 45             | Bildgröße in Pixeln.                                                                                                                                             |
+| Automatische Positionierung     | `offsetAuto`               | An                  | Zentrumssymbol und Bildunterschrift.                                                                                                                             |
+| Linker Versatz / Oberer Versatz | `leftOffset` / `topOffset` | 15 / 55             | Position in Prozent der Widget-Größe, falls _die automatische Positionierung_ deaktiviert ist.                                                                   |
+| Kreisbreite                     | `circleWidth`              | 50                  | Ringgröße in Prozent **der** Widget-Breite: 50 bedeutet, dass der Ring 1,5-mal so breit wie das Widget ist. Nur Dimmer und Innentemperatur.                      |
+| Wert anzeigen                   | `showValue`                | An                  | Zeigt den Wert im Ring an, während Sie mit dem Mauszeiger auf das Widget zeigen.                                                                                 |
+| Kreis immer anzeigen            | `alwaysShow`               | aus                 | Der Ring wird permanent angezeigt, nicht nur, wenn Sie mit dem Finger auf das Widget zeigen.                                                                     |
+| Mittlere Textfarbe              | `midTextColor`             |                     | Farbe für Temperatur und Luftfeuchtigkeit in der Mitte (Temperatur-Widgets).                                                                                     |
 
 **Gruppe „Diagramm“** – Nur Innen- und Außentemperatur. Ein Klick öffnet eine Webseite, üblicherweise ein Temperaturdiagramm, in einem Dialogfeld über der Ansicht.
 
-| Einstellung             | Attribut                        | Standard  | Beschreibung                                                                                                          |
-| ----------------------- | ------------------------------- | --------- | --------------------------------------------------------------------------------------------------------------------- |
-| URL                     | `url`                           |           | Adresse der Seite, beispielsweise ein Link zu einem Diagramm des _Flot-_ oder _ECharts-_ Adapters. Leer: kein Dialog. |
-| Dialogtitel             | `dialog_title`                  |           | Name der eingebetteten Seite. Der Dialog „vis-2“ hat keine Titelleiste.                                               |
-| Dialogbreite / -höhe    | `dialog_width` /`dialog_height` | 600 / 400 | Größe in Pixel.                                                                                                       |
-| Modaler Dialog          | `dialog_modal`                  | aus       | Verdunkelt die Sicht hinter dem Dialog.                                                                               |
-| Timeout ausblenden (ms) | `dialog_timeout`                |           | Schließt den Dialog nach dieser Anzahl Millisekunden. Leer oder 0: Bleibt geöffnet.                                   |
-| Test offen              | `dialog_open`                   | aus       | Öffnet den Dialog im Editor, um Größe und URL zu überprüfen.                                                          |
+| Einstellung             | Attribut                         | Standard  | Beschreibung                                                                                                          |
+| ----------------------- | -------------------------------- | --------- | --------------------------------------------------------------------------------------------------------------------- |
+| URL                     | `url`                            |           | Adresse der Seite, beispielsweise ein Link zu einem Diagramm des _Flot-_ oder _ECharts-_ Adapters. Leer: kein Dialog. |
+| Dialogtitel             | `dialog_title`                   |           | Name der eingebetteten Seite. Der Dialog „vis-2“ hat keine Titelleiste.                                               |
+| Dialogbreite / -höhe    | `dialog_width` / `dialog_height` | 600 / 400 | Größe in Pixel.                                                                                                       |
+| Modaler Dialog          | `dialog_modal`                   | aus       | Verdunkelt die Sicht hinter dem Dialog.                                                                               |
+| Timeout ausblenden (ms) | `dialog_timeout`                 |           | Schließt den Dialog nach dieser Anzahl Millisekunden. Leer oder 0: Bleibt geöffnet.                                   |
+| Test offen              | `dialog_open`                    | aus       | Öffnet den Dialog im Editor, um Größe und URL zu überprüfen.                                                          |
 
 Ein Klick außerhalb des Dialogfelds schließt es.
 
@@ -150,7 +150,7 @@ Ein Klick außerhalb des Dialogfelds schließt es.
 
 ![Ein/Aus](../../../../../en/adapterref/iobroker.vis-hqwidgets/docs/img/button.png)
 
-Ein runder Knopf für einen Schalter oder eine Lampe. Ein Klick schaltet zwischen _Aus_ und _Ein um_ . Die Abbildung zeigt von links nach rechts: Aus, Ein, Ein mit Beschreibungen und dem Zeitpunkt der letzten Änderung sowie ein rechteckiges Widget mit Beschriftung. Die Form des Widgets entspricht dem Widget-Stil. `border-radius: 64px` macht es rund; entfernen Sie es oder verkleinern Sie es, um ein Rechteck zu erhalten.
+Ein runder Button für einen Schalter oder eine Lampe. Ein Klick wechselt zwischen _Wert Aus_ und _Wert Ein_. Das Bild zeigt von links nach rechts: aus, ein, ein mit beiden Beschreibungen und dem Zeitpunkt der letzten Änderung sowie ein rechteckiges Widget mit einer Beschriftung. Das Widget übernimmt seine Form vom Widget-Stil. Der Standardwert `border-radius: 64px` macht es rund; setzen Sie ihn auf `0px` oder verkleinern Sie das Widget, damit es rechteckig wird.
 
 **So funktioniert es**
 
@@ -174,11 +174,11 @@ _Gruppencenter_ (Standardsymbol) `img/bulb_off.png`), _Beschreibungen_ und _Stil
 
 **Gruppe „Zusätzliche Steuerung“** – mehr Aktionen pro Schalter:
 
-| Einstellung                           | Attribut                        | Beschreibung                                                                                                                           |
-| ------------------------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| URL für EIN / URL für AUS             | `urlTrue` /`urlFalse`           | Wird beim Ein-/Ausschalten aufgerufen. Ohne _URL für AUS_ wird _die URL für EIN_ in beiden Fällen aufgerufen.                          |
-| Objekt-ID für EIN / Objekt-ID für AUS | `oidTrue` /`oidFalse`           | Ein weiterer Zustand, der beim Ein-/Ausschalten geschrieben wird. Ohne _Objekt-ID für AUS_ erhält _die Objekt-ID für EIN_ beide Werte. |
-| Wert für EIN / Wert für AUS           | `oidTrueValue` /`oidFalseValue` | Die Werte für diese Zustände. Leer: _Ein-Wert_ / _Aus-Wert_ .                                                                          |
+| Einstellung                           | Attribut                         | Beschreibung                                                                                                                           |
+| ------------------------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| URL für EIN / URL für AUS             | `urlTrue` / `urlFalse`           | Wird beim Ein-/Ausschalten aufgerufen. Ohne _URL für AUS_ wird _die URL für EIN_ in beiden Fällen aufgerufen.                          |
+| Objekt-ID für EIN / Objekt-ID für AUS | `oidTrue` / `oidFalse`           | Ein weiterer Zustand, der beim Ein-/Ausschalten geschrieben wird. Ohne _Objekt-ID für AUS_ erhält _die Objekt-ID für EIN_ beide Werte. |
+| Wert für EIN / Wert für AUS           | `oidTrueValue` / `oidFalseValue` | Die Werte für diese Zustände. Leer: _Ein-Wert_ / _Aus-Wert_ .                                                                          |
 
 Die zusätzlichen Aktionen funktionieren auch ohne _Objekt-ID_ . Die Schaltfläche ruft dann lediglich die URLs auf oder schreibt die anderen Zustände.
 
@@ -194,17 +194,17 @@ Ein runder Knopf mit einem Ring zur Anzeige eines Wertes von _Minimum_ bis _Maxi
 - **Tippen Sie** kurz auf den Ring (weniger als 300 ms, ohne ihn zu bewegen), um umzuschalten. Bei Werten über 5 % des Bereichs wird auf den _Minimalwert_ umgeschaltet, ansonsten auf den _Maximalwert_ . Bei der _Option „Wert per Klick festlegen“_ schaltet ein Tippen den Ring aus, sobald der Wert über dem _Minimalwert_ liegt, und legt andernfalls diesen Wert fest.
 - Die rechte Pille zeigt den Wert mit der Einheit an. Das Widget verwendet das _aktive_ Design, solange der Wert über dem _Minimum_ liegt.
 
-| Einstellung                        | Attribut                                   | Standard | Beschreibung                                                                                                     |
-| ---------------------------------- | ------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------- |
-| Objekt-ID                          | `oid`                                      |          | Der Niveauzustand, z.B. `level.dimmer` Die                                                                        |
-| Arbeits-/Batterie-/Signalobjekt-ID | `oid-working` /`oid-battery` /`oid-signal` |          | Siehe [Indikatoren](#indicators) .                                                                               |
-| Nur lesen                          | `readOnly`                                 | aus      | Zeigt den Ring an, ändert aber nicht den Wert.                                                                   |
-| Einheit                            | `unit`                                     | `%`      | Dem Wert angehängt.                                                                                              |
-| Minimum / Maximum                  | `min` /`max`                               | 0 / 100  | Reichweite des Staates.                                                                                          |
-| Ziffern nach dem Komma             | `digits`                                   | 0        | Dezimalstellen des angezeigten und des geschriebenen Wertes.                                                     |
-| Schritt                            | `step`                                     | 1        | Schrittweite des Rings.                                                                                          |
-| Komma als Dezimaltrennzeichen      | `is_comma`                                 | An       | `42,5` anstatt `42.5` Die                                                                                         |
-| Wert per Klick festlegen           | `set_by_click`                             |          | Wert für einen Tap bei ausgeschaltetem Dimmer, z. B. 70 für eine angenehme Helligkeit anstelle von vollem Licht. |
+| Einstellung                        | Attribut                                     | Standard | Beschreibung                                                                                                     |
+| ---------------------------------- | -------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
+| Objekt-ID                          | `oid`                                        |          | Der Niveauzustand, z.B. `level.dimmer` Die                                                                       |
+| Arbeits-/Batterie-/Signalobjekt-ID | `oid-working` / `oid-battery` / `oid-signal` |          | Siehe [Indikatoren](#indicators) .                                                                               |
+| Nur lesen                          | `readOnly`                                   | aus      | Zeigt den Ring an, ändert aber nicht den Wert.                                                                   |
+| Einheit                            | `unit`                                       | `%`      | Dem Wert angehängt.                                                                                              |
+| Minimum / Maximum                  | `min` / `max`                                | 0 / 100  | Reichweite des Staates.                                                                                          |
+| Ziffern nach dem Komma             | `digits`                                     | 0        | Dezimalstellen des angezeigten und des geschriebenen Wertes.                                                     |
+| Schritt                            | `step`                                       | 1        | Schrittweite des Rings.                                                                                          |
+| Komma als Dezimaltrennzeichen      | `is_comma`                                   | An       | `42,5` anstatt `42.5` Die                                                                                        |
+| Wert per Klick festlegen           | `set_by_click`                               |          | Wert für einen Tap bei ausgeschaltetem Dimmer, z. B. 70 für eine angenehme Helligkeit anstelle von vollem Licht. |
 
 _Gruppencenter_ (mit Ringeinstellungen, Standardsymbol) `img/bulb_off.png`), _Beschreibungen_ (ohne rechten Text) und _Stile_ : siehe [Allgemeines](#general) .
 
@@ -227,7 +227,7 @@ Die Farbe des Rings variiert von Blau im _Minimum_ bis Rot im _Maximum_ :
 
 | Einstellung                               | Attribut       | Standard | Beschreibung                                                                                                        |
 | ----------------------------------------- | -------------- | -------- | ------------------------------------------------------------------------------------------------------------------- |
-| Objekt-ID                                 | `oid`          |          | Der Sollwert, z.B. `level.temperature` Die                                                                           |
+| Objekt-ID                                 | `oid`          |          | Der Sollwert, z.B. `level.temperature` Die                                                                          |
 | Tatsächliche Temperatur ID                | `oid-actual`   |          | Gemessene Temperatur, in der Mitte angezeigt.                                                                       |
 | Feuchtigkeits-ID                          | `oid-humidity` |          | Luftfeuchtigkeit, in der Mitte dargestellt.                                                                         |
 | Ventil-Innendurchmesser                   | `oid-drive`    |          | Ventilposition, dargestellt in der rechten Tablette.                                                                |
@@ -236,10 +236,10 @@ Die Farbe des Rings variiert von Blau im _Minimum_ bis Rot im _Maximum_ :
 | Batterie-Objekt-ID                        | `oid-battery`  |          | Siehe [Indikatoren](#indicators) .                                                                                  |
 | Nur lesen                                 | `readOnly`     | aus      | Der Ring wird angezeigt, der Sollwert wird jedoch nicht geändert.                                                   |
 | Einheit                                   | `unit`         | `°C`     | Angehängt an die Temperaturen.                                                                                      |
-| Minimum / Maximum                         | `min` /`max`   | 6 / 30   | Bereich des Sollwerts.                                                                                              |
-| Ziffern nach dem Komma                    | `digits`       | 0        | Dezimalzahlen. Stelle 1 ein, um anzuzeigen `21,5` Die                                                                |
+| Minimum / Maximum                         | `min` / `max`  | 6 / 30   | Bereich des Sollwerts.                                                                                              |
+| Ziffern nach dem Komma                    | `digits`       | 0        | Dezimalzahlen. Stelle 1 ein, um anzuzeigen `21,5` Die                                                               |
 | Schritt                                   | `step`         | 1        | Schrittweite des Rings, z. B. 0,5.                                                                                  |
-| Komma als Dezimaltrennzeichen             | `is_comma`     | An       | `21,5` anstatt `21.5` Die                                                                                            |
+| Komma als Dezimaltrennzeichen             | `is_comma`     | An       | `21,5` anstatt `21.5` Die                                                                                           |
 
 _Gruppencenter_ (Standardsymbol) `img/Heating.png` Symbolbreite 45), _Beschreibungen_ (ohne rechten Text), _Stile_ (nur _Normal_ , Standard) `hq-button-base-intemp`) und _Diagramm_ : siehe [Allgemeines](#general) .
 
@@ -258,7 +258,7 @@ Zeigt Temperatur und Luftfeuchtigkeit an. Es hat keinen Sollwert und keinen Klin
 | Batterie-Objekt-ID            | `oid-battery`  |          | Siehe [Indikatoren](#indicators) . |
 | Einheit                       | `unit`         | `°C`     | An die Temperatur angehängt.       |
 | Ziffern nach dem Komma        | `digits`       | 0        | Dezimalzahlen.                     |
-| Komma als Dezimaltrennzeichen | `is_comma`     | An       | `22,3` anstatt `22.3` Die           |
+| Komma als Dezimaltrennzeichen | `is_comma`     | An       | `22,3` anstatt `22.3` Die          |
 
 _Gruppencenter_ (Standardsymbol) `img/Heating.png`), _Beschreibungen_ , _Stile_ (nur _Normal_ , Standard) `hq-button-base-outtemp`) und _Diagramm_ : siehe [Allgemein](#general) . Das Widget hat keinen Hauptzustand, daher haben die Einstellungen für den Zeitpunkt der letzten Änderung hier keine Auswirkung.
 
@@ -278,17 +278,17 @@ Ein Klick auf das Fenster öffnet ein Steuerungs-Popup:
 
 **Position und Richtung.** Ohne _Invertierung_ bedeutet _Minimum_ vollständig geöffnet und _Maximum_ vollständig geschlossen (der Verschluss ist unten). Viele Geräte und die ioBroker-Rolle `level.blind` Zählen Sie in umgekehrter Richtung (100 % = offen). Aktivieren Sie hierfür die **Option „Invertieren“** .
 
-| Einstellung                       | Attribut             | Standard | Beschreibung                                                                                                                                                 |
-| --------------------------------- | -------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Objekt-ID                         | `oid`                |          | Position des Verschlusses, z.B. `level.blind` Ohne es zeigt das Widget nur das Fenster an.                                                                    |
-| Arbeitsobjekt-ID                  | `oid-working`        |          | Für Vis-1-Projekte beibehalten. Das Fenster zeigt keine Arbeitsanzeige an (bei Vis-1 war das auch nicht der Fall).                                           |
-| Minimum / Maximum                 | `min` /`max`         | 0 / 100  | Bereich des Positionszustands.                                                                                                                               |
-| Rahmenbreite                      | `border_width`       | 3        | Breite des Fensterrahmens in Pixeln.                                                                                                                         |
-| Anzahl der Folien                 | `slide_count`        | 1        | Anzahl der Schärpen, 1...6. Für jede Schärpe gibt es eine Gruppe _Slides_ (siehe unten).                                                                     |
-| Umkehren                          | `invert`             | aus      | Schalten Sie es ein, wenn Ihr Gerät 100 % = geöffnet meldet.                                                                                                 |
-| Zeitüberschreitung für Ausblenden | `hide_timeout`       | 2000     | Zeit in Millisekunden, nach der sich das Popup von selbst schließt. 0: bleibt geöffnet.                                                                      |
-| Keine Animation                   | `noAnimate`          | aus      | Der Verschluss springt in die neue Position, anstatt sich zu bewegen.                                                                                        |
-| Rahmenfarbe                       | `frameColor`         |          | Farbe des Rahmens und der Flügel. Die leere Einstellung behält die Standardfarbe Grau bei.                                                                   |
+| Einstellung                       | Attribut             | Standard | Beschreibung                                                                                                                                                    |
+| --------------------------------- | -------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Objekt-ID                         | `oid`                |          | Position des Verschlusses, z.B. `level.blind` Ohne es zeigt das Widget nur das Fenster an.                                                                      |
+| Arbeitsobjekt-ID                  | `oid-working`        |          | Für Vis-1-Projekte beibehalten. Das Fenster zeigt keine Arbeitsanzeige an (bei Vis-1 war das auch nicht der Fall).                                              |
+| Minimum / Maximum                 | `min` / `max`        | 0 / 100  | Bereich des Positionszustands.                                                                                                                                  |
+| Rahmenbreite                      | `border_width`       | 3        | Breite des Fensterrahmens in Pixeln.                                                                                                                            |
+| Anzahl der Folien                 | `slide_count`        | 1        | Anzahl der Schärpen, 1...6. Für jede Schärpe gibt es eine Gruppe _Slides_ (siehe unten).                                                                        |
+| Umkehren                          | `invert`             | aus      | Schalten Sie es ein, wenn Ihr Gerät 100 % = geöffnet meldet.                                                                                                    |
+| Zeitüberschreitung für Ausblenden | `hide_timeout`       | 2000     | Zeit in Millisekunden, nach der sich das Popup von selbst schließt. 0: bleibt geöffnet.                                                                         |
+| Keine Animation                   | `noAnimate`          | aus      | Der Verschluss springt in die neue Position, anstatt sich zu bewegen.                                                                                           |
+| Rahmenfarbe                       | `frameColor`         |          | Farbe des Rahmens und der Flügel. Die leere Einstellung behält die Standardfarbe Grau bei.                                                                      |
 | Horizontale Popup-Position        | `popupHorizontalPos` | Center   | Wo das Popup vertikal erscheint: `top` - oberhalb des Widgets (an dessen Unterkante ausgerichtet), `bottom` - darunter (bündig mit der Oberkante), `center` Die |
 | Vertikale Popup-Position          | `popupVerticalPos`   | Center   | Wo das Popup horizontal erscheint: `left` - auf der linken Seite (rechtsbündig), `right` - auf der rechten Seite (bündig mit dem linken Rand), `center` Die     |
 
@@ -307,9 +307,9 @@ Die Namen der beiden Positionseinstellungen scheinen vertauscht zu sein. Sie sta
 | Einstellung                               | Attribut                  | Beschreibung                                                                                                                                                                             |
 | ----------------------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Folientyp                                 | `slide_type`              | So öffnet sich der Fensterflügel. Leer: eine feststehende Scheibe ohne Griff. `left` /`right`: Links/rechts angelenkt, Griff auf der anderen Seite. `top` /`bottom`: Griff oben / unten. |
-| Schiebesensor                             | `oid-slide-sensor`        | Kontakt der Schärpe: `true`, `1`, `open`, `opened` = offen; `2`, `tilt`, `tilted` = geneigt; alles andere = geschlossen.                                                                   |
+| Schiebesensor                             | `oid-slide-sensor`        | Kontakt der Schärpe: `true`, `1`, `open`, `opened` = offen; `2`, `tilt`, `tilted` = geneigt; alles andere = geschlossen.                                                                 |
 | Schiebesensor bei niedrigem Batteriestand | `oid-slide-sensor-lowbat` | Niedriger Batteriestand des Kontakts – rotes Batteriesymbol.                                                                                                                             |
-| Schiebegriff                              | `oid-slide-handle`        | Fenstergriffsensor: `0` = geschlossen `1` = geneigt, `2` = offen (wie der HomeMatic Drehgriffsensor).                                                                                       |
+| Schiebegriff                              | `oid-slide-handle`        | Fenstergriffsensor: `0` = geschlossen `1` = geneigt, `2` = offen (wie der HomeMatic Drehgriffsensor).                                                                                    |
 | Schiebegriff, niedriger Batteriestand     | `oid-slide-handle-lowbat` | Niedriger Batteriestand des Griffsensors – rosa Batteriesymbol.                                                                                                                          |
 
 Bei einem Griffsensor folgt der Flügel der Griffbewegung. Bei einem Kontaktsensor folgt der Griff dem Kontakt. Bei beiden Sensoren steuert der Kontakt die Flügelbewegung und der Griff die Griffbewegung. Wird der Griff geneigt, öffnet sich der Flügel ebenfalls geneigt. Ein geneigter Griff ist gelb.
@@ -318,24 +318,24 @@ Alle Kombinationen aus Typ und Handle-Wert:
 
 ![Fenstertypen](../../../../../en/adapterref/iobroker.vis-hqwidgets/docs/img/shutter-sashes.png)
 
-## Tür - `tplHqDoor`
+## Tür -`tplHqDoor`
 
 ![Tür](../../../../../en/adapterref/iobroker.vis-hqwidgets/docs/img/door.png)
 
 Eine Tür, die ihren Kontakt anzeigt: geschlossen oder mit einem Spalt an der Seite des Schlosses geöffnet. Nur Anzeige – das Widget reagiert nicht auf Klicks. Die Abbildung zeigt geschlossen, geöffnet und mit einem Spalt geöffnet. `door_type = right`, benutzerdefinierte Farben und eine Beschreibung auf der linken Seite.
 
-| Einstellung        | Attribut       | Standard  | Beschreibung                                                                                                                                 |
-| ------------------ | -------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Einstellung        | Attribut       | Standard  | Beschreibung                                                                                                                                  |
+| ------------------ | -------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | Objekt-ID          | `oid`          |           | Türkontakt. `true`, `"true"` und Zahlen ungleich 0 bedeuten offen.                                                                            |
-| Batterie-Objekt-ID | `oid-battery`  |           | Siehe [Indikatoren](#indicators) .                                                                                                           |
-| Signalobjekt-ID    | `oid-signal`   |           | Siehe [Indikatoren](#indicators) .                                                                                                           |
-| Rahmenbreite       | `border_width` | 3         | Breite des Türrahmens in Pixeln.                                                                                                             |
+| Batterie-Objekt-ID | `oid-battery`  |           | Siehe [Indikatoren](#indicators) .                                                                                                            |
+| Signalobjekt-ID    | `oid-signal`   |           | Siehe [Indikatoren](#indicators) .                                                                                                            |
+| Rahmenbreite       | `border_width` | 3         | Breite des Türrahmens in Pixeln.                                                                                                              |
 | Umkehren           | `invert`       | aus       | Für Kontakte, die melden `true` wenn geschlossen.                                                                                             |
 | Türschwingen       | `door_type`    | (links)   | Leer oder `left`: Links angeschlagen, öffnet sich die Lücke rechts. `right` Rechts ist das Scharnier angebracht, links öffnet sich die Lücke. |
-| Keine Animation    | `noAnimate`    | aus       | Die Tür springt, anstatt zu schwingen.                                                                                                       |
-| Türrahmenfarbe     | `emptyColor`   | `#515151` | Farbe des Spalts der offenen Tür.                                                                                                            |
-| Rahmenfarbe        | `frameColor`   |           | Rahmenfarbe. Bei leerer Einstellung bleibt die Standardfarbe Grau erhalten.                                                                  |
-| Türblattfarbe      | `sheetColor`   |           | Farbe des Türblatts und des Türgriffs. Die leere Einstellung behält die Standardeinstellung bei.                                             |
+| Keine Animation    | `noAnimate`    | aus       | Die Tür springt, anstatt zu schwingen.                                                                                                        |
+| Türrahmenfarbe     | `emptyColor`   | `#515151` | Farbe des Spalts der offenen Tür.                                                                                                             |
+| Rahmenfarbe        | `frameColor`   |           | Rahmenfarbe. Bei leerer Einstellung bleibt die Standardfarbe Grau erhalten.                                                                   |
+| Türblattfarbe      | `sheetColor`   |           | Farbe des Türblatts und des Türgriffs. Die leere Einstellung behält die Standardeinstellung bei.                                              |
 
 _Gruppenbeschreibungen_ : Nur linke Pille, siehe [Beschreibungen](#descriptions) .
 
@@ -349,7 +349,7 @@ Das Schloss gilt nur dann als **entsperrt** , wenn der Status _„Offener Schlos
 
 | Einstellung        | Attribut      | Standard | Beschreibung                                                                                 |
 | ------------------ | ------------- | -------- | -------------------------------------------------------------------------------------------- |
-| Objekt-ID          | `oid`         |          | Sperrzustand, z.B. `switch.lock` Die                                                          |
+| Objekt-ID          | `oid`         |          | Sperrzustand, z.B. `switch.lock` Die                                                         |
 | Objekt-ID öffnen   | `oid-open`    |          | Der Zustand, der die Tür öffnet (der Riegel). Ohne ihn hat das Popup nur zwei Schaltflächen. |
 | Batterie-Objekt-ID | `oid-battery` |          | Siehe [Indikatoren](#indicators) .                                                           |
 | Keine Animation    | `noAnimate`   | aus      | Das Popup erscheint auch ohne Zoomen.                                                        |
@@ -363,14 +363,14 @@ Das Schloss gilt nur dann als **entsperrt** , wenn der Status _„Offener Schlos
 
 **Gruppe "Popup"**
 
-| Einstellung                                        | Attribut                                         | Standard                               | Beschreibung                                                                                                  |
-| -------------------------------------------------- | ------------------------------------------------ | -------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Popup-Radius                                       | `popupRadius`                                    | 75                                     | Radius des Popups in Pixeln.                                                                                  |
-| Radius der Schaltflächen                           | `buttonRadius`                                   | 50                                     | Eckradius der drei Tasten.                                                                                    |
-| Schließen-Symbol / Schließen-Wert / Schließen-Stil | `closeIcon` /`closeValue` /`closeStyle`          | Sperrbild /`false` /                   | **Sperrknopf** : Bild, Wert in _Objekt-ID_ geschrieben und Skin (siehe [Stile](#styles-and-change-effects) ). |
-| Schloss-Symbol öffnen / -Wert / -Stil              | `openIcon` /`openValue` /`openStyle`             | Bild eines offenen Schlosses /`true` / | Schaltfläche **„Entsperren“** . Der Wert bestimmt auch, wann das Widget als entsperrt gilt.                   |
-| Tür öffnen-Symbol / -Wert / -Stil                  | `openDoorIcon` /`openDoorValue` /`openDoorStyle` | Türbild /`true` /                      | Taste **öffnet Tür** , schreibt in _Objekt-ID Open_ .                                                         |
-| Popup-Timeout                                      | `showTimeout`                                    | 5000                                   | Zeit in Millisekunden, nach der sich das Popup von selbst schließt. 0: bleibt geöffnet.                       |
+| Einstellung                                        | Attribut                                           | Standard                               | Beschreibung                                                                                                  |
+| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Popup-Radius                                       | `popupRadius`                                      | 75                                     | Radius des Popups in Pixeln.                                                                                  |
+| Radius der Schaltflächen                           | `buttonRadius`                                     | 50                                     | Eckradius der drei Tasten.                                                                                    |
+| Schließen-Symbol / Schließen-Wert / Schließen-Stil | `closeIcon` / `closeValue` / `closeStyle`          | Sperrbild /`false` /                   | **Sperrknopf** : Bild, Wert in _Objekt-ID_ geschrieben und Skin (siehe [Stile](#styles-and-change-effects) ). |
+| Schloss-Symbol öffnen / -Wert / -Stil              | `openIcon` / `openValue` / `openStyle`             | Bild eines offenen Schlosses /`true` / | Schaltfläche **„Entsperren“** . Der Wert bestimmt auch, wann das Widget als entsperrt gilt.                   |
+| Tür öffnen-Symbol / -Wert / -Stil                  | `openDoorIcon` / `openDoorValue` / `openDoorStyle` | Türbild /`true` /                      | Taste **öffnet Tür** , schreibt in _Objekt-ID Open_ .                                                         |
+| Popup-Timeout                                      | `showTimeout`                                      | 5000                                   | Zeit in Millisekunden, nach der sich das Popup von selbst schließt. 0: bleibt geöffnet.                       |
 
 _Gruppenbeschreibungen_ : Nur linke Pille, siehe [Beschreibungen](#descriptions) . _Gruppenstile_ (Standard) `hq-button-no-background` (für beide Zustände): Siehe [Stile und Änderungseffekte](#styles-and-change-effects) . _„Normal“_ ist der gesperrte Zustand, _„Aktiv_ “ der entsperrte. Der Änderungseffekt wird bei jeder Änderung des Sperrzustands ausgeführt.
 
@@ -382,13 +382,13 @@ Ein Schiebeschalter. Ein Klick schaltet ihn um und zeigt _den Status „Ein“_ 
 
 ![Farben](../../../../../en/adapterref/iobroker.vis-hqwidgets/docs/img/checkbox-colors.png)
 
-| Einstellung     | Attribut          | Standard | Beschreibung                                                                                                                                                                       |
-| --------------- | ----------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Objekt-ID       | `oid`             |          | Der Zustand, der umgeschaltet werden soll.                                                                                                                                         |
-| Wert            | `val_false`       | `false`  | Geschrieben beim Ausschalten.                                                                                                                                                      |
+| Einstellung     | Attribut          | Standard | Beschreibung                                                                                                                                                                        |
+| --------------- | ----------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Objekt-ID       | `oid`             |          | Der Zustand, der umgeschaltet werden soll.                                                                                                                                          |
+| Wert            | `val_false`       | `false`  | Geschrieben beim Ausschalten.                                                                                                                                                       |
 | Zum Wert        | `val_true`        | `true`   | Wird beim Einschalten geschrieben. Der Schalter ist eingeschaltet, solange der Zustand diesem Wert entspricht. Wenn der Wert ist `true` Jede Zahl über 0 zählt ebenfalls als „ein“. |
-| Statischer Wert | `staticValue`     |          | Nur ohne _Objekt-ID_ : Der Schalter zeigt einfach diesen Wert an, beispielsweise um einen festen Zustand anzuzeigen.                                                               |
-| Nur lesen       | `readOnly`        | aus      | Nur zur Anzeige.                                                                                                                                                                   |
+| Statischer Wert | `staticValue`     |          | Nur ohne _Objekt-ID_ : Der Schalter zeigt einfach diesen Wert an, beispielsweise um einen festen Zustand anzuzeigen.                                                                |
+| Nur lesen       | `readOnly`        | aus      | Nur zur Anzeige.                                                                                                                                                                    |
 | Größe           | `checkboxSize`    | groß     | `big` (216 x 68) oder `small` (108 x 34).                                                                                                                                           |
 | Farbe durch AUS | `checkboxColor`   | grau     | `orange`, `blue`, `green` oder `grey` Die                                                                                                                                           |
 | Farbe von ON    | `checkboxColorOn` | orange   | `orange`, `blue`, `green` oder `grey` Die                                                                                                                                           |
@@ -399,27 +399,27 @@ Ein Schiebeschalter. Ein Klick schaltet ihn um und zeigt _den Status „Ein“_ 
 
 Ein runder Regler für beliebige Zahlen, beispielsweise Lautstärke oder Position. Er füllt das Widget aus – die kürzere Seite bestimmt die Größe. **Ziehen Sie** entlang des Rings, um den Wert festzulegen. Dieser wird beim Loslassen übernommen. Der Ring kann verkürzt und gedreht werden. Die Abbildung zeigt die Standardeinstellung, einen 270°-Ring mit abgerundeten Enden, einen Cursor anstelle eines Balkens, einen gegen den Uhrzeigersinn gedrehten Ring in anderen Farben und einen halben Ring.
 
-| Einstellung                        | Attribut                                   | Standard  | Beschreibung                                                                                                                              |
-| ---------------------------------- | ------------------------------------------ | --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Objekt-ID                          | `oid`                                      |           | Der Wert. Ohne ihn zeigt der Drehknopf nur den _Minimalwert_ an.                                                                          |
-| Arbeits-/Batterie-/Signalobjekt-ID | `oid-working` /`oid-battery` /`oid-signal` |           | Siehe [Indikatoren](#indicators) .                                                                                                        |
-| Einheit                            | `unit`                                     |           | An die Zahl angehängt.                                                                                                                    |
-| Minimum / Maximum                  | `min` /`max`                               | 0 / 100   | Reichweite.                                                                                                                               |
-| Ziffern nach dem Komma             | `digits`                                   | 0         | Dezimalstellen der Zahl.                                                                                                                  |
-| Schritt                            | `step`                                     | 1         | Schrittgröße.                                                                                                                             |
-| Komma als Dezimaltrennzeichen      | `is_comma`                                 | An        | `42,5` anstatt `42.5` Die                                                                                                                  |
-| Nur lesen                          | `readOnly`                                 | aus       | Nur zur Anzeige.                                                                                                                          |
-| Untertitel                         | `caption`                                  |           | Text unterhalb der Zahl.                                                                                                                  |
-| Nummer ausblenden                  | `hideNumber`                               | aus       | Verbirgt die Zahl in der Mitte.                                                                                                           |
-| Winkelversatz                      | `angleOffset`                              |           | Drehung der Skala in Grad, 0 = beginnt oben. Leer: Ein verkürzter Ring hat seine Lücke unten.                                             |
-| Winkelbogen                        | `angleArc`                                 | 360       | Länge der Skala in Grad, z. B. 270 für einen unten offenen Ring.                                                                          |
-| vorherige Anzeige                  | `displayPrevious`                          | An        | Beim Ziehen wird der aktuelle Wert als schwacher Balken angezeigt.                                                                        |
-| Cursor                             | `cursor`                                   |           | Anstelle eines durchgehenden Balkens wird nur ein kurzes Segment an der entsprechenden Stelle gezeichnet. Die Zahl bestimmt dessen Länge. |
-| Dicke                              | `thickness`                                | 0.35      | Breite des Rings als Bruchteil des Radius.                                                                                                |
-| Farbe                              | `color`                                    | `#87CEEB` | Farbe des Balkens und die Zahl.                                                                                                           |
-| Hintergrundfarbe                   | `bgcolor`                                  |           | Die Farbe der Strecke. Leer passt zum Thema.                                                                                              |
-| Leitungskappe                      | `linecap`                                  | aus       | Abgerundete Enden des Stabes.                                                                                                             |
-| Gegen den Uhrzeigersinn            | `anticlockwise`                            | aus       | Die Skala verläuft gegen den Uhrzeigersinn.                                                                                               |
+| Einstellung                        | Attribut                                     | Standard  | Beschreibung                                                                                                                              |
+| ---------------------------------- | -------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Objekt-ID                          | `oid`                                        |           | Der Wert. Ohne ihn zeigt der Drehknopf nur den _Minimalwert_ an.                                                                          |
+| Arbeits-/Batterie-/Signalobjekt-ID | `oid-working` / `oid-battery` / `oid-signal` |           | Siehe [Indikatoren](#indicators) .                                                                                                        |
+| Einheit                            | `unit`                                       |           | An die Zahl angehängt.                                                                                                                    |
+| Minimum / Maximum                  | `min` / `max`                                | 0 / 100   | Reichweite.                                                                                                                               |
+| Ziffern nach dem Komma             | `digits`                                     | 0         | Dezimalstellen der Zahl.                                                                                                                  |
+| Schritt                            | `step`                                       | 1         | Schrittgröße.                                                                                                                             |
+| Komma als Dezimaltrennzeichen      | `is_comma`                                   | An        | `42,5` anstatt `42.5` Die                                                                                                                 |
+| Nur lesen                          | `readOnly`                                   | aus       | Nur zur Anzeige.                                                                                                                          |
+| Untertitel                         | `caption`                                    |           | Text unterhalb der Zahl.                                                                                                                  |
+| Nummer ausblenden                  | `hideNumber`                                 | aus       | Verbirgt die Zahl in der Mitte.                                                                                                           |
+| Winkelversatz                      | `angleOffset`                                |           | Drehung der Skala in Grad, 0 = beginnt oben. Leer: Ein verkürzter Ring hat seine Lücke unten.                                             |
+| Winkelbogen                        | `angleArc`                                   | 360       | Länge der Skala in Grad, z. B. 270 für einen unten offenen Ring.                                                                          |
+| vorherige Anzeige                  | `displayPrevious`                            | An        | Beim Ziehen wird der aktuelle Wert als schwacher Balken angezeigt.                                                                        |
+| Cursor                             | `cursor`                                     |           | Anstelle eines durchgehenden Balkens wird nur ein kurzes Segment an der entsprechenden Stelle gezeichnet. Die Zahl bestimmt dessen Länge. |
+| Dicke                              | `thickness`                                  | 0.35      | Breite des Rings als Bruchteil des Radius.                                                                                                |
+| Farbe                              | `color`                                      | `#87CEEB` | Farbe des Balkens und die Zahl.                                                                                                           |
+| Hintergrundfarbe                   | `bgcolor`                                    |           | Die Farbe der Strecke. Leer passt zum Thema.                                                                                              |
+| Leitungskappe                      | `linecap`                                    | aus       | Abgerundete Enden des Stabes.                                                                                                             |
+| Gegen den Uhrzeigersinn            | `anticlockwise`                              | aus       | Die Skala verläuft gegen den Uhrzeigersinn.                                                                                               |
 
 ## Kilometerzähler - `tplHqOdometer`
 
@@ -427,14 +427,14 @@ Ein runder Regler für beliebige Zahlen, beispielsweise Lautstärke oder Positio
 
 Ein mechanischer Zähler, beispielsweise für Strom-, Gas- oder Wasserzähler. Ändert sich der Wert, springen die Ziffern auf den neuen Wert. Die Zifferngröße entspricht der Schriftgröße des Widgets (standardmäßig 24 px). Nur zur Anzeige.
 
-| Einstellung          | Attribut       | Standard   | Beschreibung                                                                                                                                                                                                                                                                                                   |
-| -------------------- | -------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Objekt-ID            | `oid`          |            | Ein Zahlenstaat.                                                                                                                                                                                                                                                                                               |
-| Thema                | `style`        | Auto       | Blick auf die Theke: `car`, `default`, `digital`, `minimal`, `plaza`, `slot-machine`, `train-station` (siehe Abbildung).                                                                                                                                                                                        |
+| Einstellung          | Attribut       | Standard   | Beschreibung                                                                                                                                                                                                                                                                                                     |
+| -------------------- | -------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Objekt-ID            | `oid`          |            | Ein Zahlenstaat.                                                                                                                                                                                                                                                                                                 |
+| Thema                | `style`        | Auto       | Blick auf die Theke: `car`, `default`, `digital`, `minimal`, `plaza`, `slot-machine`, `train-station` (siehe Abbildung).                                                                                                                                                                                         |
 | Format               | `format`       | `(ddd),dd` | `d` steht für eine Ziffer. Der Ausdruck in Klammern wird über dem ganzzahligen Teil zusammen mit dem Dezimaltrennzeichen wiederholt. Darauf folgt das Dezimaltrennzeichen und eine Eins. `d` pro Dezimalstelle. Beispiele für 12345,67: `(.ddd),dd` →`12.345,67`, `(,ddd).dd` →`12,345.67`, `(ddd)` →`12346` Die |
-| Faktor               | `factor`       | 1          | Der Wert wird damit multipliziert, z. B. 0,001, um Wh als kWh anzuzeigen.                                                                                                                                                                                                                                      |
-| Führende Nullen      | `leadingZeros` | An         | Füllt den ganzzahligen Teil mit Nullen auf die Gruppenbreite auf, z. B. `005` Die                                                                                                                                                                                                                               |
-| Animationsdauer (ms) | `duration`     | 3000       | Wie lange die Ziffern rollen.                                                                                                                                                                                                                                                                                  |
+| Faktor               | `factor`       | 1          | Der Wert wird damit multipliziert, z. B. 0,001, um Wh als kWh anzuzeigen.                                                                                                                                                                                                                                        |
+| Führende Nullen      | `leadingZeros` | An         | Füllt den ganzzahligen Teil mit Nullen auf die Gruppenbreite auf, z. B. `005` Die                                                                                                                                                                                                                                |
+| Animationsdauer (ms) | `duration`     | 3000       | Wie lange die Ziffern rollen.                                                                                                                                                                                                                                                                                    |
 
 ## Unterschiede zu vis-1
 

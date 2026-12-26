@@ -149,6 +149,10 @@ The repository was generated with the official [ioBroker adapter generator](http
 
 ### **WORK IN PROGRESS**
 
+### 0.0.21 (2026-12-25)
+
+- Keep only the seven most recent release notes in adapter metadata.
+
 ### 0.0.20 (2026-12-21)
 
 - Mark live printer telemetry unavailable when the printer disconnects and restore fresh readings on reconnection.

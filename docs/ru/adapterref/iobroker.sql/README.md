@@ -3,12 +3,12 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.sql/README.md
 title: ioBroker.sql
-hash: hMzXruHDfH/OADoSwAJrQBcjwbdgbfKYJpgadKUDx0A=
+hash: erqC2i6AyDB6WeTPYuHAsUnMRWJ4xE7A60kTVjuJdII=
 ---
 ![Логотип](../../../en/adapterref/iobroker.sql/admin/sql.png)
 
 ![Количество установок](https://iobroker.live/badges/sql-stable.svg)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.sql.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.sql.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.sql.svg)
 ![Тестирование и выпуск](https://github.com/ioBroker/ioBroker.sql/actions/workflows/test-and-release.yml/badge.svg)
 
@@ -22,7 +22,8 @@ hash: hMzXruHDfH/OADoSwAJrQBcjwbdgbfKYJpgadKUDx0A=
 
 1. **Выберите базу данных** на вкладке _DB settings_ экземпляра:
    - **SQLite**: ничего устанавливать не нужно, история хранится в одном файле на компьютере с ioBroker. Подходит для нескольких десятков датапоинтов.
-   - **MySQL в Docker**: если Docker работает на компьютере с ioBroker, включите _Use self-hosted MySQL in Docker_. Адаптер сам создаст контейнер и заполнит параметры подключения.
+   - **MySQL в Docker**: если Docker работает на компьютере с ioBroker, включите опцию _Use self-hosted MySQL in
+     Docker_. Адаптер сам создаст контейнер и заполнит параметры подключения. Пароль _Root password_ используется MySQL только при создании базы данных: пароль, введенный или измененный позже, не меняет пароль уже существующей базы данных. Если поле было пустым раньше, задайте пароль в самой базе данных (`ALTER USER 'root'@'%' IDENTIFIED BY '...'`, то же самое для `'root'@'localhost'`).
    - **Собственный сервер базы данных** (MySQL/MariaDB, PostgreSQL, MS SQL, а также сервер у вашего веб-хостинга): создайте пользователя для ioBroker (см. [советы по установке базы данных](#database-installation-tips)) и введите хост, имя пользователя и пароль.
 2. Нажмите **Тест подключения**, затем сохраните. Адаптер сам создаст базу данных и её таблицы
    (подробнее: [Настройки подключения](#connection-settings)).
@@ -60,7 +61,7 @@ hash: hMzXruHDfH/OADoSwAJrQBcjwbdgbfKYJpgadKUDx0A=
 - **Время задержки (Debounce Time** ) — защита от нестабильных значений, гарантирующая запись в лог только стабильных значений, если значение не изменялось в течение заданного количества миллисекунд. ВНИМАНИЕ: Если значения изменяются чаще, чем позволяет этот параметр, запись в лог не производится (поскольку любое значение является нестабильным).
 - **Blocktime** — определяет, в течение какого времени после сохранения последнего значения никакие дальнейшие значения не сохраняются. По истечении указанного времени в миллисекундах в лог записывается следующее значение, удовлетворяющее всем остальным проверкам.
 - **Записывать только изменения** — эта функция гарантирует, что в журнал будут записываться только измененные значения, если они соответствуют другим проверкам (см. ниже). Значения, оставшиеся неизменными, в журнал записываться не будут.
-- **Запись тех же значений (в секундах) по-прежнему будет производиться** . При использовании параметра "Записывать только изменения" можно установить временной интервал в секундах, по истечении которого неизмененные значения также будут повторно записываться в базу данных. Повторно записанные адаптером значения можно отследить по полю "from".
+- **still record the same values (seconds)** - При использовании режима "Record changes only" здесь можно задать интервал времени в секундах, по истечении которого также неизменившиеся значения будут повторно записаны в базу данных. Максимум составляет 2147483 секунды (около 24,8 суток). Повторно записанные значения можно распознать адаптером по полю "from".
 - **Минимальная разница от последнего значения** — При использовании параметра «Записывать только изменения» можно задать требуемую минимальную разницу между новым значением и последним значением. Если эта разница не достигнута, значение не записывается.
 - **Игнорировать значения 0 или null (==0)** — Вы можете указать, следует ли игнорировать значения 0 или null.
 - **Игнорировать значения меньше нуля (<0)** — Вы можете указать, следует ли игнорировать значения меньше нуля.
@@ -411,14 +412,14 @@ sendTo('sql.0', 'query', 'SELECT * FROM datapoints', function (result) {
 Или получите записи за последний час для ID=system.adapter.admin.0.memRss
 
 ```js
-sendTo('sql.0', 'query', 'SELECT id FROM datapoints WHERE name="system.adapter.admin.0.memRss"', function (result) {
+sendTo('sql.0', 'query', "SELECT id FROM datapoints WHERE name='system.adapter.admin.0.memRss'", function (result) {
     if (result.error) {
         console.error(result.error);
     } else {
         // show result
         console.log('Rows: ' + JSON.stringify(result.result));
         var now = new Date();
-        now.setHours(-1);
+        now.setHours(now.getHours() - 1);
         sendTo('sql.0', 'query', 'SELECT * FROM ts_number WHERE ts >= ' + now.getTime() + ' AND id=' + result.result[0].id, function (result) {
             console.log('Rows: ' + JSON.stringify(result.result));
         });
@@ -612,7 +613,9 @@ sendTo('sql.0', 'deleteRange', [
 
 Значения, включая установленные ограничения, будут удалены. `ts >= start AND ts <= end`
 
-Все три команды также принимают одну точку данных в качестве объекта, например: `sendTo('sql.0', 'deleteAll', {id: 'mbus.0.counter.xxx'}, result => ...)` В этом случае ответ отправляется после выполнения удаления и представляет собой либо `{success: true}` или `{error: "..."}` При использовании массива ответ отправляется немедленно и ничего не сообщает об отдельных удалениях.
+Все три команды также принимают один объект точки данных, например `sendTo('sql.0', 'deleteAll', {id: 'mbus.0.counter.xxx'}, result => ...)`.
+В этом случае ответ отправляется после выполнения удаления, и это либо `{success: true}`, либо `{error: "..."}`.
+При передаче массива ответ отправляется после последнего удаления: `{success: true}`, или `{error: "...", errors: [...]}`, если некоторые записи не удалось обработать.
 
 ## изменить состояние
 
@@ -703,7 +706,7 @@ sendTo('sql.0', 'getEnabledDPs', {}, function (result) {
 Data browser - компонент JSON-Config `custom`. Его исходники находятся в `src-admin`, собранный бандл в `admin/custom` закоммичен в репозиторий:
 
 ```bash
-npm run npm:admin      # install the dependencies of the component (only once)
+npm run npm            # install the dependencies of the adapter and of the component (only once)
 npm run build:admin    # clean, build and copy into admin/custom
 cd src-admin && npm start   # development server on http://localhost:4173
 ```
@@ -714,6 +717,21 @@ cd src-admin && npm start   # development server on http://localhost:4173
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Reports to the system health of admin 8.4: values kept in memory because the database does not take them, requests refused by the full queue, and datapoints whose values the database refuses
+* (@ticaki) Three or more values of one datapoint within the same millisecond each get their own timestamp; before, every second one collided with an earlier value and was dropped by the database. A late value keeps its timestamp, unless that is already taken as well
+* (@Schimi1983) Every message is answered: also an unknown command, a list in `storeState` with an empty entry and a failed connection test. `getHistory` with the ID `*`, `enableHistory` and `disableHistory` report the reason of an error. `getDpOverview` writes its results to the log only with log level debug
+* (@Schimi1983) *Log changes only*: a relog interval of more than 24.8 days no longer floods the database, it is limited to 24.8 days now. A change of the object (e.g. its name) no longer writes the unchanged value again
+* (@Schimi1983, @GermanBluefox) Text datapoints: the first value of a new datapoint, after a start or after changed settings, and values from `storeState` are stored as they are. Before, `1.10` was stored as `1.1` and an empty text as `NaN`
+* (@Schimi1983) Disabling a datapoint while its data type is still being read no longer stops the instance. SQLite: values that arrive after a `deleteAll` are no longer deleted with the old ones
+* (@Schimi1983) Compact mode: an instance that is stopped while it connects to the database no longer opens the connection again
+* (@Schimi1983) Stopping the instance no longer logs "No database connection" many times: old values are not deleted during the stop any more, but after the next start
+* (@Schimi1983) Docker: the phpMyAdmin page can be reached on the configured port
+* (@Schimi1983) Docker: the root password of the MySQL container must not be empty. Before, an empty field created a database whose administrator had no password
+* (@Schimi1983) Data browser: rows of a datapoint selected before no longer replace the ones of the selected datapoint
+* (@Schimi1983) "Write NULL values on start/stop boundaries" is hidden with SQLite and without parallel requests, where it never had an effect
+* (@GermanBluefox) Updated packages: `mysql2` 3.27, `mssql` 12.8.9, `@iobroker/plugin-docker` 1.5 (a container that lost its network is connected to it again) and the libraries of the data browser
+
 ### 4.9.0 (2026-12-10)
 * (@GermanBluefox) The database login can be taken from the system credentials (admin 7.9 or newer: Settings → Credentials) instead of user and password in the instance settings
 * (@DutchmanNL) PostgreSQL: new opt-in setting "Aggregate in PostgreSQL". A `getHistory` of one numeric datapoint with `min`, `max`, `minmax`, `average` or `total` gets per interval only the values that decide it, or their sum and number, from the database instead of every stored value. The answer stays the same (#516)

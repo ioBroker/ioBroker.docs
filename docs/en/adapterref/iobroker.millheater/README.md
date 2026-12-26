@@ -33,6 +33,7 @@ The adapter currently supports Millheat heater generation 3.
 - Connection status for each device
 - Device cards in the admin's device manager for daily operation
 - Device-specific power control for oil and panel heaters
+- Effective power and total energy consumption (kWh) of each device, with independently selectable power and energy sources
 - Local communication with Mill devices; no cloud connection required
 - Manual search for Mill devices on the local network
 - Manage multiple Mill devices in one adapter instance
@@ -75,6 +76,7 @@ mDNS discovery normally works only within the same local network. It may not rea
 | Name | Optional name used to identify the device in ioBroker | — |
 | IP address or hostname | Network address used to communicate with the Mill device; an optional TCP port can be specified | — |
 | Poll when device is switched off | Continue polling while the device is switched off | Enabled |
+| Show energy in Device Manager | Show the total energy on this device's card | Disabled |
 | HTTP timeout | Maximum time to wait for a local API response, in seconds | 5 |
 | Polling interval 1 | Fast polling interval for frequently changing values, in seconds | 30 |
 | Polling interval 2 | Slow polling interval for settings and less frequently changing values, in seconds | 86400 |
@@ -93,6 +95,29 @@ The `pollWhenOff` option determines whether the adapter continues to query a hea
 - **Disabled:** Once the adapter detects that the heater is off (`operation_mode = Off`), polling stops for that device. An external switch-on is not detected while polling is stopped. To resume communication, switch the heater on through ioBroker or restart the adapter.
 
 When external control or detection of an externally switched-on heater is required, leave this option enabled.
+
+### Power and energy
+
+The states under `consumption` provide the effective power and one cumulative energy counter per device. The original Mill values under `control-status` remain unchanged.
+
+The sources are selected independently through the writable states `consumption.power_source` and `consumption.energy_source`:
+
+- `power_source`: `mill` uses `control-status.current_power`, `external` uses the state ID in `power_source_id`, and `none` disables power acquisition.
+- `energy_source`: `power` calculates energy from `consumption.power`, `external` counts the difference of the energy counter in `energy_source_id`, and `none` disables energy acquisition.
+
+The state IDs are configured directly in the object tree or by script. An ID is ignored unless its corresponding source is set to `external`.
+
+The source settings, cumulative energy value and external energy counter baseline are stored as states; their object definitions are stored in ioBroker's Objects database. A full backup must include both States and Objects; for a selective backup or restore, include the corresponding states and objects as well. External power values must have unit W or kW; external energy counters must have unit Wh, kWh or MWh. Values are used only when the state is acknowledged (`ack=true`), has good quality (`q=0`), is numeric and within the supported range. The adapter reads selected states once at startup and subscribes to subsequent changes. It never writes to external data points or checks their adapter/device connection status. By default, it does not apply an age timeout: a source that stops updating while retaining good-quality state metadata remains accepted until its value or quality changes.
+
+`consumption.power_max_age` optionally limits the age of a positive external power value when `power_source=external` and `energy_source=power`. The value is configured per device in minutes; `0` (default) disables the limit, and the maximum is 1440 minutes (24 hours). The age is measured from the data point update timestamp, so writing the same value again refreshes it. When the limit is reached, the last power value is retained with bad quality and energy integration stops. It resumes only after a fresh, valid update. Without this limit, an external source that freezes while reporting a positive value can continue adding energy indefinitely.
+
+When a selected source cannot provide a valid value, the last numeric value is retained and its quality is marked as bad. The associated status state explains the problem. The adapter does not replace a failed source with another one. Energy calculated from power is paused while power is invalid; an external energy counter is used exclusively when selected. A selected external energy counter is never combined with energy calculated from power.
+
+`consumption.energy` is the cumulative total in kWh and is retained across restarts. `consumption.reset_energy_counter` resets this internal total. When an external energy counter is selected, its current reading becomes the new baseline; the external counter itself is never reset.
+
+During adapter downtime, the two energy calculation methods behave differently. With `energy_source=external`, the next valid counter reading is compared with the last stored baseline, so an increase accumulated while the adapter was stopped is added after restart, provided it passes the plausibility check. With `energy_source=power`, no energy is estimated for an interruption or restart gap; integration resumes with the next valid power readings.
+
+Some Mill firmware versions report rated power instead of measured power. The adapter does not attempt to detect this. The user selects the appropriate source for each device.
 
 ## Supported heater types
 
@@ -176,6 +201,18 @@ millheater.0
 │   ├── connection
 │   └── discoveryRunning
 └── <device MAC address>
+    ├── consumption
+    │   ├── energy
+    │   ├── energy_baseline
+    │   ├── energy_source
+    │   ├── energy_source_id
+    │   ├── energy_status
+    │   ├── power
+    │   ├── power_max_age
+    │   ├── power_source
+    │   ├── power_source_id
+    │   ├── power_status
+    │   └── reset_energy_counter
     ├── control-status
     │   ├── ambient_temperature
     │   ├── connected_to_cloud
@@ -195,6 +232,12 @@ millheater.0
     │   ├── name
     │   └── unreachable
     ├── settings
+    │   ├── additional_mode                 (Wi-Fi socket)
+    │   ├── child_lock
+    │   ├── commercial_lock
+    │   ├── controller_type                 (panel/storage heater)
+    │   ├── heating_level_percentage        (oil heater)
+    │   ├── limited_heating_power           (panel heater)
     │   ├── non_repeatable_timers
     │   │   ├── active
     │   │   └── timers
@@ -211,24 +254,18 @@ millheater.0
     │   │   ├── ki
     │   │   ├── kp
     │   │   └── windup_limit_percentage
+    │   ├── predictive_heating_type
     │   ├── temperature
     │   │   ├── away
     │   │   ├── comfort
     │   │   └── sleep
+    │   ├── temperature_calibration_offset
     │   ├── vacation_mode
     │   │   ├── period
     │   │   └── reset
-    │   ├── weekly_program
-    │   │   ├── active
-    │   │   └── timers
-    │   ├── additional_mode                 (Wi-Fi socket)
-    │   ├── child_lock
-    │   ├── commercial_lock
-    │   ├── controller_type                 (panel/storage heater)
-    │   ├── heating_level_percentage        (oil heater)
-    │   ├── limited_heating_power           (panel heater)
-    │   ├── predictive_heating_type
-    │   └── temperature_calibration_offset
+    │   └── weekly_program
+    │       ├── active
+    │       └── timers
     ├── status
     │   ├── custom_name
     │   ├── mac_address
@@ -243,7 +280,25 @@ millheater.0
 
 The instance-level state `millheater.0.info.connection` is `true` when at least one configured device is connected. The read-only state `millheater.0.info.discoveryRunning` is `true` while the manual mDNS search is active; Admin uses it to show the progress message and temporarily hide the device table. Each device has two reachability states: `info.unreachable` is the official offline indicator (`indicator.maintenance.unreach`; `true` when the device cannot be reached), while `info.connection` is retained for compatibility with its deprecated `indicator.reachable` role and the inverse value (`true` when the device is online). Use `info.unreachable` in new scripts and automations.
 
-### Current values – `control-status`
+### `consumption` – Power and energy
+
+The source selectors, external state IDs and reset button are writable. Measured values and status states are read-only.
+
+| State | Description | Unit | Read | Write |
+| --- | --- | --- | :---: | :---: |
+| `power_source` | `mill`, `external` or `none`; selects the effective power source | | ✓ | ✓ |
+| `power_source_id` | External power state ID; used only when `power_source=external` | | ✓ | ✓ |
+| `power_max_age` | Maximum age in minutes of a positive external power value used for energy calculation; `0` disables the limit (max. 1440 min) | min | ✓ | |
+| `power` | Effective power from the selected source; retains its last numeric value on errors | W | ✓ | |
+| `power_status` | `ok`, `waiting`, `inactive`, `not_configured`, `missing`, `unavailable` or `invalid` | | ✓ | |
+| `energy_source` | `power`, `external` or `none`; selects how total energy is counted | | ✓ | ✓ |
+| `energy_source_id` | External energy counter state ID; used only when `energy_source=external` | | ✓ | ✓ |
+| `energy` | Cumulative total energy; retained across restarts | kWh | ✓ | |
+| `energy_baseline` | Internal JSON baseline for the selected external energy counter; do not edit manually | JSON | ✓ | |
+| `energy_status` | Status of the selected energy source | | ✓ | |
+| `reset_energy_counter` | Resets the internal cumulative energy total; the external counter is never modified | Button | | ✓ |
+
+### `control-status` – Current values
 
 | State | Description | Unit | Read | Write |
 | --- | --- | --- | :---: | :---: |
@@ -259,7 +314,7 @@ The instance-level state `millheater.0.info.connection` is `true` when at least 
 | `set_temperature` | Current target temperature | °C | ✓ | ✓ |
 | `switched_on` | Whether the heater is switched on | | ✓ | |
 
-### Device information – `info`
+### `info` – Device information
 
 | State | Description |
 | --- | --- |
@@ -269,86 +324,7 @@ The instance-level state `millheater.0.info.connection` is `true` when at least 
 | `name` | Name configured for this device in the adapter |
 | `unreachable` | Official offline indicator; `true` when the heater cannot be reached |
 
-### One-time timers – `settings.non_repeatable_timers`
-
-The read-only `active` state indicates whether one-time timers are active. The writable `timers` state contains a JSON array with a date/time and a type for each timer:
-
-```json
-[
-  { "time": "15.01.2027 06:00", "type": "Normal" },
-  { "time": "15.01.2027 22:00", "type": "Off" }
-]
-```
-
-Use the local date/time format `DD.MM.YYYY HH:mm` in the ioBroker host's time zone. The accepted types are `AlwaysHeating`, `Normal` and `Off`. Up to 84 one-time timers are supported; each date/time must be unique. Writing the array replaces the timer list; write `[]` to clear it. One-time timers are used in **`Independent device`** mode.
-
-### Open-window detection – `settings.open_window`
-
-These settings control the heater's open-window detection. Its current status is shown separately in `control-status.open_window_active_now`.
-
-| State | Description | Unit | Read | Write |
-| --- | --- | --- | :---: | :---: |
-| `drop_temperature_threshold` | Temperature drop required to detect an open window | °C | ✓ | ✓ |
-| `drop_time_range` | Period in which the temperature drop is evaluated | seconds | ✓ | ✓ |
-| `enabled` | Enable or disable open-window detection | | ✓ | ✓ |
-| `increase_temperature_threshold` | Temperature increase used by the detection function | °C | ✓ | ✓ |
-| `increase_time_range` | Period in which the temperature increase is evaluated | seconds | ✓ | ✓ |
-| `max_time` | Maximum duration of an open-window detection event | seconds | ✓ | ✓ |
-
-When open-window detection is active and the heater detects a sudden temperature drop, it can temporarily stop heating. The heater resumes normal operation when the configured temperature conditions are met or the maximum duration is reached.
-
-### PID controller – `settings.pid_parameters` (panel heaters only)
-
-Panel heaters provide access to the PID controller settings. Changing PID parameters switches the heater's controller to PID mode.
-
-| State | Description | Accepted values | Read | Write |
-| --- | --- | --- | :---: | :---: |
-| `kd` | Derivative gain | Finite number ≥ 0 | ✓ | ✓ |
-| `kd_filter_N` | Derivative filter parameter | Finite number ≥ 0 | ✓ | ✓ |
-| `ki` | Integral gain | Finite number ≥ 0 | ✓ | ✓ |
-| `kp` | Proportional gain | Finite number ≥ 0 | ✓ | ✓ |
-| `windup_limit_percentage` | Limit for the integral part | 0–100 % | ✓ | ✓ |
-
-Change these values only if you understand their effect on temperature control. Mill does not publish upper limits for the first four parameters; the adapter therefore checks that they are finite and non-negative but does not impose an additional maximum.
-
-### Temperature presets – `settings.temperature`
-
-The `away`, `comfort` and `sleep` states configure the stored Away, Comfort and Sleep temperature presets. They accept 5 °C to 35 °C and do not directly change the current target temperature.
-
-| State | Description | Values | Read | Write |
-| --- | --- | --- | :---: | :---: |
-| `away` | Stored Away temperature preset | 5–35 °C | ✓ | ✓ |
-| `comfort` | Stored Comfort temperature preset | 5–35 °C | ✓ | ✓ |
-| `sleep` | Stored Sleep temperature preset | 5–35 °C | ✓ | ✓ |
-
-### Vacation mode – `settings.vacation_mode`
-
-The `period` state contains the start and end of the vacation period as a JSON string. Use it to define when the heater should enter and leave vacation mode. Enter the dates in local time using the format `DD.MM.YYYY HH:mm`:
-
-```json
-{
-  "start": "15.01.2027 12:30",
-  "end": "20.01.2027 18:00"
-}
-```
-
-Either date can be `null` when it is not required. When both dates are set, the end must be later than the start. To clear both dates, write `true` to `settings.vacation_mode.reset`. The reset state returns to `false` after the command.
-
-### Weekly program – `settings.weekly_program`
-
-The read-only `active` state indicates whether the weekly program is active. The writable `timers` state contains the switching points as a JSON array. Each entry has a weekday (`Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat` or `Sun`), a time in `HH:mm` format and a type:
-
-```json
-[
-  { "day": "Mon", "time": "06:00", "type": "Comfort" },
-  { "day": "Mon", "time": "22:00", "type": "Sleep" },
-  { "day": "Sat", "time": "08:00", "type": "Normal" }
-]
-```
-
-The accepted types are `AlwaysHeating`, `Away`, `Comfort`, `Normal`, `Off` and `Sleep`. Up to 84 switching points (12 per day) are supported. A weekday/time combination must be unique. Writing the array replaces the weekly program; write `[]` to clear it. To activate the schedule on the heater, select **`Weekly program`** as the operating mode.
-
-### General settings – `settings`
+### `settings` – General settings
 
 | State | Description | Values | Read | Write |
 | --- | --- | --- | :---: | :---: |
@@ -367,7 +343,86 @@ Predictive heating determines how the heater prepares for a scheduled temperatur
 - **Simple:** The heater starts warming up earlier using a fixed lead time per degree.
 - **Advanced:** The heater estimates the required lead time from its learned room behaviour.
 
-### Device status – `status`
+### `settings.non_repeatable_timers` – One-time timers
+
+The read-only `active` state indicates whether one-time timers are active. The writable `timers` state contains a JSON array with a date/time and a type for each timer:
+
+```json
+[
+  { "time": "15.01.2027 06:00", "type": "Normal" },
+  { "time": "15.01.2027 22:00", "type": "Off" }
+]
+```
+
+Use the local date/time format `DD.MM.YYYY HH:mm` in the ioBroker host's time zone. The accepted types are `AlwaysHeating`, `Normal` and `Off`. Up to 84 one-time timers are supported; each date/time must be unique. Writing the array replaces the timer list; write `[]` to clear it. One-time timers are used in **`Independent device`** mode.
+
+### `settings.open_window` – Open-window detection
+
+These settings control the heater's open-window detection. Its current status is shown separately in `control-status.open_window_active_now`.
+
+| State | Description | Unit | Read | Write |
+| --- | --- | --- | :---: | :---: |
+| `drop_temperature_threshold` | Temperature drop required to detect an open window | °C | ✓ | ✓ |
+| `drop_time_range` | Period in which the temperature drop is evaluated | seconds | ✓ | ✓ |
+| `enabled` | Enable or disable open-window detection | | ✓ | ✓ |
+| `increase_temperature_threshold` | Temperature increase used by the detection function | °C | ✓ | ✓ |
+| `increase_time_range` | Period in which the temperature increase is evaluated | seconds | ✓ | ✓ |
+| `max_time` | Maximum duration of an open-window detection event | seconds | ✓ | ✓ |
+
+When open-window detection is active and the heater detects a sudden temperature drop, it can temporarily stop heating. The heater resumes normal operation when the configured temperature conditions are met or the maximum duration is reached.
+
+### `settings.pid_parameters` – PID controller (panel heaters only)
+
+Panel heaters provide access to the PID controller settings. Changing PID parameters switches the heater's controller to PID mode.
+
+| State | Description | Accepted values | Read | Write |
+| --- | --- | --- | :---: | :---: |
+| `kd` | Derivative gain | Finite number ≥ 0 | ✓ | ✓ |
+| `kd_filter_N` | Derivative filter parameter | Finite number ≥ 0 | ✓ | ✓ |
+| `ki` | Integral gain | Finite number ≥ 0 | ✓ | ✓ |
+| `kp` | Proportional gain | Finite number ≥ 0 | ✓ | ✓ |
+| `windup_limit_percentage` | Limit for the integral part | 0–100 % | ✓ | ✓ |
+
+Change these values only if you understand their effect on temperature control. Mill does not publish upper limits for the first four parameters; the adapter therefore checks that they are finite and non-negative but does not impose an additional maximum.
+
+### `settings.temperature` – Temperature presets
+
+The `away`, `comfort` and `sleep` states configure the stored Away, Comfort and Sleep temperature presets. They accept 5 °C to 35 °C and do not directly change the current target temperature.
+
+| State | Description | Values | Read | Write |
+| --- | --- | --- | :---: | :---: |
+| `away` | Stored Away temperature preset | 5–35 °C | ✓ | ✓ |
+| `comfort` | Stored Comfort temperature preset | 5–35 °C | ✓ | ✓ |
+| `sleep` | Stored Sleep temperature preset | 5–35 °C | ✓ | ✓ |
+
+### `settings.vacation_mode` – Vacation mode
+
+The `period` state contains the start and end of the vacation period as a JSON string. Use it to define when the heater should enter and leave vacation mode. Enter the dates in local time using the format `DD.MM.YYYY HH:mm`:
+
+```json
+{
+  "start": "15.01.2027 12:30",
+  "end": "20.01.2027 18:00"
+}
+```
+
+Either date can be `null` when it is not required. When both dates are set, the end must be later than the start. To clear both dates, write `true` to `settings.vacation_mode.reset`. The reset state returns to `false` after the command.
+
+### `settings.weekly_program` – Weekly program
+
+The read-only `active` state indicates whether the weekly program is active. The writable `timers` state contains the switching points as a JSON array. Each entry has a weekday (`Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat` or `Sun`), a time in `HH:mm` format and a type:
+
+```json
+[
+  { "day": "Mon", "time": "06:00", "type": "Comfort" },
+  { "day": "Mon", "time": "22:00", "type": "Sleep" },
+  { "day": "Sat", "time": "08:00", "type": "Normal" }
+]
+```
+
+The accepted types are `AlwaysHeating`, `Away`, `Comfort`, `Normal`, `Off` and `Sleep`. Up to 84 switching points (12 per day) are supported. A weekday/time combination must be unique. Writing the array replaces the weekly program; write `[]` to clear it. To activate the schedule on the heater, select **`Weekly program`** as the operating mode.
+
+### `status` – Device status
 
 | State | Description | Read | Write |
 | --- | --- | :---: | :---: |
@@ -379,7 +434,7 @@ Predictive heating determines how the heater prepares for a scheduled temperatur
 
 The custom name can be changed through `status.custom_name`. It must contain 1 to 32 characters; leading and trailing spaces are removed.
 
-### System functions – `system`
+### `system` – System functions
 
 | State | Description | Values | Read | Write |
 | --- | --- | --- | :---: | :---: |
@@ -403,7 +458,7 @@ Every configured device has a card in the device manager of the admin (tab *Devi
 - **Status line:** reachability (`info.unreachable`; `true` means offline), fault report (`status.operation_key`, shown as a warning when not empty), an on/off toggle, a heating indicator and the open-window state.
 - **On/off:** a click asks for confirmation and writes `control-status.operation_mode`. Switching off sets `Off`; switching on restores the last thermostat mode (`Control individually`, `Weekly program` or `Independent device`), default `Control individually`. The adapter keeps this mode in `native.lastThermostatMode` of the device object, so it survives a restart; the object is only written when the mode changes.
 - **Heating:** The indicator uses the value appropriate for each heater type: oil heaters use `control-status.current_power`, panel and storage heaters use `control-status.control_signal`. Wi-Fi sockets and convection heaters use `control_signal` when available and fall back to `current_power` otherwise.
-- **Values and controls:** room temperature, operation mode (select), target temperature, heating power. The target temperature slider writes `control-status.set_temperature` and is shown in `Control individually` only, because only there the target shown is the temperature the slider sets. In `Off` the device reports 0 °C as set temperature; the card hides the target then.
+- **Values and controls:** room temperature, operation mode (select), target temperature and effective power from `consumption.power`. When Show energy in Device Manager is enabled for a device, the card also displays its cumulative energy consumption (`consumption.energy`) in kWh. The displayed total uses the independently selected energy source and is retained across adapter restarts. A notice is shown when the selected energy source cannot provide a valid measurement. The target temperature slider writes `control-status.set_temperature` and is shown in `Control individually` only, because only there the target shown is the temperature the slider sets. In `Off` the device reports 0 °C as set temperature; the card hides the target then.
 
 All controls write the same states as a user or a script (ack = false), so the adapter's validation applies unchanged.
 
@@ -418,6 +473,8 @@ itself. Ready-made views for tablet and phone are in [`vis-templates/`](/#/docs/
   (default `Control individually`), never permanent heating.
 - **Target − / +** writes `control-status.set_temperature` and is enabled in `Control individually` only.
 - **Heating:** The heating indicator uses the value appropriate for each heater type, as described in the Device Manager section.
+- **Power:** The widgets and the chart always use `consumption.power`; the original `control-status.current_power` remains unchanged and is still used where the heater's own heating activity is evaluated. If you previously recorded `control-status.current_power` for the history chart, change the history configuration to record `consumption.power` instead. Existing history remains under the old data point and is not transferred automatically.
+- **Unavailable power:** Power widgets display `– W` whenever `consumption.power_status` is not `ok`, including `waiting` immediately after startup. This avoids displaying a retained or initial numeric value as if it were a current measurement.
 - **Today's operation:** The widget reads the weekly schedule from `settings.weekly_program.timers`. If the weekly program is unavailable, it falls back to the device's operating mode for the current day.
 
 vis 2 is not supported yet.
@@ -441,6 +498,10 @@ The intervals are managed independently for each heater. A slower response from 
 ## Development
 
 The source code is written in TypeScript.
+
+The VIS 1 widget source is maintained in `src-vis/millheater.ts`. Run `npm run watch:widgets` in a separate terminal alongside `npm run watch` when working on the widgets.
+
+Run `npm run build` before creating a package manually with `npm pack`. The ioBroker dev-server builds the adapter automatically before packing it.
 
 ## Development guidelines
 
@@ -468,6 +529,14 @@ The adapter communicates directly with Mill devices through their local HTTP API
 The availability of individual functions depends on the heater type and firmware.
 
 ## Changelog
+
+### 0.9.0
+- (@SmarthomeElektroniker) Add selectable power and energy sources and a cumulative energy counter per device. The original Mill data points remain unchanged.
+- (@SmarthomeElektroniker) Add the external data point IDs to the device object tree and a reset for the internal energy counter.
+- (@SmarthomeElektroniker) Use `consumption.power` in VIS widgets and the history chart. Existing history recorded from `control-status.current_power` is not transferred; change the history configuration to `consumption.power`.
+- (@SmarthomeElektroniker) Show `– W` in VIS power widgets while the power status is not `ok`, including `waiting` after startup; the Device Manager energy line can be enabled per device.
+- (@webbummler) Add an optional per-device age limit for external power values used to calculate energy.
+
 ### 0.8.0
 - (@webbummler) Add a manual search in Admin to find Mill devices on the local network. Newly found devices are marked as **New** until the configuration is saved. The adapter does not search automatically.
 - (@webbummler) Skip devices that are already configured. If a newly found device has a name that is already in use, its MAC address is added to distinguish it. Existing device names remain unchanged.
@@ -494,9 +563,6 @@ The availability of individual functions depends on the heater type and firmware
 - (@webbummler) Add storage heater support and selectable PID or Slow PID temperature control for panel and storage heaters.
 - (@webbummler) Add support for reading and editing weekly programs and one-time timers.
 - (@webbummler) Show relative humidity reported by Wi-Fi sockets.
-
-### 0.4.0
-- (@SmarthomeElektroniker) Add vis 1 widgets (set millheater) and ready-made vis views in vis-templates.
 
 Older changelogs can be found in CHANGELOG_OLD.md.
 

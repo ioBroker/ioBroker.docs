@@ -70,6 +70,7 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
 ### **WORK IN PROGRESS**
 
 - (HombachC) updated @iobroker/testing to 6.3.4
+- (HombachC) run adapter tests on Ubuntu and Windows only (removed macOS from the GitHub Actions test matrix)
 
 ### 1.1.1 (2026-11-16)
 

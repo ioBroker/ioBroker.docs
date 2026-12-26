@@ -55,6 +55,7 @@ https://www.iobroker.com/blog/2026_12_02
 https://www.iobroker.com/blog/2026_12_04
 https://www.iobroker.com/blog/2026_12_10
 https://www.iobroker.com/blog/2026_12_11
+https://www.iobroker.com/blog/2026_12_26
 https://www.iobroker.com/docs/about/brand.md
 https://www.iobroker.com/docs/about/story.md
 https://www.iobroker.com/docs/admin/adapter.md
@@ -507,6 +508,7 @@ https://www.iobroker.com/adapters/hassemu
 https://www.iobroker.com/adapters/hausbus_de
 https://www.iobroker.com/adapters/hdg-bavaria
 https://www.iobroker.com/adapters/heatingcontrol
+https://www.iobroker.com/adapters/heiko
 https://www.iobroker.com/adapters/heishamon
 https://www.iobroker.com/adapters/heizoel
 https://www.iobroker.com/adapters/heizoel24-mex
@@ -677,6 +679,7 @@ https://www.iobroker.com/adapters/milight
 https://www.iobroker.com/adapters/milight-smart-light
 https://www.iobroker.com/adapters/millheater
 https://www.iobroker.com/adapters/miner
+https://www.iobroker.com/adapters/minmax
 https://www.iobroker.com/adapters/minuaru
 https://www.iobroker.com/adapters/minuvis
 https://www.iobroker.com/adapters/mitsubishi-local-control
@@ -821,6 +824,7 @@ https://www.iobroker.com/adapters/pvnode
 https://www.iobroker.com/adapters/pvoutputorg
 https://www.iobroker.com/adapters/pwned-check
 https://www.iobroker.com/adapters/pylontech
+https://www.iobroker.com/adapters/qhome-ess-hyb-g2
 https://www.iobroker.com/adapters/radar2
 https://www.iobroker.com/adapters/radiohead
 https://www.iobroker.com/adapters/rainbird

@@ -3,9 +3,9 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.schulportal-hessen/README.md
 title: ioBroker.schulportal-hessen
-hash: 688kCsnJ6VHF9FYqjq60eWOhkTdqdQH2RoQBtsK68yg=
+hash: RGGE2+l8tAaZH5HnBerHvetEHf4fO15VxuCR7OJp/+Y=
 ---
-![Версия NPM](https://img.shields.io/npm/v/iobroker.schulportal-hessen.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.schulportal-hessen.svg)
 ![Стабильный](https://iobroker.live/badges/schulportal-hessen-stable.svg)
 ![Количество установок](https://iobroker.live/badges/schulportal-hessen-installed.svg)
 
@@ -26,7 +26,7 @@ hash: 688kCsnJ6VHF9FYqjq60eWOhkTdqdQH2RoQBtsK68yg=
 
 1. В **Admin → Settings → Credentials** создайте учетные данные типа **Custom** с именем пользователя портала в `login` и паролем в `password`.
 2. Во время настройки оставьте экземпляр адаптера запущенным. В поле **Search schools by name, town, or ID** введите не менее двух символов, затем выберите школу в списке **Select a matching school**. Если ссылка для входа заканчивается на `i=5202`, выполните поиск по `5202`.
-3. Выберите учетные данные и сохраните настройки. При необходимости задайте отображаемое имя и **Refresh interval** (от 5 до 1440 минут; по умолчанию: 60).
+3. Выберите учетные данные и сохраните. По желанию задайте отображаемое имя и **интервал обновления** (от 5 до 1440 минут; по умолчанию: 60). Ранее выбранная школа остается доступной в селекторе, если поисковый запрос изменился или каталог временно недоступен; если название не удается получить, отображается её ID.
 
 ## Используя адаптер
 
@@ -43,11 +43,17 @@ hash: 688kCsnJ6VHF9FYqjq60eWOhkTdqdQH2RoQBtsK68yg=
 | `inbox`                                                                                                                      | Сообщения входящих и ответы на них                                                                                                                                                                                                      |
 | `files`                                                                                                                      | Информация о файлах и папках; сами файлы не загружаются                                                                                                                                                                                 |
 
-Чтобы обновить данные немедленно, запишите `true` в `info.refresh`. Для диагностики проверьте `info.connection`, `info.status`, `info.lastError`, а также `status` и `lastUpdate` затронутой области данных. При неудачном или неполном чтении сохраняются последние успешно полученные данные.
+Запишите `true` в `info.refresh`, чтобы немедленно обновить данные. Для диагностики проверьте `info.connection`, `info.status`, `info.lastError`, а также `status` и `lastUpdate` соответствующей области данных. При неудачном или неполном чтении сохраняются последние успешно полученные данные для того же проверенного аккаунта. Если во время обновления аутентификация перестает быть действительной, оставшиеся запросы прекращаются, а индикатор подключения принимает значение false. Повторные подтвержденные отказы в входе вызывают ограниченную по времени задержку перед следующими попытками; исправьте учетные данные или дождитесь следующего обновления.
 
 ## Конфиденциальность и ограничения
 
 Адаптер не отправляет и не редактирует содержимое портала. Получение переписки **может отметить ее как прочитанную** в портале. Адаптер хранит персональные данные, включая сообщения входящих, в ioBroker. Ограничьте доступ к этим состояниям и будьте осторожны при передаче экспортов или резервных копий. Учетные данные для входа хранятся в центральном хранилище учетных данных ioBroker.
+
+По возможности используйте отдельный экземпляр адаптера для каждого другого аккаунта. Если меняются настроенная школа или учетные данные, меняется итоговый логин или удаляется аккаунт, адаптер аннулирует свои предыдущие текущие данные, прежде чем получать новые данные аккаунта. При первом обновлении также аннулируются ранее сохраненные текущие данные, для которых не подтверждено владение. Объекты и пользовательская история сохраняются; старые имена объектов, базы данных истории и резервные копии могут по-прежнему содержать информацию о предыдущем аккаунте. Идентификаторы созданных записей по возможности сохраняются, а посторонние объекты с совпадающими ID не присваиваются и не перезаписываются.
+
+## Состояние системы в Admin
+
+В совместимых версиях ioBroker Admin адаптер предоставляет `loginRejected` (повторный подтвержденный отказ в входе продолжительностью не менее 60 секунд) и `credentialUnavailable` (подтвержденное отсутствие или недействительность настроенных учетных данных продолжительностью не менее 60 секунд). Проверьте настроенную школу и центральные учетные данные; обычные отсутствующие модули и временные сетевые ошибки такие сообщения не вызывают. Активное уведомление снимается, когда соответствующая проблема устранена.
 
 <a href="https://www.paypal.com/donate/?hosted_button_id=3RJQGSJNRSHUJ">
   <img src=".github/Donate_eng.png" alt="Mit PayPal spenden" width="220">
@@ -59,13 +65,14 @@ hash: 688kCsnJ6VHF9FYqjq60eWOhkTdqdQH2RoQBtsK68yg=
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.3.0 (2026-12-23)
+
+- (Voodoo2man) Hardened authentication, account isolation, and generated state ownership; preserved school selection and improved shutdown handling.
+- (Voodoo2man) Added Admin system-health reporting for sustained configuration or authentication failures and updated compatible dependencies.
+
 ### 0.2.1 (2026-11-29)
 
 - (Voodoo2man) Kept today's and tomorrow's substitutions in their relative channels without duplicate date-named channels.
-
-### 0.2.0 (2026-11-26)
-
-- (Voodoo2man) Added earliest lesson start and latest lesson end states to timetable day channels.
 
 ## License
 

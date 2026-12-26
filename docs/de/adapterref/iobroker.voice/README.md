@@ -7,7 +7,7 @@ BADGE-Test and Release: https://github.com/ioBroker/ioBroker.voice/workflows/Tes
 
 # ioBroker.voice
 
-Lokale Offline-Sprachsteuerung für ioBroker: Spracherkennung mit [NVIDIA Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) oder [NVIDIA Canary 1B v2](https://huggingface.co/nvidia/canary-1b-v2), Sprachausgabe mit [Piper](https://github.com/rhasspy/piper) und ein Wakeword-Mikrofon für VIS-2. Alles läuft auf der CPU des ioBroker-Hosts. Es braucht weder Cloud noch Grafikkarte noch Docker.
+Lokale Offline-Sprachsteuerung für ioBroker: Spracherkennung mit [NVIDIA Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) oder [NVIDIA Canary 1B v2](https://huggingface.co/nvidia/canary-1b-v2), Sprachausgabe mit [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) oder [Piper](https://github.com/rhasspy/piper) und ein Wakeword-Mikrofon für VIS-2. Alles läuft auf der CPU des ioBroker-Hosts. Es braucht weder Cloud noch Grafikkarte noch Docker.
 
 Bis Version 0.1.x hieß dieser Adapter **ai-parakeet**, siehe [Umstieg von ai-parakeet](#umstieg-von-ai-parakeet).
 
@@ -16,7 +16,7 @@ Bis Version 0.1.x hieß dieser Adapter **ai-parakeet**, siehe [Umstieg von ai-pa
 - **sendTo** für Skripte, z. B. um Sprachnachrichten zu transkribieren
 - **Live-Test** des Mikrofons in den Instanz-Einstellungen und eine **Testseite** mit Live-Erkennung im Browser
 - **Korrekturwörterbuch** für Wörter, die das Modell nicht kennt
-- **Sprachausgabe** mit Piper und ein **Wakeword-Mikrofon** für VIS-2, das den Text an smart-text2command oder ioBroker.assistant schicken kann (Details in der [englischen Beschreibung](https://github.com/ioBroker/ioBroker.voice/blob/main/README.md))
+- **Sprachausgabe** mit Supertonic 3 (zehn Stimmen, jede spricht 31 Sprachen) oder Piper und ein **Wakeword-Mikrofon** für VIS-2, das den Text an smart-text2command oder ioBroker.assistant schicken kann (Details in der [englischen Beschreibung](https://github.com/ioBroker/ioBroker.voice/blob/main/README.md))
 
 ## Umstieg von ai-parakeet
 
@@ -209,6 +209,11 @@ Der Adapter steht unter der MIT-Lizenz. Das Modell [nvidia/parakeet-tdt-0.6b-v3]
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.0 (2026-12-25)
+
+- (@GermanBluefox) Speech synthesis with Supertonic 3: ten voices that speak 31 languages each and sound more natural than Piper (`synthesize` with `voice: 'supertonic:F1'` and `language`)
+- (@GermanBluefox) The tab "Speech synthesis" of the settings can speak a text in the browser, with the voice and the quality steps of the form
+
 ### 0.2.0 (2026-11-18)
 
 - (@sadam6752-tech) A second speech recognition model, NVIDIA Canary 1B v2 (setting "Speech recognition model"): it is told the language of the speech (`language` of `sendTo`, of the OpenAI API, of `start` of the live test and of `hello` of the WebSocket; ioBroker.assistant sends the language of the wake word), so accented speech stays in its language instead of turning into English or Cyrillic words; about twice the time of Parakeet
@@ -226,17 +231,6 @@ Der Adapter steht unter der MIT-Lizenz. Das Modell [nvidia/parakeet-tdt-0.6b-v3]
 
 - (@GermanBluefox) The wake word widget can send recognized text to ioBroker.assistant (`ask`) as an alternative to smart-text2command
 - (@GermanBluefox) Removed the npm workspace, so the release script works again
-
-### 0.1.5 (2026-11-16)
-
-- A "wakeword" widget has been added as a web component capable of communicating with "smart-text2command." It is designed to be extensible for communication with the assistant adapter or other adapters.
-- An ioBroker "wakeword" function with improved detection performance has been integrated.
-- A chat display has been added.
-- Speech synthesis for audio output via the browser has been implemented.
-- An option to select the voice used for speech synthesis has been added.
-- "Piper TTS" has been integrated on the server side; audio data can be requested using the "sendTo" command.
-- Speech synthesis options (browser/server) have been added for clients that do not support native speech synthesis.
-- (GermanBluefox) Removed the prepublishOnly script and added CHANGELOG_OLD.md and the dependabot automerge workflow (#5)
 
 ## License
 

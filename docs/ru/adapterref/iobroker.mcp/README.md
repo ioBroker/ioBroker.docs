@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.mcp/README.md
 title: ioBroker.mcp
-hash: ywS5Rf4YvBrhLIQ6Zkml+zfesmkT5TIeW0P6J5r3O9A=
+hash: raWdRXZeOkQre1c0Ve8ccVGHtg1XsFqgC4evQhiFwJQ=
 ---
 <img src="admin/mcp.png" alt="ioBroker.mcp" width="200"/>
 
@@ -87,7 +87,7 @@ hash: ywS5Rf4YvBrhLIQ6Zkml+zfesmkT5TIeW0P6J5r3O9A=
 **Вкладка «Инструменты»**
 
 - **Только инструменты для чтения** (`readOnly`): предлагать только инструменты, которые читают данные, независимо от настроек вкладки «Права доступа». Быстрый способ разрешить клиенту только просмотр без каких-либо изменений. По умолчанию: **выключено**.
-- **Переключатель для каждого инструмента** (`tools`): снимите флажок, чтобы не предлагать инструмент. Инструменты сгруппированы (состояния и объекты, комнаты, файлы, скрипты, экземпляры и адаптеры, система), и для каждого указано, что он может делать: _только чтение_, _изменяет данные_ или _может перезаписывать или удалять_. Инструмент, который отключён опцией на вкладке «Права доступа» или параметром «Только инструменты для чтения», неактивен (серый). По умолчанию: все флажки установлены.
+- **Переключатель для каждого инструмента** (`tools`): снимите флажок с инструмента, чтобы он не предлагался. Инструменты сгруппированы (состояния и объекты, комнаты, файлы, скрипты, экземпляры и адаптеры, система), и для каждого указано, что он может делать: _только чтение_, _изменяет данные_ или _может перезаписать, удалить или остановить_. Инструмент, который отключается опцией на вкладке «Разрешения» или режимом «Только инструменты чтения», неактивен (серый). По умолчанию все флажки установлены.
 
 **Разработчики**
 
@@ -111,9 +111,10 @@ hash: ywS5Rf4YvBrhLIQ6Zkml+zfesmkT5TIeW0P6J5r3O9A=
 ### Настройка SSL/TLS
 
 - **Включить HTTPS** : Включите HTTPS/SSL для безопасных соединений.
-- **Открытый сертификат** : путь к файлу открытого сертификата.
-- **Закрытый ключ** : путь к файлу закрытого ключа.
-- **Цепочка сертификатов** : путь к файлу цепочки сертификатов (необязательно)
+- **Сертификаты**: выберите открытый сертификат, закрытый ключ и, при необходимости, цепочку сертификатов из сертификатов, сохранённых в разделе Админ -> Настройки -> Сертификаты
+- **Коллекция Let's Encrypt**: используйте все коллекции, только выбранную или ни одной. По умолчанию используются все коллекции.
+
+Если HTTPS включён без пригодного сертификата (ни открытого сертификата с закрытым ключом, ни коллекции Let's Encrypt), экземпляр записывает ошибку в журнал и останавливается.
 
 ## Соединение ChatGPT и Клода
 
@@ -306,6 +307,14 @@ ChatGPT помечает подключения в режиме разработ
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.11.3 (2026-12-25)
+* (@GermanBluefox) Fixed: with HTTPS enabled but no usable certificate the instance stayed green without a web server; now it logs an error and stops. The certificates and the Let's Encrypt collection are selected with one common control (#98)
+* (@GermanBluefox) Fixed: the tools `enable_script`, `set_log_level` and `restart_instance` are now declared as destructive (`@iobroker/mcp-server` 1.13.1), so AI clients can ask before they stop or restart something. Reported by Nadav Alkaslassy
+* (@GermanBluefox) The Tools tab marks such tools with "can overwrite, delete or stop"
+
+### 1.11.2 (2026-12-23)
+* (@GermanBluefox) Fixed: the folders `oauth` and `oauth.clients` above the registered OAuth clients were missing, which the health check of admin reported
+
 ### 1.11.0 (2026-12-16)
 * (@GermanBluefox) New tab "Installation notes": notes about the installation that MCP clients get as the prompt `installation_notes` and the resource `iobnotes://installation`
 * (@GermanBluefox) New Tools tab: a switch per tool, grouped, with what each tool may do, and "Only reading tools"
@@ -317,12 +326,6 @@ ChatGPT помечает подключения в режиме разработ
 
 ### 1.10.2 (2026-12-12)
 * (@GermanBluefox) For the Claude connector directory: every tool also has its title in `annotations.title`, state values declare their types, and the file tools link the documentation of the file storage (`@iobroker/mcp-server` 1.11.1)
-
-### 1.10.1 (2026-12-10)
-* (@GermanBluefox) Fixed: the port was listed twice in the used resources of the host (`@iobroker/webserver` reports it already)
-
-### 1.10.0 (2026-12-05)
-* (@GermanBluefox) States `info.sessions`, `info.lastRequest` and `info.clients` show open sessions and the last access (`@iobroker/mcp-server` 1.11.0)
 
 ## License
 

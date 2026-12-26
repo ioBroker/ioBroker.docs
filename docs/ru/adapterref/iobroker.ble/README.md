@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.ble/README.md
 title: ioBroker.ble
-hash: 7BXpnsf1IIxD6m9ciCjJmcGzJJmnMF5GeQndkOLpQkw=
+hash: OHUx6n6Bb8BqveH1VzQRX0Q4KGM4k7GXkWaq4xt+fGk=
 ---
 ![Тестирование и выпуск](https://github.com/iobroker-community-adapters/ioBroker.ble/actions/workflows/test-and-release.yml/badge.svg)
 ![Количество установок](https://iobroker.live/badges/ble-stable.svg?break_cache=1)
@@ -152,6 +152,16 @@ sendTo('ble.0', 'gateway:advertisements', {
 
 На вкладке **Devices** кнопка **Delete old devices** удаляет все устройства, которые не получали данных в течение заданного числа дней (по умолчанию 30), после запроса подтверждения. Устройства, назначенные комнате, функции или другому перечислению, а также устройства, состояния которых имеют настройки другого адаптера (например, history), сохраняются. Устройство, которое было только переименовано, не сохраняется.
 
+#### Часы LYWSD02
+
+Часы можно установить вручную (см. [Управление устройствами](#controlling-devices)) или автоматически раз в сутки: включите **Set the clock automatically** в настройках устройства (значок шестерёнки на вкладке **Devices**). Адаптер устанавливает время своего хоста при получении часов, повторяет это при начале и окончании летнего времени, при неудаче пробует снова через 15 минут и записывает время в `lastTimeSync`. Часы поддерживают только часовые пояса с целым числом часов: для остальных адаптер выводит одно предупреждение и не подключается. Настройка появляется для устройств, которые по своим данным были распознаны как LYWSD02; нужны плагин **Xiaomi** и источник Bluetooth ble-gateway.
+
+#### Часы термометров с прошивкой pvvx
+
+Опция **Set the clock automatically** доступна также для термометров с [прошивкой pvvx](https://github.com/pvvx/ATC_MiThermometer), для моделей, которые умеют показывать время. Адаптер проверяет прошивку через соединение, устанавливает местное время своего хоста и записывает его в `lastTimeSync`. Термометр не знает часовых поясов: при начале или окончании летнего времени часы устанавливаются заново, как только термометр будет получен. Нужен источник Bluetooth ble-gateway, а термометр с PIN-кодом недоступен.
+
+Настройка появляется для устройств плагина `atc`, а также для устройств плагина **BTHome**, которые передают стандартное имя прошивки (например, `ATC_123456` с окончанием MAC-адреса). Она не появляется для термометра с изменённым именем, который передаёт BTHome, и в режиме MiBeacon: переключите его на **PVVX (Custom)** и выберите плагин `atc`, пока устройство не будет получено один раз.
+
 #### Управление устройствами
 
 Некоторые плагины могут управлять устройствами. Они подключаются к устройству через адаптер [ble-gateway](https://github.com/ioBroker/ioBroker.ble-gateway), поэтому Bluetooth-источник должен быть задан как **Shared with other adapters (ble-gateway)**. ble-gateway подключается через Bluetooth-адаптер своего хоста или через удаленный радиомодуль, поддерживающий соединения. Команды отвечают `{ result }` или `{ error }`.
@@ -223,6 +233,8 @@ sendTo('ble.0', 'runMagicSwitchBotAction', { address: 'AA:BB:CC:11:22:33', actio
 	### __WORK IN PROGRESS__
 -->
 ### __WORK IN PROGRESS__
+- (SimonFischer04) The clock of thermometers with pvvx firmware can be set automatically once a day, switched on per device. This clock and the one of the LYWSD02 are also set when daylight saving time begins or ends
+- (SimonFischer04) The clock of the LYWSD02 can be set automatically once a day, switched on per device
 - (SimonFischer04) Removed the setting **Further plugins**: all plugins are in the list, `mi-flora` became `xiaomi`
 - (SimonFischer04) `info.driverState` shows `driverError` when the Bluetooth driver cannot be loaded, and the log names Node.js version and platform
 - (SimonFischer04) Added the plugin `cycling-power`: instantaneous power of cycling power sensors through ble-gateway (#376)

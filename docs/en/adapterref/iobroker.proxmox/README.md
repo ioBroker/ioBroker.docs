@@ -47,6 +47,11 @@ If nodes report different versions, they are listed separated by commas. If a no
 the last value is retained. Disabling the option clears the value.
 The check requires `Sys.Audit` and reads the existing package index; it does not refresh it or install updates.
 
+## Connection state
+
+`info.connection` is `true` if at least one Proxmox node answered the last request.
+`info.unreachable` (role `indicator.maintenance.unreach`) always contains the inverted value and is used by the type detector to detect the offline state.
+
 ## vis-2 widget
 
 The widget set "Proxmox" contains a widget for one VM or container. Select the machine from the list. The widget shows the state, uptime, CPU and RAM, and has buttons to start and stop the machine.
@@ -83,14 +88,17 @@ After an update of the adapter, run `iobroker upload proxmox` if the new widgets
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
-- (copilot) Added an optional hourly check for available kernel updates in `info.newUpdate`
-- (bluefox) Added the detection of available package updates of the nodes (`node_<name>.updates`)
+### 3.1.0 (2026-12-23)
+- (bluefox) Added the option "Request available updates" (off by default): the available package updates of the nodes in `node_<name>.updates`, with a button to refresh the package index. The Proxmox user needs the permission `Sys.Audit`, for the button also `Sys.Modify`
+- (bluefox) The device manager shows the number of available updates in the details of a node
+- (copilot) Added the option "Check for new kernel versions" (off by default): writes the available kernel updates of the nodes to `info.newUpdate`, at the start and every hour
 - (bluefox) Added the vis-2 widget "Proxmox node" with the available updates and a button to refresh them
 - (bluefox) Added the widgets "Proxmox VM or container" and "Proxmox node" for the devices adapter and as web components for Aura and other UIs
+- (GermanBluefox) Added an optional reboot button to the vis-2 widget for VMs and containers (#729)
+- (GermanBluefox) Added the state `info.unreachable` with the role `indicator.maintenance.unreach` (inverted `info.connection`) for the type detector (#728)
+- (Brainbug01) Filled the `smart` state of SATA disks with a tab-separated table of their SMART attributes (ID, name, value, worst, threshold, fail, raw). Before, only NVMe and SAS disks got this state
 - (bluefox) Added a notice about the changed object IDs for users updating from 2.x (#717)
 - (bluefox) Added `declareUsedResources: false`, so js-controller 8 no longer registers the Proxmox API port as a port used by the adapter (#730)
-- (Brainbug01) Filled the `smart` state of SATA disks with a tab-separated table of their SMART attributes (ID, name, value, worst, threshold, fail, raw). Before, only NVMe and SAS disks got this state
 
 ### 3.0.0 (2026-11-08)
 - (copilot) Adapter requires node.js >= 22.19.0 now
@@ -117,10 +125,6 @@ After an update of the adapter, run `iobroker upload proxmox` if the new widgets
 
 ### 2.6.1 (2026-05-21)
 * (arteck) fix reconnect
-
-### 2.6.0 (2026-05-13)
-* (arteck) fix high i/o
-* (copilot) Adapter requires node.js >= 22 now
 
 Older changes can be found in CHANGELOG_OLD.md
 

@@ -117,6 +117,15 @@ or if you have a VM on proxmox check your CPU settings
 -->
 
 ## Changelog
+### 0.6.13 (2026-12-23)
+* (arteck) fixed authenticateUser
+
+### 0.6.12 (2026-12-23)
+* (arteck) fixed [Climate values](https://github.com/arteck/ioBroker.xsense/issues/162)
+* (arteck) fixed [ignore other devices](https://github.com/arteck/ioBroker.xsense/issues/155)
+* (arteck) fixed [bool problem with activate dp](https://github.com/arteck/ioBroker.xsense/issues/171)
+* (arteck) fixed [issue after answer](https://github.com/arteck/ioBroker.xsense/issues/170)
+
 ### 0.6.11 (2026-12-06)
 * (@GermanBluefox) The port of the internal MQTT server is reported to js-controller 8, which warns when a port is used twice
 
@@ -125,17 +134,6 @@ or if you have a VM on proxmox check your CPU settings
 
 ### 0.6.9 (2026-11-07)
 * (arteck) fix for arm disarm
-
-### 0.6.8 (2026-10-25)
-* (arteck) Dependencies have been updated
-* (arteck) add SBS50-Alarmstatus
-* (arteck) more MQTT messages from devices
-
-### 0.6.7 (2026-10-20)
-* (arteck) Dependencies have been updated
-* (arteck) update new Devices
-* (arteck) add fire_drill_alarm for devices that support it
-* (arteck) add mute_alarm for devices that support it
 
 ## License
 

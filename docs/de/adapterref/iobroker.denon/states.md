@@ -56,7 +56,7 @@ Der Video-Code besteht aus `0`, der Ziffer für den Eingang und der Ziffer für 
 | `volumeDb` | dieselbe Lautstärke in dB (-80 ... +18) |
 | `volumeUp`, `volumeDown` | Tasten: lauter / leiser |
 | `mute` | Stummschaltung |
-| `input` | Eingang. Die Liste zeigt die Namen aus dem Menü des Receivers und nur die dort benutzten Eingänge. Gespeichert wird der Code (z. B. `MPLAY`), der auch beim Umbenennen gleich bleibt. Zone 2/3 zusätzlich `SOURCE` = wie Hauptzone |
+| `input` | Eingang. Die Liste zeigt die Namen aus dem Menü des Receivers und nur die dort benutzten Eingänge. Gespeichert wird der Code (z. B. `MPLAY`), der auch beim Umbenennen gleich bleibt. Zone 2/3 zusätzlich `SOURCE` = wie Hauptzone. Bei ausgeschalteter Zone ignorieren die meisten Receiver die Auswahl, siehe Einstellung „Beim Wählen eines Eingangs einschalten“ |
 | `quickSelect` | Quick Select (Marantz: Smart Select) 1 ... 5, bei neueren Modellen 1 ... 6, mit den Namen aus dem Receiver. `0` = keiner aktiv |
 | `sleepTimer` | Ausschalt-Timer in Minuten, `0` = aus |
 | `autoStandby` | automatischer Standby (Hauptzone 15/30/60 min, Zone 2/3 2/4/8 h) |
@@ -177,5 +177,6 @@ Mehrzonen-Verstärker wie der DENON POA-3012CI nutzen ein anderes Protokoll. Die
 * **Verbindung:** Der Adapter nutzt das offizielle Telnet-Steuerprotokoll auf Port 23. Nach einem Verbindungsverlust verbindet er sich selbst neu (1 s, 2 s, 4 s ... bis 60 s). Sendet der Receiver 30 Sekunden lang nichts, wird eine Abfrage geschickt; ohne Antwort wird neu verbunden. Eine abgelehnte Verbindung wird erst nach 30 Sekunden als Warnung gemeldet, weil auch ein hochfahrender Receiver einige Sekunden ablehnt.
 * **Befehlstakt:** Befehle werden in eine Warteschlange gestellt und im eingestellten Abstand gesendet. Befehle des Nutzers kommen vor ausstehenden Abfragen. Nach dem Einschalten wird der nächste Befehl wie im Protokoll gefordert um 1 Sekunde verzögert.
 * **Werte:** Gelesene Werte von Auswahllisten sind die Codes des Receivers (z. B. `BRI`). Geschrieben werden kann der Code oder der angezeigte Name. Vom Receiver gemeldete Surround-Modi, die in der Liste fehlen, werden automatisch ergänzt.
+* **Bestätigung von Befehlen:** Ein geschriebener Wert wird bestätigt (`ack`), sobald der Receiver ihn meldet. Reagiert er 6 Sekunden lang nicht (15 Sekunden beim Einschalten), wird der Wert zurückgelesen; bleibt auch das ohne Antwort, wird wieder der letzte bekannte Wert angezeigt. Bei ungültigen Werten und ohne Verbindung passiert das sofort.
 * **Denon und Marantz:** Quick Select heißt bei Denon `QUICK`, bei Marantz `SMART`. Der Adapter erkennt die Marke und sendet nur den passenden Befehl.
 * **Einstellungen im Standby geändert:** Beim Einschalten der Hauptzone liest der Adapter alle Einstellungen neu.

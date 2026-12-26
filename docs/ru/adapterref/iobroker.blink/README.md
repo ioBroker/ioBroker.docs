@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.blink/README.md
 title: ioBroker.blink
-hash: USm2UXsU7ohLrI7pWBECVJ32KJX5uae5U9AlgC+4jr0=
+hash: jkALJsw7B+hqWuBE3Gwz7XxQZD1mj7yhXJ92Rs0D6Y8=
 ---
 ![Логотип](../../../en/adapterref/iobroker.blink/admin/blink.png)
 
@@ -116,6 +116,17 @@ _Экземпляр Blink в ioBroker Admin со ссылкой на панел�
 - Хранит десять слотов истории видео для каждой камеры.
 - Поддерживает необязательное архивирование видео и навигацию по календарю.
 
+### Новое в версии 0.2.4
+
+- Ограничить новости о релизах семью последними версиями.
+- Улучшить изоляцию окружения рабочих процессов IMMI и Dunlin LiveView.
+- Улучшить владение таймерами и их очистку.
+- Модернизировать импорты Node.js.
+- Разрешить обновления исправлений для зависимости WebSocket.
+- Улучшить обработку ошибок запуска IMMI.
+- Добавить семь автоматических регрессионных тестов.
+- Устранить замечания, найденные средством проверки репозитория ioBroker.
+
 ### Новое в версии 0.2.3
 
 - Единое зашифрованное хранилище аутентификации Blink в базе данных ioBroker.
@@ -203,7 +214,7 @@ _Экземпляр Blink в ioBroker Admin со ссылкой на панел�
 
 Каждая камера получает собственный канал `blink.0.cameras.<CamID>` со следующими подструктурами.
 
-### `info` - Мастер-данные
+### `info` – Основные данные
 
 | Точка данных                    | Тип   | Описание                                                              |
 | ------------------------------- | ----- | --------------------------------------------------------------------- |
@@ -804,6 +815,12 @@ Older entries are available in CHANGELOG_OLD.md.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.2.4 (2026-12-25)
+
+- Keep the seven latest news entries in io-package.json and preserve older notes here.
+- Use explicit Node.js imports and allow patch updates for ws within 8.23.x.
+- Limit the environment inherited by LiveView workers and improve timer cleanup.
+
 ### 0.2.3 (2026-12-21)
 
 - Unified encrypted session and pending 2FA storage in ioBroker database states on Linux, Windows and macOS.

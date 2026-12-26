@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.opendtu/README.md
 title: ioBroker.opendtu
-hash: XMFWeYopk+ZsMleTW8k4Q90jc21T+o3Hf4rRknjIIjI=
+hash: j2ZIXFEVW170GrIkxr3t5h7FMlKGud0meGhwaZWnqig=
 ---
 ![Logo](../../../en/adapterref/iobroker.opendtu/admin/opendtu.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.opendtu.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.opendtu.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/opendtu-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/opendtu-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/opendtu-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.opendtu.png?downloads=true)
-![Testen und Release](https://github.com/iobroker-community-adapters/ioBroker.opendtu/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/iobroker-community-adapters/ioBroker.opendtu/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.opendtu
 
@@ -64,19 +64,21 @@ Dies funktioniert nur, wenn ioBroker und OpenDTU im selben Netzwerk sind. Befind
 
 Jeder Wechselrichter erhält einen eigenen Ordner, der nach seiner Seriennummer benannt ist (der Name, den Sie ihm in OpenDTU gegeben haben, wird daneben angezeigt).
 
-| Objekt                                | Bedeutung                                                   |
-| ------------------------------------- | ----------------------------------------------------------- |
-| `opendtu.0.total.power`               | Aktuelle Gesamtleistung aller Wechselrichter (W)            |
-| `opendtu.0.total.yieldday`            | Ertrag aller Wechselrichter heute (Wh)                      |
-| `opendtu.0.total.yieldtotal`          | Ertrag aller Wechselrichter seit Inbetriebnahme (kWh)       |
-| `opendtu.0.<serial>.ac.phase_1.power` | Aktuelle Leistung dieses Wechselrichters (W)                |
-| `opendtu.0.<serial>.yieldday`         | Heutiger Ertrag dieses Wechselrichters (Wh)                 |
-| `opendtu.0.<serial>.yieldtotal`       | Ertrag dieses Wechselrichters seit der Inbetriebnahme (kWh) |
-| `opendtu.0.<serial>.dc.input_1.power` | Leistung des Solarmoduls bei Eingangsleistung 1 (W)         |
-| `opendtu.0.<serial>.temperature`      | Temperatur des Wechselrichters (°C)                         |
-| `opendtu.0.<serial>.available`        | Wechselrichter erreichbar –`false` nachts ist normal        |
-| `opendtu.0.<serial>.producing`        | Der Wechselrichter erzeugt Strom                            |
-| `opendtu.0.dtu.available`             | OpenDTU selbst ist erreichbar                               |
+| Objekt                                | Bedeutung                                                                                  |
+| ------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `opendtu.0.total.power`               | Aktuelle Gesamtleistung aller Wechselrichter (W)                                           |
+| `opendtu.0.total.yieldday`            | Ertrag aller Wechselrichter heute (Wh)                                                     |
+| `opendtu.0.total.yieldtotal`          | Ertrag aller Wechselrichter seit Inbetriebnahme (kWh)                                      |
+| `opendtu.0.<serial>.ac.phase_1.power` | Aktuelle Leistung dieses Wechselrichters (W)                                               |
+| `opendtu.0.<serial>.yieldday`         | Heutiger Ertrag dieses Wechselrichters (Wh)                                                |
+| `opendtu.0.<serial>.yieldtotal`       | Ertrag dieses Wechselrichters seit der Inbetriebnahme (kWh)                                |
+| `opendtu.0.<serial>.dc.input_1.power` | Leistung des Solarmoduls bei Eingangsleistung 1 (W)                                        |
+| `opendtu.0.<serial>.temperature`      | Temperatur des Wechselrichters (°C)                                                        |
+| `opendtu.0.<serial>.available`        | Wechselrichter erreichbar –`false` nachts ist normal                                       |
+| `opendtu.0.<serial>.unreach`          | Wechselrichter nicht erreichbar (das Gegenteil von `available`) – `true` ist nachts normal |
+| `opendtu.0.<serial>.producing`        | Der Wechselrichter erzeugt Strom                                                           |
+| `opendtu.0.dtu.available`             | OpenDTU selbst ist erreichbar                                                              |
+| `opendtu.0.dtu.unreach`               | OpenDTU selbst ist nicht erreichbar                                                        |
 
 **Tipp für Energiestatistiken:** Nutzen Sie `yieldtotal` Es zählt nur hoch und wird von Neustarts nicht beeinflusst – ideal für Adapter wie _SourceAnalytix_ oder für Ihre eigenen Diagramme.
 
@@ -95,6 +97,7 @@ Im Ordner `opendtu.0.<serial>.power_control` Sie können die Leistung eines Wech
 - ⚠️ Die **permanenten** Grenzwerte werden im Speicher des Wechselrichters gespeichert, der nur eine begrenzte Anzahl von Schreibvorgängen zulässt. Ändern Sie diese daher **nur selten** , z. B. einmalig bei der Systemeinrichtung.
 - Die aktuell angewendete Grenze ist in folgender Tabelle dargestellt: `current_limit_relative` Und `current_limit_absolute` Nach dem Festlegen eines absoluten Grenzwerts kann es bis zu etwa 4 Minuten dauern, bis dieser Wert aktualisiert wird.
 - `limit_set_status` zeigt an, ob der Wechselrichter den letzten Grenzwert akzeptiert hat: `Pending` = gesendet, `Ok` = angewendet `Failure` = noch nicht empfangen (OpenDTU versucht es von selbst erneut).
+- Wenn ein Limit nicht gesetzt werden konnte (z. B. ungültige Zahl, falsches Passwort, OpenDTU nicht erreichbar), zeigt das Objekt erneut das aktuell angewendete Limit an. Der Grund steht im ioBroker-Log. Limits, die geschrieben wurden, während der Adapter gestoppt war, werden anschließend nicht gesendet.
 
 Beispiel in einem JavaScript-Skript – Begrenzung des Wechselrichters auf 300 W:
 
@@ -183,9 +186,16 @@ Bitte nutzen Sie [die GitHub-Issues](https://github.com/iobroker-community-adapt
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 4.2.0 (2026-12-26)
 - (Schimi1983) README: how to let the Discovery adapter find the OpenDTU (mDNS) [#422]
 - (Schimi1983) Translations of the settings page moved to the short file format, obsolete workflow file removed (repository checker #413)
+- (Schimi1983) A limit that could not be set (e.g. invalid number, wrong password, OpenDTU not reachable) no longer stays unconfirmed: the object shows the limit currently applied again. The same applies to limits written while the adapter was stopped
+- (GermanBluefox) Please note: `ack: true` on a limit no longer means that OpenDTU accepted it. Scripts that rely on this should compare the value or check `limit_set_status`
+- (Schimi1983) New states `unreach` for each inverter and for the OpenDTU (the opposite of `available`), so that ioBroker recognizes them as not reachable [#430]
+- (Schimi1983) Fixed: "Keep my own names of the objects" did not work for the folders of the inverters, inputs and phases
+- (Schimi1983) Fixed: after an adapter start `total.yieldtotal` and `total.yieldday` were too low until all inverters answered, if a serial number contains letters
+- (Schimi1983) Fixed: an address with port like `192.168.1.10:8080` did not work and caused an error in the log every minute
+- (Schimi1983) Role of `maxtemperature` corrected to `value.temperature.max`, so it is no longer mistaken for the current temperature
 
 ### 4.1.1 (2026-11-04)
 - (GermanBluefox) Fixed: a limit of 0 % that was not set by the adapter (e.g. in the OpenDTU web UI or via MQTT) was not shown
@@ -225,10 +235,6 @@ Bitte nutzen Sie [die GitHub-Issues](https://github.com/iobroker-community-adapt
 - (mattreim) Variable polling interval has been removed and polling intervals hev been increased.
 - (mattreim) Description has been translated into supported languages.
 - (mattreim) Admin-UI has been adapted for some display sizes.
-- (mcm1957) Dependencies have been updated.
-
-### 3.0.1 (2024-10-26)
-- (simatec) Admin-UI has been adapted for small displays.
 - (mcm1957) Dependencies have been updated.
 
 ## License

@@ -167,8 +167,11 @@ Der Zigbee Adapter teilt sich die Bibliortheken mit dem [Projekt](https://www.zi
 Weitere Themen zu diesem Adapter sind auch im zugehörigen [Wiki](https://github.com/ioBroker/ioBroker.zigbee/wiki) dokumentiert.
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 3.6.4 (2026-12-25)
+* (reloxx13) Fix reporting of local coordinator serial ports to js-controller 8.
 * (ray87) Fix adapter crash when device_query or a composite state is written without a `from` (e.g. via `iobroker state set`)
+* (asgothian) Fix unable to start the adapter with conbee / conbee II
+* (asgothian)  ZH11.4, ZHC26.146
 
 ### 3.6.3 (2026-12-07)
 * (asgothian) Fix crash at startup
@@ -191,20 +194,6 @@ Weitere Themen zu diesem Adapter sind auch im zugehörigen [Wiki](https://github
 * (kropipd) Improved handling for device configuration
 * (bueste) Respond to unsolicited OTA messages
 * (asgothian) ZH 10.8, ZHC 26.92.0 or newer
-
-### 3.5.4 (2026-07-26)
-* (asgothian) Bugfix on reversed extPanID
-* (krobipd) Bugfix on device query
-* (asgothian) updated documentation
-* Dropping Node 20
-* (kropipd) Device names in messages (#2735)
-* (asgothian) Bugfix - unknown cluster for new devices
-* (krobipd) Bugfix - Shelly gen4 Devices
-* (kropipd) various bugfixes
-* (asgothian) device manager updates
-* (asgothian) ZH 10.6, ZHC 26.86
-* (asgothian) Additional UI / DevMgr options
-* (asgothian) Option to modify device Datapoint parameters
 
 Older changelog entries can be found here.
 

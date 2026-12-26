@@ -33,9 +33,30 @@ is selected. Inclusion in the **stable** repository is pending.
 
 ## Requirements
 
-- Node.js 22 or newer
+- Node.js `>=22 <26 || >=26.15.1` (tested on 22.x, 24.x and 26.x from 26.15.1)
 - ioBroker js-controller 6.0.11 or newer
 - ioBroker Admin 7.8.23 or newer
+
+Choose a Node.js release [supported by your js-controller version](https://github.com/ioBroker/ioBroker.js-controller#compatibility).
+
+### Security notice for operators
+
+**If you run Node.js 26.0.0 through 26.15.0, upgrade Node.js to 26.15.1 or later
+immediately.** Node.js 22 and 24 are unaffected by
+[CVE-2026-143945](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability).
+Malformed JSON can crash a vulnerable Node.js process or allow remote code
+execution. The adapter blocks iGarden requests on unsupported runtimes.
+Updating the adapter alone cannot fix Node.js.
+
+1. Run `node --version` on each ioBroker host or inside the running container.
+   Use `node -p "process.execPath"` to see which executable your shell uses.
+2. Check the `node:` version in the latest Fairland startup message in the
+   ioBroker log. The service may use a different executable than your shell.
+3. After upgrading, restart ioBroker and all other affected Node.js processes.
+   For containers, redeploy with an updated image. Verify the version again
+   in the new startup message.
+
+## Development
 
 For local development:
 
@@ -164,6 +185,10 @@ The original project's complete license and copyright notice are preserved in
 published package.
 
 ## Changelog
+
+### 0.2.18
+
+- Node.js 26 now requires 26.15.1 or later for installation and CI (CVE-2026-143945). The adapter blocks iGarden requests on unsupported runtimes.
 
 ### 0.2.17
 

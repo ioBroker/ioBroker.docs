@@ -3,16 +3,18 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.blackmagic-atem/README.md
 title: ioBroker.blackmagic-atem
-hash: e5wtXrs/34o/5BuBu/cZpnaGS+sttE0Rfxu5l3JxpSA=
+hash: 3Xgj7immXW6DqyORLb/0gaNM9NRk28HO1vzXGfKFSuc=
 ---
 # ioBroker.blackmagic-atem
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.blackmagic-atem.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.blackmagic-atem.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/blackmagic-atem-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/blackmagic-atem-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/blackmagic-atem-stable.svg)
 ![Lizenz](https://img.shields.io/npm/l/iobroker.blackmagic-atem.svg)
-![Test und Freigabe](https://github.com/AlanSRU/ioBroker.blackmagic-atem/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/AlanSRU/ioBroker.blackmagic-atem/workflows/Test%20and%20Release/badge.svg)
+
+**Dieser Adapter nutzt die Sentry-Bibliotheken, um Ausnahmen und Codefehler automatisch an die Entwickler zu melden.** Weitere Informationen und Anweisungen zum Deaktivieren der Fehlerberichterstattung finden Sie in der [Sentry-Plugin-Dokumentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry) . Die Sentry-Berichterstattung wird ab js-controller 3.0 unterstützt.
 
 Steuern Sie Blackmagic ATEM Videomixer über ioBroker – unterstützt alle über 21 ATEM-Modelle von Mini bis Constellation 4K+.
 
@@ -109,8 +111,8 @@ setState('blackmagic-atem.0.macros.run', 5);
 | 0            | Schwarz                 |
 | 1000         | Farbbalken              |
 | 2001–2002    | Farbgeneratoren 1, 2    |
-| 3010, 3011   | Mediaplayer 1, 2        |
-| 3020, 3021   | Medienplayer 1, 2 Taste |
+| 3010, 3020   | Mediaplayer 1, 2        |
+| 3011, 3021   | Medienplayer 1, 2 Taste |
 | 7001–7002    | Sauberes Futter 1, 2    |
 | 10010, 10011 | Programm, Vorschau      |
 
@@ -123,11 +125,27 @@ Dieser Adapter verwendet das durch Reverse Engineering entwickelte ATEM-UDP-Prot
 
 Das ATEM-Protokoll verfügt über keine Authentifizierung – ATEM-Geräte sollten sich daher in einem vertrauenswürdigen, privaten Netzwerk befinden.
 
+## Nachrichten für Skripte und KI-Agenten
+
+Der Adapter antwortet auf die Nachricht `help` (`sendTo('blackmagic-atem.0', 'help', {})`) mit einer englischsprachigen Beschreibung des Adapters und seiner Zustände für KI-Agenten (z. B. pi-agent) und Skriptautoren. Die Antwort listet außerdem alle Befehle auf, jeweils mit `write`, das angibt, ob der Befehl etwas verändert. `help` ist der einzige Befehl: Der Umschalter wird über die oben genannten Zustände gesteuert.
+
 ## Changelog
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### __WORK IN PROGRESS__
 -->
+### 0.3.0 (2026-12-24)
+
+- (Alan Paris) Added error reporting via Sentry (can be switched off, see README)
+- (Alan Paris) Updated @iobroker/adapter-core to 3.5.0, which is tested with js-controller 8
+- (Alan Paris) Added the message "help": a description of the adapter and its states for AI agents (e.g. pi-agent), and common.supportedMessages.help
+- (Alan Paris) Fixed the value labels of streaming.status and recording.status: they did not match the switcher's values, e.g. an active stream showed as "Stopping"
+- (Alan Paris) Breaking: colorGenerator hue is now in degrees (0-360) and saturation and luminance in percent (0-100), instead of the switcher's tenths. Scripts that write the old 0-3600 / 0-1000 values must be changed
+- (Alan Paris) States of features the model does not support are no longer deleted if they have custom settings such as history; a warning is logged instead
+- (Alan Paris) Failed state updates, e.g. while the adapter stops, no longer cause unhandled promise rejections
+- (Alan Paris) macros.run is now readable
+- (Alan Paris) Breaking for Fairlight audio models: audio.master.gain and audio.monitor.gain are now in dB (-100 to 10 and -60 to 10) instead of the switcher's raw hundredths of a dB
+
 ### 0.2.10 (2026-09-27)
 - (Alan Paris) Fixed live updates on 2 M/E and 4 M/E switchers: changes to M/E 2-4 (program, preview, keyers, transitions) were not reflected until the next reconnect
 - (Alan Paris) Fixed live updates when one packet changes several areas at once, and classic-audio input gain/balance/mix option now update live
@@ -156,11 +174,6 @@ Das ATEM-Protokoll verfügt über keine Authentifizierung – ATEM-Geräte sollt
 - (Alan Paris) Clamp the reconnect interval in code so out-of-range config values cannot break the timer
 - (Alan Paris) Removed the unused `pollInterval` config option (the adapter is fully push-based)
 - (Alan Paris) Removed the unused `audio.master.programOutGain` state
-
-### 0.2.6 (2026-07-04)
-- (Alan Paris) Updated atem-connection to 3.9.0 and dev dependencies (@iobroker/types, rimraf)
-- (Alan Paris) Extended tsconfig from @tsconfig/node22 for standardized type checking
-- (Alan Paris) Switched Dependabot to cron schedules to distribute update load
 
 ## License
 

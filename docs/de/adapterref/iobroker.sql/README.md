@@ -3,14 +3,14 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.sql/README.md
 title: ioBroker.sql
-hash: hMzXruHDfH/OADoSwAJrQBcjwbdgbfKYJpgadKUDx0A=
+hash: erqC2i6AyDB6WeTPYuHAsUnMRWJ4xE7A60kTVjuJdII=
 ---
 ![Logo](../../../en/adapterref/iobroker.sql/admin/sql.png)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/sql-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.sql.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.sql.svg)
-![Testen und Release](https://github.com/ioBroker/ioBroker.sql/actions/workflows/test-and-release.yml/badge.svg)
+![Testen und Veröffentlichen](https://github.com/ioBroker/ioBroker.sql/actions/workflows/test-and-release.yml/badge.svg)
 
 # ioBroker.sql
 
@@ -22,7 +22,7 @@ Dieser Adapter speichert den Verlauf von ioBroker-Datenpunkten in einer SQL-Date
 
 1. **Wählen Sie eine Datenbank** auf dem Reiter _DB-Einstellungen_ der Instanz:
    - **SQLite**: Es muss nichts installiert werden, der Verlauf ist eine einzelne Datei auf dem ioBroker-Rechner. Geeignet für wenige Dutzend Datenpunkte.
-   - **MySQL in Docker**: Wenn Docker auf dem ioBroker-Rechner läuft, aktivieren Sie _Selbst gehostetes MySQL in Docker verwenden_. Der Adapter erstellt den Container und trägt die Verbindung selbst ein.
+   - **MySQL in Docker**: Falls Docker auf dem ioBroker-Rechner läuft, aktivieren Sie _Selbst gehostetes MySQL in Docker verwenden_. Der Adapter erstellt den Container und trägt die Verbindungsdaten selbst ein. MySQL übernimmt das _Root-Passwort_ nur, wenn es die Datenbank erstellt: Ein Passwort, das später eingegeben oder geändert wird, ändert nicht das Passwort einer bestehenden Datenbank. War das Feld vorher leer, setzen Sie es direkt in der Datenbank (`ALTER USER 'root'@'%' IDENTIFIED BY '...'`, ebenso für `'root'@'localhost'`).
    - **Ein eigener Datenbankserver** (MySQL/MariaDB, PostgreSQL, MS SQL, auch einer bei Ihrem Webhoster): Legen Sie einen Benutzer für ioBroker an (siehe [Tipps zur Datenbankinstallation](#database-installation-tips)) und geben Sie Host, Benutzer und Passwort ein.
 2. Klicken Sie auf **Verbindung testen** und speichern Sie anschließend. Der Adapter erstellt die Datenbank und die zugehörigen Tabellen selbst
    (Details: [Verbindungseinstellungen](#connection-settings)).
@@ -56,7 +56,7 @@ Jede Einstellung hat eine kurze Erläuterung unter ihrem Feld. Die folgenden Abs
 - **Entprellzeit** – Schutz vor instabilen Werten, um sicherzustellen, dass nur stabile Werte protokolliert werden, wenn sich der Wert innerhalb der definierten Millisekunden nicht geändert hat. ACHTUNG: Ändern sich die Werte häufiger als in dieser Einstellung festgelegt, wird kein Wert protokolliert (da jeder Wert instabil ist).
 - **Blockzeit** – Definiert, wie lange nach dem Speichern des letzten Werts kein weiterer Wert gespeichert wird. Nach Ablauf der angegebenen Zeit in Millisekunden wird der nächste Wert protokolliert, der alle anderen Bedingungen erfüllt.
 - **Nur Änderungen protokollieren** – Diese Funktion stellt sicher, dass nur geänderte Werte protokolliert werden, sofern sie weitere Prüfungen bestehen (siehe unten). Gleiche Werte werden nicht protokolliert.
-- **Die gleichen Werte (Sekunden) werden weiterhin protokolliert** – Bei Verwendung von „Nur Änderungen protokollieren“ können Sie hier ein Zeitintervall in Sekunden festlegen, nach dem auch unveränderte Werte erneut in der Datenbank protokolliert werden. Die vom Adapter erneut protokollierten Werte können Sie im Feld „von“ erkennen.
+- **weiterhin dieselben Werte aufzeichnen (Sekunden)** - Bei Verwendung von "Nur Änderungen aufzeichnen" können Sie hier ein Zeitintervall in Sekunden festlegen, nach dem auch unveränderte Werte erneut in die Datenbank geschrieben werden. Der Maximalwert beträgt 2147483 Sekunden (etwa 24,8 Tage). Die erneut protokollierten Werte erkennen Sie anhand des Feldes "from" durch den Adapter.
 - **Minimale Abweichung vom letzten Wert** – Bei der Option „Nur Änderungen aufzeichnen“ können Sie die erforderliche minimale Abweichung zwischen dem neuen Wert und dem letzten Wert festlegen. Wird diese Abweichung nicht erreicht, wird der Wert nicht aufgezeichnet.
 - **Nullwerte ignorieren (==0)** - Sie können festlegen, ob Nullwerte ignoriert werden sollen.
 - **Werte unter Null ignorieren (<0)** - Sie können festlegen, ob Werte unter Null ignoriert werden sollen.
@@ -288,7 +288,7 @@ _Hinweis:_ MS-SQL verwendet BIT, andere SQL-Server verwenden BOOLEAN. SQLite ver
 
 `sendTo('sql.0', 'help', {})` Antworten `{help, commands}`: eine Beschreibung aller Nachrichten und der Tabellen für KI-Agenten (z. B. ioBroker.pi-agent) und Skriptautoren sowie die Liste aller Befehle mit `write: true` Für diejenigen, die etwas verändern.
 
-`getHistory`, `aggregate` und `lastChange` sind Standardbefehle des gemeinsamen Katalogs der sendTo-Befehle (Familie `history`, in der Antwort von `help` mit `standard` markiert), gleich in history, sql, influxdb und recorder:
+`getHistory`, `aggregate` und `lastChange` sind Standardbefehle des gemeinsamen Katalogs der sendTo-Befehle (Familie `history`, in der Antwort von `help` mit `standard` gekennzeichnet), die in history, sql, influxdb und recorder gleich sind:
 
 - `aggregate {id, start, end?, fn, value?}` liefert eine Zahl für einen Zeitraum, `{value, ts?, unit?, count}`. `fn`: `min`, `max`, `avg`, `sum`, `count` (mit `value`: wie oft der Datenpunkt diesen Wert annahm), `delta` (wie stark ein Zähler gestiegen ist, Resets eingerechnet), `first`, `last`, `integral` (Wert × Stunden, W ergibt Wh), `duration` (mit `value`: Sekunden, in denen der Datenpunkt den Wert hatte).
 - `lastChange {id, value?, before?}` liefert, wann der Datenpunkt zuletzt geändert wurde (auf `value`): `{ts, val}`.
@@ -407,14 +407,14 @@ sendTo('sql.0', 'query', 'SELECT * FROM datapoints', function (result) {
 Oder rufen Sie die Einträge der letzten Stunde für die ID=system.adapter.admin.0.memRss ab.
 
 ```js
-sendTo('sql.0', 'query', 'SELECT id FROM datapoints WHERE name="system.adapter.admin.0.memRss"', function (result) {
+sendTo('sql.0', 'query', "SELECT id FROM datapoints WHERE name='system.adapter.admin.0.memRss'", function (result) {
     if (result.error) {
         console.error(result.error);
     } else {
         // show result
         console.log('Rows: ' + JSON.stringify(result.result));
         var now = new Date();
-        now.setHours(-1);
+        now.setHours(now.getHours() - 1);
         sendTo('sql.0', 'query', 'SELECT * FROM ts_number WHERE ts >= ' + now.getTime() + ' AND id=' + result.result[0].id, function (result) {
             console.log('Rows: ' + JSON.stringify(result.result));
         });
@@ -608,7 +608,9 @@ Die Zeitangabe kann in Millisekunden seit der Unix-Epoche oder als Zeichenkette 
 
 Werte einschließlich definierter Grenzwerte werden gelöscht. `ts >= start AND ts <= end`
 
-Alle drei Befehle akzeptieren auch einen einzelnen Datenpunkt als Objekt, z. B. `sendTo('sql.0', 'deleteAll', {id: 'mbus.0.counter.xxx'}, result => ...)` In diesem Fall wird die Antwort nach der Ausführung des Löschvorgangs gesendet und lautet entweder `{success: true}` oder `{error: "..."}` Bei einem Array wird die Antwort sofort gesendet und gibt keine Auskunft über die einzelnen Löschvorgänge.
+Alle drei Befehle akzeptieren auch einen einzelnen Datenpunkt als Objekt, z. B. `sendTo('sql.0', 'deleteAll', {id: 'mbus.0.counter.xxx'}, result => ...)`.
+In diesem Fall wird die Antwort gesendet, nachdem die Löschung ausgeführt wurde, und sie lautet entweder `{success: true}` oder `{error: "..."}`.
+Bei einem Array wird die Antwort nach der letzten Löschung gesendet: `{success: true}`, oder `{error: "...", errors: [...]}`, falls Einträge fehlgeschlagen sind.
 
 ## Zustand ändern
 
@@ -699,7 +701,7 @@ sendTo('sql.0', 'getEnabledDPs', {}, function (result) {
 Der Datenbrowser ist eine JSON-Config-`custom`-Komponente. Ihre Quellen liegen in `src-admin`, das erstellte Bundle in `admin/custom` ist committet:
 
 ```bash
-npm run npm:admin      # install the dependencies of the component (only once)
+npm run npm            # install the dependencies of the adapter and of the component (only once)
 npm run build:admin    # clean, build and copy into admin/custom
 cd src-admin && npm start   # development server on http://localhost:4173
 ```
@@ -710,6 +712,21 @@ cd src-admin && npm start   # development server on http://localhost:4173
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Reports to the system health of admin 8.4: values kept in memory because the database does not take them, requests refused by the full queue, and datapoints whose values the database refuses
+* (@ticaki) Three or more values of one datapoint within the same millisecond each get their own timestamp; before, every second one collided with an earlier value and was dropped by the database. A late value keeps its timestamp, unless that is already taken as well
+* (@Schimi1983) Every message is answered: also an unknown command, a list in `storeState` with an empty entry and a failed connection test. `getHistory` with the ID `*`, `enableHistory` and `disableHistory` report the reason of an error. `getDpOverview` writes its results to the log only with log level debug
+* (@Schimi1983) *Log changes only*: a relog interval of more than 24.8 days no longer floods the database, it is limited to 24.8 days now. A change of the object (e.g. its name) no longer writes the unchanged value again
+* (@Schimi1983, @GermanBluefox) Text datapoints: the first value of a new datapoint, after a start or after changed settings, and values from `storeState` are stored as they are. Before, `1.10` was stored as `1.1` and an empty text as `NaN`
+* (@Schimi1983) Disabling a datapoint while its data type is still being read no longer stops the instance. SQLite: values that arrive after a `deleteAll` are no longer deleted with the old ones
+* (@Schimi1983) Compact mode: an instance that is stopped while it connects to the database no longer opens the connection again
+* (@Schimi1983) Stopping the instance no longer logs "No database connection" many times: old values are not deleted during the stop any more, but after the next start
+* (@Schimi1983) Docker: the phpMyAdmin page can be reached on the configured port
+* (@Schimi1983) Docker: the root password of the MySQL container must not be empty. Before, an empty field created a database whose administrator had no password
+* (@Schimi1983) Data browser: rows of a datapoint selected before no longer replace the ones of the selected datapoint
+* (@Schimi1983) "Write NULL values on start/stop boundaries" is hidden with SQLite and without parallel requests, where it never had an effect
+* (@GermanBluefox) Updated packages: `mysql2` 3.27, `mssql` 12.8.9, `@iobroker/plugin-docker` 1.5 (a container that lost its network is connected to it again) and the libraries of the data browser
+
 ### 4.9.0 (2026-12-10)
 * (@GermanBluefox) The database login can be taken from the system credentials (admin 7.9 or newer: Settings → Credentials) instead of user and password in the instance settings
 * (@DutchmanNL) PostgreSQL: new opt-in setting "Aggregate in PostgreSQL". A `getHistory` of one numeric datapoint with `min`, `max`, `minmax`, `average` or `total` gets per interval only the values that decide it, or their sum and number, from the database instead of every stored value. The answer stays the same (#516)

@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.dirigera/README.md
 title: ioBroker.dirigera
-hash: ye3WHPRb0mz5RbbJ08loy2aIBQRGVhsvjHFRr5Ojwfo=
+hash: bESuNyfmS5OB9n8tyspbpu9HFco/noZb/MC3WQk74Q4=
 ---
 ![Логотип](../../../en/adapterref/iobroker.dirigera/admin/dirigera.png)
 
@@ -47,7 +47,9 @@ Node.js 22.12 или новее (библиотека хаба написана 
 
 Переключатели, уровни, цвета, режим вентилятора, блокировка от детей и индикатор состояния доступны для записи, если устройство сообщает, что принимает такие значения; в противном случае они только для чтения. Записанное вами значение подтверждается (`ack: true`), когда хаб возвращает его обратно. Значение, равное текущему, подтверждается сразу, без запроса к хабу.
 
-Устройства, удалённые из хаба, не удаляются: `unreachable` становится true. Если они пропали окончательно, удалите их объекты вручную.
+У STYRBAR одно `lastPress` для всех четырёх кнопок: хаб сообщает, что нажата кнопка, но не сообщает, какая именно. BILRESA с двумя кнопками отображается как отдельное устройство для каждой кнопки, у каждого из которых свой `lastPress`.
+
+Устройства, удалённые из хаба, по умолчанию не удаляются: `unreachable` становится true. Если они удалены окончательно, удалите их объекты вручную или включите опцию **Удалять объекты удалённых устройств** в настройках экземпляра. Тогда адаптер удаляет объекты устройства, включая такие настройки, как история и комната, когда хаб сообщает об удалении устройства и больше не перечисляет его. Устройства, удалённые в те периоды, когда адаптер не был подключён, а также сцены по-прежнему необходимо удалять вручную.
 
 ## Сообщение о проблемах
 
@@ -61,6 +63,15 @@ Node.js 22.12 или новее (библиотека хаба написана 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.2.0 (2026-12-25)
+
+- (typhosj) New option, off by default: delete the objects of a device when it is removed from the hub (#13)
+- (typhosj) The settings page says where to find the diagnostics file, and the message after creating it is shorter (#12)
+
+### 0.1.3 (2026-12-20)
+
+- (typhosj) Every button event from the hub is written to the debug log with its full content, to find out how remotes with several buttons can be told apart (#5)
 
 ### 0.1.2 (2026-12-09)
 

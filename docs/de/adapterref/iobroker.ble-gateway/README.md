@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.ble-gateway/README.md
 title: ioBroker.ble-gateway
-hash: 33895M6Z4PR9/gH5wZHKGwXiADMfvmaOzYMpizuHkL0=
+hash: tav5VHyOcB/kdLHd2IKIri9X3GoCRPmMUGsAPiCZu5M=
 ---
 <img src="admin/ble-gateway.png" width="100" />
 
@@ -35,10 +35,11 @@ Andere Adapter abonnieren mit einem Paketfilter (MAC, Service-UUID, Namenspräfi
 
 ## Konfiguration
 
-Wählen Sie auf dem Tab **Haupteinstellungen** den **Bluetooth-Adapter** über seine MAC-Adresse aus
-(BD\_ADDR - bleibt nach Neustarts stabil, anders als die `hciX`-Nummerierung), oder **Keiner**, um
-nur entfernte Funkgeräte zu nutzen (siehe unten) - dann benötigt das Gateway überhaupt kein Bluetooth auf
-dem Host. Der Tab **Diagnose** bietet einen einmaligen Scan, um den Controller zu prüfen, sowie eine Statusschaltfläche, die aktive Abonnements und Funkgeräte anzeigt.
+Wählen Sie auf dem Reiter **Haupteinstellungen** den **Bluetooth-Adapter** über seine MAC-Adresse aus
+(BD\_ADDR - bleibt nach Neustarts stabil, anders als die `hciX`-Nummerierung),
+oder **Keiner**, um nur Remote-Funkgeräte und Empfänger anderer Adapter zu verwenden (siehe unten). Dann benötigt das
+Gateway überhaupt kein Bluetooth auf dem Host. Der Reiter **Diagnose** bietet einen einmaligen Scan, um den
+Controller zu überprüfen, sowie eine Statusschaltfläche, die aktive Abonnements und Funkgeräte anzeigt.
 
 ## Entfernte Funkgeräte
 
@@ -91,6 +92,40 @@ Die App schreibt `data` nach `characteristic`, wartet auf die Schreibantwort, ak
 
 `conn` ist die Nummer einer Verbindung der App, `req` die Nummer einer Anfrage des Gateways; `gattAllowed` in der Antwort auf die Registrierung gibt an, ob das Funkmodul in diesem Moment Geräte verbinden darf. Eine App, die `STALE` als Ergebnis eines `connect` erhält, trennt die von ihr selbst aufgebaute Verbindung.
 
+## Empfänger anderer Adapter
+
+Ein Adapter, der Advertisements über eigene Hardware empfängt - ESPHome-Bluetooth-Proxies, Shelly-Geräte -, kann sie
+mit `gateway:advertisements` an das Gateway weiterleiten:
+
+```js
+sendTo('ble-gateway.0', 'gateway:advertisements', {
+    gatewayId: 'proxy-og',              // the receiver within your instance: 1–64 letters, digits, "_", "-", "."
+    items: [{                           // at most 500
+        address: 'a4:c1:38:12:34:56',
+        addressType: 'public',          // or 'random' or 'unknown' (default)
+        rssi: -67,
+        data: '<base64>',               // raw AD structures, optionally followed by those of the scan response
+        connectable: true               // optional
+    }]
+}, res => console.log(res));
+// { ok: true, accepted: 1, rejected: 0 }     rejected = invalid items, skipped
+// { error: '…', code: 'INVALID_PAYLOAD' }    nothing was taken
+```
+
+- Eine Registrierung ist nicht erforderlich: Ein Empfänger existiert ab seiner ersten Nachricht. Sein
+  Name ist `<instance>:<gatewayId>`, z. B. `esphome.0:proxy-og`; Abonnenten finden
+  ihn in `radio`.
+- Senden Sie `items: []`, wenn eine Zeit lang nichts empfangen wurde (alle 30 s sind passend).
+  Ein Empfänger ohne Nachricht für 60 s gilt als offline. Wenn seine Instanz gestoppt wird, ist er sofort offline.
+- `gateways.<id>.connected` zeigt jeden Empfänger an. In der Objekt-ID werden `.` und `:`
+  zu `_` (`esphome_0_proxy-og`); ein `gatewayId` mit `_` oder ungewöhnlichen Punkten erhält
+  einen angehängten Hash, damit `a.b` und `a_b` kein Objekt teilen. Der Name des
+  Kanals ist die vollständige ID. `getStatus` listet die Empfänger in `gateways` auf, mit der
+  Anzahl der `advertisements` und `duplicates`.
+- Ein Paket, das mehrere Empfänger hören, wird einmal zugestellt, siehe
+  [unten](#receiving-packets--blepacket-gateway--your-adapter).
+- Diese Empfänger verbinden Geräte (GATT) noch nicht.
+
 ## Nachrichtenprotokoll (für Adapterentwickler)
 
 Senden Sie diese Nachrichten aus Ihrem Adapter mit `this.sendTo('ble-gateway.0', command, payload, cb)`.
@@ -106,7 +141,7 @@ sendTo('ble-gateway.0', 'subscribe', {
         namePrefixes: ['Govee'],        // localName startsWith (case-insensitive)
         manufacturerId: 0x004c          // company id (first 2 bytes of mfg data, LE)
     },
-    minIntervalMs: 0                    // optional throttle per address; 0 = all
+    minIntervalMs: 0                    // optional throttle per address and company id; 0 = all
 }, res => console.log(res));           // { ok: true, controller: {…} }
 ```
 
@@ -140,7 +175,12 @@ Implementieren Sie in Ihrem Adapter einen `message`-Handler. Binäre Felder komm
     addressType: 'public',
     rssi: -67,
     ts: 1717000000000,
-    radio: 'local',                            // or the id of the remote radio that heard it (0.3.0)
+    radio: 'local',                            // or the id of the remote radio that heard it (0.3.0),
+                                               // or 'esphome.0:proxy-og' for a receiver of another adapter
+    receivers: [                               // all that heard the device in the last 30 s, strongest first
+        { radio: 'esphome.0:proxy-og', rssi: -58, ts: 1717000000000 },
+        { radio: 'local', rssi: -67, ts: 1717000000000 }
+    ],
     connectable: true,
     localName: 'Govee_1234',
     txPowerLevel: -59,
@@ -149,6 +189,22 @@ Implementieren Sie in Ihrem Adapter einen `message`-Handler. Binäre Felder komm
     serviceData: [{ uuid: 'fff0', data: '...' }] // data = HEX
 }
 ```
+
+**Mehrere Empfänger, ein Paket**: Die erste Kopie wird sofort zugestellt; dasselbe
+Paket von einem anderen Empfänger innerhalb von 1 s wird verworfen. Das gilt für alle Empfänger
+gleichermaßen - den eigenen Controller, Remote-Funkgeräte und Empfänger anderer Adapter. Die
+Signale gehen nicht verloren: `receivers` des nächsten Pakets enthält sie. Ein Empfänger, der
+ein Paket erneut hört, liefert es erneut aus, weil das Gerät es wiederholt hat. Name,
+UUIDs, Service-Daten und Herstellerdaten müssen gleich sein. noble gibt die Bytes, die der
+eigene Controller empfangen hat, nicht heraus und ergänzt, was frühere Pakete des
+Geräts mitgeteilt haben (z. B. den Namen). Wenn dies einen Unterschied macht, zählt das Paket
+als ein anderes und wird ebenfalls ausgeliefert.
+
+**Mehrere Herstellerdaten-Blöcke**: Manche Geräte senden mehr als einen Block, ein Govee
+H5075 seine Messung und einen iBeacon. Jeder Block wird als eigenes Paket in `manufacturerData`
+zugestellt, mit allem anderen, was das Advertisement sagt (Name,
+UUIDs, Service-Daten), in jedem davon. Vom eigenen Controller gibt noble nur
+einen Block heraus, den letzten: Der des Scan-Responses ersetzt den des Advertisements.
 
 ## GATT-Proxy
 
@@ -230,15 +286,16 @@ try {
 
 ## Staaten
 
-| Zustand                 | Typ             | Beschreibung                                                   |
-| ----------------------- | --------------- | -------------------------------------------------------------- |
-| `info.connection`       | boolescher Wert | Controller öffnen und Scannen                                  |
-| `info.subscribers`      | Nummer          | Anzahl der abonnierten Adapter                                 |
-| `info.subscriptions`    | Zeichenkette    | JSON-Liste der aktiven Abonnements                             |
-| `info.connections`      | Nummer          | Offene GATT-Verbindungen                                       |
-| `info.radios`           | Nummer          | Verbundene entfernte Funkmodule                                |
-| `radios.<id>.connected` | boolescher Wert | Ein entferntes Funkmodul ist registriert                       |
-| `radios.<id>.allowGatt` | boolescher Wert | Das Funkmodul darf Geräte verbinden (vom Benutzer eingestellt) |
+| Zustand                   | Typ             | Beschreibung                                                   |
+| ------------------------- | --------------- | -------------------------------------------------------------- |
+| `info.connection`         | boolescher Wert | Controller öffnen und Scannen                                  |
+| `info.subscribers`        | Nummer          | Anzahl der abonnierten Adapter                                 |
+| `info.subscriptions`      | Zeichenkette    | JSON-Liste der aktiven Abonnements                             |
+| `info.connections`        | Nummer          | Offene GATT-Verbindungen                                       |
+| `info.radios`             | Nummer          | Verbundene entfernte Funkmodule                                |
+| `radios.<id>.connected`   | boolescher Wert | Ein entferntes Funkmodul ist registriert                       |
+| `radios.<id>.allowGatt`   | boolescher Wert | Das Funkmodul darf Geräte verbinden (vom Benutzer eingestellt) |
+| `gateways.<id>.connected` | boolescher Wert | Ein Empfänger eines anderen Adapters liefert Advertisements    |
 
 ## Anforderungen
 
@@ -251,6 +308,12 @@ try {
    Placeholder for the next version (at the beginning of the line):
    ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (GermanBluefox) `@stoprocent/bluetooth-hci-socket`, which is loaded directly to read the controller list, is declared as an optional dependency (#57)
+* (@SimonFischer04) Other adapters (e.g. for ESPHome Bluetooth proxies) can deliver the advertisements they receive with `gateway:advertisements`. Subscribers get them with `blePacket.radio` = `<instance>:<gatewayId>`. New states `gateways.<id>.connected`
+* (@SimonFischer04) A packet that several receivers hear (own controller, remote radios, receivers of other adapters) is delivered only once. `blePacket.receivers` has the signal of all of them
+* (@SimonFischer04) An advertisement with several manufacturer data blocks (e.g. Govee H5075: measurement and iBeacon) is delivered as one `blePacket` per block; before, all but the last block were lost. `minIntervalMs` applies per address and company id, so one block does not hold back the other
+
 ### 0.4.1 (2026-12-22)
 * (@Apollon77) Fixed a scan subscription that stayed active when the `unsubscribe` arrived while the `subscribe` waited for the Bluetooth controller
 * (@Apollon77) Fixed a failed `subscribe` that put back a subscription whose own `subscribe` had not finished

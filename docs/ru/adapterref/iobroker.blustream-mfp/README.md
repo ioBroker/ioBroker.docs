@@ -3,16 +3,18 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.blustream-mfp/README.md
 title: ioBroker.blustream-mfp
-hash: TjcHZeLFXr0pViMWRxZSFMa8xSgrttb65pLxna/TCa4=
+hash: EXc4jVee/OsALjbdywE4GBW9duYd54QU33prbAMjGQE=
 ---
 # ioBroker.blustream-mfp
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.blustream-mfp.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.blustream-mfp.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.blustream-mfp.svg)
 ![Количество установок](https://iobroker.live/badges/blustream-mfp-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/blustream-mfp-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.blustream-mfp.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/blustream-mfp-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.blustream-mfp.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/AlanSRU/ioBroker.blustream-mfp/workflows/Test%20and%20Release/badge.svg)
+
+**Этот адаптер использует библиотеки Sentry для автоматического сообщения разработчикам об исключениях и ошибках в коде.** Для получения более подробной информации и инструкций по отключению сообщений об ошибках, пожалуйста, обратитесь к [документации Sentry-Plugin](https://github.com/ioBroker/plugin-sentry#plugin-sentry) ! Использование системы отчетности Sentry начинается с версии js-controller 3.0.
 
 ## Адаптер Blustream AV Switcher для ioBroker
 
@@ -49,6 +51,12 @@ hash: TjcHZeLFXr0pViMWRxZSFMa8xSgrttb65pLxna/TCa4=
 
 Для получения более подробной информации о продукции Blustream посетите [веб-сайт Blustream](https://www.blustream.co.uk/) .
 
+## Требования
+
+- Node.js 22 или новее
+- js-controller 6.0.11 или новее
+- admin 7.6.20 или новее
+
 ## Установка
 
 Установите адаптер через административный интерфейс ioBroker (Адаптеры → найдите "blustream").
@@ -77,7 +85,7 @@ hash: TjcHZeLFXr0pViMWRxZSFMa8xSgrttb65pLxna/TCa4=
 ### Опрос
 
 - **Интервал опроса** : Как часто запрашивать у устройства информацию о состоянии (в миллисекундах, по умолчанию: 30000)
-- **Интервал переподключения** : время между попытками переподключения в случае потери соединения (в миллисекундах, по умолчанию: 10000).
+- **Интервал переподключения**: время ожидания перед первой попыткой переподключения после потери соединения (в миллисекундах, по умолчанию: 10000). Пока устройство остается недоступным, время ожидания удваивается, но не более 5 минут
 
 ## Штаты и контроль
 
@@ -133,6 +141,10 @@ hash: TjcHZeLFXr0pViMWRxZSFMa8xSgrttb65pLxna/TCa4=
 | HDBaseT                               | -       | -     | -     | Да     | -     | -     | Да  | Да  |
 | PoC (для каждого выходного параметра) | -       | -     | -     | -      | -     | -     | Да  | Да  |
 
+## Сообщения для скриптов и агентов искусственного интеллекта.
+
+Адаптер отвечает на сообщение `help` (`sendTo('blustream-mfp.0', 'help', {})`) описанием адаптера и его состояний на английском языке для ИИ-агентов (например, pi-agent) и авторов скриптов. В ответе также перечислены все команды, и у каждой указано `write`, показывающее, меняет ли она что-либо. `help` - единственная команда: устройством управляют через состояния, указанные выше.
+
 ## Поиск неисправностей
 
 ### Проблемы с подключением
@@ -156,6 +168,27 @@ hash: TjcHZeLFXr0pViMWRxZSFMa8xSgrttb65pLxna/TCa4=
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
+### 0.5.7 (2026-12-24)
+* (Alan Paris) Added error reporting via Sentry (can be switched off, see README)
+* (Alan Paris) Updated @iobroker/adapter-core to 3.5.0, which is tested with js-controller 8
+* (Alan Paris) Added the message "help": a description of the adapter and its states for AI agents (e.g. pi-agent), and common.supportedMessages.help
+* (@GermanBluefox) In serial mode, the used serial port is reported to js-controller 8, which warns when a port is used twice
+* (Alan Paris) info.connection now shows whether the device answers: it turns false after 2 unanswered STATUS polls, e.g. when a switcher behind an IP-to-RS232 converter is switched off
+* (Alan Paris) Reconnecting backs off up to 5 minutes while the device is unreachable, and an outage is logged once instead of every 10 seconds
+* (Alan Paris) Fixed: with a polling interval over 30 seconds the connection was cut and rebuilt every 30 seconds
+* (Alan Paris) Changing the device model no longer deletes the history and logging settings (common.custom) and Alexa/Google names (common.smartName) of the states
+* (Alan Paris) Corrected roles: audio.preMuteVolume and the SW42DA audio.volume are value.volume, input.N.edidCopyFrom is readable
+
+### 0.5.6 (2026-10-15)
+* (Alan Paris) MFP: mute now works on firmware without a MUTE command. MFP72 FW 2.06 answers "MUTE ON" with "[ERROR]Command not found" and has no Mute column in STATUS, while FW 2.11 has both; the adapter now detects this per unit from its own STATUS. Without native mute it mutes by storing the volume (new state `audio.preMuteVolume`) and sending `VOL 00`, and unmute restores it. Raising the volume while muted clears the mute. Units with native mute are unchanged
+
+### 0.5.5 (2026-09-27)
+* (Alan Paris) MFP72/MFP112: zoom-out and overscan read back as the correct step. A device value such as "4%" was stored as 4 (which means 8%) instead of 2, so any non-zero setting showed double its value in the dropdown (10%–16% were out of range and showed no label); unrecognised values now leave the state unchanged
+
+### 0.5.4 (2026-09-27)
+* (Alan Paris) MFP72/MFP112: output mode, scaler resolution and frequency mode are now read back from the STATUS reply. The devices pad short cells with two tabs, which shifted every later column, so these states stayed empty (or, on the MFP112, frequency mode showed the resolution). Resolution and frequency are also read from the MFP72's `ScalerAudio` row, and the MFP72 no longer writes output-enable states it does not have
+* (Alan Paris) Maintenance: updated `@iobroker/testing` to 6.x and `@iobroker/adapter-core` to 3.4.3, added Node.js 26 to the test matrix, and completed a missing Ukrainian translation
+
 ### 0.5.3 (2026-08-03)
 * (Alan Paris) Added support for 39 further Blustream models, taking the total to 47: the HDBaseT matrices (C-series and C-CS, HMXL, HMX-18G, PLA/Platinum, Pro and Custom-Pro, up to 16x16), the HDMI matrices (CMX/MX), the SW-series HDMI and HDBaseT switchers, the video-wall and multi-view processors (MX44VW, MX44AVW, MV41) and the MX44KVM USB/KVM matrix
 * (Alan Paris) Routing, output enable, PoC and preset recall now follow each model's own command form, so the differing firmware families (spaced `OUT 01 FR 04` versus `OUT01FR04`, the three PoC verbs, single-output switches without an output index) are each addressed correctly
@@ -163,29 +196,6 @@ hash: TjcHZeLFXr0pViMWRxZSFMa8xSgrttb65pLxna/TCa4=
 * (Alan Paris) Device status read-back is now parsed per model family from the fixed-width STATUS/INSTA/OUTSTA/CTRLSTA/AUDSTA tables, matching columns by header name so power, routing, output enable, PoC, CEC, EDID, audio, network and video-wall values are reflected in the states. Unrecognised tables are ignored rather than guessed at
 * (Alan Paris) Added the device command references and the captured status replies used to build the parser under `protocols/`, plus unit tests that replay every capture
 * (Alan Paris) Pre-release review fixes: EDID commands now use each model's own spacing (the CMX/MX matrices document only the unspaced form); command confirmations naming an output the model does not have no longer create a stray state; status replies whose divider is prefixed by the device prompt (MX44VW/MX44AVW) no longer stall the command queue or grow the captured-response buffer without limit; a status column reported as `N/A` now leaves its state untouched instead of writing "off"; and stopping the instance no longer schedules a reconnect after shutdown
-
-### 0.5.2 (2026-08-03)
-* (Alan Paris) Fixed the state tree keeping the previous model's controls after the device model was changed: the internal model-change check compared the model against a value the adapter had just overwritten, so the cleanup never ran. An MFP112 configured after the default MFP72, for example, was left without the HDBaseT input on `output.N.source`
-* (Alan Paris) Existing instances repair themselves on first start after the update: a new `info.stateSchema` state records the layout version of the state tree, and the tree is rebuilt once when it is out of date. State values are repopulated by the next device poll. Note that the rebuild recreates the objects, so any per-state history/logging settings on the adapter's states have to be reapplied
-* (Alan Paris) The WiFi password is no longer stored in clear text in `info.lastSent` or written to the debug log when it is set
-* (Alan Paris) Device responses reporting an output number the configured model does not have (including an echo of the route-all command) no longer create a stray output state
-* (Alan Paris) Corrected the documented state list and the per-model feature table in the README, and added the missing `system` parent object
-
-### 0.5.1 (2026-07-16)
-* (Alan Paris) Every state object now defines a default (`def`) value, so states have a defined initial value before the first device poll
-* (Alan Paris) Admin config: all device-model descriptions and option labels are now translatable and provided in all 11 ioBroker languages
-
-### 0.5.0 (2026-07-16)
-* (Alan Paris) Added support for the Blustream C66 (6x6) and C88 (8x8) Contractor HDBaseT matrices: crosspoint routing across up to 8 outputs, route-all (`output.allSource`), per-output enable, per-output PoC, and 9 presets
-* (Alan Paris) Added a dedicated parser for the C66/C88 fixed-width STATUS/OUTSTA tables and the `[SUCCESS]`/`[FAIL]` command confirmations, so routing, enable, PoC and network states reflect the device
-* (Alan Paris) Scaler, resolution and audio states are no longer created for the C66/C88 crosspoint matrices (they have no scaler/audio path), so the object tree only exposes controls the device actually implements
-* (Alan Paris) Added `protocols/c66.txt` documenting the C66/C88 RS-232 / Telnet command set (verified against FW V1.0.1d)
-
-### 0.4.2 (2026-07-04)
-* (Alan Paris) WiFi password state is now write-only (`read: false`) so the value cannot be read back from the object tree once set
-* (Alan Paris) Removed the accidentally committed npm pack artifact (`.tgz`) from the repository
-
-[Older changelogs can be found there](https://github.com/AlanSRU/ioBroker.blustream-mfp/blob/main/CHANGELOG_OLD.md)
 
 ## License
 

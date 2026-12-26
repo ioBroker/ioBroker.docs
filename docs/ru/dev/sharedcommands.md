@@ -1,10 +1,10 @@
 ---
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/dev/sharedcommands.md
 title: Общие команды
-lastChanged: 05.12.2026
+lastChanged: 19.12.2026
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
-hash: eX6d4L4v2G6F+13VijXlM5gW881skWLq57WV1KBkQcU=
+hash: QMTw9o2gKUMKknJqzmXELWZEVH36CFPNVfjj8KGODJA=
 ---
 # Общие команды для адаптеров ioBroker
 
@@ -42,7 +42,7 @@ hash: eX6d4L4v2G6F+13VijXlM5gW881skWLq57WV1KBkQcU=
 8. **Язык**: тексты, которые создаёт адаптер (описания, озвученные тексты), на языке `language?` (ISO 639-1), по умолчанию - системный язык.
 9. **Ответ, когда действие выполнено или отклонено, а не когда оно отправлено**: `play` отвечает, когда устройство воспроизвело, `show` - когда экран показал. Если это занимает больше примерно 15 с, ответьте `{ok: true, pending: true}` и завершите в фоновом режиме.
 10. **Состояний достаточно**, если у адаптера есть одно состояние на каждое значение с ролью, которую определяет детектор типа (`media.play`, `level.volume`, `switch.lock` …): ассистент и MCP-сервер находят и записывают их самостоятельно. Команда нужна для того, что состояние не умеет: поиск, списки, параметры, несколько значений сразу, ответ о том, сработало ли действие.
-11. ** `write: true` ** для каждой команды с побочным эффектом. Команды, которые обращаются к другим людям (отправка, звонок), открывают двери или удаляют, требуют явной просьбы пользователя: скажите об этом в разделе «Как общаться с пользователем» текста справки.
+11. ** `write: true` ** для каждой команды с побочным эффектом. Команды, которые обращаются к другим людям (send, call), открывают двери или удаляют данные, выполняются только по явной просьбе пользователя: укажите это в разделе «How to talk to the user» текста справки.
 
 ---
 
@@ -78,7 +78,7 @@ hash: eX6d4L4v2G6F+13VijXlM5gW881skWLq57WV1KBkQcU=
 
 ## message - мессенджеры
 
-### `message.send {text, recipient?, title?, file?, files?, priority?}` - запись
+### `message.send {text, recipient?, title?, file?, files?, priority?}` — запись
 
 Отправляет сообщение. `recipient`: id или имя из `getRecipients` (пользователь, чат или группа), по умолчанию - тот, что указан в настройках. `file`/`files`: изображения или файлы (правило 7), например, график из echarts или снимок с камеры.
 Ответ `{ok: true, sent: <number of recipients>, id?}` - `id` сообщения, если у мессенджера он есть, для `edit` и `delete`.
@@ -106,7 +106,7 @@ notification-manager находит мессенджеры по `common.supporte
 
 Кандидаты: synochat (отправка в канал, с ответом), alexa2 (контакты).
 
-### `message.ask {text, answers?, recipient?, timeoutSec?}` - запись
+### `message.ask {text, answers?, recipient?, timeoutSec?}` — запись
 
 Отправляет вопрос и ждет ответа. `answers`: тексты для кнопок (если они есть у мессенджера); без них ответ - свободный текст. Ответ `{answer: "<text>", index?: <button, 0-based>, from?}` или `{timeout: true}`. `sendTo` вызывающей стороны должен ждать дольше, чем `timeoutSec` (по умолчанию 60).
 
@@ -119,7 +119,7 @@ notification-manager находит мессенджеры по `common.supporte
 
 Кандидаты: matrix-org, discord (текстовые ответы), ntfy-client (кнопки действий и тема для ответа), sevenio и gsmsms (входящие SMS), synochat. (signal-cmb и whatsapp-cmb отправляют через CallMeBot и не могут принимать сообщения; pushsafer позволяет пользователю ответить, но адаптер ответы не читает.)
 
-### `message.getRecipients {}` - чтение
+### `message.getRecipients {}` — чтение
 
 Ответ `{recipients: [{id, name, kind: 'user' | 'group' | 'chat', default?: true}]}`. С ним "напиши Anna, что я приду позже" находит чат Anna без угадывания.
 
@@ -132,7 +132,7 @@ notification-manager находит мессенджеры по `common.supporte
 whatsapp-cmb (номера из настроек), ntfy-client (темы из настроек), pushsafer (устройства и группы по ключу),
 pushbullet (устройства аккаунта), telegrammenu2 (пользователи), synochat (каналы), alexa2 (контакты).
 
-### `message.edit {id, text, recipient?}` / `message.delete {id, recipient?}` - записать
+### `message.edit {id, text, recipient?}` / `message.delete {id, recipient?}` — запись
 
 Изменяет или удаляет ранее отправленное сообщение; `id` берётся из ответа `send`. Подходит для сообщения, которое меняется позже («входная дверь открыта» → удаляется, когда дверь снова закрыта).
 
@@ -145,7 +145,7 @@ pushbullet (устройства аккаунта), telegrammenu2 (пользо�
 
 ## speech - динамики и голосовые ассистенты
 
-### `speech.speak {text, device?, room?, volume?, language?, priority?}` - записать
+### `speech.speak {text, device?, room?, volume?, language?, priority?}` — запись
 
 Произносит текст. `priority: true` = перед текстами в очереди, а также в режиме «не беспокоить» (будильники). Без `device`/`room`: везде, где адаптер умеет говорить. Ответ `{ok: true, devices: [names]}`, когда текст передан, или `{error}`.
 
@@ -164,7 +164,7 @@ pushbullet (устройства аккаунта), telegrammenu2 (пользо�
 только через sayit), chromecast, music-assistant (на сервере есть объявления, в адаптере пока нет), squeezeboxrpc,
 wallpanel.
 
-### `speech.playSound {url | file, device?, room?, volume?}` - записать
+### `speech.playSound {url | file, device?, room?, volume?}` — запись
 
 Проигрывает короткий звук или речевой файл поверх текущего воспроизведения и затем позволяет ему продолжиться (звонок в дверь, гонг).
 Ответ `{ok: true}`, когда воспроизведено.
@@ -188,14 +188,14 @@ sonos, heos и mpd принимают протокол sayit (`"[volume;]<url>"`
 
 Кандидаты: alexa2, music-assistant, squeezeboxrpc (код Announce уже есть), sonos (для каждого динамика), assistant-satellite (url или файл), lametric (сейчас только `soundUrl` внутри уведомления), wallpanel.
 
-### `speech.ask {text, device?, room?, timeoutSec?}` - записать
+### `speech.ask {text, device?, room?, timeoutSec?}` — запись
 
 Произносит вопрос и слушает устный ответ: `{answer}` или `{timeout: true}`.
 
 Существующие: assistant `askUser {question, room | target | source, timeoutMs}` ≈, hannah `ask {text, room?}` ≈.
 Кандидаты: каждый голосовой адаптер, который может слушать после произнесения.
 
-### `speech.synthesize {text, language?, voice?}` - читать
+### `speech.synthesize {text, language?, voice?}` — чтение
 
 Преобразует текст в аудио без воспроизведения: `{data, contentType}` (правило 7). Тогда динамик, который воспроизводит URL или файл (`speech.playSound`), может произнести текст любым движком, а мессенджер может отправить аудио.
 
@@ -212,9 +212,9 @@ sonos, heos и mpd принимают протокол sayit (`"[volume;]<url>"`
 
 У kodi, heos и musiccast есть `send`, но ни один из них не является raw-командой: kodi показывает уведомление (`screen.show`), heos воспроизводит звук (`speech.playSound`), а в musiccast это заглушка без эффекта.
 
-### `media.getPlayers {}` - чтение
+### `media.getPlayers {}` — чтение
 
-Ответ `{players: [{id, name, room?, active?, kinds?: ['audio', 'video']}]}`.
+Отвечает `{players: [{id, name, room?, active?, kinds?: ['audio', 'video']}]}`.
 
 Существующие:
 
@@ -227,7 +227,7 @@ sonos, heos и mpd принимают протокол sayit (`"[volume;]<url>"`
 
 Кандидаты: chromecast, youtube-remote, kodi, emby, jellyfin, alexa2, heos, musiccast, bose-soundtouch, synology.
 
-### `media.search {query?, type?, title?, artist?, album?, limit?, offset?}` - чтение
+### `media.search {query?, type?, title?, artist?, album?, limit?, offset?}` — чтение
 
 Ищет по каталогу сервиса. `type`: `track` (по умолчанию), `album`, `artist`, `playlist`, `radio`, `podcast`,
 `episode`, `audiobook`, `video`, `channel`, `movie`, `series` - несколько значений через запятую, насколько их поддерживает сервис. Ответ `{items: [{type, uri, name, artists?, album?, durationSec?, image?}]}`, лучшее совпадение первым; `uri` передаётся в `play`.
@@ -244,7 +244,7 @@ sonos, heos и mpd принимают протокол sayit (`"[volume;]<url>"`
 Кандидаты: youtube-remote (поиск переехал бы туда из assistant), music-assistant (поиск через его состояние `playMedia` как команду), jellyfin (поиск за `playTitle`), plex, emby, kodi, squeezeboxrpc, heos,
 synology (AudioStation), mpd (его состояние `search` не хранит результат), sonos (избранное, плейлисты), адаптер интернет-радио (radio-browser.info), подкасты (Podcast Index, iTunes).
 
-### `media.getMedia {list, search?, limit?, offset?}` - чтение
+### `media.getMedia {list, search?, limit?, offset?}` — чтение
 
 Собственная коллекция пользователя. `list`: `favorites`, `playlists`, `albums`, `artists`, `tracks`, `radios`, `podcasts`,
 `audiobooks`, `recent`, `continue` (запущенные фильмы и сериалы). Ответ в виде `search`.
@@ -255,7 +255,7 @@ squeezeboxrpc `Favorites.*`, musiccast `netusb.preset_info`, synology `favoriteR
 Кандидаты: sonos (избранное), squeezeboxrpc, plex, emby, jellyfin (`continue`), kodi, heos, musiccast, mpd, synology,
 spotify-premium (алиас).
 
-### `media.play {uri?, device?, offset?, positionSec?, shuffle?}` - запись
+### `media.play {uri?, device?, offset?, positionSec?, shuffle?}` — запись
 
 Воспроизводит `uri` (из `search`/`getMedia`, либо по ID или URL, известному сервису) на `device`; без `uri` воспроизведение возобновляется.
 Ответ приходит, когда устройство начинает воспроизведение: `{ok: true, device: {id, name}}`, или `{error, reason}` с, например, `NO_ACTIVE_DEVICE`,
@@ -295,7 +295,7 @@ spotify-premium (алиас).
 
 `getApps` отвечает `{apps: [{id, name}]}`.
 
-Уже есть:
+Существующие:
 
 - samsung\_tizen `apps {refresh?}` ≈ (`{apps: [{key, name}]}`), `launchApp {app}` ✅
 - sony-bravia `remoteInfo` ≈ (`{apps, inputs}`; `id` = id объекта ioBroker), `launchApp {id}` ≈ (id из
@@ -357,7 +357,7 @@ sony-bravia и panasonic-viera (стандартные имена ключей: 
 
 ## screen - дашборды, дисплеи, телевизоры как экраны
 
-### `screen.getScreens {}` - чтение
+### `screen.getScreens {}` — чтение
 
 Ответьте `{screens: [{id, name, room?, kinds: ['image', 'url', 'camera', 'chart', 'text', 'view', 'place', 'qr'], views?: [names]}]}` - виды `show`, которые может выполнять этот экран, и значения для `show {kind: 'view'}`.
 
@@ -372,7 +372,7 @@ sony-bravia и panasonic-viera (стандартные имена ключей: 
 
 Кандидаты: каждый адаптер, реализующий `show`.
 
-### `screen.show {screen?, room?, kind, …, seconds?, title?}` - запись
+### `screen.show {screen?, room?, kind, …, seconds?, title?}` — запись
 
 Показывает что-то **некоторое время без сохранения** поверх того, что отображает экран, затем возвращается назад. `kind` и его поля:
 
@@ -517,7 +517,7 @@ bosch-smart-home-camera, eusec.
 
 Существующие: eusec `snooze {station_sn, device_sn, snooze_time, …}` ≈ (секунды); 🔸 frigate `remote.pauseNotificationsForTime` (минуты), bosch-smart-home-camera `notifications_enabled`.
 
-### `camera.record {camera, seconds?, preSeconds?}` / `camera.getClip {camera?, id?}` - запись / чтение
+### `camera.record {camera, seconds?, preSeconds?}` / `camera.getClip {camera?, id?}` — запись / чтение
 
 `record` записывает клип сейчас (`preSeconds` из буфера до текущего момента) и отвечает, когда он готов; `getClip` возвращает клип события (`id` из `getEvents`, без него - самый новый). Оба отвечают `{file, url?, contentType, seconds}` - файлом (правило 7), но не самим видео.
 
@@ -529,7 +529,7 @@ bosch-smart-home-camera, eusec.
 
 `getHistory {id, options}` уже является стандартом ioBroker (`history`, `influxdb`, `sql`, `recorder`; также `victoriametrics` и `homee` для его собственных состояний). growatt имеет `getHistory` с другим контрактом (`{type, sn, startDate, endDate}`: журнал инвертора из облака Growatt), поэтому клиент, который запрашивает каждый экземпляр с `getHistory`, не должен на него рассчитывать. Сверх этого добавляются:
 
-### `history.aggregate {id, start, end, fn, value?}` - чтение
+### `history.aggregate {id, start, end, fn, value?}` — чтение
 
 Одно число за период вместо списка: `{value, ts?, unit?, count}`. `fn`: `min`, `max` (`ts` = когда), `avg`, `sum`, `count` (количество значений; с `value`: как часто состояние принимало это значение - «как часто сегодня открывалась входная дверь?»), `delta` (насколько вырос счётчик, включая сбросы - «сколько энергии за прошлую неделю?»), `first`, `last`, `integral` (например, W → Wh), `duration` (с `value`: как долго состояние имело это значение, в секундах - «как долго сегодня было включено отопление?»).
 
@@ -542,13 +542,13 @@ bosch-smart-home-camera, eusec.
 
 Кандидаты: `history`, `influxdb`, `sql`, `recorder`, `victoriametrics` (VictoriaMetrics вычисляет их сам), `homee`.
 
-### `history.lastChange {id, value?, before?}` - чтение
+### `history.lastChange {id, value?, before?}` — чтение
 
 Когда состояние в последний раз изменилось (на `value`): `{ts, val}`. «Когда последний раз было открыто окно?»
 
 Существующие: `recorder` `getEvents {ids, newest: true, limit: 1}` ≈; `history`, `influxdb`, `sql` `getRawEntries {id, sort: 'desc', limit: 1}` ≈ (без фильтра по значению). Кандидаты: `history`, `influxdb`, `sql`, `recorder`, `victoriametrics`, `homee`.
 
-### `history.getEvents {start?, end?, room?, ids?, limit?}` - чтение
+### `history.getEvents {start?, end?, room?, ids?, limit?}` — чтение
 
 Что произошло за период: `{events: [{ts, id, name, room, val, text?}]}`. «Что происходило, пока меня не было?»
 
@@ -572,13 +572,13 @@ echarts `send {preset}` или `send {l: [{id}], range | start/end}` ✅ рис�
 
 Кандидаты: ical (`getEvents {start, end, calendar?}`, только чтение), webcal (`getEvents`).
 
-### `calendar.isHoliday {date?, region?}` - чтение
+### `calendar.isHoliday {date?, region?}` — чтение
 
 Ответ `{holiday: boolean, name?, kind?: 'public' | 'school'}`. Для "разбуди меня в 7 в рабочие дни" - будильники ioBroker.assistant могли бы пропускать государственные праздники. kanban вычисляет праздники самостоятельно, потому что feiertage дает только сегодня, завтра и ближайший праздник: это причина для `isHoliday {date}`.
 
 Существующие: нет. Кандидаты: feiertage, адаптеры школьных каникул, ical (календари праздников).
 
-### `calendar.getPickups {start?, end?, type?}` - чтение
+### `calendar.getPickups {start?, end?, type?}` — чтение
 
 Ответ `{pickups: [{name, date, color?, done?}]}` (`done`: бак уже выставлен). "Какой бак выставят завтра?" плюс оповещение накануне вечером.
 
@@ -588,30 +588,30 @@ echarts `send {preset}` или `send {l: [{id}], range | start/end}` ✅ рис�
 
 ## энергия
 
-### `energy.getForecast {start?, end?, resolution?: 'hour' | 'day'}` - чтение
+### `energy.getForecast {start?, end?, resolution?: 'hour' | 'day'}` — чтение
 
 Прогноз PV: `{unit: 'W', points: [{ts, value}]}` (`resolution: 'day'` → `unit: 'Wh'`). Существующие: нет (состояния). Кандидаты: pvforecast, solarwetter.
 
-### `energy.getPrices {start?, end?}` / `energy.cheapest {hours, start?, end?}` - чтение
+### `energy.getPrices {start?, end?}` / `energy.cheapest {hours, start?, end?}` — чтение
 
 `getPrices` отвечает на `{currency, unit: 'kWh', points: [{ts, price}]}`; `cheapest` - самый дешевый блок из `hours` часов: `{start, end, avgPrice}`. corrently может дать тот же вид ответа по своему индексу зеленой энергии. "Когда мне запустить стиральную машину?" = `getForecast` + `getPrices` → `calendar.addEvent`.
 
 Существующие: нет как команды; tibberlink 🔸 `Homes.<id>.PricesToday.json`, `PricesTomorrow.json`; его калькуляторные каналы (`Calculations.<n>.*`) делают то же, что `cheapest` и триггер, но для каналов, созданных в настройках. Кандидаты: tibberlink (есть сегодня и завтра, по часам или 15 минут), awattar, corrently, entsoe. Цены на топливо - это не то же самое (за литр и по заправкам): см. tankerkoenig в [идеях](#ideas-for-single-adapters).
 
-### `energy.getEnergy {source?, period, previous?}` - чтение
+### `energy.getEnergy {source?, period, previous?}` — чтение
 
 Сколько энергии за период: `period` = `day`, `week`, `month`, `quarter`, `year` (текущий; `previous: true` = предыдущий); `source` = счетчик адаптера. Ответ `{quantity, unit, money?, currency?}`. "Сколько энергии я потребил в этом месяце и сколько это стоило?" Ряд вместо одного числа: `energy.getStatistics {period: 'hour' | 'day' | 'week' | 'month' | 'year', start?, end?}` → `{unit: 'kWh', points: [{from, to, yield?, consumption?, gridImport?, gridExport?, batteryCharge?, batteryDischarge?}]}`.
 
 Существующие: sourceanalytix `getSources` ≈ (все источники за все периоды сразу, со стоимостью); 🔸 statistics `save.sumDelta.<id>.<period>`, janitza-gridvis `<device>.historic*`, sun2000 `statistics.json*` (его команда `statistics` возвращает опцию ECharts для flexcharts), tibberlink `Consumption.*`, `Production.*`. Кандидаты: sourceanalytix, statistics, janitza-gridvis, sun2000, tibberlink, growatt, lg-ess-home.
 
-### `energy.chargePlan {device?, targetPercent, until, solar?}` - запись
+### `energy.chargePlan {device?, targetPercent, until, solar?}` — запись
 
 Заряжает автомобиль до `targetPercent` до `until`, с `solar: true`, по возможности от излишков PV-генерации.
 Ответ `{ok, start?, plannedKwh?}`.
 
 Существующие: нет; tesla-motors 🔸 `remote.set_scheduled_charging`, `set_scheduled_departure` (расписание, а не "X % к тому времени"). Кандидаты: evcc, easee, tesla-motors, vw-connect. Зарядка прямо сейчас: см. [vehicle](#vehicle--cars-and-wallboxes).
 
-### `energy.batteryMode {mode, reservePercent?, power?, until?}` - запись
+### `energy.batteryMode {mode, reservePercent?, power?, until?}` — запись
 
 Аккумулятор дома. `mode`: `self` (собственное потребление), `backup` (держать заряженным), `charge` (из сети), `discharge`;
 `reservePercent`: что остаётся на случай отключения электроэнергии; `power` в Вт для `charge`/`discharge`. Ответьте `{ok: true, mode}`.
@@ -635,7 +635,7 @@ echarts `send {preset}` или `send {l: [{id}], range | start/end}` ✅ рис�
 VIN или название из `getVehicles`, по умолчанию единственный автомобиль. Настенная зарядная станция считается автомобилем для `charge` и
 `setChargeCurrent`.
 
-### `vehicle.getVehicles {}` / `vehicle.getStatus {vehicle?}` - чтение
+### `vehicle.getVehicles {}` / `vehicle.getStatus {vehicle?}` — чтение
 
 `getVehicles` отвечает `{vehicles: [{id, name, model?, fuel?}]}` (`id` = VIN). `getStatus` отвечает
 `{batteryPercent?, rangeKm?, fuelPercent?, charging?, plugged?, locked?, climate?, insideTemp?, odometerKm?, lat?, lon?, ts}`. "Автомобиль заряжен? Он заблокирован?"
@@ -644,7 +644,7 @@ VIN или название из `getVehicles`, по умолчанию един
 `vehicle_state.locked`, `climate_state.*`, `drive_state.*`; volvo `energy.*`, `status.*`, `location.*`; porsche
 `status.*`; renault `battery-status.*`, `hvac-status.*`, `lock-status.*`, `location.*`.
 
-### `vehicle.lock {vehicle?, locked}` - запись
+### `vehicle.lock {vehicle?, locked}` — запись
 
 Блокировка в любое время; разблокировка только по запросу пользователя и после подтверждения, как и с дверями (см.
 [access](#access--locks-and-codes)).
@@ -652,7 +652,7 @@ VIN или название из `getVehicles`, по умолчанию един
 Существующие: все 🔸 - tesla-motors `remote.door_lock`, `door_unlock`; volvo `remote.lock`, `unlock`; porsche
 `remote.LOCK`, `UNLOCK`. renault не может (его состояние блокировки доступно только для чтения).
 
-### `vehicle.climate {vehicle?, on, temp?}` - запись
+### `vehicle.climate {vehicle?, on, temp?}` — запись
 
 "Прогреть автомобиль к 7:30."
 
@@ -673,14 +673,14 @@ VIN или название из `getVehicles`, по умолчанию един
 - current: tesla-motors `remote.set_charging_amps-charging_amps`; easee `config.dynamicChargerCurrent`,
   `maxChargerCurrent`; volvo `wallbox.<EVSE>.remote.chargingAmpLimit`
 
-### `vehicle.signal {vehicle?, kind?: 'horn' | 'lights' | 'both'}` - запись
+### `vehicle.signal {vehicle?, kind?: 'horn' | 'lights' | 'both'}` — запись
 
 "Где мой автомобиль на парковке?"
 
 Существующие: все 🔸 - tesla-motors `remote.honk_horn`, `flash_lights`; volvo `remote.honk`, `flash`, `honk-flash`;
 porsche `remote.HONK_FLASH` с `HONK_FLASH-mode`; renault `remote.hornStart`, `lightsStart`.
 
-### `vehicle.refresh {vehicle?, wake?}` - запись
+### `vehicle.refresh {vehicle?, wake?}` — запись
 
 Считывает значения непосредственно с автомобиля; `wake: true` будит спящий автомобиль (это расходует его 12 В аккумулятор).
 
@@ -716,7 +716,9 @@ pirate-weather, yr.
 Ответ `{persons: [{id, name, kind?, present, room?, lastArrival, lastDeparture}]}`. `kind`: `person` (по умолчанию),
 `guest` или `pet` (таблица присутствия ioBroker.assistant содержит те же три значения); `room`, если адаптер его знает (местоположение в помещении).
 
-Есть:
+Состояние, которое показывает, находится ли человек дома (`true`) или нет (`false`), имеет роль `sensor.presence`.
+
+Существующие:
 
 - tr-064 `presence` ≈ (тот же ответ плюс `groups`)
 - teltonika `presence` ≈ (та же структура, что и у tr-064: `group` на человека, `groups`; `present` — `null`, пока неизвестно)
@@ -762,7 +764,7 @@ pirate-weather, yr.
 
 Также `robot.stop {}`: останавливается на месте, не возвращаясь домой. При нескольких роботах каждая команда требует `device`, от `robot.getRobots {}` → `{robots: [{id, name, room?}]}`; без него — единственный робот.
 
-Есть:
+Существующие:
 
 - mihome-vacuum `cleanRooms {rooms: room enum ids}` ≈, `cleanSegments {rooms: segment ids}` ≈, `startVacuuming` ≈, `pause` ✅, `charge`/`home` ✅, `getStatus` ≈ (сырые значения робота)
 - roborock `getDeviceList` ≈ `getRobots` (`[{duid, name}]`), `get_room_names {duid}` ≈ (идентификатор сегмента карты → имя),

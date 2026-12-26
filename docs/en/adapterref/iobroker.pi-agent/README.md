@@ -58,7 +58,7 @@ The settings have four tabs: **General**, **Write permissions**, **Messengers** 
 | Test connection | Asks the model one short question with the values of the form, saved or not, and shows the answer or the error. The instance must be running. |
 | Simulation mode (nothing is switched) | On by default. The agent says what it would switch, but no state is written and no instance is restarted. |
 | Long-term memory | On by default: the agent keeps facts across all conversations, see below. |
-| Write permissions | Table, one row per scope: an instance or object ID (`hm-rpc.0` covers everything below it) or a pattern with `*` (`hm-rpc.0.*.STATE`), with the checkboxes "Write allowed", "Confirmation required" and "Restart allowed" (only for a row with a whole instance, see below). **Add installed instances** adds a row for every installed instance that has none, with nothing allowed yet; instances of admin, backitup and pi-agent are left out, and `0_userdata.0` (your own states) is added as well. The buttons **… all on/off** above the table switch one checkbox column for all rows: when every row has it set, it is cleared, otherwise it is set; "Confirmation required" only in rows where writing is allowed, "Restart allowed" only in rows with a whole instance. Like the import, they change the table only; save it as usual. States that match no row can only be read. |
+| Write permissions | Table, one row per scope: an instance or object ID (`hm-rpc.0` covers everything below it) or a pattern with `*` (`hm-rpc.0.*.STATE`), with the checkboxes "Write allowed", "Confirmation required", "In jobs without confirmation" (see [Background jobs](#background-jobs)) and "Restart allowed" (only for a row with a whole instance, see below). **Add installed instances** adds a row for every installed instance that has none, with nothing allowed yet; instances of admin, backitup and pi-agent are left out, and `0_userdata.0` (your own states) is added as well. The buttons **… all on/off** above the table switch one checkbox column for all rows: when every row has it set, it is cleared, otherwise it is set; "Confirmation required" only in rows where writing is allowed, "Restart allowed" only in rows with a whole instance. Like the import, they change the table only; save it as usual. States that match no row can only be read. |
 | Scripts | **The agent may create and change scripts** (off by default), the javascript instance of new scripts, **Also change other scripts** and **Confirm scripts by voice**, see below. |
 | Write allowlist, Confirmation required | Under "Advanced": regular expressions, one per line, in addition to the table (the settings of 0.0.5 and earlier keep working). |
 | Time zone       | IANA name such as `Europe/Berlin` for reminders, `get_time` and history times, chosen from a list with the current UTC offsets (the instance must be running for the list) or typed in. Empty: the time zone of the ioBroker server. |
@@ -420,8 +420,13 @@ at 7, tell me the weather and the low batteries".
   (`assistant.0.tts.text`). Speaking needs **Write allowed** for that state in "Write permissions"; in simulation mode
   nothing is spoken. Set up by voice, the agent asks where to report.
 - **Actions only with ✅/❌:** every write, restart, command, update or script change of a job is asked in the
-  messenger or admin chat it reports to, also without "Confirmation required". A job that reports only by voice can
-  only tell.
+  messenger or admin chat it reports to, also without "Confirmation required"; the only exceptions are the states
+  released for jobs (next point). A job that reports only by voice can only tell and write such released states.
+- **Writes without a question:** a row with **In jobs without confirmation** in "Write permissions" lets jobs write its
+  states without asking, e.g. the volume of a speaker before the morning report. Off by default; it counts only where
+  writing is allowed, and "Confirmation required" of any matching row comes first. It covers writing states only:
+  commands to instances, restarts, updates and scripts of a job are still asked. Nobody checks such a write, so give
+  the single state as scope rather than a whole instance.
 - **Limits:** at most 5 jobs and 5 triggers per job. A job woken more than 20 times in one day is paused and says so,
   so a flapping sensor cannot use up the budget; `resume_job` starts it again.
 - `list_jobs` shows the jobs (triggers, running or paused, until when, how often they woke up), `stop_job` stops one;
@@ -566,9 +571,8 @@ ports, connections and CPU. Nothing is sent to OSV.dev.
 
 **Page "Health" of admin** (admin with system health, `getHealth`): the findings of the last full check, the daily
 one or one asked in the chat, are also shown there in the area "Security" and count in its score: critical as an
-error, high and medium as a warning, low as info; notes are not. Admin checks servers without login or HTTPS and
-Node.js itself, so pi-agent leaves these out there. Accepted findings are left out, nothing is sent when the check is
-off, and admin gets the answer at once, without a new check.
+error, high and medium as a warning, low as info; notes are not. Accepted findings
+are left out, nothing is sent when the check is off, and admin gets the answer at once, without a new check.
 
 - **Packages:** all installed packages and versions from `package-lock.json` in the ioBroker root of the host, with the
   adapters that pull each one in (no network).
@@ -583,9 +587,9 @@ off, and admin gets the answer at once, without a new check.
 - **Origin of the adapters:** not in the ioBroker repository chosen in admin, installed not from npm (GitHub, a URL
   or a `.tgz`, `common.installedFrom`) — both are **notes**, not alarms; with scope `full` also an installed version
   that is not published on npm.
-- **Configuration:** admin or web without a login, instances that listen on all interfaces without HTTPS, ioBroker
-  running as root, a Node.js version past its end of support or not an LTS version, js-controller older than in the
-  repository. No login is tried.
+- **Configuration:** ioBroker running as root, js-controller older than in the repository. Logins, HTTPS and the
+  Node.js version are not checked here: the page "Health" of admin (8.4 or newer) does that. When that page is not
+  there or switched off, the report says so under `notChecked`.
 - Only the host of pi-agent is checked; other hosts are listed as not checked.
 - **Changed files:** the first check keeps a hash of every code file (`.js`, `.cjs`, `.mjs`, `.node`, `.sh`) of every
   installed package, adapters and their dependencies, in `security-state.json.gz` in the data directory of the
@@ -651,7 +655,44 @@ is enabled at the start of pi-agent, the agent gets four tools that only read:
   `sockets`, `media`, `weather`, `energy`).
 - They need no write permission and no confirmation. Motion and presence are only there when they are enabled in the
   recorder; a profile for `usual_value` is learned after 14 days.
-- An instance installed later is used after a restart of pi-agent.
+- When the recorder is installed, switched on or off, or removed later, pi-agent restarts itself once and gains or
+  loses these tools.
+
+### Habits
+
+Tab "General", block "Habits": with "Report about habits on request" (off by default) the question "What are my habits?"
+in a messenger or the admin chat gives a report of what somebody switches by hand at about the same time on at least half
+of the days, e.g. "Monday to Friday, about 22:30: living room light → off", with the number of days, on how many a rule
+would have been wrong, and whether it was an app, voice, a switch or a button.
+
+- The habits are computed on the host of pi-agent from the last 30 days of the recorder. The report goes straight to the
+  chat (with Telegram or MAX through their servers); the language model does not get it.
+- A script that only passes on the press of a button counts as a button; the report names these scripts. All other
+  scripts count as automation.
+- A switch at the device is only counted for adapters of devices (their type in ioBroker, e.g. lighting or hardware);
+  a backup or a calendar changes its own states by schedule. What happens to the minute every time is a timer: it is
+  named at the end of the report, not counted as a habit. A direct link between devices still looks like a switch.
+- "Corrected after a script": what somebody changes within two hours after a script has set it, on at least three days
+  and 30 % of the days of the script, e.g. "Blinds.Morning sets 25, afterwards usually changed to 43, on 16 of 30 days,
+  usually after 40 min". When only the device reported it, it may also be a device that does not carry out the command.
+- Motion and presence sensors are no actions, nor is a command the device did not take over, so that it reports its old
+  value again.
+- Locks, doors, gates, alarm, heating, water, pumps, the car charger and the sauna are never looked at; more can be
+  excluded in the settings.
+- Nothing is switched and no rule is created.
+
+"Suggest automations from the habits" (off by default, needs the report to be on): about 18:00 pi-agent sends one
+suggestion with two buttons, at most as often per week as set next to it (1 to 7).
+
+- It goes to the messenger chat (Telegram or MAX) in which "What are my habits?" was asked last. So ask once after
+  switching it on; the admin chat gets no suggestions.
+- Only what is clear enough is suggested: a rule that would have been right on at least 60 % of the past days, or a
+  value for a script that would have been about right on at least half of its days. The message has these numbers.
+- "Good idea" tells how to get there: the sentence for the agent that has it write a script, or the value to change in
+  the script. pi-agent creates and changes nothing by itself, and the language model learns of the habit only when you
+  write that sentence.
+- "Do not suggest": it does not come again. A suggestion without an answer comes once more after a month. This is kept
+  in `habits-state.json` in the data folder of the instance; without the file pi-agent starts anew.
 
 ## Documentation search (RAG)
 
@@ -765,6 +806,22 @@ the last copy.
     ### **WORK IN PROGRESS**
 -->
 
+### 0.16.1 (2026-12-26)
+
+- (GermanBluefox) New column "In jobs without confirmation" in the write permissions: background jobs may write these states without asking, also a job that reports only by voice. Off by default
+
+### 0.16.0 (2026-12-23)
+
+- (sadam6752-tech) New, off by default: "What are my habits?" in a messenger or the admin chat sends a report of what is switched by hand at about the same time on most days, and of the values of scripts you regularly correct, computed from ioBroker.recorder on your host, without the language model
+- (sadam6752-tech) New, off by default: suggestions from the habits in the messenger, with a check against the past days, two buttons and a limit per week; nothing is switched or created
+- (sadam6752-tech) Fixed: a request that arrived while the instance started was not continued when the instance was restarted again before the answer
+- (sadam6752-tech) Fixed: "on", "1" or "yes" for a switch was written as `false`; an unclear value is now refused
+- (sadam6752-tech) Fixed: a job with an interval started its interval anew at every restart before its first run
+- (sadam6752-tech) Security check: a second change of the same package is reported again, also after the first one was accepted; a check without network or while npm installs something no longer forgets what was seen and accepted. Accepted "changed files" findings are shown once more after the update
+- (sadam6752-tech) Security check: logins, HTTPS and the Node.js version are no longer checked here, the page "Health" of admin (8.4 or newer) does that; without that page the report names them as not checked
+- (sadam6752-tech) An unexpected error in the background goes to the log instead of stopping the instance; an unreadable `telegram.chats` no longer prevents the start
+- (sadam6752-tech) `house_events` names the script that switched something
+
 ### 0.15.6 (2026-12-22)
 
 - (GermanBluefox) `sendTo` "ask" takes `once: true`: the conversation starts anew, without the earlier questions in the history
@@ -778,16 +835,6 @@ the last copy.
 
 - (sadam6752-tech) Security check: the findings of the last full check are shown on the page "Health" of admin (message `getHealth`, area "Security"), without the settings admin checks itself and without notes and accepted findings
 - (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.7.0 to 1.8.0. The store of the conversations gets schema 3, which 0.15.3 and older cannot use; at the first start the conversations are saved first (`pi-agent-preupgrade-….sqlite.gz`), to go back install 0.15.3 and restore this copy
-
-### 0.15.3 (2026-12-14)
-
-- (sadam6752-tech) Security check: the new setting "Security check on" (tab **Security**, on by default) switches it off completely: no security tools for the agent, no daily check, no watch of ports, connections and CPU
-- (sadam6752-tech) The deletion of old conversations and of old pictures in the store also works with schema 3 of the store (Pi Durable 1.8)
-
-### 0.15.2 (2026-12-09)
-
-- (sadam6752-tech) Security check, stage 4: the tool `security_review` lets a model explain one package, file or script on request, in a separate call without tools, with the code as marked data; a file changed without a new version is compared with the same version on npm
-- (sadam6752-tech) Security check: findings can be accepted (tool `security_accept`, confirmed in the chat), the messages can be in the language of each chat (setting "Messages in the language of the chat"), the answer names the time of the last check
 
 Older changes are listed in CHANGELOG_OLD.md.
 

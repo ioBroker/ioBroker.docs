@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.faikout/docs/en/datapoints.md
 title: Datenpunkte
-hash: 1IzuNWaMrgPJRYMj+XrxO/oQ471HfVW28DT/zfz118s=
+hash: Jk48tNcgMiA/LkKeIoutfAPRt4V6jGF2dE80lWU4Fpc=
 ---
 # Datenpunkte
 
@@ -52,7 +52,7 @@ Vorhanden, wenn: das Modul diesen Wert mindestens einmal meldet. Welche Werte ei
 
 ## Messwerte (`status`)
 
-Vorhanden, wenn: das Modul diesen Wert mindestens einmal meldet. `comp` und `fanfreq` sind standardmäßig in Hz angegeben und mit den Moduleinstellungen `ha.comprpm` / `ha.fanrpm` in U/min; die Einheit des Objekts richtet sich danach.
+Vorhanden, wenn das Modul diesen Wert mindestens einmal meldet. `comp` und `fanfreq` sind standardmäßig in Hz angegeben und in U/min mit den Moduleinstellungen `ha.comprpm` / `ha.fanrpm`; die Einheit des Objekts richtet sich danach. Neuere Firmware meldet `compfreq` anstelle von `comp`; der Adapter hält dann `comp` anhand dieses Wertes aktuell (bei neuen Geräten in Hz).
 
 | Datenpunkt                    | Bedeutung                                                                 | Typ             | Einheit | Zugang |
 | ----------------------------- | ------------------------------------------------------------------------- | --------------- | ------- | ------ |
@@ -65,6 +65,7 @@ Vorhanden, wenn: das Modul diesen Wert mindestens einmal meldet. `comp` und `fan
 | `<device>.status.hum`         | Luftfeuchtigkeit in Innenräumen                                           | Nummer          | %       | R      |
 | `<device>.status.actarget`    | Sollwert der Einheit                                                      | Nummer          | °C      | R      |
 | `<device>.status.comp`        | Kompressordrehzahl                                                        | Nummer          | Hz      | R      |
+| `<device>.status.compfreq`    | Verdichterdrehzahl (wie gemeldet)                                         | Nummer          | Hz      | R      |
 | `<device>.status.fanfreq`     | Lüftergeschwindigkeit                                                     | Nummer          | Hz      | R      |
 | `<device>.status.fanrpm`      | Lüftergeschwindigkeit                                                     | Nummer          | U/min   | R      |
 | `<device>.status.anglev`      | Lamellenwinkel                                                            | Nummer          | °       | R      |
@@ -328,7 +329,7 @@ Vorhanden, wenn: eine Außeneinheit mit ihren Inneneinheiten im Reiter „Multi-
 | `outdoorUnits.<unit>.demand`                         | Bedarfsgrenze der Gruppe (für alle Inneneinheiten derselbe Wert) | Nummer          | %       | R      |
 | `outdoorUnits.<unit>.demandReason`                   | Bedarfsgrenze der Gruppe: Zustandekommen des Wertes              | Zeichenkette    |         | R      |
 | `outdoorUnits.<unit>.leader`                         | Inneneinheit, die den Gruppenwert bestimmt                       | Zeichenkette    |         | R      |
-| `outdoorUnits.<unit>.defrost.active`                 | Gerade im Abtauen                                                | boolescher Wert |         | R      |
+| `outdoorUnits.<unit>.defrost.active`                 | Abtauen jetzt                                                    | boolescher Wert |         | R      |
 | `outdoorUnits.<unit>.defrost.lastStart`              | Letztes Abtauen: Beginn                                          | Nummer          |         | R      |
 | `outdoorUnits.<unit>.defrost.lastDuration`           | Letztes Abtauen: Dauer                                           | Nummer          | min     | R      |
 | `outdoorUnits.<unit>.defrost.lastOutsideTemperature` | Letztes Abtauen: Außentemperatur                                 | Nummer          | °C      | R      |
@@ -338,5 +339,5 @@ Vorhanden, wenn: eine Außeneinheit mit ihren Inneneinheiten im Reiter „Multi-
 | `outdoorUnits.<unit>.defrost.countYesterday`         | Abtauzyklen gestern                                              | Nummer          |         | R      |
 | `outdoorUnits.<unit>.defrost.durationToday`          | Abtauzeit heute                                                  | Nummer          | min     | R      |
 | `outdoorUnits.<unit>.defrost.durationYesterday`      | Abtauzeit gestern                                                | Nummer          | min     | R      |
-| `outdoorUnits.<unit>.defrost.source`                 | Abtauerkennung (Firmware oder geschätzt)                         | Zeichenkette    |         | R      |
+| `outdoorUnits.<unit>.defrost.source`                 | Erkennung von Abtauvorgängen (Firmware oder geschätzt)           | Zeichenkette    |         | R      |
 | `outdoorUnits.<unit>.defrost.listJson`               | Letzte Abtauzyklen (JSON)                                        | Zeichenkette    |         | R      |

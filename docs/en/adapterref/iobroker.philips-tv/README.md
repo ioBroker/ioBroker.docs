@@ -25,6 +25,9 @@ This adapter would not have been possible without the great work of @AlCalzone (
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (bluefox) Corrected the column sizes of the user status in the configuration dialog for small displays
+
 ### 1.0.0 (2026-12-16)
 - (bluefox) The build toolchain was modernized: TypeScript 6, ESLint 9 with `@iobroker/eslint-config`, `@iobroker/testing` without chai
 - (bluefox) The configuration dialog is responsive now and uses translation files (added Ukrainian)

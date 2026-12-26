@@ -4,16 +4,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.siku/README.md
 title: ioBroker.siku
-hash: modRqP64LvNpThG5fkomIWenDdjLuuAMrQINHABsJlM=
+hash: 2ImooYduC/j86Qa++aSAw4vcCD/uboMrHDJVHCLaSeY=
 ---
 ![Logo](../../../en/adapterref/iobroker.siku/admin/siku.svg)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.siku.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.siku.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/siku-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/siku-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/siku-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.siku.png?downloads=true)
-![Test und Freigabe](https://github.com/ChrMaass/ioBroker.siku/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/ChrMaass/ioBroker.siku/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.siku
 
@@ -64,6 +64,16 @@ Der aktuelle Stand des Repositorys zielt auf eine funktionsreiche **öffentliche
   - Alarmstufe
   - Anzeige für Filterwechsel
   - letzte Entdeckung / letzte Umfrage / letzte Überprüfung
+
+### Wochenplan
+
+Der Adapter aktualisiert die Woche nur dann, wenn das Gerät alle 28 Zeitabschnitte genau einmal mit gültigen Geschwindigkeiten (0–3), Stunden (0–23) und Minuten (0–59) zurückgibt. Andernfalls bleiben der letzte vollständige Zeitplan und `diagnostics.lastScheduleRead` unverändert, und die nächste Abfrage versucht die Aktualisierung erneut.
+
+Vor jeder Änderung liest der Adapter den Zeitabschnitt allein und anschließend zusammen mit einem zweiten Zeitabschnitt, der für das zu bearbeitende Feld ausgewählt wird. Stimmen beide Lesungen nicht überein, fordert er drei Zeitabschnitte an und verlangt, dass die letzten beiden Lesungen übereinstimmen. Die letzte Anfrage enthält den gesamten Zieltag und einen Zeitabschnitt aus jedem anderen Wochentag. Diese sechs zusätzlichen Selektoren ändern sich mit jeder Bestätigung auf dem jeweiligen Gerät, sodass eine verzögerte Antwort auf eine frühere Änderung nicht allein deshalb bestehen kann, weil sie dieselbe Größe hat. Alle zehn Selektoren müssen übereinstimmen, in beliebiger Reihenfolge. Nur der Zielzeitabschnitt wird verwendet, und alle sechs seiner Bytes müssen über drei unterschiedlich große Antworten hinweg übereinstimmen. Nur das bearbeitete Byte wird ersetzt. Keine ioBroker-Standardwerte, ausstehenden Änderungen oder zwischengespeicherten Werte liefern die übrigen Bytes.
+
+Die zuletzt verifizierte Woche oder das exakte Schreibecho kann eine Änderung verwerfen, sie aber niemals autorisieren. Widersprechen sich die Lesungen untereinander oder dieser Referenzwert, **bricht der Adapter die Änderung ab** und versucht, die Woche neu zu laden. Eine konsistente externe Änderung kann beim nächsten Befehl zur neuen Referenz werden. Prüfen Sie den aktualisierten Zeitplan und senden Sie bei Bedarf eine neue Änderung.
+
+Jeder Schreibvorgang wird nur einmal gesendet. Fehlt das Echo oder ist es ungültig, bleibt das Ergebnis ungewiss, selbst wenn das Gerät die Änderung übernommen hat. Der Adapter wiederholt den Befehl niemals. Die Selektorfolge wiederholt sich nach 4.096 Bestätigungen pro Gerät und beginnt nach einem Neustart an einer zufälligen Position. Sie ist keine Transaktions-ID. Feldaktualisierungen sind nicht atomar, daher sollten gleichzeitige Änderungen aus anderen Anwendungen vermieden werden.
 
 ## Gerätereferenzen
 
@@ -133,6 +143,15 @@ Das herstellereigene UDP-Protokoll überträgt sein kurzes Gerätepasswort unver
 
 <!-- Release script placeholder for the next version. Keep this heading at the start of a line. -->
 ### **WORK IN PROGRESS**
+
+### 0.2.5 (2026-12-26)
+
+- Synchronize the clock at dispatch time and verify uncertain replies without repeating writes.
+- Update dependencies and restore clean dependency audits.
+- Ignore control, reset and weekly schedule commands for disabled devices.
+- Prevent older poll and schedule read-back results from overwriting newly confirmed changes.
+- Reject incomplete or invalid weekly schedules and read the current period before changing a single field.
+- Cancel conflicting schedule edits instead of overwriting confirmed changes with delayed replies.
 
 ### 0.2.4 (2026-09-29)
 

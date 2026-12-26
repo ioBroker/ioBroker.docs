@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.ble/README.md
 title: ioBroker.ble
-hash: 7BXpnsf1IIxD6m9ciCjJmcGzJJmnMF5GeQndkOLpQkw=
+hash: OHUx6n6Bb8BqveH1VzQRX0Q4KGM4k7GXkWaq4xt+fGk=
 ---
 ![Testen und Veröffentlichen](https://github.com/iobroker-community-adapters/ioBroker.ble/actions/workflows/test-and-release.yml/badge.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/ble-stable.svg?break_cache=1)
@@ -152,6 +152,16 @@ Der Sensor gibt seine Werte nur über eine Verbindung heraus. Wählen Sie das Pl
 
 Im Tab **Devices** entfernt **Delete old devices** alle Geräte, von denen seit einer bestimmten Anzahl von Tagen (Standard 30) keine Meldung mehr eingegangen ist, nach einer Sicherheitsabfrage. Geräte, die einem Raum, einer Funktion oder einem anderen Enum zugeordnet sind, sowie Geräte, deren Datenpunkte Einstellungen eines anderen Adapters besitzen (z. B. history), bleiben erhalten. Ein Gerät, das nur umbenannt wurde, bleibt nicht erhalten.
 
+#### Uhr des LYWSD02
+
+Die Uhr kann von Hand gestellt werden (siehe [Geräte steuern](#controlling-devices)) oder automatisch einmal am Tag: Aktivieren Sie **Uhr automatisch stellen** in den Einstellungen des Geräts (Zahnradsymbol im Reiter **Geräte**). Der Adapter stellt die Uhr auf die Zeit seines Hosts, wenn die Uhr empfangen wird, und erneut, wenn die Sommerzeit beginnt oder endet. Schlägt das fehl, versucht er es nach 15 Minuten erneut und speichert die Zeit in `lastTimeSync`. Die Uhr unterstützt nur Zeitzonen mit einer ganzen Anzahl von Stunden. Bei anderen Zeitzonen protokolliert der Adapter eine Warnung und stellt keine Verbindung her. Die Einstellung erscheint bei Geräten, die anhand ihrer Daten als LYWSD02 erkannt wurden. Dafür werden das Plugin **Xiaomi** und die Bluetooth-Quelle ble-gateway benötigt.
+
+#### Uhr von Thermometern mit pvvx-Firmware
+
+Die Option **Uhr automatisch stellen** ist auch für Thermometer mit der [pvvx-Firmware](https://github.com/pvvx/ATC_MiThermometer) verfügbar, bei Modellen, die die Uhrzeit anzeigen können. Der Adapter prüft die Firmware über die Verbindung, stellt die lokale Zeit seines Hosts ein und speichert sie in `lastTimeSync`. Das Thermometer kennt keine Zeitzonen. Beginnt oder endet die Sommerzeit, wird die Uhr erneut gestellt, sobald das Thermometer empfangen wird. Benötigt wird die Bluetooth-Quelle ble-gateway, und ein Thermometer mit PIN-Code ist nicht erreichbar.
+
+Die Einstellung erscheint bei Geräten des Plugins `atc` sowie bei Geräten des Plugins **BTHome**, die den Standardnamen der Firmware senden (z. B. `ATC_123456` mit dem Ende der MAC-Adresse). Bei einem umbenannten Thermometer, das BTHome sendet, oder im MiBeacon-Modus erscheint sie nicht. Stellen Sie in diesem Fall auf **PVVX (Custom)** um und wählen Sie das Plugin `atc`, bis das Gerät einmal empfangen wurde.
+
 #### Geräte steuern
 
 Einige Plugins können Geräte steuern. Sie verbinden sich über den Adapter [ble-gateway](https://github.com/ioBroker/ioBroker.ble-gateway) mit dem Gerät, daher muss die Bluetooth-Quelle auf **Shared with other adapters (ble-gateway)** eingestellt sein. ble-gateway verbindet sich mit dem Bluetooth-Adapter seines Hosts oder mit einem entfernten Funkmodul, das Verbindungen unterstützt. Die Befehle antworten mit `{ result }` oder `{ error }`.
@@ -223,6 +233,8 @@ Dieser Adapter wäre ohne die großartige Arbeit von @AlCalzone (<https://github
 	### __WORK IN PROGRESS__
 -->
 ### __WORK IN PROGRESS__
+- (SimonFischer04) The clock of thermometers with pvvx firmware can be set automatically once a day, switched on per device. This clock and the one of the LYWSD02 are also set when daylight saving time begins or ends
+- (SimonFischer04) The clock of the LYWSD02 can be set automatically once a day, switched on per device
 - (SimonFischer04) Removed the setting **Further plugins**: all plugins are in the list, `mi-flora` became `xiaomi`
 - (SimonFischer04) `info.driverState` shows `driverError` when the Bluetooth driver cannot be loaded, and the log names Node.js version and platform
 - (SimonFischer04) Added the plugin `cycling-power`: instantaneous power of cycling power sensors through ble-gateway (#376)

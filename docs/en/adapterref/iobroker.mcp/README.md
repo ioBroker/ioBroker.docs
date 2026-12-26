@@ -120,7 +120,7 @@ All options that change the system are **off** by default; turn on only what the
   allow. A quick way to let a client look without changing anything. Default: **off**.
 - **A switch per tool** (`tools`): Untick a tool to not offer it. The tools are grouped (states and objects, rooms,
   files, scripts, instances and adapters, system), and each one says what it may do: *reads only*, *changes things*
-  or *can overwrite or delete*. A tool that an option of the Permissions tab or "Only reading tools" turns off anyway
+  or *can overwrite, delete or stop*. A tool that an option of the Permissions tab or "Only reading tools" turns off anyway
   is greyed out. Default: all ticked.
 
 **Developers**
@@ -162,9 +162,12 @@ there. Empty: nothing is offered.
 
 ### SSL/TLS Configuration
 - **Enable HTTPS**: Enable HTTPS/SSL for secure connections
-- **Public Certificate**: Path to the public certificate file
-- **Private Key**: Path to the private key file
-- **Chained Certificate**: Path to the chained certificate file (optional)
+- **Certificates**: Select the public certificate, the private key and optionally the chained certificate from the
+  certificates stored in Admin -> Settings -> Certificates
+- **Let's Encrypt collection**: Use all collections, only the selected one or none. Default: all collections.
+
+If HTTPS is enabled without a usable certificate (neither a public certificate with its private key nor a Let's Encrypt
+collection), the instance logs an error and stops.
 
 ## Connecting ChatGPT and Claude
 
@@ -404,6 +407,14 @@ tools rather than as subscribable resources.)
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.11.3 (2026-12-25)
+* (@GermanBluefox) Fixed: with HTTPS enabled but no usable certificate the instance stayed green without a web server; now it logs an error and stops. The certificates and the Let's Encrypt collection are selected with one common control (#98)
+* (@GermanBluefox) Fixed: the tools `enable_script`, `set_log_level` and `restart_instance` are now declared as destructive (`@iobroker/mcp-server` 1.13.1), so AI clients can ask before they stop or restart something. Reported by Nadav Alkaslassy
+* (@GermanBluefox) The Tools tab marks such tools with "can overwrite, delete or stop"
+
+### 1.11.2 (2026-12-23)
+* (@GermanBluefox) Fixed: the folders `oauth` and `oauth.clients` above the registered OAuth clients were missing, which the health check of admin reported
+
 ### 1.11.0 (2026-12-16)
 * (@GermanBluefox) New tab "Installation notes": notes about the installation that MCP clients get as the prompt `installation_notes` and the resource `iobnotes://installation`
 * (@GermanBluefox) New Tools tab: a switch per tool, grouped, with what each tool may do, and "Only reading tools"
@@ -415,12 +426,6 @@ tools rather than as subscribable resources.)
 
 ### 1.10.2 (2026-12-12)
 * (@GermanBluefox) For the Claude connector directory: every tool also has its title in `annotations.title`, state values declare their types, and the file tools link the documentation of the file storage (`@iobroker/mcp-server` 1.11.1)
-
-### 1.10.1 (2026-12-10)
-* (@GermanBluefox) Fixed: the port was listed twice in the used resources of the host (`@iobroker/webserver` reports it already)
-
-### 1.10.0 (2026-12-05)
-* (@GermanBluefox) States `info.sessions`, `info.lastRequest` and `info.clients` show open sessions and the last access (`@iobroker/mcp-server` 1.11.0)
 
 ## License
 

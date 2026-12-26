@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.ems-esp/README.md
 title: ioBroker.ems-esp
-hash: WMF0+Fj8P+IlT4gkZKltKZZlFJ6zRpVxDSNzKB421Lk=
+hash: dN1nTTQMgzzdR9Hw5gilFT0Mi7yc02LYreC/+Tl1A3U=
 ---
 ![Logo](../../../en/adapterref/iobroker.ems-esp/admin/ems-esp.png)
 
@@ -43,30 +43,31 @@ Deutsches ioBroker-Forum: <https://forum.iobroker.net/topic/45862/neuer-adapter-
 >
 > **Ich kann nicht garantieren, dass der Adapter noch funktioniert.** **Erwarten Sie keine schnelle Reaktion von mir!**
 
-### 7.1.1 (2026-12-22)
+## Changelog
+<!--
+	Placeholder for the next version (at the beginning of the line):
+	### **WORK IN PROGRESS**
+-->
 
-- KM200 letzte 12 Monate Aufzeichnungen fügen ungültige Raum-/Funktions-Enum-Mitglieder mit doppeltem Adapter-Namensraum hinzu #381
-- Das Starten der Instanz löscht jetzt doppelte Enum-Einträge
+### 7.1.1 (2026-12-22)
+* KM200 last12m recordings add invalid room/function enum members with duplicate adapter namespace #381
+* Instance start deletes double enum entries now
 
 ### 7.1.0 (2026-12-15)
-
-- Update für ems-esp 3.10.x
+* Update for ems-esp 3.10.x
 
 ### 7.0.10 (2026-12-13)
-
-- Update für ems-esp 3.10.x - Lesen mit API-Schlüssel ist zwingend erforderlich!
-- Ich kann die Abwärtskompatibilität für Versionen <3.10.x nicht testen
-- Installieren Sie diese Version nicht, wenn Ihre ems-esp-Version noch 3.9.x ist
-- Der Port des Syslog-Servers wird an js-controller 8 gemeldet, der warnt, wenn ein Port doppelt verwendet wird
+* Update for ems-esp 3.10.x - read with api key is mandatory !
+* I can't test backward compatibility for versions <3.10.x 
+* Do not install this version, when your ems-esp version is still 3.9.x
+* The port of the syslog server is reported to js-controller 8, which warns when a port is used twice
 
 ### 7.0.9 (2026-11-13)
-
-- Update für ems-esp 3.10.x
-- Dependabot-Updates
+* Update for ems-esp 3.10.x
+* dependabot updates
 
 ### 7.0.8 (2026-07-05)
-
-- Behebung von Problemen, die vom Repository-Checker erkannt wurden
+* fixing issues detected by repository checker
 
 ## License
 MIT License

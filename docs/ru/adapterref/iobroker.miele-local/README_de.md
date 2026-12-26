@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.miele-local/README_de.md
 title: ioBroker.miele-local
-hash: 9uvHmcTntyq8+VMV7u7i6d4Ghzxh3pj7X9+LjBuiFgc=
+hash: A8GbabTA3Z1KB0/Fu7smnKXJeZGuccP3ntqENqYhDpQ=
 ---
 ![Логотип](../../../en/adapterref/iobroker.miele-local/admin/miele-local.png)
 
@@ -42,13 +42,20 @@ Läuft ioBroker в Docker-Container с Bridge-Netz, findet die suche nichts – 
 2. **Анмельден.** Электронная почта и пароль Miele-App-Kontos eingeben. Danach bleibt die Seite bei einem drehenden Rad stehen oder meldet einen Ladefehler – genau so sieht hier Erfolg aus.
 3. **Адрес копии.** Im Netzwerk-Reiter ganz nach unten zur letzten (meist rot markierten) Zeile Scrollen; здесь началось с `redirect?redirect_uri=miele…` Одер `miele://oauth2-code/…`. Rechtsklick → **URL-адрес скопирован** , и вы **можете добавить его в поле:://-Redirect-URL** и нажать **GroupKey** .
 
-GroupID и GroupKey должны быть добавлены в мгновенную конфигурацию, чтобы изменить шлюз. Diese Prozedur braucht man nie Wieder.
+GroupID и GroupKey после этого находятся в конфигурации экземпляра, при этом ключ зашифрован.
+Эту процедуру обычно не нужно повторять.
 
 **Аккаунты в США.** При входе выберите страну `us`; REST-хоста для США не существует, поэтому адаптер получает GroupKey из региона **EU**. После этого всё работает как обычно, локально.
 
 **Anmeldung scheitert mit `invalid_request … unknown contextId` ?** Mieles Anmeldedienst wechselt beim Login zwischen zwei Domains und verliert die Sitzung, wenn ein Werbeblocker или ein Strenger Schutz vor Drittanbieter-Cookies dazwischenfunkt. Die Login-Seite dann in einem Privaten Fenster ohne Erweiterungen öffnen.
 
-**Umzug auf ein anderes System.** GroupID и GroupKey не являются таковыми. Eine Sicherung der ioBroker-Konfiguration (etwa mit BackItUp) nimmt sie mit; auf einem frischen Система дает возможность войти в систему через две минуты. Die Admin-Seite zeigt den Schlüssel nur als Platzhalter.
+**Перенос на другую систему.** GroupID и GroupKey обычно остаются прежними. Они могут измениться, если устройства заново добавляются в приложении Miele; в этом случае повторите вход. Резервная копия конфигурации ioBroker (например, с помощью BackItUp) сохраняет их; на новой системе повторный вход занимает около двух минут. Страница администрирования показывает ключ только в виде заполнителя.
+
+**Устройства найдены, но отклоняются?** Журнал указывает для каждого адреса HTTP-статус. **404** обычно означает, что устройство не знает домохозяйства из настроек - оно относится к другой учетной записи Miele или другому домохозяйству. **403** означает, что домохозяйство совпадает, но ключ нет. В обоих случаях проверьте в приложении Miele, к какой учетной записи относится устройство, и войдите заново с этой учетной записью. Запрос без подписи, например через `curl`, модули всегда отклоняют с 404; это не говорит о характере ошибки.
+
+**При входе сообщается, что ни одно домохозяйство не подходит?** Адаптер запрашивает у обоих серверов Miele все домохозяйства учетной записи и сравнивает их с тем, что устройства сообщают в сети. Если ни одно не совпадает, Miele не выдает ключ устройств для этой учетной записи. Если у вас есть еще одна учетная запись Miele, войдите с ней; в противном случае заново добавьте устройства в приложении Miele и повторите вход.
+
+**Ошибка 403, хотя вход выполнен заново?** Возможно, внутренние часы Wi-Fi-модуля идут неверно (так сообщалось в другом проекте, мы этого не проверяли). Отключите устройство от сети на минуту, затем подождите несколько минут.
 
 ## Was dabei herauskommt
 
@@ -131,16 +138,16 @@ Jedes abgeschlossene Programm wird mit Dauer, Programm, Energie und Wasser festg
 
 ## Einstellungen
 
-| Рейтер              | Was darin steht                                                                                  |
-| ------------------- | ------------------------------------------------------------------------------------------------ |
-| **Anmeldung**       | Земля, der geführte Логин, die abgefangene Adresse                                               |
-| **Geräte**          | mDNS-Suche, Ausfall-Suche im Subnetz, ручной IP-адрес                                            |
-| **Абфраге и Верте** | Abfrageintervalle, deutsche Namen, Sekundenzeit, EcoFeedback, Energiezähler, geräteinterne Werte |
-| **Push & Ports**    | необязательный канал Echtzeitkanal и собственный порт, необязательный Zeitdienst                 |
-| **Steuerung**       | der Schalter, der die beschreibbaren Datenpunkte anlegt                                          |
-| **Верлауф**         | Программа Mitschrift abgeschlossener, Ringpuffer, Aufbewahrung, History-Adapter                  |
-| **Диагностика**     | alles zur Fehlersuche und Feldzuordnung – ab Werk aus                                            |
-| **Эрвайтерт**       | GroupID и GroupKey от Hand                                                                       |
+| Рейтер              | Was darin steht                                                                                      |
+| ------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Anmeldung**       | Земля, der geführte Логин, die abgefangene Adresse                                                   |
+| **Geräte**          | mDNS-Suche, Ausfall-Suche im Subnetz, ручной IP-адрес                                                |
+| **Абфраге и Верте** | Abfrageintervalle, deutsche Namen, Sekundenzeit, EcoFeedback, Energiezähler, geräteinterne Werte     |
+| **Push & Ports**    | необязательный канал Echtzeitkanal и собственный порт, необязательный Zeitdienst                     |
+| **Steuerung**       | der Schalter, der die beschreibbaren Datenpunkte anlegt                                              |
+| **Верлауф**         | Журнал завершенных программ, кольцевой буфер, хранение, адаптеры истории (history, influxdb или sql) |
+| **Диагностика**     | alles zur Fehlersuche und Feldzuordnung – ab Werk aus                                                |
+| **Эрвайтерт**       | GroupID и GroupKey от Hand                                                                           |
 
 Jedes Feld перейдет к администратору напрямую; diese Seite wiederholt sie nicht.
 
@@ -248,6 +255,15 @@ Die Übersetzungen von Status, Phasen und Programmnamen в `lib/werte_ha.js` (д
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.7.6 (2026-12-24)
+- (SmarthomeElektroniker) Lehnt ein Gerät die Anfrage ab, nennt das Log jetzt die Ursache und was zu tun ist, statt nur „No Miele devices found“: **HTTP 404** heißt in der Regel, dass das Gerät die GroupID aus den Einstellungen nicht kennt, **HTTP 403**, dass der GroupKey nicht passt (Issue #36). Danke an woupi
+- (SmarthomeElektroniker) Anmeldung: Der Adapter fragt beide Miele-Server nach allen Haushalten des Kontos und nimmt den, den die Geräte im Netz ansagen. Bisher war es immer der erste. Passt keiner, steht das im Ergebnis, samt Rat; ein schon gespeicherter, passender Schlüssel wird dann nicht überschrieben (Issue #36). Danke an woupi
+- (SmarthomeElektroniker) Verlauf: Energie, Wasser und Dauer je Programm lassen sich auch in **influxdb** oder **sql** schreiben. Gibt es die gewählte Instanz nicht, gilt die Standard-History des Systems; läuft sie nicht oder lehnt sie ab, steht das im Log. Eine vorhandene Einstellung gilt unverändert weiter. Danke an deta
+- (SmarthomeElektroniker) Waschmaschine: Programm 123 heißt „Dunkles/Jeans“ (bisher „Jeans“), wie in der Miele-Cloud. Danke an deta und KPIotr89
+- (SmarthomeElektroniker) Verlauf: Startet kurz nach dem Programmende das nächste Programm, fehlte das erste bisher im Verlauf. Danke an Merlin123 für das Protokoll
+- (SmarthomeElektroniker) Verlauf: Energie und Wasser des vorigen Programms werden nicht mehr dem nächsten zugeschrieben. Meldet das Durchflussfeld 0, obwohl der Gerätezähler weitergelaufen ist, gilt der Gerätezähler
+- (SmarthomeElektroniker) Robuster: Ein Fehler in einer Abfrage hält die Abfrageschleife nicht mehr an, Eco-Abfragen laufen nie doppelt, und leere Eco-Datenpunkte mit eigenen Einstellungen (z. B. Aufzeichnung) werden nicht mehr gelöscht
+
 ### 0.7.5 (2026-12-19)
 - (SmarthomeElektroniker) Gerätearten-Namen berichtigt: Die Tabelle hinter dem Objektnamen war ab Typ 16 verrutscht. Typ 27 ist das Induktionskochfeld (hieß „Mikrowelle“, z. B. KMDA7876), 18 der Dunstabzug, 19–21 die Kühl-/Gefriergeräte, 23 der Saugroboter, 25 die Wärmeschublade, 67 der Dialoggarer; die Typen 3–9, 14, 31–34, 45, 68, 73 und 74 haben jetzt ebenfalls einen Namen. Kochfelder (14, 27, 74) bekommen auf der Gerätekarte keine Ein/Aus-, Start/Stopp- oder Lichtknöpfe mehr, und Befehle an `control.*` eines Kochfelds werden abgelehnt (Issue #35). Danke an LeideX
 

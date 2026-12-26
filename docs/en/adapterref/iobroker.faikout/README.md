@@ -146,7 +146,7 @@ the dot, e.g. `haenable`, `nohumidity`). These are the relevant ones:
 | **MQTT host** (Basic) | `<ioBroker IP>:<port>` | Connects the module to the adapter's broker. |
 | `ha.enable` ("Home Assistant") | on (recommended) | With it on, the module publishes its readings in clear text (`state/<name>`). With it off, `state/<name>` carries diagnostics only — the adapter then reads temperatures, mode and energy from the native status message (`state/<name>/status`) instead and logs a note. Off is usable, but the setpoint range and step (from the Home Assistant discovery) and the rpm unit for compressor and fan are missing then; on is recommended for the complete set of values. |
 | `ha.fanrpm` | on (recommended) | Fan speed `status.fanfreq` in rpm instead of Hz (default: Hz, one decimal). The adapter detects the unit itself (from the module's Home Assistant discovery) and sets it on the state; rpm is just more precise. |
-| `ha.comprpm` | on (recommended) | Compressor speed `status.comp` in rpm instead of Hz (default: Hz). Detected automatically as well. |
+| `ha.comprpm` | on (recommended) | Compressor speed in rpm instead of Hz (default: Hz). Detected automatically as well. Newer module firmware reports it as `compfreq` instead of `comp`: `status.compfreq` shows the reported value, and the adapter keeps `status.comp` up to date from it – in the unit that data point already has, in Hz on new devices. |
 | `ha.switches` | on | Adds `autoe` (main switch of the module's own automation) to the readings. |
 | `no.hvacaction` | **off** (default is on) | Adds `action` — what the unit is actually doing (heating, cooling, idle …). |
 | `no.humidity` | off (default) | Humidity `hum`. Only switch it on if the unit has no humidity sensor. |
@@ -322,6 +322,14 @@ guide exists in [English](/#/docs/adapterref/iobroker.faikout/docs/en/README.md)
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 1.3.1 (2026-12-22)
+- Compressor speed with newer module firmware (#26): the module reports it as `compfreq` instead of
+  `comp` (Hz by default, rpm with `ha.comprpm`). The adapter now recognises the unit, converts the value and continues
+  `status.comp` with it; a usable `compfreq` takes precedence over `comp`, which may stay at 0. Learning the fan speeds
+  for the efficiency, the estimated defrost cycles and the multi split assignment work again with this firmware.
+  `status.comp` keeps its unit on existing devices, so history and scripts see no jump. Modules that only report
+  `comp` behave exactly as before.
+
 ### 1.3.0 (2026-12-22)
 - New: **cold guard and heat guard** (tab "Guards", off by default). Per air conditioner: room temperature data
   point (or the room temperature the unit reports), limit and duration; optional only during one temperature level,

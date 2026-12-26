@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.esphome/docs/en/01.erste-schritte/README.md
 title: Начиная
-hash: +TvbCHyqEjNptl+Hoo5/jXHKRlroaq7Lgv9+wA+xpYA=
+hash: H+E6nSEmVld8UZtN3YvkL7YtaxfxXsVukReT0UD+FnY=
 ---
 # Начиная
 
@@ -25,6 +25,7 @@ hash: +TvbCHyqEjNptl+Hoo5/jXHKRlroaq7Lgv9+wA+xpYA=
 ## [Как добавить первое устройство ESPHome?](/#/docs/adapterref/iobroker.esphome/docs/en/01.erste-schritte/03.erstes-geraet.md)
 
 - [Как добавить устройство ESPHome в адаптере?](/#/docs/adapterref/iobroker.esphome/docs/en/01.erste-schritte/03.erstes-geraet.md#add-esphome-device-adapter)
+- [Как выглядит полная конфигурация устройства ESPHome?](/#/docs/adapterref/iobroker.esphome/docs/en/01.erste-schritte/03.erstes-geraet.md#example-device-yaml)
 - [Где ввести пароль API и работает ли он еще с ESPHome 2026.1?](/#/docs/adapterref/iobroker.esphome/docs/en/01.erste-schritte/03.erstes-geraet.md#api-password-still-work-esphome)
 - [Почему не принимается мой ключ шифрования?](/#/docs/adapterref/iobroker.esphome/docs/en/01.erste-schritte/03.erstes-geraet.md#encryption-key-not-accepted)
 - [Почему в дереве объектов не отображаются точки данных, хотя устройство работает?](/#/docs/adapterref/iobroker.esphome/docs/en/01.erste-schritte/03.erstes-geraet.md#no-datapoints-shown-object-tree)

@@ -56,6 +56,10 @@ All product and company names or logos are trademarks™ or registered® tradema
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+	### **WORK IN PROGRESS**
+
+- (raschy) -
+
 ### 0.5.0-alpha.0 (2026-11-28)
 
 - (raschy) Add Modbus RTU over TCP connection (PR XHunter74)

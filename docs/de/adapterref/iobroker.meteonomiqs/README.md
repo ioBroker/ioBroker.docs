@@ -1,208 +1,165 @@
 ---
-translatedFrom: en
-translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
-editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.meteonomiqs/README.md
-title: ioBroker.meteonomiqs
-hash: OWBdw1/vF1bcAD6ARfa8eE2NqzGDEjIDvAifsZkjvSg=
+BADGE-NPM version: https://img.shields.io/npm/v/iobroker.meteonomiqs.svg
+BADGE-Downloads: https://img.shields.io/npm/dm/iobroker.meteonomiqs.svg
+BADGE-Number of Installations: https://iobroker.live/badges/meteonomiqs-installed.svg
+BADGE-Current version in stable repository: https://iobroker.live/badges/meteonomiqs-stable.svg
+BADGE-License: https://img.shields.io/github/license/Schimi1983/ioBroker.meteonomiqs
+BADGE-Test and Release: https://github.com/Schimi1983/ioBroker.meteonomiqs/actions/workflows/test-and-release.yml/badge.svg
+BADGE-GitHub Sponsors: https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white
+BADGE-PayPal: https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white
+BADGE-NPM: https://nodei.co/npm/iobroker.meteonomiqs.png?downloads=true
 ---
-![Logo](../../../en/adapterref/iobroker.meteonomiqs/admin/meteonomiqs.png)
+![Logo](../../admin/meteonomiqs.png)
 
-![NPM-Version](https://img.shields.io/npm/v/iobroker.meteonomiqs.svg)
-![Downloads](https://img.shields.io/npm/dm/iobroker.meteonomiqs.svg)
-![Anzahl der Installationen](https://iobroker.live/badges/meteonomiqs-installed.svg)
-![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/meteonomiqs-stable.svg)
-![Lizenz](https://img.shields.io/github/license/Schimi1983/ioBroker.meteonomiqs)
-![Testen und Veröffentlichen](https://github.com/Schimi1983/ioBroker.meteonomiqs/actions/workflows/test-and-release.yml/badge.svg)
-![GitHub-Sponsoren](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)
-![PayPal](https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white)
-![NPM](https://nodei.co/npm/iobroker.meteonomiqs.png?downloads=true)
+# ioBroker.meteonomiqs: Anleitung
 
-# ioBroker.meteonomiqs
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Schimi1983)
+[![PayPal](https://img.shields.io/badge/PayPal-Spenden-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
 
-**Deutsche Anleitung:** [docs/de/README.md](https://github.com/Schimi1983/ioBroker.meteonomiqs/blob/main/docs/de/README.md)
+Die Wettervorhersage von **wetter.com** in deinem ioBroker: bis zu 14 Tage, Stunde für Stunde, mit Wetterwarnungen, Sonnenauf- und -untergang. Du brauchst nur einen kostenlosen Schlüssel von wetter.com (Meteonomiqs).
 
-Die Wettervorhersage von **wetter.com** in Ihrem ioBroker: bis zu 14 Tage, stündlich, mit Wetterwarnungen sowie Sonnenaufgangs- und Sonnenuntergangszeiten. Ein kostenloser Schlüssel von wetter.com (Meteonomiqs) genügt.
+English version: [README.md](https://github.com/Schimi1983/ioBroker.meteonomiqs/blob/main/README.md)
 
 ---
 
 ## Schnellstart
 
-1. Holen Sie sich einen kostenlosen API-Schlüssel von [Meteonomiqs](https://www.meteonomiqs.com/de/wetter-api/) .
-2. Überprüfen Sie, ob Ihr Standort in ioBroker unter _Einstellungen → System → Standort_ eingestellt ist.
-3. Installieren Sie den Adapter im Adminbereich (Registerkarte „ _Adapter_ “, suchen Sie nach „meteonomiqs“).
-4. Öffnen Sie die Instanzeinstellungen, fügen Sie den Schlüssel in das **Feld „API-Schlüssel“** ein und klicken Sie auf _„Speichern und schließen“_ .
+1. Kostenlosen API-Schlüssel bei [Meteonomiqs](https://www.meteonomiqs.com/de/wetter-api/) holen.
+2. Prüfen, ob in ioBroker unter *Einstellungen → System → Standort* dein Standort eingetragen ist.
+3. Adapter im Admin installieren (Reiter *Adapter*, nach „meteonomiqs“ suchen).
+4. Instanzeinstellungen öffnen, den Schlüssel bei **API-Schlüssel** einfügen und *Speichern und schließen* klicken.
 
-Erledigt. Der Adapter ruft die Vorhersage sofort und dann dreimal täglich ab. Die Werte finden Sie unter `meteonomiqs.0` im Reiter _„Objekte“_ . Sie müssen keine weiteren Einstellungen ändern.
+Fertig. Der Adapter holt die Vorhersage sofort und danach dreimal am Tag. Die Werte findest du im Reiter *Objekte* unter `meteonomiqs.0`. Sonst musst du nichts einstellen.
 
 ---
 
-## Was Sie erhalten
+## Was du bekommst
 
-- **Tagesvorhersage** für bis zu 14 Tage: Temperatur, Regen, Wind, Bewölkung, Sonnenstunden und mehr
-- **Morgen, Nachmittag, Abend und Nacht** für jeden Tag
-- **Stündliche Werte** für die nächsten Tage
-- **Die aktuelle Stunde** in einem eigenen Ordner `current` stündlich aktualisiert
+- **Tagesvorhersage** für bis zu 14 Tage: Temperatur, Regen, Wind, Wolken, Sonnenstunden und mehr
+- **Morgen, Mittag, Abend und Nacht** für jeden Tag
+- **Stundenwerte** für die nächsten Tage
+- **Die aktuelle Stunde** im eigenen Ordner `current`, jede Stunde aktualisiert
 - **Wetterwarnungen** mit Text und Stufe 0–4
-- **Sonne und Mond** : Sonnenaufgang, Sonnenuntergang, Tageslänge, Mondphase
-- **Wettersymbole** von wetter.com, bereit für Ihre Visualisierung
+- **Sonne und Mond**: Sonnenauf- und -untergang, Tageslänge, Mondphase
+- **Wettersymbole** von wetter.com, fertig für deine Visualisierung
 
 ---
 
-## Anhand der Werte
+## Die Werte nutzen
 
 Die wichtigsten Datenpunkte:
 
-| Was du willst                           | Datenpunkt                                                      |
-| --------------------------------------- | --------------------------------------------------------------- |
-| Aktuelle Temperatur                     | `meteonomiqs.0.current.temp`                                    |
-| Aktuelles Wetter als Text und Symbol    | `current.weather_text`, `current.weather_icon`                  |
-| Heutige Tiefst- und Höchstwerte         | `day_0.temp_min`, `day_0.temp_max`                              |
-| Wird es morgen regnen?                  | `day_1.prec_probability` (In %), `day_1.prec_sum` (in mm)       |
-| Windkraft                               | `current.wind_bft` (Beaufort 0–12), `current.wind_gusts` (km/h) |
-| Gibt es eine Wetterwarnung?             | `day_0.warn_active` (wahr/falsch), `day_0.warn_text`            |
-| Sonnenaufgang und Sonnenuntergang heute | `current.sunrise`, `current.sunset`                             |
+| Was du wissen willst | Datenpunkt |
+| --- | --- |
+| Temperatur jetzt | `meteonomiqs.0.current.temp` |
+| Wetter jetzt als Text und Symbol | `current.weather_text`, `current.weather_icon` |
+| Tiefst- und Höchstwert heute | `day_0.temp_min`, `day_0.temp_max` |
+| Regnet es morgen? | `day_1.prec_probability` (in %), `day_1.prec_sum` (in mm) |
+| Windstärke | `current.wind_bft` (Beaufort 0–12), `current.wind_gusts` (km/h) |
+| Gibt es eine Wetterwarnung? | `day_0.warn_active` (true/false), `day_0.warn_text` |
+| Sonnenauf- und -untergang heute | `current.sunrise`, `current.sunset` |
 
-`day_0` ist heute `day_1` morgen, `day_2` am übermorgen und so weiter.
+`day_0` ist heute, `day_1` morgen, `day_2` übermorgen und so weiter.
 
 Ein paar Ideen für Skripte oder Blockly:
 
-- **Schützen Sie die Markise:** Fahren Sie sie ein, wenn `current.wind_bft` erreicht 6 oder mehr.
-- **Gießen auslassen:** Gießen Sie den Garten nicht, wenn `day_0.prec_probability` liegt über 70.
-- **Warnen Sie die Familie:** Senden Sie eine Nachricht, wenn `day_0.warn_active` wird wahr, mit `day_0.warn_text` als die Botschaft.
+- **Markise schützen:** einfahren, wenn `current.wind_bft` 6 oder mehr erreicht.
+- **Gießen sparen:** den Garten nicht gießen, wenn `day_0.prec_probability` über 70 liegt.
+- **Familie warnen:** eine Nachricht schicken, wenn `day_0.warn_active` auf true springt, mit `day_0.warn_text` als Text.
 
-Bei Widgets in VIS, Jarvis oder Material ist die gesamte Prognose in einem einzigen Datenpunkt enthalten: `forecast_json` (Tage) und `hourly_json` (Uhrzeit von heute).
+Für Widgets in VIS, Jarvis oder Material steht die ganze Vorhersage in einem Datenpunkt: `forecast_json` (Tage) und `hourly_json` (Stunden von heute).
 
-Alle Werte sind **Prognosen** , keine Messwerte.
+Alle Werte sind eine **Vorhersage**, keine Messung.
 
 ---
 
 ## Einstellungen
 
-Die Standardeinstellungen entsprechen dem kostenlosen Tarif. Sie müssen lediglich den API-Schlüssel eingeben. Alles andere ist optional.
+Die Standardwerte passen zum kostenlosen Tarif. Eintragen musst du nur den API-Schlüssel, alles andere ist freiwillig.
 
-### Registerkarte „Allgemein“
+### Reiter „Allgemein“
 
-| Einstellung                               | Was es tut                                                                                                                                                            |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| API-Schlüssel                             | Ihr Schlüssel von Meteonomiqs. **Erforderlich.**                                                                                                                      |
-| Verwenden Sie den ioBroker-Systemstandort | Standardmäßig aktiviert. Deaktivieren Sie es, wenn Sie die Wetterdaten für einen anderen Ort abrufen möchten, und geben Sie anschließend Längen- und Breitengrad ein. |
-| Sprache der Wettertexte                   | Sprache von Texten wie „teilweise bewölkt“. Leer bedeutet die Sprache Ihres ioBrokers.                                                                                |
-| Vorhersagetage                            | 1 bis 14 (Standard 7). Weitere Tage verursachen keine zusätzlichen Kosten.                                                                                            |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| API-Schlüssel | Dein Schlüssel von Meteonomiqs. **Pflicht.** |
+| Standort aus den ioBroker-Systemeinstellungen verwenden | Standardmäßig an. Ausschalten, wenn du das Wetter für einen anderen Ort willst, dann Breiten- und Längengrad eintragen. |
+| Sprache der Wettertexte | Sprache von Texten wie „leicht bewölkt“. Leer heißt: die Sprache deines ioBroker. |
+| Vorhersage-Tage | 1 bis 14 (Standard 7). Mehr Tage kosten keine zusätzlichen Abrufe. |
 
-### Registerkarte „Zeitplan“
+### Reiter „Zeitplan“
 
-Wenn der Adapter die Prognose abruft. Standardmäßig: **01:10, 11:40 und 18:40** . Jede Zeile kostet einen Aufruf pro Tag.
+Wann der Adapter die Vorhersage holt. Standard: **01:10, 11:40 und 18:40**. Jede Zeile kostet einen Abruf pro Tag.
 
-Die **Priorität** gibt an, wie wichtig ein Abruf ist. 1 ist die höchste Priorität. Sollten die Abrufe im Monat knapp werden, wird die Zeile mit der höchsten Priorität zuerst abgebrochen. Bei den Standardeinstellungen und dem kostenlosen Tarif tritt dies in einem normalen Monat nicht auf.
+Die **Priorität** sagt, wie wichtig ein Abruf ist. 1 ist der wichtigste. Werden die Abrufe des Monats knapp, fällt zuerst die Zeile mit der höchsten Zahl weg. Mit den Standardzeiten und dem kostenlosen Tarif passiert das in einem normalen Monat nicht.
 
-### Registerkarte „Monatliches Limit“
+### Reiter „Monatslimit“
 
-Der kostenlose Tarif beinhaltet **100 Anrufe pro Monat** . Der Adapter verteilt diese automatisch über den Monat. Ändern Sie die Nummer nur, wenn Sie einen anderen Tarif haben.
+Der kostenlose Tarif erlaubt **100 Abrufe im Monat**. Der Adapter teilt sie selbst über den Monat ein. Die Zahl nur ändern, wenn du einen anderen Tarif hast.
 
-### Registerkarte „Daten“
+### Reiter „Daten“
 
-Wählen Sie aus, welche Werte erstellt werden sollen. Die Aktivierung weiterer Optionen **verursacht keine zusätzlichen Aufrufe** , sondern lediglich mehr Datenpunkte. Standardmäßig ist alles aktiviert.
+Hier wählst du, welche Werte angelegt werden. Mehr einschalten kostet **keine zusätzlichen Abrufe**, nur mehr Datenpunkte. Standardmäßig ist alles an.
 
-| Einstellung                                                 | Was es tut                                                                              |
-| ----------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Tagesabschnitte                                             | Morgen, Nachmittag, Abend und Nacht pro Tag                                             |
-| Stundenwerte                                                | Ein Wert pro Stunde, standardmäßig für 2 Tage. Auf einem Raspberry Pi reicht 1 Tag aus. |
-| Aktuelle Stunde                                             | Der Ordner `current` mit den Werten der laufenden Stunde. Benötigt stündliche Werte.    |
-| Prognose als JSON                                           | `forecast_json` Und `hourly_json` für Widgets                                           |
-| Wetterwarnungen, Sonne und Mond, Luftdruck/Taupunkt, Schnee | Zusätzliche Datenpunkte, schalten Sie ab, was Sie nicht benötigen                       |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| Tagesabschnitte | Morgen, Mittag, Abend und Nacht je Tag |
+| Stundenwerte | Ein Wert pro Stunde, standardmäßig für 2 Tage. Auf einem Raspberry Pi reicht 1 Tag. |
+| Aktuelle Stunde | Der Ordner `current` mit den Werten der laufenden Stunde. Braucht Stundenwerte. |
+| Vorhersage als JSON | `forecast_json` und `hourly_json` für Widgets |
+| Wetterwarnungen, Sonne und Mond, Luftdruck / Taupunkt, Schnee | Zusätzliche Datenpunkte, abschalten, was du nicht brauchst |
+
+**Ausschalten löscht Datenpunkte:** Schaltest du die Tagesabschnitte, die Stundenwerte, die aktuelle Stunde, die Vorhersage als JSON oder Sonne und Mond (Ordner `astro` jedes Tages) aus oder verringerst du die Zahl der Tage mit Stundenwerten, löscht der Adapter die nicht mehr benötigten Datenpunkte, samt ihren Einstellungen wie einer Aufzeichnung mit *history*. Ohne Stundenwerte gibt es auch den Ordner `current` nicht. Schaltest du etwas wieder ein, kommen die Datenpunkte mit dem nächsten Abruf zurück. Vorhandene Datenpunkte von Wetterwarnungen, Luftdruck / Taupunkt und Schnee bleiben erhalten, werden aber nicht mehr aktualisiert.
 
 ### Experteneinstellungen
 
-Einige wenige, selten benötigte Einstellungen werden nur im **Expertenmodus** der Administrationsoberfläche angezeigt: der Mindestabstand zwischen zwei Abrufen (Standard: 5 Stunden), die Wartezeit auf eine Antwort (20 Sekunden), Wiederholungsversuche nach einem Fehler (1) und reservierte Aufrufe (5). Normalerweise benötigen Sie diese Einstellungen nicht.
+Ein paar selten gebrauchte Einstellungen erscheinen nur, wenn im Admin der **Expertenmodus** eingeschaltet ist: der Mindestabstand zwischen zwei Abrufen (Standard 5 Stunden), die Wartezeit auf eine Antwort (20 Sekunden), Wiederholungen nach einem Fehler (1) und die Notreserve (5 Abrufe). Normalerweise brauchst du sie nicht.
 
 ---
 
 ## Fragen und Probleme
 
-**Die Werte ändern sich nach einem Neustart nicht.** Das ist so beabsichtigt. Nach jedem Start ruft der Adapter die Daten einmalig ab. Wenn der nächste geplante Abruf weniger als 5 Stunden später erfolgen würde, wird er übersprungen, um Aufrufe zu sparen. Dies wird im Protokoll vermerkt, z. B. `Fetch "11:40" skipped …` Die
+**Nach einem Neustart ändern sich die Werte nicht.**
+Das ist so gewollt. Nach jedem Start holt der Adapter einmal sofort die Vorhersage. Käme der nächste geplante Abruf weniger als 5 Stunden später, wird er übersprungen, um Abrufe zu sparen. Im Log steht dann z. B. `Fetch "11:40" skipped …`.
 
-** `info.status` zeigt "kein API-Schlüssel".**
-Geben Sie den Schlüssel im Reiter _Allgemein_ ein und speichern Sie.
+**`info.status` zeigt „no API key“.**
+Schlüssel im Reiter *Allgemein* eintragen und speichern.
 
-** `info.status` zeigt "ungültiger Schlüssel".**
-Der Schlüssel wurde abgelehnt. Prüfen Sie ihn in Ihrem Meteonomiqs-Konto, geben Sie ihn erneut ein und speichern Sie.
+**`info.status` zeigt „invalid key“.**
+Der Schlüssel wurde abgelehnt. Im Meteonomiqs-Konto prüfen, neu eintragen und speichern.
 
-** `info.status` zeigt "kein Standort".**
-Legen Sie Ihren Standort unter _Einstellungen → System → Standort_ fest, oder deaktivieren Sie _Standort des ioBroker-Systems verwenden_ und geben Sie die Koordinaten ein.
+**`info.status` zeigt „no location“.**
+Den Standort unter *Einstellungen → System → Standort* eintragen, oder *Standort aus den ioBroker-Systemeinstellungen verwenden* ausschalten und die Koordinaten eingeben.
 
-**Im Protokoll steht „Sparmodus“ oder „Notfallmodus“.** Da die Anrufe in diesem Monat knapp werden, werden weniger wichtige Abrufe pausiert. Ab dem 1. des nächsten Monats läuft alles wieder normal.
+**Im Log steht „Saving mode“ oder „Emergency mode“.**
+Die Abrufe dieses Monats werden knapp, deshalb pausieren weniger wichtige Abrufe. Ab dem 1. des nächsten Monats ist alles wieder normal.
 
-** `info.requests_month` weicht von meinem Meteonomiqs-Konto ab.**
-Der Adapter zählt seine Aufrufe selbst. Ihr Meteonomiqs-Konto ist immer maßgeblich.
+**`info.requests_month` weicht von meinem Meteonomiqs-Konto ab.**
+Der Adapter zählt seine Abrufe selbst. Dein Meteonomiqs-Konto hat immer recht.
 
-**Der Ordner `current` Die Spalte bleibt leer.** Es werden Stundenwerte benötigt. Aktivieren Sie _die Stundenwerte_ im _Daten-_ Tab.
+**Der Ordner `current` fehlt.**
+Er braucht Stundenwerte. Im Reiter *Daten* die *Stundenwerte* und die *Aktuelle Stunde* einschalten.
 
-**Die Administration wird dadurch verlangsamt.** Stündliche Werte erzeugen viele Datenpunkte. Reduzieren Sie diese auf einen Tag oder deaktivieren Sie sie im _Daten-_ Tab.
+**Der Admin wird langsam.**
+Stundenwerte erzeugen viele Datenpunkte. Im Reiter *Daten* auf einen Tag reduzieren oder ausschalten. Der Adapter löscht dann die nicht mehr benötigten Datenpunkte.
 
-Weitere Fragen: [ioBroker-Forum](https://forum.iobroker.net/topic/85314) oder [GitHub-Issues](https://github.com/Schimi1983/ioBroker.meteonomiqs/issues) .
+Weitere Fragen: [ioBroker-Forum](https://forum.iobroker.net/topic/85314) oder [GitHub-Issues](https://github.com/Schimi1983/ioBroker.meteonomiqs/issues).
 
----
-
-<details>
-<summary><b>For advanced users</b></summary>
-
-### Alle Datenpunkte
-
-```
-meteonomiqs.0
-├── info                      connection, status, last_sync, requests_month, requests_left,
-│                             force_update (button: fetch now), reset_counter (button)
-├── current                   the hour in progress (copied from day_N.hourly.HH every hour)
-├── day_0 … day_N             daily values, warn_*, wind_bft, …
-│   ├── astro                 sun and moon
-│   ├── spaces                morning, afternoon, evening, night
-│   └── hourly                00 … 23
-├── forecast_json
-└── hourly_json
-```
-
-- `day_N.spaces.night` ist die Nacht _nach_ diesem Tag.
-- Die API kennzeichnet starken Wind im Symbol (`d_w_60.svg`) unabhängig von den offiziellen Warnungen; `wind_significant` zeigt an, wann dies der Fall ist.
-- `day_0` Es verfügt über die offiziellen Wettervorhersagefunktionen und wird vom ioBroker-Typendetektor als Wettervorhersage erkannt. Fügen Sie es einem Raum oder einer Funktion im Reiter _„Enums“_ hinzu, um es in Material, IoT oder Geräten zu verwenden.
-- `info.force_update` Die Daten werden sofort abgerufen, wobei die Mindestlücke und die Prioritäten ignoriert werden; es gilt lediglich das monatliche Limit.
-
-### So funktioniert das monatliche Limit
-
-Drei Abrufe pro Tag ergeben 93 Anrufe in einem 31-tägigen Monat. Ein Abruf mit Priorität N wird nur ausgeführt, solange die verbleibenden Anrufe die N Anrufe pro Tag bis zum Monatsende abdecken. Bei Engpässen wird zuerst der abendliche Abruf gestoppt, dann der mittägliche; Priorität 1 wird nur noch jeden zweiten Tag ausgeführt, anstatt ganz zu stoppen.
-
-| Ausgangspunkt                | Anrufe verwendet | 01:10 | 11:40 | 18:40 |
-| ---------------------------- | ---------------- | ----- | ----- | ----- |
-| Normaler Monat               | 93 / 100         | 31    | 31    | 31    |
-| 20 Anrufe bereits verbraucht | 98 / 100         | 31    | 31    | 16    |
-| 40 Anrufe bereits verbraucht | 99 / 100         | 31    | 28    | 0     |
-| 70 Anrufe bereits verbraucht | 100 / 100        | 30    | 0     | 0     |
-
-Der Zähler ist eine vom Adapter gespeicherte Schätzung; die API meldet die verbleibenden Aufrufe nicht. Er beginnt wieder bei 0, wenn die Instanz neu erstellt wird.
-
-### Zeitplan
-
-Jede Installation verschiebt alle Abrufzeiten um dieselben wenigen Minuten (bis zu 15, abgeleitet von der Installations-ID), sodass nicht alle Installationen die API in derselben Minute aufrufen. Die aktuellen Abrufzeiten werden beim Start protokolliert. Der minimale Abstand muss kleiner sein als der kürzeste Abstand zwischen zwei Abrufzeiten; der Adapter prüft dies beim Start.
-
-### Entwicklung
-
-```bash
-npm install
-npm run build
-npm run lint
-npm test
-```
-
-</details>
+Technische Details (alle Datenpunkte, wie das Monatslimit arbeitet) stehen in der [englischen README](https://github.com/Schimi1983/ioBroker.meteonomiqs/blob/main/README.md) unter „For advanced users“.
 
 ---
-
-Wetterdaten © [wetter.com GmbH / Meteonomiqs](https://www.meteonomiqs.com) . Dieser Adapter steht in keiner Verbindung zu wetter.com.
 
 ## Unterstützung
 
-Der Adapter ist und bleibt kostenlos. Wenn er Ihnen nützlich ist und Sie sich bedanken möchten, können Sie die Entwicklung unterstützen:
+Der Adapter ist kostenlos und bleibt es. Wenn er dir nützt und du Danke sagen möchtest, kannst du die Entwicklung unterstützen:
 
-Fehlerberichte und Ideen in den [Issues](https://github.com/Schimi1983/ioBroker.meteonomiqs/issues) sind genauso hilfreich.
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Schimi1983)
+[![PayPal](https://img.shields.io/badge/PayPal-Spenden-00457C?logo=paypal&logoColor=white)](https://paypal.me/Schimi1983)
+
+Fehlermeldungen und Ideen in den [Issues](https://github.com/Schimi1983/ioBroker.meteonomiqs/issues) helfen genauso.
+
+---
+
+Wetterdaten © [wetter.com GmbH / Meteonomiqs](https://www.meteonomiqs.com). Dieser Adapter steht in keiner Verbindung zu wetter.com.
 
 ## Changelog
 
@@ -210,6 +167,16 @@ Fehlerberichte und Ideen in den [Issues](https://github.com/Schimi1983/ioBroker.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.0 (2026-12-24)
+
+- (Schimi1983) The adapter can no longer be installed directly from GitHub, only from the ioBroker repository or npm; updates in the admin work as before
+- (Schimi1983) Data points of groups that are switched off in the settings are now deleted instead of keeping their last values: hourly values (also those of days above "Hourly values for … days"), day sections, the folder `astro`, the folder `current` and the JSON forecast. If you still use them in scripts, visualizations or a recording, switch the group on in the *Data* tab before the update
+- (Schimi1983) The instance is no longer shown as connected after a start with a missing or rejected API key or without network. If the server of wetter.com does not deliver a forecast for more than a day, the instance is shown as disconnected
+- (Schimi1983) "Retries on error" also work without a monthly limit, right after the installation and at the start of a new month
+- (Schimi1983) `info.requests_left` is updated at the start of a new month, after the counter was reset and when the server reports that the calls are used up
+- (Schimi1983) No more hourly warning about the folder `current` when the hourly values are switched off
+- (Schimi1983) Hours that the forecast no longer contains are marked with `valid` = false after a restart as well
+
 ### 0.2.11 (2026-10-30)
 
 - State roles follow the ioBroker role catalogue more closely. The day values carry the official forecast roles (`value.temperature.max.forecast.0` for today, `.forecast.1` for tomorrow, …), so the ioBroker type detector recognises `day_0` as a weather forecast (Material, iot, devices). In `current` the felt temperature is now recognised as well
@@ -232,10 +199,6 @@ Fehlerberichte und Ideen in den [Issues](https://github.com/Schimi1983/ioBroker.
 
 - New state `wind_bft` in the day, day-section and hourly values, and with that in `current`: the wind force on the Beaufort scale (0-12), derived from the average wind speed. Handy for scripts that react to wind strength without converting km/h themselves, e.g. retracting an awning from force 6
 - Objects deleted in the object browser while the adapter is running are created again on the next fetch. Until now they only came back after a restart of the instance, and every write in between was logged as "has no existing object"
-
-### 0.2.7 (2026-09-06)
-
-- Raised the required `@iobroker/adapter-core` to `^3.4.3` (`[W0034]`) and the release-script license plugin to `^5.2.2` (`[S0064]`). Both caret ranges already resolved to those versions; only the declared minimums lagged behind, so nothing changes at runtime
 
 ## License
 

@@ -63,7 +63,7 @@ Jedes Gerät erscheint als `androidtv.0.<Name>`:
 | Was läuft gerade? | `media.title`, `media.state`, `media.position` (nicht bei *Standard*) |
 | Verbunden? | `info.connected`, lesbarer Status in `info.status` |
 
-Diese Datenpunkte nutzt du in Skripten, Blockly, Szenen oder Visualisierungen wie jeden anderen.
+Diese Datenpunkte nutzt du in Skripten, Blockly, Szenen oder Visualisierungen wie jeden anderen. Der Adapter bestätigt deine Befehle: `power` und `muted` zeigen danach den tatsächlichen Zustand des Geräts und springen zurück, wenn es nicht reagiert hat. Warum ein Befehl fehlgeschlagen ist, steht im Log.
 
 ### Reiter Geräte
 
@@ -90,6 +90,7 @@ App-Kennungen funktionieren beim Fire TV und mit dem Gerätetyp *mit Titel und P
 - **„Ausschalten“ im Menü des Geräts** fährt es ganz herunter – dann schaltet es nur noch die eigene Fernbedienung ein.
 - **Die SHIELD schaltet sich nach dem Ausschalten wieder ein**: Der Fernseher weckt sie per HDMI-CEC, solange er ihren Eingang zeigt. Vorher auf einen anderen Eingang umschalten oder den Fernseher ausschalten. Mit ADB erkennt der Adapter das und zeigt `power` richtig an.
 - **Der Fernseher zeigt ständig „Tastatur auf Mobilgerät verwenden“**: in den Geräte-Einstellungen (Zahnrad auf der Karte) *Aktuelle App & Texteingabe* abwählen.
+- **`currentApp` ist leer, obwohl eine App läuft**: Seit Version 7.1 meldet Googles System-App *Android TV Remote Service* bei vielen Geräten die laufende App nicht mehr. Den Gerätetyp *mit Titel und Play/Pause (ADB nötig)* wählen – dann liest der Adapter die App über ADB.
 - **Lautstärke zeigt nichts an**: Die Lautstärke regelt der Fernseher / AV-Receiver (HDMI-CEC); die Lautstärke-Tasten funktionieren trotzdem.
 - **Kein Titel bei Netflix oder Prime Video** (Prime Video zeigt nur „PrimeVideo“): Diese Apps geben den Titel nicht an Android weiter; Play/Pause und Position funktionieren. YouTube zeigt Titel und Kanal.
 - **Eine Taste tut nichts** (z. B. Farbtasten, HDMI-Eingänge): Nicht jedes Gerät kennt jede Taste – das hängt vom Hersteller ab.
@@ -111,6 +112,24 @@ Fehlermeldungen und Ideen in den [Issues](https://github.com/Schimi1983/ioBroker
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.5.1 (2026-12-26)
+
+- (Schimi1983) `sendText`: the text is now addressed to the focused input field; some devices, e.g. the NVIDIA SHIELD, dropped it without an error
+- (Schimi1983) `currentApp` no longer shows the remote service (`com.google.android.tv.remote.service`) instead of the running app; it stays empty if the device does not tell the app
+- (Schimi1983) Device type "with title and play/pause (ADB required)": a changed app is shown right away again, and the title and `play` no longer come back after switching off
+- (Schimi1983) If "Current app & text input" is switched off, `currentApp` no longer keeps the last app
+- (Schimi1983) Keys, app links or text input that the TV did not offer once work again after reconnecting, without restarting the instance
+
+### 0.5.0 (2026-12-24)
+
+- (Schimi1983) The adapter can no longer be installed directly from GitHub, only from the ioBroker repository or npm; updates in the admin work as before
+- (Schimi1983) Commands that could not be carried out (device off, disabled, no reaction) are confirmed: `power` and `muted` then show the real state of the device
+- (Schimi1983) Switching on or muting twice in quick succession no longer switches the device off or unmutes it again; "off" shortly after "on" now works while the TV is still starting
+- (Schimi1983) `muted = false` no longer mutes a device that has not reported its mute state yet
+- (Schimi1983) Device type "with title and play/pause": `power` is also correct while only the ADB connection works
+- (Schimi1983) "Connected" is no longer shown after "Reconnect" if the device cannot be reached
+- (Schimi1983) App favorites with the same name or a name without Latin letters also get a button
+
 ### 0.4.1 (2026-12-22)
 
 - (Schimi) Playback info (title, play/pause) works with newer Android versions again (#22)
@@ -135,18 +154,6 @@ Fehlermeldungen und Ideen in den [Issues](https://github.com/Schimi1983/ioBroker
 - (Schimi) `power` stays correct when the TV wakes the device again via HDMI-CEC right after switching it off (short check via ADB)
 - (Schimi) Clearer device type names in the settings ("standard", "with title and play/pause (ADB required)", "Amazon Fire TV") with a short explanation
 - (Schimi) Documentation rewritten: shorter, requirements, tips for Wake-on-LAN, HDMI-CEC and Prime Video; German guide linked in the adapter information
-
-### 0.2.3 (2026-11-12)
-
-- (Schimi) Device and app IDs are now unique regardless of upper/lower case
-- (Schimi) Reconnect interval, playback update interval and ADB port are checked in the adapter, not only in the settings page
-- (Schimi) README: links to the supported products
-- (Schimi) Pairing and connection status texts in all 11 languages (was English/German only)
-- (Schimi) The object for the internal files is now created from io-package.json
-
-### 0.2.2 (2026-10-31)
-
-- (Schimi) Object names translated into all 11 languages
 
 Older changes: CHANGELOG_OLD.md
 

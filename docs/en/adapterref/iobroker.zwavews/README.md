@@ -17,6 +17,12 @@
 
 The `zwavews` adapter connects a [`zwave-js-ui`](https://zwave-js.github.io/zwave-js-ui/#/) to ioBroker and creates corresponding data points for devices, values, and statuses. This allows Z-Wave devices to be conveniently used in visualizations, logic, and automations.
 
+The adapter runs [ioBroker.type-detector](https://github.com/ioBroker/ioBroker.type-detector) on supported value states separately for each Z-Wave endpoint. Detected types are stored on the device object in `native.typeDetector`, with endpoint-specific results in `native.typeDetectorEndpoints`. `native.commandClasses` lists command classes represented by node values without storing those values. Detection is refreshed after node initialization and value-add, value-remove or metadata events. Its status is recorded in `native.typeDetectorStatus`: `ok`, `no-values`, `stale` (incomplete or conflicting information), `read-error`, or `error`. Stale or failed results must not be assumed current.
+
+Existing state roles are not changed by detection; a known role can be inferred temporarily for detection when a state has the generic `state` role. New states receive roles derived from the available metadata. A previously created `button.stop.blind` role on a `restorePrevious` value is incorrect and is logged as a warning, but is not changed automatically. Classification is heuristic: in particular, shutter direction and level scaling require device-specific verification.
+
+New value states are writable only when the device metadata permits it; an explicitly read-only value supported by type detection also corrects an existing matching state's write permission without changing its role. Metadata arriving after an incomplete value event fills the initial state properties only if they have not been edited. Conflicting stored metadata is retained and marks detection as stale.
+
 ### Features
 * **Real-time communication**: Instantly receives updates of device values and statuses via WebSocket.
 * **Auto-Discovery**: Automatically creates and updates the device and state structure in ioBroker from the `zwave-js-ui` nodes.
@@ -38,7 +44,55 @@ Activate WS Server Settings in `zwave-js-ui` we use the Home Assistant Settings 
 
 <img width="1887" height="479" alt="grafik" src="https://github.com/user-attachments/assets/6ed8cf36-2d91-435f-91d7-86e430bb0c6c" />
 
+## Inclusion of new devices
+
+1. Choose the security in `info.inclusion_security` (optional). The choice applies to one inclusion and then goes back to `default`. An unknown value, or a change while an inclusion is open, is not accepted: the previous choice is written back.
+
+| Value | Strategy |
+| --- | --- |
+| `default` | S2 if the device supports it, S0 only for devices that need it (e.g. door locks), otherwise unencrypted |
+| `s2` | S2 if the device supports it, otherwise unencrypted (a device without S2 is not included with S0) |
+| `s0` | S0 if the device supports it, also for a device with S2, otherwise unencrypted |
+| `insecure` | unencrypted |
+
+2. Set `info.inclusion` to `true` and put the device into inclusion mode.
+3. If the device asks for its PIN, write the first 5 digits of its DSK to `info.inclusion_pin`.
+
+`info.inclusion_message` tells what happens in plain text. `info.inclusion_state` has the same as JSON with fixed values for scripts and user interfaces:
+
+| Field | Values |
+| --- | --- |
+| `v` | version of this format: 1 |
+| `step` | `idle`, `open` (devices can join), `securing` (a device was found, keys are exchanged), `pin` (Z-Wave JS waits for the PIN). The next inclusion can start at `idle`, also while a device is still being interviewed |
+| `security` | choice of the current or last inclusion |
+| `endsAt` | end of the open inclusion (ms), 0 = no countdown (`open` with 0: opened outside this adapter, or left open by a lost connection and being closed) |
+| `dsk` | at `pin`: the DSK without its first 5 digits |
+| `end` | how the last start or inclusion ended: `none` (still running, or a device was found), `stopped`, `timeout`, `aborted`, `failed`, `refused`, `disconnected` |
+| `endReason` | with `refused`: `busy`, `sending_off` (`info.sendMessageAllowed`), `not_connected`, `error` |
+| `devices` | the last 10 devices, newest first |
+
+| Field of a device | Values |
+| --- | --- |
+| `node`, `id` | node number and object id, e.g. 12 and `nodeID_012` |
+| `step` | `found`, `secured` (joined), `reading` (interview), `ready` (interview done, objects created), `failed`. If the last interview attempt fails while the adapter is not connected, the device stays at `reading` until Z-Wave JS interviews it again |
+| `chosen` | the choice it was included with (`default` if it is not known, e.g. included by another controller) |
+| `security` | `s2_access`, `s2_auth`, `s2_unauth`, `s0`, `none`, empty = not known yet |
+| `securityError` | empty, or why the key exchange failed: `cancelled`, `no_keys`, `no_callbacks`, `timeout`, `wrong_parameters`, `device_cancelled`, `wrong_pin`, `wrong_level`, `s0_downgrade`, `unknown` |
+| `error` | at `failed`: `not_secured` (Z-Wave JS does not interview a device after a failed S2 key exchange: exclude it and include it again), `not_reachable`, `attempts` (all interview attempts failed), `disconnected` |
+| `foundAt`, `joinedAt`, `doneAt` | time in ms, 0 = not yet |
+
 ## Changelog
+### 2.0.1 (2026-12-26)
+* (DutchmanNL) add a security choice for the next inclusion (`info.inclusion_security`: default, S2, S0, unencrypted) and the state of the inclusion and its devices as JSON with fixed values (`info.inclusion_state`)
+
+### 2.0.0 (2026-12-25)
+* (arteck) add typeDetector functions
+
+### 1.2.1 (2026-12-23)
+* (DutchmanNL) add inclusion of new devices: switch `info.inclusion` (open for 240 seconds, then closes itself; a refused stop is repeated; one the adapter opened is closed at once if it is still open after a lost connection or an adapter restart, end time in `info.inclusion_deadline`), countdown `info.inclusion_timeout`, messages `info.inclusion_message` (opened, closed, security classes, PIN, device joined, interview), S2 PIN via `info.inclusion_pin` (cleared at adapter start); security classes and PIN are answered only for an inclusion the adapter opened
+* (DutchmanNL) fix "node added", "grant security classes" and "validate dsk and enter pin" events (read the fields Z-Wave JS sends); create `info.inclusion_status` and `info.exclusion_status`
+* (DutchmanNL) fix: a reconnect to Z-Wave JS no longer fakes key presses or scene events: stateless values (metadata `stateful: false`: Central Scene keys, Scene Activation, the Basic and Multilevel Switch event) are created but no longer written with their fallback (0 = KeyPressed, scene 1); only a value notification writes them
+
 ### 1.2.0 (2026-11-15)
 * (arteck) fix https://github.com/arteck/ioBroker.zwavews/issues/123
 * (arteck) fix eventData
@@ -47,17 +101,6 @@ Activate WS Server Settings in `zwave-js-ui` we use the Home Assistant Settings 
 * (arteck) fix reconnect ws
 * (arteck) add re-interview button
 * (arteck) fix admin
-
-### 1.0.4 (2026-07-23)
-* (arteck) reconnect optimization
-* (arteck) notification handling
-* (arteck) fix energy values
-
-### 1.0.3 (2026-07-15)
-* (arteck) fix thermostat set point
-
-### 1.0.2 (2026-07-15)
-* (arteck) fix notification messages (check you scripts)
 
 ## License
 

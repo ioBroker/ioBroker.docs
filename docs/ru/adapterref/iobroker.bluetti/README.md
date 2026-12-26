@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.bluetti/README.md
 title: ioBroker.bluetti
-hash: vKSSH7AP1ok9cWrz/nXjw3Vd43QvRdCdvLWYcH2WGOs=
+hash: hAt5q46Vzwj830n32K5POQPPaMVftkuc8saswfMiI4o=
 ---
 ![NPM-версия](https://img.shields.io/npm/v/iobroker.bluetti.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.bluetti.svg)
@@ -28,7 +28,7 @@ hash: vKSSH7AP1ok9cWrz/nXjw3Vd43QvRdCdvLWYcH2WGOs=
 
 Перенесите данные с вашей электростанции BLUETTI в режиме реального времени в ioBroker: состояние заряда, входное напряжение от солнечных панелей/сети и выходная мощность переменного/постоянного тока, а также индикаторы подключения и состояния для автоматизации в стиле ИБП. Аутентификация использует тот же облачный вход BLUETTI, что и официальная интеграция с Home Assistant — никаких паролей от приложений, никакого сбора данных.
 
-> **Статус:** работает и проверено от начала до конца на реальном аккаунте BLUETTI (Elite 30 V2) на js-controller 7.0.7. Пока не опубликовано в репозиториях ioBroker. Основная телеметрия стабильна; более подробная телеметрия для каждой модели все еще проверяется на реальных данных.
+> **Статус:** работает и проверен от начала до конца на реальном аккаунте BLUETTI (Elite 30 V2) с js-controller 7.0.7. Доступен в **beta**-репозитории ioBroker (ранее назывался **latest**). Основная телеметрия стабильна; более подробная телеметрия для отдельных моделей ещё проверяется на реальных данных.
 
 ## ✨ Особенности
 
@@ -48,13 +48,13 @@ hash: vKSSH7AP1ok9cWrz/nXjw3Vd43QvRdCdvLWYcH2WGOs=
 
 ## 📦 Требования
 
-- ioBroker с **js-controller ≥ 6.0.11** и **admin ≥ 7.6.20**
+- ioBroker с **js-controller ≥ 6.0.11** и **admin ≥ 7.8.23**
 - Учетная запись BLUETTI, привязанная к вашему устройству в приложении BLUETTI.
 - Устройство подключено к облаку BLUETTI (в режиме онлайн через приложение).
 
 ## 🚀 Установка и настройка
 
-> Адаптер пока отсутствует в репозитории ioBroker. После его принятия вы сможете установить его непосредственно из административного интерфейса ioBroker ( **Адаптер** → найдите "bluetti").
+> Адаптер доступен в **beta**-репозитории ioBroker (ранее назывался **latest**). Если на вкладке **Адаптеры** в Admin не отображается "bluetti", откройте системные настройки, включите **beta** на вкладке **Репозитории** и обновите список адаптеров. Эта настройка применяется ко всем адаптерам.
 
 1. Установите адаптер и создайте `bluetti.0` пример.
 2. Откройте конфигурацию экземпляра в административной панели ioBroker.
@@ -112,18 +112,18 @@ hash: vKSSH7AP1ok9cWrz/nXjw3Vd43QvRdCdvLWYcH2WGOs=
 
 ### `health`
 
-| Состояние                    | Тип       | Описание                                                       |
-| ---------------------------- | --------- | -------------------------------------------------------------- |
-| `health.outageSuspected`     | `boolean` | Консервативный триггер подозрения на отключение электроэнергии |
-| `health.consecutiveFailures` | `number`  | Последовательные сбои при проведении опросов                   |
-| `health.authFailed`          | `boolean` | Была ли последняя ошибка связана с проблемой аутентификации?   |
+| Состояние                    | Тип       | Описание                                                                                                  |
+| ---------------------------- | --------- | --------------------------------------------------------------------------------------------------------- |
+| `health.outageSuspected`     | `boolean` | Консервативный триггер подозрения на отключение электроэнергии                                            |
+| `health.consecutiveFailures` | `number`  | Последовательные сбои при проведении опросов                                                              |
+| `health.authFailed`          | `boolean` | BLUETTI окончательно отклоняет вход, и вам нужно войти заново; не установлено для кратковременного отказа |
 
 ### `status`
 
-| Состояние           | Тип      | Описание                                    |
-| ------------------- | -------- | ------------------------------------------- |
-| `status.lastUpdate` | `string` | Отметка времени последнего успешного опроса |
-| `status.lastError`  | `string` | Последнее очищенное сообщение об ошибке     |
+| Состояние           | Тип      | Описание                                                                                                                           |
+| ------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `status.lastUpdate` | `string` | Отметка времени последнего успешного опроса                                                                                        |
+| `status.lastError`  | `string` | Последнее очищенное сообщение об ошибке; пока установлено `health.authFailed`, в настройках адаптера будет предложено войти заново |
 
 ## ⚙️ Конфигурация
 
@@ -156,14 +156,19 @@ hash: vKSSH7AP1ok9cWrz/nXjw3Vd43QvRdCdvLWYcH2WGOs=
 - [Примечания к API BLUETTI Home Assistant](/#/docs/adapterref/iobroker.bluetti/docs/research/bluetti-ha-api-notes.md) — результаты проверки исходного кода, включая OAuth, токены, устройства и телеметрию.
 - [Процесс аутентификации, выбора токена и устройства](/#/docs/adapterref/iobroker.bluetti/docs/auth-flow.md) — архитектура OAuth/токен/устройство, с указанием текущего состояния реализации вверху.
 
-> До тех пор, пока адаптер не будет опубликован и помечен тегами, `npm run test:repo` Сообщается об ожидаемых результатах предварительного тестирования (пакет отсутствует в npm, релиз не помечен тегом, адаптер еще не добавлен в репозиторий ioBroker).
-
 ## Changelog
 
 <!-- markdownlint-disable-next-line MD024 -->
-### **WORK IN PROGRESS**
+### 1.1.2 (2026-12-24)
+- Fixed false authentication failures: BLUETTI sometimes rejects a valid login for a short time. After refreshing the token, the adapter now waits 5 and then 15 seconds and asks again with the same token.
+- `health.authFailed` is now only set when the login is really invalid: BLUETTI rejects the token refresh, or at least three polls in a row are rejected over 30 minutes or more. `status.lastError` then asks you to log in again in the adapter settings. An unreachable cloud is still reported as an outage.
+- Rejected requests are now logged at info level, without any login data.
+
+<!-- markdownlint-disable-next-line MD024 -->
+### 1.1.1 (2026-12-23)
 - Added `device.unreachable` (role `indicator.maintenance.unreach`), always the inverse of `device.online`, so typedetector-based visualisations and iot detect an unreachable station. `device.online` is unchanged (#202).
 - Fixed a single glitched poll writing 0 across all telemetry (soc, gridInput, acOutput, dischargeRemaining): BLUETTI occasionally answers an otherwise successful poll with the device marked offline and/or an empty stateList, which the adapter wrote through as zeros, so the history showed a phantom empty battery and any soc/gridInput alarm would fire. Such a non-authoritative snapshot now holds the last-known values and flags `health.socStale`/`health.telemetryFresh` instead of overwriting them, and the held poll is logged as a warning (#185).
+- Version 1.1.0 was tagged but never published to npm; its changes are part of 1.1.1.
 
 <!-- markdownlint-disable-next-line MD024 -->
 ### 1.0.2 (2026-09-29)

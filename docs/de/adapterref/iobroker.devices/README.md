@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.devices/README.md
 title: ioBroker.devices
-hash: ohPrWv4Ext54q1E+KC00aaIn/N6+crTZ7OUKQQ/TzzU=
+hash: RcveXzok+NQI4MTc+TIhn7bcAuid+1Vx8Z6QfTKn1/o=
 ---
 ![Logo](../../../en/adapterref/iobroker.devices/admin/devices.svg)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/devices-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.devices.svg)
-![Testen und Release](https://github.com/ioBroker/iobroker.devices/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/ioBroker/iobroker.devices/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/devices/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.devices.svg)
 
@@ -41,7 +41,7 @@ Es kapselt beliebige Sammlungen von Zuständen in ioBroker (physisch **oder** vi
 
 Das Ergebnis wird von Dashboards (Material UI, VIS‑2), Sprachassistenten (Alexa/Google), dem Matter-Adapter, dem **IoT/Cloud** -Adapter und Skripten genutzt und bietet Ihnen so eine übersichtliche, zukunftssichere Objektstruktur.
 
-**Hinweis:** Der Adapter fragt die Hardware **nicht** ab. Er läuft als reine Tab-Webinstanz → keine CPU-/RAM-Belastung.
+**Hinweis:** Der Adapter fragt die Hardware **nicht** ab.
 
 ### Zweck
 
@@ -130,6 +130,44 @@ Gerät löschen: Klicken Sie auf das Papierkorbsymbol, um ein virtuelles Gerät 
 
 Geräte organisieren: Verwenden Sie Kategorien, um Geräte zu gruppieren (z. B. „Beleuchtung“, „Heizung“), um die Verwaltung in Visualisierungen zu vereinfachen.
 
+### Sensoren mit Ersatzquellen
+
+Fällt ein Sensor aus, zeigt alles, was ihn liest, einen alten Wert oder gar keinen, auch wenn ein zweiter Sensor im selben Raum funktioniert. Die Schaltfläche "Sensoren mit Ersatzquellen" in der Werkzeugleiste erstellt einen schreibgeschützten Wert mit mehreren vergleichbaren Sensoren als Quellen: Der erste Sensor in der Liste, der funktioniert, liefert den Wert.
+
+Der Wert ist der Datenpunkt `devices.0.fallback.<name>.value`. Verwenden Sie diese ID in Aliasen, Skripten, Visualisierungen und für die Historie. Er trägt den Zeitstempel der Quelle, nicht den Zeitpunkt, zu dem der Wert kopiert wurde.
+
+**Dies ist nur für Messwerte gedacht, nicht für Aktoren, Alarme oder Sicherheitsfunktionen.**
+
+Eine Quelle wird verwendet, wenn
+
+- ihr Objekt existiert und ihre Einheit mit der Einheit der anderen Quellen übereinstimmt (eine Quelle ohne Einheit wird akzeptiert),
+- ihre letzte Meldung eine bestätigte Zahl von guter Qualität ist und nicht älter als das maximale Alter. Maßgeblich ist der Zeitstempel: Ein gleicher Wert, der erneut gemeldet wird, gilt als aktuell, und `0` ist ein Wert. Wählen Sie das maximale Alter länger als das Intervall, in dem der Sensor meldet. Ohne maximales Alter zählen nur die übrigen Regeln,
+- der Wert im gültigen Bereich liegt, sofern es einen gibt,
+- ihre Instanz läuft und verbunden ist (`info.connection`), sofern die Instanz dauerhaft läuft,
+- der Zustand zur Erreichbarkeit des Geräts nicht das Gegenteil aussagt, sofern es einen gibt, z. B. `UNREACH`.
+
+Fällt die aktive Quelle aus, übernimmt die nächste funktionierende Quelle sofort. Eine bessere Quelle übernimmt erst wieder, nachdem sie die Wiederherstellungszeit (standardmäßig 2 Minuten) ohne Unterbrechung funktioniert hat und danach noch einmal gemeldet hat. Ein einzelnes Paket führt also nicht zum Zurückschalten.
+
+Funktioniert keine Quelle, ist der Wert `null` mit der Qualität `0x01`: weder `0` noch der alte Wert.
+
+Die Instanz dieses Adapters übernimmt die Arbeit: Während sie gestoppt ist, bleibt der Wert unverändert, mit seinem alten Zeitstempel.
+
+Neben `value` gibt es diese Datenpunkte:
+
+| Zustand      | Bedeutung                                                                                                                          |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `sourceId`   | ID der aktiven Quelle, leer, wenn keine vorhanden ist                                                                              |
+| `sourceTs`   | Zeitpunkt ihrer letzten Meldung                                                                                                    |
+| `status`     | `ok` - die erste Quelle wird verwendet, `fallback` - eine andere, `unavailable` - keine, `error` - die Einstellungen sind ungültig |
+| `reason`     | Grund, warum die besseren Quellen nicht verwendet werden, z. B. `hm-rpc.0.ABC.1.TEMPERATURE: tooOld`                               |
+| `lastSwitch` | die letzte Änderung als JSON: `ts`, `from`, `to` und `reason`                                                                      |
+
+Die Gründe sind `missing`, `unit`, `notRunning`, `notConnected`, `noValue`, `type` (keine Zahl), `ack` (nicht bestätigt), `quality`, `range`, `tooOld` und `recovering` (funktioniert wieder, aber noch nicht lange genug).
+
+Eine Quelle darf nicht vom Wert selbst abhängen, auch nicht über Aliase oder andere Sensoren mit Ersatzquellen. Wer einen solchen Sensor erstellt, benötigt das Recht, alle Quellen zu lesen. Darf nicht jeder eine Quelle lesen, gilt dieselbe Einschränkung für den Wert und für die Namen der Quellen.
+
+Der Systemzustand von admin meldet einen Sensor, der seit einer Stunde keinen Wert hatte oder seit einem Tag eine Ersatzquelle verwendet, sowie einen Sensor, der innerhalb von 24 Stunden 10-mal seine Quelle gewechselt hat.
+
 ### Webkomponenten anderer Adapter
 
 Adapter können Webkomponenten einbinden (`common.webComponents`, sehen[`@iobroker/web-components`](https://github.com/ioBroker/web-components) Im Bearbeitungsmodus listet „Widget hinzufügen“ sie zusammen mit den Widgets ihres Adapters auf, und eine Komponente wird wie jedes andere Widget zu einer Kachel.
@@ -164,39 +202,45 @@ DIE SOFTWARE WIRD OHNE MÄNGELGEWÄHR UND OHNE JEGLICHE AUSDRÜCKLICHE ODER STIL
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
-* (@GermanBluefox) Widgets: new themes "ioBroker Dark" and "ioBroker Light" in the brand colours: calm surfaces instead of frames; a tile that is on is tinted in the colour of its kind (amber light, teal blinds, orange heating, red open window), its symbol sits on a round plate and its status takes the same colour
-* (@GermanBluefox) Widgets: new size 1×½, one column wide with the symbol on the left and name and status on the right, for switches, lights, sensors, alarms and the other device widgets; on dimmers and color lights a swipe sideways dims
-* (@GermanBluefox) Widgets: the settings dialog of dimmers, color lights, blinds, alarms and images shows the name of the widget instead of "Image settings"
+* (@GermanBluefox) Added `tile.html`: shows a single widget for the mobile apps
+* (@GermanBluefox) Fixed: the channel `info` was missing, which the health check of admin reported
+* (@GermanBluefox) Added sensors with fallback sources: a read-only value that takes the next sensor when the preferred one fails (#782)
+* (@GermanBluefox) Added the device type `presence` (presence sensors, e.g. mmWave radar, and the presence of persons) with its own widget, and the symbol for present persons in the state of a room
+* (@GermanBluefox) Camera widget: privacy, night vision, image, speaker and microphone, status light, recording, pan/tilt/zoom with saved positions and a button to take a picture, for the states of Matter cameras
+* (@GermanBluefox) Media player widget: buttons for power, rewind and fast forward, and the genre. TV widget: rewind and fast forward also with own states
+* (@GermanBluefox) Updated type-detector to 6.4.0
+* (@GermanBluefox) Fixed: renaming a detected device of another adapter deleted its original datapoints. Now only the name is changed, and the dialog does not offer to delete its datapoints anymore
+* (@GermanBluefox) Fixed: saving the properties of a device that is a single state overwrote the role of this state, so the device was not detected anymore
 
-### 4.4.3 (2026-12-11)
-* (@GermanBluefox) Widgets: new widget "Sphere" - a cube in four dimensions, a pearl, a swarm of points or a crystal; the rooms sit on it, every event and every small update runs through it, with color presets or own colors
-* (@GermanBluefox) README: the MIT notice of Aura domu, whose look the Aura themes borrow
-* (@GermanBluefox) Widgets: the dialog "Add widget" was transparent with the Aura themes
-* (@GermanBluefox) Widgets: new sizes that span the whole row, ½, one or two rows high; the Sphere offers them
-
-### 4.4.2 (2026-12-10)
-* (@GermanBluefox) Widgets: new themes "Aura Dark" and "Aura Light" with soft raised tiles, a copper accent and animated tiles
-* (@GermanBluefox) Device Manager: a device whose state is in a room or function on its own is no longer listed twice, which ended in the error "Device ID … is not unique" (#755)
-
-### 4.4.1 (2026-12-06)
-* (@GermanBluefox) Devices directly in `alias.0` (without a folder) are now shown in the GUI
-* (@GermanBluefox) Moving, renaming or copying an "Info" device no longer changes the IDs of its states
-* (@GermanBluefox) Device editor: picking another alias takes its datapoint, and a failed save shows an error instead of loading forever (#748)
-* (@GermanBluefox) Requires admin 7.6.20 or newer
+### 4.4.9 (2026-12-21)
+* (@GermanBluefox) Widgets: on a phone the widgets stand two to a row, so a 2×1 widget (weather, clock, map) fills the whole width; before, phones of 430 to 600 px got three columns and a 2×1 widget only two thirds of the width
+* (@GermanBluefox) Sensor widgets: big value beside the symbol in the 1×1 size of the ioBroker themes
+* (@GermanBluefox) Universal widget: decimal comma, decimal places and colour levels for states of type `mixed`
+* (@GermanBluefox) Universal widget: history of the state in the background
+* (@GermanBluefox) Info widget: values of devices with several values are shown at once
+* (@GermanBluefox) Widgets: sorted or grouped widgets can be deleted again
+* (@GermanBluefox) Added the device type `modeSelect`: the tile shows the mode and lets you choose another one
+* (@GermanBluefox) Slider widget: the choice of a mode opens in the ioBroker themes too
 * (@GermanBluefox) Updated packages
 
-### 4.4.0 (2026-11-13)
-* (@GermanBluefox) Web components: the settings types `selectSendTo` and `autocompleteSendTo` (`@iobroker/web-components` 0.8.0) ask the adapter that brings the component (`<adapter>.0`) when the setting names no `instance`, and not devices itself; also in the forms a component opens as a dialog
-* (@GermanBluefox) Fixed: a setting of type `selectSendTo` no longer spins forever when the instance does not answer - it shows a text field, so the value stays editable (`@iobroker/json-config` 10.1.22)
+### 4.4.8 (2026-12-13)
+* (@GermanBluefox) Widgets: the web components of adapters that list them in the short form of `@iobroker/web-components` (an object with the manifest path in `manifest`, e.g. trips, flow, echarts) are offered as tiles too; up to now the backend passed only plain paths to the page
+* (@GermanBluefox) Widgets: the gauge shows the history of its state in the background of the tile, if the state is recorded; the period (or off) is chosen in the settings of the gauge
 
-### 4.3.2 (2026-11-10)
-* (@GermanBluefox) Nested folders under alias.0 keep their place, name and color in the GUI; only folders on the top level are merged with a room of the same name (issue #739)
-* (@GermanBluefox) New widget "Note (Markdown)" for free text like comments or instructions
-* (@GermanBluefox) Updated packages
-* (@GermanBluefox) Animated icons of `@iobroker/gui-components`: the folder buttons "expand/collapse all" show on hover what they will do, the button "clear filter" has the funnel with the cross, the rows of an opened folder slide out, the widget groups open and close animated, and the notices "not active", "no permission" and "could not be loaded" have their own symbol
-* (@GermanBluefox) The switch to hide the config button in the runtime is back in the settings of the root category; users without the edit right still do not see the button
-* (@GermanBluefox) If the devices cannot be loaded, for example because the user may not call `sendTo`, the page says so instead of loading forever
-* (@GermanBluefox) The list of devices only holds what the logged-in user may read according to the ACLs of the objects (js-controller 7.2.5 or newer). A changed ACL counts at once
+### 4.4.7 (2026-12-12)
+* (@GermanBluefox) Widgets: in the ioBroker themes the logo of the start page ends at the bottom with the letters of the title and keeps a little more distance to it, instead of floating centred between the date and the title
+* (@GermanBluefox) Widgets: blinds in the ioBroker themes show their position as a fill of the 1×1 and 1×½ tiles, as the dimmer shows its brightness, but upright and like the blind itself: the fill comes down from the top as far as the blind is closed, a closed blind fills the whole tile; a curtain fills from both sides to the middle
+
+### 4.4.6 (2026-12-12)
+* (@GermanBluefox) Widgets: the themes "ioBroker Dark" and "ioBroker Light" are at the top of the theme list
+* (@GermanBluefox) Widgets: blinds in the ioBroker themes: the symbol has the size of the other symbols on a round plate again (it was bigger and oval and pushed the position onto the name), and the 1×1 and 1×½ tiles are worked as in the other themes: drag up/down (curtain: sideways) to set the position, tap to open, stop or close
+* (@GermanBluefox) Widgets: the buttons for the background image (upload, camera, browse) keep the width of their text in a narrow settings dialog and wrap to a second line, instead of the text running over the frame
+
+### 4.4.5 (2026-12-12)
+* (@GermanBluefox) Widgets: the texts of the sphere widget no longer grow beyond the tile; a long alarm text such as "Alarm: Wohnzimmer" ends with "…" instead of being cut off
+* (@GermanBluefox) Widgets: rooms get the modern line icons of gui-components that fit their name (sofa for the living room, pot for the kitchen, bed, bath, car, trees and more, also in English, Russian and other languages); in the ioBroker themes each kind of room has its own colour. The dated room icons of the admin give way to them, pictures and emojis picked by the user stay
+* (@GermanBluefox) Fixed the warnings of the repository checker: stray compiled files removed from `packages/dm-widgets/src`, the GUI notification uses an adapter timer, dependabot also watches `src-www` and `packages/dm-widgets`, the license is the last section of the README
+* (@GermanBluefox) Updated dependencies with security fixes (lodash, ws, follow-redirects, node-forge)
 
 ## License
 MIT License

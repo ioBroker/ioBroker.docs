@@ -14,7 +14,7 @@ chapters: {"pages":{"en/adapterref/iobroker.voice/README.md":{"title":{"en":"ioB
 
 [Deutsche Beschreibung](https://github.com/ioBroker/ioBroker.voice/blob/main/docs/de/README.md)
 
-Local, offline voice for ioBroker: speech recognition with [NVIDIA Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) or [NVIDIA Canary 1B v2](https://huggingface.co/nvidia/canary-1b-v2), speech synthesis with [Piper](https://github.com/rhasspy/piper) and a wake word microphone for VIS-2. Everything runs on the CPU of the ioBroker host. No cloud, no GPU and no Docker are needed.
+Local, offline voice for ioBroker: speech recognition with [NVIDIA Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) or [NVIDIA Canary 1B v2](https://huggingface.co/nvidia/canary-1b-v2), speech synthesis with [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) or [Piper](https://github.com/rhasspy/piper) and a wake word microphone for VIS-2. Everything runs on the CPU of the ioBroker host. No cloud, no GPU and no Docker are needed.
 
 Up to version 0.1.x this adapter was called **ai-parakeet**, see [Moving from ai-parakeet](#moving-from-ai-parakeet).
 
@@ -23,7 +23,7 @@ Up to version 0.1.x this adapter was called **ai-parakeet**, see [Moving from ai
 - **sendTo** for scripts, e.g. to transcribe voice messages
 - **Live test** of the microphone in the instance settings, and a **test page** with live recognition in the browser
 - **Correction dictionary** for words the model does not know
-- **Speech synthesis** with Piper, see [Local Piper speech server](#local-piper-speech-server)
+- **Speech synthesis** with Supertonic 3 (31 languages) or Piper, see [Supertonic 3](#supertonic-3) and [Local Piper speech server](#local-piper-speech-server)
 - **Wake word microphone** for VIS-2, which can send the text to smart-text2command or ioBroker.assistant, see [VIS-2 wake word widget](#vis-2-wake-word-widget)
 
 ## Moving from ai-parakeet
@@ -234,13 +234,13 @@ With `assistant` (ioBroker.assistant), each final transcript is sent to `ask` wi
 
 The number of messages kept in browser memory is configurable; the widget does not save the conversation. The selected adapter receives the text and may log it (ioBroker.assistant keeps it in its journal). The processor integration is isolated in `src-webcomponents/src/processors.ts` so further adapter protocols can be added later.
 
-**Speak processor replies** is off by default. Select **Browser voice** or **Piper on adapter** in the widget settings. For browser speech, a gear icon in the running visualization opens the voice menu. It lists that browser's voices with `(local)` or `(remote)` labels. **Automatic (local)** is the default; choosing another browser voice is stored per widget and browser. The VIS-2 editor does not show the gear or start microphone capture. A remote browser voice may send reply text to its provider for synthesis. For Piper, the adapter's configured default voice or a widget override is used. The Piper choices are loaded from the adapter with `selectSendTo`; VIS-2 with `@iobroker/web-components` 0.8 support shows a dropdown, while older hosts fall back to a text field. Speech pauses wake word detection until playback ends; disabling the microphone stops the widget's speech output. Browser autoplay rules may require an initial click before speech can play.
+**Speak processor replies** is off by default. Select **Browser voice** or **Voice of the adapter** in the widget settings. For browser speech, a gear icon in the running visualization opens the voice menu. It lists that browser's voices with `(local)` or `(remote)` labels. **Automatic (local)** is the default; choosing another browser voice is stored per widget and browser. The VIS-2 editor does not show the gear or start microphone capture. A remote browser voice may send reply text to its provider for synthesis. For Piper, the adapter's configured default voice or a widget override is used. The Piper choices are loaded from the adapter with `selectSendTo`; VIS-2 with `@iobroker/web-components` 0.8 support shows a dropdown, while older hosts fall back to a text field. Speech pauses wake word detection until playback ends; disabling the microphone stops the widget's speech output. Browser autoplay rules may require an initial click before speech can play.
 
 ## Local Piper speech server
 
 The adapter exposes a generic `sendTo` API for local speech synthesis. It does not send audio to another adapter itself. The caller can decode the base64 WAV and play it, store it, or hand it to another service. Synthesis uses a Piper command line runtime on the ioBroker host and does not require Python. The first request downloads a checksum-pinned Piper runtime and the selected voice into the adapter data directory. After that, synthesis works without Internet access. The host needs `tar` for the one-time runtime extraction. Windows x64, Linux x64/arm64/armv7, and macOS x64/arm64 have pinned runtime archives; other platforms currently return an explicit error.
 
-The **Speech synthesis (Piper)** adapter tab is the last tab. It offers three standard voices: German Thorsten, German Kerstin, and English Kristin. French Siwis and Spanish CarlFM are additional catalog voices; select one and click **Download selected voice** to fetch it in advance. The selected default voice is also downloaded automatically on first synthesis. All five catalog models are pinned to a tested repository revision and checked with SHA-256. To use another Piper voice, upload a matching `name.onnx` and `name.onnx.json` through **Upload custom Piper voice files**. Both files must use the same base name (letters, digits, dots, underscores or hyphens, starting with a letter or digit); the JSON must contain an eSpeak voice, phoneme mapping and a sample rate from 8 to 48 kHz. Models are limited to 150 MiB and JSON files to 256 KiB. Uploads appear as `custom:name` in `piperVoices` and can be selected in the adapter or widget. Compatibility with the bundled Piper runtime is checked by synthesis; the user is responsible for the model's license.
+The **Speech synthesis** adapter tab is the last tab. It offers three standard voices: German Thorsten, German Kerstin, and English Kristin. French Siwis and Spanish CarlFM are additional catalog voices; select one and click **Download selected voice** to fetch it in advance. The selected default voice is also downloaded automatically on first synthesis. All five catalog models are pinned to a tested repository revision and checked with SHA-256. To use another Piper voice, upload a matching `name.onnx` and `name.onnx.json` through **Upload custom Piper voice files**. Both files must use the same base name (letters, digits, dots, underscores or hyphens, starting with a letter or digit); the JSON must contain an eSpeak voice, phoneme mapping and a sample rate from 8 to 48 kHz. Models are limited to 150 MiB and JSON files to 256 KiB. Uploads appear as `custom:name` in `piperVoices` and can be selected in the adapter or widget. Compatibility with the bundled Piper runtime is checked by synthesis; the user is responsible for the model's license.
 
 ```javascript
 sendTo(
@@ -265,9 +265,36 @@ sendTo(
 );
 ```
 
-`sendTo('voice.0', 'piperVoices', {}, callback)` lists the catalog with `value`, `label`, `description`, `language`, `license`, `standard`, and `installed`. Here `license` names the source dataset license from the model card. `sendTo('voice.0', 'downloadPiperVoice', {voice: 'fr_FR-siwis-low'}, callback)` downloads a catalog voice. A request is limited to 1,000 text characters; at most eight synthesis requests may be queued, and a response is limited to 8 MiB of WAV data. The synthesize command returns `{error: string}` on failure through the usual adapter callback. Piper writes a temporary WAV file in the adapter data directory during synthesis; the adapter removes it after the response or an error.
+`sendTo('voice.0', 'piperVoices', {}, callback)` lists the voices, also those of Supertonic 3, with `value`, `label`, `description`, `language`, `license`, `standard`, and `installed`. Here `license` names the source dataset license from the model card. `sendTo('voice.0', 'downloadPiperVoice', {voice: 'fr_FR-siwis-low'}, callback)` downloads a catalog voice. A request is limited to 1,000 text characters; at most eight synthesis requests may be queued, and a response is limited to 8 MiB of WAV data. The synthesize command returns `{error: string}` on failure through the usual adapter callback. Piper writes a temporary WAV file in the adapter data directory during synthesis; the adapter removes it after the response or an error.
 
 The Piper runtime is downloaded from the [Piper 2023.11.14-2 release](https://github.com/rhasspy/piper/releases/tag/2023.11.14-2). Voice files come from the pinned [Piper voices repository](https://huggingface.co/rhasspy/piper-voices/tree/e9ab671f2a0e50a701b34361136ba3e6a3a9eb0c). The source dataset licenses in the model cards are [Thorsten: CC0](https://huggingface.co/rhasspy/piper-voices/blob/main/de/de_DE/thorsten/low/MODEL_CARD), [Kerstin: CC0](https://huggingface.co/rhasspy/piper-voices/blob/main/de/de_DE/kerstin/low/MODEL_CARD), [Kristin: public domain](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/kristin/medium/MODEL_CARD), [Siwis: CC BY 4.0](https://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/siwis/low/MODEL_CARD), and [CarlFM: public domain](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/carlfm/x_low/MODEL_CARD). These are dataset statements, not blanket licenses for the model or runtime. The runtime includes third-party components such as eSpeak NG with their own licenses; the adapter's MIT license does not replace those terms. Check the individual model card before redistributing a downloaded voice.
+
+## Supertonic 3
+
+[Supertonic 3](https://huggingface.co/Supertone/supertonic-3) of Supertone sounds more natural than Piper. One model has ten voices, `supertonic:F1` to `supertonic:F5` (female) and `supertonic:M1` to `supertonic:M5` (male), and every voice speaks 31 languages, among them German, English, Russian, French, Italian, Spanish, Polish, Dutch, Portuguese and Ukrainian. The audio has 44.1 kHz.
+
+Choose one of the voices as **Default voice** in the tab **Speech synthesis**, or name it in the message. **Try the voice** in this tab speaks a text in the browser with the voice and the steps of the form, also before they are saved, and shows how long the host computed. A message:
+
+```javascript
+sendTo(
+    'voice.0',
+    'synthesize',
+    {
+        text: 'Доброе утро',
+        voice: 'supertonic:F1', // optional; otherwise the configured default
+        language: 'ru', // optional; otherwise the system language of ioBroker
+        steps: 5, // optional, 2 to 16; otherwise the setting "Quality steps of Supertonic"
+        lengthScale: 1, // optional, 0.5 to 2: 2 is half as fast
+    },
+    response => {
+        // the same answer as of Piper
+    },
+);
+```
+
+The model (139 MB) is downloaded once, checked with SHA-256 and stored in `supertonic-3` next to the speech recognition model: at the start of the instance if the default voice is one of Supertonic, otherwise on first use or with **Download selected voice** (`downloadPiperVoice`). While it is being downloaded, `synthesize` answers with an error. The settings for the download, the CPU threads, the memory check and the unloading of an idle model apply to it too. It runs in a process of its own, needs about 450 MB of memory and a fast CPU. On a Raspberry Pi 5 that was busy with other work, 7.7 seconds of speech took 8.4 seconds with 5 steps and 5.9 seconds with 3 steps, a short sentence 2 to 3 seconds; a PC with an Intel i9 needed 0.8 seconds for the same text.
+
+The model has the license [BigScience Open RAIL-M](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE). It allows commercial use, but forbids some uses, and you have to pass these restrictions on to your users: for example imitating a person without consent, medical advice, or publishing generated content without saying that a machine made it. The adapter does not contain the model. It downloads the [INT8 version](https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11) of the author of sherpa-onnx.
 
 The adapter's **Wake word widget** configuration tab selects up to three local ONNX classifiers and their threshold. `io_broker` is the default; `hey_jarvis`, `alexa`, `hey_mycroft`, and `hey_rhasspy` are bundled. Custom `.onnx` classifiers can be uploaded there. They must accept `[1,16,96]` float32 embeddings and emit a score; changing the model label does not train another wake word. The bundled feature and additional wake word models have separate licenses documented in [model provenance](/#/docs/adapterref/iobroker.voice/admin/webcomponents/models/SOURCES.md). The OpenWakeWord release assets are CC BY-NC-SA 4.0, which limits commercial distribution or use without separate rights.
 
@@ -281,6 +308,11 @@ Microphone access requires HTTPS or localhost and browser permission. Automatic 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.0 (2026-12-25)
+
+- (@GermanBluefox) Speech synthesis with Supertonic 3: ten voices that speak 31 languages each and sound more natural than Piper (`synthesize` with `voice: 'supertonic:F1'` and `language`)
+- (@GermanBluefox) The tab "Speech synthesis" of the settings can speak a text in the browser, with the voice and the quality steps of the form
+
 ### 0.2.0 (2026-11-18)
 
 - (@sadam6752-tech) A second speech recognition model, NVIDIA Canary 1B v2 (setting "Speech recognition model"): it is told the language of the speech (`language` of `sendTo`, of the OpenAI API, of `start` of the live test and of `hello` of the WebSocket; ioBroker.assistant sends the language of the wake word), so accented speech stays in its language instead of turning into English or Cyrillic words; about twice the time of Parakeet
@@ -298,17 +330,6 @@ Microphone access requires HTTPS or localhost and browser permission. Automatic 
 
 - (@GermanBluefox) The wake word widget can send recognized text to ioBroker.assistant (`ask`) as an alternative to smart-text2command
 - (@GermanBluefox) Removed the npm workspace, so the release script works again
-
-### 0.1.5 (2026-11-16)
-
-- A "wakeword" widget has been added as a web component capable of communicating with "smart-text2command." It is designed to be extensible for communication with the assistant adapter or other adapters.
-- An ioBroker "wakeword" function with improved detection performance has been integrated.
-- A chat display has been added.
-- Speech synthesis for audio output via the browser has been implemented.
-- An option to select the voice used for speech synthesis has been added.
-- "Piper TTS" has been integrated on the server side; audio data can be requested using the "sendTo" command.
-- Speech synthesis options (browser/server) have been added for clients that do not support native speech synthesis.
-- (GermanBluefox) Removed the prepublishOnly script and added CHANGELOG_OLD.md and the dependabot automerge workflow (#5)
 
 ## License
 

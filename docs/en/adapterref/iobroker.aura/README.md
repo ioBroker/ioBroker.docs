@@ -171,6 +171,35 @@ So the path of any release is: `-nextN` test build → **Latest** (published, on
 
 _Older releases: see CHANGELOG_OLD.md._
 
+### 1.27.4 (2026-12-23)
+- 🌟 **New feature:** Chart - "Total" with a calendar period sums the logged values per day, week, month or year, so a datapoint that stores finished daily values (e.g. the day's yield written at 23:59) shows correct monthly and yearly bars
+- 🌟 **New feature:** Energy flow - own colour per node, used while power flows; the grid gets one for import and one for feed-in
+- 🌟 **New feature:** Energy flow - the standard layout is now called "Power flow"; new layout "Water flow" draws the nodes as pipes with flowing water, flow rates in l/min, l/h or m³/h, a cistern level fills its circle
+
+### 1.27.3 (2026-12-23)
+- 🐛 **Bug fix:** Amortisation - copying a tile together with the tiles that read its settings now links the copies to the copied tile instead of the original
+- 🌟 **New feature:** Status overview - the widget settings now point out datapoints shown twice (as an alias and as the adapter's original), with one click to hide either side ([#1120](https://github.com/hdering/ioBroker.aura/issues/1120))
+- 🐛 **Bug fix:** Widget settings - widgets with a text size of their own (calendar, JSON table, history table, adapter logs, adapter status, weather, feed ticker) no longer show a second "Font size (px)" that did the same; the mirror no longer offers one, it takes the size of the widget it shows ([#1130](https://github.com/hdering/ioBroker.aura/issues/1130))
+- 🐛 **Bug fix:** Payback - widget settings no longer show the electricity price as missing when it comes from a datapoint ([#1093](https://github.com/hdering/ioBroker.aura/issues/1093))
+
+### 1.27.2 (2026-12-22)
+- 🐛 **Bug fix:** Settings - widgets with their own "Look" section no longer show it twice; the text size field now sits at the end of that section ([#1128](https://github.com/hdering/ioBroker.aura/issues/1128))
+
+### 1.27.1 (2026-12-22)
+- 🐛 **Bug fix:** Popups - the auto-close time no longer starts over whenever the widget that opened the popup gets a new value, so a popup of a frequently updated widget now closes on time
+- 🐛 **Bug fix:** Dynamic list - with "Remove entries no longer found" the last entry is now removed as well once nothing matches any more; it used to stay in the list as a row with raw placeholders
+- 🌟 **New feature:** eCharts - a chart on a hidden tab or section no longer keeps running in the background: its frame is unloaded and the chart reloads when you return; the new option "Keep alive (no reload)" keeps it loaded as before
+- 🐛 **Bug fix:** Page assistant - the cameras template now finds eufy cameras of the eusec adapter (live stream, wake-up, battery) and the cameras configured in the cameras adapter; it used to find no camera at all ([#1089](https://github.com/hdering/ioBroker.aura/issues/1089))
+- 🌟 **New feature:** Status overview - layout "Columns": the per-category counts ("5 lights on", "2 open") and the "All off" button (new header item kind "Button") are now ordinary header items you can move, restyle or delete in the header editor; they are added once when you choose the layout. The other layouts can show the counts as header items too
+- 🌟 **New feature:** Status overview - layout "Columns": optional confirmation before switching lights off (single light and "All off"), like on other widgets
+- 🐛 **Bug fix:** Status overview - layout "Columns" and "Big figure": the separate "Icon in front of the title" switch is gone; the icon follows the header settings (icon, size, on/off)
+- 🐛 **Bug fix:** Header items - a widget whose header item only appears later (e.g. by a condition) no longer reloads its content when the item shows up
+- 🌟 **New feature:** Header editor - the header items are now grouped by their place (row 1/2, left/centre/right) as compact cards that open for editing, with a colour per kind (datapoint, widget value, text, click action, button) that also marks them in the place overview; the arrows order the items within their place
+- 🌟 **New feature:** Widgets - new setting "Text size (px)" in the "Look" section at the bottom of the widget settings: sets the normal text size of a single widget, all its other texts (title, values, rows) follow in proportion, on top of the layout's font size; controls keep their size
+- 🌟 **New feature:** Payback - own font size in px for every element it shows (percentage, amount, total, date, detail rows, labels); the elements the current layout does not draw are greyed out, and in the dial layout the texts keep their size however large the widget is
+- 🐛 **Bug fix:** Overview - timers created in the Schaltzentrale (automation widget) are no longer listed as orphaned datapoints, and "Clean up" no longer deletes their schedules ([#1127](https://github.com/hdering/ioBroker.aura/issues/1127))
+- 🌟 **New feature:** Payback - in the editor the tile that holds the details is marked as "Data source for N tiles" and every tile reading from it says "Data from: …"; the whole set shares one frame colour (solid for the source, dashed for the others), and a tile whose source is gone is flagged
+
 ### 1.27.0 (2026-12-22)
 - 🌟 **New feature:** Timer - daily period from a time or sun event to a time or sun event, e.g. sunset to sunrise; a period that follows its condition can keep the target on for an off delay (light on motion at night) ([#1117](https://github.com/hdering/ioBroker.aura/issues/1117))
 - 🌟 **New feature:** Chart (advanced) - energy bars from a power value: with the consumption aggregation a series can read a datapoint in W and shows kWh per hour, day, week or month; works in formula series too, e.g. battery efficiency per month ([#1093](https://github.com/hdering/ioBroker.aura/issues/1093))
@@ -292,22 +321,6 @@ _Older releases: see CHANGELOG_OLD.md._
 
 ### 1.22.5 (2026-12-12)
 - 🐛 **Bug fix:** Door lock - a lock widget that already has its datapoint (e.g. an HmIP-DLD) is detected when its editor opens, instead of staying on the default preset that neither shows the state nor locks ([#1092](https://github.com/hdering/ioBroker.aura/issues/1092))
-
-### 1.22.4 (2026-12-12)
-- 🌟 **New feature:** Door lock - new layout "Large" with a big state symbol in the middle; buttons can highlight the possible actions instead of the current state, and "Open" can get its own fixed colour ([#1092](https://github.com/hdering/ioBroker.aura/issues/1092))
-
-### 1.22.3 (2026-12-12)
-- 🐛 **Bug fix:** Editor - "Add device" assistant: classic Homematic dimmers (HM-LC-Dim1T) come out as one dimmer instead of three, and the HmIP-DLD door lock is recognised as a lock ([#1098](https://github.com/hdering/ioBroker.aura/issues/1098))
-- 🐛 **Bug fix:** A new ioBroker or a re-created Aura instance on the same address no longer shows (and saves) the dashboard of the previous installation that the browser still had cached ([#1099](https://github.com/hdering/ioBroker.aura/issues/1099))
-- 🌟 **New feature:** Editor - "Add device" assistant: several devices can be inserted at once - tick them in the list (or "Select all shown" with a room, function or search filter), each comes with its suggested widgets, or with the choice made for it when it was opened ([#1098](https://github.com/hdering/ioBroker.aura/issues/1098))
-- 🌟 **New feature:** Editor - "Add device" assistant: "Suggestion wrong?" prepares a feedback text for issue to copy - adapter, model, channel types, roles and the current choice, without serial numbers or names; nothing is sent ([#1098](https://github.com/hdering/ioBroker.aura/issues/1098))
-
-### 1.22.2 (2026-12-11)
-- 🐛 **Bug fix:** Editor - "Add device" assistant: a Shelly relay with an add-on temperature/humidity sensor is one switch with both values in its header (was a climate tile with the switch in its status row); device profiles now refine single models - the Shelly add-on readings are ticked only when the sensor reports a current value, and the device's own temperature is left out ([#1098](https://github.com/hdering/ioBroker.aura/issues/1098))
-- 🌟 **New feature:** Door lock - nuki-extended: log of who operated the lock, when and how (app, Nuki Web, keypad code, fingerprint, keypad button, button on the lock, automatic), failed attempts in red; the "last action" line shows the newest entry and opens the log on click. "Detect device" sets the log datapoint ([#1092](https://github.com/hdering/ioBroker.aura/issues/1092))
-
-### 1.22.1 (2026-12-11)
-- 🌟 **New feature:** The ioBroker admin shows where the dashboards use a state - in the object browser and before it is deleted (message `getStateUsages`)
 
 ## License
 

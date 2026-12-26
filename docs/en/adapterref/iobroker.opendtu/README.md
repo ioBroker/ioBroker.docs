@@ -70,8 +70,10 @@ Each inverter gets its own folder named after its serial number (the name you ga
 | `opendtu.0.<serial>.dc.input_1.power` | power of the solar panel at input 1 (W) |
 | `opendtu.0.<serial>.temperature` | temperature of the inverter (°C) |
 | `opendtu.0.<serial>.available` | inverter reachable – `false` at night is normal |
+| `opendtu.0.<serial>.unreach` | inverter not reachable (the opposite of `available`) – `true` at night is normal |
 | `opendtu.0.<serial>.producing` | inverter is producing power |
 | `opendtu.0.dtu.available` | OpenDTU itself is reachable |
+| `opendtu.0.dtu.unreach` | OpenDTU itself is not reachable |
 
 **Tip for energy statistics:** use `yieldtotal`. It only counts up and is not affected by restarts – ideal for adapters like *SourceAnalytix* or for your own charts.
 
@@ -90,6 +92,7 @@ In the folder `opendtu.0.<serial>.power_control` you can limit the power of an i
 - ⚠️ The **persistent** limits are saved in the inverter's memory, which only allows a limited number of writes. Change them **rarely**, e.g. once when setting up the system.
 - The limit currently applied is shown in `current_limit_relative` and `current_limit_absolute`. After setting an absolute limit it can take up to about 4 minutes until this value is updated.
 - `limit_set_status` shows whether the inverter accepted the last limit: `Pending` = sent, `Ok` = applied, `Failure` = not received yet (OpenDTU tries again by itself).
+- If a limit could not be set (e.g. invalid number, wrong password, OpenDTU not reachable), the object shows the limit currently applied again. The reason is in the ioBroker log. Limits written while the adapter was stopped are not sent afterwards.
 
 Example in a JavaScript script – limit the inverter to 300 W:
 
@@ -169,9 +172,16 @@ Please use [GitHub issues](https://github.com/iobroker-community-adapters/ioBrok
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 4.2.0 (2026-12-26)
 - (Schimi1983) README: how to let the Discovery adapter find the OpenDTU (mDNS) [#422]
 - (Schimi1983) Translations of the settings page moved to the short file format, obsolete workflow file removed (repository checker #413)
+- (Schimi1983) A limit that could not be set (e.g. invalid number, wrong password, OpenDTU not reachable) no longer stays unconfirmed: the object shows the limit currently applied again. The same applies to limits written while the adapter was stopped
+- (GermanBluefox) Please note: `ack: true` on a limit no longer means that OpenDTU accepted it. Scripts that rely on this should compare the value or check `limit_set_status`
+- (Schimi1983) New states `unreach` for each inverter and for the OpenDTU (the opposite of `available`), so that ioBroker recognizes them as not reachable [#430]
+- (Schimi1983) Fixed: "Keep my own names of the objects" did not work for the folders of the inverters, inputs and phases
+- (Schimi1983) Fixed: after an adapter start `total.yieldtotal` and `total.yieldday` were too low until all inverters answered, if a serial number contains letters
+- (Schimi1983) Fixed: an address with port like `192.168.1.10:8080` did not work and caused an error in the log every minute
+- (Schimi1983) Role of `maxtemperature` corrected to `value.temperature.max`, so it is no longer mistaken for the current temperature
 
 ### 4.1.1 (2026-11-04)
 - (GermanBluefox) Fixed: a limit of 0 % that was not set by the adapter (e.g. in the OpenDTU web UI or via MQTT) was not shown
@@ -211,10 +221,6 @@ Please use [GitHub issues](https://github.com/iobroker-community-adapters/ioBrok
 - (mattreim) Variable polling interval has been removed and polling intervals hev been increased.
 - (mattreim) Description has been translated into supported languages.
 - (mattreim) Admin-UI has been adapted for some display sizes.
-- (mcm1957) Dependencies have been updated.
-
-### 3.0.1 (2024-10-26)
-- (simatec) Admin-UI has been adapted for small displays.
 - (mcm1957) Dependencies have been updated.
 
 ## License

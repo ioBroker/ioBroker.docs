@@ -3,22 +3,22 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.solaredge/README.md
 title: ioBroker.soledge
-hash: AV7QafEOMWoi9lsm6f9H2AJfS02iCQ3ciu5yipRU+HE=
+hash: g11+Y1jI9s27nv9jGz/Qau7jM8AO/PzTwDsCOKIuLKA=
 ---
 ![Logo](../../../en/adapterref/iobroker.solaredge/admin/solaredge.png)
 
 ![GitHub-Lizenz](https://img.shields.io/github/license/iobroker-community-adapters/ioBroker.solaredge)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.solaredge.svg)
-![GitHub-Repository-Größe](https://img.shields.io/github/repo-size/iobroker-community-adapters/ioBroker.solaredge)
+![GitHub repo size](https://img.shields.io/github/repo-size/iobroker-community-adapters/ioBroker.solaredge)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/solaredge/svg-badge.svg)
 ![GitHub-Commit-Aktivität](https://img.shields.io/github/commit-activity/m/iobroker-community-adapters/ioBroker.solaredge)
-![GitHub-Commits seit der letzten Veröffentlichung (nach Datum)](https://img.shields.io/github/commits-since/iobroker-community-adapters/ioBroker.solaredge/latest)
-![Letzter Commit auf GitHub](https://img.shields.io/github/last-commit/iobroker-community-adapters/ioBroker.solaredge)
-![GitHub-Probleme](https://img.shields.io/github/issues/iobroker-community-adapters/ioBroker.solaredge)
+![GitHub-Commits seit dem letzten Release (nach Datum)](https://img.shields.io/github/commits-since/iobroker-community-adapters/ioBroker.solaredge/latest)
+![GitHub last commit](https://img.shields.io/github/last-commit/iobroker-community-adapters/ioBroker.solaredge)
+![GitHub-Issues](https://img.shields.io/github/issues/iobroker-community-adapters/ioBroker.solaredge)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.solaredge.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/solaredge-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/solaredge-stable.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/solaredge-installed.svg)
-![Test und Freigabe](https://github.com/iobroker-community-adapters/ioBroker.solaredge/actions/workflows/test-and-release.yml/badge.svg)
+![Testen und Veröffentlichen](https://github.com/iobroker-community-adapters/ioBroker.solaredge/actions/workflows/test-and-release.yml/badge.svg)
 ![CodeQL](https://github.com/iobroker-community-adapters/ioBroker.solaredge/actions/workflows/codeql.yml/badge.svg)
 
 # ioBroker.soledge
@@ -50,7 +50,7 @@ Die Monitoring-API v1 (API-Schlüssel vom Monitoring-Portal) wurde von SolarEdge
 
 1. Erstellen Sie ein Konto im [SolarEdge-Entwicklerportal](https://developer.solaredge.com/) und erstellen Sie eine Site-Access-Anwendung mit folgendem Umfang: `SITE_DATA` Geben Sie als Umleitungs-URI den in den Instanzeinstellungen angezeigten Wert ein (Standardwert). `https://localhost/` Das Weiterleitungsziel muss nicht existieren. Tipp: Verwenden Sie die Adresse Ihres ioBroker-Adminbereichs (z. B. ioBroker.example.com). `http://192.168.1.10:8081/` Anschließend öffnet der Browser nach der Zugriffsgewährung die Admin-Oberfläche anstelle einer Fehlerseite. Die Umleitungs-URI in der App und in den Instanzeinstellungen muss identisch sein.
 2. Geben Sie in den Instanzeinstellungen die Client-ID und das Client-Geheimnis der Anwendung ein und speichern Sie die Einstellungen.
-3. Kopieren Sie den in den Instanzeinstellungen angezeigten Autorisierungslink, öffnen Sie ihn in Ihrem Browser, melden Sie sich an und gewähren Sie Zugriff.
+3. Kopieren Sie den Autorisierungslink, der in den Instanzeinstellungen angezeigt wird, öffnen Sie ihn in Ihrem Browser, melden Sie sich mit Ihrem SolarEdge-Monitoring-Portal-Konto an und erteilen Sie den Zugriff.
 4. Der Browser wird zur Umleitungs-URI weitergeleitet (die Seite kann möglicherweise nicht geladen werden). Kopieren Sie die vollständige URL aus der Adressleiste in das Feld „Autorisierungscode oder Umleitungs-URL“ und speichern Sie die Eingabe. Autorisierungscodes sind nur kurze Zeit gültig; die Instanz wird direkt nach dem Speichern gestartet und fordert die Token an.
 
 Die Token werden verschlüsselt gespeichert in `solaredge.X.info.auth` und werden automatisch aktualisiert. Falls die Autorisierung abläuft oder widerrufen wird (Aktualisierungstoken verfallen nach 30 Tagen ohne Nutzung), wiederholen Sie die Schritte 3 und 4.
@@ -66,6 +66,13 @@ Die Token werden verschlüsselt gespeichert in `solaredge.X.info.auth` und werde
 
 Das entspricht etwa 1200 Anrufen pro Monat im Sommer (Deutschland) und weniger im Winter. Ein 15-Minuten-Takt erfordert im Sommer etwa 2300 Anrufe pro Monat, was das kostenlose Kontingent übersteigt. Die Option „Aktuellen Stromfluss ablesen“ fügt pro Durchlauf einen Anruf hinzu (etwa 2400 Anrufe pro Monat im Sommer bei einem 30-Minuten-Takt). Nutzen Sie daher bei der Stromflussabfrage im kostenlosen Kontingent einen stündlichen Takt.
 
+Der Adapter liest bei jedem Durchlauf das Kreditguthaben des Entwicklerkontos (dieser Aufruf kostet keine Kredite) und zeigt es in `info.credits.*` an: verbleibende, verbrauchte und zugeteilte Kredite, den Tarif, wann die Kredite erneuert werden und an welchem Tag sie bei der aktuellen Nutzung aufgebraucht sind. Da das Guthaben von allen Apps des Kontos gemeinsam genutzt wird, enthält es auch Aufrufe anderer Apps. Um zu vermeiden, dass die Kredite aufgebraucht werden, gilt Folgendes:
+
+- Würden die Kredite aufgebraucht, bevor sie erneuert werden, wird der Leistungsfluss erst wieder abgerufen, wenn wieder genug Kredite vorhanden sind.
+- Bei 20 oder weniger verbleibenden Krediten führt der Adapter bis zur Erneuerung der Kredite keine weiteren API-Aufrufe durch.
+
+`info.credits.mode` zeigt an, welcher dieser Fälle zutrifft; eine Änderung wird protokolliert.
+
 ## Credits
 
 Dieser Adapter wäre ohne die großartige Arbeit von @92lleo ( <https://github.com/92lleo> ) nicht möglich gewesen, der den Code für die ersten Versionen geschrieben und ihn an ioborker-community-adapters veröffentlicht hat.
@@ -75,9 +82,12 @@ Dieser Adapter wäre ohne die großartige Arbeit von @92lleo ( <https://github.c
 -->
 
 ## Changelog
-
-### **WORK IN PROGRESS**
+### 2.1.0 (2026-12-24)
+- (Garfonso) The SolarEdge API credits are shown in `info.credits.*`. Power flow, and if needed all calls, are paused before the credits run out.
+- (Garfonso) The setup steps say to log in with the account of the SolarEdge Monitoring Portal.
+- (Garfonso) Dependencies have been updated.
 - (copilot) Adapter requires node.js >= 22.19.0 now
+
 ### 2.0.0 (2026-10-16)
 - (mcm1957) BREAKING: Adapter has been migrated to SolarEdge Monitoring API v2. A new API key must be generated at https://developer.solaredge.com/ — v1 keys are not valid in v2.
 - (mcm1957) BREAKING: The `currentPowerFlow` feature now requires a Business Pro or Enterprise tier subscription at SolarEdge.
@@ -103,12 +113,6 @@ Dieser Adapter wäre ohne die großartige Arbeit von @92lleo ( <https://github.c
 * (bluefox) Added random seconds to the schedule
 * (bluefox) Updated packages
 * (bluefox) Allowed adapter execution by restart
-
-### 1.2.0 (2023-12-06)
-* (mcm1957) Adapter did not terminate in case of an exception. This has been fixed.
-* (mcm1957) A response timeout has been added to network calls.
-* (mcm1957) Adapter has been moved to iobroker-community-adapters organization
-* (mcm1957) Dependencies have been updated
 
 ## License
 MIT License

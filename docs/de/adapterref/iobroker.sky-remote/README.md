@@ -3,17 +3,19 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.sky-remote/README.md
 title: ioBroker.sky-remote
-hash: 86HuellWWLd3v6IaOnkGINPT29t6CW5lnMv1yI28XUs=
+hash: qNBAO+JhMu5Ia3srslx2RTctO+ETxw9JaqNgNQ6GHVw=
 ---
 # ioBroker.sky-remote
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.sky-remote.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.sky-remote.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/sky-remote-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/sky-remote-stable.svg)
-![Test und Freigabe](https://github.com/AlanSRU/ioBroker.sky-remote/workflows/Test%20and%20Release/badge.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/sky-remote-stable.svg)
+![Testen und Veröffentlichen](https://github.com/AlanSRU/ioBroker.sky-remote/workflows/Test%20and%20Release/badge.svg)
 
 ![Logo](../../../en/adapterref/iobroker.sky-remote/admin/sky-remote.png)
+
+**Dieser Adapter nutzt die Sentry-Bibliotheken, um Ausnahmen und Codefehler automatisch an die Entwickler zu melden.** Weitere Informationen und Anweisungen zum Deaktivieren der Fehlerberichterstattung finden Sie in der [Sentry-Plugin-Dokumentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry) . Die Sentry-Berichterstattung wird ab js-controller 3.0 unterstützt.
 
 ## Sky Remote Adapter für ioBroker
 
@@ -86,7 +88,7 @@ Der Adapter erzeugt die folgenden Zustände:
 | Kanalaufwärts            | Kanal hoch               |
 | Kanalabschaltung         | Kanal runter             |
 | interaktiv               | Interaktiver Button      |
-| helfen                   | Hilfeschaltfläche        |
+| help                     | Hilfeschaltfläche        |
 | Dienstleistungen         | Schaltfläche „Dienste“   |
 | TV-Programm / Startseite | TV-Programm/Home-Taste   |
 | ich                      | Informationsschaltfläche |
@@ -131,6 +133,10 @@ setState('sky-remote.0.sendSequence', 'tvguide,right,select');
 setState('sky-remote.0.sendSequence', 'power,1,0,1');
 ```
 
+## Nachrichten für Skripte und KI-Agenten
+
+Der Adapter beantwortet die Nachricht `help` (`sendTo('sky-remote.0', 'help', {})`) mit einer englischen Beschreibung des Adapters und seiner Zustände für KI-Agenten (z. B. pi-agent) und Skriptautoren. Die Antwort listet außerdem alle Befehle auf, jeweils mit `write`, das angibt, ob der Befehl etwas verändert. `help` ist der einzige Befehl: Die Sky-Box wird über die oben genannten Zustände gesteuert.
+
 ## Fehlerbehebung
 
 - Stellen Sie sicher, dass Ihre Sky Q Box eingeschaltet und mit Ihrem Netzwerk verbunden ist.
@@ -144,6 +150,11 @@ setState('sky-remote.0.sendSequence', 'power,1,0,1');
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
+### 1.0.8 (2026-12-24)
+- (Alan Paris) Added error reporting via Sentry (can be switched off, see README)
+- (Alan Paris) Updated @iobroker/adapter-core to 3.5.0, which is tested with js-controller 8
+- (Alan Paris) Added the message "help": a description of the adapter and its states for AI agents (e.g. pi-agent), and common.supportedMessages.help
+
 ### 1.0.7 (2026-11-09)
 - (ioBroker-Bot) Adapter requires admin >= 7.8.23 now.
 - (Alan Paris) Corrected admin and changelog translations that used the wrong sense of "box", translated the brand name Sky as "sky", or inverted the meaning of write-only
@@ -166,9 +177,6 @@ setState('sky-remote.0.sendSequence', 'power,1,0,1');
 
 ### 1.0.4 (2026-07-04)
 - (Alan Paris) Removed the abandoned `sky-remote` third-party dependency; the Sky Q / Sky+HD control protocol is now built in and modernized (node:net, Buffer.from, promise-based, no deprecated APIs)
-
-### 1.0.3 (2026-07-04)
-- (Alan Paris) Verified automated release publishing via GitHub Actions trusted publishing (no functional changes)
 
 ## License
 

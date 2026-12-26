@@ -52,6 +52,12 @@ Actually only following attributes are supported:
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+* (GermanBluefox) Replaced the deprecated `common.localLink` with `common.localLinks` (#415)
+* (GermanBluefox) The password is now protected from access by other adapters (`protectedNative`) (#415)
+* (GermanBluefox) Added Ukrainian translations and corrected the labels in the settings dialog so that translations are found (#415)
+* (GermanBluefox) Dependencies have been updated (#415)
+
 ### 3.1.0 (2026-12-05)
 - (@GermanBluefox) The port of the FHEM server (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
 - (copilot) Adapter requires node.js >= 22.19.0 now

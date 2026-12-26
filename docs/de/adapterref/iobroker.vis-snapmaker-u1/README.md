@@ -1,5 +1,7 @@
 # Snapmaker-U1-Widgets für VIS 1
 
+Version 0.0.24: Die Adapter-Metadaten enthalten die sieben neuesten Änderungseinträge.
+
 Version 0.0.23: Die Editorvorschau der Drucksteuerung entspricht der Runtime-Darstellung; die Schaltflächen sind zentriert.
 
 Version 0.0.22: Veraltete Druckerwerte im Offline-Zustand ausblenden und die Überschrift der Drucksteuerung optional verbergen.
@@ -77,6 +79,10 @@ Die Drucksteuerung bietet eine Lichttaste, wenn der Hauptadapter die Beleuchtung
 ## Changelog
 
 ### **WORK IN PROGRESS**
+
+### 0.0.24 (2026-12-25)
+
+- Keep only the seven most recent release notes in adapter metadata.
 
 ### 0.0.23 (2026-12-22)
 

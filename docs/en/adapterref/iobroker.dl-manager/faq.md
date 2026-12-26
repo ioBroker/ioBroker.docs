@@ -86,10 +86,11 @@ second one. `summary.last.finishedTime` holds the time. `summary.last.failed` wo
 ## `paused` on a program without a pause of its own
 
 JDownloader, Deluge, SABnzbd, NZBGet, pyLoad and qBittorrent from 5.3 on pause the whole program themselves. Every other
-program has no such pause; there the adapter stops the downloads that are running, remembers exactly those and starts
-exactly those again when you set `paused` back to false — together with the downloads you added through ioBroker during
-the pause. A download you paused yourself stays paused. If you start one of the stopped downloads in the program itself,
-the adapter's pause ends.
+program has no such pause; there the adapter makes it: it stops the downloads that are running and, with its next query,
+also every one you add, resume or start during the pause, through ioBroker or in the program. When you set `paused` back
+to false, it starts exactly those again. What you had stopped yourself before stays stopped.
+
+SABnzbd and NZBGet load a download you force there even during their pause; JDownloader ends its pause with it.
 
 ## Why is there no `speed` on SABnzbd or NZBGet downloads?
 

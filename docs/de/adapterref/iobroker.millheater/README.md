@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.millheater/README.md
 title: ioBroker.millheater
-hash: EkX7et9JD1p0jvWWJKYfVjlgh+N1QuXqmHRy8uiz5sY=
+hash: HsI0NeOHjnJApz+GoZCbKYylBX6dCFepMEKiIgFX+nw=
 ---
 ![Logo](../../../en/adapterref/iobroker.millheater/admin/millheater.png)
 
@@ -38,6 +38,7 @@ Der Adapter unterstützt derzeit Millheat-Heizgeräte der Generation 3.
 - Verbindungsstatus für jedes Gerät
 - Gerätekarten im Geräte-Manager des Admins für den täglichen Betrieb
 - Gerätespezifische Leistungsregelung für Öl- und Plattenheizungen
+- Effektive Leistung und Gesamtenergieverbrauch (kWh) jedes Geräts, mit unabhängig wählbaren Leistungs- und Energiequellen
 - Lokale Kommunikation mit Mill-Geräten; keine Cloud-Verbindung erforderlich
 - Manuelle Suche nach Mill-Geräten im lokalen Netzwerk
 - Mehrere Mill-Geräte in einer Adapterinstanz verwalten
@@ -75,14 +76,15 @@ Die mDNS-Erkennung funktioniert normalerweise nur innerhalb desselben lokalen Ne
 
 ### Konfigurationsparameter
 
-| Admin-Einstellung                 | Beschreibung                                                                                            |   Standard |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------- | ---------: |
-| Name                              | Optionaler Name zur Identifizierung des Geräts in ioBroker                                              |          — |
-| IP-Adresse oder Hostname          | Netzwerkadresse für die Kommunikation mit dem Mill-Gerät; ein optionaler TCP-Port kann angegeben werden |          — |
-| Abfrage bei ausgeschaltetem Gerät | Weiterhin abfragen, während das Gerät ausgeschaltet ist                                                 | Ermöglicht |
-| HTTP-Timeout                      | Maximale Wartezeit auf eine Antwort der lokalen API in Sekunden                                         |          5 |
-| Abfrageintervall 1                | Schnelles Abfrageintervall für häufig wechselnde Werte in Sekunden                                      |         30 |
-| Abfrageintervall 2                | Langsames Abfrageintervall für Einstellungen und seltener wechselnde Werte in Sekunden                  |      86400 |
+| Admin-Einstellung                  | Beschreibung                                                                                            |    Standard |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------- | ----------: |
+| Name                               | Optionaler Name zur Identifizierung des Geräts in ioBroker                                              |           — |
+| IP-Adresse oder Hostname           | Netzwerkadresse für die Kommunikation mit dem Mill-Gerät; ein optionaler TCP-Port kann angegeben werden |           — |
+| Abfrage bei ausgeschaltetem Gerät  | Weiterhin abfragen, während das Gerät ausgeschaltet ist                                                 |  Ermöglicht |
+| Energie im Geräte-Manager anzeigen | Die Gesamtenergie auf der Karte dieses Geräts anzeigen                                                  | Deaktiviert |
+| HTTP-Timeout                       | Maximale Wartezeit auf eine Antwort der lokalen API in Sekunden                                         |           5 |
+| Abfrageintervall 1                 | Schnelles Abfrageintervall für häufig wechselnde Werte in Sekunden                                      |          30 |
+| Abfrageintervall 2                 | Langsames Abfrageintervall für Einstellungen und seltener wechselnde Werte in Sekunden                  |       86400 |
 
 Timeout- und Abfrageintervalle müssen ganze Zahlen sein. Der Adapter überprüft die Werte in der Admin-Oberfläche und erneut beim Start.
 
@@ -98,6 +100,29 @@ Die Option `pollWhenOff` legt fest, ob der Adapter ein Heizgerät auch dann weit
 - **Deaktiviert:** Sobald der Adapter erkennt, dass das Heizgerät ausgeschaltet ist (`operation_mode = Off`), wird die Abfrage für dieses Gerät beendet. Ein externes Einschalten wird bei beendeter Abfrage nicht erkannt. Um die Kommunikation wieder aufzunehmen, schalten Sie das Heizgerät über ioBroker ein oder starten Sie den Adapter neu.
 
 Wenn eine externe Steuerung oder die Erkennung eines extern eingeschalteten Heizgeräts erforderlich ist, lassen Sie diese Option aktiviert.
+
+### Leistung und Energie
+
+Die Datenpunkte unter `consumption` stellen die effektive Leistung und einen kumulativen Energiezähler pro Gerät bereit. Die ursprünglichen Mill-Werte unter `control-status` bleiben unverändert.
+
+Die Quellen werden unabhängig voneinander über die beschreibbaren Datenpunkte `consumption.power_source` und `consumption.energy_source` ausgewählt:
+
+- `power_source`: `mill` verwendet `control-status.current_power`, `external` verwendet die Datenpunkt-ID in `power_source_id`, und `none` deaktiviert die Leistungserfassung.
+- `energy_source`: `power` berechnet die Energie aus `consumption.power`, `external` zählt die Differenz des Energiezählers in `energy_source_id`, und `none` deaktiviert die Energieerfassung.
+
+Die Datenpunkt-IDs werden direkt im Objektbaum oder per Skript konfiguriert. Eine ID wird ignoriert, solange die zugehörige Quelle nicht auf `external` gesetzt ist.
+
+Die Quelleneinstellungen, der kumulative Energiewert und der Basiswert des externen Energiezählers werden als Datenpunkte gespeichert; ihre Objektdefinitionen liegen in der Objektdatenbank von ioBroker. Ein vollständiges Backup muss sowohl Datenpunkte als auch Objekte enthalten; für ein selektives Backup oder eine selektive Wiederherstellung müssen die entsprechenden Datenpunkte und Objekte ebenfalls einbezogen werden. Externe Leistungswerte müssen die Einheit W oder kW haben; externe Energiezähler müssen die Einheit Wh, kWh oder MWh haben. Werte werden nur verwendet, wenn der Datenpunkt bestätigt (`ack=true`), von guter Qualität (`q=0`), numerisch und innerhalb des unterstützten Bereichs ist. Der Adapter liest die ausgewählten Datenpunkte einmal beim Start und abonniert anschließend Änderungen. Er schreibt nie in externe Datenpunkte und prüft auch nicht deren Adapter- oder Gerätestatus. Standardmäßig gibt es kein Alterslimit: Eine Quelle, die nicht mehr aktualisiert wird, behält aber die Metadaten der guten Qualität bei, bleibt so lange akzeptiert, bis sich ihr Wert oder ihre Qualität ändert.
+
+`consumption.power_max_age` begrenzt optional das Alter eines positiven externen Leistungswerts, wenn `power_source=external` und `energy_source=power`. Der Wert wird pro Gerät in Minuten konfiguriert; `0` (Standard) deaktiviert das Limit, das Maximum beträgt 1440 Minuten (24 Stunden). Das Alter wird ab dem Zeitstempel der Datenpunktaktualisierung gemessen, daher aktualisiert das erneute Schreiben desselben Wertes dessen Alter. Wird das Limit erreicht, bleibt der letzte Leistungswert mit schlechter Qualität erhalten und die Energieintegration stoppt. Sie wird erst fortgesetzt, wenn eine neue, gültige Aktualisierung eintrifft. Ohne dieses Limit könnte eine externe Quelle, die bei einem positiven Wert einfriert, unbegrenzt weiter Energie hinzufügen.
+
+Kann eine ausgewählte Quelle keinen gültigen Wert liefern, bleibt der letzte numerische Wert erhalten und seine Qualität wird als schlecht markiert. Der zugehörige Statusdatenpunkt erklärt das Problem. Der Adapter ersetzt eine ausgefallene Quelle nicht durch eine andere. Aus Leistung berechnete Energie wird pausiert, solange die Leistung ungültig ist; ein externer Energiezähler wird nur verwendet, wenn er ausgewählt ist. Ein ausgewählter externer Energiezähler wird niemals mit einer aus Leistung berechneten Energie kombiniert.
+
+`consumption.energy` ist die kumulative Gesamtsumme in kWh und bleibt über Neustarts hinweg erhalten. `consumption.reset_energy_counter` setzt diese interne Gesamtsumme zurück. Ist ein externer Energiezähler ausgewählt, wird sein aktueller Stand zum neuen Basiswert; der externe Zähler selbst wird niemals zurückgesetzt.
+
+Während einer Adapter-Downtime verhalten sich die beiden Methoden der Energieberechnung unterschiedlich. Bei `energy_source=external` wird der nächste gültige Zählerstand mit dem zuletzt gespeicherten Basiswert verglichen, sodass ein während des Stillstands des Adapters aufgelaufener Anstieg nach dem Neustart hinzugerechnet wird, sofern er die Plausibilitätsprüfung besteht. Bei `energy_source=power` wird für eine Unterbrechung oder Neustartlücke keine Energie geschätzt; die Integration wird mit den nächsten gültigen Leistungswerten fortgesetzt.
+
+Einige Mill-Firmwareversionen melden die Nennleistung statt der gemessenen Leistung. Der Adapter versucht nicht, dies zu erkennen. Die passende Quelle für jedes Gerät wählt der Benutzer aus.
 
 ## Unterstützte Heizgerätetypen
 
@@ -181,6 +206,18 @@ millheater.0
 │   ├── connection
 │   └── discoveryRunning
 └── <device MAC address>
+    ├── consumption
+    │   ├── energy
+    │   ├── energy_baseline
+    │   ├── energy_source
+    │   ├── energy_source_id
+    │   ├── energy_status
+    │   ├── power
+    │   ├── power_max_age
+    │   ├── power_source
+    │   ├── power_source_id
+    │   ├── power_status
+    │   └── reset_energy_counter
     ├── control-status
     │   ├── ambient_temperature
     │   ├── connected_to_cloud
@@ -200,6 +237,12 @@ millheater.0
     │   ├── name
     │   └── unreachable
     ├── settings
+    │   ├── additional_mode                 (Wi-Fi socket)
+    │   ├── child_lock
+    │   ├── commercial_lock
+    │   ├── controller_type                 (panel/storage heater)
+    │   ├── heating_level_percentage        (oil heater)
+    │   ├── limited_heating_power           (panel heater)
     │   ├── non_repeatable_timers
     │   │   ├── active
     │   │   └── timers
@@ -216,24 +259,18 @@ millheater.0
     │   │   ├── ki
     │   │   ├── kp
     │   │   └── windup_limit_percentage
+    │   ├── predictive_heating_type
     │   ├── temperature
     │   │   ├── away
     │   │   ├── comfort
     │   │   └── sleep
+    │   ├── temperature_calibration_offset
     │   ├── vacation_mode
     │   │   ├── period
     │   │   └── reset
-    │   ├── weekly_program
-    │   │   ├── active
-    │   │   └── timers
-    │   ├── additional_mode                 (Wi-Fi socket)
-    │   ├── child_lock
-    │   ├── commercial_lock
-    │   ├── controller_type                 (panel/storage heater)
-    │   ├── heating_level_percentage        (oil heater)
-    │   ├── limited_heating_power           (panel heater)
-    │   ├── predictive_heating_type
-    │   └── temperature_calibration_offset
+    │   └── weekly_program
+    │       ├── active
+    │       └── timers
     ├── status
     │   ├── custom_name
     │   ├── mac_address
@@ -248,7 +285,25 @@ millheater.0
 
 Der Instanz-Datenpunkt `millheater.0.info.connection` ist `true`, sobald mindestens ein konfiguriertes Gerät verbunden ist. Der schreibgeschützte Datenpunkt `millheater.0.info.discoveryRunning` ist `true`, solange die manuelle mDNS-Suche aktiv ist; Admin verwendet ihn, um die Fortschrittsmeldung anzuzeigen und die Geräteliste vorübergehend auszublenden. Jedes Gerät hat zwei Erreichbarkeitsdatenpunkte: `info.unreachable` ist der offizielle Offline-Indikator (`indicator.maintenance.unreach`; `true`, wenn das Gerät nicht erreicht werden kann), während `info.connection` aus Kompatibilitätsgründen für seine veraltete Rolle `indicator.reachable` beibehalten wird und den umgekehrten Wert enthält (`true`, wenn das Gerät online ist). Verwenden Sie in neuen Skripten und Automatisierungen `info.unreachable`.
 
-### Aktuelle Werte – `control-status`
+### `consumption` – Leistung und Energie
+
+Die Quellenauswahl, die externen Datenpunkt-IDs und die Reset-Schaltfläche sind beschreibbar. Gemessene Werte und Statusdatenpunkte sind nur lesbar.
+
+| Zustand                | Beschreibung                                                                                                                             | Einheit | Lesen | Schreiben |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------- | :---: | :-------: |
+| `power_source`         | `mill`, `external` oder `none`; wählt die effektive Leistungsquelle                                                                      |         |   ✓   |     ✓     |
+| `power_source_id`      | Datenpunkt-ID der externen Leistung; wird nur verwendet, wenn `power_source=external`                                                    |         |   ✓   |     ✓     |
+| `power_max_age`        | Maximales Alter in Minuten eines positiven externen Leistungswerts für die Energieberechnung; `0` deaktiviert das Limit (max. 1440 Min.) | min     |   ✓   |           |
+| `power`                | Effektive Leistung aus der ausgewählten Quelle; behält bei Fehlern ihren letzten numerischen Wert bei                                    | W       |   ✓   |           |
+| `power_status`         | `ok`, `waiting`, `inactive`, `not_configured`, `missing`, `unavailable` oder `invalid`                                                   |         |   ✓   |           |
+| `energy_source`        | `power`, `external` oder `none`; wählt, wie die Gesamtenergie gezählt wird                                                               |         |   ✓   |     ✓     |
+| `energy_source_id`     | Datenpunkt-ID des externen Energiezählers; wird nur verwendet, wenn `energy_source=external`                                             |         |   ✓   |     ✓     |
+| `energy`               | Kumulative Gesamtenergie; bleibt über Neustarts hinweg erhalten                                                                          | kWh     |   ✓   |           |
+| `energy_baseline`      | Interner JSON-Basiswert für den ausgewählten externen Energiezähler; nicht manuell bearbeiten                                            | JSON    |   ✓   |           |
+| `energy_status`        | Status der ausgewählten Energiequelle                                                                                                    |         |   ✓   |           |
+| `reset_energy_counter` | Setzt die interne kumulative Energiesumme zurück; der externe Zähler wird niemals verändert                                              | Taste   |       |     ✓     |
+
+### `control-status` - Aktuelle Werte
 
 | Zustand                   | Beschreibung                                                      | Einheit | Lesen | Schreiben |
 | ------------------------- | ----------------------------------------------------------------- | ------- | :---: | :-------: |
@@ -264,7 +319,7 @@ Der Instanz-Datenpunkt `millheater.0.info.connection` ist `true`, sobald mindest
 | `set_temperature`         | Aktuelle Zieltemperatur                                           | °C      |   ✓   |     ✓     |
 | `switched_on`             | Ob die Heizung eingeschaltet ist                                  |         |   ✓   |           |
 
-### Geräteinformationen – `info`
+### `info` - Geräteinformationen
 
 | Zustand       | Beschreibung                                                                                     |
 | ------------- | ------------------------------------------------------------------------------------------------ |
@@ -274,86 +329,7 @@ Der Instanz-Datenpunkt `millheater.0.info.connection` ist `true`, sobald mindest
 | `name`        | Im Adapter für dieses Gerät konfigurierter Name                                                  |
 | `unreachable` | Offizieller Offline-Indikator; `true`, wenn das Heizgerät nicht erreicht werden kann             |
 
-### Einmalige Timer – `settings.non_repeatable_timers`
-
-Der schreibgeschützte Datenpunkt `active` zeigt an, ob einmalige Timer aktiv sind. Der beschreibbare Datenpunkt `timers` enthält ein JSON-Array mit einem Datum/Uhrzeit und einem Typ für jeden Timer:
-
-```json
-[
-  { "time": "15.01.2027 06:00", "type": "Normal" },
-  { "time": "15.01.2027 22:00", "type": "Off" }
-]
-```
-
-Verwenden Sie das lokale Datums-/Zeitformat `DD.MM.YYYY HH:mm` in der Zeitzone des ioBroker-Hosts. Zulässige Typen sind `AlwaysHeating`, `Normal` und `Off`. Es werden bis zu 84 einmalige Timer unterstützt; jedes Datum/jede Uhrzeit muss eindeutig sein. Das Schreiben des Arrays ersetzt die Timer-Liste; schreiben Sie `[]`, um sie zu leeren. Einmalige Timer werden im Modus ** `Independent device` ** verwendet.
-
-### Erkennung offener Fenster – `settings.open_window`
-
-Diese Einstellungen steuern die Erkennung offener Fenster der Heizung. Deren aktueller Status wird separat unter `control-status.open_window_active_now` angezeigt.
-
-| Zustand                          | Beschreibung                                                               | Einheit  | Lesen | Schreiben |
-| -------------------------------- | -------------------------------------------------------------------------- | -------- | :---: | :-------: |
-| `drop_temperature_threshold`     | Temperaturabfall, der erforderlich ist, um ein offenes Fenster zu erkennen | °C       |   ✓   |     ✓     |
-| `drop_time_range`                | Zeitraum, in dem der Temperaturabfall ausgewertet wird                     | Sekunden |   ✓   |     ✓     |
-| `enabled`                        | Erkennung offener Fenster aktivieren oder deaktivieren                     |          |   ✓   |     ✓     |
-| `increase_temperature_threshold` | Von der Erkennungsfunktion verwendeter Temperaturanstieg                   | °C       |   ✓   |     ✓     |
-| `increase_time_range`            | Zeitraum, in dem der Temperaturanstieg ausgewertet wird                    | Sekunden |   ✓   |     ✓     |
-| `max_time`                       | Maximale Dauer eines Ereignisses der Erkennung offener Fenster             | Sekunden |   ✓   |     ✓     |
-
-Wenn die Erkennung offener Fenster aktiv ist und die Heizung einen plötzlichen Temperaturabfall feststellt, kann sie das Heizen vorübergehend einstellen. Die Heizung nimmt den normalen Betrieb wieder auf, sobald die konfigurierten Temperaturbedingungen erfüllt sind oder die maximale Dauer erreicht ist.
-
-### PID-Regler – `settings.pid_parameters` (nur Paneelheizungen)
-
-Paneelheizungen bieten Zugriff auf die Einstellungen des PID-Reglers. Das Ändern der PID-Parameter schaltet den Regler der Heizung in den PID-Modus.
-
-| Zustand                   | Beschreibung                      | Akzeptierte Werte | Lesen | Schreiben |
-| ------------------------- | --------------------------------- | ----------------- | :---: | :-------: |
-| `kd`                      | Differenzialverstärkung           | Endliche Zahl ≥ 0 |   ✓   |     ✓     |
-| `kd_filter_N`             | Parameter des Differenzialfilters | Endliche Zahl ≥ 0 |   ✓   |     ✓     |
-| `ki`                      | Integralverstärkung               | Endliche Zahl ≥ 0 |   ✓   |     ✓     |
-| `kp`                      | Proportionalverstärkung           | Endliche Zahl ≥ 0 |   ✓   |     ✓     |
-| `windup_limit_percentage` | Grenzwert für den Integralanteil  | 0–100 %           |   ✓   |     ✓     |
-
-Ändern Sie diese Werte nur, wenn Sie ihre Auswirkung auf die Temperaturregelung verstehen. Mill veröffentlicht keine Obergrenzen für die ersten vier Parameter; der Adapter prüft daher nur, dass sie endlich und nicht negativ sind, legt aber keine zusätzliche Höchstgrenze fest.
-
-### Temperaturvoreinstellungen – `settings.temperature`
-
-Die Datenpunkte `away`, `comfort` und `sleep` konfigurieren die gespeicherten Voreinstellungen für Abwesend-, Komfort- und Schlaftemperatur. Sie akzeptieren Werte von 5 °C bis 35 °C und ändern die aktuelle Solltemperatur nicht direkt.
-
-| Zustand   | Beschreibung                                               | Werte   | Lesen | Schreiben |
-| --------- | ---------------------------------------------------------- | ------- | :---: | :-------: |
-| `away`    | Gespeicherte Voreinstellung für die Abwesenheitstemperatur | 5–35 °C |   ✓   |     ✓     |
-| `comfort` | Gespeicherte Voreinstellung für die Komforttemperatur      | 5–35 °C |   ✓   |     ✓     |
-| `sleep`   | Gespeicherte Voreinstellung für die Schlaftemperatur       | 5–35 °C |   ✓   |     ✓     |
-
-### Urlaubsmodus – `settings.vacation_mode`
-
-Der Status `period` enthält Beginn und Ende des Urlaubszeitraums als JSON-Zeichenkette. Damit legen Sie fest, wann die Heizung in den Urlaubsmodus wechseln und ihn wieder verlassen soll. Geben Sie die Datumsangaben in lokaler Zeit im Format `DD.MM.YYYY HH:mm` ein:
-
-```json
-{
-  "start": "15.01.2027 12:30",
-  "end": "20.01.2027 18:00"
-}
-```
-
-Jedes Datum kann `null` sein, wenn es nicht benötigt wird. Sind beide Daten gesetzt, muss das Ende später als der Beginn liegen. Um beide Daten zu löschen, schreiben Sie `true` in `settings.vacation_mode.reset`. Nach dem Befehl kehrt der Status auf `false` zurück.
-
-### Wochenprogramm – `settings.weekly_program`
-
-Der schreibgeschützte Datenpunkt `active` zeigt an, ob das Wochenprogramm aktiv ist. Der beschreibbare Datenpunkt `timers` enthält die Schaltpunkte als JSON-Array. Jeder Eintrag besteht aus einem Wochentag (`Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat` oder `Sun`), einer Uhrzeit im Format `HH:mm` und einem Typ:
-
-```json
-[
-  { "day": "Mon", "time": "06:00", "type": "Comfort" },
-  { "day": "Mon", "time": "22:00", "type": "Sleep" },
-  { "day": "Sat", "time": "08:00", "type": "Normal" }
-]
-```
-
-Zulässige Typen sind `AlwaysHeating`, `Away`, `Comfort`, `Normal`, `Off` und `Sleep`. Es werden bis zu 84 Schaltpunkte (12 pro Tag) unterstützt. Eine Kombination aus Wochentag und Uhrzeit muss eindeutig sein. Das Schreiben des Arrays ersetzt das Wochenprogramm; schreiben Sie `[]`, um es zu löschen. Um den Zeitplan am Heizgerät zu aktivieren, wählen Sie als Betriebsmodus ** `Weekly program` **.
-
-### Allgemeine Einstellungen – `settings`
+### `settings` - Allgemeine Einstellungen
 
 | Zustand                          | Beschreibung                                          | Werte                                            | Lesen | Schreiben |
 | -------------------------------- | ----------------------------------------------------- | ------------------------------------------------ | :---: | :-------: |
@@ -372,7 +348,86 @@ Die vorausschauende Heizung bestimmt, wie sich die Heizung auf eine geplante Tem
 - **Einfach:** Die Heizung beginnt früher mit dem Aufheizen, und zwar mit einer festen Vorlaufzeit pro Grad.
 - **Erweitert:** Die Heizung schätzt die benötigte Vorlaufzeit anhand des erlernten Raumverhaltens.
 
-### Gerätestatus – `status`
+### `settings.non_repeatable_timers` - Einmalige Timer
+
+Der schreibgeschützte Datenpunkt `active` zeigt an, ob einmalige Timer aktiv sind. Der beschreibbare Datenpunkt `timers` enthält ein JSON-Array mit einem Datum/Uhrzeit und einem Typ für jeden Timer:
+
+```json
+[
+  { "time": "15.01.2027 06:00", "type": "Normal" },
+  { "time": "15.01.2027 22:00", "type": "Off" }
+]
+```
+
+Verwenden Sie das lokale Datums-/Zeitformat `DD.MM.YYYY HH:mm` in der Zeitzone des ioBroker-Hosts. Zulässige Typen sind `AlwaysHeating`, `Normal` und `Off`. Es werden bis zu 84 einmalige Timer unterstützt; jedes Datum/jede Uhrzeit muss eindeutig sein. Das Schreiben des Arrays ersetzt die Timer-Liste; schreiben Sie `[]`, um sie zu leeren. Einmalige Timer werden im Modus ** `Independent device` ** verwendet.
+
+### `settings.open_window` - Erkennung offener Fenster
+
+Diese Einstellungen steuern die Erkennung offener Fenster der Heizung. Deren aktueller Status wird separat unter `control-status.open_window_active_now` angezeigt.
+
+| Zustand                          | Beschreibung                                                               | Einheit  | Lesen | Schreiben |
+| -------------------------------- | -------------------------------------------------------------------------- | -------- | :---: | :-------: |
+| `drop_temperature_threshold`     | Temperaturabfall, der erforderlich ist, um ein offenes Fenster zu erkennen | °C       |   ✓   |     ✓     |
+| `drop_time_range`                | Zeitraum, in dem der Temperaturabfall ausgewertet wird                     | Sekunden |   ✓   |     ✓     |
+| `enabled`                        | Erkennung offener Fenster aktivieren oder deaktivieren                     |          |   ✓   |     ✓     |
+| `increase_temperature_threshold` | Von der Erkennungsfunktion verwendeter Temperaturanstieg                   | °C       |   ✓   |     ✓     |
+| `increase_time_range`            | Zeitraum, in dem der Temperaturanstieg ausgewertet wird                    | Sekunden |   ✓   |     ✓     |
+| `max_time`                       | Maximale Dauer eines Ereignisses der Erkennung offener Fenster             | Sekunden |   ✓   |     ✓     |
+
+Wenn die Erkennung offener Fenster aktiv ist und die Heizung einen plötzlichen Temperaturabfall feststellt, kann sie das Heizen vorübergehend einstellen. Die Heizung nimmt den normalen Betrieb wieder auf, sobald die konfigurierten Temperaturbedingungen erfüllt sind oder die maximale Dauer erreicht ist.
+
+### `settings.pid_parameters` - PID-Regler (nur Paneelheizkörper)
+
+Paneelheizungen bieten Zugriff auf die Einstellungen des PID-Reglers. Das Ändern der PID-Parameter schaltet den Regler der Heizung in den PID-Modus.
+
+| Zustand                   | Beschreibung                      | Akzeptierte Werte | Lesen | Schreiben |
+| ------------------------- | --------------------------------- | ----------------- | :---: | :-------: |
+| `kd`                      | Differenzialverstärkung           | Endliche Zahl ≥ 0 |   ✓   |     ✓     |
+| `kd_filter_N`             | Parameter des Differenzialfilters | Endliche Zahl ≥ 0 |   ✓   |     ✓     |
+| `ki`                      | Integralverstärkung               | Endliche Zahl ≥ 0 |   ✓   |     ✓     |
+| `kp`                      | Proportionalverstärkung           | Endliche Zahl ≥ 0 |   ✓   |     ✓     |
+| `windup_limit_percentage` | Grenzwert für den Integralanteil  | 0–100 %           |   ✓   |     ✓     |
+
+Ändern Sie diese Werte nur, wenn Sie ihre Auswirkung auf die Temperaturregelung verstehen. Mill veröffentlicht keine Obergrenzen für die ersten vier Parameter; der Adapter prüft daher nur, dass sie endlich und nicht negativ sind, legt aber keine zusätzliche Höchstgrenze fest.
+
+### `settings.temperature` - Temperaturvoreinstellungen
+
+Die Datenpunkte `away`, `comfort` und `sleep` konfigurieren die gespeicherten Voreinstellungen für Abwesend-, Komfort- und Schlaftemperatur. Sie akzeptieren Werte von 5 °C bis 35 °C und ändern die aktuelle Solltemperatur nicht direkt.
+
+| Zustand   | Beschreibung                                               | Werte   | Lesen | Schreiben |
+| --------- | ---------------------------------------------------------- | ------- | :---: | :-------: |
+| `away`    | Gespeicherte Voreinstellung für die Abwesenheitstemperatur | 5–35 °C |   ✓   |     ✓     |
+| `comfort` | Gespeicherte Voreinstellung für die Komforttemperatur      | 5–35 °C |   ✓   |     ✓     |
+| `sleep`   | Gespeicherte Voreinstellung für die Schlaftemperatur       | 5–35 °C |   ✓   |     ✓     |
+
+### `settings.vacation_mode` - Urlaubsmodus
+
+Der Status `period` enthält Beginn und Ende des Urlaubszeitraums als JSON-Zeichenkette. Damit legen Sie fest, wann die Heizung in den Urlaubsmodus wechseln und ihn wieder verlassen soll. Geben Sie die Datumsangaben in lokaler Zeit im Format `DD.MM.YYYY HH:mm` ein:
+
+```json
+{
+  "start": "15.01.2027 12:30",
+  "end": "20.01.2027 18:00"
+}
+```
+
+Jedes Datum kann `null` sein, wenn es nicht benötigt wird. Sind beide Daten gesetzt, muss das Ende später als der Beginn liegen. Um beide Daten zu löschen, schreiben Sie `true` in `settings.vacation_mode.reset`. Nach dem Befehl kehrt der Status auf `false` zurück.
+
+### `settings.weekly_program` - Wochenprogramm
+
+Der schreibgeschützte Datenpunkt `active` zeigt an, ob das Wochenprogramm aktiv ist. Der beschreibbare Datenpunkt `timers` enthält die Schaltpunkte als JSON-Array. Jeder Eintrag besteht aus einem Wochentag (`Mon`, `Tue`, `Wed`, `Thu`, `Fri`, `Sat` oder `Sun`), einer Uhrzeit im Format `HH:mm` und einem Typ:
+
+```json
+[
+  { "day": "Mon", "time": "06:00", "type": "Comfort" },
+  { "day": "Mon", "time": "22:00", "type": "Sleep" },
+  { "day": "Sat", "time": "08:00", "type": "Normal" }
+]
+```
+
+Zulässige Typen sind `AlwaysHeating`, `Away`, `Comfort`, `Normal`, `Off` und `Sleep`. Es werden bis zu 84 Schaltpunkte (12 pro Tag) unterstützt. Eine Kombination aus Wochentag und Uhrzeit muss eindeutig sein. Das Schreiben des Arrays ersetzt das Wochenprogramm; schreiben Sie `[]`, um es zu löschen. Um den Zeitplan am Heizgerät zu aktivieren, wählen Sie als Betriebsmodus ** `Weekly program` **.
+
+### `status` - Gerätestatus
 
 | Zustand         | Beschreibung                                             | Lesen | Schreiben |
 | --------------- | -------------------------------------------------------- | :---: | :-------: |
@@ -384,7 +439,7 @@ Die vorausschauende Heizung bestimmt, wie sich die Heizung auf eine geplante Tem
 
 Der benutzerdefinierte Name kann über `status.custom_name` geändert werden. Er muss 1 bis 32 Zeichen lang sein; führende und abschließende Leerzeichen werden entfernt.
 
-### Systemfunktionen – `system`
+### `system` - Systemfunktionen
 
 | Zustand               | Beschreibung                                                                | Werte                 | Lesen | Schreiben |
 | --------------------- | --------------------------------------------------------------------------- | --------------------- | :---: | :-------: |
@@ -408,7 +463,7 @@ Jedes konfigurierte Gerät hat eine Karte im Geräte-Manager des Admins (Reiter 
 - **Statuszeile:** Erreichbarkeit (`info.unreachable`; `true` bedeutet offline), Fehlermeldung (`status.operation_key`, als Warnung angezeigt, wenn nicht leer), ein Ein-/Aus-Schalter, eine Heizungsanzeige und der Status des offenen Fensters.
 - **Ein/Aus:** Ein Klick fragt nach einer Bestätigung und schreibt `control-status.operation_mode`. Das Ausschalten setzt `Off`; das Einschalten stellt den zuletzt verwendeten Thermostatmodus wieder her (`Control individually`, `Weekly program` oder `Independent device`), Standard ist `Control individually`. Der Adapter speichert diesen Modus in `native.lastThermostatMode` des Geräteobjekts, sodass er einen Neustart übersteht; das Objekt wird nur geschrieben, wenn sich der Modus ändert.
 - **Heizung:** Die Anzeige verwendet den für jeden Heizungstyp passenden Wert: Ölheizungen verwenden `control-status.current_power`, Paneel- und Speicherheizungen verwenden `control-status.control_signal`. WLAN-Steckdosen und Konvektionsheizungen verwenden `control_signal`, sofern verfügbar, andernfalls `current_power`.
-- **Werte und Steuerelemente:** Raumtemperatur, Betriebsmodus (Auswahl), Zieltemperatur, Heizleistung. Der Schieberegler für die Zieltemperatur schreibt `control-status.set_temperature` und wird nur in `Control individually` angezeigt, da dort die angezeigte Zieltemperatur genau die Temperatur ist, die der Schieberegler einstellt. In `Off` meldet das Gerät 0 °C als Solltemperatur; in diesem Fall blendet die Karte die Zieltemperatur aus.
+- **Werte und Steuerelemente:** Raumtemperatur, Betriebsmodus (Auswahl), Solltemperatur und effektive Leistung aus `consumption.power`. Wenn für ein Gerät "Energie im Geräte-Manager anzeigen" aktiviert ist, zeigt die Karte zusätzlich dessen kumulierten Energieverbrauch (`consumption.energy`) in kWh an. Die angezeigte Summe verwendet die unabhängig ausgewählte Energiequelle und bleibt bei Neustarts des Adapters erhalten. Wenn die ausgewählte Energiequelle keine gültige Messung liefern kann, wird ein Hinweis angezeigt. Der Schieberegler für die Solltemperatur schreibt `control-status.set_temperature` und wird nur im Modus `Control individually` angezeigt, da nur dort der angezeigte Sollwert der Temperatur entspricht, die der Schieberegler einstellt. Im Modus `Off` meldet das Gerät 0 °C als Solltemperatur; in diesem Fall blendet die Karte den Sollwert aus.
 
 Alle Steuerelemente schreiben dieselben Zustände wie ein Benutzer oder ein Skript (ack = false), daher gilt die Validierung des Adapters unverändert.
 
@@ -419,6 +474,8 @@ Der Adapter bringt das Widget-Set _millheater_ für **vis 1** (`iobroker.vis` 1.
 - **Ein/Aus** schreibt `control-status.operation_mode`: Aus = `Off`, Ein = der zuletzt in diesem Browser beobachtete Thermostatmodus (Standard `Control individually`), niemals dauerhaftes Heizen.
 - **Ziel − / +** schreibt `control-status.set_temperature` und ist nur in `Control individually` aktiviert.
 - **Heizung:** Die Heizungsanzeige verwendet den für jeden Heizungstyp passenden Wert, wie im Abschnitt Geräte-Manager beschrieben.
+- **Leistung:** Die Widgets und das Diagramm verwenden immer `consumption.power`; das ursprüngliche `control-status.current_power` bleibt unverändert und wird weiterhin dort verwendet, wo die eigene Heizaktivität des Heizkörpers ausgewertet wird. Wenn Sie zuvor `control-status.current_power` für das Verlaufsdiagramm aufgezeichnet haben, ändern Sie die Verlaufskonfiguration so, dass stattdessen `consumption.power` aufgezeichnet wird. Der bisherige Verlauf bleibt beim alten Datenpunkt und wird nicht automatisch übernommen.
+- **Nicht verfügbare Leistung:** Leistungs-Widgets zeigen `– W` an, sobald `consumption.power_status` nicht `ok` ist, auch `waiting` direkt nach dem Start. So wird verhindert, dass ein zurückgehaltener oder initialer Zahlenwert als aktuelle Messung dargestellt wird.
 - **Heutiger Betrieb:** Das Widget liest den Wochenplan aus `settings.weekly_program.timers`. Ist das Wochenprogramm nicht verfügbar, greift es auf den Betriebsmodus des Geräts für den aktuellen Tag zurück.
 
 vis 2 wird noch nicht unterstützt.
@@ -442,6 +499,10 @@ Die Intervalle werden für jede Heizung unabhängig verwaltet. Eine langsamere A
 ## Entwicklung
 
 Der Quellcode ist in TypeScript geschrieben.
+
+Der Quellcode des VIS-1-Widgets wird in `src-vis/millheater.ts` gepflegt. Führen Sie `npm run watch:widgets` in einem separaten Terminal parallel zu `npm run watch` aus, wenn Sie an den Widgets arbeiten.
+
+Führen Sie `npm run build` aus, bevor Sie manuell ein Paket mit `npm pack` erstellen. Der ioBroker-Dev-Server baut den Adapter automatisch, bevor er ihn packt.
 
 ## Entwicklungsrichtlinien
 
@@ -469,6 +530,14 @@ Der Adapter kommuniziert direkt über die lokale HTTP-API mit Mill-Geräten. Fü
 Die Verfügbarkeit einzelner Funktionen hängt vom Heizungstyp und der Firmware ab.
 
 ## Changelog
+
+### 0.9.0
+- (@SmarthomeElektroniker) Add selectable power and energy sources and a cumulative energy counter per device. The original Mill data points remain unchanged.
+- (@SmarthomeElektroniker) Add the external data point IDs to the device object tree and a reset for the internal energy counter.
+- (@SmarthomeElektroniker) Use `consumption.power` in VIS widgets and the history chart. Existing history recorded from `control-status.current_power` is not transferred; change the history configuration to `consumption.power`.
+- (@SmarthomeElektroniker) Show `– W` in VIS power widgets while the power status is not `ok`, including `waiting` after startup; the Device Manager energy line can be enabled per device.
+- (@webbummler) Add an optional per-device age limit for external power values used to calculate energy.
+
 ### 0.8.0
 - (@webbummler) Add a manual search in Admin to find Mill devices on the local network. Newly found devices are marked as **New** until the configuration is saved. The adapter does not search automatically.
 - (@webbummler) Skip devices that are already configured. If a newly found device has a name that is already in use, its MAC address is added to distinguish it. Existing device names remain unchanged.
@@ -495,9 +564,6 @@ Die Verfügbarkeit einzelner Funktionen hängt vom Heizungstyp und der Firmware 
 - (@webbummler) Add storage heater support and selectable PID or Slow PID temperature control for panel and storage heaters.
 - (@webbummler) Add support for reading and editing weekly programs and one-time timers.
 - (@webbummler) Show relative humidity reported by Wi-Fi sockets.
-
-### 0.4.0
-- (@SmarthomeElektroniker) Add vis 1 widgets (set millheater) and ready-made vis views in vis-templates.
 
 Older changelogs can be found in CHANGELOG_OLD.md.
 

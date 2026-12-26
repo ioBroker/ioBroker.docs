@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.bluetti/README.md
 title: ioBroker.bluetti
-hash: vKSSH7AP1ok9cWrz/nXjw3Vd43QvRdCdvLWYcH2WGOs=
+hash: hAt5q46Vzwj830n32K5POQPPaMVftkuc8saswfMiI4o=
 ---
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.bluetti.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.bluetti.svg)
@@ -28,7 +28,7 @@ hash: vKSSH7AP1ok9cWrz/nXjw3Vd43QvRdCdvLWYcH2WGOs=
 
 Integrieren Sie die Live-Daten Ihrer BLUETTI-Powerstation in ioBroker: Ladezustand, PV-/Netzeingang und AC/DC-Ausgangsleistung sowie Verbindungs- und Statusanzeigen für USV-ähnliche Automatisierungen. Die Authentifizierung erfolgt über denselben BLUETTI-Cloud-Login wie bei der offiziellen Home Assistant-Integration – keine App-Passwörter, kein Scraping.
 
-> **Status:** Funktioniert einwandfrei und wurde umfassend mit einem Live-BLUETTI-Konto (Elite 30 V2) auf js-controller 7.0.7 verifiziert. Noch nicht in den ioBroker-Repositories veröffentlicht. Die Kerntelemetrie ist stabil; die detailliertere modellspezifische Telemetrie wird derzeit noch mit realen Daten validiert.
+> **Status:** funktioniert und wurde End-to-End mit einem realen BLUETTI-Konto (Elite 30 V2) auf js-controller 7.0.7 verifiziert. Verfügbar im ioBroker-**Beta**-Repository (früher **Latest** genannt). Die Kern-Telemetriedaten sind stabil; detailliertere modellspezifische Telemetriedaten werden noch anhand realer Payloads validiert.
 
 ## ✨ Funktionen
 
@@ -48,13 +48,13 @@ Andere BLUETTI-Modelle, die dieselbe Cloud-API bereitstellen, funktionieren wahr
 
 ## 📦 Anforderungen
 
-- ioBroker mit **js-controller ≥ 6.0.11** und **admin ≥ 7.6.20**
+- ioBroker mit **js-controller ≥ 6.0.11** und **admin ≥ 7.8.23**
 - Ein BLUETTI-Konto, dessen Gerät in der BLUETTI-App verknüpft ist.
 - Das Gerät ist mit der BLUETTI-Cloud verbunden (online in der App).
 
 ## 🚀 Installation & Einrichtung
 
-> Der Adapter ist noch nicht im ioBroker-Repository verfügbar. Nach der Genehmigung können Sie ihn direkt über die ioBroker-Admin-Oberfläche installieren ( **Adapter** → nach „bluetti“ suchen).
+> Der Adapter ist im ioBroker-**Beta**-Repository verfügbar (früher **Latest** genannt). Falls der Reiter **Adapter** in Admin "bluetti" nicht auflistet, öffnen Sie die Systemeinstellungen, aktivieren Sie **Beta** auf dem Reiter **Repositories** und laden Sie die Adapterliste neu. Diese Einstellung gilt für alle Adapter.
 
 1. Installieren Sie den Adapter und erstellen Sie eine `bluetti.0` Beispiel.
 2. Öffnen Sie die Instanzkonfiguration in ioBroker Admin.
@@ -112,18 +112,18 @@ Alle Zustände sind **schreibgeschützt** .
 
 ### `health`
 
-| Zustand                      | Typ       | Beschreibung                                           |
-| ---------------------------- | --------- | ------------------------------------------------------ |
-| `health.outageSuspected`     | `boolean` | Auslöser für konservativen Stromausfallverdacht        |
-| `health.consecutiveFailures` | `number`  | Aufeinanderfolgende Fehlschläge bei Umfragen           |
-| `health.authFailed`          | `boolean` | Ob der letzte Fehler ein Authentifizierungsproblem war |
+| Zustand                      | Typ       | Beschreibung                                                                                                                  |
+| ---------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `health.outageSuspected`     | `boolean` | Auslöser für konservativen Stromausfallverdacht                                                                               |
+| `health.consecutiveFailures` | `number`  | Aufeinanderfolgende Fehlschläge bei Umfragen                                                                                  |
+| `health.authFailed`          | `boolean` | BLUETTI lehnt die Anmeldung dauerhaft ab, und Sie müssen sich erneut anmelden; nicht gesetzt bei einer kurzzeitigen Ablehnung |
 
 ### `status`
 
-| Zustand             | Typ      | Beschreibung                                  |
-| ------------------- | -------- | --------------------------------------------- |
-| `status.lastUpdate` | `string` | Zeitstempel der letzten erfolgreichen Umfrage |
-| `status.lastError`  | `string` | Letzte bereinigte Fehlermeldung               |
+| Zustand             | Typ      | Beschreibung                                                                                                                                          |
+| ------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `status.lastUpdate` | `string` | Zeitstempel der letzten erfolgreichen Umfrage                                                                                                         |
+| `status.lastError`  | `string` | Letzte bereinigte Fehlermeldung; solange `health.authFailed` gesetzt ist, werden Sie in den Adaptereinstellungen aufgefordert, sich erneut anzumelden |
 
 ## ⚙️ Konfiguration
 
@@ -156,14 +156,19 @@ Architektur- und Forschungsnotizen:
 - [BLUETTI Home Assistant API-Notizen](/#/docs/adapterref/iobroker.bluetti/docs/research/bluetti-ha-api-notes.md) – Quellcodebasierte Upstream-OAuth-, Token-, Geräte- und Telemetrie-Ergebnisse.
 - [Ablauf von Authentifizierung, Token und Geräteauswahl](/#/docs/adapterref/iobroker.bluetti/docs/auth-flow.md) – die OAuth/Token/Gerätearchitektur, wobei der aktuelle Implementierungsstatus oben angegeben ist.
 
-> Bis der Adapter veröffentlicht und getaggt ist, `npm run test:repo` Berichtet über erwartete Ergebnisse vor der Veröffentlichung (Paket nicht auf npm, Release nicht getaggt, Adapter noch nicht im ioBroker-Repository).
-
 ## Changelog
 
 <!-- markdownlint-disable-next-line MD024 -->
-### **WORK IN PROGRESS**
+### 1.1.2 (2026-12-24)
+- Fixed false authentication failures: BLUETTI sometimes rejects a valid login for a short time. After refreshing the token, the adapter now waits 5 and then 15 seconds and asks again with the same token.
+- `health.authFailed` is now only set when the login is really invalid: BLUETTI rejects the token refresh, or at least three polls in a row are rejected over 30 minutes or more. `status.lastError` then asks you to log in again in the adapter settings. An unreachable cloud is still reported as an outage.
+- Rejected requests are now logged at info level, without any login data.
+
+<!-- markdownlint-disable-next-line MD024 -->
+### 1.1.1 (2026-12-23)
 - Added `device.unreachable` (role `indicator.maintenance.unreach`), always the inverse of `device.online`, so typedetector-based visualisations and iot detect an unreachable station. `device.online` is unchanged (#202).
 - Fixed a single glitched poll writing 0 across all telemetry (soc, gridInput, acOutput, dischargeRemaining): BLUETTI occasionally answers an otherwise successful poll with the device marked offline and/or an empty stateList, which the adapter wrote through as zeros, so the history showed a phantom empty battery and any soc/gridInput alarm would fire. Such a non-authoritative snapshot now holds the last-known values and flags `health.socStale`/`health.telemetryFresh` instead of overwriting them, and the held poll is logged as a warning (#185).
+- Version 1.1.0 was tagged but never published to npm; its changes are part of 1.1.1.
 
 <!-- markdownlint-disable-next-line MD024 -->
 ### 1.0.2 (2026-09-29)

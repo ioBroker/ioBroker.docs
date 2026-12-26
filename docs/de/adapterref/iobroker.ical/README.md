@@ -16,30 +16,23 @@ Basierend auf iCal Adapter für (CCU.IO) [https://github.com/hobbyquaker/ccu.io/
 Der iCal-Adapter für ioBroker liest Kalenderdateien im ".ics" -Format von der angegebenen URL und schreibt Ereignisse, die sich im vordefinierten Zeitintervall befinden, in die ioBroker-Variable. Alternativ ist es möglich, eine lokale .ics-Datei zu verwenden (verwenden Sie den absoluten Pfad zur Datei anstelle der URL).
 Sie können in VIS mit dem Widget `basic html - String (unescaped)` angezeigt werden.
 
-Es werden 2 Variablen angelegt:
-- `iCalReadTrigger`
-- `iCalEvents`
+Die wichtigsten Datenpunkte sind:
+- `data.table`, `data.html` und `data.text`: die Termine der nächsten Tage als Liste, als HTML und als Text
+- `data.count`, `data.countTomorrow` und `data.countYesterday`: Anzahl der Termine
+- `events.*`: ein Datenpunkt für jedes eingerichtete Ereignis, siehe unten
+- `info.connection`: `true`, wenn alle Kalender gelesen werden konnten
+- `control.refresh`: Taste, um die Kalender sofort neu einzulesen
 
-Die Variable `iCalReadTrigger` dient zum Triggern des Einlesevorgangs. 
-In den Settings können mehrere URLs hinterlegt werden, von welchen der Kalender eingelesen wird. 
-Die Kalender werden dann nacheinander eingelesen und das Ergebnis zusammengefasst. 
-Alternativ kann dem Lesebefehl auch eine URL mitgegeben werden, um z.B. zeitweilig einen anderen Kalender einzulesen.
+### Wann werden die Kalender gelesen?
+Der Adapter läuft dauerhaft. Er lädt die Kalender nach dem Start und danach im eingestellten **Abrufintervall** (5 bis 1440 Minuten, Standard 30). Es gibt keine festen Uhrzeiten, und eine kleine zufällige Verzögerung kommt hinzu. So fragen nicht alle Installationen die Kalender-Server gleichzeitig ab. Kann ein Kalender nicht gelesen werden, nutzt der Adapter die zuletzt bekannten Termine und versucht es spätestens nach etwa 30 Minuten erneut.
 
-Zum Einlesen von den `defaultURLs` muss der String `read` in die Variable `iCalReadTrigger` geschrieben werden.
+Die Ereignisse hängen nicht von diesem Intervall ab: `events.*` und `data.*` ändern sich genau zu Beginn und Ende eines Termins und um Mitternacht. Ein kurzes Intervall ist nur nötig, wenn Änderungen im Kalender schnell bemerkt werden sollen.
 
-Zum Einlesen von einer beliebigen URL muss der String `read https://...` in die Variable `iCalReadTrigger` geschrieben werden.
-
-Das Ergebnis liefert der iCal Adapter in die Variable `iCalEvents`.
-
-Durch schreiben von `check` in `iCalReadTrigger` wird der Check-Vorgang auf Events auf die gelesenen Daten ohne erneutes einlesen der Daten ausgelöst.
-
-Alternativ kann der Adapter auch automatisch in einem definierbaren Intervall die Kalender abfragen (nur mit der `defaultURL`). 
-Dazu in den Settings mit der Variablen runEveryMinutes das Abfrageintervall (in Minuten) einstellen.
+**Update von Version 1.23 oder älter:** Der bisherige Zeitplan der Instanz wird in ein Abrufintervall mit gleich vielen Abrufen pro Tag umgerechnet (mindestens alle 24 Stunden, höchstens alle 5 Minuten). Bitte den Wert in den Einstellungen prüfen. Wer zu einer älteren Version zurückkehrt, muss im Objekt `system.adapter.ical.0` den Modus wieder auf `schedule` stellen.
 
 Bedeutung der Optionen im Konfigfile:
 
 - `preview`: 7 heisst, dass Termine 7 Tage im voraus angezeigt werden
-- `runEveryMinutes`: 30 bedeutet dass der Adapter automatisch alle 30min den Kalender neu einliesst. Bei 0 wird nicht automatisch eingelesen
 - `colorize`: true Termine am heutigen Tag sowie aktuell laufende Termine werden rot gefärbt, Termine am morgigen Tag orange, diese Option überstimmt die Option everyCalOneColor
 - `debug`: false bei true werden erweiterte Ausgaben ins ioBroker Log geschrieben
 - `defColor`: `white` legt die Standardfarbe der Kalendereinträge fest
@@ -208,6 +201,26 @@ Whitelist: Wenn Sie nur Ereignisse einer bestimmten Position einschließen möch
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 1.24.0 (2026-12-26)
+* (Schimi1983) The first date of a recurring series is always shown, even if the recurrence rule does not return it
+* (Schimi1983) The adapter runs permanently now (mode `daemon` instead of `schedule`): event states and `data.*` change exactly when an event starts or ends and at midnight
+* (Schimi1983) The calendars are downloaded in a configurable interval instead of at fixed times. The schedule of existing instances is converted automatically during the first start
+* (Schimi1983) Added `control.refresh` to read the calendars immediately and `info.connection`
+* (Schimi1983) States are only written if their value has changed
+
+### 1.23.0 (2026-12-26)
+* (GermanBluefox) The adapter was converted to TypeScript. It must be built before it runs, so it can only be installed from npm and no longer directly from GitHub
+* (GermanBluefox) Events that last several days show the number of days (e.g. "+2") on the last days of a month too
+* (GermanBluefox) Locations from Outlook are shown in data.text as text and no longer as "[object Object]"
+* (GermanBluefox) A changed date of a recurring event is no longer mixed up with another changed date of the same series
+* (GermanBluefox) User events with "ical" in the name (e.g. "Medical check") are no longer created again with every start
+
+### 1.22.1 (2026-12-26)
+* (Schimi1983) The start of a recurring series is available again in data.table (`_object.rrule.origOptions.dtstart`), it was missing since the update of node-ical (#869)
+* (Schimi1983) Fixed translations of the remaining time of running events: correct Russian plural forms, Italian/French/Spanish no longer use "left" as a direction, Portuguese texts added
+* (Schimi1983) Fixed Russian texts for "in 3-6 days" (were one day off) and "four weeks left"
+* (Schimi1983) Polish can be selected as language for the HTML output
+
 ### 1.22.0 (2026-12-19)
 * (Schimi1983) Calendar links starting with webcal:// (e.g. Apple iCloud) are supported now (#604)
 * (Schimi1983) Events later on the last preview day are recognized now, "later" also works with 0 preview days (#754)
@@ -225,17 +238,6 @@ Whitelist: Wenn Sie nur Ereignisse einer bestimmten Position einschließen möch
 * (jens-maus) Convert translations to short i18n format
 * (jens-maus) Bump iobroker/testing to 6.3.0
 * (jens-maus) Update node-ical from 0.27.2 to 0.27.3
-
-### 1.21.1 (2026-09-13)
-* (jens-maus) Update node-ical from 0.27.1 to 0.27.2
-* (typhosj) Events with a time are kept for the configured past days as well (daysPast)
-
-### 1.21.0 (2026-07-21)
-* (jens-maus) Update node-ical from 0.26.1 to 0.27.1
-
-### 1.20.1 (2026-05-07)
-* (jens-maus) Update node-ical from 0.26.0 to 0.26.1
-* (copilot) Adapter requires node.js >= 22 now
 
 ## License
 

@@ -39,6 +39,9 @@ The queries themselves are built with open-source clients: [hafas-client](https:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (tt-tom17) fix objecttyps
+
 ### 1.6.0 (2026-12-06)
 * (tt-tom17) station search: new "Nearby" tab - find stops around a point on a map instead of typing a stop name
 * (tt-tom17) station search: the map accepts a click to set the centre, carries a place search and is pre-filled with the location from the ioBroker system settings; the radius is adjustable and every result shows its distance

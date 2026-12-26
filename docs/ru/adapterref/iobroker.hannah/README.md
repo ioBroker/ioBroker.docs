@@ -3,11 +3,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.hannah/README.md
 title: ioBroker.hannah
-hash: HqDS0Y/zCb1zlBV1IlhxoNDIo6KwMrRPI96etnk6goA=
+hash: 902Si/tApfvJoj28T/vAnwRiiDebwb6cnUEwq109aSE=
 ---
 ![Логотип](../../../en/adapterref/iobroker.hannah/admin/hannah.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.hannah.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.hannah.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.hannah.svg)
 ![Тестирование и выпуск](https://github.com/NurPech/ioBroker.hannah/workflows/Test%20and%20Release/badge.svg)
 
@@ -25,7 +25,7 @@ hash: HqDS0Y/zCb1zlBV1IlhxoNDIo6KwMrRPI96etnk6goA=
 - **Обнаружение устройств** с помощью перечислений ioBroker (комнаты × функции) с настраиваемыми фильтрами.
 - **Дополнительные префиксы штатов** — подписка на любое дополнительное дерево штатов (например, трекер автомобилей, адаптер погоды)
 - **Снимок состояния при подключении** — текущие значения состояния передаются в Hannah сразу после подключения, заменяя сохраненные сообщения MQTT.
-- **Присутствие резидента** — пересылает изменения состояния присутствия из адаптера для резидентов.
+- **Присутствие резидентов** (необязательно) — связывает присутствие с адаптером Residents, если он установлен
 - **Текстовые команды** — запись в `hannah.<instance>.textCommand` отправлять текстовые запросы Ханне
 - **SetState** — Ханна может устанавливать состояния ioBroker напрямую через тот же канал gRPC.
 - **Уведомления** — пересылать сообщения Ханне через `sendTo` или встроенный менеджер уведомлений ioBroker; переформулировка LLM для системных сообщений, прямая передача TTS для `sendDirect`
@@ -71,11 +71,13 @@ hash: HqDS0Y/zCb1zlBV1IlhxoNDIo6KwMrRPI96etnk6goA=
 | ------------------------------ | ----------------------------------------------------------------- |
 | Экземпляр адаптера для жителей | Номер экземпляра адаптера Residents для отслеживания присутствия. |
 
+Адаптер Residents необязателен. Без него связывание присутствия не работает, и пользователей Hannah нельзя привязать к резидентам. В этом случае Hannah Core обрабатывает присутствие самостоятельно, что требует версии Core, поддерживающей эту возможность. Если вы установите адаптер Residents позже, перезапустите этот адаптер.
+
 ### Пользовательские настройки состояния
 
 Если Ханна не понимает устройство так, как вам нужно, вам не нужно изменять объекты ioBroker. Для каждого состояния есть диалоговое окно «Пользовательские настройки» на вкладке «Объекты» в административной панели (значок гаечного ключа), с разделом для этого экземпляра адаптера. Отметьте **«Включено»** (переключатель вверху раздела, он предоставляется администратором), затем настройте необходимые параметры. Настройки применяются только к самому состоянию, никогда к каналу или устройству. На вкладке **«Диагностика** » адаптера вы можете проверить, как Ханна интерпретирует настройки.
 
-| Поле                        | Ключ              | Что это делает                                                                                                                                                                                                                                                                                                                             |
+| Поле                        | Ключ              | Что он умеет                                                                                                                                                                                                                                                                                                                               |
 | --------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Включено                    | `enabled`         | Включает функцию переопределения. Без неё ничего ниже не читается. Переключатель задаётся администратором, у адаптера нет для этого отдельного поля.                                                                                                                                                                                       |
 | Имя, соответствующее голосу | `name`            | Вместо имени ioBroker Ханна использует имя устройства в голосовых командах и объявлениях. Объект ioBroker не переименовывается. Любое состояние устройства может иметь это имя. Если состояния одного устройства имеют разные имена, ни одно из них не используется, и на вкладке «Диагностика» указывается, какие состояния не совпадают. |
@@ -140,6 +142,13 @@ hash: HqDS0Y/zCb1zlBV1IlhxoNDIo6KwMrRPI96etnk6goA=
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.11.0 (2026-12-23)
+- Added: every satellite and every room has a state `unreachable` with the role `indicator.maintenance.unreach`, the inverse of `online` or `anyOnline`, so that visualisations and `iot` detect the status. `online` and `anyOnline` stay as they are.
+- Changed: the Residents adapter is no longer required. If the configured instance exists, presence coupling works as before. Without it the adapter runs without presence coupling and linking of Hannah users to residents, Hannah Core then handles presence on its own (needs a Core version that supports this).
+
+### 1.10.1 (2026-11-29)
+- Fixed: the NVS dialog and the flash dialog of the Satellite Manager showed the encrypted values for the WiFi password, the MQTT password and the OTA, asset and NVS tokens instead of the plain text. Writing them as they were put the encrypted string on the satellite: it did not join the WiFi and the asset server answered 401. The Satellite Manager now decrypts the Satellite Defaults like the settings page does. Values that were entered before the fields were encrypted still work.
+
 ### 1.10.0 (2026-11-21)
 - Added: the WiFi password fields of the flash dialog, the NVS dialog and the Satellite Defaults tab have a show/hide button, and they warn when the password starts or ends with a space or another whitespace character, a typical leftover of copy and paste from a router page. The value is not changed and writing is not blocked, a WiFi password may contain spaces. Before, a stray space was invisible and the satellite just never joined the WiFi.
 - Added: a "Reflash" button on every satellite in the Satellite Manager, next to "Configure" and "NVS". It writes the firmware from the Firmware Source URL onto the satellite over the USB cable (WebSerial) and leaves the settings alone: WiFi, MQTT, OTA and asset settings, the name and the room stay as they are, there is no new pairing seed and the satellite stays registered as it was. Use it when OTA cannot help, for example a satellite that crashes before an update arrives. Before, only "Flash new satellite" could put firmware on a satellite, and it needed all settings again.

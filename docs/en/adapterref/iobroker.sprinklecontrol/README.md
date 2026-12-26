@@ -245,6 +245,7 @@ Activate the Notifications tab. The communication settings are then made on the 
 ### **WORK IN PROGRESS**
 * (Dirk-Peter-md) Bug: Boost pressure and insufficient pressure
 * (Dirk-Peter-md) update devDependencies
+* (Dirk-Peter-md) Migration of the Materialize admin configuration to jsonConfig (custom React components for the sprinkler table and the irrigation dialog)
 
 ### 1.0.11 (2026-07-31)
 * (Dirk-Peter-md) sendMessage => Cancel if the message is empty

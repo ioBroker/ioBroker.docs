@@ -49,7 +49,7 @@ v1 api keys do not work with v2.
    (e.g. `http://192.168.1.10:8081/`), then the browser opens admin after granting access
    instead of an error page. The redirect URI in the app and in the instance settings must be identical.
 2. Enter client id and client secret of the application in the instance settings and save.
-3. Copy the authorization link shown in the instance settings, open it in your browser, log in and grant access.
+3. Copy the authorization link shown in the instance settings, open it in your browser, log in with your SolarEdge Monitoring Portal account and grant access.
 4. The browser is redirected to the redirect URI (the page may fail to load). Copy the complete URL from the
    address bar into the field "Authorization code or redirect URL" and save. Authorization codes expire quickly,
    the instance runs right after saving and requests the tokens.
@@ -73,6 +73,15 @@ That's about 1200 calls/month in summer (Germany) and fewer in winter. A schedul
 about 2300 calls/month in summer, more than the free tier allows. "Read current power flow" adds 1 call per run (about 2400 calls/month in summer with every 30 minutes),
 so with power flow on the free tier use a schedule of every hour.
 
+The adapter reads the credit balance of the developer account on every run (this call costs no credits)
+and shows it in `info.credits.*`: credits left, used and allocated, the plan, when the credits renew and
+the day they run out at the current rate of use. Since the balance is shared by all apps of the account,
+it also includes calls of other apps. To avoid running out of credits:
+- If the credits would run out before they renew, power flow is not read until there are enough credits again.
+- With 20 credits or fewer left, the adapter makes no more API calls until the credits renew.
+
+`info.credits.mode` shows which of these applies; a change is logged.
+
 ## Credits
 
 This adapter would not have been possible without the great work of @92lleo (https://github.com/92lleo), who wrote the code for the initial versions and released it to ioborker-community-adapters.
@@ -81,9 +90,12 @@ This adapter would not have been possible without the great work of @92lleo (htt
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-
-### **WORK IN PROGRESS**
+### 2.1.0 (2026-12-24)
+- (Garfonso) The SolarEdge API credits are shown in `info.credits.*`. Power flow, and if needed all calls, are paused before the credits run out.
+- (Garfonso) The setup steps say to log in with the account of the SolarEdge Monitoring Portal.
+- (Garfonso) Dependencies have been updated.
 - (copilot) Adapter requires node.js >= 22.19.0 now
+
 ### 2.0.0 (2026-10-16)
 - (mcm1957) BREAKING: Adapter has been migrated to SolarEdge Monitoring API v2. A new API key must be generated at https://developer.solaredge.com/ — v1 keys are not valid in v2.
 - (mcm1957) BREAKING: The `currentPowerFlow` feature now requires a Business Pro or Enterprise tier subscription at SolarEdge.
@@ -109,12 +121,6 @@ This adapter would not have been possible without the great work of @92lleo (htt
 * (bluefox) Added random seconds to the schedule
 * (bluefox) Updated packages
 * (bluefox) Allowed adapter execution by restart
-
-### 1.2.0 (2023-12-06)
-* (mcm1957) Adapter did not terminate in case of an exception. This has been fixed.
-* (mcm1957) A response timeout has been added to network calls.
-* (mcm1957) Adapter has been moved to iobroker-community-adapters organization
-* (mcm1957) Dependencies have been updated
 
 ## License
 MIT License

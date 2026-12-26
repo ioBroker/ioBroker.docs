@@ -47,7 +47,7 @@ adapter verifies the saved settings at startup and clears the legacy fields
 through the instance configuration API. If that update fails, it retains them
 as a fallback.
 The adapter stores the selected school and central credential ID. No server
-address needs to be entered manually when it is provided by the school search.
+address needs to be entered manually when it is provided by the school search. Credentials are sent only to HTTPS endpoints. Older HTTP school-directory entries and saved selections remain selectable; their address is upgraded to HTTPS locally before authentication. The selected school's label remains available in Admin if the directory search is temporarily unavailable.
 
 ## Admin configuration interface
 
@@ -57,7 +57,7 @@ selected school's connection details. The `credential` control selects a custom
 login/password credential from the central credential store and supports adding
 one inline. **Test connection** checks the selected school and credential; the
 adapter resolves credentials through `@iobroker/adapter-core` and never sends
-passwords through the Admin form. The configuration also provides
+passwords through the Admin form. Testing an unsaved school or credential returns its own result without changing the running instance's connection indicator. The configuration also provides
 `timetableRefreshIntervalMinutes` for the
 full timetable and data refresh, and `currentNextRefreshIntervalMinutes` for
 current/next lesson states. Both accept whole minutes; the full refresh is
@@ -233,10 +233,14 @@ settings and is re-read unchanged. Testing an unsaved school or credential
 selection does not clear them. The adapter then clears legacy values through
 the instance configuration API; if that update fails, they remain as a
 fallback. Credentials, cookies, and session information are not shown in logs
-or published as states.
+or published as states. Authenticated requests never follow redirects automatically. HTTP diagnostic URLs and raw provider error text are withheld to avoid leaking sensitive data. After an explicit invalid-credential or account-blocked response, automatic sign-in attempts for the same configuration pause for five minutes. A deliberate connection test is still available, and a credential change clears the delay.
 Do not share login
 details or personal student information
 in issues or support requests.
+
+## Admin System Health
+
+With a compatible ioBroker Admin, the adapter reports the `loginRejected` error when the same configured WebUntis login is explicitly rejected at least twice, with at least one minute between the actual responses. A single rejection, a temporary network outage, missing optional data, and a successful login do not create this finding. The system health query does not initiate a network request. A successful login or a change to the credentials clears the finding. Verify the selected school and login in WebUntis and the selected ioBroker credential; contact your school if WebUntis reports that the account is blocked.
 
 ## Support
 
@@ -249,9 +253,12 @@ and include only relevant, non-sensitive log messages when asking for help.
 </a>
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 0.5.0 (2026-12-22)
 
-- (@Voodoo2man) Added responsive layouts to all WebUntis admin configuration fields.
+- (Voodoo2man) Added responsive layouts to all WebUntis admin configuration fields.
+- (Voodoo2man) Prevented duplicated or stale inbox commands from affecting unrelated messages and kept unsaved connection tests separate from the active connection state.
+- (Voodoo2man) Hardened authentication transport and diagnostic logging, limited repeated rejected logins, and added Admin System Health reporting.
+- (Voodoo2man) Updated build and development tooling and resolved known dependency security advisories.
 
 ### 0.4.2 (2026-12-01)
 
@@ -272,11 +279,6 @@ and include only relevant, non-sensitive log messages when asking for help.
 - (Voodoo2man) Added messages of the day
 - (Voodoo2man) Added homework data
 - (Voodoo2man) Added absence records
-
-### 0.2.2 (2026-11-02)
-
-- (Voodoo2man) Added support for Node.js 22.19 and newer while retaining Node.js 24 and 26 CI coverage.
-- (Voodoo2man) Resolved the reported `qs` and `minimatch` development-dependency alerts.
 
 For earlier releases, see CHANGELOG_OLD.md.
 

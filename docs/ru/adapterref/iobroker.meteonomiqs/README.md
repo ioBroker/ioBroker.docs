@@ -1,9 +1,19 @@
 ---
+BADGE-NPM version: https://img.shields.io/npm/v/iobroker.meteonomiqs.svg
+BADGE-Downloads: https://img.shields.io/npm/dm/iobroker.meteonomiqs.svg
+BADGE-Number of Installations: https://iobroker.live/badges/meteonomiqs-installed.svg
+BADGE-Current version in stable repository: https://iobroker.live/badges/meteonomiqs-stable.svg
+BADGE-License: https://img.shields.io/github/license/Schimi1983/ioBroker.meteonomiqs
+BADGE-Test and Release: https://github.com/Schimi1983/ioBroker.meteonomiqs/actions/workflows/test-and-release.yml/badge.svg
+BADGE-GitHub Sponsors: https://img.shields.io/badge/GitHub%20Sponsors-Schimi1983-ea4aaa?logo=githubsponsors&logoColor=white
+BADGE-PayPal: https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white
+BADGE-NPM: https://nodei.co/npm/iobroker.meteonomiqs.png?downloads=true
+chapters: {"pages":{"en/adapterref/iobroker.meteonomiqs/README.md":{"title":{"en":"ioBroker.meteonomiqs"},"content":"en/adapterref/iobroker.meteonomiqs/README.md"},"en/adapterref/iobroker.meteonomiqs/DEVELOPMENT.md":{"title":{"en":"Development"},"content":"en/adapterref/iobroker.meteonomiqs/DEVELOPMENT.md"}}}
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.meteonomiqs/README.md
 title: ioBroker.meteonomiqs
-hash: OWBdw1/vF1bcAD6ARfa8eE2NqzGDEjIDvAifsZkjvSg=
+hash: /6u3CXVQebzSQAi+VGMBVv3TQiKOBKD93RTvcvBufcg=
 ---
 ![Логотип](../../../en/adapterref/iobroker.meteonomiqs/admin/meteonomiqs.png)
 
@@ -111,6 +121,8 @@ hash: OWBdw1/vF1bcAD6ARfa8eE2NqzGDEjIDvAifsZkjvSg=
 | Прогноз в формате JSON                                            | `forecast_json` и `hourly_json` для виджетов                                          |
 | Предупреждения о погоде, Солнце и луна, Давление/точка росы, Снег | Дополнительные точки данных, отключите то, что вам не нужно.                          |
 
+**Отключение удаляет точки данных:** когда вы отключаете разделы дней, почасовые значения, текущий час, JSON-прогноз или солнце и луну (папка `astro` каждого дня) либо уменьшаете количество дней с почасовыми значениями, адаптер удаляет точки данных, которые больше не нужны, включая их настройки, например запись с _history_. Без почасовых значений папки `current` тоже не будет. Если вы снова включаете что-то, точки данных возвращаются при следующем получении данных. Существующие точки данных предупреждений о погоде, давления / точки росы и снега сохраняются, но больше не обновляются.
+
 ### Экспертные настройки
 
 Некоторые редко используемые настройки появляются только при включении **экспертного режима** в административной панели: минимальный интервал между двумя запросами (по умолчанию 5 часов), время ожидания ответа (20 секунд), повторные попытки после ошибки (1) и зарезервированные вызовы (5). Обычно они вам не нужны.
@@ -135,9 +147,11 @@ hash: OWBdw1/vF1bcAD6ARfa8eE2NqzGDEjIDvAifsZkjvSg=
 ** `info.requests_month` отличается от данных в вашем аккаунте Meteonomiqs.**
 Адаптер сам подсчитывает свои запросы. Ваш аккаунт Meteonomiqs всегда показывает верные данные.
 
-**Папка `current` Остается пустым.** Требуются почасовые значения. Включите _почасовые значения_ на вкладке _«Данные»_ .
+**Папка `current` отсутствует.**
+Она требует почасовых значений. Включите _Почасовые значения_ и _Текущий час_ на вкладке _Данные_.
 
-**Административная панель работает медленно.** Почасовые значения создают много точек данных. Сократите их до одного дня или отключите на вкладке _«Данные»_ .
+**Админка работает медленно.**
+Почасовые значения создают много точек данных. Уменьшите их до одного дня или отключите на вкладке _Данные_. Адаптер затем удалит точки данных, которые больше не нужны.
 
 Другие вопросы: [форум ioBroker](https://forum.iobroker.net/topic/85314) или [раздел "Проблемы" на GitHub](https://github.com/Schimi1983/ioBroker.meteonomiqs/issues) .
 
@@ -185,12 +199,7 @@ meteonomiqs.0
 
 ### Разработка
 
-```bash
-npm install
-npm run build
-npm run lint
-npm test
-```
+См. [DEVELOPMENT.md](/#/docs/adapterref/iobroker.meteonomiqs/DEVELOPMENT.md).
 
 </details>
 
@@ -210,6 +219,16 @@ npm test
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.3.0 (2026-12-24)
+
+- (Schimi1983) The adapter can no longer be installed directly from GitHub, only from the ioBroker repository or npm; updates in the admin work as before
+- (Schimi1983) Data points of groups that are switched off in the settings are now deleted instead of keeping their last values: hourly values (also those of days above "Hourly values for … days"), day sections, the folder `astro`, the folder `current` and the JSON forecast. If you still use them in scripts, visualizations or a recording, switch the group on in the *Data* tab before the update
+- (Schimi1983) The instance is no longer shown as connected after a start with a missing or rejected API key or without network. If the server of wetter.com does not deliver a forecast for more than a day, the instance is shown as disconnected
+- (Schimi1983) "Retries on error" also work without a monthly limit, right after the installation and at the start of a new month
+- (Schimi1983) `info.requests_left` is updated at the start of a new month, after the counter was reset and when the server reports that the calls are used up
+- (Schimi1983) No more hourly warning about the folder `current` when the hourly values are switched off
+- (Schimi1983) Hours that the forecast no longer contains are marked with `valid` = false after a restart as well
+
 ### 0.2.11 (2026-10-30)
 
 - State roles follow the ioBroker role catalogue more closely. The day values carry the official forecast roles (`value.temperature.max.forecast.0` for today, `.forecast.1` for tomorrow, …), so the ioBroker type detector recognises `day_0` as a weather forecast (Material, iot, devices). In `current` the felt temperature is now recognised as well
@@ -232,10 +251,6 @@ npm test
 
 - New state `wind_bft` in the day, day-section and hourly values, and with that in `current`: the wind force on the Beaufort scale (0-12), derived from the average wind speed. Handy for scripts that react to wind strength without converting km/h themselves, e.g. retracting an awning from force 6
 - Objects deleted in the object browser while the adapter is running are created again on the next fetch. Until now they only came back after a restart of the instance, and every write in between was logged as "has no existing object"
-
-### 0.2.7 (2026-09-06)
-
-- Raised the required `@iobroker/adapter-core` to `^3.4.3` (`[W0034]`) and the release-script license plugin to `^5.2.2` (`[S0064]`). Both caret ranges already resolved to those versions; only the declared minimums lagged behind, so nothing changes at runtime
 
 ## License
 

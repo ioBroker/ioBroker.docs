@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.fairland/README.md
 title: ioBroker Fairland Adapter
-hash: qnlg5l+vThqKJxqSfrABrYPC8Kwz1TGyIf1APbtQGHM=
+hash: U1JQ7PXBNefFndYBw5IieFYs1zcUX0+wJ6lg8Dac3Ik=
 ---
 # ioBroker Fairland Adapter
 
@@ -32,9 +32,21 @@ Der Adapter ist im **aktuellen** ioBroker-Repository verfügbar und kann direkt 
 
 ## Anforderungen
 
-- Node.js 22 oder neuer
+- Node.js `>=22 <26 || >=26.15.1` (getestet mit 22.x, 24.x und 26.x ab 26.15.1)
 - ioBroker js-controller 6.0.11 oder neuer
 - ioBroker Admin 7.8.23 oder neuer
+
+Wählen Sie eine Node.js-Version aus, die von Ihrer js-controller-Version [unterstützt wird](https://github.com/ioBroker/ioBroker.js-controller#compatibility).
+
+### Sicherheitshinweis für Betreiber
+
+**Wenn Sie Node.js 26.0.0 bis 26.15.0 verwenden, aktualisieren Sie Node.js umgehend auf 26.15.1 oder neuer.** Node.js 22 und 24 sind von [CVE-2026-143945](https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability) nicht betroffen. Fehlerhaftes JSON kann einen anfälligen Node.js-Prozess zum Absturz bringen oder die Ausführung von Remote-Code ermöglichen. Der Adapter blockiert iGarden-Anfragen auf nicht unterstützten Laufzeitumgebungen. Ein Update allein des Adapters kann Node.js nicht beheben.
+
+1. Führen Sie `node --version` auf jedem ioBroker-Host oder innerhalb des laufenden Containers aus. Verwenden Sie `node -p "process.execPath"`, um festzustellen, welche ausführbare Datei Ihre Shell verwendet.
+2. Prüfen Sie die `node:`-Version in der neuesten Fairland-Startmeldung im ioBroker-Log. Der Dienst kann eine andere ausführbare Datei verwenden als Ihre Shell.
+3. Starten Sie nach dem Upgrade ioBroker und alle anderen betroffenen Node.js-Prozesse neu. Bei Containern stellen Sie mit einem aktualisierten Image erneut bereit. Überprüfen Sie die Version anschließend erneut in der neuen Startmeldung.
+
+## Entwicklung
 
 Für die lokale Entwicklung:
 
@@ -150,6 +162,17 @@ https://github.com/siedi/ha-fairland
 Die vollständigen Lizenz- und Urheberrechtshinweise des Originalprojekts sind in der [Datei THIRD\_PARTY\_NOTICES.md](/#/docs/adapterref/iobroker.fairland/THIRD_PARTY_NOTICES.md) enthalten, die im veröffentlichten Paket enthalten ist.
 
 ## Changelog
+
+### 0.2.18
+
+- Node.js 26 now requires 26.15.1 or later for installation and CI (CVE-2026-143945). The adapter blocks iGarden requests on unsupported runtimes.
+
+### 0.2.17
+
+- Polling now writes state objects only when their definitions change. History adapters such as SQL can log changes only, even when the same value is polled repeatedly.
+- State values still update on every poll. If you delete a state object manually, restarting the adapter recreates it.
+- Updated `@iobroker/adapter-core` to 3.4.3 and `@iobroker/testing` to 6.3.4. CI now also tests Node.js 26.
+- Updated the Dependabot auto-merge workflow and included the upstream license notice in the npm package.
 
 ### 0.2.16
 
@@ -289,7 +312,7 @@ Older changelog entries may be moved to CHANGELOG_OLD.md.
 
 MIT.
 
-Copyright (c) 2026 dude2k <gh@mr-mailer.de>.
+Copyright (c) 2026 dude2k <7114997+dude2k@users.noreply.github.com>.
 
 See [LICENSE](https://github.com/dude2k/ioBroker.fairland/blob/main/LICENSE) for details and [THIRD_PARTY_NOTICES.md](/#/docs/adapterref/iobroker.fairland/THIRD_PARTY_NOTICES.md)
 for the license and attribution of portions derived from ha-fairland by @siedi.

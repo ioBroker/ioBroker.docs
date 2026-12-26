@@ -4,16 +4,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.sainlogic/README.md
 title: ioBroker.sainlogic
-hash: 39SXHJ61I2hPmyI6/y9aD3scxfvKgUrgpaI64IFBRUY=
+hash: HV/DQ6QPCuZeoj0X1SQjmYPpNBeBNuhS1eWgWb3aAU0=
 ---
 ![Logo](../../../en/adapterref/iobroker.sainlogic/admin/sainlogic.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.sainlogic.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.sainlogic.svg)
-![Anzahl der Installationen (aktuellste)](https://iobroker.live/badges/sainlogic-installed.svg)
-![Anzahl der Installationen (stable)](https://iobroker.live/badges/sainlogic-stable.svg)
-![Bekannte Sicherheitslücken](https://snyk.io/test/github/phifogg/ioBroker.sainlogic/badge.svg)
-![Testen und Release](https://github.com/phifogg/ioBroker.sainlogic/actions/workflows/test-and-release.yml/badge.svg)
+![Anzahl der Installationen (neueste)](https://iobroker.live/badges/sainlogic-installed.svg)
+![Anzahl der Installationen (stabil)](https://iobroker.live/badges/sainlogic-stable.svg)
+![Bekannte Schwachstellen](https://snyk.io/test/github/phifogg/ioBroker.sainlogic/badge.svg)
+![Testen und Veröffentlichen](https://github.com/phifogg/ioBroker.sainlogic/actions/workflows/test-and-release.yml/badge.svg)
 
 # ioBroker.sainlogic
 
@@ -90,12 +90,23 @@ Wenn Ihre Wetterstation das Abrufen von Daten unterstützt, können Sie den Sche
 Wählen Sie in der Instanzkonfiguration den Tab 'Scheduler' und nehmen Sie folgende Einstellungen vor:
 
 - Aktiv: true
-- IP: Wählen Sie die IP-Adresse Ihrer Wetterstation. Stellen Sie sicher, dass die IP-Adresse fest vergeben ist und sich nicht ändert.
+- IP: Wählen Sie die IP-Adresse Ihrer Wetterstation. Sie sollten sicherstellen, dass die IP-Adresse fest vergeben ist und sich nicht ändert (oder verwenden Sie die Schaltfläche „Wetterstation suchen“, siehe unten).
 - Port: Geben Sie den Port ein, mit dem verbunden werden soll (Standard ist 45000)
 - Intervall: Geben Sie ein Intervall in Sekunden ein (empfohlen werden mindestens 10 Sekunden, um System und Netzwerk nicht zu überlasten)
 - Get ... : Wählen Sie, welche Daten abgefragt werden sollen (Firmware, aktuelle Werte, Max-/Min-Werte, tägliche Max-/Min-Werte)
 
 Speichern.
+
+#### Wetterstation suchen
+
+Die Schaltfläche „Wetterstation suchen“ (die Instanz muss laufen) sucht auf zwei Wegen gleichzeitig nach Stationen, beide nur lesend:
+
+- **Broadcast**: Ein UDP-Broadcast an Port 46000 (`CMD_BROADCAST`). Stationen, die dies unterstützen, antworten mit IP, Port, MAC-Adresse und Name (getestet mit EasyWeather V1.7.6). Broadcasts erreichen nur das Netzwerk des ioBroker-Hosts, und nicht jede Firmware antwortet darauf.
+- **Scan**: Eine TCP-Verbindung zu jeder Adresse des Subnetzes auf dem konfigurierten Port, bei der die Firmware abgefragt wird. Dies funktioniert auch über Router hinweg. Auf diese Weise gefundene Stationen werden anschließend direkt (UDP-Port 46000) nach MAC-Adresse und Name gefragt.
+
+Die Schaltfläche öffnet einen Dialog mit kurzen Anweisungen; die Suche startet mit der Schaltfläche „Scan“. Lassen Sie „Zu scannendes Subnetz“ leer, um die Netzwerke des ioBroker-Hosts zu scannen. Befindet sich die Station in einem anderen Netzwerk, geben Sie dieses ein, z. B. `192.168.1.0/24`. Mehrere Einträge, durch Kommas getrennt, sowie einzelne Adressen sind möglich, maximal 1024 Adressen. Eine Firewall zwischen den Netzwerken muss TCP zum Stationsport (45000) sowie UDP-Port 46000 in beide Richtungen für MAC-Adresse und Name erlauben.
+
+Die gefundenen Stationen werden in einem Dialog mit IP-Adresse, Port, Firmware, MAC-Adresse und Name angezeigt. Wählen Sie eine aus und klicken Sie auf „Übernehmen“ (oder führen Sie einen Doppelklick aus), um IP-Adresse und Port einzutragen. Speichern Sie anschließend, um sie zu behalten.
 
 Der Scheduler startet und verbindet sich nach dem ersten Intervall mit der Wetterstation. Im Log sollten Sie eine Meldung wie 'Scheduler pulling for new data' sehen. Wenn Sie den Log-Modus auf debug setzen, sehen Sie außerdem die empfangenen Datenstrings.
 
@@ -162,6 +173,9 @@ Danksagung geht an: lemuba, StrathCole, Glasfaser, Latzi: für das unermüdliche
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 2.2.0 (2026-12-24)
+- Tab 'Scheduler Settings': new button 'Search weather station' finds stations by UDP broadcast and by scanning a subnet, also in another network than ioBroker; select one in a dialog to fill in IP address and port (#26)
+
 ### 2.1.0 (2026-12-09)
 - Tab 'Fields': new overview of all received fields with a switch, status, target state and live value, grouped by channel, with search and filter; the status follows the settings of the tab before saving. It replaces the field table and the button 'Load received fields'; fields that are not received any more but have a switch setting are listed, too. Saved switches are kept
 - Unknown keys are stored as custom fields directly in the overview: switch them on, kind and unit in a dialog; the tab 'Custom fields' and its button 'Load unknown fields' are removed, saved custom fields are kept. The link to report a new field is in the tab 'Fields' now
@@ -188,10 +202,6 @@ Danksagung geht an: lemuba, StrathCole, Glasfaser, Latzi: für das unermüdliche
 ### 1.6.1 (2026-12-04)
 - Removed empty min/max limits stored by 1.3.0 (e.g. `soilad`), which caused "greater than max null" warnings on every update (#395)
 - Raised the solar radiation plausibility limit to 250000 lx so real readings above 200000 lx are accepted; the saturated value 300000 lx is still rejected (#395)
-
-### 1.6.0 (2026-11-30)
-- Updated binary-parser to 3.0.0; Node.js 22.12 or newer is required now
-- Listener: values the station reports as -9999 for sensors that are not connected are discarded instead of producing warnings on every update (#171)
 
 ## License
 

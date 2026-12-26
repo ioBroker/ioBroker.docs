@@ -93,10 +93,12 @@ fehlgeschlagene Downloads.
 ## `paused` bei einem Programm ohne eigene Pause
 
 JDownloader, Deluge, SABnzbd, NZBGet, pyLoad und qBittorrent ab 5.3 pausieren das ganze Programm selbst. Alle anderen
-Programme haben keine solche Pause; dort hält der Adapter die laufenden Downloads an, merkt sich genau diese und startet
-genau diese wieder, wenn du `paused` auf falsch setzt — zusammen mit den Downloads, die du während der Pause über
-ioBroker hinzugefügt hast. Ein Download, den du selbst angehalten hast, bleibt angehalten. Startest du einen der
-angehaltenen Downloads im Programm selbst, endet die Pause des Adapters.
+Programme haben keine solche Pause; dort macht sie der Adapter: Er hält die laufenden Downloads an und mit der nächsten
+Abfrage auch jeden, den du während der Pause hinzufügst, fortsetzt oder startest, über ioBroker oder im Programm. Setzt du
+`paused` auf falsch, startet er genau diese wieder. Was du vorher selbst angehalten hast, bleibt angehalten.
+
+SABnzbd und NZBGet laden einen Download, dessen Start du dort erzwingst, auch während ihrer Pause; JDownloader beendet
+damit seine Pause.
 
 ## Warum gibt es bei SABnzbd- und NZBGet-Downloads kein `speed`?
 

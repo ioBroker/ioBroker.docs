@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/dev/adapterjsonconfig.md
 title: ioBroker JSON-Konfiguration: Ein Leitfaden für Anfänger
-hash: D0rrGL0TwDjBvq+RR+OJYbVwlT1VJB0k3hQYIk4mgfs=
+hash: 7rsqoZ51KOGXgj9D2h7ROAbAfANOyRZFUscRDPiM0BM=
 ---
 # ioBroker-JSON-Konfiguration: Ein Leitfaden für Einsteiger
 
@@ -601,6 +601,8 @@ Objekt-ID: anzeigen mit Name, Farbe und Symbol
 | `customFilter` | \[optional] Kann nicht zusammen mit den Einstellungen `types` verwendet werden. Es ist ein Objekt und keine JSON-Zeichenkette.                                                                                                                                                                                                                                        |
 | `filterFunc`   | \[optional] Kann nicht zusammen mit den Einstellungen `types` verwendet werden. Es ist eine Funktion, die für jedes Objekt aufgerufen wird und true oder false zurückgeben muss. Beispiel: `obj.common.type === 'number'`                                                                                                                                             |
 | `fillOnSelect` | \[optional] Füllt weitere Konfigurationsfelder aus, wenn eine Objekt-ID ausgewählt wird. Format: `pathInObject1=>attr1,pathInObject2=>attr2(X)`. Ein Anhängen von `(X)` überschreibt nicht leere Felder. Beispiel: `common.name=>name,common.color=>color(X)` füllt das Feld `name` mit dem Namen des Objekts aus und überschreibt `color` mit der Farbe des Objekts. |
+| `showValue`    | \[optional] Zeigt den Live-Wert des ausgewählten Datenpunkts mit seiner Einheit unter dem Feld an. Der Wert leuchtet grün, wenn er steigt, und rot, wenn er fällt, wie im Objekt-Browser. Funktioniert auch in den Spalten einer `table`.                                                                                                                             |
+| `digits`       | \[optional] Anzahl der Nachkommastellen des Werts. Wird nur mit `showValue` verwendet.                                                                                                                                                                                                                                                                                |
 
 #### Beispiele für `customFilter`
 
@@ -1974,8 +1976,9 @@ Das Schema wird hier verwendet: <https://github.com/SchemaStore/schemastore/blob
 -->
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 10.1.28 (2026-12-23)
 - (@GermanBluefox) Schema: `instance` no longer requires `adapter`, so `adapters` alone is valid
+- (@GermanBluefox) `objectId`: the new option `showValue` shows the live value of the selected state with its unit under the field, green if it rises and red if it falls; `digits` sets the number of decimal places
 
 ### 10.1.27 (2026-11-28)
 - (@GermanBluefox) `accordion`: the new option `titleCheckbox` shows a checkbox item (e.g. "enabled") in the header of every section, so it can be switched without opening the section

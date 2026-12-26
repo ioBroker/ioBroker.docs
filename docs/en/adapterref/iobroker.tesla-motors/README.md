@@ -55,6 +55,20 @@ The adapter admin UI guides you through 4 steps:
 
 **Warning:** Never share this URL with anyone! It grants access to your Tesla account.
 
+Tesla accepts each authorization code only once. Grant **offline_access** on
+the consent page so the adapter can renew the session. If Tesla returns only
+an access token, the adapter can use it for the current run but cannot renew it.
+If the code exchange fails or Tesla rejects the refresh token, follow the reset
+steps below before using a new Auth Link. Temporary refresh failures (including
+HTTP 429) are retried without reusing the Code URL.
+
+If a product still returns HTTP 401 after renewal, the adapter prioritizes
+other products and pauses scheduled requests for the affected one for 15 minutes.
+On shutdown, ioBroker allows up to 35 seconds for an in-flight OAuth request
+and its state write. If the adapter cannot save a renewed session even after
+retrying the write, it pauses Fleet access. Check ioBroker state storage before
+restarting the adapter.
+
 #### Re-authorize after changing Tesla scopes
 
 If you add or change scopes in the Tesla Developer App later, the existing
@@ -83,6 +97,11 @@ The Virtual Key is required to send commands to your vehicle (lock/unlock, clima
 
 Remote commands are available under `tesla-motors.0.<VIN>.remote`.
 
+`force_update` refreshes only the selected vehicle. The same request includes
+location data when permitted and not excluded. After a successful command, the
+adapter refreshes only the affected vehicle or energy site. Dedicated location
+polls skip energy sites and wall connectors.
+
 Supported commands include:
 
 - **Lock/Unlock**: `door_lock`, `door_unlock`
@@ -94,11 +113,22 @@ Supported commands include:
 - **Media**: `media_toggle_playback`, `media_next_track`, `media_prev_track`
 - **Other**: `flash_lights`, `honk_horn`, `trigger_homelink`, `schedule_software_update`
 
+Use `set_temps-driver_temp` or `set_temps-passenger_temp` to change one zone
+in °C. Both command protocols send two setpoints, so the adapter reads the other
+zone's last confirmed value from `climate_state`. The adapter skips the command
+if that value is missing or invalid. Wait for fresh climate data before changing
+the other zone, especially after a recent adjustment.
+
 Climate-dependent seat and steering-wheel commands, including
 `remote_auto_seat_climate_request`, require active preconditioning or Climate
 Keeper. Start climate first with `auto_conditioning_start` (or enable Climate
 Keeper) before sending these commands. If climate is off, Tesla rejects the
 command with `cabin comfort remote settings not enabled`.
+
+Write the boolean `true` to press a button. Releasing it (`false`) does not send
+another command. On/off settings such as `set_sentry_mode` accept both boolean
+values. Use positive whole numbers for `set_charging_amps-charging_amps` and
+`set_charge_limit` (at most 100%). To stop charging, use `charge_stop`, not 0 A.
 
 ### Field Description
 
@@ -116,6 +146,9 @@ command with `cabin comfort remote settings not enabled`.
 - **Two Domains**: DOMAIN_INFOTAINMENT (climate, charging, media) and DOMAIN_VEHICLE_SECURITY (lock, unlock, trunk)
 - **Session Management**: ECDH handshake per domain, epoch + counter based, stored in ioBroker state
 - **Token Refresh**: Automatic refresh before expiry
+- **Driving interval**: When enabled, a regular update reporting `D`, `R` or
+  `N` starts faster `drive_state` polling for that vehicle. Parking, a cleared
+  gear or an unavailable vehicle stops it until a new drive is detected.
 
 ### Admin UI and migration notes
 
@@ -127,6 +160,19 @@ to maintain.
 When updating from an older 2.x version, please open the adapter settings once
 and verify the Fleet API credentials, virtual key domain and optional Fleet
 Telemetry settings before starting a new Fleet Telemetry configuration.
+
+#### Charge history
+
+The adapter keeps aggregates such as `<VIN>.charge_history.total_charged`
+and removes only the Tesla app's `charging_history_graph` subtree during
+migration. If an earlier version already removed the aggregates, the adapter
+can recreate them only when the Fleet API returns data again. An empty response
+leaves existing values untouched.
+
+Check `info.telemetryLastChargeHistorySync` in either polling mode for the
+latest result (`success`, `empty`, `failed` or `skipped`). The adapter requests
+history at most once per hour per vehicle during an adapter run and respects
+`charge_history` in the exclude list.
 
 ### Optional Fleet Telemetry mode (MQTT bridge)
 
@@ -301,7 +347,14 @@ Diagnostic states are available under `tesla-motors.0.info.*`:
 
 ## Changelog
 ### **WORK IN PROGRESS**
+
+### 3.3.0 (2026-12-26)
 - (copilot) Adapter requires node.js >= 22.19.0 now
+- (ChrMaass) Avoid empty or overlapping Fleet token refreshes and keep the session on temporary errors. Never retry a used Code URL or log OAuth credentials.
+- (ChrMaass) Stop pending Fleet polls, wake-ups and command follow-ups when the session expires or the adapter shuts down.
+- (ChrMaass) Keep healthy products polling when another product repeatedly rejects access. Scope energy commands and follow-ups to the discovered site.
+- (ChrMaass) Preserve charging schedules, separate climate setpoints and charge history aggregates. Validate remote inputs and report rejected commands accurately.
+- (ChrMaass) Process MQTT changes in arrival order and handle missing energy readings and numeric product exclusions.
 
 ### 3.2.2 (2026-07-27)
 

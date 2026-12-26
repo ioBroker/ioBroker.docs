@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.music-assistant/README.md
 title: ioBroker.music-assistant
-hash: l1bcGKr181owrEuGgXRZS8tmfk4dOzxuqPnEP0YJeSo=
+hash: L/mZVNmaV55NdxM9pdBwQo2XhSe015MNj/2zS6E0pjg=
 ---
 ![Logo](../../../en/adapterref/iobroker.music-assistant/admin/music-assistant.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.music-assistant.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.music-assistant.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/music-assistant-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/music-assistant-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/music-assistant-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.music-assistant.png?downloads=true)
-![Testen und Release](https://github.com/NurPech/ioBroker.music-assistant/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/NurPech/ioBroker.music-assistant/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.music-assistant
 
@@ -79,19 +79,19 @@ Dies ergibt die gleiche Halterung wie `- /mnt/nas/music:/media/music:ro` unter `
 
 Für jeden Music Assistant-Player erstellt der Adapter den Kanal `music-assistant.0.players.<player_id>` (Rolle `media.music`) mit:
 
-| Zustand                                                   | Beschreibung                                                                                                          |
-| --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `state`                                                   | `0` = Pause `1` = spielen, `2` = Stopp (Rolle `media.state`)                                                          |
-| `playing`                                                 | `true` während des Spielens; Schreiben `true` spielt `false` Pausen (für Widgets, die einen booleschen Wert erwarten) |
-| `playbackState`                                           | Rohzustand des Musikassistenten: `idle`, `paused`, `playing`                                                          |
-| `available`, `powered`, `name`, `activeSource`, `queueId` | Spielerstatus (`powered` ist beschreibbar)                                                                            |
-| `source`                                                  | Beschreibbarer Quellcode (`media.input`), siehe unten                                                                 |
-| `volume` (0-100 %), `muted`                               | Beschreibbarer Lautstärkeregler                                                                                       |
-| `shuffle`, `repeat` (`0` = aus, `1` = alle, `2` = eins)   | Beschreibbar, die Einstellungen der Spielerwarteschlange                                                              |
-| `mediaTitle`, `mediaArtist`, `mediaAlbum`, `mediaImage`   | Aktuell-Wiedergabe-Metadaten                                                                                          |
-| `elapsedTime`, `duration`, `seek`                         | Position und Länge in Sekunden; schreiben `seek` auf eine Position springen                                           |
-| `play`, `pause`, `playPause`, `stop`, `next`, `previous`  | Beschreibbare Schaltflächen (`button.play`, `button.pause`, ...)                                                      |
-| `playMedia`                                               | Geben Sie eine URI oder einen Suchtext ein, um es abzuspielen (siehe unten).                                          |
+| Zustand                                                                  | Beschreibung                                                                                                          |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `state`                                                                  | `0` = Pause `1` = spielen, `2` = Stopp (Rolle `media.state`)                                                          |
+| `playing`                                                                | `true` während des Spielens; Schreiben `true` spielt `false` Pausen (für Widgets, die einen booleschen Wert erwarten) |
+| `playbackState`                                                          | Rohzustand des Musikassistenten: `idle`, `paused`, `playing`                                                          |
+| `available`, `unreachable`, `powered`, `name`, `activeSource`, `queueId` | Spielerstatus (`powered` ist beschreibbar)                                                                            |
+| `source`                                                                 | Beschreibbarer Quellcode (`media.input`), siehe unten                                                                 |
+| `volume` (0-100 %), `muted`                                              | Beschreibbarer Lautstärkeregler                                                                                       |
+| `shuffle`, `repeat` (`0` = aus, `1` = alle, `2` = eins)                  | Beschreibbar, die Einstellungen der Spielerwarteschlange                                                              |
+| `mediaTitle`, `mediaArtist`, `mediaAlbum`, `mediaImage`                  | Aktuell-Wiedergabe-Metadaten                                                                                          |
+| `elapsedTime`, `duration`, `seek`                                        | Position und Länge in Sekunden; schreiben `seek` auf eine Position springen                                           |
+| `play`, `pause`, `playPause`, `stop`, `next`, `previous`                 | Beschreibbare Schaltflächen (`button.play`, `button.pause`, ...)                                                      |
+| `playMedia`                                                              | Geben Sie eine URI oder einen Suchtext ein, um es abzuspielen (siehe unten).                                          |
 
 Der Player-Kanal ist folgendermaßen aufgebaut: `@iobroker/type-detector` erwartet einen Mediaplayer, daher erkennen ioBroker.assistant, ioBroker.devices, die Material UI und andere Adapter ihn als Mediaplayer. Weisen Sie den Kanal einem Raum zu (`enum.rooms` Daher werden Geräte ohne Raum oder Funktion von diesen Adaptern nicht unterstützt.
 
@@ -126,11 +126,11 @@ Ein im Music Assistant gelöschter Player wird auch im ioBroker gelöscht (auch 
 
 Für jede Spielerwarteschlange, `music-assistant.0.queues.<queue_id>` erhält:
 
-| Zustand                                                               | Beschreibung                                                                               |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `state`, `displayName`, `available`, `currentItemName`, `elapsedTime` | Warteschlangenstatus                                                                       |
-| `shuffleEnabled`, `repeatMode`                                        | Einstellungen für beschreibbare Warteschlangen (`repeatMode`: 0 = aus, 1 = alle, 2 = eins) |
-| `control.play` / `pause` / `playPause` / `stop` / `next` / `previous` | Beschreibbare Steuertasten                                                                 |
+| Zustand                                                                              | Beschreibung                                                                               |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `state`, `displayName`, `available`, `unreachable`, `currentItemName`, `elapsedTime` | Warteschlangenstatus                                                                       |
+| `shuffleEnabled`, `repeatMode`                                                       | Einstellungen für beschreibbare Warteschlangen (`repeatMode`: 0 = aus, 1 = alle, 2 = eins) |
+| `control.play` / `pause` / `playPause` / `stop` / `next` / `previous`                | Beschreibbare Steuertasten                                                                 |
 
 ## Nachrichten für Skripte und KI-Agenten
 
@@ -171,7 +171,7 @@ Die Kachel zeigt das Cover mit Titel, Interpret und Position an. Ein Klick darau
 
 ## Webkomponente: `<iob-ma-player>`
 
-Der Adapter bringt einen Player als [Webkomponente](https://github.com/ioBroker/web-components) mit: ein Element, das jede ioBroker-Benutzeroberfläche mit Unterstützung für `@iobroker/web-components` Ähnliche Anzeigen – vis-2, das Geräte-Dashboard, Aura, Admin. Sie zeigen Cover, Titel, Interpret und Album, die aktuelle Position (auch bei endlosen Streams), Wiedergabe/Pause, vorheriger/nächster Titel, Zufallswiedergabe, Wiederholung, Stummschaltung und die Lautstärke sowie einen Ein-/Ausschalter für einen ausgeschalteten Player. Verfügt der Player über native Quellen (Spotify Connect, AirPlay usw.), wird die aktive Quelle nach dem Playernamen als Liste zum Umschalten angezeigt. Die Bibliothek-Schaltfläche am Ende dieser Zeile öffnet die Bibliothek des Musikassistenten in einem Dialogfenster – Favoriten, Interpreten, Alben, Titel, Wiedergabelisten, Radiosender, Podcasts und Hörbücher mit Suchfunktion; ein Klick startet die Wiedergabe des Eintrags auf dem Player.
+Der Adapter stellt einen Player als [Web Component](https://github.com/ioBroker/web-components) bereit: ein Element, das in jeder ioBroker-Oberfläche mit Unterstützung für `@iobroker/web-components` gleich aussieht - vis-2, vis 1 (1.6.1 oder neuer, Widget-Set "webcomponents"), das Geräte-Dashboard, Aura, Admin. Er zeigt das Cover, den Titel, den Interpreten und das Album, die Position (auch bei einem Stream ohne Ende), Wiedergabe/Pause, Zurück/Weiter, Zufallswiedergabe, Wiederholung, Stummschaltung und die Lautstärke sowie eine Ein-/Aus-Taste für einen ausgeschalteten Player. Hat der Player native Quellen (Spotify Connect, AirPlay, ...), wird die aktive Quelle nach dem Namen des Players als Liste angezeigt, über die sich die Quelle wechseln lässt. Die Bibliothek-Schaltfläche am Ende dieser Zeile öffnet die Bibliothek von Music Assistant in einem Dialog - Favoriten, Interpreten, Alben, Titel, Playlists, Radio, Podcasts und Hörbücher mit einer Suche; ein Klick spielt den Eintrag auf dem Player ab.
 
 | Einstellung                                 | Beschreibung                                                                                              |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
@@ -221,7 +221,13 @@ Notiz: `dev-server watch` basiert auf Windows `wmic.exe` zur Verwaltung von Kind
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.3.2 (2026-12-24)
+* (@M1kad0) Fixed `elapsedTime` drifting away from the position in Music Assistant, e.g. after pause and play: the position updates of the queues were ignored
+* (@M1kad0) Fixed `elapsedTime` of a player jumping to 0 on pause: the own queue in the sources of a player was taken for a native source
+
+### 0.3.1 (2026-12-24)
+* (@M1kad0) Added `unreachable` (role `indicator.maintenance.unreach`) to players and queues, so that visualizations detect the online/offline status. `available` stays unchanged
+* (@M1kad0) Fixed `players.<id>.elapsedTime` jumping between values and staying above `duration` after a track change: a player that plays a queue of Music Assistant now takes its position from that queue (counted from the start of the current item) instead of the position the player reports itself
 * (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
 
 ### 0.3.0 (2026-11-17)

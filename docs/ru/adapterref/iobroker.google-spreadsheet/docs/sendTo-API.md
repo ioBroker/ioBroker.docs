@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.google-spreadsheet/docs/sendTo-API.md
 title: API sendTo для ioBroker.google-spreadsheet
-hash: GJ9kI197xPD/H67zfEjeIZgA13LgFSK4z8uVj9UX3BQ=
+hash: +pw7uiUYRfuOot1aoQoL9W2rdVTkImQPVnrNvp4uJOo=
 ---
 # API sendTo для ioBroker.google-spreadsheet
 
@@ -44,7 +44,14 @@ sendTo('google-spreadsheet.<instance>', <command>, <message>[, callback]);
 | `upload`         | Загрузить локальный файл в Google Drive   | `source`, `target`, `parentFolder`    | `'Message received'`                                 |
 | `help`           | Описать все команды для ИИ-агентов        | нет (`{}`)                            | `{ help, commands }`                                 |
 
-При ошибке каждая команда вызывает обратный вызов с `{ error: string }`.
+При ошибке каждая команда вызывает callback с `{ error: string, code?: number }`. `code` - это HTTP-статус ответа Google API, если он доступен.
+
+### Повторные попытки
+
+Временные ошибки Google (HTTP 429, 500, 502, 503, 504) повторяются с экспоненциальной задержкой и случайным разбросом (jitter); `Retry-After` учитывается.
+
+- **С callback** (вызывающий код ждет результата): не более одной повторной попытки примерно через 0,5 с; если Google просит более длительную паузу, ошибка возвращается сразу.
+- **Без callback** (отправить и забыть): до 5 попыток с ожиданием около 1 с, 2 с, 4 с, 8 с (всего до 90 с).
 
 ### Подробности результатов
 

@@ -138,6 +138,8 @@ Make sure the Service Account has adequate permissions to write to the spreadshe
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
+- (Thomas Pohl) Transient Google errors (429, 500, 502, 503, 504) are retried with exponential backoff; calls with callback wait only briefly, calls without callback retry for longer (#617)
+- (Thomas Pohl) Error messages contain hints for common problems (403, 404, 429, invalid range); errors carry an additional `code` field
 -->
 ### 1.2.0 (2026-12-19)
 - (Thomas Pohl) Fixed Blockly blocks "delete rows" and "delete sheets", which were rejected by the adapter
@@ -183,3 +185,5 @@ distributed under the License is distributed on an "AS IS" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
+
+The full license text is available in the [LICENSE](https://github.com/ThomasPohl/ioBroker.google-spreadsheet/blob/main/LICENSE) file.

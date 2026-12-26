@@ -90,6 +90,11 @@ Programme haben keine Pause für das ganze Programm: dort hält der Adapter die 
 diese und startet genau diese beim Fortsetzen wieder — ein Download, den du selbst angehalten hast, bleibt angehalten.
 Das Gemerkte übersteht einen Neustart des Adapters.
 
+Beides sieht gleich aus: Solange ein Programm pausiert ist, zeigen seine unfertigen Downloads `paused`. Ein Download, der
+inzwischen über den Adapter oder im Programm selbst dazukommt, wartet, bis das Programm weiterläuft, ebenso einer, den du
+einzeln fortsetzt oder startest.
+pyLoad lädt die Dateien, an denen es gerade ist, noch fertig, bevor es steht.
+
 ## `<programm>-<stück>.downloads.<download>` — ein Download
 
 Ein Download ist, was du hinzugefügt hast: ein JDownloader- oder pyLoad-Paket, ein Torrent, ein NZB-Auftrag, ein
@@ -104,12 +109,12 @@ aria2-Download, eine Aufgabe von Download Station oder der Freebox. Der Kanal tr
 | `downloaded`  | number (GB)   | r       | Heruntergeladen.                                                                                                                                                  |
 | `speed`       | number (MB/s) | r       | Geschwindigkeit.                                                                                                                                                  |
 | `uploadSpeed` | number (MB/s) | r       | Upload-Geschwindigkeit.                                                                                                                                           |
-| `ratio`       | number        | r       | Hochgeladene Menge geteilt durch heruntergeladene Menge; `-1` = unendlich (∞).                                                                                    |
-| `eta`         | number (s)    | r       | Sekunden, bis der Download fertig ist; leer, solange ein Torrent weiterverteilt wird oder das Programm es nicht sagen kann.                                       |
+| `ratio`       | number        | r       | Hochgeladene Menge geteilt durch heruntergeladene Menge; `-1` = unendlich (∞), leer, solange nichts geladen ist.                                                  |
+| `eta`         | number (s)    | r       | Sekunden, bis der Download fertig ist; leer, solange er nicht lädt oder das Programm es nicht sagen kann.                                                         |
 | `added`       | number        | r       | Wann der Download hinzugefügt wurde.                                                                                                                              |
-| `finished`    | number        | r       | Wann der Download fertig wurde.                                                                                                                                   |
+| `finished`    | number        | r       | Wann der Download fertig wurde; bis dahin und bei einem fehlgeschlagenen leer.                                                                                    |
 | `category`    | string        | r       | Die Kategorie oder das Label, das du dem Download im Programm gegeben hast.                                                                                       |
-| `error`       | string        | r       | Fehlermeldung des Programms; leer, solange alles in Ordnung ist.                                                                                                  |
+| `error`       | string        | r       | Warum der Download fehlschlug, in den Worten des Programms, `Unknown`, wenn es keinen Grund nennt; bei jedem anderen Status leer.                                 |
 | `paused`      | boolean       | rw      | Wahr hält diesen Download an, falsch setzt ihn fort.                                                                                                              |
 | `remove`      | boolean       | w       | Entfernt den Download aus der Liste des Programms; mit dem Schalter „Beim Entfernen auch die Dateien löschen“ löscht das Programm auch, was es dafür geladen hat. |
 
@@ -152,16 +157,16 @@ SABnzbd und NZBGet melden Geschwindigkeit und Restzeit nur für das ganze Progra
 
 Der Wert von `status` ist für jedes Programm dieselbe Liste; der Objektbaum zeigt die Bezeichnung in deiner Sprache.
 
-| Wert             | Bezeichnung         | Bedeutung                                                                                                                                 |
-| ---------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `queued`         | Wartet              | Steht in der Warteschlange des Programms.                                                                                                 |
-| `downloading`    | Lädt                | Lädt.                                                                                                                                     |
-| `waiting`        | Kommt nicht voran   | Soll laden, kommt aber nicht voran — Wartezeit oder Captcha beim Hoster, ein Torrent ohne Gegenstellen, eine NZB, die sich noch verteilt. |
-| `paused`         | Angehalten          | Angehalten, von dir oder vom Programm.                                                                                                    |
-| `checking`       | Wird geprüft        | Das Programm prüft oder bereitet die Daten vor — Torrent-Prüfung, Metadaten, Speicher reservieren, Hash-Prüfung.                          |
-| `postprocessing` | Wird nachbearbeitet | Geladen; das Programm repariert, entpackt oder verschiebt ihn.                                                                            |
-| `seeding`        | Wird weiterverteilt | Fertig und wird an andere weitergegeben (Torrents).                                                                                       |
-| `completed`      | Fertig              | Fertig.                                                                                                                                   |
-| `failed`         | Fehlgeschlagen      | Das Programm hat aufgegeben — der Grund steht in `error`, wo das Programm einen nennt.                                                    |
+| Wert             | Bezeichnung         | Bedeutung                                                                                                                                        |
+| ---------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `queued`         | Wartet              | Steht in der Warteschlange des Programms.                                                                                                        |
+| `downloading`    | Lädt                | Lädt.                                                                                                                                            |
+| `waiting`        | Kommt nicht voran   | Soll laden, kommt aber nicht voran — Wartezeit oder Captcha beim Hoster, ein Torrent, der keine Daten bekommt, eine NZB, die sich noch verteilt. |
+| `paused`         | Angehalten          | Angehalten, von dir oder vom Programm, oder sein Programm ist pausiert.                                                                          |
+| `checking`       | Wird geprüft        | Das Programm prüft oder bereitet die Daten vor — Torrent-Prüfung, Metadaten, Speicher reservieren, Hash-Prüfung.                                 |
+| `postprocessing` | Wird nachbearbeitet | Geladen; das Programm repariert, entpackt oder verschiebt ihn.                                                                                   |
+| `seeding`        | Wird weiterverteilt | Fertig und wird an andere weitergegeben (Torrents).                                                                                              |
+| `completed`      | Fertig              | Fertig.                                                                                                                                          |
+| `failed`         | Fehlgeschlagen      | Das Programm hat aufgegeben — der Grund steht in `error`.                                                                                        |
 
 `summary.downloading`, `downloading` des Programms und die Zähler `active` zählen `downloading` und `postprocessing`.

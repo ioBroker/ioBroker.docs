@@ -87,8 +87,13 @@ the send command is ```010300100003040e```
 | SF | Scale Factor (Value 1234 & SF 100 => Real Value: 12.34) |
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 1.5.14 (2026-12-24)
+* (arteck) fix repo checker
+
+### 1.5.13 (2026-12-24)
 - (copilot) Adapter requires node.js >= 22 now
+* (arteck) fix [issue with polling detail-data too often](https://github.com/christianh17/ioBroker.bydhvs/issues/557)
+* (arteck) Dependencies have been updated
 
 ### 1.5.12 (2026-05-01)
 * (arteck) fix exCode 0x04
@@ -100,14 +105,7 @@ the send command is ```010300100003040e```
 * (arteck) fix Modbus Exception – fc=0x3 exCode=0x4 in State 7
 * (arteck) add Max retry attempts after error into settings
 
-### 1.5.9 (2026-04-25)
-* (arteck) fix wrong package
-* (arteck) fix Modbus-RTU
 
-### 1.5.8 (2026-04-23)
-* (arteck) typo
-
-###
 
 ## License
 MIT License

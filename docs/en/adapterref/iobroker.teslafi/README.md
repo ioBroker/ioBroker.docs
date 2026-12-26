@@ -118,6 +118,10 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (HombachC) run adapter tests on Ubuntu and Windows only (removed macOS from the GitHub Actions test matrix)
+
 ### 3.1.2 (2026-12-21)
 
 - (HombachC) less CPU and RAM usage: skip an interval poll while the previous TeslaFi poll is still running, so slow responses no longer stack concurrent requests; car commands are not affected

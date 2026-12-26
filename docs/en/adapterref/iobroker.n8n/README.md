@@ -20,6 +20,9 @@ With _n8n Adapter_ you can edit and execute [n8n](https://n8n.io/) workflows dir
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Presence sensors and mode selections have named controls: `presence`, `mode` and `actualMode`
+
 ### 0.3.1 (2026-10-15)
 - (ioBroker-Bot) Adapter requires js-controller >= 6.0.11 now.
 * (@GermanBluefox) Updated packages

@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.zendure-solarflow/README.md
 title: ioBroker.zendure-solarflow
-hash: NCHOy2yfnFll3p7L5oqFYNEykHz0+ObUMJxOAycq/GM=
+hash: sZDUkC/AL8nHDLzKIHdZHnzZ+rqAiKwEcUg+BaEn8u0=
 ---
 ![Логотип](../../../en/adapterref/iobroker.zendure-solarflow/admin/zendure-solarflow.png)
 
@@ -89,7 +89,7 @@ mDNS использует многоадресную рассылку, кото�
 
 Чтобы управлять зарядкой и подачей в сеть через скрипт или Blockly, используйте управляющий параметр ** `setDeviceAutomationInOutLimit` ** - он управляет устройством, не записывая данные во флеш-память. Отрицательные значения запускают зарядку от сети.
 
-Необязательно для устройств zenSDK: настройка адаптера **Turn off smartMode in standby** (по умолчанию выключена) отключает `smartMode`, когда лимит был равен 0 в течение 10 минут. ⚠️ Это записывает режим во флеш-память устройства, но может снизить потребление в режиме ожидания. `smartMode` снова включается перед установкой следующего лимита.
+Необязательно для устройств zenSDK: настройка адаптера **Выключать smartMode в режиме ожидания** (по умолчанию выключена) отключает `smartMode`, как только лимит был равен 0 в течение 10 минут. Это может снизить потребление в режиме ожидания. Пока `smartMode` выключен, устройство сохраняет записанные настройки (например, лимит входной или выходной мощности, в том числе из ваших собственных скриптов) во флеш-памяти, а не в ОЗУ. `smartMode` снова включается перед установкой следующего лимита.
 
 ## Автоматизация адаптера (управление с нулевым входным сигналом)
 
@@ -122,8 +122,8 @@ mDNS использует многоадресную рассылку, кото�
 | `gridMeterTimeout`                | `5`          | Время в минутах без каких-либо значений счетчика сети, после которого всем устройствам устанавливается 0 Вт (см. "Grid meter outage" ниже). `0` отключает эту функцию.                                                                                                                                              |
 | `ignoreSuggestedInverseMaxPower`  | `false`      | Если `true`, устройства `inverseMaxPower` используется в качестве максимального выходного значения вместо рекомендуемого значения (см. ниже).                                                                                                                                                                       |
 | `suggestedInverseMaxPowerPerPack` | `false`      | Если `true` При этом фиксированные уровни мощности рекомендуемой максимальной выходной мощности (60-500 Вт) применяются к каждому аккумуляторному блоку и умножаются на мощность устройства. `packNum`.                                                                                                             |
-| `evccControlEnabled`              | `true`       | Только если выбрано состояние режима батареи evcc: `false` приостанавливает управление со стороны evcc, например, чтобы использовать собственное расписание зарядки.                                                                                                                                                |
-| `evccStatus`                      |              | Только для чтения. Применяемый режим evcc (см. [Control by evcc](#control-by-evcc)) или `chargeBlocked` (зарядка от сети заблокирована), `paused` или `unavailable`.                                                                                                                                                |
+| `evccControlEnabled`              | `true`       | Только при **Управление от evcc**: `false` приостанавливает управление от evcc, например, чтобы использовать собственное расписание зарядки.                                                                                                                                                                        |
+| `evccStatus`                      |              | Только для чтения. Применяемый режим evcc (см. [Управление от evcc](#control-by-evcc)), либо `chargeBlocked` (зарядка от сети заблокирована), либо `paused`.                                                                                                                                                        |
 | `deviceOrder`                     |              | Только для чтения. Текущий порядок устройств: первое устройство является ведущим.                                                                                                                                                                                                                                   |
 
 На каждое устройство (`<productKey>.<deviceKey>.adapterAutomation.*`):
@@ -162,6 +162,36 @@ mDNS использует многоадресную рассылку, кото�
 | `100`/`101` | В режиме ожидания, заряд батареи минимальный (SOC) `minSoc`)                                                |
 | `110`/`111` | В режиме ожидания, выходная мощность отсутствует. `suggestedInverseMaxPower` или `inverseMaxPower` равно 0) |
 | `120`/`121` | В режиме ожидания выполняется калибровка уровня заряда батареи (SOC) `socStatus` это 1)                     |
+| `130`/`131` | Простой, разрядка батареи отключена (`disableDischarge`)                                                    |
+| `140`/`141` | Зарядка от сети по запросу evcc (режим `charge`)                                                            |
+| `150`/`151` | Ожидание перед тем, как может начаться зарядка от сети по запросу evcc (см. `minIdleBeforeCharge`)          |
+| `160`/`161` | Подается только солнечная энергия, разрядка заблокирована evcc (режимы `holddischarge` и `charge`)          |
+| `170`/`171` | Простой, разрядка заблокирована evcc (режимы `holddischarge` и `charge`)                                    |
+| `180`/`181` | Простой, зарядка от избытка мощности заблокирована evcc (режим `holdcharge`)                                |
+
+### Сумма по всем устройствам
+
+`zendure-solarflow.X.adapterAutomation.info.*` содержит суммы значений всех устройств. Обновляется не чаще, чем раз в 2 секунды при изменении значения устройства, и каждую минуту. Вычисляется, даже если автоматизация выключена. Умные счетчики и устройства, которые не в сети (`wifiState` = 0), не учитываются.
+
+| Состояние         | Описание                                                                                                                                                                                                                    |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `electricLevel`   | Уровень заряда (SOC) в %, взвешенный по емкости каждого устройства. Устройство, тип батареи которого неизвестен, учитывается с `calculations.energyWhMax`, в остальных случаях как устройство со средними характеристиками. |
+| `minSoc`          | Мин. уровень заряда (`minSoc`) в %, взвешенный по емкости, как и в `electricLevel`.                                                                                                                                         |
+| `maxSoc`          | Макс. уровень заряда (`socSet`) в %, взвешенный по емкости, как и в `electricLevel`.                                                                                                                                        |
+| `capacityWh`      | Емкость всех батарей в Втч (только для устройств с известной емкостью).                                                                                                                                                     |
+| `energyWh`        | Энергия во всех батареях в Втч (уровень заряда × емкость).                                                                                                                                                                  |
+| `packPower`       | Мощность заряда/разряда всех батарей в Вт, положительное значение = зарядка (то же, что и состояние устройства).                                                                                                            |
+| `outputPackPower` | Мощность заряда всех батарей в Вт.                                                                                                                                                                                          |
+| `packInputPower`  | Мощность разряда всех батарей в Вт.                                                                                                                                                                                         |
+| `outputHomePower` | Выходная мощность в дом в Вт.                                                                                                                                                                                               |
+| `gridInputPower`  | Входная мощность из сети (зарядка от сети) в Вт.                                                                                                                                                                            |
+| `solarInputPower` | Входная мощность от солнечных панелей в Вт.                                                                                                                                                                                 |
+| `chargeMaxLimit`  | Максимально допустимая мощность заряда (`chargeMaxLimit`) всех устройств в Вт. Устройство, которое ее не сообщает, учитывается с максимальной входной мощностью, как и в автоматизации.                                     |
+| `inverseMaxPower` | Максимальная выходная мощность (`inverseMaxPower`) всех устройств в Вт.                                                                                                                                                     |
+| `remainOutTime`   | Время, через которое все батареи достигнут своего `minSoc` при текущей мощности разряда; пусто, если разряда нет или время больше 48 ч.                                                                                     |
+| `remainInputTime` | Время, через которое все батареи достигнут своего `socSet` при текущей мощности заряда; пусто, если зарядки нет или время больше 48 ч.                                                                                      |
+| `devicesOnline`   | Количество устройств в сумме.                                                                                                                                                                                               |
+| `devicesTotal`    | Количество устройств (без умных счетчиков).                                                                                                                                                                                 |
 
 ### Как это работает
 
@@ -177,13 +207,21 @@ mDNS использует многоадресную рассылку, кото�
 
 ### Управление через evcc
 
-Если [evcc](https://evcc.io) управляет вашей домашней батареей (например, с помощью оптимизатора, "battery grid charging" или "prevent discharge during fast charging"), автоматизация может реализовать режим батареи evcc - скрипт не нужен. evcc определяет, _когда_ заряжать или сберегать батарею, а адаптер управляет устройствами.
+Если [evcc](https://evcc.io) управляет вашей домашней батареей (например, с помощью оптимизатора, "зарядки батареи от сети" или "предотвращения разрядки при быстрой зарядке"), автоматизация может реализовать режим батареи evcc - без скрипта, без адаптера evcc и без MQTT. evcc решает, _когда_ заряжать или сберегать батарею, а адаптер управляет устройствами.
 
-1. В настройках адаптера, на вкладке **Automation & Calculations**, выберите состояние **evcc battery mode**. Подойдет любой из следующих вариантов:
-   - [Адаптер evcc](https://github.com/newan/ioBroker.evcc): `evcc.X.status.batteryMode` (не `control.batteryMode`, который является запросом к evcc)
-   - MQTT (evcc публикует данные в MQTT-адаптер ioBroker): `mqtt.X.evcc.site.batteryMode`
-   - собственное состояние с режимом evcc в виде текста или числа
-2. Необязательно: выберите состояние, которое блокирует зарядку от сети со стороны evcc, пока оно включено, например, контакт для ограничения мощности оператором сети (§14a EnWG в Германии).
+evcc может заряжать батарею от сети или блокировать разрядку только если может управлять батареей. С [адаптером REST API](https://github.com/ioBroker/ioBroker.rest-api) (`rest-api`, порт по умолчанию 8093; как расширение экземпляра web его порт и путь `/rest-api`, например, `http://iobroker:8082/rest-api`) все устройства отображаются в evcc как одна управляемая батарея:
+
+- evcc считывает уровень заряда (`electricLevel`), мощность заряда/разряда (`packPower`), емкость (`capacityWh`, считывается один раз при запуске evcc), пределы уровня заряда (`minSoc`, `maxSoc`) и пределы мощности (`chargeMaxLimit`, `inverseMaxPower`) всех устройств из `adapterAutomation.info`. Оптимизатор планирует работу в этих значениях.
+- evcc записывает свой режим батареи (1 = обычный, 2 = удержание разрядки, 3 = зарядка, 4 = удержание заряда) в `adapterAutomation.evccBatteryMode`.
+
+Настройка:
+
+1. Установите и запустите адаптер REST API (`rest-api`). Старый адаптер `simple-api` не работает, так как его URL-адреса и ответы отличаются от готового YAML.
+2. В настройках адаптера, на вкладке **Автоматизация и расчеты**, включите **Управление от evcc**.
+3. Откройте **Настройка evcc**: здесь видно, установлен ли и запущен ли адаптер REST API, а также готовый `evcc.yaml` с адресом вашего ioBroker, емкостью ваших батарей и `scale: -1` для мощности (evcc: положительное значение = разрядка, адаптер: положительное значение = зарядка). Выберите, где вы настраиваете evcc: в **странице настроек evcc** (добавить батарею, "Пользовательское устройство") вставляются только атрибуты счетчика - вставка `meters:` и `site:` туда приводит к ошибке "invalid keys: meters, site". Для **evcc.yaml** показываются счетчик и блок `site`. Проверьте с помощью `evcc meter verifybatterymodes`.
+4. Необязательно: выберите состояние, которое блокирует зарядку от сети со стороны evcc, пока оно включено, например, контакт для ограничения мощности оператором сети (§14a EnWG в Германии).
+
+evcc может также записывать режим через MQTT вместо REST API (`batterymode` с `source: mqtt`), если ваш адаптер MQTT записывает его в `adapterAutomation.evccBatteryMode`.
 
 | Режим evcc (число)                     | Действие для всех устройств с `automationEnabled`                                                                                                        |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -193,9 +231,9 @@ mDNS использует многоадресную рассылку, кото�
 | `holdcharge` (4)                       | Без зарядки по переменному току от излишков. Солнечный вход, подключенный напрямую к устройству, нельзя заблокировать, и он все равно будет его заряжать |
 | `discharge` (5), `unknown` (0), другие | Не поддерживается, обрабатывается как `normal` (с предупреждением в журнале)                                                                             |
 
-Требование evcc применяется поверх переключателей каждого устройства, сами переключатели не изменяются. Они имеют приоритет: `disableAcCharging` исключает устройство, работающее только от переменного тока, из зарядки от сети со стороны evcc.
+Демпфирование evcc накладывается поверх переключателей каждого устройства, сами переключатели при этом не меняются. `adapterAutomation.status` каждого устройства показывает, когда оно действует по требованию evcc (коды `140`-`181`); если его собственный переключатель даёт тот же эффект, отображается обычный код. Они имеют приоритет: `disableAcCharging` исключает устройство только для переменного тока (AC) из зарядки от сети через evcc.
 
-Если от evcc нет признаков активности в течение 15 минут (MQTT: `mqtt.X.evcc.updated`, адаптер evcc: его соединение), автоматизация возвращается к `normal`, пока evcc не появится снова. Это нельзя определить для ваших собственных состояний.
+⚠️ evcc записывает режим только при его изменении, поэтому адаптер не может определить, перестал ли evcc работать. Последний режим остаётся активным, пока evcc не запишет новый. Чтобы остановить его вручную, установите `evccControlEnabled` в значение `false`.
 
 ## Примечания
 
@@ -203,7 +241,7 @@ mDNS использует многоадресную рассылку, кото�
 
 ### Sentry (отчеты об ошибках и статистика устройств)
 
-Этот адаптер использует библиотеки Sentry для автоматического сообщения разработчику об исключениях и ошибках в коде. Кроме того, адаптер отправляет анонимную статистику устройств через 5 минут после запуска, а затем один раз в 24 часа: одно событие для каждого используемого класса устройств, содержащее только класс устройства, ключ продукта, название продукта и режим подключения. Ключи устройств, серийные номера, IP-адреса или учетные данные не передаются. Эта статистика помогает определить, какие устройства используются и где отсутствует поддержка.
+Этот адаптер использует библиотеки Sentry для автоматической отправки разработчику исключений и ошибок в коде. Кроме того, адаптер отправляет анонимную статистику использования не чаще одного раза в неделю (время последней отправки хранится в `info.lastStatisticsReport`, поэтому после перезапусков статистика повторно не отправляется): одно событие на каждый используемый класс устройств, содержащее только класс устройства, продуктовый ключ, название продукта и режим подключения, и одно событие об использовании автоматизации, содержащее её статус, количество устройств, количество устройств с включённой автоматизацией, режим подключения и то, используется ли управление через evcc (`evccControl`: отключено, приостановлено или активно). Ключи устройств, серийные номера, IP-адреса и учётные данные не передаются. Эта статистика помогает понять, какие устройства используются и где нужна поддержка.
 
 Более подробную информацию, а также сведения о том, как отключить отчеты об ошибках, см. [в документации Sentry-Plugin](https://github.com/ioBroker/plugin-sentry#plugin-sentry) . Система отчетности Sentry используется начиная с js-controller 3.0.
 
@@ -214,12 +252,14 @@ mDNS использует многоадресную рассылку, кото�
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 7.0.0 (2026-12-24)
 
-- Adapter automation: New optional control by evcc - select the battery mode state of evcc (evcc adapter, MQTT or own state) in the adapter settings, and the automation charges from the grid or saves the battery on demand of evcc
+- Adapter automation: New optional control by evcc - all devices appear in evcc as one controllable battery via the REST API adapter (ready-made evcc.yaml in the adapter settings), and the automation charges from the grid or saves the battery on demand of evcc. The evcc optimizer is integrated this way: its decisions when to charge the battery from the grid or to save it are carried out by the adapter
+- New folder `adapterAutomation.info` with the values of all devices summed up (SOC, min. and max. SOC weighted by capacity, capacity, energy, charge/discharge, home output, grid input and solar power, max. charge and output power, remaining times)
 - Adapter automation: If the grid meter sends no values for 5 minutes (new state `gridMeterTimeout`), all devices are set to 0 W until it's back, instead of keeping their last limit. Grid charging continues
 - Adapter automation: `disableDischarge`, `forceAcCharging`, `disableAcCharging`, `feedInSolarOnly` and evcc's battery mode are now also applied while the grid power is within the target range (before, the devices kept their limit until it left that range)
-- zenSDK devices: New setting to turn `smartMode` off after 10 minutes in standby (limit 0 W), off by default. This writes to the device's flash memory, but may reduce the standby consumption
+- zenSDK: Commands and queries of the current values are no longer sent at the same time - a command aborts a running query, and the next query is sent 1.5 s after the last command (delayed by at most 5 s). Retries of a failed command wait 500 ms
+- zenSDK devices: New setting to turn `smartMode` off after 10 minutes in standby (limit 0 W), off by default. This may reduce the standby consumption; while it's off, written settings are saved in the device's flash memory instead of RAM
 - Adapter settings are now divided into two tabs: connection, and automation & calculations
 - zenSDK devices: `acMode` is no longer reset to 0 in standby (limit 0 W). 0 is not officially supported by zenSDK
 - Adapter automation: The unit of the trigger state is now taken into account - values in kW are converted to W (W is assumed if the state has no unit)
@@ -242,11 +282,6 @@ mDNS использует многоадресную рассылку, кото�
 - suggestedInverseMaxPower: The reason now states when the value is held at the minSoc hysteresis and at which SOC it is released
 - Adapter automation: Fixed AC surplus charging with several devices staying "held" and never ramping up (#325) - while the charge budget is held, the devices keep their limits instead of re-splitting it every cycle, the hold is released after 30 s at the latest, and charge limit changes below 10 W / 5% are no longer sent
 - Adapter automation: New global setting `suggestedInverseMaxPowerPerPack` (default `false`) - if enabled, the fixed power tiers of suggestedInverseMaxPower (60-500 W) are multiplied by the device's `packNum`
-
-### 6.3.2 (2026-11-09)
-
-- Adapter automation: Fixed energy being moved from one battery into another - battery feed-in of a device was counted as surplus, so AC-only devices charged from it
-- Adapter automation: A charge keep-alive alone no longer keeps surplus charging running without a confirmed surplus, so it is released after 3 minutes as intended
 
 For older changes see CHANGELOG_OLD.md.
 

@@ -56,7 +56,7 @@ The video code consists of `0`, the digit of the input and the digit of the outp
 | `volumeDb` | the same volume in dB (-80 ... +18) |
 | `volumeUp`, `volumeDown` | buttons: volume up / down |
 | `mute` | mute |
-| `input` | input. The list shows the names of the receiver menu and only the inputs used there. The stored value is the code (e.g. `MPLAY`), which stays the same when an input is renamed. Zone 2/3 additionally `SOURCE` = same as main zone |
+| `input` | input. The list shows the names of the receiver menu and only the inputs used there. The stored value is the code (e.g. `MPLAY`), which stays the same when an input is renamed. Zone 2/3 additionally `SOURCE` = same as main zone. Most receivers ignore the selection while the zone is off, see the setting "Switch on when an input is selected" |
 | `quickSelect` | quick select (Marantz: smart select) 1 ... 5, newer models 1 ... 6, with the names of the receiver. `0` = none active |
 | `sleepTimer` | sleep timer in minutes, `0` = off |
 | `autoStandby` | auto standby (main zone 15/30/60 min, zone 2/3 2/4/8 h) |
@@ -177,5 +177,6 @@ for each zone 2 ... 12 (even numbers):
 * **Connection:** the adapter uses the official telnet control protocol on port 23. After a connection loss it reconnects by itself (1 s, 2 s, 4 s ... up to 60 s). If the receiver does not send anything for 30 seconds, a query is sent; without an answer it reconnects. A refused connection is only reported as warning after 30 seconds, because a booting receiver also refuses connections for a few seconds.
 * **Command pacing:** commands are queued and sent with the configured interval. Commands of the user are sent before pending queries. After switching on, the next command is delayed by 1 second as required by the protocol.
 * **Values:** read values of value lists are the codes of the receiver (e.g. `BRI`). Writing accepts the code or the shown name. Surround modes reported by the receiver which are missing in the list are added automatically.
+* **Confirmation of commands:** a written value is confirmed (`ack`) when the receiver reports it. If it does not react within 6 seconds (15 seconds while switching on), the value is read back; if this stays unanswered too, the last known value is shown again. The same happens at once for invalid values and without a connection.
 * **Denon and Marantz:** quick select uses `QUICK` on Denon and `SMART` on Marantz receivers. The adapter detects the brand and only sends the matching command.
 * **Settings changed in standby:** when the main zone is switched on, all settings are read again.
