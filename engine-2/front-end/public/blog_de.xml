@@ -3,8 +3,18 @@
         <title><![CDATA[ ioBroker Blog ]]></title>
         <description><![CDATA[Neuigkeiten, Ankündigungen und Ideen zu ioBroker]]></description>
         <link>https://www.iobroker.com/blog</link>
-        <lastBuildDate>Sat, 26 Dec 2026 06:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 28 Dec 2026 06:00:00 GMT</lastBuildDate>
         <ttl>1440</ttl>
+        <item>
+            <title><![CDATA[ioBroker Monatsrückblick Dezember 2026]]></title>
+            <description><![CDATA[
+                <p>Im Dezember ist das latest-Repository von 895 auf 931 Adapter gewachsen, im stable stehen jetzt\n728. 44 neue Adapter stellen wir euch in dieser Ausgabe vor, dazu 16 alte Bekannte, die den\nSprung nach stable geschafft haben.</p>
+            ]]></description>
+            <link>https://www.iobroker.com/blog/2026_12_28</link>
+            <guid isPermaLink="true">https://www.iobroker.com/blog/2026_12_28</guid>
+            <dc:creator><![CDATA[ ioBroker ]]></dc:creator>
+            <pubDate>Mon, 28 Dec 2026 06:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[Gesundheit: Kater Mio hält euer ioBroker-System sauber]]></title>
             <description><![CDATA[

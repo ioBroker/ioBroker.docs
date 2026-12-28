@@ -23,6 +23,12 @@ import { LANGUAGES, contentVersionOf, documentTitle, escapeHtml, readJson, text,
  * The site itself and who is behind it stand on the start page; every other kind of page says
  * what it is and where it sits in the site.
  */
+/** one sentence about the app ioBroker Visu for the structured data of the home page */
+const VISU_APP_DESCRIPTION = {
+    de: 'Die offizielle, kostenlose App von ioBroker für iPhone, iPad und Android: vis-2, Aura und der Devices-Adapter im Vollbild, zu Hause direkt und unterwegs über die Cloud, mit Push-Nachrichten und Einrichtung per QR-Code.',
+    en: 'The official, free app of ioBroker for iPhone, iPad and Android: vis-2, Aura and the Devices adapter full screen, directly at home and through the cloud on the road, with push notifications and setup by QR code.',
+    ru: 'Официальное бесплатное приложение ioBroker для iPhone, iPad и Android: vis-2, Aura и адаптер Devices на весь экран, дома напрямую и вне дома через облако, с push-уведомлениями и настройкой по QR-коду.',
+};
 function structuredData(kind, route, lang, origin, title, description, picture, entry, day) {
     const url = `${origin}${withLanguage(route, lang)}`;
     const name = title.replace(/ \| ioBroker$/, '');
@@ -40,6 +46,7 @@ function structuredData(kind, route, lang, origin, title, description, picture, 
             name: 'ioBroker',
             url: `${origin}/`,
             logo: `${origin}/brand/iobroker-bildmarke-512.png`,
+            image: picture,
             description,
             sameAs: [
                 'https://github.com/ioBroker',
@@ -62,6 +69,25 @@ function structuredData(kind, route, lang, origin, title, description, picture, 
                 },
                 'query-input': 'required name=search_term_string',
             },
+        });
+        // the app ioBroker Visu, which the home page presents in its own section (`AppSection`)
+        blocks.push({
+            '@context': 'https://schema.org',
+            '@type': 'MobileApplication',
+            name: 'ioBroker Visu',
+            description: VISU_APP_DESCRIPTION[lang] || VISU_APP_DESCRIPTION.en,
+            url: `${origin}${withLanguage('/docs/cloud/app.md', lang)}`,
+            operatingSystem: 'iOS, iPadOS, Android 8.0+',
+            applicationCategory: 'LifestyleApplication',
+            applicationSubCategory: 'Smart home',
+            screenshot: `${origin}/app/iobroker-visu-app-iphone.webp`,
+            inLanguage: ['de', 'en', 'ru'],
+            installUrl: [
+                'https://apps.apple.com/app/iobroker-visu/id1673095774',
+                'https://play.google.com/store/apps/details?id=com.iobroker.visu',
+            ],
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+            publisher,
         });
     }
     else if (kind === 'adapter') {
@@ -191,12 +217,46 @@ function describeAdapter(publicDir, lang, slug) {
         entry: found,
     };
 }
+/**
+ * The first picture of a document, as a path below the site, or nothing.
+ *
+ * Until 12.12.2026 every documentation page sent the same default card as `og:image`, so a link
+ * to the page about the app showed the logo, not the app. Now the first picture of the document
+ * stands for it - the one the author put at the top. Only raster pictures in the document's own
+ * directory tree count: an SVG is not shown by the social fetchers, a badge or a picture on
+ * another host says nothing about the page, and `..` must not lead out of the language.
+ *
+ * @param source the markdown of the document
+ * @param lang the language of the document
+ * @param docPath the path of the document below the language
+ */
+function firstPicture(source, lang, docPath) {
+    const body = source.replace(/^---[\s\S]*?\n---/, '');
+    const found = /<img\b[^>]*\bsrc=["']([^"']+)["']/i.exec(body)?.[1] ?? /!\[[^\]]*\]\(\s*<?([^)\s>]+)/.exec(body)?.[1];
+    if (!found || /^[a-z]+:|^\/\/|^\//i.test(found) || !/\.(png|jpe?g|webp|gif)$/i.test(found)) {
+        return undefined;
+    }
+    const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(docPath), found));
+    if (resolved.startsWith('..')) {
+        return undefined;
+    }
+    return `/${lang}/${resolved}`;
+}
 function describeDocument(publicDir, lang, docPath) {
+    const file = path.join(publicDir, lang, docPath);
+    let source = '';
+    try {
+        source = fs.readFileSync(file, 'utf8');
+    }
+    catch {
+        // a document that is not there is answered as "not found" further on
+    }
     return {
         kind: 'document',
         title: documentTitle(publicDir, lang, docPath) || docPath.replace(/\.md$/i, ''),
         description: '',
-        file: path.join(publicDir, lang, docPath),
+        file,
+        image: source ? firstPicture(source, lang, docPath) : undefined,
     };
 }
 function describeBlogPost(publicDir, lang, id) {
@@ -349,6 +409,7 @@ export function describePage(pathname, lang, publicDir) {
         kind: 'plain',
         title: text(PLAIN_PAGES[route], lang) || 'ioBroker',
         description: text(PLAIN_DESCRIPTIONS[route], lang),
+        ...(route === '/' ? { image: homeImage(lang), imageWide: true } : {}),
     };
 }
 /*
@@ -365,8 +426,8 @@ const markdown = unified()
     .use(rehypeRaw)
     .use(rehypeSanitize)
     .use(rehypeStringify);
-/** The document as HTML - anything unsafe in it is dropped */
-function toHtml(source) {
+/** The document as HTML - anything unsafe in it is dropped. Also used by `staticPolicy.ts` */
+export function toHtml(source) {
     try {
         return String(markdown.processSync(source));
     }
@@ -606,6 +667,18 @@ const OG_LOCALES = { de: 'de_DE', en: 'en_GB', ru: 'ru_RU' };
  */
 const DEFAULT_IMAGE = '/og-default-2026-09.png';
 /**
+ * The picture of the home page, one per language: the headline of the hero section on a dark card
+ * with the logo and a vis-2 tablet, 1200 by 630.
+ *
+ * Until 10.12.2026 the home page had only the default card with the bare logo, and Google took the
+ * houses of the hero section for its previews instead - a transparent picture that looks washed out
+ * on a white result page. `og:image` is only a hint to Google; a card that shows the product makes it
+ * more likely that Google takes it. Named after the month it was drawn in, like `DEFAULT_IMAGE`.
+ */
+export function homeImage(lang) {
+    return `/og-home-2026-12-${lang}.jpg`;
+}
+/**
  * The page for a request, with the head filled in - and, for a crawler, with the content in it.
  *
  * A visitor gets the shell as before, only with a title and a description that name this page:
@@ -685,9 +758,14 @@ export function renderPage(request) {
      */
     const head = [
         description ? `<meta data-prerender name="description" content="${escapeHtml(description)}">` : '',
+        /*
+         * `max-image-preview:large` lets Google show the picture of a page as a large preview - in
+         * the AI overviews and in Discover - and not only as a thumbnail. Since 10.12.2026.
+         */
         indexable
             ? `<link data-prerender rel="canonical" href="${escapeHtml(canonical)}">`
             : '<meta data-prerender name="robots" content="noindex, follow">',
+        indexable ? '<meta data-prerender name="robots" content="max-image-preview:large">' : '',
         // the same page in the other languages, and the one to take when none of them fits
         ...(indexable
             ? [
@@ -703,7 +781,11 @@ export function renderPage(request) {
         `<meta data-prerender property="og:image" content="${escapeHtml(origin + picture)}">`,
         widePicture ? '<meta data-prerender property="og:image:width" content="1200">' : '',
         widePicture ? '<meta data-prerender property="og:image:height" content="630">' : '',
-        `<meta data-prerender name="twitter:card" content="${widePicture ? 'summary_large_image' : 'summary'}">`,
+        /*
+         * A picture out of a document is a screenshot or a diagram, not a square logo: it gets the
+         * large card too, only without a size, which is not known here.
+         */
+        `<meta data-prerender name="twitter:card" content="${widePicture || (ownPicture && page.kind === 'document') ? 'summary_large_image' : 'summary'}">`,
         indexable
             ? structuredData(page.kind, route, lang, origin, title, description, origin + picture, page.entry, documentDay)
             : '',
