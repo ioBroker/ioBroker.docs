@@ -1,5 +1,5 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.deconz/README.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.deconz/README.md"},"en/adapterref/iobroker.deconz/SPONSORS.MD":{"title":{"en":"Sponsors"},"content":"en/adapterref/iobroker.deconz/SPONSORS.MD"}}}
+chapters: {"pages":{"en/adapterref/iobroker.deconz/README.md":{"title":{"en":"ioBroker deCONZ dresden-elektronik Adapter"},"content":"en/adapterref/iobroker.deconz/README.md"},"en/adapterref/iobroker.deconz/SPONSORS.MD":{"title":{"en":"Sponsors"},"content":"en/adapterref/iobroker.deconz/SPONSORS.MD"}}}
 ---
 # Sponsors
 

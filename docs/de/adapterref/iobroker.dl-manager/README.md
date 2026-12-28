@@ -131,12 +131,12 @@ gehören nicht dazu — die regeln die Einstellungen unter _Löschen von Datenpu
 Ein Download, den sein Programm nicht so entfernen kann, wie der Schalter sagt, hat kein `remove` — er bekommt es
 zurück, sobald das Entfernen wieder geht, etwa wenn er fertig ist oder der Schalter umgestellt wurde:
 
-| Programm                | Was es nicht kann                                                                                         |
-| ----------------------- | --------------------------------------------------------------------------------------------------------- |
-| aria2, pyLoad, rTorrent | Dateien löschen — ihre Karten haben keinen Schalter                                                       |
-| SABnzbd                 | die Dateien eines fertigen Downloads löschen; einen Download entfernen, während es ihn nachbearbeitet     |
-| NZBGet                  | die Dateien eines fertigen Downloads löschen; die Dateien eines fehlgeschlagenen oder gelöschten behalten |
-| Download Station        | die Dateien eines fertigen Downloads löschen; behalten, was ein unfertiger geladen hat                    |
+| Programm                | Was es nicht kann                                                                                                                         |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| aria2, pyLoad, rTorrent | Dateien löschen — ihre Karten haben keinen Schalter                                                                                       |
+| SABnzbd                 | die Dateien eines fertigen Downloads löschen; einen Download entfernen, während es ihn nachbearbeitet                                     |
+| NZBGet                  | die Dateien eines fertigen Downloads löschen; die Dateien jedes anderen behalten; einen Download entfernen, während es ihn nachbearbeitet |
+| Download Station        | die Dateien eines fertigen Downloads löschen; behalten, was ein unfertiger geladen hat                                                    |
 
 ## Löschen von Datenpunkten
 
@@ -205,9 +205,13 @@ Die Fehlermeldung über Sentry ist ab Werk aktiv; was sie sendet und wie man sie
 - Fixed: the log line of pause all names a program that refused apart from one that was not reachable
 - Fixed: a script testing a connection gets the error as its answer when the test itself fails
 - Fixed: pausing a download that already stands or resuming one that already runs is no longer an error with some programs
+- Fixed: a status of a program that the adapter does not know shows as queued in every program instead of a guessed one
 - Fixed: a download forced in NZBGet during its pause shows as downloading instead of paused
+- Fixed: a download removed before it finished no longer stays among the stopped downloads of aria2 or in the history of NZBGet
 - Fixed: NZBGet sizes no longer count repair files it holds back, and rTorrent labels set in ruTorrent show with their spaces and special characters
 - Fixed: after a start or once a program is switched on, the last finished download in the summary is the newest of all programs, not the one of the program that answered last
+- Fixed: the dialog of a program reached through My.JDownloader no longer shows "Advanced settings", which did nothing there
+- Fixed: an adapter stopped while it is still starting no longer stays shown as connected
 
 ### 0.5.0 (2026-11-19) — stable
 

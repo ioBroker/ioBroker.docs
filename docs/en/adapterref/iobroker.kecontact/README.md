@@ -134,6 +134,7 @@ A german description of how the adapter works can be found [here](/#/docs/adapte
 * (GermanBluefox) respect automatic.1p3pCharging also when photovoltaics automatic is inactive (#643)
 * (GermanBluefox) failsafe mode: do not re-enable wallbox after it was stopped by the adapter itself [[#659](https://github.com/iobroker-community-adapters/ioBroker.kecontact/issues/659)]
 * (GermanBluefox) (Bug) automatic.maxGridPower now also activates grid power limitation if maxPower in settings is 0 (#657)
+* (GermanBluefox) repeat stop of charging (up to 5 times) if the wallbox is still charging although it was already disabled (#662)
 
 ### 3.9.0 (2026-11-03)
 * (copilot) Adapter requires node.js >= 22.19.0 now

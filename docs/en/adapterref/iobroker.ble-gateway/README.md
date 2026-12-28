@@ -249,9 +249,10 @@ another one and goes out as well.
 **Several manufacturer data blocks**: some devices send more than one, a Govee
 H5075 its measurement and an iBeacon. Each block is delivered as a packet of its
 own in `manufacturerData`, with everything else the advertisement says (name,
-UUIDs, service data) in each of them. From the own controller noble hands out only
-one block, the last one: that of the scan response replaces that of the
-advertisement.
+UUIDs, service data) in each of them. The own controller reports an advertisement
+and its scan response one after the other for the same reason
+(`NOBLE_REPORT_ALL_HCI_EVENTS` of noble). Only if both blocks are in the
+advertisement itself, noble keeps just the last one.
 
 ## GATT proxy
 
@@ -374,7 +375,7 @@ service UUID as plain string, like before.
 
 | State                | Type    | Description                              |
 |----------------------|---------|------------------------------------------|
-| `info.connection`    | boolean | Controller open and scanning             |
+| `info.connection`    | boolean | Bluetooth scanning, active GATT connection, or remote source with no local controller |
 | `info.subscribers`   | number  | Number of subscribed adapters            |
 | `info.subscriptions` | string  | JSON list of active subscriptions        |
 | `info.connections`   | number  | Open GATT connections                    |
@@ -394,6 +395,12 @@ service UUID as plain string, like before.
    Placeholder for the next version (at the beginning of the line):
    ### **WORK IN PROGRESS**
 -->
+### 0.5.1 (2026-12-27)
+* (@Voodoo2man) Kept the connection indicator active during established GATT connections even without scanning.
+* (@GermanBluefox) The connection indicator turns green again when a lost Bluetooth controller is back; before, it stayed red until the next subscription
+* (@GermanBluefox) GATT on the own controller: a request is no longer sent twice when the link becomes encrypted while it is pending; the answers were then assigned to the wrong requests, and the service discovery listed characteristics under a wrong service (seen with an Easee charger)
+* (@SimonFischer04) The own controller delivers an advertisement and its scan response separately; before, the manufacturer data of the scan response replaced the one of the advertisement (e.g. the measurement of a Govee H5075). Subscribers without `minIntervalMs` get two to three times as many packets; set it if you do not need every one
+
 ### 0.5.0 (2026-12-26)
 * (GermanBluefox) `@stoprocent/bluetooth-hci-socket`, which is loaded directly to read the controller list, is declared as an optional dependency (#57)
 * (@SimonFischer04) Other adapters (e.g. for ESPHome Bluetooth proxies) can deliver the advertisements they receive with `gateway:advertisements`. Subscribers get them with `blePacket.radio` = `<instance>:<gatewayId>`. New states `gateways.<id>.connected`
@@ -414,11 +421,6 @@ service UUID as plain string, like before.
 * (@GermanBluefox) New Bluetooth adapter setting "None": the gateway uses only remote radios and needs no Bluetooth on the host
 * (@GermanBluefox) `getStatus` lists the remote radios; new states `info.radios` and `radios.<id>.connected`
 * (@GermanBluefox) GATT through remote radios: a radio that offers it and that the user allowed (`radios.<id>.allowGatt`) connects devices for the gateway; `gattConnect` keeps a device the own controller hears on it unless a radio hears it 10 dB louder, takes a radio where the own controller does not hear it, or the one named in `radio`
-
-### 0.2.1 (2026-12-02)
-* (@GermanBluefox) The settings page is translated into all languages (the translation files held texts of another adapter)
-* (@GermanBluefox) The controller is passed to noble directly instead of through the environment variable `NOBLE_HCI_DEVICE_ID`
-* (@GermanBluefox) All timers run on the adapter's `setTimeout`/`setInterval`/`delay`, so js-controller clears them when the adapter stops. The client helper uses the adapter's `setTimeout`/`clearTimeout` too
 
 Older changes are in CHANGELOG_OLD.md.
 

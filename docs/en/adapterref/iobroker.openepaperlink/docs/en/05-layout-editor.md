@@ -46,12 +46,24 @@ the editor does not save and reports the versions.
 | Value | Value of a state with decimals, factor, prefix, unit, fallback text; date and time with date format |
 | Box | Rectangle with fill, border and corner radius |
 | Line, Circle, Polygon | Shapes |
-| Symbol | Symbol from Material Design Icons or Weather Icons |
+| Symbol | Symbol from Material Design Icons or Weather Icons, see [Choose symbols](#choose-symbols) |
 | Trend | Arrow after comparison with the previous value or the history |
 | Fill level | Bar between minimum and maximum |
 | Image | PNG or JPEG from the file storage (see [Images](/#/docs/adapterref/iobroker.openepaperlink/docs/en/06-images.md)) |
 | AI picture | Image from an AI service (see [AI picture](/#/docs/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md)) |
 | Chart | History of one or more states from `history`, `influxdb` or `sql` |
+
+### Choose symbols
+
+![Dialog "Choose symbol" with the group "Animals and insects"](../../docs/images/en/symbol-picker.png)
+
+A click on the symbol in the properties opens the selection: 746 Material Design Icons (since 0.10.0, 173 before) and the
+Weather Icons, sorted into groups such as House and rooms, Household and waste or Animals and insects. The search finds
+German and English words ("Katze" and "cat" show the same symbol).
+
+The adapter chooses the symbol font that is needed and shows it below the symbol. A symbol and its variants share one
+font: with variants, you can only choose symbols of the same kind (Material Design Icons or Weather Icons). If the name of
+a symbol comes from a parameter, you choose the symbol font yourself: it decides which names the parameter may have.
 
 ### Bind states
 
@@ -131,9 +143,11 @@ After an image transfer, the adapter compares the preview of the AP with its own
   **Pixel fonts**. With firmware 3.01 or later they go as JSON: the adapter creates a VLW file for every size (10 to
   40 px) and uploads it after a confirmation question. If these files are missing on an AP of the tag, the layout goes as
   an image. Larger pixel fonts (up to 80 px) always go as an image. Below 10 px, the TrueType font draws the text.
-- **Symbol fonts:** symbols need their symbol font on the AP for the JSON transfer: `oepl-mdi.ttf` and `oepl-mdi-2.ttf`
-  (Material Design Icons, the second one since 0.7.0) or `weathericons.ttf` (Weather Icons) (upload in the editor or under **Fonts and space**). Without it, the adapter draws simple symbols as shapes, or the
-  layout goes as an image.
+- **Symbol fonts:** symbols need their symbol font on the AP for the JSON transfer: `oepl-mdi.ttf`,
+  `oepl-mdi-2.ttf` and `oepl-mdi-3.ttf` (Material Design Icons) or `weathericons.ttf` (Weather Icons). The third one (since
+  0.10.0, 103 kB) contains all symbols of the first two and 573 more; only layouts with the new symbols need it. Upload in
+  the editor or under **Fonts and space**. Without the font, the adapter draws simple symbols as shapes, or the layout goes
+  as an image.
 - The text layout follows the firmware of the drawing AP (TinyTTF from firmware 2.95), in the preview and on both
   transfers.
 

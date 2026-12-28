@@ -3,15 +3,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.liebherr/README.md
 title: ioBroker.liebherr
-hash: LK1Bul6U52hTIMU8MJBXIMr0MF2RqKwluZGiWuFmQ9E=
+hash: 4X10SYIFboxWj4Vq8hcVVv3bzJkYS//nNPZ45nUmtFU=
 ---
 ![Логотип](../../../en/adapterref/iobroker.liebherr/admin/liebherr.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.liebherr.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.liebherr.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.liebherr.svg)
 ![Количество установок](https://iobroker.live/badges/liebherr-installed.svg)
-![Текущая версия находится в стабильном репозитории.](https://iobroker.live/badges/liebherr-stable.svg)
-![НПМ](https://nodei.co/npm/iobroker.liebherr.png?downloads=true)
+![Текущая версия в стабильном репозитории](https://iobroker.live/badges/liebherr-stable.svg)
+![NPM](https://nodei.co/npm/iobroker.liebherr.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/Gaspode69/ioBroker.liebherr/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.liebherr
@@ -31,7 +31,7 @@ Liebherr и SmartDevice являются товарными знаками ко�
 - Совместимое устройство Liebherr, доступное через SmartDevice HomeAPI.
 - Ключ API Liebherr SmartDevice HomeAPI
 - Доступ в Интернет через хост ioBroker
-- Node.js 22 или более поздняя версия
+- Node.js 22 или новее
 - ioBroker js-controller 7.0.4 или новее
 - ioBroker Admin 7.6.20 или более поздняя версия
 
@@ -75,6 +75,8 @@ Liebherr и SmartDevice являются товарными знаками ко�
 - **Ключ API:** Ваш ключ API Liebherr SmartDevice HomeAPI. ioBroker хранит его как зашифрованную, защищенную собственную настройку. Адаптер никогда не записывает ключ в свой журнал.
 - **Обновления в реальном времени:** Включает потоки HomeAPI SSE (включено по умолчанию). Отключите эту функцию, чтобы использовать только опрос.
 - **Интервал опроса:** время между полным обнаружением REST-сервера и повторной синхронизацией управляющих устройств, в секундах. Значение по умолчанию — 300 секунд; допустимые значения находятся в диапазоне от 30 до 86400 секунд.
+
+Ошибки сети и временные сбои сервера (HTTP 500/503) запускают повторную попытку через 30 секунд. При повторных сбоях задержка удваивается, но не более 15 минут. Успешный цикл опроса восстанавливает настроенный интервал. Неудачные циклы записывают в журнал задержку до следующей попытки; восстановление также записывается в журнал. Ошибки аутентификации и ограничения частоты запросов сохраняют свои отдельные правила повторных попыток. Потоки реального времени начинают переподключение через 5 секунд при временных сбоях.
 
 ## Структура объекта
 
@@ -134,6 +136,10 @@ liebherr.0
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.1.1 (2026-12-27)
+
+* (Gaspode69) Retry transient polling failures after 30 seconds with capped exponential backoff and log retry delays and recovery
+
 ### 0.1.0 (2026-11-05)
 
 * (Gaspode69) Added writable IceMaker control with capability-based Max Ice support

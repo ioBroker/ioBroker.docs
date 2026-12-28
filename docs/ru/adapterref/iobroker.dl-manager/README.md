@@ -15,7 +15,7 @@ translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.dl-manager/README.md
 title: ioBroker.dl-manager - Пользовательская документация
-hash: 2o6lVCa7xD3//8lfpG2uSj1CGoZ90EsUTtE38nLIZCE=
+hash: KJkeAdLtriytDYyPT68KyyDqQ0Z3uAbskL+K2LPJ7lo=
 ---
 # ioBroker.dl-manager — Пользовательская документация
 
@@ -88,12 +88,12 @@ hash: 2o6lVCa7xD3//8lfpG2uSj1CGoZ90EsUTtE38nLIZCE=
 
 Загрузка, которую программа не может удалить в соответствии с указанными параметрами, не имеет `remove` — он забирает его обратно, как только снова становится возможным его извлечение, например, когда он заканчивает или переключатель включен:
 
-| программа               | Чего оно не может сделать                                                                                           |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| aria2, pyLoad, rTorrent | Удалите файлы — на их картах нет переключателя.                                                                     |
-| SABnzbd                 | Удалить файлы после завершения загрузки; удалить загруженный файл во время его обработки.                           |
-| NZBGet                  | Удалите файлы, загрузка которых завершилась успешно; сохраните файлы, загрузка которых не удалась или была удалена. |
-| Станция загрузки        | Удалите файлы, загрузка которых завершилась; сохраните файлы, загруженные после завершения загрузки.                |
+| программа               | Чего оно не может сделать                                                                                                  |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| aria2, pyLoad, rTorrent | Удалите файлы — на их картах нет переключателя.                                                                            |
+| SABnzbd                 | Удалить файлы после завершения загрузки; удалить загруженный файл во время его обработки.                                  |
+| NZBGet                  | удалять файлы завершённой загрузки; сохранять файлы всех остальных загрузок; удалять загрузку, пока она ещё обрабатывается |
+| Станция загрузки        | Удалите файлы, загрузка которых завершилась; сохраните файлы, загруженные после завершения загрузки.                       |
 
 ## Удаление точек данных
 
@@ -147,9 +147,13 @@ hash: 2o6lVCa7xD3//8lfpG2uSj1CGoZ90EsUTtE38nLIZCE=
 - Fixed: the log line of pause all names a program that refused apart from one that was not reachable
 - Fixed: a script testing a connection gets the error as its answer when the test itself fails
 - Fixed: pausing a download that already stands or resuming one that already runs is no longer an error with some programs
+- Fixed: a status of a program that the adapter does not know shows as queued in every program instead of a guessed one
 - Fixed: a download forced in NZBGet during its pause shows as downloading instead of paused
+- Fixed: a download removed before it finished no longer stays among the stopped downloads of aria2 or in the history of NZBGet
 - Fixed: NZBGet sizes no longer count repair files it holds back, and rTorrent labels set in ruTorrent show with their spaces and special characters
 - Fixed: after a start or once a program is switched on, the last finished download in the summary is the newest of all programs, not the one of the program that answered last
+- Fixed: the dialog of a program reached through My.JDownloader no longer shows "Advanced settings", which did nothing there
+- Fixed: an adapter stopped while it is still starting no longer stays shown as connected
 
 ### 0.5.0 (2026-11-19) — stable
 

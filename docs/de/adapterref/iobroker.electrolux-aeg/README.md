@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.electrolux-aeg/README.md
 title: ioBroker.electrolux-aeg
-hash: xHeGu1s8aEJ/9B40c9skuD2TvjYazBxgOqpVCB3JkJs=
+hash: JHz9M6xTbLfOeVBLj7XUpbIkpekzAjOBiQuK/B3VvMo=
 ---
 ![Logo](../../../en/adapterref/iobroker.electrolux-aeg/admin/electrolux-aeg.png)
 
@@ -43,7 +43,7 @@ Ein Doppelbackofen hat die Schaltflächen je Garraum, zum Beispiel `remote.upper
 
 electrolux-aeg.0.XXXX.control
 
-Jede beschreibbare Fähigkeit, die das Gerät meldet, wird zu einem Datenpunkt in diesem Kanal: Auswahllisten für Fähigkeiten mit einer festen Liste von Werten, Schalter für EIN/AUS-Fähigkeiten, Zahlen mit ihrem zulässigen Bereich und Schaltflächen für reine Auslöser zum Schreiben. Fähigkeiten, die in einem Container verschachtelt sind, werden `container_capability` genannt, zum Beispiel `userSelections_analogTemperature`. Die Grenzwerte einer Ofentemperatur richten sich nach dem gewählten Programm. Beim Schreiben eines Datenpunkts wird die Änderung an das Gerät gesendet, und der Wert wird beim nächsten Update vom Gerät zurückgespiegelt.
+Jede beschreibbare Fähigkeit, die das Gerät meldet, wird in diesem Kanal zu einem Datenpunkt: Auswahllisten für Fähigkeiten mit einer festen Liste von Werten, Schalter für Fähigkeiten mit EIN/AUS, Zahlen mit ihrem zulässigen Bereich und Schaltflächen für reine Auslöser. Fähigkeiten, die in einem Container verschachtelt sind, heißen `container_capability`, zum Beispiel `userSelections_analogTemperature`. Die Grenzwerte einer Ofentemperatur sowie die verfügbaren Werte, etwa die Temperaturen und Schleuderdrehzahlen einer Waschmaschine, richten sich nach dem gewählten Programm. `startTime` und `stopTime` werden in Sekunden angegeben und sind leer, solange keine Dauer eingestellt ist. Schreiben Sie `-1` oder einen leeren Wert (`null`), um einen Wert zu löschen. Beim Schreiben eines Datenpunkts wird die Änderung an das Gerät gesendet, und der Wert wird beim nächsten Update vom Gerät zurückgespiegelt.
 
 Die meisten Geräte akzeptieren nur Befehle, einschließlich `remote.START` Nachdem die Fernstartfunktion am Gerät selbst aktiviert wurde, kann der Adapter diese nicht einschalten; er protokolliert eine Warnung, wenn das Gerät meldet, dass die Fernstartfunktion ausgeschaltet ist.
 
@@ -74,11 +74,18 @@ Ein Doppelbackofen hat sie je Garraum, zum Beispiel `status.upperOven_running`.
 Ab Admin 8.4.0 listet die Seite **Health** im Admin außerdem auf, was nur dieser Adapter kennt: Einstellungen, mit denen er nicht starten kann, eine Anmeldung, die die Cloud abgelehnt hat, oder eine Sitzung, die er nicht mehr akzeptiert (jeweils mit Hinweis, was zu tun ist), sowie jedes Gerät, das die Cloud als getrennt meldet. Ein Befund verschwindet, sobald das Problem behoben ist.
 
 ## Changelog
-### **WORK IN PROGRESS**
+
+### 1.2.0 (2026-12-27)
 - Fixed `status.finishTime` for a delayed start: it now includes the wait instead of only the duration of the program.
 - Double ovens now have start and stop buttons as well as `running`, `finishTime` and `cycleFinished` for each cavity. The ice maker of a fridge can be switched on and off.
 - Target temperatures in Fahrenheit now have the unit °F instead of °C.
 - The minimum, maximum and step of an oven temperature now follow the selected program.
+- Fixed the settings of washing machines and other appliances that describe them as a path, for example `control.userSelections_analogTemperature`: they are now sent in the form the cloud expects, together with the selected program, and show the value the appliance reports.
+- `control.startTime` and `control.stopTime` can now be set to a number of seconds. They only offered the value for "not set" before; write `-1` or `null` to clear them.
+- Values and commands an appliance marks as disabled are no longer offered. Their buttons, and settings that could not be sent, are removed on the first start.
+- The values on offer, for example temperatures and spin speeds, now follow the selected program.
+- The adapter now asks the cloud once more shortly after a program should have ended, so `status.cycleFinished` no longer waits for the next update when the cloud does not report the end.
+- The live connection is now checked every five minutes and replaced when it no longer answers.
 
 ### 1.1.0 (2026-12-21)
 - The page **Health** of admin 8.4.0 and later now shows settings the adapter cannot start with, a failed login or a session the cloud no longer accepts, and appliances that are not connected to the cloud.
@@ -111,10 +118,6 @@ Ab Admin 8.4.0 listet die Seite **Health** im Admin außerdem auf, was nur diese
 - Redact WebSocket debug logs instead of logging the raw payload.
 - Await the logout request during unload and give it a shorter timeout than regular requests.
 - Update axios to 1.19.0.
-
-### 0.0.13 (2026-07-04)
-
-- Trim old `common.news` entries for repository review.
 
 Older changes are documented in CHANGELOG_OLD.md.
 

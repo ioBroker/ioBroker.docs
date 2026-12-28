@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.mg-saic/README.md
 title: ioBroker MG/SAIC
-hash: PAPGU2yDz7nAvtjUfTuRfC+BiZ4KljqhG6BOK7g5Zc8=
+hash: DyAejpwrzeAPpJa/dEBK+J7CP0vQhcouzBW6Vo7qP9c=
 ---
 # ioBroker MG/SAIC
 
@@ -181,6 +181,12 @@ Admin считывает результат существующих попыт�
 ## Установка
 
 Адаптер опубликован в npm и доступен из стабильного репозитория адаптеров ioBroker.
+
+## Разработка
+
+Используйте Node.js версии 22.22.2 или новее. Выполните `npm ci`, затем `npm run check`, `npm run lint`, `npm test` и `npm run build`. Используйте `npm run format`, чтобы применить общий стиль форматирования ioBroker Oxfmt. Корневая конфигурация Oxlint также проверяет исходный код React Admin.
+
+Адаптер использует TypeScript 7 и tsx для модульных тестов. Отдельная сборка `src-admin` сохраняет TypeScript 6, поскольку Module Federation генерирует файлы объявлений с помощью классического API компилятора TypeScript, который TypeScript 7 больше не предоставляет.
 
 ## Поддерживать
 

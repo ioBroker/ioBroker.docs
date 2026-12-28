@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.snapmaker-u1/README.md
 title: ioBroker.snapmaker-u1
-hash: kyDLiZd4nHYI0e4lsyh70qmeYH8Sr2a10ibgoCE74ww=
+hash: 2+nvx4USkk0XNFOmoLGayMoEMnhq20L7na+oRG9xcOc=
 ---
 ![Логотип](../../../en/adapterref/iobroker.snapmaker-u1/admin/snapmaker-u1.png)
 
@@ -22,6 +22,10 @@ hash: kyDLiZd4nHYI0e4lsyh70qmeYH8Sr2a10ibgoCE74ww=
 > **Уведомление о безопасности:** Ручное перемещение по осям X/Y/Z и хоминг (включая Home All) удалены. Во время тестирования ручное перемещение по Z могло привести к контакту платформы печати с печатающей головкой. Сообщаемые координаты и ограничения хода не гарантируют физического зазора. Доступными остаются только позиции для чтения и элементы управления печатью.
 
 ## Текущая функциональность
+
+### Кэш температуры
+
+Когда Moonraker предоставляет `/server/temperature_store`, `printer.history.temperatures` содержит ограниченный моментальный снимок только для чтения, используемый виджетами температуры. Он обновляется примерно каждые десять секунд. Это считывает уже существующую оперативную память Moonraker и не создает архив и не включает историю ioBroker-адаптера. Принтер обычно хранит примерно 20 минут в зависимости от своей конфигурации и очищает кэш при перезапуске. Если конечная точка недоступна, состояние остается пустым, и виджеты переключаются на данные в реальном времени.
 
 ### Фотоаппараты и предварительный просмотр печати
 
@@ -153,6 +157,14 @@ npm run build
 ## Changelog
 
 ### **WORK IN PROGRESS**
+
+### 0.0.22 (2026-12-28)
+
+- Expose Moonraker’s existing temperature cache for the VIS widgets.
+
+### 0.0.21 (2026-12-25)
+
+- Keep only the seven most recent release notes in adapter metadata.
 
 ### 0.0.20 (2026-12-21)
 

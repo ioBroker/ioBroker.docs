@@ -373,10 +373,12 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 10.1.0 (2026-12-27)
 * (@GermanBluefox) The line under the selected tab in the settings is visible again with the modern light theme of admin
 * (@GermanBluefox) Reports to the system health of admin 8.4: web extensions that could not be started or did not report that they are ready
 * (@GermanBluefox) Login page now uses the settings for background color and background image (#768)
+* (@GermanBluefox) Security: only the login page itself is delivered without a login
+* (@GermanBluefox) Access list: the address in `X-Forwarded-For` is only used if it comes from one of the trusted proxies. **If ioBroker.web runs behind a reverse proxy, enter its address in the settings of the access list**
 
 ### 10.0.2 (2026-12-05)
 * (@GermanBluefox) Fixed: long requests over the socket, such as the export of a large vis-2 project, ended after 30 seconds with "timeout", and the export stopped without a message. The server now reports every 5 seconds the requests that are still being worked on, and the browser keeps waiting for them, up to 10 minutes (ws-server-library 5.1.0, ioBroker/ioBroker.vis-2#760)
@@ -390,11 +392,6 @@ This is off by default. When enabled:
 
 ### 9.8.1 (2026-12-02)
 * (@GermanBluefox) The integrated socket answers `extendObject` (socket-classes 2.13.0, with the same right `object.write` as `setObject`); before, a page calling it waited for ever
-
-### 9.8.0 (2026-12-01)
-* (@AlanSRU) Added the settings *Ping interval* and *Ping timeout* of the integrated socket.io (defaults unchanged: 120000/30000 ms), see ioBroker/socketio-package#25
-* (@GermanBluefox) Removed the unused service worker code of the frontends (`process.env` in the browser)
-* (@GermanBluefox) Updated packages
 
 ## License
 The MIT License (MIT)

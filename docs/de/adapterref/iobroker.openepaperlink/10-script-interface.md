@@ -192,9 +192,9 @@ nie: `renderPreview` rendert ein Layout für den Editor, `getTagImage` zeigt, wa
 | `getChartData` | `{layout, params?}` | nein | Verlaufsdaten der Editor-Vorschau |
 | `renderPreview` | `{layout, mac?, size?, params?}` | nein | Vorschau des Editors (nur rendern, Bild und Ampel zurück) |
 | `previewSetup` | `{layout, mac?, size?, params?}` | nein | Render-Einstellungen der Editor-Vorschau |
-| `getFonts` | - | nein | Schriften auf den APs und im Paket |
+| `getFonts` | - | nein | Schriften auf den APs und im Paket, mit Vergleich aller APs und den Layouts je Schrift (`overview`) |
 | `getFont` | `{name, ap?}` | nein | Schriftdatei lesen |
-| `getSymbols` | - | nein | Liste der Symbole |
+| `getSymbols` | - | nein | Liste der Symbole mit Gruppen (`groups`) und Suchwörtern (`terms`) |
 | `planFontUpload` | `{name}` | nein | Schrift-Upload planen |
 | `uploadFont` | `{name, token}` | ja | Schrift auf die APs laden, nur bestätigt |
 | `uploadImage` | `{name, data}` | ja | Bild (PNG, JPEG als Base64) im Adapter ablegen |

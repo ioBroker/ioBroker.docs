@@ -3,14 +3,14 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.gotify/README.md
 title: ioBroker.gotify
-hash: IIq3l3vSQ4WtEBVfd4Ov305/252bjxNpimeuvBt7hu8=
+hash: BfAeVBmYHRfnXXEeglEcEt9WZGtqeFWg5ILiXpPnScw=
 ---
 ![Логотип](../../../en/adapterref/iobroker.gotify/admin/gotify.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.gotify.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.gotify.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.gotify.svg)
 ![Количество установок (последнее)](https://iobroker.live/badges/gotify-installed.svg)
-![Количество установок (stable)](https://iobroker.live/badges/gotify-stable.svg)
+![Количество установок (стабильная версия)](https://iobroker.live/badges/gotify-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.gotify.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/ThomasPohl/ioBroker.gotify/actions/workflows/test-and-release.yml/badge.svg)
 
@@ -118,7 +118,7 @@ sendTo('gotify.0', 'send', { message: 'Hello' }, result => {
 
 | Состояние          | Описание                                                                                                         |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| `info.connection`  | `true`, если сервер Gotify был доступен при запуске или при последней отправке сообщения                         |
+| `info.connection`  | `true` был ли сервер Gotify доступен при запуске или во время отправки последнего сообщения                      |
 | `info.lastSuccess` | Временная метка последнего успешно отправленного сообщения                                                       |
 | `info.lastError`   | Причина последней ошибки, например `HTTP 401` (неверный токен) или `ECONNREFUSED`; пусто после успешной отправки |
 
@@ -137,8 +137,14 @@ sendTo('gotify.0', 'send', { message: 'Hello' }, result => {
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-
 ### **WORK IN PROGRESS**
+
+- (Thomas Pohl) The token is no longer encrypted again on every start on systems with an old system secret
+- (Thomas Pohl) Notification-manager messages use the priority of their severity instead of always 4
+- (Thomas Pohl) A message only counts as sent if Gotify confirms it, and the token is not sent to other hosts by redirects
+- (Thomas Pohl) Numbers and booleans are accepted as message and title
+
+### 0.7.0 (2026-12-19)
 
 - (Thomas Pohl) Blockly now sends the priority "minimum" (0) instead of falling back to the application default
 - (Thomas Pohl) Notification-manager messages no longer contain leading whitespace
@@ -167,14 +173,9 @@ sendTo('gotify.0', 'send', { message: 'Hello' }, result => {
 - (Thomas Pohl) Support for notification-manager was added
 - (Thomas Pohl) Blockly can now send messages with priority 10
 
-### 0.3.0
-
-- (Thomas Pohl) The token is stored now encrypted
-- (Thomas Pohl) node.js 22 is supported
-
 ## License
 
-Licensed under the [Apache License, Version 2.0 (the "License")](https://github.com/ThomasPohl/ioBroker.gotify/blob/master/LICENSE);
+Licensed under the [Apache License, Version 2.0 (the "License")](https://github.com/ThomasPohl/ioBroker.gotify/blob/main/LICENSE);
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 

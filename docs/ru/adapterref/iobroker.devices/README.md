@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.devices/README.md
 title: ioBroker.devices
-hash: RcveXzok+NQI4MTc+TIhn7bcAuid+1Vx8Z6QfTKn1/o=
+hash: raJzLFQeh3kwYuDrQHjlUUQU/npPcK+8kz9lNJvJsPs=
 ---
 ![Логотип](../../../en/adapterref/iobroker.devices/admin/devices.svg)
 
@@ -168,6 +168,37 @@ hash: RcveXzok+NQI4MTc+TIhn7bcAuid+1Vx8Z6QfTKn1/o=
 
 Блок «Состояние системы» в admin сообщает о датчике, который не имел значения в течение часа, или который использовал резервный источник в течение суток, а также о датчике, сменившем источник 10 раз за 24 часа.
 
+### Паспорта устройств
+
+Когда нужно заменить батарейку, никто не знает, какой тип стоит в устройстве и когда её меняли в последний раз. Паспорт устройства хранит эти сведения: название, место, производитель, модель, серийный номер, дата покупки, окончание гарантии, тип и количество батареек, ссылку на инструкцию, заметки, счета и журнал обслуживания. Откройте его кнопкой в строке устройства или все паспорта кнопкой "Паспорта устройств" на панели инструментов.
+
+То, что сообщает адаптер устройства (например, модель), отображается как определённое автоматически. Введённые вами данные имеют приоритет и никогда не перезаписываются. Окончание гарантии не вычисляется по дате покупки.
+
+**Только администраторы могут видеть и изменять паспорта и открывать счета.**
+
+#### К какому устройству относится паспорт
+
+Паспорт имеет собственный ID и хранится в этом адаптере (`devices.0.passports` и файлы в `devices.0.passportFiles`), а не в объектах устройства. Поэтому он сохраняется, когда адаптер удаляет эти объекты. Он находит своё устройство снова по постоянному идентификатору:
+
+| Адаптер         | Идентификатор                                           |
+| --------------- | ------------------------------------------------------- |
+| `zigbee`        | IEEE-адрес                                              |
+| `hm-rpc`        | адрес устройства                                        |
+| `shelly`        | MAC-адрес                                               |
+| `tuya`          | UUID и MAC-адрес                                        |
+| `matter`        | серийный номер, если устройство его сообщает            |
+| `ble`           | публичный адрес                                         |
+| другие адаптеры | `native.mac` и `native.serialNumber` объекта устройства |
+
+- Если этот идентификатор есть ровно у одного паспорта, устройство назначается без запроса, в том числе при новом ID или в другом адаптере. История назначений показывает это, а назначение можно удалить.
+- Если у объекта другой идентификатор, чем раньше, устройство, вероятно, было заменено. Паспорт и проверка состояния системы (system health) у администратора спросят вас. Новое устройство получает новый паспорт с тем же названием, местом и типом батареек, который ссылается на старый. Старый паспорт сохраняет свой журнал и данные о покупке.
+- Без идентификатора паспорт следует за ID объекта. Проверьте назначение после повторного сопряжения такого устройства.
+- Паспорт без устройства остаётся в списке. Вы можете вручную назначить любой объект.
+
+Алиас показывает паспорта устройств, на которые он указывает. Для объектов без собственных объектов, например лампы за исполнительным устройством, создайте паспорт для самого алиаса. Он сохраняется при переименовании алиаса.
+
+Паспорта входят в резервную копию ioBroker. **Если вы удалите экземпляр этого адаптера, все паспорта будут потеряны.** Их файлы, включая счета, остаются в `iobroker-data/files/devices.0.passportFiles`, пока вы не удалите эту папку вручную.
+
 ### Веб-компоненты других адаптеров
 
 Адаптеры могут предоставлять веб-компоненты (`common.webComponents`, видеть[`@iobroker/web-components`](https://github.com/ioBroker/web-components) В режиме редактирования кнопка "Добавить виджет" отображает их вместе с виджетами их адаптера, и компонент становится плиткой, как и любой другой виджет.
@@ -202,9 +233,14 @@ Copyright (c) 2026 krystianokris
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (@GermanBluefox) Updated axios to 1.23.0 (security fixes)
+
+### 4.5.0 (2026-12-26)
 * (@GermanBluefox) Added `tile.html`: shows a single widget for the mobile apps
+* (@GermanBluefox) The button "Delete" in the settings of a tile asks first: before, a click on it deleted the tile at once
 * (@GermanBluefox) Fixed: the channel `info` was missing, which the health check of admin reported
 * (@GermanBluefox) Added sensors with fallback sources: a read-only value that takes the next sensor when the preferred one fails (#782)
+* (@GermanBluefox) Added device passports: battery type, purchase data, invoices and a maintenance log that stay when a device is paired again (#781)
 * (@GermanBluefox) Added the device type `presence` (presence sensors, e.g. mmWave radar, and the presence of persons) with its own widget, and the symbol for present persons in the state of a room
 * (@GermanBluefox) Camera widget: privacy, night vision, image, speaker and microphone, status light, recording, pan/tilt/zoom with saved positions and a button to take a picture, for the states of Matter cameras
 * (@GermanBluefox) Media player widget: buttons for power, rewind and fast forward, and the genre. TV widget: rewind and fast forward also with own states
@@ -235,12 +271,6 @@ Copyright (c) 2026 krystianokris
 * (@GermanBluefox) Widgets: the themes "ioBroker Dark" and "ioBroker Light" are at the top of the theme list
 * (@GermanBluefox) Widgets: blinds in the ioBroker themes: the symbol has the size of the other symbols on a round plate again (it was bigger and oval and pushed the position onto the name), and the 1×1 and 1×½ tiles are worked as in the other themes: drag up/down (curtain: sideways) to set the position, tap to open, stop or close
 * (@GermanBluefox) Widgets: the buttons for the background image (upload, camera, browse) keep the width of their text in a narrow settings dialog and wrap to a second line, instead of the text running over the frame
-
-### 4.4.5 (2026-12-12)
-* (@GermanBluefox) Widgets: the texts of the sphere widget no longer grow beyond the tile; a long alarm text such as "Alarm: Wohnzimmer" ends with "…" instead of being cut off
-* (@GermanBluefox) Widgets: rooms get the modern line icons of gui-components that fit their name (sofa for the living room, pot for the kitchen, bed, bath, car, trees and more, also in English, Russian and other languages); in the ioBroker themes each kind of room has its own colour. The dated room icons of the admin give way to them, pictures and emojis picked by the user stay
-* (@GermanBluefox) Fixed the warnings of the repository checker: stray compiled files removed from `packages/dm-widgets/src`, the GUI notification uses an adapter timer, dependabot also watches `src-www` and `packages/dm-widgets`, the license is the last section of the README
-* (@GermanBluefox) Updated dependencies with security fixes (lodash, ws, follow-redirects, node-forge)
 
 ## License
 MIT License

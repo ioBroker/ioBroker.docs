@@ -11,6 +11,8 @@ BADGE-Test and Release: https://github.com/brewtalist/ioBroker.maro/workflows/Te
 
 ## MARO Model 1 Adapter für ioBroker
 
+**Siehe auch:** [Übersicht und Änderungsprotokoll](https://github.com/brewtalist/ioBroker.maro/blob/main/README.md) | [English documentation](https://github.com/brewtalist/ioBroker.maro/blob/main/doc/en/README.md)
+
 > Dies ist mein allererster ioBroker-Adapter. Rückmeldungen und Fehlerberichte sind sehr willkommen.
 
 Bindet die Espressomaschine [**MARO Model 1**](https://maro.coffee/en/products/maro-model-1) über ihre **lokale REST-API** (Firmware 2.2.0 oder neuer) an ioBroker an.
@@ -33,27 +35,31 @@ der MARO-Cloud und eine Internetverbindung werden (vorerst) nicht genutzt.
   Firmware 2.2.0 fragt der Adapter sie ab, während eines Bezugs häufiger
 - Die Maschine aufwecken (vorheizen) und schlafen legen
 - Das Bezugsprofil für den nächsten Bezug auswählen
+- Die Tassenheizung ein- und ausschalten und ihre Temperatur einstellen, den Aufheiz-Fortschritt anzeigen (Firmware
+  2.2.2 oder neuer)
 - Bezüge erkennen: Anzeige „Bezug läuft“, Beginn, Dauer und ein Zähler
-- Weckzeiten: heizt die Maschine zu festen Zeiten aus dem Standby vor, hält sie auf Wunsch 10–60 Minuten warm und legt
-  sie danach wieder schlafen
+- Weckzeiten: heizt die Maschine zu festen Zeiten aus dem Standby vor, schaltet auf Wunsch die Tassenheizung ein, hält
+  sie auf Wunsch 10–60 Minuten warm und legt sie danach wieder schlafen
 - „Ausgeschaltet“, „Fehler“ und „nicht konfiguriert“ erkennen
-- Die Maschine über ihren Netzschalter einschalten, mit einem Gerät deiner Wahl (siehe „Einschalten über den
-  Netzschalter“)
+- Die Maschine über ihren Netzschalter einschalten, mit einem Gerät deiner Wahl (siehe
+  [„Einschalten über den Netzschalter“](#einschalten-über-den-netzschalter))
 - Das TLS-Zertifikat der Maschine gegen die MARO Root CA prüfen, **bevor** der API-Token (dein Zugangsschlüssel)
   gesendet wird
 
 Was die lokale API **nicht** bietet: die Maschine einschalten (das kann der Adapter nur mit einem zusätzlichen Gerät am
-Netzschalter), einen Bezug starten, Rezepte oder Temperaturen ändern oder Shot-Daten lesen.
+Netzschalter), einen Bezug starten, Rezepte oder Brühtemperaturen ändern oder Shot-Daten lesen.
 
 ### Voraussetzungen
 
-- MARO Model 1 mit Firmware 2.2.0 oder neuer (Live-Updates ab 2.2.1)
+- MARO Model 1 mit Firmware 2.2.0 oder neuer (Live-Updates ab 2.2.1, Tassenheizung und Aufheiz-Fortschritt ab 2.2.2)
 - ioBroker Admin 8.3.15 oder neuer
 - Der API-Token der Maschine. Hostname bzw. IPv4-Adresse und deinen persönlichen API-Token zeigt die Maschine unter
   „System Einstellungen/System Info/API-Token“ an.
 - Die Maschine muss **am Gerät eingeschaltet** sein. Der Adapter kann sie zwar aus dem Schlaf wecken, ihre API kann
   sie aber nicht einschalten (siehe „Einschalten über den Netzschalter“).
-- Eine Adapterinstanz pro Maschine.
+- Eine Adapterinstanz pro Maschine. Mit [ioBroker.discovery](https://github.com/ioBroker/ioBroker.discovery) 5.10.1 oder
+  neuer wird die Maschine automatisch in deinem Netzwerk gefunden und eine Instanz mit ihrer Adresse vorgeschlagen; du
+  trägst nur noch den API-Token ein.
 - Eine feste IP-Adresse für die Maschine im Router wird empfohlen.
   Dazu den Hostnamen der MARO unter „Einstellungen/WIFI/Details/Hostname“ ablesen, er beginnt mit „MM1-EG…“. Diesen
   kannst du z. B. in deiner FRITZ!Box unter „Netzwerk/Netzwerkverbindungen“ suchen und den Eintrag dort bearbeiten
@@ -64,9 +70,9 @@ Netzschalter), einen Bezug starten, Rezepte oder Temperaturen ändern oder Shot-
 
 | Komponente | Version |
 |---|---|
-| MARO Model 1 Firmware | 2.2.0, 2.2.1 |
+| MARO Model 1 Firmware | 2.2.0, 2.2.1, 2.2.2 |
 | js-controller | 7.2.5 |
-| Admin | 8.3.15 |
+| Admin | 8.3.27 |
 | Node.js | 24.24.0 |
 
 ### Einstellungen
@@ -85,8 +91,10 @@ Netzschalter), einen Bezug starten, Rezepte oder Temperaturen ändern oder Shot-
 | Abfrage und Bezug | Abfragetakt, wenn die Maschine schläft (Heizung aus) | 30 s (10–300) |
 | Abfrage und Bezug | Nachprüfung bei Störung (ausgeschaltet oder Fehler) | 30 s (10–60) |
 | Abfrage und Bezug | Mindestdauer für einen gezählten Bezug | 5 s (3–60) |
+| Tassenheizung | Temperatur beim Aktivieren durch den Adapter | 42 °C (31–55) |
+| Tassenheizung | Wenn bei schlafender MARO die Tassenheizung manuell aktiviert wird: Anforderung erst beim nächsten Aufwecken berücksichtigen oder MARO sofort aufwecken | nächstes Aufwecken |
 | Netzschalter | Netzschalter-Datenpunkt, Wert zum Einschalten | leer |
-| Netzschalter | Vor den Weckzeiten des Zeitplans einschalten; auch beim manuellen Wecken (`status.awake`) | aus |
+| Netzschalter | MARO vor jeder geplanten Weckzeit einschalten; vor einem manuellen Wecken (`status.awake`) | aus |
 
 Die Abfragetakte gelten nur bei Firmware 2.2.0 oder wenn die Maschine keine Live-Updates liefert. Solange Live-Updates
 verwendet werden, sind sie in den Einstellungen ausgegraut. Die Mindestdauer für einen gezählten Bezug gilt immer.
@@ -101,6 +109,10 @@ Hinweise zum Verhalten der Maschine (Firmware 2.2.0 und 2.2.1):
 - Etwa 30 s nach der letzten Benutzung wechselt sie von selbst von `idle` zu `preheated` (Heizung an, Display gesperrt).
   Einige Minuten später schaltet ihr Energiemanagement die Heizung ab (`sleeping`).
 - Das Spülen der Brühgruppe meldet sie als `cleaning` (beobachtet mit Firmware 2.2.1).
+- „Standby“ im Dialog des Netzschalters schaltet das Display aus, die API meldet aber `preheated`, nicht `sleeping`
+  (beobachtet mit Firmware 2.2.2 an einer noch warmen Maschine). Nur die API-Aktion „sleep“ (und das Energiemanagement)
+  führt zu `sleeping`.
+- Das Wecken einer noch warmen Maschine erreicht `preheated` nach wenigen Sekunden (Firmware 2.2.2).
 
 Ist die WLAN-Verbindung der Maschine schwach, können einzelne Anfragen in eine Zeitüberschreitung laufen. Der Adapter
 toleriert bis zu zwei fehlgeschlagene Anfragen in Folge und fragt langsamer ab, solange die Maschine langsam antwortet.
@@ -137,6 +149,7 @@ Im Reiter „Weckzeiten“ schaltest du die Weckzeiten ein und legst mit „+“
 | aktiv | Eintrag ein/aus |
 | Tage | täglich, Mo–Fr, Sa+So oder ein einzelner Wochentag |
 | Startzeit | Uhrzeit des Weckens |
+| Tassenheizung | „Einstellung der MARO“ lässt die Tassenheizung unverändert; „Aktivieren“ schaltet sie für diesen Eintrag ein (Firmware 2.2.2 oder neuer, siehe „Tassenheizung“) |
 | warm halten | schläft die Maschine in dieser Zeit ein, wird sie kurz darauf wieder geweckt |
 | Dauer | 10–60 Min. (nur mit „warm halten“) |
 | danach schlafen legen | die Maschine am Ende gezielt schlafen legen (nur mit „warm halten“) |
@@ -159,6 +172,31 @@ Regeln:
 - **Jedes Wecken über die API sperrt das Display der Maschine** (so ist die API MARO-seitig gebaut). Es muss am Gerät
   entsperrt werden. Mit „warm halten“ kann das mehrfach passieren.
 
+### Tassenheizung (Firmware 2.2.2 oder neuer)
+
+Die Zieltemperatur der Tassenheizung ist eine Einstellung der MARO, die bleibt, bis sie geändert wird (31–55 °C,
+darunter aus). Der Adapter liest sie aus jedem Status und kann sie ändern:
+
+- `cupTray.enabled` schaltet sie ein (mit der Temperatur aus dem Reiter „Tassenheizung“) oder aus.
+- `cupTray.targetTemperature` setzt die Temperatur und schaltet sie damit ein.
+- Ein Wert, der bei schlafender MARO gesendet wird, gilt ab dem nächsten Aufwecken (beobachtet mit Firmware 2.2.2).
+  Im Schlaf kann die MARO die Tassenablage nicht beheizen, und Aufwecken heizt immer die ganze Maschine auf; eine
+  Tassenheizung ohne Brühgruppe bietet die API nicht.
+- Ist die MARO nicht erreichbar, wartet die Anforderung (`cupTray.request` = 1) und wird gesendet, sobald sie wieder
+  erreichbar ist, auch nach einem Neustart des Adapters.
+- Option „MARO sofort aufwecken“: Nach `cupTray.enabled` = `true` weckt der Adapter eine schlafende MARO sofort. Wurde
+  sie am Netzschalter ausgeschaltet, wird sie vorher eingeschaltet, wenn das für manuelles Wecken eingerichtet ist
+  (siehe „Einschalten über den Netzschalter“).
+
+**Weckzeiten:** Mit „Tassenheizung: Aktivieren“ liest der Adapter nach dem Wecken die aktuelle Einstellung der MARO und
+schaltet die Tassenheizung mit der Temperatur aus dem Reiter „Tassenheizung“ ein. Am Ende des Eintrags stellt er die
+vorherige Einstellung wieder her: am Ende von „warm halten“, ohne „warm halten“, wenn die MARO einschläft oder nicht
+mehr erreichbar ist. Wurde die Tassenheizung zwischendurch geändert (an der Maschine oder über `cupTray.*`), wird nichts
+zurückgestellt. Ein Neustart des Adapters während eines Eintrags beendet ihn ohne Zurückstellen.
+
+Bei älterer Firmware sind die Einstellungen der Tassenheizung ausgegraut und `cupTray.*` bleibt leer; Schreiben wird
+mit einer Warnung abgelehnt. Die Firmware erkennt der Adapter am Status der Maschine (`info.cupTraySupported`).
+
 Der Datenpunkt `schedule.enabled` (siehe unten) lässt sich mit eigenem Skript schalten (zum Beispiel für Urlaub oder
 Anwesenheit), ohne den Adapter neu zu starten. Der Schalter in den Einstellungen legt nur den Anfangswert fest. Wird er
 in den Einstellungen geändert, überschreibt er den Datenpunkt.
@@ -173,8 +211,8 @@ Dafür kann der Adapter vor dem Wecken einen beliebigen Datenpunkt in ioBroker s
 ein Gerät, welches den Netzschalter der Maschine mechanisch drückt, etwa ein SwitchBot Bot.
 
 **Ablauf**
-1. Zur Weckzeit (oder beim manuellen Wecken über `status.awake`, wenn eingeschaltet) prüft der Adapter, ob die
-   Maschine **sicher ausgeschaltet** ist (siehe unten).
+1. Zur Weckzeit (oder beim manuellen Wecken über `status.awake` oder die Tassenheizung, wenn eingeschaltet) prüft der
+   Adapter, ob die Maschine **sicher ausgeschaltet** ist (siehe unten).
 2. Ist sie das, schreibt er den eingestellten Wert in den Netzschalter-Datenpunkt.
 3. Er wartet 50 s, bis die Maschine gestartet ist. Danach versucht er sie alle 5 s zu erreichen, höchstens 3 Minuten
    lang.
@@ -184,8 +222,9 @@ Ist sie nach 3 Minuten nicht erreichbar, schreibt der Adapter eine Warnung ins L
 
 **Wann der Netzschalter betätigt wird**
 
-Ein Druck auf den Netzschalter einer *eingeschalteten* MARO startet einen 15-s-Countdown zum Ausschalten. Deshalb
-betätigt der Adapter den Netzschalter nur, wenn alle drei Bedingungen erfüllt sind:
+Ein Druck auf den Netzschalter einer *eingeschalteten* MARO öffnet einen Dialog („Ausschalten“, „Standby“, „Abbruch“)
+mit einem 14-s-Countdown; ohne Eingabe schaltet sie aus. Das gilt auch im Standby. Deshalb betätigt der Adapter den
+Netzschalter nur, wenn alle drei Bedingungen erfüllt sind:
 - **Die Maschine wurde an ihrem Netzschalter ausgeschaltet.** Das erkennt der Adapter daran, wie die Verbindung endet:
   Die API stoppt (die Maschine antwortet mit HTTP 503), während die Maschine noch kurz im Netz ist, und erst danach
   verschwindet sie. Bei einem WLAN-Aussetzer verschwindet sie ohne diese Spur. Der Netzschalter wird dann **nie**
@@ -221,12 +260,18 @@ sind erst wählbar, wenn Datenpunkt und Wert eingetragen sind.
 | `info.appVersion` | string | R | Version der App der Maschine (Firmware 2.2.1 oder neuer) |
 | `info.osVersion` | string | R | Version des Betriebssystems der Maschine (Firmware 2.2.1 oder neuer) |
 | `info.switchedOff` | boolean | R | die Maschine wurde an ihrem Netzschalter ausgeschaltet (vom Adapter erkannt) |
+| `info.cupTraySupported` | boolean | R | die Firmware unterstützt die Tassenheizung (2.2.2 oder neuer), leer, bis die Maschine einmal erreicht wurde |
 | `info.powerSwitch` | string | R | Einschalten über den Netzschalter: `ready`, `blockedStatus`, `blockedUpdate`, `notSwitchedOff`, `triggered`, `failed`, leer wenn die Maschine an ist (siehe „Einschalten über den Netzschalter“) |
 | `status.state` | string | R | Status der Maschine, dazu `offline`, `error` und `unconfigured` vom Adapter |
 | `status.update` | string | R | Firmware-Update der Maschine: `downloading`, `ready` (wird installiert, sobald an der Maschine zugestimmt wird), `installing`, leer wenn keins (Firmware 2.2.1 oder neuer) |
 | `status.awake` | boolean | R/W | `true` = wecken/vorheizen, `false` = schlafen (auch `false`, solange die Heizung aus ist) |
 | `status.screenLocked` | boolean | R | Display gesperrt (`preheating`/`preheated`): nach einem Wecken aus der Ferne und von der Maschine selbst einige Zeit nach der letzten Benutzung; Entsperren an der Maschine |
-| `profile.active` | string | R/W | ID des aktiven Profils, mit einer Liste aller Profile |
+| `status.preheatProgress` | number | R | Aufheiz-Fortschritt der Maschine in %, leer, solange sie nicht aufheizt (Firmware 2.2.2 oder neuer) |
+| `cupTray.enabled` | boolean | R/W | Tassenheizung an/aus; an verwendet die Temperatur aus den Einstellungen |
+| `cupTray.targetTemperature` | number | R/W | Zieltemperatur der Tassenheizung in °C (31–55); Schreiben setzt sie und schaltet ein; behält ihren Wert, wenn ausgeschaltet |
+| `cupTray.heatingPossible` | boolean | R | die Maschine kann die Tassenablage gerade beheizen (`false` im Schlaf, beim Bezug, Dampf …) |
+| `cupTray.request` | number | R | Anforderung, die auf die Maschine wartet: `0` keine, `1` wartet, bis sie erreichbar ist, `2` sie wird über den Netzschalter eingeschaltet, `3` sie wird geweckt |
+| `profile.active` | string | R/W | ID des aktiven Profils, mit einer Liste aller Profile (ab Firmware 2.2.2 auch mit jedem Status aktualisiert) |
 | `profile.activeName` | string | R | Name des aktiven Profils |
 | `profile.list` | string | R | alle Profile als JSON |
 | `brew.running` | boolean | R | ein Bezug läuft |
@@ -281,12 +326,19 @@ Phasen mit 1–3 s Verzögerung. Der Adapter hat darauf keinen Einfluss. Währen
 Der Adapter erkennt die Rückkehr der Maschine automatisch. Beobachtest du dasselbe Verhalten, sieh bitte in den
 Ereignissen deines Routers zur Maschine nach. Die Ursache liegt vermutlich bei der Maschine.
 
+Mitschnitte an den Access Points eines FRITZ!-Mesh (Firmware 2.2.1, Dezember 2026) zeigten: Während dieser langen
+Ausfälle (25–48 Minuten) bleibt die Maschine mit dem WLAN verbunden und beantwortet sogar die regelmäßigen
+Schlüssel-Erneuerungen des Access Points, aber Ping, ARP und TCP kommen nicht durch; die Ausfälle beginnen und enden
+ohne jedes WLAN-Ereignis. Die Access Points verhielten sich korrekt. Die Befunde sind an MARO weitergegeben. In einem
+Mesh wechselt die Maschine außerdem recht oft von selbst den Access Point, jeweils mit einer kurzen Unterbrechung von
+wenigen Sekunden.
+
 ### Anfragen an die Maschine
 
 Abgesehen von der Verbindung für die Live-Updates laufen alle Anfragen einer Instanz streng nacheinander, nie
 gleichzeitig. Zwischen zwei Anfragen liegen mindestens
 0,5 s, nach einer Anfrage, die an einer nicht erreichbaren Maschine gescheitert ist, 5 s Pause. Befehle derselben Art
-(wecken/schlafen, Profil) ersetzen sich gegenseitig, solange sie warten: Nur der neueste wird gesendet, und ein Befehl,
+(wecken/schlafen, Profil, Tassenheizung) ersetzen sich gegenseitig, solange sie warten: Nur der neueste wird gesendet, und ein Befehl,
 der länger als 30 s gewartet hat, wird mit einer Warnung verworfen. Verbindungen werden nach jeder Anfrage sauber
 geschlossen.
 
@@ -313,13 +365,23 @@ sowie an die Autoren zweier Home-Assistant-Integrationen, deren Arbeit sehr geho
 - [Zaunei/hass_integration_maro_community](https://github.com/Zaunei/hass_integration_maro_community): der rein lokale
   Ansatz und die Idee, ein unbekanntes Zertifikat vom Benutzer bestätigen zu lassen.
 
-Änderungsprotokoll und Lizenz stehen im englischen [README](https://github.com/brewtalist/ioBroker.maro/blob/main/README.md).
+### Änderungsprotokoll
+
+Das Änderungsprotokoll steht in der [Übersicht](https://github.com/brewtalist/ioBroker.maro/blob/main/README.md#changelog).
 
 ## Changelog
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.6.0 (2026-12-27)
+* (brewtalist) firmware 2.2.2: cup tray heating (new channel cupTray: switch on/off, temperature, request waiting for the machine), preheating progress (status.preheatProgress), active profile with every status
+* (brewtalist) wake-up schedule: new column "Cup tray" switches the cup tray heating on for an entry and restores the previous setting afterwards
+* (brewtalist) new tab "Cup tray heating": temperature for switching it on, optionally wake the MARO at once; greyed out before firmware 2.2.2 (info.cupTraySupported)
+* (brewtalist) power switch: clearer option texts, also used before waking the machine for the cup tray heating
+* (brewtalist) documentation split: short overview with changelog in the README, the full documentation in English (doc/en) and German (doc/de)
+* (brewtalist) documentation: notes on the network outages of the machine, the dialog of its power switch and ioBroker.discovery
+
 ### 0.5.0 (2026-12-19)
 * (brewtalist) switching on via the power switch: a data point of your choice (e.g. a device that presses the power switch) is used before a wake-up, only if the machine was certainly switched off at its power switch while at rest
 * (brewtalist) the adapter recognises when the machine is switched off at its power switch (new states info.switchedOff and info.powerSwitch) and then notices faster when it is switched on again

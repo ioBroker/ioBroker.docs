@@ -4,7 +4,7 @@ translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.openepaperlink/13-examples.md
 title: Примеры
-hash: H+ycfHq6hxHxAltEJnZzAHifvN8+R7j73UcU6Ibgo14=
+hash: CJzEVUIWttVfZ4T+vqtag94+tBHUMs6n8jIkbNUQ7lU=
 ---
 # Примеры
 
@@ -41,10 +41,7 @@ hash: H+ycfHq6hxHxAltEJnZzAHifvN8+R7j73UcU6Ibgo14=
 
 ## Перед первым примером
 
-1. **Загрузите символьный шрифт.** Новые шаблоны используют символы из второго символьного шрифта `oepl-mdi-2.ttf`
-   (столовые приборы, тележка для покупок, булавка и другие). Для пути через JSON он должен быть на всех AP: загрузите его во вкладке
-   **Настройки AP** в разделе **Шрифты и место** или в редакторе по подсказке «Symbol fonts not on
-   all APs». Если шрифта нет, макет отправляется как изображение.
+1. **Загрузка символьного шрифта.** Новые шаблоны используют символы из второго символьного шрифта `oepl-mdi-2.ttf` (столовые приборы, тележка для покупок, булавка и другие). Для пути через JSON он должен быть установлен на всех AP: загрузите его во вкладке **Настройки AP** в разделе **Шрифты и место** или в редакторе по подсказке "Символьные шрифты не на всех AP". Если его нет, макет выводится как изображение.
 2. **Создайте скрипт.** В адаптере `javascript` (с версии 7) создайте новый скрипт:
    - **JavaScript:** тип «JavaScript», вставьте содержимое из `<name>.js`.
    - **Blockly:** тип «Blockly», на панели инструментов выберите **Import blocks** и вставьте содержимое из `<name>.blockly.xml`.
@@ -147,8 +144,7 @@ hash: H+ycfHq6hxHxAltEJnZzAHifvN8+R7j73UcU6Ibgo14=
 
 **Триггер:** При изменении, **Пауза на объединение** 10 с, **Не более в день** 20.
 
-**Скрипт:** [`oepl-pinboard.js`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-pinboard.js),
-[`oepl-pinboard.blockly.xml`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-pinboard.blockly.xml)
+**Скрипт:** [`oepl-pinboard.js`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-pinboard.js), [`oepl-pinboard.blockly.xml`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-pinboard.blockly.xml)
 
 ## Мусор и события
 
@@ -172,8 +168,7 @@ hash: H+ycfHq6hxHxAltEJnZzAHifvN8+R7j73UcU6Ibgo14=
 
 **Триггер:** При изменении, **Период покоя** с 22:00 до 05:00, **Не более в день** 10.
 
-**Скрипт:** [`oepl-waste-agenda.js`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-waste-agenda.js),
-[`oepl-waste-agenda.blockly.xml`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-waste-agenda.blockly.xml)
+**Скрипт:** [`oepl-waste-agenda.js`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-waste-agenda.js), [`oepl-waste-agenda.blockly.xml`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-waste-agenda.blockly.xml)
 
 ## Погода на день
 
@@ -186,7 +181,7 @@ hash: H+ycfHq6hxHxAltEJnZzAHifvN8+R7j73UcU6Ibgo14=
 **Шаги:**
 
 1. Скопируйте шаблон "Wetter des Tages".
-2. В диалоге ярлыка задайте параметры:
+2. В диалоге метки задайте параметры:
    - **max**, **min**: Максимальная и минимальная температура (для `daswetter` `Temperature_Max`, `Temperature_Min`)
    - **description**: Описание (`symbol_description`)
    - **rain**: Вероятность дождя в процентах (`Rain_Probability`), **rainLimit**: с этого значения показывается символ дождя (по умолчанию 50)
@@ -217,8 +212,7 @@ hash: H+ycfHq6hxHxAltEJnZzAHifvN8+R7j73UcU6Ibgo14=
 
 **Триггер:** При изменении, **Не более в день** 2.
 
-**Скрипт:** [`oepl-countdown.js`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-countdown.js),
-[`oepl-countdown.blockly.xml`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-countdown.blockly.xml)
+**Скрипт:** [`oepl-countdown.js`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-countdown.js), [`oepl-countdown.blockly.xml`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-countdown.blockly.xml)
 
 ## Солнечная энергия
 
@@ -283,7 +277,7 @@ hash: H+ycfHq6hxHxAltEJnZzAHifvN8+R7j73UcU6Ibgo14=
 
 **Триггер:** по изменению, **Триггерные состояния** – датчик влажности, **Минимальный интервал** 30 мин, **Период покоя** с 22:00 до 06:00, **Не чаще раза в день** 24.
 
-## Наблюдатель батарей
+## Контроль батарей
 
 ![Наблюдатель батарей в 296x128, 400x300 и 640x384](../../../de/docs/images/de/examples/battery-watch.png)
 
@@ -305,7 +299,7 @@ hash: H+ycfHq6hxHxAltEJnZzAHifvN8+R7j73UcU6Ibgo14=
 
 **Скрипт:** [`oepl-battery-watch.js`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-battery-watch.js), [`oepl-battery-watch.blockly.xml`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-battery-watch.blockly.xml)
 
-## Кухонный термометр для гриля
+## Термометр для гриля
 
 ![Кухонный термометр для гриля в 296x128, 400x300 и 640x384](../../../de/docs/images/de/examples/grill.png)
 
@@ -320,12 +314,12 @@ hash: H+ycfHq6hxHxAltEJnZzAHifvN8+R7j73UcU6Ibgo14=
    - **name1**, **name2**: название датчика, например "Стейк" и "Гриль"
    - **temp1**, **temp2**: температура
    - **target1**, **target2**: целевое значение в виде числа (по умолчанию 56 и 250)
-   - **unit**: единица измерения, по умолчанию ` °C`
+   - **unit**: Единица измерения, по умолчанию ` °C`
 3. С помощью датчика в редакторе удалите строку второго (имя, температура, целевое значение), затем его параметры.
 
 **Триггер:** по такту, **Расписание** "Каждые n минут" с **Тактом (мин)** 15, **Не более раз в день** 40. После гриля снова "Только по команде".
 
-## Статус сервера
+## Состояние сервера
 
 ![Статус сервера в 296x128, 400x300 и 640x384](../../../de/docs/images/de/examples/server-status.png)
 

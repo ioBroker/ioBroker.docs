@@ -116,6 +116,8 @@ Beim Hochladen (Knopf **Bild hochladen** oder `uploadImage`):
 |---|---|
 | "Schrift ... fehlt auf mindestens einem AP" / "Upload nötig" | Das Layout geht als Bild, bis die Schrift auf allen APs liegt. Hochladen im Reiter **AP-Einstellungen** unter **Schriften und Platz**. |
 | "Pixelschrift: als Bild, Firmware von AP ... unbekannt oder älter als 3.01" | Pixelschriften gehen erst ab Firmware 3.01 als JSON. Firmware des AP aktualisieren oder das Bild hinnehmen. |
+| "Zum Abgleichen müssen alle APs online und ihre Schriftlisten gelesen sein" | Der genannte AP ist offline oder hat seine Schriften noch nicht gemeldet. AP einschalten, kurz warten, Einstellungen neu öffnen. |
+| "Am AP liegt eine andere Datei mit diesem Namen, sie wird nicht überschrieben" | Der Adapter ersetzt nur seine eigenen früheren Fassungen. Die Datei in der Weboberfläche des AP löschen, danach die Schrift hochladen. |
 | "Nicht genug freier Platz" | Auf dem AP ist kein Platz für die Schrift. Alte Dateien in der Weboberfläche des AP löschen. |
 | `Font upload of <apPath> to AP <ap> failed: <message>` | Das Hochladen brach ab. AP erreichbar? Erneut versuchen. |
 

@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.snapmaker-u1/README.md
 title: ioBroker.snapmaker-u1
-hash: kyDLiZd4nHYI0e4lsyh70qmeYH8Sr2a10ibgoCE74ww=
+hash: 2+nvx4USkk0XNFOmoLGayMoEMnhq20L7na+oRG9xcOc=
 ---
 ![Logo](../../../en/adapterref/iobroker.snapmaker-u1/admin/snapmaker-u1.png)
 
@@ -22,6 +22,10 @@ Ein ioBroker-Adapter zur Überwachung eines [Snapmaker U1](https://www.snapmaker
 > **Sicherheitshinweis:** Manuelle X/Y/Z-Bewegungen und das Referenzieren (einschließlich Alle Achsen referenzieren) wurden entfernt. Bei Tests konnte eine manuelle Z-Bewegung dazu führen, dass das Druckbett mit dem Werkzeugkopf in Kontakt kommt. Gemeldete Koordinaten und Verfahrgrenzen garantieren keinen physischen Abstand. Die schreibgeschützten Positionen und die Steuerung von Druckaufträgen bleiben verfügbar.
 
 ## Aktuelle Funktionalität
+
+### Temperatur-Cache
+
+Wenn Moonraker `/server/temperature_store` bereitstellt, enthält `printer.history.temperatures` einen begrenzten, schreibgeschützten Snapshot für die Temperatur-Widgets, der etwa alle zehn Sekunden aktualisiert wird. Dabei wird der bestehende flüchtige Speicher von Moonraker gelesen; es wird kein Archiv erstellt und kein ioBroker-History-Adapter aktiviert. Der Drucker speichert in der Regel etwa 20 Minuten, abhängig von seiner Konfiguration, und leert den Cache beim Neustart. Ist der Endpunkt nicht erreichbar, bleibt der Datenpunkt leer und die Widgets greifen stattdessen auf Live-Daten zurück.
 
 ### Kameras und Druckvorschau
 
@@ -153,6 +157,14 @@ Das Repository wurde mit dem offiziellen [ioBroker-Adapter-Generator](https://gi
 ## Changelog
 
 ### **WORK IN PROGRESS**
+
+### 0.0.22 (2026-12-28)
+
+- Expose Moonraker’s existing temperature cache for the VIS widgets.
+
+### 0.0.21 (2026-12-25)
+
+- Keep only the seven most recent release notes in adapter metadata.
 
 ### 0.0.20 (2026-12-21)
 

@@ -1,5 +1,5 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.philips-air/README.md":{"title":{"en":"ioBroker.philips-air"},"content":"en/adapterref/iobroker.philips-air/README.md"},"en/adapterref/iobroker.philips-air/docs/devices.md":{"title":{"en":"Devices and settings"},"content":"en/adapterref/iobroker.philips-air/docs/devices.md"},"en/adapterref/iobroker.philips-air/docs/devices_de.md":{"title":{"en":"Geräte und Einstellungen"},"content":"en/adapterref/iobroker.philips-air/docs/devices_de.md"},"en/adapterref/iobroker.philips-air/docs/CX3550.md":{"title":{"en":"Philips/Versuni CX3550/01"},"content":"en/adapterref/iobroker.philips-air/docs/CX3550.md"},"en/adapterref/iobroker.philips-air/docs/CX7550.md":{"title":{"en":"Philips/Versuni CX7550/01"},"content":"en/adapterref/iobroker.philips-air/docs/CX7550.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.philips-air/README.md":{"title":{"en":"ioBroker.philips-air"},"content":"en/adapterref/iobroker.philips-air/README.md"},"en/adapterref/iobroker.philips-air/docs/devices.md":{"title":{"en":"Devices and settings"},"content":"en/adapterref/iobroker.philips-air/docs/devices.md"},"en/adapterref/iobroker.philips-air/docs/devices_de.md":{"title":{"en":"Geräte und Einstellungen"},"content":"en/adapterref/iobroker.philips-air/docs/devices_de.md"},"en/adapterref/iobroker.philips-air/docs/CX3550.md":{"title":{"en":"Philips/Versuni CX3550/01"},"content":"en/adapterref/iobroker.philips-air/docs/CX3550.md"},"en/adapterref/iobroker.philips-air/docs/CX7550.md":{"title":{"en":"Philips/Versuni CX7550/01"},"content":"en/adapterref/iobroker.philips-air/docs/CX7550.md"},"en/adapterref/iobroker.philips-air/AGENTS.md":{"title":{"en":"AGENTS.md - rules for contributors and their AI assistants"},"content":"en/adapterref/iobroker.philips-air/AGENTS.md"}}}
 ---
 # Geräte und Einstellungen
 
@@ -36,6 +36,7 @@ Beide sind in Millisekunden angegeben und müssen selten geändert werden.
 | Dein Gerät                                                                                                       | Auszuwählendes Modell |
 | ---------------------------------------------------------------------------------------------------------------- | --------------------- |
 | AC2889 und die übrigen klassischen Luftreiniger, zum Beispiel AC1214, AC2729, AC2939, AC3059, AC3829 oder AC4236 | `AC2889`              |
+| AC0950/10 Luftreiniger                                                                                           | `AC0950`              |
 | AC3221                                                                                                           | `AC3221`              |
 | AC3421/13 2-in-1 Reiniger/Luftbefeuchter                                                                         | `AC3421`              |
 | AC3737/10 2-in-1 Reiniger/Luftbefeuchter                                                                         | `AC3737`              |
@@ -43,13 +44,26 @@ Beide sind in Millisekunden angegeben und müssen selten geändert werden.
 | CX7550/01 Turmventilator                                                                                         | `CX7550`              |
 | Alles andere oder im Zweifel                                                                                     | `Generic`             |
 
-Die klassischen Luftreiniger melden alle dieselben einfachen Schlüssel (`pwr`, `om`, `mode` und so weiter) – deshalb deckt ein Eintrag die ganze Familie ab. An echter Hardware bestätigt sind bisher: AC2729, AC2889, AC3221, AC3421/13, AC3829, AC4236/14, CX3550/01 und CX7550/01.
+Die klassischen Luftreiniger melden alle dieselben einfachen Schlüssel (`pwr`, `om`, `mode` und so weiter) – deshalb deckt ein Eintrag die ganze Familie ab. An echter Hardware bestätigt sind bisher: AC0950/10, AC2729, AC2889, AC3221, AC3421/13, AC3829, AC4236/14, CX3550/01 und CX7550/01.
 
 Die Modellnummer allein sagt nichts über den Registersatz: Der AC4236/14 trägt eine höhere Nummer als der AC3221, ist aber ein klassisches Gerät und braucht `AC2889`. Wähle den Eintrag, der zu den Schlüsseln passt, die dein Gerät meldet – nicht den, der dem Namen am nächsten kommt.
 
 Wenn du unsicher bist, verbinde zuerst mit `Generic` und sieh dir die Rohschlüssel unter `unknownStates` an: einfache Namen wie `pwr` oder `pm25` bedeuten ein klassisches Gerät, Schlüssel wie `D03102` ein Gerät der neuen Generation. Stellt sich dein Gerät als ein nicht aufgeführtes Modell der neuen Generation heraus, öffne bitte ein Issue mit einem Debug-Log – so sind der CX7550/01 und der AC3221 dazugekommen.
 
 ## Hinweise zu den einzelnen Modellen
+
+### Der `AC0950` und seine Knöpfe für den Filter-Reset
+
+Der AC0950/10 ist ein Luftreiniger der neuen Generation und wird über CoAP erreicht. Am Gerät getestet sind Modus, Timer, die Filterwerte (sie stimmen mit der App überein) und das Zurücksetzen des Reinigungszählers.
+
+Er hat einen einzigen Filter mit zwei Zählern. Für jeden legt der Adapter unter `control` einen Knopf an:
+
+| Knopf                 | Wann drücken                               | Zurückgesetzter Zähler            | Name in der App   | Stand                        |
+| --------------------- | ------------------------------------------ | --------------------------------- | ----------------- | ---------------------------- |
+| `resetFilterCleaning` | nach dem Reinigen des Filters              | `filter.preFilterCleanInHours`    | Filterreinigung   | am Gerät bestätigt           |
+| `resetFilterLife`     | nach dem Einsetzen eines **neuen** Filters | `filter.hepaFilterReplaceInHours` | Filterlebensdauer | noch nicht am Gerät getestet |
+
+Zum Drücken `true` schreiben. Der Adapter setzt den Zähler dann auf die Gesamtlaufzeit zurück, die das Gerät selbst meldet (`preFilterTotalHours` bzw. `hepaFilterTotalHours`). Die Knöpfe erscheinen, sobald das Gerät diesen Wert gemeldet hat. Ein Reset lässt sich nicht rückgängig machen, `resetFilterLife` also nur benutzen, wenn der Filter wirklich gewechselt wurde.
 
 ### Die 2-in-1-Modelle `AC3421` und `AC3737`
 

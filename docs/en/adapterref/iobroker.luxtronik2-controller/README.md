@@ -109,100 +109,78 @@ _This project is not affiliated with Alpha Innotec, Novelan, ait-deutschland Gmb
 //### **WORK IN PROGRESS**
 
 ## Changelog
-### 2.9.4 (2026-12-20)
+### 2.10.3 (2026-12-27)
 
-- Fixed false stale-telemetry rejections on unchanged adapter-owned states (`src/actionHandlers.ts`, `src/hupManager.ts`, `src/virtualStates.ts`): evaluate live telemetry freshness against `info.lastUpdate` instead of individual `state.ts` timestamps written via `setStateChangedAsync()`, preventing skipped HUP optimization during steady temperature spreads, `null` spread resets on constant sensor readings, and aborted forced heating/DHW actions after extended idle periods while still blocking genuinely stale polls and bad-quality/unconfirmed states
+- Improved `<luxtronik-pv-cockpit>` (`admin/webcomponents/luxtronik-pv-cockpit.js`):
+    - Split **PV-Boosts** duration into **Aktiv** (actual compressor runtime during boost) and **Passiv** (boost active while compressor is idle/saturated) with a detailed hover breakdown
+    - Replaced `Sensor veraltet` on the battery tile with a neutral `0 W · Standby (ruhend)` display when the battery rests at `0 W` or enters night standby without timestamp updates
+    - Enhanced **Direct-PV** calculation with multi-point interval sampling, separate grid import OID support (`pv_grid_import_dp`), multi-bucket history merging across enabled instances, and automatic cold-start grid sign calibration against `pv_status_json.surplus.netGridW`
+    - Hardened PV analytics loading with `try/catch/finally` error handling and added sensor point counts, detected grid polarity, and peak power values to the collapsible `(i)` info line
 
-### 2.9.3 (2026-12-17)
+### 2.10.2 (2026-12-27)
 
-- `mapping/info.ts`
-    - Added required virtual states `compressor_runtime_current` and `compressor_runtime_string` under `Information.08_OperatingState`
-- `virtualStates.ts`
-    - Clarified `heatpump_state_string` to display the actual operating mode name and detailed duration (including days) instead of a generic running text
-    - Added continuous compressor runtime tracking across mode transitions (`VD1out.lc` / `Time_WPein_akt`) for `compressor_runtime_current` and `compressor_runtime_string`
-    - Aligned `compressor_runtime_*` writes with `isCreatedStateAvailable()`, `>= 0` index guards, and `{ val, ack: true }`
+- update workflow
 
-### 2.9.2 (2026-12-17)
+### 2.10.1 (2026-12-27)
 
-- Fixed js-controller 7.0.0 object validation warnings on string timer states (`Settings.07_Tables.*`): `ensureAllObjectsExist()` in `src/objectManager.ts` now applies `common.min` and `common.max` only to `number` states and repairs existing non-numeric objects accordingly
-- Fixed HUP optimization stalling with `voltage_state:stale` in `src/hupManager.ts`: removed `maxAgeMs` freshness checks on static setting parameters `heating_system_circ_pump_voltage_nominal` (P0867) and `heating_max_circ_pump_speed` (P1032) while keeping quality (`q`), confirmation (`ack`), and value range validation active
+- Added widget-specific History / InfluxDB Bucket configurator (`src/widgetHistoryManager.ts`, `src/main.ts`, `admin/jsonConfig.json`):
+    - Added `getHistoryInstancesWithBuckets` and `configureWidgetHistory` `onMessage` commands to enumerate installed `influxdb.*`, `history.*`, and `sql.*` instances including real bucket/database names
+    - Added Admin settings controls to assign all required data points per widget group (`Takte verstehen`, `PV sinnvoll nutzen`, `Temperatur- & Modusverlauf`, or `Alle Widgets`) with type-specific logging defaults (`move`, `add`, or `missing_only`) while preserving existing logging on external/foreign meters
+- Upgraded shared V2 Web Component base (`admin/webcomponents/luxtronik-base.js`):
+    - Added 16 dashboard theme presets (`Automatisch`, `Hell`, `Dark`, `Transparent`, `Lovelace`, `AMOLED`, `Glass`, `Material 3`, `Material 3 Dark`, `Frosted Glass`, `Catppuccin Latte/Frappé/Macchiato/Mocha`, `Liquid Glass`, `Liquid Glass Dark`)
+    - Added unified `LuxDateRangeController` time-range popover (quick presets from Today to Last Year, editable `Von`/`Bis` timestamps, interactive month calendar with range highlight, and Live reset)
+    - Added shared per-OID history instance auto-detection (`common.custom`) and compact collapsible `(i)` info toggle buttons
+- Enhanced `<luxtronik-cycle-timeline>` (`admin/webcomponents/luxtronik-cycle-timeline.js`, `.json`):
+    - Added time-weighted **Average Outside Temperature** KPI tile with Min/Max display (`showMetricAvgTemp`, `outsideTempOid`)
+    - Integrated the date-range popover (`showDateSelector`), automatic per-OID history lookup across all 3 tracks, and multi-day axis formatting
+    - Replaced the always-visible coverage note with a collapsible `(i)` header icon, aligned all header pills/badges to a uniform height, and made every KPI and section individually optional in widget settings
+- Enhanced `<luxtronik-history-chart>` (`admin/webcomponents/luxtronik-history-chart.js`, `.json`):
+    - Integrated the date-range popover (`showDateSelector`), automatic per-OID history lookup for all curves and mode/ZIP bands, dynamic span-based aggregation, and all 16 theme presets
+    - Added a collapsible `(i)` info icon in the header and granular visibility toggles (`showHeaderActivePills`, `showLiveReadout`, `showLegend`, `showFooter`)
+- Enhanced `<luxtronik-pv-cockpit>` (`admin/webcomponents/luxtronik-pv-cockpit.js`, `.json`):
+    - Integrated the date-range popover (`showDateSelector`) into PV Gain & Share analytics, added a **Daylight Window & Autarky** progress bar (`showDaylightBar`), and added **Ø COP (PV vs. Grid)** and **CO₂ Savings** indicators (`showCopCo2Extras`)
+    - Replaced permanent `Warum?` and `Donut-Basis` notes with collapsible `(i)` icons, displayed `PV inaktiv` instead of `PV – (veraltet)` during night/inverter standby, renamed `PV-Mitnahme` to `Direkt-PV` with equal-width left-aligned legend chips aligned to the bottom KPI row, and added all 16 theme presets plus granular section toggles
 
-### 2.9.1 (2026-12-17)
+### 2.10.0 (2026-12-26)
 
-- Clarified `Information.08_OperatingState.heatpump_state_string` to state the active operating mode (e.g. "Heizbetrieb seit ...") instead of implying total compressor runtime across mode changes
-- Added `Information.08_OperatingState.compressor_runtime_current` and `compressor_runtime_string` to track continuous compressor runtime across mode transitions (Heating / DHW / Defrost) with day formatting
+- Enhanced `<luxtronik-history-chart>` (`admin/webcomponents/luxtronik-history-chart.js`, `.json`):
+    - Added selectable return temperature sensor (`returnSource`: internal `temperature_return`, external `temperature_return_ext`, or both) with an optional toolbar switch (`showReturnSwitch`) and dedicated color/opacity settings
+    - Replaced dimmed toolbar mode labels with dynamic top-right active mode/ZIP pills (`HZ aktiv`, `WW aktiv`, `AB aktiv`, `KL aktiv`, `ZIP aktiv`, `EVU-Sperre`, `PV/Pool aktiv`, `2. Erz. aktiv`) shown only while active
+    - Added optional data gap filling (`fillGaps`, default `false`) to connect lines continuously across gaps with pre-window anchor loading and synced band/tooltip handling
+    - Added responsive Desktop, Tablet, and Mobile layouts (automatic via `ResizeObserver` plus manual `layoutMode` override) with mobile live-value grid, horizontally scrollable legend, compact axes, and docked touch tooltip
+- Enhanced `<luxtronik-cycle-timeline>` (`admin/webcomponents/luxtronik-cycle-timeline.js`, `.json`):
+    - Added live operating mode and status pills (`Leerlauf`, `Heizen`, `Warmwasser`, `Abtauen`, `Kühlen`, `Verdichter EIN`, `ZIP aktiv`, `PV-Boost`/override) in a single-line header alongside the coverage badge
+    - Added window-based **Thermal Energy**, **Electrical Energy**, and calculated **COP** KPI tiles alongside Starts, Median Cycle Length, and Defrosts, with automatic adapter external-meter detection (`cop_oid_thermal_total`, `cop_oid_power_total`), per-OID `common.custom` history lookup, live-power integration fallback, manual OID overrides (`thermalEnergyOid`, `electricalEnergyOid`), and automatic Wh/kWh/MWh conversion
+    - Increased the height of the 3 timeline track bars for better readability, added a visually separated decision log dynamically sized to show 3 full entries by default (`decisionVisibleCount`), added a **Modbus vs. EEPROM** channel filter with live counters, fixed timeframe subtitle updates, and added responsive Desktop/Tablet/Mobile layouts (`layoutMode`) with touch tooltip
+- Enhanced `<luxtronik-pv-cockpit>` (`admin/webcomponents/luxtronik-pv-cockpit.js`, `.json`):
+    - Added a switchable **PV Gain & Share** analytics section (`24 h` / `7 T` / `30 T`, `showGainAnalytics`, `gainDefaultHours`) featuring an interactive SVG donut chart (`PV-Boost`, optional `PV-Mitnahme` from grid/PV history, and `Ohne PV`) plus 4 KPI tiles (**Wärme mit PV**, **Strom mit PV**, **Ersparnis (ca.)** using configurable `gridPriceCt` & `feedInTariffCt`, and **PV-Boosts** count/runtime)
+    - Consolidated the PV generation pill and phase status badge into a single-line header and added responsive Desktop, Tablet, and Mobile layouts (`layoutMode`)
+- Fixed ZIP shutoff timer race condition and test stability (`src/zipManager.ts`, `src/main.test.ts`):
+    - Removed premature synchronous `clearZipTimer()` outside the serialized queue in `startZipTimerAndCountdown()` so stale shutoff timer callbacks cannot cause duplicate switch-on commands during queued ZIP extensions, and completed JSDoc comments
+    - Filtered ZIP shutoff timers (`ms >= 10_000`) in the stale-timer regression test in `src/main.test.ts` to ignore short `decisionLogger` debounce timers
 
-### 2.9.0 (2026-12-17)
+### 2.9.5 (2026-12-26)
 
-- Upgraded shared Web Components base class (`admin/webcomponents/luxtronik-base.js`) to the new V2 design system:
-    - Added 3 selectable card themes (`light`, `dark`, `transparent`, plus `auto` host/system detection), 5 semantic accent palettes (`emerald`, `blue`, `amber`, `violet`, `slate`), shared SVG icons, quality badges, and automatic + toggleable `@container` compact layouts
-    - Added full `q` / `ack` / timestamp state metadata tracking separating confirmed vs. pending requested values, three-state booleans (`true` / `false` / `null`) to prevent unknown values from displaying as "Off", and proper null/deletion handling (`W03` / `W06`)
-    - Added `requestAnimationFrame` render batching (`_scheduleUpdate`), accessible Shadow DOM confirmation dialogs (`_confirmAction`), and visible write/error feedback with edit-mode protection
+- Added backwards-compatible Admin `getStateUsages` support (`src/stateUsages.ts`, `src/main.ts`, `src/help.ts`, `io-package.json`): reports user-configured foreign datapoints (COP meters & dynamic tariff, PV sensors, ZIP relays & motion sensors, heating circuit sensors) with `active` flags and instance config links without requiring Admin 8 or js-controller 8
+- Added `titleCheckbox: 'enabled'` to the `heating_circuits` accordion (`src/scripts/generateConfig.ts`) for direct circuit toggling in Admin >= 8.3.19 (ignored gracefully on older Admin versions)
+- Fixed inverter and parameter scaling/range warnings reported on Alpha Innotec Hybrox 8 (V3.92.3):
+    - `Information.12_SystemInfo.pump_frequency` (C0231): automatically normalizes RPM-reporting inverter models (`> 200` -> `/ 60`) to `Hz` in `src/main.ts` while leaving Hz-reporting models unchanged
+    - `Information.03_Outputs.pump_pwm` (C0183): added `factor: 10` (tenths of a percent) in `src/mapping/info.ts`
+    - `Settings.03_HotWater.extra_dhw_duration` (P1147): added `factor: 60` (controller stores seconds, state displays minutes) in `src/mapping/settings.ts`
+    - `Settings.11_SmartGrid.smart_grid_heating_reduction` (P1120): lowered `min` to `-20 K` to match negative controller offsets
+    - `Settings.02_Heating.heating_target_temp_room_thermostat` (P1148): lowered `min` to `0 °C` for setups without an active room thermostat
+- Replaced plain `setTimeout`/`clearTimeout` calls with `adapter.setTimeout`/`adapter.clearTimeout` (with `AbortSignal.timeout` fallback) across `backupManager.ts`, `decisionLogger.ts`, `modbusManager.ts`, `notificationManager.ts`, `rawFunctions.ts`, `updateManager.ts`, `zipManager.ts`, and `main.ts` to resolve repochecker `[S5005]`, completed JSDoc annotations, aligned `heatpump_duration` in `src/virtualStates.ts`, and expanded regression tests (`src/main.test.ts`, `src/help.test.ts`)
 
-* Redesigned `<luxtronik-status-card>` (`admin/webcomponents/luxtronik-status-card.js` & `.json`) on top of `LuxtronikBaseCard`:
-    - Applied the V2 design system with selectable themes (`auto`, `light`, `dark`, `transparent`), accent palettes, automatic + toggleable compact layout, collapsible details, and contextual "Why?" status explanations
-    - Replaced duplicate socket/formatting logic with the shared `q`/`ack`/freshness contract, three-state booleans for compressor/ZIP/PV boost, and separated confirmed vs. pending DHW setpoints (`W03` / `W06`)
-    - Added optional confirmation dialogs, offline/edit-mode button locking, and visible write status/error feedback for quick actions
-
-* Redesigned `<luxtronik-dhw-tank>` (`admin/webcomponents/luxtronik-dhw-tank.js` & `.json`) in the V2 design system:
-    - Added selectable themes (`auto`, `light`, `dark`, `transparent`), accent palettes (default `blue`), compact layout, and a temperature gradient scale showing actual, confirmed target, recharge threshold, and pending setpoint markers
-    - Strictly separated confirmed setpoint, local preview draft, and unconfirmed (`ack=false`) pending requests, clearing input values on data loss and reading valid min/max bounds from the ioBroker object definition (`W03` / `W06`)
-    - Split "Save target", "Heat once", and "Circulation (ZIP)" into three distinct, labeled actions with optional confirmation dialogs and explicit visibility for unconfirmed ZIP stop/start states
-
-* Redesigned `<luxtronik-pv-cockpit>` (`admin/webcomponents/luxtronik-pv-cockpit.js` & `.json`) in the V2 design system:
-    - Added selectable themes (`auto`, `light`, `dark`, `transparent`), accent palettes (default `emerald`), compact container layout, threshold progress bar, and explanatory "Why?" card distinguishing net surplus from heat pump compensation
-    - Removed misleading 0 W fallbacks for missing/stale/faulty grid, battery, and heat pump readings and added `updatedAt` snapshot staleness detection alongside `info.connection`
-    - Updated countdown expiry handling to show "awaiting evaluation/confirmation" instead of prematurely assuming an active boost, and surfaced partial DHW/heating boost application and write/rollback errors separately
-
-* Redesigned `<luxtronik-schedule-radar>` (`admin/webcomponents/luxtronik-schedule-radar.js` & `.json`) in the V2 design system:
-    - Added selectable themes (`auto`, `light`, `dark`, `transparent`), accent palettes (default `amber`), compact layout, interactive `Mo`–`So` weekday navigation with today indicator, and a "next scheduled change" forecast across all three tracks
-    - Added strict time/table validation and `q`/`ack` quality checks so missing, unconfirmed, or malformed timer tables are never shown as active release phases (`W03` / `W06`)
-    - Added interval merging alongside previous-day midnight carryover, separated current operating mode (`WP_BZ_akt`) from schedule release status, and avoided redundant DOM rebuilds when table signatures are unchanged
-
-* Redesigned `<luxtronik-cycle-timeline>` (`admin/webcomponents/luxtronik-cycle-timeline.js` & `.json`) in the V2 design system:
-    - Added selectable themes (`auto`, `light`, `dark`, `transparent`), accent palettes (default `amber`), responsive compact container layout, and window KPIs (starts in window, short-cycle share, median cycle duration, defrost count, and data coverage)
-    - Fixed backward extrapolation (`W04`): queries an explicit pre-window anchor point and renders missing ranges or bad-quality samples as "Unknown / unrecorded" instead of stretching the first known state across the full window
-    - Bound history queries, anchor lookbacks, logger checks, and custom Track 3 subscriptions to socket/instance generations and surfaced history limit truncation
-
-* Redesigned `<luxtronik-cop-cockpit>` (`admin/webcomponents/luxtronik-cop-cockpit.js` & `.json`) in the V2 design system:
-    - Added selectable themes (`auto`, `light`, `dark`, `transparent`), accent palettes (default `blue`), interactive period switcher (`Heute`, `7 Tage`, `Monat`, `Jahr`), accessible tabular view, and responsive compact layout eliminating horizontal overflow on narrow tiles (~300 px)
-    - Subscribed to `Information.16_Efficiency.Live.live_quality_json` to clearly label measured vs. estimated live power, sample windows, and JAZ measurement start, and separated defrost, backup-heater-only, and cooling (`EER`) operating states
-    - Added proper negative electricity price/cost formatting, explicit fallback tariff warning badges, unknown PV coverage hints, and `q`/`ack`/freshness handling (`W03` / `W06`)
-
-* Redesigned `<luxtronik-heating-circuits>` (`admin/webcomponents/luxtronik-heating-circuits.js` & `.json`) in the V2 design system:
-    - Added selectable themes (`auto`, `light`, `dark`, `transparent`), accent palettes (default `violet`), responsive compact layout, centered deviation bars, and a sortable compact comparison table under `<details>`
-    - Strictly separated Snapshot and Live views so missing snapshot room temperatures never fall back to live readings, and explicitly labeled live fallbacks as well as uncaptured circuits in Snapshot mode
-    - Distinguished offline, missing summary, faulty summary, and unconfigured states, displayed summary age and per-circuit sensor quality, and skipped redundant DOM rebuilds when summary signatures are unchanged
-
-* Redesigned `<luxtronik-hydraulics-flow>` (`admin/webcomponents/luxtronik-hydraulics-flow.js` & `.json`) in the V2 design system:
-    - Added selectable themes (`auto`, `light`, `dark`, `transparent`), accent palettes (default `emerald`), compact vertical stacking on narrow cards, and optional subtle flow animation respecting `prefers-reduced-motion`
-    - Preferred centralized `16_Efficiency.Live` power & `live_quality_json` sources with clear measured/estimated/fallback labeling, separated heating/DHW/defrost/cooling/ZWE operating modes, and stopped deriving missing actuator states from compressor state
-    - Surfaced measurement age, unconfirmed ZIP stop/start requests (`ack=false`), offline/edit-mode button locks, optional confirmation dialogs, and visible write feedback
-
-* Redesigned `<luxtronik-hydraulics-flow-extended>` (`admin/webcomponents/luxtronik-hydraulics-flow-extended.js` & `.json`) in the V2 design system:
-    - Fixed `W01` unit bug in `_toWatts()`: removed magnitude-based `< 30` kW guessing and resolved external power units strictly from explicit widget settings (`elecPowerUnit` / `thermalPowerUnit`), adapter configuration, or ioBroker object metadata (`common.unit`)
-    - Subscribed to `Information.16_Efficiency.Live.live_quality_json`, cleaned up the three non-existent fallback state paths, routed all foreign/config updates through `rAF` batching (`_scheduleUpdate`) with socket/instance generation guards, and stopped deriving unknown actuator states from compressor state
-    - Added V2 theme/accent/compact support (backwards-compatible with legacy `cardBackground`), light/dark-adaptive SVG colors, strict live/snapshot separation for heating circuits, confirmation dialogs for quick actions, and eliminated `0 W` fallbacks on missing/stale energy footer sensors
-
-* Redesigned `<luxtronik-heatcurve-tuner>` (`admin/webcomponents/luxtronik-heatcurve-tuner.js` & `.json`) in the V2 design system:
-    - Added selectable themes (`auto`, `light`, `dark`, `transparent`), accent palettes (default `violet`), and a responsive 3-anchor compact fallback eliminating horizontal overflow at ~300 px
-    - Separated confirmed curve offset, local preview draft, and unconfirmed (`ack=false`) pending requests, clamped slider bounds strictly to the backend object definition (`Settings.02_Heating.heating_temperature`), and withheld reference curves when parameters are missing or stale (`W03`)
-    - Added real return/target points, heating limit marker, active override/PV boost visibility, optional confirmation dialogs, and explicit explanatory disclaimer
-
-* Redesigned `<luxtronik-diagnostics-feed>` (`admin/webcomponents/luxtronik-diagnostics-feed.js` & `.json`) in the V2 design system:
-    - Added selectable themes (`auto`, `light`, `dark`, `transparent`), accent palettes (default `slate`), compact wrapping tabs for narrow cards (~300 px), service KPIs (native writes today, firmware, last poll age), and explicit timezone labels on timestamps
-    - Separated missing/faulty history states from confirmed empty error/outage logs so missing data never triggers a false green "all clear" status (`W03` / `W06`)
-    - Verified active Modbus channel configuration before enabling the optional error-reset button (`B01`), guarded actions with confirmation dialogs and visible write feedback, and surfaced unconfirmed ZIP stop states
-
-* Redesigned `<luxtronik-health-monitor>` (`admin/webcomponents/luxtronik-health-monitor.js` & `.json`) in the V2 design system:
-    - Added selectable themes (`auto`, `light`, `dark`, `transparent`), accent palettes (default `amber`), compact layout, and a `24 h` / `7 Tage` recent cycle summary (starts, short-cycle share, median duration, defrosts) clearly separated from the lifetime `hours / starts` gauge
-    - Replaced misleading "VD1 Aus" defaults on missing/stale data with explicit three-state status badges (`VD1 läuft` / `VD1 Aus` / `VD1 unbekannt`), surfaced active defrost and backup-heater states, and added counter-reset detection (`W03` / `W06`)
-    - Made cycle rating thresholds (`warnMinutes`, `goodMinutes`, `targetMinutes`) configurable with model/weather context, added lock-timer reasons and last pump/cycle optimization notes, and reframed write counters accurately as native adapter commands rather than physical EEPROM wear
-
-* Redesigned `<luxtronik-history-chart>` and `<luxtronik-dta-analytics>` (`admin/webcomponents/`) in the V2 design system (completing the full 14-widget V2 overhaul):
-    - Added selectable themes (`auto`, `light`, `dark`, `transparent`), accent palettes, and compact layouts across all Web Components
-    - `<luxtronik-history-chart>`: broke lines across real data gaps and bad-quality samples, guarded live-point appending by freshness/quality, added pre-window anchors for mode/ZIP bands, bound history queries to socket/instance generations, and added keyboard & touch tooltip navigation
-    - `<luxtronik-dta-analytics>`: replaced blocking fetch flags with socket/instance/timeframe generation guards (`W02`), separated Cooling mode `7` runtime from Heating (`W05`), prevented missing history from rendering fake zero KPIs (`W06`), added DST-safe day lengths, TTL-cached logging checks, and visible data-origin/coverage badges
+* Enhanced `<luxtronik-history-chart>` (`admin/webcomponents/luxtronik-history-chart.js` & `.json`):
+    - Added selectable return temperature sensor (`returnSource`: internal `temperature_return`, external `temperature_return_ext`, or both) with an optional in-chart switch (`showReturnSwitch`) and dedicated color/opacity settings
+    - Moved operating mode and ZIP indicators to dynamic top-right active pills (`HZ aktiv`, `WW aktiv`, `AB aktiv`, `KL aktiv`, `ZIP aktiv`, `EVU-Sperre`, `PV/Pool aktiv`, `2. Erz. aktiv`) shown only while active
+    - Added optional data gap filling (`fillGaps`, default `false`) to connect lines continuously across gaps with pre-window anchor loading and synced band/tooltip handling
+    - Added responsive Desktop, Tablet, and Mobile layouts (automatic via `ResizeObserver` plus manual `layoutMode` override) with mobile live-value grid, horizontally scrollable legend, compact axes, and docked touch tooltip
+* Enhanced `<luxtronik-cycle-timeline>` (`admin/webcomponents/luxtronik-cycle-timeline.js` & `.json`):
+    - Added live operating mode and status pills (`Heizen`, `Warmwasser`, `Abtauen`, `Kühlen`, `Leerlauf`, `VD EIN`, `ZIP aktiv`, `PV-Boost`/override) to the top-right header
+    - Added window-based **Thermal Energy**, **Electrical Energy**, and calculated **COP** KPI tiles alongside Starts, Median Cycle Length, and Defrosts (supporting automatic external meter detection from adapter settings, manual `thermalEnergyOid`/`electricalEnergyOid` overrides, and automatic Wh/kWh/MWh conversion)
+    - Expanded the decision log list to display 3 full entries without clipping by default (configurable via `decisionVisibleCount`, `2–10`), added responsive Desktop/Tablet/Mobile layouts (`layoutMode`) with touch tooltip, and fixed subtitle updates on timeframe changes
+* Fixed ZIP shutoff timer race condition in `src/zipManager.ts`: removed premature `clearZipTimer()` outside the serialized operation queue in `startZipTimerAndCountdown()` so stale timer callbacks no longer trigger duplicate switch-on commands when a ZIP extension is queued, and completed JSDoc annotations
 
 ## 🙌 Acknowledgements & History
 

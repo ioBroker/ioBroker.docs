@@ -5,19 +5,13 @@ BADGE-Number of Installations: https://iobroker.live/badges/maro-installed.svg
 BADGE-Current version in stable repository: https://iobroker.live/badges/maro-stable.svg
 BADGE-Test and Release: https://github.com/brewtalist/ioBroker.maro/workflows/Test%20and%20Release/badge.svg
 ---
-![Logo](admin/maro.png)
+![Logo](../../admin/maro.png)
+
 # ioBroker.maro
-
-[![NPM version](https://img.shields.io/npm/v/iobroker.maro.svg)](https://www.npmjs.com/package/iobroker.maro)
-[![Downloads](https://img.shields.io/npm/dm/iobroker.maro.svg)](https://www.npmjs.com/package/iobroker.maro)
-![Number of Installations](https://iobroker.live/badges/maro-installed.svg)
-![Current version in stable repository](https://iobroker.live/badges/maro-stable.svg)
-
-**Tests:** ![Test and Release](https://github.com/brewtalist/ioBroker.maro/workflows/Test%20and%20Release/badge.svg)
 
 ## MARO Model 1 adapter for ioBroker
 
-**Deutsch:** [Dokumentation auf Deutsch](https://github.com/brewtalist/ioBroker.maro/blob/main/doc/de/README.md)
+**See also:** [Overview and changelog](https://github.com/brewtalist/ioBroker.maro/blob/main/README.md) | [Deutsche Dokumentation](https://github.com/brewtalist/ioBroker.maro/blob/main/doc/de/README.md)
 
 > This is my very first ioBroker adapter. Feedback and bug reports are very welcome.
 
@@ -31,7 +25,7 @@ account and no internet connection are used (for now).
 > used only to describe which device this adapter works with.
 >
 > Use at your own risk. The adapter was developed carefully to the best of the author's knowledge, tested, and uses only
-> the documented local API of the machine. It is, however, provided without any warranty (see [License](#license)). To
+> the documented local API of the machine. It is, however, provided without any warranty (see [License](https://github.com/brewtalist/ioBroker.maro/blob/main/README.md#license)). To
 > the extent permitted by law, the author accepts no liability for damage to the machine, other devices or data, or for
 > any other consequences of its use.
 
@@ -41,26 +35,32 @@ account and no internet connection are used (for now).
   with firmware 2.2.0 the adapter polls it, faster during a brew
 - Wake the machine up (preheat) and put it to sleep
 - Select the brew profile for the next brew
+- Switch the cup tray heating on and off and set its temperature, show the preheating progress (firmware 2.2.2 or
+  newer)
 - Detect brews: running indicator, start, duration and a counter
-- Wake-up schedule: preheats the machine from standby at set times, optionally keeps it warm for 10–60 min and puts it back to sleep afterwards
+- Wake-up schedule: preheats the machine from standby at set times, optionally switches the cup tray heating on, keeps
+  it warm for 10–60 min and puts it back to sleep afterwards
 - Detect "switched off", "error" and "not configured"
-- Switch the machine on via its power switch, using a device of your choice (see "Switching on via the power switch")
+- Switch the machine on via its power switch, using a device of your choice (see ["Switching on via the power switch"](#switching-on-via-the-power-switch))
 - Check the TLS certificate of the machine against the MARO Root CA **before** the API token (your access key) is
   sent
 
 What the local API does **not** offer: switching the machine on (the adapter can only do this with an extra device
 at the power switch), starting a brew, changing recipes or
-temperatures, or reading shot data.
+brew temperatures, or reading shot data.
 
 ### Requirements
 
-- MARO Model 1 with firmware 2.2.0 or newer (live updates from 2.2.1 on)
+- MARO Model 1 with firmware 2.2.0 or newer (live updates from 2.2.1 on, cup tray heating and preheating progress from
+  2.2.2 on)
 - ioBroker Admin 8.3.15 or newer
 - The API token of the machine. The machine shows its host name or IPv4 address and your personal API token under
   "System Settings/System Info/API Token".
 - The machine must be **switched on at the device**. The adapter can wake it up from sleep, but its API cannot switch
   it on (see "Switching on via the power switch").
-- One adapter instance per machine.
+- One adapter instance per machine. With [ioBroker.discovery](https://github.com/ioBroker/ioBroker.discovery) 5.10.1 or
+  newer the machine is found automatically in your network and an instance with its address is proposed; you only
+  enter the API token.
 - A fixed IP address for the machine in your router is recommended.
   To do so, read the host name of the MARO under "Settings/WIFI/Details/Hostname"; it starts with "MM1-EG…". Look it
   up in your router, e.g. in a FRITZ!Box under "Netzwerk/Netzwerkverbindungen", and edit the entry (pencil). In
@@ -71,9 +71,9 @@ temperatures, or reading shot data.
 
 | Component | Version |
 |---|---|
-| MARO Model 1 firmware | 2.2.0, 2.2.1 |
+| MARO Model 1 firmware | 2.2.0, 2.2.1, 2.2.2 |
 | js-controller | 7.2.5 |
-| Admin | 8.3.15 |
+| Admin | 8.3.27 |
 | Node.js | 24.24.0 |
 
 ### Configuration
@@ -92,8 +92,10 @@ temperatures, or reading shot data.
 | Polling and brews | Polling interval while asleep (heating off) | 30 s (10–300) |
 | Polling and brews | Retry interval on faults (switched off or error) | 30 s (10–60) |
 | Polling and brews | Minimum duration of a counted brew | 5 s (3–60) |
+| Cup tray heating | Temperature when activated by the adapter | 42 °C (31–55) |
+| Cup tray heating | When the cup tray heating is switched on manually while the MARO is asleep: apply the request at the next wake-up, or wake the MARO now | next wake-up |
 | Power switch | Power switch data point, value to switch on | empty |
-| Power switch | Switch on before the wake-up times of the schedule; also for a manual wake-up (`status.awake`) | off |
+| Power switch | Switch the MARO on before each scheduled wake-up time; before a manual wake-up (`status.awake`) | off |
 
 The polling intervals are only used with firmware 2.2.0 or if the machine does not deliver live updates. While live
 updates are in use, they are greyed out in the settings. The minimum duration of a counted brew always applies.
@@ -106,6 +108,10 @@ Notes on the behaviour of the machine (firmware 2.2.0 and 2.2.1):
 - About 30 s after the last use it changes from `idle` to `preheated` by itself (heating, screen locked), and some
   minutes later its power management switches the heating off (`sleeping`).
 - Flushing the brew group is reported as `cleaning` (observed with firmware 2.2.1).
+- "Standby" in the dialog of the power switch switches the display off, but the API reports `preheated`, not
+  `sleeping` (observed with firmware 2.2.2 on a machine that was still warm). Only the API action "sleep" (and the
+  power management) leads to `sleeping`.
+- A wake-up of a machine that is still warm reaches `preheated` within a few seconds (firmware 2.2.2).
 
 If the WLAN connection of the machine is weak, single requests may time out. The adapter tolerates up to two failed
 requests in a row and slows its polling down while the machine answers slowly. Request times are written to the debug
@@ -142,6 +148,7 @@ In the tab "Wake-up schedule" you can switch the schedule on and add entries wit
 | active | entry on/off |
 | Days | daily, Mon–Fri, Sat+Sun or a single weekday |
 | Start time | time of the wake-up |
+| Cup tray | "MARO setting" leaves the cup tray heating unchanged; "Activate" switches it on for this entry (firmware 2.2.2 or newer, see "Cup tray heating") |
 | keep warm | if the machine falls asleep during this time, it is woken again shortly afterwards |
 | Duration | 10–60 min (only with "keep warm") |
 | sleep afterwards | deliberately put the machine to sleep at the end (only with "keep warm") |
@@ -162,6 +169,31 @@ Rules:
 - **Every wake-up via the API locks the screen of the machine** (by design of MARO's API). It has to be unlocked at the
   device. With "keep warm" this can happen several times.
 
+### Cup tray heating (firmware 2.2.2 or newer)
+
+The target temperature of the cup tray heating is a setting of the MARO that stays until it is changed (31–55 °C,
+switched off below). The adapter reads it from every status and can change it:
+
+- `cupTray.enabled` switches it on (with the temperature of the tab "Cup tray heating") or off.
+- `cupTray.targetTemperature` sets the temperature and so switches it on.
+- A value sent while the MARO sleeps is used as soon as it is woken up (observed with firmware 2.2.2). Asleep, the MARO
+  cannot heat the cup tray, and waking it always heats up the whole machine; the API offers no cup tray heating
+  without the brew group.
+- If the MARO is not reachable, the request waits (`cupTray.request` = 1) and is sent as soon as it is reachable again,
+  also after a restart of the adapter.
+- Option "Wake the MARO now": after `cupTray.enabled` = `true` the adapter wakes a sleeping MARO right away. If it was
+  switched off at its power switch, it is switched on first, if this is set up for manual wake-ups (see "Switching on
+  via the power switch").
+
+**Schedule:** with "Cup tray: Activate" the adapter reads the current setting of the MARO after the wake-up and
+switches the cup tray heating on with the temperature of the tab "Cup tray heating". At the end of the entry it
+restores the previous setting: at the end of "keep warm", without "keep warm" when the MARO falls asleep or becomes
+unreachable. If the cup tray heating was changed meanwhile (at the machine or via `cupTray.*`), nothing is restored.
+A restart of the adapter during an entry ends it without restoring.
+
+With older firmware the cup tray settings are greyed out and `cupTray.*` stays empty; writing to it is rejected with a
+warning. The adapter recognises the firmware by the status of the machine (`info.cupTraySupported`).
+
 The state `schedule.enabled` (see below) can be switched by your own script (e.g. holidays, presence) without
 restarting the adapter. The switch in the settings only sets its initial value; changing the switch in the settings
 overrides the state.
@@ -175,8 +207,8 @@ For this, the adapter can switch any data point in ioBroker before waking the ma
 a device which presses the power switch of the machine mechanically, such as a SwitchBot Bot.
 
 **Sequence**
-1. At a wake-up time (or for a manual wake-up via `status.awake`, if switched on) the adapter checks whether the
-   machine is **certainly switched off** (see below).
+1. At a wake-up time (or for a manual wake-up via `status.awake` or the cup tray heating, if switched on) the adapter
+   checks whether the machine is **certainly switched off** (see below).
 2. If so, it writes the configured value to the power switch data point.
 3. It waits 50 s until the machine has started. Then it tries to reach it every 5 s, for at most 3 minutes.
 4. As soon as it is reachable, it wakes it as usual.
@@ -185,8 +217,9 @@ If it is not reachable after 3 minutes, the adapter writes a warning to the log.
 
 **When the power switch is used**
 
-Pressing the power switch of a *switched-on* MARO starts a 15 s countdown to switch it off. Therefore the adapter
-only uses the power switch if all three conditions are met:
+Pressing the power switch of a *switched-on* MARO opens a dialog ("switch off", "standby", "cancel") with a 14 s
+countdown; without an input it switches off. This also happens in standby. Therefore the adapter only uses the power
+switch if all three conditions are met:
 - **The machine was switched off at its power switch.** The adapter recognises this by how the connection ends: the
   API stops (the machine answers HTTP 503) while the machine is still in the network for a moment, and only then it
   disappears. During a WLAN dropout it disappears without this trace. The power switch is then **never** used.
@@ -220,12 +253,18 @@ only be chosen once data point and value are set.
 | `info.appVersion` | string | R | version of the app of the machine (firmware 2.2.1 or newer) |
 | `info.osVersion` | string | R | version of the operating system of the machine (firmware 2.2.1 or newer) |
 | `info.switchedOff` | boolean | R | the machine was switched off at its power switch (recognised by the adapter) |
+| `info.cupTraySupported` | boolean | R | the firmware supports the cup tray heating (2.2.2 or newer), empty until the machine was reached once |
 | `info.powerSwitch` | string | R | switching on via the power switch: `ready`, `blockedStatus`, `blockedUpdate`, `notSwitchedOff`, `triggered`, `failed`, empty if the machine is on (see "Switching on via the power switch") |
 | `status.state` | string | R | status of the machine, plus `offline`, `error`, `unconfigured` set by the adapter |
 | `status.update` | string | R | firmware update of the machine: `downloading`, `ready` (installed once confirmed at the machine), `installing`, empty if none (firmware 2.2.1 or newer) |
 | `status.awake` | boolean | R/W | `true` = wake up/preheat, `false` = sleep (also `false` while the heating is off) |
 | `status.screenLocked` | boolean | R | screen locked (`preheating`/`preheated`): after a remote wake-up, and by the machine itself some time after the last use; unlock at the machine |
-| `profile.active` | string | R/W | active profile id, with a list of all profiles |
+| `status.preheatProgress` | number | R | preheating progress of the machine in %, empty while it does not heat up (firmware 2.2.2 or newer) |
+| `cupTray.enabled` | boolean | R/W | cup tray heating on/off; on uses the temperature of the settings |
+| `cupTray.targetTemperature` | number | R/W | target temperature of the cup tray heating in °C (31–55); writing sets it and switches it on; keeps its value while switched off |
+| `cupTray.heatingPossible` | boolean | R | the machine can heat the cup tray now (`false` while asleep, brewing, steaming ...) |
+| `cupTray.request` | number | R | request waiting for the machine: `0` none, `1` waits until it is reachable, `2` it is switched on via its power switch, `3` it is woken up |
+| `profile.active` | string | R/W | active profile id, with a list of all profiles (from firmware 2.2.2 also updated with every status) |
 | `profile.activeName` | string | R | name of the active profile |
 | `profile.list` | string | R | all profiles as JSON |
 | `brew.running` | boolean | R | a brew is running |
@@ -280,12 +319,18 @@ about every 5 minutes. The adapter has no influence on this. During such a phase
 The adapter recognizes the return of the machine automatically. If you see the same behaviour, please check the
 events of your router for the machine; the cause is probably on the side of the machine.
 
+Captures at the access points of a FRITZ! mesh (firmware 2.2.1, December 2026) showed: during these long outages
+(25–48 min) the machine stays connected to the WLAN and even answers the regular key renewals of the access point,
+but ping, ARP and TCP do not get through; the outages begin and end without any WLAN event. The access points behaved
+correctly. The findings have been passed on to MARO. In a mesh the machine also changes the access point quite often by
+itself, each time with a short interruption of a few seconds.
+
 ### Requests to the machine
 
 Besides the connection for the live updates, all requests of an instance run strictly one after another, never in
 parallel, with at least 0.5 s between two
 requests and a pause of 5 s after a request that failed because the machine was not reachable. Commands of the same
-kind (wake-up/sleep, profile) replace each other while waiting: only the newest one is sent, and a command that waited
+kind (wake-up/sleep, profile, cup tray) replace each other while waiting: only the newest one is sent, and a command that waited
 longer than 30 s is dropped with a warning. Connections are closed properly after each request.
 
 According to MARO, wake-up, sleep and profile changes are only accepted while the machine is idle; asleep, screen
@@ -316,6 +361,14 @@ and to the authors of two Home Assistant integrations, whose work helped a lot:
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.6.0 (2026-12-27)
+* (brewtalist) firmware 2.2.2: cup tray heating (new channel cupTray: switch on/off, temperature, request waiting for the machine), preheating progress (status.preheatProgress), active profile with every status
+* (brewtalist) wake-up schedule: new column "Cup tray" switches the cup tray heating on for an entry and restores the previous setting afterwards
+* (brewtalist) new tab "Cup tray heating": temperature for switching it on, optionally wake the MARO at once; greyed out before firmware 2.2.2 (info.cupTraySupported)
+* (brewtalist) power switch: clearer option texts, also used before waking the machine for the cup tray heating
+* (brewtalist) documentation split: short overview with changelog in the README, the full documentation in English (doc/en) and German (doc/de)
+* (brewtalist) documentation: notes on the network outages of the machine, the dialog of its power switch and ioBroker.discovery
+
 ### 0.5.0 (2026-12-19)
 * (brewtalist) switching on via the power switch: a data point of your choice (e.g. a device that presses the power switch) is used before a wake-up, only if the machine was certainly switched off at its power switch while at rest
 * (brewtalist) the adapter recognises when the machine is switched off at its power switch (new states info.switchedOff and info.powerSwitch) and then notices faster when it is switched on again

@@ -83,6 +83,10 @@ The raw value moves by a few units, so read it after the kettle stood still for 
 - (sadam6752-tech) Fix: command states are confirmed only after the kettle accepted the command; invalid temperatures are not sent
 - (sadam6752-tech) Water level only measured while the kettle is idle and cold, calibration with two or three points (optional empty kettle) in the instance settings, new state `kettle.water_level_raw`
 - (copilot) Adapter requires node.js >= 22 now
+- (Skeletor-ai) Fix object roles reported by the repository checker: `kettle.on_plate` uses role `indicator` (it shows whether the kettle is on its base, not whether the device is reachable), writable setpoints use `level`/`level.temperature`, `kettle.water_level` uses `value`
+- (Skeletor-ai) Fix type check with TypeScript 6, test on Windows in addition to Linux, size attributes for the calibration help text
+- (Skeletor-ai) Reduce common.news to the 7 latest entries
+- (Skeletor-ai) Updated dependencies
 ### 1.0.12 (2026-12-04)
 * Optional third calibration point for the empty kettle
 * Treat 127 °C as kettle off the base

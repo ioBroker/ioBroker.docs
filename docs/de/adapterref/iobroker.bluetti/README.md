@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.bluetti/README.md
 title: ioBroker.bluetti
-hash: hAt5q46Vzwj830n32K5POQPPaMVftkuc8saswfMiI4o=
+hash: h1fNemJzPg5+gFmEPHprqw5FG0xpY5Xd3oQ3RUVGKOM=
 ---
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.bluetti.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.bluetti.svg)
@@ -155,6 +155,8 @@ Architektur- und Forschungsnotizen:
 
 - [BLUETTI Home Assistant API-Notizen](/#/docs/adapterref/iobroker.bluetti/docs/research/bluetti-ha-api-notes.md) – Quellcodebasierte Upstream-OAuth-, Token-, Geräte- und Telemetrie-Ergebnisse.
 - [Ablauf von Authentifizierung, Token und Geräteauswahl](/#/docs/adapterref/iobroker.bluetti/docs/auth-flow.md) – die OAuth/Token/Gerätearchitektur, wobei der aktuelle Implementierungsstatus oben angegeben ist.
+
+Wenn Sie diesen Adapter nützlich finden, können Sie seine Entwicklung über [GitHub Sponsors](https://github.com/sponsors/Percy2Live) unterstützen.
 
 ## Changelog
 

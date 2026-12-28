@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.frigate/docs/en/README.md
 title: ioBroker.frigate - Dokumentation
-hash: TDpbC0+vLdjftDfq+CNg0FrjfcPoSJAQAaR64w/XsN4=
+hash: 0Lwt2A2SRLG3Mk8BnQL0fN95pFGswODDkOiE4Jk+O00=
 ---
 ![Logo](../../../../../en/adapterref/iobroker.frigate/admin/frigate.png)
 
@@ -310,6 +310,8 @@ Der Adapter enthält zwei Widgets für **ioBroker.devices**. Beide erlauben es, 
 
 Im Zweifel verwenden Sie das Snapshot-Widget, für dieses gibt es keine solche Einschränkung.
 
+Ein Klick auf die Kachel öffnet die Kamera groß in einem Dialog. Hat die Kamera Ereignisse, liegt darunter im Bild die Leiste der letzten zehn, beginnend mit "Live". Ohne Ereignisse zeigt der Dialog nur das Bild. Ein Klick auf ein Ereignis zeigt es an der Stelle des Bildes: im Live-Widget dessen Clip, oder dessen Schnappschuss, wenn kein Clip vorhanden ist oder er nicht geladen werden kann; im Snapshot-Widget immer der Schnappschuss des Ereignisses, da die Clips vom Web-Adapter stammen. ‹ › und die Pfeiltasten blättern durch die Ereignisse. Die Ereignisse sind die Historie, die der Adapter vorhält, siehe "Ereignishistorie pro Kamera".
+
 ### Webkomponenten
 
 Beide Widgets gibt es auch als Web-Komponenten (`@iobroker/web-components`) für **Aura** und jeden anderen Host, der sie anzeigt (vis-2, Admin, Geräte): `<iob-frigate-snapshot>` („Frigate Snapshot“) und `<iob-frigate-live>` („Frigate Live“). Sie erhalten ihre Bilder genau wie die Widgets des Geräte-Managers oben – den Snapshot über die Socket-Verbindung, die Live-Ansicht über den Kamera-Proxy des Web-Adapters mit demselben Rückfall auf Einzelbilder. Die Geräte-Oberfläche bietet stattdessen weiterhin ihre eigenen Widgets an.
@@ -323,7 +325,7 @@ Beide Widgets gibt es auch als Web-Komponenten (`@iobroker/web-components`) für
 | Abfrageintervall, Kachel / Vollbild             | nur `<iob-frigate-snapshot>`: wie im Widget                                                                                                                                                                                  |
 | Web-Instanz, Bilder pro Sekunde                 | nur `<iob-frigate-live>`: wie im Widget                                                                                                                                                                                      |
 
-Ein Klick zeigt die Kamera größer in einem Dialog des Hosts (720 px). Zuvor sendet das Element das Ereignis `frigate-camera-click` mit `{ instance, camera }`; ein Host, der `preventDefault()` aufruft, zeigt die Kamera selbst an.
+Ein Klick zeigt die Kamera größer in einem Dialog des Hosts (720 px), mit der Leiste der Ereignisse wie in den obigen Widgets, sofern welche vorhanden sind. Davor sendet das Element das Ereignis `frigate-camera-click` mit `{ instance, camera }`; ein Host, der `preventDefault()` aufruft, zeigt die Kamera selbst an.
 
 #### Kamera mit Verlauf
 

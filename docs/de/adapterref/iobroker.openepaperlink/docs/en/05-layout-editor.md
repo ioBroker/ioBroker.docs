@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md
 title: Layout-Editor und Bibliothek
-hash: tvu8vjFT+2TROkvX2aCVtFNmR7dgzWUzQ32t3ynJyzg=
+hash: zQLN/UpnpS8qAIl/1FTNkxns5NNBr89NWtzD285O8bw=
 ---
 # Layout-Editor und Bibliothek
 
@@ -40,12 +40,20 @@ Nicht gespeicherte Änderungen bleiben als Entwurf erhalten, bis die Seite neu g
 | Wert                  | Wert eines Datenpunkts mit Dezimalstellen, Faktor, Präfix, Einheit, Ersatztext; Datum und Uhrzeit mit Datumsformat    |
 | Kasten                | Rechteck mit Füllung, Rahmen und Eckenradius                                                                          |
 | Linie, Kreis, Polygon | Formen                                                                                                                |
-| Symbol                | Symbol aus Material Design Icons oder Weather Icons                                                                   |
+| Symbol                | Symbol aus Material Design Icons oder Weather Icons, siehe [Symbole auswählen](#choose-symbols)                       |
 | Trend                 | Pfeil nach Vergleich mit dem vorherigen Wert oder dem Verlauf                                                         |
 | Füllstand             | Balken zwischen Minimum und Maximum                                                                                   |
 | Bild                  | PNG oder JPEG aus dem Dateispeicher (siehe [Bilder](/#/docs/adapterref/iobroker.openepaperlink/docs/en/06-images.md)) |
 | KI-Bild               | Bild von einem KI-Dienst (siehe [KI-Bild](/#/docs/adapterref/iobroker.openepaperlink/docs/en/07-ai-picture.md))       |
 | Diagramm              | Verlauf eines oder mehrerer Datenpunkte aus `history`, `influxdb` oder `sql`                                          |
+
+### Symbole auswählen
+
+![Dialog „Symbol auswählen“ mit der Gruppe „Tiere und Insekten“](../../../../../en/adapterref/iobroker.openepaperlink/docs/images/en/symbol-picker.png)
+
+Ein Klick auf das Symbol in den Eigenschaften öffnet die Auswahl: 746 Material Design Icons (seit 0.10.0, davor 173) und die Weather Icons, sortiert in Gruppen wie „Haus und Räume“, „Haushalt und Abfall“ oder „Tiere und Insekten“. Die Suche findet deutsche und englische Wörter („Katze“ und „cat“ zeigen dasselbe Symbol).
+
+Der Adapter wählt die benötigte Symbolschriftart aus und zeigt sie unterhalb des Symbols an. Ein Symbol und seine Varianten teilen sich eine Schriftart: Bei Varianten können Sie nur Symbole derselben Art auswählen (Material Design Icons oder Weather Icons). Wenn der Name eines Symbols aus einem Parameter stammt, wählen Sie die Symbolschriftart selbst aus: Sie legt fest, welche Namen der Parameter annehmen darf.
 
 ### Datenpunkte verknüpfen
 
@@ -103,9 +111,7 @@ Nach einer Bildübertragung vergleicht der Adapter die Vorschau des AP mit seine
 
 - **TrueType-Schriftarten auf dem AP:** Barlow und Signika sind mitgeliefert. Für die JSON-Übertragung muss die Schriftart auf allen APs vorhanden sein. Laden Sie sie im Reiter **Access-Point-Einstellungen** unter **Schriftarten und Speicher** hoch. Fehlt sie auf einem AP, geht das Layout als Bild, bis sie hochgeladen ist.
 - **Pixelschriften** (Barlow SemiBold pixel, Barlow Regular pixel, aus 16 px Barlow SemiBold pixel strong): Bitmap-Schriften, die aus Barlow für kleine Texte erstellt wurden und in ganzen Pixeln gezeichnet werden, ohne dass Striche verloren gehen. Sie wählen sie pro Text und Wert unter **Pixelschriften** aus. Mit Firmware 3.01 oder neuer werden sie als JSON übertragen: Der Adapter erstellt für jede Größe (10 bis 40 px) eine VLW-Datei und lädt sie nach einer Bestätigungsfrage hoch. Fehlen diese Dateien auf einem AP des Tags, wird das Layout als Bild übertragen. Größere Pixelschriften (bis 80 px) werden immer als Bild übertragen. Unter 10 px zeichnet die TrueType-Schrift den Text.
-- **Symbolschriften:** Symbole benötigen für die JSON-Übertragung ihre Symbolschrift auf dem AP: `oepl-mdi.ttf` und `oepl-mdi-2.ttf`
-  (Material Design Icons, die zweite seit 0.7.0) oder `weathericons.ttf` (Weather Icons) (Hochladen im Editor oder unter **Schriften und Platz**). Ohne sie zeichnet der
-  Adapter einfache Symbole als Formen, oder das Layout wird als Bild übertragen.
+- **Symbolschriftarten:** Symbole benötigen für die JSON-Übertragung ihre Symbolschriftart auf dem AP: `oepl-mdi.ttf`, `oepl-mdi-2.ttf` und `oepl-mdi-3.ttf` (Material Design Icons) oder `weathericons.ttf` (Weather Icons). Die dritte (seit 0.10.0, 103 kB) enthält alle Symbole der ersten beiden und 573 weitere; nur Layouts mit den neuen Symbolen benötigen sie. Hochladen im Editor oder unter **Schriftarten und Platz**. Ohne die Schriftart zeichnet der Adapter einfache Symbole als Formen, andernfalls wird das Layout als Bild ausgegeben.
 - Die Textdarstellung richtet sich nach der Firmware des zeichnenden AP (TinyTTF ab Firmware 2.95), in der Vorschau und bei beiden Übertragungen.
 
 ## Parameter und Vorlagen

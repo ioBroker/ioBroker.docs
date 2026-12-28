@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.nuki-extended/README.md
 title: ioBroker.nuki-extended
-hash: +t5uVbSHdlXX11S5AfTWTGUuxNj+XuUuP6zFrj7S9Xc=
+hash: au6T2DHO+GCcJeukc3gd8koesydbATZhM4SmXEB4+gw=
 ---
 ![Logo](../../../en/adapterref/iobroker.nuki-extended/admin/nuki-extended.png)
 
-![Anzahl der Installationen](http://iobroker.live/badges/nuki-extended-stable.svg)
-![NPM-Version](http://img.shields.io/npm/v/iobroker.nuki-extended.svg)
-![Test und Freigabe](https://github.com/iobroker-community-adapters/ioBroker.nuki-extended/workflows/Test%20and%20Release/badge.svg)
+![Anzahl der Installationen](https://iobroker.live/badges/nuki-extended-stable.svg)
+![NPM-Version](https://img.shields.io/npm/v/iobroker.nuki-extended.svg)
+![Testen und Veröffentlichen](https://github.com/iobroker-community-adapters/ioBroker.nuki-extended/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/nuki-extended/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.nuki-extended.svg)
 
@@ -52,7 +52,9 @@ Dieser ioBroker-Adapter (ehemals ioBroker.Nuki2) ermöglicht die Steuerung und �
 
 ### Nuki Bridge API
 
-So erhalten Sie Ihr Hardware-Bridge-Token (funktioniert nicht für Software-Bridges):
+Starten Sie die Instanz, öffnen Sie deren Konfiguration und klicken Sie auf `Search for bridges`. Drücken Sie innerhalb von 30 Sekunden die Taste der Bridge, prüfen Sie anschließend die Konfiguration und speichern Sie sie.
+
+Alternativ können Sie den Token Ihrer Hardware-Bridge auch manuell abrufen (funktioniert nicht bei Software-Bridges):
 
 1. Anruf `http://<bridge_ip>:<bridge_port>/auth` Von jedem Browser in Ihrem Netzwerk aus. Die LED der Bridge schaltet sich ein.
 2. Drücken Sie den Knopf der Brücke innerhalb von 30 Sekunden.
@@ -81,24 +83,25 @@ Wenn Sie ioBroker.nuki-extended erfolgreich eingerichtet haben, werden die folge
 
 Es wird eine Brücke als Gerät mit dem Namensmuster erstellt. `bridge__<name of bridge>` In jeder Bridge werden die folgenden Kanäle/Zustände erstellt:
 
-| Kanal                           | Zustand      | Beschreibung                                                                    |
-| :------------------------------ | :----------- | :------------------------------------------------------------------------------ |
-| -                               | \_verbunden  | Flagge, die angibt, ob die Bridge mit dem Nuki-Server verbunden ist oder nicht. |
-| -                               | Name         | Name der Brücke / des Servers                                                   |
-| -                               | bridgeId     | ID der Brücke / des Servers                                                     |
-| -                               | bridgeIP     | IP-Adresse der Brücke                                                           |
-| -                               | bridgePort   | Hafen der Brücke                                                                |
-| -                               | Brückentyp   | Brückentyp                                                                      |
-| -                               | Hardware-ID  | ID der Hardwarebrücke (nur Hardwarebrücke)                                      |
-| -                               | erfrischt    | Zeitstempel der letzten Aktualisierung                                          |
-| -                               | Betriebszeit | Verfügbarkeit der Brücke in Sekunden                                            |
-| -                               | versFirmware | Version der Bridge-Firmware (nur Hardware-Bridge)                               |
-| -                               | versWifi     | Version der Firmware der WLAN-Module (nur Hardware-Bridge)                      |
-| -                               | versApp      | Version der Brücken-App (nur Softwarebrücke)                                    |
-| Rückrufe                        | -            | Rückblenden auf die Brücke                                                      |
-| Rückrufe                        | Liste        | Liste der Rückrufe                                                              |
-| Rückruffunktionen. _Rückruf-ID_ | \_löschen    | Lösche die Callback-Funktion.                                                   |
-| Rückruffunktionen. _Rückruf-ID_ | URL          | URL des Rückrufs                                                                |
+| Kanal                           | Zustand      | Beschreibung                                                                                                                           |
+| :------------------------------ | :----------- | :------------------------------------------------------------------------------------------------------------------------------------- |
+| -                               | \_verbunden  | Flagge, die angibt, ob die Bridge mit dem Nuki-Server verbunden ist oder nicht.                                                        |
+| -                               | unreachable  | Kennzeichen, ob die Bridge offline ist oder nicht mit dem Nuki-Server verbunden ist (invertiert \_connected, wird jede Minute geprüft) |
+| -                               | Name         | Name der Brücke / des Servers                                                                                                          |
+| -                               | bridgeId     | ID der Brücke / des Servers                                                                                                            |
+| -                               | bridgeIP     | IP-Adresse der Brücke                                                                                                                  |
+| -                               | bridgePort   | Hafen der Brücke                                                                                                                       |
+| -                               | Brückentyp   | Brückentyp                                                                                                                             |
+| -                               | Hardware-ID  | ID der Hardwarebrücke (nur Hardwarebrücke)                                                                                             |
+| -                               | erfrischt    | Zeitstempel der letzten Aktualisierung                                                                                                 |
+| -                               | Betriebszeit | Verfügbarkeit der Brücke in Sekunden                                                                                                   |
+| -                               | versFirmware | Version der Bridge-Firmware (nur Hardware-Bridge)                                                                                      |
+| -                               | versWifi     | Version der Firmware der WLAN-Module (nur Hardware-Bridge)                                                                             |
+| -                               | versApp      | Version der Brücken-App (nur Softwarebrücke)                                                                                           |
+| Rückrufe                        | -            | Rückblenden auf die Brücke                                                                                                             |
+| Rückrufe                        | Liste        | Liste der Rückrufe                                                                                                                     |
+| Rückruffunktionen. _Rückruf-ID_ | \_löschen    | Lösche die Callback-Funktion.                                                                                                          |
+| Rückruffunktionen. _Rückruf-ID_ | URL          | URL des Rückrufs                                                                                                                       |
 
 ### Allgemeine Informationen
 
@@ -137,7 +140,7 @@ Es wird ein Schloss als Gerät mit dem Namensmuster erstellt. `door__<name of do
 | -      | Typ                  | Gerätetyp                              |
 | -      | bridgeId             | Brücken-ID der Nuki                    |
 | Status | -                    | Aktueller Status des Schlosses         |
-| Status | Batteriekritisch\*\* | Status: Kritischer Batteriestand       |
+| Status | Batteriekritisch\*\* | Status kritischer Batteriestand        |
 | Status | Sperrstatus\*\*      | Aktueller Sperrzustand des Nuki        |
 | Status | gesperrt\*\*         | Anzeige, ob die Tür verriegelt ist.    |
 | Status | aktualisiert\*\*     | Zeitstempel der letzten Aktualisierung |
@@ -180,7 +183,7 @@ Es wird ein Schloss als Gerät mit dem Namensmuster erstellt. `door__<name of do
 | :------ | :--------------- | :----------------------------------------------------------------------------------------------------------------- |
 | Zustand | -                | Aktueller Status des Schlosses                                                                                     |
 | Zustand | Batteriekritisch | Status kritischer Batteriestand                                                                                    |
-| Zustand | geschlossen      | Anzeige, ob die Tür geschlossen ist (boolescher Wert von doorState)                                                |
+| Zustand | geschlossen      | Gibt an, ob die Tür geschlossen ist (Boolean von doorState), nur verfügbar mit Türsensor                           |
 | Zustand | doorState        | Aktueller Türzustand des Nuki                                                                                      |
 | Zustand | letzte Aktion    | Letzte ausgelöste Aktion                                                                                           |
 | Zustand | Sperrstatus      | Aktueller Sperrzustand des Nuki                                                                                    |
@@ -219,22 +222,22 @@ Es wird ein Schloss als Gerät mit dem Namensmuster erstellt. `door__<name of do
 
 #### Erweiterte Konfiguration
 
-| Kanal                    | Zustand                                             | Beschreibung (mögliche Werte)                                                                                                                                                             |
-| :----------------------- | :-------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| erweiterte Konfiguration | -                                                   | Erweiterte Konfiguration                                                                                                                                                                  |
-| erweiterte Konfiguration | automatische Sperrzeitüberschreitung                | Sekunden, bis sich das intelligente Schloss nach dem Entsperren wieder automatisch verriegelt. Keine automatische Wiederverriegelung, wenn der Wert 0 ist.                                |
-| erweiterte Konfiguration | automatische Batterietyperkennung                   | Kennzeichen, das angibt, ob die automatische Erkennung des Batterietyps aktiviert ist.                                                                                                    |
-| erweiterte Konfiguration | Akku-Typ                                            | Die Art der im intelligenten Schloss vorhandenen Batterien<br>`{"0": 'ALKALI', "1": 'ACCUMULATOR', "2": 'LITHIUM'}`                                                                       |
-| erweiterte Konfiguration | abgetrennter Zylinder                               | Flagge, die anzeigt, dass die Innenseite des gebrauchten Zylinders von der Außenseite getrennt ist                                                                                        |
-| erweiterte Konfiguration | Doppeltastendruckaktion                             | Die gewünschte Aktion, wenn die Taste zweimal gedrückt wird<br>`{"0": "NO_ACTION", "1": "INTELLIGENT", "2": "UNLOCK", "3": "LOCK", "4": "UNLATCH", "5": "LOCK_N_GO", "6": "SHOW_STATUS"}` |
-| erweiterte Konfiguration | lngTimeout                                          | Zeitlimit in Sekunden für Lock 'n' Go                                                                                                                                                     |
-| erweiterte Konfiguration | gesperrtePositionOffsetGrade                        | Versatz, der die gesperrte Position verändert                                                                                                                                             |
-| erweiterte Konfiguration | Aktion für das Drücken einer einzelnen Schaltfläche | Die gewünschte Aktion, wenn die Taste einmal gedrückt wird<br>`{"0": "NO_ACTION", "1": "INTELLIGENT", "2": "UNLOCK", "3": "LOCK", "4": "UNLATCH", "5": "LOCK_N_GO", "6": "SHOW_STATUS"}`  |
-| erweiterte Konfiguration | singleLockedPositionOffsetDegrees                   | Offset, der die einzelne gesperrte Position verändert                                                                                                                                     |
-| erweiterte Konfiguration | Gesamtgrade                                         | Die absolute Gesamtposition in Grad, die während der Kalibrierung erreicht wurde.                                                                                                         |
-| erweiterte Konfiguration | Entriegelungsdauer                                  | Dauer in Sekunden, in der der Riegel in der entriegelten Position gehalten wird                                                                                                           |
-| erweiterte Konfiguration | ungesperrtePositionOffsetGrade                      | Offset, der die entriegelte Position verändert                                                                                                                                            |
-| erweiterte Konfiguration | UnlockedToLockedTransitionOffsetGrade               | Offset, der die Position verändert, an der der Übergang von entriegelt zu verriegelt stattfindet                                                                                          |
+| Kanal                    | Zustand                               | Beschreibung (mögliche Werte)                                                                                                                                                             |
+| :----------------------- | :------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| erweiterte Konfiguration | -                                     | Erweiterte Konfiguration                                                                                                                                                                  |
+| erweiterte Konfiguration | automatische Sperrzeitüberschreitung  | Sekunden, bis sich das intelligente Schloss nach dem Entsperren wieder automatisch verriegelt. Keine automatische Wiederverriegelung, wenn der Wert 0 ist.                                |
+| erweiterte Konfiguration | automatische Batterietyperkennung     | Kennzeichen, das angibt, ob die automatische Erkennung des Batterietyps aktiviert ist.                                                                                                    |
+| erweiterte Konfiguration | Akku-Typ                              | Die Art der im intelligenten Schloss vorhandenen Batterien<br>`{"0": 'ALKALI', "1": 'ACCUMULATOR', "2": 'LITHIUM'}`                                                                       |
+| erweiterte Konfiguration | abgetrennter Zylinder                 | Flagge, die anzeigt, dass die Innenseite des gebrauchten Zylinders von der Außenseite getrennt ist                                                                                        |
+| erweiterte Konfiguration | Doppeltastendruckaktion               | Die gewünschte Aktion, wenn die Taste zweimal gedrückt wird<br>`{"0": "NO_ACTION", "1": "INTELLIGENT", "2": "UNLOCK", "3": "LOCK", "4": "UNLATCH", "5": "LOCK_N_GO", "6": "SHOW_STATUS"}` |
+| erweiterte Konfiguration | lngTimeout                            | Zeitlimit in Sekunden für Lock 'n' Go                                                                                                                                                     |
+| erweiterte Konfiguration | gesperrtePositionOffsetGrade          | Versatz, der die gesperrte Position verändert                                                                                                                                             |
+| erweiterte Konfiguration | Aktion für einen Tastendruck          | Die gewünschte Aktion, wenn die Taste einmal gedrückt wird<br>`{"0": "NO_ACTION", "1": "INTELLIGENT", "2": "UNLOCK", "3": "LOCK", "4": "UNLATCH", "5": "LOCK_N_GO", "6": "SHOW_STATUS"}`  |
+| erweiterte Konfiguration | singleLockedPositionOffsetDegrees     | Offset, der die einzelne gesperrte Position verändert                                                                                                                                     |
+| erweiterte Konfiguration | Gesamtgrade                           | Die absolute Gesamtposition in Grad, die während der Kalibrierung erreicht wurde.                                                                                                         |
+| erweiterte Konfiguration | Entriegelungsdauer                    | Dauer in Sekunden, in der der Riegel in der entriegelten Position gehalten wird                                                                                                           |
+| erweiterte Konfiguration | ungesperrtePositionOffsetGrade        | Offset, der die entriegelte Position verändert                                                                                                                                            |
+| erweiterte Konfiguration | UnlockedToLockedTransitionOffsetGrade | Offset, der die Position verändert, an der der Übergang von entriegelt zu verriegelt stattfindet                                                                                          |
 
 #### Opener Erweiterte Konfiguration
 
@@ -514,6 +517,29 @@ on({id: 'nuki-extended.0.openers.opener.state.ringStateUpdate', change: "any", a
 ```
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+- (copilot) Adapter requires js-controller >= 7.2.5 now
+- (copilot) Adapter requires admin >= 8.3.5 now
+- (copilot) Adapter requires node.js >= 22.19.0 now
+- (GermanBluefox) Fixed the actions LOCK_N_GO and LOCK_N_GO_WITH_UNLATCH (#562)
+- (GermanBluefox) Fixed `info.connection` being false after every second restart (#536)
+- (GermanBluefox) Replaced the deprecated `localLink` with `localLinks`
+- (GermanBluefox) Added state 'unreachable' (role 'indicator.maintenance.unreach') for bridges as inverted counterpart of '_connected' (#580)
+- (GermanBluefox) Action buttons are now reset after every use and not only after the first one
+- (GermanBluefox) Fixed a crash, if the callback cannot be added to the bridge, and report an occupied callback port
+- (GermanBluefox) The configuration dialog was redesigned (JsonConfig). The existing settings are kept
+- (GermanBluefox) The instance is shown as not connected, if neither a bridge nor the Nuki Web API is configured
+- (GermanBluefox) An interval below 5 seconds for polling the Nuki Web API is set to 5 seconds
+- (GermanBluefox) Actions are sent via the Nuki Web API, if the device is not known by a bridge (#403, #255)
+- (GermanBluefox) The devices are read once at the start, if the polling of the Nuki Web API is turned off (#324)
+- (GermanBluefox) Wrong types of existing states are corrected (#209)
+- (GermanBluefox) The battery states are written with all received data, so their time can be checked (#99)
+- (GermanBluefox) `closed` is also updated via the Nuki Bridge API
+- (GermanBluefox) The requests to the Nuki Web API reuse their connections, so there are fewer DNS requests (#270)
+- (GermanBluefox) `closed` is `false`, if the state of the door is unknown
+- (GermanBluefox) The tokens are stored encrypted now. Existing tokens are taken over automatically (#558)
+- (ooooli) Every ring of the Opener is written to `ringState` and not only the first one
 
 Please see [release page](https://github.com/Zefau/ioBroker.nuki-extended/releases) for changelog and detailed information.
 

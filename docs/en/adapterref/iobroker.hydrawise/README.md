@@ -46,7 +46,7 @@ Only needed if GraphQL is unavailable:
 | --- | --- | --- |
 | `schedule.*` | v1 REST | yes (`setzone.php`) |
 | `zones.*` | v2 GraphQL | yes (GraphQL mutations), only if v2 is enabled |
-| `water.*`, `sensors.*`, `weather.*`, `controller.*` | v2 GraphQL | read-only |
+| `water.*`, `sensors.*`, `weather.*`, `controller.*` | v2 GraphQL | read-only (`controller.online` / `controller.unreachable`) |
 | `info.connection` | instance (all enabled APIs) | — |
 | `info.connectionV2` | v2 GraphQL only | — |
 

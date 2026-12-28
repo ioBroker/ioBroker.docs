@@ -8,7 +8,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.ical/README.md
 title: адаптер ioBroker iCal
-hash: +9cMZ9aQ7VEv/L8Vo1hGJpdHuvRWhAKAf6xGzxoeH0k=
+hash: nf0DDoYODbDbQzJonINYGR73LkNmtXPbWhi2NELWo6Y=
 ---
 ![Логотип](../../../en/adapterref/iobroker.ical/ical.png)
 
@@ -31,7 +31,7 @@ hash: +9cMZ9aQ7VEv/L8Vo1hGJpdHuvRWhAKAf6xGzxoeH0k=
 
 Адаптеру нужна ссылка на файл календаря в формате «iCal» (`.ics`). Ссылка на обычный просмотр календаря в браузере не подходит.
 
-> **Эти адреса являются секретными:** любой, кто знает ссылку, может прочитать ваши события. Ссылка также может попасть в журнал ioBroker. Удалите ее перед тем, как делиться журналом.
+> **Эти адреса являются секретными:** каждый, кто знает ссылку, может читать ваши события. В журнале ioBroker содержится только сервер, например `https://calendar.google.com/***`. До версии 1.25.0 в нём содержалась вся ссылка. Удалите её, прежде чем делиться старым журналом.
 
 ### Календарь Google
 
@@ -171,6 +171,8 @@ if (next) {
 
 Пробелы и некоторые специальные символы в названии в состоянии опускаются.
 
+Событие с одинаковым началом и концом можно использовать как триггер: `now` равно `true` в течение одной минуты.
+
 | Столбец        | Значение                                                                                                                                |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | Имя            | Текст, который нужно искать в заголовке                                                                                                 |
@@ -254,6 +256,17 @@ LOCATION:Location
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+- (copilot) Adapter requires js-controller >= 7.2.5 now
+- (copilot) Adapter requires admin >= 8.3.5 now
+
+### 1.25.1 (2026-12-26)
+* (Schimi1983) The secret address of a calendar is no longer written to the log, only its name and the server (#991)
+
+### 1.25.0 (2026-12-26)
+* (Schimi1983) Events without duration (start = end) switch the event states for one minute (#639)
+
 ### 1.24.2 (2026-12-26)
 * (Schimi1983) Rewrote the documentation, it still described options that no longer exist (#753)
 * (Schimi1983) A single date of a series is also shown if it was moved from a day outside of the displayed period (#987)
@@ -267,19 +280,6 @@ LOCATION:Location
 * (Schimi1983) The calendars are downloaded in a configurable interval instead of at fixed times. The schedule of existing instances is converted automatically during the first start
 * (Schimi1983) Added `control.refresh` to read the calendars immediately and `info.connection`
 * (Schimi1983) States are only written if their value has changed
-
-### 1.23.0 (2026-12-26)
-* (GermanBluefox) The adapter was converted to TypeScript. It must be built before it runs, so it can only be installed from npm and no longer directly from GitHub
-* (GermanBluefox) Events that last several days show the number of days (e.g. "+2") on the last days of a month too
-* (GermanBluefox) Locations from Outlook are shown in data.text as text and no longer as "[object Object]"
-* (GermanBluefox) A changed date of a recurring event is no longer mixed up with another changed date of the same series
-* (GermanBluefox) User events with "ical" in the name (e.g. "Medical check") are no longer created again with every start
-
-### 1.22.1 (2026-12-26)
-* (Schimi1983) The start of a recurring series is available again in data.table (`_object.rrule.origOptions.dtstart`), it was missing since the update of node-ical (#869)
-* (Schimi1983) Fixed translations of the remaining time of running events: correct Russian plural forms, Italian/French/Spanish no longer use "left" as a direction, Portuguese texts added
-* (Schimi1983) Fixed Russian texts for "in 3-6 days" (were one day off) and "four weeks left"
-* (Schimi1983) Polish can be selected as language for the HTML output
 
 ## License
 

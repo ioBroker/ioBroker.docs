@@ -1,3 +1,11 @@
+---
+BADGE-NPM version: https://img.shields.io/npm/v/iobroker.opendtu.svg
+BADGE-Downloads: https://img.shields.io/npm/dm/iobroker.opendtu.svg
+BADGE-Number of Installations: https://iobroker.live/badges/opendtu-installed.svg
+BADGE-Current version in stable repository: https://iobroker.live/badges/opendtu-stable.svg
+BADGE-NPM: https://nodei.co/npm/iobroker.opendtu.png?downloads=true
+BADGE-Test and Release: https://github.com/iobroker-community-adapters/ioBroker.opendtu/workflows/Test%20and%20Release/badge.svg
+---
 ![Logo](admin/opendtu.png)
 # ioBroker.opendtu
 

@@ -120,6 +120,7 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
 -->
 ### **WORK IN PROGRESS**
 
+- (HombachC) create the missing parent channels `commands`, `vehicle-data`, `vehicle-state`, `battery-state` and `thermal-state` (ioBroker Admin health check "missingParents") and use the role `button.stop` for `commands.Stop-HVAC`
 - (HombachC) run adapter tests on Ubuntu and Windows only (removed macOS from the GitHub Actions test matrix)
 
 ### 3.1.2 (2026-12-21)

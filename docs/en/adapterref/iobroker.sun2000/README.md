@@ -35,6 +35,9 @@ Work in progress
 	### **WORK IN PROGRESS**
 	Add draft entries here while the next release is still being finalized.
 -->
+### **WORK IN PROGRESS**
+- (bolliy/claude) feat: add peak shaving functionality ([#314](https://github.com/bolliy/ioBroker.sun2000/issues/314))
+
 ### 2.8.2 (2026-12-20)
 - (bolliy) fix: disable test mode in Sun2000 adapter configuration ([#313](https://github.com/bolliy/ioBroker.sun2000/issues/313))
 

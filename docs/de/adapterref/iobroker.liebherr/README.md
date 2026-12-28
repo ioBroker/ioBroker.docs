@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.liebherr/README.md
 title: ioBroker.liebherr
-hash: LK1Bul6U52hTIMU8MJBXIMr0MF2RqKwluZGiWuFmQ9E=
+hash: 4X10SYIFboxWj4Vq8hcVVv3bzJkYS//nNPZ45nUmtFU=
 ---
 ![Logo](../../../en/adapterref/iobroker.liebherr/admin/liebherr.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.liebherr.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.liebherr.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/liebherr-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/liebherr-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/liebherr-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.liebherr.png?downloads=true)
-![Test und Freigabe](https://github.com/Gaspode69/ioBroker.liebherr/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/Gaspode69/ioBroker.liebherr/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.liebherr
 
@@ -76,6 +76,8 @@ Weitere Informationen finden Sie in der offiziellen [Liebherr SmartDevice HomeAP
 - **Echtzeit-Aktualisierungen:** Aktiviert die HomeAPI-SSE-Streams (standardmäßig aktiviert). Deaktivieren Sie diese Option, um nur das Polling-Verfahren zu verwenden.
 - **Abfrageintervall:** Zeit in Sekunden zwischen vollständiger REST-Erkennung und Steuerungssynchronisierung. Der Standardwert beträgt 300 Sekunden; gültige Werte liegen zwischen 30 und 86400 Sekunden.
 
+Netzwerkfehler und vorübergehende Serverfehler (HTTP 500/503) lösen nach 30 Sekunden einen erneuten Versuch aus. Wiederholte Fehler verdoppeln die Wartezeit bis zu maximal 15 Minuten. Ein erfolgreicher Abfragezyklus stellt das konfigurierte Intervall wieder her. Fehlgeschlagene Zyklen protokollieren die Verzögerung bis zum nächsten Versuch; die Wiederherstellung wird ebenfalls protokolliert. Authentifizierungs- und Ratenlimit-Fehler behalten ihre eigenen Wiederholungsregeln. Echtzeit-Streams beginnen bei vorübergehenden Fehlern nach 5 Sekunden mit der Wiederverbindung.
+
 ## Objektstruktur
 
 Geräte und Funktionen werden dynamisch aus der HomeAPI-Antwort erstellt. Geräte-IDs werden in sichere ioBroker-Objekt-ID-Segmente kodiert.
@@ -134,6 +136,10 @@ Bitte melden Sie reproduzierbare Probleme im [GitHub-Issue-Tracker](https://gith
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.1.1 (2026-12-27)
+
+* (Gaspode69) Retry transient polling failures after 30 seconds with capped exponential backoff and log retry delays and recovery
+
 ### 0.1.0 (2026-11-05)
 
 * (Gaspode69) Added writable IceMaker control with capability-based Max Ice support

@@ -4,7 +4,7 @@ translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/adapterref/iobroker.openepaperlink/05-layout-editor.md
 title: Layout Editor and Library
-hash: oZK34fCkWi+rHeVqjiyXUZ1CC7pNe55HB4OJxPoQNVM=
+hash: sYA/+JfBH4UMnXsvXiyQOq57AuCPiHQhXwPptO1oQjg=
 ---
 # Layout Editor and Library
 
@@ -40,12 +40,20 @@ Unsaved changes are kept as a draft until the page is reloaded. If someone has s
 | Value                 | Value of a state with decimal places, factor, prefix, unit, replacement text; date and time with date format |
 | Box                   | Rectangle with fill, border and corner radius                                                                |
 | Line, circle, polygon | Shapes                                                                                                       |
-| symbol                | Symbol from Material Design Icons or Weather Icons                                                           |
+| symbol                | Symbol from Material Design Icons or Weather Icons, see [Icon selection](#symbolauswahl)                     |
 | Trend                 | Arrow after comparison with the previous value or the history                                                |
 | Level indicator       | Bar between minimum and maximum                                                                              |
 | Image                 | PNG or JPEG from the file storage (see [Images](/#/docs/adapterref/iobroker.openepaperlink/06-images.md))    |
 | AI image              | Image from an AI service (see [AI image](/#/docs/adapterref/iobroker.openepaperlink/07-ai-picture.md))       |
 | Curve                 | History of one or more states from `history`, `influxdb` or `sql`                                            |
+
+### Icon selection
+
+!["Select icon" dialog with the group "Animals"](../../../de/docs/images/de/symbol-picker.png)
+
+Clicking the icon in the properties opens the selection: 746 Material Design Icons (since 0.10.0, previously 173) and the Weather Icons, sorted by groups such as House and rooms, Household and waste, or Animals. The search finds German and English words ("Katze" and "cat" show the same icon, "Müll" also works as "muell").
+
+The adapter itself determines which icon font is required and shows it below the icon. An icon and its variants share one font: therefore, only icons of the same type (Material Design Icons or Weather Icons) can be selected together with variants. If the name of an icon comes from a parameter, you set the icon font yourself: it determines which names the parameter may have.
 
 ### Binding states
 
@@ -100,8 +108,7 @@ After an image transfer, the adapter compares the preview of the AP with its own
 
 - **TrueType fonts on the AP:** Barlow and Signika are included. For the JSON route, the font must be present on all APs; upload it in the **AP settings** tab under **Fonts and space**. If the font is missing on an AP, the layout is rendered as an image until it is uploaded.
 - **Pixel fonts** (Barlow SemiBold Pixel, Barlow Regular Pixel, from 16 px Barlow SemiBold Pixel bold): bitmap fonts derived from Barlow for small texts, drawn in whole pixels so that no strokes drop out. The font is selected per text and value under **Pixel fonts**. From firmware 3.01 they are sent as JSON: the adapter generates a VLW file for each size (10 to 40 px) and uploads it after confirmation. If these files are missing on an AP of the label, the layout is rendered as an image. Pixel fonts larger than that (up to 80 px) are always rendered as an image; below 10 px the TrueType font draws the text.
-- **Symbol fonts:** For the JSON route, symbols need their symbol font on the AP: `oepl-mdi.ttf` and `oepl-mdi-2.ttf`
-  (Material Design Icons, the second since 0.7.0) or `weathericons.ttf` (Weather Icons) (upload in the editor or under **Fonts and space**). Without them the adapter draws simple symbols as shapes or the layout is sent as an image.
+- **Icon fonts:** For the JSON route, icons need their icon font on the AP: `oepl-mdi.ttf`, `oepl-mdi-2.ttf` and `oepl-mdi-3.ttf` (Material Design Icons) or `weathericons.ttf` (Weather Icons). The third one (since 0.10.0, 103 kB) contains all icons of the first two and 573 additional ones; it is only required for layouts that use the new icons. Upload it in the editor or under **Fonts and space**. Without the font, the adapter draws simple icons as shapes, or the layout is passed as an image.
 - Text setting follows the firmware of the AP doing the drawing (TinyTTF from firmware 2.95), both in the preview and on both routes.
 
 ## Parameters and templates

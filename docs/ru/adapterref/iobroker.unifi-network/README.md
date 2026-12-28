@@ -3,11 +3,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.unifi-network/README.md
 title: ioBroker.unifi-network
-hash: uv8S1xQb1vexSUe+7Wtib1bReMJFhXWvk6NSw0ldRZI=
+hash: CTJct9J0rhjb5E60/52D9Y3mVmSEoOHAOdMy8qRfjAA=
 ---
 ![Логотип](../../../en/adapterref/iobroker.unifi-network/admin/unifi-network.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.unifi-network.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.unifi-network.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.unifi-network.svg)
 ![Количество установок](https://iobroker.live/badges/unifi-network-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/unifi-network-stable.svg)
@@ -104,6 +104,7 @@ hash: uv8S1xQb1vexSUe+7Wtib1bReMJFhXWvk6NSw0ldRZI=
    Записывает в `test/fixtures/local/<version>/events/{handled,ignored,unknown}/`. Enter в приглашении использует 15 минут.
 
    - `-- --missing`: записывает только файлы, которых еще не существует
+   - `-- --client=<mac>`: записывает каждое сообщение одного клиента с временем его поступления, например, для анализа неверного онлайн-состояния. При каждом запуске создаёт новый файл в `test/fixtures/local/client-traces/`, фикстуры событий при этом не изменяются
    - `-- --dry-run`: показывает только, какие файлы будут записаны.
    - `-- --no-anonymize`: хранит исходные данные без анонимизации
 
@@ -125,6 +126,14 @@ hash: uv8S1xQb1vexSUe+7Wtib1bReMJFhXWvk6NSw0ldRZI=
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (Scrounger) dependencies updated
+- (GermanBluefox) state `isOnline` of clients has the role `sensor.presence` instead of `indicator.reachable`
+- (krobipd) frequency of clients that roam to a 6 GHz radio (`6e`) is shown as `6 GHz`
+- (krobipd) selection lists of the settings are requested only once from the controller and loaded again after a failed request
+- (Scrounger) states are set back to the last confirmed value if a command is rejected
+- (Scrounger) WLAN blacklist / whitelist settings are shown if only WLAN is enabled
+
+### 1.7.0 (2026-12-09)
 - (Scrounger) Network >= 11.x types adopted
 - (Scrounger) dependencies updated
 
@@ -146,16 +155,6 @@ hash: uv8S1xQb1vexSUe+7Wtib1bReMJFhXWvk6NSw0ldRZI=
 - (Scrounger) bug fixes found by adapter checker
 - (Scrounger) bug fixes
 - (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
-
-### 1.6.0 (2026-11-17)
-
-- (Scrounger) enable / disable ports added #150
-- (Scrounger) momment replaced with day.js
-- (Scrounger) dependencies updated #116
-- (Scrounger) revert bug fix for expired token #124
-- (Scrounger) channel / device name undefined bug fix #116
-- (Scrounger) vpn client handling optimized
-- (Scrounger) event messages improved #122 #115
 
 ## License
 

@@ -116,6 +116,8 @@ When uploading (button **Upload picture** or `uploadImage`):
 |---|---|
 | "Font ... is missing on at least one AP" / "Upload needed" | The layout goes as an image until the font is on all APs. Upload it in the tab **Access point settings** under **Fonts and space**. |
 | "Pixel font: drawn as image, firmware of AP ... unknown or below 3.01" | Pixel fonts go as JSON only from firmware 3.01. Update the firmware of the AP or accept the image. |
+| "Aligning needs all APs online with their font list read" | The named AP is offline or has not reported its fonts yet. Switch the AP on, wait a moment, open the settings again. |
+| "A different file with this name is on the AP, it is not overwritten" | The adapter only replaces its own earlier versions. Delete the file in the web interface of the AP, then upload the font. |
 | "Not enough free space" | There is no room for the font on the AP. Delete old files in the web interface of the AP. |
 | `Font upload of <apPath> to AP <ap> failed: <message>` | The upload broke off. Is the AP reachable? Try again. |
 

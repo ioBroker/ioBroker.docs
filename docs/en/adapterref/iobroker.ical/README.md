@@ -25,7 +25,7 @@ The adapter only reads. It cannot create or change events.
 
 The adapter needs a link to a calendar file in the "iCal" format (`.ics`). The link to the normal calendar view in the browser does not work.
 
-> **These addresses are secret:** Everyone who knows the link can read your events. The link can also be part of the ioBroker log. Remove it before you share a log.
+> **These addresses are secret:** Everyone who knows the link can read your events. The ioBroker log only contains the server, for example `https://calendar.google.com/***`. Up to version 1.25.0 it contained the whole link. Remove it before you share an old log.
 
 ### Google Calendar
 1. Open [Google Calendar](https://calendar.google.com) on a computer and open the **Settings** with the gear icon.
@@ -154,6 +154,8 @@ These states exist for every configured event:
 
 Spaces and some special characters of the name are omitted in the state.
 
+An event with the same start and end can be used as a trigger: `now` is `true` for one minute.
+
 | Column | Meaning |
 |---|---|
 | Name | Text to search for in the title |
@@ -234,6 +236,17 @@ Example: the date of the events of today in blue instead of red, the titles of t
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+- (copilot) Adapter requires js-controller >= 7.2.5 now
+- (copilot) Adapter requires admin >= 8.3.5 now
+
+### 1.25.1 (2026-12-26)
+* (Schimi1983) The secret address of a calendar is no longer written to the log, only its name and the server (#991)
+
+### 1.25.0 (2026-12-26)
+* (Schimi1983) Events without duration (start = end) switch the event states for one minute (#639)
+
 ### 1.24.2 (2026-12-26)
 * (Schimi1983) Rewrote the documentation, it still described options that no longer exist (#753)
 * (Schimi1983) A single date of a series is also shown if it was moved from a day outside of the displayed period (#987)
@@ -247,19 +260,6 @@ Example: the date of the events of today in blue instead of red, the titles of t
 * (Schimi1983) The calendars are downloaded in a configurable interval instead of at fixed times. The schedule of existing instances is converted automatically during the first start
 * (Schimi1983) Added `control.refresh` to read the calendars immediately and `info.connection`
 * (Schimi1983) States are only written if their value has changed
-
-### 1.23.0 (2026-12-26)
-* (GermanBluefox) The adapter was converted to TypeScript. It must be built before it runs, so it can only be installed from npm and no longer directly from GitHub
-* (GermanBluefox) Events that last several days show the number of days (e.g. "+2") on the last days of a month too
-* (GermanBluefox) Locations from Outlook are shown in data.text as text and no longer as "[object Object]"
-* (GermanBluefox) A changed date of a recurring event is no longer mixed up with another changed date of the same series
-* (GermanBluefox) User events with "ical" in the name (e.g. "Medical check") are no longer created again with every start
-
-### 1.22.1 (2026-12-26)
-* (Schimi1983) The start of a recurring series is available again in data.table (`_object.rrule.origOptions.dtstart`), it was missing since the update of node-ical (#869)
-* (Schimi1983) Fixed translations of the remaining time of running events: correct Russian plural forms, Italian/French/Spanish no longer use "left" as a direction, Portuguese texts added
-* (Schimi1983) Fixed Russian texts for "in 3-6 days" (were one day off) and "four weeks left"
-* (Schimi1983) Polish can be selected as language for the HTML output
 
 ## License
 

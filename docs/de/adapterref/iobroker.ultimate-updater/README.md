@@ -4,16 +4,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.ultimate-updater/README.md
 title: ioBroker.ultimate-updater
-hash: WrYbX0EyKKiHK/5nnxPDLEMzk1fuCPvAsrbloKre5k8=
+hash: 6Finxd1VZBdkoTFagmR4yB6xKHcAa8aQnkMiS2vbX6c=
 ---
 ![Logo](../../../en/adapterref/iobroker.ultimate-updater/admin/ultimate-updater.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.ultimate-updater.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.ultimate-updater.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/ultimate-updater-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/ultimate-updater-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/ultimate-updater-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.ultimate-updater.png?downloads=true)
-![Testen und Release](https://github.com/ipod86/ioBroker.ultimate-updater/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/ipod86/ioBroker.ultimate-updater/workflows/Test%20and%20Release/badge.svg)
 
 # ioBroker.ultimate-updater
 
@@ -52,6 +52,7 @@ Die Anmeldung über die Web-Oberfläche mit einem Proxmox-Konto wird bewusst nic
 | Vollständige Statusaktualisierung            | Intervall zum Lesen aller Ziele (Minuten, Standardwert 60). Nach Abschluss eines Auftrags wird der Status sofort aktualisiert.                                                                                                                                                                                                                                                                                      |
 | Job-Abfrageintervall                         | Wie oft die Jobliste überprüft wird: im Leerlauf (Standard 30 s) und während ein Job ausgeführt wird (Standard 2 s)                                                                                                                                                                                                                                                                                                 |
 | Von „Alle aktualisieren“ ausgeschlossen      | VMs/CTs, die von den Schaltflächen für die kollektive Aktualisierung übersprungen werden (z. B. der ioBroker-Container selbst), können weiterhin einzeln aktualisiert werden. Die Liste wird von der laufenden Instanz geladen.                                                                                                                                                                                     |
+| Hosts in Sammelaktualisierungen einbeziehen  | Proxmox-Hosts mit ausstehenden Updates werden ebenfalls über die Sammelschaltflächen aktualisiert - immer zuletzt, nach allen VMs/CTs. Kein automatischer Neustart. Standardmäßig deaktiviert.                                                                                                                                                                                                                      |
 | Zu den kollektiven Aktualisierungen gehören: | **Nur laufende VMs/CTs** (Standard) oder **alle VMs/CTs** . "Alle" funktioniert nur, wenn die Aktualisierung gestoppter Gäste auch im Ultimate Updater aktiviert ist (`STOPPED_CONTAINER` /`STOPPED_VM` in seiner `update.conf` Anschließend werden sie für das Update gestartet und wieder beendet. Andernfalls überspringt Ultimate Updater sie, und ihre Ausführung schlägt fehl.                                |
 | Neustart-Tasten zulassen                     | Erstellt ein `reboot` Schaltfläche für Hosts/VMs/CTs, die neu gestartet werden müssen. Standardmäßig deaktiviert.                                                                                                                                                                                                                                                                                                   |
 | Ziele löschen, die nicht mehr existieren     | Entfernt die Zustände von Hosts/VMs/CTs, die Ultimate Updater nicht mehr meldet (z. B. gelöscht in Proxmox). Standardmäßig aktiviert; bei Deaktivierung bleiben die Zustände erhalten.                                                                                                                                                                                                                              |
@@ -74,16 +75,16 @@ Die Anmeldung über die Web-Oberfläche mit einem Proxmox-Konto wird bewusst nic
 
 ### Tasten
 
-| Taste                   | Aktion                                                                                                                                                                                                                                                                 |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `targets.<…>.checkNow`  | Prüfen Sie diesen Host/diese VM/diesen CT (kein Update)                                                                                                                                                                                                                |
-| `targets.<…>.updateNow` | Aktualisieren Sie diesen Host/diese VM/diesen CT (Hosts werden über Knotenaktualisierung aktualisiert, Gäste bleiben unberührt).                                                                                                                                       |
-| `checkAll`              | Überprüfen Sie alle Ziele einschließlich der Hosts.                                                                                                                                                                                                                    |
-| `updateAllVmsCts`       | Alle VMs/CTs aktualisieren, die ausstehende Updates anzeigen (drücken Sie zuerst `checkAll`, um aktuelle Zahlen zu erhalten); Hosts und ausgeschlossene Ziele werden übersprungen                                                                                      |
-| `updateSecurityOnly`    | Die VMs/CTs mit ausstehenden Sicherheitsupdates werden **vollständig** aktualisiert; Hosts und ausgeschlossene Ziele werden übersprungen. Ultimate Updater bietet keine reinen Sicherheitsupdates an, daher werden alle ausstehenden Updates dieser Ziele installiert. |
-| `bulk.stop`             | Beenden Sie eine laufende kollektive Aktualisierung nach dem aktuellen Ziel                                                                                                                                                                                            |
-| `targets.<…>.reboot`    | Host/VM/CT neu starten – diese Option ist nur verfügbar, wenn Neustart-Schaltflächen zulässig sind und das Zielsystem neu gestartet werden muss.                                                                                                                       |
-| `jobs.<unit>.cancel`    | Diesen Auftrag abbrechen – diese Option ist nur verfügbar, solange der Auftrag ausgeführt wird.                                                                                                                                                                        |
+| Taste                   | Aktion                                                                                                                                                                                                                                                                                                                              |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `targets.<…>.checkNow`  | Prüfen Sie diesen Host/diese VM/diesen CT (kein Update)                                                                                                                                                                                                                                                                             |
+| `targets.<…>.updateNow` | Aktualisieren Sie diesen Host/diese VM/diesen CT (Hosts werden über Knotenaktualisierung aktualisiert, Gäste bleiben unberührt).                                                                                                                                                                                                    |
+| `checkAll`              | Überprüfen Sie alle Ziele einschließlich der Hosts.                                                                                                                                                                                                                                                                                 |
+| `updateAllVmsCts`       | Alle VMs/CTs aktualisieren, die ausstehende Updates anzeigen (drücken Sie zuerst `checkAll`, um aktuelle Zahlen zu erhalten); ausgeschlossene Ziele werden übersprungen, Hosts nur mit der Einstellung "Hosts einbeziehen" (dann zuletzt)                                                                                           |
+| `updateSecurityOnly`    | **Vollständige** Aktualisierung der VMs/CTs, die ausstehende Sicherheitsupdates haben; ausgeschlossene Ziele werden übersprungen, Hosts nur mit der Einstellung "Hosts einbeziehen" (dann zuletzt). Ultimate Updater bietet keine reine Sicherheitsaktualisierung, daher werden alle ausstehenden Updates dieser Ziele installiert. |
+| `bulk.stop`             | Beenden Sie eine laufende kollektive Aktualisierung nach dem aktuellen Ziel                                                                                                                                                                                                                                                         |
+| `targets.<…>.reboot`    | Host/VM/CT neu starten – diese Option ist nur verfügbar, wenn Neustart-Schaltflächen zulässig sind und das Zielsystem neu gestartet werden muss.                                                                                                                                                                                    |
+| `jobs.<unit>.cancel`    | Diesen Auftrag abbrechen – diese Option ist nur verfügbar, solange der Auftrag ausgeführt wird.                                                                                                                                                                                                                                     |
 
 Nichts wird automatisch aktualisiert oder neu gestartet – nur wenn Sie eine Taste drücken. Während ein Vorgang ausgeführt wird, sind weitere Aktionen nicht möglich.
 
@@ -131,6 +132,10 @@ Der Adapter verwendet die dokumentierte, versionierte Integrations-API v1 von Ul
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (ipod86) New setting: include Proxmox hosts in collective updates (last, off by default)
+
 ### 0.2.3 (2026-12-02)
 * (ipod86) fix: shut down VMs/CTs (not checked, so without update numbers) follow the setting for shut down VMs/CTs again in collective updates; 0.2.2 was not published
 

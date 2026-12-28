@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.bluetti/README.md
 title: ioBroker.bluetti
-hash: hAt5q46Vzwj830n32K5POQPPaMVftkuc8saswfMiI4o=
+hash: h1fNemJzPg5+gFmEPHprqw5FG0xpY5Xd3oQ3RUVGKOM=
 ---
 ![NPM-версия](https://img.shields.io/npm/v/iobroker.bluetti.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.bluetti.svg)
@@ -155,6 +155,8 @@ hash: hAt5q46Vzwj830n32K5POQPPaMVftkuc8saswfMiI4o=
 
 - [Примечания к API BLUETTI Home Assistant](/#/docs/adapterref/iobroker.bluetti/docs/research/bluetti-ha-api-notes.md) — результаты проверки исходного кода, включая OAuth, токены, устройства и телеметрию.
 - [Процесс аутентификации, выбора токена и устройства](/#/docs/adapterref/iobroker.bluetti/docs/auth-flow.md) — архитектура OAuth/токен/устройство, с указанием текущего состояния реализации вверху.
+
+Если этот адаптер вам полезен, вы можете поддержать его развитие через [GitHub Sponsors](https://github.com/sponsors/Percy2Live).
 
 ## Changelog
 

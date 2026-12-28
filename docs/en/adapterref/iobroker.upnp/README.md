@@ -20,6 +20,12 @@ This adapter helps users discover and control UPnP-compatible devices in their n
 ## Changelog
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22 now
+- (Skeletor-ai) Fix: the SSDP server was not stopped on unload (it was out of scope, so unload threw before cleaning up the alive/SID states)
+- (Skeletor-ai) Use adapter timers instead of plain setTimeout/setInterval in main.js
+- (Skeletor-ai) Fix jsonCustom schema errors, add missing Ukrainian translation file name, add tsconfig for type checking
+- (Skeletor-ai) Test on Node.js 26 and Windows, use pull_request for the Dependabot auto-merge workflow
+- (Skeletor-ai) Reduce common.news to the 7 latest entries
+- (Skeletor-ai) Updated dependencies (@iobroker/testing 6, node-ssdp 6)
 ### 1.1.16 (2026-11-03)
 * chore(deps): bump follow-redirects from 1.16.1 to 1.16.2
 * chore(deps-dev): bump @types/node from 25.9.8 to 25.9.9

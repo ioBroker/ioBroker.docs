@@ -20,10 +20,10 @@ chapters: {"pages":{"en/adapterref/iobroker.shoppingroute/README.md":{"title":{"
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
 </p>
 
-> **Current version: 0.6.4 (2026-12-06).**
+> **Current version: 0.6.5 (2026-12-27).**
 > ShoppingRoute releases appear through the ioBroker **latest** repository after index refresh.
 
-**New in 0.6.4:** Maintenance of build and test dependencies. Alexa and Bring! shopping-list behavior is unchanged.
+**New in 0.6.5:** Safer final verification when Amazon replaces an item ID after a write. Only a unique item with the exact expected text is accepted; ambiguous matches, wrong retained IDs and unexpected deletions still trigger the safety stop. Compatible dependency and macOS CI updates are included.
 
 **Since 0.6.1 – faster, safer Bring!/Alexa synchronization:** Once a new acknowledged Bring! list state or an Alexa list change is observed, ShoppingRoute starts a short debounced bridge check instead of waiting for another 90-second bridge poll. It retains a 30-second fallback check and reschedules busy transactions after three seconds; verification checks are rate-conscious and provider updates can wake them early. Original completed writes are confirmed independently from unrelated concurrent user changes, preventing a stale transaction from blocking later completions. The adapter reports delayed confirmations once as warnings, hard failures as errors, and a successful recovery once as informational output.
 
@@ -236,6 +236,14 @@ ShoppingRoute is still young, so real-world feedback is especially valuable.
 Please use the [ioBroker tester thread](https://forum.iobroker.net/topic/85510/test-adapter-shoppingroute-v0.4.4) for general testing feedback and the [GitHub issue tracker](https://github.com/RaviniZib/ioBroker.shoppingroute/issues) for reproducible bugs or feature requests.
 
 ## Changelog
+### 0.6.5 (2026-12-27)
+- Fix final Amazon list verification after a uniquely identifiable item-ID replacement; preserve existing safety stops for ambiguous names, incorrect values, missing items and deletions. Add three regression tests.
+- Update compatible dependencies (`@iobroker/testing` 6.3.6, `@iobroker/adapter-core` 3.5.0, `@iobroker/adapter-dev` 2.0.0, Vite 8.4.4 and `@module-federation/vite` 1.26.3).
+- Run macOS CI jobs on the official `macos-15-intel` runner to avoid hosted ARM-runner capacity cancellations, while preserving Linux, Windows and all Node.js test versions.
+- Retain the compatible TypeScript 5.9.x toolchain; TypeScript 7.1.2 cannot be used with the current `@typescript-eslint` peer dependency range.
+- No automatic clearing or re-enabling of shopping lists, synchronization journals or safety-stop settings.
+- Updated transitive dependencies to resolve all currently reported runtime (`npm audit --omit=dev`) vulnerabilities. Remaining moderate development-only `mocha`/`glob`/`minimatch` advisories require upstream-compatible fixes; no forced downgrade of `@iobroker/testing` is used.
+
 ### 0.6.4 (2026-12-06)
 - Maintenance release: update Vite to 8.4.0 and `@module-federation/vite` to 1.25.1.
 - Update `@iobroker/testing` to 6.3.4 and align the repository-checker metadata test (#99, #100). Update Node 22 type definitions to 22.20.7 and the TypeScript base configuration to 22.0.7.

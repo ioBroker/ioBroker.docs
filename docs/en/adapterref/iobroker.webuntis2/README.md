@@ -253,32 +253,37 @@ and include only relevant, non-sensitive log messages when asking for help.
 </a>
 
 ## Changelog
+
+### **WORK IN PROGRESS**
+
+- (@Voodoo2man) Migrated development tooling to the shared ioBroker Oxlint/Oxfmt configuration and TypeScript 7.
+
 ### 0.5.0 (2026-12-22)
 
-- (Voodoo2man) Added responsive layouts to all WebUntis admin configuration fields.
-- (Voodoo2man) Prevented duplicated or stale inbox commands from affecting unrelated messages and kept unsaved connection tests separate from the active connection state.
-- (Voodoo2man) Hardened authentication transport and diagnostic logging, limited repeated rejected logins, and added Admin System Health reporting.
-- (Voodoo2man) Updated build and development tooling and resolved known dependency security advisories.
+- (@Voodoo2man) Added responsive layouts to all WebUntis admin configuration fields.
+- (@Voodoo2man) Prevented duplicated or stale inbox commands from affecting unrelated messages and kept unsaved connection tests separate from the active connection state.
+- (@Voodoo2man) Hardened authentication transport and diagnostic logging, limited repeated rejected logins, and added Admin System Health reporting.
+- (@Voodoo2man) Updated build and development tooling and resolved known dependency security advisories.
 
 ### 0.4.2 (2026-12-01)
 
-- (Voodoo2man) Retried transient absence refresh failures before warning and retained previous data after repeated failures.
+- (@Voodoo2man) Retried transient absence refresh failures before warning and retained previous data after repeated failures.
 
 ### 0.4.1 (2026-11-28)
 
-- (Voodoo2man) Reduced warnings for optional WebUntis permission failures and moved routine school-search logs to debug.
+- (@Voodoo2man) Reduced warnings for optional WebUntis permission failures and moved routine school-search logs to debug.
 
 ### 0.4.0 (2026-11-28)
 
-- (Voodoo2man) Moved WebUntis credentials to ioBroker's central credential store and retained legacy values until successful authentication.
-- (Voodoo2man) Improved school search and Admin diagnostics, fixed valid absence handling, and added configurable refresh intervals.
-- (Voodoo2man) Raised the minimum Admin version to stable 8.3.15.
+- (@Voodoo2man) Moved WebUntis credentials to ioBroker's central credential store and retained legacy values until successful authentication.
+- (@Voodoo2man) Improved school search and Admin diagnostics, fixed valid absence handling, and added configurable refresh intervals.
+- (@Voodoo2man) Raised the minimum Admin version to stable 8.3.15.
 
 ### 0.3.0 (2026-11-02)
 
-- (Voodoo2man) Added messages of the day
-- (Voodoo2man) Added homework data
-- (Voodoo2man) Added absence records
+- (@Voodoo2man) Added messages of the day
+- (@Voodoo2man) Added homework data
+- (@Voodoo2man) Added absence records
 
 For earlier releases, see CHANGELOG_OLD.md.
 

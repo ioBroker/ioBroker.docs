@@ -126,12 +126,12 @@ it. The datapoints of the download are not part of it — the settings under _De
 A download its program cannot remove the way the switch says has no `remove` — it gets it back as soon as removing works
 again, for example once it has finished or the switch changed:
 
-| Program                 | What it cannot do                                                                     |
-| ----------------------- | ------------------------------------------------------------------------------------- |
-| aria2, pyLoad, rTorrent | delete files — their cards have no switch                                             |
-| SABnzbd                 | delete the files of a finished download; remove a download while it post-processes it |
-| NZBGet                  | delete the files of a finished download; keep the files of a failed or deleted one    |
-| Download Station        | delete the files of a finished download; keep what an unfinished one loaded           |
+| Program                 | What it cannot do                                                                                                      |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| aria2, pyLoad, rTorrent | delete files — their cards have no switch                                                                              |
+| SABnzbd                 | delete the files of a finished download; remove a download while it post-processes it                                  |
+| NZBGet                  | delete the files of a finished download; keep the files of any other one; remove a download while it post-processes it |
+| Download Station        | delete the files of a finished download; keep what an unfinished one loaded                                            |
 
 ## Deleting datapoints
 
@@ -198,9 +198,13 @@ Error reporting via Sentry is active by default; what it sends and how to switch
 - Fixed: the log line of pause all names a program that refused apart from one that was not reachable
 - Fixed: a script testing a connection gets the error as its answer when the test itself fails
 - Fixed: pausing a download that already stands or resuming one that already runs is no longer an error with some programs
+- Fixed: a status of a program that the adapter does not know shows as queued in every program instead of a guessed one
 - Fixed: a download forced in NZBGet during its pause shows as downloading instead of paused
+- Fixed: a download removed before it finished no longer stays among the stopped downloads of aria2 or in the history of NZBGet
 - Fixed: NZBGet sizes no longer count repair files it holds back, and rTorrent labels set in ruTorrent show with their spaces and special characters
 - Fixed: after a start or once a program is switched on, the last finished download in the summary is the newest of all programs, not the one of the program that answered last
+- Fixed: the dialog of a program reached through My.JDownloader no longer shows "Advanced settings", which did nothing there
+- Fixed: an adapter stopped while it is still starting no longer stays shown as connected
 
 ### 0.5.0 (2026-11-19) — stable
 

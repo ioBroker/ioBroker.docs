@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.faikout/docs/en/datapoints.md
 title: Точки данных
-hash: Jk48tNcgMiA/LkKeIoutfAPRt4V6jGF2dE80lWU4Fpc=
+hash: GMJkX8XuAZLKncEbzmGAngv+Ez5A0uQ9oI9zMmEtmHw=
 ---
 # Точки данных
 
@@ -236,78 +236,80 @@ Present when: защита включена (вкладка «Guards») и дл�
 
 Присутствует, когда: модуль хотя бы один раз передал данные (создаётся для каждого устройства; сам элемент управления остаётся выключенным, пока его не включат).
 
-| Точка данных                                 | Значение                                                                                            | Тип        | Единица | Доступ |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------- | ---------- | ------- | ------ |
-| `<device>.regulation.demand.active`          | Управление нагрузкой активно                                                                        | логический |         | RW     |
-| `<device>.regulation.demand.capableReason`   | Возможность управления нагрузкой: причина                                                           | нить       |         | Р      |
-| `<device>.regulation.demand.commandsPerHour` | Команды за последний час                                                                            | число      |         | Р      |
-| `<device>.regulation.demand.curveJson`       | Кривая и ограничения этого устройства                                                               | нить       |         | Р      |
-| `<device>.regulation.demand.dryRun`          | Действует пробный режим (только расчёт, никогда не отправляется) - задаётся в настройках экземпляра | логический |         | Р      |
-| `<device>.regulation.demand.outsideMean`     | Наружная температура (среднее за 30 мин)                                                            | число      | °С      | Р      |
-| `<device>.regulation.demand.rawValue`        | Исходное значение до ограничений                                                                    | число      | %       | Р      |
-| `<device>.regulation.demand.reason`          | Ограничение нагрузки: причина                                                                       | нить       |         | Р      |
-| `<device>.regulation.demand.setpoint`        | Рассчитанная нагрузка                                                                               | число      | %       | Р      |
-| `<device>.regulation.demand.state`           | Ограничение нагрузки: состояние                                                                     | нить       |         | Р      |
-| `<device>.regulation.demand.stateJson`       | Внутреннее состояние (сохраняется при перезапуске)                                                  | нить       |         | Р      |
-| `<device>.regulation.demand.strategy`        | Стратегия                                                                                           | нить       |         | Р      |
-| `<device>.regulation.demand.wouldSend`       | Последняя команда (или та, что была бы отправлена в пробном режиме)                                 | нить       |         | Р      |
-| `<device>.regulation.historyJson`            | Ограничение нагрузки за последние 24 часа                                                           | нить       |         | Р      |
-| `<device>.regulation.humidity.active`        | Контроль влажности активен                                                                          | логический |         | RW     |
-| `<device>.regulation.humidity.dewPoint`      | Точка росы                                                                                          | число      | °С      | Р      |
-| `<device>.regulation.humidity.intervention`  | Вмешательство по влажности выполняется                                                              | логический |         | Р      |
-| `<device>.regulation.humidity.margin`        | Разница с точкой росы                                                                               | число      | К       | Р      |
-| `<device>.regulation.humidity.reason`        | Причина                                                                                             | нить       |         | Р      |
-| `<device>.regulation.lastCommand`            | Последняя команда (или та, что была бы отправлена в пробном режиме)                                 | нить       |         | Р      |
-| `<device>.regulation.manual.locked`          | Ручное переопределение (автоматика ждёт)                                                            | логический |         | Р      |
-| `<device>.regulation.manual.resume`          | Возобновить автоматику сейчас                                                                       | логический |         | RW     |
-| `<device>.regulation.manual.until`           | Автоматика ждёт до                                                                                  | число      |         | Р      |
-| `<device>.regulation.mode`                   | Кто управляет                                                                                       | нить       |         | Р      |
-| `<device>.regulation.reason`                 | Управление: причина (общая)                                                                         | нить       |         | Р      |
-| `<device>.regulation.schedule.absenceJson`   | Отсутствие                                                                                          | нить       |         | RW     |
-| `<device>.regulation.schedule.active`        | Недельное расписание активно                                                                        | логический |         | RW     |
-| `<device>.regulation.schedule.level`         | Текущий уровень температуры                                                                         | нить       |         | Р      |
-| `<device>.regulation.schedule.missing`       | Недельное расписание включено, но ещё не сохранено ни одного                                        | логический |         | Р      |
-| `<device>.regulation.schedule.next`          | Время следующего переключения                                                                       | число      |         | Р      |
-| `<device>.regulation.schedule.nextLevel`     | Следующий уровень температуры                                                                       | нить       |         | Р      |
-| `<device>.regulation.schedule.weekJson`      | Недельное расписание                                                                                | нить       |         | RW     |
-| `<device>.regulation.sensors.correction`     | Коррекция уставки блока по датчику                                                                  | число      | К       | Р      |
-| `<device>.regulation.sensors.humidity`       | Используемая влажность                                                                              | число      | %       | Р      |
-| `<device>.regulation.sensors.humidityKind`   | Датчик влажности: тип источника                                                                     | нить       |         | Р      |
-| `<device>.regulation.sensors.humiditySource` | Датчик влажности                                                                                    | нить       |         | Р      |
-| `<device>.regulation.sensors.humidityStatus` | Состояние датчика влажности                                                                         | нить       |         | Р      |
-| `<device>.regulation.sensors.note`           | Датчики: примечание об отсутствующем значении                                                       | нить       |         | Р      |
-| `<device>.regulation.sensors.outside`        | Используемая наружная температура                                                                   | число      | °С      | Р      |
-| `<device>.regulation.sensors.outsideKind`    | Датчик наружной температуры: тип источника                                                          | нить       |         | Р      |
-| `<device>.regulation.sensors.outsideSource`  | Датчик наружной температуры                                                                         | нить       |         | Р      |
-| `<device>.regulation.sensors.outsideStatus`  | Состояние датчика наружной температуры                                                              | нить       |         | Р      |
-| `<device>.regulation.sensors.room`           | Используемая температура в помещении                                                                | число      | °С      | Р      |
-| `<device>.regulation.sensors.roomKind`       | Датчик температуры в помещении: тип источника                                                       | нить       |         | Р      |
-| `<device>.regulation.sensors.roomSource`     | Датчик температуры в помещении                                                                      | нить       |         | Р      |
-| `<device>.regulation.sensors.roomStatus`     | Состояние датчика температуры в помещении                                                           | нить       |         | Р      |
-| `<device>.regulation.sensors.target`         | Целевое значение по датчику в помещении                                                             | число      | °С      | Р      |
-| `<device>.regulation.state`                  | Управление: состояние (общее)                                                                       | нить       |         | Р      |
-| `<device>.regulation.surplus.active`         | Режим избытка солнечной энергии активен (выкл. = приостановлен)                                     | логический |         | RW     |
-| `<device>.regulation.surplus.availableW`     | Доступный избыток (сглаженный)                                                                      | число      | В       | Р      |
-| `<device>.regulation.surplus.balancingDue`   | Требуется балансировка батареи                                                                      | логический |         | Р      |
-| `<device>.regulation.surplus.budgetW`        | Разрешённая мощность (бюджет)                                                                       | число      | В       | Р      |
-| `<device>.regulation.surplus.direction`      | Направление                                                                                         | нить       |         | Р      |
-| `<device>.regulation.surplus.energyToday`    | Энергия за сегодня                                                                                  | число      | кВтч    | Р      |
-| `<device>.regulation.surplus.lastFull`       | Последняя полная зарядка                                                                            | число      |         | Р      |
-| `<device>.regulation.surplus.powerOff`       | Выключить при мощности                                                                              | число      | В       | RW     |
-| `<device>.regulation.surplus.powerOn`        | Включить при мощности                                                                               | число      | В       | RW     |
-| `<device>.regulation.surplus.reason`         | Причина                                                                                             | нить       |         | Р      |
-| `<device>.regulation.surplus.runtimeToday`   | Время работы за сегодня                                                                             | число      | мин     | Р      |
-| `<device>.regulation.surplus.soc`            | Используемый SoC батареи                                                                            | число      | %       | Р      |
-| `<device>.regulation.surplus.socLock`        | Батарея: жёсткая блокировка ниже                                                                    | число      | %       | RW     |
-| `<device>.regulation.surplus.socRelease`     | Батарея: снятие блокировки при                                                                      | число      | %       | RW     |
-| `<device>.regulation.surplus.socStart`       | Батарея: запуск выше                                                                                | число      | %       | RW     |
-| `<device>.regulation.surplus.socStop`        | Батарея: остановка ниже                                                                             | число      | %       | RW     |
-| `<device>.regulation.surplus.startsToday`    | Запусков за сегодня                                                                                 | число      |         | Р      |
-| `<device>.regulation.surplus.state`          | Состояние избытка солнечной энергии                                                                 | нить       |         | Р      |
-| `<device>.regulation.surplus.targetShift`    | Сдвиг уставки                                                                                       | число      | К       | Р      |
-| `<device>.regulation.surplus.waitingFor`     | Избыток солнечной энергии ждёт                                                                      | нить       |         | Р      |
-| `<device>.regulation.target.down`            | Целевая температура на один шаг холоднее                                                            | логический |         | RW     |
-| `<device>.regulation.target.up`              | Целевая температура на один шаг теплее                                                              | логический |         | RW     |
+| Точка данных                                     | Значение                                                                                            | Тип        | Единица | Доступ |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------- | ---------- | ------- | ------ |
+| `<device>.regulation.demand.active`              | Управление нагрузкой активно                                                                        | логический |         | RW     |
+| `<device>.regulation.demand.capableReason`       | Возможность управления нагрузкой: причина                                                           | нить       |         | Р      |
+| `<device>.regulation.demand.commandsPerHour`     | Команды за последний час                                                                            | число      |         | Р      |
+| `<device>.regulation.demand.curveJson`           | Кривая и ограничения этого устройства                                                               | нить       |         | Р      |
+| `<device>.regulation.demand.dryRun`              | Действует пробный режим (только расчёт, никогда не отправляется) - задаётся в настройках экземпляра | логический |         | Р      |
+| `<device>.regulation.demand.outsideMean`         | Наружная температура (среднее за 30 мин)                                                            | число      | °С      | Р      |
+| `<device>.regulation.demand.rawValue`            | Исходное значение до ограничений                                                                    | число      | %       | Р      |
+| `<device>.regulation.demand.reason`              | Ограничение нагрузки: причина                                                                       | нить       |         | Р      |
+| `<device>.regulation.demand.setpoint`            | Рассчитанная нагрузка                                                                               | число      | %       | Р      |
+| `<device>.regulation.demand.state`               | Ограничение нагрузки: состояние                                                                     | нить       |         | Р      |
+| `<device>.regulation.demand.stateJson`           | Внутреннее состояние (сохраняется при перезапуске)                                                  | нить       |         | Р      |
+| `<device>.regulation.demand.strategy`            | Стратегия                                                                                           | нить       |         | Р      |
+| `<device>.regulation.demand.wouldSend`           | Последняя команда (или та, что была бы отправлена в пробном режиме)                                 | нить       |         | Р      |
+| `<device>.regulation.historyJson`                | Ограничение нагрузки за последние 24 часа                                                           | нить       |         | Р      |
+| `<device>.regulation.humidity.active`            | Контроль влажности активен                                                                          | логический |         | RW     |
+| `<device>.regulation.humidity.dewPoint`          | Точка росы                                                                                          | число      | °С      | Р      |
+| `<device>.regulation.humidity.intervention`      | Вмешательство по влажности выполняется                                                              | логический |         | Р      |
+| `<device>.regulation.humidity.margin`            | Разница с точкой росы                                                                               | число      | К       | Р      |
+| `<device>.regulation.humidity.reason`            | Причина                                                                                             | нить       |         | Р      |
+| `<device>.regulation.lastCommand`                | Последняя команда (или та, что была бы отправлена в пробном режиме)                                 | нить       |         | Р      |
+| `<device>.regulation.manual.locked`              | Ручное переопределение (автоматика ждёт)                                                            | логический |         | Р      |
+| `<device>.regulation.manual.resume`              | Возобновить автоматику сейчас                                                                       | логический |         | RW     |
+| `<device>.regulation.manual.until`               | Автоматика ждёт до                                                                                  | число      |         | Р      |
+| `<device>.regulation.mode`                       | Кто управляет                                                                                       | нить       |         | Р      |
+| `<device>.regulation.reason`                     | Управление: причина (общая)                                                                         | нить       |         | Р      |
+| `<device>.regulation.schedule.absenceJson`       | Отсутствие                                                                                          | нить       |         | RW     |
+| `<device>.regulation.schedule.active`            | Недельное расписание активно                                                                        | логический |         | RW     |
+| `<device>.regulation.schedule.level`             | Текущий уровень температуры                                                                         | нить       |         | Р      |
+| `<device>.regulation.schedule.missing`           | Недельное расписание включено, но ещё не сохранено ни одного                                        | логический |         | Р      |
+| `<device>.regulation.schedule.next`              | Время следующего переключения                                                                       | число      |         | Р      |
+| `<device>.regulation.schedule.nextLevel`         | Следующий уровень температуры                                                                       | нить       |         | Р      |
+| `<device>.regulation.schedule.weekJson`          | Недельное расписание                                                                                | нить       |         | RW     |
+| `<device>.regulation.sensors.correction`         | Коррекция уставки блока по датчику                                                                  | число      | К       | Р      |
+| `<device>.regulation.sensors.correctionInterval` | Корректировка через каждые … минут (применяется сразу)                                              | число      | мин     | RW     |
+| `<device>.regulation.sensors.correctionStatus`   | Коррекция датчика: что происходит и что будет дальше                                                | нить       |         | Р      |
+| `<device>.regulation.sensors.humidity`           | Используемая влажность                                                                              | число      | %       | Р      |
+| `<device>.regulation.sensors.humidityKind`       | Датчик влажности: тип источника                                                                     | нить       |         | Р      |
+| `<device>.regulation.sensors.humiditySource`     | Датчик влажности                                                                                    | нить       |         | Р      |
+| `<device>.regulation.sensors.humidityStatus`     | Состояние датчика влажности                                                                         | нить       |         | Р      |
+| `<device>.regulation.sensors.note`               | Датчики: примечание об отсутствующем значении                                                       | нить       |         | Р      |
+| `<device>.regulation.sensors.outside`            | Используемая наружная температура                                                                   | число      | °С      | Р      |
+| `<device>.regulation.sensors.outsideKind`        | Датчик наружной температуры: тип источника                                                          | нить       |         | Р      |
+| `<device>.regulation.sensors.outsideSource`      | Датчик наружной температуры                                                                         | нить       |         | Р      |
+| `<device>.regulation.sensors.outsideStatus`      | Состояние датчика наружной температуры                                                              | нить       |         | Р      |
+| `<device>.regulation.sensors.room`               | Используемая температура в помещении                                                                | число      | °С      | Р      |
+| `<device>.regulation.sensors.roomKind`           | Датчик температуры в помещении: тип источника                                                       | нить       |         | Р      |
+| `<device>.regulation.sensors.roomSource`         | Датчик температуры в помещении                                                                      | нить       |         | Р      |
+| `<device>.regulation.sensors.roomStatus`         | Состояние датчика температуры в помещении                                                           | нить       |         | Р      |
+| `<device>.regulation.sensors.target`             | Целевое значение по датчику в помещении                                                             | число      | °С      | Р      |
+| `<device>.regulation.state`                      | Управление: состояние (общее)                                                                       | нить       |         | Р      |
+| `<device>.regulation.surplus.active`             | Режим избытка солнечной энергии активен (выкл. = приостановлен)                                     | логический |         | RW     |
+| `<device>.regulation.surplus.availableW`         | Доступный избыток (сглаженный)                                                                      | число      | В       | Р      |
+| `<device>.regulation.surplus.balancingDue`       | Требуется балансировка батареи                                                                      | логический |         | Р      |
+| `<device>.regulation.surplus.budgetW`            | Разрешённая мощность (бюджет)                                                                       | число      | В       | Р      |
+| `<device>.regulation.surplus.direction`          | Направление                                                                                         | нить       |         | Р      |
+| `<device>.regulation.surplus.energyToday`        | Энергия за сегодня                                                                                  | число      | кВтч    | Р      |
+| `<device>.regulation.surplus.lastFull`           | Последняя полная зарядка                                                                            | число      |         | Р      |
+| `<device>.regulation.surplus.powerOff`           | Выключить при мощности                                                                              | число      | В       | RW     |
+| `<device>.regulation.surplus.powerOn`            | Включить при мощности                                                                               | число      | В       | RW     |
+| `<device>.regulation.surplus.reason`             | Причина                                                                                             | нить       |         | Р      |
+| `<device>.regulation.surplus.runtimeToday`       | Время работы за сегодня                                                                             | число      | мин     | Р      |
+| `<device>.regulation.surplus.soc`                | Используемый SoC батареи                                                                            | число      | %       | Р      |
+| `<device>.regulation.surplus.socLock`            | Батарея: жёсткая блокировка ниже                                                                    | число      | %       | RW     |
+| `<device>.regulation.surplus.socRelease`         | Батарея: снятие блокировки при                                                                      | число      | %       | RW     |
+| `<device>.regulation.surplus.socStart`           | Батарея: запуск выше                                                                                | число      | %       | RW     |
+| `<device>.regulation.surplus.socStop`            | Батарея: остановка ниже                                                                             | число      | %       | RW     |
+| `<device>.regulation.surplus.startsToday`        | Запусков за сегодня                                                                                 | число      |         | Р      |
+| `<device>.regulation.surplus.state`              | Состояние избытка солнечной энергии                                                                 | нить       |         | Р      |
+| `<device>.regulation.surplus.targetShift`        | Сдвиг уставки                                                                                       | число      | К       | Р      |
+| `<device>.regulation.surplus.waitingFor`         | Избыток солнечной энергии ждёт                                                                      | нить       |         | Р      |
+| `<device>.regulation.target.down`                | Целевая температура на один шаг холоднее                                                            | логический |         | RW     |
+| `<device>.regulation.target.up`                  | Целевая температура на один шаг теплее                                                              | логический |         | RW     |
 
 ## Наружные блоки (`outdoorUnits`)
 

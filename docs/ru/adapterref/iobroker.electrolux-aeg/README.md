@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.electrolux-aeg/README.md
 title: ioBroker.electrolux-aeg
-hash: xHeGu1s8aEJ/9B40c9skuD2TvjYazBxgOqpVCB3JkJs=
+hash: JHz9M6xTbLfOeVBLj7XUpbIkpekzAjOBiQuK/B3VvMo=
 ---
 ![Логотип](../../../en/adapterref/iobroker.electrolux-aeg/admin/electrolux-aeg.png)
 
@@ -43,7 +43,7 @@ electrolux-aeg.0.XXXX.remote
 
 electrolux-aeg.0.XXXX.control
 
-Каждая доступная для записи возможность, которую сообщает прибор, становится состоянием в этом канале: выпадающие списки для возможностей с фиксированным набором значений, переключатели для возможностей ВКЛ/ВЫКЛ, числа с допустимым диапазоном и кнопки для одноразовых команд. Возможности, вложенные в контейнер, называются `container_capability`, например `userSelections_analogTemperature`. Пределы температуры духовки зависят от выбранной программы. Запись состояния отправляет изменение на прибор, а значение возвращается с прибора при следующем обновлении.
+Каждая доступная для записи возможность, которую сообщает прибор, становится состоянием в этом канале: выпадающие списки для возможностей с фиксированным набором значений, переключатели для возможностей ВКЛ/ВЫКЛ, числа с допустимым диапазоном и кнопки для команд, которые только записываются. Возможности, вложенные в контейнер, называются `container_capability`, например `userSelections_analogTemperature`. Пределы температуры духовки и доступные значения, например температуры и скорости отжима стиральной машины, зависят от выбранной программы. `startTime` и `stopTime` указываются в секундах и остаются пустыми, пока ничего не задано; чтобы сбросить их, запишите `-1` или пустое значение (`null`). Запись состояния отправляет изменение на прибор, а значение затем возвращается от прибора при следующем обновлении.
 
 Большинство бытовых приборов принимают только команды, в том числе `remote.START` После того, как функция дистанционного запуска была активирована на самом устройстве, адаптер не может её включить; он регистрирует предупреждение, когда устройство сообщает, что дистанционное управление выключено.
 
@@ -74,11 +74,18 @@ electrolux-aeg.0.XXXX.events
 Начиная с admin 8.4.0, страница **Health** в admin также показывает то, что известно только этому адаптеру: настройки, с которыми он не может запуститься, вход в систему, который облако отклонило, или сессию, которую облако больше не принимает (для каждого случая указано, что делать), а также все приборы, которые облако сообщает как отключенные. Проблема исчезает из списка, как только она устранена.
 
 ## Changelog
-### **WORK IN PROGRESS**
+
+### 1.2.0 (2026-12-27)
 - Fixed `status.finishTime` for a delayed start: it now includes the wait instead of only the duration of the program.
 - Double ovens now have start and stop buttons as well as `running`, `finishTime` and `cycleFinished` for each cavity. The ice maker of a fridge can be switched on and off.
 - Target temperatures in Fahrenheit now have the unit °F instead of °C.
 - The minimum, maximum and step of an oven temperature now follow the selected program.
+- Fixed the settings of washing machines and other appliances that describe them as a path, for example `control.userSelections_analogTemperature`: they are now sent in the form the cloud expects, together with the selected program, and show the value the appliance reports.
+- `control.startTime` and `control.stopTime` can now be set to a number of seconds. They only offered the value for "not set" before; write `-1` or `null` to clear them.
+- Values and commands an appliance marks as disabled are no longer offered. Their buttons, and settings that could not be sent, are removed on the first start.
+- The values on offer, for example temperatures and spin speeds, now follow the selected program.
+- The adapter now asks the cloud once more shortly after a program should have ended, so `status.cycleFinished` no longer waits for the next update when the cloud does not report the end.
+- The live connection is now checked every five minutes and replaced when it no longer answers.
 
 ### 1.1.0 (2026-12-21)
 - The page **Health** of admin 8.4.0 and later now shows settings the adapter cannot start with, a failed login or a session the cloud no longer accepts, and appliances that are not connected to the cloud.
@@ -111,10 +118,6 @@ electrolux-aeg.0.XXXX.events
 - Redact WebSocket debug logs instead of logging the raw payload.
 - Await the logout request during unload and give it a shorter timeout than regular requests.
 - Update axios to 1.19.0.
-
-### 0.0.13 (2026-07-04)
-
-- Trim old `common.news` entries for repository review.
 
 Older changes are documented in CHANGELOG_OLD.md.
 

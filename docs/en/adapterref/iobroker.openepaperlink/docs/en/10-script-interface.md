@@ -188,9 +188,9 @@ The list is the same as the answer of `help`. `preview` was in older versions of
 | `getChartData` | `{layout, params?}` | no | history data for the editor preview |
 | `renderPreview` | `{layout, mac?, size?, params?}` | no | preview of the editor |
 | `previewSetup` | `{layout, mac?, size?, params?}` | no | render setup of the editor preview |
-| `getFonts` | - | no | fonts on the APs and bundled fonts |
+| `getFonts` | - | no | fonts on the APs and bundled fonts, with a comparison of all APs and the layouts per font (`overview`) |
 | `getFont` | `{name, ap?}` | no | read a font file |
-| `getSymbols` | - | no | list of symbols |
+| `getSymbols` | - | no | list of symbols with groups (`groups`) and search terms (`terms`) |
 | `planFontUpload` | `{name}` | no | plan a font upload to the APs |
 | `uploadFont` | `{name, token}` | yes | upload a font to the APs, with confirmation |
 | `uploadImage` | `{name, data}` | yes | store a picture in the adapter |

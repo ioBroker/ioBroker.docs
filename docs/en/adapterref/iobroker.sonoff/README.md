@@ -227,6 +227,20 @@ The device card shows the connection and the Wi-Fi signal (`Wifi_Signal` in dBm)
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### 5.5.4 (2026-12-27)
+* (@Schimi1983) Improved the login check of the built-in MQTT server and the handling of unexpected packets
+* (@Schimi1983) Fixed: a device with a wrong user or password gets the return code 4
+
+### 5.5.3 (2026-12-27)
+* (@Schimi1983) Fixed: a failed write or a value name with a dot at the end (e.g. `Zaehler Nr.` of a smart meter) stopped the processing of the values of all devices or the adapter
+* (@Schimi1983) Fixed: a relay of a device with several relays (`POWER1`, `POWER2`, ...) jumped back to its older states for a moment if it was switched several times in quick succession, in rare cases a value was not stored or a button press was stored twice
+
+### 5.5.2 (2026-12-27)
+* (@GermanBluefox) A state stays visible without expert mode if `common.expert` is set to `false` in its object, e.g. for `Backlog` (#670)
+
+### 5.5.1 (2026-12-27)
+* (@GermanBluefox) Only rarely used states (e.g. `Heap`, `LoadAvg`, `Wifi_BSSId`, `INFO.SDK`, `Backlog`) are hidden without expert mode. All others, like every relay, sensor and energy value, `alive`, `INFO.IPAddress` or `info.connection`, are visible again, also in existing installations (#670)
+
 ### 5.5.0 (2026-12-19)
 * (@GermanBluefox) Decimal `Color` values (OpenBeken, Tasmota SetOption17) are accepted; `Hue`/`Saturation` are sent as `HSBColor1`/`HSBColor2` and do not change the brightness anymore (#649)
 * (@GermanBluefox) Fixed OpenBeken: writing led_* states now sends cmnd/<device>/led_xxx instead of setting channel 0 (#648)
@@ -235,25 +249,6 @@ The device card shows the connection and the Wi-Fi signal (`Wifi_Signal` in dBm)
 * (@GermanBluefox) Every state the type-detector does not use for a device (e.g. `alive`, `Backlog`, `Wifi_SSId`, `INFO.*`, `info.connection`) gets `common.expert`, so admin shows it only in expert mode. The states of existing installations are updated at start, new and changed ones as they come
 * (@GermanBluefox) Added state `unreach` to every device, the inverse of `alive`, so that visualizations and voice assistants show when a device is not reachable
 * (@GermanBluefox) Bridge mode: devices are no longer renamed by hostname after restart or by stat/RESULT (#653)
-
-### 5.4.0 (2026-11-10)
-* (@GermanBluefox) The built-in MQTT server supports encrypted connections (MQTTS) with the certificates of ioBroker, new option "Secure (MQTTS)". The search for devices enables TLS on the devices then (#529)
-
-### 5.3.0 (2026-11-10)
-* (@GermanBluefox) Presses of remote controls (`tele/<topic>/SWITCH`, e.g. eWeLink R5 with the Berry script Tasmota-eWeLinkRemote) are stored, new option "For tele/SWITCH" (#515)
-* (@GermanBluefox) New option "Additional topics": values of own topics like `stat/<topic>/PIR1` are stored, also with wildcards (`PIR*`) (#281)
-* (@GermanBluefox) Every device has the state `Backlog` to send any Tasmota command, e.g. `POWER1 TOGGLE` (#277)
-
-### 5.2.2 (2026-11-10)
-* (@patricknitsch) The firmware update dialog of the device manager recognizes the new version also with "Create object tree" ("INFO.Info1.Version"), before it waited till the timeout
-* (@patricknitsch) The firmware update from the device manager clears the "Upgrade" command afterwards, so a restart of the external broker (e.g. the ioBroker MQTT adapter) does not start the update again
-* (@patricknitsch) Bridge mode: "INFO.Version" and the IP address are requested again after a device restarted (e.g. after a firmware update)
-* (@GermanBluefox) A device with a wrong MQTT password is reported only once per hour instead of on every connection attempt, the other attempts are logged as debug (#548)
-* (@GermanBluefox) Control characters (e.g. 0x00) of a corrupted payload are escaped in the warning "cannot parse data", so they do not corrupt the log file (#586)
-* (@GermanBluefox) The timers use the adapter functions, so they are cleared when the adapter stops
-
-### 5.2.1 (2026-10-23)
-* (@GermanBluefox) Firmware with other texts for ON/OFF (e.g. "AN"/"AUS" of a German build) is supported: the texts of every device are requested and recognized automatically
 
 Older changes can be found in CHANGELOG_OLD.md
 

@@ -47,12 +47,25 @@ inzwischen anders gespeichert, speichert der Editor nicht und meldet die Version
 | Wert | Wert eines Datenpunkts mit Nachkommastellen, Faktor, Präfix, Einheit, Ersatztext; Datum und Uhrzeit mit Datumsformat |
 | Kasten | Rechteck mit Füllung, Rand und Eckenradius |
 | Linie, Kreis, Polygon | Formen |
-| Symbol | Symbol aus Material Design Icons oder Weather Icons |
+| Symbol | Symbol aus Material Design Icons oder Weather Icons, siehe [Symbolauswahl](#symbolauswahl) |
 | Trend | Pfeil nach Vergleich mit dem Vorwert oder dem Verlauf |
 | Füllstand | Balken zwischen Minimum und Maximum |
 | Bild | PNG oder JPEG aus der Dateiablage (siehe [Bilder](/#/docs/adapterref/iobroker.openepaperlink/06-images.md)) |
 | KI-Bild | Bild von einem KI-Dienst (siehe [KI-Bild](/#/docs/adapterref/iobroker.openepaperlink/07-ai-picture.md)) |
 | Kurve | Verlauf eines oder mehrerer Datenpunkte aus `history`, `influxdb` oder `sql` |
+
+### Symbolauswahl
+
+![Dialog "Symbol wählen" mit der Gruppe "Tiere"](../../docs/images/de/symbol-picker.png)
+
+Ein Klick auf das Symbol in den Eigenschaften öffnet die Auswahl: 746 Material Design Icons (seit 0.10.0, vorher 173) und
+die Weather Icons, geordnet nach Gruppen wie Haus und Räume, Haushalt und Müll oder Tiere. Die Suche findet deutsche und
+englische Wörter ("Katze" und "cat" zeigen dasselbe Symbol, "Müll" geht auch als "muell").
+
+Welche Symbolschrift nötig ist, bestimmt der Adapter selbst und zeigt sie unter dem Symbol. Ein Symbol und seine Varianten
+teilen sich eine Schrift: Mit Varianten sind deshalb nur Symbole derselben Art (Material Design Icons oder Weather Icons)
+wählbar. Kommt der Name eines Symbols aus einem Parameter, legst du die Symbolschrift selbst fest: Sie bestimmt, welche
+Namen der Parameter haben darf.
 
 ### Datenpunkte binden
 
@@ -134,9 +147,11 @@ Nach einer Bildübertragung vergleicht der Adapter die Vorschau des AP mit seine
   unter **Pixelschriften**. Ab Firmware 3.01 gehen sie als JSON: Der Adapter erzeugt je Größe (10 bis 40 px) eine
   VLW-Datei und lädt sie nach Rückfrage hoch. Fehlen diese Dateien auf einem AP des Etiketts, geht das Layout als Bild.
   Größere Pixelschriften (bis 80 px) gehen immer als Bild; unter 10 px zeichnet die TrueType-Schrift.
-- **Symbolschriften:** Symbole brauchen für den JSON-Weg ihre Symbolschrift auf dem AP: `oepl-mdi.ttf` und `oepl-mdi-2.ttf`
-  (Material Design Icons, die zweite seit 0.7.0) oder `weathericons.ttf` (Weather Icons) (Hochladen im Editor oder unter **Schriften und Platz**). Ohne sie zeichnet der Adapter einfache Symbole als Formen
-  oder das Layout geht als Bild.
+- **Symbolschriften:** Symbole brauchen für den JSON-Weg ihre Symbolschrift auf dem AP: `oepl-mdi.ttf`,
+  `oepl-mdi-2.ttf` und `oepl-mdi-3.ttf` (Material Design Icons) oder `weathericons.ttf` (Weather Icons). Die dritte (seit
+  0.10.0, 103 kB) enthält alle Symbole der ersten beiden und 573 weitere; nötig ist sie nur für Layouts mit den neuen
+  Symbolen. Hochladen im Editor oder unter **Schriften und Platz**. Ohne die Schrift zeichnet der Adapter einfache Symbole
+  als Formen oder das Layout geht als Bild.
 - Der Textsatz folgt der Firmware des zeichnenden AP (TinyTTF ab Firmware 2.95), in der Vorschau und auf beiden Wegen.
 
 ## Parameter und Vorlagen

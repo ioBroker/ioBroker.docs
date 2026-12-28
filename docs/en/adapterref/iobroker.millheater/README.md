@@ -288,7 +288,7 @@ The source selectors, external state IDs and reset button are writable. Measured
 | --- | --- | --- | :---: | :---: |
 | `power_source` | `mill`, `external` or `none`; selects the effective power source | | ✓ | ✓ |
 | `power_source_id` | External power state ID; used only when `power_source=external` | | ✓ | ✓ |
-| `power_max_age` | Maximum age in minutes of a positive external power value used for energy calculation; `0` disables the limit (max. 1440 min) | min | ✓ | |
+| `power_max_age` | Maximum age in minutes of a positive external power value used for energy calculation; `0` disables the limit (max. 1440 min) | min | ✓ | ✓ |
 | `power` | Effective power from the selected source; retains its last numeric value on errors | W | ✓ | |
 | `power_status` | `ok`, `waiting`, `inactive`, `not_configured`, `missing`, `unavailable` or `invalid` | | ✓ | |
 | `energy_source` | `power`, `external` or `none`; selects how total energy is counted | | ✓ | ✓ |
@@ -365,7 +365,7 @@ These settings control the heater's open-window detection. Its current status is
 | `drop_temperature_threshold` | Temperature drop required to detect an open window | °C | ✓ | ✓ |
 | `drop_time_range` | Period in which the temperature drop is evaluated | seconds | ✓ | ✓ |
 | `enabled` | Enable or disable open-window detection | | ✓ | ✓ |
-| `increase_temperature_threshold` | Temperature increase used by the detection function | °C | ✓ | ✓ |
+| `increase_temperature_threshold` | Time range when an increase of temperature will be expected | seconds | ✓ | ✓ |
 | `increase_time_range` | Period in which the temperature increase is evaluated | seconds | ✓ | ✓ |
 | `max_time` | Maximum duration of an open-window detection event | seconds | ✓ | ✓ |
 

@@ -1,14 +1,14 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.deconz/README.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.deconz/README.md"},"en/adapterref/iobroker.deconz/SPONSORS.MD":{"title":{"en":"Sponsors"},"content":"en/adapterref/iobroker.deconz/SPONSORS.MD"}}}
+chapters: {"pages":{"en/adapterref/iobroker.deconz/README.md":{"title":{"en":"ioBroker deCONZ dresden-elektronik Adapter"},"content":"en/adapterref/iobroker.deconz/README.md"},"en/adapterref/iobroker.deconz/SPONSORS.MD":{"title":{"en":"Sponsors"},"content":"en/adapterref/iobroker.deconz/SPONSORS.MD"}}}
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.deconz/README.md
-title: kein Titel
-hash: dk8nfr03bHEvD67v5ml7TLesln3fWWWfPiZDdB+rOH0=
+title: ioBroker deCONZ dresden-elektronik Adapter
+hash: HnW/ksOTfhWn9MfPMW9zAhb2uVA12CK6XoB4FmTbRq4=
 ---
 ![Logo](../../../en/adapterref/iobroker.deconz/admin/deconz.png)
 
-![Anzahl der Installationen](http://iobroker.live/badges/deconz-stable.svg)
+![Anzahl der Installationen](https://iobroker.live/badges/deconz-stable.svg)
 ![NPM-Version](https://nodei.co/npm/iobroker.deconz.png?downloads=true)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.deconz.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/deconz/svg-badge.svg)
@@ -53,6 +53,23 @@ Beispiele:
 ## Changelog
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22 now
+- (Skeletor-ai) Fix #544: `lastupdated` is local time with its real UTC offset (e.g. `2026-11-09T19:37:06.992+01:00`) instead of local time with a `Z` suffix; the offset of the timestamp itself is used (DST aware)
+- (Skeletor-ai) Fix #526: object values (e.g. `gradient` of Hue gradient light strips) are stored as JSON string instead of logging a type warning
+- (Skeletor-ai) #551: new state `unreachable` (role `indicator.maintenance.unreach`) next to every `reachable` state
+- (Skeletor-ai) Fix repository checker findings (object roles, translations, jsonConfig, README, CI on Windows, testing-action-check v2), use adapter timers
+- (Skeletor-ai) Updated dependencies (@iobroker/testing 6, adapter-core 3.5.0)
+### 1.7.13 (2026-11-03)
+* chore(deps-dev): bump follow-redirects from 1.16.0 to 1.16.2
+* chore(deps-dev): bump @types/node from 25.9.8 to 25.9.9
+
+### 1.7.12 (2026-10-03)
+* chore(deps-dev): bump @grpc/grpc-js from 1.14.3 to 1.14.5
+* chore(deps-dev): bump axios from 1.18.1 to 1.20.0
+* chore(deps-dev): bump @types/node from 25.9.5 to 25.9.8
+* chore(deps-dev): bump js-yaml from 4.3.1 to 4.3.2
+* chore(deps-dev): bump browserslist from 4.28.2 to 4.28.8
+* chore(deps-dev): bump @humanfs/node from 0.16.7 to 0.16.8
+
 ### 1.7.11 (2026-09-03)
 * chore(deps-dev): bump @alcalzone/release-script-plugin-license
 * chore(deps-dev): bump js-yaml from 4.3.0 to 4.3.1
@@ -413,6 +430,6 @@ Beispiele:
 * (Jey-Cee) first release
 
 ## License
-Apache-2.0
+Apache-2.0, see [LICENSE](https://github.com/Jey-Cee/ioBroker.deconz/blob/master/LICENSE)
 
 Copyright (c) 2017-2026 Jey Cee jey-cee@live.com

@@ -4,7 +4,7 @@ translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/adapterref/iobroker.openepaperlink/12-troubleshooting.md
 title: Troubleshooting
-hash: 0rz2qUKfTXvVekdeBQGhEr5oLxxBZOt3YCZsTiqyFKg=
+hash: mClgeKcQG7DZhBYGj+YcYc8rKqqyMKrF+XYZbxPAi5M=
 ---
 # Troubleshooting
 
@@ -115,12 +115,14 @@ When uploading (button **Upload image** or `uploadImage`):
 
 ## Writings
 
-| Message                                                                    | Meaning and remedy                                                                                                                   |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| "Font ... missing on at least one AP" / "Upload required"                  | The layout is sent as an image until the font is present on all APs. Upload it in the **AP settings** tab under **Fonts and space**. |
-| "Pixel font: sent as image, firmware of AP ... unknown or older than 3.01" | Pixel fonts are only sent as JSON from firmware 3.01 onwards. Update the firmware of the AP or accept the image.                     |
-| "Not enough free space"                                                    | There is no space on the AP for the font. Delete old files in the web interface of the AP.                                           |
-| `Font upload of <apPath> to AP <ap> failed: <message>`                     | The upload was aborted. Is the AP reachable? Try again.                                                                              |
+| Message                                                                          | Meaning and remedy                                                                                                                   |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| "Font ... missing on at least one AP" / "Upload required"                        | The layout is sent as an image until the font is present on all APs. Upload it in the **AP settings** tab under **Fonts and space**. |
+| "Pixel font: sent as image, firmware of AP ... unknown or older than 3.01"       | Pixel fonts are only sent as JSON from firmware 3.01 onwards. Update the firmware of the AP or accept the image.                     |
+| "To reconcile, all APs must be online and their font lists must have been read"  | The named AP is offline or has not yet reported its fonts. Switch the AP on, wait briefly, then reopen the settings.                 |
+| "There is a different file with this name on the AP, it will not be overwritten" | The adapter only replaces its own earlier versions. Delete the file in the AP's web interface, then upload the font again.           |
+| "Not enough free space"                                                          | There is no space on the AP for the font. Delete old files in the web interface of the AP.                                           |
+| `Font upload of <apPath> to AP <ap> failed: <message>`                           | The upload was aborted. Is the AP reachable? Try again.                                                                              |
 
 ## AI image
 

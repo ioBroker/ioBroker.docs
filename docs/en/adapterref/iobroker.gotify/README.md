@@ -21,6 +21,13 @@ Send push notifications from [ioBroker](https://iobroker.net/) to [Gotify](https
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Thomas Pohl) The token is no longer encrypted again on every start on systems with an old system secret
+- (Thomas Pohl) Notification-manager messages use the priority of their severity instead of always 4
+- (Thomas Pohl) A message only counts as sent if Gotify confirms it, and the token is not sent to other hosts by redirects
+- (Thomas Pohl) Numbers and booleans are accepted as message and title
+
 ### 0.7.0 (2026-12-19)
 
 - (Thomas Pohl) Blockly now sends the priority "minimum" (0) instead of falling back to the application default
@@ -148,7 +155,7 @@ in English, for AI agents (e.g. ioBroker.pi-agent) and script authors; `commands
 
 | State              | Description                                                                                                |
 | ------------------ | ---------------------------------------------------------------------------------------------------------- |
-| `info.connection`  | `true` if the Gotify server was reachable on startup or the last message was sent                          |
+| `info.connection`  | `true` if the Gotify server was reachable on startup or when the last message was sent                     |
 | `info.lastSuccess` | Timestamp of the last successfully sent message                                                            |
 | `info.lastError`   | Reason of the last failure, e.g. `HTTP 401` (wrong token) or `ECONNREFUSED`; empty after a successful send |
 

@@ -1,3 +1,6 @@
+---
+chapters: {"pages":{"en/adapterref/iobroker.espresense/README.md":{"title":{"en":"ioBroker.espresense"},"content":"en/adapterref/iobroker.espresense/README.md"},"en/adapterref/iobroker.espresense/docs/protocol-nlui-ble.md":{"title":{"en":"Protocol nlui-ble, version 1"},"content":"en/adapterref/iobroker.espresense/docs/protocol-nlui-ble.md"}}}
+---
 ![Logo](admin/espresense.png)
 # ioBroker.espresense
 
@@ -15,6 +18,9 @@
 This adapter connects ioBroker to [ESPresense](https://espresense.com). ESPresense is firmware for ESP32 boards
 ("nodes"): each node scans for Bluetooth Low Energy (BLE) devices such as phones, watches and beacons, estimates
 their distance from the signal strength (RSSI), and publishes the results via MQTT.
+
+**Hardware:** ordinary ESP32 boards are all you need, e.g. a plain ESP32 dev board for a few euros with the ESPresense
+firmware on it. Every board that ESPresense supports works. NSPanels are an optional extra kind of receiver, not a requirement.
 
 The adapter:
 
@@ -43,17 +49,20 @@ Bugs and feature requests: [GitHub issues](https://github.com/ticaki/ioBroker.es
 - [Calibration](#calibration)
 - [iPhones and other Apple devices](#iphones-and-other-apple-devices)
 - [NSPanels as receivers](#nspanels-as-receivers)
+- [Widget for vis and vis-2](#widget-for-vis-and-vis-2)
 - [States](#states)
 - [Troubleshooting / FAQ](#troubleshooting--faq)
 - [Background: learning](#background-learning)
+- [Protocol for receivers with their own firmware](#protocol-for-receivers-with-their-own-firmware)
 
 ## Requirements
 
 - Node.js >= 22.19, js-controller >= 6.0.11, admin >= 7.6.20
-- At least one ESP32 node running the [ESPresense firmware](https://espresense.com/firmware/) **v5 or newer** (tested with
+- At least one ordinary ESP32 board (a "node") running the [ESPresense firmware](https://espresense.com/firmware/) **v5 or newer** (tested with
   v5.0.1). Older nodes still report data, but settings, calibration and inputs/outputs follow the v5 API; the adapter logs
   a warning for nodes with an older firmware.
   One node is enough to start. To learn rooms or get a position you need at least 3 nodes, but not one in every room.
+  Everything in this adapter works with ESP32 nodes alone: rooms, presence, position, learning and the widget.
 - An MQTT broker: the one built into this adapter or an existing one (Mosquitto, the ioBroker MQTT adapter, ...).
 
 ## Setup
@@ -505,6 +514,13 @@ Then select the device in the tab *Setup*, step *Devices*.
 
 ## NSPanels as receivers
 
+This part is optional and only for those who have NSPanels anyway; the adapter does not need them. Its tab *NSPanels* is
+only shown when the adapter nspanel-lovelace-ui is installed, or when
+[receivers with their own firmware](#protocol-for-receivers-with-their-own-firmware) are switched on in the tab *Advanced*.
+
+The panels need a special Tasmota firmware with the BLE driver. If you want to use this, ask ticaki for it, e.g. in the
+[forum thread](https://forum.iobroker.net/topic/71189/test-adapter-espresense).
+
 NSPanels running a Tasmota image with the BLE driver (`nlui-ble`) can be used as receivers next to or instead of
 additional ESPresense nodes. Every panel becomes a room. The panels only deliver raw values; the adapter recognises the
 devices and calculates the distance, with the same device ids as the ESPresense nodes. This is a second, optional MQTT
@@ -541,13 +557,49 @@ log level *debug* shows for every device which id, distance and room was chosen 
 
 | State | Description |
 |---|---|
-| `info.panelConnection` | Connected to the MQTT broker of the panels |
-| `panels.epoch` | Number of the last configuration sent to the panels |
-| `panels.<mac>.name`, `room`, `ip`, `firmware` | Panel and its room |
-| `panels.<mac>.online`, `scanning` | Panel reports / BLE scanner is running |
-| `panels.<mac>.configConfirmed` | The panel uses the configuration of this adapter; `false` for minutes: another program controls it |
-| `panels.<mac>.scannerRequested` | The scanner was switched on by this adapter |
-| `panels.<mac>.lost` | BLE packets lost since the last report |
+| `info.scannerConnection` | Connected to the MQTT broker of the panels (`info.panelConnection` up to 2.1) |
+| `scanners.epoch` | Number of the last configuration sent to the panels |
+| `scanners.<mac>.name`, `room`, `ip`, `firmware` | Panel and its room |
+| `scanners.<mac>.online`, `scanning` | Panel reports / BLE scanner is running |
+| `scanners.<mac>.configConfirmed` | The panel uses the configuration of this adapter; `false` for minutes: another program controls it |
+| `scanners.<mac>.scannerRequested` | The scanner was switched on by this adapter |
+| `scanners.<mac>.lost` | BLE packets lost since the last report |
+
+Up to 2.1 these states were called `panels.*`. The adapter takes over what it needs and removes the old ones. Devices with
+their own firmware (see [the protocol](#protocol-for-receivers-with-their-own-firmware)) appear here as well.
+
+## Widget for vis and vis-2
+
+The widget *Device map* (widget set `espresense`) shows the map of the tab *Floorplan* in a view of vis or vis-2: the
+picture or the plan of home3d with the devices at their places. Receivers are not shown. The devices are those with an
+icon, i.e. the ones chosen in the settings, with the same icons, colours and names.
+
+![Two widgets in a view: with the choice of the floor, and fixed to one floor with furniture and dark colours](img/widget-map.png)
+
+*Left: the choice of the floor with the number of devices per floor. Right: a second widget fixed to one floor, only one
+device, with furniture and dark colours.*
+
+With a plan that has several floors one of them is shown; buttons above the map choose another one and tell how many
+devices are on each floor. A device whose floor is not known is shown on all of them.
+
+| Attribute | Meaning |
+| --- | --- |
+| Instance | number of the adapter instance, `0` for `espresense.0` |
+| Floor | name of the floor shown first; empty: the base floor of the plan |
+| Choose the floor | show the buttons for the floors. Without them the widget stays on the floor named above, e.g. one widget per floor |
+| Only these devices | names of the devices to show, comma separated; empty: all |
+| Names of the rooms / of the devices | labels in the map |
+| Furniture | outlines of the furniture of home3d |
+| Dark colours | for a dark background; the background itself is set with the CSS settings of the widget |
+
+![The widget in the editor of vis-2 with its attributes](img/widget-editor.png)
+
+*The widget in the editor of vis-2: widget set `espresense` in the palette, the attributes on the right. In vis 1 it looks
+the same.*
+
+The widget asks the adapter every 2 seconds while its view is visible, it does not need any states. The user of vis
+therefore needs the right to send messages (`sendTo`), which is the default. After installing or updating the adapter,
+vis and vis-2 are restarted to take over the widget; if it is missing, run `iobroker upload vis` or `iobroker upload vis-2`.
 
 ## States
 
@@ -558,7 +610,7 @@ replaced.
 
 | State | Type | Unit | Writable | Description |
 |---|---|---|---|---|
-| `presense` | boolean | | – | `true` while at least one node reports the device (within `max_distance_ioBroker` if set); reset to `false` after unseenTime. Role `indicator.reachable`, kept for compatibility — use `room` / `home` for new setups. |
+| `presense` | boolean | | – | `true` while at least one node reports the device (within `max_distance_ioBroker` if set); reset to `false` after unseenTime. Role `sensor.presence`, kept for compatibility — use `room` / `home` for new setups. |
 | `room` | string | | – | Nearest node (ESPresense node or NSPanel) by distance, its id below `rooms.*`, or `not_home`; as in 1.0, also with learned points. The room of the device is in `roomId`/`roomName` |
 | `roomId` | string | | – | Current [ioBroker room](#rooms-of-iobroker) (`enum.rooms.…`), `not_home`, or empty if the room has none. Recommended |
 | `roomName` | string | | – | Name of the current room in the language of the system; empty if `not_home`. Recommended |
@@ -659,6 +711,10 @@ a value sends it to **all** nodes. Node-local values (`positionsArray`, `max_dis
 `enroll`, `output`) have no global state. See also the *retained* option.
 
 ## Troubleshooting / FAQ
+
+**Does it work with ordinary ESP32 boards, or do I need NSPanels?**
+Ordinary ESP32 boards with the ESPresense firmware are the normal case and enough for everything. NSPanels are only an
+additional kind of receiver for those who own them.
 
 **All distances are too short (or too long).**
 The rssi@1m of the device does not match. Use `calibrate2m` (or set `settings.<id>.config.rssi_at_1m`). If distances
@@ -780,11 +836,38 @@ Typical gain in a simulation with walls, noise and changing posture (4 receivers
 room in 76 % instead of 49 % of the cases, position error (median) 1.5 m instead of 2.3 m. Real flats differ; *Check* and
 the final test show the values of yours.
 
+## Protocol for receivers with their own firmware
+
+**Needs a version of this adapter newer than 2.1.x.** Experimental: version 1 of the protocol may still change.
+
+ESPresense nodes recognise the devices themselves. This protocol is for the opposite case: a device that can only listen
+to Bluetooth Low Energy and has MQTT, e.g. a smart speaker or a display with a custom firmware. It delivers raw values,
+the adapter recognises the devices (also iPhones with changing addresses), filters, smooths and calculates the distance.
+No key ever goes to the device. The NSPanels with their Tasmota driver use the same protocol.
+
+- **Specification:** [docs/protocol-nlui-ble.md](/#/docs/adapterref/iobroker.espresense/docs/protocol-nlui-ble.md).
+  It stands for itself, with all fields, the behaviour expected of the device, test vectors and a checklist, so that a
+  firmware can be written from it alone, by a person or by an AI.
+- **Switching it on:** tab *Advanced* > *Receivers with their own firmware*. The devices connect to the same broker as the
+  ESPresense nodes. Their settings (scanner, rooms, device search) are in the tab *NSPanels*, their states below
+  `scanners.<mac>`. The scanner must be switched on there, else the adapter only listens.
+- If your firmware can identify the devices itself, you do not need this: publish in the format of ESPresense
+  (`espresense/devices/<device id>/<node>`), that works with every version.
+
 ## Changelog
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (ticaki) Receivers with their own firmware: any device that delivers raw BLE readings can be a receiver now, over the normal MQTT connection of the adapter. Switch it on in the tab *Advanced*; the protocol is described in `docs/protocol-nlui-ble.md`
+- (ticaki) The states of the NSPanels are called `scanners.*` and `info.scannerConnection` instead of `panels.*` and `info.panelConnection`; rooms and settings are taken over
+
+### 2.1.0 (2026-12-27)
+- (ticaki) New widget *Device map* for vis and vis-2: the map with the devices at their places, without receivers; with several floors the floor can be chosen
+- (ticaki) `presense` of the devices has the role `sensor.presence` instead of the deprecated `indicator.reachable`: a phone that left is away, not unreachable
+- (ticaki) The tab *NSPanels* is only shown when the adapter nspanel-lovelace-ui is installed (needs admin 8.4 or newer, older versions show it always). It now tells that the panels need a special Tasmota firmware and whom to ask for it
+
 ### 2.0.0 (2026-12-26)
 - (ticaki) **BREAKING** for scripts: the single values per receiver below `devices.<id>.<receiver>` (`distance`, `distanceConverted`, `rssi`, `rawRssi`, `rssiVar`, `var`, `int`) are only written every 10 minutes now. To get distances and signal levels on change again (at most every 4 seconds), choose *Current* under *Write the single values per receiver* in the tab *Advanced*. Room, position and presence do not depend on them
 - (ticaki) New tab *Setup*: leads step by step from the connection over the devices to learned rooms and a final test, on a phone or a computer. A map is optional: none, a picture or the plan of the adapter home3d (3D Home)
@@ -834,9 +917,6 @@ the final test show the values of yours.
 
 ### 0.6.1 (2025-02-06)
 * (ticaki) downgrade level to 8.0.1
-
-### 0.6.0 (2025-02-05)
-* (ticaki) Position determination with permitted massive deviation added.
 
 ## License
 MIT License

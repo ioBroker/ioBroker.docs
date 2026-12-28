@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.openepaperlink/docs/en/12-troubleshooting.md
 title: Fehlerbehebung
-hash: mPY9ehQ+3LB9Io2AEWepITR53k81y2X/RAO5WY0S9wg=
+hash: xGdC6YKXt8KQbPUAakyCCAgNHjXp146B5SCulMZOD7U=
 ---
 # Fehlerbehebung
 
@@ -112,12 +112,14 @@ Beim Hochladen (Schaltfläche **Bild hochladen** oder `uploadImage`):
 
 ## Schriftarten
 
-| Nachricht                                                                          | Bedeutung und Abhilfe                                                                                                                                         |
-| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| "Schrift ... fehlt auf mindestens einem AP" / "Upload nötig"                       | Das Layout wird als Bild übertragen, bis die Schrift auf allen APs liegt. Laden Sie sie im Reiter **AP-Einstellungen** unter **Schriften und Speicher** hoch. |
-| "Pixelschrift: als Bild gezeichnet, Firmware von AP ... unbekannt oder unter 3.01" | Pixelschriften werden erst ab Firmware 3.01 als JSON übertragen. Aktualisieren Sie die Firmware des APs oder akzeptieren Sie die Bilddarstellung.             |
-| "Nicht genug freier Speicher"                                                      | Auf dem AP ist kein Platz für die Schrift. Löschen Sie alte Dateien in der Weboberfläche des APs.                                                             |
-| `Font upload of <apPath> to AP <ap> failed: <message>`                             | Der Upload ist abgebrochen. Ist der AP erreichbar? Versuchen Sie es erneut.                                                                                   |
+| Nachricht                                                                                      | Bedeutung und Abhilfe                                                                                                                                          |
+| ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "Schrift ... fehlt auf mindestens einem AP" / "Upload nötig"                                   | Das Layout wird als Bild übertragen, bis die Schrift auf allen APs liegt. Laden Sie sie im Reiter **AP-Einstellungen** unter **Schriften und Speicher** hoch.  |
+| "Pixelschrift: als Bild gezeichnet, Firmware von AP ... unbekannt oder unter 3.01"             | Pixelschriften werden erst ab Firmware 3.01 als JSON übertragen. Aktualisieren Sie die Firmware des APs oder akzeptieren Sie die Bilddarstellung.              |
+| "Die Ausrichtung benötigt, dass alle APs online sind und ihre Schriftartenliste gelesen wurde" | Der genannte AP ist offline oder hat seine Schriftarten noch nicht gemeldet. Schalten Sie den AP ein, warten Sie kurz und öffnen Sie die Einstellungen erneut. |
+| "Auf dem AP befindet sich eine andere Datei mit diesem Namen, sie wird nicht überschrieben"    | Der Adapter ersetzt nur seine eigenen früheren Versionen. Löschen Sie die Datei in der Weboberfläche des AP und laden Sie dann die Schriftart hoch.            |
+| "Nicht genug freier Speicher"                                                                  | Auf dem AP ist kein Platz für die Schrift. Löschen Sie alte Dateien in der Weboberfläche des APs.                                                              |
+| `Font upload of <apPath> to AP <ap> failed: <message>`                                         | Der Upload ist abgebrochen. Ist der AP erreichbar? Versuchen Sie es erneut.                                                                                    |
 
 ## KI-Bild
 

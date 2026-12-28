@@ -225,6 +225,41 @@ card. A room data point can take effect in two ways: the unit controls itself an
 adjusts its setpoint (recommended, also for slow sensors in another room – the setpoint at the
 unit then differs from the target by at most ±3 K), or the sensor value is sent to the module.
 
+**Sensor reports rarely?** By default a room value is valid for 15 minutes, a humidity value for 30. If the sensor
+only reports once an hour, set “… is valid for at most … minutes” to about 75 (5 to 240). The room value is set in the
+tab *Rooms & schedules*, the humidity value on the unit card in the tab *Climate control*.
+
+**How the adapter readjusts** (way “Adjust the unit’s setpoint”):
+
+```
+ Room off the target?
+   │  at least 0.5 °C and for 30 minutes
+   ▼
+ Does it get closer by itself? ── yes ──► wait, the time starts again
+   │ no
+   ▼
+ Change the setpoint of the unit by one step (usually 0.5 °C, ±3 °C in total at most)
+   │
+   ▼
+ check again after 30 minutes at the earliest
+```
+
+- While the unit is at its own setpoint, the adapter averages the deviation as before. If it permanently measures off
+  its setpoint (more than 0.7 °C), the picture above applies. **Deviation**, **duration** and **interval** can be set
+  per room.
+- **Nothing is readjusted** when it would not help: a stove or the sun heats the room above the target, the
+  temperature is changing quickly (open window), or the unit cannot do more. If the unit has not reached its own setpoint yet, the adapter waits twice as long
+  and makes at most two steps without an effect.
+- **Status line:** the unit card and the tab *Rooms & schedules* say what is happening and what comes next, e.g. “Room
+  0.9 °C too cold since 20:30. If it does not get closer to the target by itself, the setpoint of the unit goes to
+  22.5 °C at 21:00.” (data point `regulation.sensors.correctionStatus`).
+- **Change the interval without a restart:** data point `regulation.sensors.correctionInterval`, 1 to 180 minutes,
+  applies at once. Whatever was changed last applies: the data point only takes over the setting when a new value is
+  saved there; otherwise it keeps its value, even after a restart.
+- **Careful below 10 minutes:** a room reacts slowly. Readjusting too fast overshoots the target and the temperature
+  swings. 30 minutes are recommended. That is why the rule in the picture always waits at least 10 minutes for an
+  effect after a step.
+
 **Frost protection:** below the configured room temperature the adapter heats to 10 °C – even if
 the schedule says off. 0 switches frost protection off.
 
@@ -291,7 +326,22 @@ since the previous cycle, electricity of the cycle (from the reported power) and
 below `<unit>.defrost.*`, the last 50 cycles in `listJson`. For indoor units assigned to an outdoor unit in
 the tab *Multi split* it is counted once per outdoor unit (`outdoorUnits.<unit>.defrost.*`). The source is
 the report of the module first (`action` = `defrosting` or `antifreeze`), otherwise the estimate from the
-measured values (the unit heats, the compressor runs, the coil is colder than the room air); `source` says
+refrigerant temperature `liquid`, which the unit measures **at the indoor unit**. During defrosting it drops
+steeply there, often below −20 °C:
+
+```
+ liquid
+ +35 °C ──╮                        ╭── heating again
+          │                        │
+   0 °C ┄┄┼┄ start           end ┄┄┼┄┄
+ −10 °C ┄┄┼┄ reported from here    │
+          ╰────────────────────────╯
+ −20 °C      defrosting, 5 to 7 min
+```
+
+It is reported from −10 °C on; start and duration then count back to 0 °C, and the cycle only ends above 0 °C
+again. A coil that is merely at room temperature after a pause is not defrosting. While cooling and in the
+automatic mode nothing is estimated, only the report of the module counts there. `source` says
 where the last cycle came from. There is deliberately no warning about frequent defrosting: between 0 and
 5 °C and with humid air it is normal.
 
@@ -441,6 +491,8 @@ limit is shown in `<unit>.info.demandCapable` (`unknown`, `yes`, `no`).
 | `sensors.outside` · `room` · `humidity` |  | sensor values in use |
 | `sensors.…Source` · `…Status` · `…Kind` | Status: ok · fallback · missing; Kind: ble · dp · internal | source in plain text, status and kind per sensor |
 | `sensors.correction` · `target` · `note` |  | sensor correction, target at the room sensor, note on a missing data point |
+| `sensors.correctionInterval` | 1 to 180 min | writable: readjust at the earliest every … minutes, applies at once |
+| `sensors.correctionStatus` |  | what the sensor correction is doing and what comes next |
 
 Pre-release builds of 1.0.0 kept these data points below `<unit>.regel.*`. The adapter moves them
 once at start (switches, weekly schedule, absence, history and your own history settings are kept)
@@ -600,7 +652,9 @@ The adapter estimates it from values the unit reports anyway – without extra h
   per minute) and applies the fan affinity law
   `airflow = airflow of the level × speed ÷ typical speed of the level`. On “auto” the curve over the learned
   speeds of all levels applies. Only while no speed has been learned yet (the first minutes on a level) or the
-  unit reports none does the level alone count.
+  unit reports none does the level alone count. For the series **FTXM-A** and **ATXM-A** the data book states the
+  speed per level: there the adapter calculates with these from the start and learns nothing – even if the unit
+  slows down by itself on “high”.
 - **ε** says how closely the air follows the heat exchanger. Without a measurement ε comes from the data sheet
   (bypass factor of the capacity table; a generic value without a model). `liquid` sits on the liquid line, not
   in the middle of the coil – ε is therefore an empirical factor and can exceed 1. It only becomes accurate
@@ -613,8 +667,10 @@ load, right after start-up and on “auto” without a learned speed a note is s
 
 What is **not** calculated:
 
-- **Defrosting** (heating, coil colder than the room): no heat, flag `efficiency.defrosting`. The electricity
-  of that time still counts towards the daily COP – just like on the bill.
+- **Defrosting** (heating, `liquid` at the indoor unit at −10 °C or below): no heat, flag
+  `efficiency.defrosting`. The electricity of that time still counts towards the daily COP – just like on the bill.
+- **Warming up** (`state` = `preheating`): the compressor runs but the coil is still colder than the room, e.g. when
+  starting after a pause. No heat arrives yet: output 0, no COP; the electricity counts.
 - **Compressor paused:** output 0.
 - **Cooling:** sensible cooling only. Dehumidification (latent) is added only if a sensor permanently
   measures temperature and humidity at the outlet and the unit reports its room humidity; otherwise the
@@ -629,7 +685,7 @@ At the top a diagram of the calculation, below one card per unit. The header sho
 
 1. **Live values:** heat output, COP now (smoothed), COP today, heat today, airflow and estimated outlet
    temperature – each with its quality *estimated*, *calibrated* or *measured*.
-2. **Model:** “Choose model” opens the search (text, series, design, size). 96 Daikin indoor units are
+2. **Model:** “Choose model” opens the search (text, series, design, size). 100 Daikin indoor units are
    included with airflow per level, rated output, SEER/SCOP and source. Every entry says how it was checked
    and lists what the manufacturer table does not state – nothing is guessed or filled in. If your unit is
    missing: **Create own model** (airflow from the data sheet, m³/min = m³/h ÷ 60). Without a model the adapter
@@ -676,7 +732,7 @@ permanently, the adapter can **measure instead of estimating** (checkbox below t
 | `heatOutput`, `coolingOutput` | heat and cooling output in kW |
 | `cop` | COP or EER now, smoothed over about five minutes |
 | `airflow`, `outletTemperature` | airflow in m³/h, outlet temperature (estimated or measured) |
-| `state`, `defrosting` | what the unit is doing (heating, cooling, defrosting, idle, off, unavailable) |
+| `state`, `defrosting` | what the unit is doing (heating, cooling, preheating, defrosting, idle, off, unavailable) |
 | `quality`, `uncertainty`, `missing` | quality (estimated, calibrated, measured, unavailable), uncertainty in %, missing values |
 | `heat.today/yesterday/thisMonth/lastMonth`, `cold.…` | heat and cooling energy in kWh |
 | `copToday/Yesterday/ThisMonth/LastMonth`, `eer…` | heat ÷ electricity over the same period |

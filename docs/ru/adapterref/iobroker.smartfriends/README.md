@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.smartfriends/README.md
 title: ioBroker.smartfriends
-hash: FW6MnDjB0spmk92Q49P7oeJBevN5ZAw7CmtUHI3Mgp8=
+hash: 6F9SGPGnpo1vcrECahKudBaE+d+sU2tBV3Zk8GKk8T0=
 ---
 ![Логотип](../../../en/adapterref/iobroker.smartfriends/admin/smartfriends.png)
 
-![Версия NPM](http://img.shields.io/npm/v/iobroker.smartfriends.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.smartfriends.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.smartfriends.svg)
-![Количество установок (последние)](http://iobroker.live/badges/smartfriends-installed.svg)
-![Количество установок (стабильных)](http://iobroker.live/badges/smartfriends-stable.svg)
+![Количество установок (последнее)](https://iobroker.live/badges/smartfriends-installed.svg)
+![Количество установок (стабильная версия)](https://iobroker.live/badges/smartfriends-stable.svg)
 ![Известные уязвимости](https://snyk.io/test/github/Black-Thunder/ioBroker.smartfriends/badge.svg)
-![НПМ](https://nodei.co/npm/iobroker.smartfriends.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.smartfriends.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/Black-Thunder/ioBroker.smartfriends/actions/workflows/test-and-release.yml/badge.svg)
 ![Reviewdog](https://github.com/Black-Thunder/ioBroker.smartfriends/actions/workflows/code-quality.yml/badge.svg)
 
@@ -23,6 +23,8 @@ hash: FW6MnDjB0spmk92Q49P7oeJBevN5ZAw7CmtUHI3Mgp8=
 Этот адаптер позволяет напрямую **интегрировать** устройства **SmartFriends Box** (например, Smart Friends Box от Schellenberg, ABUS, Paulmann, STEINEL и др.) в ioBroker — **без использования официального облака** .
 
 Адаптер устанавливает прямое соединение со шлюзом для локального управления устройствами и получения от них запросов.
+
+Адаптер проверяет цепочку сертификатов шлюза по встроенному центру сертификации (CA) перед входом в систему. Для сертификатов с полем Subject Alternative Name (SAN) он проверяет настроенный IPv4-адрес. Существующие коробки SmartFriends без SAN и с точным общим именем (common name) `homeserver` продолжают работать без изменения конфигурации. Это общее имя не позволяет различать отдельные коробки. **Игнорировать ошибки SSL** по умолчанию выключено; при включении эта настройка отключает проверку обеих характеристик сертификата.
 
 ## Документация:
 
@@ -44,6 +46,29 @@ hash: FW6MnDjB0spmk92Q49P7oeJBevN5ZAw7CmtUHI3Mgp8=
 	### __WORK IN PROGRESS__
 -->
 
+### __WORK IN PROGRESS__
+
+- (Black-Thunder) Verify the gateway TLS identity before login while supporting existing boxes with a CN-only `homeserver` certificate.
+- (Black-Thunder) Use the default gateway port (4300) when omitted, preserve configured ports and reject fractional ports as in Admin.
+
+### 2.2.0-alpha.1 (2026-12-27)
+
+- (Black-Thunder) Process usable entries in partial gateway replies and retry synchronization when the inventory is unusable.
+- (Black-Thunder) Refresh limits, units, enum options and button commands on existing states when device capabilities change.
+- (Black-Thunder) Add supported devices announced by the gateway without restarting the adapter.
+- (Black-Thunder) Keep device updates on the original state paths and route standalone controls to the correct device.
+- (Black-Thunder) Reconnect after a gateway command timeout and fail outstanding commands so late replies cannot confirm another command.
+- (Black-Thunder) Fix lost gateway messages when a network chunk contains a complete message and part of the next one.
+
+### 2.2.0-alpha.0 (2026-12-27)
+
+- (Black-Thunder) Isolate gateway connections so stopping an instance or changing its credentials does not disconnect other instances in compact mode.
+- (Black-Thunder) Request full device lists after login, retry gateway error 72 once per session and correct calendar timestamps
+- (Black-Thunder) Close failed sessions, apply reconnect delays and report a connection only after device synchronization
+- (Black-Thunder) Acknowledge numeric controls only with values reported by the gateway.
+- (Black-Thunder) Trigger buttons only on `true` and reset only buttons after sending.
+- (Black-Thunder) Removed authentication data and raw gateway messages from debug logs
+
 ### 2.1.0 (2026-08-26)
 
 - (Black-Thunder) Adapter requires js-controller >=7.2.2 and admin >=7.9.0 now
@@ -61,18 +86,6 @@ hash: FW6MnDjB0spmk92Q49P7oeJBevN5ZAw7CmtUHI3Mgp8=
 - (Black-Thunder) Connection and reconnection logic to the gateway was refactored
 - (Black-Thunder) Additional irrelevant gateway messages are now ignored
 - (Black-Thunder) Adapter requires admin version >=7.6.20 now
-
-### 1.3.5 (2026-02-24)
-
-- (Black-Thunder) Additional logging when connection parameters are incorrect was added
-- (Black-Thunder) Validation of the adapter configuration in the GUI was added
-
-### 1.3.4 (2026-01-21)
-
-- (Black-Thunder) Additional irrelevant gateway messages are now ignored
-- (Black-Thunder) Unknown gateway messages are now logged as warning instead of error
-
-[Older changelogs can be found there](https://github.com/Black-Thunder/ioBroker.smartfriends/blob/master/CHANGELOG_OLD.md)
 
 ## License
 

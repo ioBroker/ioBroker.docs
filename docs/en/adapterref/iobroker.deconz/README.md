@@ -1,10 +1,9 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.deconz/README.md":{"title":{"en":"no title"},"content":"en/adapterref/iobroker.deconz/README.md"},"en/adapterref/iobroker.deconz/SPONSORS.MD":{"title":{"en":"Sponsors"},"content":"en/adapterref/iobroker.deconz/SPONSORS.MD"}}}
+chapters: {"pages":{"en/adapterref/iobroker.deconz/README.md":{"title":{"en":"ioBroker deCONZ dresden-elektronik Adapter"},"content":"en/adapterref/iobroker.deconz/README.md"},"en/adapterref/iobroker.deconz/SPONSORS.MD":{"title":{"en":"Sponsors"},"content":"en/adapterref/iobroker.deconz/SPONSORS.MD"}}}
 ---
 ![Logo](admin/deconz.png)
 
-ioBroker deCONZ dresden-elektronik Adapter
-==============
+# ioBroker deCONZ dresden-elektronik Adapter
 
 ![Number of Installations](http://iobroker.live/badges/deconz-installed.svg) ![Number of Installations](http://iobroker.live/badges/deconz-stable.svg) [![NPM version](http://img.shields.io/npm/v/iobroker.deconz.svg)](https://www.npmjs.com/package/iobroker.deconz)  [![Downloads](https://img.shields.io/npm/dm/iobroker.deconz.svg)](https://www.npmjs.com/package/iobroker.deconz) [![Translation status](https://weblate.iobroker.net/widgets/adapters/-/deconz/svg-badge.svg)](https://weblate.iobroker.net/engage/adapters/?utm_source=widget)
 
@@ -45,6 +44,11 @@ Examples:
 ## Changelog
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22 now
+- (Skeletor-ai) Fix #544: `lastupdated` is local time with its real UTC offset (e.g. `2026-11-09T19:37:06.992+01:00`) instead of local time with a `Z` suffix; the offset of the timestamp itself is used (DST aware)
+- (Skeletor-ai) Fix #526: object values (e.g. `gradient` of Hue gradient light strips) are stored as JSON string instead of logging a type warning
+- (Skeletor-ai) #551: new state `unreachable` (role `indicator.maintenance.unreach`) next to every `reachable` state
+- (Skeletor-ai) Fix repository checker findings (object roles, translations, jsonConfig, README, CI on Windows, testing-action-check v2), use adapter timers
+- (Skeletor-ai) Updated dependencies (@iobroker/testing 6, adapter-core 3.5.0)
 ### 1.7.13 (2026-11-03)
 * chore(deps-dev): bump follow-redirects from 1.16.0 to 1.16.2
 * chore(deps-dev): bump @types/node from 25.9.8 to 25.9.9
@@ -417,6 +421,6 @@ Examples:
 * (Jey-Cee) first release
 
 ## License
-Apache-2.0
+Apache-2.0, see [LICENSE](https://github.com/Jey-Cee/ioBroker.deconz/blob/master/LICENSE)
 
 Copyright (c) 2017-2026 Jey Cee jey-cee@live.com

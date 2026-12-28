@@ -42,7 +42,9 @@ This ioBroker adapter (formerly ioBroker.Nuki2) allows to control and monitor th
 
 ## Installation
 ### Nuki Bridge API
-How to get your hardware bridge token (does not work for software bridges):
+Start the instance, open its configuration and click `Search for bridges`. Press the button of the bridge within 30 seconds, then check and save the configuration.
+
+Alternatively, get the token of your hardware bridge manually (does not work for software bridges):
 
 1. Call ```http://<bridge_ip>:<bridge_port>/auth``` from any browser in your network. The bridge turns on its LED.
 2. Press the button of the bridge within 30 seconds.
@@ -71,6 +73,7 @@ A bridge will be created as device with the name pattern ```bridge__<name of bri
 | Channel | State | Description |
 |:------- |:----- |:----------- |
 | - | \_connected | Flag indicating whether or not the bridge is connected to the Nuki server |
+| - | unreachable | Flag indicating whether the bridge is offline or not connected to the Nuki server (inverted \_connected, checked every minute) |
 | - | name | Name of the bridge / server |
 | - | bridgeId | ID of the bridge / server |
 | - | bridgeIp | IP address of the bridge |
@@ -165,7 +168,7 @@ A lock will be created as device with the name pattern ```door__<name of door>``
 |:------- |:----- |:----------------------------- |
 | state | - | Current status of the lock |
 | state | batteryCritical | States critical battery level |
-| state | closed | Indication if door is closed (boolean of doorState) |
+| state | closed | Indication if door is closed (boolean of doorState), only with door sensor |
 | state | doorState | Current door-state of the Nuki |
 | state | lastAction | Last triggered action |
 | state | lockState | Current lock-state of the Nuki |
@@ -493,7 +496,27 @@ on({id: 'nuki-extended.0.openers.opener.state.ringStateUpdate', change: "any", a
 ## Changelog
 
 ### **WORK IN PROGRESS**
+- (copilot) Adapter requires js-controller >= 7.2.5 now
+- (copilot) Adapter requires admin >= 8.3.5 now
 - (copilot) Adapter requires node.js >= 22.19.0 now
+- (GermanBluefox) Fixed the actions LOCK_N_GO and LOCK_N_GO_WITH_UNLATCH (#562)
+- (GermanBluefox) Fixed `info.connection` being false after every second restart (#536)
+- (GermanBluefox) Replaced the deprecated `localLink` with `localLinks`
+- (GermanBluefox) Added state 'unreachable' (role 'indicator.maintenance.unreach') for bridges as inverted counterpart of '_connected' (#580)
+- (GermanBluefox) Action buttons are now reset after every use and not only after the first one
+- (GermanBluefox) Fixed a crash, if the callback cannot be added to the bridge, and report an occupied callback port
+- (GermanBluefox) The configuration dialog was redesigned (JsonConfig). The existing settings are kept
+- (GermanBluefox) The instance is shown as not connected, if neither a bridge nor the Nuki Web API is configured
+- (GermanBluefox) An interval below 5 seconds for polling the Nuki Web API is set to 5 seconds
+- (GermanBluefox) Actions are sent via the Nuki Web API, if the device is not known by a bridge (#403, #255)
+- (GermanBluefox) The devices are read once at the start, if the polling of the Nuki Web API is turned off (#324)
+- (GermanBluefox) Wrong types of existing states are corrected (#209)
+- (GermanBluefox) The battery states are written with all received data, so their time can be checked (#99)
+- (GermanBluefox) `closed` is also updated via the Nuki Bridge API
+- (GermanBluefox) The requests to the Nuki Web API reuse their connections, so there are fewer DNS requests (#270)
+- (GermanBluefox) `closed` is `false`, if the state of the door is unknown
+- (GermanBluefox) The tokens are stored encrypted now. Existing tokens are taken over automatically (#558)
+- (ooooli) Every ring of the Opener is written to `ringState` and not only the first one
 
 Please see [release page](https://github.com/Zefau/ioBroker.nuki-extended/releases) for changelog and detailed information.
 

@@ -38,7 +38,7 @@ A double oven has the buttons once per cavity, for example `remote.upperOven_STA
 
 electrolux-aeg.0.XXXX.control
 
-Every writable capability the appliance reports becomes a state in this channel: dropdowns for capabilities with a fixed list of values, switches for ON/OFF capabilities, numbers with their allowed range, and buttons for write-only triggers. Capabilities nested in a container are named `container_capability`, for example `userSelections_analogTemperature`. The limits of an oven temperature follow the selected program. Writing a state sends the change to the appliance and the value is mirrored back from the appliance on the next update.
+Every writable capability the appliance reports becomes a state in this channel: dropdowns for capabilities with a fixed list of values, switches for ON/OFF capabilities, numbers with their allowed range, and buttons for write-only triggers. Capabilities nested in a container are named `container_capability`, for example `userSelections_analogTemperature`. The limits of an oven temperature and the values on offer, such as the temperatures and spin speeds of a washing machine, follow the selected program. `startTime` and `stopTime` are in seconds and empty while none is set; write `-1` or an empty value (`null`) to clear one. Writing a state sends the change to the appliance and the value is mirrored back from the appliance on the next update.
 
 Most appliances only accept commands, including `remote.START`, after remote start was armed on the appliance itself. The adapter cannot switch that on; it logs a warning when the appliance reports remote control as switched off.
 
@@ -69,11 +69,18 @@ A double oven has them once per cavity, for example `status.upperOven_running`.
 From admin 8.4.0 on, the page **Health** in admin also lists what only this adapter knows: settings it cannot start with, a login the cloud refused or a session it no longer accepts (each with what to do), and every appliance the cloud reports as disconnected. A finding disappears as soon as the problem is gone.
 
 ## Changelog
-### **WORK IN PROGRESS**
+
+### 1.2.0 (2026-12-27)
 - Fixed `status.finishTime` for a delayed start: it now includes the wait instead of only the duration of the program.
 - Double ovens now have start and stop buttons as well as `running`, `finishTime` and `cycleFinished` for each cavity. The ice maker of a fridge can be switched on and off.
 - Target temperatures in Fahrenheit now have the unit °F instead of °C.
 - The minimum, maximum and step of an oven temperature now follow the selected program.
+- Fixed the settings of washing machines and other appliances that describe them as a path, for example `control.userSelections_analogTemperature`: they are now sent in the form the cloud expects, together with the selected program, and show the value the appliance reports.
+- `control.startTime` and `control.stopTime` can now be set to a number of seconds. They only offered the value for "not set" before; write `-1` or `null` to clear them.
+- Values and commands an appliance marks as disabled are no longer offered. Their buttons, and settings that could not be sent, are removed on the first start.
+- The values on offer, for example temperatures and spin speeds, now follow the selected program.
+- The adapter now asks the cloud once more shortly after a program should have ended, so `status.cycleFinished` no longer waits for the next update when the cloud does not report the end.
+- The live connection is now checked every five minutes and replaced when it no longer answers.
 
 ### 1.1.0 (2026-12-21)
 - The page **Health** of admin 8.4.0 and later now shows settings the adapter cannot start with, a failed login or a session the cloud no longer accepts, and appliances that are not connected to the cloud.
@@ -106,10 +113,6 @@ From admin 8.4.0 on, the page **Health** in admin also lists what only this adap
 - Redact WebSocket debug logs instead of logging the raw payload.
 - Await the logout request during unload and give it a shorter timeout than regular requests.
 - Update axios to 1.19.0.
-
-### 0.0.13 (2026-07-04)
-
-- Trim old `common.news` entries for repository review.
 
 Older changes are documented in CHANGELOG_OLD.md.
 

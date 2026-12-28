@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.devices/README.md
 title: ioBroker.devices
-hash: RcveXzok+NQI4MTc+TIhn7bcAuid+1Vx8Z6QfTKn1/o=
+hash: raJzLFQeh3kwYuDrQHjlUUQU/npPcK+8kz9lNJvJsPs=
 ---
 ![Logo](../../../en/adapterref/iobroker.devices/admin/devices.svg)
 
@@ -168,6 +168,37 @@ Eine Quelle darf nicht vom Wert selbst abhängen, auch nicht über Aliase oder a
 
 Der Systemzustand von admin meldet einen Sensor, der seit einer Stunde keinen Wert hatte oder seit einem Tag eine Ersatzquelle verwendet, sowie einen Sensor, der innerhalb von 24 Stunden 10-mal seine Quelle gewechselt hat.
 
+### Gerätepässe
+
+Wenn eine Batterie gewechselt werden muss, weiß niemand, welcher Typ im Gerät steckt oder wann sie zuletzt gewechselt wurde. Der Gerätepass hält das fest: Name, Ort, Hersteller, Modell, Seriennummer, Kaufdatum, Ende der Garantie, Typ und Anzahl der Batterien, einen Link zur Bedienungsanleitung, Notizen, Rechnungen und ein Wartungsprotokoll. Öffnen Sie ihn mit der Schaltfläche in der Zeile eines Geräts oder alle Gerätepässe mit der Schaltfläche "Gerätepässe" in der Symbolleiste.
+
+Was der Adapter des Geräts mitteilt (z. B. das Modell), wird als erkannt angezeigt. Was Sie eingeben, hat Vorrang und wird niemals überschrieben. Das Ende der Garantie wird nicht aus dem Kaufdatum berechnet.
+
+**Nur Administratoren können die Gerätepässe sehen und ändern sowie die Rechnungen öffnen.**
+
+#### Zu welchem Gerät ein Gerätepass gehört
+
+Ein Gerätepass hat eine eigene ID und wird in diesem Adapter gespeichert (`devices.0.passports` und die Dateien in `devices.0.passportFiles`), nicht in den Objekten des Geräts. Er bleibt daher erhalten, wenn ein Adapter diese Objekte löscht. Das zugehörige Gerät findet er über eine feste Kennung wieder:
+
+| Adapter        | Kennung                                                  |
+| -------------- | -------------------------------------------------------- |
+| `zigbee`       | IEEE-Adresse                                             |
+| `hm-rpc`       | Adresse des Geräts                                       |
+| `shelly`       | MAC-Adresse                                              |
+| `tuya`         | UUID und MAC-Adresse                                     |
+| `matter`       | Seriennummer, sofern das Gerät sie mitteilt              |
+| `ble`          | öffentliche Adresse                                      |
+| andere Adapter | `native.mac` und `native.serialNumber` des Geräteobjekts |
+
+- Hat genau ein Gerätepass die Kennung, wird das Gerät ohne Rückfrage zugeordnet, auch bei einer neuen ID oder in einem anderen Adapter. Der Verlauf der Zuordnung zeigt dies an, und Sie können die Zuordnung entfernen.
+- Hat das Objekt eine andere Kennung als zuvor, wurde das Gerät vermutlich ersetzt. Der Gerätepass und der Systemzustand von admin fragen dann nach. Ein neues Gerät erhält einen neuen Gerätepass mit demselben Namen, Ort und Batterietyp, der auf den alten verweist. Der alte Gerätepass behält sein Protokoll und seine Kaufdaten.
+- Ohne Kennung folgt der Gerätepass der ID des Objekts. Prüfen Sie die Zuordnung, nachdem Sie ein solches Gerät erneut gekoppelt haben.
+- Ein Gerätepass ohne Gerät bleibt in der Liste. Sie können ihm von Hand ein beliebiges Objekt zuordnen.
+
+Ein Alias zeigt die Gerätepässe der Geräte, auf die er verweist. Für etwas ohne eigene Objekte, z. B. eine Lampe hinter einem Aktor, legen Sie einen Gerätepass für den Alias selbst an. Er bleibt erhalten, wenn der Alias umbenannt wird.
+
+Gerätepässe sind Teil der Sicherung von ioBroker. **Wenn Sie die Instanz dieses Adapters löschen, gehen alle Gerätepässe verloren.** Ihre Dateien mit den Rechnungen bleiben in `iobroker-data/files/devices.0.passportFiles` erhalten, bis Sie diesen Ordner von Hand löschen.
+
 ### Webkomponenten anderer Adapter
 
 Adapter können Webkomponenten einbinden (`common.webComponents`, sehen[`@iobroker/web-components`](https://github.com/ioBroker/web-components) Im Bearbeitungsmodus listet „Widget hinzufügen“ sie zusammen mit den Widgets ihres Adapters auf, und eine Komponente wird wie jedes andere Widget zu einer Kachel.
@@ -202,9 +233,14 @@ DIE SOFTWARE WIRD OHNE MÄNGELGEWÄHR UND OHNE JEGLICHE AUSDRÜCKLICHE ODER STIL
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (@GermanBluefox) Updated axios to 1.23.0 (security fixes)
+
+### 4.5.0 (2026-12-26)
 * (@GermanBluefox) Added `tile.html`: shows a single widget for the mobile apps
+* (@GermanBluefox) The button "Delete" in the settings of a tile asks first: before, a click on it deleted the tile at once
 * (@GermanBluefox) Fixed: the channel `info` was missing, which the health check of admin reported
 * (@GermanBluefox) Added sensors with fallback sources: a read-only value that takes the next sensor when the preferred one fails (#782)
+* (@GermanBluefox) Added device passports: battery type, purchase data, invoices and a maintenance log that stay when a device is paired again (#781)
 * (@GermanBluefox) Added the device type `presence` (presence sensors, e.g. mmWave radar, and the presence of persons) with its own widget, and the symbol for present persons in the state of a room
 * (@GermanBluefox) Camera widget: privacy, night vision, image, speaker and microphone, status light, recording, pan/tilt/zoom with saved positions and a button to take a picture, for the states of Matter cameras
 * (@GermanBluefox) Media player widget: buttons for power, rewind and fast forward, and the genre. TV widget: rewind and fast forward also with own states
@@ -235,12 +271,6 @@ DIE SOFTWARE WIRD OHNE MÄNGELGEWÄHR UND OHNE JEGLICHE AUSDRÜCKLICHE ODER STIL
 * (@GermanBluefox) Widgets: the themes "ioBroker Dark" and "ioBroker Light" are at the top of the theme list
 * (@GermanBluefox) Widgets: blinds in the ioBroker themes: the symbol has the size of the other symbols on a round plate again (it was bigger and oval and pushed the position onto the name), and the 1×1 and 1×½ tiles are worked as in the other themes: drag up/down (curtain: sideways) to set the position, tap to open, stop or close
 * (@GermanBluefox) Widgets: the buttons for the background image (upload, camera, browse) keep the width of their text in a narrow settings dialog and wrap to a second line, instead of the text running over the frame
-
-### 4.4.5 (2026-12-12)
-* (@GermanBluefox) Widgets: the texts of the sphere widget no longer grow beyond the tile; a long alarm text such as "Alarm: Wohnzimmer" ends with "…" instead of being cut off
-* (@GermanBluefox) Widgets: rooms get the modern line icons of gui-components that fit their name (sofa for the living room, pot for the kitchen, bed, bath, car, trees and more, also in English, Russian and other languages); in the ioBroker themes each kind of room has its own colour. The dated room icons of the admin give way to them, pictures and emojis picked by the user stay
-* (@GermanBluefox) Fixed the warnings of the repository checker: stray compiled files removed from `packages/dm-widgets/src`, the GUI notification uses an adapter timer, dependabot also watches `src-www` and `packages/dm-widgets`, the license is the last section of the README
-* (@GermanBluefox) Updated dependencies with security fixes (lodash, ws, follow-redirects, node-forge)
 
 ## License
 MIT License

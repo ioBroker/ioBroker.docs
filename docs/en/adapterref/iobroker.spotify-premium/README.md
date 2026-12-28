@@ -190,6 +190,9 @@ Click for the widget source.
     ### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+* (GermanBluefox) Fixed: Amazon Echo groups with the same base id can be selected individually. Such groups have their own states below `devices` now, named with the full id (#661)
+
 ### 3.4.1 (2026-12-21)
 - (GermanBluefox) Fixed: after a network error such as a DNS server that refuses the question for the IPv6 address of Spotify (ENOTIMP), the status and the devices were no longer polled until the restart. If the DNS cache fails, the resolver of the system answers now
 

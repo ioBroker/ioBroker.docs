@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.hm-rega/README.md
 title: ioBroker HomeMatic ReGaHSS-Adapter
-hash: GmHtToFw+YkkPiaSvU7O8AfMhTaoKriQRl7/wXIxrNE=
+hash: xyEavZNatnmzGMND26nTfPiWTY6usjsU4SNTsLjAP8U=
 ---
 ![Logo](../../../en/adapterref/iobroker.hm-rega/admin/homematic.png)
 
 ![Anzahl der Installationen](https://iobroker.live/badges/hm-rega-stable.svg)
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.hm-rega.svg)
-![Testen und Release](https://github.com/ioBroker/ioBroker.hm-rega/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/ioBroker/ioBroker.hm-rega/workflows/Test%20and%20Release/badge.svg)
 ![Übersetzungsstatus](https://weblate.iobroker.net/widgets/adapters/-/hm-rega/svg-badge.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.hm-rega.svg)
 
@@ -91,6 +91,8 @@ Wenn das Polling aktiviert ist, liest der Adapter die ReGaHSS-Daten in regelmä�
 **Auslösen**
 
 Um die Anzahl der Anfragen von ioBroker an die ReGaHSS zu verringern, kann die CCU die Daten auch bei Änderungen senden. Verwenden Sie dafür eine virtuelle Taste der CCU, die in einem CCU-Programm geschaltet wird. Standardmäßig ist dies die Taste `BidCoS-RF.50.PRESS_SHORT` (virtueller Schlüssel 50 der CCU, kurzer Tastendruck), z. B. betätigt durch ein CCU-Programm, wenn sich eine Systemvariable ändert. hm-rpc meldet den Tastendruck, und hm-rega liest anschließend sofort die Systemvariablen und Programme aus.
+
+Der Auslöser kann jeder ioBroker-Datenpunkt sein, entweder als vollständige Datenpunkt-ID eingegeben oder über den Objektauswähler gewählt, z. B. `hm-rpc.0.BidCoS-RF.50.PRESS_SHORT`, ein virtueller Schlüssel des HmIP-RCV oder `0_userdata.0.trigger`. Jede Änderung dieses Datenpunkts (mit oder ohne Bestätigung) startet das Lesen. Die verkürzte Form ohne Instanz (`BidCoS-RF.50.PRESS_SHORT` oder `BidCoS-RF:50.PRESS_SHORT`) wird weiterhin unterstützt: Sie wird an die rfd-Instanz angehängt, wenn sie mit `BidCoS-RF` beginnt, andernfalls an die kabelgebundene Instanz, die aktiviert sein muss.
 
 ### Bereich "Synchronisieren"
 
@@ -211,8 +213,10 @@ Sie können den Port auch in der Befehlszeile ändern: `iob set hm-rega.<instanc
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 6.3.0 (2026-12-27)
+* (@GermanBluefox) The polling trigger can now be any full state ID (#826)
 * (@GermanBluefox) Replaced the outdated screenshots of the instance settings in the documentation (#768)
+* (@GermanBluefox) Devices whose interface no longer exists on the CCU (e.g. leftovers of deleted CUxD devices) and their channels are skipped: they aborted the script, so no device names, rooms, functions or favorites were read at all (`Cannot parse answer for devices`) (#793, #414)
 
 ### 6.2.0 (2026-12-12)
 * (@GermanBluefox) Admin >= 7.6.20 is required now
@@ -238,10 +242,6 @@ Sie können den Port auch in der Befehlszeile ändern: `iob set hm-rega.<instanc
 
 ### 5.1.0 (2024-08-29)
 * (@foxriver76) added notification if devices are low on battery
-
-### 5.0.0 (2024-07-18)
-* (bluefox) required node 18
-* (bluefox) updated dependencies
 
 ## License
 The MIT License (MIT)

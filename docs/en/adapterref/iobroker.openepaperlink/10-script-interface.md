@@ -4,7 +4,7 @@ translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/adapterref/iobroker.openepaperlink/10-script-interface.md
 title: Script interface
-hash: 1zjci3VnWQcAhpbSG+7VTSx1FDU//PZ1/N0Z63A8mtU=
+hash: ZagSOZbVc3cCpcfZHZXGnx/8K15W2nVhArwegreFo7A=
 ---
 # Script interface
 
@@ -194,9 +194,9 @@ The list is the same as the reply of `help`. `preview` appeared in older version
 | `getChartData`        | `{layout, params?}`                                                                   | no     | History data of the editor preview                                                                                                                         |
 | `renderPreview`       | `{layout, mac?, size?, params?}`                                                      | no     | Preview of the editor (render only, returns image and status)                                                                                              |
 | `previewSetup`        | `{layout, mac?, size?, params?}`                                                      | no     | Render settings of the editor preview                                                                                                                      |
-| `getFonts`            | -                                                                                     | no     | Fonts on the APs and in the package                                                                                                                        |
+| `getFonts`            | -                                                                                     | no     | Fonts on the APs and in the package, with comparison of all APs and the layouts per font (`overview`)                                                      |
 | `getFont`             | `{name, ap?}`                                                                         | no     | Read font file                                                                                                                                             |
-| `getSymbols`          | -                                                                                     | no     | List of symbols                                                                                                                                            |
+| `getSymbols`          | -                                                                                     | no     | List of symbols with groups (`groups`) and search words (`terms`)                                                                                          |
 | `planFontUpload`      | `{name}`                                                                              | no     | Schedule font upload                                                                                                                                       |
 | `uploadFont`          | `{name, token}`                                                                       | Yes    | Load font onto the APs, only when confirmed                                                                                                                |
 | `uploadImage`         | `{name, data}`                                                                        | Yes    | Store image (PNG, JPEG as Base64) in the adapter                                                                                                           |

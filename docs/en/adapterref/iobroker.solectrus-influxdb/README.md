@@ -56,8 +56,8 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 ---
 
 ### Requirements
-- ioBroker >= latest stable
-- **ioBroker.admin >= 8.0.0** - **required since v2.0.0**, the admin UI no longer works on Admin 6/7 (see Changelog)
+- js-controller >= 8.0.2
+- **ioBroker.admin >= 8.4.0** (the admin UI does not work on Admin 6/7)
 - Node.js >= 22
 - InfluxDB 2.x
 
@@ -68,6 +68,10 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (patricknitsch) The automatic tests before every release now include the unit tests on Linux, Windows and macOS
+* (patricknitsch) js-controller 8.0.2 and admin 8.4.0 or newer are required, so that all functions work (system health, "Used in", help for AI agents)
+
 ### 2.5.0 (2026-12-17)
 * (patricknitsch) Backups without their own directory are kept in the data directory of the instance (as the settings say), so an adapter update no longer deletes them. Backups made with older versions in the adapter directory are lost with this update: download them on the Backup tab beforehand if you need them
 * (patricknitsch) Values waiting for InfluxDB are kept in the data directory of the instance, so an adapter update no longer loses them

@@ -22,6 +22,7 @@ WEB visualization for ioBroker platform.
 - [Permissions System](#permissions-system)
 - [Settings](#settings)
 - [SVG and curentColor](#svg-and-currentcolor)
+- [SVG picture with states](#svg-picture-with-states)
 
 ## License requirements
 To use this adapter in `ioBroker` you need to accept the source code license of the adapter. The source code of this adapter is available under the CC BY-NC license.
@@ -309,6 +310,34 @@ Here's a simple example with a circle in an SVG:
 In this case, if the SVG takes the color of the parent element.
 E.g., if it was used in a menu and the menu is red, the circle would be red.
 
+## SVG picture with states
+The widget `SVG with states` (set `basic`) shows an SVG picture of your own whose elements follow the values of states,
+e.g. the plan of a heating system, a tank or a wind arrow. A new widget starts with an example picture.
+
+Choose the picture and press `Edit` at `Bindings`. In the dialog, click an element in the picture or in the list and add
+a binding. A click in the picture finds the smallest part; its groups stand above the bindings. A binding can change:
+
+| Changes      | How                                                                                                                                                                  |
+|--------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Text         | The value with unit and decimal places                                                                                                                               |
+| Fill color   | From the color at the minimum of the value to the color at its maximum. If minimum and maximum are the same, the color changes at this limit. The state can also be a color itself (`#ff0000`) |
+| Line color   | As the fill color, for the line of the element                                                                                                                       |
+| Visibility   | Visible while the state is on, off, or fulfils a condition                                                                                                           |
+| Opacity      | The range of the value becomes 0 to 100 %, or the results you enter                                                                                                  |
+| Rotation     | The range of the value (0 to 360) becomes an angle (0 to 360°). The element turns around its middle, or around the pivot given in % of its size                      |
+| Fill level   | Only the part of the element up to the value is shown, from the bottom or from another side                                                                          |
+
+While a state has no value, the element is pale, hidden or as drawn, and a text shows `–` or your own text. A color is
+that of the element itself: if a group is bound, its elements with their own color keep it.
+
+An element is found by its `id`, else by its `title`. One that has neither gets a name made of what it looks like, so it
+is found again when a new version of the picture has more elements, but not after it was redrawn. The dialog lists the
+bindings whose element is no longer in the picture, to give them another one. Name the elements in the drawing program to
+avoid that (Inkscape: Object Properties; Illustrator, Figma: name of the layer).
+
+The picture is only drawn: scripts, links, animations, HTML in it and everything it would load from elsewhere are removed.
+Fonts have to be installed on the device that shows the page.
+
 ## Background services of widget sets
 The runtime renders only the open view and the views with "Render always", so a widget lives only while its view is
 shown. A widget set may bring **background services** for what must not stop with its view - e.g. a phone that has to
@@ -440,6 +469,9 @@ IOB_URL=http://192.168.178.45:8082 npm run start  # an ioBroker on another machi
     ### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) New widget `SVG with states` (set `basic`): the elements of your own SVG picture show states as text, color, visibility, opacity, rotation or fill level. They are bound in a dialog, by a click in the picture (#785)
+
 ### 2.20.21 (2026-12-23)
 * (@GermanBluefox) The set `google-fonts`, which brings only fonts, is no longer reported as "No widgets found"
 * (@GermanBluefox) Fixed dimmer widget switch state not updating after slider interaction (#778)

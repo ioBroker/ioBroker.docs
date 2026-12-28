@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.ble-gateway/README.md
 title: ioBroker.ble-gateway
-hash: tav5VHyOcB/kdLHd2IKIri9X3GoCRPmMUGsAPiCZu5M=
+hash: rCxgfPVkQvko6MfqPDRhjsOl230Z+ddaG8fyIMKyyIU=
 ---
 <img src="admin/ble-gateway.png" width="100" />
 
@@ -200,11 +200,7 @@ eigene Controller empfangen hat, nicht heraus und ergänzt, was frühere Pakete 
 Geräts mitgeteilt haben (z. B. den Namen). Wenn dies einen Unterschied macht, zählt das Paket
 als ein anderes und wird ebenfalls ausgeliefert.
 
-**Mehrere Herstellerdaten-Blöcke**: Manche Geräte senden mehr als einen Block, ein Govee
-H5075 seine Messung und einen iBeacon. Jeder Block wird als eigenes Paket in `manufacturerData`
-zugestellt, mit allem anderen, was das Advertisement sagt (Name,
-UUIDs, Service-Daten), in jedem davon. Vom eigenen Controller gibt noble nur
-einen Block heraus, den letzten: Der des Scan-Responses ersetzt den des Advertisements.
+**Mehrere Herstellerdatenblöcke**: Manche Geräte senden mehr als einen Block, z. B. sendet ein Govee H5075 seine Messwerte und einen iBeacon. Jeder Block wird als eigenes Paket in `manufacturerData` übermittelt, wobei alle übrigen Angaben der Werbung (Name, UUIDs, Service-Daten) in jedem dieser Pakete enthalten sind. Auch der eigene Controller meldet eine Werbung und ihre Scan-Antwort nacheinander aus demselben Grund (`NOBLE_REPORT_ALL_HCI_EVENTS` von noble). Nur wenn beide Blöcke in der Werbung selbst enthalten sind, behält noble lediglich den letzten davon.
 
 ## GATT-Proxy
 
@@ -286,16 +282,16 @@ try {
 
 ## Staaten
 
-| Zustand                   | Typ             | Beschreibung                                                   |
-| ------------------------- | --------------- | -------------------------------------------------------------- |
-| `info.connection`         | boolescher Wert | Controller öffnen und Scannen                                  |
-| `info.subscribers`        | Nummer          | Anzahl der abonnierten Adapter                                 |
-| `info.subscriptions`      | Zeichenkette    | JSON-Liste der aktiven Abonnements                             |
-| `info.connections`        | Nummer          | Offene GATT-Verbindungen                                       |
-| `info.radios`             | Nummer          | Verbundene entfernte Funkmodule                                |
-| `radios.<id>.connected`   | boolescher Wert | Ein entferntes Funkmodul ist registriert                       |
-| `radios.<id>.allowGatt`   | boolescher Wert | Das Funkmodul darf Geräte verbinden (vom Benutzer eingestellt) |
-| `gateways.<id>.connected` | boolescher Wert | Ein Empfänger eines anderen Adapters liefert Advertisements    |
+| Zustand                   | Typ             | Beschreibung                                                                          |
+| ------------------------- | --------------- | ------------------------------------------------------------------------------------- |
+| `info.connection`         | boolescher Wert | Bluetooth-Scanning, aktive GATT-Verbindung oder Remote-Quelle ohne lokalen Controller |
+| `info.subscribers`        | Nummer          | Anzahl der abonnierten Adapter                                                        |
+| `info.subscriptions`      | Zeichenkette    | JSON-Liste der aktiven Abonnements                                                    |
+| `info.connections`        | Nummer          | Offene GATT-Verbindungen                                                              |
+| `info.radios`             | Nummer          | Verbundene entfernte Funkmodule                                                       |
+| `radios.<id>.connected`   | boolescher Wert | Ein entferntes Funkmodul ist registriert                                              |
+| `radios.<id>.allowGatt`   | boolescher Wert | Das Funkmodul darf Geräte verbinden (vom Benutzer eingestellt)                        |
+| `gateways.<id>.connected` | boolescher Wert | Ein Empfänger eines anderen Adapters liefert Advertisements                           |
 
 ## Anforderungen
 
@@ -308,7 +304,13 @@ try {
    Placeholder for the next version (at the beginning of the line):
    ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.5.1 (2026-12-27)
+* (@Voodoo2man) Kept the connection indicator active during established GATT connections even without scanning.
+* (@GermanBluefox) The connection indicator turns green again when a lost Bluetooth controller is back; before, it stayed red until the next subscription
+* (@GermanBluefox) GATT on the own controller: a request is no longer sent twice when the link becomes encrypted while it is pending; the answers were then assigned to the wrong requests, and the service discovery listed characteristics under a wrong service (seen with an Easee charger)
+* (@SimonFischer04) The own controller delivers an advertisement and its scan response separately; before, the manufacturer data of the scan response replaced the one of the advertisement (e.g. the measurement of a Govee H5075). Subscribers without `minIntervalMs` get two to three times as many packets; set it if you do not need every one
+
+### 0.5.0 (2026-12-26)
 * (GermanBluefox) `@stoprocent/bluetooth-hci-socket`, which is loaded directly to read the controller list, is declared as an optional dependency (#57)
 * (@SimonFischer04) Other adapters (e.g. for ESPHome Bluetooth proxies) can deliver the advertisements they receive with `gateway:advertisements`. Subscribers get them with `blePacket.radio` = `<instance>:<gatewayId>`. New states `gateways.<id>.connected`
 * (@SimonFischer04) A packet that several receivers hear (own controller, remote radios, receivers of other adapters) is delivered only once. `blePacket.receivers` has the signal of all of them
@@ -328,18 +330,6 @@ try {
 * (@GermanBluefox) New Bluetooth adapter setting "None": the gateway uses only remote radios and needs no Bluetooth on the host
 * (@GermanBluefox) `getStatus` lists the remote radios; new states `info.radios` and `radios.<id>.connected`
 * (@GermanBluefox) GATT through remote radios: a radio that offers it and that the user allowed (`radios.<id>.allowGatt`) connects devices for the gateway; `gattConnect` keeps a device the own controller hears on it unless a radio hears it 10 dB louder, takes a radio where the own controller does not hear it, or the one named in `radio`
-
-### 0.2.1 (2026-12-02)
-* (@GermanBluefox) The settings page is translated into all languages (the translation files held texts of another adapter)
-* (@GermanBluefox) The controller is passed to noble directly instead of through the environment variable `NOBLE_HCI_DEVICE_ID`
-* (@GermanBluefox) All timers run on the adapter's `setTimeout`/`setInterval`/`delay`, so js-controller clears them when the adapter stops. The client helper uses the adapter's `setTimeout`/`clearTimeout` too
-
-### 0.2.0 (2026-12-02)
-* (@GermanBluefox) GATT proxy: `gattConnect` accepts the MTU to request and reports the negotiated MTU, which is now the smaller of both sides (noble took the device's MTU, so larger writes were sent in one packet and long reads ended too early)
-* (@GermanBluefox) GATT proxy: new commands `gattDescriptors`, `gattReadDescriptor` and `gattWriteDescriptor`, and `gattSubscribe` with `passive` for devices that notify without a CCCD
-* (@GermanBluefox) GATT proxy: an error response of the device fails the command at once instead of after a timeout; an "Invalid PDU" response no longer blocks the connection, and a failed long write is cancelled instead of committing the parts already sent
-* (@GermanBluefox) 16-bit UUIDs below 0x1000 are reported with leading zeros (`00ff` instead of `ff`)
-* (@GermanBluefox) Name prefixes of a subscription filter are compared case-insensitively as documented; before, a prefix with capital letters (e.g. `Govee`) never matched
 
 Older changes are in CHANGELOG_OLD.md.
 

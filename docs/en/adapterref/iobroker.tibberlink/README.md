@@ -80,6 +80,7 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
 -->
 ### **WORK IN PROGRESS**
 
+- (HombachC) create missing parent folders, devices and channels above the adapter states (ioBroker Admin health check "missingParents") and use official roles for calculator outputs, price JSON states, `startsAt`, `LastUpdated` and the live feed states
 - (HombachC) run adapter tests on Ubuntu and Windows only (removed macOS from the GitHub Actions test matrix)
 
 ### 7.5.3 (2026-12-21)

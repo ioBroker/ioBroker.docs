@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.faikout/docs/en/README.md
 title: Faikout - Klimasteuerung
-hash: wAE/unbrkwIdlwuqteUqFFGCfDzDL1k+C8wSBiWcMVA=
+hash: e1w7pTBDv6OD9ax6v5ncgDJY3m9EhdYLfMFOd/SiTp8=
 ---
 # Faikout - Klimasteuerung
 
@@ -135,6 +135,29 @@ Wählbar für Außentemperatur, Raumtemperatur und Luftfeuchtigkeit:
 
 Ist ein Wert zu alt, weicht der Adapter auf den nächsten Sensor aus und zeigt dies auf der Karte gelb an. Ein Raumdatenpunkt kann auf zwei Arten wirken: Das Gerät regelt selbst und der Adapter passt seinen Sollwert an (empfohlen, auch für langsame Sensoren in einem anderen Raum - der Sollwert am Gerät weicht dann um höchstens ±3 K vom Ziel ab), oder der Sensorwert wird an das Modul gesendet.
 
+**Sensor meldet selten?** Standardmäßig ist ein Raumwert 15 Minuten gültig, ein Feuchtewert 30 Minuten. Meldet der Sensor nur einmal pro Stunde, setzen Sie „… ist höchstens … Minuten gültig“ auf etwa 75 (5 bis 240). Den Raumwert stellen Sie im Reiter _Räume & Zeitpläne_ ein, den Feuchtewert auf der Gerätekarte im Reiter _Klimasteuerung_.
+
+**So passt der Adapter den Sollwert an** (Weg „Sollwert des Geräts anpassen“):
+
+```
+ Room off the target?
+   │  at least 0.5 °C and for 30 minutes
+   ▼
+ Does it get closer by itself? ── yes ──► wait, the time starts again
+   │ no
+   ▼
+ Change the setpoint of the unit by one step (usually 0.5 °C, ±3 °C in total at most)
+   │
+   ▼
+ check again after 30 minutes at the earliest
+```
+
+- Solange das Gerät auf seinem eigenen Sollwert läuft, mittelt der Adapter die Abweichung wie bisher. Misst es dauerhaft abweichend von seinem Sollwert (mehr als 0,7 °C), gilt das oben gezeigte Vorgehen. **Abweichung**, **Dauer** und **Intervall** können Sie pro Raum einstellen.
+- **Es wird nichts angepasst**, wenn das nichts bringen würde: Ein Ofen oder die Sonne heizt den Raum über das Ziel hinaus auf, die Temperatur ändert sich schnell (offenes Fenster) oder das Gerät kann nicht mehr leisten. Hat das Gerät seinen eigenen Sollwert noch nicht erreicht, wartet der Adapter doppelt so lange und macht höchstens zwei Schritte ohne Wirkung.
+- **Statuszeile:** Die Gerätekarte und der Reiter _Räume & Zeitpläne_ zeigen, was gerade geschieht und was als Nächstes kommt, z. B. „Raum 0,9 °C zu kalt seit 20:30. Nähert er sich dem Ziel nicht von selbst an, geht der Sollwert des Geräts um 21:00 auf 22,5 °C.“ (Datenpunkt `regulation.sensors.correctionStatus`).
+- **Intervall ohne Neustart ändern:** Datenpunkt `regulation.sensors.correctionInterval`, 1 bis 180 Minuten, wirkt sofort. Gilt immer der zuletzt geänderte Wert: Der Datenpunkt übernimmt die Einstellung nur, wenn dort ein neuer Wert gespeichert wird; andernfalls behält er seinen Wert, auch nach einem Neustart.
+- **Vorsicht unter 10 Minuten:** Ein Raum reagiert langsam. Zu schnelles Nachregeln überschwingt das Ziel, und die Temperatur schwankt. Empfohlen werden 30 Minuten. Deshalb wartet die Regel im Bild nach jedem Schritt immer mindestens 10 Minuten auf eine Wirkung.
+
 **Frostschutz:** Unterschreitet die Raumtemperatur den konfigurierten Wert, heizt der Adapter auf 10 °C - auch wenn der Plan "aus" vorsieht. 0 schaltet den Frostschutz ab.
 
 ### Kopieren, einfügen, zurücksetzen
@@ -162,7 +185,19 @@ Der Frostschutz der Klimaregelung (Abschnitt "Sensorquellen und Frostschutz") is
 
 ### Abtau-Protokoll
 
-Der Adapter erfasst jeden Abtauzyklus: Beginn, Dauer, Außentemperatur zu Beginn, Heizzeit seit dem vorherigen Zyklus, Strom des Zyklus (aus der gemeldeten Leistung) sowie Anzahl und Dauer pro Tag - unterhalb von `<unit>.defrost.*`, die letzten 50 Zyklen in `listJson`. Bei Inneneinheiten, die im Reiter _Multi-Split_ einer Außeneinheit zugeordnet sind, wird er einmal pro Außeneinheit gezählt (`outdoorUnits.<unit>.defrost.*`). Die Quelle ist zuerst die Meldung des Moduls (`action` = `defrosting` oder `antifreeze`), andernfalls die Schätzung aus den Messwerten (das Gerät heizt, der Verdichter läuft, die Lamellen sind kälter als die Raumluft); `source` zeigt, woher der letzte Zyklus stammte. Auf häufiges Abtauen wird bewusst nicht gewarnt: Zwischen 0 und 5 °C und bei feuchter Luft ist das normal.
+Der Adapter erfasst jeden Abtauzyklus: Beginn, Dauer, Außentemperatur zu Beginn, Heizzeit seit dem vorherigen Zyklus, Strom des Zyklus (aus der gemeldeten Leistung) sowie Anzahl und Dauer pro Tag. Unten finden Sie `<unit>.defrost.*`, die letzten 50 Zyklen in `listJson`. Bei Innengeräten, die im Reiter _Multi-Split_ einem Außengerät zugeordnet sind, wird der Zyklus einmal pro Außengerät gezählt (`outdoorUnits.<unit>.defrost.*`). Die Quelle ist zuerst die Meldung des Moduls (`action` = `defrosting` oder `antifreeze`), andernfalls die Schätzung aus der Kältemitteltemperatur `liquid`, die das Gerät **am Innengerät** misst. Beim Abtauen fällt sie dort stark ab, oft unter −20 °C:
+
+```
+ liquid
+ +35 °C ──╮                        ╭── heating again
+          │                        │
+   0 °C ┄┄┼┄ start           end ┄┄┼┄┄
+ −10 °C ┄┄┼┄ reported from here    │
+          ╰────────────────────────╯
+ −20 °C      defrosting, 5 to 7 min
+```
+
+Gemeldet wird ab −10 °C; Beginn und Dauer werden dann bis 0 °C zurückgerechnet, und der Zyklus endet erst wieder über 0 °C. Ein Wärmetauscher, der nach einer Pause nur Raumtemperatur hat, gilt nicht als abtauend. Beim Kühlen und im Automatikbetrieb wird nichts geschätzt, dort zählt nur die Meldung des Moduls. `source` zeigt, woher der letzte Zyklus stammt. Bewusst gibt es keine Warnung vor häufigem Abtauen: Zwischen 0 und 5 °C und bei feuchter Luft ist das normal.
 
 ## 4. Gerätekarten
 
@@ -270,6 +305,8 @@ Alles, was die Oberfläche anzeigt, ist auch als Datenpunkte unterhalb von `<uni
 | `sensors.outside` · `room` · `humidity`                               |                                                           | verwendete Sensorwerte                                                                        |
 | `sensors.…Source` · `…Status` · `…Kind`                               | Status: ok · fallback · missing; Art: ble · dp · internal | Quelle in Klartext, Status und Art pro Sensor                                                 |
 | `sensors.correction` · `target` · `note`                              |                                                           | Sensorkorrektur, Ziel am Raumsensor, Hinweis auf einen fehlenden Datenpunkt                   |
+| `sensors.correctionInterval`                                          | 1 bis 180 Min.                                            | schreibbar: frühestens alle … Minuten nachregeln, wirkt sofort                                |
+| `sensors.correctionStatus`                                            |                                                           | was die Sensorkorrektur gerade tut und was als Nächstes kommt                                 |
 
 Vorabversionen von 1.0.0 führten diese Datenpunkte unterhalb von `<unit>.regel.*`. Der Adapter verschiebt sie beim Start einmalig (Schalter, Wochenplan, Abwesenheit, Verlauf und Ihre eigenen Verlaufseinstellungen bleiben erhalten) und entfernt die alten Objekte.
 
@@ -369,14 +406,15 @@ COP (cooling: EER) = heat ÷ electricity
 ```
 
 - **Ansaugluft** ist `status.achome`, **Flüssigkeit** ist der Kältemittelfühler des Innengeräts (`status.liquid`), **Strom** stammt aus der gemeldeten Leistung `status.consumption` (der Energiezähler `status.energy` zählt nur in 100-Wh-Schritten und dient als Ersatz).
-- Der **Luftstrom** folgt der gemeldeten Lüfterdrehzahl (`status.fanfreq`) und nicht nur der gewählten Lüfterstufe: Selbst bei einer festen Stufe passt das Gerät die Lüfterdrehzahl selbst an (je nach Verdichterlast z. B. 650, 750 oder 950 U/min auf derselben Stufe). Die Kennlinie des Modells (Datenblatt, Heizen und Kühlen getrennt) liefert den Luftstrom je Stufe. Für jede feste Stufe lernt der Adapter deren typische Drehzahl (Median über viele Betriebsstunden, höchstens eine Messung pro Minute) und wendet das Lüfter-Affinitätsgesetz `airflow = airflow of the level × speed ÷ typical speed of the level` an. Bei "auto" gilt die Kennlinie über die gelernten Drehzahlen aller Stufen. Nur solange noch keine Drehzahl gelernt wurde (die ersten Minuten auf einer Stufe) oder das Gerät keine meldet, zählt allein die Stufe.
+- Der **Luftstrom** folgt der gemeldeten Lüfterdrehzahl (`status.fanfreq`) und nicht nur der gewählten Lüfterstufe: Auch bei einer festen Stufe regelt das Gerät den Lüfter selbst nach (je nach Verdichterlast z. B. 650, 750 oder 950 U/min bei derselben Stufe). Die Kennlinie des Modells (Datenblatt, Heizen und Kühlen getrennt) liefert den Luftstrom je Stufe. Für jede feste Stufe lernt der Adapter deren typische Drehzahl (Median über viele Betriebsstunden, höchstens eine Probe pro Minute) und wendet das Ventilatorgesetz `airflow = airflow of the level × speed ÷ typical speed of the level` an. Bei „Auto“ gilt die Kennlinie über die gelernten Drehzahlen aller Stufen. Nur solange noch keine Drehzahl gelernt wurde (die ersten Minuten auf einer Stufe) oder das Gerät keine meldet, zählt allein die Stufe. Bei der Serie **FTXM-A** und **ATXM-A** nennt das Datenbuch die Drehzahl je Stufe: Dort rechnet der Adapter von Anfang an mit diesen Werten und lernt nichts – auch dann nicht, wenn das Gerät auf „hoch“ von selbst langsamer läuft.
 - **ε** gibt an, wie genau die Luft dem Wärmetauscher folgt. Ohne Messung stammt ε aus dem Datenblatt (Bypass-Faktor der Leistungstabelle; ohne Modell ein allgemeiner Wert). `liquid` sitzt an der Flüssigkeitsleitung und nicht in der Mitte der Spule. ε ist daher ein empirischer Faktor und kann über 1 liegen. Genau wird er erst durch **Kalibrierung**.
 
 **Ehrlich gesagt:** Ohne Kalibrierung ist die Ausgabe eine Schätzung mit etwa ±25-35 %, kalibriert etwa ±10-20 %. Der Adapter gibt die Unsicherheit jedes Werts an (`efficiency.uncertainty`) und leitet sie aus den tatsächlichen Anteilen ab (ε, Luftstrom, Temperaturdifferenz, Restfehler der Kalibrierung). Bei sehr kleiner Last, direkt nach dem Start und bei "auto" ohne gelernte Drehzahl wird ein Hinweis angezeigt.
 
 Was **nicht** berechnet wird:
 
-- **Abtauen** (Heizen, Spule kälter als der Raum): keine Wärme, Kennzeichen `efficiency.defrosting`. Der Strom dieser Zeit zählt trotzdem zum Tages-COP - genau wie auf der Rechnung.
+- **Abtauen** (Heizen, `liquid` am Innengerät bei −10 °C oder darunter): keine Wärme, Kennzeichen `efficiency.defrosting`. Der Strom dieser Zeit zählt weiterhin zur täglichen COP – genau wie auf der Stromrechnung.
+- **Anwärmen** (`state` = `preheating`): Der Verdichter läuft, aber der Wärmetauscher ist noch kälter als der Raum, z. B. beim Start nach einer Pause. Es kommt noch keine Wärme an: Leistung 0, keine COP; der Strom zählt.
 - **Verdichter pausiert:** Leistung 0.
 - **Kühlen:** nur fühlbare Kühlung. Entfeuchtung (latent) wird nur dann hinzugerechnet, wenn ein Sensor am Auslass dauerhaft Temperatur und Feuchte misst und das Gerät seine Raumfeuchte meldet. Andernfalls wird die Kühlleistung zu niedrig angesetzt und entsprechend gekennzeichnet.
 - **Geräte ohne die erforderlichen Werte** (z. B. IR-Bridges): "nicht verfügbar - dieses Gerät meldet nicht …". Der Stromverbrauch wird weiterhin erfasst.
@@ -386,7 +424,7 @@ Was **nicht** berechnet wird:
 Oben steht ein Diagramm der Berechnung, darunter eine Karte pro Gerät. Die Kopfzeile zeigt das Wesentliche ("COP 3.4 · 1.62 kW · estimated ±28 %"). Aufgeklappt:
 
 1. **Live-Werte:** Heizleistung, COP jetzt (geglättet), COP heute, Wärme heute, Luftstrom und geschätzte Auslasstemperatur - jeweils mit ihrer Qualität _geschätzt_, _kalibriert_ oder _gemessen_.
-2. **Modell:** „Choose model“ öffnet die Suche (Text, Reihe, Bauform, Größe). 96 Daikin-Inneneinheiten sind mit Luftstrom je Stufe, Nennleistung, SEER/SCOP und Quelle enthalten. Jeder Eintrag gibt an, wie er geprüft wurde, und listet auf, was die Herstellertabelle nicht angibt. Nichts wird geschätzt oder ergänzt. Falls Ihr Gerät fehlt: **Create own model** (Luftstrom aus dem Datenblatt, m³/min = m³/h ÷ 60). Ohne Modell verwendet der Adapter allgemeine Werte und hat eine größere Unsicherheit.
+2. **Modell:** „Modell wählen“ öffnet die Suche (Text, Serie, Bauform, Größe). 100 Daikin-Innengeräte sind enthalten, mit Luftstrom je Stufe, Nennleistung, SEER/SCOP und Quelle. Jeder Eintrag sagt, wie er geprüft wurde, und listet auf, was die Herstellertabelle nicht angibt – nichts wird geraten oder ergänzt. Fehlt Ihr Gerät: **Eigenes Modell anlegen** (Luftstrom aus dem Datenblatt, m³/min = m³/h ÷ 60). Ohne Modell verwendet der Adapter allgemeine Werte und eine größere Unsicherheit.
 3. **Luftstrom je Lüfterstufe:** Balken zum Ziehen (auch über Pfeiltasten oder Doppelklick auf die Zahl). Eigene Werte haben einen Rahmen; „Reset to the data sheet“ setzt sie auf das Datenblatt zurück. Zwischenstufen ohne Datenblattwert werden berechnet und entsprechend gekennzeichnet.
 4. **ε je Stufe** mit dem Unsicherheitsband und der aktuell verwendeten Angabe.
 5. **Calibrate** (siehe unten).
@@ -414,7 +452,7 @@ Jede Einheit hat eine Liste aller Kalibrierungen (Datum, Herkunft, Punkte, Unsic
 | `heatOutput`, `coolingOutput`                        | Heiz- und Kühlleistung in kW                                                                      |
 | `cop`                                                | COP bzw. EER aktuell, geglättet über etwa fünf Minuten                                            |
 | `airflow`, `outletTemperature`                       | Luftstrom in m³/h, Auslasstemperatur (geschätzt oder gemessen)                                    |
-| `state`, `defrosting`                                | Betriebszustand des Geräts (Heizen, Kühlen, Abtauen, Leerlauf, aus, nicht verfügbar)              |
+| `state`, `defrosting`                                | was das Gerät gerade tut (Heizen, Kühlen, Vorwärmen, Abtauen, Leerlauf, aus, nicht verfügbar)     |
 | `quality`, `uncertainty`, `missing`                  | Qualität (geschätzt, kalibriert, gemessen, nicht verfügbar), Unsicherheit in % und fehlende Werte |
 | `heat.today/yesterday/thisMonth/lastMonth`, `cold.…` | Heiz- und Kühlenergie in kWh                                                                      |
 | `copToday/Yesterday/ThisMonth/LastMonth`, `eer…`     | Wärme ÷ Strom im selben Zeitraum                                                                  |

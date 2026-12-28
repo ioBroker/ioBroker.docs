@@ -4,16 +4,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.solectrus-influxdb/README.md
 title: ioBroker.solectrus-influxdb
-hash: lPElT0ur8/T5l03Wwg62hohdG28HTvpPDRax1H5cRkc=
+hash: D6KDPr3Vb2NxESw8+v2WB+9ugL5ARnerAGvL25siwRk=
 ---
 # ioBroker.solectrus-influxdb
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.solectrus-influxdb.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.solectrus-influxdb.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/solectrus-influxdb-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/solectrus-influxdb-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/solectrus-influxdb-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.solectrus-influxdb.png?downloads=true)
-![Test und Freigabe](https://github.com/patricknitsch/ioBroker.solectrus-influxdb/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/patricknitsch/ioBroker.solectrus-influxdb/workflows/Test%20and%20Release/badge.svg)
 ![ioBroker](https://img.shields.io/badge/ioBroker-Adapter-blue)
 ![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22-green)
 ![InfluxDB](https://img.shields.io/badge/InfluxDB-2.x-orange)
@@ -60,8 +60,8 @@ Es ist für Energiemonitoringsysteme wie Photovoltaikanlagen, Batteriespeicher, 
 
 ### Anforderungen
 
-- ioBroker >= neueste stabile Version
-- **ioBroker.admin >= 8.0.0** - **erforderlich seit Version 2.0.0** , die Admin-Oberfläche funktioniert nicht mehr unter Admin 6/7 (siehe Changelog)
+- js-controller >= 8.0.2
+- **ioBroker.admin >= 8.4.0** (die Admin-Oberfläche funktioniert nicht mit Admin 6/7)
 - Node.js >= 22
 - InfluxDB 2.x
 
@@ -72,34 +72,34 @@ Es ist für Energiemonitoringsysteme wie Photovoltaikanlagen, Batteriespeicher, 
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### 2.0.1 (2026-08-04)
-* (patricknitsch) **BREAKING CHANGE:** Requires ioBroker.admin 8 (currently Alpha) or newer. Admin 8 introduced a new "GUI API generation" for custom jsonConfig components (React 19 / MUI 9, `@iobroker/gui-components`) with no backward compatibility, so the Sensors, Data Values and Backup tabs no longer load on Admin 6/7. Do **not** update to this version unless ioBroker.admin has already been updated to version 8.
-* (patricknitsch) Fix Sensor Overview Format
-* (patricknitsch) Fix missing unit in Formula Engine
-* (patricknitsch) Split internal and external Sensors in Overview
-* (patricknitsch) Update Doc
+### **WORK IN PROGRESS**
+* (patricknitsch) The automatic tests before every release now include the unit tests on Linux, Windows and macOS
+* (patricknitsch) js-controller 8.0.2 and admin 8.4.0 or newer are required, so that all functions work (system health, "Used in", help for AI agents)
 
-### 2.0.0 (2026-08-03)
-* (patricknitsch) **BREAKING CHANGE:** Requires ioBroker.admin 8 (currently Alpha) or newer. Admin 8 introduced a new "GUI API generation" for custom jsonConfig components (React 19 / MUI 9, `@iobroker/gui-components`) with no backward compatibility, so the Sensors, Data Values and Backup tabs no longer load on Admin 6/7. Do **not** update to this version unless ioBroker.admin has already been updated to version 8.
-* (patricknitsch) Rebuild the admin UI (sensors editor, Data-SOLECTRUS items editor, backup panel) as a proper Vite + Module Federation build (`src-admin/`) targeting `@iobroker/gui-components`, replacing the hand-written vanilla-JS Module Federation containers
-* (patricknitsch) Log a clear error and set `info.lastError` at startup if the installed ioBroker.admin is below version 8, so an incompatible setup is immediately visible instead of a silent/confusing failure in the config dialog
-* (patricknitsch) Cleanup i18n
-* (copilot) Fix timeout for Backup Manager
+### 2.5.0 (2026-12-17)
+* (patricknitsch) Backups without their own directory are kept in the data directory of the instance (as the settings say), so an adapter update no longer deletes them. Backups made with older versions in the adapter directory are lost with this update: download them on the Backup tab beforehand if you need them
+* (patricknitsch) Values waiting for InfluxDB are kept in the data directory of the instance, so an adapter update no longer loses them
+* (patricknitsch) Admin "System health" shows what is wrong in the instance: incomplete or rejected InfluxDB settings, no enabled sensor, a filling buffer, implausible values, stale sources and failing formulas
+* (patricknitsch) Admin "Used in" also lists the Synology Chat state of the notifications and works while the instance is stopped
 
-### 1.12.0 (2026-07-08)
-* (patricknitsch) Final Release
+### 2.4.0 (2026-12-14)
+* (patricknitsch) Updated the development guidelines for AI agents
+* (patricknitsch) Internal rename of the setting for the selected InfluxDB credential; the existing selection is taken over automatically (refers to #303)
+* (patricknitsch) Admin 8.3.28 / js-controller 8: the objects tab shows where the adapter uses a state ("Used in"): sources of sensors and inputs of the formula engine, a click opens the matching settings tab
+* (patricknitsch) InfluxDB connection errors, sensors without updates, implausible values and missing JSON fields are shown in the ioBroker notifications (bell in the admin, forwarded by notification-manager); can be switched off in the settings
 
-### 1.12.0-beta.1 (2026-07-08)
-* (patricknitsch) Fix `npm run check` (tsc type-checking of the JSDoc-typed JS codebase) so it passes cleanly again
-* (patricknitsch) Improve JSDoc type coverage across `dsProxy.js`, `jsonpath.js`, `stateMachine.js` and `helpers.js`
-* (patricknitsch) Resolve all remaining ESLint JSDoc warnings (`npm run lint` is now warning-free)
+### 2.3.3 (2026-12-10)
+* (patricknitsch) Agents (MCP, e.g. pi-agent) can ask the adapter for help: it describes its sensor values, states and commands
+* (patricknitsch) Updated test dependencies so that the automatic tests run again (refers to #278)
 
-### 1.12.0-beta.0 (2026-07-05)
+### 2.3.2 (2026-11-27)
+* (patricknitsch) New forecast sensors INVERTER_POWER_FORECAST_MIN and INVERTER_POWER_FORECAST_MAX for the variability band of pvnode Plus (refers to #275)
+
+### 2.3.1 (2026-11-19)
+* (patricknitsch) Adjustable delay for the InfluxDB connection failure notification: short outages no longer send a failure and a restored message (refers to #259)
 * (patricknitsch) Update Dependencies
-* (patricknitsch) Add built-in **Backup** tab: create/upload/restore/download/delete local backups of the instance config, sensors and Data-SOLECTRUS items, with a configurable storage location (InfluxDB token is excluded and must be re-entered after a restore)
-* (patricknitsch) Add **Enable iFrame dashboard** checkbox: gates both the iFrame config tab and the Dashboard tab in the sensor overview (tab.html); reuse **Enable notifications** as the single switch that both activates notifications and reveals the Notifications tab
 
-**Older changelog entries can be found in [CHANGELOG_OLD.md](https://github.com/patricknitsch/ioBroker.solectrus-influxdb/blob/main/CHANGELOG_OLD.md).**
+**Older changelog entries can be found in CHANGELOG_OLD.md.**
 
 ## License
 

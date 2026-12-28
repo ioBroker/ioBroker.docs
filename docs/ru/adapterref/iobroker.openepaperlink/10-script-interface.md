@@ -4,7 +4,7 @@ translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.openepaperlink/10-script-interface.md
 title: Интерфейс скриптов
-hash: 1zjci3VnWQcAhpbSG+7VTSx1FDU//PZ1/N0Z63A8mtU=
+hash: ZagSOZbVc3cCpcfZHZXGnx/8K15W2nVhArwegreFo7A=
 ---
 # Интерфейс скриптов
 
@@ -177,9 +177,9 @@ sendTo('openepaperlink.0', 'send', { tag: 'Küche' });
 | `getChartData`        | `{layout, params?}`                                                                   | нет        | Данные истории предпросмотра редактора                                                                                                                                     |
 | `renderPreview`       | `{layout, mac?, size?, params?}`                                                      | нет        | Предпросмотр редактора (только отрисовка, изображение и светофор возвращаются)                                                                                             |
 | `previewSetup`        | `{layout, mac?, size?, params?}`                                                      | нет        | Настройки отрисовки предпросмотра редактора                                                                                                                                |
-| `getFonts`            | -                                                                                     | нет        | Шрифты на AP и в пакете                                                                                                                                                    |
+| `getFonts`            | -                                                                                     | нет        | Шрифты на APs и в пакете, со сравнением всех APs и макетов для каждого шрифта (`overview`)                                                                                 |
 | `getFont`             | `{name, ap?}`                                                                         | нет        | Читает файл шрифта                                                                                                                                                         |
-| `getSymbols`          | -                                                                                     | нет        | Список символов                                                                                                                                                            |
+| `getSymbols`          | -                                                                                     | нет        | Список символов с группами (`groups`) и ключевыми словами для поиска (`terms`)                                                                                             |
 | `planFontUpload`      | `{name}`                                                                              | нет        | Планирует загрузку шрифта                                                                                                                                                  |
 | `uploadFont`          | `{name, token}`                                                                       | Да         | Загружает шрифт на AP, только после подтверждения                                                                                                                          |
 | `uploadImage`         | `{name, data}`                                                                        | Да         | Сохраняет изображение (PNG, JPEG в Base64) в адаптере                                                                                                                      |

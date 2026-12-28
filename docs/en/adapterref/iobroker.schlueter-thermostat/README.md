@@ -127,6 +127,11 @@ flowchart TB
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (patricknitsch) Device Manager: the vacation dialog shows the expected date format correctly when a date is invalid
+* (patricknitsch) The thermostat widget was rebuilt with the current ioBroker web component library
+* (patricknitsch) js-controller 8.0.2 and admin 8.4.0 or newer are required, so that all functions work (system health, "Used in", help for AI agents)
+
 ### 0.12.1 (2026-12-18)
 * (patricknitsch) The adapter no longer reads `process.env` (repository checker E5049, compact mode): the one-time warning about `HTTPS_PROXY` without `NODE_USE_ENV_PROXY=1` is removed; the proxy hint stays in the documentation
 

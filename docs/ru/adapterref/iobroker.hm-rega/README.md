@@ -3,12 +3,12 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.hm-rega/README.md
 title: Адаптер ioBroker HomeMatic ReGaHSS
-hash: GmHtToFw+YkkPiaSvU7O8AfMhTaoKriQRl7/wXIxrNE=
+hash: xyEavZNatnmzGMND26nTfPiWTY6usjsU4SNTsLjAP8U=
 ---
 ![Логотип](../../../en/adapterref/iobroker.hm-rega/admin/homematic.png)
 
 ![Количество установок](https://iobroker.live/badges/hm-rega-stable.svg)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.hm-rega.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.hm-rega.svg)
 ![Тестирование и выпуск](https://github.com/ioBroker/ioBroker.hm-rega/workflows/Test%20and%20Release/badge.svg)
 ![Статус перевода](https://weblate.iobroker.net/widgets/adapters/-/hm-rega/svg-badge.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.hm-rega.svg)
@@ -91,6 +91,8 @@ _Назначение экземпляров RPC_
 **Курок**
 
 Чтобы уменьшить количество запросов от ioBroker к ReGaHSS, CCU может отправлять данные при изменении. Для этого используйте виртуальную кнопку CCU, которая переключается в программе CCU. По умолчанию это кнопка `BidCoS-RF.50.PRESS_SHORT` (виртуальный ключ 50 CCU, короткое нажатие), например, нажимаемая программой CCU при изменении системной переменной. hm-rpc регистрирует нажатие клавиши, и hm-rega сразу считывает системные переменные и программы.
+
+Триггером может быть любое состояние ioBroker, которое вводится в виде полного идентификатора состояния или выбирается с помощью селектора объектов, например `hm-rpc.0.BidCoS-RF.50.PRESS_SHORT`, виртуальный ключ HmIP-RCV или `0_userdata.0.trigger`. Каждое изменение этого состояния (с подтверждением или без него) запускает чтение. Короткая форма без экземпляра (`BidCoS-RF.50.PRESS_SHORT` или `BidCoS-RF:50.PRESS_SHORT`) по-прежнему поддерживается: если она начинается с `BidCoS-RF`, она добавляется к экземпляру rfd, иначе - к проводному экземпляру, который должен быть включен.
 
 ### Область «Синхронизация»
 
@@ -211,8 +213,10 @@ iob set hm-rega.0 --webinterfacePort 8765
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 6.3.0 (2026-12-27)
+* (@GermanBluefox) The polling trigger can now be any full state ID (#826)
 * (@GermanBluefox) Replaced the outdated screenshots of the instance settings in the documentation (#768)
+* (@GermanBluefox) Devices whose interface no longer exists on the CCU (e.g. leftovers of deleted CUxD devices) and their channels are skipped: they aborted the script, so no device names, rooms, functions or favorites were read at all (`Cannot parse answer for devices`) (#793, #414)
 
 ### 6.2.0 (2026-12-12)
 * (@GermanBluefox) Admin >= 7.6.20 is required now
@@ -238,10 +242,6 @@ iob set hm-rega.0 --webinterfacePort 8765
 
 ### 5.1.0 (2024-08-29)
 * (@foxriver76) added notification if devices are low on battery
-
-### 5.0.0 (2024-07-18)
-* (bluefox) required node 18
-* (bluefox) updated dependencies
 
 ## License
 The MIT License (MIT)

@@ -64,14 +64,31 @@ web interface of the AP:
   channels are not allowed in Europe.
 - **Reboot** restarts the AP (with a confirmation question). The tags keep their content.
 - **Read again** reads the settings from the AP again. This also makes the AP look for other APs in the network.
-- **Fonts and space:** shows the free memory of the AP and which shipped fonts are missing. With **Upload**, the adapter
-  puts them on all APs (after a confirmation question, with a space check). The JSON transfer needs fonts (see
-  [Layout editor](/#/docs/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md#fonts)).
-
-With several APs: all APs should have the same fonts, because every AP can draw a tag.
+- **Fonts and space:** shows the fonts of all APs side by side, see [Fonts and space](#fonts-and-space).
 
 The settings are also available as states under `aps.<key>.settings.*`. The adapter writes what is writable there to the
 AP and reads it back.
+
+### Fonts and space
+
+![Table "Fonts and space" with two access points](../../docs/images/en/ap-fonts.png)
+
+The JSON transfer needs fonts on the AP (see [Layout editor](/#/docs/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md#fonts)). All APs should have the same
+fonts, because every AP can draw a tag. The table is in the settings of every AP and always shows all APs:
+
+- The header shows the free memory of every AP. Every row is a font with its origin (shipped with the adapter, built by
+  the adapter, other origin) and size.
+- For every AP it says **On the AP**, **Not on the AP** or **Other size**. Name and size are compared.
+- **Used by layouts** lists the stored layouts that use this font.
+- **Upload now** puts a font on every AP that lacks it (after a confirmation question, with a space check). If the AP has
+  another file with the same name, the button is called **Check and replace**: it replaces an earlier version of the
+  adapter after a confirmation question, any other file stays unchanged.
+
+**Align fonts** shows all fonts of the adapter that are missing on at least one AP, with size, target APs and the free
+space afterwards. Fonts that are already on one AP or that a layout needs are checked; you can change the check marks.
+Only the button **Upload now** starts the transfer. Afterwards every font shows its result. Aligning only
+replaces earlier versions of the adapter, other files stay unchanged. The adapter does not upload fonts of other origin: transfer them in the web interface of the AP. All
+APs must be online for aligning.
 
 ## Tab "Ghosts"
 

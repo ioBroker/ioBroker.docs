@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.melcloud/README.md
 title: ioBroker.melcloud
-hash: 92yNZ40MFwfU7/OpLqO3gtlDVo+UYihOxZDs/c2pUUY=
+hash: ZH5ltYsweKye0xlK9XSDFTCtKJhG1OxCiJIiUb+cOwU=
 ---
 ![Логотип](../../../en/adapterref/iobroker.melcloud/admin/melcloud.png)
 
-![Версия NPM](http://img.shields.io/npm/v/iobroker.melcloud.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.melcloud.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.melcloud.svg)
-![Количество установок (последние)](http://iobroker.live/badges/melcloud-installed.svg)
-![Количество установок (стабильных)](http://iobroker.live/badges/melcloud-stable.svg)
+![Количество установок (последнее)](https://iobroker.live/badges/melcloud-installed.svg)
+![Количество установок (стабильная версия)](https://iobroker.live/badges/melcloud-stable.svg)
 ![Известные уязвимости](https://snyk.io/test/github/Black-Thunder/ioBroker.melcloud/badge.svg)
-![НПМ](https://nodei.co/npm/iobroker.melcloud.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.melcloud.png?downloads=true)
 ![Тестирование и выпуск](https://github.com/Black-Thunder/ioBroker.melcloud/actions/workflows/test-and-release.yml/badge.svg)
 ![Reviewdog](https://github.com/Black-Thunder/ioBroker.melcloud/actions/workflows/code-quality.yml/badge.svg)
 
@@ -33,12 +33,43 @@ _Иконка создана с помощью [Freepik](https://www.flaticon.co
 
 - [Форум ioBroker](https://forum.iobroker.net/topic/40705/)
 
+## Состояние системы
+
+На совместимых версиях Admin **Состояние системы** запрашивает `getHealth` у каждого работающего экземпляра.
+Адаптер отвечает на основании локальной информации, не обращаясь к MELCloud. Если проблем не обнаружено, он возвращает пустой список.
+
+| Проверять                 | Что делать                                                                                                                |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `credentialsUnavailable`  | Выберите действительные учетные данные или укажите недостающие адрес электронной почты и пароль в настройках экземпляра.  |
+| `loginRejected`           | MELCloud отклонил вход. Исправьте учетные данные и перезапустите экземпляр.                                               |
+| `accountLocked`           | Проверьте сохраненные учетные данные и дождитесь окончания блокировки учетной записи, прежде чем пробовать снова.         |
+| `rateLimited`             | MELCloud ограничивает количество запросов. Увеличьте интервал опроса и проверьте скрипты на частую отправку команд.       |
+| `sessionFailed`           | Не удается установить или обновить сеанс. Проверьте доступ в интернет и попробуйте войти в приложение MELCloud.           |
+| `deviceRefreshFailed`     | Обновления устройств постоянно не выполняются. Проверьте ваши устройства в приложении MELCloud и изучите журнал адаптера. |
+| `tlsVerificationDisabled` | Отключите параметр «Игнорировать ошибки SSL». При необходимости проверьте системное время и доверенные сертификаты.       |
+
+Предупреждения об обновлении сеанса и устройств появляются после трех последовательных неудачных попыток. Admin уже отслеживает состояние подключения и доступность устройств.
+
 ## Changelog
 
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
+
+### 4.1.0 (2026-12-26)
+
+- (Black-Thunder) Added `getHealth` for MELCloud account, polling and TLS issues in Admin's system health check.
+- (Black-Thunder) Isolate commands and credential subscriptions when MELCloud instances share a compact-mode process.
+- (Black-Thunder) Retry transient login and polling failures with increasing delays, honor MELCloud rate limits and cancel pending requests on shutdown.
+- (Black-Thunder) Acknowledge repeated controls, restore the last known device value on command failure and reset report buttons after each request.
+- (Black-Thunder) Removed session keys, request and response bodies, personal names and raw errors from adapter logs.
+- (Black-Thunder) Keep device objects until a device is missing from three consecutive valid, non-empty MELCloud inventories. Only remove the exact device and its children.
+
+### 4.0.1 (2026-12-10)
+
+- (Black-Thunder) Added a deviceUnreachable state for ioBroker device detection while retaining deviceOnline for existing scripts and visualizations.
+
 ### 4.0.0 (2026-08-26)
 
 - (Black-Thunder) Adapter requires node.js >= 22, js-controller >=7.2.2 and admin >=7.9.0 now
@@ -52,17 +83,6 @@ _Иконка создана с помощью [Freepik](https://www.flaticon.co
 
 - (Black-Thunder) Setting ATW device zone operation modes was fixed
 - (Black-Thunder) Dependencies were updated
-
-### 3.0.2 (2025-12-07)
-
-- (Black-Thunder) Dependencies were updated
-
-### 3.0.1 (2025-08-13)
-
-- (Black-Thunder) Setting a state value is now more tolerant of strings.
-- (Black-Thunder) Fixed a bug that caused subsequent commands to fail after a failed state change.
-
-[Older changelogs can be found there](https://github.com/Black-Thunder/ioBroker.melcloud/blob/master/CHANGELOG_OLD.md)
 
 ## License
 

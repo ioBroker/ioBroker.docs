@@ -39,8 +39,8 @@ Die Skripte liegen im Repository unter
 
 1. **Symbolschrift hochladen.** Die neuen Vorlagen nutzen Symbole aus der zweiten Symbolschrift `oepl-mdi-2.ttf`
    (Besteck, Einkaufswagen, Stecknadel und andere). Für den JSON-Weg muss sie auf allen APs liegen: im Reiter
-   **AP-Einstellungen** unter **Schriften und Platz** hochladen, oder im Editor über den Hinweis "Symbol fonts not on
-   all APs". Fehlt sie, geht das Layout als Bild.
+   **AP-Einstellungen** unter **Schriften und Platz** hochladen, oder im Editor über den Hinweis "Symbolschriften nicht
+   auf allen APs". Fehlt sie, geht das Layout als Bild.
 2. **Skript anlegen.** Im Adapter `javascript` (ab Version 7) ein neues Skript anlegen:
    - **JavaScript:** Typ "JavaScript", den Inhalt von `<name>.js` einfügen.
    - **Blockly:** Typ "Blockly", in der Werkzeugleiste **Import blocks** wählen und den Inhalt von `<name>.blockly.xml`

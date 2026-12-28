@@ -50,7 +50,7 @@ Je Akku ein Eintrag – mit **+** anlegen:
    | Zendure über Adapter **zendure-solarflow** | das Gerät aus der Liste; dessen eigene Automatik für das Gerät ausschalten |
    | Victron GX über Adapter **victron-gx** | das Gerät aus der Liste; ESS-Modus 3 (externe Steuerung), „Modbus-Steuerung“ in victron-gx an; einphasige Anlagen |
    | Fronius GEN24 über den **modbus**-Adapter | das Gerät aus der Liste; Speichersteuerung freigeschaltet, Vorlage Fronius GEN24 des modbus-Adapters, `StorCtl_Mod` = 3; evcc darf diesen Akku nicht steuern. Die SunSpec-Skalierungsfaktoren (Register `…_SF`) werden automatisch berücksichtigt, wenn sie abgefragt werden; im modbus-Adapter muss kein Faktor eingetragen werden |
-   | Marstek Venus über den **modbus**-Adapter (ungetestet) | das Gerät aus der Liste. Nur ein Programm sollte gleichzeitig per Modbus auf den Marstek zugreifen (z. B. nicht zusätzlich evcc oder ein Skript). Im modbus-Adapter (pro Akku eine Instanz): im Reiter „Holding-Register“ auf „Aus der Vorlagenbibliothek laden“ klicken, „Marstek“ und dein Modell wählen und in den allgemeinen Einstellungen „Maximale Adresslücke zum Zusammenfassen“ auf 0 stellen. Wer sie lieber von Hand einträgt: Register 42000, 42010, 42020, 42021 (beschreibbar) und der Ladestand – 34002 bei Generation 3 (Venus E 3.0), 32104 bei Venus E / E Gen 2.0 / Venus C sowie Venus A / Venus D; optional die Leistung (30006 bei Venus E 3.0, A und D, sonst 32202). Sie werden über ihre Adresse gefunden. Solange die Regelung läuft, übernimmt der Adapter den Akku (RS485-Steuerung, Force-Modus); schaltest du die Regelung aus, kehrt der Akku in seinen eigenen Modus zurück. evcc darf diesen Akku nicht steuern |
+   | Marstek Venus über den **modbus**-Adapter (ungetestet) | das Gerät aus der Liste. Nur ein Programm sollte gleichzeitig per Modbus auf den Marstek zugreifen (z. B. nicht zusätzlich evcc oder ein Skript). Im modbus-Adapter (pro Akku eine Instanz): im Reiter „Holding-Register“ auf „Aus der Vorlagenbibliothek laden“ klicken, „Marstek“ und dein Modell wählen und in den allgemeinen Einstellungen „Maximale Adresslücke zum Zusammenfassen“ auf 0 stellen. Wer sie lieber von Hand einträgt: Register 42000, 42010, 42020, 42021 (beschreibbar) und der Ladestand – 34002 bei Generation 3 (Venus E 3.0), 32104 bei Venus E / E Gen 2.0 / Venus C sowie Venus A / Venus D; optional die Leistung (30006 bei Venus E 3.0, A und D, sonst 32202). Sie werden über ihre Adresse gefunden. Solange die Regelung läuft, übernimmt der Adapter den Akku (RS485-Steuerung, Force-Modus); schaltest du die Regelung aus, kehrt der Akku in seinen eigenen Modus zurück. „Min. Ladestand“ mindestens auf die Entladegrenze der Marstek-App stellen (88 % Entladungstiefe = 12 %). evcc darf diesen Akku nicht steuern |
    | Andere – Datenpunkte selbst wählen | die Datenpunkte, siehe [Eigene Datenpunkte](#eigene-datenpunkte) |
    | Regelt sich selbst – nur beobachten | ein Hausakku, den sein eigener Wechselrichter schon regelt, z. B. Fronius GEN24 mit BYD, von evcc gesteuert; siehe [Akku, der sich selbst regelt](#akku-der-sich-selbst-regelt) |
 
@@ -117,7 +117,7 @@ Alle Werte stehen im Objektbaum unter `evcc-battery-control.0`:
 
 | Datenpunkt | Bedeutung |
 |---|---|
-| `control.enabled` | Regelung ein/aus. Aus = alle Akkus auf 0 W |
+| `control.enabled` | Regelung ein/aus. Aus = alle Akkus auf 0 W; ein Akku mit eigener Regelung (z. B. Marstek) bekommt sie zurück |
 | `control.followOptimizer` | den Vorschlägen des evcc-Optimizers folgen (aus = nur Nulleinspeisung) |
 | `control.externalStop` | wird von einem [externen Watchdog](#externer-watchdog-optional) auf `true` gesetzt: alle Akkus gehen auf 0 W und bleiben dort, bis du ihn wieder auf `false` setzt (auch nach einem Neustart) |
 | `control.switchThreshold` | Mindestleistung je Akku für einen Wechsel zwischen Laden und Entladen (schont das Relais), Standard 100 W |
@@ -253,9 +253,11 @@ Fehlermeldungen und Ideen in den [Issues](https://github.com/Schimi1983/ioBroker
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.14.1 (2026-12-27)
 
 - (Schimi1983) Self test: the buttons to start and stop it are no longer shown in red in the object list as long as they were never pressed.
+- (Schimi1983) Batteries via another adapter or own data points, if their measured power is set: a battery that stops discharging at its own limit is no longer marked offline, so it is charged from the next surplus (and the other way round when it stops charging). The log and `devices.<name>.status` say so.
+- (Schimi1983) Batteries with their own control (e.g. Marstek): they get it back when the control is switched off while `control.externalStop` is set, and stay at 0 W when it is switched on again while `control.externalStop` is still set.
 
 ### 0.14.0 (2026-12-24)
 
@@ -281,15 +283,6 @@ Fehlermeldungen und Ideen in den [Issues](https://github.com/Schimi1983/ioBroker
 ### 0.13.0 (2026-12-22)
 
 - (Schimi1983) Own data points, one each for charging and discharging: the adapter keeps to the smallest and largest power and the step they state (e.g. EcoFlow: 200-2900 W in steps of 100 W).
-
-### 0.12.3 (2026-12-22)
-
-- (Schimi1983) A battery whose "Include this battery" is unticked keeps its data points (incl. the self-test results); only batteries removed from the settings are deleted.
-- (Schimi1983) When no battery is reachable, evcc keeps the last state of charge instead of 0 %.
-- (Schimi1983) Fewer write commands: full batteries during grid charging, Zendure with own MQTT broker, own data points in percent or with a scale factor.
-- (Schimi1983) Own data points: a battery that stops reporting stays marked offline until it reports again; without a power data point a slowly changing state of charge no longer counts as a failure.
-- (Schimi1983) Direction test: correct test power for Fronius, works before the settings are complete, test power is stopped on a restart.
-- (Schimi1983) Device templates: each template is defined in one place; a test checks settings page, translations and README for every template.
 
 Older changes: CHANGELOG_OLD.md
 

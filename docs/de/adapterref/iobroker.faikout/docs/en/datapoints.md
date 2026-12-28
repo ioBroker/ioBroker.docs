@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.faikout/docs/en/datapoints.md
 title: Datenpunkte
-hash: Jk48tNcgMiA/LkKeIoutfAPRt4V6jGF2dE80lWU4Fpc=
+hash: GMJkX8XuAZLKncEbzmGAngv+Ez5A0uQ9oI9zMmEtmHw=
 ---
 # Datenpunkte
 
@@ -236,78 +236,80 @@ Vorhanden, wenn: die Wächter aktiviert sind (Reiter „Wächter") und eine Zeil
 
 Vorhanden, wenn: das Modul einmal gemeldet hat (wird für jedes Gerät angelegt; die Steuerung selbst bleibt aus, bis sie aktiviert wird).
 
-| Datenpunkt                                   | Bedeutung                                                                            | Typ             | Einheit | Zugang |
-| -------------------------------------------- | ------------------------------------------------------------------------------------ | --------------- | ------- | ------ |
-| `<device>.regulation.demand.active`          | Bedarfssteuerung aktiv                                                               | boolescher Wert |         | RW     |
-| `<device>.regulation.demand.capableReason`   | Bedarfsfähigkeit: Grund                                                              | Zeichenkette    |         | R      |
-| `<device>.regulation.demand.commandsPerHour` | Befehle in der letzten Stunde                                                        | Nummer          |         | R      |
-| `<device>.regulation.demand.curveJson`       | Kurve und Grenzen dieses Geräts                                                      | Zeichenkette    |         | R      |
-| `<device>.regulation.demand.dryRun`          | Probelauf aktiv (nur berechnen, nie senden) - in den Instanzeinstellungen festgelegt | boolescher Wert |         | R      |
-| `<device>.regulation.demand.outsideMean`     | Außentemperatur (30-Minuten-Mittel)                                                  | Nummer          | °C      | R      |
-| `<device>.regulation.demand.rawValue`        | Rohwert vor den Grenzen                                                              | Nummer          | %       | R      |
-| `<device>.regulation.demand.reason`          | Bedarfsgrenze: Grund                                                                 | Zeichenkette    |         | R      |
-| `<device>.regulation.demand.setpoint`        | Berechneter Bedarf                                                                   | Nummer          | %       | R      |
-| `<device>.regulation.demand.state`           | Bedarfsgrenze: Zustand                                                               | Zeichenkette    |         | R      |
-| `<device>.regulation.demand.stateJson`       | Interner Zustand (neustartsicher)                                                    | Zeichenkette    |         | R      |
-| `<device>.regulation.demand.strategy`        | Strategie                                                                            | Zeichenkette    |         | R      |
-| `<device>.regulation.demand.wouldSend`       | Letzter Befehl (bzw. würde im Probelauf gesendet)                                    | Zeichenkette    |         | R      |
-| `<device>.regulation.historyJson`            | Bedarfsgrenze, letzte 24 Stunden                                                     | Zeichenkette    |         | R      |
-| `<device>.regulation.humidity.active`        | Feuchtesteuerung aktiv                                                               | boolescher Wert |         | RW     |
-| `<device>.regulation.humidity.dewPoint`      | Taupunkt                                                                             | Nummer          | °C      | R      |
-| `<device>.regulation.humidity.intervention`  | Feuchteeingriff läuft                                                                | boolescher Wert |         | R      |
-| `<device>.regulation.humidity.margin`        | Taupunktabstand                                                                      | Nummer          | K       | R      |
-| `<device>.regulation.humidity.reason`        | Grund                                                                                | Zeichenkette    |         | R      |
-| `<device>.regulation.lastCommand`            | Letzter Befehl (bzw. würde im Probelauf gesendet)                                    | Zeichenkette    |         | R      |
-| `<device>.regulation.manual.locked`          | Manuelle Übersteuerung (Automatik wartet)                                            | boolescher Wert |         | R      |
-| `<device>.regulation.manual.resume`          | Automatik jetzt wieder aufnehmen                                                     | boolescher Wert |         | RW     |
-| `<device>.regulation.manual.until`           | Automatik wartet bis                                                                 | Nummer          |         | R      |
-| `<device>.regulation.mode`                   | Wer steuert                                                                          | Zeichenkette    |         | R      |
-| `<device>.regulation.reason`                 | Steuerung: Grund (gesamt)                                                            | Zeichenkette    |         | R      |
-| `<device>.regulation.schedule.absenceJson`   | Abwesenheit                                                                          | Zeichenkette    |         | RW     |
-| `<device>.regulation.schedule.active`        | Wochenplan aktiv                                                                     | boolescher Wert |         | RW     |
-| `<device>.regulation.schedule.level`         | Aktuelle Temperaturstufe                                                             | Zeichenkette    |         | R      |
-| `<device>.regulation.schedule.missing`       | Wochenplan eingeschaltet, aber noch keiner gespeichert                               | boolescher Wert |         | R      |
-| `<device>.regulation.schedule.next`          | Nächster Schaltzeitpunkt                                                             | Nummer          |         | R      |
-| `<device>.regulation.schedule.nextLevel`     | Nächste Temperaturstufe                                                              | Zeichenkette    |         | R      |
-| `<device>.regulation.schedule.weekJson`      | Wochenplan                                                                           | Zeichenkette    |         | RW     |
-| `<device>.regulation.sensors.correction`     | Sensorkorrektur des Gerätesollwerts                                                  | Nummer          | K       | R      |
-| `<device>.regulation.sensors.humidity`       | Verwendete Feuchte                                                                   | Nummer          | %       | R      |
-| `<device>.regulation.sensors.humidityKind`   | Feuchtesensor: Art der Quelle                                                        | Zeichenkette    |         | R      |
-| `<device>.regulation.sensors.humiditySource` | Feuchtesensor                                                                        | Zeichenkette    |         | R      |
-| `<device>.regulation.sensors.humidityStatus` | Feuchtesensor: Zustand                                                               | Zeichenkette    |         | R      |
-| `<device>.regulation.sensors.note`           | Sensoren: Hinweis auf einen fehlenden Datenpunkt                                     | Zeichenkette    |         | R      |
-| `<device>.regulation.sensors.outside`        | Verwendete Außentemperatur                                                           | Nummer          | °C      | R      |
-| `<device>.regulation.sensors.outsideKind`    | Außensensor: Art der Quelle                                                          | Zeichenkette    |         | R      |
-| `<device>.regulation.sensors.outsideSource`  | Außensensor                                                                          | Zeichenkette    |         | R      |
-| `<device>.regulation.sensors.outsideStatus`  | Außensensor: Zustand                                                                 | Zeichenkette    |         | R      |
-| `<device>.regulation.sensors.room`           | Verwendete Raumtemperatur                                                            | Nummer          | °C      | R      |
-| `<device>.regulation.sensors.roomKind`       | Raumsensor: Art der Quelle                                                           | Zeichenkette    |         | R      |
-| `<device>.regulation.sensors.roomSource`     | Raumsensor                                                                           | Zeichenkette    |         | R      |
-| `<device>.regulation.sensors.roomStatus`     | Raumsensor: Zustand                                                                  | Zeichenkette    |         | R      |
-| `<device>.regulation.sensors.target`         | Sollwert am Raumsensor                                                               | Nummer          | °C      | R      |
-| `<device>.regulation.state`                  | Steuerung: Zustand (gesamt)                                                          | Zeichenkette    |         | R      |
-| `<device>.regulation.surplus.active`         | Solarüberschuss aktiv (aus = pausiert)                                               | boolescher Wert |         | RW     |
-| `<device>.regulation.surplus.availableW`     | Verfügbarer Überschuss (geglättet)                                                   | Nummer          | W       | R      |
-| `<device>.regulation.surplus.balancingDue`   | Batterieausgleich fällig                                                             | boolescher Wert |         | R      |
-| `<device>.regulation.surplus.budgetW`        | Erlaubte Leistung (Budget)                                                           | Nummer          | W       | R      |
-| `<device>.regulation.surplus.direction`      | Richtung                                                                             | Zeichenkette    |         | R      |
-| `<device>.regulation.surplus.energyToday`    | Energie heute                                                                        | Nummer          | kWh     | R      |
-| `<device>.regulation.surplus.lastFull`       | Letzte volle Ladung                                                                  | Nummer          |         | R      |
-| `<device>.regulation.surplus.powerOff`       | Abschalten bei Leistung                                                              | Nummer          | W       | RW     |
-| `<device>.regulation.surplus.powerOn`        | Einschalten bei Leistung                                                             | Nummer          | W       | RW     |
-| `<device>.regulation.surplus.reason`         | Grund                                                                                | Zeichenkette    |         | R      |
-| `<device>.regulation.surplus.runtimeToday`   | Laufzeit heute                                                                       | Nummer          | min     | R      |
-| `<device>.regulation.surplus.soc`            | Verwendeter Batterie-SoC                                                             | Nummer          | %       | R      |
-| `<device>.regulation.surplus.socLock`        | Batterie: harte Sperre unterhalb                                                     | Nummer          | %       | RW     |
-| `<device>.regulation.surplus.socRelease`     | Batterie: Freigabe bei                                                               | Nummer          | %       | RW     |
-| `<device>.regulation.surplus.socStart`       | Batterie: Start oberhalb                                                             | Nummer          | %       | RW     |
-| `<device>.regulation.surplus.socStop`        | Batterie: Stopp unterhalb                                                            | Nummer          | %       | RW     |
-| `<device>.regulation.surplus.startsToday`    | Starts heute                                                                         | Nummer          |         | R      |
-| `<device>.regulation.surplus.state`          | Zustand Solarüberschuss                                                              | Zeichenkette    |         | R      |
-| `<device>.regulation.surplus.targetShift`    | Sollwertverschiebung                                                                 | Nummer          | K       | R      |
-| `<device>.regulation.surplus.waitingFor`     | Solarüberschuss wartet auf                                                           | Zeichenkette    |         | R      |
-| `<device>.regulation.target.down`            | Zieltemperatur eine Stufe kühler                                                     | boolescher Wert |         | RW     |
-| `<device>.regulation.target.up`              | Zieltemperatur eine Stufe wärmer                                                     | boolescher Wert |         | RW     |
+| Datenpunkt                                       | Bedeutung                                                                            | Typ             | Einheit | Zugang |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------ | --------------- | ------- | ------ |
+| `<device>.regulation.demand.active`              | Bedarfssteuerung aktiv                                                               | boolescher Wert |         | RW     |
+| `<device>.regulation.demand.capableReason`       | Bedarfsfähigkeit: Grund                                                              | Zeichenkette    |         | R      |
+| `<device>.regulation.demand.commandsPerHour`     | Befehle in der letzten Stunde                                                        | Nummer          |         | R      |
+| `<device>.regulation.demand.curveJson`           | Kurve und Grenzen dieses Geräts                                                      | Zeichenkette    |         | R      |
+| `<device>.regulation.demand.dryRun`              | Probelauf aktiv (nur berechnen, nie senden) - in den Instanzeinstellungen festgelegt | boolescher Wert |         | R      |
+| `<device>.regulation.demand.outsideMean`         | Außentemperatur (30-Minuten-Mittel)                                                  | Nummer          | °C      | R      |
+| `<device>.regulation.demand.rawValue`            | Rohwert vor den Grenzen                                                              | Nummer          | %       | R      |
+| `<device>.regulation.demand.reason`              | Bedarfsgrenze: Grund                                                                 | Zeichenkette    |         | R      |
+| `<device>.regulation.demand.setpoint`            | Berechneter Bedarf                                                                   | Nummer          | %       | R      |
+| `<device>.regulation.demand.state`               | Bedarfsgrenze: Zustand                                                               | Zeichenkette    |         | R      |
+| `<device>.regulation.demand.stateJson`           | Interner Zustand (neustartsicher)                                                    | Zeichenkette    |         | R      |
+| `<device>.regulation.demand.strategy`            | Strategie                                                                            | Zeichenkette    |         | R      |
+| `<device>.regulation.demand.wouldSend`           | Letzter Befehl (bzw. würde im Probelauf gesendet)                                    | Zeichenkette    |         | R      |
+| `<device>.regulation.historyJson`                | Bedarfsgrenze, letzte 24 Stunden                                                     | Zeichenkette    |         | R      |
+| `<device>.regulation.humidity.active`            | Feuchtesteuerung aktiv                                                               | boolescher Wert |         | RW     |
+| `<device>.regulation.humidity.dewPoint`          | Taupunkt                                                                             | Nummer          | °C      | R      |
+| `<device>.regulation.humidity.intervention`      | Feuchteeingriff läuft                                                                | boolescher Wert |         | R      |
+| `<device>.regulation.humidity.margin`            | Taupunktabstand                                                                      | Nummer          | K       | R      |
+| `<device>.regulation.humidity.reason`            | Grund                                                                                | Zeichenkette    |         | R      |
+| `<device>.regulation.lastCommand`                | Letzter Befehl (bzw. würde im Probelauf gesendet)                                    | Zeichenkette    |         | R      |
+| `<device>.regulation.manual.locked`              | Manuelle Übersteuerung (Automatik wartet)                                            | boolescher Wert |         | R      |
+| `<device>.regulation.manual.resume`              | Automatik jetzt wieder aufnehmen                                                     | boolescher Wert |         | RW     |
+| `<device>.regulation.manual.until`               | Automatik wartet bis                                                                 | Nummer          |         | R      |
+| `<device>.regulation.mode`                       | Wer steuert                                                                          | Zeichenkette    |         | R      |
+| `<device>.regulation.reason`                     | Steuerung: Grund (gesamt)                                                            | Zeichenkette    |         | R      |
+| `<device>.regulation.schedule.absenceJson`       | Abwesenheit                                                                          | Zeichenkette    |         | RW     |
+| `<device>.regulation.schedule.active`            | Wochenplan aktiv                                                                     | boolescher Wert |         | RW     |
+| `<device>.regulation.schedule.level`             | Aktuelle Temperaturstufe                                                             | Zeichenkette    |         | R      |
+| `<device>.regulation.schedule.missing`           | Wochenplan eingeschaltet, aber noch keiner gespeichert                               | boolescher Wert |         | R      |
+| `<device>.regulation.schedule.next`              | Nächster Schaltzeitpunkt                                                             | Nummer          |         | R      |
+| `<device>.regulation.schedule.nextLevel`         | Nächste Temperaturstufe                                                              | Zeichenkette    |         | R      |
+| `<device>.regulation.schedule.weekJson`          | Wochenplan                                                                           | Zeichenkette    |         | RW     |
+| `<device>.regulation.sensors.correction`         | Sensorkorrektur des Gerätesollwerts                                                  | Nummer          | K       | R      |
+| `<device>.regulation.sensors.correctionInterval` | Neu justieren spätestens alle … Minuten (wirkt sofort)                               | Nummer          | min     | RW     |
+| `<device>.regulation.sensors.correctionStatus`   | Sensorkorrektur: Was passiert und was kommt als Nächstes                             | Zeichenkette    |         | R      |
+| `<device>.regulation.sensors.humidity`           | Verwendete Feuchte                                                                   | Nummer          | %       | R      |
+| `<device>.regulation.sensors.humidityKind`       | Feuchtesensor: Art der Quelle                                                        | Zeichenkette    |         | R      |
+| `<device>.regulation.sensors.humiditySource`     | Feuchtesensor                                                                        | Zeichenkette    |         | R      |
+| `<device>.regulation.sensors.humidityStatus`     | Feuchtesensor: Zustand                                                               | Zeichenkette    |         | R      |
+| `<device>.regulation.sensors.note`               | Sensoren: Hinweis auf einen fehlenden Datenpunkt                                     | Zeichenkette    |         | R      |
+| `<device>.regulation.sensors.outside`            | Verwendete Außentemperatur                                                           | Nummer          | °C      | R      |
+| `<device>.regulation.sensors.outsideKind`        | Außensensor: Art der Quelle                                                          | Zeichenkette    |         | R      |
+| `<device>.regulation.sensors.outsideSource`      | Außensensor                                                                          | Zeichenkette    |         | R      |
+| `<device>.regulation.sensors.outsideStatus`      | Außensensor: Zustand                                                                 | Zeichenkette    |         | R      |
+| `<device>.regulation.sensors.room`               | Verwendete Raumtemperatur                                                            | Nummer          | °C      | R      |
+| `<device>.regulation.sensors.roomKind`           | Raumsensor: Art der Quelle                                                           | Zeichenkette    |         | R      |
+| `<device>.regulation.sensors.roomSource`         | Raumsensor                                                                           | Zeichenkette    |         | R      |
+| `<device>.regulation.sensors.roomStatus`         | Raumsensor: Zustand                                                                  | Zeichenkette    |         | R      |
+| `<device>.regulation.sensors.target`             | Sollwert am Raumsensor                                                               | Nummer          | °C      | R      |
+| `<device>.regulation.state`                      | Steuerung: Zustand (gesamt)                                                          | Zeichenkette    |         | R      |
+| `<device>.regulation.surplus.active`             | Solarüberschuss aktiv (aus = pausiert)                                               | boolescher Wert |         | RW     |
+| `<device>.regulation.surplus.availableW`         | Verfügbarer Überschuss (geglättet)                                                   | Nummer          | W       | R      |
+| `<device>.regulation.surplus.balancingDue`       | Batterieausgleich fällig                                                             | boolescher Wert |         | R      |
+| `<device>.regulation.surplus.budgetW`            | Erlaubte Leistung (Budget)                                                           | Nummer          | W       | R      |
+| `<device>.regulation.surplus.direction`          | Richtung                                                                             | Zeichenkette    |         | R      |
+| `<device>.regulation.surplus.energyToday`        | Energie heute                                                                        | Nummer          | kWh     | R      |
+| `<device>.regulation.surplus.lastFull`           | Letzte volle Ladung                                                                  | Nummer          |         | R      |
+| `<device>.regulation.surplus.powerOff`           | Abschalten bei Leistung                                                              | Nummer          | W       | RW     |
+| `<device>.regulation.surplus.powerOn`            | Einschalten bei Leistung                                                             | Nummer          | W       | RW     |
+| `<device>.regulation.surplus.reason`             | Grund                                                                                | Zeichenkette    |         | R      |
+| `<device>.regulation.surplus.runtimeToday`       | Laufzeit heute                                                                       | Nummer          | min     | R      |
+| `<device>.regulation.surplus.soc`                | Verwendeter Batterie-SoC                                                             | Nummer          | %       | R      |
+| `<device>.regulation.surplus.socLock`            | Batterie: harte Sperre unterhalb                                                     | Nummer          | %       | RW     |
+| `<device>.regulation.surplus.socRelease`         | Batterie: Freigabe bei                                                               | Nummer          | %       | RW     |
+| `<device>.regulation.surplus.socStart`           | Batterie: Start oberhalb                                                             | Nummer          | %       | RW     |
+| `<device>.regulation.surplus.socStop`            | Batterie: Stopp unterhalb                                                            | Nummer          | %       | RW     |
+| `<device>.regulation.surplus.startsToday`        | Starts heute                                                                         | Nummer          |         | R      |
+| `<device>.regulation.surplus.state`              | Zustand Solarüberschuss                                                              | Zeichenkette    |         | R      |
+| `<device>.regulation.surplus.targetShift`        | Sollwertverschiebung                                                                 | Nummer          | K       | R      |
+| `<device>.regulation.surplus.waitingFor`         | Solarüberschuss wartet auf                                                           | Zeichenkette    |         | R      |
+| `<device>.regulation.target.down`                | Zieltemperatur eine Stufe kühler                                                     | boolescher Wert |         | RW     |
+| `<device>.regulation.target.up`                  | Zieltemperatur eine Stufe wärmer                                                     | boolescher Wert |         | RW     |
 
 ## Außeneinheiten (`outdoorUnits`)
 

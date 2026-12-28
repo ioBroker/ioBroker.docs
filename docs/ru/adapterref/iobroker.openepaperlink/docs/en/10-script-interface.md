@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.openepaperlink/docs/en/10-script-interface.md
 title: Интерфейс скриптов
-hash: fZXrD8Eq7IZ4iyMY7bQinYkAElsxkbkEZaS++DeCd+Q=
+hash: 2+jbqiavZnGBikb3QcI9AJ53KlccJ2XEBtkSm3WLL00=
 ---
 # Интерфейс скриптов
 
@@ -151,66 +151,66 @@ sendTo('openepaperlink.0', 'send', { tag: 'Kitchen' });
 Список тот же, что и в ответе `help`. `preview` был в старых версиях спецификации, но никогда не существовал:
 `renderPreview` отрисовывает макет для редактора, `getTagImage` показывает, что выводит метка.
 
-| Командование          | Данные                                                                                | Записи | Цель                                                                         |
-| --------------------- | ------------------------------------------------------------------------------------- | ------ | ---------------------------------------------------------------------------- |
-| `help`                | -                                                                                     | нет    | список всех команд                                                           |
-| `render`              | `{mac, layout, params?, force?, forceImage?}`                                         | да     | отрисовать макет и отправить его на метку                                    |
-| `send`                | `{mac}`                                                                               | да     | отправить назначенный макет метки (как cmd.send)                             |
-| `notice`              | `{mac, text \| layout, title?, icon?, color?, params?, seconds?, led?, ignoreQuiet?}` | да     | показать уведомление на метке на некоторое время, затем вернуться к странице |
-| `noticeEnd`           | `{mac}`                                                                               | да     | сразу завершить уведомление метки                                            |
-| `getTagImage`         | `{mac, scale?, fresh?, data?}`                                                        | нет    | изображение, которое показывает метка, в виде PNG-файла                      |
-| `page`                | `{mac, page}`                                                                         | да     | перейти к странице метки                                                     |
-| `setPages`            | `{mac, pages}`                                                                        | да     | проверить и записать страницы метки                                          |
-| `getPagePlan`         | `{mac, pages?}`                                                                       | нет    | план страниц и отправка дня метки                                            |
-| `setLayout`           | `{mac, layout, params?, trigger?}`                                                    | да     | назначить макет метке                                                        |
-| `setAssignment`       | `{mac, source, layout?, params?, trigger?, drawingApWanted?}`                         | да     | назначение метки (источник, макет, параметры, триггер)                       |
-| `tagCmd`              | `{mac, cmd}`                                                                          | да     | команда метки: обновление, очистка, перезагрузка, сканирование, глубокий сон |
-| `tagCommand`          | `{mac, cmd, confirm, deleteCustom?}`                                                  | да     | команда метки из диалога, с подтверждением                                   |
-| `led`                 | `{mac, color, count?, speed?, pause?, repeats?, flash?}`                              | да     | мигнуть светодиодом метки                                                    |
-| `ledStop`             | `{mac}`                                                                               | да     | остановить мигание светодиода метки                                          |
-| `setTagConfig`        | `{mac, alias?, contentMode?, modeConfig?, rotate?, lut?, invert?, drawingAp?}`        | да     | настройки метки                                                              |
-| `setTagActions`       | `{mac, ...}`                                                                          | да     | действия кнопок метки                                                        |
-| `sendTestMessage`     | `{mac, button, message}`                                                              | да     | тестовое сообщение действия кнопки                                           |
-| `sendProbe`           | `{mac, forceImage?}`                                                                  | да     | пробная отправка из диалога метки                                            |
-| `getTags`             | -                                                                                     | нет    | список меток и AP                                                            |
-| `getTag`              | `{mac}`                                                                               | нет    | подробности о метке                                                          |
-| `getContentCards`     | `{mac}`                                                                               | нет    | карточки содержимого метки                                                   |
-| `getAps`              | -                                                                                     | нет    | список AP                                                                    |
-| `getApConfig`         | `{ap, live?}`                                                                         | нет    | настройки AP                                                                 |
-| `setApConfig`         | `{ap, values, confirm}`                                                               | да     | изменить настройки AP, с подтверждением                                      |
-| `rebootAp`            | `{ap, confirm}`                                                                       | да     | перезапустить AP, с подтверждением                                           |
-| `discover`            | `{aps?}`                                                                              | нет    | поиск AP                                                                     |
-| `getLayouts`          | -                                                                                     | нет    | список макетов                                                               |
-| `listLayouts`         | -                                                                                     | нет    | список макетов (старое название getLayouts)                                  |
-| `getLayout`           | `{id}`                                                                                | нет    | прочитать макет                                                              |
-| `saveLayout`          | `{layout, expectedVersion, create?}`                                                  | да     | сохранить макет                                                              |
-| `copyLayout`          | `{id, newId, name?}`                                                                  | да     | копировать макет                                                             |
-| `deleteLayout`        | `{id, confirmed}`                                                                     | да     | удалить макет, с подтверждением                                              |
-| `exportLayout`        | `{id}`                                                                                | нет    | экспортировать макет в файл                                                  |
-| `importLayout`        | `{file}`                                                                              | да     | импортировать файл макета                                                    |
-| `getLibrary`          | `{size?}`                                                                             | нет    | шаблоны из библиотеки                                                        |
-| `copyFromLibrary`     | `{id, newId, size, name}`                                                             | да     | копировать шаблон из библиотеки                                              |
-| `getChartData`        | `{layout, params?}`                                                                   | нет    | данные истории для предпросмотра в редакторе                                 |
-| `renderPreview`       | `{layout, mac?, size?, params?}`                                                      | нет    | предпросмотр редактора                                                       |
-| `previewSetup`        | `{layout, mac?, size?, params?}`                                                      | нет    | настройки отрисовки предпросмотра редактора                                  |
-| `getFonts`            | -                                                                                     | нет    | шрифты на AP и встроенные шрифты                                             |
-| `getFont`             | `{name, ap?}`                                                                         | нет    | прочитать файл шрифта                                                        |
-| `getSymbols`          | -                                                                                     | нет    | список символов                                                              |
-| `planFontUpload`      | `{name}`                                                                              | нет    | запланировать загрузку шрифта на AP                                          |
-| `uploadFont`          | `{name, token}`                                                                       | да     | загрузить шрифт на AP, с подтверждением                                      |
-| `uploadImage`         | `{name, data}`                                                                        | да     | сохранить изображение в адаптере                                             |
-| `getGhosts`           | -                                                                                     | нет    | список призрачных записей                                                    |
-| `removeGhosts`        | `{confirm, objects, apEntries}`                                                       | да     | удалить призрачные записи, с подтверждением                                  |
-| `getVisProjects`      | `{instance?}`                                                                         | нет    | список проектов VIS                                                          |
-| `importVis`           | `{instance?, project, views?, templates?, dryRun?}`                                   | да     | импортировать виды VIS как макеты                                            |
-| `getNotifyInstances`  | -                                                                                     | нет    | экземпляры мессенджеров для действий кнопок                                  |
-| `getMonitorInstances` | -                                                                                     | нет    | экземпляры мессенджеров для сообщений мониторинга                            |
-| `sendMonitorTest`     | `{instance?, recipient?}`                                                             | да     | тестовое сообщение мониторинга                                               |
-| `monitorSummary`      | -                                                                                     | нет    | текст текущих инцидентов                                                     |
-| `monitorHint`         | -                                                                                     | нет    | подсказка по notification-manager                                            |
-| `aiStatus`            | -                                                                                     | нет    | состояние AI-изображения                                                     |
-| `aiPrompt`            | `{mac?, layout, element, values?}`                                                    | нет    | промпт AI-изображения                                                        |
-| `aiGenerate`          | `{mac?, layout, element, values?, fresh?}`                                            | да     | сгенерировать AI-изображение                                                 |
+| Командование          | Данные                                                                                | Записи | Цель                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------- |
+| `help`                | -                                                                                     | нет    | список всех команд                                                                                    |
+| `render`              | `{mac, layout, params?, force?, forceImage?}`                                         | да     | отрисовать макет и отправить его на метку                                                             |
+| `send`                | `{mac}`                                                                               | да     | отправить назначенный макет метки (как cmd.send)                                                      |
+| `notice`              | `{mac, text \| layout, title?, icon?, color?, params?, seconds?, led?, ignoreQuiet?}` | да     | показать уведомление на метке на некоторое время, затем вернуться к странице                          |
+| `noticeEnd`           | `{mac}`                                                                               | да     | сразу завершить уведомление метки                                                                     |
+| `getTagImage`         | `{mac, scale?, fresh?, data?}`                                                        | нет    | изображение, которое показывает метка, в виде PNG-файла                                               |
+| `page`                | `{mac, page}`                                                                         | да     | перейти к странице метки                                                                              |
+| `setPages`            | `{mac, pages}`                                                                        | да     | проверить и записать страницы метки                                                                   |
+| `getPagePlan`         | `{mac, pages?}`                                                                       | нет    | план страниц и отправка дня метки                                                                     |
+| `setLayout`           | `{mac, layout, params?, trigger?}`                                                    | да     | назначить макет метке                                                                                 |
+| `setAssignment`       | `{mac, source, layout?, params?, trigger?, drawingApWanted?}`                         | да     | назначение метки (источник, макет, параметры, триггер)                                                |
+| `tagCmd`              | `{mac, cmd}`                                                                          | да     | команда метки: обновление, очистка, перезагрузка, сканирование, глубокий сон                          |
+| `tagCommand`          | `{mac, cmd, confirm, deleteCustom?}`                                                  | да     | команда метки из диалога, с подтверждением                                                            |
+| `led`                 | `{mac, color, count?, speed?, pause?, repeats?, flash?}`                              | да     | мигнуть светодиодом метки                                                                             |
+| `ledStop`             | `{mac}`                                                                               | да     | остановить мигание светодиода метки                                                                   |
+| `setTagConfig`        | `{mac, alias?, contentMode?, modeConfig?, rotate?, lut?, invert?, drawingAp?}`        | да     | настройки метки                                                                                       |
+| `setTagActions`       | `{mac, ...}`                                                                          | да     | действия кнопок метки                                                                                 |
+| `sendTestMessage`     | `{mac, button, message}`                                                              | да     | тестовое сообщение действия кнопки                                                                    |
+| `sendProbe`           | `{mac, forceImage?}`                                                                  | да     | пробная отправка из диалога метки                                                                     |
+| `getTags`             | -                                                                                     | нет    | список меток и AP                                                                                     |
+| `getTag`              | `{mac}`                                                                               | нет    | подробности о метке                                                                                   |
+| `getContentCards`     | `{mac}`                                                                               | нет    | карточки содержимого метки                                                                            |
+| `getAps`              | -                                                                                     | нет    | список AP                                                                                             |
+| `getApConfig`         | `{ap, live?}`                                                                         | нет    | настройки AP                                                                                          |
+| `setApConfig`         | `{ap, values, confirm}`                                                               | да     | изменить настройки AP, с подтверждением                                                               |
+| `rebootAp`            | `{ap, confirm}`                                                                       | да     | перезапустить AP, с подтверждением                                                                    |
+| `discover`            | `{aps?}`                                                                              | нет    | поиск AP                                                                                              |
+| `getLayouts`          | -                                                                                     | нет    | список макетов                                                                                        |
+| `listLayouts`         | -                                                                                     | нет    | список макетов (старое название getLayouts)                                                           |
+| `getLayout`           | `{id}`                                                                                | нет    | прочитать макет                                                                                       |
+| `saveLayout`          | `{layout, expectedVersion, create?}`                                                  | да     | сохранить макет                                                                                       |
+| `copyLayout`          | `{id, newId, name?}`                                                                  | да     | копировать макет                                                                                      |
+| `deleteLayout`        | `{id, confirmed}`                                                                     | да     | удалить макет, с подтверждением                                                                       |
+| `exportLayout`        | `{id}`                                                                                | нет    | экспортировать макет в файл                                                                           |
+| `importLayout`        | `{file}`                                                                              | да     | импортировать файл макета                                                                             |
+| `getLibrary`          | `{size?}`                                                                             | нет    | шаблоны из библиотеки                                                                                 |
+| `copyFromLibrary`     | `{id, newId, size, name}`                                                             | да     | копировать шаблон из библиотеки                                                                       |
+| `getChartData`        | `{layout, params?}`                                                                   | нет    | данные истории для предпросмотра в редакторе                                                          |
+| `renderPreview`       | `{layout, mac?, size?, params?}`                                                      | нет    | предпросмотр редактора                                                                                |
+| `previewSetup`        | `{layout, mac?, size?, params?}`                                                      | нет    | настройки отрисовки предпросмотра редактора                                                           |
+| `getFonts`            | -                                                                                     | нет    | шрифты на APs и встроенные шрифты, со сравнением всех APs и раскладок для каждого шрифта (`overview`) |
+| `getFont`             | `{name, ap?}`                                                                         | нет    | прочитать файл шрифта                                                                                 |
+| `getSymbols`          | -                                                                                     | нет    | список символов с группами (`groups`) и поисковые термины (`terms`)                                   |
+| `planFontUpload`      | `{name}`                                                                              | нет    | запланировать загрузку шрифта на AP                                                                   |
+| `uploadFont`          | `{name, token}`                                                                       | да     | загрузить шрифт на AP, с подтверждением                                                               |
+| `uploadImage`         | `{name, data}`                                                                        | да     | сохранить изображение в адаптере                                                                      |
+| `getGhosts`           | -                                                                                     | нет    | список призрачных записей                                                                             |
+| `removeGhosts`        | `{confirm, objects, apEntries}`                                                       | да     | удалить призрачные записи, с подтверждением                                                           |
+| `getVisProjects`      | `{instance?}`                                                                         | нет    | список проектов VIS                                                                                   |
+| `importVis`           | `{instance?, project, views?, templates?, dryRun?}`                                   | да     | импортировать виды VIS как макеты                                                                     |
+| `getNotifyInstances`  | -                                                                                     | нет    | экземпляры мессенджеров для действий кнопок                                                           |
+| `getMonitorInstances` | -                                                                                     | нет    | экземпляры мессенджеров для сообщений мониторинга                                                     |
+| `sendMonitorTest`     | `{instance?, recipient?}`                                                             | да     | тестовое сообщение мониторинга                                                                        |
+| `monitorSummary`      | -                                                                                     | нет    | текст текущих инцидентов                                                                              |
+| `monitorHint`         | -                                                                                     | нет    | подсказка по notification-manager                                                                     |
+| `aiStatus`            | -                                                                                     | нет    | состояние AI-изображения                                                                              |
+| `aiPrompt`            | `{mac?, layout, element, values?}`                                                    | нет    | промпт AI-изображения                                                                                 |
+| `aiGenerate`          | `{mac?, layout, element, values?, fresh?}`                                            | да     | сгенерировать AI-изображение                                                                          |
 
 ## Ошибки
 

@@ -169,6 +169,15 @@ Developer information: [DEVELOPMENT.md](/#/docs/adapterref/iobroker.eufy-next/DE
     ### **WORK IN PROGRESS**
 -->
 
+### 0.11.0 (2026-12-27)
+
+- (Exc3pt10n) Uses `@mega-yfue/eufy-sdk` 0.8
+- (Exc3pt10n) `ptz.presetGoto` moves the camera to a preset again: the SDK now sends the go-to command (6035), before it
+  sent the frame that saves a preset (6032)
+- (Exc3pt10n) New devices through the SDK, e.g. the locks T85F0, T85F1, T85D2 and T85P1
+- (Exc3pt10n) The SDK's new commands for vacuums (stop, wash/dry mops, mapping) and mowers (pause, resume, dock) carry
+  no description there, so the adapter creates no states for them; they can be called with `callAction`
+
 ### 0.10.0 (2026-12-24)
 
 - (Exc3pt10n) Uses `@mega-yfue/eufy-sdk` 0.7. The settings of a device, their choices and the way they are written now

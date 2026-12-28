@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.shoppingroute/README.md
 title: ShoppingRoute для ioBroker
-hash: xc1mcFH3clJmhicL19n4oCjtPFaHte1EdvUTRc26slw=
+hash: FTK5UqdprA9zMxV5cbMUcjZt4xYvo2dVrL4ePpY0pug=
 ---
 # ShoppingRoute для ioBroker
 
@@ -25,10 +25,10 @@ hash: xc1mcFH3clJmhicL19n4oCjtPFaHte1EdvUTRc26slw=
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
 </p>
 
-> **Текущая версия: 0.6.4 (2026-12-06).**
+> **Текущая версия: 0.6.5 (2026-12-27).**
 > Релизы ShoppingRoute появляются в репозитории ioBroker **latest** после обновления индекса.
 
-**Новое в 0.6.4:** Обслуживание зависимостей сборки и тестирования. Поведение списков покупок Alexa и Bring! не изменилось.
+**Новое в 0.6.5:** более безопасная финальная проверка, когда Amazon заменяет ID товара после записи. Принимается только уникальный товар с точно ожидаемым текстом; неоднозначные совпадения, неверно сохранённые ID и неожиданные удаления по-прежнему вызывают защитную остановку. Также включены совместимые обновления зависимостей и CI для macOS.
 
 **С версии 0.6.1 - более быстрая и надежная синхронизация Bring!/Alexa:** Как только замечено новое подтвержденное состояние списка Bring! или изменение списка Alexa, ShoppingRoute запускает короткую проверку моста с задержкой (debounce) вместо ожидания следующего опроса моста через 90 секунд. Сохраняется резервная проверка через 30 секунд, а занятые транзакции переносятся на три секунды. Проверки подтверждения выполняются с учетом ограничений частоты запросов, а обновления от провайдеров могут поднимать их раньше срока. Исходные завершенные записи подтверждаются независимо от посторонних одновременных изменений пользователя, что не дает устаревшей транзакции блокировать последующие завершения. Адаптер выводит задержанные подтверждения один раз как предупреждения, окончательные сбои как ошибки, а успешное восстановление один раз как информационное сообщение.
 
@@ -242,6 +242,14 @@ ShoppingRoute — ещё молодая компания, поэтому отз�
 Пожалуйста, используйте [ветку обсуждения для тестировщиков ioBroker](https://forum.iobroker.net/topic/85510/test-adapter-shoppingroute-v0.4.4) для общих отзывов о тестировании, а [систему отслеживания ошибок GitHub](https://github.com/RaviniZib/ioBroker.shoppingroute/issues) — для воспроизводимых ошибок или запросов на добавление новых функций.
 
 ## Changelog
+### 0.6.5 (2026-12-27)
+- Fix final Amazon list verification after a uniquely identifiable item-ID replacement; preserve existing safety stops for ambiguous names, incorrect values, missing items and deletions. Add three regression tests.
+- Update compatible dependencies (`@iobroker/testing` 6.3.6, `@iobroker/adapter-core` 3.5.0, `@iobroker/adapter-dev` 2.0.0, Vite 8.4.4 and `@module-federation/vite` 1.26.3).
+- Run macOS CI jobs on the official `macos-15-intel` runner to avoid hosted ARM-runner capacity cancellations, while preserving Linux, Windows and all Node.js test versions.
+- Retain the compatible TypeScript 5.9.x toolchain; TypeScript 7.1.2 cannot be used with the current `@typescript-eslint` peer dependency range.
+- No automatic clearing or re-enabling of shopping lists, synchronization journals or safety-stop settings.
+- Updated transitive dependencies to resolve all currently reported runtime (`npm audit --omit=dev`) vulnerabilities. Remaining moderate development-only `mocha`/`glob`/`minimatch` advisories require upstream-compatible fixes; no forced downgrade of `@iobroker/testing` is used.
+
 ### 0.6.4 (2026-12-06)
 - Maintenance release: update Vite to 8.4.0 and `@module-federation/vite` to 1.25.1.
 - Update `@iobroker/testing` to 6.3.4 and align the repository-checker metadata test (#99, #100). Update Node 22 type definitions to 22.20.7 and the TypeScript base configuration to 22.0.7.

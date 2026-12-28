@@ -18,6 +18,8 @@ This adapter enables a direct **local integration** of the **SmartFriends Box** 
 
 The adapter establishes a direct connection to the gateway to control and query devices locally.
 
+The adapter verifies the gateway certificate chain against the bundled CA before login. It checks the configured IPv4 address for certificates with a Subject Alternative Name (SAN). Existing SmartFriends boxes with no SAN and the exact common name `homeserver` continue to work without configuration changes. This shared name does not distinguish individual boxes. **Ignore SSL errors** is off by default and disables enforcement of both checks.
+
 ## Documentation:
 
 - [English description](https://github.com/Black-Thunder/ioBroker.smartfriends/tree/master/docs/en/smartfriends.md)
@@ -33,6 +35,29 @@ The adapter establishes a direct connection to the gateway to control and query 
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
+
+### __WORK IN PROGRESS__
+
+- (Black-Thunder) Verify the gateway TLS identity before login while supporting existing boxes with a CN-only `homeserver` certificate.
+- (Black-Thunder) Use the default gateway port (4300) when omitted, preserve configured ports and reject fractional ports as in Admin.
+
+### 2.2.0-alpha.1 (2026-12-27)
+
+- (Black-Thunder) Process usable entries in partial gateway replies and retry synchronization when the inventory is unusable.
+- (Black-Thunder) Refresh limits, units, enum options and button commands on existing states when device capabilities change.
+- (Black-Thunder) Add supported devices announced by the gateway without restarting the adapter.
+- (Black-Thunder) Keep device updates on the original state paths and route standalone controls to the correct device.
+- (Black-Thunder) Reconnect after a gateway command timeout and fail outstanding commands so late replies cannot confirm another command.
+- (Black-Thunder) Fix lost gateway messages when a network chunk contains a complete message and part of the next one.
+
+### 2.2.0-alpha.0 (2026-12-27)
+
+- (Black-Thunder) Isolate gateway connections so stopping an instance or changing its credentials does not disconnect other instances in compact mode.
+- (Black-Thunder) Request full device lists after login, retry gateway error 72 once per session and correct calendar timestamps
+- (Black-Thunder) Close failed sessions, apply reconnect delays and report a connection only after device synchronization
+- (Black-Thunder) Acknowledge numeric controls only with values reported by the gateway.
+- (Black-Thunder) Trigger buttons only on `true` and reset only buttons after sending.
+- (Black-Thunder) Removed authentication data and raw gateway messages from debug logs
 
 ### 2.1.0 (2026-08-26)
 
@@ -51,16 +76,6 @@ The adapter establishes a direct connection to the gateway to control and query 
 - (Black-Thunder) Connection and reconnection logic to the gateway was refactored
 - (Black-Thunder) Additional irrelevant gateway messages are now ignored
 - (Black-Thunder) Adapter requires admin version >=7.6.20 now
-
-### 1.3.5 (2026-02-24)
-
-- (Black-Thunder) Additional logging when connection parameters are incorrect was added
-- (Black-Thunder) Validation of the adapter configuration in the GUI was added
-
-### 1.3.4 (2026-01-21)
-
-- (Black-Thunder) Additional irrelevant gateway messages are now ignored
-- (Black-Thunder) Unknown gateway messages are now logged as warning instead of error
 
 ## Acknowledgements
 

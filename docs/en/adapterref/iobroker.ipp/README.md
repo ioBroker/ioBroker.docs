@@ -62,32 +62,36 @@ Each printer has `status`, `supplies`, `counters`, and `details` channels.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (@Voodoo2man) Migrated development checks to the shared ioBroker Oxlint and Oxfmt configuration with TypeScript 7.
+
 ### 0.5.0 (2026-12-22)
 
-- (Voodoo2man) Cleared readings for replaced toner and ink markers without deleting state objects, and clarified IPPS certificate verification.
-- (Voodoo2man) Updated dependencies to address npm audit findings and improved CI validation.
-- (Voodoo2man) Added the `unreach` state with the new `indicator.maintenance.unreach` role alongside `online`.
+- (@Voodoo2man) Cleared readings for replaced toner and ink markers without deleting state objects, and clarified IPPS certificate verification.
+- (@Voodoo2man) Updated dependencies to address npm audit findings and improved CI validation.
+- (@Voodoo2man) Added the `unreach` state with the new `indicator.maintenance.unreach` role alongside `online`.
 
 ### 0.4.1 (2026-11-25)
 
-- (Voodoo2man) Improved discovery across IPv4 addresses and scoped IPv6 interfaces, matched DNS-SD names case-insensitively, and combined split mDNS service records with diagnostics.
+- (@Voodoo2man) Improved discovery across IPv4 addresses and scoped IPv6 interfaces, matched DNS-SD names case-insensitively, and combined split mDNS service records with diagnostics.
 
 ### 0.4.0 (2026-11-22)
 
-- (Voodoo2man) Added manual IPP/IPPS printer discovery with review-before-save in the Device Manager and shared-instance detection support for `ioBroker.discovery`.
+- (@Voodoo2man) Added manual IPP/IPPS printer discovery with review-before-save in the Device Manager and shared-instance detection support for `ioBroker.discovery`.
 
 ### 0.3.0 (2026-11-19)
 
-- (Voodoo2man) Exposed printer online/offline status in ioBroker Admin.
-- (Voodoo2man) Preserved custom states in printer objects during cleanup.
-- (Voodoo2man) Prevented empty legacy printer rows from causing startup warnings.
+- (@Voodoo2man) Exposed printer online/offline status in ioBroker Admin.
+- (@Voodoo2man) Preserved custom states in printer objects during cleanup.
+- (@Voodoo2man) Prevented empty legacy printer rows from causing startup warnings.
 
 ### 0.2.1 (2026-11-11)
 
-- (Voodoo2man) Hardened printer configuration storage with normalized request timeouts, safer migration, per-instance file isolation, and cleanup of owned orphaned legacy roots.
-- (Voodoo2man) Treated temporary printer gateway errors as offline states without warning-level logs.
-- (Voodoo2man) Improved published printer data with stable detail IDs, English IPP reason labels, complete model names, and scalar text details that may retain printer-localized wording.
-- (Voodoo2man) Combined basic settings and printer management on one configuration page.
+- (@Voodoo2man) Hardened printer configuration storage with normalized request timeouts, safer migration, per-instance file isolation, and cleanup of owned orphaned legacy roots.
+- (@Voodoo2man) Treated temporary printer gateway errors as offline states without warning-level logs.
+- (@Voodoo2man) Improved published printer data with stable detail IDs, English IPP reason labels, complete model names, and scalar text details that may retain printer-localized wording.
+- (@Voodoo2man) Combined basic settings and printer management on one configuration page.
 
 Older release notes are available in CHANGELOG_OLD.md.
 

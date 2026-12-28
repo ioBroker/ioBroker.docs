@@ -327,13 +327,19 @@ This adapter is available at: [https://github.com/TA2k/ioBroker.bmw](https://git
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
-
 ### **WORK IN PROGRESS**
 
+- (HombachC) create missing parent folders, channels and devices above the adapter objects (Admin health check "missingParents"), e.g. the intermediate levels of dotted BMW CarData telemetry keys and `<vin>.position`
+
+### 5.1.1 (2026-12-26)
+
+- (HombachC) updated adapter-core to 3.5.0
 - (HombachC) updated dependencies
 - (HombachC) run adapter tests on Ubuntu and Windows only (removed macOS from the GitHub Actions test matrix)
 - (HombachC) skip expensive debug serialization when debug logging is disabled, add a 30 s HTTP timeout, prevent overlapping periodic telematic updates and cancel the reverse-geocode debounce timer via the adapter
 - (HombachC) write telemetry states only when their value changes and subscribe only to the writable control states instead of all states
+- (Sickboy78) fix MQTT streaming with mqtt 5.18.1: the subscription failed with "Invalid qos for topic resubscribe", so `info.mqttConnected` stayed false and no stream data arrived
+- (HombachC) drop unused axios-retry and replace qs with URLSearchParams, load the optional ABRP and Spritmonitor modules only when enabled
 
 ### 5.1.0 (2026-12-10)
 
@@ -370,15 +376,6 @@ This adapter is available at: [https://github.com/TA2k/ioBroker.bmw](https://git
 
 - (TA2k) container now includes non-streaming data keys again (e.g. charging level), so the adapter shows more values
 - (TA2k) existing installations update to the new container automatically
-
-### 5.0.4 (2026-10-19)
-
-- (TA2k) fixed unnecessary container cleanup that used up the daily API request limit
-- (TA2k) fixed telematic data fetching (CU-400): the container now uses only the data keys BMW accepts
-- (TA2k) existing installations update to the new container automatically
-- (HombachC) fixed repochecker error
-- (HombachC) fixed translations
-- (HombachC) updated dependencies
 
 ### Old Changes see CHANGELOG OLD
 

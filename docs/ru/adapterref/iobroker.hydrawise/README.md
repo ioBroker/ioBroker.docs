@@ -3,23 +3,23 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.hydrawise/README.md
 title: ioBroker.hydrawise
-hash: AiuiMTnyXaA3/MZFrZTbYLzp2haB3rke2rMy/+RYqCk=
+hash: 00EVRgFHQvvqf34a0dAtjn+XOlPzfjz8V7hlvYOqVYg=
 ---
 ![Логотип](../../../en/adapterref/iobroker.hydrawise/admin/hydrawise.jpg)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.hydrawise.svg?style=flat-square)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.hydrawise.svg?style=flat-square)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.hydrawise.svg?label=npm%20downloads&style=flat-square)
 ![node-lts](https://img.shields.io/node/v-lts/iobroker.hydrawise?style=flat-square)
-![Статус зависимостей Libraries.io для последней версии](https://img.shields.io/librariesio/release/npm/iobroker.hydrawise?label=npm%20dependencies&style=flat-square)
+![Статус зависимостей Libraries.io для последнего релиза](https://img.shields.io/librariesio/release/npm/iobroker.hydrawise?label=npm%20dependencies&style=flat-square)
 ![GitHub](https://img.shields.io/github/license/sentiq/iobroker.hydrawise?style=flat-square)
-![размер репозитория GitHub](https://img.shields.io/github/repo-size/sentiq/iobroker.hydrawise?logo=github&style=flat-square)
-![активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/sentiq/iobroker.hydrawise?logo=github&style=flat-square)
-![Последний коммит на GitHub](https://img.shields.io/github/last-commit/sentiq/iobroker.hydrawise?logo=github&style=flat-square)
-![Проблемы на GitHub](https://img.shields.io/github/issues/sentiq/iobroker.hydrawise?logo=github&style=flat-square)
+![Размер репозитория GitHub](https://img.shields.io/github/repo-size/sentiq/iobroker.hydrawise?logo=github&style=flat-square)
+![Активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/sentiq/iobroker.hydrawise?logo=github&style=flat-square)
+![GitHub last commit](https://img.shields.io/github/last-commit/sentiq/iobroker.hydrawise?logo=github&style=flat-square)
+![GitHub issues](https://img.shields.io/github/issues/sentiq/iobroker.hydrawise?logo=github&style=flat-square)
 ![Статус рабочего процесса GitHub](https://img.shields.io/github/actions/workflow/status/sentiq/iobroker.hydrawise/test-and-release.yml?branch=master&logo=github&style=flat-square)
 ![Бета](https://img.shields.io/npm/v/iobroker.hydrawise.svg?color=red&label=beta)
-![Стабильный](http://iobroker.live/badges/hydrawise-stable.svg)
-![Установлено](http://iobroker.live/badges/hydrawise-installed.svg)
+![Стабильный](https://iobroker.live/badges/hydrawise-stable.svg)
+![Установлено](https://iobroker.live/badges/hydrawise-installed.svg)
 
 # ioBroker.hydrawise
 
@@ -47,13 +47,13 @@ v2 — это неофициальный API GraphQL, используемый �
 - Вставьте ключ во вкладку v1.
 - Документация по API: <https://support.hydrawise.com/hc/en-us/articles/360008965753-Hydrawise-API-Information>
 
-| Дерево объектов                                     | Источник                       | Контролирует орошение?                               |
-| --------------------------------------------------- | ------------------------------ | ---------------------------------------------------- |
-| `schedule.*`                                        | v1 REST                        | да (`setzone.php`)                                  |
-| `zones.*`                                           | v2 GraphQL                     | Да (мутации GraphQL), только если включена версия 2. |
-| `water.*`, `sensors.*`, `weather.*`, `controller.*` | v2 GraphQL                     | только для чтения                                    |
-| `info.connection`                                   | экземпляр (все включенные API) | —                                                    |
-| `info.connectionV2`                                 | v2 Только GraphQL              | —                                                    |
+| Дерево объектов                                     | Источник                       | Контролирует орошение?                                     |
+| --------------------------------------------------- | ------------------------------ | ---------------------------------------------------------- |
+| `schedule.*`                                        | v1 REST                        | да (`setzone.php`)                                         |
+| `zones.*`                                           | v2 GraphQL                     | Да (мутации GraphQL), только если включена версия 2.       |
+| `water.*`, `sensors.*`, `weather.*`, `controller.*` | v2 GraphQL                     | read-only (`controller.online` / `controller.unreachable`) |
+| `info.connection`                                   | экземпляр (все включенные API) | —                                                          |
+| `info.connectionV2`                                 | v2 Только GraphQL              | —                                                          |
 
 Административный светофор (`info.connection` Индикатор ) горит зеленым только в том случае, если **все включенные API** находятся в сети. Версия v1 включена, но не работает, а версия v2 в порядке → желтый/красный. Версия v2 только и подключена → зеленый. `info.connectionV2` остается верным всякий раз, когда работает GraphQL.
 
@@ -72,6 +72,12 @@ v1 `schedule.sensors.*` Содержит только _конфигурацию_
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 2.0.2 (2026-09-11)
+
+* (SentiQ) **FIXED**: Admin jsonConfig responsive sizes for repository checker
+* (SentiQ) **FIXED**: Admin jsonConfig uses `i18n: true` with translation files
+* (SentiQ) **FIXED**: HTTP request timeouts via AbortSignal.timeout instead of global setTimeout
+
 ### 2.0.1 (2026-09-03)
 
 * (SentiQ) **FIXED**: Instance `info.connection` follows every enabled API (v2-only no longer stays red)
@@ -93,13 +99,6 @@ v1 `schedule.sensors.*` Содержит только _конфигурацию_
 
 - (SentiQ) updated dependencies
 - (SentiQ) Adapter requires node.js >= 22 now
-
-### 1.0.5 (2025-12-05)
-
-- (SentiQ) updated js-controller dependency
-- (SentiQ) updated @iobroker/adapter-dev dependency
-
-[Older changelogs can be found there](CHANGELOG_OLD.md)
 
 ## License
 
