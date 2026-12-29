@@ -205,6 +205,9 @@ sendTo('scenes.0', 'help', {}, result => console.log(result.help));
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported
+
 ### 5.6.1 (2026-12-11)
 * (@GermanBluefox) Added the message "getStateUsages": admin shows where the scenes use states and objects; the link opens the scene
 

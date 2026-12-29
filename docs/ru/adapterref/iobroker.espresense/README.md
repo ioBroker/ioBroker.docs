@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.espresense/README.md
 title: ioBroker.espresense
-hash: 4f785c3wnO1F1asJ5rI0gA1gh0vIBbywtVDCmhHwtps=
+hash: V+tBB40iFemWPfjnFY78qqFzqe3z5KCiD2Cb4n21q1k=
 ---
 ![Логотип](../../../en/adapterref/iobroker.espresense/admin/espresense.png)
 
@@ -623,9 +623,11 @@ _Виджет в редакторе vis-2: набор виджетов `espresen
 
 ## Протокол для приёмников со собственной прошивкой
 
-**Нужна версия этого адаптера новее 2.1.x.** Экспериментально: версия 1 протокола может ещё измениться.
+**Требуется версия 2.2.0 этого адаптера или новее.** Экспериментально: версия 1 протокола может еще измениться.
 
 Узлы ESPresense сами распознают устройства. Этот протокол нужен для обратного случая: устройство, которое умеет только слушать Bluetooth Low Energy и имеет MQTT, например умная колонка или дисплей с собственной прошивкой. Оно передаёт сырые значения, а адаптер распознаёт устройства (в том числе iPhone со сменяющимися адресами), фильтрует, сглаживает и рассчитывает расстояние. Ключ никогда не передаётся на устройство. NSPanel с их драйвером Tasmota используют тот же протокол.
+
+**Для iPhone все еще нужен один узел ESPresense:** телефон регистрируется на узле, и его ключ берется оттуда. Без зарегистрированного телефона такой приемник видит только устройства с постоянным идентификатором, например, маячки. Достаточно одного узла.
 
 - **Спецификация:** [docs/protocol-nlui-ble.md](/#/docs/adapterref/iobroker.espresense/docs/protocol-nlui-ble.md).
   Документ самодостаточен: в нём все поля, ожидаемое поведение устройства, тестовые векторы и чек-лист, так что по нему одному можно написать прошивку, вручную или с помощью ИИ.
@@ -638,7 +640,12 @@ _Виджет в редакторе vis-2: набор виджетов `espresen
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (ticaki) Settings on small screens: the bar of the tabs stays readable, and all headings have their widths (Responsive Design Initiative)
+- (ticaki) Floor plan from 3D Home: buildings drawn as very thick walls (a neighbouring house, a garage) no longer make the plan unreadable, they are left out
+
+### 2.2.0 (2026-12-28)
 - (ticaki) Receivers with their own firmware: any device that delivers raw BLE readings can be a receiver now, over the normal MQTT connection of the adapter. Switch it on in the tab *Advanced*; the protocol is described in `docs/protocol-nlui-ble.md`
+- (ticaki) The protocol tells what was open for a second firmware: the share of listening as a hint, behaviour after a lost connection, the median, the own beacon on older Bluetooth controllers. fixed #247
 - (ticaki) The states of the NSPanels are called `scanners.*` and `info.scannerConnection` instead of `panels.*` and `info.panelConnection`; rooms and settings are taken over
 
 ### 2.1.0 (2026-12-27)
@@ -692,9 +699,6 @@ _Виджет в редакторе vis-2: набор виджетов `espresen
 
 ### 0.6.3 (2025-02-06)
 * (ticaki) Position quality added. 0 is best value
-
-### 0.6.1 (2025-02-06)
-* (ticaki) downgrade level to 8.0.1
 
 ## License
 MIT License

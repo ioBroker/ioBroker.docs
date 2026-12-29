@@ -48,6 +48,7 @@ For every EcoQube a device named after its serial number is created (display nam
 | `<serial>.alertText`        | string  | `green`, `orange` or `red`                                      |
 | `<serial>.lastMeasurement`  | number  | Time of the last measurement uploaded by the device             |
 | `<serial>.online`           | boolean | Device uploaded within the last 3 upload periods (~30 min)      |
+| `<serial>.unreachable`      | boolean | Inverted value of `online` (used by the ioBroker type detector) |
 | `<serial>.firmware`         | string  | Firmware version                                                |
 | `<serial>.json`             | string  | Device data as JSON (without personal data)                     |
 | `<serial>.raw.*`            | mixed   | Every other simple field the cloud delivers, unchanged          |
@@ -86,6 +87,11 @@ This adapter is not affiliated with or endorsed by EcoSense / FTLab.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.1.3 (2026-12-28)
+
+- (mrdimixx) new state `unreachable` (inverted value of `online`) so that visualizations can detect the offline status of a device
+- (mrdimixx) dependencies updated
 
 ### 0.1.2 (2026-10-22)
 

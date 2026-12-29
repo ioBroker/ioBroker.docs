@@ -35,7 +35,8 @@ Work in progress
 	### **WORK IN PROGRESS**
 	Add draft entries here while the next release is still being finalized.
 -->
-### **WORK IN PROGRESS**
+### 2.8.3 (2026-12-29)
+- (bolliy) update devDependencies
 - (bolliy/claude) feat: add peak shaving functionality ([#314](https://github.com/bolliy/ioBroker.sun2000/issues/314))
 
 ### 2.8.2 (2026-12-20)
@@ -57,9 +58,6 @@ Work in progress
 ### 2.7.5 (2026-11-08)
 * (bolliy) Adapter log have been reduced to the bare essentials. This makes it easier to categorize timeouts and connection issues, particularly those involving the sDongle.
 * (bolliy) update devDependencies
-
-### 2.7.4 (2026-10-22)
-* (bolliy) enhance error messages for Modbus communication and improve error rate calculations
 
 ## License
 MIT License

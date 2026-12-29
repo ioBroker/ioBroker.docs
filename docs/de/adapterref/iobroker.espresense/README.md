@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.espresense/README.md
 title: ioBroker.espresense
-hash: 4f785c3wnO1F1asJ5rI0gA1gh0vIBbywtVDCmhHwtps=
+hash: V+tBB40iFemWPfjnFY78qqFzqe3z5KCiD2Cb4n21q1k=
 ---
 ![Logo](../../../en/adapterref/iobroker.espresense/admin/espresense.png)
 
@@ -624,9 +624,11 @@ Typischer Gewinn in einer Simulation mit Wänden, Rauschen und wechselnder Haltu
 
 ## Protokoll für Empfänger mit eigener Firmware
 
-**Benötigt eine neuere Version dieses Adapters als 2.1.x.** Experimentell: Version 1 des Protokolls kann sich noch ändern.
+**Erfordert Version 2.2.0 oder neuer dieses Adapters.** Experimentell: Version 1 des Protokolls kann sich noch ändern.
 
 ESPresense-Nodes erkennen die Geräte selbst. Dieses Protokoll ist für den umgekehrten Fall gedacht: ein Gerät, das nur Bluetooth Low Energy empfangen kann und MQTT unterstützt, z. B. ein Smart Speaker oder ein Display mit einer eigenen Firmware. Es liefert Rohwerte; der Adapter erkennt die Geräte (auch iPhones mit wechselnden Adressen), filtert, glättet und berechnet die Entfernung. Kein Schlüssel wird jemals an das Gerät übertragen. Die NSPanels mit ihrem Tasmota-Treiber verwenden dasselbe Protokoll.
+
+**Ein iPhone benötigt weiterhin mindestens einen ESPresense-Node:** Ein Telefon wird an einem Node registriert, und sein Schlüssel stammt von dort. Ohne ein registriertes Telefon sieht ein solcher Empfänger nur Geräte mit fester Identität, z. B. Beacons. Ein Node reicht aus.
 
 - **Spezifikation:** [docs/protocol-nlui-ble.md](/#/docs/adapterref/iobroker.espresense/docs/protocol-nlui-ble.md).
   Sie ist in sich abgeschlossen, mit allen Feldern, dem erwarteten Verhalten des Geräts, Testvektoren und einer Checkliste, sodass sich eine Firmware allein daraus schreiben lässt, durch eine Person oder durch eine KI.
@@ -639,7 +641,12 @@ ESPresense-Nodes erkennen die Geräte selbst. Dieses Protokoll ist für den umge
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (ticaki) Settings on small screens: the bar of the tabs stays readable, and all headings have their widths (Responsive Design Initiative)
+- (ticaki) Floor plan from 3D Home: buildings drawn as very thick walls (a neighbouring house, a garage) no longer make the plan unreadable, they are left out
+
+### 2.2.0 (2026-12-28)
 - (ticaki) Receivers with their own firmware: any device that delivers raw BLE readings can be a receiver now, over the normal MQTT connection of the adapter. Switch it on in the tab *Advanced*; the protocol is described in `docs/protocol-nlui-ble.md`
+- (ticaki) The protocol tells what was open for a second firmware: the share of listening as a hint, behaviour after a lost connection, the median, the own beacon on older Bluetooth controllers. fixed #247
 - (ticaki) The states of the NSPanels are called `scanners.*` and `info.scannerConnection` instead of `panels.*` and `info.panelConnection`; rooms and settings are taken over
 
 ### 2.1.0 (2026-12-27)
@@ -693,9 +700,6 @@ ESPresense-Nodes erkennen die Geräte selbst. Dieses Protokoll ist für den umge
 
 ### 0.6.3 (2025-02-06)
 * (ticaki) Position quality added. 0 is best value
-
-### 0.6.1 (2025-02-06)
-* (ticaki) downgrade level to 8.0.1
 
 ## License
 MIT License

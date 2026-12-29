@@ -18,6 +18,14 @@ Manufacturer: [eufy (Anker Innovations)](https://www.eufy.com/). German descript
 
 The adapter is part of the ioBroker *Beta (latest)* repository and is published on npm as `iobroker.eufy-next`.
 
+## Installation
+
+Install from npm only: `iobroker url iobroker.eufy-next`, or Admin → custom URL → tab **npm** with
+`iobroker.eufy-next`. Do **not** install from GitHub (custom URL → tab **GitHub**, or a `tarball/main` URL): the
+compiled `build/` directory is not in the repository, so the start file `build/main.js` is missing and the instance
+fails with "start file not found". If you installed that way, uninstall and install again from npm; settings and
+objects are kept.
+
 ## How it works
 
 The adapter contains **no per-model code**. For every device it asks the SDK what that device exposes

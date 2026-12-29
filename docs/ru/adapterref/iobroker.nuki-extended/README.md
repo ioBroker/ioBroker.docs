@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.nuki-extended/README.md
 title: ioBroker.nuki-extended
-hash: au6T2DHO+GCcJeukc3gd8koesydbATZhM4SmXEB4+gw=
+hash: +SB+plHLL/2k7sIHlg2S7PnIZILPM4GmSaIgQamRqG4=
 ---
 ![Логотип](../../../en/adapterref/iobroker.nuki-extended/admin/nuki-extended.png)
 
@@ -76,6 +76,21 @@ hash: au6T2DHO+GCcJeukc3gd8koesydbATZhM4SmXEB4+gw=
 2. Используйте этот токен в адаптере nuki-extended
 3. Убедитесь, что ваши устройства Nuki опубликованы в Nuki Web API (используйте приложение для смартфона через Настройки `Activate Nuki Web`)
 
+## Диспетчер устройств
+
+Все устройства отображаются вместе с их состоянием, датчиком двери и батареей на вкладке `Devices` настроек экземпляра и в пункте меню `Config manager` в admin.
+Их также можно заблокировать, разблокировать и открыть там. Каждое действие, которое открывает дверь или может открыть её при следующем звонке,必须 подтверждаться.
+
+## Веб-компонент
+
+Карточка `Nuki lock` (`<iob-nuki-lock>`) отображает и управляет Smart Lock или Opener в любом хосте [веб-компонентов ioBroker](https://github.com/ioBroker/web-components), например, в vis-2 (палитра `Nuki Smartlock & Opener`).
+Выберите экземпляр и устройство в настройках карточки, больше ничего не требуется.
+
+- Кольцо вокруг замка замкнуто, пока дверь заперта. Оно вращается, пока замок движется, и отображается `?` или `!`, если неясно, заперта ли дверь.
+- Каждое действие, которое открывает дверь или может открыть её при следующем звонке, должно подтверждаться.
+- Маленькая карточка показывает только состояние. Нажатие на неё открывает большую карточку.
+- При включённой опции `Only show, do not control` карточка не имеет кнопок. Это не защита доступа: для этого используйте права пользователей ioBroker на состояния `_ACTION`.
+
 ## Каналы и штаты
 
 Если вы успешно настроили ioBroker.nuki-extended, создаются следующие каналы и состояния:
@@ -135,7 +150,7 @@ hash: au6T2DHO+GCcJeukc3gd8koesydbATZhM4SmXEB4+gw=
 
 | Канал  | Состояние           | Описание                              |
 | :----- | :------------------ | :------------------------------------ |
-| -      | \_ACTION            | Запустить действие на замке           |
+| -      | \_ACTION            | Запуск действия на замке              |
 | -      | идентификатор       | ID Nuki                               |
 | -      | имя                 | Имя Nuki                              |
 | -      | тип                 | Тип устройства                        |
@@ -193,6 +208,19 @@ _\*\* Состояния, отмеченные знаком \*\*, обновля
 | состояние | ringToOpenTimer | Оставшееся время для открытия по звонку                                                                          |
 | состояние | refreshed       | Отметка времени последнего обновления                                                                            |
 | состояние | курок           | Триггер состояния<br>`{"0": 'SYSTEM', "1": 'MANUAL', "2": 'BUTTON', "3": 'AUTOMATIC', "4": 'WEB', "5": 'APP'}`   |
+
+#### Последнее открытие
+
+Последнее успешное открытие из журнала активности Nuki Web API. Обновляется при следующем опросе Web API, а не сразу.
+Все состояния записываются до `date`, поэтому в скриптах используйте `date` в качестве триггера: оно также меняется, если тот же пользователь снова откроет дверь.
+
+| Канал       | Состояние | Описание (возможные значения)                                                                                                                                                          |
+| :---------- | :-------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| lastOpening | -         | Последнее открытие двери                                                                                                                                                               |
+| lastOpening | имя       | Пользователь или устройство, открывшее дверь (пусто, если неизвестно, например, если дверь открыта вручную)                                                                            |
+| lastOpening | действие  | Действие, которое открыло дверь                                                                                                                                                        |
+| lastOpening | курок     | Триггер открытия<br>`{"0": 'SYSTEM', "1": 'MANUAL', "2": 'BUTTON', "3": 'AUTOMATIC', "4": 'WEB', "5": 'APP', "6": 'AUTO LOCK', "7": 'ACCESSORY', "254": 'NUKI MODE', "255": 'KEYPAD'}` |
+| lastOpening | дата      | Время открытия                                                                                                                                                                         |
 
 #### Общие настройки
 
@@ -263,8 +291,8 @@ _\*\* Состояния, отмеченные знаком \*\*, обновля
 | openerAdvancedConfig | soundLevel                    | Уровень звука                                                                                                                    |
 | openerAdvancedConfig | singleButtonPressAction       | Желаемое действие при однократном нажатии кнопки                                                                                 |
 | openerAdvancedConfig | doubleButtonPressAction       | Желаемое действие при двукратном нажатии кнопки                                                                                  |
-| openerAdvancedConfig | Тип батареи                   | Тип батарей, установленных в умный замок<br>`{"0": 'ALKALI', "1": 'ACCUMULATOR', "2": 'LITHIUM'}`                                |
-| openerAdvancedConfig | automaticBatteryTypeDetection | Флаг, указывающий, включено ли автоматическое определение типа батарей                                                           |
+| openerAdvancedConfig | Тип батареи                   | Тип батареек в смарт-замке<br>`{"0": 'ALKALI', "1": 'ACCUMULATOR', "2": 'LITHIUM'}`                                              |
+| openerAdvancedConfig | automaticBatteryTypeDetection | Флаг, показывающий, включено ли автоматическое определение типа батареек                                                         |
 | openerAdvancedConfig | operationId                   | Идентификатор операции - если задан, устройство заблокировано для другой операции                                                |
 
 #### Users
@@ -518,8 +546,21 @@ on({id: 'nuki-extended.0.openers.opener.state.ringStateUpdate', change: "any", a
 ```
 
 ## Changelog
+Please see [release page](https://github.com/iobroker-community-adapters/ioBroker.nuki-extended/releases) for changelog and detailed information.
 
-### **WORK IN PROGRESS**
+<!--
+    Placeholder for the next version (at the beginning of the line):
+    ### **WORK IN PROGRESS**
+-->
+### 3.2.0 (2026-12-29)
+- (GermanBluefox) Added the web component `<iob-nuki-lock>` for vis-2 and other hosts: a card that shows and controls a Smart Lock or an Opener
+
+### 3.1.0 (2026-12-29)
+- (GermanBluefox) The devices can be viewed and controlled in the config manager of admin and in the settings of the instance. Opening the door must be confirmed
+- (GermanBluefox) An action that was rejected by the bridge is no longer reported as successful
+- (GermanBluefox) Added the channel `lastOpening`, which shows who opened the door, when and how (#415)
+
+### 3.0.0 (2026-12-28)
 - (copilot) Adapter requires js-controller >= 7.2.5 now
 - (copilot) Adapter requires admin >= 8.3.5 now
 - (copilot) Adapter requires node.js >= 22.19.0 now
@@ -542,12 +583,6 @@ on({id: 'nuki-extended.0.openers.opener.state.ringStateUpdate', change: "any", a
 - (GermanBluefox) The tokens are stored encrypted now. Existing tokens are taken over automatically (#558)
 - (ooooli) Every ring of the Opener is written to `ringState` and not only the first one
 
-Please see [release page](https://github.com/Zefau/ioBroker.nuki-extended/releases) for changelog and detailed information.
-
-<!--
-    Placeholder for the next version (at the beginning of the line):
-    ### **WORK IN PROGRESS**
--->
 ### 2.8.2 (2026-05-14)
 - (mcm1957) Missing translations have been added.
 - (mcm1957) Dependencies have been updated
@@ -555,21 +590,6 @@ Please see [release page](https://github.com/Zefau/ioBroker.nuki-extended/releas
 ### 2.8.1 (2026-05-13)
 - (copilot) Migrated linting setup to ESLint 9 with the shared `@iobroker/eslint-config`.
 - (copilot) Resolved ESLint error findings in adapter core files and aligned linting ignores for legacy frontend scripts.
-
-### 2.8.0 (2026-05-13)
-- (copilot) Adapter requires node.js >= 22 now
-- (copilot) Adapter requires admin >= 7.7.22 now
-- (copilot) Adapter requires js-controller >= 6.0.11 now
-- (VierlingMt) Adding Nuki Smartlock 4.X and Pro Support, "toLowerCase" error fixed
-- (sbormann) Added deviceType 5 and fixed empty type variable
-- (mcm1957) Dependencies have been updated
-
-### 2.7.0 (2024-04-21)
-* (mcm1957) Adapter requires node.js 18 and js-controller >= 5 now
-* (mcm1957) Dependencies have been updated
-
-### 2.6.5 (2022-06-17)
-* (Apollon77) Fix some crash cases reported by Sentry
 
 ## License
 The MIT License (MIT)

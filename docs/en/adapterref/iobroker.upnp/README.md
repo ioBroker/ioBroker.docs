@@ -19,6 +19,7 @@ This adapter helps users discover and control UPnP-compatible devices in their n
 
 ## Changelog
 ### **WORK IN PROGRESS**
+- (Skeletor-ai) Fix: create the missing parent folder objects above the device objects (E3009, Admin "missing parents") [#439]
 - (copilot) Adapter requires node.js >= 22 now
 - (Skeletor-ai) Fix: the SSDP server was not stopped on unload (it was out of scope, so unload threw before cleaning up the alive/SID states)
 - (Skeletor-ai) Use adapter timers instead of plain setTimeout/setInterval in main.js

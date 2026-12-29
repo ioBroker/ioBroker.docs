@@ -368,20 +368,28 @@ If you find this adapter useful, you can support its development with a donation
   <img src=".github/Donate_eng.png" alt="Mit PayPal spenden" width="220">
 </a>
 
+## Development
+
+Use Node.js 24 or newer. Run `npm ci` and `npm ci --prefix src-admin`, then `npm run check`, `npm run lint`, `npm test` and `npm run build:full`. Use `npm run format` to apply the shared ioBroker Oxfmt style. The root Oxlint configuration also checks the React Admin sources.
+
 ## Changelog
+### **WORK IN PROGRESS**
+
+- (@Voodoo2man) Migrated development tooling to the shared ioBroker Oxlint/Oxfmt configuration and TypeScript 7.
+
 ### 0.6.0 (2026-12-23)
 
-- (Voodoo2man) Updated and hardened adapter and Admin dependencies, corrected source and context evaluation, and improved model integrity and monitoring.
-- (Voodoo2man) Added system-health reporting for persistently unavailable configured sources.
-- (Voodoo2man) Stabilized integration checks for asynchronously published evaluation states.
+- (@Voodoo2man) Updated and hardened adapter and Admin dependencies, corrected source and context evaluation, and improved model integrity and monitoring.
+- (@Voodoo2man) Added system-health reporting for persistently unavailable configured sources.
+- (@Voodoo2man) Stabilized integration checks for asynchronously published evaluation states.
 
 ### 0.5.1 (2026-10-26)
 
-- (Voodoo2man) Improved history chart coverage across the selected period while preserving short peaks and dips.
+- (@Voodoo2man) Improved history chart coverage across the selected period while preserving short peaks and dips.
 
 ### 0.5.0 (2026-10-25)
 
-- (Voodoo2man) Raised the minimum requirements to Node.js 24, js-controller 7.2.2, and Admin 8.2.0.
+- (@Voodoo2man) Raised the minimum requirements to Node.js 24, js-controller 7.2.2, and Admin 8.2.0.
 
 ### 0.4.5 (2026-10-14)
 

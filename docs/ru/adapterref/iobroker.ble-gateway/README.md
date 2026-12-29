@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.ble-gateway/README.md
 title: ioBroker.ble-gateway
-hash: rCxgfPVkQvko6MfqPDRhjsOl230Z+ddaG8fyIMKyyIU=
+hash: NT7RQ6qlEA39lGm9H+PQRU7B16LyV1OoeNNum5oCaqc=
 ---
 <img src="admin/ble-gateway.png" width="100" />
 
@@ -29,7 +29,9 @@ hash: rCxgfPVkQvko6MfqPDRhjsOl230Z+ddaG8fyIMKyyIU=
 
 - Если подписчик завершился, не отписавшись, шлюз замечает это по его состоянию `system.adapter.<id>.alive` и автоматически удаляет его подписки.
 
-- Если контроллер пропадает (USB-адаптеры иногда повторно перечисляются после зависания прошивки, часто под новым `hciX`) и не возвращается в течение 15 с, либо сканирование перестает доставлять рекламные пакеты даже после перезапуска сканирования, шлюз перезапускает себя и снова открывает контроллер по его MAC-адресу. Клиенты подписываются повторно автоматически.
+- Если контроллер отключается (USB-донглы иногда повторно перечисляются после зависания прошивки, часто под новым `hciX`) и не возвращается в течение 15 с, шлюз перезапускается сам и открывает контроллер по его MAC-адресу. Клиенты повторно подписываются автоматически.
+
+- Если сканирование не получает ни одного объявления в течение 60 с, перезапускается только сканирование, причём всё реже, пока ничего не слышно (не чаще одного раза в 15 минут): место с малым количеством устройств не является ошибкой. Шлюз перезапускается сам только в том случае, если контроллер отказывается снова начать сканирование после такого перезапуска или не отвечает на него.
 
 - Адаптерам, которым нужно **взаимодействовать** с устройством (подключаться, читать, записывать, получать уведомления), следует использовать [GATT-прокси](#gatt-proxy): шлюз удерживает соединение от их имени. Подключения выполняются по одному. Сканирование приостанавливается один раз на сеанс GATT (несколько подключений подряд используют одну паузу) и возобновляется через 1,5 с после закрытия последнего соединения либо не позднее чем через 15 с, чтобы долгоживущие соединения не лишали подписчиков рекламы возможности получать данные. Переключение сканирования при каждом отдельном подключении приводило к сбоям дешевых USB-контроллеров (Realtek RTL8761B).
 
@@ -40,6 +42,8 @@ hash: rCxgfPVkQvko6MfqPDRhjsOl230Z+ddaG8fyIMKyyIU=
 использовать только удалённые радиомодули и приёмники других адаптеров (см. ниже) - тогда
 шлюзу не нужен Bluetooth на хосте. Вкладка **Диагностика** предлагает разовое сканирование для
 проверки контроллера и кнопку состояния, которая показывает активные подписки и радиомодули.
+
+В Linux опция **Enable persistent BLE bonding** включается явно (по умолчанию выключена). Когда она выключена, шлюз сохраняет имеющийся внутрипроцессный Bluetooth-контроллер и не объявляет возможность `gattBonding`. Включайте её, только если подписывающемуся адаптеру нужно Bluetooth-сопряжение. Тогда локальный контроллер raw HCI работает в изолированном рабочем процессе, чтобы BlueZ мог временно перехватить управление для авторизованного запроса на сопряжение. Удалённые радиомодули это не затрагивает.
 
 ## Удалённые радиомодули
 
@@ -156,6 +160,33 @@ sendTo('ble-gateway.0', 'unsubscribe', { subscriptionId: 'sensors' }); // one
 sendTo('ble-gateway.0', 'unsubscribe', {});                            // all of mine
 ```
 
+### `gattBondingStatus` (локальный Linux + BlueZ)
+
+```js
+sendTo('ble-gateway.0', 'gattBondingStatus', {address: 'aa:bb:cc:dd:ee:ff'}, result => console.log(result));
+// {ok: true, paired: true, bonded: true}, or {error: '...', code: 'BONDING_UNAVAILABLE'}
+```
+
+Эта необязательная функция считывает статус сопряжения, который операционная система хранит для выбранного локального контроллера, с помощью `busctl`. Неизвестное устройство, недоступная служба BlueZ, отсутствующее свойство или недоступная системная шина сообщаются как недоступные, а не как несопряжённые. Функция не сканирует и не подключается к устройству, не выполняет сопряжение и не меняет настройки.
+
+### `gattBond` (необязательно, локальный Linux + BlueZ)
+
+```js
+sendTo('ble-gateway.0', 'gattBond', {
+    address: 'aa:bb:cc:dd:ee:ff',
+    name: 'Exact advertised name', // optional
+    confirm: true,
+    allowTemporaryPairable: false, // true only when explicitly authorized by the user
+}, result => console.log(result));
+// {ok: true, paired: true, bonded: true, newlyBonded: true}
+```
+
+Проверьте `getStatus.features` на наличие `gattBonding` и при необходимости включите persistent BLE bonding в основных настройках шлюза. Это не поддерживается на удалённых радиомодулях, контроллерах HCI user-channel и на хостах без необязательной зависимости BlueZ D-Bus. Вызывающая сторона должна получить свежее совпадающее локальное объявление и получить явное согласие пользователя до запроса сопряжения. Существующие постоянные связки возвращаются без прерывания и изменений. Новое сопряжение возможно только тогда, когда нет локальных GATT-соединений и ожидающих локальных операций с контроллером, а BlueZ не имеет внешнего обнаружения или соединения на этом контроллере. Локальные подписки на пассивное сканирование остаются зарегистрированными, но на короткое время приостанавливаются, пока изолированный рабочий процесс raw HCI освобождает контроллер; удалённые радиомодули и поставщики продолжают работать без изменений.
+
+Сопряжение использует краткоживущий агент BlueZ, ограниченный только выбранным периферийным устройством. Автоматического сопряжения, агента по умолчанию, sudo, удаления связок и изменения WLAN не предусмотрено. Временное ограниченное окно доступности для сопряжения включается только по явному запросу, а предыдущие настройки восстанавливаются. Неизвестное устройство проверяется свежим локальным обнаружением BlueZ. Успешно проверенная постоянная связка сообщается как успешная, даже если другой клиент BlueZ начинает сканирование или подключает другое устройство во время сопряжения. Когда шлюз проверит собственную очистку, он в фоновом режиме ожидает, пока контроллер освободится, и затем возобновляет локальную работу, не прерывая другого клиента. Локальные подписки сохраняются, удалённые радиомодули остаются доступными. Если локальный контроллер всё ещё ожидает примерно через пять минут, шлюз записывает в журнал предупреждение с объяснением, почему локальное сканирование и GATT приостановлены; автоматическое восстановление продолжается без прерывания других клиентов BlueZ.
+
+Если шлюз не может подтвердить очистку собственного сопряжения или рабочего процесса, он сообщает `BONDING_RECOVERY_REQUIRED` и продолжает блокировать локальный контроллер, пока хост не будет проверен и шлюз не будет перезапущен. На ответ на запрос отводится до 120 секунд. На неподдерживаемом хосте или при отключённом bonding используйте средства Bluetooth операционной системы явно.
+
 ### `getStatus`
 
 ```js
@@ -224,7 +255,8 @@ manufacturer data должны совпадать. noble не передаёт �
 - `passive: true` только слушает уведомления характеристики, не записывая ее CCCD - для устройств, которые отправляют уведомления без него. Обычный `gattSubscribe` для такой характеристики завершается ошибкой `ATT error 0x0a (attribute not found)`, поэтому клиент может повторить запрос с `passive`.
 - `gattWriteAndSubscribe` (0.4.0) выполняет запись, дожидается ответа на запись, а затем включает уведомления или индикации `subscribeCharacteristic`, и все это одним шагом рядом с радио. Ничто не вклинивается между: ни другая команда этого соединения, ни шина сообщений. Это необходимо для рукопожатий, ответ на которые приходит в виде индикации, например BTP в Matter (запись в C1, подписка на C2): при двух отдельных командах устройство ответит или откажется раньше, чем подписка будет установлена. Значение может прийти как `gattNotify` еще до ответа на команду. Если соединению это нужно, передайте `writeAndSubscribe: true` в `gattConnect`: удаленные радио, чье приложение не умеет этого делать, в таком случае будут пропущены.
 - `gattDescriptors` возвращает UUID дескрипторов характеристики (например, `["2902", "2901"]`); `descriptor` может быть коротким или полным.
-- Ответ с ошибкой от устройства (например, _write not permitted_) сразу завершает команду с `ATT error 0x03 (write not permitted) on …`, без ожидания до тайм-аута.
+- Ответ об ошибке от устройства (например, _write not permitted_) немедленно завершает команду с `ATT error 0x03 (write not permitted) on …`, вместо тайм-аута. Если устройство требует аутентификации, авторизации или шифрования, локальная привязка raw-HCI всё равно пытается включить шифрование и повторяет запрос, как и раньше. Если неудачное нативное соединение позже завершается и перехватывается рабочим процессом raw-HCI, явно запрошенный MTU для этого точного адреса сохраняется на короткое время. Согласованный MTU всё равно ограничивается пиром. Если шифрование канала не может завершить операцию, сообщается исходная ошибка ATT, а не общий тайм-аут. Успешная повторная попытка на это не влияет. Некоторым устройствам требуется постоянное Bluetooth-сопряжение. Используйте явно авторизованную функцию `gattBond`, когда она доступна, или выполните сопряжение устройства через операционную систему. Шлюз не инициирует сопряжение автоматически.
+- Если поздно установленное соединение, которое шлюз перехватывает, было открыто с меньшим MTU, чем запрошенный `gattConnect`, шлюз закрывает его и подключается ещё раз. Он сохраняет соединение, если ограничение накладывает само устройство, или если `mtu` не был указан.
 
 Шлюз отправляет владельцу следующие сообщения (ответа не требуется):
 
@@ -280,6 +312,18 @@ try {
 
 `conn.subscribe(characteristic, onData, { service, passive })` также принимает UUID службы в виде обычной строки, как и раньше.
 
+Помощник также предоставляет типизированные методы `gattBondingStatus(address)` и `gattBond(address, options)`. Используйте их только для выбранного локального устройства; новая связка требует свежего совпадающего локального объявления и явного согласия пользователя. Неподдерживаемые шлюзы отклоняют эти операции с `BONDING_UNAVAILABLE`, не выполняя сопряжение.
+
+```ts
+const status = await this.ble.gattBondingStatus('aa:bb:cc:dd:ee:ff');
+if (!status.paired && !status.bonded && userConfirmedPairing) {
+    await this.ble.gattBond('aa:bb:cc:dd:ee:ff', {
+        confirm: true,
+        allowTemporaryPairable: false,
+    });
+}
+```
+
 ## Штаты
 
 | Состояние                 | Тип        | Описание                                                                                           |
@@ -304,6 +348,15 @@ try {
    Placeholder for the next version (at the beginning of the line):
    ### **WORK IN PROGRESS**
 -->
+### 0.6.0 (2026-12-29)
+* (@Voodoo2man) Added opt-in persistent BLE bonding for compatible clients on Linux, with automatic recovery after external Bluetooth activity and the existing in-process controller as the default. Preserved explicitly requested MTUs on late native connections.
+* (@GermanBluefox) The adapter no longer restarts itself where few Bluetooth devices are around: a silent scan is restarted at growing intervals, and the adapter only if the controller refuses to scan or does not answer (#80)
+* (@GermanBluefox) `gattConnect` connects once more if it takes over an open link with a smaller MTU than requested; before, long writes could fail, e.g. the handshake of an Easee charger (#81)
+* (@GermanBluefox) A subscription without a filter is no longer logged as a warning, only at debug level (#83)
+
+### 0.5.2 (2026-12-28)
+* (@GermanBluefox) New logo: the adapter used the logo of the wattcycle adapter by mistake
+
 ### 0.5.1 (2026-12-27)
 * (@Voodoo2man) Kept the connection indicator active during established GATT connections even without scanning.
 * (@GermanBluefox) The connection indicator turns green again when a lost Bluetooth controller is back; before, it stayed red until the next subscription
@@ -320,16 +373,6 @@ try {
 * (@Apollon77) Fixed a scan subscription that stayed active when the `unsubscribe` arrived while the `subscribe` waited for the Bluetooth controller
 * (@Apollon77) Fixed a failed `subscribe` that put back a subscription whose own `subscribe` had not finished
 * (@Apollon77) Fixed the client throwing on an invalid gateway message, and a subscription that kept sending packets after the client removed it
-
-### 0.4.0 (2026-12-21)
-* (@GermanBluefox) GATT proxy: new command `gattWriteAndSubscribe` writes a characteristic and subscribes to another one on the write response, in one step on the own controller and in the app of a remote radio. Matter devices need it for their handshake (BTP). `getStatus` lists it in `features`, `gattConnect` accepts `writeAndSubscribe` to pass over radios that cannot do it
-* (@GermanBluefox) `unsubscribe` without a subscription id also closes the GATT connections made through remote radios
-
-### 0.3.0 (2026-12-17)
-* (@GermanBluefox) Remote radios: apps (ioBroker.visu for Android) register through the web adapter's socket and deliver the advertisements they receive; subscribers get them like those of the own controller, `blePacket.radio` names the radio
-* (@GermanBluefox) New Bluetooth adapter setting "None": the gateway uses only remote radios and needs no Bluetooth on the host
-* (@GermanBluefox) `getStatus` lists the remote radios; new states `info.radios` and `radios.<id>.connected`
-* (@GermanBluefox) GATT through remote radios: a radio that offers it and that the user allowed (`radios.<id>.allowGatt`) connects devices for the gateway; `gattConnect` keeps a device the own controller hears on it unless a radio hears it 10 dB louder, takes a radio where the own controller does not hear it, or the one named in `radio`
 
 Older changes are in CHANGELOG_OLD.md.
 

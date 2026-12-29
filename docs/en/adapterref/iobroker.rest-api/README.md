@@ -58,7 +58,10 @@ The answer is like:
     "refresh_token_expires_in": "2025-03-25T10:39:32.208Z",
     "token_type": "Bearer"
 }
-```         
+```
+
+If the user has two-factor authentication, the password alone is not enough: request an access token and send the code from the authenticator app as `otp` with it.
+The credentials in a query and the basic authentication are refused for this user.
 
 ## Subscribe to the state's or object's changes
 Your application could get notifications by every change of the state or object.
@@ -220,6 +223,14 @@ You cannot send a POST request to commands via GUI.
 -->
 
 ## Changelog
+### 4.3.1 (2026-12-29)
+- (@GermanBluefox) Users with two-factor authentication always need an access token, and access tokens end when the user is disabled or deleted or gets a new password
+- (@GermanBluefox) Updated packages
+
+### 4.3.0 (2026-12-28)
+- (@GermanBluefox) Updated `@iobroker/socket-classes` to 2.14.3: it reads the repositories of js-controller 8, and the command `extendObject` is available without the admin commands too
+- (@GermanBluefox) Updated packages
+
 ### 4.2.0 (2026-11-06)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (@GermanBluefox) Web hooks, polling connections and requests waiting for `ack` no longer take the subscription of a state or an object away from each other: when one of them gave it up, the others got no more changes of it. rest-api now unsubscribes only when none of them needs it any more
@@ -235,15 +246,6 @@ You cannot send a POST request to commands via GUI.
 - (@GermanBluefox) Updated packages
 - (@GermanBluefox) Added option to use HTTP/2 on a secure connection (enabled by default, falls back to HTTP/1.1)
 - (@GermanBluefox) Report the used port to js-controller
-
-### 4.0.3 (2026-10-13)
-- (iobroker-bot) Adapter requires node.js >= 22 now.
-- (@GermanBluefox) Replaced `process.exit()` with `terminate()` for compact mode and added tests on Windows and macOS
-
-### 4.0.2 (2026-06-14)
-* (@GermanBluefox) Packages were updated
-* (@GermanBluefox) Allowed to define the response content type by sendTo queries
-* (@GermanBluefox) Corrected some minor issues
 
 ## License
 Apache 2.0, see [LICENSE](https://github.com/ioBroker/ioBroker.rest-api/blob/master/LICENSE)

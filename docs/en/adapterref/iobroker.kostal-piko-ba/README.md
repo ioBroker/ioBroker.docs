@@ -64,6 +64,7 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
 
 - (HombachC) updated dependencies
 - (HombachC) run adapter tests on Ubuntu and Windows only (removed macOS from the GitHub Actions test matrix)
+- (HombachC) refined energy state roles: `Statistics_Daily.Yield` / `Statistics_Total.Yield` use `value.energy.produced`, daily and total house/self consumption (kWh) use `value.energy.consumed`
 
 ### 7.0.9 (2026-12-06)
 

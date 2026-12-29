@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.rest-api/README.md
 title: REST-API адаптер
-hash: IsF3OIAx7TSPReruBdOdeDIn4cbqdQv69g7866wwE3Y=
+hash: +PNoRnWA272Gvlb84fKVjsqXvHnJyeQtzm7Czn95F1A=
 ---
 ![Количество установок](https://iobroker.live/badges/rest-api-stable.svg)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.rest-api.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.rest-api.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.rest-api.svg)
 ![Тесты](https://travis-ci.org/ioBroker/ioBroker.rest-api.svg?branch=master)
-![НПМ](https://nodei.co/npm/iobroker.rest-api.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.rest-api.png?downloads=true)
 
 <img src="admin/rest-api.svg" width="100" height="100" />
 
@@ -74,6 +74,9 @@ http://ipaddress:8093/oauth/token?grant_type=password&username=<user>&password=<
 }
 ```
 
+Если у пользователя включена двухфакторная аутентификация, одного пароля недостаточно: запросите токен доступа и передайте вместе с ним код из приложения-аутентификатора в виде `otp`.
+Учетные данные в строке запроса и базовая аутентификация для такого пользователя отклоняются.
+
 ## Подпишитесь на изменения состояния или объекта.
 
 Ваше приложение может получать уведомления о каждом изменении состояния или объекта.
@@ -137,7 +140,7 @@ Content-Type: application/json
 
 `http://ipaddress:8093/v1/command/<commandName>?arg1=Value2&arg2=Value2`
 
-Например
+Например.
 
 - `http://ipaddress:8093/v1/command/getState?id=system.adapter.admin.0.alive` - прочитать состояние `system.adapter.admin.0.alive`
 - `http://ipaddress:8093/v1/command/readFile?adapter=admin.admin&fileName=admin.png` - прочитать файл `admin.admin/admin.png` в виде результата в формате JSON
@@ -244,6 +247,14 @@ curl --location --request POST 'http://ipaddress:8093/v1/command/sendTo' \
 -->
 
 ## Changelog
+### 4.3.1 (2026-12-29)
+- (@GermanBluefox) Users with two-factor authentication always need an access token, and access tokens end when the user is disabled or deleted or gets a new password
+- (@GermanBluefox) Updated packages
+
+### 4.3.0 (2026-12-28)
+- (@GermanBluefox) Updated `@iobroker/socket-classes` to 2.14.3: it reads the repositories of js-controller 8, and the command `extendObject` is available without the admin commands too
+- (@GermanBluefox) Updated packages
+
 ### 4.2.0 (2026-11-06)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (@GermanBluefox) Web hooks, polling connections and requests waiting for `ack` no longer take the subscription of a state or an object away from each other: when one of them gave it up, the others got no more changes of it. rest-api now unsubscribes only when none of them needs it any more
@@ -259,15 +270,6 @@ curl --location --request POST 'http://ipaddress:8093/v1/command/sendTo' \
 - (@GermanBluefox) Updated packages
 - (@GermanBluefox) Added option to use HTTP/2 on a secure connection (enabled by default, falls back to HTTP/1.1)
 - (@GermanBluefox) Report the used port to js-controller
-
-### 4.0.3 (2026-10-13)
-- (iobroker-bot) Adapter requires node.js >= 22 now.
-- (@GermanBluefox) Replaced `process.exit()` with `terminate()` for compact mode and added tests on Windows and macOS
-
-### 4.0.2 (2026-06-14)
-* (@GermanBluefox) Packages were updated
-* (@GermanBluefox) Allowed to define the response content type by sendTo queries
-* (@GermanBluefox) Corrected some minor issues
 
 ## License
 Apache 2.0, see [LICENSE](https://github.com/ioBroker/ioBroker.rest-api/blob/master/LICENSE)

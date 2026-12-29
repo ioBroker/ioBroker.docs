@@ -67,6 +67,11 @@ Default v2 poll interval is **300 seconds** (minimum 120). GraphQL is rate-limit
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 2.0.3 (2026-12-28)
+
+* (SentiQ) **NEW**: Controller state `controller.unreachable` with role `indicator.maintenance.unreach`
+* (SentiQ) updated dependencies
+
 ### 2.0.2 (2026-09-11)
 
 * (SentiQ) **FIXED**: Admin jsonConfig responsive sizes for repository checker
@@ -89,11 +94,6 @@ Default v2 poll interval is **300 seconds** (minimum 120). GraphQL is rate-limit
 * (SentiQ) **ENHANCED**: Object creation only on structure change; poll overlap protection
 * (SentiQ) **ENHANCED**: Replaced axios with native fetch; timers cleaned up on unload
 * (SentiQ) **TESTING**: Unit tests for helpers (name2id, URL builder, structure signature)
-
-### 1.0.6 (2026-08-09)
-
-- (SentiQ) updated dependencies
-- (SentiQ) Adapter requires node.js >= 22 now
 
 ## License
 

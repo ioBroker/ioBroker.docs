@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.nuki-extended/README.md
 title: ioBroker.nuki-extended
-hash: au6T2DHO+GCcJeukc3gd8koesydbATZhM4SmXEB4+gw=
+hash: +SB+plHLL/2k7sIHlg2S7PnIZILPM4GmSaIgQamRqG4=
 ---
 ![Logo](../../../en/adapterref/iobroker.nuki-extended/admin/nuki-extended.png)
 
@@ -74,6 +74,21 @@ Gehen Sie wie folgt vor, um die Nuki Web API zu verwenden:
 1. Ein Token kann unter <https://web.nuki.io/de/#/admin/web-api> abgerufen werden.
 2. Verwenden Sie dieses Token im nuki-extended Adapter
 3. Stellen Sie sicher, dass Ihre Nuki-Geräte in der Nuki Web API veröffentlicht sind (verwenden Sie dazu die Smartphone-App über die Einstellungen). `Activate Nuki Web`)
+
+## Gerätemanager
+
+Alle Geräte werden mit ihrem Status, Türsensor und Batterie im Reiter `Devices` der Instanzeinstellungen und im Menüpunkt `Config manager` von Admin angezeigt.
+Sie können dort auch verriegelt, entriegelt und geöffnet werden. Jede Aktion, die die Tür öffnet oder beim nächsten Klingeln öffnen könnte, muss bestätigt werden.
+
+## Webkomponente
+
+Die Karte `Nuki lock` (`<iob-nuki-lock>`) zeigt ein Smart Lock oder einen Opener an und steuert es in jedem Host der [ioBroker-Web-Komponenten](https://github.com/ioBroker/web-components), z. B. vis-2 (Palette `Nuki Smartlock & Opener`).
+Wählen Sie in den Einstellungen der Karte die Instanz und das Gerät aus, mehr ist nicht erforderlich.
+
+- Der Ring um das Schloss ist geschlossen, solange die Tür verriegelt ist. Er dreht sich, während sich das Schloss bewegt, und es wird ein `?` oder `!` angezeigt, wenn nicht sicher ist, ob die Tür verriegelt ist.
+- Jede Aktion, die die Tür öffnet oder beim nächsten Klingeln öffnen könnte, muss bestätigt werden.
+- Eine kleine Karte zeigt nur den Status an. Ein Klick darauf öffnet die große Karte.
+- Mit der Option `Only show, do not control` hat die Karte keine Schaltflächen. Dies ist kein Zugriffsschutz: Verwenden Sie dafür die Rechte der ioBroker-Benutzer für die Datenpunkte `_ACTION`.
 
 ## Kanäle und Staaten
 
@@ -192,6 +207,19 @@ Es wird ein Schloss als Gerät mit dem Namensmuster erstellt. `door__<name of do
 | Zustand | ringToOpenTimer  | Verbleibende Zeit bis zum Öffnen des Rings                                                                         |
 | Zustand | erfrischt        | Zeitstempel der letzten Aktualisierung                                                                             |
 | Zustand | auslösen         | Der Zustandsauslöser<br>`{"0": 'SYSTEM', "1": 'MANUAL', "2": 'BUTTON', "3": 'AUTOMATIC', "4": 'WEB', "5": 'APP'}`  |
+
+#### Letzte Öffnung
+
+Die letzte erfolgreiche Öffnung aus dem Aktivitätsprotokoll der Nuki Web API. Sie wird beim nächsten Polling der Web API aktualisiert, nicht sofort.
+Alle Datenpunkte werden vor `date` geschrieben. Verwenden Sie daher `date` als Auslöser in Skripten: Er ändert sich auch, wenn dieselbe Person die Tür erneut öffnet.
+
+| Kanal       | Zustand  | Beschreibung (mögliche Werte)                                                                                                                                                              |
+| :---------- | :------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| lastOpening | -        | Letzte Öffnung der Tür                                                                                                                                                                     |
+| lastOpening | Name     | Benutzer oder Gerät, das die Tür geöffnet hat (leer, wenn unbekannt, z. B. bei manueller Öffnung)                                                                                          |
+| lastOpening | Aktion   | Aktion, mit der die Tür geöffnet wurde                                                                                                                                                     |
+| lastOpening | auslösen | Auslöser der Öffnung<br>`{"0": 'SYSTEM', "1": 'MANUAL', "2": 'BUTTON', "3": 'AUTOMATIC', "4": 'WEB', "5": 'APP', "6": 'AUTO LOCK', "7": 'ACCESSORY', "254": 'NUKI MODE', "255": 'KEYPAD'}` |
+| lastOpening | Datum    | Zeitpunkt der Öffnung                                                                                                                                                                      |
 
 #### Allgemeine Konfiguration
 
@@ -517,8 +545,21 @@ on({id: 'nuki-extended.0.openers.opener.state.ringStateUpdate', change: "any", a
 ```
 
 ## Changelog
+Please see [release page](https://github.com/iobroker-community-adapters/ioBroker.nuki-extended/releases) for changelog and detailed information.
 
-### **WORK IN PROGRESS**
+<!--
+    Placeholder for the next version (at the beginning of the line):
+    ### **WORK IN PROGRESS**
+-->
+### 3.2.0 (2026-12-29)
+- (GermanBluefox) Added the web component `<iob-nuki-lock>` for vis-2 and other hosts: a card that shows and controls a Smart Lock or an Opener
+
+### 3.1.0 (2026-12-29)
+- (GermanBluefox) The devices can be viewed and controlled in the config manager of admin and in the settings of the instance. Opening the door must be confirmed
+- (GermanBluefox) An action that was rejected by the bridge is no longer reported as successful
+- (GermanBluefox) Added the channel `lastOpening`, which shows who opened the door, when and how (#415)
+
+### 3.0.0 (2026-12-28)
 - (copilot) Adapter requires js-controller >= 7.2.5 now
 - (copilot) Adapter requires admin >= 8.3.5 now
 - (copilot) Adapter requires node.js >= 22.19.0 now
@@ -541,12 +582,6 @@ on({id: 'nuki-extended.0.openers.opener.state.ringStateUpdate', change: "any", a
 - (GermanBluefox) The tokens are stored encrypted now. Existing tokens are taken over automatically (#558)
 - (ooooli) Every ring of the Opener is written to `ringState` and not only the first one
 
-Please see [release page](https://github.com/Zefau/ioBroker.nuki-extended/releases) for changelog and detailed information.
-
-<!--
-    Placeholder for the next version (at the beginning of the line):
-    ### **WORK IN PROGRESS**
--->
 ### 2.8.2 (2026-05-14)
 - (mcm1957) Missing translations have been added.
 - (mcm1957) Dependencies have been updated
@@ -554,21 +589,6 @@ Please see [release page](https://github.com/Zefau/ioBroker.nuki-extended/releas
 ### 2.8.1 (2026-05-13)
 - (copilot) Migrated linting setup to ESLint 9 with the shared `@iobroker/eslint-config`.
 - (copilot) Resolved ESLint error findings in adapter core files and aligned linting ignores for legacy frontend scripts.
-
-### 2.8.0 (2026-05-13)
-- (copilot) Adapter requires node.js >= 22 now
-- (copilot) Adapter requires admin >= 7.7.22 now
-- (copilot) Adapter requires js-controller >= 6.0.11 now
-- (VierlingMt) Adding Nuki Smartlock 4.X and Pro Support, "toLowerCase" error fixed
-- (sbormann) Added deviceType 5 and fixed empty type variable
-- (mcm1957) Dependencies have been updated
-
-### 2.7.0 (2024-04-21)
-* (mcm1957) Adapter requires node.js 18 and js-controller >= 5 now
-* (mcm1957) Dependencies have been updated
-
-### 2.6.5 (2022-06-17)
-* (Apollon77) Fix some crash cases reported by Sentry
 
 ## License
 The MIT License (MIT)

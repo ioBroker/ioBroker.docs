@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.roborock/README.md
 title: ioBroker.roborock
-hash: DmdC+hwd/nlf0wtltSkNlyElx6RGKh2grCRLAqPvRJE=
+hash: 3JSABCc4t6u2V4QmLfg12+HZcGUqBtVrdcl6YtBcpMg=
 ---
 ![Логотип](../../../en/adapterref/iobroker.roborock/admin/roborock.png)
 
@@ -32,9 +32,9 @@ hash: DmdC+hwd/nlf0wtltSkNlyElx6RGKh2grCRLAqPvRJE=
 
 ## Требования
 
-- Node.js >= 22.0.0
+- Node.js >= 22.22.2
 - ioBroker.admin >= 7.6.17
-- ioBroker.js-controller >= 6.0.11
+- ioBroker.js-controller >= 8.0.2
 
 ## Поддерживаемые роботы
 
@@ -142,6 +142,7 @@ sendTo("roborock.0", "refresh_status", { duid: "DEVICE_DUID" }, response => {
 -->
 ### **WORK IN PROGRESS**
 
+* (copystring) BREAKING: Requires js-controller 8.0.2 or newer. Fixed missing dock commands when loading TypeScript with tsx (#1543).
 * (copystring) Added manual and cloud map backups and selectable single-floor map history for supported V1 vacuums (#1508).
 * (ttoebbe) Added the `resolve_error` button to clear a latched dock error, like "Resolved" in the Roborock app (devices reporting `dock_error_status`).
 * (ticaki) Vacuum robots using 1.0 or L01 apply pushed states immediately and reject delayed status updates. Devices advertising IOTBaseMsg can also report status changes between polls.

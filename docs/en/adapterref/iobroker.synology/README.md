@@ -105,32 +105,39 @@ sendTo('synology.0', 'getSnapshot', {camId: 2}, (res) => {
 
 `sendTo('synology.0', 'getHealth', {lang: 'en'}, (res) => ...)` returns current installation health findings, or an empty array when none apply.
 
+## Development
+
+Use Node.js 24 or newer. After `npm ci`, run `npm run lint` to check the shared ioBroker Oxlint/Oxfmt rules, `npm run format` to apply formatting, and `npm test` to type-check, build and test. Run `npm run test:integration` for the isolated ioBroker integration test. The compiler is provided by the shared Ox configuration (TypeScript 7.1).
+
 ## Changelog
+### **WORK IN PROGRESS**
+- (@Voodoo2man) Migrated development linting and formatting to the shared ioBroker Ox configuration and TypeScript 7.1.
+
 ### 4.3.0 (2026-12-23)
-- (Voodoo2man) Added read-only Surveillance Station camera previews to Device Manager.
-- (Voodoo2man) Declared the Linux FFmpeg dependency, documented installation on other platforms and added a Health finding for missing FFmpeg.
+- (@Voodoo2man) Added read-only Surveillance Station camera previews to Device Manager.
+- (@Voodoo2man) Declared the Linux FFmpeg dependency, documented installation on other platforms and added a Health finding for missing FFmpeg.
 
 ### 4.2.1 (2026-11-28)
-- (Voodoo2man) Removed invalid defaults from object-valued command states.
-- (Voodoo2man) Automatically requested a fresh TOTP code after the first authentication rejection and reported a subsequent rejection.
+- (@Voodoo2man) Removed invalid defaults from object-valued command states.
+- (@Voodoo2man) Automatically requested a fresh TOTP code after the first authentication rejection and reported a subsequent rejection.
 
 ### 4.2.0 (2026-11-22)
-- (Voodoo2man) Updated syno to 3.2.0 with native per-login OTP, preserved session-safe 2FA handling, and corrected object defaults and startup delays.
+- (@Voodoo2man) Updated syno to 3.2.0 with native per-login OTP, preserved session-safe 2FA handling, and corrected object defaults and startup delays.
 - (GermanBluefox) Added a help message describing supported adapter messages and commands.
 - (GermanBluefox) Fixed VideoStation DTV routing and invalid getSnapshot request handling.
 
 ### 4.1.0 (2026-10-31)
-- (Voodoo2man) Reduced 2FA first-start delays by reusing station sessions and skipping disabled or unavailable optional APIs.
-- (Voodoo2man) Added Hyper Backup
-- (Voodoo2man) Corrected object state defaults and sendMethod input handling.
+- (@Voodoo2man) Reduced 2FA first-start delays by reusing station sessions and skipping disabled or unavailable optional APIs.
+- (@Voodoo2man) Added Hyper Backup
+- (@Voodoo2man) Corrected object state defaults and sendMethod input handling.
 
 ### 4.0.0 (2026-10-24)
-- (Voodoo2man) Added remaining free capacity for each storage volume.
-- (Voodoo2man) Corrected Surveillance Station camera status mapping.
+- (@Voodoo2man) Added remaining free capacity for each storage volume.
+- (@Voodoo2man) Corrected Surveillance Station camera status mapping.
 - (GermanBluefox) Fixed crash when polling interval is stored as string (#559)
-- (Voodoo2man) Corrected adapter state defaults and polling interval handling.
-- (Voodoo2man) Migrated Synology API access to the published syno library, retained automatic 2FA and adapter APIs, and required Node.js 24; DSM 5 support was removed.
-- (Voodoo2man) Raised the minimum Admin and js-controller versions.
+- (@Voodoo2man) Corrected adapter state defaults and polling interval handling.
+- (@Voodoo2man) Migrated Synology API access to the published syno library, retained automatic 2FA and adapter APIs, and required Node.js 24; DSM 5 support was removed.
+- (@Voodoo2man) Raised the minimum Admin and js-controller versions.
 
 [Older changelogs can be found there](https://github.com/iobroker-community-adapters/ioBroker.synology/blob/master/CHANGELOG_OLD.md)
 

@@ -4,7 +4,7 @@ translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.anomaly-detection/README.md
 title: ioBroker.anomaly-detection
-hash: GQPbGA1Wt32u+5UtK7SF8xvwHKWFw4A8XAGSAnJDs2g=
+hash: 9dYJsEIs4wx8GM5jtk/lIbxz+JpsZkflztTqrn+AG0o=
 ---
 ![Версия NPM](https://img.shields.io/npm/v/iobroker.anomaly-detection.svg?color=blue)
 ![Количество установок](https://iobroker.live/badges/anomaly-detection-installed.svg)
@@ -370,20 +370,28 @@ hash: GQPbGA1Wt32u+5UtK7SF8xvwHKWFw4A8XAGSAnJDs2g=
   <img src=".github/Donate_eng.png" alt="Mit PayPal spenden" width="220">
 </a>
 
+## Разработка
+
+Используйте Node.js 24 или новее. Выполните `npm ci` и `npm ci --prefix src-admin`, затем `npm run check`, `npm run lint`, `npm test` и `npm run build:full`. Используйте `npm run format`, чтобы применить общий стиль оформления ioBroker Oxfmt. Корневая конфигурация Oxlint также проверяет исходный код React Admin.
+
 ## Changelog
+### **WORK IN PROGRESS**
+
+- (@Voodoo2man) Migrated development tooling to the shared ioBroker Oxlint/Oxfmt configuration and TypeScript 7.
+
 ### 0.6.0 (2026-12-23)
 
-- (Voodoo2man) Updated and hardened adapter and Admin dependencies, corrected source and context evaluation, and improved model integrity and monitoring.
-- (Voodoo2man) Added system-health reporting for persistently unavailable configured sources.
-- (Voodoo2man) Stabilized integration checks for asynchronously published evaluation states.
+- (@Voodoo2man) Updated and hardened adapter and Admin dependencies, corrected source and context evaluation, and improved model integrity and monitoring.
+- (@Voodoo2man) Added system-health reporting for persistently unavailable configured sources.
+- (@Voodoo2man) Stabilized integration checks for asynchronously published evaluation states.
 
 ### 0.5.1 (2026-10-26)
 
-- (Voodoo2man) Improved history chart coverage across the selected period while preserving short peaks and dips.
+- (@Voodoo2man) Improved history chart coverage across the selected period while preserving short peaks and dips.
 
 ### 0.5.0 (2026-10-25)
 
-- (Voodoo2man) Raised the minimum requirements to Node.js 24, js-controller 7.2.2, and Admin 8.2.0.
+- (@Voodoo2man) Raised the minimum requirements to Node.js 24, js-controller 7.2.2, and Admin 8.2.0.
 
 ### 0.4.5 (2026-10-14)
 

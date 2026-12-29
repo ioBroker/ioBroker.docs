@@ -81,7 +81,49 @@ Activate WS Server Settings in `zwave-js-ui` we use the Home Assistant Settings 
 | `error` | at `failed`: `not_secured` (Z-Wave JS does not interview a device after a failed S2 key exchange: exclude it and include it again), `not_reachable`, `attempts` (all interview attempts failed), `disconnected` |
 | `foundAt`, `joinedAt`, `doneAt` | time in ms, 0 = not yet |
 
+## Removal of devices
+
+Two commands remove a device from the Z-Wave network, for scripts and user interfaces:
+
+```js
+sendTo('zwavews.0', 'startRemoval', { node: 13, mode: 'button' }, answer => log(JSON.stringify(answer)));
+sendTo('zwavews.0', 'stopRemoval', {}, answer => log(JSON.stringify(answer)));
+```
+
+| `mode` | What happens |
+| --- | --- |
+| `button` | Z-Wave JS waits for a device to be put into exclusion mode (usually a press on its button), for 120 seconds. **Any** device that is put into exclusion mode leaves the network, also a different one than `node` |
+| `gone` | for a device that is broken or lost: Z-Wave JS removes it from the controller if it does not answer. Do not use it for a battery device that still works: it sleeps and does not answer either. `stopRemoval` cannot stop it |
+
+If Z-Wave JS does not know the node any more, both modes only delete its leftover objects.
+
+The answer comes within 5 seconds: `{ ok: true }` (started or stopped, the result follows in `info.removal_state`) or `{ ok: false, error }` (nothing started, `info.removal_state` is unchanged):
+
+| `error` | Reason |
+| --- | --- |
+| `busy` | an inclusion or another removal is running, or Z-Wave JS is busy. While a removal is running, an inclusion is refused as `busy` too. For `stopRemoval`: a removal with mode `gone` is running |
+| `sending_off` | `info.sendMessageAllowed` is off (does not apply to `stopRemoval`) |
+| `not_connected` | no connection to Z-Wave JS |
+| `controller` | the node is the controller itself |
+| `bad_request` | `node` or `mode` is missing or wrong |
+| `error` | Z-Wave JS refused, or did not answer in time |
+
+`info.removal_state` has the running or last removal as JSON with fixed values:
+
+| Field | Values |
+| --- | --- |
+| `v` | version of this format: 1 |
+| `step` | `idle`, `open` (mode `button`: Z-Wave JS waits for a device), `removing` (mode `gone`: running) |
+| `node`, `mode` | from the command |
+| `startedAt`, `endsAt` | time in ms; `endsAt` is 0 when no exclusion is open |
+| `end` | how it ended: `none` (still running, or never started), `removed` (the node is out, its objects are deleted), `other` (another node left the network: its objects are kept, marked as deleted, with status `dead`), `answers` (mode `gone`: the device still answers), `not_failed` (mode `gone`: the controller does not list the device as failed), `nothing` (Z-Wave JS ended the exclusion without removing a node: usually the device belongs to another network, or another program stopped the exclusion), `stopped`, `timeout`, `disconnected` (connection lost or adapter restarted: start it again to find out if the node is out), `failed` |
+| `removed`, `removedId`, `removedName` | the node that left the network: number, object id and its name before that; 0 and empty if none did |
+
 ## Changelog
+### **WORK IN PROGRESS**
+* (DutchmanNL) add the removal of a device from the Z-Wave network (commands `startRemoval` and `stopRemoval`, state `info.removal_state`), see [Removal of devices](#removal-of-devices)
+* (DutchmanNL) fix "node removed" event (read the fields Z-Wave JS sends): a node that left the network is marked as deleted again, with status `dead`
+
 ### 2.0.1 (2026-12-26)
 * (DutchmanNL) add a security choice for the next inclusion (`info.inclusion_security`: default, S2, S0, unencrypted) and the state of the inclusion and its devices as JSON with fixed values (`info.inclusion_state`)
 

@@ -5,7 +5,6 @@
 [![Downloads](https://img.shields.io/npm/dm/iobroker.vds2465-server.svg)](https://www.npmjs.com/package/iobroker.vds2465-server)
 ![Number of Installations](https://iobroker.live/badges/vds2465-server-installed.svg)
 ![Current version in stable repository](https://iobroker.live/badges/vds2465-server-stable.svg)
-[![Dependency Status](https://img.shields.io/david/Hirsch-DE/iobroker.vds2465-server.svg)](https://david-dm.org/Hirsch-DE/iobroker.vds2465-server)
 
 [![NPM](https://nodei.co/npm/iobroker.vds2465-server.png?downloads=true)](https://nodei.co/npm/iobroker.vds2465-server/)
 
@@ -42,8 +41,9 @@ ausgewertet.
 Von diesem Adapter wird auch das "Service Request" unterstützt, welches in einigen Wählgeräten auch beim alten VdS2465-Protokoll aktiviert werden kann.
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 1.1.3
 * (@GermanBluefox) The used port is reported to js-controller 8, which warns when a port is used twice
+* (Hirsch-DE) devDependencies updated
 ### 1.1.2
 * (Hirsch-DE) devDependencies updated
 * (Hirsch-DE) Add node.js version 26 in testing
@@ -63,9 +63,6 @@ Von diesem Adapter wird auch das "Service Request" unterstützt, welches in eini
 ### 1.0.1
 * (Hirsch-DE) Packages updated
 * (Hirsch-DE) Design Anpassungen
-### 1.0.0
-* (Hirsch-DE) Packages updated
-* (Hirsch-DE) Minimum node.js version is 18.x
 
 ## License
 MIT License

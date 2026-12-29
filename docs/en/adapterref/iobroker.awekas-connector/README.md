@@ -55,6 +55,10 @@ The AWEKAS Stations API allows 240 requests per hour and 2 requests per second. 
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (awekas) translations of the settings page moved to the short file format (`admin/i18n/<lang>.json`)
+
 ### 0.2.2 (2026-11-25)
 
 - (awekas) object tree is created also before the adapter is configured; start-up errors are logged

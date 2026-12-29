@@ -154,6 +154,9 @@ Erscheinen die neuen Widgets nach einem Update des Adapters nicht, hilft `iobrok
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (Brainbug01) Fixed missing parent objects: `loadavg`, `memory` and `swap` of the nodes and, with the new tree structure, `qemu`, `lxc` and `storage` are created as folders now
+
 ### 3.1.0 (2026-12-23)
 - (bluefox) Added the option "Request available updates" (off by default): the available package updates of the nodes in `node_<name>.updates`, with a button to refresh the package index. The Proxmox user needs the permission `Sys.Audit`, for the button also `Sys.Modify`
 - (bluefox) The device manager shows the number of available updates in the details of a node

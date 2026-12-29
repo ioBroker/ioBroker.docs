@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.rpi2/README.md
 title: ioBroker.rpi2
-hash: 52j3pVfR87WN7H6cT+uZ0Y45+X/duYCzqPX6ToWpOEE=
+hash: H66ms15oZnKtGYctCVDI8hhsujjQd1X5jRAqMN1BVrc=
 ---
 # ioBroker.rpi2
 
@@ -126,6 +126,7 @@ iobroker ALL=(root) NOPASSWD: SMARTCTL
 
 - Переключатель **Pull Up** / **Pull Down** расположен на внутреннем подтягивающем резисторе входа. При _включении Pull Up_ вход находится в низком активном состоянии: подключите переключатель между GPIO и GND, и состояние будет... `true` пока переключатель замкнут. При использовании _режима Pull Down_ подключите переключатель к напряжению 3,3 В; состояние будет следующим. `true` пока он закрыт. Без любого из этих вариантов подтягивающий резистор остается в исходном состоянии — либо в режиме по умолчанию Raspberry Pi (подтягивающий резистор для GPIO 0-8, отключающий резистор для всех остальных), либо в том, что вы установите. `config.txt` например `gpio=17=pu`.
 - **Отладка/Опрос (мс)** : изменение регистрируется только после того, как входной сигнал стабилизируется в течение этого времени, например, 20-50 мс для переключателей и кнопок. Это делает ядро; если ваша система не поддерживает это, адаптер делает это самостоятельно и регистрирует сообщение.
+- **Роль**: что подключено ко входу, например дверной или оконный контакт, датчик движения или присутствия, датчик протечки воды, датчик дыма или пожара либо датчик дождя; выберите наиболее подходящий вариант или общий датчик (generic sensor). Эта роль становится ролью `gpio.N.state` (`sensor.door`, `sensor.window`, ...), благодаря чему приложения умного дома и визуализации (например, Alexa, Matter, Material UI) смогут отображать вход как такое устройство. Состояние должно быть `true`, пока контакт открыт, зафиксировано движение, тревога активна и т. д.; если всё наоборот, используйте _Инверсию_ (Invert).
 
 ## Датчики DHTxx/AM23xx
 
@@ -161,6 +162,12 @@ dtoverlay=dht11,gpiopin=17
 	PLACEHOLDER for the next version:
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Garfonso/Claude) **NEW**: The role of an input can be selected in the GPIO table, e.g. door or window contact, motion or presence detector, water leak sensor or smoke/fire detector. Smart home apps and visualizations can then show the input as such a device.
+- (Garfonso/Claude) **CHANGED**: Inputs have the role `sensor` instead of `indicator`, if no other role is selected.
+- (Garfonso/Claude) **ENHANCED**: The states have units (°C, %, MB, MHz, V, rpm, B, s).
+
 ### 5.1.0 (2026-12-26)
 
 - (GermanBluefox) **BREAKING**: The disk temperature has its own option *Disk temperature*, which is off by default. If you use `temperature.disk_temp`, enable the option after the update, otherwise the state is deleted (#479).

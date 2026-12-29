@@ -25,6 +25,10 @@ The data can be sent to another system via MQTT if desired.
 The received data can also be saved as JSON (sofar_realtime.json).
 
 ## Changelog
+### 3.4.4 (2026-12-28)
+
+- Station ID is fixed because Sofarcloud servers transmit it differently
+
 ### 3.4.3 (2026-06-12)
 
 - changed setTimeout to this.setTimeout
@@ -40,10 +44,6 @@ The received data can also be saved as JSON (sofar_realtime.json).
 ### 3.4.0 (2026-04-06)
 
 - node > 20
-
-### 3.3.0 (2026-01-28)
-
-- Better Admin menu
 
 ## License
 

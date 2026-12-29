@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.qhome-ess-hyb-g2/DEVELOPMENT.md
 title: Entwicklung
-hash: m/QPsGLLoXiQQiRblSarzCT5Bugdm9oT/n3WgxAuosI=
+hash: 7YLwhB9EC9wf9Bi41p2hxn2yix3gW2Wb9pXjlKOp90c=
 ---
 # Entwicklung
 
@@ -29,12 +29,16 @@ Unit-Tests liegen in `test/unit/`, nicht neben den Quellen in `lib/`: alles in `
 | `lib/counters.js` | Energiezähler pro Zeitraum (Integration, Wechsel des Zeitraums, vorheriger Zeitraum)        |
 | `lib/external.js` | Zusätzliche PV-Wechselrichter (abonnierte fremde Datenpunkte, Prüfung auf veraltete Werte)  |
 | `lib/i18n.js`     | Übersetzungen aller Objektnamen (11 Sprachen)                                               |
-| `admin/`          | Einstellungsseite (jsonConfig) und Übersetzungen (`admin/i18n/<lang>/translations.json`)    |
+| `admin/`          | Einstellungsseite (jsonConfig) und Übersetzungen (`admin/i18n/<lang>.json`)                 |
 
 ## Übersetzungen
 
-Texte im Code und Log-Meldungen sind auf Englisch verfasst. Objektnamen sind i18n-Objekte in allen 11 Sprachen, erstellt mit `t("<English text>")` aus `lib/i18n.js` (neue Texte dort mit allen Übersetzungen hinzufügen); die Einstellungsseite verwendet
-`"i18n": true` mit einem `translations.json` pro Sprache (en, de, ru, pt, nl, fr, it, es, pl, uk, zh-cn).
+Texte in Code und Log-Meldungen sind auf Englisch. Objektnamen sind i18n-Objekte in allen 11 Sprachen, erstellt mit `t("<English text>")` aus `lib/i18n.js` (neue Texte dort mit allen Übersetzungen hinzufügen); die Einstellungsseite verwendet `"i18n": true` mit einem `<lang>.json` pro Sprache in `admin/i18n/` (en, de, ru, pt, nl, fr, it, es, pl, uk, zh-cn; Kurzformat, siehe repochecker S5601).
+
+## Geprüft, nicht zutreffend
+
+- **Geräte-Manager (repochecker Issue #22):** Die einzige Tabelle auf der Einstellungsseite (`extPvSources`) listet fremde Datenpunkt-IDs anderer Adapter auf, nicht Geräte, die diesem Adapter gehören - es gibt keine Erkennung, Kopplung oder Steuerung zu verwalten. Die Tabelle bleibt unverändert.
+- **ioBroker.discovery (repochecker Issue #21):** Das ESS ist nur über den vom Benutzer konfigurierten Hostnamen (`http://<hostname>/R3EMSAPP_REAL.ems?file=ESSRealtimeStatus.json`) erreichbar; ein mDNS-, Port-Scan- oder Broadcast-Protokoll für Q.HOME+ ESS HYB-G2 ist nicht bekannt, daher gibt es nichts zu erkennen.
 
 ## Veröffentlichungen
 

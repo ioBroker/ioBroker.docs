@@ -68,9 +68,13 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.6.0 (2026-12-28)
+* (patricknitsch) The Sensors, Data Values and Backup tabs of the settings were rebuilt with the current ioBroker admin libraries
+* (patricknitsch) The build of the settings page uses TypeScript 7 as well, no change for users
+* (patricknitsch) The development tools were updated (TypeScript 7), no change for users
 * (patricknitsch) The automatic tests before every release now include the unit tests on Linux, Windows and macOS
 * (patricknitsch) js-controller 8.0.2 and admin 8.4.0 or newer are required, so that all functions work (system health, "Used in", help for AI agents)
+* (patricknitsch) Update Dependencies
 
 ### 2.5.0 (2026-12-17)
 * (patricknitsch) Backups without their own directory are kept in the data directory of the instance (as the settings say), so an adapter update no longer deletes them. Backups made with older versions in the adapter directory are lost with this update: download them on the Backup tab beforehand if you need them
@@ -90,10 +94,6 @@ It is designed for energy monitoring systems such as photovoltaic installations,
 
 ### 2.3.2 (2026-11-27)
 * (patricknitsch) New forecast sensors INVERTER_POWER_FORECAST_MIN and INVERTER_POWER_FORECAST_MAX for the variability band of pvnode Plus (refers to #275)
-
-### 2.3.1 (2026-11-19)
-* (patricknitsch) Adjustable delay for the InfluxDB connection failure notification: short outages no longer send a failure and a restored message (refers to #259)
-* (patricknitsch) Update Dependencies
 
 **Older changelog entries can be found in CHANGELOG_OLD.md.**
 

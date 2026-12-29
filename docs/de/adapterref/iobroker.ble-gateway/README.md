@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.ble-gateway/README.md
 title: ioBroker.ble-gateway
-hash: rCxgfPVkQvko6MfqPDRhjsOl230Z+ddaG8fyIMKyyIU=
+hash: NT7RQ6qlEA39lGm9H+PQRU7B16LyV1OoeNNum5oCaqc=
 ---
 <img src="admin/ble-gateway.png" width="100" />
 
@@ -29,7 +29,9 @@ Andere Adapter abonnieren mit einem Paketfilter (MAC, Service-UUID, Namenspräfi
 
 - Stirbt ein Abonnent, ohne sich abzumelden, bemerkt das Gateway dies über seinen `system.adapter.<id>.alive`-Zustand und entfernt dessen Abonnements automatisch.
 
-- Fällt der Controller weg (USB-Dongles werden nach einem Firmware-Hänger manchmal neu enumeriert, oft unter einer neuen `hciX`) und ist er nicht innerhalb von 15 s zurück, oder liefert der Scan auch nach einem Neustart des Scans keine Advertisements mehr, startet sich das Gateway selbst neu und öffnet den Controller erneut über seine MAC-Adresse. Clients abonnieren automatisch erneut.
+- Wenn der Controller wegfällt (USB-Dongles werden nach einem Firmware-Hänger manchmal neu enumeriert, oft unter einer neuen `hciX`) und nicht innerhalb von 15 s wieder da ist, startet sich das Gateway selbst neu und öffnet den Controller erneut über seine MAC-Adresse. Clients abonnieren automatisch erneut.
+
+- Liefert der Scan 60 s lang keine Werbenachricht, wird nur der Scan neu gestartet, und zwar immer seltener, solange nichts empfangen wird (höchstens alle 15 Minuten): Ein Ort mit wenigen Geräten ist kein Fehler. Das Gateway startet sich nur dann selbst neu, wenn der Controller sich nach einem solchen Neustart weigert, erneut zu scannen, oder nicht darauf antwortet.
 
 - Adapter, die mit einem Gerät **kommunizieren** müssen (verbinden, lesen, schreiben, Benachrichtigungen empfangen), nutzen den [GATT-Proxy](#gatt-proxy): Das Gateway hält die Verbindung in deren Auftrag. Verbindungsaufbauten laufen nacheinander. Das Scannen pausiert einmal pro GATT-Sitzung (mehrere Verbindungen hintereinander teilen sich eine Pause) und wird 1,5 s nach dem Schließen der letzten Verbindung wieder aufgenommen, spätestens jedoch nach 15 s, damit langlebige Verbindungen die Advertisement-Abonnenten nicht aushungern. Das Umschalten des Scans bei jeder einzelnen Verbindung hat günstige USB-Controller (Realtek RTL8761B) zum Absturz gebracht.
 
@@ -40,6 +42,8 @@ Wählen Sie auf dem Reiter **Haupteinstellungen** den **Bluetooth-Adapter** übe
 oder **Keiner**, um nur Remote-Funkgeräte und Empfänger anderer Adapter zu verwenden (siehe unten). Dann benötigt das
 Gateway überhaupt kein Bluetooth auf dem Host. Der Reiter **Diagnose** bietet einen einmaligen Scan, um den
 Controller zu überprüfen, sowie eine Statusschaltfläche, die aktive Abonnements und Funkgeräte anzeigt.
+
+Unter Linux ist **Enable persistent BLE bonding** eine ausdrückliche Option (standardmäßig deaktiviert). Ist sie deaktiviert, behält das Gateway seinen bestehenden prozessinternen Bluetooth-Controller und bewirbt die `gattBonding`-Fähigkeit nicht. Aktivieren Sie sie nur, wenn ein abonnierender Adapter eine Bluetooth-Kopplung benötigt. Dabei wird der lokale rohe HCI-Controller in einem isolierten Worker betrieben, damit BlueZ für eine autorisierte Kopplungsanfrage vorübergehend die Kontrolle übernehmen kann. Entfernte Funkgeräte sind davon nicht betroffen.
 
 ## Entfernte Funkgeräte
 
@@ -156,6 +160,33 @@ sendTo('ble-gateway.0', 'unsubscribe', { subscriptionId: 'sensors' }); // one
 sendTo('ble-gateway.0', 'unsubscribe', {});                            // all of mine
 ```
 
+### `gattBondingStatus` (lokales Linux + BlueZ)
+
+```js
+sendTo('ble-gateway.0', 'gattBondingStatus', {address: 'aa:bb:cc:dd:ee:ff'}, result => console.log(result));
+// {ok: true, paired: true, bonded: true}, or {error: '...', code: 'BONDING_UNAVAILABLE'}
+```
+
+Diese optionale Funktion liest über `busctl` den Kopplungsstatus des Betriebssystems für den ausgewählten lokalen Controller aus. Ein unbekanntes Gerät, ein nicht verfügbarer BlueZ-Dienst, eine fehlende Eigenschaft oder ein nicht zugänglicher Systembus werden als nicht verfügbar gemeldet, nicht als ungekoppelt. Es werden weder ein Gerät gescannt noch eine Verbindung aufgebaut, es wird nicht gekoppelt und es werden keine Einstellungen geändert.
+
+### `gattBond` (optional, lokales Linux + BlueZ)
+
+```js
+sendTo('ble-gateway.0', 'gattBond', {
+    address: 'aa:bb:cc:dd:ee:ff',
+    name: 'Exact advertised name', // optional
+    confirm: true,
+    allowTemporaryPairable: false, // true only when explicitly authorized by the user
+}, result => console.log(result));
+// {ok: true, paired: true, bonded: true, newlyBonded: true}
+```
+
+Prüfen Sie `getStatus.features` auf `gattBonding` und aktivieren Sie bei Bedarf die persistente BLE-Bonding-Option in den Haupteinstellungen des Gateways. Dies wird auf entfernten Funkgeräten, HCI-User-Channel-Controllern oder Hosts ohne die optionale BlueZ-D-Bus-Abhängigkeit nicht unterstützt. Der Aufrufer muss eine aktuelle, passende lokale Werbenachricht erhalten und die ausdrückliche Zustimmung des Benutzers einholen, bevor er eine Kopplung anfordert. Bestehende persistente Bindungen werden ohne Unterbrechung oder Änderungen zurückgegeben. Eine neue Kopplung ist nur möglich, wenn keine lokalen GATT-Verbindungen und keine ausstehenden lokalen Controller-Arbeiten bestehen und BlueZ auf diesem Controller keine externe Erkennung oder Verbindung hat. Lokale passive Scan-Abonnements bleiben registriert, werden aber kurz angehalten, während der isolierte rohe HCI-Worker den Controller freigibt. Entfernte Funkgeräte und Lieferanten sind davon nicht betroffen.
+
+Die Kopplung verwendet einen kurzlebigen BlueZ-Agenten, der genau auf das ausgewählte Peripheriegerät beschränkt ist. Es gibt keine automatische Kopplung, keinen Standardagenten, kein sudo, kein Entfernen von Bindungen und keine WLAN-Änderung. Das temporäre, zeitlich begrenzte Fenster, in dem das Gerät koppelbar ist, wird nur auf ausdrückliche Anforderung aktiviert, und die vorherigen Einstellungen werden wiederhergestellt. Ein unbekanntes Gerät wird durch eine frische lokale BlueZ-Erkennung überprüft. Eine erfolgreich verifizierte persistente Bindung wird als erfolgreich gemeldet, auch wenn ein anderer BlueZ-Client während der Kopplung mit dem Scannen beginnt oder ein anderes Gerät verbindet. Sobald das Gateway seine eigene Bereinigung verifiziert hat, wartet es im Hintergrund, bis der Controller untätig ist, und nimmt dann den lokalen Betrieb wieder auf, ohne den anderen Client zu unterbrechen. Lokale Abonnements bleiben erhalten, und entfernte Funkgeräte bleiben verfügbar. Wartet der lokale Controller nach etwa fünf Minuten noch, schreibt das Gateway eine Warnung ins Protokoll, in der erklärt wird, warum lokales Scannen und GATT pausiert sind. Die automatische Wiederherstellung läuft weiter, ohne andere BlueZ-Clients zu unterbrechen.
+
+Kann das Gateway die Bereinigung seiner eigenen Kopplung oder seines Workers nicht verifizieren, meldet es `BONDING_RECOVERY_REQUIRED` und blockiert den lokalen Controller weiterhin, bis der Host überprüft und das Gateway neu gestartet wurde. Für die Anfrage-Antwort-Kommunikation sind bis zu 120 Sekunden einzuplanen. Auf einem nicht unterstützten Host oder bei deaktivierter Bonding-Funktion verwenden Sie ausdrücklich die Bluetooth-Werkzeuge des Betriebssystems.
+
 ### `getStatus`
 
 ```js
@@ -225,7 +256,8 @@ Jede Verbindung gehört der Instanz, die sie geöffnet hat; nur diese Instanz ka
 - `passive: true` hört nur auf die Benachrichtigungen der Characteristic, ohne deren CCCD zu schreiben - für Geräte, die ohne CCCD benachrichtigen. Ein normales `gattSubscribe` auf einer solchen Characteristic schlägt mit `ATT error 0x0a (attribute not found)` fehl, daher kann ein Client mit `passive` erneut versuchen.
 - `gattWriteAndSubscribe` (0.4.0) schreibt, wartet auf die Schreibantwort und aktiviert danach die Benachrichtigungen oder Indikationen von `subscribeCharacteristic`, alles in einem Schritt direkt am Funkmodul. Dazwischen kommt nichts, weder ein weiterer Befehl der Verbindung noch der Nachrichtenbus. Handshakes, deren Antwort als Indikation kommt, benötigen das, etwa Matters BTP (C1 schreiben, C2 abonnieren): Bei zwei separaten Befehlen antwortet das Gerät oder gibt auf, bevor das Abonnement steht. Ein Wert darf als `gattNotify` eintreffen, bevor der Befehl beantwortet ist. Setzen Sie `writeAndSubscribe: true` auf `gattConnect`, falls die Verbindung das benötigt: Dann werden entfernte Funkmodule übergangen, deren App das nicht kann.
 - `gattDescriptors` listet die Descriptor-UUIDs einer Characteristic auf (z. B. `["2902", "2901"]`); `descriptor` darf kurz oder lang sein.
-- Eine Fehlerantwort des Geräts (z. B. _Schreiben nicht erlaubt_) lässt den Befehl sofort mit `ATT error 0x03 (write not permitted) on …` fehlschlagen, statt bis zum Timeout zu warten.
+- Eine Fehlerantwort des Geräts (z. B. _write not permitted_) lässt den Befehl sofort mit `ATT error 0x03 (write not permitted) on …` fehlschlagen, statt in einen Timeout zu laufen. Verlangt ein Gerät Authentifizierung, Autorisierung oder Verschlüsselung, versucht die lokale Raw-HCI-Bindung dennoch die Verschlüsselung und wiederholt die Anfrage wie zuvor. Gelingt eine fehlgeschlagene native Verbindung später und wird sie vom lokalen Raw-HCI-Worker übernommen, bleibt eine ausdrücklich für genau diese Adresse angeforderte MTU für ein kurzes Zeitfenster erhalten. Die ausgehandelte MTU ist weiterhin durch die Gegenstelle begrenzt. Kann die Linkverschlüsselung die Operation nicht abschließen, wird der ursprüngliche ATT-Fehler gemeldet und nicht ein allgemeiner Timeout. Ein erfolgreicher Wiederholungsversuch ist davon nicht betroffen. Manche Geräte erfordern eine dauerhafte Bluetooth-Kopplung. Verwenden Sie in diesem Fall die ausdrücklich autorisierte Funktion `gattBond`, sofern verfügbar, oder koppeln Sie das Gerät über das Betriebssystem. Das Gateway initiiert keine Kopplung automatisch.
+- Wurde eine spät übernommene Verbindung, die das Gateway übernimmt, mit einer kleineren MTU geöffnet, als `gattConnect` anfordert, schließt das Gateway sie und verbindet sich einmal erneut. Die Verbindung bleibt bestehen, wenn das Gerät selbst die Grenze ist oder wenn keine `mtu` angegeben wurde.
 
 Vom Gateway an den Besitzer gesendet (es wird keine Antwort erwartet):
 
@@ -280,6 +312,18 @@ try {
 
 `conn.subscribe(characteristic, onData, { service, passive })` akzeptiert außerdem wie bisher die Service-UUID als einfache Zeichenkette.
 
+Der Helfer stellt außerdem typisierte Methoden `gattBondingStatus(address)` und `gattBond(address, options)` bereit. Verwenden Sie sie nur für das ausgewählte lokale Gerät. Eine neue Bindung erfordert eine aktuelle, passende lokale Werbenachricht und die ausdrückliche Zustimmung des Benutzers. Nicht unterstützte Gateways lehnen diese Operationen mit `BONDING_UNAVAILABLE` ab, ohne eine Kopplung zu versuchen.
+
+```ts
+const status = await this.ble.gattBondingStatus('aa:bb:cc:dd:ee:ff');
+if (!status.paired && !status.bonded && userConfirmedPairing) {
+    await this.ble.gattBond('aa:bb:cc:dd:ee:ff', {
+        confirm: true,
+        allowTemporaryPairable: false,
+    });
+}
+```
+
 ## Staaten
 
 | Zustand                   | Typ             | Beschreibung                                                                          |
@@ -304,6 +348,15 @@ try {
    Placeholder for the next version (at the beginning of the line):
    ### **WORK IN PROGRESS**
 -->
+### 0.6.0 (2026-12-29)
+* (@Voodoo2man) Added opt-in persistent BLE bonding for compatible clients on Linux, with automatic recovery after external Bluetooth activity and the existing in-process controller as the default. Preserved explicitly requested MTUs on late native connections.
+* (@GermanBluefox) The adapter no longer restarts itself where few Bluetooth devices are around: a silent scan is restarted at growing intervals, and the adapter only if the controller refuses to scan or does not answer (#80)
+* (@GermanBluefox) `gattConnect` connects once more if it takes over an open link with a smaller MTU than requested; before, long writes could fail, e.g. the handshake of an Easee charger (#81)
+* (@GermanBluefox) A subscription without a filter is no longer logged as a warning, only at debug level (#83)
+
+### 0.5.2 (2026-12-28)
+* (@GermanBluefox) New logo: the adapter used the logo of the wattcycle adapter by mistake
+
 ### 0.5.1 (2026-12-27)
 * (@Voodoo2man) Kept the connection indicator active during established GATT connections even without scanning.
 * (@GermanBluefox) The connection indicator turns green again when a lost Bluetooth controller is back; before, it stayed red until the next subscription
@@ -320,16 +373,6 @@ try {
 * (@Apollon77) Fixed a scan subscription that stayed active when the `unsubscribe` arrived while the `subscribe` waited for the Bluetooth controller
 * (@Apollon77) Fixed a failed `subscribe` that put back a subscription whose own `subscribe` had not finished
 * (@Apollon77) Fixed the client throwing on an invalid gateway message, and a subscription that kept sending packets after the client removed it
-
-### 0.4.0 (2026-12-21)
-* (@GermanBluefox) GATT proxy: new command `gattWriteAndSubscribe` writes a characteristic and subscribes to another one on the write response, in one step on the own controller and in the app of a remote radio. Matter devices need it for their handshake (BTP). `getStatus` lists it in `features`, `gattConnect` accepts `writeAndSubscribe` to pass over radios that cannot do it
-* (@GermanBluefox) `unsubscribe` without a subscription id also closes the GATT connections made through remote radios
-
-### 0.3.0 (2026-12-17)
-* (@GermanBluefox) Remote radios: apps (ioBroker.visu for Android) register through the web adapter's socket and deliver the advertisements they receive; subscribers get them like those of the own controller, `blePacket.radio` names the radio
-* (@GermanBluefox) New Bluetooth adapter setting "None": the gateway uses only remote radios and needs no Bluetooth on the host
-* (@GermanBluefox) `getStatus` lists the remote radios; new states `info.radios` and `radios.<id>.connected`
-* (@GermanBluefox) GATT through remote radios: a radio that offers it and that the user allowed (`radios.<id>.allowGatt`) connects devices for the gateway; `gattConnect` keeps a device the own controller hears on it unless a radio hears it 10 dB louder, takes a radio where the own controller does not hear it, or the one named in `radio`
 
 Older changes are in CHANGELOG_OLD.md.
 

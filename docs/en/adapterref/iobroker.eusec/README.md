@@ -67,11 +67,15 @@ A detailed description (in German) is available at our forum (https://forum.iobr
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+
+### 3.8.0 (2026-12-28)
 - (typhosj) The page "Health" of admin 8.4.0 and later now shows what only the adapter knows: a missing eufy login, a verification code or captcha the eufy cloud waits for, go2rtc that keeps stopping or is not available on the host, the bundled old go2rtc in use, livestreams on demand that could not start, event clips configured without go2rtc, and devices that refused the certificate of the https player
 - (typhosj) Device Manager: every station and device of the instance is a card in the device list of admin and in the new first tab "Devices" of the instance settings, with connection, battery, Wi-Fi signal and the last event picture. A card opens the player, starts and stops the livestream, sets the guard mode and restarts the station
 - (typhosj) Requires admin 7.8.21 or later
 - (typhosj) A camera or station that lost its connection in a network outage is reached again without restarting the adapter. When another Eufy device in the same network answered the search for it, the adapter stopped trying: livestreams and event clips of that camera failed with "no connection to station" while detections still arrived (reported in the forum)
+- (typhosj) The Video Doorbell S4 (T8215) is no longer an unknown device without states: the adapter handles it like the Video Doorbell C31. Livestream with sound, ring, motion and person detection are confirmed on a HomeBase 3. The recording quality can only be read. The names of the streaming qualities (Auto, Low, Medium, High) are those of the C31, and changing the streaming quality is not confirmed on an S4 yet - please report in #217
+- (typhosj) The siren T8970 gets the buttons trigger_alarm_sound and reset_alarm_sound, which start and stop the short alarm test of the eufy app (5 to 6 seconds). Confirmed on a HomeBase 3. The adapter logs the parameters of the siren and what the station reports about it, to add more states later (#217)
+
 ### 3.7.0 (2026-12-18)
 - (typhosj) The event picture of a dual camera such as the Video Doorbell E340, which shows both views one above the other, is no longer cut into stripes of shifted blocks. Portrait pictures had the same problem. Finding the size of an event picture from the cloud no longer holds up the adapter for seconds. These size checks now run one picture at a time with a time limit, so a HomeBase 3 that sends the pictures of all cameras again after an event no longer keeps every processor core busy (#212)
 - (typhosj) A station that reports the livestream status of a channel without device, as a HomeBase 2 did after every doorbell event, no longer fills the log with "Station stop rtsp livestream error" (#212)
@@ -101,10 +105,6 @@ A detailed description (in German) is available at our forum (https://forum.iobr
 
 ### 3.6.4 (2026-11-08)
 - (typhosj) Event pictures that a HomeBase sends directly, for example of a Video Doorbell on a HomeBase 3, are now shown correctly. eufy-security-client rebuilt them at a fixed size of 288x176, so a larger picture turned into a grey area with diagonal streaks. The adapter now detects their real size and restores their contrast, which had come out pale and grey as well (reported in the forum)
-
-### 3.6.3 (2026-10-29)
-- (typhosj) Switching quickly between on-demand cameras of the same station now also works between cameras with different video codecs, e.g. from a SoloCam S340 (H.265) to an Indoor Cam (H.264). The new camera was started right after the old one was stopped, and its livestream began with the last data of the old camera and kept its codec - nothing could be played, and the station stayed blocked for up to five minutes. The next livestream of a station now starts two seconds after a stop at the earliest (reported in the forum)
-- (typhosj) The start no longer logs the error "Check push token - Response code not ok" for an account that has been migrated to the new eufy backend. That rejection is expected and push works over the new backend, so it is now logged once as info. A warning is logged instead when push could not be established on either backend
 
 ## License
 

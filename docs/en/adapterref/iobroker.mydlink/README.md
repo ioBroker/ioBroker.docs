@@ -87,6 +87,7 @@ DSP-W115 and other *newer* devices use a completely different protocol and a dif
 ### **WORK IN PROGRESS**
 - (Garfonso) Dependencies have been updated
 - (Garfonso) Siren: changes of the duration are acknowledged
+- (Garfonso) Auto detection takes MAC and model of websocket devices from mDNS and no longer logs in with an invalid PIN
 
 ### 2.1.1 (2026-12-15)
 - (copilot) Adapter requires node.js >= 22.19.0 now

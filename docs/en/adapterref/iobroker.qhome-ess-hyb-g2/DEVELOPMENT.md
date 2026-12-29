@@ -24,12 +24,21 @@ Unit tests live in `test/unit/`, not next to the sources in `lib/`: everything i
 | `lib/counters.js` | Energy counters per period (integration, period change, previous period) |
 | `lib/external.js` | Additional PV inverters (subscribed foreign states, staleness check) |
 | `lib/i18n.js` | Translations of all object names (11 languages) |
-| `admin/` | Settings page (jsonConfig) and translations (`admin/i18n/<lang>/translations.json`) |
+| `admin/` | Settings page (jsonConfig) and translations (`admin/i18n/<lang>.json`) |
 
 ## Translations
 
 Texts in code and log messages are English. Object names are i18n objects in all 11 languages, built with `t("<English text>")` from `lib/i18n.js` (add new texts there with all translations); the settings page uses
-`"i18n": true` with one `translations.json` per language (en, de, ru, pt, nl, fr, it, es, pl, uk, zh-cn).
+`"i18n": true` with one `<lang>.json` per language in `admin/i18n/` (en, de, ru, pt, nl, fr, it, es, pl, uk, zh-cn; short format, see repochecker S5601).
+
+## Reviewed, not applicable
+
+- **Device Manager (repochecker issue #22):** the only table in the settings page (`extPvSources`) lists foreign
+  state IDs of other adapters, not devices owned by this adapter — there is no discovery, pairing or control to
+  manage. The table stays as is.
+- **ioBroker.discovery (repochecker issue #21):** the ESS is only reachable via the user-configured hostname
+  (`http://<hostname>/R3EMSAPP_REAL.ems?file=ESSRealtimeStatus.json`); no mDNS, port-scan or broadcast protocol
+  for Q.HOME+ ESS HYB-G2 is known, so there is nothing to discover.
 
 ## Releases
 

@@ -7,7 +7,7 @@ Specification for firmware that turns a device into a Bluetooth Low Energy recei
 [espresense](/#/adapters/espresense). It is written to be implemented from this file alone, by a person or by an AI.
 
 - **Status:** experimental. Version 1 may still get optional fields; anything that breaks a device gets a new version.
-- **Needs:** a version of the adapter newer than 2.1.x, with *Receivers with their own firmware* switched on in the tab
+- **Needs:** version 2.2.0 of the adapter or newer, with *Receivers with their own firmware* switched on in the tab
   *Advanced*. The NSPanels (Tasmota driver) speak the same protocol over their own connection.
 - **Secured by tests:** every example, table of fields and test vector in this file is checked against the adapter by
   `src/lib/panel-protocol.test.ts`. A change of this file without a change of the adapter fails there, and the other way
@@ -22,12 +22,16 @@ The words MUST, SHOULD and MAY are meant as in RFC 2119.
 | **scanner** | the device with your firmware | listens to BLE advertising, counts and reports raw signal levels per address |
 | **adapter** | ioBroker.espresense | decides which addresses are reported, recognises the devices behind them, filters, smooths, calculates distances and rooms |
 
-The scanner never needs to know what a device is. It gets no keys. If your firmware can identify devices itself, you do
+The scanner never needs to know what a device is. It gets no keys. The keys of phones with changing addresses (iPhones)
+come from enrolling them at an ESPresense node: an installation with scanners alone recognises only devices with a
+fixed identity, e.g. beacons. If your firmware can identify devices itself, you do
 not need this protocol: publish `espresense/devices/<device id>/<node>` as an ESPresense node does.
 
 ## 2. Transport
 
 - MQTT 3.1.1, the broker the ESPresense nodes use (the one built into the adapter, or the user's). QoS 0 for everything.
+  The last will is not a message of this protocol: it goes to the device's own topic (`info.lwt`) with any QoS, the
+  adapter subscribes it with QoS 0.
 - Topic: `nlui-ble/<id>/<kind>`. The prefix is fixed.
 - `<id>`: exactly 12 lower case hex characters that never change for the device and are unique on the broker, usually
   the Wi-Fi MAC without separators. The adapter ignores every other form.
@@ -119,7 +123,7 @@ Rules for the scanner:
 |---|---|---|
 | `a` | string | address key |
 | `n` | integer | packets since the last report of this address |
-| `median` | integer | median of their RSSI values in dBm |
+| `median` | integer | median of their RSSI values in dBm. With an even number of values the mean of the two middle ones, rounded down (-67 and -68 give -68) |
 | `age` | integer | milliseconds since the last packet, measured when the message is sent |
 
 Rules for the scanner:
@@ -128,6 +132,9 @@ Rules for the scanner:
 2. If `d` would be empty, nothing is sent.
 3. Quiet mode: if the median differs by at most 2 dB from the last one reported for this address, the scanner MAY wait
    up to `cfg.quiet` ms; `n` and `median` then cover the whole time.
+4. `n` counts all packets. The median MAY be taken from the latest of them only (the Tasmota driver keeps 32).
+5. Readings collected while the MQTT connection was lost are dropped, not sent later with a larger `age`: `n` starts
+   again with the connection.
 
 ### 4.4 `stat`
 
@@ -146,7 +153,8 @@ Rules for the scanner:
 | `used` | integer | no | slots of the address table in use |
 | `rep` | integer | no | addresses with the decision *report* |
 | `e` | integer | no | epoch of the `cfg` in use. Recommended: without it the adapter only knows that its `cfg` arrived when `new` or `rssi` comes |
-| `tx` | integer | no | beacons sent since the last `stat`, see 8 |
+| `tx` | integer | no | bursts of the own beacon the controller accepted since the last `stat`, see 8 |
+| `win` | integer | no | share of the time in percent the scanner really listens, if it is not `cfg.win`. Not evaluated, for diagnosis |
 
 ## 5. Adapter to scanner
 
@@ -163,7 +171,7 @@ Rules for the scanner:
 | `v` | integer | – | 1 | version of the protocol |
 | `e` | integer | – | ≥ 1 | epoch |
 | `on` | integer | 0 | 0/1 | `0` = do not scan |
-| `win` | integer | 75 | 50–100 | share of the time in percent the scanner listens |
+| `win` | integer | 75 | 50–100 | share of the time in percent the scanner listens; a hint, see rule 5 |
 | `iv` | integer | 1000 | 500–10000 | interval of the `rssi` messages in ms |
 | `quiet` | integer | 3000 | `iv`–10000 | longest interval in quiet mode in ms |
 | `minrssi` | integer | -95 | -100 to -40 | filter for new addresses in dBm |
@@ -174,10 +182,14 @@ Rules for the scanner:
 Rules for the scanner:
 
 1. A missing field has its default. A value outside its range is limited to the range, not rejected.
-2. **Without a `cfg` the scanner MUST NOT scan.** It MUST NOT store `cfg` in flash: the broker delivers the retained
-   message after every connection.
+2. **Without a `cfg` since its start the scanner MUST NOT scan.** It MUST NOT store `cfg` in flash: the broker delivers
+   the retained message after every connection. A lost MQTT connection does not take the `cfg` away: the scanner keeps
+   the last one until a new one arrives. A `cfg` with an empty payload (the retained message was deleted) counts as
+   `on` = 0.
 3. `cfg` with only `v`, `e` and `on` = 0 switches the scanner off.
 4. A `cfg` with a new `e`: see 7.2.
+5. `win` is a hint. A scanner MAY listen for a lower share if its radio needs it, e.g. a chip that shares one radio
+   between Wi-Fi and BLE and loses packets above 50 %. It SHOULD then report the share it really uses as `stat.win`.
 
 ### 5.2 `rule`
 
@@ -279,12 +291,13 @@ Test vectors: `a` and `b` are payloads, `same` tells whether they have the same 
 
 | State | Condition | Scans | Sends |
 |---|---|---|---|
-| no configuration | no `cfg` since the MQTT connection | no | `info`, `stat` with `on` 0 |
-| off | `cfg.on` = 0 | no | `info`, `stat` with `on` 0 |
+| no configuration | no `cfg` since the start of the device | no | `info`, `stat` with `on` 0 |
+| off | `cfg.on` = 0, or a `cfg` with an empty payload | no | `info`, `stat` with `on` 0 |
 | scanning | `cfg.on` = 1 | yes | `info`, `stat` with `on` 1, `new`, `rssi` |
 
 On every MQTT connection: publish the last will state and `info`, subscribe `cfg` and `rule`. A restart empties the
-address table; everything is asked again.
+address table; everything is asked again. Readings and questions collected before `cfg.on` = 0 arrived MAY still be
+sent; the adapter evaluates them.
 
 ### 7.2 States of an address
 
@@ -301,13 +314,14 @@ address table; everything is asked again.
 | `cfg` with a new epoch | every address keeps its decision for now and goes on being reported without a gap, but is asked again; `new` and `rssi` carry the new epoch at once. An address that gets no new decision keeps the old one and is asked again as in 4.2 |
 | no packet for `cfg.forget` seconds | the address and its decision are forgotten |
 | the table is full | replace ignored addresses first, then undecided ones, each time the one not seen for the longest time. An address with the decision *report* is never replaced by an undecided one |
+| the MQTT connection is lost | the scanner goes on scanning with its `cfg` and its decisions. Readings of that time are dropped (4.3). With the new connection it MAY ask its open questions again at once |
 | the adapter is offline | nothing changes: the scanner reports by its decisions and keeps asking at the slow rate |
 
 ## 8. Own beacon (optional)
 
 A scanner that can also send announces `info.adv` = 1. If `cfg.adv` is greater than 0 and the scanner is scanning, it
 sends every `cfg.adv` seconds (each interval varied by up to ±10 %, so that several devices do not send in step) a burst
-of 3 advertising packets about 20 ms apart:
+of 3 advertising packets about 20 ms apart, or as close as the controller accepts (before Bluetooth 5.0 that is 100 ms):
 
 - iBeacon format, not connectable, with the fixed public address of the device,
 - UUID `6e6c7569-2d62-6c65-2d70-616e656c7631` for all devices,
@@ -352,7 +366,7 @@ with an old epoch.
 - [ ] `<id>` is 12 lower case hex characters and never changes
 - [ ] `info` is published retained on every connection, with `v` = 1
 - [ ] the last will publishes exactly `Offline`, and `Online` is published on connection, both to the topic in `info.lwt`
-- [ ] no scanning without `cfg`, and `cfg` is not stored
+- [ ] no scanning before the first `cfg` after a start, and `cfg` is not stored in flash
 - [ ] values of `cfg` outside their range are limited, missing ones have their default
 - [ ] address keys have 13 characters: address, most significant byte first, then the type digit
 - [ ] the forms of section 6 pass all test vectors

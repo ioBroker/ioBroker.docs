@@ -174,7 +174,7 @@ Note: in the mode "Only fields switched on below", scheduler fields like the fir
 
 Keep the field mode **Create all known fields**. Switch off the unwanted fields in the overview, save. Optionally delete them in the tab "Cleanup" afterwards.
 
-Note: `weather.current.windheading` (compass direction) is calculated from `winddir`. Switching off `winddir` also stops the compass direction.
+Note: `weather.current.windheading` (compass direction) is calculated from `winddir`. Switching off `winddir` also stops the compass direction. In the same way, `weather.current.raining` is calculated from the rain rates `rain` and `rain_piezo`.
 
 ### Do not create battery and signal values
 

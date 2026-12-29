@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.espresense/docs/protocol-nlui-ble.md
 title: Protokoll nlui-ble, Version 1
-hash: uCmyMXV0zm9kYGkGhTxoqEp6f56HxEcREzA320E5bNU=
+hash: wH4YcKW8vNlvLMSXAMGqVFO4H8ttpbVeyd+t6ttRuak=
 ---
 # Protokoll nlui-ble, Version 1
 
@@ -12,7 +12,7 @@ Spezifikation für Firmware, die ein Gerät in einen Bluetooth-Low-Energy-Empfä
 [espresense](/#/adapters/espresense) verwandelt. Sie ist so geschrieben, dass sie allein anhand dieser Datei umgesetzt werden kann, von einer Person oder von einer KI.
 
 - **Status:** experimentell. Version 1 kann noch optionale Felder erhalten; alles, was ein Gerät zum Absturz bringt, bekommt eine neue Version.
-- **Voraussetzungen:** eine Version des Adapters neuer als 2.1.x, mit eingeschalteter Option _Empfänger mit eigener Firmware_ im Reiter
+- **Benötigt:** Version 2.2.0 des Adapters oder neuer, mit eingeschalteter Option _Empfänger mit eigener Firmware_ im Tab
   _Erweitert_. Die NSPanels (Tasmota-Treiber) sprechen dasselbe Protokoll über ihre eigene Verbindung.
 - **Durch Tests abgesichert:** jedes Beispiel, jede Feldtabelle und jeder Testvektor in dieser Datei wird gegen den Adapter geprüft: `src/lib/panel-protocol.test.ts`. Eine Änderung dieser Datei ohne Änderung des Adapters schlägt dort fehl, und umgekehrt.
 
@@ -25,11 +25,16 @@ Die Wörter MUST, SHOULD und MAY sind so zu verstehen, wie in RFC 2119 beschrieb
 | **Scanner** | das Gerät mit Ihrer Firmware | hört das Bluetooth-Low-Energy-Advertising ab, zählt die rohen Signalstärken je Adresse und meldet sie                                       |
 | **Adapter** | ioBroker.espresense          | entscheidet, welche Adressen gemeldet werden, erkennt die Geräte hinter diesen Adressen, filtert, glättet, berechnet Entfernungen und Räume |
 
-Der Scanner muss nie wissen, was ein Gerät ist. Er erhält keine Schlüssel. Wenn Ihre Firmware Geräte selbst identifizieren kann, brauchen Sie dieses Protokoll nicht: Veröffentlichen Sie `espresense/devices/<device id>/<node>` wie ein ESPresense-Node.
+Der Scanner muss nie wissen, was ein Gerät ist. Er erhält keine Schlüssel. Die Schlüssel von Telefonen mit wechselnden Adressen (iPhones)
+stammen von der Anmeldung an einem ESPresense-Knoten: Eine Installation mit reinen Scannern erkennt nur Geräte mit einer
+festen Identität, z. B. Beacons. Wenn Ihre Firmware Geräte selbst identifizieren kann, benötigen Sie dieses Protokoll nicht:
+Veröffentlichen Sie `espresense/devices/<device id>/<node>` so, wie es ein ESPresense-Knoten tut.
 
 ## 2. Transport
 
-- MQTT 3.1.1, der Broker, den die ESPresense-Nodes verwenden (der in den Adapter integrierte oder Ihr eigener). QoS 0 für alles.
+- MQTT 3.1.1, der Broker, den die ESPresense-Knoten verwenden (der im Adapter integrierte oder Ihr eigener). QoS 0 für alles.
+  Das Last-Will-Paket ist keine Nachricht dieses Protokolls: Es geht an das eigene Topic des Geräts (`info.lwt`) mit beliebiger QoS,
+  der Adapter abonniert es mit QoS 0.
 - Topic: `nlui-ble/<id>/<kind>`. Das Präfix ist fest vorgegeben.
 - `<id>`: genau 12 Kleinbuchstaben-Hexzeichen, die sich für das Gerät nie ändern und auf dem Broker eindeutig sind, meist die Wi-Fi-MAC ohne Trennzeichen. Der Adapter ignoriert jede andere Form.
 - Nutzlast: kompaktes JSON in UTF-8, **höchstens 1000 Byte pro Nachricht** in beiden Richtungen. Was nicht hineinpasst, MUSS auf mehrere Nachrichten derselben Art aufgeteilt werden.
@@ -111,18 +116,21 @@ Regeln für den Scanner:
 | `iv` | ganze Zahl | NEIN         | das verwendete Intervall in ms, Standard 1000 |
 | `d`  | Array      | Ja           | Einträge `[a, n, median, age]`                |
 
-| Eintrag  | Typ          | Bedeutung                                                                |
-| -------- | ------------ | ------------------------------------------------------------------------ |
-| `a`      | Zeichenkette | Adressschlüssel                                                          |
-| `n`      | ganze Zahl   | Pakete seit der letzten Meldung dieser Adresse                           |
-| `median` | ganze Zahl   | Median ihrer RSSI-Werte in dBm                                           |
-| `age`    | ganze Zahl   | Millisekunden seit dem letzten Paket, gemessen beim Senden der Nachricht |
+| Eintrag  | Typ          | Bedeutung                                                                                                                                     |
+| -------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `a`      | Zeichenkette | Adressschlüssel                                                                                                                               |
+| `n`      | ganze Zahl   | Pakete seit der letzten Meldung dieser Adresse                                                                                                |
+| `median` | ganze Zahl   | Median ihrer RSSI-Werte in dBm. Bei einer geraden Anzahl von Werten der Mittelwert der beiden mittleren, abgerundet (-67 und -68 ergeben -68) |
+| `age`    | ganze Zahl   | Millisekunden seit dem letzten Paket, gemessen beim Senden der Nachricht                                                                      |
 
 Regeln für den Scanner:
 
 1. Nur Adressen mit der Entscheidung _melden_ und mindestens einem Paket seit ihrer letzten Meldung.
 2. Wäre `d` leer, wird nichts gesendet.
 3. Ruhemodus: Unterscheidet sich der Median höchstens um 2 dB von dem zuletzt für diese Adresse gemeldeten Wert, DARF der Scanner bis zu `cfg.quiet` ms warten; `n` und `median` decken dann die gesamte Zeit ab.
+4. `n` zählt alle Pakete. Der Median DARF nur aus den neuesten davon gebildet werden (der Tasmota-Treiber behält 32).
+5. Messwerte, die während eines Verbindungsverlusts von MQTT gesammelt wurden, werden verworfen und nicht später mit einem größeren `age` gesendet: `n` beginnt
+   mit der Verbindung erneut.
 
 ### 4.4 `stat`
 
@@ -142,7 +150,8 @@ Regeln für den Scanner:
 | `used` | ganze Zahl | NEIN         | belegte Slots der Adresstabelle                                                                                                                |
 | `rep`  | ganze Zahl | NEIN         | Adressen mit der Entscheidung _report_                                                                                                         |
 | `e`    | ganze Zahl | NEIN         | Epoche des derzeit verwendeten `cfg`. Empfohlen: Ohne sie weiß der Adapter nur, dass sein `cfg` eingetroffen ist, wenn `new` oder `rssi` kommt |
-| `tx`   | ganze Zahl | NEIN         | seit dem letzten `stat` gesendete Beacons, siehe 8                                                                                             |
+| `tx`   | ganze Zahl | NEIN         | Bursts des eigenen Beacons, die der Controller seit dem letzten `stat` akzeptiert hat, siehe 8                                                 |
+| `win`  | ganze Zahl | NEIN         | Anteil der Zeit in Prozent, in der der Scanner tatsächlich zuhört, sofern nicht `cfg.win`. Wird nicht ausgewertet, dient der Diagnose          |
 
 ## 5. Adapter an Scanner
 
@@ -161,7 +170,7 @@ Regeln für den Scanner:
 | `v`       | ganze Zahl | –        | 1            | Version des Protokolls                                                                                    |
 | `e`       | ganze Zahl | –        | ≥ 1          | Epoche                                                                                                    |
 | `on`      | ganze Zahl | 0        | 0/1          | `0` = nicht scannen                                                                                       |
-| `win`     | ganze Zahl | 75       | 50–100       | Anteil der Zeit in Prozent, in der der Scanner zuhört                                                     |
+| `win`     | ganze Zahl | 75       | 50–100       | Anteil der Zeit in Prozent, in der der Scanner zuhört; ein Hinweis, siehe Regel 5                         |
 | `iv`      | ganze Zahl | 1000     | 500–10000    | Intervall der `rssi`-Nachrichten in ms                                                                    |
 | `quiet`   | ganze Zahl | 3000     | `iv`–10000   | längstes Intervall im Ruhemodus in ms                                                                     |
 | `minrssi` | ganze Zahl | -95      | -100 bis -40 | Filter für neue Adressen in dBm                                                                           |
@@ -172,9 +181,14 @@ Regeln für den Scanner:
 Regeln für den Scanner:
 
 1. Ein fehlendes Feld erhält seinen Standardwert. Ein Wert außerhalb seines Bereichs wird auf den Bereich begrenzt, nicht abgelehnt.
-2. **Ohne ein `cfg` DARF der Scanner NICHT scannen.** Er DARF `cfg` NICHT im Flash speichern: Der Broker liefert die retained-Nachricht nach jeder Verbindung.
+2. **Ohne ein `cfg` seit seinem Start DARF der Scanner NICHT scannen.** Er DARF `cfg` NICHT im Flash speichern: Der Broker liefert
+   die retained Nachricht nach jeder Verbindung erneut. Ein Verlust der MQTT-Verbindung nimmt das `cfg` NICHT weg: Der Scanner behält
+   das letzte, bis ein neues eintrifft. Ein `cfg` mit leerer Payload (die retained Nachricht wurde gelöscht) gilt als
+   `on` = 0.
 3. `cfg` mit nur `v`, `e` und `on` = 0 schaltet den Scanner aus.
 4. Ein `cfg` mit einer neuen `e`: siehe 7.2.
+5. `win` ist ein Hinweis. Ein Scanner DARF einen geringeren Anteil abhören, wenn sein Funkmodul es erfordert, z. B. ein Chip, der sich ein Funkmodul
+   für WLAN und BLE teilt und oberhalb von 50 % Pakete verliert. Er SOLLTE dann den tatsächlich genutzten Anteil als `stat.win` melden.
 
 ### 5.2 `rule`
 
@@ -275,13 +289,15 @@ Testvektoren: `a` und `b` sind Nutzlasten, `same` gibt an, ob sie dieselbe Form 
 
 ### 7.1 Zustände des Geräts
 
-| Zustand             | Zustand                             | Scannt | Sendet                                   |
-| ------------------- | ----------------------------------- | ------ | ---------------------------------------- |
-| keine Konfiguration | kein `cfg` seit der MQTT-Verbindung | NEIN   | `info`, `stat` mit `on` 0                |
-| aus                 | `cfg.on` = 0                        | NEIN   | `info`, `stat` mit `on` 0                |
-| scannt              | `cfg.on` = 1                        | Ja     | `info`, `stat` mit `on` 1, `new`, `rssi` |
+| Zustand             | Zustand                                        | Scannt | Sendet                                   |
+| ------------------- | ---------------------------------------------- | ------ | ---------------------------------------- |
+| keine Konfiguration | kein `cfg` seit dem Start des Geräts           | NEIN   | `info`, `stat` mit `on` 0                |
+| aus                 | `cfg.on` = 0 oder ein `cfg` mit leerer Payload | NEIN   | `info`, `stat` mit `on` 0                |
+| scannt              | `cfg.on` = 1                                   | Ja     | `info`, `stat` mit `on` 1, `new`, `rssi` |
 
-Bei jeder MQTT-Verbindung: den Last-Will-Zustand und `info` veröffentlichen, `cfg` und `rule` abonnieren. Ein Neustart leert die Adresstabelle; alles wird erneut abgefragt.
+Bei jeder MQTT-Verbindung: den Last-Will-Status und `info` veröffentlichen, `cfg` und `rule` abonnieren. Ein Neustart leert
+die Adresstabelle; alles wird erneut angefragt. Messwerte und Fragen, die vor `cfg.on` = 0 gesammelt wurden und eintrafen, DÜRFEN
+trotzdem gesendet werden; der Adapter wertet sie aus.
 
 ### 7.2 Zustände einer Adresse
 
@@ -298,11 +314,13 @@ Bei jeder MQTT-Verbindung: den Last-Will-Zustand und `info` veröffentlichen, `c
 | `cfg` mit einer neuen Epoche            | Jede Adresse behält vorerst ihre Entscheidung und wird ohne Lücke weiter gemeldet, wird jedoch erneut abgefragt; `new` und `rssi` übertragen die neue Epoche sofort. Eine Adresse, die keine neue Entscheidung erhält, behält die alte und wird wie in 4.2 erneut abgefragt. |
 | Kein Paket für `cfg.forget` Sekunden    | Die Adresse und ihre Entscheidung werden vergessen.                                                                                                                                                                                                                          |
 | Die Tabelle ist voll.                   | Zuerst werden ignorierte Adressen ersetzt, danach unentschiedene, jeweils diejenige, die am längsten nicht gesehen wurde. Eine Adresse mit der Entscheidung _report_ wird niemals durch eine unentschiedene ersetzt.                                                         |
+| die MQTT-Verbindung verloren geht       | der Scanner scannt mit seinem `cfg` und seinen Entscheidungen weiter. Messwerte aus dieser Zeit werden verworfen (4.3). Nach der neuen Verbindung DARF er seine offenen Fragen sofort erneut stellen                                                                         |
 | Der Adapter ist offline.                | Nichts ändert sich: Der Scanner meldet nach seinen Entscheidungen und fragt weiterhin mit der langsamen Rate ab.                                                                                                                                                             |
 
 ## 8. Eigenes Beacon (optional)
 
-Ein Scanner, der auch senden kann, kündigt sich mit `info.adv` = 1 an. Ist `cfg.adv` größer als 0 und scannt der Scanner, sendet er alle `cfg.adv` Sekunden (jedes Intervall um bis zu ±10 % variiert, damit mehrere Geräte nicht synchron senden) einen Burst von 3 Werbepaketen im Abstand von etwa 20 ms:
+Ein Scanner, der auch senden kann, meldet `info.adv` = 1. Ist `cfg.adv` größer als 0 und scannt der Scanner, sendet er alle `cfg.adv` Sekunden (jedes Intervall um bis zu ±10 % variiert, damit mehrere Geräte nicht gleichzeitig senden) einen Burst
+aus 3 Werbepaketen im Abstand von etwa 20 ms, oder so eng beieinander, wie der Controller es akzeptiert (vor Bluetooth 5.0 sind das 100 ms):
 
 - iBeacon-Format, nicht verbindbar, mit der festen öffentlichen Adresse des Geräts,
 - UUID `6e6c7569-2d62-6c65-2d70-616e656c7631` für alle Geräte,
@@ -343,7 +361,7 @@ Die anderen Empfänger hören es, und der Adapter berechnet daraus den Pegel zwi
 - [ ] `<id>` besteht aus 12 Kleinbuchstaben-Hexadezimalzeichen und ändert sich nie.
 - [ ] `info` wird bei jeder Verbindung retained veröffentlicht, mit `v` = 1.
 - [ ] Das Last Will veröffentlicht genau `Offline`, und `Online` wird bei der Verbindung veröffentlicht, beides auf das Topic in `info.lwt`.
-- [ ] Kein Scannen ohne `cfg`, und `cfg` wird nicht gespeichert.
+- [ ] kein Scannen vor dem ersten `cfg` nach einem Start, und `cfg` wird nicht im Flash gespeichert
 - [ ] Werte von `cfg` außerhalb ihres Bereichs werden begrenzt, fehlende erhalten ihren Standardwert.
 - [ ] Adressschlüssel haben 13 Zeichen: die Adresse, höchstwertiges Byte zuerst, danach die Typziffer.
 - [ ] Die Formen aus Abschnitt 6 bestehen alle Testvektoren.

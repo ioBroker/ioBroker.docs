@@ -109,6 +109,23 @@ _This project is not affiliated with Alpha Innotec, Novelan, ait-deutschland Gmb
 //### **WORK IN PROGRESS**
 
 ## Changelog
+### 2.10.5 (2026-12-28)
+
+- **[Schreiben/Regelung geändert: Ja · Modbus V3.9x SHI & ZIP]**
+- Exposed direct volatile V3.9x Smart Home Interface (SHI) RAM registers under `Modbus_SHI.*` (`10000` heating mode, `10005` DHW mode, `10007` DHW offset, `10040`/`10041` power limit for dynamic control / § 14a EnWG, `10050`–`10053` & `10065` blocks, `10070` ZIP request, `10071` extra DHW) with 1:1 pass-through writes (including `UINT16` and boolean holding support) and removed the implicit `10065 = 0` reset from heating setpoint transactions so external locks remain untouched
+- Separated physical `Information.03_Outputs.ZIPout` (`C0046`) strictly from V3.9x SHI ZIP request register `10070` and added a ~5 s Modbus read-back check in `src/zipManager.ts` comparing `10070`/`Coil 7` against `ZIPout` so requests reset by the controller (e.g. during active ZIP pause times) cleanly reset timers and `Virtual_ZIP_Status` (`modbusFeedback: "rejected"` in `zip_status_json`)
+- Added `modbus_poll_enabled` option and empty-poll TCP skip in `src/modbusManager.ts` plus prominent SHI 10-minute watchdog documentation in Admin UI and `documentation/readme_de.md` for safe parallel operation alongside external EMS (`evcc`, § 14a EnWG, custom scripts)
+
+### 2.10.4 (2026-12-28)
+
+**WEBCOMPONENTS**
+
+- Redesigned `<luxtronik-status-card>` (`admin/webcomponents/luxtronik-status-card.js`, `.json`):
+    - Replaced the legacy status card with a clean stacked 2-card tile layout (**Wärmepumpe** live status + **Wärmepumpen-Energie** totals since commissioning), selectable via `displayMode` (`both`, `status`, `energy`)
+    - Added live tiles for outside, supply, return, hot water, electrical power, and an optional 6th tile (`Live-COP`, `Wärmeleistung`, or `Spreizung`) plus dot-coded status rows (`Betriebszustand`, `Verdichter`, `Warmwasser-Soll`, and optional `Rücklauf-Soll`, `Adapter-Eingriff`, `Zirkulation`)
+    - Added lifetime energy totals for thermal energy, electrical energy, calculated SPF (`Arbeitszahl`), compressor hours, compressor starts, and auxiliary heater hours (`ZWE1 + ZWE2`) with optional custom total-counter OIDs (`thermalTotalOid`, `energyTotalOid`)
+    - Moved `"Warum?"` diagnostics and sensor age into a collapsible `(i)` info toggle (`showInfoButton`), made quick action buttons opt-in (`showActions`, default `false`), and added responsive `layoutMode` plus granular per-tile/per-row visibility settings
+
 ### 2.10.3 (2026-12-27)
 
 - Improved `<luxtronik-pv-cockpit>` (`admin/webcomponents/luxtronik-pv-cockpit.js`):
@@ -140,47 +157,6 @@ _This project is not affiliated with Alpha Innotec, Novelan, ait-deutschland Gmb
 - Enhanced `<luxtronik-pv-cockpit>` (`admin/webcomponents/luxtronik-pv-cockpit.js`, `.json`):
     - Integrated the date-range popover (`showDateSelector`) into PV Gain & Share analytics, added a **Daylight Window & Autarky** progress bar (`showDaylightBar`), and added **Ø COP (PV vs. Grid)** and **CO₂ Savings** indicators (`showCopCo2Extras`)
     - Replaced permanent `Warum?` and `Donut-Basis` notes with collapsible `(i)` icons, displayed `PV inaktiv` instead of `PV – (veraltet)` during night/inverter standby, renamed `PV-Mitnahme` to `Direkt-PV` with equal-width left-aligned legend chips aligned to the bottom KPI row, and added all 16 theme presets plus granular section toggles
-
-### 2.10.0 (2026-12-26)
-
-- Enhanced `<luxtronik-history-chart>` (`admin/webcomponents/luxtronik-history-chart.js`, `.json`):
-    - Added selectable return temperature sensor (`returnSource`: internal `temperature_return`, external `temperature_return_ext`, or both) with an optional toolbar switch (`showReturnSwitch`) and dedicated color/opacity settings
-    - Replaced dimmed toolbar mode labels with dynamic top-right active mode/ZIP pills (`HZ aktiv`, `WW aktiv`, `AB aktiv`, `KL aktiv`, `ZIP aktiv`, `EVU-Sperre`, `PV/Pool aktiv`, `2. Erz. aktiv`) shown only while active
-    - Added optional data gap filling (`fillGaps`, default `false`) to connect lines continuously across gaps with pre-window anchor loading and synced band/tooltip handling
-    - Added responsive Desktop, Tablet, and Mobile layouts (automatic via `ResizeObserver` plus manual `layoutMode` override) with mobile live-value grid, horizontally scrollable legend, compact axes, and docked touch tooltip
-- Enhanced `<luxtronik-cycle-timeline>` (`admin/webcomponents/luxtronik-cycle-timeline.js`, `.json`):
-    - Added live operating mode and status pills (`Leerlauf`, `Heizen`, `Warmwasser`, `Abtauen`, `Kühlen`, `Verdichter EIN`, `ZIP aktiv`, `PV-Boost`/override) in a single-line header alongside the coverage badge
-    - Added window-based **Thermal Energy**, **Electrical Energy**, and calculated **COP** KPI tiles alongside Starts, Median Cycle Length, and Defrosts, with automatic adapter external-meter detection (`cop_oid_thermal_total`, `cop_oid_power_total`), per-OID `common.custom` history lookup, live-power integration fallback, manual OID overrides (`thermalEnergyOid`, `electricalEnergyOid`), and automatic Wh/kWh/MWh conversion
-    - Increased the height of the 3 timeline track bars for better readability, added a visually separated decision log dynamically sized to show 3 full entries by default (`decisionVisibleCount`), added a **Modbus vs. EEPROM** channel filter with live counters, fixed timeframe subtitle updates, and added responsive Desktop/Tablet/Mobile layouts (`layoutMode`) with touch tooltip
-- Enhanced `<luxtronik-pv-cockpit>` (`admin/webcomponents/luxtronik-pv-cockpit.js`, `.json`):
-    - Added a switchable **PV Gain & Share** analytics section (`24 h` / `7 T` / `30 T`, `showGainAnalytics`, `gainDefaultHours`) featuring an interactive SVG donut chart (`PV-Boost`, optional `PV-Mitnahme` from grid/PV history, and `Ohne PV`) plus 4 KPI tiles (**Wärme mit PV**, **Strom mit PV**, **Ersparnis (ca.)** using configurable `gridPriceCt` & `feedInTariffCt`, and **PV-Boosts** count/runtime)
-    - Consolidated the PV generation pill and phase status badge into a single-line header and added responsive Desktop, Tablet, and Mobile layouts (`layoutMode`)
-- Fixed ZIP shutoff timer race condition and test stability (`src/zipManager.ts`, `src/main.test.ts`):
-    - Removed premature synchronous `clearZipTimer()` outside the serialized queue in `startZipTimerAndCountdown()` so stale shutoff timer callbacks cannot cause duplicate switch-on commands during queued ZIP extensions, and completed JSDoc comments
-    - Filtered ZIP shutoff timers (`ms >= 10_000`) in the stale-timer regression test in `src/main.test.ts` to ignore short `decisionLogger` debounce timers
-
-### 2.9.5 (2026-12-26)
-
-- Added backwards-compatible Admin `getStateUsages` support (`src/stateUsages.ts`, `src/main.ts`, `src/help.ts`, `io-package.json`): reports user-configured foreign datapoints (COP meters & dynamic tariff, PV sensors, ZIP relays & motion sensors, heating circuit sensors) with `active` flags and instance config links without requiring Admin 8 or js-controller 8
-- Added `titleCheckbox: 'enabled'` to the `heating_circuits` accordion (`src/scripts/generateConfig.ts`) for direct circuit toggling in Admin >= 8.3.19 (ignored gracefully on older Admin versions)
-- Fixed inverter and parameter scaling/range warnings reported on Alpha Innotec Hybrox 8 (V3.92.3):
-    - `Information.12_SystemInfo.pump_frequency` (C0231): automatically normalizes RPM-reporting inverter models (`> 200` -> `/ 60`) to `Hz` in `src/main.ts` while leaving Hz-reporting models unchanged
-    - `Information.03_Outputs.pump_pwm` (C0183): added `factor: 10` (tenths of a percent) in `src/mapping/info.ts`
-    - `Settings.03_HotWater.extra_dhw_duration` (P1147): added `factor: 60` (controller stores seconds, state displays minutes) in `src/mapping/settings.ts`
-    - `Settings.11_SmartGrid.smart_grid_heating_reduction` (P1120): lowered `min` to `-20 K` to match negative controller offsets
-    - `Settings.02_Heating.heating_target_temp_room_thermostat` (P1148): lowered `min` to `0 °C` for setups without an active room thermostat
-- Replaced plain `setTimeout`/`clearTimeout` calls with `adapter.setTimeout`/`adapter.clearTimeout` (with `AbortSignal.timeout` fallback) across `backupManager.ts`, `decisionLogger.ts`, `modbusManager.ts`, `notificationManager.ts`, `rawFunctions.ts`, `updateManager.ts`, `zipManager.ts`, and `main.ts` to resolve repochecker `[S5005]`, completed JSDoc annotations, aligned `heatpump_duration` in `src/virtualStates.ts`, and expanded regression tests (`src/main.test.ts`, `src/help.test.ts`)
-
-* Enhanced `<luxtronik-history-chart>` (`admin/webcomponents/luxtronik-history-chart.js` & `.json`):
-    - Added selectable return temperature sensor (`returnSource`: internal `temperature_return`, external `temperature_return_ext`, or both) with an optional in-chart switch (`showReturnSwitch`) and dedicated color/opacity settings
-    - Moved operating mode and ZIP indicators to dynamic top-right active pills (`HZ aktiv`, `WW aktiv`, `AB aktiv`, `KL aktiv`, `ZIP aktiv`, `EVU-Sperre`, `PV/Pool aktiv`, `2. Erz. aktiv`) shown only while active
-    - Added optional data gap filling (`fillGaps`, default `false`) to connect lines continuously across gaps with pre-window anchor loading and synced band/tooltip handling
-    - Added responsive Desktop, Tablet, and Mobile layouts (automatic via `ResizeObserver` plus manual `layoutMode` override) with mobile live-value grid, horizontally scrollable legend, compact axes, and docked touch tooltip
-* Enhanced `<luxtronik-cycle-timeline>` (`admin/webcomponents/luxtronik-cycle-timeline.js` & `.json`):
-    - Added live operating mode and status pills (`Heizen`, `Warmwasser`, `Abtauen`, `Kühlen`, `Leerlauf`, `VD EIN`, `ZIP aktiv`, `PV-Boost`/override) to the top-right header
-    - Added window-based **Thermal Energy**, **Electrical Energy**, and calculated **COP** KPI tiles alongside Starts, Median Cycle Length, and Defrosts (supporting automatic external meter detection from adapter settings, manual `thermalEnergyOid`/`electricalEnergyOid` overrides, and automatic Wh/kWh/MWh conversion)
-    - Expanded the decision log list to display 3 full entries without clipping by default (configurable via `decisionVisibleCount`, `2–10`), added responsive Desktop/Tablet/Mobile layouts (`layoutMode`) with touch tooltip, and fixed subtitle updates on timeframe changes
-* Fixed ZIP shutoff timer race condition in `src/zipManager.ts`: removed premature `clearZipTimer()` outside the serialized operation queue in `startZipTimerAndCountdown()` so stale timer callbacks no longer trigger duplicate switch-on commands when a ZIP extension is queued, and completed JSDoc annotations
 
 ## 🙌 Acknowledgements & History
 

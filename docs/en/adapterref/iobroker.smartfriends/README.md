@@ -35,9 +35,11 @@ The adapter verifies the gateway certificate chain against the bundled CA before
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
+### 2.2.0-alpha.2 (2026-12-28)
 
-### __WORK IN PROGRESS__
-
+- (Black-Thunder) Show validated technical identifiers, option mappings and skip reasons even for unfamiliar devices in debug logs.
+- (Black-Thunder) Count all distinct masters, explain gateway response codes and reduce repeated discovery and keepalive logs.
+- (Black-Thunder) Add device discovery and mapping diagnostics with debug traces for known buttons and their numeric command codes, excluding device names and live state values.
 - (Black-Thunder) Verify the gateway TLS identity before login while supporting existing boxes with a CN-only `homeserver` certificate.
 - (Black-Thunder) Use the default gateway port (4300) when omitted, preserve configured ports and reject fractional ports as in Admin.
 
@@ -70,12 +72,6 @@ The adapter verifies the gateway certificate chain against the bundled CA before
 - (copilot) Adapter requires node.js >= 22 now
 - (Black-Thunder) Additional irrelevant gateway messages are now ignored
 - (Black-Thunder) Dependencies were updated
-
-### 1.3.6 (2026-03-13)
-
-- (Black-Thunder) Connection and reconnection logic to the gateway was refactored
-- (Black-Thunder) Additional irrelevant gateway messages are now ignored
-- (Black-Thunder) Adapter requires admin version >=7.6.20 now
 
 ## Acknowledgements
 

@@ -217,6 +217,11 @@ Hazard icon (`civil_protection.png`): "Danger Triangle icon by Paweł Gleń, Cre
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 1.0.1 (2026-12-28)
+- (ticaki) **FIXED**: connection errors show which provider and server are affected and the actual cause instead of only "fetch failed"
+- (ticaki) **FIXED**: the objects `info`, `provider` and `warning` above the states are created, so the admin no longer reports missing parent objects, fixed #353
+- (ticaki) **FIXED**: the tab "Notification services" and the syntax help of the template editor are translated into all languages
+
 ### 1.0.0 (2026-11-21)
 - (ticaki) **BREAKING**: requires admin 8.1.0 or newer
 - (ticaki) **NEW**: NINA, the official German warning app (BBK), is available as a new provider: civil protection warnings (MoWaS), KATWARN, BIWAPP and police, optionally DWD and flood warnings. The location is taken from coordinates, prefilled from the system settings
@@ -241,9 +246,6 @@ Hazard icon (`civil_protection.png`): "Danger Triangle icon by Paweł Gleń, Cre
 
 ### 0.11.2 (2026-06-18)
 - (ticaki) **FIXED**: DWD spoken/written color names (`warnlevelcolorname`) now come from an exact lookup of the official DWD CAP color palette instead of a hue heuristic; light heat violet is now distinguished from dark heat violet, and the extreme-storm, UV and preliminary-information colors are named correctly (adds the color names light violet, dark red, magenta and pink) (#220)
-
-### 0.11.1 (2026-06-18)
-- (ticaki) **FIXED**: spoken/written color name for DWD heat warnings (`warnlevelcolorname`) is now correct: the light violet DWD heat color (`#cc99ff`) was misclassified as "green" and is now named "violet", matching email/vis (#220)
 
 ## License
 

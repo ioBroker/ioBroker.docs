@@ -838,12 +838,15 @@ the final test show the values of yours.
 
 ## Protocol for receivers with their own firmware
 
-**Needs a version of this adapter newer than 2.1.x.** Experimental: version 1 of the protocol may still change.
+**Needs version 2.2.0 of this adapter or newer.** Experimental: version 1 of the protocol may still change.
 
 ESPresense nodes recognise the devices themselves. This protocol is for the opposite case: a device that can only listen
 to Bluetooth Low Energy and has MQTT, e.g. a smart speaker or a display with a custom firmware. It delivers raw values,
 the adapter recognises the devices (also iPhones with changing addresses), filters, smooths and calculates the distance.
 No key ever goes to the device. The NSPanels with their Tasmota driver use the same protocol.
+
+**An iPhone still needs one ESPresense node:** a phone is enrolled at a node, and its key comes from there. Without
+an enrolled phone such a receiver sees only devices with a fixed identity, e.g. beacons. One node is enough.
 
 - **Specification:** [docs/protocol-nlui-ble.md](/#/docs/adapterref/iobroker.espresense/docs/protocol-nlui-ble.md).
   It stands for itself, with all fields, the behaviour expected of the device, test vectors and a checklist, so that a
@@ -860,7 +863,12 @@ No key ever goes to the device. The NSPanels with their Tasmota driver use the s
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (ticaki) Settings on small screens: the bar of the tabs stays readable, and all headings have their widths (Responsive Design Initiative)
+- (ticaki) Floor plan from 3D Home: buildings drawn as very thick walls (a neighbouring house, a garage) no longer make the plan unreadable, they are left out
+
+### 2.2.0 (2026-12-28)
 - (ticaki) Receivers with their own firmware: any device that delivers raw BLE readings can be a receiver now, over the normal MQTT connection of the adapter. Switch it on in the tab *Advanced*; the protocol is described in `docs/protocol-nlui-ble.md`
+- (ticaki) The protocol tells what was open for a second firmware: the share of listening as a hint, behaviour after a lost connection, the median, the own beacon on older Bluetooth controllers. fixed #247
 - (ticaki) The states of the NSPanels are called `scanners.*` and `info.scannerConnection` instead of `panels.*` and `info.panelConnection`; rooms and settings are taken over
 
 ### 2.1.0 (2026-12-27)
@@ -914,9 +922,6 @@ No key ever goes to the device. The NSPanels with their Tasmota driver use the s
 
 ### 0.6.3 (2025-02-06)
 * (ticaki) Position quality added. 0 is best value
-
-### 0.6.1 (2025-02-06)
-* (ticaki) downgrade level to 8.0.1
 
 ## License
 MIT License

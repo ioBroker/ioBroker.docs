@@ -86,6 +86,20 @@ After that checkout modified version in `./build` folder. Then.
 	### **WORK IN PROGRESS**
     ### for next frontend update, update of auto entities card will be necessary!
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) New device type `presence` (role `sensor.presence`): a `binary_sensor` with `device_class: occupancy`
+* (Garfonso/Claude) Motion and presence sensors that measure the brightness get an illuminance `sensor`
+* (@GermanBluefox) New device type `modeSelect` (roles `level.mode.custom` and `value.mode.custom`): a `select` with the modes of the device
+* (@GermanBluefox) Media players can be switched on and off if they have a state with the role `switch.power`; rewind and fast forward of media players and TVs are `button`s
+* (@GermanBluefox) A `media_player` no longer stays `off` after it was switched on
+* (Garfonso/Claude) New device type `camera` (role `link.camera`): a `camera`, plus entities for its settings, doorbell, motion zones and snapshot
+* (Garfonso/Claude) The key buttons of a TV no longer collapse into a single button after a restart
+* (Garfonso/Claude) A camera url that delivers an endless stream no longer fills the memory
+* (Garfonso/Claude) Devices that report their signal strength (role `value.rssi`) get a diagnostic `sensor` for it
+* (Garfonso/Claude) Battery sensors and the indicators of a device (low battery, reachability, error, maintenance, working) are diagnostic entities
+* (Garfonso/Claude) Media players: album, track and genre as attributes, and the cards show the artist
+* (Garfonso/Claude) The Assist dialog can talk to ioBroker.assistant, by text and by voice (new setting "Assistant instance")
+
 ### 7.6.0 (2026-12-14)
 * (Garfonso/Claude) The settings warn when another instance already uses the configured port.
 * (ipod86) Web component cards: a component whose manifest has `size.autoHeight` (contract of `@iobroker/web-components`, ioBroker/web-components#8) gets `autoHeight = true`, and the card follows its natural height: it grows when a section is opened and shrinks back

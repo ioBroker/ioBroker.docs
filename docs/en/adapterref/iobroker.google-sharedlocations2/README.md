@@ -44,7 +44,7 @@ Copyright and trademark of Google are property of Google.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.6.0 (2026-12-28)
 * (Garfonso/Claude) updated puppeteer to 26.3 and @iobroker/adapter-core to 3.5.
 * (Garfonso/Claude) fences now have the role sensor.presence, so visualizations and voice assistants can recognize them as presence sensors. Existing fences are updated.
 * (Garfonso/Claude) added a setting for the path to Chrome or Chromium. On 32-bit ARM an installed Chromium is used automatically.
@@ -84,10 +84,6 @@ Copyright and trademark of Google are property of Google.
 - (ioBroker-Bot) Adapter requires admin >= 7.8.23 now.
 * (Garfonso) minor fixes and improvements.
 * (Garfonso/Claude) added self heal if wrong chrome version is installed (e.g. after update of puppeteer).
-
-### 0.3.6 (2026-04-25)
-* (Garfonso) somehow the old improve cookie call does not work anymore (since switch to fetch). Don't see why. -> So we just run the browser once a day.
-* (Garfonso) Login with browser no tries to clear cookies in browser, if normal login does not work.
 
 ## License
 MIT License

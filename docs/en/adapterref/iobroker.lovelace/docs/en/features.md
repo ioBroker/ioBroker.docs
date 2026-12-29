@@ -5,7 +5,7 @@ chapters: {"pages":{"en/adapterref/iobroker.lovelace/README.md":{"title":{"en":"
 # Features
 
 * [Notifications](#notifications)
-* [Voice control](#voice-control)
+* [Assist: chat and voice control](#assist-chat-and-voice-control)
 * [Video / live streams](#video--live-streams)
 * [Televisions](#televisions)
 * [Where a datapoint is used](#where-a-datapoint-is-used)
@@ -27,8 +27,19 @@ setState('lovelace.0.notifications.add', '{"message": "Message text", "title": "
 setState('lovelace.0.notifications.add', 'Message text'); // short version
 ```
 
-## Voice control
-All commands from the web interface are written into the `lovelace.X.conversation` state with `ack=false`. You can write a script that reacts on the request and answers:
+## Assist: chat and voice control
+The speech bubble at the top of a dashboard (on a narrow screen: "Assist" in the menu with the three dots) opens a dialog for questions and commands in plain language. Who answers is up to you.
+
+### ioBroker.assistant
+Choose an instance of [ioBroker.assistant](https://github.com/ioBroker/ioBroker.assistant) as **Assistant instance** in the settings of the adapter. The dialog then talks to the assistant: it knows your devices, answers questions and switches things.
+
+* Every user of the frontend has a conversation of their own, so a follow-up like "and in the kitchen?" works. The assistant sees the question as coming from `lovelace.0:<user>`.
+* **Voice:** switch on the voice part of ioBroker.assistant (speech recognition, and a voice if answers shall be spoken). The dialog then has a microphone. The recording ends by itself when you stop talking; the assistant recognises it, and its answer is shown and, if it has a voice, spoken. After an answer that is a question, the dialog listens again.
+* Browsers only hand out the microphone on pages loaded by `https` (or from `localhost`). Without, the dialog has no microphone, whatever the assistant can do.
+* Behind a reverse proxy, a spoken answer has to arrive before the proxy gives up waiting (nginx: `proxy_read_timeout`, 60 seconds by default): the browser asks for it when you start to talk.
+
+### Your own script
+Without an assistant instance, every question is written into the `lovelace.X.conversation` state with `ack=false`. You can write a script that reacts on the request and answers:
 
 ```js
 on({id: 'lovelace.0.conversation', ack: false, change: 'any'}, obj => {

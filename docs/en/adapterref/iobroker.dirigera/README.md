@@ -73,6 +73,15 @@ instance settings. The adapter then deletes the objects of a device, including s
 history and room, when the hub reports its removal and no longer lists it. Devices removed while the
 adapter was not connected, and scenes, still have to be deleted by hand.
 
+A device that is paired with the hub again gets a new ID there. The adapter recognizes it by its
+serial number and model and keeps its objects, including history, room and the IDs used in scripts.
+For this:
+
+- This version of the adapter must have been connected to the hub before the device is paired again.
+- **Delete objects of removed devices** should be off meanwhile. Otherwise the objects are deleted when
+  the hub removes the device before it lists the new one.
+- Serial number and model must be unique. If several devices share them, the device gets new objects.
+
 ## Reporting problems
 
 The adapter was developed without a hub of its own, against recorded data. If a device is missing,
@@ -93,10 +102,12 @@ kWh, and which remotes report button presses.
     ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 0.5.0 (2026-12-28)
 
 - (typhosj) **Breaking:** The object IDs of all devices no longer end in a number such as `_1`; until now this applied only to devices that the hub marks as one product (reported in the forum)
 - (typhosj) The old objects of these devices are deleted, including settings such as history and room; scripts, aliases and visualizations need the new IDs
+- (typhosj) A device that is paired with the hub again is recognized by its serial number and keeps its objects, including history and room (reported in the forum)
+- (typhosj) New state `info.serialNumber`
 
 ### 0.4.0 (2026-12-27)
 
@@ -118,10 +129,6 @@ kWh, and which remotes report button presses.
 ### 0.1.3 (2026-12-20)
 
 - (typhosj) Every button event from the hub is written to the debug log with its full content, to find out how remotes with several buttons can be told apart (#5)
-
-### 0.1.2 (2026-12-09)
-
-- (typhosj) The device state `isReachable` is replaced by `unreachable` (true when the hub cannot reach the device), with the role the type detector expects; existing objects are converted on start
 
 Older changes: CHANGELOG_OLD.md
 

@@ -73,7 +73,8 @@ If you like my work, please consider a personal donation
 	Placeholder for the next version (at the beginning of the line):
 	### __WORK IN PROGRESS__
 -->
-### __WORK IN PROGRESS__
+### 0.6.3 (2026-12-29)
+* (DutchmanNL) Fixed: folders above some states were missing, for example `ams.ams` and `ams.ams.0.tray`. The adapter creates them after the update (#345)
 * (DutchmanNL) Documentation in German and English updated to 0.6.2: spools and print history, new reference page for the states of the Bambu account, screenshots, corrected VIS binding for the finish time
 * (DutchmanNL) Settings: outdated help texts corrected in all languages
 * (DutchmanNL) The remaining German log messages are in English now

@@ -235,6 +235,17 @@ ioBroker devices: window tilt (`windowTilt`), humidity (`humidity`), temperature
 
 Although sensors usually consist of a single ioBroker state (so manual configuration would work), automatic detection is still recommended so the `device_class` attribute is filled and Lovelace sets the correct icon and unit.
 
+A device of any type that reports how well it is received (role `value.rssi`) additionally gets a `sensor` for its signal strength, e.g. `sensor.kitchen_plug_signal_strength`. It is a *diagnostic* entity: it belongs to the device and can be used in every card, but the dashboards Lovelace generates on its own leave it out.
+
+The same goes for what a device reports about itself: the battery level (`sensor.<device>_battery`) and the `binary_sensor`s for low battery, reachability, errors, maintenance and "working" are diagnostic entities, too.
+
+### Media player
+Domain: `media_player`
+
+ioBroker devices: media player (`mediaPlayer`), TV (`tv`).
+
+Besides the controls, the player carries what is playing: title, artist, album (`media_album_name`), track number (`media_track`), cover, duration and position. As long as there is an artist, the cards show it below the title. Home Assistant has no place for the genre; it is available as the attribute `media_genre` for templates and custom cards.
+
 ### Climate
 Domain: `climate`
 
@@ -246,6 +257,26 @@ Temperature is controlled in Lovelace via a round slider. Below it, buttons sele
 
 ![Climate more info](../de/media/climate-entity-full-moreinfo.JPG)
 ![Climate attributes](../de/media/climate-entity-full-attributes.JPG)
+
+### Camera
+Domain: `camera`
+
+ioBroker devices: camera (`camera`), image (`image`).
+
+The camera shows the picture behind the URL of the device (role `link.camera`). It is a still picture that the frontend reloads; the URL has to be an `http(s)` address that returns one picture. For video / live streams see [Features → Video](/#/docs/adapterref/iobroker.lovelace/docs/en/features.md#video--live-streams).
+
+A camera device can do much more than show a picture, and every state of it becomes an entity of its own. All of them carry the name of the camera and belong to its device:
+
+| States of the device | Entity |
+|---|---|
+| Privacy, recording, HDR, night mode, autofocus, flip, LED, mute, … (`switch.camera.*`) | `switch` |
+| Night vision, LED brightness, preset, … (`level.camera.*`) with a fixed set of values | `select` |
+| Pan, tilt, zoom, rotation, volume, … (`level.camera.*`) | `number` |
+| Frame rate (`value.camera.framerate`) | `sensor` |
+| Doorbell (`button.press.doorbell`), motion zones (`sensor.motion.zone`), privacy shutter (`indicator.camera.privacy`) | `binary_sensor` |
+| Snapshot (`button.camera.snapshot`) | `button` |
+
+A `level.camera.*` state is a `select` when its object lists the values in `common.states`, otherwise a `number` with the range (`min`, `max`, `step`) of the object. The settings of the picture, the sound and the LED (HDR, flip, night vision, volume, …) are *configuration* entities and the frame rate is a *diagnostic* one: the dashboards Lovelace generates on its own leave them out, so a camera does not fill a view with two dozen switches. They can be used in every card as usual. The motion sensor of a camera (`sensor.motion`) is a `binary_sensor` as for every motion sensor.
 
 ## Special entities
 

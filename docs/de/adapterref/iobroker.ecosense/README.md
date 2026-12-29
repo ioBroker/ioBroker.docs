@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.ecosense/README.md
 title: ioBroker.ecosense
-hash: 018GiKWCdCZqMuaZqzItczXStZp7mjUqE31V8XwLEvU=
+hash: L0kWw9a+STuZu+52oMP85rEzrhIFv6yQGzwYndzjSjg=
 ---
 ![Logo](../../../en/adapterref/iobroker.ecosense/admin/ecosense.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.ecosense.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.ecosense.svg)
-![Test und Freigabe](https://github.com/mrdimixx/ioBroker.ecosense/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/mrdimixx/ioBroker.ecosense/workflows/Test%20and%20Release/badge.svg)
 ![Spenden](https://img.shields.io/badge/paypal-donate%20%7C%20spenden-blue.svg)
 
 # ioBroker.ecosense
@@ -36,8 +36,8 @@ Radon ist ein radioaktives, geruchloses Gas und die zweithäufigste Ursache für
 | --------------------- | --------------------------------------------------------------------------- | -------- |
 | E-Mail / Passwort     | Anmeldung bei der EcoQube-App. Das Passwort wird verschlüsselt gespeichert. | –        |
 | Abstimmungsintervall  | Minuten zwischen zwei Cloud-Anfragen (mindestens 5)                         | 10       |
-| Warnschwelle (orange) | Aus diesem Wert `alertLevel` wird zu 1 (WHO-Empfehlung)                      | 100      |
-| Alarmschwelle (rot)   | Aus diesem Wert `alertLevel` wird zu 2 (deutscher Referenzwert)              | 300      |
+| Warnschwelle (orange) | Aus diesem Wert `alertLevel` wird zu 1 (WHO-Empfehlung)                     | 100      |
+| Alarmschwelle (rot)   | Aus diesem Wert `alertLevel` wird zu 2 (deutscher Referenzwert)             | 300      |
 
 Der EcoQube selbst lädt nur etwa alle 10 Minuten einen neuen Wert hoch, daher liefert ein kürzeres Intervall keine aktuelleren Daten.
 
@@ -53,6 +53,7 @@ Für jedes EcoQube wird ein Gerät erstellt, das nach seiner Seriennummer benann
 | `<serial>.alertText`       | Zeichenkette    | `green`, `orange` oder `red`                                                    |
 | `<serial>.lastMeasurement` | Nummer          | Zeitpunkt der letzten vom Gerät hochgeladenen Messung                           |
 | `<serial>.online`          | boolescher Wert | Das Gerät wurde innerhalb der letzten 3 Upload-Perioden (\~30 min) hochgeladen. |
+| `<serial>.unreachable`     | boolescher Wert | Invertierter Wert von `online` (wird vom ioBroker-Typ-Detektor verwendet)       |
 | `<serial>.firmware`        | Zeichenkette    | Firmware-Version                                                                |
 | `<serial>.json`            | Zeichenkette    | Gerätedaten im JSON-Format (ohne personenbezogene Daten)                        |
 | `<serial>.raw.*`           | gemischt        | Alle anderen einfachen Bereiche, die die Cloud abdeckt, unverändert             |
@@ -86,6 +87,11 @@ Dieser Adapter steht in keiner Verbindung zu EcoSense / FTLab und wird von diese
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.1.3 (2026-12-28)
+
+- (mrdimixx) new state `unreachable` (inverted value of `online`) so that visualizations can detect the offline status of a device
+- (mrdimixx) dependencies updated
 
 ### 0.1.2 (2026-10-22)
 

@@ -66,6 +66,7 @@ The adapter creates the following hierarchical structure:
 adapter<br>
 ├ HOUSEHOLD_NAME<br>
 │ ├ HUB_NAME<br>
+│ │ ├ offline<br>
 │ │ ├ online<br>
 │ │ ├ serial_number<br>
 │ │ ├ signal<br>
@@ -79,6 +80,7 @@ adapter<br>
 │ │ ├ FELAQUA_NAME<br>
 │ │ │ ├ battery<br>
 │ │ │ ├ battery_percentage<br>
+│ │ │ ├ offline<br>
 │ │ │ ├ online<br>
 │ │ │ ├ serial_number<br>
 │ │ │ ├ signal<br>
@@ -98,6 +100,7 @@ adapter<br>
 │ │ ├ FEEDER_NAME<br>
 │ │ │ ├ battery<br>
 │ │ │ ├ battery_percentage<br>
+│ │ │ ├ offline<br>
 │ │ │ ├ online<br>
 │ │ │ ├ serial_number<br>
 │ │ │ ├ signal<br>
@@ -124,6 +127,7 @@ adapter<br>
 │ │ &nbsp;&nbsp;&nbsp; ├ battery_percentage<br>
 │ │ &nbsp;&nbsp;&nbsp; ├ curfew_active<br>
 │ │ &nbsp;&nbsp;&nbsp; ├ last_enabled_curfew<br>
+│ │ &nbsp;&nbsp;&nbsp; ├ offline<br>
 │ │ &nbsp;&nbsp;&nbsp; ├ online<br>
 │ │ &nbsp;&nbsp;&nbsp; ├ serial_number<br>
 │ │ &nbsp;&nbsp;&nbsp; ├ control<br>
@@ -171,6 +175,7 @@ adapter<br>
 &nbsp;&nbsp;&nbsp; ├ connection<br>
 &nbsp;&nbsp;&nbsp; ├ last_update<br>
 &nbsp;&nbsp;&nbsp; ├ offline_devices<br>
+&nbsp;&nbsp;&nbsp; ├ some_devices_offline<br>
 &nbsp;&nbsp;&nbsp; └ version<br>
 
 ## Notes
@@ -186,6 +191,11 @@ from [Sure Petcare®](https://www.surepetcare.com/en-us/press).
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+
+### 3.5.0 (2026-12-29)
+
+* (Sickboy78) dependency updates
+* (Sickboy78) added offline state to devices and info.some_devices_offline
 
 ### 3.4.4 (2026-09-22)
 
@@ -209,10 +219,6 @@ from [Sure Petcare®](https://www.surepetcare.com/en-us/press).
 
 * (Sickboy78) dependency updates
 * (Sickboy78) migration to npm trusted publishing
-
-### 3.4.0 (2025-08-11)
-
-* (Sickboy78) removed deprecated util.promisify
 
 
 ## License

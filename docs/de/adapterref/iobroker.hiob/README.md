@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.hiob/README.md
 title: ioBroker.hiob
-hash: fOtl9o4AP+TMzkx2oeJAPjr+N8uV28fznJyv+gBXDO4=
+hash: uY8J6uVftveWYgBgLcPHiBxQH5OjPc6SwSMVV8E0x5k=
 ---
 ![Logo](../../../en/adapterref/iobroker.hiob/admin/hiob.png)
 
@@ -12,11 +12,11 @@ hash: fOtl9o4AP+TMzkx2oeJAPjr+N8uV28fznJyv+gBXDO4=
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.hiob.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.hiob.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/hiob-installed.svg)
-![GitHub-Commits seit der letzten Version](https://img.shields.io/github/commits-since/moba15/ioBroker.hiob/latest)
-![Letzter Commit auf GitHub](https://img.shields.io/github/last-commit/moba15/ioBroker.hiob)
+![GitHub-Commits seit dem letzten Release](https://img.shields.io/github/commits-since/moba15/ioBroker.hiob/latest)
+![GitHub last commit](https://img.shields.io/github/last-commit/moba15/ioBroker.hiob)
 ![Beta](https://img.shields.io/npm/v/iobroker.hiob.svg?color=red&label=beta)
 ![NPM](https://nodei.co/npm/iobroker.hiop.png?downloads=true)
-![Test und Freigabe](https://github.com/moba15/ioBroker.hiob/actions/workflows/test-and-release.yml/badge.svg)
+![Testen und Veröffentlichen](https://github.com/moba15/ioBroker.hiob/actions/workflows/test-and-release.yml/badge.svg)
 
 # ioBroker.hiob
 
@@ -71,7 +71,7 @@ Mit dieser App können Sie Ihr ioBroker Smarthome-System über die hiob-App steu
   - Popup-Menü für alle Widgets zulassen
   - Designregeln für jedes Widget zulassen
 - Diagramme für historische Daten hinzufügen \[0%]
-- Vereinfachen Sie den Prozess des Hinzufügens von Geräten, indem Sie alle auflisten \[0%]
+- Vereinfachung des Hinzufügens von Geräten durch Auflisten aller \[90%]
 - Automatische Widget-Erstellung basierend auf dem ausgewählten Gerät \[0%]
 
 ## 🎉 Hall of Fame 🎉
@@ -89,13 +89,10 @@ Ein herzliches Dankeschön an alle, die zu diesem Projekt beigetragen haben! Ob 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### 0.3.0-alpha.0 (2026-04-04)
-- Quick fix for login errors due to changed identity
-- Fixed some smaller bugs
+### 0.3.0-alpha.4 (2026-08-23)
 - Added first gRPC support #127
-- Added support for client side states database
-- Added support for identity switch between release and dev package
-- **IMPORTANT** This is only an alpha version, it should only be used for testing and feedback. Many features **are not** finished
+- Implemented tickle pattern for notification using supabase and firebase
+- **IMPORTANT** This is only an alpha version, it should only be used for testing and feedback. Many features **are not** finished. Please use this only with the newest App version which is only available through at https://github.com/moba15/hiob_app/tree/development
 
 ### 0.1.7 (2025-04-19)
 - fixed notification bug: the backlog now is sent only ones if the client reconnects multiple times (moba15)
@@ -202,7 +199,7 @@ Ein herzliches Dankeschön an alle, die zu diesem Projekt beigetragen haben! Ob 
 
 MIT License
 
-Copyright (c) 2023-2026 mor15Euro [hiob@bachmaiers.de](http://localhost:5000/u/bh3bIYvKVLQXD837pc8JlAJHx3Z2)
+Copyright (c) 2023-2026 mor15Euro moritz@bachmaiers.de
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

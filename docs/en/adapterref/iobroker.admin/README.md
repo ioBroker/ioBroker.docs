@@ -92,6 +92,26 @@ The repositories and security settings can also be set here.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Users can change their own password without the right to write users. Without the login, the password of the default user can be changed only with this right
+- (@ticaki) Health: a default history in the system settings that is a deleted instance is reported, with one history instance left it can be set by a click
+- (@handcraftedbygod) Intro: a new or changed link is no longer lost when the shown instances were changed too (#3899)
+- (@Voodoo2man) Fixed vertical scrolling in legacy adapter settings on narrow screens (#3897)
+- (@Garfonso) Discovery: the inputs dialog (e.g. for a PIN or password) works again, nested inputs like `native.devices.0.pin` no longer replace the whole array
+- (@GermanBluefox) Update of admin: with the option "Reload after update" the page is reloaded by itself 5 seconds after the update
+- (@GermanBluefox) Intro: a new card shows a QR code with the local address and the iobroker.pro account for the app "ioBroker Visu"
+- (@GermanBluefox) Hosts: updates of the operating system can be ignored until a newer version is available
+- (@GermanBluefox) Objects: a broken object no longer crashes the page, and the import skips such objects (#3871)
+- (@GermanBluefox) Objects: the filter by name shows everything below a found object (#3906)
+
+### 8.5.2 (2026-12-28)
+- (@GermanBluefox) Categories: the selected category is in the address, so links and the back and forward buttons of the browser work
+- (@GermanBluefox) Health: Mio leads from an empty category, or one with missing objects, directly to it
+- (@GermanBluefox) Improved the rights for users without administrator rights
+- (@GermanBluefox) admin starts also if the stored content of a repository is damaged (#3900)
+- (@GermanBluefox) Users: dragging in the color picker no longer crashes the page (#3893)
+- (@GermanBluefox) Improved the display of SVG icons
+
 ### 8.5.1 (2026-12-27)
 - (@GermanBluefox) Health: a list of all batteries tells when each will probably be almost empty, and a battery that will be soon is reported (#3885)
 - (@GermanBluefox) First setup: the wizard proposes to enable the authentication
@@ -156,13 +176,6 @@ The repositories and security settings can also be set here.
 - (@GermanBluefox) States can be selected by room and function
 - (@GermanBluefox) News condition `number-of-objects` counts the objects in memory instead of loading them all from the database (#3850)
 - (@GermanBluefox) System health: missing parents are also checked in 0_userdata.0, alias objects are no longer checked for data points with children (#3821)
-
-### 8.4.2 (2026-12-19)
-- (@GermanBluefox) Health: icon and widget sets are no longer adapters without an instance (#3837)
-- (@GermanBluefox) Switches of Mio and the Christmas decoration are kept in `system.config`
-- (@GermanBluefox) Health: a device of an instance is no longer counted again from `info.clients` (#3832)
-- (@GermanBluefox) Health: states without an object; Mio deletes those of deleted instances (#3824)
-- (@GermanBluefox) Updated gui-components to 10.4.18: the usage button in the object browser is as big as the other icons
 
 ## License
 

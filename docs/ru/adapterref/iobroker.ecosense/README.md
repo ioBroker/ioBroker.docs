@@ -3,11 +3,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.ecosense/README.md
 title: ioBroker.ecosense
-hash: 018GiKWCdCZqMuaZqzItczXStZp7mjUqE31V8XwLEvU=
+hash: L0kWw9a+STuZu+52oMP85rEzrhIFv6yQGzwYndzjSjg=
 ---
 ![Логотип](../../../en/adapterref/iobroker.ecosense/admin/ecosense.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.ecosense.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.ecosense.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.ecosense.svg)
 ![Тестирование и выпуск](https://github.com/mrdimixx/ioBroker.ecosense/workflows/Test%20and%20Release/badge.svg)
 ![Пожертвовать](https://img.shields.io/badge/paypal-donate%20%7C%20spenden-blue.svg)
@@ -32,10 +32,10 @@ hash: 018GiKWCdCZqMuaZqzItczXStZp7mjUqE31V8XwLEvU=
 
 ### Конфигурация
 
-| Параметр                                  | Описание                                                                        | По умолчанию |
-| ----------------------------------------- | ------------------------------------------------------------------------------- | ------------ |
-| Электронная почта / Пароль                | Вход в приложение EcoQube. Пароль хранится в зашифрованном виде.                | –            |
-| Интервал опроса                           | Продолжительность интервала между двумя запросами к облаку (минимум 5 минут)    | 10           |
+| Параметр                                  | Описание                                                                         | По умолчанию |
+| ----------------------------------------- | -------------------------------------------------------------------------------- | ------------ |
+| Электронная почта / Пароль                | Вход в приложение EcoQube. Пароль хранится в зашифрованном виде.                 | –            |
+| Интервал опроса                           | Продолжительность интервала между двумя запросами к облаку (минимум 5 минут)     | 10           |
 | Предупреждающий порог (оранжевый)         | Исходя из этого значения `alertLevel` становится 1 (рекомендация ВОЗ)            | 100          |
 | Порог срабатывания сигнализации (красный) | Исходя из этого значения `alertLevel` становится 2 (немецкое эталонное значение) | 300          |
 
@@ -53,6 +53,7 @@ hash: 018GiKWCdCZqMuaZqzItczXStZp7mjUqE31V8XwLEvU=
 | `<serial>.alertText`       | нить       | `green`, `orange` или `red`                                                         |
 | `<serial>.lastMeasurement` | число      | Время последнего измерения, загруженного устройством.                               |
 | `<serial>.online`          | логический | Устройство загружено за последние 3 периода загрузки (\~30 мин).                    |
+| `<serial>.unreachable`     | логический | Инвертированное значение `online` (используется детектором типов ioBroker)          |
 | `<serial>.firmware`        | нить       | Версия прошивки                                                                     |
 | `<serial>.json`            | нить       | Данные устройства в формате JSON (без персональных данных)                          |
 | `<serial>.raw.*`           | смешанный  | Все остальные простые поля облачные сервисы предоставляют без изменений.            |
@@ -86,6 +87,11 @@ ECOSENSE_EMAIL="you@example.com" ECOSENSE_PASSWORD="secret" npm run check-api
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.1.3 (2026-12-28)
+
+- (mrdimixx) new state `unreachable` (inverted value of `online`) so that visualizations can detect the offline status of a device
+- (mrdimixx) dependencies updated
 
 ### 0.1.2 (2026-10-22)
 

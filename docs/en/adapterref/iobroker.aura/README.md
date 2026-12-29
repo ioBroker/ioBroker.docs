@@ -171,6 +171,14 @@ So the path of any release is: `-nextN` test build → **Latest** (published, on
 
 _Older releases: see CHANGELOG_OLD.md._
 
+### 1.28.4 (2026-12-28)
+- 🐛 **Bug fix:** Web adapter extension - the local socket is no longer created in `iobroker-data`, where it made the ioBroker backup report an error ([#1141](https://github.com/hdering/ioBroker.aura/issues/1141))
+- 🌟 **New feature:** Weather - layout "Effects": new option "Sky" with the choice "Bright": light colors and dark text by day in any weather, so rain and thunderstorm no longer stand out dark on a light dashboard
+- 🌟 **New feature:** Editor - "Copy / move …" can also place a widget as a mirror: the target shows the original live instead of an independent copy
+- 🌟 **New feature:** Device assistant - the layout of each widget can be chosen before inserting, with live preview; the dialog uses the full window width
+- 🐛 **Bug fix:** Thermostat, shutter and selection field - layout "Circle menu": values in the header no longer overlap the status symbols
+- 🐛 **Bug fix:** Page assistant - the "New" / "Changed" mark of a template stays until it is confirmed (per template or all at once) instead of disappearing after the first opening ([#1089](https://github.com/hdering/ioBroker.aura/issues/1089))
+
 ### 1.28.3 (2026-12-27)
 - 🐛 **Bug fix:** Install as app - Aura can also be installed as an app when the web adapter requires a login; the browser got the login page instead of the app manifest ([#1140](https://github.com/hdering/ioBroker.aura/issues/1140))
 - 🌟 **New feature:** Tab bar and section menu bar - "Hide scroll bar" now also works on tablets, not only on phones ([#440](https://github.com/hdering/ioBroker.aura/issues/440))
@@ -338,12 +346,6 @@ _Older releases: see CHANGELOG_OLD.md._
 - 🌟 **New feature:** Weather - new layouts "Outlook text" (now, next 24 h, rain in 48 h, wind, pressure trend, week in six lines) and "Key figures" (next rain, frost, high, low, gusts, pressure trend) ([#1089](https://github.com/hdering/ioBroker.aura/issues/1089))
 - 🐛 **Bug fix:** Weather - without a place of its own the widget uses the one from the ioBroker system settings instead of Munich
 - 🌟 **New feature:** Value - new "Show" setting: the current rate computed from the last 15 minutes ("now", per hour: m³/h, kW), consumption today, yesterday, this/last week, this/last month or this/last year, counted from the meter's history (needs a history adapter on the datapoint, the tile says so when there is none); the page assistant uses it for gas/water today and this month, and for "now" when a meter has no rate state of its own ([#1089](https://github.com/hdering/ioBroker.aura/issues/1089))
-
-### 1.22.9 (2026-12-13)
-- 🌟 **New feature:** Add device - each suggested part can be placed by hand: as its own tile, in the header, in the status row, as a badge on the corner or as the window badge of the first tile; a reading can now also go into the status row or onto a corner badge as a value ([#1098](https://github.com/hdering/ioBroker.aura/issues/1098))
-- 🌟 **New feature:** Add device - live preview of the widget or group that will be inserted, with the device's current values; the dialog is wider for it ([#1098](https://github.com/hdering/ioBroker.aura/issues/1098))
-- 🌟 **New feature:** Status symbols - two new click actions: "Enter a number" opens a number field with minus/plus (min, max and step from the entry or the datapoint), "Choice" opens the list of values (common.states or own); with display "value" a choice shows its text ([#1098](https://github.com/hdering/ioBroker.aura/issues/1098))
-- 🌟 **New feature:** Add device - settings of a device that have no function of their own (a run time such as the zigbee `countdown`, values with fixed choices such as `power_outage_memory`) are offered unticked and go into the status row as number field or choice ([#1098](https://github.com/hdering/ioBroker.aura/issues/1098))
 
 ## License
 

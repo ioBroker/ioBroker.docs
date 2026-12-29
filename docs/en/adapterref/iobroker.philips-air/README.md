@@ -33,7 +33,7 @@ The raw values of the two fans are documented per model: [CX3550/01](/#/docs/ada
 Contributing? The rules this adapter is developed by - for people and for their AI tools alike - are in [AGENTS.md](/#/docs/adapterref/iobroker.philips-air/AGENTS.md).
 
 ## Changelog
-### **WORK IN PROGRESS**
+### 2.6.0 (2026-12-28)
 - (tt-tom17) The rules this adapter is developed by are now in `AGENTS.md` in the repository, for contributors and their AI tools alike
 - (Apropo1710) New device model "AC0950" for the AC0950/10: mode, timer and the other controls, plus two buttons to reset the filter counters after cleaning or replacing the filter (GitHub #429)
 
@@ -63,14 +63,6 @@ Contributing? The rules this adapter is developed by - for people and for their 
 - (tt-tom17) Classic devices now show the total filter life next to the remaining hours, plus the device language and version (VMI1)
 - (tt-tom17) The "wrong device model" warning is no longer silenced by a single register that both models use (VMI1)
 - (tt-tom17) Fixed a device attribute spelled like one of the adapter's own state names being treated as a mapped value (VMI1)
-
-### 2.1.0 (2026-08-29)
-
-- (tt-tom17) Fixed error messages ("DB closed", "setTimeout called, but adapter is shutting down") that appeared in the log every time the adapter was stopped or restarted (MatthiasBosch)
-- (tt-tom17) New setting "Log unknown device attributes as debug": moves the "Unknown raw device attribute" messages from the info log to the debug log (off by default)
-- (tt-tom17) Fixed devices connected via CoAP reconnecting every few minutes, and the log filling with "connection lost / connected" pairs, although the connection was fine - this affected quiet devices such as the CX7550/01 (DrBakterius)
-- (tt-tom17) A device that stays unreachable is now retried at growing intervals instead of every 30 seconds, and stops repeating the same error line in the log
-- (tt-tom17) No longer suggests switching to CoAP when an HTTP device that was working loses its connection - the hint now only appears while HTTP has never worked (tukey42)
 
 ## License
 MIT License

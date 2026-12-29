@@ -3,8 +3,7 @@ BADGE-Number of Installations: https://iobroker.live/badges/feiertage-stable.svg
 BADGE-NPM version: https://img.shields.io/npm/v/iobroker.feiertage.svg
 BADGE-Downloads: https://img.shields.io/npm/dm/iobroker.feiertage.svg
 BADGE-NPM: https://nodei.co/npm/iobroker.feiertage.png?downloads=true
-BADGE-Travis-CI: https://img.shields.io/travis/iobroker-community-adapters/ioBroker.feiertage/master.svg
-BADGE-AppVeyor: https://ci.appveyor.com/api/projects/status/github/iobroker-community-adapters/ioBroker.feiertage?branch=master&svg=true
+BADGE-Test and Release: https://github.com/iobroker-community-adapters/ioBroker.feiertage/actions/workflows/test-and-release.yml/badge.svg
 ---
 ![Logo](../../admin/feiertage.png)
 # ioBroker.feiertage
@@ -30,12 +29,18 @@ Es können natürlich weitere Instanzen des Adapters mit abweichenden Feiertagsa
 
 ## Changelog
 
-### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22.19.0 now
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 1.5.0 (2026-12-28)
+- (copilot) Adapter requires node.js >= 22.19.0 now
+- (Schimi1983) On the 30th of December the 1st of January is reported as the day after tomorrow again [#505]
+- (Schimi1983) The next holiday is calculated correctly if it is in the following year [#505]
+- (Schimi1983) Holiday names are shown in English if there is no text for the system language, instead of "undefined" [#505]
+- (Schimi1983) States are cleared if no holiday is enabled [#413]
+- (Schimi1983) All states have a valid role now. The unit of the days until the next holiday is "d" instead of "Tage" and "days" [#477]
+
 ### 1.4.0 (2026-05-04)
 - (copilot) Adapter requires node.js >= 22 now
 - (copilot) Adapter requires admin >= 7.7.22 now
@@ -54,9 +59,6 @@ Es können natürlich weitere Instanzen des Adapters mit abweichenden Feiertagsa
 ### 1.2.0 (2024-04-05)
 * (mcm1957) Adapter requires node.js 18 and js-controller >= 5 now
 * (mcm1957) Dependencies have been updated
-
-### 1.1.4 (2023-09-07)
-* (Quarkmax) Fixed description for Saxony from SA to SN
 
 ## License
 

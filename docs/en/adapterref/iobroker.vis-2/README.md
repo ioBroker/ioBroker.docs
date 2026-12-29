@@ -470,7 +470,12 @@ IOB_URL=http://192.168.178.45:8082 npm run start  # an ioBroker on another machi
 -->
 ## Changelog
 ### **WORK IN PROGRESS**
+* (@GermanBluefox) Web components: a setting of the type `file` has a button that opens the file dialog, so that an own picture can be chosen or uploaded. Up to now it was a plain text field
+
+### 2.21.0 (2026-12-28)
 * (@GermanBluefox) New widget `SVG with states` (set `basic`): the elements of your own SVG picture show states as text, color, visibility, opacity, rotation or fill level. They are bound in a dialog, by a click in the picture (#785)
+* (@GermanBluefox) Security: SVG icons that adapters or users store in objects can no longer run scripts in the browser (gui-components 10.8.4)
+* (@GermanBluefox) Dragging the sliders of the color picker no longer crashes the page (gui-components 10.8.4)
 
 ### 2.20.21 (2026-12-23)
 * (@GermanBluefox) The set `google-fonts`, which brings only fonts, is no longer reported as "No widgets found"
@@ -509,10 +514,6 @@ IOB_URL=http://192.168.178.45:8082 npm run start  # an ioBroker on another machi
 
 ### 2.20.18 (2026-12-11)
 * (@GermanBluefox) admin shows where the views use states (message `getStateUsages`); its links open the editor at the widget
-
-### 2.20.17 (2026-12-06)
-* (@GermanBluefox) The meter gauge (`tplJqplotGauge`) is laid out as the jqPlot widget did it again. Since it is drawn as SVG, it scaled a drawing of 460x280 into the widget: radii set in px, such as those of the colored bands, shrank with a smaller widget, so it looked like a small gauge inside a big one, and the title was written into the ring with `<br>` shown as text. The gauge is drawn in px of the real size now, with the title as HTML above it; the ticks run from min to max with small ticks between them, and the faint shadow of jqPlot is back (a shadow transparency of 0 turns it off)
-* (@GermanBluefox) The label of an input field (`tplValueInput`) with the look `outlined` - the one of every field that has no look set - is no longer cut off at the top, whatever the height of the widget. The look `filled` can be selected; the list offered `standard` twice
 
 ## License
  Copyright (c) 2021-2026 Denis Haev, https://github.com/GermanBluefox <dogafox@gmail.com>,

@@ -164,15 +164,22 @@ Wenn der API-Endpunkt nicht erreichbar ist oder einen Fehler zurückgibt, werden
 Bei fehlgeschlagenem Modellabruf wird ein **Erneut versuchen**-Button angezeigt, sodass ein erneuter Versuch ohne Schließen des Dialogs möglich ist.
 
 ## Changelog
+### 10.10.0 (2026-12-29)
+* (@GermanBluefox) Node.js 22.22.2 or newer is required
+* (@Voodoo2man) Added: a Blockly context-menu action to convert existing comments to statement comments
+* (@GermanBluefox) Fixed: the Blockly block "replace" for texts inserts a replacement text with `$&` or `$1` unchanged (Blockly 13.5.1)
+* (@GermanBluefox) Fixed: the icons in the menu of the script list have the same size and distance to the text
+* (@GermanBluefox) Fixed: "Apply" in the dialog of the start condition is active only after a change
+
 ### 10.9.1 (2026-12-27)
 * (@GermanBluefox) Contains the changes of 10.9.0, which was not published
 
 ### 10.9.0 (2026-12-27)
 * (GermanBluefox) Fixed: a script that was started while the instance was still loading its scripts was loaded twice (#2561)
-* (Voodoo2man) Added: Blockly comment wrappers for value blocks and statement sequences
+* (@Voodoo2man) Added: Blockly comment wrappers for value blocks and statement sequences
 * (@GermanBluefox) Added: recipes and the AI chat know the new device types and states of the type-detector 6.4, e.g. presence sensors
-* (Voodoo2man) Added: a Blockly comment wrapper for statements can be resized with a handle at its bottom or with the arrow keys
-* (Voodoo2man) Fixed: the system health of admin reports missing states that Blockly triggers use
+* (@Voodoo2man) Added: a Blockly comment wrapper for statements can be resized with a handle at its bottom or with the arrow keys
+* (@Voodoo2man) Fixed: the system health of admin reports missing states that Blockly triggers use
 * (@GermanBluefox) Added: a script can have a start condition: it starts only when the given instances are connected and the given states have a fresh value. The script list shows what a waiting script waits for (#2568)
 * (@GermanBluefox) Added: the function `waitForReady()` and the Blockly block "Wait until ready" wait for the same conditions within a script (#2568)
 * (@GermanBluefox) Added: a script can be paused for a time or until states have the wanted values: in the editor, with `pauseScript()`/`resumeScript()` or with Blockly. The pause survives a restart of the instance, and the script stays enabled (#2569)
@@ -196,9 +203,6 @@ Bei fehlgeschlagenem Modellabruf wird ein **Erneut versuchen**-Button angezeigt,
 
 ### 10.7.5 (2026-12-18)
 * (@GermanBluefox) Added: message `checkScript` checks a JavaScript or TypeScript without running it (syntax, errors of the TypeScript compiler with the declarations of the global scripts) and names the line and column of each problem in the source as written
-
-### 10.7.4 (2026-12-11)
-* (@GermanBluefox) Contains the changes of 10.7.3, which was not published
 
 ## License
 The MIT License (MIT)
