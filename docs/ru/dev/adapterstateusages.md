@@ -58,6 +58,7 @@ interface StateUsage {
     id: string;
     pattern?: boolean;
     access?: ('read' | 'write' | 'trigger')[];
+    expectedTypes?: ioBroker.ObjectType[];
     where: string[];
     objectId?: string;
     link?: string;
@@ -71,6 +72,7 @@ interface StateUsage {
 | `id`       | ID состояния или объекта. С `pattern` - шаблон.                                                                                                                                                           |
 | `pattern`  | `id` - это шаблон: `*` как подстановочный знак (например, `subscribeForeignStates`) или регулярное выражение, записанное как `/.../flags`.                                                                |
 | `access`   | Как используется ID: `read` - его значение читается или показывается, `write` - в него пишут или им управляют, `trigger` - его изменение что-то запускает. Возможно несколько одновременно.               |
+| `expectedTypes` | Необязательный список допустимых типов объектов ioBroker (альтернатив), например `["state"]` для вызова API состояния с фиксированным ID. Не указывать, если тип неизвестен или не ограничен. Health может проверять существующие объекты по этому списку для точных активных ссылок, известных не только во время выполнения; типы не выводятся из `access`. |
 | `where`    | Место от общего к частному, на языке запроса, например `['Script "Heating"', 'Line 12']` или `['Project main', 'View Kitchen', 'Widget w00012']`.                                                         |
 | `objectId` | Объект, в котором находится использование, например `script.js.Heating` или `scene.0.Evening`. None, если оно находится в файле, как проекты vis.                                                         |
 | `link`     | Открывает место: если начинается с `#`, это маршрут внутри admin (например, `#tab-javascript/script.js.Heating`), иначе URL. Может содержать заполнители `common.localLinks` (`%ip%`, `%web_port%`, ...). |

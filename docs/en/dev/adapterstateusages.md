@@ -73,6 +73,7 @@ interface StateUsage {
     id: string;
     pattern?: boolean;
     access?: ('read' | 'write' | 'trigger')[];
+    expectedTypes?: ioBroker.ObjectType[];
     where: string[];
     objectId?: string;
     link?: string;
@@ -86,6 +87,7 @@ interface StateUsage {
 | `id`       | The ID of the state or object. With `pattern` a pattern.                                                                                                                                                         |
 | `pattern`  | `id` is a pattern: with `*` as wildcard (like `subscribeForeignStates`) or a regular expression written as `/.../flags`.                                                                                         |
 | `access`   | How the ID is used: `read` - its value is read or shown, `write` - it is written or controlled, `trigger` - its change starts something. Several at once are possible.                                          |
+| `expectedTypes` | Optional list of accepted ioBroker object types (alternatives), e.g. `["state"]` for a literal state API call. Omit if unknown or unrestricted. Health can check existing objects against this list for exact, active, non-runtime references; it never infers types from `access`. |
 | `where`    | The place, from coarse to fine, in the language of the request, e.g. `['Script "Heating"', 'Line 12']` or `['Project main', 'View Kitchen', 'Widget w00012']`.                                                  |
 | `objectId` | The object that holds the usage, e.g. `script.js.Heating` or `scene.0.Evening`. None if it is in a file, like the projects of vis.                                                                                |
 | `link`     | Opens the place: starting with `#` a route inside admin (e.g. `#tab-javascript/script.js.Heating`), otherwise a URL. It may contain the placeholders of `common.localLinks` (`%ip%`, `%web_port%`, ...).        |
